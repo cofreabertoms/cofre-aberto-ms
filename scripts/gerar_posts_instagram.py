@@ -21,7 +21,7 @@ Uso:  python3 scripts/gerar_posts_instagram.py            # o próximo tema da f
 """
 
 import io, json, re, sys
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 
 from PIL import Image, ImageDraw
@@ -41,7 +41,9 @@ TAGS = "#MatoGrossoDoSul #CampoGrande #MS #transparencia #dinheiropublico #fisca
 
 
 BASE_ICP = {"precos": None, "shows": "shows", "obras": "obras", "vereadores": "camara", "publicidade": "publicidade",
-            "entidades": "entidades", "emendas": "emendas", "supersalarios": "supersalarios"}
+            "entidades": "entidades", "emendas": "emendas", "supersalarios": "supersalarios",
+            # 28/11/2026: entram no rodízio quando estiverem "confere" no ICP
+            "deputados": "deputados", "senadores": "senadores", "contratos-cg": "contratos-cg", "alugueis": "alugueis"}
 ICP_LIBERADO = ("verificado", "verificado_reforcado", "parcial")
 
 
@@ -108,9 +110,10 @@ def mil(n):
 
 
 def curto(v):
-    for lim, nome in ((1e9, "bilhão" if v < 2e9 else "bilhões"), (1e6, "milhão" if v < 2e6 else "milhões"), (1e3, "mil")):
+    """R$ 78,5 milhões; bilhão com 2 casas (R$ 1,05 bilhão, não "R$ 1 bilhão" para 1,05). Zeros do fim saem."""
+    for lim, nome, casas in ((1e9, "bilhão" if v < 2e9 else "bilhões", 2), (1e6, "milhão" if v < 2e6 else "milhões", 1), (1e3, "mil", 1)):
         if v >= lim:
-            n = f"{v / lim:,.1f}".replace(".", ",").replace(",0", "")
+            n = f"{v / lim:.{casas}f}".rstrip("0").rstrip(".").replace(".", ",")
             return f"R$ {n} {nome}"
     return brl(v)
 
@@ -399,32 +402,28 @@ def main():
     except Exception:
         hist = {"publicados": []}
     n = len(hist["publicados"])
-    if len(sys.argv) > 1:
-        ordem = [sys.argv[1]]
-    else:
-        ult = hist["publicados"][-1]["tema"] if hist["publicados"] else None
-        i = (TEMAS.index(ult) + 1) % len(TEMAS) if ult in TEMAS else 0
-        ordem = TEMAS[i:] + TEMAS[:i]
-    p, regras = None, []
-    recusados = [r.get("tema") for r in hist.get("recusados") or []]
-    if len(sys.argv) <= 1 and recusados:  # tema recusado no modo aprovação: o próximo rascunho é de outro tema
-        ordem = [t for t in ordem if t != recusados[-1]] + [recusados[-1]]
-    for tema in ordem:
-        ok, motivo = tema_liberado(tema)
-        if not ok:
-            print(f"  ⏭ {tema}: {motivo}")
-            continue
-        p = FUNCOES[tema](sum(1 for x in hist["publicados"] if x["tema"] == tema))
-        if not p:
-            continue
-        p, motivo2 = aplicar_regras(p)
-        if not p:
-            print(f"  ⏭ {tema}: {motivo2}")
-            continue
-        regras = [motivo, motivo2]
-        break
-    if not p:
-        print("⚠️ nenhum tema com dados")
+    import instagram_pautas as pautas_mod
+    pautas = pautas_mod.montar(sys.modules[__name__])
+    if len(sys.argv) > 1:  # tema pedido à mão: o primeiro ângulo dele que tiver dados
+        pautas = [x for x in pautas if x[0] == sys.argv[1]]
+    recusados = hist.get("recusados") or []
+    excl = {(r.get("tema"), r.get("angulo")) for r in recusados[-1:]}  # recusado no modo aprovação: fica fora do próximo rascunho
+    def liberado_com_regras(tema):
+        return tema_liberado(tema)
+    tema, angulo, p = pautas_mod.escolher([x for x in pautas if x[:2] not in excl], hist["publicados"], datetime.now(), liberado_com_regras)
+    regras = []
+    while tema:
+        p2, motivo2 = aplicar_regras(p)
+        if p2:
+            p, regras = p2, [tema_liberado(tema)[1], motivo2]
+            break
+        print(f"  ⏭ {tema} / {angulo}: {motivo2}")
+        excl.add((tema, angulo))
+        tema, angulo, p = pautas_mod.escolher([x for x in pautas if x[:2] not in excl], hist["publicados"], datetime.now(), liberado_com_regras)
+    if not tema:
+        # regra de 28/11/2026: sem combinação nova, o horário fica sem post e sem story (nada de repetir para preencher)
+        print(f"⏭ sem post neste horário: {p}")
+        (PASTA / "proximo.json").unlink(missing_ok=True)
         return
     # apaga o rascunho anterior não publicado
     publicadas = {img for x in hist["publicados"] for img in (x.get("imagens") or []) + ([x["story"]] if x.get("story") else [])}
@@ -443,12 +442,12 @@ def main():
     nome_story = f"{HOJE.isoformat()}-{p['tema']}-story.jpg"
     (PASTA / nome_story).write_bytes(buf.getvalue())
     legenda = (p["legenda"] + f"\n\n🔗 Veja tudo no site: cofreabertoms.com.br (link na bio)\nFonte: {p['fonte']}.\n\n{TAGS}")
-    (PASTA / "proximo.json").write_text(json.dumps({"tema": p["tema"], "data": HOJE.isoformat(), "imagens": nomes,
+    (PASTA / "proximo.json").write_text(json.dumps({"tema": p["tema"], "angulo": p.get("angulo"), "numero": p["numero"], "numeros": p.get("numeros"), "data": HOJE.isoformat(), "imagens": nomes,
                                                     "urls": [f"{SITE}/instagram/{x}" for x in nomes], "legenda": legenda,
                                                     "link": f"{SITE}/cofre-aberto-ms.html#aba={p['aba']}",
                                                     "regras": "; ".join(regras), "story": nome_story,
                                                     "storyUrl": f"{SITE}/instagram/{nome_story}"}, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"✅ post do Instagram: {p['tema']} — {', '.join(nomes)} (post nº {n + 1})")
+    print(f"✅ post do Instagram: {p['tema']} / {p.get('angulo')} (número principal {p['numero']}) — {', '.join(nomes)} (post nº {n + 1})")
 
 
 if __name__ == "__main__":
