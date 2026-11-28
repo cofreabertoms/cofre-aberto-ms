@@ -54,6 +54,8 @@ jobs:
         run: pip install -q requests Pillow && python3 tests/test_instagram_aprovacao.py
       - name: Instagram — disparo externo às 11h47 (Cloudflare), agendamento do GitHub como reserva
         run: pip install -q requests pyyaml && python3 tests/test_instagram_dia.py
+      - name: Instagram — rodízio de base + ângulo sem repetir em 7 dias (número principal, número mínimo, ICP)
+        run: pip install -q requests Pillow && python3 tests/test_instagram_rodizio.py
       - name: Licitações da Prefeitura — número corrigido (fonte manda "102/102") e textos da auditoria
         run: pip install -q requests && python3 tests/test_licitacao_numero.py
       - name: Auditoria — sinal nunca removido e recriado (ordem das vencedoras, fonte que falhou)

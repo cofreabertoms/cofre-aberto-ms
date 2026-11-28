@@ -265,7 +265,7 @@ def main():
         time.sleep(10)
     mid = chamar("POST", f"{uid}/media_publish", token, creation_id=cont)["id"]
     link = chamar("GET", mid, token, fields="permalink").get("permalink")
-    hist["publicados"].append({"tema": post["tema"], "data": datetime.now().strftime("%Y-%m-%dT%H:%M:%S"), "imagens": post["imagens"],
+    hist["publicados"].append({"tema": post["tema"], "angulo": post.get("angulo"), "numero": post.get("numero"), "numeros": post.get("numeros"), "data": datetime.now().strftime("%Y-%m-%dT%H:%M:%S"), "imagens": post["imagens"],
                                "id": mid, "link": link, "conta": eu.get("username")})
     hist_f.write_text(json.dumps(hist, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"✅ publicado no Instagram (@{eu.get('username')}): {link}")
