@@ -6,6 +6,12 @@
    "em": "2026-11-18T23:22:27",
    "registradaEm": "2026-11-19",
    "nota": "Conferência manual executada ~11 h após a coleta; a fonte já incluía pagamentos lançados depois. Não indica erro nos dados publicados."
+  },
+  {
+   "base": "emendas",
+   "em": "2026-11-28T01:40:44",
+   "registradaEm": "2026-11-29",
+   "nota": "Reavaliada em 2026-11-29 com a regra de 28/11/2026, sem nova chamada à API: 3 das 3 divergências passam a não verificado (o documento da API paga outras despesas além da emenda e não informa a parte dela)."
   }
  ],
  "sobreExecucoesInvalidas": "Execuções do robô cujas conferências não valem: a conferência comparou dados que não foram publicados (a publicação foi bloqueada pela proteção) ou a execução não coletou nada. As linhas continuam no histórico permanente (icp_verificacoes.jsonl e icp_execucoes_historico.jsonl), que não é reescrito, mas não entram no status, na nota nem na cobertura do ICP. Regra de 25/11/2026.",
