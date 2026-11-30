@@ -1,9 +1,9 @@
 {
- "geradoEm": "2026-11-29T20:52:01",
+ "geradoEm": "2026-11-30T01:10:21",
  "fontes": {
   "governo-ms": {
    "resultado": "confere",
-   "em": "2026-11-29T20:52:01",
+   "em": "2026-11-30T01:10:21",
    "metodo": "consulta nova ao portal do Estado (mesmo período da coleta): valor pago de cada órgão e totais do ano",
    "fonteUrl": "https://www.transparencia.ms.gov.br/",
    "conferidos": 68,
@@ -41,8 +41,8 @@
     },
     {
      "item": "310101 SECRETARIA DE ESTADO DE JUST.SEGUR.PUBLICA",
-     "site": 1854182630.51,
-     "fonte": 1854182630.51,
+     "site": 1854221358.59,
+     "fonte": 1854221358.59,
      "diferenca": 0.0
     },
     {
@@ -53,8 +53,8 @@
     },
     {
      "item": "110101 SECRETARIA DE ESTADO DE FAZENDA",
-     "site": 808977602.85,
-     "fonte": 808977602.85,
+     "site": 819993032.64,
+     "fonte": 819993032.64,
      "diferenca": 0.0
     },
     {
@@ -407,14 +407,14 @@
     },
     {
      "item": "TOTAL pago",
-     "site": 21799527690.88,
-     "fonte": 21799527690.88,
+     "site": 21810581848.75,
+     "fonte": 21810581848.75,
      "diferenca": 0.0
     },
     {
      "item": "TOTAL empenhado",
-     "site": 24110401203.71,
-     "fonte": 24110401203.71,
+     "site": 24134561723.44,
+     "fonte": 24134561723.44,
      "diferenca": 0.0
     }
    ],
@@ -499,12 +499,12 @@
     "TOTAL pago"
    ],
    "registrosAbrangidos": 24751,
-   "coletaRunId": "46328545530",
-   "duracaoSeg": 6
+   "coletaRunId": "46354388304",
+   "duracaoSeg": 7
   },
   "deputados-estaduais": {
    "resultado": "confere",
-   "em": "2026-11-29T20:52:01",
+   "em": "2026-11-30T01:10:21",
    "metodo": "portal da ALEMS (/ceap/data): total do ano de cada deputado",
    "fonteUrl": "https://transparencia2.al.ms.gov.br/ceap",
    "conferidos": 25,
@@ -699,12 +699,12 @@
     "Zé Teixeira"
    ],
    "registrosAbrangidos": 5730,
-   "coletaRunId": "46328545530",
-   "duracaoSeg": 1
+   "coletaRunId": "46354388304",
+   "duracaoSeg": 2
   },
   "senadores": {
    "resultado": "confere",
-   "em": "2026-11-29T20:52:01",
+   "em": "2026-11-30T01:10:21",
    "metodo": "dados abertos do Senado (despesas_ceaps): soma do ano de cada senador de MS e cada reembolso",
    "fonteUrl": "https://adm.senado.gov.br/adm-dadosabertos/",
    "conferidos": 3,
@@ -763,77 +763,113 @@
    },
    "naoAchadosNaFonte": 0,
    "casadosHoje": 512,
-   "coletaRunId": "46328545530",
-   "duracaoSeg": 4
+   "coletaRunId": "46354388304",
+   "duracaoSeg": 7
   },
   "deputados": {
    "resultado": "diverge",
-   "em": "2026-11-29T20:52:01",
+   "em": "2026-11-30T01:10:21",
    "metodo": "API da Câmara: soma do valor líquido do ano de cada deputado federal de MS e cada nota",
    "fonteUrl": "https://dadosabertos.camara.leg.br/",
    "conferidos": 8,
    "divergentes": [
     {
+     "item": "Beto Pereira",
+     "site": 409956.91,
+     "fonte": 378831.02,
+     "diferenca": 31125.89
+    },
+    {
+     "item": "Camila Jara",
+     "site": 543852.92,
+     "fonte": 464558.86,
+     "diferenca": 79294.06
+    },
+    {
+     "item": "Dagoberto Nogueira",
+     "site": 482543.83,
+     "fonte": 469489.08,
+     "diferenca": 13054.75
+    },
+    {
+     "item": "Dr. Luiz Ovando",
+     "site": 276900.42,
+     "fonte": 272744.03,
+     "diferenca": 4156.39
+    },
+    {
+     "item": "Geraldo Resende",
+     "site": 536572.71,
+     "fonte": 520145.18,
+     "diferenca": 16427.53
+    },
+    {
      "item": "Marcos Pollon",
      "site": 335590.34,
-     "fonte": 337748.46,
-     "diferenca": -2158.12
+     "fonte": 262002.14,
+     "diferenca": 73588.2
     },
     {
      "item": "Rodolfo Nogueira",
      "site": 504583.8,
-     "fonte": 506163.93,
-     "diferenca": -1580.13
+     "fonte": 500588.8,
+     "diferenca": 3995.0
+    },
+    {
+     "item": "Vander Loubet",
+     "site": 402381.12,
+     "fonte": 376881.43,
+     "diferenca": 25499.69
     }
    ],
    "comparados": [
     {
      "item": "Beto Pereira",
      "site": 409956.91,
-     "fonte": 409956.91,
-     "diferenca": 0.0
+     "fonte": 378831.02,
+     "diferenca": 31125.89
     },
     {
      "item": "Camila Jara",
      "site": 543852.92,
-     "fonte": 543852.9,
-     "diferenca": 0.02
+     "fonte": 464558.86,
+     "diferenca": 79294.06
     },
     {
      "item": "Dagoberto Nogueira",
      "site": 482543.83,
-     "fonte": 482543.83,
-     "diferenca": 0.0
+     "fonte": 469489.08,
+     "diferenca": 13054.75
     },
     {
      "item": "Dr. Luiz Ovando",
      "site": 276900.42,
-     "fonte": 276900.42,
-     "diferenca": 0.0
+     "fonte": 272744.03,
+     "diferenca": 4156.39
     },
     {
      "item": "Geraldo Resende",
      "site": 536572.71,
-     "fonte": 536572.71,
-     "diferenca": 0.0
+     "fonte": 520145.18,
+     "diferenca": 16427.53
     },
     {
      "item": "Marcos Pollon",
      "site": 335590.34,
-     "fonte": 337748.46,
-     "diferenca": -2158.12
+     "fonte": 262002.14,
+     "diferenca": 73588.2
     },
     {
      "item": "Rodolfo Nogueira",
      "site": 504583.8,
-     "fonte": 506163.93,
-     "diferenca": -1580.13
+     "fonte": 500588.8,
+     "diferenca": 3995.0
     },
     {
      "item": "Vander Loubet",
      "site": 402381.12,
-     "fonte": 402381.12,
-     "diferenca": 0.0
+     "fonte": 376881.43,
+     "diferenca": 25499.69
     }
    ],
    "naoObtidos": 0,
@@ -858,24 +894,11 @@
    ],
    "registrosAbrangidos": 2735,
    "registrosPorTotais": 2735,
-   "registrosConferidosUmAUm": 2690,
-   "digestsUmAUm": {
-    "Beto Pereira": {
-     "n": 209,
-     "hash": "6f6b2ec5429fdddf"
-    },
-    "Rodolfo Nogueira": {
-     "n": 491,
-     "hash": "b8061b448703ca0b"
-    },
-    "Vander Loubet": {
-     "n": 367,
-     "hash": "12d5507a8dadfbf3"
-    }
-   },
-   "naoAchadosNaFonte": 0,
-   "ambiguasNaFonte": 29,
-   "casadosHoje": 2690,
+   "registrosConferidosUmAUm": 2237,
+   "digestsUmAUm": {},
+   "naoAchadosNaFonte": 455,
+   "ambiguasNaFonte": 27,
+   "casadosHoje": 2237,
    "problemasNaFonte": [
     {
      "doc": "31501",
@@ -974,12 +997,12 @@
      "deputado": "Dr. Luiz Ovando"
     }
    ],
-   "coletaRunId": "46328545530",
-   "duracaoSeg": 51
+   "coletaRunId": "46354388304",
+   "duracaoSeg": 63
   },
   "arrecadacao": {
    "resultado": "confere",
-   "em": "2026-11-29T20:52:01",
+   "em": "2026-11-30T01:10:21",
    "metodo": "Siconfi RREO Anexo 3 (2026/4º bim, 2025/6º bim): ICMS mês a mês",
    "fonteUrl": "https://siconfi.tesouro.gov.br/",
    "conferidos": 20,
@@ -1141,12 +1164,12 @@
    "registrosAbrangidos": 20,
    "registrosConferidosUmAUm": 20,
    "registrosPorTotais": 0,
-   "coletaRunId": "46328545530",
+   "coletaRunId": "46354388304",
    "duracaoSeg": 2
   },
   "supersalarios": {
    "resultado": "confere",
-   "em": "2026-11-29T20:52:01",
+   "em": "2026-11-30T01:10:21",
    "metodo": "órgão por órgão no mês publicado: TJMS e TRT24 no DadosJusBr; os 39 órgãos do Governo numa consulta nova à folha do Estado filtrada por órgão (pessoas e total bruto); TCE-MS (servidores) numa consulta nova ao portal do TCE; mais 100 contracheques do Governo sorteados por dia (semente = data), um a um",
    "fonteUrl": "https://www.transparencia.ms.gov.br/",
    "conferidos": 285,
@@ -1663,213 +1686,213 @@
      "diferenca": 0.0
     },
     {
-     "item": "contracheque AGEPEN:56187022: bruto",
-     "site": 14435.84,
-     "fonte": 14435.84,
+     "item": "contracheque AGEPEN:468089022: bruto",
+     "site": 7835.07,
+     "fonte": 7835.07,
      "diferenca": 0.0
     },
     {
-     "item": "contracheque AGEPEN:56187022: líquido",
-     "site": 10193.69,
-     "fonte": 10193.69,
+     "item": "contracheque AGEPEN:468089022: líquido",
+     "site": 6010.53,
+     "fonte": 6010.53,
      "diferenca": 0.0
     },
     {
-     "item": "contracheque AGEPEN:38368021: bruto",
-     "site": 16794.29,
-     "fonte": 16794.29,
+     "item": "contracheque AGEPEN:467888022: bruto",
+     "site": 9883.07,
+     "fonte": 9883.07,
      "diferenca": 0.0
     },
     {
-     "item": "contracheque AGEPEN:38368021: líquido",
-     "site": 11988.57,
-     "fonte": 11988.57,
+     "item": "contracheque AGEPEN:467888022: líquido",
+     "site": 7590.71,
+     "fonte": 7590.71,
      "diferenca": 0.0
     },
     {
-     "item": "contracheque AGEPREV:1299022: bruto",
-     "site": 26833.31,
-     "fonte": 26833.31,
+     "item": "contracheque AGEPREV:395739021: bruto",
+     "site": 34089.37,
+     "fonte": 34089.37,
      "diferenca": 0.0
     },
     {
-     "item": "contracheque AGEPREV:1299022: líquido",
-     "site": 19218.98,
-     "fonte": 19218.98,
+     "item": "contracheque AGEPREV:395739021: líquido",
+     "site": 23028.47,
+     "fonte": 23028.47,
      "diferenca": 0.0
     },
     {
-     "item": "contracheque AGEPREV:20250022: bruto",
-     "site": 11582.58,
-     "fonte": 11582.58,
+     "item": "contracheque AGEPREV:100470022: bruto",
+     "site": 13066.78,
+     "fonte": 13066.78,
      "diferenca": 0.0
     },
     {
-     "item": "contracheque AGEPREV:20250022: líquido",
-     "site": 8870.73,
-     "fonte": 8870.73,
+     "item": "contracheque AGEPREV:100470022: líquido",
+     "site": 9387.44,
+     "fonte": 9387.44,
      "diferenca": 0.0
     },
     {
-     "item": "contracheque AGEPREV:107237022: bruto",
-     "site": 3017.86,
-     "fonte": 3017.86,
+     "item": "contracheque AGEPREV:30108022: bruto",
+     "site": 9721.91,
+     "fonte": 9721.91,
      "diferenca": 0.0
     },
     {
-     "item": "contracheque AGEPREV:107237022: líquido",
-     "site": 2864.3,
-     "fonte": 2864.3,
+     "item": "contracheque AGEPREV:30108022: líquido",
+     "site": 6226.14,
+     "fonte": 6226.14,
      "diferenca": 0.0
     },
     {
-     "item": "contracheque AGEPREV:115455022: bruto",
+     "item": "contracheque AGEPREV:67373022: bruto",
      "site": 12451.62,
      "fonte": 12451.62,
      "diferenca": 0.0
     },
     {
-     "item": "contracheque AGEPREV:115455022: líquido",
-     "site": 9360.44,
-     "fonte": 9360.44,
-     "diferenca": 0.0
-    },
-    {
-     "item": "contracheque AGEPREV:50736022: bruto",
-     "site": 61775.25,
-     "fonte": 61775.25,
-     "diferenca": 0.0
-    },
-    {
-     "item": "contracheque AGEPREV:50736022: líquido",
-     "site": 29205.59,
-     "fonte": 29205.59,
-     "diferenca": 0.0
-    },
-    {
-     "item": "contracheque AGEPREV:76255024: bruto",
-     "site": 15904.38,
-     "fonte": 15904.38,
-     "diferenca": 0.0
-    },
-    {
-     "item": "contracheque AGEPREV:76255024: líquido",
-     "site": 14358.59,
-     "fonte": 14358.59,
-     "diferenca": 0.0
-    },
-    {
-     "item": "contracheque AGEPREV:34826023: bruto",
-     "site": 10186.71,
-     "fonte": 10186.71,
-     "diferenca": 0.0
-    },
-    {
-     "item": "contracheque AGEPREV:34826023: líquido",
-     "site": 7948.27,
-     "fonte": 7948.27,
-     "diferenca": 0.0
-    },
-    {
-     "item": "contracheque AGEPREV:15245021: bruto",
-     "site": 3535.67,
-     "fonte": 3535.67,
-     "diferenca": 0.0
-    },
-    {
-     "item": "contracheque AGEPREV:15245021: líquido",
-     "site": 3164.42,
-     "fonte": 3164.42,
-     "diferenca": 0.0
-    },
-    {
-     "item": "contracheque AGEPREV:327528022: bruto",
-     "site": 7496.78,
-     "fonte": 7496.78,
-     "diferenca": 0.0
-    },
-    {
-     "item": "contracheque AGEPREV:327528022: líquido",
-     "site": 7170.05,
-     "fonte": 7170.05,
-     "diferenca": 0.0
-    },
-    {
-     "item": "contracheque AGEPREV:52640023: bruto",
-     "site": 12451.62,
-     "fonte": 12451.62,
-     "diferenca": 0.0
-    },
-    {
-     "item": "contracheque AGEPREV:52640023: líquido",
+     "item": "contracheque AGEPREV:67373022: líquido",
      "site": 8836.84,
      "fonte": 8836.84,
      "diferenca": 0.0
     },
     {
-     "item": "contracheque AGEPREV:32517022: bruto",
-     "site": 8540.42,
-     "fonte": 8540.42,
+     "item": "contracheque AGEPREV:113146022: bruto",
+     "site": 1921.0,
+     "fonte": 1921.0,
      "diferenca": 0.0
     },
     {
-     "item": "contracheque AGEPREV:32517022: líquido",
-     "site": 6398.21,
-     "fonte": 6398.21,
+     "item": "contracheque AGEPREV:113146022: líquido",
+     "site": 1921.0,
+     "fonte": 1921.0,
      "diferenca": 0.0
     },
     {
-     "item": "contracheque AGEPREV:50505022: bruto",
-     "site": 13132.02,
-     "fonte": 13132.02,
+     "item": "contracheque AGEPREV:457602022: bruto",
+     "site": 6193.92,
+     "fonte": 6193.92,
      "diferenca": 0.0
     },
     {
-     "item": "contracheque AGEPREV:50505022: líquido",
-     "site": 9261.08,
-     "fonte": 9261.08,
+     "item": "contracheque AGEPREV:457602022: líquido",
+     "site": 4139.39,
+     "fonte": 4139.39,
      "diferenca": 0.0
     },
     {
-     "item": "contracheque AGEPREV:42809024: bruto",
-     "site": 5924.2,
-     "fonte": 5924.2,
+     "item": "contracheque AGEPREV:2913021: bruto",
+     "site": 2362.71,
+     "fonte": 2362.71,
      "diferenca": 0.0
     },
     {
-     "item": "contracheque AGEPREV:42809024: líquido",
-     "site": 5122.59,
-     "fonte": 5122.59,
+     "item": "contracheque AGEPREV:2913021: líquido",
+     "site": 2300.87,
+     "fonte": 2300.87,
      "diferenca": 0.0
     },
     {
-     "item": "contracheque AGEPREV:102289021: bruto",
-     "site": 57900.5,
-     "fonte": 57900.5,
+     "item": "contracheque AGEPREV:49682024: bruto",
+     "site": 7098.57,
+     "fonte": 7098.57,
      "diferenca": 0.0
     },
     {
-     "item": "contracheque AGEPREV:102289021: líquido",
-     "site": 38133.87,
-     "fonte": 38133.87,
+     "item": "contracheque AGEPREV:49682024: líquido",
+     "site": 6184.43,
+     "fonte": 6184.43,
      "diferenca": 0.0
     },
     {
-     "item": "contracheque AGEPREV:819924021: bruto",
-     "site": 14582.48,
-     "fonte": 14582.48,
+     "item": "contracheque AGEPREV:56777021: bruto",
+     "site": 4698.3,
+     "fonte": 4698.3,
      "diferenca": 0.0
     },
     {
-     "item": "contracheque AGEPREV:819924021: líquido",
-     "site": 10083.17,
-     "fonte": 10083.17,
+     "item": "contracheque AGEPREV:56777021: líquido",
+     "site": 4175.01,
+     "fonte": 4175.01,
      "diferenca": 0.0
     },
     {
-     "item": "contracheque AGEPREV:52279023: bruto",
-     "site": 3082.37,
-     "fonte": 3082.37,
+     "item": "contracheque AGEPREV:15510026: bruto",
+     "site": 21305.7,
+     "fonte": 21305.7,
+     "diferenca": 0.0
+    },
+    {
+     "item": "contracheque AGEPREV:15510026: líquido",
+     "site": 19003.72,
+     "fonte": 19003.72,
+     "diferenca": 0.0
+    },
+    {
+     "item": "contracheque AGEPREV:118240022: bruto",
+     "site": 5571.2,
+     "fonte": 5571.2,
+     "diferenca": 0.0
+    },
+    {
+     "item": "contracheque AGEPREV:118240022: líquido",
+     "site": 5060.17,
+     "fonte": 5060.17,
+     "diferenca": 0.0
+    },
+    {
+     "item": "contracheque AGEPREV:470127021: bruto",
+     "site": 6590.59,
+     "fonte": 6590.59,
+     "diferenca": 0.0
+    },
+    {
+     "item": "contracheque AGEPREV:470127021: líquido",
+     "site": 5286.32,
+     "fonte": 5286.32,
+     "diferenca": 0.0
+    },
+    {
+     "item": "contracheque AGEPREV:5826022: bruto",
+     "site": 15794.49,
+     "fonte": 15794.49,
+     "diferenca": 0.0
+    },
+    {
+     "item": "contracheque AGEPREV:5826022: líquido",
+     "site": 11261.66,
+     "fonte": 11261.66,
+     "diferenca": 0.0
+    },
+    {
+     "item": "contracheque AGEPREV:106723022: bruto",
+     "site": 11522.62,
+     "fonte": 11522.62,
+     "diferenca": 0.0
+    },
+    {
+     "item": "contracheque AGEPREV:106723022: líquido",
+     "site": 8781.21,
+     "fonte": 8781.21,
+     "diferenca": 0.0
+    },
+    {
+     "item": "contracheque AGEPREV:76549022: bruto",
+     "site": 12451.62,
+     "fonte": 12451.62,
+     "diferenca": 0.0
+    },
+    {
+     "item": "contracheque AGEPREV:76549022: líquido",
+     "site": 8836.84,
+     "fonte": 8836.84,
+     "diferenca": 0.0
+    },
+    {
+     "item": "contracheque AGEPREV:42451022: bruto",
+     "site": 23967.06,
+     "fonte": 23967.06,
      "diferenca": 0.0
     }
    ],
@@ -2097,112 +2120,112 @@
     "sorteados": 100,
     "conferidos": 100,
     "hashes": {
-     "AGEPEN:56187022": "9bd245b644c6",
-     "AGEPEN:38368021": "12ebce21638a",
-     "AGEPREV:1299022": "2f1ecd47f9ae",
-     "AGEPREV:20250022": "9d980e9e935a",
-     "AGEPREV:107237022": "feb2bc62a4c7",
-     "AGEPREV:115455022": "313408156c01",
-     "AGEPREV:50736022": "d6d97007c6f4",
-     "AGEPREV:76255024": "8d142d1fce02",
-     "AGEPREV:34826023": "9d934ac471d3",
-     "AGEPREV:15245021": "5c719f3ba71f",
-     "AGEPREV:327528022": "feb23171b9c7",
-     "AGEPREV:52640023": "2af2f2bd4865",
-     "AGEPREV:32517022": "fab3bb095908",
-     "AGEPREV:50505022": "cd20bfc5af1a",
-     "AGEPREV:42809024": "f139d1f9ae10",
-     "AGEPREV:102289021": "973df7bbb276",
-     "AGEPREV:819924021": "b6ecd15a2529",
-     "AGEPREV:52279023": "6cd9227935ee",
-     "AGEPREV:56503024": "1bc7f4448f6f",
-     "AGEPREV:14434022": "4aca78088d55",
-     "AGEPREV:460740021": "0db959973437",
-     "AGEPREV:69350021": "dd9a94565234",
-     "AGEPREV:84852022": "d7b36920a236",
-     "AGEPREV:95719022": "0fbebce037a1",
-     "AGEPREV:48122022": "d84f87160776",
-     "AGEPREV:30103021": "6cf9fa01302a",
-     "AGEPREV:53180021": "9a2a95101153",
-     "AGEPREV:29908022": "244b67fee968",
-     "AGEPREV:464971021": "57ae6cfede31",
-     "AGEPREV:79388030": "1b871255281d",
-     "AGEPREV:91694021": "d9698439f0f4",
-     "AGEPREV:16194024": "abd0325649e6",
-     "AGEPREV:34249021": "7844797da44f",
-     "AGEPREV:99457022": "1131a9792bf8",
-     "AGEPREV:26410022": "99a47a230a80",
-     "AGEPREV:431026": "7e4356cc6a24",
-     "AGEPREV:73045023": "5e72480a2b68",
-     "AGEPREV:5113022": "1a16ce9e9094",
-     "AGEPREV:77185023": "2455c3aac5f8",
-     "AGESUL:65506021": "b4843c3a9bcf",
-     "AGRAER:486819025": "a0d5e88aafc9",
-     "CBMMS:88356021": "0d6498202708",
-     "CBMMS:98579021": "b72abec0909d",
-     "DETRAN:469232023": "85aba880f05f",
-     "DGPC:81576023": "1d51f447439e",
-     "DGPC:58655024": "9b79f3d00a2e",
-     "FUNDECT:24901027": "e829efdd4634",
-     "FUNDECT:825702021": "e0c268d272d4",
-     "FUNDESPORTE:819200022": "57bd360cc001",
-     "FUNSAU:814651021": "302c71a2e676",
-     "FUNSAU:431294021": "e0e8d5b4e914",
-     "IAGRO:500064021": "6d34cf63995d",
-     "PMMS:114717022": "0034fa99f099",
-     "PMMS:127030021": "32271c8c50c0",
-     "PMMS:108196021": "933c2a47b007",
-     "PMMS:130454021": "94e832752e5e",
-     "PMMS:490456021": "a510dc84aac7",
-     "PMMS:81650022": "b5260001850a",
-     "SAD:114281023": "4bf72ac3bb82",
-     "SEAD:104717022": "c8cec0a21e10",
-     "SED:100558023": "441547246088",
-     "SED:102763021": "8f1c76256a0d",
-     "SED:426306023": "9c691c01278a",
-     "SED:4638021": "4b6dbd9b5d47",
-     "SED:469682029": "620c1029c545",
-     "SED:476589023": "c69449d2bce5",
-     "SED:505050023": "0d9fd8f1b598",
-     "SED:481991026": "12eae01ed48c",
-     "SED:116775034": "6cca337dd7f2",
-     "SED:477158030": "33f310824b27",
-     "SED:109063021": "513c357bccc1",
-     "SED:818476022": "e1661bbfe6a9",
-     "SED:40633036": "361eca50a62a",
-     "SED:77153026": "728b7d840842",
-     "SED:55502042": "5ea3880387dd",
-     "SED:100614030": "fbd8a3e8000a",
-     "SED:823661021": "8030d01a2d3f",
-     "SED:471141033": "79bfecb259e8",
-     "SED:479538030": "a1961617f872",
-     "SED:432373036": "e3b74fa0831c",
-     "SED:827049021": "d324c6dcc526",
-     "SED:819888021": "080ca3596a6b",
-     "SED:54749034": "b2c1faa1bba4",
-     "SED:105942021": "30b1c79dcab4",
-     "SED:426046038": "a9a050f10322",
-     "SED:94064021": "c7ba224f4e07",
-     "SED:53993024": "19438b049793",
-     "SED:28563037": "816d2af9cab5",
-     "SED:813420023": "504ba53b63ff",
-     "SED:498322026": "d249538f2e07",
-     "SED:128743021": "055ad336baae",
-     "SED:132270021": "bca4ee482824",
-     "SED:510199024": "9b6ed725af7e",
-     "SED:132165034": "9afe60402cf3",
-     "SEFAZ:121710022": "a2a5c9f09e38",
-     "SEGOV:433759024": "927006fa675b",
-     "SEJUSP:39853022": "1a5c715d190a",
-     "SES:511578021": "c506dcc46947",
-     "UEMS:479984023": "c0939081453d",
-     "UEMS:502657033": "6120428e429a"
+     "AGEPEN:468089022": "b8b043cf826f",
+     "AGEPEN:467888022": "6ad4f674e9d5",
+     "AGEPREV:395739021": "94e33f2b9aee",
+     "AGEPREV:100470022": "dcfbfe52b833",
+     "AGEPREV:30108022": "172e6fc23b0d",
+     "AGEPREV:67373022": "99f5661f4a29",
+     "AGEPREV:113146022": "44856b89da58",
+     "AGEPREV:457602022": "b08b8ba160c4",
+     "AGEPREV:2913021": "b10c337b8d0c",
+     "AGEPREV:49682024": "8a4c5b2de866",
+     "AGEPREV:56777021": "b32310e2be14",
+     "AGEPREV:15510026": "a5269a9fde73",
+     "AGEPREV:118240022": "fee2e1f18204",
+     "AGEPREV:470127021": "328271df8fc0",
+     "AGEPREV:5826022": "91e4922b025f",
+     "AGEPREV:106723022": "7009539ae288",
+     "AGEPREV:76549022": "3f2253de1c1e",
+     "AGEPREV:42451022": "76e7befd290d",
+     "AGEPREV:357383021": "dc17bf0ee69e",
+     "AGEPREV:111550022": "1ad5df55d201",
+     "AGEPREV:95487021": "015bf6508924",
+     "AGEPREV:53186025": "4c512d5a89f6",
+     "AGEPREV:32837022": "4c4005b91b60",
+     "AGEPREV:39952022": "6b3a0d2b7d16",
+     "AGEPREV:12332022": "b1646ff0e5b9",
+     "AGEPREV:125170021": "9213428b97ec",
+     "AGEPREV:3931022": "01b70ce27639",
+     "AGEPREV:25381025": "a5202ec7357f",
+     "AGEPREV:34276027": "f6e14995cc81",
+     "AGEPREV:126779022": "69d30b667f16",
+     "AGEPREV:25583022": "2083f9a9625e",
+     "AGEPREV:97340022": "d544f6a6d10b",
+     "AGEPREV:101635023": "98cfb891109c",
+     "AGEPREV:70249022": "84460ad0e361",
+     "AGEPREV:39887022": "36de9e374786",
+     "AGEPREV:88970021": "e418cc128cbc",
+     "AGEPREV:25837021": "cd98d0e8ba03",
+     "AGEPREV:27485022": "0a86f3a74c7e",
+     "AGEPREV:50815022": "53cda9d932a1",
+     "AGESUL:52668021": "e578e5ae52a2",
+     "AGRAER:92354022": "b5c26721b3bc",
+     "CBMMS:820838021": "096749e1be6f",
+     "CBMMS:124956021": "dee8c0a63b94",
+     "DETRAN:87439021": "0edbd846965e",
+     "DGPC:112274023": "a6b98a54a584",
+     "DGPC:134068023": "e4f7a083bb58",
+     "FUNDECT:828800021": "472e43f69b63",
+     "FUNDECT:828871021": "3357bb35f7f7",
+     "FUNDESPORTE:475273034": "012d7fa34e03",
+     "FUNSAU:126805023": "f7d0f2e02ff4",
+     "FUNSAU:497773022": "3475cc42638b",
+     "IAGRO:109794022": "3e906a019b8e",
+     "PMMS:100710021": "ddfdcb9fc6dc",
+     "PMMS:112431021": "759d3a753f97",
+     "PMMS:125517021": "99d64a6dc3c3",
+     "PMMS:814552021": "019d9b73cc9b",
+     "PMMS:490434021": "e7f0fe76ea4c",
+     "PMMS:424991021": "113b47a56f83",
+     "SAD:79208023": "e361be602c78",
+     "SEAD:49068021": "714123eb8e07",
+     "SED:88165024": "face3cadf077",
+     "SED:438341029": "93ed4152b5bb",
+     "SED:436917031": "758a98457837",
+     "SED:434306021": "785c0cda3ee2",
+     "SED:116364034": "4d831edc2994",
+     "SED:31997022": "e5914d86d56d",
+     "SED:82099041": "2453e214c524",
+     "SED:471585025": "20e44e6616bb",
+     "SED:824694021": "8e515cad94e4",
+     "SED:48542021": "289c8df01d5e",
+     "SED:824061021": "cb2fa13cf6a7",
+     "SED:109093032": "5f6c4a27393d",
+     "SED:827745021": "aa43c85df495",
+     "SED:497957021": "f6c7085e5875",
+     "SED:104538021": "618a76ba10c7",
+     "SED:496737022": "8077c04b21c3",
+     "SED:488015025": "58c1ec32dc50",
+     "SED:122706021": "023cba47e7a8",
+     "SED:416635026": "a305b24c838d",
+     "SED:485000025": "1e006933227f",
+     "SED:460946021": "bd125d72f3e0",
+     "SED:511064028": "2229eb46c63e",
+     "SED:495546023": "c46e85cacefe",
+     "SED:824649021": "e12ea97e0b54",
+     "SED:469697031": "b2a5189a2eff",
+     "SED:123264034": "b32a29c31d51",
+     "SED:523254021": "a2c38719e31a",
+     "SED:817441025": "d96f2e467343",
+     "SED:822924022": "21f91cd64cf5",
+     "SED:1058033": "4864f1288507",
+     "SED:48795022": "62543446a7ee",
+     "SED:427877027": "a7916e34df10",
+     "SED:390185022": "f22d93d476aa",
+     "SED:122786021": "b1e935d488b5",
+     "SEFAZ:446359021": "4191850a90a7",
+     "SEGOV:94279023": "5ecd9de3b01b",
+     "SEJUSP:119621022": "00c673ca77d4",
+     "SES:478687022": "903ff0f03fee",
+     "UEMS:499332026": "3f7945fd815b",
+     "UEMS:111165021": "90c40a9e3a40"
     }
    },
    "independencia": "mesma fonte da coleta (folha do Estado, portal do TCE-MS e DadosJusBr), por outra consulta: confirma a leitura, não é fonte independente",
    "fonteIndependente": {
     "resultado": "confere",
-    "em": "2026-11-29T20:52:01",
+    "em": "2026-11-30T01:10:21",
     "periodo": "2º quadrimestre de 2026",
     "mesFolha": "10/2026",
     "tolerancia": 10,
@@ -2227,735 +2250,735 @@
     "fonteUrl": "https://siconfi.tesouro.gov.br/",
     "nota": "fonte independente, só no agregado do Poder Executivo; não conta contracheque conferido"
    },
-   "coletaRunId": "46328545530",
-   "duracaoSeg": 96
+   "coletaRunId": "46354388304",
+   "duracaoSeg": 126
   },
   "shows": {
    "resultado": "confere",
-   "em": "2026-11-29T01:10:29",
+   "em": "2026-11-30T01:10:21",
    "metodo": "PNCP: 150 contratações de show sorteadas, valor de cada uma na consulta pública",
    "fonteUrl": "https://pncp.gov.br/",
    "conferidos": 150,
    "divergentes": [],
    "comparados": [
     {
-     "item": "15579196000198-1-000973/2026",
-     "site": 15000.0,
-     "fonte": 15000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "15579196000198-1-000983/2026",
-     "site": 50000.0,
-     "fonte": 50000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "15579196000198-1-000977/2026",
+     "item": "15579196000198-1-000925/2026",
      "site": 25000.0,
      "fonte": 25000.0,
      "diferenca": 0.0
     },
     {
-     "item": "15579196000198-1-000981/2026",
-     "site": 45000.0,
-     "fonte": 45000.0,
+     "item": "15579196000198-1-000440/2026",
+     "site": 15000.0,
+     "fonte": 15000.0,
      "diferenca": 0.0
     },
     {
-     "item": "15579196000198-1-000976/2026",
-     "site": 155000.0,
-     "fonte": 155000.0,
+     "item": "03217916000196-1-000006/2026",
+     "site": 70000.0,
+     "fonte": 70000.0,
      "diferenca": 0.0
     },
     {
-     "item": "15579196000198-1-000982/2026",
-     "site": 34000.0,
-     "fonte": 34000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "15579196000198-1-000980/2026",
-     "site": 260000.0,
-     "fonte": 260000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "15579196000198-1-000984/2026",
-     "site": 85000.0,
-     "fonte": 85000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "15579196000198-1-000979/2026",
-     "site": 45000.0,
-     "fonte": 45000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "15579196000198-1-000970/2026",
-     "site": 130000.0,
-     "fonte": 130000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "15579196000198-1-000978/2026",
-     "site": 110000.0,
-     "fonte": 110000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "15579196000198-1-000974/2026",
-     "site": 12000.0,
-     "fonte": 12000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "15579196000198-1-000975/2026",
-     "site": 45000.0,
-     "fonte": 45000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "15579196000198-1-000971/2026",
+     "item": "15579196000198-1-000835/2026",
      "site": 10000.0,
      "fonte": 10000.0,
      "diferenca": 0.0
     },
     {
-     "item": "15579196000198-1-000200/2026",
-     "site": 15000.0,
-     "fonte": 15000.0,
+     "item": "15579196000198-1-000871/2026",
+     "site": 7000.0,
+     "fonte": 7000.0,
      "diferenca": 0.0
     },
     {
-     "item": "15579196000198-1-000541/2026",
-     "site": 12000.0,
-     "fonte": 12000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "15579196000198-1-000706/2026",
-     "site": 25000.0,
-     "fonte": 25000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "15579196000198-1-000828/2026",
-     "site": 12000.0,
-     "fonte": 12000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "24651200000172-1-000035/2026",
-     "site": 368000.0,
-     "fonte": 368000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "15579196000198-1-000874/2026",
-     "site": 130000.0,
-     "fonte": 130000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "15579196000198-1-000917/2026",
-     "site": 120000.0,
-     "fonte": 120000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "15579196000198-1-000543/2026",
-     "site": 120000.0,
-     "fonte": 120000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "03342938000188-1-000155/2026",
-     "site": 12000.0,
-     "fonte": 12000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "15579196000198-1-000452/2026",
-     "site": 25000.0,
-     "fonte": 25000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "15579196000198-1-000429/2026",
+     "item": "15579196000198-1-000327/2026",
      "site": 55000.0,
      "fonte": 55000.0,
      "diferenca": 0.0
     },
     {
-     "item": "15579196000198-1-000074/2026",
-     "site": 75000.0,
-     "fonte": 75000.0,
+     "item": "15579196000198-1-000530/2026",
+     "site": 25000.0,
+     "fonte": 25000.0,
      "diferenca": 0.0
     },
     {
-     "item": "15579196000198-1-000051/2026",
+     "item": "15579196000198-1-000128/2026",
+     "site": 12000.0,
+     "fonte": 12000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "15579196000198-1-000143/2026",
      "site": 3500.0,
      "fonte": 3500.0,
      "diferenca": 0.0
     },
     {
-     "item": "15579196000198-1-000624/2026",
-     "site": 25000.0,
-     "fonte": 25000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "15579196000198-1-000136/2026",
-     "site": 7000.0,
-     "fonte": 7000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "15579196000198-1-000197/2026",
-     "site": 20000.0,
-     "fonte": 20000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "02598318000141-1-000008/2026",
-     "site": 453000.0,
-     "fonte": 453000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "15579196000198-1-000088/2026",
-     "site": 10000.0,
-     "fonte": 10000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "15579196000198-1-000339/2026",
-     "site": 12000.0,
-     "fonte": 12000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "15579196000198-1-000471/2026",
-     "site": 42000.0,
-     "fonte": 42000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "15579196000198-1-000298/2026",
-     "site": 5000.0,
-     "fonte": 5000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "15579196000198-1-000476/2026",
-     "site": 20000.0,
-     "fonte": 20000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "15579196000198-1-000375/2026",
-     "site": 30000.0,
-     "fonte": 30000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "15579196000198-1-000439/2026",
-     "site": 14000.0,
-     "fonte": 14000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "15579196000198-1-000704/2026",
-     "site": 25000.0,
-     "fonte": 25000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "03783859000102-1-000021/2026",
-     "site": 480000.0,
-     "fonte": 480000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "15579196000198-1-000022/2026",
-     "site": 10000.0,
-     "fonte": 10000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "15579196000198-1-000116/2026",
-     "site": 12000.0,
-     "fonte": 12000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "15579196000198-1-000640/2026",
-     "site": 10000.0,
-     "fonte": 10000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "03903176000141-1-000037/2026",
-     "site": 30000.0,
-     "fonte": 30000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "43669583000150-1-000005/2026",
-     "site": 330000.0,
-     "fonte": 330000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "28371044000147-1-000007/2026",
-     "site": 80000.0,
-     "fonte": 80000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "15579196000198-1-000376/2026",
+     "item": "15579196000198-1-000758/2026",
      "site": 120000.0,
      "fonte": 120000.0,
      "diferenca": 0.0
     },
     {
-     "item": "15579196000198-1-000404/2026",
-     "site": 15000.0,
-     "fonte": 15000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "15579196000198-1-000407/2026",
-     "site": 10000.0,
-     "fonte": 10000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "15579196000198-1-000710/2026",
-     "site": 2000.0,
-     "fonte": 2000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "15579196000198-1-000686/2026",
-     "site": 15000.0,
-     "fonte": 15000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "15579196000198-1-000880/2026",
-     "site": 12500.0,
-     "fonte": 12500.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "15579196000198-1-000384/2026",
-     "site": 15000.0,
-     "fonte": 15000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "15609665000174-1-000013/2026",
-     "site": 25000.0,
-     "fonte": 25000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "15579196000198-1-000693/2026",
-     "site": 100000.0,
-     "fonte": 100000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "15579196000198-1-000762/2026",
-     "site": 10000.0,
-     "fonte": 10000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "15579196000198-1-000307/2026",
-     "site": 10000.0,
-     "fonte": 10000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "03073673000160-1-000069/2026",
-     "site": 463000.0,
-     "fonte": 463000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "15389588000194-1-000092/2026",
-     "site": 165000.0,
-     "fonte": 165000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "15579196000198-1-000284/2026",
-     "site": 50000.0,
-     "fonte": 50000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "15579196000198-1-000122/2026",
-     "site": 6000.0,
-     "fonte": 6000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "15579196000198-1-000818/2026",
-     "site": 15000.0,
-     "fonte": 15000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "21761104000199-1-000005/2026",
-     "site": 350000.0,
-     "fonte": 350000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "15579196000198-1-000230/2026",
-     "site": 35000.0,
-     "fonte": 35000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "15579196000198-1-000562/2026",
-     "site": 24000.0,
-     "fonte": 24000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "15579196000198-1-000472/2026",
-     "site": 1500.0,
-     "fonte": 1500.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "15579196000198-1-000694/2026",
-     "site": 7000.0,
-     "fonte": 7000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "15579196000198-1-000235/2026",
-     "site": 143000.0,
-     "fonte": 143000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "15579196000198-1-000054/2026",
+     "item": "15579196000198-1-000586/2026",
      "site": 45000.0,
      "fonte": 45000.0,
      "diferenca": 0.0
     },
     {
-     "item": "03575875000100-1-000035/2026",
-     "site": 420000.0,
-     "fonte": 420000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "15579196000198-1-000494/2026",
-     "site": 10000.0,
-     "fonte": 10000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "15579196000198-1-000470/2026",
+     "item": "15579196000198-1-000437/2026",
      "site": 4500.0,
      "fonte": 4500.0,
      "diferenca": 0.0
     },
     {
-     "item": "15579196000198-1-000322/2026",
-     "site": 12000.0,
-     "fonte": 12000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "15579196000198-1-000696/2026",
-     "site": 15000.0,
-     "fonte": 15000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "03576220000156-1-000076/2026",
-     "site": 325000.0,
-     "fonte": 325000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "15479751000100-1-000045/2026",
-     "site": 60000.0,
-     "fonte": 60000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "15579196000198-1-000232/2026",
-     "site": 16000.0,
-     "fonte": 16000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "15579196000198-1-000603/2026",
-     "site": 100000.0,
-     "fonte": 100000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "15579196000198-1-000068/2026",
-     "site": 10000.0,
-     "fonte": 10000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "15579196000198-1-000627/2026",
-     "site": 10000.0,
-     "fonte": 10000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "03575875000100-1-000039/2026",
-     "site": 600000.0,
-     "fonte": 600000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "15579196000198-1-000581/2026",
-     "site": 10000.0,
-     "fonte": 10000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "15579196000198-1-000314/2026",
-     "site": 12000.0,
-     "fonte": 12000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "15579196000198-1-000753/2026",
-     "site": 14000.0,
-     "fonte": 14000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "15579196000198-1-000079/2026",
-     "site": 45000.0,
-     "fonte": 45000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "15579196000198-1-000712/2026",
-     "site": 15000.0,
-     "fonte": 15000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "03452307000111-1-000029/2026",
-     "site": 900000.0,
-     "fonte": 900000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "15579196000198-1-000466/2026",
-     "site": 25000.0,
-     "fonte": 25000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "15579196000198-1-000400/2026",
-     "site": 15000.0,
-     "fonte": 15000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "15579196000198-1-000860/2026",
-     "site": 170000.0,
-     "fonte": 170000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "43669583000150-1-000002/2026",
-     "site": 13000.0,
-     "fonte": 13000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "15609665000174-1-000007/2026",
-     "site": 220000.0,
-     "fonte": 220000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "15389596000130-1-000004/2026",
-     "site": 300000.0,
-     "fonte": 300000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "15579196000198-1-000661/2026",
+     "item": "15579196000198-1-000542/2026",
      "site": 5000.0,
      "fonte": 5000.0,
      "diferenca": 0.0
     },
     {
-     "item": "15609665000174-1-000006/2026",
+     "item": "15579196000198-1-000909/2026",
      "site": 35000.0,
      "fonte": 35000.0,
      "diferenca": 0.0
     },
     {
-     "item": "15579196000198-1-000826/2026",
-     "site": 30000.0,
-     "fonte": 30000.0,
+     "item": "15579196000198-1-000849/2026",
+     "site": 7000.0,
+     "fonte": 7000.0,
      "diferenca": 0.0
     },
     {
-     "item": "15579196000198-1-000788/2026",
-     "site": 10000.0,
-     "fonte": 10000.0,
+     "item": "15579196000198-1-000622/2026",
+     "site": 800.0,
+     "fonte": 800.0,
      "diferenca": 0.0
     },
     {
-     "item": "15579196000198-1-000016/2026",
-     "site": 25000.0,
-     "fonte": 25000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "15579196000198-1-000560/2026",
-     "site": 10000.0,
-     "fonte": 10000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "15579196000198-1-000891/2026",
-     "site": 35000.0,
-     "fonte": 35000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "15579196000198-1-000611/2026",
-     "site": 143000.0,
-     "fonte": 143000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "15579196000198-1-000008/2026",
-     "site": 10000.0,
-     "fonte": 10000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "15579196000198-1-000866/2026",
-     "site": 55000.0,
-     "fonte": 55000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "15579196000198-1-000526/2026",
-     "site": 80000.0,
-     "fonte": 80000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "03184041000173-1-000038/2026",
-     "site": 855000.0,
-     "fonte": 855000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "03505013000100-1-000048/2026",
-     "site": 150000.0,
-     "fonte": 150000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "15579196000198-1-000635/2026",
-     "site": 80000.0,
-     "fonte": 80000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "15579196000198-1-000885/2026",
-     "site": 10000.0,
-     "fonte": 10000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "15579196000198-1-000504/2026",
-     "site": 18000.0,
-     "fonte": 18000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "15579196000198-1-000724/2026",
-     "site": 15000.0,
-     "fonte": 15000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "03343118000100-1-000029/2026",
-     "site": 120000.0,
-     "fonte": 120000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "15579196000198-1-000665/2026",
-     "site": 15000.0,
-     "fonte": 15000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "03576220000156-1-000003/2026",
-     "site": 55000.0,
-     "fonte": 55000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "15579196000198-1-000478/2026",
-     "site": 10000.0,
-     "fonte": 10000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "15579196000198-1-000768/2026",
-     "site": 12000.0,
-     "fonte": 12000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "03107539000132-1-000104/2026",
+     "item": "15579196000198-1-000743/2026",
      "site": 60000.0,
      "fonte": 60000.0,
      "diferenca": 0.0
     },
     {
-     "item": "15579196000198-1-000044/2026",
-     "site": 2800.0,
-     "fonte": 2800.0,
+     "item": "03184041000173-1-000090/2026",
+     "site": 185000.0,
+     "fonte": 185000.0,
      "diferenca": 0.0
     },
     {
-     "item": "15579196000198-1-000015/2026",
-     "site": 25000.0,
-     "fonte": 25000.0,
+     "item": "15389596000130-1-000005/2026",
+     "site": 800000.0,
+     "fonte": 800000.0,
      "diferenca": 0.0
     },
     {
-     "item": "15579196000198-1-000033/2026",
+     "item": "15579196000198-1-000024/2026",
      "site": 10000.0,
      "fonte": 10000.0,
      "diferenca": 0.0
     },
     {
-     "item": "15579196000198-1-000279/2026",
+     "item": "15579196000198-1-000923/2026",
+     "site": 8400.0,
+     "fonte": 8400.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "15579196000198-1-000201/2026",
+     "site": 55000.0,
+     "fonte": 55000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "15579196000198-1-000617/2026",
+     "site": 7000.0,
+     "fonte": 7000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "15579196000198-1-000898/2026",
+     "site": 150000.0,
+     "fonte": 150000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "03505013000100-1-000052/2026",
+     "site": 120000.0,
+     "fonte": 120000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "15579196000198-1-000131/2026",
+     "site": 7500.0,
+     "fonte": 7500.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "15579196000198-1-000283/2026",
+     "site": 50000.0,
+     "fonte": 50000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "15579196000198-1-000286/2026",
+     "site": 3000.0,
+     "fonte": 3000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "15579196000198-1-000017/2026",
+     "site": 25000.0,
+     "fonte": 25000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "15579196000198-1-000814/2026",
+     "site": 9000.0,
+     "fonte": 9000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "15579196000198-1-000650/2026",
+     "site": 25000.0,
+     "fonte": 25000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "15479751000100-1-000041/2026",
+     "site": 55000.0,
+     "fonte": 55000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "15579196000198-1-000081/2026",
+     "site": 11600.0,
+     "fonte": 11600.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "15491716000106-1-000009/2026",
+     "site": 6500.0,
+     "fonte": 6500.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "15579196000198-1-000914/2026",
+     "site": 15000.0,
+     "fonte": 15000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "15579196000198-1-000765/2026",
+     "site": 15000.0,
+     "fonte": 15000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "03162047000140-1-000028/2026",
+     "site": 480000.0,
+     "fonte": 480000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "15579196000198-1-000892/2026",
+     "site": 10000.0,
+     "fonte": 10000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "15579196000198-1-000095/2026",
+     "site": 10000.0,
+     "fonte": 10000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "03501541000191-1-000024/2026",
+     "site": 170000.0,
+     "fonte": 170000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "15579196000198-1-000092/2026",
+     "site": 10000.0,
+     "fonte": 10000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "03343118000100-1-000004/2026",
+     "site": 320000.0,
+     "fonte": 320000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "15579196000198-1-000605/2026",
+     "site": 55000.0,
+     "fonte": 55000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "15579196000198-1-000620/2026",
+     "site": 25000.0,
+     "fonte": 25000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "15609665000174-1-000002/2026",
+     "site": 501000.0,
+     "fonte": 501000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "15579196000198-1-000365/2026",
+     "site": 6200.0,
+     "fonte": 6200.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "15579196000198-1-000813/2026",
+     "site": 110000.0,
+     "fonte": 110000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "15579196000198-1-000083/2026",
+     "site": 1000.0,
+     "fonte": 1000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "15579196000198-1-000465/2026",
+     "site": 12000.0,
+     "fonte": 12000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "15579196000198-1-000101/2026",
+     "site": 7000.0,
+     "fonte": 7000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "15579196000198-1-000846/2026",
+     "site": 15000.0,
+     "fonte": 15000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "15579196000198-1-000050/2026",
+     "site": 12500.0,
+     "fonte": 12500.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "15579196000198-1-000558/2026",
+     "site": 25000.0,
+     "fonte": 25000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "15579196000198-1-000067/2026",
+     "site": 5800.0,
+     "fonte": 5800.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "37226644000102-1-000102/2026",
+     "site": 105000.0,
+     "fonte": 105000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "15579196000198-1-000357/2026",
+     "site": 120000.0,
+     "fonte": 120000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "15579196000198-1-000832/2026",
+     "site": 130000.0,
+     "fonte": 130000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "15579196000198-1-000039/2026",
+     "site": 25000.0,
+     "fonte": 25000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "15579196000198-1-000692/2026",
+     "site": 10000.0,
+     "fonte": 10000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "15579196000198-1-000459/2026",
+     "site": 240000.0,
+     "fonte": 240000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "15579196000198-1-000644/2026",
+     "site": 15000.0,
+     "fonte": 15000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "03107539000132-1-000015/2026",
+     "site": 100000.0,
+     "fonte": 100000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "15579196000198-1-000447/2026",
+     "site": 45000.0,
+     "fonte": 45000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "15579196000198-1-000552/2026",
+     "site": 10000.0,
+     "fonte": 10000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "03073673000160-1-000040/2026",
+     "site": 40000.0,
+     "fonte": 40000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "03107539000132-1-000001/2026",
+     "site": 90000.0,
+     "fonte": 90000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "15579196000198-1-000829/2026",
+     "site": 45000.0,
+     "fonte": 45000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "15579196000198-1-000792/2026",
+     "site": 3000.0,
+     "fonte": 3000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "15579196000198-1-000800/2026",
+     "site": 67000.0,
+     "fonte": 67000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "15579196000198-1-000524/2026",
+     "site": 25000.0,
+     "fonte": 25000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "15579196000198-1-000367/2026",
+     "site": 25000.0,
+     "fonte": 25000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "15579196000198-1-000680/2026",
+     "site": 12000.0,
+     "fonte": 12000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "15579196000198-1-000708/2026",
+     "site": 120000.0,
+     "fonte": 120000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "03343118000100-1-000009/2026",
+     "site": 754000.0,
+     "fonte": 754000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "03155934000190-1-000036/2026",
+     "site": 33995.94,
+     "fonte": 33995.94,
+     "diferenca": 0.0
+    },
+    {
+     "item": "15579196000198-1-000431/2026",
+     "site": 100000.0,
+     "fonte": 100000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "15579196000198-1-000675/2026",
+     "site": 45000.0,
+     "fonte": 45000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "15579196000198-1-000548/2026",
+     "site": 60000.0,
+     "fonte": 60000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "15579196000198-1-000796/2026",
      "site": 8000.0,
      "fonte": 8000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "15579196000198-1-000713/2026",
+     "site": 80000.0,
+     "fonte": 80000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "03741683000126-1-000026/2026",
+     "site": 50000.0,
+     "fonte": 50000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "15579196000198-1-000687/2026",
+     "site": 3500.0,
+     "fonte": 3500.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "15579196000198-1-000877/2026",
+     "site": 10000.0,
+     "fonte": 10000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "15579196000198-1-000522/2026",
+     "site": 55000.0,
+     "fonte": 55000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "15579196000198-1-000488/2026",
+     "site": 10000.0,
+     "fonte": 10000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "15579196000198-1-000539/2026",
+     "site": 10000.0,
+     "fonte": 10000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "37226644000102-1-000100/2026",
+     "site": 170000.0,
+     "fonte": 170000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "15579196000198-1-000247/2026",
+     "site": 2000.0,
+     "fonte": 2000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "15579196000198-1-000597/2026",
+     "site": 15000.0,
+     "fonte": 15000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "15487793000192-1-000013/2026",
+     "site": 60000.0,
+     "fonte": 60000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "15579196000198-1-000856/2026",
+     "site": 9000.0,
+     "fonte": 9000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "15579196000198-1-000582/2026",
+     "site": 3000.0,
+     "fonte": 3000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "03342938000188-1-000064/2026",
+     "site": 11600.0,
+     "fonte": 11600.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "03155900000104-1-000105/2026",
+     "site": 354000.0,
+     "fonte": 354000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "15579196000198-1-000618/2026",
+     "site": 10000.0,
+     "fonte": 10000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "15579196000198-1-000744/2026",
+     "site": 35000.0,
+     "fonte": 35000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "02598318000141-1-000010/2026",
+     "site": 170000.0,
+     "fonte": 170000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "15579196000198-1-000296/2026",
+     "site": 60000.0,
+     "fonte": 60000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "15609665000174-1-000004/2026",
+     "site": 515000.0,
+     "fonte": 515000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "15579196000198-1-000117/2026",
+     "site": 25000.0,
+     "fonte": 25000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "15579196000198-1-000444/2026",
+     "site": 10000.0,
+     "fonte": 10000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "15579196000198-1-000911/2026",
+     "site": 2800.0,
+     "fonte": 2800.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "15579196000198-1-000119/2026",
+     "site": 25000.0,
+     "fonte": 25000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "03741683000126-1-000007/2026",
+     "site": 368000.0,
+     "fonte": 368000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "15579196000198-1-000449/2026",
+     "site": 25000.0,
+     "fonte": 25000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "15579196000198-1-000805/2026",
+     "site": 15000.0,
+     "fonte": 15000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "15579196000198-1-000878/2026",
+     "site": 40000.0,
+     "fonte": 40000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "15579196000198-1-000489/2026",
+     "site": 10000.0,
+     "fonte": 10000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "03741683000126-1-000009/2026",
+     "site": 273000.0,
+     "fonte": 273000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "15579196000198-1-000748/2026",
+     "site": 12000.0,
+     "fonte": 12000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "15579196000198-1-000350/2026",
+     "site": 25000.0,
+     "fonte": 25000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "15579196000198-1-000752/2026",
+     "site": 120000.0,
+     "fonte": 120000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "15579196000198-1-000509/2026",
+     "site": 100000.0,
+     "fonte": 100000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "03343118000100-1-000002/2026",
+     "site": 183000.0,
+     "fonte": 183000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "03505013000100-1-000057/2026",
+     "site": 65000.0,
+     "fonte": 65000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "15579196000198-1-000321/2026",
+     "site": 10000.0,
+     "fonte": 10000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "15579196000198-1-000673/2026",
+     "site": 25000.0,
+     "fonte": 25000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "14803097000185-1-000004/2026",
+     "site": 21500.0,
+     "fonte": 21500.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "15579196000198-1-000064/2026",
+     "site": 20000.0,
+     "fonte": 20000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "15579196000198-1-000467/2026",
+     "site": 45000.0,
+     "fonte": 45000.0,
      "diferenca": 0.0
     }
    ],
@@ -2970,623 +2993,619 @@
    "metodologia": "ICP 2.0",
    "unidadesConferidas": 150,
    "idsConferidos": [
-    "02598318000141-1-000008/2026",
-    "03073673000160-1-000069/2026",
-    "03107539000132-1-000104/2026",
-    "03155934000190-1-000071/2026",
-    "03173317000118-1-000064/2026",
-    "03184041000173-1-000038/2026",
-    "03184041000173-1-000091/2026",
-    "03217916000196-1-000047/2026",
-    "03342920000186-1-000040/2026",
-    "03342938000188-1-000155/2026",
-    "03343118000100-1-000029/2026",
-    "03343118000100-1-000049/2026",
-    "03343118000100-1-000114/2026",
-    "03452307000111-1-000029/2026",
-    "03505013000100-1-000048/2026",
-    "03575875000100-1-000035/2026",
-    "03575875000100-1-000039/2026",
-    "03576220000156-1-000003/2026",
-    "03576220000156-1-000076/2026",
-    "03783859000102-1-000021/2026",
-    "03903176000141-1-000037/2026",
-    "15389588000194-1-000092/2026",
-    "15389596000130-1-000004/2026",
-    "15479751000100-1-000045/2026",
-    "15579196000198-1-000008/2026",
-    "15579196000198-1-000015/2026",
-    "15579196000198-1-000016/2026",
-    "15579196000198-1-000022/2026",
-    "15579196000198-1-000025/2026",
-    "15579196000198-1-000033/2026",
-    "15579196000198-1-000040/2026",
-    "15579196000198-1-000044/2026",
-    "15579196000198-1-000051/2026",
-    "15579196000198-1-000054/2026",
-    "15579196000198-1-000068/2026",
-    "15579196000198-1-000074/2026",
-    "15579196000198-1-000079/2026",
-    "15579196000198-1-000082/2026",
-    "15579196000198-1-000088/2026",
-    "15579196000198-1-000116/2026",
-    "15579196000198-1-000122/2026",
-    "15579196000198-1-000130/2026",
-    "15579196000198-1-000136/2026",
-    "15579196000198-1-000197/2026",
-    "15579196000198-1-000200/2026",
-    "15579196000198-1-000230/2026",
-    "15579196000198-1-000232/2026",
-    "15579196000198-1-000235/2026",
-    "15579196000198-1-000243/2026",
-    "15579196000198-1-000279/2026",
-    "15579196000198-1-000282/2026",
-    "15579196000198-1-000284/2026",
-    "15579196000198-1-000298/2026",
-    "15579196000198-1-000305/2026",
-    "15579196000198-1-000307/2026",
-    "15579196000198-1-000314/2026",
-    "15579196000198-1-000320/2026",
-    "15579196000198-1-000322/2026",
-    "15579196000198-1-000339/2026",
-    "15579196000198-1-000363/2026",
-    "15579196000198-1-000375/2026",
-    "15579196000198-1-000376/2026",
-    "15579196000198-1-000384/2026",
-    "15579196000198-1-000400/2026",
-    "15579196000198-1-000404/2026",
-    "15579196000198-1-000407/2026",
-    "15579196000198-1-000429/2026",
-    "15579196000198-1-000439/2026",
-    "15579196000198-1-000452/2026",
-    "15579196000198-1-000466/2026",
-    "15579196000198-1-000470/2026",
-    "15579196000198-1-000471/2026",
-    "15579196000198-1-000472/2026",
-    "15579196000198-1-000476/2026",
-    "15579196000198-1-000478/2026",
-    "15579196000198-1-000494/2026",
-    "15579196000198-1-000504/2026",
-    "15579196000198-1-000526/2026",
-    "15579196000198-1-000541/2026",
-    "15579196000198-1-000543/2026",
-    "15579196000198-1-000551/2026",
-    "15579196000198-1-000555/2026",
-    "15579196000198-1-000556/2026",
-    "15579196000198-1-000560/2026",
-    "15579196000198-1-000562/2026",
-    "15579196000198-1-000581/2026",
-    "15579196000198-1-000591/2026",
-    "15579196000198-1-000603/2026",
-    "15579196000198-1-000604/2026",
-    "15579196000198-1-000611/2026",
-    "15579196000198-1-000624/2026",
-    "15579196000198-1-000627/2026",
-    "15579196000198-1-000635/2026",
-    "15579196000198-1-000640/2026",
-    "15579196000198-1-000643/2026",
-    "15579196000198-1-000661/2026",
-    "15579196000198-1-000665/2026",
-    "15579196000198-1-000686/2026",
-    "15579196000198-1-000693/2026",
-    "15579196000198-1-000694/2026",
-    "15579196000198-1-000696/2026",
-    "15579196000198-1-000704/2026",
-    "15579196000198-1-000706/2026",
-    "15579196000198-1-000710/2026",
-    "15579196000198-1-000712/2026",
-    "15579196000198-1-000724/2026",
-    "15579196000198-1-000753/2026",
-    "15579196000198-1-000762/2026",
-    "15579196000198-1-000768/2026",
-    "15579196000198-1-000779/2026",
-    "15579196000198-1-000788/2026",
-    "15579196000198-1-000818/2026",
-    "15579196000198-1-000826/2026",
-    "15579196000198-1-000828/2026",
-    "15579196000198-1-000830/2026",
-    "15579196000198-1-000833/2026",
-    "15579196000198-1-000853/2026",
-    "15579196000198-1-000860/2026",
-    "15579196000198-1-000866/2026",
-    "15579196000198-1-000874/2026",
-    "15579196000198-1-000880/2026",
-    "15579196000198-1-000885/2026",
-    "15579196000198-1-000891/2026",
-    "15579196000198-1-000910/2026",
-    "15579196000198-1-000917/2026",
-    "15579196000198-1-000970/2026",
-    "15579196000198-1-000971/2026",
-    "15579196000198-1-000973/2026",
-    "15579196000198-1-000974/2026",
-    "15579196000198-1-000975/2026",
-    "15579196000198-1-000976/2026",
-    "15579196000198-1-000977/2026",
-    "15579196000198-1-000978/2026",
-    "15579196000198-1-000979/2026",
-    "15579196000198-1-000980/2026",
-    "15579196000198-1-000981/2026",
-    "15579196000198-1-000982/2026",
-    "15579196000198-1-000983/2026",
-    "15579196000198-1-000984/2026",
-    "15609665000174-1-000006/2026",
-    "15609665000174-1-000007/2026",
-    "15609665000174-1-000013/2026",
-    "21761104000199-1-000003/2026",
-    "21761104000199-1-000005/2026",
-    "24644502000113-1-000016/2026",
-    "24651200000172-1-000035/2026",
-    "28371044000147-1-000003/2026",
-    "28371044000147-1-000007/2026",
-    "43669583000150-1-000002/2026",
-    "43669583000150-1-000005/2026"
+    "02598318000141-1-000001/2026",
+    "02598318000141-1-000010/2026",
+    "03073673000160-1-000040/2026",
+    "03107539000132-1-000001/2026",
+    "03107539000132-1-000015/2026",
+    "03155900000104-1-000105/2026",
+    "03155934000190-1-000036/2026",
+    "03162047000140-1-000028/2026",
+    "03184041000173-1-000090/2026",
+    "03217916000196-1-000006/2026",
+    "03342938000188-1-000064/2026",
+    "03343118000100-1-000002/2026",
+    "03343118000100-1-000004/2026",
+    "03343118000100-1-000009/2026",
+    "03501541000191-1-000024/2026",
+    "03505013000100-1-000052/2026",
+    "03505013000100-1-000057/2026",
+    "03563335000106-1-000058/2026",
+    "03576220000156-1-000106/2026",
+    "03741683000126-1-000007/2026",
+    "03741683000126-1-000009/2026",
+    "03741683000126-1-000026/2026",
+    "03741683000126-1-000042/2026",
+    "14803097000185-1-000004/2026",
+    "15389596000130-1-000005/2026",
+    "15479751000100-1-000041/2026",
+    "15487793000192-1-000013/2026",
+    "15491716000106-1-000009/2026",
+    "15579196000198-1-000002/2026",
+    "15579196000198-1-000017/2026",
+    "15579196000198-1-000024/2026",
+    "15579196000198-1-000039/2026",
+    "15579196000198-1-000050/2026",
+    "15579196000198-1-000064/2026",
+    "15579196000198-1-000067/2026",
+    "15579196000198-1-000078/2026",
+    "15579196000198-1-000081/2026",
+    "15579196000198-1-000083/2026",
+    "15579196000198-1-000092/2026",
+    "15579196000198-1-000095/2026",
+    "15579196000198-1-000101/2026",
+    "15579196000198-1-000106/2026",
+    "15579196000198-1-000117/2026",
+    "15579196000198-1-000119/2026",
+    "15579196000198-1-000120/2026",
+    "15579196000198-1-000128/2026",
+    "15579196000198-1-000131/2026",
+    "15579196000198-1-000143/2026",
+    "15579196000198-1-000201/2026",
+    "15579196000198-1-000247/2026",
+    "15579196000198-1-000283/2026",
+    "15579196000198-1-000286/2026",
+    "15579196000198-1-000296/2026",
+    "15579196000198-1-000304/2026",
+    "15579196000198-1-000317/2026",
+    "15579196000198-1-000318/2026",
+    "15579196000198-1-000321/2026",
+    "15579196000198-1-000327/2026",
+    "15579196000198-1-000350/2026",
+    "15579196000198-1-000357/2026",
+    "15579196000198-1-000365/2026",
+    "15579196000198-1-000367/2026",
+    "15579196000198-1-000399/2026",
+    "15579196000198-1-000401/2026",
+    "15579196000198-1-000410/2026",
+    "15579196000198-1-000428/2026",
+    "15579196000198-1-000430/2026",
+    "15579196000198-1-000431/2026",
+    "15579196000198-1-000436/2026",
+    "15579196000198-1-000437/2026",
+    "15579196000198-1-000440/2026",
+    "15579196000198-1-000444/2026",
+    "15579196000198-1-000447/2026",
+    "15579196000198-1-000449/2026",
+    "15579196000198-1-000459/2026",
+    "15579196000198-1-000465/2026",
+    "15579196000198-1-000467/2026",
+    "15579196000198-1-000487/2026",
+    "15579196000198-1-000488/2026",
+    "15579196000198-1-000489/2026",
+    "15579196000198-1-000490/2026",
+    "15579196000198-1-000509/2026",
+    "15579196000198-1-000522/2026",
+    "15579196000198-1-000524/2026",
+    "15579196000198-1-000530/2026",
+    "15579196000198-1-000539/2026",
+    "15579196000198-1-000542/2026",
+    "15579196000198-1-000548/2026",
+    "15579196000198-1-000552/2026",
+    "15579196000198-1-000558/2026",
+    "15579196000198-1-000563/2026",
+    "15579196000198-1-000567/2026",
+    "15579196000198-1-000582/2026",
+    "15579196000198-1-000586/2026",
+    "15579196000198-1-000594/2026",
+    "15579196000198-1-000595/2026",
+    "15579196000198-1-000597/2026",
+    "15579196000198-1-000605/2026",
+    "15579196000198-1-000617/2026",
+    "15579196000198-1-000618/2026",
+    "15579196000198-1-000620/2026",
+    "15579196000198-1-000622/2026",
+    "15579196000198-1-000644/2026",
+    "15579196000198-1-000649/2026",
+    "15579196000198-1-000650/2026",
+    "15579196000198-1-000673/2026",
+    "15579196000198-1-000675/2026",
+    "15579196000198-1-000680/2026",
+    "15579196000198-1-000687/2026",
+    "15579196000198-1-000692/2026",
+    "15579196000198-1-000708/2026",
+    "15579196000198-1-000713/2026",
+    "15579196000198-1-000737/2026",
+    "15579196000198-1-000743/2026",
+    "15579196000198-1-000744/2026",
+    "15579196000198-1-000748/2026",
+    "15579196000198-1-000752/2026",
+    "15579196000198-1-000758/2026",
+    "15579196000198-1-000765/2026",
+    "15579196000198-1-000792/2026",
+    "15579196000198-1-000796/2026",
+    "15579196000198-1-000800/2026",
+    "15579196000198-1-000804/2026",
+    "15579196000198-1-000805/2026",
+    "15579196000198-1-000813/2026",
+    "15579196000198-1-000814/2026",
+    "15579196000198-1-000829/2026",
+    "15579196000198-1-000832/2026",
+    "15579196000198-1-000835/2026",
+    "15579196000198-1-000846/2026",
+    "15579196000198-1-000849/2026",
+    "15579196000198-1-000851/2026",
+    "15579196000198-1-000856/2026",
+    "15579196000198-1-000871/2026",
+    "15579196000198-1-000875/2026",
+    "15579196000198-1-000877/2026",
+    "15579196000198-1-000878/2026",
+    "15579196000198-1-000892/2026",
+    "15579196000198-1-000898/2026",
+    "15579196000198-1-000901/2026",
+    "15579196000198-1-000909/2026",
+    "15579196000198-1-000911/2026",
+    "15579196000198-1-000914/2026",
+    "15579196000198-1-000923/2026",
+    "15579196000198-1-000925/2026",
+    "15609665000174-1-000002/2026",
+    "15609665000174-1-000004/2026",
+    "15609665000174-1-000020/2026",
+    "37226644000102-1-000100/2026",
+    "37226644000102-1-000102/2026"
    ],
    "registrosAbrangidos": 150,
    "hashes": {
-    "02598318000141-1-000008/2026": "2a1bdbf5fc38",
-    "03073673000160-1-000069/2026": "e4943bd450fb",
-    "03107539000132-1-000104/2026": "75e3388f01bb",
-    "03155934000190-1-000071/2026": "87473a3af024",
-    "03173317000118-1-000064/2026": "0491d89ff2dc",
-    "03184041000173-1-000038/2026": "eb8607d31213",
-    "03184041000173-1-000091/2026": "218b60dd902b",
-    "03217916000196-1-000047/2026": "cc4ec98cadd1",
-    "03342920000186-1-000040/2026": "8c26d621eeee",
-    "03342938000188-1-000155/2026": "dfb9917c1b22",
-    "03343118000100-1-000029/2026": "e96809b8348e",
-    "03343118000100-1-000049/2026": "9685effaafd0",
-    "03343118000100-1-000114/2026": "40573cdb0c7f",
-    "03452307000111-1-000029/2026": "f0f90beda299",
-    "03505013000100-1-000048/2026": "c0a1be705e1b",
-    "03575875000100-1-000035/2026": "0ffcea953897",
-    "03575875000100-1-000039/2026": "e0ac04d3c905",
-    "03576220000156-1-000003/2026": "dd46e85551e1",
-    "03576220000156-1-000076/2026": "3daaab43ae2d",
-    "03783859000102-1-000021/2026": "b7a3883b86ec",
-    "03903176000141-1-000037/2026": "0942dddba311",
-    "15389588000194-1-000092/2026": "9c98e35e0c4f",
-    "15389596000130-1-000004/2026": "5ac74c38de7e",
-    "15479751000100-1-000045/2026": "e0479012dd5d",
-    "15579196000198-1-000008/2026": "116c20e993b2",
-    "15579196000198-1-000015/2026": "2af5ee6550eb",
-    "15579196000198-1-000016/2026": "1f2eb70a0780",
-    "15579196000198-1-000022/2026": "1cf248bdbe86",
-    "15579196000198-1-000025/2026": "feb010ee656c",
-    "15579196000198-1-000033/2026": "3cf61d9bc4ae",
-    "15579196000198-1-000040/2026": "7755db784a29",
-    "15579196000198-1-000044/2026": "51140833fa6b",
-    "15579196000198-1-000051/2026": "db188ad8a15a",
-    "15579196000198-1-000054/2026": "90630f6bbbdb",
-    "15579196000198-1-000068/2026": "e04340ff36de",
-    "15579196000198-1-000074/2026": "3d70b7c6c6c4",
-    "15579196000198-1-000079/2026": "1a9befa137e5",
-    "15579196000198-1-000082/2026": "aaf74df2ab7b",
-    "15579196000198-1-000088/2026": "7edc38cbddb1",
-    "15579196000198-1-000116/2026": "39a3e72c49a6",
-    "15579196000198-1-000122/2026": "979f1c0fde30",
-    "15579196000198-1-000130/2026": "fb2b9f05c1f1",
-    "15579196000198-1-000136/2026": "bc6c2c7c27be",
-    "15579196000198-1-000197/2026": "750681908fe2",
-    "15579196000198-1-000200/2026": "316c4da65594",
-    "15579196000198-1-000230/2026": "a3a79a6eab0f",
-    "15579196000198-1-000232/2026": "745cbb99a5b1",
-    "15579196000198-1-000235/2026": "54a87334f30e",
-    "15579196000198-1-000243/2026": "1383d04d74be",
-    "15579196000198-1-000279/2026": "84fac0f92391",
-    "15579196000198-1-000282/2026": "1a2bccf191ce",
-    "15579196000198-1-000284/2026": "cc7dd6ef682d",
-    "15579196000198-1-000298/2026": "e91791ef0126",
-    "15579196000198-1-000305/2026": "c7a645e0f73f",
-    "15579196000198-1-000307/2026": "56f5babd02c7",
-    "15579196000198-1-000314/2026": "1e614bf053a5",
-    "15579196000198-1-000320/2026": "7a289f141d50",
-    "15579196000198-1-000322/2026": "e5a08cb7af2f",
-    "15579196000198-1-000339/2026": "5c99abc6a128",
-    "15579196000198-1-000363/2026": "ed6ccd41a8ba",
-    "15579196000198-1-000375/2026": "51e1a3e76807",
-    "15579196000198-1-000376/2026": "6155538e6968",
-    "15579196000198-1-000384/2026": "b8f48708a944",
-    "15579196000198-1-000400/2026": "c5486842efd3",
-    "15579196000198-1-000404/2026": "69b89dd51cc2",
-    "15579196000198-1-000407/2026": "66c7242016de",
-    "15579196000198-1-000429/2026": "4e8379f07334",
-    "15579196000198-1-000439/2026": "ec917021fb7b",
-    "15579196000198-1-000452/2026": "fc49aa6ed1d4",
-    "15579196000198-1-000466/2026": "678e0fffef16",
-    "15579196000198-1-000470/2026": "fa0a1bbaced6",
-    "15579196000198-1-000471/2026": "f577abed8fce",
-    "15579196000198-1-000472/2026": "241b3fc02caa",
-    "15579196000198-1-000476/2026": "02ec4d2299d2",
-    "15579196000198-1-000478/2026": "f8465aff8abf",
-    "15579196000198-1-000494/2026": "1eabfcfc76f8",
-    "15579196000198-1-000504/2026": "a7d4a16680d9",
-    "15579196000198-1-000526/2026": "b345602a77b0",
-    "15579196000198-1-000541/2026": "45149acf2a34",
-    "15579196000198-1-000543/2026": "3e0c401782a7",
-    "15579196000198-1-000551/2026": "b723ea8167f5",
-    "15579196000198-1-000555/2026": "7a89aaf99dda",
-    "15579196000198-1-000556/2026": "f053ce12a216",
-    "15579196000198-1-000560/2026": "161661f92d0f",
-    "15579196000198-1-000562/2026": "2b4186e83e4c",
-    "15579196000198-1-000581/2026": "ebb1792dd124",
-    "15579196000198-1-000591/2026": "70338e817b89",
-    "15579196000198-1-000603/2026": "c26837cd072a",
-    "15579196000198-1-000604/2026": "2114507f0133",
-    "15579196000198-1-000611/2026": "4e9ea667a1be",
-    "15579196000198-1-000624/2026": "e978d6e9dd85",
-    "15579196000198-1-000627/2026": "5494996299c9",
-    "15579196000198-1-000635/2026": "96f2e31bfb71",
-    "15579196000198-1-000640/2026": "d269395a66de",
-    "15579196000198-1-000643/2026": "a5bca667cf20",
-    "15579196000198-1-000661/2026": "ce2fefb8792e",
-    "15579196000198-1-000665/2026": "0b8a22f07113",
-    "15579196000198-1-000686/2026": "0aabf06adc67",
-    "15579196000198-1-000693/2026": "c50c4b1d97a8",
-    "15579196000198-1-000694/2026": "f8f7b62e0019",
-    "15579196000198-1-000696/2026": "ba6c8850a0fe",
-    "15579196000198-1-000704/2026": "f5baabdafc9e",
-    "15579196000198-1-000706/2026": "deab539c1ef6",
-    "15579196000198-1-000710/2026": "23ba3ec37262",
-    "15579196000198-1-000712/2026": "51a3c5114af6",
-    "15579196000198-1-000724/2026": "94af1d9cdf42",
-    "15579196000198-1-000753/2026": "cd929b7eef00",
-    "15579196000198-1-000762/2026": "6d24a07043b9",
-    "15579196000198-1-000768/2026": "1840a5176961",
-    "15579196000198-1-000779/2026": "750f035e5e6d",
-    "15579196000198-1-000788/2026": "d541b2c3bbaf",
-    "15579196000198-1-000818/2026": "58c44445a4e4",
-    "15579196000198-1-000826/2026": "84038adc691f",
-    "15579196000198-1-000828/2026": "060eae1eb48a",
-    "15579196000198-1-000830/2026": "385511ed3144",
-    "15579196000198-1-000833/2026": "933afb5b1eed",
-    "15579196000198-1-000853/2026": "96c5ed332b5d",
-    "15579196000198-1-000860/2026": "22f94454c4d7",
-    "15579196000198-1-000866/2026": "43e3543e6aa4",
-    "15579196000198-1-000874/2026": "a36c76cc1bcd",
-    "15579196000198-1-000880/2026": "9f798ec77286",
-    "15579196000198-1-000885/2026": "f16dfdbc5c4b",
-    "15579196000198-1-000891/2026": "8706c8b98df4",
-    "15579196000198-1-000910/2026": "4c58c8356e05",
-    "15579196000198-1-000917/2026": "5db31ebe9849",
-    "15579196000198-1-000970/2026": "ec0bb8671a9a",
-    "15579196000198-1-000971/2026": "a506dc71b47b",
-    "15579196000198-1-000973/2026": "7684a12f93b6",
-    "15579196000198-1-000974/2026": "ea008c9a350e",
-    "15579196000198-1-000975/2026": "b26f3c066d23",
-    "15579196000198-1-000976/2026": "1089662dfe79",
-    "15579196000198-1-000977/2026": "41807cbd05d3",
-    "15579196000198-1-000978/2026": "184e3a7de769",
-    "15579196000198-1-000979/2026": "02c0f264e097",
-    "15579196000198-1-000980/2026": "ae11c7353927",
-    "15579196000198-1-000981/2026": "94f8735702d8",
-    "15579196000198-1-000982/2026": "76118c120646",
-    "15579196000198-1-000983/2026": "2aee473b211c",
-    "15579196000198-1-000984/2026": "83829a424ada",
-    "15609665000174-1-000006/2026": "4ea9eea0edfe",
-    "15609665000174-1-000007/2026": "b998df5960bd",
-    "15609665000174-1-000013/2026": "c39e4007e880",
-    "21761104000199-1-000003/2026": "d840238c36ff",
-    "21761104000199-1-000005/2026": "74fd19998e42",
-    "24644502000113-1-000016/2026": "1b1ffcb0985d",
-    "24651200000172-1-000035/2026": "6a03d361c6fe",
-    "28371044000147-1-000003/2026": "6852a0ca7edd",
-    "28371044000147-1-000007/2026": "5af58a31efc5",
-    "43669583000150-1-000002/2026": "d0858aecb479",
-    "43669583000150-1-000005/2026": "66c9c60a21e6"
+    "02598318000141-1-000001/2026": "d3b3a725a310",
+    "02598318000141-1-000010/2026": "e71c7f7bb478",
+    "03073673000160-1-000040/2026": "53b4d3ba7b28",
+    "03107539000132-1-000001/2026": "7b0c502ade5a",
+    "03107539000132-1-000015/2026": "d025aa646262",
+    "03155900000104-1-000105/2026": "a7d345bcd936",
+    "03155934000190-1-000036/2026": "798ef3c381ce",
+    "03162047000140-1-000028/2026": "0ec01245cb59",
+    "03184041000173-1-000090/2026": "ebe4d1524b52",
+    "03217916000196-1-000006/2026": "63dd90c2406a",
+    "03342938000188-1-000064/2026": "d8f5f7ba4273",
+    "03343118000100-1-000002/2026": "dd61602cb962",
+    "03343118000100-1-000004/2026": "a177073eeecf",
+    "03343118000100-1-000009/2026": "8a27f3440e14",
+    "03501541000191-1-000024/2026": "e76cba29c6e8",
+    "03505013000100-1-000052/2026": "bdba8ec6fe6f",
+    "03505013000100-1-000057/2026": "0555a8e038ef",
+    "03563335000106-1-000058/2026": "b91c7c556b67",
+    "03576220000156-1-000106/2026": "821914b266b4",
+    "03741683000126-1-000007/2026": "342e19064d07",
+    "03741683000126-1-000009/2026": "b2044b1641b8",
+    "03741683000126-1-000026/2026": "22563024afee",
+    "03741683000126-1-000042/2026": "3ecf6d31c8ea",
+    "14803097000185-1-000004/2026": "5f7f1bb543e9",
+    "15389596000130-1-000005/2026": "9f32bd5c775e",
+    "15479751000100-1-000041/2026": "e2bf4dfbcf98",
+    "15487793000192-1-000013/2026": "8fb06bfd7939",
+    "15491716000106-1-000009/2026": "10c7b6bcc059",
+    "15579196000198-1-000002/2026": "7da97952e745",
+    "15579196000198-1-000017/2026": "24b0def97c22",
+    "15579196000198-1-000024/2026": "9c0954c0d9dc",
+    "15579196000198-1-000039/2026": "496891a73b40",
+    "15579196000198-1-000050/2026": "ba2aef673e57",
+    "15579196000198-1-000064/2026": "158e3e370529",
+    "15579196000198-1-000067/2026": "ce75859b4252",
+    "15579196000198-1-000078/2026": "4390512174f8",
+    "15579196000198-1-000081/2026": "bc085f74d709",
+    "15579196000198-1-000083/2026": "d5c7e6472cbf",
+    "15579196000198-1-000092/2026": "432d2b199573",
+    "15579196000198-1-000095/2026": "276d47b93c4f",
+    "15579196000198-1-000101/2026": "f7d21c08ff98",
+    "15579196000198-1-000106/2026": "a2275d966e64",
+    "15579196000198-1-000117/2026": "9d33d4b6e14e",
+    "15579196000198-1-000119/2026": "13ddadd772dd",
+    "15579196000198-1-000120/2026": "dfee49fe97f0",
+    "15579196000198-1-000128/2026": "bf5a1e9837fe",
+    "15579196000198-1-000131/2026": "c7d4e7b943c6",
+    "15579196000198-1-000143/2026": "abd899b23c2d",
+    "15579196000198-1-000201/2026": "e794eb55a5ef",
+    "15579196000198-1-000247/2026": "442a4a1915fb",
+    "15579196000198-1-000283/2026": "a03ac80a9ed1",
+    "15579196000198-1-000286/2026": "ad255410b4b9",
+    "15579196000198-1-000296/2026": "a7790272360c",
+    "15579196000198-1-000304/2026": "cf675e96b1d2",
+    "15579196000198-1-000317/2026": "5cf13711929c",
+    "15579196000198-1-000318/2026": "a678268b5053",
+    "15579196000198-1-000321/2026": "24af71ed760f",
+    "15579196000198-1-000327/2026": "470ae9741006",
+    "15579196000198-1-000350/2026": "740d666ffc31",
+    "15579196000198-1-000357/2026": "ef96ba6bf16f",
+    "15579196000198-1-000365/2026": "3fe0c19a6d38",
+    "15579196000198-1-000367/2026": "03da4a0d05d0",
+    "15579196000198-1-000399/2026": "10813484cd2a",
+    "15579196000198-1-000401/2026": "944a8d5e7463",
+    "15579196000198-1-000410/2026": "687f0d98cb6a",
+    "15579196000198-1-000428/2026": "a81664c3308d",
+    "15579196000198-1-000430/2026": "9c797d497594",
+    "15579196000198-1-000431/2026": "fe51a9348884",
+    "15579196000198-1-000436/2026": "223e6f31f4eb",
+    "15579196000198-1-000437/2026": "4a5b42f43fd6",
+    "15579196000198-1-000440/2026": "b6eb8934816d",
+    "15579196000198-1-000444/2026": "1509e2e6e09e",
+    "15579196000198-1-000447/2026": "4b0efd282055",
+    "15579196000198-1-000449/2026": "ab3665b2a5d9",
+    "15579196000198-1-000459/2026": "276d4ae521a5",
+    "15579196000198-1-000465/2026": "36dc50e9754e",
+    "15579196000198-1-000467/2026": "ac4bbedc59bb",
+    "15579196000198-1-000487/2026": "ede1ea46d924",
+    "15579196000198-1-000488/2026": "3ad6ecbfd066",
+    "15579196000198-1-000489/2026": "b7a7dcfa0d8c",
+    "15579196000198-1-000490/2026": "dc5e949cdcc5",
+    "15579196000198-1-000509/2026": "6816df628d19",
+    "15579196000198-1-000522/2026": "28aab1002e94",
+    "15579196000198-1-000524/2026": "7b17ed3c5278",
+    "15579196000198-1-000530/2026": "c2d5af10db0b",
+    "15579196000198-1-000539/2026": "1b101219b59f",
+    "15579196000198-1-000542/2026": "c4876c035beb",
+    "15579196000198-1-000548/2026": "ddac230593a5",
+    "15579196000198-1-000552/2026": "9585c365e5b2",
+    "15579196000198-1-000558/2026": "f5999c80fa53",
+    "15579196000198-1-000563/2026": "7a4465f84f66",
+    "15579196000198-1-000567/2026": "b6bc5c83aa85",
+    "15579196000198-1-000582/2026": "4f6aa03be847",
+    "15579196000198-1-000586/2026": "3eacd4371d63",
+    "15579196000198-1-000594/2026": "8850e6e00c5a",
+    "15579196000198-1-000595/2026": "a72bb167d840",
+    "15579196000198-1-000597/2026": "307bbce27211",
+    "15579196000198-1-000605/2026": "068c5a4c4847",
+    "15579196000198-1-000617/2026": "ab2bb6486a47",
+    "15579196000198-1-000618/2026": "987ff21d6498",
+    "15579196000198-1-000620/2026": "37df9853b311",
+    "15579196000198-1-000622/2026": "219187f6ffab",
+    "15579196000198-1-000644/2026": "e6a92555fb61",
+    "15579196000198-1-000649/2026": "b1fa058d942c",
+    "15579196000198-1-000650/2026": "b4526b57b2f4",
+    "15579196000198-1-000673/2026": "f28d6781bb14",
+    "15579196000198-1-000675/2026": "a1b93ef93731",
+    "15579196000198-1-000680/2026": "4ae80a715e1d",
+    "15579196000198-1-000687/2026": "6f0851f9a910",
+    "15579196000198-1-000692/2026": "c8d15e2ec533",
+    "15579196000198-1-000708/2026": "9403a8042ac7",
+    "15579196000198-1-000713/2026": "d1ea8c559e1e",
+    "15579196000198-1-000737/2026": "c5b6518ef5ac",
+    "15579196000198-1-000743/2026": "87fca085d4b9",
+    "15579196000198-1-000744/2026": "252044b68891",
+    "15579196000198-1-000748/2026": "dbd58e67f5d2",
+    "15579196000198-1-000752/2026": "7fc32b130fff",
+    "15579196000198-1-000758/2026": "79864e92fe6b",
+    "15579196000198-1-000765/2026": "3a9caca5d86c",
+    "15579196000198-1-000792/2026": "fad28b5e5767",
+    "15579196000198-1-000796/2026": "ab34ebce11b8",
+    "15579196000198-1-000800/2026": "fa0242f6f37c",
+    "15579196000198-1-000804/2026": "bb6273e32116",
+    "15579196000198-1-000805/2026": "3f39b7f49d09",
+    "15579196000198-1-000813/2026": "498dda00588d",
+    "15579196000198-1-000814/2026": "e55fcfb80cb1",
+    "15579196000198-1-000829/2026": "19efd9f51bb4",
+    "15579196000198-1-000832/2026": "52b066fc0fa7",
+    "15579196000198-1-000835/2026": "389a2f08c63c",
+    "15579196000198-1-000846/2026": "cfecfa580822",
+    "15579196000198-1-000849/2026": "481da45ed0ce",
+    "15579196000198-1-000851/2026": "be21ec6ea723",
+    "15579196000198-1-000856/2026": "b456ca378fa7",
+    "15579196000198-1-000871/2026": "299fa6c54465",
+    "15579196000198-1-000875/2026": "ffddca44dda9",
+    "15579196000198-1-000877/2026": "faa811ace4b3",
+    "15579196000198-1-000878/2026": "183eae094034",
+    "15579196000198-1-000892/2026": "4e3264ecea84",
+    "15579196000198-1-000898/2026": "39786a259c3d",
+    "15579196000198-1-000901/2026": "ad378200a915",
+    "15579196000198-1-000909/2026": "5a97a3ba78be",
+    "15579196000198-1-000911/2026": "a24aaf7821c8",
+    "15579196000198-1-000914/2026": "a22e43dcf30a",
+    "15579196000198-1-000923/2026": "9d532ce4a9df",
+    "15579196000198-1-000925/2026": "9cb936ded2f7",
+    "15609665000174-1-000002/2026": "0a9ea90b208d",
+    "15609665000174-1-000004/2026": "b742552385bb",
+    "15609665000174-1-000020/2026": "7d29ff308365",
+    "37226644000102-1-000100/2026": "ae01214376c0",
+    "37226644000102-1-000102/2026": "c511dc198072"
    },
-   "coletaRunId": "46225593655",
-   "duracaoSeg": 637,
-   "ultimaTentativa": "2026-11-29T20:52:01",
-   "ultimaTentativaResultado": "não conferida nesta coleta (tempo esgotado: teto da base, 840 s)",
-   "coletasSemConferencia": 1,
-   "duracaoUltimaTentativaSeg": 834
+   "coletaRunId": "46354388304",
+   "duracaoSeg": 796
   },
   "alugueis": {
    "resultado": "confere",
-   "em": "2026-11-29T20:52:01",
+   "em": "2026-11-30T01:10:21",
    "metodo": "PNCP: 50 contratações de aluguel sorteadas, valor de cada uma na consulta pública",
    "fonteUrl": "https://pncp.gov.br/",
    "conferidos": 50,
    "divergentes": [],
    "comparados": [
     {
-     "item": "03015475000140-1-000032/2026",
-     "site": 62400.0,
-     "fonte": 62400.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "03501574000131-1-000035/2026",
-     "site": 32043.84,
-     "fonte": 32043.84,
-     "diferenca": 0.0
-    },
-    {
-     "item": "15452783000111-1-000004/2025",
-     "site": 36432.0,
-     "fonte": 36432.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "05443531000172-1-000032/2026",
-     "site": 29900.0,
-     "fonte": 29900.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "11443806000170-1-000015/2026",
-     "site": 96000.0,
-     "fonte": 96000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "17701982000141-1-000007/2026",
-     "site": 132000.0,
-     "fonte": 132000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "13790575000105-1-000012/2026",
-     "site": 72000.0,
-     "fonte": 72000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "03184066000177-1-000002/2026",
-     "site": 120000.0,
-     "fonte": 120000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "13034603000156-1-000024/2026",
-     "site": 28000.0,
-     "fonte": 28000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "03505013000100-1-000060/2026",
-     "site": 33000.0,
-     "fonte": 33000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "13996218000190-1-000012/2025",
-     "site": 201334.68,
-     "fonte": 201334.68,
-     "diferenca": 0.0
-    },
-    {
-     "item": "11084263000142-1-000002/2026",
-     "site": 42000.0,
-     "fonte": 42000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "13034603000156-1-000035/2026",
-     "site": 111179.28,
-     "fonte": 111179.28,
-     "diferenca": 0.0
-    },
-    {
-     "item": "03015475000140-1-000139/2025",
-     "site": 1320000.0,
-     "fonte": 1320000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "37198728000180-1-000002/2026",
+     "item": "03155900000104-1-000128/2026",
      "site": 30000.0,
      "fonte": 30000.0,
      "diferenca": 0.0
     },
     {
-     "item": "14795993000140-1-000001/2026",
-     "site": 57600.0,
-     "fonte": 57600.0,
+     "item": "13823697000142-1-000024/2026",
+     "site": 69000.0,
+     "fonte": 69000.0,
      "diferenca": 0.0
     },
     {
-     "item": "10474017000134-1-000003/2026",
-     "site": 18000.0,
-     "fonte": 18000.0,
+     "item": "03501509000106-1-000133/2026",
+     "site": 1548000.0,
+     "fonte": 1548000.0,
      "diferenca": 0.0
     },
     {
-     "item": "13790575000105-1-000007/2026",
-     "site": 54485.28,
-     "fonte": 54485.28,
+     "item": "04193294000176-1-000006/2026",
+     "site": 416.65,
+     "fonte": 416.65,
      "diferenca": 0.0
     },
     {
-     "item": "03452307000111-1-000022/2026",
-     "site": 26400.0,
-     "fonte": 26400.0,
+     "item": "11095923000190-1-000017/2026",
+     "site": 96000.0,
+     "fonte": 96000.0,
      "diferenca": 0.0
     },
     {
-     "item": "03073673000160-1-000043/2026",
-     "site": 51055.44,
-     "fonte": 51055.44,
-     "diferenca": 0.0
-    },
-    {
-     "item": "03452307000111-1-000016/2026",
-     "site": 24000.0,
-     "fonte": 24000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "03501574000131-1-000008/2026",
-     "site": 48000.0,
-     "fonte": 48000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "14540893000172-1-000001/2024",
-     "site": 36800.0,
-     "fonte": 36800.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "03173317000118-1-000061/2026",
-     "site": 36000.0,
-     "fonte": 36000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "37226644000102-1-000010/2026",
-     "site": 72000.0,
-     "fonte": 72000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "03452299000103-1-000064/2026",
-     "site": 36000.0,
-     "fonte": 36000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "03155934000190-1-000117/2026",
-     "site": 18000.0,
-     "fonte": 18000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "03156999000150-1-000015/2026",
-     "site": 55283.04,
-     "fonte": 55283.04,
-     "diferenca": 0.0
-    },
-    {
-     "item": "03216036000103-1-000012/2025",
-     "site": 427080.0,
-     "fonte": 427080.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "03501574000131-1-000030/2026",
-     "site": 44820.0,
-     "fonte": 44820.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "03434792000109-1-000173/2025",
-     "site": 390000.0,
-     "fonte": 390000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "15389596000130-1-000081/2026",
-     "site": 583560.0,
-     "fonte": 583560.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "03155934000190-1-000197/2025",
+     "item": "03107539000132-1-000127/2026",
      "site": 38400.0,
      "fonte": 38400.0,
      "diferenca": 0.0
     },
     {
-     "item": "03184041000173-1-000101/2026",
-     "site": 384000.0,
-     "fonte": 384000.0,
+     "item": "03575875000100-1-000043/2026",
+     "site": 47685.48,
+     "fonte": 47685.48,
      "diferenca": 0.0
     },
     {
-     "item": "03980919000187-1-000017/2026",
-     "site": 27600.0,
-     "fonte": 27600.0,
+     "item": "13921551000130-1-000002/2026",
+     "site": 36000.0,
+     "fonte": 36000.0,
      "diferenca": 0.0
     },
     {
-     "item": "11095923000190-1-000016/2026",
-     "site": 150600.0,
-     "fonte": 150600.0,
+     "item": "03155934000190-1-000088/2026",
+     "site": 50400.0,
+     "fonte": 50400.0,
      "diferenca": 0.0
     },
     {
-     "item": "11970135000104-1-000003/2026",
-     "site": 150000.0,
-     "fonte": 150000.0,
+     "item": "03155934000190-1-000018/2026",
+     "site": 293902.8,
+     "fonte": 293902.8,
      "diferenca": 0.0
     },
     {
-     "item": "14788679000130-1-000001/2026",
-     "site": 48000.0,
-     "fonte": 48000.0,
+     "item": "03921822000101-1-000003/2026",
+     "site": 7620.0,
+     "fonte": 7620.0,
      "diferenca": 0.0
     },
     {
-     "item": "15361282000120-1-000001/2025",
-     "site": 18000.0,
-     "fonte": 18000.0,
+     "item": "03575727000195-1-000005/2026",
+     "site": 36000.0,
+     "fonte": 36000.0,
      "diferenca": 0.0
     },
     {
-     "item": "03342920000186-1-000214/2024",
-     "site": 0,
-     "fonte": 0.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "37226644000102-1-000126/2026",
-     "site": 25000.0,
-     "fonte": 25000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "03681582000107-1-000128/2025",
-     "site": 45000.0,
-     "fonte": 45000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "03501574000131-1-000006/2026",
-     "site": 38400.0,
-     "fonte": 38400.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "14788679000130-1-000002/2026",
-     "site": 176400.0,
-     "fonte": 176400.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "15389588000194-1-000040/2026",
-     "site": 81600.0,
-     "fonte": 81600.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "24651200000172-1-000139/2026",
-     "site": 7000.0,
-     "fonte": 7000.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "03184066000177-1-000111/2026",
+     "item": "04589955000187-1-000006/2026",
      "site": 60000.0,
      "fonte": 60000.0,
      "diferenca": 0.0
     },
     {
-     "item": "10411736000106-1-000001/2026",
+     "item": "15389596000130-1-000192/2025",
+     "site": 141270.0,
+     "fonte": 141270.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "03501574000131-1-000083/2026",
+     "site": 50277.0,
+     "fonte": 50277.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "03434792000109-1-000107/2026",
+     "site": 240000.0,
+     "fonte": 240000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "08797960000136-1-000008/2026",
+     "site": 2674741.8,
+     "fonte": 2674741.8,
+     "diferenca": 0.0
+    },
+    {
+     "item": "15410152000130-1-000008/2026",
+     "site": 2000.0,
+     "fonte": 2000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "15487793000192-1-000005/2026",
+     "site": 82922.88,
+     "fonte": 82922.88,
+     "diferenca": 0.0
+    },
+    {
+     "item": "15452981000185-1-000009/2026",
+     "site": 30000.0,
+     "fonte": 30000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "03156999000150-1-000090/2025",
+     "site": 30600.0,
+     "fonte": 30600.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "10836939000144-1-000044/2026",
+     "site": 42000.0,
+     "fonte": 42000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "03980919000187-1-000023/2026",
+     "site": 27300.0,
+     "fonte": 27300.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "13790575000105-1-000008/2026",
+     "site": 89041.92,
+     "fonte": 89041.92,
+     "diferenca": 0.0
+    },
+    {
+     "item": "03236066000173-1-000030/2026",
+     "site": 5574000.0,
+     "fonte": 5574000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "04228734000183-1-000060/2026",
+     "site": 272890.2,
+     "fonte": 272890.2,
+     "diferenca": 0.0
+    },
+    {
+     "item": "03563335000106-1-000017/2026",
+     "site": 30000.0,
+     "fonte": 30000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "03342938000188-1-000159/2026",
+     "site": 48000.0,
+     "fonte": 48000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "14004655000142-1-000009/2026",
+     "site": 68025.0,
+     "fonte": 68025.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "13736496000108-1-000001/2026",
+     "site": 45600.0,
+     "fonte": 45600.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "15479751000100-1-000036/2026",
+     "site": 120000.0,
+     "fonte": 120000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "03330453000174-1-000248/2025",
+     "site": 96000.0,
+     "fonte": 96000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "03575875000100-1-000097/2026",
+     "site": 45444.0,
+     "fonte": 45444.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "03903176000141-1-000062/2026",
+     "site": 81658.32,
+     "fonte": 81658.32,
+     "diferenca": 0.0
+    },
+    {
+     "item": "20835263000128-1-000002/2026",
+     "site": 60360.0,
+     "fonte": 60360.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "04589955000187-1-000020/2026",
+     "site": 34200.0,
+     "fonte": 34200.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "03342938000188-1-000099/2026",
+     "site": 144000.0,
+     "fonte": 144000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "03173317000118-1-000108/2026",
+     "site": 5910.0,
+     "fonte": 5910.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "02585924000122-1-000825/2026",
+     "site": 99360.0,
+     "fonte": 99360.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "03681582000107-1-000009/2026",
+     "site": 65352.0,
+     "fonte": 65352.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "03980919000187-1-000008/2026",
+     "site": 26400.0,
+     "fonte": 26400.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "03342920000186-1-000088/2026",
      "site": 36000.0,
      "fonte": 36000.0,
      "diferenca": 0.0
     },
     {
-     "item": "03343118000100-1-000054/2026",
-     "site": 16800.0,
-     "fonte": 16800.0,
+     "item": "23108791000173-1-000018/2025",
+     "site": 43200.0,
+     "fonte": 43200.0,
      "diferenca": 0.0
     },
     {
-     "item": "43014809000185-1-000004/2026",
-     "site": 4800.0,
-     "fonte": 4800.0,
+     "item": "15316822000153-1-000009/2026",
+     "site": 24000.0,
+     "fonte": 24000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "03236066000173-1-000034/2026",
+     "site": 1050000.0,
+     "fonte": 1050000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "15386444000184-1-000036/2024",
+     "site": 34200.0,
+     "fonte": 34200.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "15389596000130-1-000079/2026",
+     "site": 42000.0,
+     "fonte": 42000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "13823697000142-1-000023/2026",
+     "site": 156000.0,
+     "fonte": 156000.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "03107539000132-1-000018/2026",
+     "site": 50400.0,
+     "fonte": 50400.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "11443794000184-1-000003/2026",
+     "site": 45840.0,
+     "fonte": 45840.0,
      "diferenca": 0.0
     }
    ],
@@ -3601,116 +3620,116 @@
    "metodologia": "ICP 2.0",
    "unidadesConferidas": 50,
    "idsConferidos": [
-    "03015475000140-1-000032/2026",
-    "03015475000140-1-000139/2025",
-    "03073673000160-1-000043/2026",
-    "03155934000190-1-000117/2026",
-    "03155934000190-1-000197/2025",
-    "03156999000150-1-000015/2026",
-    "03173317000118-1-000061/2026",
-    "03184041000173-1-000101/2026",
-    "03184066000177-1-000002/2026",
-    "03184066000177-1-000111/2026",
-    "03216036000103-1-000012/2025",
-    "03342920000186-1-000214/2024",
-    "03343118000100-1-000054/2026",
-    "03434792000109-1-000173/2025",
-    "03452299000103-1-000064/2026",
-    "03452307000111-1-000016/2026",
-    "03452307000111-1-000022/2026",
-    "03501574000131-1-000006/2026",
-    "03501574000131-1-000008/2026",
-    "03501574000131-1-000030/2026",
-    "03501574000131-1-000035/2026",
-    "03505013000100-1-000060/2026",
-    "03681582000107-1-000128/2025",
-    "03980919000187-1-000017/2026",
-    "05443531000172-1-000032/2026",
-    "10411736000106-1-000001/2026",
-    "10474017000134-1-000003/2026",
-    "11084263000142-1-000002/2026",
-    "11095923000190-1-000016/2026",
-    "11443806000170-1-000015/2026",
-    "11970135000104-1-000003/2026",
-    "13034603000156-1-000024/2026",
-    "13034603000156-1-000035/2026",
-    "13790575000105-1-000007/2026",
-    "13790575000105-1-000012/2026",
-    "13996218000190-1-000012/2025",
-    "14540893000172-1-000001/2024",
-    "14788679000130-1-000001/2026",
-    "14788679000130-1-000002/2026",
-    "14795993000140-1-000001/2026",
-    "15361282000120-1-000001/2025",
-    "15389588000194-1-000040/2026",
-    "15389596000130-1-000081/2026",
-    "15452783000111-1-000004/2025",
-    "17701982000141-1-000007/2026",
-    "24651200000172-1-000139/2026",
-    "37198728000180-1-000002/2026",
-    "37226644000102-1-000010/2026",
-    "37226644000102-1-000126/2026",
-    "43014809000185-1-000004/2026"
+    "02585924000122-1-000825/2026",
+    "03107539000132-1-000018/2026",
+    "03107539000132-1-000127/2026",
+    "03155900000104-1-000128/2026",
+    "03155934000190-1-000018/2026",
+    "03155934000190-1-000088/2026",
+    "03156999000150-1-000090/2025",
+    "03173317000118-1-000108/2026",
+    "03236066000173-1-000030/2026",
+    "03236066000173-1-000034/2026",
+    "03330453000174-1-000248/2025",
+    "03342920000186-1-000088/2026",
+    "03342938000188-1-000099/2026",
+    "03342938000188-1-000159/2026",
+    "03434792000109-1-000107/2026",
+    "03501509000106-1-000133/2026",
+    "03501574000131-1-000083/2026",
+    "03563335000106-1-000017/2026",
+    "03575727000195-1-000005/2026",
+    "03575875000100-1-000043/2026",
+    "03575875000100-1-000097/2026",
+    "03681582000107-1-000009/2026",
+    "03903176000141-1-000062/2026",
+    "03921822000101-1-000003/2026",
+    "03980919000187-1-000008/2026",
+    "03980919000187-1-000023/2026",
+    "04193294000176-1-000006/2026",
+    "04228734000183-1-000060/2026",
+    "04589955000187-1-000006/2026",
+    "04589955000187-1-000020/2026",
+    "08797960000136-1-000008/2026",
+    "10836939000144-1-000044/2026",
+    "11095923000190-1-000017/2026",
+    "11443794000184-1-000003/2026",
+    "13736496000108-1-000001/2026",
+    "13790575000105-1-000008/2026",
+    "13823697000142-1-000023/2026",
+    "13823697000142-1-000024/2026",
+    "13921551000130-1-000002/2026",
+    "14004655000142-1-000009/2026",
+    "15316822000153-1-000009/2026",
+    "15386444000184-1-000036/2024",
+    "15389596000130-1-000079/2026",
+    "15389596000130-1-000192/2025",
+    "15410152000130-1-000008/2026",
+    "15452981000185-1-000009/2026",
+    "15479751000100-1-000036/2026",
+    "15487793000192-1-000005/2026",
+    "20835263000128-1-000002/2026",
+    "23108791000173-1-000018/2025"
    ],
    "registrosAbrangidos": 50,
    "hashes": {
-    "03015475000140-1-000032/2026": "0c675f00c8b2",
-    "03015475000140-1-000139/2025": "e64db00fbffc",
-    "03073673000160-1-000043/2026": "222358fc5853",
-    "03155934000190-1-000117/2026": "ffb0a9ea5d21",
-    "03155934000190-1-000197/2025": "40d5d54a8597",
-    "03156999000150-1-000015/2026": "ddb842f80458",
-    "03173317000118-1-000061/2026": "b7a0f9dd8b45",
-    "03184041000173-1-000101/2026": "50887bc8a54a",
-    "03184066000177-1-000002/2026": "502ea4789679",
-    "03184066000177-1-000111/2026": "773763cc8790",
-    "03216036000103-1-000012/2025": "284028461e38",
-    "03342920000186-1-000214/2024": "c07bb208274e",
-    "03343118000100-1-000054/2026": "a1aa30574cc1",
-    "03434792000109-1-000173/2025": "ad92d8a59d06",
-    "03452299000103-1-000064/2026": "d8d96829a697",
-    "03452307000111-1-000016/2026": "09f0117218db",
-    "03452307000111-1-000022/2026": "c1747ba8f4a9",
-    "03501574000131-1-000006/2026": "bb19756e18d5",
-    "03501574000131-1-000008/2026": "26020e00758e",
-    "03501574000131-1-000030/2026": "459c487def1d",
-    "03501574000131-1-000035/2026": "594aa20841dc",
-    "03505013000100-1-000060/2026": "d3769397de31",
-    "03681582000107-1-000128/2025": "a9eb47e3d2b1",
-    "03980919000187-1-000017/2026": "48a41e75cc45",
-    "05443531000172-1-000032/2026": "b4d4644ddd63",
-    "10411736000106-1-000001/2026": "9e588eecd152",
-    "10474017000134-1-000003/2026": "c032356bb341",
-    "11084263000142-1-000002/2026": "cb94f69fd17c",
-    "11095923000190-1-000016/2026": "dab310b0de8c",
-    "11443806000170-1-000015/2026": "ed58af65b40f",
-    "11970135000104-1-000003/2026": "804b7d49acf3",
-    "13034603000156-1-000024/2026": "f747ea763010",
-    "13034603000156-1-000035/2026": "d24ed1659683",
-    "13790575000105-1-000007/2026": "5b818360407e",
-    "13790575000105-1-000012/2026": "4133b25ea481",
-    "13996218000190-1-000012/2025": "24dc86824385",
-    "14540893000172-1-000001/2024": "b870b05df5bb",
-    "14788679000130-1-000001/2026": "695b79f3dcb1",
-    "14788679000130-1-000002/2026": "2eb541ee30ef",
-    "14795993000140-1-000001/2026": "b9a854fa2e1e",
-    "15361282000120-1-000001/2025": "1e129601baf0",
-    "15389588000194-1-000040/2026": "d86f1e6beb93",
-    "15389596000130-1-000081/2026": "9abc1050c1f7",
-    "15452783000111-1-000004/2025": "bd4b238d38ec",
-    "17701982000141-1-000007/2026": "e22ece7a8843",
-    "24651200000172-1-000139/2026": "f0f02780f485",
-    "37198728000180-1-000002/2026": "6a01d94beda9",
-    "37226644000102-1-000010/2026": "7a31f2739200",
-    "37226644000102-1-000126/2026": "6bc5d2052df0",
-    "43014809000185-1-000004/2026": "cca56b22fb94"
+    "02585924000122-1-000825/2026": "a02c2157230a",
+    "03107539000132-1-000018/2026": "f6c1ac6d02af",
+    "03107539000132-1-000127/2026": "e911a980c01f",
+    "03155900000104-1-000128/2026": "cc133fc276b8",
+    "03155934000190-1-000018/2026": "109b839f5bd5",
+    "03155934000190-1-000088/2026": "eafb465d2422",
+    "03156999000150-1-000090/2025": "91d268e04d79",
+    "03173317000118-1-000108/2026": "8dc4ebb92df9",
+    "03236066000173-1-000030/2026": "279bd26d9c5f",
+    "03236066000173-1-000034/2026": "095dcd70c01f",
+    "03330453000174-1-000248/2025": "8a0862969dc9",
+    "03342920000186-1-000088/2026": "26f85ab98e3c",
+    "03342938000188-1-000099/2026": "2bf148580c15",
+    "03342938000188-1-000159/2026": "23d1b62cff14",
+    "03434792000109-1-000107/2026": "f67e1346799c",
+    "03501509000106-1-000133/2026": "42d3d2e4fe5b",
+    "03501574000131-1-000083/2026": "5f0c440df920",
+    "03563335000106-1-000017/2026": "d7f51f127c92",
+    "03575727000195-1-000005/2026": "3208c83ae9b6",
+    "03575875000100-1-000043/2026": "32818f25914d",
+    "03575875000100-1-000097/2026": "1b8312fb308c",
+    "03681582000107-1-000009/2026": "be5649921012",
+    "03903176000141-1-000062/2026": "e13ad41488b9",
+    "03921822000101-1-000003/2026": "0f2ee3f4610f",
+    "03980919000187-1-000008/2026": "b35adbdc7b51",
+    "03980919000187-1-000023/2026": "9f6ad3740abd",
+    "04193294000176-1-000006/2026": "4d833a809af7",
+    "04228734000183-1-000060/2026": "e7974565bd18",
+    "04589955000187-1-000006/2026": "8e7127194961",
+    "04589955000187-1-000020/2026": "56ca7738f0d1",
+    "08797960000136-1-000008/2026": "ddbf0355e692",
+    "10836939000144-1-000044/2026": "667d3f998af6",
+    "11095923000190-1-000017/2026": "23a2486dfbf9",
+    "11443794000184-1-000003/2026": "47233bf254b4",
+    "13736496000108-1-000001/2026": "a5254047740b",
+    "13790575000105-1-000008/2026": "324e469091c6",
+    "13823697000142-1-000023/2026": "be6284e83972",
+    "13823697000142-1-000024/2026": "d338ab7135ef",
+    "13921551000130-1-000002/2026": "d77a3ed82b6c",
+    "14004655000142-1-000009/2026": "ea126324cf0b",
+    "15316822000153-1-000009/2026": "917bb0021101",
+    "15386444000184-1-000036/2024": "bac2d059c7a3",
+    "15389596000130-1-000079/2026": "9ff700594189",
+    "15389596000130-1-000192/2025": "4147129788de",
+    "15410152000130-1-000008/2026": "603b57e26629",
+    "15452981000185-1-000009/2026": "020b1258f011",
+    "15479751000100-1-000036/2026": "088e1fd70cef",
+    "15487793000192-1-000005/2026": "394ddd2ed288",
+    "20835263000128-1-000002/2026": "ef0a5de07769",
+    "23108791000173-1-000018/2025": "e4fffbee01ec"
    },
-   "coletaRunId": "46328545530",
-   "duracaoSeg": 270
+   "coletaRunId": "46354388304",
+   "duracaoSeg": 268
   },
   "votacoes": {
    "resultado": "confere",
-   "em": "2026-11-29T20:52:01",
+   "em": "2026-11-30T01:10:21",
    "metodo": "API da Câmara (/votacoes/{id}/votos): todas as votações nominais do ano; item = voto de um deputado de MS (100 = igual ao site, 0 = diferente)",
    "fonteUrl": "https://dadosabertos.camara.leg.br/",
    "conferidos": 1104,
@@ -4590,12 +4609,12 @@
    "registrosAbrangidos": 138,
    "registrosConferidosUmAUm": 138,
    "registrosPorTotais": 0,
-   "coletaRunId": "46328545530",
-   "duracaoSeg": 56
+   "coletaRunId": "46354388304",
+   "duracaoSeg": 62
   },
   "producao": {
    "resultado": "confere",
-   "em": "2026-11-29T20:52:01",
+   "em": "2026-11-30T01:10:21",
    "metodo": "Câmara (/proposicoes, filtro de tipo na API) e Senado (/processo do autor): nº de projetos de cada parlamentar de MS desde 01/02/2023",
    "fonteUrl": "https://dadosabertos.camara.leg.br/",
    "conferidos": 11,
@@ -4742,12 +4761,12 @@
    },
    "naoAchadosNaFonte": 0,
    "casadosHoje": 1114,
-   "coletaRunId": "46328545530",
-   "duracaoSeg": 12
+   "coletaRunId": "46354388304",
+   "duracaoSeg": 16
   },
   "judiciario": {
    "resultado": "confere",
-   "em": "2026-11-29T20:52:01",
+   "em": "2026-11-30T01:10:21",
    "metodo": "DadosJusBr (contracheques do TJMS enviados ao CNJ, 09/2026): nº de magistrados ativos e soma do subsídio",
    "fonteUrl": "https://dadosjusbr.org/",
    "conferidos": 2,
@@ -4781,15 +4800,15 @@
     "soma do subsídio"
    ],
    "registrosAbrangidos": 227,
-   "coletaRunId": "46328545530",
+   "coletaRunId": "46354388304",
    "duracaoSeg": 0
   },
   "entidades": {
    "resultado": "confere",
-   "em": "2026-11-29T20:52:01",
+   "em": "2026-11-30T01:10:21",
    "metodo": "cadastro CNPJ (minhareceita.org): todas as entidades; item = abertura, município ou situação cadastral (100 = igual ao site, 0 = diferente)",
    "fonteUrl": "https://minhareceita.org/",
-   "conferidos": 2874,
+   "conferidos": 2883,
    "divergentes": [],
    "comparados": [
     {
@@ -5517,12 +5536,12 @@
    "nota": " 7 entidade(s) sem dados cadastrais no site (a coleta do cadastro não as alcança): não conferidas.",
    "granularidade": "registro",
    "unidade": "entidade (abertura, município e situação cadastral)",
-   "unidadesBase": 965,
-   "registrosBase": 965,
+   "unidadesBase": 968,
+   "registrosBase": 968,
    "selecao": "todas as entidades da base (reconsulta total)",
    "responsavel": "validar_fontes.py — conferência automática do robô diário (consulta própria à fonte, independente da coleta)",
    "metodologia": "ICP 2.0",
-   "unidadesConferidas": 958,
+   "unidadesConferidas": 961,
    "idsConferidos": [
     "00067968000135",
     "00074315000183",
@@ -5588,6 +5607,7 @@
     "01052173000116",
     "01068010000121",
     "01080219000100",
+    "01081160000175",
     "01081161000110",
     "01103621000163",
     "01103696000144",
@@ -6009,6 +6029,7 @@
     "12360396000167",
     "12625953000124",
     "12626009000191",
+    "12627185000148",
     "12627233000106",
     "12627364000185",
     "12627588000197",
@@ -6364,6 +6385,7 @@
     "36501352000178",
     "36607374000117",
     "36762730000177",
+    "36796688000105",
     "36797009000112",
     "36809598000101",
     "36817104000130",
@@ -6483,7 +6505,7 @@
     "97387534000154",
     "97519714000142"
    ],
-   "registrosAbrangidos": 958,
+   "registrosAbrangidos": 961,
    "hashes": {
     "00067968000135": "9c3b9510235b",
     "00074315000183": "424bcef71c63",
@@ -6549,6 +6571,7 @@
     "01052173000116": "fc9aeb56ec0c",
     "01068010000121": "ecf62868f0c1",
     "01080219000100": "4a4eed365217",
+    "01081160000175": "b1ee3cf689b1",
     "01081161000110": "65e0f4db2a22",
     "01103621000163": "242827f9ad77",
     "01103696000144": "132f9b809fca",
@@ -6970,6 +6993,7 @@
     "12360396000167": "94ea9d5c76e4",
     "12625953000124": "d38be1964bb7",
     "12626009000191": "8b69904d5e12",
+    "12627185000148": "880edd53bf72",
     "12627233000106": "8776ef75b9f1",
     "12627364000185": "33468413cee2",
     "12627588000197": "97e63a876672",
@@ -7325,6 +7349,7 @@
     "36501352000178": "df8218ddbe98",
     "36607374000117": "9b6da1214451",
     "36762730000177": "d2d322d6b8b2",
+    "36796688000105": "c9b822d31e9b",
     "36797009000112": "403b3e052b25",
     "36809598000101": "a72fc6788a96",
     "36817104000130": "3960e052defc",
@@ -7453,12 +7478,12 @@
     "44056192000123",
     "70366828000143"
    ],
-   "coletaRunId": "46328545530",
-   "duracaoSeg": 49
+   "coletaRunId": "46354388304",
+   "duracaoSeg": 88
   },
   "obras": {
    "resultado": "confere",
-   "em": "2026-11-29T20:52:01",
+   "em": "2026-11-30T01:10:21",
    "metodo": "portal do Estado (contratos de obras, ContratosEkronos): reconsulta de todas as obras do site; item = valor, situação, empresa, datas, % executado e dias aditados/paralisados (100 = igual, 0 = diferente)",
    "fonteUrl": "https://www.transparencia.ms.gov.br/",
    "conferidos": 2367,
@@ -8729,12 +8754,12 @@
    "registrosConferidosUmAUm": 263,
    "registrosPorTotais": 0,
    "independencia": "reconsulta na mesma fonte (portal do Estado) — confirma a leitura, não é fonte independente",
-   "coletaRunId": "46328545530",
-   "duracaoSeg": 75
+   "coletaRunId": "46354388304",
+   "duracaoSeg": 71
   },
   "publicidade": {
    "resultado": "confere",
-   "em": "2026-11-29T20:52:01",
+   "em": "2026-11-30T01:10:21",
    "metodo": "portal do Estado (pagamentos do ano por credor) e SIG-Transparência da Prefeitura (empenhos de publicidade): pago e empenhado de cada agência no Estado; empenhado de cada empenho na Prefeitura",
    "fonteUrl": "https://www.transparencia.ms.gov.br/",
    "conferidos": 40,
@@ -9020,12 +9045,12 @@
     "SIG-Transparência da Prefeitura de Campo Grande"
    ],
    "independencia": "reconsulta na mesma fonte (portal do Estado e SIG da Prefeitura) — confirma a leitura, não é fonte independente",
-   "coletaRunId": "46328545530",
-   "duracaoSeg": 9
+   "coletaRunId": "46354388304",
+   "duracaoSeg": 14
   },
   "eleicoes": {
    "resultado": "confere",
-   "em": "2026-11-29T20:52:01",
+   "em": "2026-11-30T01:10:21",
    "metodo": "DivulgaCand do TSE: cada eleito de MS em 2026 — nome completo, partido, cargo, situação e total de bens (100 = igual, 0 = diferente)",
    "fonteUrl": "https://divulgacandcontas.tse.jus.br/",
    "conferidos": 175,
@@ -9847,8 +9872,8 @@
     }
    },
    "independencia": "DivulgaCand do TSE: outro serviço do mesmo órgão (a coleta usa os arquivos de dados abertos do TSE) — confirma os dados da candidatura, não é fonte independente do TSE",
-   "coletaRunId": "46328545530",
-   "duracaoSeg": 12
+   "coletaRunId": "46354388304",
+   "duracaoSeg": 15
   },
   "emendas": {
    "resultado": "confere",
@@ -10379,7 +10404,7 @@
   },
   "contratos-cg": {
    "resultado": "confere",
-   "em": "2026-11-29T20:52:01",
+   "em": "2026-11-30T01:10:21",
    "metodo": "SIG-Transparência da Prefeitura (consulta de contratos do ano): contrato a contrato — valor, situação, fornecedor e objeto (100 = igual, 0 = diferente)",
    "fonteUrl": "https://sig-transparencia.campogrande.ms.gov.br/contratos/consulta",
    "conferidos": 1428,
@@ -11838,7 +11863,7 @@
    "registrosConferidosUmAUm": 357,
    "registrosPorTotais": 0,
    "independencia": "reconsulta na mesma fonte (SIG-Transparência da Prefeitura) — confirma a leitura, não é fonte independente",
-   "coletaRunId": "46328545530",
+   "coletaRunId": "46354388304",
    "duracaoSeg": 2
   }
  }
