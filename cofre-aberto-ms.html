@@ -1483,24 +1483,8 @@ table.notes-table tr:hover td{background:var(--surface-2);}
 
   <!-- ===================== CÂMARAS MUNICIPAIS DO INTERIOR DE MS ===================== -->
   <section class="tabpanel" id="tab-camaras-ms">
-    <div class="hero">
-      <div class="hero-label">Expansão · Câmaras Municipais do interior de MS</div>
-      <div class="hero-desc">
-        As 20 maiores cidades de MS além de Campo Grande, cada uma com um sistema de transparência
-        diferente (Fiorilli, SAPL, Betha, Megasoft, Quality Sistemas...). Estamos adicionando dados
-        progressivamente — cidades sem dados ainda mostram link direto para o portal oficial da câmara.
-      </div>
-    </div>
-
-    <div class="section">
-      <div class="section-head">
-        <h2 class="section-title">Câmaras cobertas (<span id="camaras-ms-total">20</span>)</h2>
-      </div>
-      <div class="section-note">Clique numa câmara para abrir a página dela: vereadores, diárias e gastos quando já coletados, ou o aviso de que os dados ainda não foram coletados. <a href="/camara-municipal/">Todas as câmaras de MS →</a></div>
-      <div id="grid-camaras-ms" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:14px"></div>
-    </div>
-
-    <div class="detail-panel" id="detail-camara-cidade"></div>
+    <iframe class="aba-pagina" data-src="camara-municipal/" title="Câmaras de MS"></iframe>
+    <p class="aba-pagina-abrir"><a href="camara-municipal/" target="_blank" rel="noopener">Abrir Câmaras de MS em página própria ↗</a></p>
   </section>
 
   <!-- ===================== JUDICIÁRIO MS (TRT24) ===================== -->
@@ -4003,88 +3987,6 @@ function renderDeputadosEstaduais(data) {
   });
 }
 
-// ===================== RENDER CÂMARAS MS (INTERIOR) =====================
-// As 20 maiores cidades de MS fora Campo Grande. "dadosUrl" só existe para
-// cidades já automatizadas — as demais mostram card "Em breve" com link
-// direto pro portal oficial da própria câmara.
-const CAMARAS_MS_LISTA = [
-  { cidade: "Dourados", portal: "https://www.camaradourados.ms.gov.br/", sistema: "SAPL/Interlegis", dadosUrl: "dados/camaras/dourados.json" },
-  { cidade: "Três Lagoas", portal: "https://cmtls.ms.gov.br/", sistema: "Fiorilli SCPI 9.0", dadosUrl: "dados/camaras/tres-lagoas.json" },
-  { cidade: "Corumbá", portal: "https://camaracorumba.ms.gov.br/", sistema: "Fiorilli SCPI 9.0", dadosUrl: "dados/camaras/corumba.json" },
-  { cidade: "Ponta Porã", portal: "https://www.camarapontapora.ms.gov.br/", sistema: "Fiorilli SCPI 9.0", dadosUrl: "dados/camaras/ponta-pora.json" },
-  { cidade: "Naviraí", portal: "https://www.cmnavirai.com.br/", sistema: "Sistema próprio (PHP)" },
-  { cidade: "Nova Andradina", portal: "https://www.novaandradina.ms.leg.br/", sistema: "SAPL + Betha Cloud" },
-  { cidade: "Maracaju", portal: "https://www.camarademaracaju.ms.gov.br/", sistema: "Instar Tecnologia" },
-  { cidade: "Sidrolândia", portal: "https://camarasidrolandia.ms.gov.br/", sistema: "Fiorilli SCPI 9.0", dadosUrl: "dados/camaras/sidrolandia.json" },
-  { cidade: "Aquidauana", portal: "https://cmaquidauana.ms.gov.br/", sistema: "Fiorilli SCPI 9.0", semDados: true, notaSemDados: "A API pública desta câmara está fora do ar (folha de pagamento) ou não identifica vereadores nos registros de diárias. Sem dados coletáveis no momento — consulte o portal oficial." },
-  { cidade: "Coxim", portal: "https://www.camaracoxim.ms.gov.br/", sistema: "Fiorilli SCPI 9.0 + Superlegis", dadosUrl: "dados/camaras/coxim.json" },
-  { cidade: "Rio Brilhante", portal: "https://www.camarariobrilhante.ms.gov.br/", sistema: "Betha Cloud" },
-  { cidade: "Jardim", portal: "https://camaramunicipaldejardim.ms.gov.br/", sistema: "Fiorilli SCPI 9.0 + LegisSuper", dadosUrl: "dados/camaras/jardim.json" },
-  { cidade: "Chapadão do Sul", portal: "https://www.camarachapadaodosul.ms.gov.br/", sistema: "Fiorilli SCPI 9.0", dadosUrl: "dados/camaras/chapadao-do-sul.json" },
-  { cidade: "Bonito", portal: "https://camarabonito.ms.gov.br/", sistema: "Fiorilli SCPI 9.0 + LegisSuper", dadosUrl: "dados/camaras/bonito.json" },
-  { cidade: "Paranaíba", portal: "https://cmparanaiba.ms.gov.br/", sistema: "Webline + Fiorilli SCPI 9.0", dadosUrl: "dados/camaras/paranaiba.json" },
-  { cidade: "Sonora", portal: "https://camarasonora.ms.gov.br/", sistema: "Fiorilli SCPI 9.0", dadosUrl: "dados/camaras/sonora.json" },
-  { cidade: "Aparecida do Taboado", portal: "https://camaraaparecidadotaboado.ms.gov.br/", sistema: "Quality Sistemas" },
-  { cidade: "Ribas do Rio Pardo", portal: "https://www.ribasdoriopardo.ms.leg.br/", sistema: "SAPL + Fiorilli SCPI 9.0", dadosUrl: "dados/camaras/ribas-do-rio-pardo.json" },
-  { cidade: "Anastácio", portal: "https://camaraanastacio.ms.gov.br/", sistema: "Megasoft" },
-  { cidade: "Miranda", portal: "https://camaramiranda.ms.gov.br/", sistema: "Quality Sistemas" },
-  { cidade: "Itaporã", portal: "https://camaraitapora.ms.gov.br/", sistema: "Fiorilli SCPI 9.0", dadosUrl: "dados/camaras/itapora.json" },
-  { cidade: "Bataguassu", portal: "https://cmbataguassu.ms.gov.br/", sistema: "Fiorilli SCPI 9.0" },
-  { cidade: "Ivinhema", portal: "https://www.camaraivinhema.ms.gov.br/", sistema: "Fiorilli SCPI 9.0" },
-  { cidade: "São Gabriel do Oeste", portal: "https://camarasgo.ms.gov.br/", sistema: "Fiorilli SCPI 9.0", dadosUrl: "dados/camaras/sao-gabriel-do-oeste.json" },
-  { cidade: "Amambai", portal: "https://www.amambai.ms.leg.br/", sistema: "SAPL/Interlegis" },
-  { cidade: "Bela Vista", portal: "https://www.camarabelavista.ms.gov.br/", sistema: "A identificar" },
-  { cidade: "Coronel Sapucaia", portal: "https://www.camarasapucaia.ms.gov.br/", sistema: "Fiorilli SCPI 9.0", semDados: true, notaSemDados: "Instância Fiorilli localizada, mas o endpoint público retorna erro interno do servidor (500) — investigação em andamento." },
-  { cidade: "Iguatemi", portal: "https://www.camaraiguatemi.ms.gov.br/", sistema: "Fiorilli SCPI 9.0", dadosUrl: "dados/camaras/iguatemi.json" },
-  { cidade: "Paranhos", portal: "https://www.camaraparanhos.ms.gov.br/", sistema: "Fiorilli SCPI 9.0", dadosUrl: "dados/camaras/paranhos.json" },
-  { cidade: "Brasilândia", portal: "https://www.cmbras.ms.gov.br/", sistema: "Fiorilli SCPI 9.0", dadosUrl: "dados/camaras/brasilandia.json" },
-  { cidade: "Sete Quedas", portal: "https://www.camarasetequedas.ms.gov.br/", sistema: "A identificar" },
-  { cidade: "Aral Moreira", portal: "https://www.aralmoreira.ms.leg.br/", sistema: "A identificar" },
-  { cidade: "Glória de Dourados", portal: "https://camaragloriadedourados.ms.gov.br/", sistema: "Fiorilli SCPI 9.0", dadosUrl: "dados/camaras/gloria-de-dourados.json" },
-  { cidade: "Guia Lopes da Laguna", portal: "https://camaraguialopesdalaguna.ms.gov.br/", sistema: "Fiorilli SCPI 9.0", semDados: true, notaSemDados: "Instância Fiorilli localizada, mas o endpoint público retorna erro interno do servidor (500) — investigação em andamento." },
-  { cidade: "Inocência", portal: "https://camarainocencia.ms.gov.br/", sistema: "A identificar" },
-  { cidade: "Selvíria", portal: "https://camaraselviria.ms.gov.br/", sistema: "Fiorilli SCPI 9.0", dadosUrl: "dados/camaras/selviria.json" },
-  { cidade: "Juti", portal: "https://camarajuti.ms.gov.br/", sistema: "Fiorilli SCPI 9.0", semDados: true, notaSemDados: "Portal de transparência fora do ar no diagnóstico de 02/12/2026. O robô tenta de novo a cada coleta diária." },
-  { cidade: "Pedro Gomes", portal: "https://camarapedrogomes.ms.gov.br/", sistema: "Fiorilli SCPI 9.0", dadosUrl: "dados/camaras/pedro-gomes.json" },
-  { cidade: "Terenos", portal: "https://camaraterenos.ms.gov.br/", sistema: "Quality Sistemas", semDados: true, notaSemDados: "Sistema identificado (Quality Sistemas), mas o módulo de despesas está com os serviços suspensos temporariamente em toda a plataforma do fornecedor — não é um problema específico desta cidade." },
-  { cidade: "Água Clara", portal: "https://www.aguaclara.ms.leg.br/", sistema: "Quality Sistemas", semDados: true, notaSemDados: "Sistema identificado (Quality Sistemas), mas o módulo de despesas está com os serviços suspensos temporariamente em toda a plataforma do fornecedor — não é um problema específico desta cidade." },
-  { cidade: "Dois Irmãos do Buriti", portal: "https://www.camaradoisirmaosdoburiti.ms.gov.br/", sistema: "Quality Sistemas", semDados: true, notaSemDados: "Sistema identificado (Quality Sistemas), mas o módulo de despesas está com os serviços suspensos temporariamente em toda a plataforma do fornecedor — não é um problema específico desta cidade." },
-  { cidade: "Angélica", portal: "https://camaraangelica.ms.gov.br/", sistema: "Quality Sistemas", semDados: true, notaSemDados: "Sistema identificado (Quality Sistemas), mas o módulo de despesas está com os serviços suspensos temporariamente em toda a plataforma do fornecedor — não é um problema específico desta cidade." },
-  { cidade: "Antônio João", portal: "https://www.antoniojoao.ms.leg.br/", sistema: "Quality Sistemas", semDados: true, notaSemDados: "Sistema identificado (Quality Sistemas), mas o módulo de despesas está com os serviços suspensos temporariamente em toda a plataforma do fornecedor — não é um problema específico desta cidade." },
-  { cidade: "Cassilândia", portal: "https://www.cassilandia.ms.leg.br/", sistema: "Fiorilli SCPI 9.0", dadosUrl: "dados/camaras/cassilandia.json" },
-  { cidade: "Eldorado", portal: "https://camaraeldorado.ms.gov.br/", sistema: "Fiorilli SCPI 9.0", dadosUrl: "dados/camaras/eldorado.json" },
-  { cidade: "Jaraguari", portal: "https://camarajaraguari.ms.gov.br/", sistema: "Fiorilli SCPI 9.0", semDados: true, notaSemDados: "Portal de transparência fora do ar no diagnóstico de 02/12/2026. O robô tenta de novo a cada coleta diária." }
-];
-
-function renderCamarasMS() {
-  const grid = document.getElementById("grid-camaras-ms");
-  const panel = document.getElementById("detail-camara-cidade");
-  document.getElementById("camaras-ms-total").textContent = CAMARAS_MS_LISTA.length;
-  heroStats("camaras-ms", [[CAMARAS_MS_LISTA.length, "câmaras acompanhadas"], [CAMARAS_MS_LISTA.filter(c => c.dadosUrl).length, "com dados coletados"],
-    [CAMARAS_MS_LISTA.filter(c => c.semDados).length, "sem dados abertos"], [CAMARAS_MS_LISTA.filter(c => !c.dadosUrl && !c.semDados).length, "em breve"]]);
-
-  const slugCam = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-  grid.innerHTML = CAMARAS_MS_LISTA.map((c, i) => `
-    <div class="card card-pad clickable" data-idx="${i}" data-href="/camara-municipal/${slugCam(c.cidade)}/" style="cursor:pointer">
-      <div style="display:flex;justify-content:space-between;align-items:start;gap:8px;margin-bottom:8px">
-        <b style="font-size:.95rem">${c.cidade}</b>
-        ${c.dadosUrl
-          ? `<span class="badge-novo" style="background:rgba(45,212,160,.12);border-color:rgba(45,212,160,.3);color:var(--positive)">✅ Dados</span>`
-          : c.semDados
-          ? `<span class="badge-novo" style="background:rgba(255,90,90,.1);border-color:rgba(255,90,90,.3);color:#ff8a8a">⚠️ Sem dados</span>`
-          : `<span class="badge-novo" style="background:rgba(245,200,66,.1);border-color:rgba(245,200,66,.3);color:var(--amber)">🔜 Em breve</span>`}
-      </div>
-      <p class="section-note" style="margin-bottom:10px">${c.sistema}</p>
-      ${c.semDados ? `<p class="section-note" style="margin-bottom:10px;font-size:.72rem;opacity:.75">${c.notaSemDados}</p>` : ""}
-      <a href="/camara-municipal/${slugCam(c.cidade)}/" style="font-size:.78rem;margin-right:12px" onclick="event.stopPropagation()">Página da câmara →</a>
-      <a href="${c.portal}" target="_blank" rel="noopener" style="font-size:.78rem" onclick="event.stopPropagation()">Portal oficial ↗</a>
-    </div>
-  `).join("");
-
-  // 02/12/2026: cada câmara tem página própria (/camara-municipal/<cidade>/, com botão Voltar que traz de volta para cá)
-  grid.querySelectorAll(".card[data-href]").forEach(card => card.addEventListener("click", () => { location.href = card.dataset.href; }));
-}
-
 const FONTE_TRIBUNAL = {
   "TRT24": "TRT24 — Tribunal Regional do Trabalho de MS",
   "TRE-MS": "TRE-MS — Tribunal Regional Eleitoral de MS",
@@ -4283,140 +4185,6 @@ function renderDetalheMagistrado(m, panel) {
   `;
   panel.classList.add("active");
   panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
-}
-
-function renderDetalheCamaraCidade(d, panel) {
-  const vereadores = d.vereadores || [];
-  const anoRef = new Date().getFullYear();
-  const temFinanceiro = vereadores.some(v => v.subsidioMensal != null || v[`totalDiarias${anoRef}`] != null);
-  const temDiarias = vereadores.some(v => (v.diarias || []).length);
-  const inst = d.despesasInstitucionais;
-
-  const tabelaFinanceira = () => {
-    const temSubsidio = vereadores.some(v => v.subsidioMensal != null);
-    return `
-    <table class="notes-table">
-      <thead><tr>
-        <th></th>
-        <th>Nome</th>
-        ${temSubsidio ? `<th class="num">Subsídio mensal</th>` : ""}
-        <th class="num">Diárias ${anoRef}</th>
-        <th class="num"># Diárias</th>
-      </tr></thead>
-      <tbody>
-        ${vereadores.map((v, i) => `
-          <tr class="${(v.diarias || []).length ? "clickable" : ""}" data-vidx="${i}">
-            <td>${avatarHTML(v.nome, v.foto, "avatar")}</td>
-            <td>${v.nome}${v.referenciaFolha ? `<div style="font-size:.7rem;opacity:.6">${v.referenciaFolha}</div>` : ""}</td>
-            ${temSubsidio ? `<td class="num">${v.subsidioMensal != null ? formatBRL(v.subsidioMensal) : "—"}</td>` : ""}
-            <td class="num">${v[`totalDiarias${anoRef}`] != null ? formatBRL(v[`totalDiarias${anoRef}`]) : "—"}</td>
-            <td class="num">${v[`numDiarias${anoRef}`] ?? "—"}</td>
-          </tr>`).join("")}
-      </tbody>
-    </table>
-    ${temDiarias ? `<p class="section-note" style="margin:8px 0 0">Clique num vereador com diárias para ver o detalhamento (data e descrição de cada viagem).</p>` : ""}
-    <div id="camara-vereador-diarias"></div>`;
-  };
-
-  const tabelaLegislativa = () => `
-    <table class="notes-table">
-      <thead><tr><th></th><th>Nome</th><th>Partido</th><th>Contato</th></tr></thead>
-      <tbody>
-        ${vereadores.map(v => `
-          <tr>
-            <td>${avatarHTML(v.nome, v.foto, "avatar")}</td>
-            <td>${v.urlPerfil ? `<a href="${v.urlPerfil}" target="_blank">${v.nome}</a>` : v.nome}</td>
-            <td>${v.partido || "—"}</td>
-            <td style="font-size:.78rem">${v.email || "—"}</td>
-          </tr>`).join("")}
-      </tbody>
-    </table>`;
-
-  const secaoInstitucional = () => {
-    if (!inst || !inst.despesas?.length) return "";
-    const max = Math.max(...Object.values(inst.porCategoria || {}), 1);
-    const top20 = inst.despesas.slice(0, 20);
-    return `
-      <div class="subhead">Despesas institucionais da Câmara (${anoRef})</div>
-      <p class="section-note">Gasto da Câmara como instituição — não é possível atribuir a um vereador específico (folha de funcionários, contratos, fornecedores etc.).</p>
-      <div class="stat-grid" style="margin:12px 0">
-        <div class="stat-card alt">
-          <p class="stat-label">Total pago (${anoRef})</p>
-          <p class="stat-value">${formatCompact(inst.totalGeral)}</p>
-          <p class="stat-note">${inst.totalNotas} empenhos</p>
-        </div>
-      </div>
-      <div class="bar-list" style="margin-bottom:16px">
-        ${Object.entries(inst.porCategoria).slice(0, 8).map(([cat, val]) => `
-          <div class="bar-list-row">
-            <div class="bar-list-label" title="${cat}">${cat}</div>
-            <div class="bar-list-track"><div class="bar-list-fill positive" style="width:${(val/max*100).toFixed(1)}%"></div></div>
-            <div class="bar-list-value">${formatCompact(val)}</div>
-          </div>`).join("")}
-      </div>
-      <table class="notes-table">
-        <thead><tr><th>Data</th><th>Fornecedor</th><th>Categoria</th><th class="num">Valor</th></tr></thead>
-        <tbody>
-          ${top20.map(e => `
-            <tr>
-              <td style="white-space:nowrap">${formatDate(e.data)}</td>
-              <td>${e.fornecedor || "—"}${e.descricao ? `<div style="font-size:.7rem;opacity:.6">${e.descricao}</div>` : ""}</td>
-              <td style="font-size:.78rem">${e.categoria}</td>
-              <td class="num">${formatBRL(e.valor)}</td>
-            </tr>`).join("")}
-        </tbody>
-      </table>
-      <p class="section-note" style="margin-top:8px;opacity:.6">Mostrando as 20 maiores despesas de ${inst.totalNotas} empenhos no ano.</p>
-    `;
-  };
-
-  panel.innerHTML = `
-    <div class="detail-header">
-      <div class="detail-header-text">
-        <h3>Câmara Municipal de ${d.cidade}</h3>
-        <div class="detail-meta">${d.sistema} · ${vereadores.length} vereadores · <a href="${d.portalOficial}" target="_blank">portal oficial →</a></div>
-      </div>
-    </div>
-    ${(() => {
-      // Aviso de dado antigo: o portal da câmara pode ter saído do ar ou mudado de endereço
-      const dias = d.ultimaAtualizacao ? Math.floor((Date.now() - new Date(d.ultimaAtualizacao)) / 86400000) : null;
-      return dias != null && dias > 7 ? `
-      <p class="section-note" style="margin:12px 0;padding:10px 12px;border:1px solid rgba(245,200,66,.35);border-radius:8px;background:rgba(245,200,66,.08)">
-        ⚠️ Dados de ${formatDate(d.ultimaAtualizacao.slice(0, 10))} (há ${dias} dias): o portal de transparência desta câmara não está respondendo à coleta automática.
-      </p>` : "";
-    })()}
-    ${d.temDadosFinanceiros === false || d.notaFinanceiro ? `
-      <p class="section-note" style="margin:12px 0;opacity:.75">
-        ⚠️ ${d.notaFinanceiro || "Dados financeiros (subsídio, verba indenizatória) ainda não disponíveis para esta câmara."}
-      </p>` : ""}
-    <div class="subhead">Vereadores</div>
-    ${temFinanceiro ? tabelaFinanceira() : tabelaLegislativa()}
-    ${secaoInstitucional()}
-    <p class="section-note" style="margin-top:14px;opacity:.6">Fonte: ${d.fonte}</p>
-  `;
-
-  panel.querySelectorAll("tr.clickable[data-vidx]").forEach(row => {
-    row.addEventListener("click", () => {
-      const v = vereadores[row.dataset.vidx];
-      const box = document.getElementById("camara-vereador-diarias");
-      if (!box) return;
-      const diarias = v.diarias || [];
-      box.innerHTML = `
-        <div class="subhead">Diárias de ${v.nome}</div>
-        <table class="notes-table" style="margin-bottom:16px">
-          <thead><tr><th>Data</th><th>Descrição</th><th class="num">Valor</th></tr></thead>
-          <tbody>
-            ${diarias.map(dr => `
-              <tr>
-                <td style="white-space:nowrap">${formatDate(dr.data)}</td>
-                <td style="font-size:.82rem">${dr.descricao || "—"}</td>
-                <td class="num">${formatBRL(dr.valor)}</td>
-              </tr>`).join("") || `<tr><td colspan="3">Nenhuma diária registrada.</td></tr>`}
-          </tbody>
-        </table>`;
-      box.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    });
-  });
 }
 
 // ===================== RENDER PREFEITURA =====================
@@ -7362,7 +7130,8 @@ function abrirPaginaNaAba(tab) {
 // links do painel para páginas de empresa, órgão, município, boletim, metodologia e apoie abrem DENTRO do painel,
 // na aba correspondente (com o menu ao lado), em vez de trocar a janela inteira
 const PAG_ABA = [[/^\/empresa\//, "pg-empresas"], [/^\/orgao\//, "pg-orgaos"], [/^\/municipio\//, "pg-municipios"], [/^\/boletim\//, "pg-boletim"],
-                 [/^\/metodologia\.html/, "pg-metodologia"], [/^\/apoie\//, "pg-apoie"]];
+                 [/^\/metodologia\.html/, "pg-metodologia"], [/^\/apoie\//, "pg-apoie"],
+                 [/^\/camara-municipal\//, "camaras-ms"]];
 function abrirPaginaDentro(url) {
   const u = new URL(url, location.href);
   if (u.origin !== location.origin) return false;
@@ -7385,7 +7154,7 @@ document.addEventListener("click", ev => {
   if (abrirPaginaDentro(a.href)) ev.preventDefault();
 });
 // clicar de novo no item do menu volta para o início da página (ex.: da página de uma empresa para a lista)
-document.querySelectorAll('.sidebar nav button[data-tab^="pg-"]').forEach(b => b.addEventListener("click", () => {
+document.querySelectorAll('.sidebar nav button[data-tab^="pg-"], .sidebar nav button[data-tab="camaras-ms"]').forEach(b => b.addEventListener("click", () => {
   const f = document.querySelector(`#tab-${b.dataset.tab} iframe.aba-pagina`);
   try { if (f && f.src && f.contentWindow.location.pathname !== new URL(f.dataset.src, location.href).pathname) f.src = f.dataset.src; } catch (e) {}
 }));
@@ -8036,10 +7805,6 @@ async function init() {
       if (btn.dataset.tab === "evolucao" && !window._evolucaoLoaded) {
         window._evolucaoLoaded = true;
         carregarJSON("dados/evolucao_mensal.json").then(d => { if (d) renderEvolucao(d); });
-      }
-      if (btn.dataset.tab === "camaras-ms" && !window._camarasMsLoaded) {
-        window._camarasMsLoaded = true;
-        renderCamarasMS();
       }
       if (btn.dataset.tab === "judiciario" && !window._judiciarioLoaded) {
         window._judiciarioLoaded = true;
