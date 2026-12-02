@@ -408,6 +408,12 @@ def main():
         pautas = [x for x in pautas if x[0] == sys.argv[1]]
     recusados = hist.get("recusados") or []
     excl = {(r.get("tema"), r.get("angulo")) for r in recusados[-1:]}  # recusado no modo aprovação: fica fora do próximo rascunho
+    # falha ao publicar (01/12/2026): a base da última falha, se for mais nova que o último post, fica fora deste horário
+    ult_pub = max((x.get("data") or "" for x in hist["publicados"]), default="")
+    falha = max(hist.get("falhas") or [], key=lambda f: f.get("data") or "", default=None)
+    if falha and (falha.get("data") or "") > ult_pub:
+        excl |= {(t_, a_) for t_, a_, _ in pautas if t_ == falha.get("tema")}
+        print(f"  ⏭ {falha.get('tema')}: falhou ao publicar no horário anterior ({falha.get('motivo')}) — fica fora deste horário")
     def liberado_com_regras(tema):
         return tema_liberado(tema)
     tema, angulo, p = pautas_mod.escolher([x for x in pautas if x[:2] not in excl], hist["publicados"], datetime.now(), liberado_com_regras)
