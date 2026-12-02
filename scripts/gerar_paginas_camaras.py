@@ -40,6 +40,32 @@ def config():
         return {}
 
 
+def status_provisorio():
+    """Antes da primeira execução do job coletar_camaras_ms (sem dados/camaras_status.json), a mesma regra pela data do
+    arquivo de cada câmara: 7+ dias sem coleta = fonte fora do ar; e as câmaras só testadas (FIORILLI_FORA_DO_AR)."""
+    import sys
+    sys.path.insert(0, str(ROOT / "scripts"))
+    try:
+        import coletar_dados as cd
+    except Exception:
+        return {}
+    out = {}
+    for c in cd.FIORILLI_CAMARAS:
+        sl = slug(c["cidade"])
+        d = carregar(f"camaras/{sl}.json") if (DADOS / "camaras" / f"{sl}.json").exists() else None
+        try:
+            dias = (HOJE - __import__("datetime").date.fromisoformat(str((d or {}).get("ultimaAtualizacao"))[:10])).days
+        except Exception:
+            continue
+        if dias >= 7:
+            out[sl] = {"situacao": "fora_do_ar", "semRespostaDesde": d["ultimaAtualizacao"], "diasSemResposta": dias, "notaFonte": c.get("notaFonte")}
+    for c in cd.FIORILLI_FORA_DO_AR:
+        dias = (HOJE - __import__("datetime").date.fromisoformat(c.get("primeiraFalha") or HOJE.isoformat())).days
+        out[slug(c["cidade"])] = {"situacao": "fora_do_ar" if dias >= 7 else "sem_resposta", "semRespostaDesde": c.get("primeiraFalha"),
+                                  "diasSemResposta": dias, "motivo": "o portal de transparência da câmara não respondeu"}
+    return out
+
+
 def pagina(nome, sl, c, d, st=None):
     url = f"/camara-municipal/{sl}/"
     ver = (d or {}).get("vereadores") or []
@@ -64,13 +90,18 @@ def pagina(nome, sl, c, d, st=None):
     nota = (d or {}).get("notaFinanceiro") or (c or {}).get("notaSemDados")
     nv = (d or {}).get("naoVerificado") or {}
     st = st or {}
-    if st.get("status") in ("fora_do_ar", "respondeu_codigo_a_confirmar") and not tem:
-        blocos.append(f"<p class='aviso'><b>Fonte fora do ar.</b> {e(st.get('motivo') or '')} (tentativa em {data_br(st.get('ultimaTentativa', '')[:10])}). "
-                      "O robô tenta de novo a cada coleta diária.</p>")
-    elif tem and st.get("status") and st["status"] != "ok":
-        blocos.append(f"<p class='aviso'><b>Coleta de {data_br(st.get('ultimaTentativa', '')[:10])} sem dado novo:</b> {e(st.get('motivo') or '')}. "
-                      f"Os números abaixo são da última coleta que funcionou"
-                      + (f" ({data_br(st['ultimaColetaOk'][:10])})" if st.get("ultimaColetaOk") else "") + ".</p>")
+    sit, desde = st.get("situacao"), data_br((st.get("semRespostaDesde") or "")[:10])
+    nota_fonte = f" {e(st['notaFonte'])}" if st.get("notaFonte") else ""
+    if sit == "fora_do_ar":
+        blocos.append(f"<p class='aviso'><b>Fonte fora do ar desde {desde}.</b> O portal de transparência da câmara não responde há "
+                      f"{st.get('diasSemResposta')} dias seguidos.{nota_fonte} O robô tenta de novo a cada coleta e volta a coletar sozinho "
+                      "quando o portal responder." + (" Os números abaixo são da última coleta que funcionou." if tem else "") + "</p>")
+    elif sit == "sem_resposta":
+        blocos.append(f"<p class='aviso'><b>Sem resposta desde {desde}.</b> {e((lambda m_: m_[:1].upper() + m_[1:])(st.get('motivo') or 'o portal não respondeu na última coleta'))}. "
+                      "Se continuar assim por 7 dias seguidos, a câmara passa a constar como fonte fora do ar. "
+                      + ("Os números abaixo são da última coleta que funcionou." if tem else "") + "</p>")
+    elif sit == "no_ar_sem_codigo":
+        blocos.append("<p class='aviso'><b>Portal voltou a responder.</b> A coleta começa depois de confirmado o código da câmara no portal.</p>")
     if not tem:
         blocos.append("<p class='aviso'><b>Dados ainda não coletados.</b> O site ainda não reúne os gastos desta câmara. "
                       + ("Enquanto isso, os dados podem ser consultados no portal oficial da própria câmara." if (c or {}).get("portal")
@@ -154,6 +185,7 @@ def main():
         return
     cfg = config()
     status = (carregar("camaras_status.json") or {}).get("camaras") or {}
+    status = {**status_provisorio(), **status}
     paginas = []
     for nome in sorted(muns, key=lambda n: chave(n)):
         if nome == "Campo Grande":  # a Câmara de CG tem páginas próprias (/vereador/ e vereadores-campo-grande.html)
