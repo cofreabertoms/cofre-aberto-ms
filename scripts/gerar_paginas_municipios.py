@@ -82,6 +82,21 @@ def barras(itens):
         f"<span class='v'>{compacto(v)}</span></div>" for n, v in itens) + "</div>"
 
 
+CSS_VOLTAR = """
+.voltar{display:inline-flex;align-items:center;gap:6px;margin:18px 0 0;padding:8px 14px;border:1px solid var(--border);border-radius:9px;background:var(--surface);color:var(--ink)!important;font-weight:600;font-size:.86rem;text-decoration:none!important}
+.voltar:hover{border-color:var(--accent)}
+.voltar+.breadcrumb{padding-top:12px}
+"""
+
+
+def voltar(padrao):
+    """Botão "← Voltar" do topo das páginas de cidade e de câmara: se a pessoa veio de uma página do próprio site
+    (o mapa, a lista, o painel), volta para onde estava (history.back); senão, leva para `padrao`."""
+    # (num onclick escrito no HTML, "URL" seria document.URL, um texto: por isso a comparação é por prefixo, sem new URL)
+    return (f'<a class="voltar" href="{padrao}" onclick="if(document.referrer.indexOf(location.origin+\'/\')===0'
+            f'&amp;&amp;history.length&gt;1){{history.back();return false}}">← Voltar</a>')
+
+
 CORES_MAPA = ["#1757ac", "#2370cd", "#338ced", "#6aabf1", "#b6d5f8"]  # azul sequencial (menos → mais)
 COR_SEM_DADO = "#3a4050"
 
@@ -241,7 +256,8 @@ def main():
         titulo = f"{nome} (MS): emendas parlamentares e Emendas Pix em {ano_em} | Cofre Aberto MS"
         jsonld = {"@context": "https://schema.org", "@type": "City", "name": f"{nome} (MS)", "url": SITE + url,
                   "containedInPlace": {"@type": "State", "name": "Mato Grosso do Sul"}}
-        corpo = f"""<p class="breadcrumb"><a href="/">Início</a> / <a href="/municipio/">Emendas Municípios</a> / {e(nome)}</p>
+        corpo = f"""{voltar("/municipio/")}
+<p class="breadcrumb"><a href="/">Início</a> / <a href="/municipio/">Emendas Municípios</a> / {e(nome)}</p>
 <article><h1>{e(nome)}</h1>
 <p class="cargo" style="margin-bottom:16px">{e(resumo)}</p>
 {''.join(blocos)}
@@ -252,7 +268,7 @@ def main():
 </article>"""
         img = cartao("municipio-" + url.strip("/").split("/")[-1], nome, "Município de Mato Grosso do Sul",
                      brl(m["total"]).split(",")[0], f"em emendas parlamentares pagas em {ano_em}")
-        html = cabecalho(titulo, resumo[:300], url, img, jsonld, tipo="website").replace("</style>", CSS_EXTRA + "</style>", 1) + corpo + RODAPE
+        html = cabecalho(titulo, resumo[:300], url, img, jsonld, tipo="website").replace("</style>", CSS_EXTRA + CSS_VOLTAR + "</style>", 1) + corpo + RODAPE
         paginas.append({"slug": sl, "nome": nome, "total": m["total"], "pix": pix_total, "uniao": tu or 0, "autores": len(m["autores"]), "html": html})
 
     # indicadores do mapa (os mesmos dados já publicados nas abas e páginas do site)
