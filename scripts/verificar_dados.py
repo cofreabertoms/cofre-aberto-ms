@@ -340,7 +340,7 @@ def main():
     checa(len(paginas) >= 120, f"Páginas de parlamentares: {len(paginas)}",
           f"**Páginas de parlamentares**: só {len(paginas)} (esperado ~143)")
     smap = (ROOT / "sitemap.xml").read_text(encoding="utf-8") if (ROOT / "sitemap.xml").exists() else ""
-    checa(smap.count("<url>") >= 130, f"sitemap.xml: {smap.count('<url>')} endereços",
+    checa(smap.count("<url>") >= 1500, f"sitemap.xml: {smap.count('<url>')} endereços",
           f"**sitemap.xml**: só {smap.count('<url>')} endereços", "aviso")
 
     # ---------- arquivos de notas por estado ----------

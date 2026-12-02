@@ -11,7 +11,7 @@ Gera HTML estático (indexável pelo Google, com prévia no WhatsApp) em:
   /senador/<nome>/             81 senadores (os de MS com notas completas)
 
 mais uma página-índice por grupo, dados/paginas_index.json (usado pelo painel
-para linkar cada parlamentar à sua página) e o sitemap.xml.
+para linkar cada parlamentar à sua página). O sitemap é montado por gerar_sitemap.py.
 
 Fotos embutidas em base64 no JSON (vereadores, dep. estaduais) são gravadas
 como arquivo em fotos/p/ — a prévia do WhatsApp/Facebook precisa de uma URL
@@ -820,16 +820,6 @@ main{{max-width:640px;margin:0 auto;padding:48px 16px}}a{{color:#e0b84c}}h1{{fon
 """
 
 
-def sitemap(lista):
-    hoje = HOJE.isoformat()
-    fixos = [("/", "daily", "1.0"), ("/cofre-aberto-ms.html", "daily", "0.9"), ("/vereadores-campo-grande.html", "daily", "0.8"),
-             ("/deputados-estaduais-ms.html", "daily", "0.8"), ("/senadores-ms.html", "daily", "0.8"), ("/press.html", "monthly", "0.5"), ("/metodologia.html", "weekly", "0.7")]
-    fixos += [(f"/{g['pasta']}/", "daily", "0.8") for g in GRUPOS.values()]
-    urls = [f"  <url><loc>{SITE}{u}</loc><lastmod>{hoje}</lastmod><changefreq>{c}</changefreq><priority>{pr}</priority></url>" for u, c, pr in fixos]
-    urls += [f"  <url><loc>{SITE}{p['url']}</loc><lastmod>{hoje}</lastmod><changefreq>daily</changefreq><priority>{'0.7' if p['ms'] else '0.5'}</priority></url>" for p in lista]
-    return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(urls) + "\n</urlset>\n"
-
-
 def main():
     lista = coleta()
     por_grupo = {}
@@ -862,10 +852,10 @@ def main():
                     f.unlink()
                 d.rmdir()
                 print(f"  removida página antiga: {d.relative_to(ROOT)}")
-    escreve_se_mudou(ROOT / "sitemap.xml", sitemap(lista))
+    # sitemap.xml: montado só por scripts/gerar_sitemap.py (passo final do robô), a partir de todas as páginas publicadas
     idx = {f"{p['grupo']}|{p['nome']}": p["url"] for p in lista}
     escreve_se_mudou(DADOS / "paginas_index.json", json.dumps(idx, ensure_ascii=False, separators=(",", ":")))
-    print(f"✅ {len(lista)} páginas de parlamentares ({mudou} alteradas) + {len(GRUPOS)} índices + sitemap.xml")
+    print(f"✅ {len(lista)} páginas de parlamentares ({mudou} alteradas) + {len(GRUPOS)} índices")
 
 
 if __name__ == "__main__":
