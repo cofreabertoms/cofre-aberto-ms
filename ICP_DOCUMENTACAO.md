@@ -33,13 +33,13 @@ Tudo roda no passo **"ICP — Índice de Confiabilidade Pública"** do job `comm
 |---|---|
 | `scripts/gerar_icp.py` | cálculo do ICP e páginas |
 | `scripts/icp_metodologia.py` | metodologia 2.0: cobertura, nível de evidência, limite estatístico (hipergeométrico/binomial), dimensões P e I, nota e tetos |
-| `scripts/gerar_monitoramento.py` | registro das 21 bases (fonte, endpoint, método, período, intervalo, atraso normal, contagem de registros, total, identificador do registro original) e classificação |
+| `scripts/gerar_monitoramento.py` | registro das 23 bases (fonte, endpoint, método, período, intervalo, atraso normal, contagem de registros, total, identificador do registro original) e classificação |
 | `scripts/registrar_execucao.py` | lê pela API do GitHub os jobs desta execução e o log de cada um; `JOB_BASES` liga cada robô às bases que ele coleta |
 | `scripts/validar_fontes.py` | conferências independentes na fonte (8 bases hoje) |
 | `scripts/validar_camara_cg.py` | conferência da leitura dos PDFs da Câmara de CG (marca, nunca altera valores) |
 | `tests/_bases.py` | a qual base pertence cada conferência dos testes |
 | `tests/test_icp.py` | checagens do ICP publicado (status, notas 2.0 e 1.0, indicadores, histórico, páginas) |
-| `tests/test_icp_metodologia.py` | cenários da metodologia 2.0 e regressão das 21 bases |
+| `tests/test_icp_metodologia.py` | cenários da metodologia 2.0 e regressão das 23 bases |
 | `tests/icp_pagina.js` | teste no navegador: filtros, busca, clique, selo do painel, celular (42 checagens) |
 
 ## 2. Metodologia (versão 2.0, em vigor desde 18/11/2026)
@@ -136,7 +136,7 @@ medir (ex.: rastreabilidade de uma série mensal); quando não medidas, saem da 
 ### 2.5 ICP geral e indicadores
 
 ```
-ICP = Σ(nota × importância) ÷ Σ(importância)      (as 21 bases — nenhuma fica de fora)
+ICP = Σ(nota × importância) ÷ Σ(importância)      (as 23 bases — nenhuma fica de fora)
 ```
 
 Importância: 3 gasto principal de governo ou parlamentar · 2 recorte relevante · 1 complementar. Na 1.0, bases com menos de 4
@@ -177,6 +177,7 @@ X de 5 tipos de conferência." · "A nota considera apenas as evidências dispon
 
 | Desde | Mudança |
 |---|---|
+| 02/12/2026 | **Presidência e STF de volta ao índice.** **O que mudou:** as bases da Presidência da República (cartão corporativo, viagens, despesas e remuneração) e do STF (contracheques dos ministros e despesa com pessoal) voltaram ao site, na aba Brasil, e voltaram a contar no índice a partir de hoje, com as mesmas regras de todas as outras bases. O índice passa de 21 para 23 bases. **Por quê:** as duas tinham saído em 19/11/2026, quando o site passou a mostrar só dados de MS, e foram pedidas de volta. **Para quem lê o site:** pesos, fórmula e regras não mudam. As notas e a série histórica de antes de hoje ficam como estavam: as duas bases não entram no cálculo das datas em que estavam fora. Até a primeira coleta do robô com elas, as duas aparecem como "sem evidência", e a nota geral do dia pode mudar por isso. As transferências da União para MS continuam com coleta própria e ficam nas páginas de cada município, fora da base da Presidência. **Detalhe técnico:** scripts/coletar_presidencia.py (sem a parte de transferências) e scripts/coletar_stf.py de volta no job coletar_fontes_federais (atualizar.yml); EXTRA e VOLTA em scripts/gerar_icp.py (serie_historica só conta cada base a partir da data da volta); FONTES em scripts/gerar_monitoramento.py; JOB_BASES e SCRIPT_BASES em scripts/registrar_execucao.py; tests/_bases.py e tests/_conferencias_icp.py (consistência interna da Presidência e do STF); contagem de 23 bases em tests/test_icp_metodologia.py e tests/icp_pagina.js; dados/icp_notas_historico.jsonl não foi alterado. |
 | 28/11/2026 | **Emendas: pagamento feito junto com outras despesas.** **O que mudou:** quando a conferência encontra, na fonte oficial, um documento de pagamento maior que o valor mostrado no site, e o documento não diz quanto daquele valor veio da emenda, o pagamento passa a ficar como "não verificado", e não mais como divergência. **Por quê:** a fonte oficial mostra só o valor total de cada pagamento, que muitas vezes inclui outras despesas além da emenda (por exemplo, um contrato de transporte pago em parte com a emenda). Assim não dá para saber se a parte da emenda está certa. As 3 divergências de 28/11 eram desse tipo. **Para quem lê o site:** o valor publicado continua o do arquivo oficial do Portal da Transparência. Se o site mostrar um valor maior que o pagamento inteiro, continua aparecendo como divergência, porque a parte de uma emenda nunca pode passar do total. A conferência de 28/11 foi reavaliada com essa regra, sem nova consulta, e ganhou uma nota no histórico. **Detalhe técnico:** API da CGU (emendas/documentos não traz valor por emenda; despesas/documentos traz o total da ordem bancária); validar_fontes.py (PAGA_OUTRAS, --reavaliar-emendas no job conferir_emendas, semParteNaObservacao); config/emendas_reavaliacao.json; testes test_emendas_paga_outras.py e test_emendas_reavaliacao.py; casos Denteck 02/2026, VBTur 07/2026, Transportes Moderna 08/2026. |
 | 25/11/2026 | **A conferência compara o que está no ar.** **O que mudou:** a conferência com a fonte oficial passa a ser feita sobre a versão dos dados que realmente vai ao ar. Se uma parte dos dados de um dia foi barrada e o site manteve a versão anterior, é essa versão que é conferida. Conferências feitas sobre dados que nunca foram publicados ficam no histórico, com o motivo, mas não contam para o índice. **Por quê:** em 25/11 o arquivo da Câmara dos Deputados veio incompleto, o site bloqueou a publicação, mas a conferência comparou os dados rejeitados, e o índice mostrou uma divergência que não estava no site. **Para quem lê o site:** o índice de confiabilidade passa a falar sempre do que você está vendo. **Detalhe técnico:** conferência roda depois de proteger_publicacao.py e antes do ICP; Supersalários fica "versão: conferência não aplicada" quando a base é mantida; execucoesInvalidas em dados/icp_anotacoes.json (45624667052, 45639387411, 45649872489); teste test_protecao_conferencia.py. |
 | 25/11/2026 | **Tempo máximo para cada base na conferência.** **O que mudou:** cada base de dados ganhou um tempo máximo próprio para ser conferida. Se passar desse tempo, ela para e fica como "tempo esgotado", sem atrasar as outras. A ordem de conferência começa sempre pela base conferida há mais tempo, e uma base que passa 3 coletas seguidas sem conferência gera um aviso. **Por quê:** em 25/11 a conferência dos deputados federais demorou 27 minutos, porque o sistema da Câmara estava lento, e 12 bases ficaram sem conferência naquele dia. **Para quem lê o site:** uma base lenta não impede as outras de serem conferidas, e nenhuma fica esquecida por muito tempo. **Detalhe técnico:** tetos por base em validar_fontes.py (TETO_BASE_SEG: Shows 14 min, Aluguéis e Emendas 5 — Emendas passou a job próprio de 18 min em 28/11 —, Supersalários 3, Entidades e Deputados 2,5, Votações e Obras 1,5, demais 1); coletasSemConferencia em validacao_fontes.json; Governo MS, Senado, TJMS e Judiciário só respeitam o teto entre consultas; teste test_conferencia_orcamento.py. |
@@ -206,9 +207,9 @@ X de 5 tipos de conferência." · "A nota considera apenas as evidências dispon
 `nota` (2.0), `notaV1` (fórmula 1.0 aplicada aos mesmos dados) e `dimensoesV1`, para explicar por que a nota mudou.
 `dados/icp_notas_historico.jsonl` é **permanente** (só acrescenta): a primeira linha é o retrato da metodologia 1.0 como estava
 publicado (nota 83, fórmula e notas das 24 bases); depois, uma linha por coleta do robô com a nota 2.0, a 1.0 recalculada,
-o nível, o status e a cobertura de cada base. Nenhuma nota antiga é sobrescrita. Em `dados/icp.json`, `serieHistorica` traz a nota geral de cada geração recalculada só com as bases que o ICP tem hoje (notas por base registradas, pesos atuais).
+o nível, o status e a cobertura de cada base. Nenhuma nota antiga é sobrescrita. Em `dados/icp.json`, `serieHistorica` traz a nota geral de cada geração recalculada só com as bases que o ICP tem hoje (notas por base registradas, pesos atuais); uma base que voltou ao ICP (`VOLTA` em `scripts/gerar_icp.py`) só entra a partir da data da volta.
 
-## 4. Bases monitoradas (24)
+## 4. Bases monitoradas (23)
 
 | id | Base | Órgão | Import. | Conferência automática na fonte |
 |---|---|---|---|---|
@@ -220,7 +221,7 @@ o nível, o status e a cobertura de cada base. Nenhuma nota antiga é sobrescrit
 | governo-ms | Governo de MS — Poder Executivo | Estado | 3 | sim (pago de cada um dos 66 órgãos + totais do ano) |
 | emendas | Emendas parlamentares | CGU | 3 | não (manual, arquivo de 47 MB) |
 | contratos-cg, supersalarios, arrecadacao, shows, alugueis, obras, publicidade, entidades, judiciario | recortes | vários | 2 | supersalários (DadosJusBr), arrecadação (Siconfi), shows e aluguéis (amostra PNCP) |
-| producao, votacoes, camaras-ms, eleicoes, auditoria | complementares | vários | 1 | não |
+| producao, votacoes, camaras-ms, presidencia, stf, eleicoes, auditoria | complementares | vários | 1 | não |
 
 O registro completo de cada base (endpoint, método, período, intervalo, atraso, identificador) está em `FONTES` (`scripts/gerar_monitoramento.py`). As limitações conhecidas estão em `EXTRA` (`scripts/gerar_icp.py`) e aparecem na página de cada base.
 
@@ -255,16 +256,16 @@ Os avisos de log passam pela máscara de CPF antes de serem gravados. Os registr
 
 | Teste | Onde roda | O que cobre |
 |---|---|---|
-| `tests/test_icp_metodologia.py` | `testar-site.yml` e job `verificar` | 2 em 92 mil não dá nota máxima · 10 de 206 = parcial (4,85%) · base inteira = nível 3, repetida em dias diferentes = 4 · sem conferência ≤ 70 e sem verde · integração quebrada ≤ 50 · sem publicação nova ≠ falha de coleta · denominador desconhecido nunca 100% · amostras repetidas não inflam · divergência reduz P e nota · 1 teste não vale I = 100 · estatística do limite · **regressão das 21 bases** (nota reproduzível, cobertura reconstruída do histórico, nível, verde, tetos, nota geral com as 24) · histórico das notas preservado |
+| `tests/test_icp_metodologia.py` | `testar-site.yml` e job `verificar` | 2 em 92 mil não dá nota máxima · 10 de 206 = parcial (4,85%) · base inteira = nível 3, repetida em dias diferentes = 4 · sem conferência ≤ 70 e sem verde · integração quebrada ≤ 50 · sem publicação nova ≠ falha de coleta · denominador desconhecido nunca 100% · amostras repetidas não inflam · divergência reduz P e nota · 1 teste não vale I = 100 · estatística do limite · **regressão das 23 bases** (nota reproduzível, cobertura reconstruída do histórico, nível, verde, tetos, nota geral com as 24) · histórico das notas preservado |
 | `tests/test_icp.py` | `testar-site.yml` e job `verificar` | status e cores; verde só com nível ≥ 3; nota 2.0 e 1.0 recalculadas; indicadores; críticos; histórico só cresce; páginas; integração |
-| `tests/icp_pagina.js` | `testar-site.yml` | filtros, busca, detalhe; **nível e cobertura da tabela = dados nas 21 bases**; resumo de cobertura no topo = dados; selo por amostra não verde e com o percentual; celular |
+| `tests/icp_pagina.js` | `testar-site.yml` | filtros, busca, detalhe; **nível e cobertura da tabela = dados nas 23 bases**; resumo de cobertura no topo = dados; selo por amostra não verde e com o percentual; celular |
 | `tests/test_monitoramento_robos.py` | `testar-site.yml` e `verificar` | leitura dos logs, estados, proteção da publicação com falhas intencionais |
 | `tests/test_cpf.py`, `test_integridade_dados.py`, `test_variacoes.py`, `tela_x_dados.js`, `filtros.js`, `smoke.js` | coleta e site | CPF, contas, variações, tela × dados, filtros, todas as abas |
 
 ## 8. Limitações
 
 1. **O ICP mede comprovação, não honestidade do gasto.** Uma base "verificada" significa que o site reproduz fielmente o que o órgão publicou, não que o gasto foi regular.
-2. **A conferência automática cobre 8 de 21 bases.** As outras ficam com o teto de 80 e o selo cinza. Prefeitura, emendas e Câmara de CG são bases importantes ainda sem conferência automática.
+2. **A conferência automática cobre 8 de 23 bases.** As outras ficam com o teto de 80 e o selo cinza. Prefeitura, emendas e Câmara de CG são bases importantes ainda sem conferência automática.
 3. **A conferência é por amostra ou agregado** (ex.: 8 contratos do PNCP, total do ano do Estado). Um erro num registro fora da amostra pode passar.
 4. **A dimensão F depende do histórico de execuções**, que começou em 17/11/2026. Até haver 14 coletas, ela reflete poucas execuções.
 5. **A atribuição de avisos do log a bases** usa palavras-chave (`BASE_TXT`). Um aviso genérico vai para todas as bases do robô.

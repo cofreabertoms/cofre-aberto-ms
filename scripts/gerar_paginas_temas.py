@@ -8,7 +8,7 @@ no formato em que as pessoas pesquisam e números atualizados a cada coleta:
 
   temas      /governo-ms/, /prefeitura-campo-grande/, /supersalarios-ms/, /shows-pagos-com-dinheiro-publico-ms/,
              /obras-atrasadas-ms/, /publicidade-governo-ms-prefeitura-campo-grande/, /ongs-entidades-dinheiro-publico-ms/, /contador-da-arrecadacao-ms/,
-             /auditoria/, /emendas-parlamentares-ms/
+             /auditoria/, /emendas-parlamentares-ms/, /cartao-corporativo-presidente/, /salario-ministros-stf/
   perguntas  /perguntas/<pergunta>/ (quanto ganha o governador, um vereador de CG,
              um deputado..., o que é a cota parlamentar, Emendas Pix, teto) com
              marcação FAQPage, e o índice /perguntas/
@@ -188,10 +188,29 @@ def tema_prefeitura():
             f"Gastos e contratos da Prefeitura de Campo Grande em {ano}", corpo)
 
 
+def tema_presidencia():
+    pr = carregar("presidencia.json")
+    pp = (pr.get("cartao") or {}).get("porPresidente") or []
+    if not pp:
+        return None
+    at = pp[-1]
+    corpo = kpis([(compacto(at["total"]), f"no cartão corporativo de {at['presidente'].split()[0]} ({at['meses']} meses)"),
+                  (compacto(at["mediaMensal"]), "média por mês"), (f"{at['sigiloso'] / at['total'] * 100:.0f}%".replace(".", ","), "dos gastos são sigilosos")])
+    corpo += "<h2>Cartão corporativo da Presidência por presidente</h2>" + tabela(["Presidente", "Período", "#Total", "#Média mensal", "#Sigiloso"], [
+        f"<tr><td>{e(p['presidente'])}</td><td>{p['de'][5:]}/{p['de'][:4]} a {p['ate'][5:]}/{p['ate'][:4]}</td><td class='num'>{brl(p['total'])}</td>"
+        f"<td class='num'>{brl(p['mediaMensal'])}</td><td class='num'>{brl(p['sigiloso'])}</td></tr>" for p in pp])
+    corpo += "<p>Os valores incluem as despesas da Secretaria de Administração (residências e viagens do presidente), da ABIN e do GSI pagas com o cartão de pagamento do governo federal.</p>"
+    corpo += "<p>" + painel("presidencia", "Cartão, viagens, ministros e orçamento no painel") + "</p>"
+    return ("/cartao-corporativo-presidente/", "Cartão corporativo do presidente: quanto cada um gastou desde 2013 | Cofre Aberto MS",
+            f"Quanto a Presidência gastou no cartão corporativo com cada presidente desde 2013. {at['presidente']}: {compacto(at['total'])} em {at['meses']} meses.",
+            "Cartão corporativo do presidente: quanto cada um gastou", corpo)
+
+
 def tema_teto_stf():
     """28/11/2026 (SEO): /salario-ministros-stf/ voltou como a página do TETO constitucional (36% das impressões no
-    Search Console). Não é a volta do STF ao site: não há contracheque de ministro; o número é o subsídio fixado em lei,
-    que é o teto do funcionalismo, e a página leva a quem em MS recebe acima dele."""
+    Search Console): o subsídio fixado em lei, que é o teto do funcionalismo, e quem em MS recebe acima dele.
+    02/12/2026: com a volta do STF (aba Brasil), o contracheque de cada ministro entra nesta mesma página — não há
+    outra página do STF, para não duplicar."""
     ss = carregar("supersalarios.json")
     if not ss.get("teto"):
         return None
@@ -208,6 +227,17 @@ def tema_teto_stf():
               f"<strong>{milhar(ss.get('liquidoAcimaTeto') or 0)} pessoas</strong> receberam em MS um valor líquido acima de {brl(teto)}, "
               f"e {milhar(ss.get('acimaTeto') or 0)} tiveram o bruto acima do teto, entre {milhar(ss.get('totalPessoas') or 0)} contracheques analisados.</p>"
               f"<p><a class='btn-painel' href='/supersalarios-ms/'>Veja quem recebe acima do teto em MS →</a></p>")
+    st = carregar("stf.json")  # 02/12/2026: o STF voltou ao site; o contracheque de cada ministro fica nesta mesma página
+    u = ((st.get("remuneracao") or {}).get("ultimoMes")) or {}
+    if u.get("ministros"):
+        mes = f"{u['mes'][5:]}/{u['mes'][:4]}"
+        corpo += (f"<h2>Contracheque de cada ministro do STF em {mes}</h2>"
+                  f"<p>O subsídio é o teto, mas o contracheque bruto pode passar dele com outras verbas (férias, 13º, auxílios, indenizações, "
+                  f"exercícios anteriores). Valores publicados pelo próprio STF e reunidos pelo DadosJusBr; último mês disponível: {mes}.</p>")
+        corpo += tabela(["Ministro(a)", "#Subsídio e vantagens", "#Outras verbas", "#Líquido"], [
+            f"<tr><td>{e(m['nome'])}</td><td class='num'>{brl(m['base'])}</td><td class='num'>{brl(m['outras'])}</td><td class='num'>{brl(m['liquido'])}</td></tr>"
+            for m in u["ministros"]])
+        corpo += "<p>" + painel("stf", "Série mês a mês de cada ministro e despesa com pessoal do STF no painel") + "</p>"
     corpo += ("<p><a href='/perguntas/o-que-e-supersalario-e-teto-constitucional/'>O que é supersalário e qual é o teto do funcionalismo?</a> · "
               "<a href='/perguntas/quanto-ganha-um-senador/'>Quanto ganha um senador?</a></p>")
     TETO_FAQ[:] = [(f"Quanto ganha um ministro do STF em {ano}?", r)]
@@ -336,6 +366,11 @@ def termometro():
             continue
         via = "lida via DadosJusBr, que pode ter atraso próprio" if "DadosJusBr" in (o.get("fonte") or "") else ""
         add(o["orgao"].replace(" (60 maiores)", ""), "folha de pagamento", _fim_mes(o.get("mes")), 45, mensal, via)
+    pr = carregar("presidencia.json")
+    ser = (pr.get("cartao") or {}).get("serie") or []
+    if ser:
+        add("Presidência da República (CGU)", "cartão corporativo", _fim_mes(ser[-1]["mes"]), 45, mensal,
+            "a CGU publica o cartão com cerca de um mês de atraso")
     import glob
     for f in sorted(glob.glob(str(DADOS / "camaras" / "*.json"))):
         c = json.load(open(f, encoding="utf-8"))
@@ -666,9 +701,8 @@ def tema_arrecadacao():
 # quebram). Saem do sitemap e do índice dos buscadores (noindex + canonical para a nova).
 REDIRECIONA = {"/impostometro-ms/": ("/contador-da-arrecadacao-ms/", "Contador da arrecadação MS"),
                # 28/11/2026 (SEO): a pergunta do salário de vereador foi juntada à página principal dos vereadores de CG
-               "/perguntas/quanto-ganha-um-vereador-de-campo-grande/": ("/vereadores-campo-grande.html", "Salário e gastos dos vereadores de Campo Grande"),
-               # saiu em 18/11/2026 com a seção Brasil (dava 404): vai para a página mais próxima em MS, os gastos do Governo de MS
-               "/cartao-corporativo-presidente/": ("/governo-ms/", "Gastos do Governo de MS")}
+               "/perguntas/quanto-ganha-um-vereador-de-campo-grande/": ("/vereadores-campo-grande.html", "Salário e gastos dos vereadores de Campo Grande")}
+# /cartao-corporativo-presidente/ redirecionou para /governo-ms/ de 28/11 a 02/12/2026; voltou a ser a página da Presidência
 
 
 def pagina_redireciona(novo, nome):
@@ -862,7 +896,7 @@ def perguntas():
 
 
 def main():
-    temas = [t for t in (tema_apoie(), tema_termometro(), tema_votacoes(), tema_governo(), tema_prefeitura(), tema_supersalarios(), tema_teto_stf(), tema_auditoria(), tema_emendas(), tema_shows(), tema_obras(), tema_publicidade(), tema_entidades(), tema_arrecadacao()) if t]
+    temas = [t for t in (tema_apoie(), tema_termometro(), tema_votacoes(), tema_governo(), tema_prefeitura(), tema_supersalarios(), tema_teto_stf(), tema_presidencia(), tema_auditoria(), tema_emendas(), tema_shows(), tema_obras(), tema_publicidade(), tema_entidades(), tema_arrecadacao()) if t]
     pergs = perguntas()
     # Apoie desligado (apoie: false em apoie-config.js): a página continua existindo, mas sai dos "Veja também" e do sitemap
     apoie_on = apoie_config()[0]
