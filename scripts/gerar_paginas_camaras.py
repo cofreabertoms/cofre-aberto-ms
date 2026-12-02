@@ -174,8 +174,19 @@ def pagina(nome, sl, c, d, st=None):
     jsonld = {"@context": "https://schema.org", "@type": "GovernmentOrganization", "name": f"Câmara Municipal de {nome}", "url": SITE + url,
               "areaServed": {"@type": "City", "name": f"{nome} (MS)"}}
     html = cabecalho(titulo, resumo[:300], url, None, jsonld, tipo="website").replace("</style>", CSS_EXTRA + CSS_VOLTAR + CSS + "</style>", 1) + corpo + RODAPE
+    sistema = (d or {}).get("sistema") or (c or {}).get("sistema") or ""
+    partes = {"folha": bool(sub), "diárias": bool(dia_n), "despesas": bool(inst.get("totalGeral"))}
+    # grupos do índice (03/12/2026): com dados; sem dados (portal conhecido de sistema já atendido, sem coleta: fora do ar,
+    # sem resposta ou código não confirmado); em breve (portal não identificado ou sistema ainda não atendido)
+    grupo = "com" if tem else ("sem" if (sistema.startswith("Fiorilli") and (c or {}).get("portal")) else "breve")
+    motivo = ""
+    if grupo == "sem":
+        motivo = ({"fora_do_ar": f"fonte fora do ar desde {data_br((st.get('semRespostaDesde') or '')[:10])}",
+                   "sem_resposta": f"sem resposta desde {data_br((st.get('semRespostaDesde') or '')[:10])}"}.get(sit)
+                  or (c or {}).get("notaSemDados")
+                  or ("coleta configurada: os dados entram na próxima coleta diária do robô" if (c or {}).get("dadosUrl") else "ainda sem coleta"))
     return {"slug": sl, "nome": nome, "tem": tem, "vereadores": len(ver), "diarias": dia_tot, "pago": inst.get("totalGeral") or 0,
-            "sistema": (d or {}).get("sistema") or (c or {}).get("sistema") or "", "html": html}
+            "sistema": sistema, "partes": partes, "completude": sum(partes.values()), "grupo": grupo, "situacao": sit, "motivo": motivo, "html": html}
 
 
 def main():
@@ -205,20 +216,33 @@ def main():
                 f.unlink()
             d.rmdir()
     com = [p for p in paginas if p["tem"]]
-    linhas = "".join(
-        f"<tr data-n='{e(chave(p['nome']).lower())}'><td><a href='/camara-municipal/{p['slug']}/'>{e(p['nome'])}</a>"
-        f"<span class='status {'ok' if p['tem'] else 'nao'}'>{'dados' if p['tem'] else 'ainda não coletados'}</span></td>"
-        f"<td>{e(p['sistema'] or '—')}</td><td class='num'>{milhar(p['vereadores']) if p['vereadores'] else '—'}</td>"
-        f"<td class='num'>{brl(p['pago']) if p['pago'] else '—'}</td></tr>"
-        for p in sorted(paginas, key=lambda p: (not p["tem"], -p["pago"], chave(p["nome"]))))
+    G = {"com": sorted(com, key=lambda p: (-p["completude"], chave(p["nome"]))),
+         "sem": sorted((p for p in paginas if p["grupo"] == "sem"), key=lambda p: chave(p["nome"])),
+         "breve": sorted((p for p in paginas if p["grupo"] == "breve"), key=lambda p: chave(p["nome"]))}
+    selo = {"fora_do_ar": "<span class='status nao'>fora do ar</span>", "sem_resposta": "<span class='status nao'>sem resposta</span>"}
+    nome_link = lambda p: (f"<a href='/camara-municipal/{p['slug']}/'>{e(p['nome'])}</a>" + selo.get(p["situacao"], ""))
+    linha = lambda p, *tds: f"<tr data-n='{e(chave(p['nome']).lower())}'><td>{nome_link(p)}</td>" + "".join(tds) + "</tr>"
+    tab = lambda cab, linhas_: (f"<div class='tabela-wrap'><table class='lst'><thead><tr>{cab}</tr></thead><tbody>{''.join(linhas_)}</tbody></table></div>")
+    sec_com = tab(f"<th>Câmara</th><th>Dados publicados</th><th class='num'>Vereadores</th><th class='num'>Pago em {ANO}</th>", [
+        linha(p, f"<td>{e(', '.join(k for k, v in p['partes'].items() if v) or 'lista de vereadores')}</td>",
+              f"<td class='num'>{milhar(p['vereadores']) if p['vereadores'] else '—'}</td>", f"<td class='num'>{brl(p['pago']) if p['pago'] else '—'}</td>")
+        for p in G["com"]])
+    sec_sem = tab("<th>Câmara</th><th>Sistema</th><th>Por que ainda não há dados</th>", [
+        linha(p, f"<td>{e(p['sistema'] or '—')}</td>", f"<td>{e(p['motivo'])}</td>") for p in G["sem"]])
+    sec_breve = tab("<th>Câmara</th><th>Sistema</th>", [linha(p, f"<td>{e(p['sistema'] or 'portal ainda não identificado')}</td>") for p in G["breve"]])
     idx = cabecalho(f"Câmaras municipais de MS: {len(com)} de {len(paginas)} com dados coletados em {ANO} | Cofre Aberto MS",
                     f"As câmaras dos {len(paginas)} municípios do interior de MS: vereadores, subsídio, diárias e gastos de cada câmara, quando publicados em dados abertos.",
                     "/camara-municipal/", None, {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Câmaras municipais de MS", "url": SITE + "/camara-municipal/"},
                     tipo="website").replace("</style>", CSS_EXTRA + CSS + "</style>", 1) + f"""<p class="breadcrumb"><a href="/">Início</a> / Câmaras de MS</p>
 <article><h1>Câmaras municipais de MS</h1><p class="cargo" style="margin-bottom:12px">{len(paginas)} câmaras do interior; {len(com)} com dados coletados pelo site.
 A Câmara de Campo Grande tem <a href="/vereadores-campo-grande.html">página própria</a>. Clique no nome para ver vereadores, diárias e gastos.</p>
-<input class="busca" id="busca-cam" type="search" placeholder="buscar cidade…" oninput="var q=this.value.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z]/g,'');document.querySelectorAll('#lst-cam tbody tr').forEach(function(t){{t.style.display=t.dataset.n.indexOf(q)>-1?'':'none'}})">
-<div class="tabela-wrap"><table class="lst" id="lst-cam"><thead><tr><th>Câmara</th><th>Sistema</th><th class="num">Vereadores</th><th class="num">Pago em {ANO}</th></tr></thead><tbody>{linhas}</tbody></table></div>
+<input class="busca" id="busca-cam" type="search" placeholder="buscar cidade…" oninput="var q=this.value.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z]/g,'');document.querySelectorAll('.grupo-cam tbody tr').forEach(function(t){{t.style.display=t.dataset.n.indexOf(q)>-1?'':'none'}})">
+<section class="grupo-cam" id="com-dados"><h2>Com dados ({len(G['com'])})</h2>
+<p>Câmaras coletadas, com dados publicados. As mais completas primeiro (folha, diárias e despesas), depois as que têm só parte.</p>{sec_com}</section>
+<section class="grupo-cam" id="sem-dados"><h2>Sem dados ({len(G['sem'])})</h2>
+<p>Portal conhecido, de um sistema que o site já coleta, mas ainda sem coleta: fora do ar, sem resposta ou com o código da câmara não confirmado.</p>{sec_sem}</section>
+<section class="grupo-cam" id="em-breve"><h2>Em breve ({len(G['breve'])})</h2>
+<p>Portal ainda não identificado ou de um sistema que o site ainda não coleta.</p>{sec_breve}</section>
 </article>""" + RODAPE
     escreve_se_mudou(PASTA / "index.html", idx)
     # sitemap.xml: montado só por scripts/gerar_sitemap.py (passo final do robô), a partir de todas as páginas publicadas
