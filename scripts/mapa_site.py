@@ -17,6 +17,7 @@ GRUPOS = [
     ("Justiça e salários", "#9085e9", [("Judiciário MS", P + "judiciario"), ("Supersalários", P + "supersalarios")]),
     ("Fiscalização", "#c98500", [("Auditoria", P + "auditoria"), ("Conexões", P + "conexoes"), ("Obras atrasadas", P + "obras"), ("Shows", P + "shows"), ("Aluguéis", P + "alugueis"), ("Publicidade", P + "publicidade"), ("ONGs e entidades", P + "entidades"), ("Votos e projetos", P + "votacoes"),
                                  ("Eleições e patrimônio", P + "eleicoes"), ("Evolução", P + "evolucao"), ("Termômetro", "/termometro-da-transparencia/")]),
+    ("Brasil", "#2bb3a3", [("Presidência", P + "presidencia"), ("STF", P + "stf")]),
     ("Publicações", "#e0679f", [("Boletim semanal", P + "pg-boletim"), ("Empresas", P + "pg-empresas"), ("Órgãos", P + "pg-orgaos"), ("Perguntas frequentes", "/perguntas/")]),
     ("Sobre o projeto", "#7aa2c8", [("Início", "/"), ("Painel", "/cofre-aberto-ms.html"), ("Sobre", P + "sobre"), ("Metodologia e dados", P + "pg-metodologia"), ("Confiabilidade dos Dados", P + "confiabilidade"),
                                     ("Imprensa", "/press.html"), ("Termos de uso", "/termos/"), ("Privacidade e LGPD", "/privacidade/"),
@@ -25,13 +26,13 @@ GRUPOS = [
 
 # Rodapé: a troca de layout segue a largura do próprio rodapé (container query), não a da tela — nas páginas
 # estáticas o conteúdo tem ~850 px mesmo em tela larga. Até 960 px de rodapé: colunas de jornal (3; 2 até 520 px),
-# sem buracos entre grupos de alturas diferentes; acima: 7 colunas iguais, uma por grupo (GRUPOS).
+# sem buracos entre grupos de alturas diferentes; acima: 8 colunas iguais, uma por grupo (GRUPOS).
 CSS = (".mapa-wrap{container-type:inline-size;width:100%;margin-top:24px}"
        ".mapa-site{display:block;width:100%;box-sizing:border-box;columns:3;column-gap:20px;border-top:1px solid var(--border,#2a2a2a);"
        "padding:18px 0 6px;font-size:.74rem;line-height:1.5}"
        ".mapa-site>div{break-inside:avoid;margin-bottom:14px}"
        "@container (max-width:520px){.mapa-site{columns:2;column-gap:16px}.mapa-site li{margin:3px 0}}"
-       "@container (min-width:960px){.mapa-site{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:14px 18px;align-items:start}"
+       "@container (min-width:960px){.mapa-site{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:14px 18px;align-items:start}"
        ".mapa-site>div{margin-bottom:0}}"
        ".mapa-site h4{margin:0 0 6px;font-size:.64rem;letter-spacing:.06em;text-transform:uppercase;color:var(--cor);font-weight:700}"
        ".mapa-site ul{list-style:none;margin:0;padding:0}.mapa-site li{margin:2px 0}"

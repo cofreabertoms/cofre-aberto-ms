@@ -475,6 +475,16 @@ jobs:
         continue-on-error: true   # opcional: estourar o tempo não derruba o job (o erro fica no log e no ICP)
         run: python3 scripts/coletar_transferencias_uniao_ms.py || echo "⚠️ coletar_transferencias_uniao_ms.py falhou — dados anteriores mantidos"
 
+      - name: Presidência da República — cartão corporativo, viagens, orçamento e remuneração (CGU)
+        timeout-minutes: 30
+        continue-on-error: true   # opcional: estourar o tempo não derruba o job (o erro fica no log e no ICP)
+        run: python3 scripts/coletar_presidencia.py $( [ "$(date +%u)" = "1" ] || echo --rapido ) || echo "⚠️ coletar_presidencia.py falhou — dados anteriores mantidos"
+
+      - name: STF — contracheques dos ministros (DadosJusBr) e despesa com pessoal (SICONFI)
+        timeout-minutes: 10
+        continue-on-error: true   # opcional: estourar o tempo não derruba o job (o erro fica no log e no ICP)
+        run: python3 scripts/coletar_stf.py || echo "⚠️ coletar_stf.py falhou — dados anteriores mantidos"
+
       - name: Votações nominais dos deputados federais e senadores de MS (Câmara e Senado)
         timeout-minutes: 15
         continue-on-error: true   # opcional: estourar o tempo não derruba o job (o erro fica no log e no ICP)
@@ -503,6 +513,10 @@ jobs:
             dados/sancoes.json
             dados/transferencias_uniao_ms.json
             dados/transferencias_uniao_ms_cache.json
+            dados/presidencia.json
+            dados/presidencia_cache.json
+            dados/stf.json
+            dados/stf_cache.json
             dados/votacoes.json
             dados/votacoes_cache.json
             dados/producao_legislativa.json

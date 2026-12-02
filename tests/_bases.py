@@ -22,6 +22,8 @@ REGRAS = [
     ("votacoes", r"^Votações|votacoes\.json|votações nominais|^votacoes\b"),
     ("arrecadacao", r"^Receitas|receitas\.json|Siconfi|versões receitas|^arrecadacao\b"),
     ("judiciario", r"tjms_magistrados|TJMS, TRT24|^judiciario\b"),
+    ("presidencia", r"presidencia|Presidência"),
+    ("stf", r"\bstf\b|STF —"),
     ("eleicoes", r"eleicoes|TSE —"),
     ("auditoria", r"auditoria\.json|Sinais de atenção|^auditoria\b"),
 ]

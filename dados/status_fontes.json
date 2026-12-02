@@ -1,10 +1,10 @@
 {
- "geradoEm": "2026-12-02T01:14:59",
+ "geradoEm": "2026-12-02T13:49:42",
  "fontes": {
   "camara": {
    "fonte": "Portal da Transparência da Câmara Municipal de Campo Grande (SCPI Fiorilli)",
    "url": "http://45.225.6.93:8079/transparencia/",
-   "coleta": "2026-12-02T00:47:35",
+   "coleta": "2026-12-02T03:00:13",
    "dadoMaisRecente": "verba indenizatória até set/2026",
    "nivel": "ok",
    "mensagem": null
@@ -78,6 +78,22 @@
    "url": "https://brasilapi.com.br/docs#tag/CNPJ",
    "coleta": "2026-12-02T01:13:49",
    "dadoMaisRecente": "5027 empresas checadas na Receita",
+   "nivel": "ok",
+   "mensagem": null
+  },
+  "presidencia": {
+   "fonte": "Portal da Transparência do Governo Federal (CGU) — cartão de pagamento, viagens, orçamento e servidores",
+   "url": "https://portaldatransparencia.gov.br/download-de-dados",
+   "coleta": "2026-12-02T13:47:48",
+   "dadoMaisRecente": "cartão até 11/2026",
+   "nivel": "ok",
+   "mensagem": null
+  },
+  "stf": {
+   "fonte": "DadosJusBr (contracheques publicados pelo STF) e Tesouro Nacional — SICONFI (Relatório de Gestão Fiscal)",
+   "url": "https://dadosjusbr.org/",
+   "coleta": "2026-12-02T13:45:25",
+   "dadoMaisRecente": "contracheques até 08/2026",
    "nivel": "ok",
    "mensagem": null
   },
