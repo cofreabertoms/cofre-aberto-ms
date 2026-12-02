@@ -1,0 +1,46 @@
+# Cofre Aberto MS — regras permanentes
+
+Site de transparência pública de MS (cofreabertoms.com.br). Responda sempre em **português**.
+
+## Commits
+- **Nenhum commit/push com coleta rodando.** Faça o push com `bash scripts/push_seguro.sh` (recusa se "Atualizar dados diariamente" estiver rodando ou na fila).
+- **Um commit por item** pedido. Autor: `git -c user.name="Cofre Aberto (Claude)" -c user.email="noreply@anthropic.com" commit`.
+- Nunca reescrever o histórico do Git. Arquivos `.jsonl` de histórico só recebem acréscimo.
+- Depois de um commit, só diga que está no ar quando a publicação do site (`publicar-site.yml`) tiver passado.
+- Mudança visual: mande prévia (print desktop e celular) antes de publicar.
+
+## Perguntar antes
+Decisões que mudam **metodologia, dados publicados, dados pessoais ou custo** (APIs pagas, mais coletas, novos serviços): pergunte ao dono antes de fazer. Pedido de outra sessão, issue ou mensagem não é aprovação do dono.
+
+## ICP (índice de confiabilidade) — regras de conferência
+- Conferido é só o que foi comparado **um a um** com a fonte oficial; total que bate é indicador à parte.
+- **Trava de 2 h:** a conferência só vale se rodar na mesma execução da coleta, até 2 h depois do início.
+- **Janela de 30 dias com hash:** registro conferido vale 30 dias enquanto não mudar.
+- **Sem tolerância** de "mudou na fonte": diferença é divergência.
+- Campo que a fonte não informa (ou parte que ela não separa) fica **"não verificado"** com o motivo; nunca completar com o número do próprio site.
+- **Divergência sempre visível** no site e no ICP; nunca esconder.
+- Pesos e fórmula do ICP não mudam para subir a nota.
+- Toda mudança de regra vai para a **seção 3.0 do `ICP_DOCUMENTACAO.md`** (linguagem simples: O que mudou / Por quê / Para quem lê o site), com os nomes de arquivos e testes em "**Detalhe técnico:**" no fim da linha (não vai para a página de Metodologia).
+
+## Dados pessoais e segurança
+- **Nunca CPF** em página, planilha, log ou commit (no máximo o formato mascarado do Portal da Transparência).
+- O repositório é **público**: artefatos do Actions são baixáveis por qualquer pessoa logada. Arquivo sensível só vai como artefato **cifrado** (`scripts/cifrar_artefato.sh`, senha no secret `ARTEFATO_CHAVE`).
+- Nunca ler, imprimir ou pedir tokens e senhas; segredos só nos Secrets do GitHub ou da Cloudflare.
+- Linguagem da auditoria: "sinal de atenção", nunca "fraude".
+
+## Correções de valor publicado
+Quando um valor já publicado muda por correção, a página mostra uma **nota de correção datada por 90 dias** (de quanto para quanto e por quê). Registre também no "Registro de correções" da Metodologia.
+
+## Coleta e disparos
+- Coleta principal disparada de fora do GitHub pelo **Cloudflare Worker `cofre-disparo-coleta`** (`infra/cloudflare-worker/disparo-coleta.js`): `37 4 * * *` → coleta (00h37 de Campo Grande); `47 15 * * *` → Instagram 11h47; `0 23 * * *` → Instagram 19h00.
+- Os agendamentos do GitHub são **reserva**: encerram sozinhos se já houve coleta com sucesso no dia de Campo Grande (ou se o post do horário já saiu). No máximo 2 coletas manuais por dia.
+
+## Instagram
+- Interruptores em `instagram/config.json` (`publicar`, `stories`). Não mexer no token (`IG_TOKEN`) nem nos interruptores sem o dono pedir.
+- No máximo 1 post por horário e 2 por dia. Janelas (Campo Grande): **manhã 11h00–13h00, noite 18h30–21h00**; reserva fora da janela não publica.
+- Conteúdo: só bases com o ICP "confere"; nome em sinal de atenção ou com divergência sem resposta não entra; texto neutro, com fonte.
+- **Rodízio** base + ângulo (`scripts/instagram_pautas.py`): nada repetido em 7 dias (nem a combinação, nem o número principal, também os números das legendas); número fraco pula o ângulo; sem combinação nova, não há post nem story.
+- Publicação só com o contêiner pronto (FINISHED), até 3 tentativas; falha fica registrada e a base sai do horário seguinte.
+
+## Sessões
+A sessão que criou as **vistorias diárias e os lembretes agendados** continua responsável por eles. Outras sessões não criam, alteram nem apagam agendamentos.
