@@ -371,6 +371,11 @@ def main():
         else:
             status = {4: "verificado_reforcado", 3: "verificado", 2: "parcial", 1: "consistente", 0: "pendente"}[nivel]
         nota = met.nota(dims, classe, cob, nivel)
+        cobc = cobertura_camaras() if fid == "camaras-ms" else None
+        if cobc and nota is not None:  # regra de 03/12/2026: nota × (câmaras no ar ÷ câmaras acompanhadas), com a conta à vista
+            cobc["notaSemCobertura"] = nota
+            nota = round(nota * cobc["noAr"] / cobc["total"])
+            cobc["conta"] = f"{cobc['notaSemCobertura']} × {cobc['noAr']}/{cobc['total']} = {nota}"
         pend = []
         if f["classe"] in ("aguardando_fonte", "revisao_manual", "divergencia", "falha_coleta") or classe != f["classe"]:
             pend.append(f["motivo"])
@@ -416,6 +421,9 @@ def main():
         if lac:
             pend.append(f"{len(lac)} registro(s) sem o dado no site para comparar com a fonte (lacuna da coleta) — não contam como conferidos")
         avisos = avisos_metodologicos(nivel, cob, classe, estado_atual, f, dims, cats)
+        if cobc:
+            avisos.insert(0, f"{cobc['noAr']} de {cobc['total']} câmaras no ar. A nota da base é proporcional a isso: {cobc['conta']}."
+                             + (f" Fora do ar ou sem resposta: {', '.join(cobc['fora'])}." if cobc["fora"] else ""))
         if indep:  # a reconsulta usa a mesma fonte da coleta: confirma a leitura, não é fonte independente
             avisos.insert(0, f"Reconsulta na {indep}.")
         fi = (ver_auto.get(fid) or {}).get("fonteIndependente")
@@ -438,7 +446,8 @@ def main():
                       "historicoExecucoes": [{"runId": h.get("runId"), "inicio": h.get("inicio"), "estado": estado_exec(h, fid)} for h in exec_hist[-14:]],
                       "pendencias": pend, "nivel": nivel, "nivelNome": met.NOME_NIVEL[nivel], "cobertura": cob,
                       "categoriasTeste": sorted(cats), "avisosMetodologicos": avisos, "notaV1": nota_v1,
-                      "dimensoesV1": {k: dims1.get(k) for k in PESOS_DIM}}
+                      "dimensoesV1": {k: dims1.get(k) for k in PESOS_DIM},
+                      **({"coberturaCamaras": cobc} if cobc else {})}
     aval = [b for b in bases.values() if b["nota"] is not None]
     peso = sum(b["importancia"] for b in aval)
     geral = round(sum(b["nota"] * b["importancia"] for b in aval) / peso) if peso else None
@@ -523,6 +532,31 @@ def main():
 # Bases que voltaram ao ICP: contam só a partir da data da volta. As gerações anteriores da série histórica continuam
 # sem elas (não se recalcula o passado com bases que estavam fora). Presidência e STF saíram em 19/11/2026 e voltaram em 02/12/2026.
 VOLTA = {"presidencia": "2026-12-02", "stf": "2026-12-02"}
+
+
+def cobertura_camaras():
+    """Câmaras do interior: quantas das acompanhadas estão no ar (regra de 03/12/2026). Fonte: dados/camaras_status.json
+    (job coletar_camaras_ms) + Dourados (SAPL, coletada em coletar_dados). Sem o arquivo de status (antes da 1ª coleta
+    do job), vale a data de cada arquivo de câmara: no ar = coletada nos últimos 2 dias."""
+    st = (gm.J("camaras_status.json") or {}).get("camaras") or {}
+    situ = {}
+    for sl, v in st.items():
+        situ[v.get("cidade") or sl] = v.get("situacao") or ("no_ar" if v.get("status") == "ok" else "sem_resposta")
+    for p in sorted((DADOS / "camaras").glob("*.json")):
+        d = gm.J(f"camaras/{p.name}") or {}
+        nome = d.get("cidade") or p.stem
+        if nome in situ:
+            continue
+        try:
+            dias = (AGORA - datetime.fromisoformat(str(d.get("ultimaAtualizacao"))[:19])).days
+        except Exception:
+            dias = 999
+        situ[nome] = "no_ar" if dias <= 2 else ("fora_do_ar" if dias >= 7 else "sem_resposta")
+    if not situ:
+        return None
+    fora = sorted(n for n, s_ in situ.items() if s_ != "no_ar")
+    return {"total": len(situ), "noAr": len(situ) - len(fora), "fora": fora,
+            "foraDoAr": sorted(n for n, s_ in situ.items() if s_ == "fora_do_ar")}
 
 
 def serie_historica():

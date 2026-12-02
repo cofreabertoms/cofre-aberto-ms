@@ -1930,6 +1930,10 @@ FIORILLI_CAMARAS = [
         "paramAno": "Ano",
         "temServidores": True,
         "portalOficial": "https://camarasonora.ms.gov.br/",
+        # 03/12/2026: testado de servidores no Brasil (2), nos EUA (2) e na Alemanha (check-host.net): conexão recusada em
+        # todos, enquanto o portal de Coxim, no mesmo provedor, abre. Não é bloqueio a estrangeiros: está fora do ar para todos.
+        "notaFonte": "O portal de transparência da Câmara de Sonora está fora do ar para qualquer pessoa, não só para o robô: em 03/12/2026 "
+                     "ele recusou a conexão quando testado de servidores no Brasil e no exterior.",
     },
     {
         "cidade": "Ribas do Rio Pardo",
@@ -1980,8 +1984,9 @@ FIORILLI_CAMARAS = [
 # Câmaras Fiorilli encontradas mas FORA DO AR no diagnóstico de 02/12/2026: o robô só testa se o portal voltou
 # (nada é coletado sem o código da câmara confirmado). Ver scripts/coletar_camaras_ms.py.
 FIORILLI_FORA_DO_AR = [
-    {"cidade": "Jaraguari", "urlBase": "https://pmjaraguari.rcmsuporte.com.br:8079/transparenciacm", "portalOficial": "https://camarajaraguari.ms.gov.br/"},
-    {"cidade": "Juti", "urlBase": "http://177.73.104.96:5656/transparenciacm", "portalOficial": "https://camarajuti.ms.gov.br/"},
+    # "primeiraFalha": primeira tentativa sem resposta conhecida (diagnóstico de 02/12/2026)
+    {"cidade": "Jaraguari", "primeiraFalha": "2026-12-02", "urlBase": "https://pmjaraguari.rcmsuporte.com.br:8079/transparenciacm", "portalOficial": "https://camarajaraguari.ms.gov.br/"},
+    {"cidade": "Juti", "primeiraFalha": "2026-12-02", "urlBase": "http://177.73.104.96:5656/transparenciacm", "portalOficial": "https://camarajuti.ms.gov.br/"},
 ]
 
 # Verba indenizatória por vereador: nenhum portal Fiorilli das câmaras a separa (diagnóstico de 02/12/2026).

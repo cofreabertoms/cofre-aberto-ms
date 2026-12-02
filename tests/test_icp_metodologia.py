@@ -146,7 +146,10 @@ for fid, b in icp["bases"].items():
     if b["cobertura"] is not None and cob is not None:
         check((cob["unidadesConferidas"], cob["percentual"]) == (b["cobertura"]["unidadesConferidas"], b["cobertura"]["percentual"]),
               f"{fid}: cobertura reconstruída do histórico permanente = publicada ({cob['unidadesConferidas']} un., {cob['percentual']}%)")
-    check(b["nota"] == m.nota(b["dimensoes"], b["classe"], b["cobertura"], b["nivel"]), f"{fid}: nota 2.0 reproduzível ({b['nota']})")
+    n_ = m.nota(b["dimensoes"], b["classe"], b["cobertura"], b["nivel"])
+    if b.get("coberturaCamaras"):  # câmaras do interior: proporcional às câmaras no ar (regra de 03/12/2026)
+        n_ = round(n_ * b["coberturaCamaras"]["noAr"] / b["coberturaCamaras"]["total"])
+    check(b["nota"] == n_, f"{fid}: nota 2.0 reproduzível ({b['nota']})")
     if b["cobertura"] is None or b["cobertura"]["resultado"] not in m.COMPATIVEL:
         check(b["nota"] <= 70, f"{fid}: sem conferência compatível na fonte → nota {b['nota']} ≤ 70")
     if b["statusCor"] == "verde":

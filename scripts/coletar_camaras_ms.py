@@ -6,6 +6,12 @@ Coleta cada câmara de FIORILLI_CAMARAS (scripts/coletar_dados.py) num processo 
 (CAMARA_TEMPO_MAX, padrão 240 s): um portal lento ou fora do ar não atrasa as outras nem o resto da coleta. Quando a
 câmara não responde, o arquivo dela fica como estava (dado anterior mantido) e o status diz por quê.
 
+Regra de fonte fora do ar (03/12/2026, igual para todas as câmaras): na primeira falha a câmara fica "sem resposta";
+depois de DIAS_FORA (7) dias seguidos sem resposta — contados desde a última coleta que funcionou, ou desde a primeira
+falha conhecida quando nunca foi coletada — passa a "fonte fora do ar desde DD/MM". O robô tenta de novo a cada coleta e,
+quando o portal responde, a câmara volta a ser coletada sozinha. Os avisos de uma câmara já fora do ar saem no log como
+informação (ℹ️), para não derrubar a base agregada inteira; a cobertura ("X de Y câmaras no ar") entra na nota do ICP.
+
 As câmaras de FIORILLI_FORA_DO_AR só são testadas (o portal voltou a responder?): nada é coletado delas até o código
 da câmara ser confirmado (nome da entidade + vereadores), como nas outras.
 
@@ -21,10 +27,14 @@ sys.path.insert(0, str(Path(__file__).parent))
 import coletar_dados as cd  # noqa: E402
 
 TEMPO_MAX = int(os.environ.get("CAMARA_TEMPO_MAX", "240"))
+DIAS_FORA = 7
 STATUS = cd.DADOS / "camaras_status.json"
 
 
 def _trabalho(cfg, fila):
+    if cfg.get("_foraDoAr"):  # câmara já fora do ar: os avisos dela não são falha da base (regra de 03/12/2026)
+        original = cd.log
+        cd.log = lambda m: original(str(m).replace("⚠️", "ℹ️ [fonte fora do ar]"))
     try:
         d = cd.coletar_camara_fiorilli(cfg)
         if d:
@@ -66,6 +76,29 @@ def testar_fora_do_ar(cfg):
         return {"status": "fora_do_ar", "motivo": f"o portal de transparência da câmara não respondeu ({type(e).__name__})"}
 
 
+def desde_ultima_ok(sl, ant):
+    """Data a partir da qual a câmara está sem resposta: a última coleta que funcionou (status anterior ou o próprio
+    arquivo da câmara) ou, se nunca funcionou, a primeira falha conhecida."""
+    a = ant.get(sl) or {}
+    if a.get("semRespostaDesde"):
+        return a["semRespostaDesde"]
+    if a.get("ultimaColetaOk"):
+        return a["ultimaColetaOk"]
+    try:
+        return json.load(open(cd.DADOS / "camaras" / f"{sl}.json", encoding="utf-8")).get("ultimaAtualizacao")
+    except Exception:
+        return None
+
+
+def situacao(desde, agora):
+    """'sem_resposta' ou 'fora_do_ar' (7 dias seguidos sem resposta)."""
+    try:
+        dias = (datetime.fromisoformat(agora[:19]) - datetime.fromisoformat(desde[:19])).days
+    except Exception:
+        dias = 0
+    return ("fora_do_ar" if dias >= DIAS_FORA else "sem_resposta"), dias
+
+
 def main():
     agora = datetime.now().strftime("%Y-%m-%dT%H:%M:%S")
     try:
@@ -75,18 +108,40 @@ def main():
     out = {}
     for cfg in cd.FIORILLI_CAMARAS:
         sl = cd._slug(cfg["cidade"])
+        a = ant.get(sl) or {}
+        # já estava fora do ar (7+ dias sem resposta)? Na primeira execução da regra, sem status anterior, vale a data
+        # do arquivo da câmara (última coleta que funcionou).
+        d0 = desde_ultima_ok(sl, ant)
+        ja_fora = a.get("situacao") == "fora_do_ar" or (a.get("situacao") is None and bool(d0) and situacao(d0, agora)[0] == "fora_do_ar")
         cd.log(f"Câmara de {cfg['cidade']} (até {TEMPO_MAX} s)…")
-        r = coletar(cfg)
+        r = coletar({**cfg, "_foraDoAr": ja_fora})
         ok = r["status"] == "ok"
-        out[sl] = {"cidade": cfg["cidade"], "sistema": "Fiorilli SCPI", "ultimaTentativa": agora, **r,
-                   "ultimaColetaOk": agora if ok else (ant.get(sl) or {}).get("ultimaColetaOk")}
+        reg = {"cidade": cfg["cidade"], "sistema": "Fiorilli SCPI", "ultimaTentativa": agora, **r,
+               "ultimaColetaOk": agora if ok else (a.get("ultimaColetaOk") or desde_ultima_ok(sl, ant))}
+        if ok:
+            reg.update(situacao="no_ar", semRespostaDesde=None)
+        else:
+            desde = desde_ultima_ok(sl, ant) or agora
+            sit, dias = situacao(desde, agora)
+            reg.update(situacao=sit, semRespostaDesde=desde, diasSemResposta=dias)
+        if cfg.get("notaFonte"):
+            reg["notaFonte"] = cfg["notaFonte"]
+        out[sl] = reg
         cd.log(f"  → {r['status']}" + (f" ({r.get('motivo')})" if not ok else f" ({r.get('vereadores')} vereadores, {r.get('diarias')} diárias, "
                                                                             f"{r.get('despesas')} despesas, {r['segundos']} s)"))
     for cfg in cd.FIORILLI_FORA_DO_AR:
         sl = cd._slug(cfg["cidade"])
         r = testar_fora_do_ar(cfg)
-        out[sl] = {"cidade": cfg["cidade"], "sistema": "Fiorilli SCPI", "ultimaTentativa": agora, "portalOficial": cfg["portalOficial"], **r,
-                   "ultimaColetaOk": (ant.get(sl) or {}).get("ultimaColetaOk")}
+        a = ant.get(sl) or {}
+        reg = {"cidade": cfg["cidade"], "sistema": "Fiorilli SCPI", "ultimaTentativa": agora, "portalOficial": cfg["portalOficial"], **r,
+               "ultimaColetaOk": a.get("ultimaColetaOk"), "nuncaColetada": True}
+        if r["status"] == "respondeu_codigo_a_confirmar":
+            reg.update(situacao="no_ar_sem_codigo", semRespostaDesde=None)
+        else:
+            desde = a.get("semRespostaDesde") or cfg.get("primeiraFalha") or agora
+            sit, dias = situacao(desde, agora)
+            reg.update(situacao=sit, semRespostaDesde=desde, diasSemResposta=dias)
+        out[sl] = reg
         cd.log(f"Câmara de {cfg['cidade']}: {r['status']} — {r['motivo']}")
     STATUS.write_text(json.dumps({"geradoEm": agora, "tempoMaximoPorCamara": TEMPO_MAX, "camaras": out}, ensure_ascii=False, indent=1), encoding="utf-8")
     n_ok = sum(1 for v in out.values() if v["status"] == "ok")
