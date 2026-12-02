@@ -13,7 +13,7 @@ no formato em que as pessoas pesquisam e números atualizados a cada coleta:
              um deputado..., o que é a cota parlamentar, Emendas Pix, teto) com
              marcação FAQPage, e o índice /perguntas/
 
-Tudo vem dos arquivos de dados/ já coletados. Acrescenta as URLs ao sitemap.xml.
+Tudo vem dos arquivos de dados/ já coletados. O sitemap é montado por gerar_sitemap.py.
 """
 
 import json, re, sys
@@ -898,7 +898,7 @@ def perguntas():
 def main():
     temas = [t for t in (tema_apoie(), tema_termometro(), tema_votacoes(), tema_governo(), tema_prefeitura(), tema_supersalarios(), tema_teto_stf(), tema_presidencia(), tema_auditoria(), tema_emendas(), tema_shows(), tema_obras(), tema_publicidade(), tema_entidades(), tema_arrecadacao()) if t]
     pergs = perguntas()
-    # Apoie desligado (apoie: false em apoie-config.js): a página continua existindo, mas sai dos "Veja também" e do sitemap
+    # Apoie desligado (apoie: false em apoie-config.js): a página continua existindo, mas sai dos "Veja também" (e do sitemap, em gerar_sitemap.py)
     apoie_on = apoie_config()[0]
     TEMAS[:] = [(u, h1) for u, _, _, h1, _ in temas if apoie_on or u != "/apoie/"]
     PERGUNTAS[:] = [(f"/perguntas/{s}/", p) for s, p, *_ in pergs]
@@ -933,15 +933,8 @@ def main():
         velho_cartao = ROOT / "cartoes" / f"tema-{velho.strip('/').replace('/', '-')}.jpg"  # cartão antigo tem o nome velho escrito
         if velho_cartao.exists():
             velho_cartao.unlink()
-    sm = ROOT / "sitemap.xml"
-    if sm.exists():
-        urls = [u for u, _ in paginas if apoie_on or u != "/apoie/"]
-        txt = sm.read_text(encoding="utf-8")
-        for u in [u for u, _ in paginas] + list(REDIRECIONA):
-            txt = re.sub(rf"  <url><loc>{re.escape(SITE + u)}</loc>.*?</url>\n", "", txt)
-        novos = [f"  <url><loc>{SITE}{u}</loc><lastmod>{HOJE.isoformat()}</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>" for u in urls]
-        escreve_se_mudou(sm, txt.replace("</urlset>", "\n".join(novos) + "\n</urlset>"))
-    print(f"✅ {len(temas)} páginas de tema + {len(pergs)} perguntas + índice /perguntas/ ({mudou} alteradas) + sitemap")
+    # sitemap.xml: montado só por scripts/gerar_sitemap.py (passo final do robô), a partir de todas as páginas publicadas
+    print(f"✅ {len(temas)} páginas de tema + {len(pergs)} perguntas + índice /perguntas/ ({mudou} alteradas)")
 
 
 if __name__ == "__main__":

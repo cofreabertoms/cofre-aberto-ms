@@ -56,6 +56,7 @@ jobs:
           python3 scripts/gerar_painel_leve.py || echo "⚠️ gerar_painel_leve.py falhou — o painel usa os arquivos completos"
           python3 scripts/gerar_paginas_parlamentares.py || echo "⚠️ gerar_paginas_parlamentares.py falhou — páginas anteriores mantidas"
           python3 scripts/mascarar_cpf.py --paginas && python3 tests/test_cpf.py   # LGPD: sem CPF, ou nada é gravado
+          python3 scripts/gerar_sitemap.py   # sitemap: passo final único (antes, só as páginas de parlamentares ficavam nele)
 
       - name: Gravar (só se os dados da Câmara no main não mudaram durante a releitura)
         run: |

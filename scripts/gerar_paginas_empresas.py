@@ -12,9 +12,9 @@ empresa recebeu de dinheiro público de MS no ano:
 Gera uma página por empresa relevante (paga por parlamentar, com contrato ou
 licitação na Prefeitura, ou que recebeu valores altos do Estado ou de emendas),
 o índice /empresa/, dados/empresas_index.json (raiz → endereço, usado pelo
-painel) e acrescenta as páginas ao sitemap.xml.
+painel). O sitemap é montado por gerar_sitemap.py.
 
-Roda depois de gerar_paginas_parlamentares.py (que reescreve o sitemap).
+Roda depois de gerar_paginas_parlamentares.py.
 """
 
 import json, re, sys
@@ -339,16 +339,8 @@ def main():
     escreve_se_mudou(PASTA / "index.html", indice(escolhidas))
     escreve_se_mudou(DADOS / "empresas_index.json", json.dumps({x["raiz"]: x["nome"] for x in escolhidas},
                                                                ensure_ascii=False, separators=(",", ":")))
-    # sitemap: tira as entradas antigas de /empresa/ e acrescenta as atuais
-    sm = ROOT / "sitemap.xml"
-    if sm.exists():
-        txt = re.sub(r"  <url><loc>[^<]*/empresa/[^<]*</loc>.*?</url>\n", "", sm.read_text(encoding="utf-8"))
-        hoje = HOJE.isoformat()
-        novos = [f"  <url><loc>{SITE}/empresa/</loc><lastmod>{hoje}</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>"]
-        novos += [f"  <url><loc>{SITE}/empresa/{x['raiz']}/</loc><lastmod>{hoje}</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>"
-                  for x in escolhidas]
-        escreve_se_mudou(sm, txt.replace("</urlset>", "\n".join(novos) + "\n</urlset>"))
-    print(f"✅ {len(escolhidas)} páginas de empresas ({mudou} alteradas) + índice /empresa/ + sitemap")
+    # sitemap.xml: montado só por scripts/gerar_sitemap.py (passo final do robô), a partir de todas as páginas publicadas
+    print(f"✅ {len(escolhidas)} páginas de empresas ({mudou} alteradas) + índice /empresa/")
 
 
 if __name__ == "__main__":

@@ -9,6 +9,7 @@ on:
       - '*.html'
       - 'tests/**'
       - 'scripts/**'
+      - 'sitemap.xml'
   workflow_dispatch:
 
 jobs:
@@ -17,6 +18,8 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2   # o teste do sitemap compara com o commit anterior
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
@@ -101,6 +104,9 @@ jobs:
 
       - name: Site publicado = lista explícita (.github/site.txt), sem .md, com todas as URLs do sitemap
         run: python3 scripts/montar_site.py /tmp/_site
+
+      - name: Sitemap não perde endereços sem motivo (compara com o commit anterior)
+        run: python3 tests/test_sitemap.py --antes HEAD~1
 
       - name: ICP — conferidores na fonte oficial (fonte simulada, sem rede)
         run: python3 tests/test_conferidores.py
