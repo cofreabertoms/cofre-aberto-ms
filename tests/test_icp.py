@@ -54,7 +54,12 @@ for fid, b in bases.items():
 
 # ── notas ──
 for fid, b in bases.items():
-    check(b["nota"] == g.met.nota(b["dimensoes"], b["classe"], b.get("cobertura"), b.get("nivel")), f"{fid}: nota 2.0 recalculada = {b['nota']}")
+    n_ = g.met.nota(b["dimensoes"], b["classe"], b.get("cobertura"), b.get("nivel"))
+    cc = b.get("coberturaCamaras")  # câmaras do interior (03/12/2026): nota × câmaras no ar ÷ câmaras acompanhadas
+    if cc:
+        check(cc["notaSemCobertura"] == n_ and cc["conta"] == f"{n_} × {cc['noAr']}/{cc['total']} = {b['nota']}", f"{fid}: conta da cobertura das câmaras à vista ({cc['conta']})")
+        n_ = round(n_ * cc["noAr"] / cc["total"])
+    check(b["nota"] == n_, f"{fid}: nota 2.0 recalculada = {b['nota']}")
     check(b.get("notaV1") == g.nota_base(b["dimensoesV1"], b["classe"]), f"{fid}: nota 1.0 preservada para comparação = {b.get('notaV1')}")
     check(b["nota"] is not None, f"{fid}: toda base tem nota 2.0 (nenhuma fica fora da média)")
     for k, v in b["dimensoes"].items():
