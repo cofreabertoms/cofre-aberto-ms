@@ -215,9 +215,12 @@ const falha = (msg) => { problemas.push(msg); console.log("  ❌ " + msg); };
     await page.locator('button[data-tab="camaras-ms"]').evaluate((e) => e.click());
     await page.waitForTimeout(1500);
     // 02/12/2026: cada card abre a página própria da câmara (/camara-municipal/<cidade>/), com botão Voltar
-    const hrefs = await page.$$eval("#grid-camaras-ms .card[data-href]", (cs) => cs.map((c) => c.dataset.href));
-    const totalCards = await page.locator("#grid-camaras-ms .card").count();
-    if (hrefs.length !== totalCards) falha(`[${nome}] câmaras do interior: ${totalCards - hrefs.length} card(s) sem página`);
+    // 03/12/2026: a aba é um quadro com o índice /camara-municipal/ (menu lateral ao lado); cada câmara abre dentro dele
+    await page.waitForTimeout(2500);
+    const quadro = page.frames().find((f) => /\/camara-municipal\/$/.test(f.url()));
+    if (!quadro) falha(`[${nome}] aba Câmaras MS: o índice /camara-municipal/ não abriu no quadro`);
+    const hrefs = quadro ? [...new Set(await quadro.$$eval('a[href^="/camara-municipal/"]', (as) => as.map((a) => a.getAttribute("href")).filter((h) => h !== "/camara-municipal/")))] : [];
+    if (hrefs.length < 70) falha(`[${nome}] índice das câmaras: só ${hrefs.length} câmaras com link`);
     const pc = page;  // a mesma aba; volta ao painel depois
     for (const h of hrefs) {
       onde = `câmara ${h}`;
