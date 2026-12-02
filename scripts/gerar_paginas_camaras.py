@@ -1,0 +1,185 @@
+#!/usr/bin/env python3
+"""
+Cofre Aberto MS — Uma página por Câmara Municipal do interior de MS: /camara-municipal/<slug>/
+
+Para cada um dos 78 municípios fora Campo Grande (a Câmara de CG tem páginas próprias por vereador):
+  - o que o site já coletou da câmara (dados/camaras/<slug>.json): vereadores, subsídio, diárias
+    e despesas institucionais do ano;
+  - sistema de transparência e portal oficial (config/camaras_ms.json, a mesma lista da aba Câmaras MS);
+  - sem dado coletado: aviso neutro "dados ainda não coletados" e o portal oficial, quando conhecido.
+
+Gera /camara-municipal/<slug>/index.html e o índice /camara-municipal/ (o sitemap é montado por gerar_sitemap.py).
+Roda depois de gerar_paginas_municipios.py (usa a lista dos 79 municípios e o botão Voltar de lá).
+CPF: nomes de fornecedor com sequência longa de dígitos (MEI traz o CPF na razão social) saem mascarados.
+"""
+
+import json, re
+
+from gerar_paginas_municipios import (CSS_EXTRA, CSS_VOLTAR, barras, carregar, chave, slug, tabela,  # noqa: E402
+                                      voltar)
+from gerar_paginas_parlamentares import (ANO, DADOS, HOJE, ROOT, RODAPE, SITE, brl, cabecalho, compacto, data_br, e,  # noqa: E402
+                                         escreve_se_mudou, milhar)
+
+PASTA = ROOT / "camara-municipal"
+CSS = """
+.status{display:inline-block;font-size:.72rem;font-weight:700;border-radius:999px;padding:3px 10px;border:1px solid var(--border);margin-left:6px;vertical-align:middle}
+.status.ok{color:#2dd4a0;border-color:#2dd4a04d;background:#2dd4a01a}.status.nao{color:var(--ink-soft)}
+.lst td:first-child a{color:var(--ink);font-weight:600}
+"""
+
+
+def sem_cpf(t):
+    """Mascara sequências de 9+ dígitos (CPF na razão social de MEI, por exemplo)."""
+    return re.sub(r"\d[\d.\-/ ]{7,}\d", lambda m: "•••" if len(re.sub(r"\D", "", m.group())) >= 9 else m.group(), t or "")
+
+
+def config():
+    try:
+        return {chave(c["cidade"]): c for c in json.load(open(ROOT / "config" / "camaras_ms.json", encoding="utf-8"))["camaras"]}
+    except Exception:
+        return {}
+
+
+def pagina(nome, sl, c, d):
+    url = f"/camara-municipal/{sl}/"
+    ver = (d or {}).get("vereadores") or []
+    inst = (d or {}).get("despesasInstitucionais") or {}
+    ano = ANO
+    sub = [v["subsidioMensal"] for v in ver if v.get("subsidioMensal")]
+    dia_tot = sum(v.get(f"totalDiarias{ano}") or 0 for v in ver)
+    dia_n = sum(v.get(f"numDiarias{ano}") or 0 for v in ver)
+    tem = bool(ver or inst.get("totalGeral"))
+    blocos, itens = [], []
+    if ver:
+        itens.append((milhar(len(ver)), "vereadores"))
+    if sub:
+        itens.append((brl(max(set(sub), key=sub.count)), "subsídio mensal de vereador" + (" (o mais comum)" if len(set(sub)) > 1 else "")))
+    if dia_n:
+        itens.append((brl(dia_tot), f"em diárias de vereadores em {ano} ({milhar(dia_n)} diárias)"))
+    if inst.get("totalGeral"):
+        itens.append((brl(inst["totalGeral"]), f"pagos pela Câmara em {ano} ({milhar(inst.get('totalNotas') or 0)} empenhos)"))
+    if itens:
+        blocos.append("<div class='resumo-grid'>" + "".join(
+            f"<div class='resumo-item'><div class='resumo-val'>{e(v)}</div><div class='resumo-label'>{e(l)}</div></div>" for v, l in itens) + "</div>")
+    nota = (d or {}).get("notaFinanceiro") or (c or {}).get("notaSemDados")
+    if not tem:
+        blocos.append("<p class='aviso'><b>Dados ainda não coletados.</b> O site ainda não reúne os gastos desta câmara. "
+                      + ("Enquanto isso, os dados podem ser consultados no portal oficial da própria câmara." if (c or {}).get("portal")
+                         else "O portal de transparência desta câmara ainda está sendo identificado.") + "</p>")
+        if (c or {}).get("notaSemDados"):
+            blocos.append(f"<p class='aviso'>{e(c['notaSemDados'])}</p>")
+    elif nota:
+        blocos.append(f"<p class='aviso'>{e(nota)}</p>")
+    if ver:
+        if sub or dia_n:
+            linhas = [f"<tr><td class='f'>{e(v['nome'])}<small>{e(v.get('cargo') or '')}{' · ' + e(v['referenciaFolha']) if v.get('referenciaFolha') else ''}</small></td>"
+                      f"<td class='num'>{brl(v['subsidioMensal']) if v.get('subsidioMensal') else '—'}</td>"
+                      f"<td class='num'>{brl(v.get(f'totalDiarias{ano}')) if v.get(f'totalDiarias{ano}') else '—'}</td>"
+                      f"<td class='num'>{milhar(v.get(f'numDiarias{ano}') or 0)}</td></tr>"
+                      for v in sorted(ver, key=lambda v: (-(v.get(f'totalDiarias{ano}') or 0), v["nome"]))]
+            blocos.append(f"<h2>Vereadores</h2>" + tabela(["Vereador(a)", "#Subsídio mensal", f"#Diárias {ano}", "#Nº de diárias"], linhas))
+        else:
+            blocos.append("<h2>Vereadores</h2><p>O sistema desta câmara publica a lista de vereadores, mas não os valores pagos a cada um.</p>"
+                          + tabela(["Vereador(a)", "Partido"], [f"<tr><td class='f'>{e(v['nome'])}</td><td>{e(v.get('partido') or '—')}</td></tr>"
+                                                                 for v in sorted(ver, key=lambda v: v["nome"])]))
+        dias = sorted(((x, v["nome"]) for v in ver for x in v.get("diarias") or [] if str(x.get("data", "")).startswith(str(ano))),
+                      key=lambda t: t[0].get("data") or "", reverse=True)
+        if dias:
+            blocos.append(f"<h2>Diárias pagas a vereadores em {ano}</h2><p>As mais recentes, com a descrição publicada pela câmara.</p>" + tabela(
+                ["Data", "Vereador(a)", "Descrição", "#Valor"],
+                [f"<tr><td>{data_br(x.get('data'))}</td><td class='f'>{e(n)}</td><td>{e(sem_cpf((x.get('descricao') or '')[:220]))}</td>"
+                 f"<td class='num'>{brl(x.get('valor'))}</td></tr>" for x, n in dias[:30]]))
+    if inst.get("porCategoria"):
+        blocos.append(f"<h2>Gastos da Câmara em {ano}</h2><p>Gasto da câmara como instituição (folha de servidores, contratos, fornecedores), "
+                      "que não dá para atribuir a um vereador.</p>" + barras(list(inst["porCategoria"].items())[:8]))
+        if inst.get("despesas"):
+            blocos.append("<h2>Maiores pagamentos</h2>" + tabela(["Data", "Fornecedor", "Categoria", "#Valor"], [
+                f"<tr><td>{data_br(x.get('data'))}</td><td class='f'>{e(sem_cpf(x.get('fornecedor')))}</td><td>{e(x.get('categoria') or '')}</td>"
+                f"<td class='num'>{brl(x.get('valor'))}</td></tr>" for x in sorted(inst["despesas"], key=lambda x: -(x.get("valor") or 0))[:20]]))
+    fonte = []
+    if (c or {}).get("sistema") or (d or {}).get("sistema"):
+        fonte.append(f"Sistema de transparência: {e((d or {}).get('sistema') or c.get('sistema'))}.")
+    portal = (d or {}).get("portalOficial") or (c or {}).get("portal")
+    if portal:
+        fonte.append(f"<a href='{e(portal)}' target='_blank' rel='noopener'>Portal oficial da Câmara de {e(nome)} ↗</a>")
+    if d and d.get("ultimaAtualizacao"):
+        fonte.append(f"Coletado em {data_br(d['ultimaAtualizacao'][:10])}.")
+    blocos.append("<h2>Fonte</h2><p>" + " ".join(fonte or ["Portal de transparência ainda não identificado."]) + "</p>")
+
+    if dia_n or inst.get("totalGeral"):
+        resumo = (f"Câmara Municipal de {nome}: {len(ver)} vereadores"
+                  + (f", {compacto(dia_tot)} em diárias" if dia_n else "")
+                  + (f" e {compacto(inst['totalGeral'])} pagos pela câmara" if inst.get("totalGeral") else "") + f" em {ano}.")
+        titulo = (f"Câmara de {nome} (MS): {compacto(inst['totalGeral'])} pagos em {ano}" if inst.get("totalGeral")
+                  else f"Câmara de {nome} (MS): {compacto(dia_tot)} em diárias em {ano}") + " | Cofre Aberto MS"
+    elif ver:
+        resumo = f"Câmara Municipal de {nome}: os {len(ver)} vereadores. Os valores pagos ainda não estão disponíveis em dados abertos."
+        titulo = f"Câmara de {nome} (MS): os {len(ver)} vereadores em {ano} | Cofre Aberto MS"
+    else:
+        resumo = f"Câmara Municipal de {nome} (MS): vereadores e gastos em {ano}. Dados ainda não coletados pelo site."
+        titulo = f"Câmara Municipal de {nome} (MS) em {ano}: vereadores e gastos | Cofre Aberto MS"
+    corpo = f"""{voltar("/camara-municipal/")}
+<p class="breadcrumb"><a href="/">Início</a> / <a href="/camara-municipal/">Câmaras de MS</a> / {e(nome)}</p>
+<article><h1>Câmara Municipal de {e(nome)}<span class="status {'ok' if tem else 'nao'}">{'dados coletados' if tem else 'dados ainda não coletados'}</span></h1>
+<p class="cargo" style="margin-bottom:16px">{e(resumo)}</p>
+{''.join(blocos)}
+<p style="margin-top:18px"><a href="/municipio/{sl}/">{e(nome)}: emendas parlamentares e transferências da União →</a></p>
+<div class="acoes" style="margin-top:12px"><a class="btn prim" href="/cofre-aberto-ms.html#aba=camaras-ms">Câmaras MS no painel</a>
+{'<a class="btn" href="/dados/csv/camaras_interior.csv" download>Baixar planilha (CSV)</a>' if tem else ''}</div>
+</article>"""
+    jsonld = {"@context": "https://schema.org", "@type": "GovernmentOrganization", "name": f"Câmara Municipal de {nome}", "url": SITE + url,
+              "areaServed": {"@type": "City", "name": f"{nome} (MS)"}}
+    html = cabecalho(titulo, resumo[:300], url, None, jsonld, tipo="website").replace("</style>", CSS_EXTRA + CSS_VOLTAR + CSS + "</style>", 1) + corpo + RODAPE
+    return {"slug": sl, "nome": nome, "tem": tem, "vereadores": len(ver), "diarias": dia_tot, "pago": inst.get("totalGeral") or 0,
+            "sistema": (d or {}).get("sistema") or (c or {}).get("sistema") or "", "html": html}
+
+
+def main():
+    muns = carregar("municipios_index.json") or {}
+    if not muns:
+        print("⚠️ municipios_index.json vazio — páginas de câmara não geradas")
+        return
+    cfg = config()
+    paginas = []
+    for nome in sorted(muns, key=lambda n: chave(n)):
+        if nome == "Campo Grande":  # a Câmara de CG tem páginas próprias (/vereador/ e vereadores-campo-grande.html)
+            continue
+        sl = slug(nome)
+        d = carregar(f"camaras/{sl}.json") if (DADOS / "camaras" / f"{sl}.json").exists() else None
+        paginas.append(pagina(nome, sl, cfg.get(chave(nome)), d))
+    PASTA.mkdir(exist_ok=True)
+    validos, mudou = set(), 0
+    for p in paginas:
+        arq = PASTA / p["slug"] / "index.html"
+        validos.add(arq.parent)
+        mudou += escreve_se_mudou(arq, p["html"]) or 0
+    for d in PASTA.iterdir():
+        if d.is_dir() and d not in validos:
+            for f in d.iterdir():
+                f.unlink()
+            d.rmdir()
+    com = [p for p in paginas if p["tem"]]
+    linhas = "".join(
+        f"<tr data-n='{e(chave(p['nome']).lower())}'><td><a href='/camara-municipal/{p['slug']}/'>{e(p['nome'])}</a>"
+        f"<span class='status {'ok' if p['tem'] else 'nao'}'>{'dados' if p['tem'] else 'ainda não coletados'}</span></td>"
+        f"<td>{e(p['sistema'] or '—')}</td><td class='num'>{milhar(p['vereadores']) if p['vereadores'] else '—'}</td>"
+        f"<td class='num'>{brl(p['pago']) if p['pago'] else '—'}</td></tr>"
+        for p in sorted(paginas, key=lambda p: (not p["tem"], -p["pago"], chave(p["nome"]))))
+    idx = cabecalho(f"Câmaras municipais de MS: {len(com)} de {len(paginas)} com dados coletados em {ANO} | Cofre Aberto MS",
+                    f"As câmaras dos {len(paginas)} municípios do interior de MS: vereadores, subsídio, diárias e gastos de cada câmara, quando publicados em dados abertos.",
+                    "/camara-municipal/", None, {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Câmaras municipais de MS", "url": SITE + "/camara-municipal/"},
+                    tipo="website").replace("</style>", CSS_EXTRA + CSS + "</style>", 1) + f"""<p class="breadcrumb"><a href="/">Início</a> / Câmaras de MS</p>
+<article><h1>Câmaras municipais de MS</h1><p class="cargo" style="margin-bottom:12px">{len(paginas)} câmaras do interior; {len(com)} com dados coletados pelo site.
+A Câmara de Campo Grande tem <a href="/vereadores-campo-grande.html">página própria</a>. Clique no nome para ver vereadores, diárias e gastos.</p>
+<input class="busca" id="busca-cam" type="search" placeholder="buscar cidade…" oninput="var q=this.value.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z]/g,'');document.querySelectorAll('#lst-cam tbody tr').forEach(function(t){{t.style.display=t.dataset.n.indexOf(q)>-1?'':'none'}})">
+<div class="tabela-wrap"><table class="lst" id="lst-cam"><thead><tr><th>Câmara</th><th>Sistema</th><th class="num">Vereadores</th><th class="num">Pago em {ANO}</th></tr></thead><tbody>{linhas}</tbody></table></div>
+</article>""" + RODAPE
+    escreve_se_mudou(PASTA / "index.html", idx)
+    # sitemap.xml: montado só por scripts/gerar_sitemap.py (passo final do robô), a partir de todas as páginas publicadas
+    escreve_se_mudou(DADOS / "camaras_index.json", json.dumps({p["nome"]: f"/camara-municipal/{p['slug']}/" for p in paginas},
+                                                              ensure_ascii=False, separators=(",", ":")))
+    print(f"✅ {len(paginas)} páginas de câmara ({len(com)} com dados; {mudou} alteradas) + índice /camara-municipal/")
+
+
+if __name__ == "__main__":
+    main()

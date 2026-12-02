@@ -261,6 +261,7 @@ def main():
 <article><h1>{e(nome)}</h1>
 <p class="cargo" style="margin-bottom:16px">{e(resumo)}</p>
 {''.join(blocos)}
+{f'<p style="margin-top:18px"><a href="/camara-municipal/{sl}/">Câmara Municipal de {e(nome)}: vereadores e gastos →</a></p>' if nome != "Campo Grande" else '<p style="margin-top:18px"><a href="/vereadores-campo-grande.html">Câmara Municipal de Campo Grande: vereadores e gastos →</a></p>'}
 <div class="acoes" style="margin-top:18px"><a class="btn prim" href="/cofre-aberto-ms.html#aba=emendas&p={e(nome)}">Ver no painel</a>
 <a class="btn" href="/dados/csv/emendas_municipios.csv" download>Baixar planilha (CSV)</a></div>
 <h2>Como citar</h2>

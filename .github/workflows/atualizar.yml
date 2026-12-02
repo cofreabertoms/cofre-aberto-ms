@@ -750,6 +750,8 @@ jobs:
         run: python3 scripts/gerar_paginas_cache.py || echo "⚠️ gerar_paginas_cache.py falhou — páginas anteriores mantidas"
       - name: Gerar uma página por município (+ sitemap)
         run: python3 scripts/gerar_paginas_municipios.py || echo "⚠️ gerar_paginas_municipios.py falhou — páginas anteriores mantidas"
+      - name: Gerar uma página por câmara municipal do interior (+ sitemap)
+        run: python3 scripts/gerar_paginas_camaras.py || echo "⚠️ gerar_paginas_camaras.py falhou — páginas anteriores mantidas"
 
       - name: Páginas por tema e perguntas frequentes (para as buscas) (+ sitemap)
         run: python3 scripts/gerar_paginas_temas.py || echo "⚠️ gerar_paginas_temas.py falhou — páginas anteriores mantidas"

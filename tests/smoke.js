@@ -214,17 +214,24 @@ const falha = (msg) => { problemas.push(msg); console.log("  ❌ " + msg); };
     onde = "aba camaras-ms";
     await page.locator('button[data-tab="camaras-ms"]').evaluate((e) => e.click());
     await page.waitForTimeout(1500);
-    const cards = await page.locator("#grid-camaras-ms .card.clickable").count();
-    for (let i = 0; i < cards; i++) {
-      onde = `câmara do interior ${i + 1}`;
-      await page.locator("#grid-camaras-ms .card.clickable").nth(i).evaluate((e) => e.click());
-      await page.waitForTimeout(1200);
-      const tx = await page.textContent("#detail-camara-cidade");
+    // 02/12/2026: cada card abre a página própria da câmara (/camara-municipal/<cidade>/), com botão Voltar
+    const hrefs = await page.$$eval("#grid-camaras-ms .card[data-href]", (cs) => cs.map((c) => c.dataset.href));
+    const totalCards = await page.locator("#grid-camaras-ms .card").count();
+    if (hrefs.length !== totalCards) falha(`[${nome}] câmaras do interior: ${totalCards - hrefs.length} card(s) sem página`);
+    const pc = page;  // a mesma aba; volta ao painel depois
+    for (const h of hrefs) {
+      onde = `câmara ${h}`;
+      const r = await pc.goto(BASE + h.replace(/^\//, ""), { waitUntil: "load" });
+      if (!r || r.status() !== 200) { falha(`[${nome}] ${onde}: HTTP ${r && r.status()}`); continue; }
+      const tx = await pc.textContent("article");
       const mm = tx.match(BAD);
       if (mm) falha(`[${nome}] ${onde}: mostra ${[...new Set(mm)]}`);
-      if (/indisponíveis no momento/.test(tx)) falha(`[${nome}] ${onde}: JSON não carregou`);
+      if (!(await pc.$("a.voltar"))) falha(`[${nome}] ${onde}: sem botão Voltar`);
+      if (!/dados coletados|Dados ainda não coletados/.test(tx)) falha(`[${nome}] ${onde}: sem dados nem aviso de dados não coletados`);
     }
-    console.log(`  ✅ câmaras do interior: ${cards} abertas`);
+    await page.goto(BASE + "cofre-aberto-ms.html", { waitUntil: "load" });
+    await page.waitForTimeout(4000);
+    console.log(`  ✅ câmaras do interior: ${hrefs.length} páginas abertas`);
 
     // busca global
     onde = "busca global";

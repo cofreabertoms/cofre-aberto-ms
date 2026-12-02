@@ -1,0 +1,251 @@
+{
+ "_doc": "Câmaras municipais do interior de MS acompanhadas pelo site (mesma lista da aba Câmaras MS do painel). Usada por scripts/gerar_paginas_camaras.py.",
+ "camaras": [
+  {
+   "cidade": "Dourados",
+   "portal": "https://www.camaradourados.ms.gov.br/",
+   "sistema": "SAPL/Interlegis",
+   "dadosUrl": "dados/camaras/dourados.json"
+  },
+  {
+   "cidade": "Três Lagoas",
+   "portal": "https://cmtls.ms.gov.br/",
+   "sistema": "Fiorilli SCPI 9.0",
+   "dadosUrl": "dados/camaras/tres-lagoas.json"
+  },
+  {
+   "cidade": "Corumbá",
+   "portal": "https://camaracorumba.ms.gov.br/",
+   "sistema": "Fiorilli SCPI 9.0",
+   "dadosUrl": "dados/camaras/corumba.json"
+  },
+  {
+   "cidade": "Ponta Porã",
+   "portal": "https://www.camarapontapora.ms.gov.br/",
+   "sistema": "Fiorilli SCPI 9.0",
+   "dadosUrl": "dados/camaras/ponta-pora.json"
+  },
+  {
+   "cidade": "Naviraí",
+   "portal": "https://www.cmnavirai.com.br/",
+   "sistema": "Sistema próprio (PHP)"
+  },
+  {
+   "cidade": "Nova Andradina",
+   "portal": "https://www.novaandradina.ms.leg.br/",
+   "sistema": "SAPL + Betha Cloud"
+  },
+  {
+   "cidade": "Maracaju",
+   "portal": "https://www.camarademaracaju.ms.gov.br/",
+   "sistema": "Instar Tecnologia"
+  },
+  {
+   "cidade": "Sidrolândia",
+   "portal": "https://camarasidrolandia.ms.gov.br/",
+   "sistema": "Fiorilli SCPI 9.0",
+   "dadosUrl": "dados/camaras/sidrolandia.json"
+  },
+  {
+   "cidade": "Aquidauana",
+   "portal": "https://cmaquidauana.ms.gov.br/",
+   "sistema": "Fiorilli SCPI 9.0",
+   "semDados": true,
+   "notaSemDados": "A API pública desta câmara está fora do ar (folha de pagamento) ou não identifica vereadores nos registros de diárias. Sem dados coletáveis no momento — consulte o portal oficial."
+  },
+  {
+   "cidade": "Coxim",
+   "portal": "https://www.camaracoxim.ms.gov.br/",
+   "sistema": "Fiorilli SCPI 9.0 + Superlegis",
+   "dadosUrl": "dados/camaras/coxim.json"
+  },
+  {
+   "cidade": "Rio Brilhante",
+   "portal": "https://www.camarariobrilhante.ms.gov.br/",
+   "sistema": "Betha Cloud"
+  },
+  {
+   "cidade": "Jardim",
+   "portal": "https://camaramunicipaldejardim.ms.gov.br/",
+   "sistema": "Fiorilli SCPI 9.0 + LegisSuper",
+   "dadosUrl": "dados/camaras/jardim.json"
+  },
+  {
+   "cidade": "Chapadão do Sul",
+   "portal": "https://www.camarachapadaodosul.ms.gov.br/",
+   "sistema": "Fiorilli SCPI 9.0",
+   "dadosUrl": "dados/camaras/chapadao-do-sul.json"
+  },
+  {
+   "cidade": "Bonito",
+   "portal": "https://camarabonito.ms.gov.br/",
+   "sistema": "Fiorilli SCPI 9.0 + LegisSuper",
+   "dadosUrl": "dados/camaras/bonito.json"
+  },
+  {
+   "cidade": "Paranaíba",
+   "portal": "https://cmparanaiba.ms.gov.br/",
+   "sistema": "Webline + Fiorilli SCPI 9.0",
+   "dadosUrl": "dados/camaras/paranaiba.json"
+  },
+  {
+   "cidade": "Sonora",
+   "portal": "https://camarasonora.ms.gov.br/",
+   "sistema": "Fiorilli SCPI 9.0",
+   "dadosUrl": "dados/camaras/sonora.json"
+  },
+  {
+   "cidade": "Aparecida do Taboado",
+   "portal": "https://camaraaparecidadotaboado.ms.gov.br/",
+   "sistema": "Quality Sistemas"
+  },
+  {
+   "cidade": "Ribas do Rio Pardo",
+   "portal": "https://www.ribasdoriopardo.ms.leg.br/",
+   "sistema": "SAPL + Fiorilli SCPI 9.0",
+   "dadosUrl": "dados/camaras/ribas-do-rio-pardo.json"
+  },
+  {
+   "cidade": "Anastácio",
+   "portal": "https://camaraanastacio.ms.gov.br/",
+   "sistema": "Megasoft"
+  },
+  {
+   "cidade": "Miranda",
+   "portal": "https://camaramiranda.ms.gov.br/",
+   "sistema": "Quality Sistemas"
+  },
+  {
+   "cidade": "Itaporã",
+   "portal": "https://camaraitapora.ms.gov.br/",
+   "sistema": "Fiorilli SCPI 9.0",
+   "dadosUrl": "dados/camaras/itapora.json"
+  },
+  {
+   "cidade": "Bataguassu",
+   "portal": "https://cmbataguassu.ms.gov.br/",
+   "sistema": "Fiorilli SCPI 9.0"
+  },
+  {
+   "cidade": "Ivinhema",
+   "portal": "https://www.camaraivinhema.ms.gov.br/",
+   "sistema": "Fiorilli SCPI 9.0"
+  },
+  {
+   "cidade": "São Gabriel do Oeste",
+   "portal": "https://camarasgo.ms.gov.br/",
+   "sistema": "Fiorilli SCPI 9.0"
+  },
+  {
+   "cidade": "Amambai",
+   "portal": "https://www.amambai.ms.leg.br/",
+   "sistema": "SAPL/Interlegis"
+  },
+  {
+   "cidade": "Bela Vista",
+   "portal": "https://www.camarabelavista.ms.gov.br/",
+   "sistema": "A identificar"
+  },
+  {
+   "cidade": "Coronel Sapucaia",
+   "portal": "https://www.camarasapucaia.ms.gov.br/",
+   "sistema": "Fiorilli SCPI 9.0",
+   "semDados": true,
+   "notaSemDados": "Instância Fiorilli localizada, mas o endpoint público retorna erro interno do servidor (500) — investigação em andamento."
+  },
+  {
+   "cidade": "Iguatemi",
+   "portal": "https://www.camaraiguatemi.ms.gov.br/",
+   "sistema": "A identificar"
+  },
+  {
+   "cidade": "Paranhos",
+   "portal": "https://www.camaraparanhos.ms.gov.br/",
+   "sistema": "A identificar"
+  },
+  {
+   "cidade": "Brasilândia",
+   "portal": "https://www.cmbras.ms.gov.br/",
+   "sistema": "Fiorilli SCPI 9.0",
+   "semDados": true,
+   "notaSemDados": "Instância Fiorilli localizada, mas o endpoint público retorna erro interno do servidor (500) — investigação em andamento."
+  },
+  {
+   "cidade": "Sete Quedas",
+   "portal": "https://www.camarasetequedas.ms.gov.br/",
+   "sistema": "A identificar"
+  },
+  {
+   "cidade": "Aral Moreira",
+   "portal": "https://www.aralmoreira.ms.leg.br/",
+   "sistema": "A identificar"
+  },
+  {
+   "cidade": "Glória de Dourados",
+   "portal": "https://camaragloriadedourados.ms.gov.br/",
+   "sistema": "A identificar"
+  },
+  {
+   "cidade": "Guia Lopes da Laguna",
+   "portal": "https://camaraguialopesdalaguna.ms.gov.br/",
+   "sistema": "Fiorilli SCPI 9.0",
+   "semDados": true,
+   "notaSemDados": "Instância Fiorilli localizada, mas o endpoint público retorna erro interno do servidor (500) — investigação em andamento."
+  },
+  {
+   "cidade": "Inocência",
+   "portal": "https://camarainocencia.ms.gov.br/",
+   "sistema": "A identificar"
+  },
+  {
+   "cidade": "Selvíria",
+   "portal": "https://camaraselviria.ms.gov.br/",
+   "sistema": "A identificar"
+  },
+  {
+   "cidade": "Juti",
+   "portal": "https://camarajuti.ms.gov.br/",
+   "sistema": "A identificar"
+  },
+  {
+   "cidade": "Pedro Gomes",
+   "portal": "https://camarapedrogomes.ms.gov.br/",
+   "sistema": "A identificar"
+  },
+  {
+   "cidade": "Terenos",
+   "portal": "https://camaraterenos.ms.gov.br/",
+   "sistema": "Quality Sistemas",
+   "semDados": true,
+   "notaSemDados": "Sistema identificado (Quality Sistemas), mas o módulo de despesas está com os serviços suspensos temporariamente em toda a plataforma do fornecedor — não é um problema específico desta cidade."
+  },
+  {
+   "cidade": "Água Clara",
+   "portal": "https://www.aguaclara.ms.leg.br/",
+   "sistema": "Quality Sistemas",
+   "semDados": true,
+   "notaSemDados": "Sistema identificado (Quality Sistemas), mas o módulo de despesas está com os serviços suspensos temporariamente em toda a plataforma do fornecedor — não é um problema específico desta cidade."
+  },
+  {
+   "cidade": "Dois Irmãos do Buriti",
+   "portal": "https://www.camaradoisirmaosdoburiti.ms.gov.br/",
+   "sistema": "Quality Sistemas",
+   "semDados": true,
+   "notaSemDados": "Sistema identificado (Quality Sistemas), mas o módulo de despesas está com os serviços suspensos temporariamente em toda a plataforma do fornecedor — não é um problema específico desta cidade."
+  },
+  {
+   "cidade": "Angélica",
+   "portal": "https://camaraangelica.ms.gov.br/",
+   "sistema": "Quality Sistemas",
+   "semDados": true,
+   "notaSemDados": "Sistema identificado (Quality Sistemas), mas o módulo de despesas está com os serviços suspensos temporariamente em toda a plataforma do fornecedor — não é um problema específico desta cidade."
+  },
+  {
+   "cidade": "Antônio João",
+   "portal": "https://www.antoniojoao.ms.leg.br/",
+   "sistema": "Quality Sistemas",
+   "semDados": true,
+   "notaSemDados": "Sistema identificado (Quality Sistemas), mas o módulo de despesas está com os serviços suspensos temporariamente em toda a plataforma do fornecedor — não é um problema específico desta cidade."
+  }
+ ]
+}
