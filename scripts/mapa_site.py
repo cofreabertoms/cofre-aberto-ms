@@ -20,7 +20,7 @@ GRUPOS = [
     ("Publicações", "#e0679f", [("Boletim semanal", P + "pg-boletim"), ("Empresas", P + "pg-empresas"), ("Órgãos", P + "pg-orgaos"), ("Perguntas frequentes", "/perguntas/")]),
     ("Sobre o projeto", "#7aa2c8", [("Início", "/"), ("Painel", "/cofre-aberto-ms.html"), ("Sobre", P + "sobre"), ("Metodologia e dados", P + "pg-metodologia"), ("Confiabilidade dos Dados", P + "confiabilidade"),
                                     ("Imprensa", "/press.html"), ("Termos de uso", "/termos/"), ("Privacidade e LGPD", "/privacidade/"),
-                                    ("Contato", "CONTATO")]),
+                                    ("Apoie", "APOIE"), ("Contato", "CONTATO")]),
 ]
 
 # Rodapé: a troca de layout segue a largura do próprio rodapé (container query), não a da tela — nas páginas
@@ -45,6 +45,8 @@ def item(n, u):
     if u == "CONTATO":  # só "Contato"; ao abrir, mostra o WhatsApp
         return (f'<li><details class="mapa-contato"><summary>{n}</summary>'
                 f'<a href="{WHATS}" target="_blank" rel="noopener">💬 WhatsApp: (67) 98209-5384</a></details></li>')
+    if u == "APOIE":  # escondido até ligar o interruptor em apoie-config.js
+        return f'<li class="btn-apoie" style="display:none"><a href="/apoie/">{n}</a></li>'
     return f'<li><a href="{u}">{n}</a></li>'
 
 
