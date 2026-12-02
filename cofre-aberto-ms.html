@@ -4287,6 +4287,16 @@ function renderPrefeitura(data) {
   if (data.totalLiquidado) extra.push(`liquidado ${formatCompact(data.totalLiquidado)}`);
   if (data.ultimoEmpenho) extra.push(`último empenho em ${formatDate(data.ultimoEmpenho)}`);
   document.getElementById("pref-extra").textContent = extra.length ? ` · ${extra.join(" · ")}` : "";
+  // fonte parada de novo (02/12/2026: conferido no portal, nada depois de 24/11): o aviso volta sozinho quando o último
+  // empenho publicado fica mais de 5 dias atrás da coleta, e sai quando o portal voltar a publicar
+  const laiBox = document.getElementById("pref-lai");
+  if (laiBox && data.ultimoEmpenho && data.ultimaAtualizacao &&
+      (new Date(data.ultimaAtualizacao.slice(0, 10)) - new Date(data.ultimoEmpenho.slice(0, 10))) / 864e5 > 5) {
+    laiBox.innerHTML = `<b>Fonte parada desde ${formatDate(data.ultimoEmpenho)}:</b> o portal de transparência da Prefeitura não publica empenhos ` +
+      `com data posterior a ${formatDate(data.ultimoEmpenho)} (conferido na consulta pública e na exportação). A publicação já havia ficado ` +
+      `interrompida de 02/10/2026 a 25/11/2026 e foi retomada em 25/11/2026, após pedido de acesso à informação do Cofre Aberto MS ` +
+      `(SIC2026318); depois disso, parou de novo. Os números desta aba vão até o último empenho publicado.`;
+  }
   const lista = document.getElementById("pref-secretarias");
   if (!lista) return;
   // UGE 0505F (SEMADI): órgão pela página de cada empenho (decisão de 25/11/2026)
