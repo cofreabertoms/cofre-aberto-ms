@@ -91,6 +91,12 @@ check(not s2[0] and "atrasada" in s2[1], f"reserva da manhã que roda atrasada �
 check(pi.decidir_dia("schedule", ontem, noite, cron="0 23 * * *")[0], "reserva das 19h publica se o disparo externo falhou")
 src = (ROOT / "scripts" / "publicar_instagram.py").read_text(encoding="utf-8")
 check("post_do_horario(hist)" in src and "MAX_POR_DIA" in src, "publicador: no máximo 1 por horário e 2 por dia")
+# janela de cada horário (01/12/2026): reserva fora da janela não publica (em 01/12 uma reserva publicou às 02h11)
+madrugada = datetime(2026, 12, 1, 6, 11, tzinfo=timezone.utc)   # 02h11 em Campo Grande
+s3 = pi.decidir_dia("schedule", {"publicados": []}, madrugada, cron="47 15 * * *")
+check(not s3[0] and "fora da janela" in s3[1], f"reserva às 02h11 não publica: {s3[1]}")
+check(not pi.decidir_dia("schedule", {"publicados": []}, datetime(2026, 12, 2, 1, 30, tzinfo=timezone.utc), cron="0 23 * * *")[0], "reserva às 21h30 não publica (janela da noite 18h30–21h00)")
+check(pi.decidir_dia("schedule", {"publicados": []}, datetime(2026, 12, 1, 16, 50, tzinfo=timezone.utc), cron="47 15 * * *")[0], "reserva às 12h50 publica (janela da manhã 11h00–13h00)")
 
 for e in erros:
     print("❌", e)
