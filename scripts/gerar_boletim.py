@@ -329,7 +329,7 @@ verbas indenizatórias ficam fora do teto por lei.</p>
                   "sinais": len(sinais), "texto": texto_zap, "atualizado": HOJE.isoformat()}
     escreve_se_mudou(PASTA / sem / "resumo.json", json.dumps(resumo_sem, ensure_ascii=False, indent=1))
 
-    # --- índice, feed e sitemap ---
+    # --- índice e feed (o sitemap é montado por gerar_sitemap.py) ---
     semanas = []
     for d in sorted(PASTA.iterdir(), reverse=True):
         r = d / "resumo.json"
@@ -355,12 +355,7 @@ verbas indenizatórias ficam fora do teto por lei.</p>
     (DADOS / "feeds").mkdir(parents=True, exist_ok=True)
     escreve_se_mudou(DADOS / "feeds" / "boletim.xml", rss("Cofre Aberto MS — boletim semanal", SITE + "/boletim/",
                                                        "O que mudou nos gastos públicos de MS, toda semana", itens))
-    sm = ROOT / "sitemap.xml"
-    if sm.exists():
-        txt = re.sub(r"  <url><loc>[^<]*/boletim/[^<]*</loc>.*?</url>\n", "", sm.read_text(encoding="utf-8"))
-        novos = [f"  <url><loc>{SITE}/boletim/</loc><lastmod>{HOJE.isoformat()}</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>"]
-        novos += [f"  <url><loc>{SITE}{s['url']}</loc><lastmod>{s['atualizado']}</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>" for s in semanas]
-        escreve_se_mudou(sm, txt.replace("</urlset>", "\n".join(novos) + "\n</urlset>"))
+    # sitemap.xml: montado só por scripts/gerar_sitemap.py (passo final do robô), a partir de todas as páginas publicadas
     print(f"✅ boletim {sem}: {len(novas)} notas novas ({brl(total_novas)}), {len(contratos)} contratos, {len(alertas)} alertas, "
           f"{len(deltas)} totais com variação" + (" — primeira execução: notas existentes marcadas como já vistas" if primeira else ""))
 

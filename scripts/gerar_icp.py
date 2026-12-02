@@ -660,16 +660,8 @@ def evid_html(b, e, num, dt):
 
 
 def sitemap():
-    """Acrescenta /confiabilidade/ e as páginas das bases ao sitemap.xml (roda depois dos geradores que refazem o sitemap)."""
-    from gerar_paginas_parlamentares import escreve_se_mudou
-    sm, icp = ROOT / "sitemap.xml", gm.J("icp.json")
-    if not (sm.exists() and icp):
-        return
-    hoje = icp["geradoEm"][:10]
-    txt = re.sub(r"  <url><loc>[^<]*/(?:confiabilidade|monitoramento)/[^<]*</loc>.*?</url>\n", "", sm.read_text(encoding="utf-8"))
-    novos = [f"  <url><loc>https://cofreabertoms.com.br/confiabilidade/{fid}/</loc><lastmod>{hoje}</lastmod><changefreq>daily</changefreq><priority>0.4</priority></url>" for fid in icp["bases"]]
-    escreve_se_mudou(sm, txt.replace("</urlset>", "\n".join(novos) + "\n</urlset>"))
-    print(f"✅ sitemap: {len(icp['bases'])} páginas de base do ICP")
+    """Antes acrescentava /confiabilidade/ ao sitemap. Desde 02/12/2026 o sitemap é montado só por gerar_sitemap.py."""
+    print("ℹ️ gerar_icp.py --sitemap não faz mais nada: o sitemap é montado por scripts/gerar_sitemap.py")
 
 
 if __name__ == "__main__":

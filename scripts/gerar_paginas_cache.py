@@ -9,7 +9,7 @@ Pedido de 28/11/2026 (SEO, Search Console: buscas como "cachê chitãozinho e xo
 Cada página: total pago por órgãos de MS no ano, a lista de contratações (órgão, cidade, data, evento, valor) com o link
 de cada uma no PNCP. Texto neutro: o valor é o do contrato publicado; não é acusação.
 
-Uso: python3 scripts/gerar_paginas_cache.py              (gera todas, o índice /cache/ e acrescenta ao sitemap)
+Uso: python3 scripts/gerar_paginas_cache.py              (gera todas e o índice /cache/; o sitemap é montado por gerar_sitemap.py)
      python3 scripts/gerar_paginas_cache.py --previa DIR artista1 artista2   (só as páginas pedidas, em DIR)
 """
 import json, re, sys, unicodedata
@@ -140,12 +140,9 @@ def main():
     mudou = sum(escreve_se_mudou(ROOT / u.strip("/") / "index.html", h) or 0 for u, h in paginas if h)
     # chave do artista → página, para os links da lista de shows e das páginas de município
     escreve_se_mudou(ROOT / "dados" / "cache_index.json", json.dumps(indice, ensure_ascii=False, indent=0, sort_keys=True))
-    sm = ROOT / "sitemap.xml"
-    txt = re.sub(rf"  <url><loc>{re.escape(SITE)}/cache/.*?</url>\n", "", sm.read_text(encoding="utf-8"))
-    novos = [f"  <url><loc>{SITE}{u}</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>" for u, _ in paginas]
-    escreve_se_mudou(sm, txt.replace("</urlset>", "\n".join(novos) + "\n</urlset>"))
+    # sitemap.xml: montado só por scripts/gerar_sitemap.py (passo final do robô), a partir de todas as páginas publicadas
     print(f"✅ {len(linhas)} páginas de cachê em destaque + {len(outras) + len(sem_dados)} mantidas fora do critério + índice /cache/ "
-          f"({mudou} alteradas) + sitemap")
+          f"({mudou} alteradas)")
 
 
 if __name__ == "__main__":

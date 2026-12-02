@@ -10,8 +10,8 @@ Junta o que o site já coleta sobre cada órgão público de MS:
     folha (média, acima do teto, maiores salários), diárias de viagem, membros
     do primeiro escalão e despesas pagas no ano
 
-Gera /orgao/<slug>/index.html, o índice /orgao/ e acrescenta ao sitemap.xml.
-Roda depois de gerar_paginas_empresas.py (que mexe no sitemap).
+Gera /orgao/<slug>/index.html, o índice /orgao/ (o sitemap é montado por gerar_sitemap.py).
+Roda depois de gerar_paginas_empresas.py.
 """
 
 import json, re, unicodedata
@@ -213,15 +213,10 @@ def main():
 <article><h1>Órgãos</h1><p class="cargo" style="margin-bottom:12px">{len(paginas)} órgãos públicos de MS com salários, quem recebe acima do teto, penduricalhos, diárias e despesas.</p>
 {corpo_lista}</article>""" + RODAPE
     escreve_se_mudou(PASTA / "index.html", idx)
-    sm = ROOT / "sitemap.xml"
-    if sm.exists():
-        txt = re.sub(r"  <url><loc>[^<]*/orgao/[^<]*</loc>.*?</url>\n", "", sm.read_text(encoding="utf-8"))
-        novos = [f"  <url><loc>{SITE}/orgao/{x}</loc><lastmod>{HOJE.isoformat()}</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>"
-                 for x in [""] + [p["slug"] + "/" for p in paginas]]
-        escreve_se_mudou(sm, txt.replace("</urlset>", "\n".join(novos) + "\n</urlset>"))
+    # sitemap.xml: montado só por scripts/gerar_sitemap.py (passo final do robô), a partir de todas as páginas publicadas
     escreve_se_mudou(DADOS / "orgaos_index.json", json.dumps({p["sigla"]: {"url": f"/orgao/{p['slug']}/", "nome": p["nome"]} for p in paginas},
                                                              ensure_ascii=False, separators=(",", ":")))
-    print(f"✅ {len(paginas)} páginas de órgãos ({mudou} alteradas) + índice /orgao/ + sitemap")
+    print(f"✅ {len(paginas)} páginas de órgãos ({mudou} alteradas) + índice /orgao/")
 
 
 if __name__ == "__main__":

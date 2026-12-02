@@ -9,7 +9,7 @@ Junta, para cada um dos 79 municípios:
   - transferências da União no ano (dados/transferencias_uniao_ms.json → municipio)
 
 Gera /municipio/<slug>/index.html, o índice /municipio/, dados/municipios_index.json
-e acrescenta ao sitemap.xml. Roda depois de gerar_paginas_orgaos.py.
+(o sitemap é montado por gerar_sitemap.py). Roda depois de gerar_paginas_orgaos.py.
 """
 
 import json, re, unicodedata
@@ -308,15 +308,10 @@ e transferências da União em {ANO}. Clique no nome para ver de quem veio o din
 <div class="tabela-wrap"><table class="lst" id="lst-mun"><thead><tr><th>Município</th><th class="num">Emendas {ano_em}</th><th class="num">Emendas Pix {ano_em}</th><th class="num">União {ANO}</th></tr></thead><tbody>{linhas}</tbody></table></div>
 </article>""" + RODAPE
     escreve_se_mudou(PASTA / "index.html", idx)
-    sm = ROOT / "sitemap.xml"
-    if sm.exists():
-        txt = re.sub(r"  <url><loc>[^<]*/municipio/[^<]*</loc>.*?</url>\n", "", sm.read_text(encoding="utf-8"))
-        novos = [f"  <url><loc>{SITE}/municipio/{x}</loc><lastmod>{HOJE.isoformat()}</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>"
-                 for x in [""] + [p["slug"] + "/" for p in paginas]]
-        escreve_se_mudou(sm, txt.replace("</urlset>", "\n".join(novos) + "\n</urlset>"))
+    # sitemap.xml: montado só por scripts/gerar_sitemap.py (passo final do robô), a partir de todas as páginas publicadas
     escreve_se_mudou(DADOS / "municipios_index.json", json.dumps({p["nome"]: f"/municipio/{p['slug']}/" for p in paginas},
                                                                  ensure_ascii=False, separators=(",", ":")))
-    print(f"✅ {len(paginas)} páginas de municípios ({mudou} alteradas) + índice /municipio/ + sitemap")
+    print(f"✅ {len(paginas)} páginas de municípios ({mudou} alteradas) + índice /municipio/")
 
 
 if __name__ == "__main__":
