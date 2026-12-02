@@ -274,20 +274,43 @@ def main():
             sys.exit(f"❌ a imagem não apareceu no site: {u}")
     filhos = [chamar("POST", f"{uid}/media", token, image_url=u, is_carousel_item="true")["id"] for u in post["urls"]]
     cont = chamar("POST", f"{uid}/media", token, media_type="CAROUSEL", children=",".join(filhos), caption=post["legenda"])["id"]
-    for _ in range(30):
-        st = chamar("GET", cont, token, fields="status_code").get("status_code")
-        if st == "FINISHED":
-            break
-        if st in ("ERROR", "EXPIRED"):
-            sys.exit(f"❌ o Instagram recusou o carrossel ({st})")
-        time.sleep(10)
-    mid = chamar("POST", f"{uid}/media_publish", token, creation_id=cont)["id"]
+    mid = publicar_conteiner(uid, token, cont, post, hist, hist_f)
     link = chamar("GET", mid, token, fields="permalink").get("permalink")
     hist["publicados"].append({"tema": post["tema"], "angulo": post.get("angulo"), "numero": post.get("numero"), "numeros": post.get("numeros"), "data": datetime.now().strftime("%Y-%m-%dT%H:%M:%S"), "imagens": post["imagens"],
                                "id": mid, "link": link, "conta": eu.get("username")})
     hist_f.write_text(json.dumps(hist, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"✅ publicado no Instagram (@{eu.get('username')}): {link}")
     publicar_story(post, uid, token, eu, hist, hist_f, ap)
+
+
+def publicar_conteiner(uid, token, cont, post, hist, hist_f, espera=time.sleep, consulta=None, publica=None):
+    """01/12/2026 ("Media ID is not available" às 19h00): só publica com o contêiner FINISHED — consulta a cada 10 s,
+    até 3 min —, depois até 3 tentativas de publicar. Se falhar, registra em "falhas" no histórico (o gerador não usa
+    a mesma base no horário seguinte) e encerra com erro. Devolve o id da publicação."""
+    consulta = consulta or (lambda: chamar("GET", cont, token, fields="status_code").get("status_code"))
+    publica = publica or (lambda: chamar("POST", f"{uid}/media_publish", token, creation_id=cont)["id"])
+    st = None
+    for _ in range(18):
+        st = consulta()
+        if st in ("FINISHED", "ERROR", "EXPIRED"):
+            break
+        espera(10)
+    motivo = None
+    if st != "FINISHED":
+        motivo = f"o contêiner do carrossel não ficou pronto em 3 min (status {st})"
+    else:
+        for n in range(1, 4):
+            try:
+                return publica()
+            except RuntimeError as e:
+                motivo = f"o Instagram recusou a publicação 3 vezes ({e})"
+                print(f"  tentativa {n}/3 de publicar: {e}")
+                if n < 3:
+                    espera(20)
+    hist.setdefault("falhas", []).append({"tema": post.get("tema"), "angulo": post.get("angulo"),
+                                          "data": datetime.now().strftime("%Y-%m-%dT%H:%M:%S"), "motivo": motivo})
+    hist_f.write_text(json.dumps(hist, ensure_ascii=False, indent=2), encoding="utf-8")
+    sys.exit(f"❌ post não publicado: {motivo} — registrado; a base {post.get('tema')} fica fora do próximo horário")
 
 
 def publicar_story(post, uid, token, eu, hist, hist_f, ap, espera=time.sleep):
