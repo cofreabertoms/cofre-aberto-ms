@@ -799,7 +799,9 @@ jobs:
           export COLETA_INICIO=$(gh api repos/${{ github.repository }}/actions/runs/${{ github.run_id }} --jq .run_started_at 2>/dev/null || true)
           python3 scripts/registrar_execucao.py || echo "⚠️ registrar_execucao.py falhou — execução registrada como não verificada"
           python3 scripts/gerar_icp.py || echo "⚠️ gerar_icp.py falhou — índice anterior mantido"
-          python3 scripts/gerar_icp.py --sitemap || echo "⚠️ sitemap do ICP não atualizado"
+          # sitemap: passo final único, depois de todos os geradores de página (scripts/gerar_sitemap.py)
+          python3 scripts/gerar_sitemap.py || { echo "❌ gerar_sitemap.py falhou"; exit 1; }
+          python3 tests/test_sitemap.py --antes HEAD || echo "⚠️ o sitemap perdeu endereços sem motivo (o teste do site vai falhar)"
           python3 scripts/mascarar_cpf.py --paginas
           python3 tests/test_cpf.py
 
@@ -874,13 +876,20 @@ jobs:
           if git diff --name-only "$BASE_COLETA" origin/main -- dados/icp_execucoes_historico.jsonl dados/icp_verificacoes.jsonl \
                dados/icp_anotacoes.json dados/validacao_fontes.json scripts/ | grep -q .; then
             echo "ℹ️ O main mudou durante a coleta em arquivos que o ICP lê — recalculando o ICP sobre a versão unida"
-            python3 scripts/gerar_icp.py && python3 scripts/gerar_icp.py --sitemap && python3 scripts/mascarar_cpf.py --paginas && python3 tests/test_cpf.py \
+            python3 scripts/gerar_icp.py && python3 scripts/gerar_sitemap.py && python3 scripts/mascarar_cpf.py --paginas && python3 tests/test_cpf.py \
               || { echo "❌ Recalcular o ICP após sincronizar falhou"; exit 1; }
             git add $(grep -v "^#" .github/publicar.txt)
             if ! git diff --staged --quiet; then
               git commit -m "🤖 ICP recalculado sobre o main unido — $(date +'%d/%m/%Y %H:%M') BRT"
               sincronizar || { echo "❌ Falha ao sincronizar com origin/main"; exit 1; }
             fi
+          fi
+          # páginas de outro commit podem ter entrado na união: o sitemap é refeito sobre a versão unida
+          python3 scripts/gerar_sitemap.py
+          git add sitemap.xml dados/sitemap_resumo.json
+          if ! git diff --staged --quiet; then
+            git commit -m "🤖 Sitemap refeito sobre o main unido — $(date +'%d/%m/%Y %H:%M') BRT"
+            sincronizar || { echo "❌ Falha ao sincronizar com origin/main"; exit 1; }
           fi
           git push origin main
 
@@ -1132,6 +1141,7 @@ jobs:
             cat /tmp/emendas/historico_novo.jsonl >> dados/icp_verificacoes.jsonl
             python3 scripts/gerar_icp.py || echo "⚠️ gerar_icp.py falhou — índice anterior mantido"
             python3 scripts/mascarar_cpf.py --paginas && python3 tests/test_cpf.py || { echo "❌ CPF nas páginas — nada é gravado"; exit 1; }
+            python3 scripts/gerar_sitemap.py
             git add dados/validacao_fontes.json dados/icp_verificacoes.jsonl dados/icp_anotacoes.json $(grep -v "^#" .github/publicar.txt)
             if git diff --staged --quiet; then echo "Sem mudanças"; exit 0; fi
             git commit -q -m "🤖 Emendas: conferência na fonte — $(date +'%d/%m/%Y %H:%M') BRT"
@@ -1176,6 +1186,7 @@ jobs:
             cp /tmp/conferencia/conferencia_supersalarios.json /tmp/conferencia/conferencia_supersalarios.csv dados/verificacao/
             python3 scripts/gerar_icp.py || echo "⚠️ gerar_icp.py falhou — índice anterior mantido"
             python3 scripts/mascarar_cpf.py --paginas && python3 tests/test_cpf.py || { echo "❌ CPF nas páginas — nada é gravado"; exit 1; }
+            python3 scripts/gerar_sitemap.py
             git add $(grep -v "^#" .github/publicar.txt)
             if git diff --staged --quiet; then echo "Sem mudanças"; exit 0; fi
             git commit -q -m "🤖 Supersalários: conferência automática — $(date +'%d/%m/%Y %H:%M') BRT"
