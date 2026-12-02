@@ -107,6 +107,8 @@ EXTRA = {
                     "Valores negativos são estornos (empenho anulado) publicados pela própria câmara e já descontados do total.",
                     "Dourados (SAPL/Interlegis) não publica dados financeiros no mesmo formato das demais."]),
     "judiciario": ("TJMS, TRT24, TRE-MS", 2, None, []),
+    "presidencia": ("Presidência da República (CGU)", 1, None, []),
+    "stf": ("Supremo Tribunal Federal", 1, None, []),
     "eleicoes": ("TSE", 1, None, []),
     "auditoria": ("Cofre Aberto MS (cruzamentos)", 1, None, ["Sinais de atenção calculados pelo site; não são dados oficiais."]),
 }
@@ -518,12 +520,20 @@ def main():
           + (f" · CRÍTICOS: {', '.join(b['nome'] for b in criticos)}" if criticos else ""))
 
 
+# Bases que voltaram ao ICP: contam só a partir da data da volta. As gerações anteriores da série histórica continuam
+# sem elas (não se recalcula o passado com bases que estavam fora). Presidência e STF saíram em 19/11/2026 e voltaram em 02/12/2026.
+VOLTA = {"presidencia": "2026-12-02", "stf": "2026-12-02"}
+
+
 def serie_historica():
     """Nota geral de cada geração registrada em icp_notas_historico.jsonl, recalculada só com as bases que o ICP tem hoje
-    (as notas por base são as registradas; os pesos de importância, os atuais). O arquivo bruto não muda (só acrescenta)."""
+    (as notas por base são as registradas; os pesos de importância, os atuais). O arquivo bruto não muda (só acrescenta).
+    Uma base que voltou (VOLTA) só entra nas gerações a partir da data da volta."""
     out = []
     for h in jsonl("icp_notas_historico.jsonl"):
-        xs = [(b["nota"], EXTRA[k][1]) for k, b in (h.get("bases") or {}).items() if k in EXTRA and b.get("nota") is not None]
+        em = (h.get("em") or "")[:10]
+        xs = [(b["nota"], EXTRA[k][1]) for k, b in (h.get("bases") or {}).items()
+              if k in EXTRA and b.get("nota") is not None and em >= VOLTA.get(k, "")]
         out.append({"em": h.get("em"), "metodologia": h.get("metodologia"),
                     "nota": round(sum(n * w for n, w in xs) / sum(w for _, w in xs)) if xs else None, "bases": len(xs)})
     return out

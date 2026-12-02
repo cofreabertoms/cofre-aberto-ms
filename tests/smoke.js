@@ -157,7 +157,8 @@ const falha = (msg) => { problemas.push(msg); console.log("  ❌ " + msg); };
     if (au.ovX > 1) falha(`[${nome}] Auditoria: rolagem horizontal (${au.ovX}px)`);
     console.log(`  ✅ auditoria: ${au.n} sinais na tela · placar com ${au.p} linhas`);
     // abas sem lista clicável: conferem se as tabelas principais têm linhas e se não há NaN/undefined
-    const tabelasPorAba = { "governo-ms": ["tabela-gov-contratos", "tabela-gov-lic"] };
+    const tabelasPorAba = { presidencia: ["tabela-pr-cartao", "tabela-pr-unidades", "tabela-pr-orc", "tabela-pr-rem"],
+      stf: ["tabela-stf-min", "tabela-stf-ult", "tabela-stf-comp"], "governo-ms": ["tabela-gov-contratos", "tabela-gov-lic"] };
     for (const [aba, ids] of Object.entries(tabelasPorAba)) {
       onde = aba;
       await page.locator(`button[data-tab="${aba}"]`).evaluate((e) => e.click());
