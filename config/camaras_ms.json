@@ -134,7 +134,8 @@
   {
    "cidade": "São Gabriel do Oeste",
    "portal": "https://camarasgo.ms.gov.br/",
-   "sistema": "Fiorilli SCPI 9.0"
+   "sistema": "Fiorilli SCPI 9.0",
+   "dadosUrl": "dados/camaras/sao-gabriel-do-oeste.json"
   },
   {
    "cidade": "Amambai",
@@ -161,14 +162,15 @@
   {
    "cidade": "Paranhos",
    "portal": "https://www.camaraparanhos.ms.gov.br/",
-   "sistema": "A identificar"
+   "sistema": "Fiorilli SCPI 9.0",
+   "dadosUrl": "dados/camaras/paranhos.json"
   },
   {
    "cidade": "Brasilândia",
    "portal": "https://www.cmbras.ms.gov.br/",
    "sistema": "Fiorilli SCPI 9.0",
    "semDados": true,
-   "notaSemDados": "Instância Fiorilli localizada, mas o endpoint público retorna erro interno do servidor (500) — investigação em andamento."
+   "notaSemDados": "Portal de transparência fora do ar no diagnóstico de 02/12/2026. O robô tenta de novo a cada coleta diária."
   },
   {
    "cidade": "Sete Quedas",
@@ -183,7 +185,8 @@
   {
    "cidade": "Glória de Dourados",
    "portal": "https://camaragloriadedourados.ms.gov.br/",
-   "sistema": "A identificar"
+   "sistema": "Fiorilli SCPI 9.0",
+   "dadosUrl": "dados/camaras/gloria-de-dourados.json"
   },
   {
    "cidade": "Guia Lopes da Laguna",
@@ -200,17 +203,21 @@
   {
    "cidade": "Selvíria",
    "portal": "https://camaraselviria.ms.gov.br/",
-   "sistema": "A identificar"
+   "sistema": "Fiorilli SCPI 9.0",
+   "dadosUrl": "dados/camaras/selviria.json"
   },
   {
    "cidade": "Juti",
    "portal": "https://camarajuti.ms.gov.br/",
-   "sistema": "A identificar"
+   "sistema": "Fiorilli SCPI 9.0",
+   "semDados": true,
+   "notaSemDados": "Portal de transparência fora do ar no diagnóstico de 02/12/2026. O robô tenta de novo a cada coleta diária."
   },
   {
    "cidade": "Pedro Gomes",
    "portal": "https://camarapedrogomes.ms.gov.br/",
-   "sistema": "A identificar"
+   "sistema": "Fiorilli SCPI 9.0",
+   "dadosUrl": "dados/camaras/pedro-gomes.json"
   },
   {
    "cidade": "Terenos",
@@ -246,6 +253,25 @@
    "sistema": "Quality Sistemas",
    "semDados": true,
    "notaSemDados": "Sistema identificado (Quality Sistemas), mas o módulo de despesas está com os serviços suspensos temporariamente em toda a plataforma do fornecedor — não é um problema específico desta cidade."
+  },
+  {
+   "cidade": "Cassilândia",
+   "portal": "https://www.cassilandia.ms.leg.br/",
+   "sistema": "Fiorilli SCPI 9.0",
+   "dadosUrl": "dados/camaras/cassilandia.json"
+  },
+  {
+   "cidade": "Eldorado",
+   "portal": "https://camaraeldorado.ms.gov.br/",
+   "sistema": "Fiorilli SCPI 9.0",
+   "dadosUrl": "dados/camaras/eldorado.json"
+  },
+  {
+   "cidade": "Jaraguari",
+   "portal": "https://camarajaraguari.ms.gov.br/",
+   "sistema": "Fiorilli SCPI 9.0",
+   "semDados": true,
+   "notaSemDados": "Portal de transparência fora do ar no diagnóstico de 02/12/2026. O robô tenta de novo a cada coleta diária."
   }
  ]
 }

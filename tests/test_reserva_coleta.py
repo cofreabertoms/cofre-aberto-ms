@@ -27,7 +27,7 @@ check("for t in range(5)" in run and len(cancel) == 1 and "check=True" not in ca
       "cancelamento com 5 tentativas, sem derrubar o job na 1ª falha")
 check("coletar=false" in run and "sys.exit(1)" in run, "sem cancelar: coletar=false e a execução termina em falha")
 coletores = [n for n, j in J.items() if n.startswith("coletar_")]
-check(len(coletores) == 10 and all("needs.decidir.outputs.coletar != 'false'" in str(J[n].get("if")) for n in coletores),
+check(len(coletores) == 11 and all("needs.decidir.outputs.coletar != 'false'" in str(J[n].get("if")) for n in coletores),
       f"os {len(coletores)} coletores pulam com coletar=false")
 check("decidir" in J["commit_e_push"]["needs"] and "needs.decidir.outputs.coletar != 'false'" in J["commit_e_push"]["if"],
       "a publicação pula com coletar=false")

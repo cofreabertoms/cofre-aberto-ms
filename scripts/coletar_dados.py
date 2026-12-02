@@ -1949,7 +1949,37 @@ FIORILLI_CAMARAS = [
         "temServidores": True,
         "portalOficial": "https://camaraitapora.ms.gov.br/",
     },
+    # 02/12/2026 — câmaras novas. Código da entidade CONFIRMADO no diagnóstico (passada 8, só leitura): o nome da
+    # entidade nos próprios registros é a câmara e os vereadores da folha/diárias aparecem no site da câmara.
+    {"cidade": "Cassilândia", "urlBase": "http://45.189.53.3:8076/transparenciacm", "empresa": "1", "paramAno": "Ano",
+     "temServidores": True, "portalOficial": "https://www.cassilandia.ms.leg.br/", "confirmado": "Câmara Municipal de Cassilândia; 10 de 11 vereadores no site"},
+    {"cidade": "Eldorado", "urlBase": "http://pmeldorado.rcmsuporte.com.br:8079/transparenciacm", "empresa": "1", "paramAno": "Ano",
+     "temServidores": True, "portalOficial": "https://camaraeldorado.ms.gov.br/", "confirmado": "Câmara Municipal de Eldorado; 9 de 10 vereadores no site"},
+    {"cidade": "São Gabriel do Oeste", "urlBase": "https://appsaogabriel.rcmsuporte.com.br:8086/transparenciacm", "empresa": "1", "paramAno": "Ano",
+     "temServidores": True, "portalOficial": "https://camarasgo.ms.gov.br/", "confirmado": "Câmara Municipal de São Gabriel do Oeste; 10 de 12 vereadores no site",
+     "motivoSemFolha": "a folha de pagamento da câmara não responde no portal de transparência (erro do sistema da câmara)"},
+    {"cidade": "Glória de Dourados", "urlBase": "http://177.73.106.211:5656/transparenciaCM", "empresa": "8", "paramAno": "Ano",
+     "temServidores": True, "portalOficial": "https://camaragloriadedourados.ms.gov.br/", "confirmado": "Câmara Municipal de Glória de Dourados; 9 de 9 vereadores no site"},
+    {"cidade": "Paranhos", "urlBase": "http://45.179.174.190:8079/transparenciacm", "empresa": "2", "paramAno": "Ano",
+     "temServidores": True, "portalOficial": "https://www.camaraparanhos.ms.gov.br/", "confirmado": "Câmara Municipal de Paranhos; 9 de 9 vereadores no site",
+     "motivoSemFolha": "a folha de pagamento da câmara não responde no portal de transparência (erro do sistema da câmara)"},
+    {"cidade": "Pedro Gomes", "urlBase": "http://45.6.108.122:5656/transparenciaCM", "empresa": "2", "paramAno": "Ano",
+     "temServidores": True, "portalOficial": "https://camarapedrogomes.ms.gov.br/", "confirmado": "Câmara Municipal de Pedro Gomes; 10 de 10 vereadores no site"},
+    {"cidade": "Selvíria", "urlBase": "http://45.186.221.158:5656/transparenciacm", "empresa": "9", "paramAno": "Ano",
+     "temServidores": True, "portalOficial": "https://camaraselviria.ms.gov.br/", "confirmado": "Câmara Municipal de Selvíria; 9 de 9 vereadores no site"},
 ]
+
+# Câmaras Fiorilli encontradas mas FORA DO AR no diagnóstico de 02/12/2026: o robô só testa se o portal voltou
+# (nada é coletado sem o código da câmara confirmado). Ver scripts/coletar_camaras_ms.py.
+FIORILLI_FORA_DO_AR = [
+    {"cidade": "Brasilândia", "urlBase": "http://portal.brasilandia.ms.gov.br:8079/scpi9", "portalOficial": "https://www.cmbras.ms.gov.br/"},
+    {"cidade": "Jaraguari", "urlBase": "https://pmjaraguari.rcmsuporte.com.br:8079/transparenciacm", "portalOficial": "https://camarajaraguari.ms.gov.br/"},
+    {"cidade": "Juti", "urlBase": "http://177.73.104.96:5656/transparenciacm", "portalOficial": "https://camarajuti.ms.gov.br/"},
+]
+
+# Verba indenizatória por vereador: nenhum portal Fiorilli das câmaras a separa (diagnóstico de 02/12/2026).
+VERBA_NAO_VERIFICADA = ("não verificado: o portal de transparência desta câmara não separa verba indenizatória por vereador "
+                        "(não há relatório próprio nem elemento de despesa que identifique o vereador)")
 
 
 def coletar_camara_fiorilli(cfg):
@@ -2085,6 +2115,11 @@ def coletar_camara_fiorilli(cfg):
     }
     if not tem_subsidio:
         data["notaFinanceiro"] = "O endpoint de folha de pagamento (subsídio) está indisponível nesta câmara no momento (erro do lado deles). Os valores mostrados são apenas diárias pagas."
+    data["naoVerificado"] = {"verbaIndenizatoria": VERBA_NAO_VERIFICADA}
+    if not tem_subsidio:
+        data["naoVerificado"]["subsidio"] = ("não verificado: " + (cfg.get("motivoSemFolha") or
+                                             "a folha de pagamento (subsídio) não respondeu no portal de transparência da câmara")
+                                             + f" (tentativa em {hoje[:10]})")
     salvar(f"camaras/{_slug(cfg['cidade'])}.json", data)
     log(f"  {len(lista)} vereadores de {cfg['cidade']} salvos ({'com subsídio' if tem_subsidio else 'só diárias'})"
         + (f", {despesas_institucionais['totalNotas']} despesas institucionais" if despesas_institucionais else ""))
@@ -2144,11 +2179,7 @@ if __name__ == "__main__":
         erros.append(f"Câmara Dourados: {e}")
         log(f"❌ {e}")
 
-    try:
-        coletar_camaras_fiorilli()
-    except Exception as e:
-        erros.append(f"Câmaras Fiorilli: {e}")
-        log(f"❌ {e}")
+    # Câmaras Fiorilli: job próprio no robô (coletar_camaras_ms → scripts/coletar_camaras_ms.py), com tempo máximo por câmara
 
     # Coletores "pesados" (listas completas do Brasil, 500+ requisicoes) rodam
     # por ultimo -- se uma API externa estiver degradada e o timeout do job

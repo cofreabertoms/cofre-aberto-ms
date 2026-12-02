@@ -130,6 +130,42 @@ jobs:
             !dados/tjms_magistrados.json
           retention-days: 1
 
+  # Câmaras municipais do interior no sistema Fiorilli SCPI: job próprio (02/12/2026), com tempo máximo por câmara,
+  # para um portal lento ou fora do ar não atrasar o resto da coleta.
+  coletar_camaras_ms:
+    needs: [decidir]
+    if: needs.decidir.outputs.coletar != 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Instalar dependências
+        run: pip install requests Pillow pypdf
+
+      - name: Câmaras Fiorilli (uma por vez, até 4 min cada)
+        env:
+          CAMARA_TEMPO_MAX: "240"
+        run: python3 -u scripts/coletar_camaras_ms.py
+
+      - name: Mascarar CPF antes de entregar os dados deste robô (LGPD — o artefato é baixável)
+        run: python3 scripts/mascarar_cpf.py && python3 tests/test_cpf.py
+
+      - name: Upload artifact — câmaras do interior
+        uses: actions/upload-artifact@v4
+        with:
+          name: dados-camaras-ms
+          path: |
+            dados/camaras/**
+            dados/camaras_status.json
+          retention-days: 1
+
   coletar_verba_camara:
     needs: [decidir]
     if: needs.decidir.outputs.coletar != 'false'
@@ -590,7 +626,7 @@ jobs:
           retention-days: 1
 
   commit_e_push:
-    needs: [decidir, coletar_dados, coletar_verba_camara, coletar_trt24, coletar_tre_ms, coletar_tjms, coletar_governo_ms, coletar_contratos_cg,
+    needs: [decidir, coletar_dados, coletar_camaras_ms, coletar_verba_camara, coletar_trt24, coletar_tre_ms, coletar_tjms, coletar_governo_ms, coletar_contratos_cg,
             coletar_emendas_alems, coletar_fontes_federais, coletar_fontes_auditoria]
     if: ${{ !cancelled() && needs.decidir.outputs.coletar != 'false' }}
     runs-on: ubuntu-latest
@@ -612,6 +648,13 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: dados-portal
+          path: dados/
+
+      - name: Baixar artifact — câmaras do interior (depois do portal, que traz a cópia antiga de dados/camaras)
+        if: needs.coletar_camaras_ms.result == 'success'
+        uses: actions/download-artifact@v4
+        with:
+          name: dados-camaras-ms
           path: dados/
 
       - name: Baixar artifact — verba indenizatória (Câmara CG)
