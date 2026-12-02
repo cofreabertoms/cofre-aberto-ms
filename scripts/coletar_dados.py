@@ -1967,12 +1967,19 @@ FIORILLI_CAMARAS = [
      "temServidores": True, "portalOficial": "https://camarapedrogomes.ms.gov.br/", "confirmado": "Câmara Municipal de Pedro Gomes; 10 de 10 vereadores no site"},
     {"cidade": "Selvíria", "urlBase": "http://45.186.221.158:5656/transparenciacm", "empresa": "9", "paramAno": "Ano",
      "temServidores": True, "portalOficial": "https://camaraselviria.ms.gov.br/", "confirmado": "Câmara Municipal de Selvíria; 9 de 9 vereadores no site"},
+    # 03/12/2026 — confirmadas pelo TSE (candidatos de 2024): o site da câmara não lista os vereadores (Iguatemi) ou o
+    # portal estava em outro endereço (Brasilândia). Nome da entidade nos registros = câmara; vereadores = eleitos/suplentes.
+    {"cidade": "Iguatemi", "urlBase": "http://181.191.195.90:5656/transparenciacm", "empresa": "2", "paramAno": "Ano",
+     "temServidores": True, "portalOficial": "https://www.camaraiguatemi.ms.gov.br/",
+     "confirmado": "Câmara Municipal de Iguatemi; 10 de 10 vereadores na lista do TSE de 2024 (8 eleitos e 2 suplentes)"},
+    {"cidade": "Brasilândia", "urlBase": "http://portal.brasilandia.ms.gov.br:8079/transparenciacm", "empresa": "8", "paramAno": "Ano",
+     "temServidores": True, "portalOficial": "https://www.cmbras.ms.gov.br/",
+     "confirmado": "Câmara Municipal de Brasilândia; 9 de 9 vereadores eleitos em 2024 (TSE)"},
 ]
 
 # Câmaras Fiorilli encontradas mas FORA DO AR no diagnóstico de 02/12/2026: o robô só testa se o portal voltou
 # (nada é coletado sem o código da câmara confirmado). Ver scripts/coletar_camaras_ms.py.
 FIORILLI_FORA_DO_AR = [
-    {"cidade": "Brasilândia", "urlBase": "http://portal.brasilandia.ms.gov.br:8079/scpi9", "portalOficial": "https://www.cmbras.ms.gov.br/"},
     {"cidade": "Jaraguari", "urlBase": "https://pmjaraguari.rcmsuporte.com.br:8079/transparenciacm", "portalOficial": "https://camarajaraguari.ms.gov.br/"},
     {"cidade": "Juti", "urlBase": "http://177.73.104.96:5656/transparenciacm", "portalOficial": "https://camarajuti.ms.gov.br/"},
 ]
