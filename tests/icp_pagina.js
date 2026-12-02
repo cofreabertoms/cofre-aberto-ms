@@ -42,7 +42,7 @@ const norm = t => (t || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase
     if (txt.includes(`Nível ${x.nivel}`) && txt.includes(esperado)) evidOk++;
     else ok(`evidência na tela de ${x.id}`, false, `tela "${txt.trim()}" x esperado nível ${x.nivel} · ${esperado}`);
   }
-  ok("nível e cobertura na tabela = dados (21 bases)", evidOk === bases.length, `${evidOk}/${bases.length}`);
+  ok("nível e cobertura na tabela = dados (23 bases)", evidOk === bases.length, `${evidOk}/${bases.length}`);
   const I = icp.indicadores;
   ok("topo mostra bases conferidas por inteiro, em parte e sem conferência = dados",
      (await p.textContent("#icp-abrangente")).trim() == String(I.conferenciaAbrangente) && (await p.textContent("#icp-parcial")).trim() == String(I.conferenciaParcial)

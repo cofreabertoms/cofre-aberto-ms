@@ -703,6 +703,9 @@ table.notes-table tr:hover td{background:var(--surface-2);}
       <button style="--cor:#c98500" data-tab="votacoes"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="m8 12 3 3 5-6"/></svg> Votos e projetos</button>
       <button style="--cor:#c98500" data-tab="eleicoes"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h16v10H4z"/><path d="M8 10V4h8v6M10 7h4"/></svg> Eleições e patrimônio</button>
       <button style="--cor:#c98500" data-tab="evolucao"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg> Evolução</button>
+      <div class="nav-group-label" style="--cor:#2bb3a3">Brasil</div>
+      <button style="--cor:#2bb3a3" data-tab="presidencia"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg> Presidência</button>
+      <button style="--cor:#2bb3a3" data-tab="stf"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M4 10h16M12 3l8 5H4z"/><path d="M6 10v8M10 10v8M14 10v8M18 10v8"/></svg> STF</button>
       <div class="nav-group-label" style="--cor:#e0679f">Publicações</div>
       <button style="--cor:#e0679f" data-tab="pg-boletim"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 8h3v9a2 2 0 0 1-2 2M8 9h5M8 13h5"/></svg> Boletim semanal</button>
       <button style="--cor:#e0679f" data-tab="pg-empresas"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M3 13h18"/></svg> Empresas</button>
@@ -1562,6 +1565,179 @@ table.notes-table tr:hover td{background:var(--surface-2);}
   </section>
 
 
+  <section class="tabpanel" id="tab-presidencia">
+    <div class="hero">
+      <div class="hero-label">Presidência da República · Cartão corporativo, viagens, despesas e remuneração</div>
+      <div class="hero-number" id="pr-cartao-atual">—</div>
+      <div class="hero-desc">no <b>cartão corporativo da Presidência</b> no mandato atual (<span id="pr-periodo">—</span>, último mês publicado pela CGU) — somando a
+        Secretaria de Administração, que paga as despesas do presidente, a ABIN e o GSI —, dos quais
+        <b id="pr-sig-pct">—</b> são gastos classificados como sigilosos. Abaixo, a mesma conta para os presidentes anteriores, desde 2013.</div>
+      <div class="mini-stats">
+        <div><div class="mini-stat-value" id="pr-media">—</div><div class="mini-stat-label">média mensal no cartão (mandato atual)</div></div>
+        <div><div class="mini-stat-value" id="pr-orc">—</div><div class="mini-stat-label" id="pr-orc-label">despesa da Presidência no ano</div></div>
+        <div><div class="mini-stat-value" id="pr-data">—</div><div class="mini-stat-label">atualizado em</div></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <p class="section-note cx-aviso">ℹ️ <b>Mesma régua para todos os governos.</b> Os números vêm dos arquivos de dados abertos do Portal da Transparência (CGU),
+        com os mesmos critérios para cada presidente. Os valores são nominais (sem correção pela inflação). Gasto sigiloso é o que a Presidência
+        classifica por segurança do presidente e da família (Lei 12.527/2011, art. 24): o site mostra quanto é, sem supor nada sobre o conteúdo.
+        As viagens do próprio presidente são feitas pela FAB e não aparecem nos arquivos de viagens a serviço.</p>
+      <div class="section-head"><h2 class="section-title">Cartão corporativo por presidente</h2></div>
+      <div class="card card-x-scroll">
+        <table class="notes-table" id="tabela-pr-cartao" data-cartoes>
+          <thead><tr><th>Presidente</th><th>Período</th><th class="num">Total no cartão</th><th class="num">Média mensal</th><th class="num">Sigiloso</th><th class="num">Vice-Presidência</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="section-note" style="margin-top:8px">Período pelo mês do extrato do cartão. Dilma Rousseff foi afastada em 12/05/2016: de maio em diante, os gastos contam para Michel Temer. O CPGF só está nos dados abertos a partir de 2013.</p>
+      <div class="subhead">Por unidade da Presidência</div>
+      <div class="section-note">O cartão "da Presidência" não é só do presidente: inclui a ABIN (operações de inteligência) e o GSI (segurança). A Secretaria de Administração é
+        a que paga as despesas do presidente, das residências oficiais e das viagens.</div>
+      <div class="card card-x-scroll">
+        <table class="notes-table" id="tabela-pr-unidades" data-cartoes>
+          <thead><tr><th>Presidente</th><th class="num">Secretaria de Administração</th><th class="num">ABIN</th><th class="num">GSI</th><th class="num">Total</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="subhead">Ano a ano (Presidência)</div>
+      <div class="bar-list largo" id="pr-cartao-anos"></div>
+      <div class="subhead">Para onde foi a parte não sigilosa</div>
+      <select class="search-box" id="pr-fav-pres" aria-label="Presidente" style="max-width:320px"></select>
+      <div class="card card-x-scroll" style="margin-top:8px">
+        <table class="notes-table" id="tabela-pr-fav" data-cartoes>
+          <thead><tr><th>Favorecido</th><th class="num">Transações</th><th class="num">Valor</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-head"><h2 class="section-title">Viagens a serviço — mandato atual</h2></div>
+      <div class="section-note" id="pr-viag-nota"></div>
+      <select class="search-box" id="pr-viag-ano" aria-label="Ano" style="max-width:160px"></select>
+      <div class="subhead">Ministros (cargos de natureza especial) que mais gastaram com viagens</div>
+      <div class="card card-x-scroll">
+        <table class="notes-table" id="tabela-pr-ministros-viag" data-cartoes>
+          <thead><tr><th>Ministro(a)</th><th class="num">Viagens</th><th class="num">Diárias</th><th class="num">Passagens</th><th class="num">Total</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <button class="pager-btn" id="pr-ministros-viag-mais" style="margin-top:10px;display:none"></button>
+      <div class="subhead">Comitiva e servidores da Presidência e da Vice que mais gastaram</div>
+      <div class="card card-x-scroll">
+        <table class="notes-table" id="tabela-pr-viag" data-cartoes>
+          <thead><tr><th>Nome</th><th>Cargo</th><th class="num">Viagens</th><th class="num">Total</th><th>Destinos mais frequentes</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <button class="pager-btn" id="pr-viag-mais" style="margin-top:10px;display:none"></button>
+    </div>
+
+    <div class="section">
+      <div class="section-head"><h2 class="section-title">Despesas da Presidência — mandato atual</h2></div>
+      <div class="section-note">Orçamento da Presidência da República (inclui Vice-Presidência, EBC e Imprensa Nacional). Realizado = pago no ano.
+        Não entram os empréstimos (inversões financeiras) de fundos que passaram a ser geridos pela Presidência em 2025 — eles aparecem à parte, na última coluna.</div>
+      <div class="card card-x-scroll">
+        <table class="notes-table" id="tabela-pr-orc" data-cartoes>
+          <thead><tr><th>Ano</th><th class="num">Orçamento atualizado</th><th class="num">Empenhado</th><th class="num">Realizado</th><th class="num">Empréstimos (à parte)</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <select class="search-box" id="pr-orc-ano" aria-label="Ano" style="max-width:160px;margin-top:12px"></select>
+      <div class="subhead">Por órgão</div>
+      <div class="bar-list largo" id="pr-orc-orgaos"></div>
+      <div class="subhead">Principais ações</div>
+      <div class="bar-list largo" id="pr-orc-acoes"></div>
+      <div class="subhead">Por tipo de despesa</div>
+      <div class="bar-list largo" id="pr-orc-elem"></div>
+    </div>
+
+    <div class="section">
+      <div class="section-head"><h2 class="section-title">Quanto ganham o presidente, o vice e os ministros</h2></div>
+      <div class="section-note" id="pr-rem-nota"></div>
+      <div class="card card-x-scroll">
+        <table class="notes-table" id="tabela-pr-rem" data-cartoes>
+          <thead><tr><th>Ministro(a)</th><th class="num">Remuneração bruta</th><th class="num">Abate-teto</th><th class="num">Jetons e eventuais¹</th><th class="num">Líquido</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="section-note" style="margin-top:8px">¹ "Outras remunerações eventuais" da folha — sobretudo jetons por participação em conselhos de estatais, que ficam fora do teto.
+        Ministros que são servidores de carreira podem ter bruto acima do subsídio; o abate-teto corta o que passa do teto.</p>
+    </div>
+
+    <div class="section">
+      <p class="section-note">As transferências da União para MS (FPE, FPM, SUS, convênios e emendas) estão em <a href="#aba=pg-municipios">Emendas Municípios</a>, município por município.</p>
+      <p class="section-note" style="margin-top:16px">Fonte: <a href="https://portaldatransparencia.gov.br/download-de-dados" target="_blank" rel="noopener">Portal da Transparência do Governo Federal (CGU)</a>
+        — cartão de pagamento (CPGF), viagens a serviço, orçamento da despesa, servidores (SIAPE). Atualização automática.</p>
+    </div>
+  </section>
+
+  <section class="tabpanel" id="tab-stf">
+    <div class="hero">
+      <div class="hero-label">Supremo Tribunal Federal · Remuneração dos ministros e despesa com pessoal</div>
+      <div class="hero-number" id="stf-pessoal">—</div>
+      <div class="hero-desc">de <b>despesa com pessoal</b> do STF nos 12 meses até <span id="stf-periodo">—</span> (ativos, aposentados e pensionistas),
+        segundo o Relatório de Gestão Fiscal. Abaixo, o contracheque de cada ministro mês a mês.</div>
+      <div class="mini-stats">
+        <div><div class="mini-stat-value" id="stf-n">—</div><div class="mini-stat-label">ministros com contracheque no período</div></div>
+        <div><div class="mini-stat-value" id="stf-media">—</div><div class="mini-stat-label">média bruta mensal por ministro</div></div>
+        <div><div class="mini-stat-value" id="stf-maior">—</div><div class="mini-stat-label" id="stf-maior-label">maior bruto num mês</div></div>
+        <div><div class="mini-stat-value" id="stf-data">—</div><div class="mini-stat-label">atualizado em</div></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <p class="section-note cx-aviso">ℹ️ <b>Como ler.</b> O subsídio do ministro do STF (<span id="stf-sub">R$ 46.366,19</span>) é o teto do funcionalismo.
+        O bruto pode passar dele por verbas que a Constituição deixa fora do teto — férias com o terço constitucional, 13º, abono de permanência
+        (de quem já poderia se aposentar), indenizações e pagamentos de exercícios anteriores —, e o "abate-teto" corta o que excede nas demais.
+        Meses de férias e dezembro (13º) ficam naturalmente mais altos. <b>Diárias, passagens e contratos não entram:</b> o portal de transparência
+        do STF recusa acessos de fora do Brasil, e o DadosJusBr não recebe esses dados do tribunal.</p>
+      <div class="section-head"><h2 class="section-title">Quanto cada ministro recebeu</h2></div>
+      <div class="section-note" id="stf-rem-nota"></div>
+      <div class="card card-x-scroll">
+        <table class="notes-table" id="tabela-stf-min" data-cartoes>
+          <thead><tr><th>Ministro(a)</th><th class="num">Meses</th><th class="num">Média bruta/mês</th><th class="num">Bruto no período</th><th class="num">Líquido no período</th><th class="num">Maior mês</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="subhead">O que compõe o contracheque</div>
+      <select class="search-box" id="stf-sel" aria-label="Ministro" style="max-width:360px"></select>
+      <div class="bar-list largo" id="stf-itens" style="margin-top:10px"></div>
+      <div class="subhead">Mês a mês (bruto)</div>
+      <div class="bar-list largo" id="stf-serie"></div>
+    </div>
+
+    <div class="section">
+      <div class="section-head"><h2 class="section-title">Último contracheque publicado</h2></div>
+      <div class="card card-x-scroll">
+        <table class="notes-table" id="tabela-stf-ult" data-cartoes>
+          <thead><tr><th>Ministro(a)</th><th class="num">Subsídio e vantagens</th><th class="num">Outras verbas¹</th><th class="num">Descontos²</th><th class="num">Líquido</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="section-note" style="margin-top:8px">¹ Férias, 13º, auxílios, indenizações, exercícios anteriores. ² Imposto de renda, previdência, abate-teto e outros.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-head"><h2 class="section-title">Despesa com pessoal do STF</h2></div>
+      <div class="section-note">Soma dos 12 meses anteriores ao fim de cada quadrimestre, como manda a Lei de Responsabilidade Fiscal. Inclui servidores,
+        ministros, aposentados e pensionistas. Despesa total com pessoal (DTP) é a que conta para o limite da LRF.</div>
+      <div class="bar-list largo" id="stf-pes-serie"></div>
+      <div class="subhead">Comparação com os outros tribunais superiores (último quadrimestre)</div>
+      <div class="card card-x-scroll">
+        <table class="notes-table" id="tabela-stf-comp" data-cartoes>
+          <thead><tr><th>Tribunal</th><th class="num">Ativos</th><th class="num">Aposentados e pensionistas</th><th class="num">Despesa bruta</th><th class="num">% da receita da União³</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="section-note" style="margin-top:8px">³ Despesa total com pessoal sobre a receita corrente líquida da União.
+        Fontes: <a href="https://dadosjusbr.org/" target="_blank" rel="noopener">DadosJusBr</a> (contracheques publicados pelo STF) e
+        <a href="https://siconfi.tesouro.gov.br/" target="_blank" rel="noopener">Tesouro Nacional — SICONFI</a> (Relatório de Gestão Fiscal). Atualização automática.</p>
+    </div>
+  </section>
+
   <section class="tabpanel" id="tab-conexoes">
     <div class="hero">
       <div class="hero-label">Conexões · Fornecedores em comum</div>
@@ -2159,6 +2335,7 @@ table.notes-table tr:hover td{background:var(--surface-2);}
         <button class="capa-tema" data-ir="emendas"><b>💸 Emendas e Emendas Pix</b><span>Quanto cada município recebeu, de quem, e as transferências especiais (Emendas Pix) do ano.</span></button>
         <button class="capa-tema" data-ir="supersalarios"><b>💰 Supersalários</b><span>Quem recebe acima do teto em MS, com nome e cada penduricalho do contracheque.</span></button>
         <button class="capa-tema" data-ir="auditoria"><b>🔎 Auditoria automática</b><span>Sinais de atenção cruzando notas e contratos com a Receita, o TSE, a folha e as sanções da CGU.</span></button>
+        <button class="capa-tema" data-ir="presidencia"><b>🇧🇷 Brasil</b><span>Presidência (cartão corporativo desde 2013, viagens e ministros) e STF (contracheque de cada ministro).</span></button>
         <a class="capa-tema" href="/presenca-votacoes-parlamentares-ms/"><b>🗳️ Presença nas votações</b><span>Quantas votações nominais cada deputado federal e senador de MS votou, e como votou.</span></a>
         <a class="capa-tema" href="/termometro-da-transparencia/"><b>🌡️ Termômetro da transparência</b><span>Quem publica os gastos em dia e quem atrasa: Prefeitura, Governo, câmaras, tribunais.</span></a>
         <a class="capa-tema" href="boletim/"><b>📰 Boletim semanal</b><span>O que mudou na semana, com texto pronto para compartilhar.</span></a>
@@ -2223,7 +2400,7 @@ table.notes-table tr:hover td{background:var(--surface-2);}
   </section>
   </section>
 
-  <!--MAPA--><style>.mapa-wrap{container-type:inline-size;width:100%;margin-top:24px}.mapa-site{display:block;width:100%;box-sizing:border-box;columns:3;column-gap:20px;border-top:1px solid var(--border,#2a2a2a);padding:18px 0 6px;font-size:.74rem;line-height:1.5}.mapa-site>div{break-inside:avoid;margin-bottom:14px}@container (max-width:520px){.mapa-site{columns:2;column-gap:16px}.mapa-site li{margin:3px 0}}@container (min-width:960px){.mapa-site{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:14px 18px;align-items:start}.mapa-site>div{margin-bottom:0}}.mapa-site h4{margin:0 0 6px;font-size:.64rem;letter-spacing:.06em;text-transform:uppercase;color:var(--cor);font-weight:700}.mapa-site ul{list-style:none;margin:0;padding:0}.mapa-site li{margin:2px 0}.mapa-site a{color:var(--ink-caption,#888);text-decoration:none}.mapa-site a:hover{color:var(--cor);text-decoration:underline}.mapa-site details,.mapa-site summary{font:inherit;margin:0;padding:0;border:0;background:none}.mapa-contato summary{cursor:pointer;color:var(--ink-caption,#888);list-style:none}.mapa-contato summary::-webkit-details-marker{display:none}.mapa-contato summary::after{content:" ▾";font-size:.8em}.mapa-contato[open] summary::after{content:" ▴"}.mapa-contato summary:hover{color:var(--cor)}.mapa-contato a{display:block;margin-top:3px;color:#25D366!important;overflow-wrap:anywhere}</style><div class="mapa-wrap"><nav class="mapa-site" aria-label="Mapa do site"><div style="--cor:#3987e5"><h4>Parlamentares</h4><ul><li><a href="/cofre-aberto-ms.html#aba=senadores">Senado MS</a></li><li><a href="/cofre-aberto-ms.html#aba=deputados">Dep. Federais MS</a></li><li><a href="/cofre-aberto-ms.html#aba=deputados-estaduais">Dep. Estaduais MS</a></li><li><a href="/cofre-aberto-ms.html#aba=camara">Câmara CG</a></li><li><a href="/cofre-aberto-ms.html#aba=camaras-ms">Câmaras MS</a></li></ul></div><div style="--cor:#199e70"><h4>Executivo</h4><ul><li><a href="/cofre-aberto-ms.html#aba=governo-ms">Governo MS</a></li><li><a href="/cofre-aberto-ms.html#aba=prefeitura">Prefeitura CG</a></li><li><a href="/cofre-aberto-ms.html#aba=contratos-cg">Contratos CG</a></li><li><a href="/cofre-aberto-ms.html#aba=arrecadacao">Arrecadação</a></li></ul></div><div style="--cor:#d95926"><h4>Emendas</h4><ul><li><a href="/cofre-aberto-ms.html#aba=emendas">Emendas Parlamentares</a></li><li><a href="/cofre-aberto-ms.html#aba=pg-municipios">Emendas Municípios</a></li></ul></div><div style="--cor:#9085e9"><h4>Justiça e salários</h4><ul><li><a href="/cofre-aberto-ms.html#aba=judiciario">Judiciário MS</a></li><li><a href="/cofre-aberto-ms.html#aba=supersalarios">Supersalários</a></li></ul></div><div style="--cor:#c98500"><h4>Fiscalização</h4><ul><li><a href="/cofre-aberto-ms.html#aba=auditoria">Auditoria</a></li><li><a href="/cofre-aberto-ms.html#aba=conexoes">Conexões</a></li><li><a href="/cofre-aberto-ms.html#aba=obras">Obras atrasadas</a></li><li><a href="/cofre-aberto-ms.html#aba=shows">Shows</a></li><li><a href="/cofre-aberto-ms.html#aba=alugueis">Aluguéis</a></li><li><a href="/cofre-aberto-ms.html#aba=publicidade">Publicidade</a></li><li><a href="/cofre-aberto-ms.html#aba=entidades">ONGs e entidades</a></li><li><a href="/cofre-aberto-ms.html#aba=votacoes">Votos e projetos</a></li><li><a href="/cofre-aberto-ms.html#aba=eleicoes">Eleições e patrimônio</a></li><li><a href="/cofre-aberto-ms.html#aba=evolucao">Evolução</a></li><li><a href="/termometro-da-transparencia/">Termômetro</a></li></ul></div><div style="--cor:#e0679f"><h4>Publicações</h4><ul><li><a href="/cofre-aberto-ms.html#aba=pg-boletim">Boletim semanal</a></li><li><a href="/cofre-aberto-ms.html#aba=pg-empresas">Empresas</a></li><li><a href="/cofre-aberto-ms.html#aba=pg-orgaos">Órgãos</a></li><li><a href="/perguntas/">Perguntas frequentes</a></li></ul></div><div style="--cor:#7aa2c8"><h4>Sobre o projeto</h4><ul><li><a href="/">Início</a></li><li><a href="/cofre-aberto-ms.html">Painel</a></li><li><a href="/cofre-aberto-ms.html#aba=sobre">Sobre</a></li><li><a href="/cofre-aberto-ms.html#aba=pg-metodologia">Metodologia e dados</a></li><li><a href="/cofre-aberto-ms.html#aba=confiabilidade">Confiabilidade dos Dados</a></li><li><a href="/press.html">Imprensa</a></li><li><a href="/termos/">Termos de uso</a></li><li><a href="/privacidade/">Privacidade e LGPD</a></li><li class="btn-apoie" style="display:none"><a href="/apoie/">Apoie</a></li><li><details class="mapa-contato"><summary>Contato</summary><a href="https://wa.me/5567982095384?text=Ol%C3%A1!%20Vim%20pelo%20Cofre%20Aberto%20MS%20e%20gostaria%20de%20saber%20mais." target="_blank" rel="noopener">💬 WhatsApp: (67) 98209-5384</a></details></li></ul></div></nav></div><!--/MAPA-->
+  <!--MAPA--><style>.mapa-wrap{container-type:inline-size;width:100%;margin-top:24px}.mapa-site{display:block;width:100%;box-sizing:border-box;columns:3;column-gap:20px;border-top:1px solid var(--border,#2a2a2a);padding:18px 0 6px;font-size:.74rem;line-height:1.5}.mapa-site>div{break-inside:avoid;margin-bottom:14px}@container (max-width:520px){.mapa-site{columns:2;column-gap:16px}.mapa-site li{margin:3px 0}}@container (min-width:960px){.mapa-site{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:14px 18px;align-items:start}.mapa-site>div{margin-bottom:0}}.mapa-site h4{margin:0 0 6px;font-size:.64rem;letter-spacing:.06em;text-transform:uppercase;color:var(--cor);font-weight:700}.mapa-site ul{list-style:none;margin:0;padding:0}.mapa-site li{margin:2px 0}.mapa-site a{color:var(--ink-caption,#888);text-decoration:none}.mapa-site a:hover{color:var(--cor);text-decoration:underline}.mapa-site details,.mapa-site summary{font:inherit;margin:0;padding:0;border:0;background:none}.mapa-contato summary{cursor:pointer;color:var(--ink-caption,#888);list-style:none}.mapa-contato summary::-webkit-details-marker{display:none}.mapa-contato summary::after{content:" ▾";font-size:.8em}.mapa-contato[open] summary::after{content:" ▴"}.mapa-contato summary:hover{color:var(--cor)}.mapa-contato a{display:block;margin-top:3px;color:#25D366!important;overflow-wrap:anywhere}</style><div class="mapa-wrap"><nav class="mapa-site" aria-label="Mapa do site"><div style="--cor:#3987e5"><h4>Parlamentares</h4><ul><li><a href="/cofre-aberto-ms.html#aba=senadores">Senado MS</a></li><li><a href="/cofre-aberto-ms.html#aba=deputados">Dep. Federais MS</a></li><li><a href="/cofre-aberto-ms.html#aba=deputados-estaduais">Dep. Estaduais MS</a></li><li><a href="/cofre-aberto-ms.html#aba=camara">Câmara CG</a></li><li><a href="/cofre-aberto-ms.html#aba=camaras-ms">Câmaras MS</a></li></ul></div><div style="--cor:#199e70"><h4>Executivo</h4><ul><li><a href="/cofre-aberto-ms.html#aba=governo-ms">Governo MS</a></li><li><a href="/cofre-aberto-ms.html#aba=prefeitura">Prefeitura CG</a></li><li><a href="/cofre-aberto-ms.html#aba=contratos-cg">Contratos CG</a></li><li><a href="/cofre-aberto-ms.html#aba=arrecadacao">Arrecadação</a></li></ul></div><div style="--cor:#d95926"><h4>Emendas</h4><ul><li><a href="/cofre-aberto-ms.html#aba=emendas">Emendas Parlamentares</a></li><li><a href="/cofre-aberto-ms.html#aba=pg-municipios">Emendas Municípios</a></li></ul></div><div style="--cor:#9085e9"><h4>Justiça e salários</h4><ul><li><a href="/cofre-aberto-ms.html#aba=judiciario">Judiciário MS</a></li><li><a href="/cofre-aberto-ms.html#aba=supersalarios">Supersalários</a></li></ul></div><div style="--cor:#c98500"><h4>Fiscalização</h4><ul><li><a href="/cofre-aberto-ms.html#aba=auditoria">Auditoria</a></li><li><a href="/cofre-aberto-ms.html#aba=conexoes">Conexões</a></li><li><a href="/cofre-aberto-ms.html#aba=obras">Obras atrasadas</a></li><li><a href="/cofre-aberto-ms.html#aba=shows">Shows</a></li><li><a href="/cofre-aberto-ms.html#aba=alugueis">Aluguéis</a></li><li><a href="/cofre-aberto-ms.html#aba=publicidade">Publicidade</a></li><li><a href="/cofre-aberto-ms.html#aba=entidades">ONGs e entidades</a></li><li><a href="/cofre-aberto-ms.html#aba=votacoes">Votos e projetos</a></li><li><a href="/cofre-aberto-ms.html#aba=eleicoes">Eleições e patrimônio</a></li><li><a href="/cofre-aberto-ms.html#aba=evolucao">Evolução</a></li><li><a href="/termometro-da-transparencia/">Termômetro</a></li></ul></div><div style="--cor:#2bb3a3"><h4>Brasil</h4><ul><li><a href="/cofre-aberto-ms.html#aba=presidencia">Presidência</a></li><li><a href="/cofre-aberto-ms.html#aba=stf">STF</a></li></ul></div><div style="--cor:#e0679f"><h4>Publicações</h4><ul><li><a href="/cofre-aberto-ms.html#aba=pg-boletim">Boletim semanal</a></li><li><a href="/cofre-aberto-ms.html#aba=pg-empresas">Empresas</a></li><li><a href="/cofre-aberto-ms.html#aba=pg-orgaos">Órgãos</a></li><li><a href="/perguntas/">Perguntas frequentes</a></li></ul></div><div style="--cor:#7aa2c8"><h4>Sobre o projeto</h4><ul><li><a href="/">Início</a></li><li><a href="/cofre-aberto-ms.html">Painel</a></li><li><a href="/cofre-aberto-ms.html#aba=sobre">Sobre</a></li><li><a href="/cofre-aberto-ms.html#aba=pg-metodologia">Metodologia e dados</a></li><li><a href="/cofre-aberto-ms.html#aba=confiabilidade">Confiabilidade dos Dados</a></li><li><a href="/press.html">Imprensa</a></li><li><a href="/termos/">Termos de uso</a></li><li><a href="/privacidade/">Privacidade e LGPD</a></li><li class="btn-apoie" style="display:none"><a href="/apoie/">Apoie</a></li><li><details class="mapa-contato"><summary>Contato</summary><a href="https://wa.me/5567982095384?text=Ol%C3%A1!%20Vim%20pelo%20Cofre%20Aberto%20MS%20e%20gostaria%20de%20saber%20mais." target="_blank" rel="noopener">💬 WhatsApp: (67) 98209-5384</a></details></li></ul></div></nav></div><!--/MAPA-->
   <footer class="site-footer">
     <span>Projeto independente de transparência cidadã, sem vínculo oficial com nenhum órgão público. © 2026 Cofre Aberto MS · <a href="/termos/#licenca">dados sob CC BY 4.0, código e layout: todos os direitos reservados</a></span>
     <span>
@@ -5156,6 +5333,55 @@ function renderContratosGoverno(g) {
 }
 
 
+// ===================== STF =====================
+function renderSTF(d) {
+  const fmt = v => formatBRL(v || 0), mesBR = k => k ? `${k.slice(5, 7)}/${k.slice(0, 4)}` : "—";
+  const barras = (el, lst, val, rot, cls = "") => {
+    const max = Math.max(...lst.map(val), 1);
+    document.getElementById(el).innerHTML = lst.map(x => `
+      <div class="bar-list-row"><div class="bar-list-label" title="${escHTML(rot(x))}">${escHTML(rot(x))}</div>
+        <div class="bar-list-track"><div class="bar-list-fill ${cls}" style="width:${(val(x) / max * 100).toFixed(1)}%"></div></div>
+        <div class="bar-list-value">${formatCompact(val(x))}</div></div>`).join("") || `<p class="section-note">Sem dados.</p>`;
+  };
+  const r = d.remuneracao || {}, pes = d.pessoal || {};
+  const ms = r.ministros || [];
+  const qLabel = p => p ? `${["abr.", "ago.", "dez."][p.quadrimestre - 1]}/${p.ano}` : "—";
+  const ultP = (pes.serie || []).slice(-1)[0];
+  if (ultP) { document.getElementById("stf-pessoal").textContent = formatCompact(ultP.bruta); document.getElementById("stf-periodo").textContent = qLabel(ultP); }
+  document.getElementById("stf-sub").textContent = fmt(d.subsidio);
+  document.getElementById("stf-n").textContent = ms.length;
+  const brutoMes = m => (m.base + m.outras) / (m.meses || 1);
+  const atuais = ms.filter(m => m.serie.some(s => s.mes === r.ate));
+  document.getElementById("stf-media").textContent = formatCompact(atuais.reduce((t, m) => t + brutoMes(m), 0) / (atuais.length || 1));
+  const top = ms.slice().sort((a, b) => b.maiorBruto - a.maiorBruto)[0];
+  if (top) { document.getElementById("stf-maior").textContent = formatCompact(top.maiorBruto); document.getElementById("stf-maior-label").textContent = `maior bruto num mês (${top.nome.split(" ")[0]}, ${mesBR(top.maiorMes)})`; }
+  document.getElementById("stf-data").textContent = d.ultimaAtualizacao ? formatDate(d.ultimaAtualizacao.slice(0, 10)) : "—";
+  document.getElementById("stf-rem-nota").textContent = `Contracheques de ${mesBR(r.de)} a ${mesBR(r.ate)}. Bruto = subsídio e vantagens + outras verbas (antes dos descontos). Ministros que saíram ou entraram no período têm menos meses.`;
+  document.querySelector("#tabela-stf-min tbody").innerHTML = ms.map(m => `
+    <tr><td data-label="Ministro(a)"><b>${escHTML(m.nome)}</b></td><td data-label="Meses" class="num">${m.meses}</td>
+      <td data-label="Média bruta/mês" class="num">${fmt(brutoMes(m))}</td><td data-label="Bruto no período" class="num">${fmt(m.base + m.outras)}</td>
+      <td data-label="Líquido no período" class="num">${fmt(m.liquido)}</td><td data-label="Maior mês" class="num">${fmt(m.maiorBruto)} <span style="opacity:.6">(${mesBR(m.maiorMes)})</span></td></tr>`).join("");
+  const sel = document.getElementById("stf-sel");
+  sel.innerHTML = ms.map((m, i) => `<option value="${i}">${escHTML(m.nome)}</option>`).join("");
+  const des = () => {
+    const m = ms[+sel.value]; if (!m) return;
+    barras("stf-itens", m.itens.slice(0, 12), x => x.valor, x => x.item, "amber");
+    barras("stf-serie", m.serie, x => x.bruto, x => mesBR(x.mes));
+  };
+  sel.addEventListener("change", des); des();
+  const u = r.ultimoMes || {};
+  document.querySelector("#tabela-stf-ult tbody").innerHTML = (u.ministros || []).map(m => `
+    <tr><td data-label="Ministro(a)"><b>${escHTML(m.nome)}</b> <span style="opacity:.6">${mesBR(u.mes)}</span></td>
+      <td data-label="Subsídio e vantagens" class="num">${fmt(m.base)}</td><td data-label="Outras verbas" class="num">${fmt(m.outras)}</td>
+      <td data-label="Descontos" class="num">${fmt(m.descontos)}</td><td data-label="Líquido" class="num">${fmt(m.liquido)}</td></tr>`).join("");
+  barras("stf-pes-serie", pes.serie || [], x => x.bruta, x => `12 meses até ${qLabel(x)}`, "positive");
+  const pct = v => v != null ? (v.toFixed(3).replace(".", ",") + "%") : "—";
+  document.querySelector("#tabela-stf-comp tbody").innerHTML = (pes.comparacao || []).map(t => `
+    <tr><td data-label="Tribunal"><b>${escHTML(t.tribunal)}</b></td><td data-label="Ativos" class="num">${fmt(t.ativos)}</td>
+      <td data-label="Aposentados e pensionistas" class="num">${fmt(t.inativos)}</td><td data-label="Despesa bruta" class="num">${fmt(t.bruta)}</td>
+      <td data-label="% da receita" class="num">${pct(t.pctRCL)}</td></tr>`).join("");
+}
+
 // ===================== CONTRACAPA (aba Sobre) =====================
 // Rosca (donut) em SVG: fatias com 2px de folga da cor do fundo, legenda com valor e %, dica ao passar o mouse.
 // Cores: paleta categórica validada para o fundo escuro (contraste ≥ 3:1 e separação para daltonismo).
@@ -5685,6 +5911,104 @@ function renderAtividade(a) {
 carregarJSON("dados/atividade.json").then(a => { if (a) renderAtividade(a); });
 
 
+
+// ===================== PRESIDÊNCIA =====================
+function renderPresidencia(d) {
+  const fmt = v => formatBRL(v || 0), pct = (a, b) => b ? (a / b * 100).toFixed(1).replace(".", ",") + "%" : "—";
+  const mesBR = m => m ? `${m.slice(5, 7)}/${m.slice(0, 4)}` : "—";
+  const barras = (el, lst, val, rot, cls = "") => {
+    const max = Math.max(...lst.map(val), 1);
+    document.getElementById(el).innerHTML = lst.map(x => `
+      <div class="bar-list-row"><div class="bar-list-label" title="${escHTML(rot(x))}">${escHTML(rot(x))}</div>
+        <div class="bar-list-track"><div class="bar-list-fill ${cls}" style="width:${(val(x) / max * 100).toFixed(1)}%"></div></div>
+        <div class="bar-list-value">${formatCompact(val(x))}</div></div>`).join("") || `<p class="section-note">Sem dados.</p>`;
+  };
+  const c = d.cartao || {}, pp = c.porPresidente || [];
+  const atual = pp[pp.length - 1];
+  if (atual) {
+    document.getElementById("pr-cartao-atual").textContent = formatCompact(atual.total);
+    document.getElementById("pr-periodo").textContent = `${mesBR(atual.de)} a ${mesBR(atual.ate)}`;
+    document.getElementById("pr-sig-pct").textContent = pct(atual.sigiloso, atual.total);
+    document.getElementById("pr-media").textContent = formatCompact(atual.mediaMensal);
+  }
+  document.getElementById("pr-data").textContent = d.ultimaAtualizacao ? formatDate(d.ultimaAtualizacao.slice(0, 10)) : "—";
+  document.querySelector("#tabela-pr-cartao tbody").innerHTML = pp.map(p => `
+    <tr><td data-label="Presidente"><b>${escHTML(p.presidente)}</b></td><td data-label="Período">${mesBR(p.de)} a ${mesBR(p.ate)} <span style="opacity:.6">(${p.meses} meses)</span></td>
+      <td data-label="Total no cartão" class="num">${fmt(p.total)}</td><td data-label="Média mensal" class="num">${fmt(p.mediaMensal)}</td>
+      <td data-label="Sigiloso" class="num">${fmt(p.sigiloso)} <span style="opacity:.6">(${pct(p.sigiloso, p.total)})</span></td>
+      <td data-label="Vice-Presidência" class="num">${fmt(p.vice)}</td></tr>`).join("");
+  const un = (p, chave) => ((p.unidades || []).find(u => u.unidade.startsWith(chave)) || {}).valor || 0;
+  document.querySelector("#tabela-pr-unidades tbody").innerHTML = pp.map(p => `
+    <tr><td data-label="Presidente"><b>${escHTML(p.presidente)}</b></td>
+      <td data-label="Secretaria de Administração" class="num">${fmt(un(p, "Secretaria"))}</td><td data-label="ABIN" class="num">${fmt(un(p, "ABIN"))}</td>
+      <td data-label="GSI" class="num">${fmt(un(p, "GSI"))}</td><td data-label="Total" class="num">${fmt(p.total)}</td></tr>`).join("");
+  const anos = {};
+  (c.serie || []).forEach(s => { const a = s.mes.slice(0, 4); anos[a] = anos[a] || { ano: a, v: 0, sig: 0, pres: new Set() }; anos[a].v += s.pr; anos[a].sig += s.prSig; anos[a].pres.add(s.presidente.split(" ")[0]); });
+  barras("pr-cartao-anos", Object.values(anos), x => x.v, x => `${x.ano} · ${[...x.pres].join(" / ")}${x.ano === String(new Date().getFullYear()) ? " (parcial)" : ""}`);
+  const sel = document.getElementById("pr-fav-pres");
+  sel.innerHTML = pp.map((p, i) => `<option value="${i}">${escHTML(p.presidente)}</option>`).reverse().join("");
+  const desFav = () => {
+    const p = pp[+sel.value];
+    document.querySelector("#tabela-pr-fav tbody").innerHTML = (p?.favorecidos || []).map(f => `
+      <tr><td data-label="Favorecido" class="quebra">${escHTML(f.nome)}${f.doc && f.doc.replace(/\D/g, "").length === 14 ? `<div class="rank-meta">${linksCNPJ(f.doc)}</div>` : ""}</td>
+        <td data-label="Transações" class="num">${f.transacoes.toLocaleString("pt-BR")}</td><td data-label="Valor" class="num">${fmt(f.valor)}</td></tr>`).join("")
+      || `<tr><td colspan="3">Sem gastos abertos identificados.</td></tr>`;
+  };
+  sel.addEventListener("change", desFav); desFav();
+
+  // Viagens
+  const vg = d.viagens || {}, anosV = Object.keys(vg).sort().reverse();
+  const sv = document.getElementById("pr-viag-ano");
+  sv.innerHTML = anosV.map(a => `<option>${a}</option>`).join("");
+  const desV = () => {
+    const v = vg[sv.value]; if (!v) return;
+    const t = v.presidencia || {};
+    document.getElementById("pr-viag-nota").textContent =
+      `Em ${sv.value}, servidores da Presidência e da Vice-Presidência fizeram ${(t.viagens || 0).toLocaleString("pt-BR")} viagens a serviço (${(v.pessoasPresidencia || 0).toLocaleString("pt-BR")} pessoas), ` +
+      `com ${formatCompact(t.diarias)} em diárias e ${formatCompact(t.passagens)} em passagens. Os ministros aparecem pela função "cargo de natureza especial" (CNE), a dos ministros de Estado e de poucos postos equivalentes.`;
+    paginarTabela(document.querySelector("#tabela-pr-ministros-viag tbody"), document.getElementById("pr-ministros-viag-mais"), v.ministros || [], m => `
+      <tr><td data-label="Ministro(a)" class="quebra"><b>${escHTML(m.nome)}</b><div class="rank-meta">${escHTML(m.orgao)}${m.destinos.length ? " · " + escHTML(m.destinos.join(", ")) : ""}</div></td>
+        <td data-label="Viagens" class="num">${m.viagens}</td><td data-label="Diárias" class="num">${fmt(m.diarias)}</td>
+        <td data-label="Passagens" class="num">${fmt(m.passagens)}</td><td data-label="Total" class="num">${fmt(m.total)}</td></tr>`,
+      `<tr><td colspan="5">Sem viagens de ministros no ano.</td></tr>`, 20);
+    paginarTabela(document.querySelector("#tabela-pr-viag tbody"), document.getElementById("pr-viag-mais"), v.viajantesPresidencia || [], m => `
+      <tr><td data-label="Nome">${escHTML(m.nome)}</td><td data-label="Cargo" class="quebra-curta">${escHTML(m.cargo || "—")}</td>
+        <td data-label="Viagens" class="num">${m.viagens}</td><td data-label="Total" class="num">${fmt(m.total)}</td>
+        <td data-label="Destinos" class="quebra">${escHTML(m.destinos.join(", "))}</td></tr>`,
+      `<tr><td colspan="5">Sem viagens no ano.</td></tr>`, 15);
+  };
+  sv.addEventListener("change", desV); desV();
+
+  // Orçamento
+  const orc = d.orcamento || [];
+  document.querySelector("#tabela-pr-orc tbody").innerHTML = orc.map(o => `
+    <tr><td data-label="Ano"><b>${o.ano}</b>${o.ano === new Date().getFullYear() ? " (parcial)" : ""}</td><td data-label="Orçamento atualizado" class="num">${fmt(o.atualizado)}</td>
+      <td data-label="Empenhado" class="num">${fmt(o.empenhado)}</td><td data-label="Realizado" class="num">${fmt(o.realizado)}</td>
+      <td data-label="Empréstimos (à parte)" class="num" title="${escHTML(((o.financeiro || {}).acoes || []).map(a => a.nome).join("; "))}">${(o.financeiro || {}).realizado ? fmt(o.financeiro.realizado) : "—"}</td></tr>`).join("");
+  const so = document.getElementById("pr-orc-ano");
+  so.innerHTML = orc.map(o => `<option>${o.ano}</option>`).reverse().join("");
+  const desO = () => {
+    const o = orc.find(x => String(x.ano) === so.value); if (!o) return;
+    barras("pr-orc-orgaos", o.orgaos, x => x.realizado, x => x.nome);
+    barras("pr-orc-acoes", o.acoes.slice(0, 15), x => x.realizado, x => x.nome, "alt");
+    barras("pr-orc-elem", o.elementos.slice(0, 12), x => x.realizado, x => x.nome, "positive");
+  };
+  so.addEventListener("change", desO); desO();
+  const oa = orc[orc.length - 1];
+  if (oa) { document.getElementById("pr-orc").textContent = formatCompact(oa.realizado); document.getElementById("pr-orc-label").textContent = `pagos pela Presidência em ${oa.ano} (até agora)`; }
+
+  // Remuneração
+  const sub = (d.subsidio || []).slice(-1)[0];
+  const r = d.remuneracao || {};
+  document.getElementById("pr-rem-nota").innerHTML = sub ?
+    `O presidente, o vice-presidente e os ministros recebem o mesmo subsídio, fixado pelo Congresso (Decreto Legislativo 172/2022): <b>${fmt(sub.valor)}</b> por mês desde ${formatDate(sub.desde)} — igual ao teto do funcionalismo. ` +
+    `O presidente e o vice não estão na folha SIAPE; abaixo, os ministros na folha de ${escHTML(r.mes || "—")}.` : "";
+  document.querySelector("#tabela-pr-rem tbody").innerHTML = (r.ministros || []).map(m => `
+    <tr><td data-label="Ministro(a)" class="quebra"><b>${escHTML(m.nome)}</b><div class="rank-meta">${escHTML(m.orgao)}</div></td>
+      <td data-label="Remuneração bruta" class="num">${fmt(m.bruto)}</td><td data-label="Abate-teto" class="num">${m.abateTeto ? fmt(m.abateTeto) : "—"}</td>
+      <td data-label="Jetons e eventuais" class="num">${m.eventuais ? fmt(m.eventuais) : "—"}</td><td data-label="Líquido" class="num">${fmt(m.liquido)}</td></tr>`).join("")
+    || `<tr><td colspan="5">Folha ainda não carregada.</td></tr>`;
+}
 
 // ===================== ELEIÇÕES 2026 E PATRIMÔNIO =====================
 function renderEleicoes(d) {
@@ -7312,7 +7636,7 @@ function abrirDoHash() {
     aba = achado && achado.tab;
   }
   // links antigos de bases que saíram do site: vão para a página inicial do ICP
-  if (aba === "beneficios" || (aba === "confiabilidade" && ["beneficios", "presidencia", "stf"].includes(nome))) { aba = "confiabilidade"; nome = null; }
+  if (aba === "beneficios" || (aba === "confiabilidade" && nome === "beneficios")) { aba = "confiabilidade"; nome = null; }
   const btn = aba && document.querySelector(`.sidebar nav button[data-tab="${aba}"]`);
   if (!btn) return;
   btn.click();
@@ -7444,6 +7768,8 @@ const FONTE_ABA = {
   "supersalarios": { titulo: "Supersalários: as maiores remunerações do poder público em MS", csv: [["Ranking", "supersalarios_ranking.csv"], ["Por órgão", "supersalarios_orgaos.csv"], ["Penduricalhos por item", "supersalarios_penduricalhos.csv"]], json: "supersalarios.json" },
   "camaras-ms": { titulo: "Câmaras municipais do interior de MS", csv: [["Vereadores", "camaras_interior.csv"]], json: null },
   "judiciario": { titulo: "Remuneração dos magistrados de MS", csv: [["Magistrados", "judiciario_magistrados.csv"]], json: "tjms_magistrados.json" },
+  "stf": { titulo: "Supremo Tribunal Federal: remuneração dos ministros e despesa com pessoal", csv: [["Contracheques dos ministros", "stf_contracheques.csv"], ["Despesa com pessoal", "stf_despesa_pessoal.csv"]], json: "stf.json" },
+  "presidencia": { titulo: "Presidência da República: cartão corporativo, viagens, despesas e remuneração", csv: [["Cartão por mês", "presidencia_cartao.csv"], ["Viagens de ministros", "presidencia_viagens_ministros.csv"], ["Remuneração dos ministros", "presidencia_ministros.csv"]], json: "presidencia.json" },
   "senado-brasil": { titulo: "CEAPS dos senadores do Brasil", csv: [["Resumo", "senadores_brasil.csv"]], json: "senadores_brasil.json" },
   "conexoes": { titulo: "Conexões entre fornecedores de políticos de MS", csv: [["Conexões", "conexoes_fornecedores.csv"]], json: "conexoes_fornecedores.json" },
   "arrecadacao": { titulo: "Arrecadação do Governo de MS e da Prefeitura de Campo Grande", csv: [], json: "receitas.json" },
@@ -7640,6 +7966,14 @@ async function init() {
       if (btn.dataset.tab === "supersalarios" && !window._ssLoaded) {
         window._ssLoaded = true;
         carregarLeve("supersalarios.json").then(d => { if (d) renderSupersalarios(d); });
+      }
+      if (btn.dataset.tab === "stf" && !window._stfLoaded) {
+        window._stfLoaded = true;
+        carregarJSON("dados/stf.json").then(d => { if (d) renderSTF(d); });
+      }
+      if (btn.dataset.tab === "presidencia" && !window._prLoaded) {
+        window._prLoaded = true;
+        carregarJSON("dados/presidencia.json").then(d => { if (d) renderPresidencia(d); });
       }
       if (btn.dataset.tab === "arrecadacao" && !window._arLoaded) {
         window._arLoaded = true;
