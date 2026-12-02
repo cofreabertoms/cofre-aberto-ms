@@ -46,6 +46,7 @@ WORKFLOW = "atualizar.yml"
 # job do workflow → bases do ICP que ele coleta
 JOB_BASES = {
     "coletar_dados": ["deputados", "deputados-estaduais", "senadores", "prefeitura", "camaras-ms", "senado-brasil"],
+    "coletar_camaras_ms": ["camaras-ms"],   # câmaras Fiorilli (job próprio desde 02/12/2026); Dourados (SAPL) segue em coletar_dados
     "coletar_verba_camara": ["camara"],
     "coletar_contratos_cg": ["contratos-cg", "shows", "alugueis"],
     "coletar_governo_ms": ["governo-ms", "obras"],

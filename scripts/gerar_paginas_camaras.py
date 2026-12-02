@@ -40,7 +40,7 @@ def config():
         return {}
 
 
-def pagina(nome, sl, c, d):
+def pagina(nome, sl, c, d, st=None):
     url = f"/camara-municipal/{sl}/"
     ver = (d or {}).get("vereadores") or []
     inst = (d or {}).get("despesasInstitucionais") or {}
@@ -62,18 +62,31 @@ def pagina(nome, sl, c, d):
         blocos.append("<div class='resumo-grid'>" + "".join(
             f"<div class='resumo-item'><div class='resumo-val'>{e(v)}</div><div class='resumo-label'>{e(l)}</div></div>" for v, l in itens) + "</div>")
     nota = (d or {}).get("notaFinanceiro") or (c or {}).get("notaSemDados")
+    nv = (d or {}).get("naoVerificado") or {}
+    st = st or {}
+    if st.get("status") in ("fora_do_ar", "respondeu_codigo_a_confirmar") and not tem:
+        blocos.append(f"<p class='aviso'><b>Fonte fora do ar.</b> {e(st.get('motivo') or '')} (tentativa em {data_br(st.get('ultimaTentativa', '')[:10])}). "
+                      "O robô tenta de novo a cada coleta diária.</p>")
+    elif tem and st.get("status") and st["status"] != "ok":
+        blocos.append(f"<p class='aviso'><b>Coleta de {data_br(st.get('ultimaTentativa', '')[:10])} sem dado novo:</b> {e(st.get('motivo') or '')}. "
+                      f"Os números abaixo são da última coleta que funcionou"
+                      + (f" ({data_br(st['ultimaColetaOk'][:10])})" if st.get("ultimaColetaOk") else "") + ".</p>")
     if not tem:
         blocos.append("<p class='aviso'><b>Dados ainda não coletados.</b> O site ainda não reúne os gastos desta câmara. "
                       + ("Enquanto isso, os dados podem ser consultados no portal oficial da própria câmara." if (c or {}).get("portal")
                          else "O portal de transparência desta câmara ainda está sendo identificado.") + "</p>")
         if (c or {}).get("notaSemDados"):
             blocos.append(f"<p class='aviso'>{e(c['notaSemDados'])}</p>")
-    elif nota:
+    elif nota and "subsidio" not in nv:
         blocos.append(f"<p class='aviso'>{e(nota)}</p>")
+    if nv:
+        rot = {"subsidio": "Subsídio dos vereadores", "verbaIndenizatoria": "Verba indenizatória por vereador"}
+        blocos.append("<p class='aviso'><b>Não verificado</b><br>" + "<br>".join(
+            f"{e(rot.get(k, k))}: {e(str(v).removeprefix('não verificado: '))}." for k, v in nv.items()) + "</p>")
     if ver:
         if sub or dia_n:
             linhas = [f"<tr><td class='f'>{e(v['nome'])}<small>{e(v.get('cargo') or '')}{' · ' + e(v['referenciaFolha']) if v.get('referenciaFolha') else ''}</small></td>"
-                      f"<td class='num'>{brl(v['subsidioMensal']) if v.get('subsidioMensal') else '—'}</td>"
+                      f"<td class='num'>{brl(v['subsidioMensal']) if v.get('subsidioMensal') else ('não verificado' if 'subsidio' in nv else '—')}</td>"
                       f"<td class='num'>{brl(v.get(f'totalDiarias{ano}')) if v.get(f'totalDiarias{ano}') else '—'}</td>"
                       f"<td class='num'>{milhar(v.get(f'numDiarias{ano}') or 0)}</td></tr>"
                       for v in sorted(ver, key=lambda v: (-(v.get(f'totalDiarias{ano}') or 0), v["nome"]))]
@@ -140,13 +153,14 @@ def main():
         print("⚠️ municipios_index.json vazio — páginas de câmara não geradas")
         return
     cfg = config()
+    status = (carregar("camaras_status.json") or {}).get("camaras") or {}
     paginas = []
     for nome in sorted(muns, key=lambda n: chave(n)):
         if nome == "Campo Grande":  # a Câmara de CG tem páginas próprias (/vereador/ e vereadores-campo-grande.html)
             continue
         sl = slug(nome)
         d = carregar(f"camaras/{sl}.json") if (DADOS / "camaras" / f"{sl}.json").exists() else None
-        paginas.append(pagina(nome, sl, cfg.get(chave(nome)), d))
+        paginas.append(pagina(nome, sl, cfg.get(chave(nome)), d, status.get(sl)))
     PASTA.mkdir(exist_ok=True)
     validos, mudou = set(), 0
     for p in paginas:
