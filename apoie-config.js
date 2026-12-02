@@ -1,13 +1,20 @@
-/* Cofre Aberto MS — configuração do botão "Apoie" (Pix).
-   Preencha a chave Pix, o nome do recebedor e a cidade. Com a chave vazia, o botão "Apoie" fica escondido
-   em todas as páginas e a página /apoie/ mostra "em breve". */
+/* Cofre Aberto MS — interruptor da seção "Apoie" (campanha mensal no Apoia.se).
+   apoie: false → o link "Apoie" fica escondido no menu do painel, no rodapé, no topo das páginas e na capa,
+   e a página /apoie/ mostra "em breve" no lugar do botão da campanha.
+   Para ligar (quando o Apoia.se aprovar a campanha): troque para true. Nada mais precisa mudar. */
 window.APOIE = {
-  chave: "",  // Apoie desligado temporariamente (pedido do dono). Para religar: "6d93e3cc-c108-42d7-bf5e-e73a5731685a"               // chave Pix: CPF, CNPJ, e-mail, telefone (+5567...) ou chave aleatória
-  nome: "COFRE ABERTO MS",                 // nome que vai dentro do código Pix (até 25 letras); o app do banco mostra o titular da chave
-  cidade: "CAMPO GRANDE",  // cidade do recebedor (até 15 letras)
+  apoie: false,                              // campanha "em revisão" no Apoia.se (02/12/2026); o dono avisa quando ligar
+  link: "https://apoia.se/cofreabertoms",    // endereço da campanha (com "ms" no final)
 };
 (function () {
-  if (!window.APOIE.chave) return;
-  var mostrar = function () { document.querySelectorAll(".btn-apoie").forEach(function (b) { b.style.display = b.dataset.d || (b.tagName === "A" && b.closest(".sidebar") ? "flex" : ""); }); };
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mostrar); else mostrar();
+  var on = !!window.APOIE.apoie;
+  var aplicar = function () {
+    if (on) document.querySelectorAll(".btn-apoie").forEach(function (b) {
+      b.style.display = b.dataset.d || (b.tagName === "A" && b.closest(".sidebar") ? "flex" : "");
+    });
+    document.querySelectorAll(".apoie-on").forEach(function (b) { b.style.display = on ? "" : "none"; });
+    document.querySelectorAll(".apoie-off").forEach(function (b) { b.style.display = on ? "none" : ""; });
+    document.querySelectorAll("a.apoie-link").forEach(function (a) { a.href = window.APOIE.link; });
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", aplicar); else aplicar();
 })();

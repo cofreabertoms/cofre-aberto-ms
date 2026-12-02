@@ -442,27 +442,49 @@ def tema_votacoes():
             f"Presença nas votações: deputados federais e senadores de MS em {ano}", corpo)
 
 
+APOIE_NIVEIS = [(5, "Fiscal", "Ajuda a manter o site no ar."),
+                (15, "Fiscal ativo", "Ajuda a coletar os dados todo dia."),
+                (30, "Fiscal de MS", "Ajuda a levar o site às cidades do interior."),
+                (50, "Guardião do cofre", "Ajuda a criar novas ferramentas de fiscalização.")]
+
+
+def apoie_config():
+    """Lê o interruptor e o link de apoie-config.js (fonte única, também lida pelo navegador)."""
+    t = (ROOT / "apoie-config.js").read_text(encoding="utf-8") if (ROOT / "apoie-config.js").exists() else ""
+    link = re.search(r'link:\s*"([^"]+)"', t)
+    return bool(re.search(r"apoie:\s*true", t)), (link.group(1) if link else "https://apoia.se/cofreabertoms")
+
+
 def tema_apoie():
-    corpo = """<div class="resposta">O Cofre Aberto MS é independente: não tem dono político e não cobra pelos dados.
+    _, link = apoie_config()
+    niveis = "".join(f"<div class='nivel'><b>R$ {v}<small>/mês</small></b><span>{e(n)}</span><p>{e(d)}</p></div>" for v, n, d in APOIE_NIVEIS)
+    corpo = f"""<style>.apoie-cta{{display:inline-flex;align-items:center;gap:8px;background:#f5c842;color:#14120a!important;border-radius:10px;padding:12px 20px;font-weight:700;font-size:.95rem;margin:4px 0 8px}}
+.apoie-cta:hover{{text-decoration:none;filter:brightness(1.05)}}
+.niveis{{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin:8px 0 14px}}
+.nivel{{background:var(--surface);padding:16px}}.nivel b{{display:block;font-family:"Sora",sans-serif;font-size:1.35rem;font-weight:800;color:var(--amber)}}
+.apoie-lista{{padding-left:1.3em;margin:0 0 14px;max-width:740px}}.apoie-lista li{{font-size:.93rem;color:var(--ink-soft);line-height:1.7;margin-bottom:4px}}.apoie-lista b{{color:var(--ink)}}
+.nivel b small{{font-size:.75rem;color:var(--ink-caption);font-weight:600;margin-left:2px}}.nivel span{{display:block;font-weight:600;color:var(--ink);margin:4px 0 2px}}.nivel p{{font-size:.84rem;margin:0}}</style>
+<div class="resposta">O Cofre Aberto MS é independente: não tem dono político e não cobra pelos dados.
 Ele funciona com o trabalho de quem acredita que o dinheiro público tem de ser visível para todos. Se o site é útil para você, ajude a mantê-lo.</div>
-<h2>Faça um Pix</h2>
-<style>.pix-valores{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}.pix-valores button{background:var(--surface-2);color:var(--ink);border:1px solid var(--border);border-radius:999px;padding:8px 16px;font:600 .9rem Inter,sans-serif;cursor:pointer}
-.pix-valores button.ativo{background:#f5c842;color:#14120a;border-color:#f5c842}.pix-corpo{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}
-#pix-qr{background:#fff;padding:10px;border-radius:12px;line-height:0}.pix-txt{flex:1;min-width:240px}
-#pix-codigo{width:100%;box-sizing:border-box;background:var(--surface-2);color:var(--ink);border:1px solid var(--border);border-radius:10px;padding:10px;font:12px ui-monospace,Menlo,monospace;resize:none}
-#pix-copiar{border:0;cursor:pointer}</style>
-<div id="pix"></div>
-<h2>Para onde vai o dinheiro</h2>
-<ul><li>Domínio, hospedagem e serviços que o robô usa para coletar os dados todo dia.</li>
-<li>Tempo para criar novos testes de fiscalização, novas fontes (municípios, saúde, educação) e corrigir erros.</li>
-<li>Pedidos de informação (LAI) e checagens quando um dado não fecha.</li></ul>
+<h2>Apoie pelo Apoia.se</h2>
+<p>O apoio é mensal, pelo Apoia.se, uma plataforma brasileira de financiamento coletivo. Escolha um dos níveis abaixo.</p>
+<p class="apoie-on" style="display:none"><a class="apoie-cta apoie-link" href="{e(link)}" target="_blank" rel="noopener">Apoiar no Apoia.se →</a></p>
+<p class="aviso apoie-off">A campanha no Apoia.se abre em breve.</p>
+<h2>Níveis de apoio</h2>
+<div class="niveis">{niveis}</div>
+<h2>Meta: R$ 2.500 por mês</h2>
+<p>É o que o projeto precisa por mês. Para onde vai o dinheiro:</p>
+<ul class="apoie-lista"><li>Manter o site no ar: domínio, hospedagem e serviços do robô que coleta os dados.</li>
+<li>Consertar rápido quando um portal oficial muda sem aviso.</li>
+<li>Conferir os dados e investigar divergências, incluindo pedidos pela Lei de Acesso à Informação.</li>
+<li>Chegar ao interior: câmaras e prefeituras dos outros municípios de MS.</li>
+<li>Criar novos testes na auditoria automática.</li></ul>
 <h2>Nosso compromisso</h2>
-<ul><li><b>Os dados continuam abertos e gratuitos</b> para todos, apoiando ou não.</li></ul>
-<p>Outras formas de ajudar: compartilhe o <a href="/boletim/">boletim semanal</a>, mande sugestões e correções pelo WhatsApp e indique o site para jornalistas.</p>
-<script src="/vendor/qrcode-generator-1.4.4.js"></script>
-<script src="/apoie-pix.js?v=2" defer></script>"""
+<ul class="apoie-lista"><li><b>Os dados continuam abertos e gratuitos para todos, apoiando ou não.</b></li>
+<li><b>Quem apoia não tem acesso antecipado nem influência sobre o que é publicado.</b></li></ul>
+<p>Outras formas de ajudar: compartilhe o <a href="/boletim/">boletim semanal</a>, mande sugestões e correções pelo WhatsApp e indique o site para jornalistas.</p>"""
     return ("/apoie/", "Apoie o Cofre Aberto MS — transparência independente | Cofre Aberto MS",
-            "Ajude a manter o Cofre Aberto MS: um site independente que mostra o dinheiro público de Mato Grosso do Sul. Doe por Pix.",
+            "Ajude a manter o Cofre Aberto MS: um site independente que mostra o dinheiro público de Mato Grosso do Sul. Apoie pelo Apoia.se.",
             "Apoie o Cofre Aberto MS", corpo)
 
 
@@ -842,8 +864,8 @@ def perguntas():
 def main():
     temas = [t for t in (tema_apoie(), tema_termometro(), tema_votacoes(), tema_governo(), tema_prefeitura(), tema_supersalarios(), tema_teto_stf(), tema_auditoria(), tema_emendas(), tema_shows(), tema_obras(), tema_publicidade(), tema_entidades(), tema_arrecadacao()) if t]
     pergs = perguntas()
-    # Apoie desligado (chave Pix vazia em apoie-config.js): a página continua existindo, mas sai dos "Veja também"
-    apoie_on = bool(re.search(r'chave:\s*"[^"]+"', (ROOT / "apoie-config.js").read_text(encoding="utf-8"))) if (ROOT / "apoie-config.js").exists() else False
+    # Apoie desligado (apoie: false em apoie-config.js): a página continua existindo, mas sai dos "Veja também" e do sitemap
+    apoie_on = apoie_config()[0]
     TEMAS[:] = [(u, h1) for u, _, _, h1, _ in temas if apoie_on or u != "/apoie/"]
     PERGUNTAS[:] = [(f"/perguntas/{s}/", p) for s, p, *_ in pergs]
     paginas = []
@@ -879,9 +901,9 @@ def main():
             velho_cartao.unlink()
     sm = ROOT / "sitemap.xml"
     if sm.exists():
-        urls = [u for u, _ in paginas]
+        urls = [u for u, _ in paginas if apoie_on or u != "/apoie/"]
         txt = sm.read_text(encoding="utf-8")
-        for u in urls + list(REDIRECIONA):
+        for u in [u for u, _ in paginas] + list(REDIRECIONA):
             txt = re.sub(rf"  <url><loc>{re.escape(SITE + u)}</loc>.*?</url>\n", "", txt)
         novos = [f"  <url><loc>{SITE}{u}</loc><lastmod>{HOJE.isoformat()}</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>" for u in urls]
         escreve_se_mudou(sm, txt.replace("</urlset>", "\n".join(novos) + "\n</urlset>"))
