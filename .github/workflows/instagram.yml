@@ -108,7 +108,8 @@ jobs:
         run: python3 -u scripts/publicar_instagram.py
 
       - name: Guardar o histórico
-        if: github.event.inputs.so_conferir != 'true' && steps.dia.outputs.seguir == '1'
+        # always(): a falha ao publicar também fica registrada (regra de 01/12/2026)
+        if: always() && github.event.inputs.so_conferir != 'true' && steps.dia.outputs.seguir == '1'
         run: |
           git add -A instagram/
           git diff --cached --quiet && exit 0
