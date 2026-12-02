@@ -92,6 +92,19 @@ def post_do_horario(hist, agora=None):
     return None
 
 
+# janela de cada horário (Campo Grande, regra de 01/12/2026): a reserva do GitHub só publica dentro dela; fora,
+# só registra no log (em 01/12 uma reserva atrasada publicou às 02h11)
+JANELA = {"manhã": ((11, 0), (13, 0)), "noite": ((18, 30), (21, 0))}
+
+
+def na_janela(agora=None):
+    """(dentro, horário, texto da janela) para a hora de Campo Grande."""
+    h = (agora or datetime.now(timezone.utc)).astimezone(FUSO)
+    t = horario(agora)
+    (a, b), (c, d) = JANELA[t]
+    return (a, b) <= (h.hour, h.minute) <= (c, d), t, f"{a:02d}h{b:02d}–{c:02d}h{d:02d}"
+
+
 def decidir_dia(evento, hist, agora=None, cron=None):
     """(seguir, motivo). Disparo externo (Cloudflare Worker) às 11h47 e às 19h00 de Campo Grande; o agendamento do
     GitHub no mesmo horário é só reserva: encerra se o post daquele horário já saiu, e uma reserva atrasada que caia
@@ -99,6 +112,11 @@ def decidir_dia(evento, hist, agora=None, cron=None):
     t = horario(agora)
     if evento == "schedule" and cron in CRON_HORARIO and CRON_HORARIO[cron] != t:
         return False, f"reserva do GitHub do horário da {CRON_HORARIO[cron]} rodou atrasada, já no horário da {t} — encerrada sem publicar"
+    if evento == "schedule":
+        dentro, th, faixa = na_janela(agora)
+        if not dentro:
+            hora = (agora or datetime.now(timezone.utc)).astimezone(FUSO).strftime("%Hh%M")
+            return False, f"reserva do GitHub rodou às {hora} de Campo Grande, fora da janela do horário da {th} ({faixa}) — não publica"
     if evento in ("externo", "schedule"):
         quem = "disparo externo" if evento == "externo" else "reserva do GitHub"
         feito = post_do_horario(hist, agora)
