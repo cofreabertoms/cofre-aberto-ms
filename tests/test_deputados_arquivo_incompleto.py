@@ -80,6 +80,71 @@ out = cd.despesas_api_meses(9, 2026, [2, 3, 5], tentativas=3, espera=lambda s: N
 check(sorted(out) == [2, 3] and len(out[2]) == 2, f"mês 2 com 2 páginas, mês 3 depois de nova tentativa, mês 5 fora: {sorted(out)}")
 check(all(c.get("ordenarPor") == "dataDocumento" and c.get("ordem") == "ASC" for c in chamadas), "cada mês lido ordenado pela data")
 
+# ── 03/12/2026: passagem do SIGEPA de mês que não encolheu entra, mesmo quando o complemento dos meses encolhidos traz
+#    passagens SIGEPA (antes, isso fazia parecer que o arquivo já tinha SIGEPA e a passagem nova ficava de fora) ──
+import csv as _csv, io as _io, zipfile as _zip  # noqa: E402
+
+def _zip_ceap(linhas):
+    buf = _io.StringIO()
+    w = _csv.DictWriter(buf, fieldnames=["ideCadastro", "sgUF", "vlrLiquido", "txtDescricao", "numMes", "datEmissao", "txtFornecedor",
+                                         "txtCNPJCPF", "txtNumero", "urlDocumento", "ideDocumento"], delimiter=";")
+    w.writeheader()
+    for cod, mes, v in linhas:
+        w.writerow({"ideCadastro": 7, "sgUF": "MS", "vlrLiquido": str(v), "txtDescricao": "COMBUSTÍVEIS", "numMes": mes,
+                    "datEmissao": f"2026-{mes:02d}-10", "txtFornecedor": "Posto", "txtCNPJCPF": "11111111000111",
+                    "txtNumero": f"N{cod}", "ideDocumento": str(cod)})
+    z = _io.BytesIO()
+    with _zip.ZipFile(z, "w") as f:
+        f.writestr("Ano-2026.csv", buf.getvalue())
+    return z.getvalue()
+
+class _Resp:
+    def __init__(self, b): self.b = b
+    def __enter__(self): return self
+    def __exit__(self, *a): return False
+    def raise_for_status(self): pass
+    def iter_content(self, n): yield self.b
+
+def sigepa(cod, mes, v):
+    return {**item_api(cod, mes, v), "tipoDespesa": "PASSAGEM AÉREA - SIGEPA", "cnpjCpfFornecedor": "02012862000160",
+            "numDocumento": f"B{cod}", "nomeFornecedor": "Cia aérea"}
+
+pub_sig = {7: [nota(i, 1 + i % 3, 100.0) for i in range(30)] + [{**cd._nota_api(sigepa("S1", 2, 900.0), False), "origem": "x"}]}
+arquivo = [(i, 1 + i % 3, 100.0) for i in range(30) if i % 3 != 1] + [(40, 4, 100.0)]   # sem o mês 2; mês 4 normal
+api_ano = [item_api(i, 1 + i % 3, 100.0) for i in range(30)] + [item_api(40, 4, 100.0), sigepa("S1", 2, 900.0), sigepa("S2", 4, 2158.12)]
+_req, _pub, _meses, _api = cd.requests.get, cd._notas_publicadas, cd.despesas_api_meses, cd.despesas_api_de
+try:
+    cd.requests.get = lambda *a, **k: _Resp(_zip_ceap(arquivo))
+    cd._notas_publicadas = lambda ano: pub_sig
+    cd.despesas_api_meses = lambda dep, ano, meses, **k: {m: [x for x in api_ano if x["mes"] == m] for m in meses}
+    cd.despesas_api_de = lambda ids, ano, **k: {7: api_ano}
+    cd._CEAP_BULK.pop(2026, None)
+    r = cd.carregar_ceap_bulk(2026)[7]
+    vals = sorted(n["valor"] for n in r["despesas"] if "SIGEPA" in (n.get("categoria") or ""))
+    check(vals == [900.0, 2158.12], f"SIGEPA do mês encolhido e passagem nova de mês normal entram, sem duplicar: {vals}")
+    check(round(r["cotaGastaAno"], 2) == round(3100 + 900 + 2158.12, 2), f"total com as duas passagens: {r['cotaGastaAno']}")
+finally:
+    cd.requests.get, cd._notas_publicadas, cd.despesas_api_meses, cd.despesas_api_de = _req, _pub, _meses, _api
+    cd._CEAP_BULK.pop(2026, None)
+
+# ── 03/12/2026: deputado sem resposta na leitura em paralelo é lido de novo; se continuar sem resposta, aviso no log ──
+_por_mes, _sleep, _log = cd.despesas_api_por_mes, cd.time.sleep, cd.log
+linhas, falhou = [], set()
+try:
+    cd.time.sleep, cd.log = (lambda s: None), (lambda m: linhas.append(m))
+    def _pm(dep, ano, **k):
+        if dep == 2 and dep not in falhou:
+            falhou.add(dep); raise TimeoutError()
+        if dep == 3:
+            raise TimeoutError()
+        return [{"dep": dep}]
+    cd.despesas_api_por_mes = _pm
+    r = cd.despesas_api_de([1, 2, 3], 2026)
+    check(sorted(r) == [1, 2], f"quem falhou uma vez é lido na nova tentativa: {sorted(r)}")
+    check(any("⚠️" in l and "ids 3" in l for l in linhas), "quem continua sem resposta sai como aviso (⚠️) no log")
+finally:
+    cd.despesas_api_por_mes, cd.time.sleep, cd.log = _por_mes, _sleep, _log
+
 for e in erros:
     print("❌", e)
 print(f"✅ {len(oks)} checagens OK · ❌ {len(erros)} erros")

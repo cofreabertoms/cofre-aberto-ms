@@ -57,7 +57,15 @@ check(not ruins, f"endereços antigos: página curta noindex, com o link da Câm
 sys.path.insert(0, str(ROOT / "scripts"))
 from datetime import date  # noqa: E402
 import gerar_paginas_parlamentares as gp  # noqa: E402
-cs = [c for c in json.load(open(ROOT / "config" / "correcoes_paginas.json", encoding="utf-8"))["correcoes"] if c.get("grupo") == "federal"]  # as outras notas (câmaras) têm teste próprio
+todas = [c for c in json.load(open(ROOT / "config" / "correcoes_paginas.json", encoding="utf-8"))["correcoes"] if c.get("grupo") == "federal"]  # as outras notas (câmaras) têm teste próprio
+cs = [c for c in todas if c["data"] == "2026-11-26"]
+# notas posteriores (ex.: 03/12/2026, passagens do SIGEPA): 90 dias, total novo maior, texto com o motivo; a página só é
+# regenerada na coleta, então aqui confere o trecho que o gerador escreve
+from datetime import timedelta as _td  # noqa: E402
+for c in [c for c in todas if c["data"] != "2026-11-26"]:
+    check(c["ate"] == str(date.fromisoformat(c["data"]) + _td(days=90)) and c.get("texto"), f"{c['nome']} ({c['data']}): nota por 90 dias, com o motivo")
+    check(f"Correção em {c['data'][8:]}/{c['data'][5:7]}/{c['data'][:4]}: o total desta página passou de R$ {br(c['de'])} para R$ {br(c['para'])}."
+          in gp.nota_correcao({"grupo": "federal", "nome": c["nome"]}, date.fromisoformat(c["data"])), f"{c['nome']} ({c['data']}): texto da nota")
 check(len(cs) == 8 and all(c["ate"] == "2027-02-24" and c["para"] > c["de"] for c in cs), "8 correções, até 24/02/2027 (90 dias)")
 for c in cs:
     url = fed.get(f"federal|{c['nome']}")
