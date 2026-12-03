@@ -1,0 +1,289 @@
+#!/usr/bin/env python3
+"""
+Cofre Aberto MS — Uma página por prefeitura do interior coletada no sistema Fiorilli: /prefeitura-municipal/<slug>/
+
+Base "prefeituras-ms" (aprovada pelo dono em 03/12/2026). Para cada prefeitura de dados/prefeituras/<slug>.json
+(scripts/coletar_prefeituras_ms.py):
+  - empenhado, liquidado e pago no ano e os maiores fornecedores (como o portal publica; CPF mascarado);
+  - folha: só totais por mês e por órgão; prefeito e vice-prefeito (agentes políticos) com nome e valores do mês;
+  - diárias do ano;
+  - conferência com o Tesouro Nacional (SICONFI, MSC poder 10131 = Executivo com os fundos; previdência própria 10132 à
+    parte), de dados/siconfi_conferencia.json (scripts/conferir_siconfi_municipios.py --prefeituras). Indicador à parte
+    (total que bate não é "conferido" no ICP). Mesmo padrão das câmaras: texto neutro, divergência sempre à vista, sem dizer
+    qual número está certo. "Total igual, só a classificação muda" é divergência pela regra, com a explicação e os tipos
+    de despesa que trocaram;
+  - análises já feitas (config/prefeituras_analises.json), em linguagem simples.
+
+Gera /prefeitura-municipal/<slug>/index.html e o índice /prefeitura-municipal/ (o sitemap é montado por gerar_sitemap.py).
+Variáveis (só para a prévia): PREF_DADOS (pasta com prefeituras/, siconfi_conferencia.json e prefeituras_status.json) e
+PREF_SAIDA (pasta de saída).
+"""
+
+import json, os, re
+from pathlib import Path
+
+from gerar_paginas_municipios import CSS_EXTRA, CSS_VOLTAR, barras, chave, tabela, voltar  # noqa: E402
+from gerar_paginas_parlamentares import (ANO, DADOS, HOJE, ROOT, RODAPE, SITE, brl, cabecalho, compacto, data_br, e,  # noqa: E402
+                                         escreve_se_mudou, milhar)
+
+DADOS_P = Path(os.environ.get("PREF_DADOS") or DADOS)
+PASTA = Path(os.environ.get("PREF_SAIDA") or ROOT / "prefeitura-municipal")
+CSS = """
+.status{display:inline-block;font-size:.72rem;font-weight:700;border-radius:999px;padding:3px 10px;border:1px solid var(--border);margin-left:6px;vertical-align:middle}
+.status.ok{color:#2dd4a0;border-color:#2dd4a04d;background:#2dd4a01a}.status.nao{color:var(--ink-soft)}.status.div{color:#f5a742;border-color:#f5a7424d;background:#f5a7421a}
+.lst td:first-child a{color:var(--ink);font-weight:600}
+.conf td.pos{color:#f5a742}.conf td.neg{color:#6aabf1}
+.nota-p{font-size:.85rem;color:var(--ink-soft)}
+"""
+ELEMENTO = {"00": "sem elemento (declarado só até a modalidade)", "06": "Benefício mensal ao deficiente e ao idoso",
+            "21": "Juros sobre a dívida por contrato", "22": "Outros encargos sobre a dívida por contrato",
+            "70": "Rateio pela participação em consórcio público", "01":"Aposentadorias e reformas", "03": "Pensões", "04": "Contratação por tempo determinado", "05": "Outros benefícios previdenciários",
+            "07": "Contribuição a entidades fechadas de previdência", "08": "Outros benefícios assistenciais do servidor",
+            "11": "Vencimentos e vantagens fixas", "13": "Obrigações patronais", "14": "Diárias", "16": "Outras despesas variáveis de pessoal",
+            "18": "Auxílio financeiro a estudantes", "30": "Material de consumo", "31": "Premiações", "32": "Material de distribuição gratuita",
+            "33": "Passagens e locomoção", "34": "Outras despesas de pessoal (terceirização)", "35": "Consultoria",
+            "36": "Serviços de terceiros — pessoa física", "37": "Locação de mão de obra", "39": "Serviços de terceiros — pessoa jurídica",
+            "40": "Serviços de tecnologia da informação", "41": "Contribuições", "43": "Subvenções sociais", "46": "Auxílio-alimentação",
+            "47": "Obrigações tributárias e contributivas", "48": "Outros auxílios financeiros a pessoas físicas", "49": "Auxílio-transporte",
+            "51": "Obras e instalações", "52": "Equipamentos e material permanente", "61": "Aquisição de imóveis", "71": "Principal da dívida contratual",
+            "91": "Sentenças judiciais", "92": "Despesas de exercícios anteriores", "93": "Indenizações e restituições",
+            "96": "Ressarcimento de despesas de pessoal requisitado", "97": "Aporte para déficit atuarial do RPPS"}
+MODALIDADE = {"20": "transferência à União", "22": "execução de contrato de parceria público-privada", "30": "transferência ao Estado", "31": "transferência ao Estado (fundo a fundo)",
+              "50": "transferência a entidade privada sem fins lucrativos", "60": "transferência a entidade privada com fins lucrativos",
+              "71": "transferência a consórcio público", "72": "execução por consórcio público", "73": "transferência a consórcio público (fundo a fundo)",
+              "90": "aplicação direta", "91": "aplicação direta entre órgãos do mesmo ente (intra)", "94": "aplicação direta (transferência a entidade sem fins lucrativos)"}
+
+
+def nome_natureza(n):
+    n = str(n or "")
+    if len(n) < 6:
+        return n
+    el, mod = ELEMENTO.get(n[4:6], f"elemento {n[4:6]}"), MODALIDADE.get(n[2:4], f"modalidade {n[2:4]}")
+    return f"{el} · {mod} ({n[0]}.{n[1]}.{n[2:4]}.{n[4:6]})"
+
+
+def sem_cpf(t):
+    return re.sub(r"\d[\d.\-/ ]{7,}\d", lambda m: "•••" if len(re.sub(r"\D", "", m.group())) >= 9 else m.group(), t or "")
+
+
+def jload(p, padrao=None):
+    try:
+        return json.load(open(p, encoding="utf-8"))
+    except Exception:
+        return padrao if padrao is not None else {}
+
+
+def mes_nome(mm):
+    return ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"][int(mm) - 1]
+
+
+def bloco_conf(r, rotulo, quem, analise):
+    """Conferência com o Tesouro. r = resultado de conferir_siconfi_municipios.py; quem = 'da prefeitura' / 'da previdência'."""
+    if not r:
+        return ""
+    mes = r.get("mesReferencia") or ""
+    url = r.get("fonteUrl")
+    link = f" <a href='{e(url)}' rel='noopener' target='_blank'>Ver a declaração no SICONFI</a>." if url else ""
+    ent = r.get("entidadesSomadas") or []
+    comp = ((f"<br><span class='nota-p'>No Tesouro, o Executivo inclui os fundos municipais (saúde, assistência, FUNDEB…); por isso este total é "
+             f"maior que o empenhado só pela Prefeitura no resumo acima. " if quem == "da prefeitura" else "<br><span class='nota-p'>")
+            + f"Do lado do site entram {len(ent)} entidade(s) do portal: {e('; '.join(x for x in ent if x))}.</span>") if ent else ""
+    ana = f"<br><b>O que encontramos (análise de {data_br(analise['data'])}):</b> {e(analise['texto'])}" if analise else ""
+    h = f"<h2>{e(rotulo)}</h2>"
+    if r.get("resultado") == "confere":
+        return (h + f"<p>Os totais empenhados por tipo de despesa, de janeiro a {e(mes)}, batem com a declaração mensal {quem} ao Tesouro "
+                f"(SICONFI): {brl(r.get('totalSiconfi'))} em {r.get('naturezasConferidas')} tipos de despesa. É uma conferência de totais, "
+                f"não de cada empenho.{link}{comp}</p>")
+    if r.get("resultado") == "diverge":
+        divs = [n for n in r.get("naturezas") or [] if abs(n.get("diferenca") or 0) >= 0.005]
+        n_tot = (r.get("naturezasConferidas") or 0) + (r.get("naturezasDivergentes") or 0)
+        so_classe = abs(r.get("diferencaTotal") or 0) < 0.005
+        if so_classe:
+            topo = (f"<b>Divergência na classificação das despesas; o total bate.</b><br>Empenhado de janeiro a {e(mes)}: "
+                    f"{brl(r.get('totalSite'))} no portal e na declaração ao Tesouro (SICONFI). <b>O total bate com o Tesouro; a diferença está "
+                    f"só na classificação das despesas:</b> {r.get('naturezasDivergentes')} de {n_tot} tipos de despesa aparecem com valores "
+                    f"diferentes, que se compensam. O site reproduz o portal.")
+        else:
+            dif = r.get("diferencaTotal") or 0
+            pct = abs(dif) / r["totalSiconfi"] * 100 if r.get("totalSiconfi") else None
+            topo = (f"<b>Divergência entre o portal da prefeitura e a declaração ao Tesouro (SICONFI); o site reproduz o portal.</b><br>"
+                    f"Empenhado de janeiro a {e(mes)}: portal {brl(r.get('totalSite'))}; declaração ao Tesouro {brl(r.get('totalSiconfi'))}; "
+                    f"diferença de {brl(abs(dif))}" + ((" (menos de 0,01%)" if pct < 0.01 else f" ({pct:.2f}%)".replace(".", ",")) if pct is not None else "")
+                    + f", com {r.get('naturezasDivergentes')} de {n_tot} tipos de despesa diferentes.")
+        linhas = [f"<tr><td>{e(nome_natureza(n['natureza']))}</td><td class='num'>{brl(n['site'])}</td><td class='num'>{brl(n['siconfi'])}</td>"
+                  f"<td class='num {'pos' if n['diferenca'] > 0 else 'neg'}'>{'+' if n['diferenca'] > 0 else '−'}{brl(abs(n['diferenca']))}</td></tr>"
+                  for n in sorted(divs, key=lambda n: -abs(n["diferenca"]))[:12]]
+        tab = ("<details><summary>Tipos de despesa com diferença" + (f" (os 12 maiores de {len(divs)})" if len(divs) > 12 else "") + "</summary>"
+               + tabela(["Tipo de despesa", "#Portal", "#Tesouro", "#Diferença"], linhas).replace("<table>", "<table class='conf'>", 1)
+               + "</details>") if linhas else ""
+        return h + f"<p class='aviso'>{topo}{ana}{link}{comp}</p>{tab}"
+    return h + (f"<p class='aviso'><b>Não verificado:</b> {e((r.get('motivo') or 'a conferência não foi feita').removeprefix('não verificado: '))}.</p>")
+
+
+def pagina(sl, d, conf, rpps, st, analises):
+    nome = d["cidade"]
+    url = f"/prefeitura-municipal/{sl}/"
+    de = d.get("despesas") or {}
+    di = d.get("diarias") or {}
+    fo = d.get("folha") or {}
+    pm = fo.get("porMes") or {}
+    ult = max(pm) if pm else None
+    itens = []
+    if de.get("totalEmpenhado"):
+        itens.append((brl(de["totalEmpenhado"]), f"empenhados pela Prefeitura em {ANO}, sem os fundos ({milhar(de.get('empenhos') or 0)} empenhos)"))
+    if de.get("totalPago"):
+        itens.append((brl(de["totalPago"]), f"pagos em {ANO}"))
+    if ult:
+        itens.append((milhar(pm[ult]["servidores"]), f"pessoas na folha de {mes_nome(ult)}"))
+        itens.append((brl(pm[ult]["proventos"]), f"folha bruta de {mes_nome(ult)}"))
+    if di.get("quantidade"):
+        itens.append((brl(di["total"]), f"em diárias em {ANO} ({milhar(di['quantidade'])} diárias)"))
+    blocos = ["<div class='resumo-grid'>" + "".join(
+        f"<div class='resumo-item'><div class='resumo-val'>{e(v)}</div><div class='resumo-label'>{e(l)}</div></div>" for v, l in itens) + "</div>"]
+    sit, desde = (st or {}).get("situacao"), data_br(((st or {}).get("semRespostaDesde") or "")[:10])
+    if sit == "fora_do_ar":
+        blocos.append(f"<p class='aviso'><b>Fonte fora do ar desde {desde}.</b> O portal da prefeitura não responde há {st.get('diasSemResposta')} "
+                      "dias seguidos. O robô tenta de novo a cada coleta. Os números abaixo são da última coleta que funcionou.</p>")
+    elif sit == "sem_resposta":
+        blocos.append(f"<p class='aviso'><b>Sem resposta desde {desde}.</b> O portal da prefeitura não respondeu na última coleta. Se continuar "
+                      "assim por 7 dias seguidos, passa a constar como fonte fora do ar. Os números abaixo são da última coleta que funcionou.</p>")
+    nv = d.get("naoVerificado") or {}
+    if nv:
+        rot = {"folha": "Folha de pagamento", "diarias": "Diárias", "despesas": "Despesas"}
+        blocos.append("<p class='aviso'><b>Não verificado</b><br>" + "<br>".join(
+            f"{e(rot.get(k, k))}: {e(str(v).removeprefix('não verificado: '))}." for k, v in nv.items()) + "</p>")
+    blocos.append(bloco_conf(conf, "Conferência com o Tesouro Nacional", "da prefeitura", analises.get(f"prefeitura:{sl}")))
+    if rpps:
+        blocos.append(bloco_conf(rpps, "Previdência própria × Tesouro Nacional", "da previdência municipal", analises.get(f"rpps:{sl}")))
+    pv = (fo.get("prefeitoVice") or {}).get(ult) if ult else None
+    if pv:
+        blocos.append(f"<h2>Prefeito e vice-prefeito</h2><p>Valores da folha de {mes_nome(ult)} de {ANO}, como o portal publica.</p>" + tabela(
+            ["Nome", "Cargo", "#Bruto", "#Descontos", "#Líquido"],
+            [f"<tr><td class='f'>{e(a['nome'])}</td><td>{e(a.get('cargo') or '')}</td><td class='num'>{brl(a['proventos'])}</td>"
+             f"<td class='num'>{brl(a['descontos'])}</td><td class='num'>{brl(a['proventos'] - a['descontos'])}</td></tr>" for a in pv]))
+    if pm:
+        blocos.append(f"<h2>Folha de pagamento em {ANO}</h2><p>Só totais por mês: o site não publica nome nem salário de servidor.</p>" + tabela(
+            ["Mês", "#Pessoas", "#Bruto", "#Descontos"],
+            [f"<tr><td>{mes_nome(m).capitalize()}</td><td class='num'>{milhar(f['servidores'])}</td><td class='num'>{brl(f['proventos'])}</td>"
+             f"<td class='num'>{brl(f['descontos'])}</td></tr>" for m, f in sorted(pm.items())]))
+        orgs = (pm[ult].get("porOrgao") or {}) if ult else {}
+        if orgs:
+            blocos.append(f"<h3>Folha por órgão em {mes_nome(ult)}</h3>" + barras(sorted(((k, v["proventos"]) for k, v in orgs.items()), key=lambda t: -t[1])[:10]))
+    if fo.get("mesesSemPublicacao"):
+        def _mes(m):  # "07" ou "01 (erro HTTPError)" (o portal não respondeu àquele mês)
+            mm = re.match(r"\d{1,2}", str(m))
+            return (mes_nome(mm.group()) if mm else str(m)) + (" (o portal deu erro na consulta)" if "erro" in str(m) else "")
+        blocos.append(f"<p class='nota-p'>Meses sem folha no portal nesta coleta: {e(', '.join(_mes(m) for m in fo['mesesSemPublicacao']))}.</p>")
+    lst = de.get("lista") or []
+    if lst:
+        forn = {}
+        for x in lst:
+            k = sem_cpf(x.get("fornecedor")) or "—"
+            forn[k] = forn.get(k, 0) + (x.get("empenhado") or 0)
+        blocos.append(f"<h2>Maiores fornecedores em {ANO}</h2><p>Soma do empenhado por fornecedor, como o portal publica.</p>"
+                      + barras(sorted(forn.items(), key=lambda t: -t[1])[:10]))
+        if any(x.get("data") for x in lst):
+            blocos.append("<h2>Maiores empenhos</h2>" + tabela(["Data", "Fornecedor", "Tipo de despesa", "#Empenhado", "#Pago"], [
+                f"<tr><td>{data_br(x.get('data'))}</td><td class='f'>{e(sem_cpf(x.get('fornecedor')))}<small>{e(sem_cpf(x.get('descricao') or ''))[:140]}</small></td>"
+                f"<td>{e(ELEMENTO.get(str(x.get('natureza') or '')[4:6], ''))}</td><td class='num'>{brl(x.get('empenhado'))}</td><td class='num'>{brl(x.get('pago'))}</td></tr>"
+                for x in sorted(lst, key=lambda x: -(x.get("empenhado") or 0))[:20]]))
+    dl = di.get("lista") or []
+    if dl:  # 03/12/2026: somadas por cargo; nome só de prefeito e vice (o coletor não grava nome de servidor)
+        por_cargo = {}
+        for x in dl:
+            k = (x.get("cargo") or "cargo não informado").strip().capitalize()
+            c = por_cargo.setdefault(k, [0, 0.0])
+            c[0] += 1
+            c[1] += x.get("valor") or 0
+        blocos.append(f"<h2>Diárias pagas em {ANO}</h2><p>Somadas pelo cargo de quem viajou, como o portal publica. O site não publica o nome "
+                      "de servidor; prefeito e vice aparecem abaixo.</p>" + tabela(
+            ["Cargo", "#Diárias", "#Valor"],
+            [f"<tr><td>{e(k)}</td><td class='num'>{milhar(n)}</td><td class='num'>{brl(v)}</td></tr>"
+             for k, (n, v) in sorted(por_cargo.items(), key=lambda kv: -kv[1][1])[:15]]))
+        ag = [x for x in dl if x.get("favorecido")]
+        if ag:
+            blocos.append("<h3>Diárias do prefeito e do vice-prefeito</h3>" + tabela(["Data", "Nome", "Cargo", "#Valor"], [
+                f"<tr><td>{data_br(x.get('data'))}</td><td class='f'>{e(x['favorecido'])}</td><td>{e(x.get('cargo') or '')}</td>"
+                f"<td class='num'>{brl(x.get('valor'))}</td></tr>" for x in sorted(ag, key=lambda x: x.get("data") or "", reverse=True)[:30]]))
+    fonte = [f"Sistema de transparência: {e(d.get('sistema') or 'Fiorilli SCPI')}."]
+    if d.get("entidadeNosRegistros"):
+        fonte.append(f"Entidade nos registros: {e(d['entidadeNosRegistros'][0])}.")
+    if d.get("portalOficial"):
+        fonte.append(f"<a href='{e(d['portalOficial'])}' target='_blank' rel='noopener'>Portal de transparência da Prefeitura de {e(nome)} ↗</a>")
+    if d.get("ultimaAtualizacao"):
+        fonte.append(f"Coletado em {data_br(d['ultimaAtualizacao'][:10])}.")
+    blocos.append("<h2>Fonte</h2><p>" + " ".join(fonte) + "</p>")
+    resumo = (f"Prefeitura de {nome} (MS) em {ANO}: {compacto(de.get('totalEmpenhado') or 0)} empenhados"
+              + (f", folha de {compacto(pm[ult]['proventos'])} em {mes_nome(ult)}" if ult else "") + " e a conferência com o Tesouro Nacional.")
+    titulo = f"Prefeitura de {nome} (MS): {compacto(de.get('totalEmpenhado') or 0)} empenhados em {ANO} | Cofre Aberto MS"
+    selo = {"confere": ("ok", "confere com o Tesouro"), "diverge": ("div", "diverge do Tesouro"), "nao_verificado": ("nao", "não verificado")}
+    cls, txt = selo.get((conf or {}).get("resultado"), ("nao", "sem conferência"))
+    corpo = f"""{voltar("/prefeitura-municipal/")}
+<p class="breadcrumb"><a href="/">Início</a> / <a href="/prefeitura-municipal/">Prefeituras de MS</a> / {e(nome)}</p>
+<article><h1>Prefeitura de {e(nome)}<span class="status {cls}">{txt}</span></h1>
+<p class="cargo" style="margin-bottom:16px">{e(resumo)}</p>
+{''.join(blocos)}
+<p style="margin-top:18px"><a href="/camara-municipal/{sl}/">Câmara Municipal de {e(nome)} →</a> · <a href="/municipio/{sl}/">emendas e transferências da União →</a></p>
+</article>"""
+    jsonld = {"@context": "https://schema.org", "@type": "GovernmentOrganization", "name": f"Prefeitura Municipal de {nome}", "url": SITE + url,
+              "areaServed": {"@type": "City", "name": f"{nome} (MS)"}}
+    html = cabecalho(titulo, resumo[:300], url, None, jsonld, tipo="website").replace("</style>", CSS_EXTRA + CSS_VOLTAR + CSS + "</style>", 1) + corpo + RODAPE
+    return {"slug": sl, "nome": nome, "empenhado": de.get("totalEmpenhado") or 0, "conf": (conf or {}).get("resultado"),
+            "soClasse": (conf or {}).get("resultado") == "diverge" and abs((conf or {}).get("diferencaTotal") or 0) < 0.005,
+            "rpps": (rpps or {}).get("resultado"), "html": html}
+
+
+def main():
+    conf = {**(jload(DADOS_P / "siconfi_conferencia.json").get("entidades") or {}),
+            **(jload(DADOS_P / "siconfi_conferencia_prefeituras.json").get("entidades") or {})}
+    cfg = (jload(ROOT / "config" / "prefeituras_ms.json").get("prefeituras") or [])
+    status = (jload(DADOS_P / "prefeituras_status.json").get("prefeituras") or {})
+    analises = jload(ROOT / "config" / "prefeituras_analises.json").get("analises") or {}
+    paginas = []
+    for p in sorted((DADOS_P / "prefeituras").glob("*.json"), key=lambda p: chave(p.stem)):
+        d = jload(p)
+        if d.get("cidade"):
+            paginas.append(pagina(p.stem, d, conf.get(f"prefeitura:{p.stem}"), conf.get(f"rpps:{p.stem}"), status.get(p.stem), analises))
+    if not paginas:
+        print("ℹ️ prefeituras: nenhuma coletada ainda — páginas não geradas")
+        return
+    PASTA.mkdir(parents=True, exist_ok=True)
+    for p in paginas:
+        escreve_se_mudou(PASTA / p["slug"] / "index.html", p["html"])
+    rot = {"confere": "confere", "nao_verificado": "não verificado", None: "—"}
+    def r_conf(p):
+        return ("diverge (só classificação; total bate)" if p["soClasse"] else "diverge") if p["conf"] == "diverge" else rot.get(p["conf"], p["conf"])
+    cont = {k: sum(1 for p in paginas if r_conf(p).startswith(k)) for k in ("confere", "diverge", "não verificado")}
+    linhas = "".join(f"<tr data-n='{e(chave(p['nome']).lower())}'><td><a href='/prefeitura-municipal/{p['slug']}/'>{e(p['nome'])}</a></td>"
+                     f"<td class='num'>{brl(p['empenhado'])}</td><td>{e(r_conf(p))}</td><td>{e(rot.get(p['rpps'], p['rpps']) if p['rpps'] else '—')}</td></tr>"
+                     for p in paginas)
+    feitas = {p["slug"] for p in paginas}
+    from gerar_paginas_municipios import slug as _slug
+    for c in sorted(cfg, key=lambda c: chave(c["cidade"])):
+        sl = _slug(c["cidade"])
+        if sl in feitas:
+            continue
+        s = status.get(sl) or {}
+        mot = ({"fora_do_ar": "fonte fora do ar desde ", "sem_resposta": "sem resposta desde "}.get(s.get("situacao"), "")
+               + data_br((s.get("semRespostaDesde") or "")[:10])) if s.get("situacao") in ("fora_do_ar", "sem_resposta") else "aguardando a primeira coleta"
+        linhas += (f"<tr data-n='{e(chave(c['cidade']).lower())}'><td>{e(c['cidade'])} <span class='status nao'>sem dados</span></td>"
+                   f"<td class='num'>—</td><td colspan='2'>{e(mot)}; os dados entram quando o portal responder</td></tr>")
+    idx = cabecalho(f"Prefeituras de MS: {len(paginas)} prefeituras do interior com gastos coletados em {ANO} | Cofre Aberto MS",
+                    f"Empenhos, folha, diárias e a conferência com o Tesouro Nacional de {len(paginas)} prefeituras do interior de MS.",
+                    "/prefeitura-municipal/", None, {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Prefeituras de MS",
+                                                     "url": SITE + "/prefeitura-municipal/"}, tipo="website").replace("</style>", CSS_EXTRA + CSS + "</style>", 1) + f"""<p class="breadcrumb"><a href="/">Início</a> / Prefeituras de MS</p>
+<article><h1>Prefeituras de MS</h1><p class="cargo" style="margin-bottom:12px">{len(paginas)} prefeituras do interior com gastos coletados do portal de transparência
+(sistema Fiorilli). A Prefeitura de Campo Grande tem <a href="/prefeitura-campo-grande/">página própria</a>.</p>
+<p><b>Conferência com o Tesouro Nacional:</b> os totais empenhados por tipo de despesa são comparados com a declaração mensal de cada
+prefeitura ao Tesouro (SICONFI). É uma conferência de totais, não de cada empenho. Confere: {cont['confere']} · diverge: {cont['diverge']} ·
+não verificado: {cont['não verificado']}. Quando diverge, o site mostra os dois números e reproduz o portal.</p>
+<input class="busca" type="search" placeholder="buscar cidade…" oninput="var q=this.value.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z]/g,'');document.querySelectorAll('.lst tbody tr').forEach(function(t){{t.style.display=t.dataset.n.indexOf(q)>-1?'':'none'}})">
+<div class='tabela-wrap'><table class='lst'><thead><tr><th>Prefeitura</th><th class='num'>Empenhado em {ANO}</th><th>Tesouro (Executivo)</th><th>Previdência própria</th></tr></thead>
+<tbody>{linhas}</tbody></table></div></article>""" + RODAPE
+    escreve_se_mudou(PASTA / "index.html", idx)
+    print(f"✅ {len(paginas)} páginas de prefeitura + índice /prefeitura-municipal/ — confere {cont['confere']}, diverge {cont['diverge']}, "
+          f"não verificado {cont['não verificado']}")
+
+
+if __name__ == "__main__":
+    main()

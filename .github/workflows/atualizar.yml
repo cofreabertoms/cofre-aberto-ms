@@ -852,6 +852,9 @@ jobs:
       - name: Gerar uma página por câmara municipal do interior (+ sitemap)
         run: python3 scripts/gerar_paginas_camaras.py || echo "⚠️ gerar_paginas_camaras.py falhou — páginas anteriores mantidas"
 
+      - name: Páginas das prefeituras do interior (/prefeitura-municipal/)
+        run: python3 scripts/gerar_paginas_prefeituras.py || echo "⚠️ gerar_paginas_prefeituras.py falhou — páginas anteriores mantidas"
+
       - name: Páginas por tema e perguntas frequentes (para as buscas) (+ sitemap)
         run: python3 scripts/gerar_paginas_temas.py || echo "⚠️ gerar_paginas_temas.py falhou — páginas anteriores mantidas"
       - name: Metodologia — tabela de mudanças de regra do ICP (a partir de ICP_DOCUMENTACAO.md, seção 3.0)
