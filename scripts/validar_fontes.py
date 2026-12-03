@@ -869,27 +869,63 @@ def problemas_na_fonte(todos, inv):
     return [x for x in todos if id(x) not in fora], probs, round(extra, 2)
 
 
-def v_camara():
-    d = J("deputados_federais_ms.json")
-    itens, por_notas, problemas = [], {}, []
-    for p in d.get("deputados") or []:
-        # mês a mês, ordenado pela data: no ano inteiro a paginação repete, pula ou perde notas (com ou sem ordenação)
-        todos, ok = [], True
-        ult = 12 if int(d.get("ano") or 0) < date.today().year else date.today().month
+TENTATIVAS_CAMARA = 3  # 1 leitura + 2 novas tentativas antes de marcar "leitura incompleta"
+
+
+def ler_camara_deputado(p, ano, ult, ler=None, espera=None):
+    """Despesas do deputado na API da Câmara, mês a mês. Devolve (itens, ok, motivo).
+    Regra de 03/12/2026 (aprovada pelo dono): só é "leitura incompleta" (não verificado, com o motivo) quando
+      - falta página, ou houve erro HTTP ou tempo esgotado (get devolve None); ou
+      - a API devolve zero itens ou R$ 0,00 para quem tem gastos no arquivo anual da Câmara no mesmo período.
+    Antes de marcar, lê de novo até completar TENTATIVAS_CAMARA leituras. Número diferente mas plausível NÃO é leitura
+    incompleta: continua sendo comparado e, se diferir, é divergência."""
+    ler = ler or (lambda mes, pag: get(f"https://dadosabertos.camara.leg.br/api/v2/deputados/{p['id']}/despesas",
+                                       {"ano": ano, "mes": mes, "itens": 100, "pagina": pag, "ordenarPor": "dataDocumento", "ordem": "ASC"}))
+    espera = espera or time.sleep
+    no_arquivo = sum(abs(x.get("valor") or 0) for x in p.get("despesas") or []
+                     if not x.get("origem") and (x.get("mes") or int(str(x.get("data") or "0000-00")[5:7] or 0)) <= ult)
+    motivo = None
+    for t in range(TENTATIVAS_CAMARA):
+        if t:
+            espera(10 * t)
+        todos, motivo = [], None
         for mes in range(1, ult + 1):
             pag = 1
-            while ok:
-                r = get(f"https://dadosabertos.camara.leg.br/api/v2/deputados/{p['id']}/despesas",
-                        {"ano": d.get("ano"), "mes": mes, "itens": 100, "pagina": pag, "ordenarPor": "dataDocumento", "ordem": "ASC"})
+            while True:
+                r = ler(mes, pag)
                 if r is None:
-                    ok = False
+                    motivo = (f"tempo da conferência esgotado (mês {mes}, página {pag})" if PRAZO.get("esgotado")
+                              else f"página {pag} do mês {mes} não veio (erro HTTP ou tempo esgotado)")
                     break
                 todos += r.get("dados") or []
                 if not any(l.get("rel") == "next" for l in r.get("links") or []):
                     break
                 pag += 1
-            if not ok:
+            if motivo:
                 break
+        if not motivo and no_arquivo > 0 and (not todos or not any(float(x.get("valorLiquido") or 0) for x in todos)):
+            br = f"{no_arquivo:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
+            motivo = (f"a API devolveu {'zero itens' if not todos else 'R$ 0,00'} e o arquivo anual da Câmara tem "
+                      f"R$ {br} de gastos no mesmo período")
+        if not motivo:
+            return todos, True, None
+        if PRAZO.get("esgotado"):
+            break
+    return [], False, f"{motivo}; {t + 1} leitura(s)"
+
+
+def v_camara():
+    d = J("deputados_federais_ms.json")
+    itens, por_notas, problemas = [], {}, []
+    incompletas = []
+    for p in d.get("deputados") or []:
+        # mês a mês, ordenado pela data: no ano inteiro a paginação repete, pula ou perde notas (com ou sem ordenação)
+        ult = 12 if int(d.get("ano") or 0) < date.today().year else date.today().month
+        todos, ok, motivo = ler_camara_deputado(p, d.get("ano"), ult)
+        if not ok:  # regra de 03/12/2026: leitura incompleta = não verificado, com o motivo (não é divergência)
+            incompletas.append({"deputado": p["nome"], "motivo": motivo})
+            itens.append((p["nome"], p.get("cotaGastaAno") or 0, None))
+            continue
         # a inversão do sinal é detectada sobre todas as despesas do deputado (uma página só de passagens engana)
         comuns = [x for x in todos if not PASSAGEM.search(x.get("tipoDespesa") or "") and float(x.get("valorDocumento") or 0) > 0]
         inv = bool(comuns) and sum(1 for x in comuns if float(x.get("valorLiquido") or 0) < 0) > len(comuns) / 2
@@ -905,7 +941,7 @@ def v_camara():
         for c in probs:
             c["copiasNoSite"] = no_site.get((c["cnpj"], c["doc"], c["valor"], c["data"]), 0)
             extra += c["valor"] * max(0, len(c["codigos"]) - c["copiasNoSite"])
-        itens.append((p["nome"], p.get("cotaGastaAno") or 0, round(tot - extra, 2) if ok else None))
+        itens.append((p["nome"], p.get("cotaGastaAno") or 0, round(tot - extra, 2)))
         if ok:  # cada nota, com a lista que já veio
             chaves_prob = {(c["cnpj"], c["doc"], c["valor"], c["data"]) for c in probs}
             site_ok = [x for x in p.get("despesas") or [] if chave_site(x) not in chaves_prob]
@@ -922,6 +958,10 @@ def v_camara():
                     registros_base=sum(len(p.get("despesas") or []) for p in ps), registros_por_unidade=n_por(ps, "nome", "despesas"))
     if por_notas and res["resultado"] != "indisponivel":
         _um_a_um(res, "deputados", por_notas, ("cnpjCpfFornecedor", "doc", "data", "valor"))
+    res["leiturasIncompletas"] = incompletas  # mostradas no ICP (e contadas nos últimos 14 dias)
+    if incompletas:
+        res["nota"] = (res.get("nota") or "") + (f" {len(incompletas)} deputado(s) não verificado(s) nesta conferência: leitura incompleta da "
+                                                  "API da Câmara (" + "; ".join(f"{x['deputado']}: {x['motivo']}" for x in incompletas) + ").")
     if problemas:  # não contam como conferidas e não derrubam a base
         res["problemasNaFonte"] = problemas
         res["nota"] = (res.get("nota") or "") + f" {len(problemas)} nota(s) com problema na fonte (a Câmara repete a mesma nota com outro código): não conferidas."
@@ -1523,7 +1563,8 @@ def registrar(fonte, r, out):
                                 **({"amostraContracheques": r["amostraContracheques"]} if r.get("amostraContracheques") else {}),
                                 **{k: r[k] for k in ("independencia", "totaisDeOrgaoConferidos", "registrosConferidosUmAUm", "registrosPorTotais", "semFiltro",
                                                      "digestsUmAUm", "soNaFonte", "naoAchadosNaFonte", "divergentesRegistros", "fonteIndependente",
-                                                     "fonteInacessivel", "ambiguasNaFonte", "problemasNaFonte", "motivosRegistros", "aguardandoFonte") if r.get(k) is not None}},
+                                                     "fonteInacessivel", "ambiguasNaFonte", "problemasNaFonte", "motivosRegistros", "aguardandoFonte",
+                                                     "leiturasIncompletas") if r.get(k) is not None}},
                                ensure_ascii=False) + "\n")
     out[fonte] = r
     return r

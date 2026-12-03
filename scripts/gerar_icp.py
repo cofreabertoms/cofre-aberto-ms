@@ -415,12 +415,16 @@ def main():
             from collections import Counter as _C
             for m_, n_ in _C(mr.values()).most_common(6):
                 pend.append(f"{n_} registro(s): {m_} (ex.: {next(k for k, v in mr.items() if v == m_)})")
+        for li in (ver_auto.get(fid) or {}).get("leiturasIncompletas") or []:  # regra de 03/12/2026 (deputados)
+            pend.append(f"não verificado nesta conferência — {li.get('deputado')}: leitura incompleta da fonte ({li.get('motivo')})")
         for fi in (ver_auto.get(fid) or {}).get("fonteInacessivel") or []:
             pend.append(f"fonte inacessível a partir do robô: {fi} — essa parte não foi conferida")
         lac = (ver_auto.get(fid) or {}).get("lacunas") or []
         if lac:
             pend.append(f"{len(lac)} registro(s) sem o dado no site para comparar com a fonte (lacuna da coleta) — não contam como conferidos")
         avisos = avisos_metodologicos(nivel, cob, classe, estado_atual, f, dims, cats)
+        if fid == "deputados":
+            avisos.append(leituras_incompletas_14d(hist_ver, fid))
         if fid == "camaras-ms" and (sic := siconfi_camaras()):
             avisos.append(sic)
         if cobc:
@@ -534,6 +538,20 @@ def main():
 # Bases que voltaram ao ICP: contam só a partir da data da volta. As gerações anteriores da série histórica continuam
 # sem elas (não se recalcula o passado com bases que estavam fora). Presidência e STF saíram em 19/11/2026 e voltaram em 02/12/2026.
 VOLTA = {"presidencia": "2026-12-02", "stf": "2026-12-02"}
+
+
+def leituras_incompletas_14d(hist, fid, agora=None):
+    """Regra de 03/12/2026: quantas leituras incompletas da fonte (deputado "não verificado" naquela conferência) houve nas
+    conferências dos últimos 14 dias. Conta sempre, mesmo zero."""
+    agora = agora or AGORA
+    hs = [h for h in hist if h.get("base") == fid and h.get("em")
+          and (agora - datetime.fromisoformat(h["em"][:19])).total_seconds() <= 14 * 86400]
+    n = sum(len(h.get("leiturasIncompletas") or []) for h in hs)
+    k = sum(1 for h in hs if h.get("leiturasIncompletas"))
+    return (f"Leituras incompletas da API da Câmara nos últimos 14 dias: {n} (em {k} de {len(hs)} conferências). "
+            "Leitura incompleta é página que não veio, erro ou tempo esgotado, ou a API devolvendo zero para quem tem gastos no "
+            "arquivo anual, depois de 3 leituras; o deputado fica não verificado naquela conferência, com o motivo. "
+            "Número diferente mas plausível continua sendo divergência.")
 
 
 def siconfi_camaras():
