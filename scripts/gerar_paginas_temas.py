@@ -507,8 +507,7 @@ Ele funciona com o trabalho de quem acredita que o dinheiro público tem de ser 
 <p class="aviso apoie-off">A campanha no Apoia.se abre em breve.</p>
 <h2>Níveis de apoio</h2>
 <div class="niveis">{niveis}</div>
-<h2>Meta: R$ 2.500 por mês</h2>
-<p>É o que o projeto precisa por mês. Para onde vai o dinheiro:</p>
+<h2>Para onde vai o dinheiro</h2>
 <ul class="apoie-lista"><li>Manter o site no ar: domínio, hospedagem e serviços do robô que coleta os dados.</li>
 <li>Consertar rápido quando um portal oficial muda sem aviso.</li>
 <li>Conferir os dados e investigar divergências, incluindo pedidos pela Lei de Acesso à Informação.</li>
