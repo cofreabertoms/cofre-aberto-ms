@@ -106,6 +106,14 @@ EXTRA = {
                    ["Cada câmara tem portal próprio; quando um portal sai do ar, o robô mantém o último dado daquela câmara.",
                     "Valores negativos são estornos (empenho anulado) publicados pela própria câmara e já descontados do total.",
                     "Dourados (SAPL/Interlegis) não publica dados financeiros no mesmo formato das demais."]),
+    # 03/12/2026 (dono): peso 2 = recorte relevante — gasto principal do Executivo municipal, mas só parte das cidades do
+    # interior (reavaliar para 3 se cobrir a maioria). O peso mede a relevância do gasto, não o nível de conferência.
+    "prefeituras-ms": ("Prefeituras do interior", 2,
+                       lambda: (lambda ds: (sum(1 for d in ds if d.get("empenho")), len(ds)) if ds else None)(
+                           [d for a in gm.PREFEITURAS_INTERIOR for d in (gm.J(a).get("despesas") or {}).get("lista") or []]),
+                       ["Cada prefeitura tem portal próprio; quando um portal não responde, o robô mantém o último dado daquela prefeitura.",
+                        "A conferência com o Tesouro (SICONFI) é de totais por tipo de despesa: fica como indicador à parte e não conta como registro conferido.",
+                        "Folha publicada só em totais (sem nome de servidor); diárias somadas por cargo."]),
     "judiciario": ("TJMS, TRT24, TRE-MS", 2, None, []),
     "presidencia": ("Presidência da República (CGU)", 1, None, []),
     "stf": ("Supremo Tribunal Federal", 1, None, []),
@@ -427,6 +435,8 @@ def main():
             avisos.append(leituras_incompletas_14d(hist_ver, fid))
         if fid == "camaras-ms" and (sic := siconfi_camaras()):
             avisos.append(sic)
+        if fid == "prefeituras-ms" and (sic := siconfi_prefeituras()):
+            avisos.append(sic)
         if cobc:
             avisos.insert(0, f"{cobc['noAr']} de {cobc['total']} câmaras no ar. A nota da base é proporcional a isso: {cobc['conta']}."
                              + (f" Fora do ar ou sem resposta: {', '.join(cobc['fora'])}." if cobc["fora"] else ""))
@@ -567,6 +577,25 @@ def siconfi_camaras():
             f"{len(por['diverge'])} divergem" + (f" ({', '.join(por['diverge'])})" if por["diverge"] else "")
             + f", {len(por['nao_verificado'])} não verificadas." + (" Nas que divergem, a diferença é entre o portal da câmara e a declaração "
             "ao Tesouro; o site reproduz o portal." if por["diverge"] else ""))
+
+
+def siconfi_prefeituras():
+    """Indicador à parte (03/12/2026), como o das câmaras: totais das prefeituras (Executivo com os fundos) × declaração mensal
+    ao Tesouro (SICONFI, poder 10131); previdência própria (10132) à parte. Não entra na nota. "Total igual, só a classificação
+    muda" é divergência (contada separada no texto)."""
+    ents = (gm.J("siconfi_conferencia_prefeituras.json") or {}).get("entidades") or {}
+    pref = {k: v for k, v in ents.items() if k.startswith("prefeitura:")}
+    if not pref:
+        return None
+    so_cl = sorted(v.get("cidade") or k for k, v in pref.items() if v.get("resultado") == "diverge" and abs(v.get("diferencaTotal") or 0) < 0.005)
+    n = {r: sum(1 for v in pref.values() if v.get("resultado") == r) for r in ("confere", "diverge", "nao_verificado")}
+    rp = {r: sum(1 for k, v in ents.items() if k.startswith("rpps:") and v.get("resultado") == r) for r in ("confere", "diverge", "nao_verificado")}
+    meses = sorted({v.get("mesReferencia") for v in pref.values() if v.get("mesReferencia")})
+    return (f"Indicador à parte, que não entra na nota: conferência dos totais empenhados por tipo de despesa com a declaração mensal "
+            f"das prefeituras ao Tesouro (SICONFI{', até ' + meses[-1] if meses else ''}). Executivo: {n['confere']} batem, {n['diverge']} divergem"
+            + (f" ({len(so_cl)} só na classificação, com o total igual)" if so_cl else "") + f", {n['nao_verificado']} não verificadas."
+            + (f" Previdência própria: {rp['confere']} batem, {rp['diverge']} divergem, {rp['nao_verificado']} não verificadas." if any(rp.values()) else "")
+            + (" Nas que divergem, o site reproduz o portal." if n["diverge"] else ""))
 
 
 def cobertura_camaras():

@@ -65,6 +65,8 @@ def n_notas(arq, chave, campo="despesas"):
 #      atraso normal de publicação da fonte (dias), registros(), total(), identificador do registro original)
 # Câmaras do interior: um arquivo por cidade em dados/camaras/ (coletar_dados.py)
 CAMARAS_INTERIOR = sorted(f"camaras/{p.name}" for p in (DADOS / "camaras").glob("*.json"))
+# Prefeituras do interior (base prefeituras-ms, 03/12/2026): um arquivo por cidade em dados/prefeituras/ (coletar_prefeituras_ms.py)
+PREFEITURAS_INTERIOR = sorted(f"prefeituras/{p.name}" for p in (DADOS / "prefeituras").glob("*.json"))
 FONTES = {
     "camara": ("Câmara Municipal de Campo Grande — verba indenizatória e pessoal dos gabinetes", ["camara_municipal.json", "camara_cg_pdfs.json", "camara_cg_revisao.json"],
                "PDFs das prestações de contas (Atos 027/028) do portal SCPI Fiorilli; folha em /VersaoJson/Pessoal",
@@ -128,6 +130,12 @@ FONTES = {
                    lambda: sum(len(v.get("diarias") or []) for a in CAMARAS_INTERIOR for v in J(a).get("vereadores") or []),
                    lambda: soma(v.get(f"totalDiarias{J(a).get('ano') or datetime.now().year}") or v.get("totalDiarias2026") for a in CAMARAS_INTERIOR for v in J(a).get("vereadores") or []),
                    "câmara + vereador + diária (data e destino)"),
+    "prefeituras-ms": ("Prefeituras do interior — empenhos, folha e diárias", PREFEITURAS_INTERIOR,
+                       "portais de transparência de cada prefeitura (Fiorilli SCPI, Dados Abertos VersaoJson), coletados por coletar_prefeituras_ms.py",
+                       "empenhos da prefeitura (entidade confirmada pelo nome); folha só em totais; diárias por cargo", "ano corrente", 1, 30,
+                       lambda: sum((J(a).get("despesas") or {}).get("empenhos") or 0 for a in PREFEITURAS_INTERIOR) or None,
+                       lambda: soma((J(a).get("despesas") or {}).get("totalEmpenhado") for a in PREFEITURAS_INTERIOR),
+                       "prefeitura + nº do empenho"),
     "judiciario": ("TJMS, TRT24 e TRE-MS — remuneração", ["tjms_magistrados.json"], "DadosJusBr e portais dos tribunais", "bruto, descontos, líquido; diárias à parte",
                    "último mês publicado", 1, 75, lambda: len(J("tjms_magistrados.json").get("magistrados") or []), lambda: None, "tribunal + mês + nome"),
     "presidencia": ("Presidência da República (CGU) — cartão, viagens, remuneração", ["presidencia.json"], "API do Portal da Transparência (CGU)", "soma por mês",
@@ -139,6 +147,10 @@ FONTES = {
     "auditoria": ("Sinais de atenção (gerados pelo site)", ["auditoria.json"], "cruzamento das fontes acima + Receita, CEIS/CNEP, TSE", "~30 testes automáticos",
                   "dados mais recentes de cada fonte", 1, 3, lambda: len(J("auditoria.json").get("sinais") or []), lambda: None, "id do sinal"),
 }
+# prefeituras-ms só entra no monitoramento (e no ICP) depois da 1ª coleta: antes disso não há base a avaliar, e "nunca
+# coletado" contaria como falha de coleta (03/12/2026)
+if not PREFEITURAS_INTERIOR:
+    FONTES.pop("prefeituras-ms", None)
 ROTULO = {"falha_coleta": "Falha de coleta", "divergencia": "Divergência na fonte", "revisao_manual": "Pendente de revisão manual",
           "aguardando_fonte": "Aguardando atualização da fonte", "verificado": "Verificado na fonte oficial", "importado": "Importado, não conferido na fonte"}
 
