@@ -70,6 +70,7 @@ def status_provisorio():
 def pagina(nome, sl, c, d, st=None):
     url = f"/camara-municipal/{sl}/"
     ver = (d or {}).get("vereadores") or []
+    n_at = len([v for v in ver if not v.get("exVereador")])  # ex-vereadores ficam na tabela do ano, fora da contagem
     inst = (d or {}).get("despesasInstitucionais") or {}
     ano = ANO
     sub = [v["subsidioMensal"] for v in ver if v.get("subsidioMensal")]
@@ -78,7 +79,7 @@ def pagina(nome, sl, c, d, st=None):
     tem = bool(ver or inst.get("totalGeral"))
     blocos, itens = [], []
     if ver:
-        itens.append((milhar(len(ver)), "vereadores"))
+        itens.append((milhar(n_at), "vereadores"))
     if sub:
         itens.append((brl(max(set(sub), key=sub.count)), "subsídio mensal de vereador" + (" (o mais comum)" if len(set(sub)) > 1 else "")))
     if dia_n:
@@ -125,12 +126,25 @@ def pagina(nome, sl, c, d, st=None):
             f"{e(rot.get(k, k))}: {e(str(v).removeprefix('não verificado: '))}." for k, v in nv.items()) + "</p>")
     if ver:
         if sub or dia_n:
-            linhas = [f"<tr><td class='f'>{e(v['nome'])}<small>{e(v.get('cargo') or '')}{' · ' + e(v['referenciaFolha']) if v.get('referenciaFolha') else ''}</small></td>"
-                      f"<td class='num'>{brl(v['subsidioMensal']) if v.get('subsidioMensal') else ('não verificado' if 'subsidio' in nv else '—')}</td>"
+            def _obs(v):
+                if v.get("exVereador"):
+                    x = v["exVereador"]
+                    return (f" · {e(x['motivo'])} · <a href='{e(x['fonte'])}' rel='noopener' target='_blank'>fonte</a>")
+                return f" · {e(v['naoVerificadoSubsidio'])}" if v.get("naoVerificadoSubsidio") else ""
+            linhas = [f"<tr><td class='f'>{e(v['nome'])}<small>{e(v.get('cargo') or '')}{' · ' + e(v['referenciaFolha']) if v.get('referenciaFolha') else ''}"
+                      f"{_obs(v)}</small></td>"
+                      f"<td class='num'>{brl(v['subsidioMensal']) if v.get('subsidioMensal') is not None and (v.get('subsidioMensal') or v.get('referenciaFolha')) else ('não verificado' if 'subsidio' in nv else '—')}</td>"
                       f"<td class='num'>{brl(v.get(f'totalDiarias{ano}')) if v.get(f'totalDiarias{ano}') else '—'}</td>"
                       f"<td class='num'>{milhar(v.get(f'numDiarias{ano}') or 0)}</td></tr>"
                       for v in sorted(ver, key=lambda v: (-(v.get(f'totalDiarias{ano}') or 0), v["nome"]))]
             blocos.append(f"<h2>Vereadores</h2>" + tabela(["Vereador(a)", "#Subsídio mensal", f"#Diárias {ano}", "#Nº de diárias"], linhas))
+            nvr = (d or {}).get("diariasNaoVereadores") or {}
+            if nvr.get("pessoas"):  # 03/12/2026: quem o TSE 2024 não confirma não entra como vereador (scripts/vereadores_tse.py)
+                um = nvr["pessoas"] == 1
+                blocos.append(f"<p style='font-size:.85rem;color:var(--ink-soft)'>Fora desta lista: {brl(nvr['total'])} em {milhar(nvr['diarias'])} "
+                              f"{'diária paga' if nvr['diarias'] == 1 else 'diárias pagas'} a {milhar(nvr['pessoas'])} "
+                              f"{'pessoa que não é vereadora (não consta como eleita nem suplente' if um else 'pessoas que não são vereadoras (não constam como eleitas nem suplentes'} "
+                              "no TSE de 2024 — por exemplo, servidores e motoristas). Esse valor está no total pago pela Câmara.</p>")
         else:
             blocos.append("<h2>Vereadores</h2><p>O sistema desta câmara publica a lista de vereadores, mas não os valores pagos a cada um.</p>"
                           + tabela(["Vereador(a)", "Partido"], [f"<tr><td class='f'>{e(v['nome'])}</td><td>{e(v.get('partido') or '—')}</td></tr>"
@@ -177,14 +191,14 @@ def pagina(nome, sl, c, d, st=None):
     blocos.append("<h2>Fonte</h2><p>" + " ".join(fonte or ["Portal de transparência ainda não identificado."]) + "</p>")
 
     if dia_n or inst.get("totalGeral"):
-        resumo = (f"Câmara Municipal de {nome}: {len(ver)} vereadores"
+        resumo = (f"Câmara Municipal de {nome}: {n_at} vereadores"
                   + (f", {compacto(dia_tot)} em diárias" if dia_n else "")
                   + (f" e {compacto(inst['totalGeral'])} pagos pela câmara" if inst.get("totalGeral") else "") + f" em {ano}.")
         titulo = (f"Câmara de {nome} (MS): {compacto(inst['totalGeral'])} pagos em {ano}" if inst.get("totalGeral")
                   else f"Câmara de {nome} (MS): {compacto(dia_tot)} em diárias em {ano}") + " | Cofre Aberto MS"
     elif ver:
-        resumo = f"Câmara Municipal de {nome}: os {len(ver)} vereadores. Os valores pagos ainda não estão disponíveis em dados abertos."
-        titulo = f"Câmara de {nome} (MS): os {len(ver)} vereadores em {ano} | Cofre Aberto MS"
+        resumo = f"Câmara Municipal de {nome}: os {n_at} vereadores. Os valores pagos ainda não estão disponíveis em dados abertos."
+        titulo = f"Câmara de {nome} (MS): os {n_at} vereadores em {ano} | Cofre Aberto MS"
     else:
         resumo = f"Câmara Municipal de {nome} (MS): vereadores e gastos em {ano}. Dados ainda não coletados pelo site."
         titulo = f"Câmara Municipal de {nome} (MS) em {ano}: vereadores e gastos | Cofre Aberto MS"
@@ -219,7 +233,7 @@ def pagina(nome, sl, c, d, st=None):
                    "sem_resposta": f"sem resposta desde {data_br((st.get('semRespostaDesde') or '')[:10])}"}.get(sit)
                   or (c or {}).get("notaSemDados")
                   or ("coleta configurada: os dados entram na próxima coleta diária do robô" if (c or {}).get("dadosUrl") else "ainda sem coleta"))
-    return {"slug": sl, "nome": nome, "tem": tem, "vereadores": len(ver), "diarias": dia_tot, "pago": inst.get("totalGeral") or 0,
+    return {"slug": sl, "nome": nome, "tem": tem, "vereadores": n_at, "diarias": dia_tot, "pago": inst.get("totalGeral") or 0,
             "sistema": sistema, "partes": partes, "completude": sum(partes.values()), "grupo": grupo, "situacao": sit, "motivo": motivo, "html": html}
 
 
