@@ -157,7 +157,9 @@
   {
    "cidade": "Amambai",
    "portal": "https://www.amambai.ms.leg.br/",
-   "sistema": "SAPL/Interlegis"
+   "sistema": "Fiorilli SCPI 9.0 (gastos) + SAPL/Interlegis (processo legislativo)",
+   "dadosUrl": "dados/camaras/amambai.json",
+   "portalTransparencia": "http://177.67.190.178:5656/transparenciacm/"
   },
   {
    "cidade": "Bela Vista",
@@ -254,9 +256,16 @@
   {
    "cidade": "Água Clara",
    "portal": "https://www.aguaclara.ms.leg.br/",
-   "sistema": "Quality Sistemas",
-   "semDados": true,
-   "notaSemDados": "Sistema identificado (Quality Sistemas), mas o módulo de despesas está com os serviços suspensos temporariamente em toda a plataforma do fornecedor — não é um problema específico desta cidade."
+   "sistema": "Fiorilli SCPI 9.0",
+   "dadosUrl": "dados/camaras/agua-clara.json",
+   "portalTransparencia": "http://45.183.236.226:8079/transparenciacm/"
+  },
+  {
+   "cidade": "Costa Rica",
+   "portal": "https://costarica.ms.leg.br/",
+   "sistema": "Fiorilli SCPI 9.0",
+   "dadosUrl": "dados/camaras/costa-rica.json",
+   "portalTransparencia": "http://pmcostarica.rcmsuporte.com.br:8079/transparenciacm/"
   },
   {
    "cidade": "Dois Irmãos do Buriti",
