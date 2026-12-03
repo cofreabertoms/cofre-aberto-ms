@@ -268,7 +268,9 @@ _pedidos = []
 _g = v.get
 v.get = lambda url, **k: (_pedidos.append(url.rsplit("/", 1)[1]), {"valorTotalHomologado": 10})[1]
 v.v_pncp("shows.json", "shows", "contratações de show", "shows", n=4)
-check(sorted(_pedidos[:3]) == ["4", "5", "6"] and _pedidos[3] == "3", f"PNCP: sorteia primeiro as que faltam na janela, depois a conferência mais antiga ({_pedidos})")
+# as consultas ao PNCP rodam em paralelo: a ordem em que saem varia; o que se testa é QUAIS entram na amostra de 4
+# (as 3 que faltam na janela + a conferência mais antiga, "3"; "1" e "2", conferidas mais recentemente, ficam de fora)
+check(sorted(_pedidos) == ["3", "4", "5", "6"], f"PNCP: sorteia primeiro as que faltam na janela, depois a conferência mais antiga ({sorted(_pedidos)})")
 v.get, v.J, v.ja_conferidos_na_janela = _g, _rp, _jc
 
 # prazo da conferência vale dentro de cada consulta (não deixa o passo do workflow estourar)
