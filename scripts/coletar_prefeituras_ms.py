@@ -1,0 +1,392 @@
+#!/usr/bin/env python3
+"""
+Cofre Aberto MS — Prefeituras do interior no sistema Fiorilli SCPI (job próprio: coletar_prefeituras_ms).
+
+Lista: config/prefeituras_ms.json (36 prefeituras com a entidade confirmada pelo nome no diagnóstico de 02–03/12/2026).
+Cada prefeitura roda num processo separado, com tempo máximo (PREFEITURA_TEMPO_MAX, padrão 180 s); um portal lento ou
+fora do ar não atrasa as outras. Até PREFEITURAS_PARALELO (padrão 6) ao mesmo tempo.
+
+Regra de entidade (03/12/2026): o código da entidade muda de um portal para outro (1, 2, 14…) e a mesma instalação traz
+prefeitura, câmara, fundos, previdência e fundações. Só é gravado o que vier com o NOME da prefeitura em cada registro
+(NOMEEMPRESA = "Prefeitura/Município de <cidade>", com abreviações como "PREF. MUN. DE"); fundo, fundação, previdência,
+instituto, câmara, autarquia ou consórcio nunca passam. Se nenhum empenho tiver o nome da prefeitura, nada é gravado e a
+coleta conta como falha (o dado anterior fica).
+
+O que é gravado em dados/prefeituras/<cidade>.json:
+  - despesas do ano (empenhos): data, fornecedor, documento como o portal publica (CPF já vem mascarado; o robô mascara de
+    novo no fim), natureza (6 dígitos), empenhado, liquidado, pago, número do empenho e descrição curta;
+  - totais por natureza e mês de emissão (para a conferência com o SICONFI);
+  - diárias do ano: data, cargo e valor (nome do favorecido só de prefeito e vice; sem descrição, que traz nomes);
+  - folha: SÓ TOTAIS por mês e por órgão (servidores, proventos, descontos), sem nome nem CPF de servidor. Exceção:
+    prefeito e vice-prefeito (agentes políticos), com nome, cargo e valores do mês;
+  - "naoVerificado": o que a fonte não informa, com o motivo (folha vazia ou incompleta, diárias vazias).
+Também grava dados/prefeituras_status.json (situação de cada prefeitura, regra de fonte fora do ar de 7 dias igual à das
+câmaras) e, para a conferência com o SICONFI, os totais por natureza das OUTRAS entidades do Executivo do mesmo portal
+(fundos etc.), só somas, sem registros.
+
+Uso: python3 scripts/coletar_prefeituras_ms.py [Cidade ...]
+"""
+
+import json, multiprocessing as mp, os, re, sys, time, unicodedata
+from collections import defaultdict
+from datetime import datetime
+from pathlib import Path
+
+import requests
+
+RAIZ = Path(__file__).resolve().parent.parent
+DADOS = RAIZ / "dados"
+CONFIG = RAIZ / "config" / "prefeituras_ms.json"
+STATUS = DADOS / "prefeituras_status.json"
+TEMPO_MAX = int(os.environ.get("PREFEITURA_TEMPO_MAX", "180"))
+PARALELO = int(os.environ.get("PREFEITURAS_PARALELO", "6"))
+ENTIDADES_MAX = int(os.environ.get("PREFEITURA_ENTIDADES_MAX", "40"))
+DIAS_FORA = 7
+MIN_SERVIDORES = 100  # uma folha de prefeitura com menos que isso está incompleta (o menor município de MS passa de 200)
+ANO = int(os.environ.get("ANO_REF") or datetime.now().year)
+UA = {"User-Agent": "Mozilla/5.0 (CofreAbertoMS; transparencia publica)", "Accept": "application/json,*/*"}
+
+DESP = ("Despesas/?Listagem=DespesasGerais&DiaInicioPeriodo=01&MesInicialPeriodo=01&DiaFinalPeriodo=31&MesFinalPeriodo=12"
+        "&Ano={a}&ConectarExercicio={a}&Empresa={e}&MostrarFornecedor=True&MostraDadosConsolidado=False&UFParaFiltroCOVID="
+        "&MostrarCNPJFornecedor=True&ApenasIDEmpenho=False")
+DIAR = ("Despesas/?Listagem=Diarias&DiaInicioPeriodo=01&MesInicialPeriodo=01&DiaFinalPeriodo=31&MesFinalPeriodo=12&Ano={a}"
+        "&ConectarExercicio={a}&Empresa={e}&MostraDadosConsolidado=False")
+FOLHA = "Pessoal/?Listagem=Servidores&Ano={a}&ConectarExercicio={a}&Empresa={e}&MesFinalPeriodo={m:02d}"
+CPF_TXT = re.compile(r"\b\d{3}\.?\d{3}\.?\d{3}-?\d{2}\b")
+
+
+def log(m):
+    print(m, flush=True)
+
+
+def norm(t):
+    return re.sub(r"\s+", " ", re.sub(r"[^A-Z ]", " ", unicodedata.normalize("NFKD", t or "").encode("ascii", "ignore").decode().upper())).strip()
+
+
+def slug(t):
+    return re.sub(r"[^a-z0-9]+", "-", unicodedata.normalize("NFKD", t).encode("ascii", "ignore").decode().lower()).strip("-")
+
+
+NAO_PREFEITURA = r"\b(FUNDO|FUND|FUNDEB|FUNDACAO|PREVID\w*|INSTITUTO|INST|CAMARA|AUTARQ\w*|SAAE|CONSORCIO|HOSPITAL|SECRETARIA|AGENCIA|EMPRESA|SERVICO|RPPS|ASSOCIACAO)\b"
+
+
+def entidade_e_prefeitura(nome, cidade):
+    """"PREFEITURA MUNICIPAL DE X", "MUNICIPIO DE X", "PREF. MUN. DE X", "PREFEITURA MUN DE X", "PM DE X" — e nunca fundo,
+    fundação, previdência, instituto, câmara, autarquia etc. As palavras do nome da cidade (com mais de 2 letras) têm de estar
+    todas no nome da entidade."""
+    n = norm(nome)
+    if re.search(NAO_PREFEITURA, n):
+        return False
+    if not re.search(r"\b(PREFEITURA|PREF|MUNICIPIO|PM)\b", n):
+        return False
+    return all(p in n.split() for p in norm(cidade).split() if len(p) > 2)
+
+
+def valor(x):
+    try:
+        return float(str(x if x not in (None, "") else "0").strip().replace(".", "").replace(",", "."))
+    except ValueError:
+        return 0.0
+
+
+def data_iso(t):
+    try:
+        d, m, a = str(t or "").split(" ")[0].split("/")
+        return f"{a}-{m}-{d}"
+    except ValueError:
+        return None
+
+
+def get_json(url, tentativas=2, timeout=120):
+    ult = None
+    for i in range(tentativas):
+        try:
+            r = requests.get(url, headers=UA, timeout=(10, timeout))
+            r.raise_for_status()
+            j = r.json()
+            return j if isinstance(j, list) else next((v for v in j.values() if isinstance(v, list)), []) if isinstance(j, dict) else []
+        except Exception as e:
+            ult = e
+            if getattr(getattr(e, "response", None), "status_code", None) == 500:
+                break  # 500 = recurso inexistente no Fiorilli: tentar de novo só gasta tempo
+            time.sleep(2 * (i + 1))
+    raise ult
+
+
+def natureza(r):
+    try:
+        return f"{int(r.get('CATEGORIA'))}{int(r.get('GRUPONATUREZA'))}{int(r.get('MODALIDADE')):02d}{int(r.get('ELEMENTO')):02d}"
+    except (TypeError, ValueError):
+        return None
+
+
+def sem_cpf(t):
+    return CPF_TXT.sub("[CPF omitido]", t or "")
+
+
+def gravar(cfg, cidade, cod, base, hoje, nomes, despesas, por_nat_mes, tot, diarias, folha, meses_vazios, agentes, outras, nv, avisos):
+    host = base.split("//")[1].split("/")[0]
+    data = {
+        "cidade": cidade, "ibge": cfg["ibge"], "ultimaAtualizacao": hoje, "sistema": "Fiorilli SCPI",
+        "fonte": f"Portal de transparência da prefeitura (Fiorilli, {host}) — Dados Abertos (VersaoJson) — {hoje[:10]}",
+        "portalOficial": cfg.get("portalOficial"), "codigoEntidade": cod,
+        "entidadeNosRegistros": [n for n in nomes if entidade_e_prefeitura(n, cidade)][:3],
+        "despesas": {"totalEmpenhado": round(tot["empenhado"], 2), "totalLiquidado": round(tot["liquidado"], 2), "totalPago": round(tot["pago"], 2),
+                     "empenhos": len(despesas),
+                     "empenhadoPorNaturezaMes": {k: {m: round(v, 2) for m, v in sorted(ms.items())} for k, ms in sorted(por_nat_mes.items())},
+                     "lista": despesas},
+        "diarias": {"total": round(sum(x["valor"] for x in diarias), 2), "quantidade": len(diarias), "lista": diarias},
+        "folha": {"porMes": folha, "mesesSemPublicacao": meses_vazios, "prefeitoVice": agentes},
+        "outrasEntidadesExecutivo": outras,
+        "naoVerificado": nv,
+        "avisos": avisos,
+    }
+    (DADOS / "prefeituras").mkdir(parents=True, exist_ok=True)
+    (DADOS / "prefeituras" / f"{slug(cidade)}.json").write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def coletar_prefeitura(cfg):
+    t_inicio = time.monotonic()
+    base, cod, cidade = cfg["urlBase"].rstrip("/"), cfg["empresa"], cfg["cidade"]
+    hoje = datetime.now().strftime("%Y-%m-%dT%H:%M:%S")
+    nv, avisos = {}, []
+
+    # 1) despesas do ano — e a confirmação da entidade pelo nome
+    regs = get_json(f"{base}/VersaoJson/" + DESP.format(a=ANO, e=cod), timeout=150)
+    nomes = sorted({str(r.get("NOMEEMPRESA")).strip() for r in regs if r.get("NOMEEMPRESA")})
+    bons = [r for r in regs if entidade_e_prefeitura(r.get("NOMEEMPRESA"), cidade)]
+    if not bons:
+        return {"status": "entidade_nao_confirmada",
+                "motivo": f"nenhum empenho com o nome da prefeitura no código {cod} (veio: {', '.join(nomes[:2]) or 'nada'}); nada foi gravado"}
+    if len(bons) < len(regs):
+        avisos.append(f"{len(regs) - len(bons)} registros de outra entidade descartados ({', '.join(n for n in nomes if not entidade_e_prefeitura(n, cidade))[:120]})")
+    despesas, por_nat_mes = [], defaultdict(lambda: defaultdict(float))
+    tot = {"empenhado": 0.0, "liquidado": 0.0, "pago": 0.0}
+    for r in bons:
+        nat, emp, liq, pag = natureza(r), valor(r.get("EMPENHADO")), valor(r.get("LIQUIDADO")), valor(r.get("PAGO"))
+        d = data_iso(r.get("DATAE"))
+        despesas.append({"data": d, "empenho": str(r.get("CODIGO") or "").strip() or None, "natureza": nat,
+                         "fornecedor": (r.get("NOMEFOR") or "").strip() or None, "documento": (r.get("CPFFORMATADO") or "").strip() or None,
+                         "empenhado": round(emp, 2), "liquidado": round(liq, 2), "pago": round(pag, 2),
+                         "descricao": sem_cpf((r.get("PRODU") or "").strip())[:200] or None})
+        if nat and d:
+            por_nat_mes[nat][d[5:7]] += emp
+        tot["empenhado"] += emp; tot["liquidado"] += liq; tot["pago"] += pag
+    despesas.sort(key=lambda x: (x["data"] or "", x["empenho"] or ""), reverse=True)
+
+    # 2) diárias do ano
+    diarias = []
+    try:
+        for r in get_json(f"{base}/VersaoJson/" + DIAR.format(a=ANO, e=cod)):
+            if r.get("NOMEEMPRESA") and not entidade_e_prefeitura(r["NOMEEMPRESA"], cidade):
+                continue
+            # 03/12/2026: nome do favorecido só de prefeito e vice (agentes políticos); servidor não tem nome nem descrição
+            # gravados (a descrição costuma trazer o nome de quem viajou) — a página mostra as diárias somadas por cargo
+            cargo = (r.get("CARGO") or "").strip() or None
+            agente = bool(re.fullmatch(r"(VICE[ -])?PREFEIT[OA]( MUNICIPAL)?", norm(cargo)))
+            diarias.append({"data": data_iso(r.get("DATA")), "favorecido": ((r.get("FAVORECIDO") or "").strip() or None) if agente else None,
+                            "cargo": cargo, "valor": round(valor(r.get("VALOR")), 2)})
+        if not diarias:
+            nv["diarias"] = f"não verificado: o portal de transparência da prefeitura não publica diárias de {ANO} (a consulta volta vazia; tentativa em {hoje[:10]})"
+    except Exception as e:
+        nv["diarias"] = f"não verificado: a consulta de diárias não respondeu no portal da prefeitura ({type(e).__name__}; tentativa em {hoje[:10]})"
+
+    # 3) folha: só totais por mês e por órgão; prefeito e vice com nome
+    folha, agentes, meses_vazios, meses_pequenos = {}, {}, [], []
+    for m in range(1, (datetime.now().month if ANO == datetime.now().year else 12) + 1):
+        if time.monotonic() - t_inicio > TEMPO_MAX * 0.6:
+            meses_vazios.append(f"{m:02d} (não lido: tempo)")
+            continue
+        try:
+            fol = [r for r in get_json(f"{base}/VersaoJson/" + FOLHA.format(a=ANO, e=cod, m=m), tentativas=1, timeout=90)
+                   if not r.get("NOMEEMPRESA") or entidade_e_prefeitura(r["NOMEEMPRESA"], cidade)]
+        except Exception as e:
+            fol, erro = None, type(e).__name__
+        if fol is None:
+            meses_vazios.append(f"{m:02d} (erro {erro})")
+            continue
+        if not fol:
+            meses_vazios.append(f"{m:02d}")
+            continue
+        orgaos = defaultdict(lambda: {"servidores": 0, "proventos": 0.0, "descontos": 0.0})
+        for r in fol:
+            o = (r.get("DIVISAO") or r.get("LOCALDETRABALHO") or "não informado").strip() or "não informado"
+            orgaos[o]["servidores"] += 1
+            orgaos[o]["proventos"] += valor(r.get("PROVENTOS"))
+            orgaos[o]["descontos"] += valor(r.get("DESCONTOS"))
+            cargo = norm(r.get("CARGO"))
+            if re.fullmatch(r"(VICE )?PREFEITO( MUNICIPAL)?|(VICE )?PREFEITA( MUNICIPAL)?", cargo):
+                agentes.setdefault(f"{m:02d}", []).append({"nome": (r.get("NOME") or "").strip(), "cargo": (r.get("CARGO") or "").strip(),
+                                                           "proventos": round(valor(r.get("PROVENTOS")), 2), "descontos": round(valor(r.get("DESCONTOS")), 2)})
+        folha[f"{m:02d}"] = {"servidores": len(fol), "proventos": round(sum(o["proventos"] for o in orgaos.values()), 2),
+                             "descontos": round(sum(o["descontos"] for o in orgaos.values()), 2),
+                             "porOrgao": {k: {"servidores": v["servidores"], "proventos": round(v["proventos"], 2), "descontos": round(v["descontos"], 2)}
+                                          for k, v in sorted(orgaos.items(), key=lambda kv: -kv[1]["proventos"])}}
+        if len(fol) < MIN_SERVIDORES:
+            meses_pequenos.append(f"{m:02d} ({len(fol)} servidores)")
+    if not folha:
+        nv["folha"] = (f"não verificado: o portal de transparência da prefeitura não publica a folha de pagamento de {ANO} "
+                       f"(a consulta volta vazia ou com erro em todos os meses; tentativa em {hoje[:10]})")
+    elif meses_pequenos:
+        nv["folha"] = (f"não verificado: a folha publicada no portal está incompleta em {', '.join(meses_pequenos)} — menos de "
+                       f"{MIN_SERVIDORES} servidores, abaixo do quadro de qualquer prefeitura de MS; os totais desses meses não são do quadro inteiro")
+    if folha and not agentes:
+        nv["prefeitoVice"] = "não verificado: a folha publicada não traz servidor com o cargo de prefeito ou vice-prefeito"
+
+    # 4) outras entidades do Executivo no mesmo portal: só totais por natureza (para a conferência com o SICONFI). Só com
+    # tempo de sobra: o arquivo da prefeitura já está gravado antes (abaixo, gravar()).
+    outras = {}
+    gravar(cfg, cidade, cod, base, hoje, nomes, despesas, por_nat_mes, tot, diarias, folha, meses_vazios, agentes, outras, nv, avisos)
+    vazios, falhas = 0, []
+    # 03/12/2026: códigos até ENTIDADES_MAX (40); para depois de 10 códigos seguidos sem nada (a partir do 16)
+    for c in range(1, ENTIDADES_MAX + 1):
+        if c > 15 and vazios >= 10:
+            break
+        if time.monotonic() - t_inicio > TEMPO_MAX * 0.9:
+            avisos.append("outras entidades do Executivo não lidas por completo (tempo)")
+            break
+        if str(c) == str(cod):
+            continue
+        try:
+            rr = get_json(f"{base}/VersaoJson/" + DESP.format(a=ANO, e=c), tentativas=3, timeout=90)
+        except Exception as e:
+            if getattr(getattr(e, "response", None), "status_code", None) == 500:
+                vazios += 1  # o Fiorilli responde 500 para código de entidade que não existe (prévia de 03/12: 982 de 982)
+                continue
+            # 03/12/2026: código que dá erro NÃO é "vazio" (antes contava como vazio, em silêncio, e um fundo inteiro podia
+            # ficar de fora — Sete Quedas sem o Fundo de Saúde). Fica registrado e a conferência dá "não verificado".
+            st = getattr(getattr(e, "response", None), "status_code", None)
+            falhas.append(f"{c} ({type(e).__name__}{f' {st}' if st else ''})")
+            print(f"  ⚠️ {cidade}: entidade de código {c} não lida depois de 3 tentativas ({type(e).__name__}{f' {st}' if st else ''})", flush=True)
+            continue
+        if not rr:
+            vazios += 1
+            continue
+        vazios = 0
+        nome = sorted({str(r.get("NOMEEMPRESA")).strip() for r in rr if r.get("NOMEEMPRESA")})[:1]
+        if nome and re.search(r"\bCAMARA\b", norm(nome[0])):
+            continue
+        pn = defaultdict(lambda: defaultdict(float))
+        for r in rr:
+            nat, d = natureza(r), data_iso(r.get("DATAE"))
+            if nat and d:
+                pn[nat][d[5:7]] += valor(r.get("EMPENHADO"))
+        outras[str(c)] = {"nome": nome[0] if nome else None, "empenhos": len(rr),
+                          "empenhadoPorNaturezaMes": {k: {m: round(v, 2) for m, v in sorted(ms.items())} for k, ms in sorted(pn.items())}}
+
+    if falhas:
+        avisos.append(f"outras entidades do Executivo não lidas: código(s) {', '.join(falhas)}")
+    # 03/12/2026 (regra do dono): trava da consulta CONSOLIDADA. Toda entidade do Executivo que aparece nela com empenho
+    # precisa ter sido lida (pelo nome do órgão); se não foi (código com 500, fora da faixa ou não lido), a prefeitura fica
+    # "não verificado" com o nome da entidade — um fundo real nunca some da soma em silêncio. Consolidada indisponível:
+    # vale a regra anterior (só o que foi lido por código).
+    if time.monotonic() - t_inicio <= TEMPO_MAX * 0.95:
+        faltam, erro_cons = entidades_nao_lidas(base, cod, nomes, outras)
+        if erro_cons:
+            print(f"  ℹ️ {cidade}: consulta consolidada indisponível ({erro_cons}); vale a leitura por código", flush=True)
+        elif faltam:
+            avisos.append("outras entidades do Executivo não lidas (aparecem com empenho na consulta consolidada): " + "; ".join(faltam))
+            print(f"  ⚠️ {cidade}: entidade(s) com empenho na consolidada e não lidas: {'; '.join(faltam)}", flush=True)
+    else:
+        print(f"  ℹ️ {cidade}: sem tempo para a consulta consolidada; vale a leitura por código", flush=True)
+    gravar(cfg, cidade, cod, base, hoje, nomes, despesas, por_nat_mes, tot, diarias, folha, meses_vazios, agentes, outras, nv, avisos)
+    return {"status": "ok", "empenhos": len(despesas), "diarias": len(diarias), "mesesFolha": len(folha),
+            "naoVerificado": sorted(nv), "avisos": avisos}
+
+
+def entidades_nao_lidas(base, cod, nomes, outras, ler=None):
+    """(["NOME (R$ x)" das entidades com empenho na consolidada que não foram lidas], erro ou None). Câmara fica de fora
+    (é outro Poder). Comparação pelo nome do órgão, sem acento e sem diferença de caixa."""
+    ler = ler or (lambda: get_json(f"{base}/VersaoJson/" + DESP.format(a=ANO, e=cod).replace("MostraDadosConsolidado=False",
+                                                                                           "MostraDadosConsolidado=True"),
+                                   tentativas=2, timeout=300))
+    try:
+        rr = ler()
+    except Exception as e:
+        st = getattr(getattr(e, "response", None), "status_code", None)
+        return [], f"{type(e).__name__}{f' {st}' if st else ''}"
+    if not rr:
+        return [], "a consulta veio vazia"
+    soma = defaultdict(float)
+    for r in rr:  # a consolidada traz o código (EMPRESA) e o nome (NOMEEMPRESA) de cada entidade
+        soma[(str(r.get("EMPRESA") or "").strip(), str(r.get("NOMEEMPRESA") or "").strip())] += valor(r.get("EMPENHADO"))
+    lidos = {norm(n) for n in nomes} | {norm(o.get("nome")) for o in outras.values() if o.get("nome")}
+    cods = {str(cod)} | {str(c) for c in outras}
+    faltam = [f"{n or 'entidade sem nome'}{f' (código {c})' if c else ''}: R$ {v:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
+              for (c, n), v in sorted(soma.items(), key=lambda x: -abs(x[1]))
+              if abs(v) >= 0.005 and c not in cods and norm(n) not in lidos and not re.search(r"\bCAMARA\b", norm(n))]
+    return faltam, None
+
+
+def _trabalho(cfg, fila):
+    try:
+        fila.put(coletar_prefeitura(cfg))
+    except Exception as e:
+        fila.put({"status": "sem_resposta", "motivo": f"o portal não respondeu ({type(e).__name__}: {str(e)[:120]}); o dado anterior foi mantido"})
+
+
+def situacao(desde, agora):
+    try:
+        dias = (datetime.fromisoformat(agora[:19]) - datetime.fromisoformat(desde[:19])).days
+    except Exception:
+        dias = 0
+    return ("fora_do_ar" if dias >= DIAS_FORA else "sem_resposta"), dias
+
+
+def main(filtro=None):
+    cfgs = [c for c in json.load(open(CONFIG, encoding="utf-8"))["prefeituras"] if not filtro or c["cidade"] in filtro]
+    agora = datetime.now().strftime("%Y-%m-%dT%H:%M:%S")
+    try:
+        ant = json.load(open(STATUS, encoding="utf-8")).get("prefeituras") or {}
+    except Exception:
+        ant = {}
+    out, fila_cfg, rodando = {}, list(cfgs), []
+    while fila_cfg or rodando:
+        while fila_cfg and len(rodando) < PARALELO:
+            cfg = fila_cfg.pop(0)
+            q = mp.Queue()
+            p = mp.Process(target=_trabalho, args=(cfg, q), daemon=True)
+            p.start()
+            rodando.append((cfg, p, q, time.monotonic()))
+        time.sleep(0.5)
+        for item in list(rodando):
+            cfg, p, q, t0 = item
+            r = None
+            if not q.empty():
+                r = q.get()
+            elif not p.is_alive():
+                r = {"status": "sem_resposta", "motivo": "o processo da coleta terminou sem resposta; o dado anterior foi mantido"}
+            elif time.monotonic() - t0 > TEMPO_MAX:
+                p.terminate()
+                r = {"status": "tempo_esgotado", "motivo": f"passou de {TEMPO_MAX} s; o dado anterior foi mantido"}
+            if r is None:
+                continue
+            rodando.remove(item)
+            p.join(5)
+            r["segundos"] = round(time.monotonic() - t0, 1)
+            sl, a = slug(cfg["cidade"]), ant.get(slug(cfg["cidade"])) or {}
+            ok = r["status"] == "ok"
+            reg = {"cidade": cfg["cidade"], "ultimaTentativa": agora, **r,
+                   "ultimaColetaOk": agora if ok else a.get("ultimaColetaOk")}
+            if ok:
+                reg.update(situacao="no_ar", semRespostaDesde=None)
+            else:
+                desde = a.get("semRespostaDesde") or a.get("ultimaColetaOk") or agora
+                sit, dias = situacao(desde, agora)
+                reg.update(situacao=sit, semRespostaDesde=desde, diasSemResposta=dias)
+            out[sl] = reg
+            log(f"Prefeitura de {cfg['cidade']}: {r['status']}" + (f" — {r.get('empenhos')} empenhos, {r.get('diarias')} diárias, "
+                                                                     f"{r.get('mesesFolha')} meses de folha, não verificado: {r.get('naoVerificado') or '—'}"
+                                                                     if ok else f" — {r.get('motivo')}") + f" ({r['segundos']} s)")
+            for av in r.get("avisos") or []:
+                log(f"  ⚠️ {cfg['cidade']}: {av}")
+    if filtro:
+        ant.update(out)
+        out = ant
+    STATUS.write_text(json.dumps({"geradoEm": agora, "tempoMaximoPorPrefeitura": TEMPO_MAX, "prefeituras": out}, ensure_ascii=False, indent=1), encoding="utf-8")
+    n_ok = sum(1 for v in out.values() if v.get("status") == "ok")
+    log(f"✅ prefeituras Fiorilli: {n_ok} coletadas de {len(out)}")
+
+
+if __name__ == "__main__":
+    main(set(sys.argv[1:]) or None)
