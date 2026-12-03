@@ -120,7 +120,7 @@ def pagina(nome, sl, c, d, st=None):
         blocos.append(f"<p class='aviso'>{e(nota)}</p>")
     if nv:
         rot = {"subsidio": "Subsídio dos vereadores", "verbaIndenizatoria": "Verba indenizatória por vereador",
-               "notasFiscais": "Notas fiscais da verba indenizatória"}
+               "notasFiscais": "Notas fiscais da verba indenizatória", "vereadores": "Lista de vereadores"}
         blocos.append("<p class='aviso'><b>Não verificado</b><br>" + "<br>".join(
             f"{e(rot.get(k, k))}: {e(str(v).removeprefix('não verificado: '))}." for k, v in nv.items()) + "</p>")
     if ver:
