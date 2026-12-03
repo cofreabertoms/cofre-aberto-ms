@@ -1,0 +1,293 @@
+{
+ "_doc": "Prefeituras de MS no sistema Fiorilli SCPI com a entidade CONFIRMADA PELO NOME (diagnóstico das três frentes, 02–03/12/2026, só leitura). 'empresa' é o código da prefeitura no portal (muda de um portal para outro: 1, 2 ou 14); 'nomeEntidade' é o nome que vem em cada empenho (NOMEEMPRESA). A coleta (scripts/coletar_prefeituras_ms.py) confere o nome em toda execução e não grava nada se não bater. Folha só em totais (por mês e por órgão), sem nomes; exceção: prefeito e vice-prefeito (agentes políticos).",
+ "prefeituras": [
+  {
+   "cidade": "Alcinópolis",
+   "ibge": "5000252",
+   "urlBase": "http://pmalcinopolis.rcmsuporte.com.br:8079/transparencia",
+   "empresa": "1",
+   "nomeEntidade": "PREFEITURA MUNICIPAL DE ALCINOPOLIS",
+   "portalOficial": "http://www.alcinopolis.ms.gov.br/"
+  },
+  {
+   "cidade": "Amambai",
+   "ibge": "5000609",
+   "urlBase": "http://177.67.190.178:5656/transparencia",
+   "empresa": "1",
+   "nomeEntidade": "PREFEITURA MUNICIPAL DE AMAMBAI",
+   "portalOficial": "https://www.amambai.ms.gov.br/"
+  },
+  {
+   "cidade": "Aparecida do Taboado",
+   "ibge": "5001003",
+   "urlBase": "http://143.0.127.202:8079/transparencia",
+   "empresa": "1",
+   "nomeEntidade": "MUNICIPIO DE APARECIDA DO TABOADO",
+   "portalOficial": "https://www.aparecidadotaboado.ms.gov.br/"
+  },
+  {
+   "cidade": "Aquidauana",
+   "ibge": "5001102",
+   "urlBase": "http://pmaquidauana.rcmsuporte.com.br:8079/transparencia",
+   "empresa": "1",
+   "nomeEntidade": "MUNICIPIO DE AQUIDAUANA",
+   "portalOficial": "https://aquidauana.ms.gov.br/"
+  },
+  {
+   "cidade": "Aral Moreira",
+   "ibge": "5001243",
+   "urlBase": "http://177.73.104.13:8079/transparencia",
+   "empresa": "1",
+   "nomeEntidade": "MUNICIPIO DE ARAL MOREIRA",
+   "portalOficial": "https://aralmoreira.ms.gov.br/"
+  },
+  {
+   "cidade": "Bataguassu",
+   "ibge": "5001904",
+   "urlBase": "http://bataguassums.biosnet.com.br:8079/transparencia",
+   "empresa": "1",
+   "nomeEntidade": "MUNICIPIO DE BATAGUASSU",
+   "portalOficial": "https://www.bataguassu.ms.gov.br/"
+  },
+  {
+   "cidade": "Bela Vista",
+   "ibge": "5002100",
+   "urlBase": "https://portaltransparencia.belavista.ms.gov.br/transparencia",
+   "empresa": "1",
+   "nomeEntidade": "PREFEITURA MUNICIPAL DE BELA VISTA",
+   "portalOficial": "https://www.belavista.ms.gov.br/"
+  },
+  {
+   "cidade": "Bonito",
+   "ibge": "5002209",
+   "urlBase": "http://45.188.183.153:8079/transparencia",
+   "empresa": "1",
+   "nomeEntidade": "PREFEITURA MUNICIPAL DE BONITO",
+   "portalOficial": "https://www.bonito.ms.gov.br/"
+  },
+  {
+   "cidade": "Brasilândia",
+   "ibge": "5002308",
+   "urlBase": "http://187.17.197.14:8079/transparencia",
+   "empresa": "1",
+   "nomeEntidade": "MUNICÍPIO DE BRASILANDIA",
+   "portalOficial": "https://www.brasilandia.ms.gov.br/"
+  },
+  {
+   "cidade": "Cassilândia",
+   "ibge": "5002902",
+   "urlBase": "http://45.189.53.3:8076/transparencia",
+   "empresa": "2",
+   "nomeEntidade": "Prefeitura Municipal de Cassilândia",
+   "portalOficial": null
+  },
+  {
+   "cidade": "Chapadão do Sul",
+   "ibge": "5002951",
+   "urlBase": "http://pmchapadao.rcmsuporte.com.br:8079/transparencia",
+   "empresa": "2",
+   "nomeEntidade": "MUNICIPIO DE CHAPADAO DO SUL",
+   "portalOficial": "https://www.chapadaodosul.ms.gov.br/"
+  },
+  {
+   "cidade": "Coronel Sapucaia",
+   "ibge": "5003157",
+   "urlBase": "https://coronelsapucaia.rcmsuporte.com.br:8079/transparencia",
+   "empresa": "1",
+   "nomeEntidade": "PREFEITURA MUNICIPAL DE CORONEL SAPUCAIA",
+   "portalOficial": "http://www.coronelsapucaia.ms.gov.br/"
+  },
+  {
+   "cidade": "Costa Rica",
+   "ibge": "5003256",
+   "urlBase": "http://pmcostarica.rcmsuporte.com.br:8079/transparencia",
+   "empresa": "1",
+   "nomeEntidade": "PREFEITURA MUNICIPAL DE COSTA RICA",
+   "portalOficial": "https://www.costarica.ms.gov.br/"
+  },
+  {
+   "cidade": "Coxim",
+   "ibge": "5003306",
+   "urlBase": "http://pmcoxim.rcmsuporte.com.br:8079/transparencia",
+   "empresa": "2",
+   "nomeEntidade": "Prefeitura Municipal de Coxim",
+   "portalOficial": "https://coxim.ms.gov.br/"
+  },
+  {
+   "cidade": "Dois Irmãos do Buriti",
+   "ibge": "5003488",
+   "urlBase": "http://177.85.177.163:8079/transparencia",
+   "empresa": "1",
+   "nomeEntidade": "PREF. MUN. DE DOIS IRMÃOS DO BURITI",
+   "portalOficial": "https://www.doisirmaosdoburiti.ms.gov.br/"
+  },
+  {
+   "cidade": "Eldorado",
+   "ibge": "5003751",
+   "urlBase": "https://scpi.eldorado.rcmsuporte.com.br/transparencia",
+   "empresa": "2",
+   "nomeEntidade": "MUNICIPIO DE ELDORADO",
+   "portalOficial": "https://eldorado.ms.gov.br/"
+  },
+  {
+   "cidade": "Glória de Dourados",
+   "ibge": "5004007",
+   "urlBase": "http://177.73.106.211:5656/transparencia",
+   "empresa": "1",
+   "nomeEntidade": "PREFEITURA MUNICIPAL DE GLÓRIA DE DOURADOS",
+   "portalOficial": null
+  },
+  {
+   "cidade": "Guia Lopes da Laguna",
+   "ibge": "5004106",
+   "urlBase": "http://45.171.204.95:8079/transparencia",
+   "empresa": "1",
+   "nomeEntidade": "PREFEITURA MUN DE GUIA LOPES DA LAGUNA",
+   "portalOficial": "http://www.guialopesdalaguna.ms.gov.br/site/"
+  },
+  {
+   "cidade": "Iguatemi",
+   "ibge": "5004304",
+   "urlBase": "http://181.191.195.90:5656/transparencia",
+   "empresa": "1",
+   "nomeEntidade": "PREFEITURA MUNICIPAL DE IGUATEMI",
+   "portalOficial": "https://iguatemi.ms.gov.br/"
+  },
+  {
+   "cidade": "Inocência",
+   "ibge": "5004403",
+   "urlBase": "http://179.125.63.161:8079/transparencia",
+   "empresa": "1",
+   "nomeEntidade": "MUNICÍPIO DE INOCENCIA",
+   "portalOficial": "https://www.inocencia.ms.gov.br/"
+  },
+  {
+   "cidade": "Itaporã",
+   "ibge": "5004502",
+   "urlBase": "https://transparencia.itapora.ms.gov.br/transparencia",
+   "empresa": "1",
+   "nomeEntidade": "PREFEITURA MUNICIPAL DE ITAPORA",
+   "portalOficial": "https://www.itapora.ms.gov.br/"
+  },
+  {
+   "cidade": "Ivinhema",
+   "ibge": "5004700",
+   "urlBase": "http://transparencia.ivinhema.ms.gov.br:8079/transparencia",
+   "empresa": "1",
+   "nomeEntidade": "MUNICIPIO DE IVINHEMA",
+   "portalOficial": "https://www.ivinhema.ms.gov.br/"
+  },
+  {
+   "cidade": "Jaraguari",
+   "ibge": "5004908",
+   "urlBase": "http://pmjaraguari.rcmsuporte.com.br:8079/transparencia",
+   "empresa": "2",
+   "nomeEntidade": "PREFEITURA MUNICIPAL DE JARAGUARI",
+   "portalOficial": "https://www.jaraguari.ms.gov.br/site/"
+  },
+  {
+   "cidade": "Miranda",
+   "ibge": "5005608",
+   "urlBase": "http://168.228.168.93:5656/transparencia",
+   "empresa": "1",
+   "nomeEntidade": "PREFEITURA MUNICIPAL DE MIRANDA",
+   "portalOficial": "https://www.miranda.ms.gov.br/"
+  },
+  {
+   "cidade": "Paranaíba",
+   "ibge": "5006309",
+   "urlBase": "http://45.184.83.32:8079/transparencia",
+   "empresa": "1",
+   "nomeEntidade": "MUNICIPIO DE PARANAIBA",
+   "portalOficial": null
+  },
+  {
+   "cidade": "Paranhos",
+   "ibge": "5006358",
+   "urlBase": "http://45.179.174.190:8079/transparencia",
+   "empresa": "1",
+   "nomeEntidade": "PREFEITURA MUNICIPAL DE PARANHOS",
+   "portalOficial": "http://www.paranhos.ms.gov.br/"
+  },
+  {
+   "cidade": "Paraíso das Águas",
+   "ibge": "5006275",
+   "urlBase": "http://170.81.37.45:8079/transparencia",
+   "empresa": "1",
+   "nomeEntidade": "PREFEITURA MUNICIPAL DE PARAÍSO DAS ÁGUAS",
+   "portalOficial": "http://paraisodasaguas.ms.gov.br/site/"
+  },
+  {
+   "cidade": "Pedro Gomes",
+   "ibge": "5006408",
+   "urlBase": "http://45.6.108.122:5656/transparencia",
+   "empresa": "1",
+   "nomeEntidade": "PREFEITURA MUNICIPAL DE PEDRO GOMES/MS",
+   "portalOficial": "https://pedrogomes.ms.gov.br/"
+  },
+  {
+   "cidade": "Ponta Porã",
+   "ibge": "5006606",
+   "urlBase": "https://contabilidade.pontapora.ms.gov.br/transparencia",
+   "empresa": "1",
+   "nomeEntidade": "PREFEITURA MUNICIPAL DE PONTA PORA",
+   "portalOficial": "https://pontapora.ms.gov.br/v2/"
+  },
+  {
+   "cidade": "Ribas do Rio Pardo",
+   "ibge": "5007109",
+   "urlBase": "http://45.174.220.245:8079/transparencia",
+   "empresa": "1",
+   "nomeEntidade": "MUNICIPIO DE RIBAS DO RIO PARDO",
+   "portalOficial": null
+  },
+  {
+   "cidade": "Santa Rita do Pardo",
+   "ibge": "5007554",
+   "urlBase": "http://177.190.74.214:8079/transparencia",
+   "empresa": "1",
+   "nomeEntidade": "PREFEITURA MUNICIPAL SANTA RITA DO PARDO",
+   "portalOficial": "http://www.santaritadopardo.ms.gov.br/"
+  },
+  {
+   "cidade": "Selvíria",
+   "ibge": "5007802",
+   "urlBase": "http://45.186.221.158:5656/transparencia",
+   "empresa": "1",
+   "nomeEntidade": "PREFEITURA MUNICIPAL DE SELVIRIA",
+   "portalOficial": "https://www.selviria.ms.gov.br/"
+  },
+  {
+   "cidade": "Sete Quedas",
+   "ibge": "5007703",
+   "urlBase": "https://pmsetequedas.rcmsuporte.com.br:8079/transparencia",
+   "empresa": "1",
+   "nomeEntidade": "PREFEITURA MUNICIPAL DE SETE QUEDAS",
+   "portalOficial": "https://www.setequedas.ms.gov.br/"
+  },
+  {
+   "cidade": "São Gabriel do Oeste",
+   "ibge": "5007695",
+   "urlBase": "https://appsaogabriel.rcmsuporte.com.br:8086/transparencia",
+   "empresa": "14",
+   "nomeEntidade": "MUNICÍPIO DE SÃO GABRIEL DO OESTE",
+   "portalOficial": null
+  },
+  {
+   "cidade": "Três Lagoas",
+   "ibge": "5008305",
+   "urlBase": "http://pmtreslagoas.rcmsuporte.com.br:8079/transparencia",
+   "empresa": "1",
+   "nomeEntidade": "PREFEITURA MUNICIPAL DE TRÊS LAGOAS",
+   "portalOficial": "https://www.treslagoas.ms.gov.br/"
+  },
+  {
+   "cidade": "Água Clara",
+   "ibge": "5000203",
+   "urlBase": "http://45.183.236.226:8079/transparencia",
+   "empresa": "1",
+   "nomeEntidade": "PREFEITURA MUNICIPAL DE AGUA CLARA MS",
+   "portalOficial": null
+  }
+ ]
+}

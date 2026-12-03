@@ -172,6 +172,49 @@ jobs:
             dados/siconfi_conferencia.json
           retention-days: 1
 
+  # Prefeituras do interior no sistema Fiorilli SCPI (base prefeituras-ms, aprovada pelo dono em 03/12/2026): job próprio,
+  # até 6 prefeituras ao mesmo tempo e tempo máximo por prefeitura; quem não responde fica com o dado anterior ("sem resposta").
+  coletar_prefeituras_ms:
+    needs: [decidir]
+    if: needs.decidir.outputs.coletar != 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Instalar dependências
+        run: pip install requests
+
+      - name: Prefeituras Fiorilli (até 15 min cada, 6 em paralelo)
+        env:
+          PREFEITURA_TEMPO_MAX: "900"
+        run: python3 -u scripts/coletar_prefeituras_ms.py
+
+      - name: Conferência dos totais das prefeituras com o Tesouro (SICONFI) — indicador à parte, não entra na nota
+        timeout-minutes: 10
+        continue-on-error: true
+        run: python3 -u scripts/conferir_siconfi_municipios.py --prefeituras || echo "⚠️ conferência SICONFI das prefeituras não terminou — vale a anterior"
+
+      - name: Mascarar CPF antes de entregar os dados deste robô (LGPD — o artefato é baixável)
+        run: python3 scripts/mascarar_cpf.py && python3 tests/test_cpf.py
+
+      - name: Upload artifact — prefeituras do interior
+        uses: actions/upload-artifact@v4
+        with:
+          name: dados-prefeituras-ms
+          path: |
+            dados/prefeituras/**
+            dados/prefeituras_status.json
+            dados/siconfi_conferencia_prefeituras.json
+          if-no-files-found: ignore
+          retention-days: 1
+
   coletar_verba_camara:
     needs: [decidir]
     if: needs.decidir.outputs.coletar != 'false'
@@ -632,7 +675,7 @@ jobs:
           retention-days: 1
 
   commit_e_push:
-    needs: [decidir, coletar_dados, coletar_camaras_ms, coletar_verba_camara, coletar_trt24, coletar_tre_ms, coletar_tjms, coletar_governo_ms, coletar_contratos_cg,
+    needs: [decidir, coletar_dados, coletar_camaras_ms, coletar_prefeituras_ms, coletar_verba_camara, coletar_trt24, coletar_tre_ms, coletar_tjms, coletar_governo_ms, coletar_contratos_cg,
             coletar_emendas_alems, coletar_fontes_federais, coletar_fontes_auditoria]
     if: ${{ !cancelled() && needs.decidir.outputs.coletar != 'false' }}
     runs-on: ubuntu-latest
@@ -661,6 +704,13 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: dados-camaras-ms
+          path: dados/
+
+      - name: Baixar artifact — prefeituras do interior
+        if: needs.coletar_prefeituras_ms.result == 'success'
+        uses: actions/download-artifact@v4
+        with:
+          name: dados-prefeituras-ms
           path: dados/
 
       - name: Baixar artifact — verba indenizatória (Câmara CG)
