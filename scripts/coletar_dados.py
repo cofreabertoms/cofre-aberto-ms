@@ -1823,6 +1823,16 @@ def _slug(texto):
     return texto.lower().replace(" ", "-")
 
 
+# favorecido de diária que é empresa (ex.: agência que vendeu a passagem do vereador — Amambai, 03/12/2026): o empenho vem
+# com o cargo do vereador, mas o favorecido não é vereador; não entra na lista de vereadores nem nas diárias deles
+_FIORILLI_PJ = _re.compile(r"\b(LTDA|EIRELI|EPP|S/?A|S\.A\.|INSTITUTO|ASSOCIA\w*|COOPERATIVA|AG[EÊ]NCIA|TURISMO|VIAGENS?|"
+                          r"COM[EÉ]RCIO|SERVI[CÇ]OS|HOTEL|POSTO|EMPRESA|TRANSPORTES?|MUNIC[IÍ]PIO|PREFEITURA|FUNDO)\b", _re.I)
+
+
+def _fiorilli_e_pj(nome):
+    return bool(_FIORILLI_PJ.search(nome or "")) or bool(_re.search(r"\bME$", (nome or "").strip()))
+
+
 def _fiorilli_chave_nome(nome):
     """Chave de comparação sem acento/case — a folha de pagamento e as diárias
     às vezes grafam o mesmo vereador de forma diferente (ex: com ou sem acento),
@@ -1979,6 +1989,21 @@ FIORILLI_CAMARAS = [
     {"cidade": "Brasilândia", "urlBase": "http://portal.brasilandia.ms.gov.br:8079/transparenciacm", "empresa": "8", "paramAno": "Ano",
      "temServidores": True, "portalOficial": "https://www.cmbras.ms.gov.br/",
      "confirmado": "Câmara Municipal de Brasilândia; 9 de 9 vereadores eleitos em 2024 (TSE)"},
+    # 03/12/2026 — câmaras que estavam "em breve": código CONFIRMADO no diagnóstico das três frentes (só leitura) pelo nome da
+    # entidade nos próprios registros (NOMEEMPRESA) e vereadores da folha cruzados um a um com o TSE de 2024.
+    {"cidade": "Amambai", "urlBase": "http://177.67.190.178:5656/transparenciacm", "empresa": "2", "paramAno": "Ano",
+     "temServidores": True, "portalOficial": "https://www.amambai.ms.leg.br/",
+     "confirmado": "Câmara Municipal de Amambai; 13 de 13 vereadores eleitos em 2024 (TSE)"},
+    {"cidade": "Costa Rica", "urlBase": "http://pmcostarica.rcmsuporte.com.br:8079/transparenciacm", "empresa": "2", "paramAno": "Ano",
+     "temServidores": True, "portalOficial": "https://costarica.ms.leg.br/",
+     "confirmado": "Câmara Municipal de Costa Rica; 12 vereadores: 11 de 11 eleitos em 2024 e 1 suplente em exercício (TSE)"},
+    {"cidade": "Água Clara", "urlBase": "http://45.183.236.226:8079/transparenciacm", "empresa": "2", "paramAno": "Ano",
+     "temServidores": True, "portalOficial": "https://www.aguaclara.ms.leg.br/",
+     "confirmado": "Câmara Municipal de Água Clara (nome da entidade nos registros); vereadores ainda não cruzados com o TSE",
+     # a folha (Pessoal/Servidores) não responde: a lista de vereadores vem só das diárias e fica "não verificado"
+     "semVereadoresOk": True,
+     "motivoSemFolha": "a folha de pagamento da câmara não responde no portal de transparência (erro do sistema da câmara)",
+     "motivoVereadores": "a folha de pagamento da câmara não responde, então a lista de vereadores não pôde ser conferida com o TSE de 2024"},
 ]
 
 # Câmaras Fiorilli encontradas mas FORA DO AR no diagnóstico de 02/12/2026: o robô só testa se o portal voltou
@@ -1993,6 +2018,32 @@ FIORILLI_FORA_DO_AR = [
 # Mantido só como registro; não é mais usado.
 VERBA_NAO_VERIFICADA = ("não verificado: o portal de transparência desta câmara não separa verba indenizatória por vereador "
                         "(não há relatório próprio nem elemento de despesa que identifique o vereador)")
+
+
+def _sem_acento_maiusc(t):
+    import unicodedata
+    return _re.sub(r"\s+", " ", _re.sub(r"[^A-Z ]", " ", unicodedata.normalize("NFKD", t or "").encode("ascii", "ignore").decode().upper())).strip()
+
+
+def _fiorilli_natureza(r):
+    try:
+        return f"{int(r.get('CATEGORIA'))}{int(r.get('GRUPONATUREZA'))}{int(r.get('MODALIDADE')):02d}{int(r.get('ELEMENTO')):02d}"
+    except (TypeError, ValueError):
+        return None
+
+
+def entidade_e_camara(nome, cidade):
+    """O nome da entidade nos registros é uma câmara e não outra entidade da cidade? Aceita "CÂMARA MUNICIPAL DE X",
+    "CAMARA DE X - MS", "CM DE X" e também o nome sem cidade ("CAMARA MUNICIPAL", como vem em Ponta Porã e Eldorado) ou com a
+    cidade grafada errado pela própria fonte ("CAMARA MUNICIPAL DE SELVIRA"): o portal transparenciacm é o da câmara e o código
+    já foi confirmado pelo nome e pelos vereadores. Recusa prefeitura, município, fundo, previdência etc. e câmara de OUTRA cidade."""
+    import difflib
+    n, c = _sem_acento_maiusc(nome), _sem_acento_maiusc(cidade)
+    if not _re.search(r"\bCAMARA\b|^CM\b", n) or _re.search(r"\b(PREFEITURA|PREF|MUNICIPIO|FUNDO|FUNDACAO|PREVID\w*|INSTITUTO|AUTARQ\w*|SECRETARIA|CONSORCIO)\b", n):
+        return False
+    resto = _re.sub(r"^(CAMARA|CM)( MUNICIPAL)?( DE| DO| DA| DOS)?\b", "", n).strip()
+    resto = _re.sub(r"\b(MS|MATO GROSSO DO SUL|ESTADO DE)\b", "", resto).strip()
+    return not resto or difflib.SequenceMatcher(None, resto, c).ratio() >= 0.8
 
 
 def coletar_camara_fiorilli(cfg):
@@ -2044,6 +2095,9 @@ def coletar_camara_fiorilli(cfg):
             nome = (d.get("FAVORECIDO") or "").strip()
             if not nome:
                 continue
+            if _fiorilli_e_pj(nome):
+                log(f"  ℹ️ {cfg['cidade']}: diária com favorecido empresa ({nome[:60]}, R$ {_fiorilli_parse_valor(d.get('VALOR')):.2f}) fora da lista de vereadores")
+                continue
             chave = _fiorilli_chave_nome(nome)
             cargo_cru = (d.get("CARGO") or "").strip().upper()
             # Em algumas instalações (ex.: Itaporã) o campo CARGO vem vazio nas
@@ -2068,7 +2122,7 @@ def coletar_camara_fiorilli(cfg):
     except Exception as e:
         log(f"  ⚠️ Diárias indisponível para {cfg['cidade']}: {e}")
 
-    if not vereadores:
+    if not vereadores and not cfg.get("semVereadoresOk"):
         log(f"  ⚠️ Nenhum dado coletado para {cfg['cidade']} — mantendo dados anteriores")
         return None
 
@@ -2086,6 +2140,14 @@ def coletar_camara_fiorilli(cfg):
                f"&Empresa={empresa}&MostrarFornecedor=True&MostraDadosConsolidado=False"
                f"&UFParaFiltroCOVID=&MostrarCNPJFornecedor=True&ApenasIDEmpenho=False")
         registros = get_com_retry(url, tentativas=3).json()
+        # 03/12/2026: só entram empenhos cuja entidade (NOMEEMPRESA) é a própria câmara — o código da entidade muda de
+        # um portal para outro e um código trocado traria gastos da prefeitura ou de um fundo
+        outras = sorted({str(r.get("NOMEEMPRESA")).strip() for r in registros if r.get("NOMEEMPRESA") and not entidade_e_camara(r["NOMEEMPRESA"], cfg["cidade"])})
+        if outras:
+            log(f"  ⚠️ {cfg['cidade']}: empenhos de outra entidade descartados ({', '.join(outras[:3])})")
+            registros = [r for r in registros if not r.get("NOMEEMPRESA") or entidade_e_camara(r["NOMEEMPRESA"], cfg["cidade"])]
+            if not registros:
+                raise ValueError("nenhum empenho com o nome da câmara: entidade não confirmada, despesas não coletadas")
         despesas = []
         por_categoria = {}
         total_geral = 0.0
@@ -2102,6 +2164,8 @@ def coletar_camara_fiorilli(cfg):
                 # 02/12/2026: número do empenho, código do elemento e pago/empenhado separados (verba por vereador)
                 "empenho": str(r.get("CODIGO") or "").strip() or None,
                 "elemento": str(r.get("ELEMENTO") or "").strip() or None,
+                # 03/12/2026: natureza com 6 dígitos (categoria, grupo, modalidade, elemento) — conferência com o SICONFI
+                "natureza": _fiorilli_natureza(r),
                 "pago": round(_fiorilli_parse_valor(r.get("PAGO")), 2) if r.get("PAGO") not in (None, "") else None,
                 "empenhado": round(_fiorilli_parse_valor(r.get("EMPENHADO")), 2) if r.get("EMPENHADO") not in (None, "") else None,
             })
@@ -2111,12 +2175,27 @@ def coletar_camara_fiorilli(cfg):
         despesas_institucionais = {
             "totalGeral": round(total_geral, 2),
             "totalNotas": len(despesas),
+            # nome da entidade como vem em cada empenho (NOMEEMPRESA): confirma que os gastos são da câmara
+            "entidadeNosRegistros": sorted({str(r.get("NOMEEMPRESA")).strip() for r in registros if r.get("NOMEEMPRESA")})[:3],
             "porCategoria": dict(sorted(por_categoria.items(), key=lambda x: -x[1])),
             "despesas": despesas,
         }
     except Exception as e:
         log(f"  ⚠️ Despesas gerais indisponível para {cfg['cidade']}: {e}")
+        # 03/12/2026: a consulta falhou (ou a entidade não se confirmou pelo nome) — ficam as despesas da coleta anterior,
+        # com a data delas, em vez de o arquivo da câmara ficar sem despesas
+        try:
+            ant = json.load(open(DADOS / "camaras" / f"{_slug(cfg['cidade'])}.json", encoding="utf-8"))
+            if (ant.get("despesasInstitucionais") or {}).get("despesas"):
+                despesas_institucionais = {**ant["despesasInstitucionais"],
+                                           "daColetaAnterior": ant["despesasInstitucionais"].get("daColetaAnterior") or ant.get("ultimaAtualizacao")}
+                log(f"  ℹ️ {cfg['cidade']}: mantidas as despesas da coleta de {str(despesas_institucionais['daColetaAnterior'])[:10]}")
+        except Exception:
+            pass
 
+    if not vereadores and not (despesas_institucionais and despesas_institucionais["totalNotas"]):
+        log(f"  ⚠️ Nenhum dado coletado para {cfg['cidade']} — mantendo dados anteriores")
+        return None
     lista = sorted(vereadores.values(), key=lambda v: v["nome"])
     tem_subsidio = any("subsidioMensal" in v for v in lista)
     host = base.split("//")[1].split("/")[0]
@@ -2141,6 +2220,10 @@ def coletar_camara_fiorilli(cfg):
         data["naoVerificado"]["subsidio"] = ("não verificado: " + (cfg.get("motivoSemFolha") or
                                              "a folha de pagamento (subsídio) não respondeu no portal de transparência da câmara")
                                              + f" (tentativa em {hoje[:10]})")
+        if cfg.get("motivoVereadores"):
+            data["naoVerificado"]["vereadores"] = "não verificado: " + cfg["motivoVereadores"] + f" (tentativa em {hoje[:10]})"
+    if cfg.get("confirmado"):
+        data["entidadeConfirmada"] = cfg["confirmado"]
     salvar(f"camaras/{_slug(cfg['cidade'])}.json", data)
     log(f"  {len(lista)} vereadores de {cfg['cidade']} salvos ({'com subsídio' if tem_subsidio else 'só diárias'})"
         + (f", {despesas_institucionais['totalNotas']} despesas institucionais" if despesas_institucionais else ""))
