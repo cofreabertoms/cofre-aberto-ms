@@ -67,6 +67,52 @@ def status_provisorio():
     return out
 
 
+def siconfi(sl):
+    """Conferência dos totais da câmara com a declaração mensal ao Tesouro (MSC, SICONFI) — dados/siconfi_conferencia.json
+    (scripts/conferir_siconfi_municipios.py, job coletar_camaras_ms) — e o registro do caso em config/esclarecimentos_fonte.json."""
+    try:
+        r = (json.load(open(DADOS / "siconfi_conferencia.json", encoding="utf-8")).get("entidades") or {}).get(f"camara:{sl}")
+    except Exception:
+        r = None
+    if not r:
+        return None, None
+    try:
+        todos = [x for x in json.load(open(ROOT / "config" / "esclarecimentos_fonte.json", encoding="utf-8")).get("pedidos") or []
+                 if x.get("orgaoId") == f"camara:{sl}"]
+    except Exception:
+        todos = []
+    esc = [x for x in todos if x.get("mes") == r.get("mesReferencia")]
+    return r, (esc[-1] if esc else None)
+
+
+def bloco_siconfi(sl):
+    """Texto da conferência com o Tesouro (03/12/2026, aprovado pelo dono). Divergência sempre à vista, sem dizer qual número
+    está certo; é conferência de totais por tipo de despesa (indicador à parte), não de cada empenho."""
+    r, esc = siconfi(sl)
+    if not r:
+        return ""
+    mes = r.get("mesReferencia") or ""
+    url = r.get("fonteUrl")
+    link = f" <a href='{e(url)}' rel='noopener' target='_blank'>Ver a declaração no SICONFI</a>." if url else ""
+    if r.get("resultado") == "diverge":
+        pedido = ("Pedido de esclarecimento à câmara: em preparação." if not esc or not esc.get("protocolo")
+                  else f"Pedido de esclarecimento à câmara enviado (protocolo nº {e(esc['protocolo'])})."
+                  + (f" Resposta: {e(esc['resposta'])}" if esc and esc.get("resposta") else ""))
+        return (f"<h2>Conferência com o Tesouro Nacional</h2><p class='aviso'><b>Divergência entre o portal da câmara e a declaração ao "
+                f"Tesouro (SICONFI); o site reproduz o portal.</b><br>Empenhado de janeiro a {e(mes)}: portal da câmara {brl(r.get('totalSite'))}; "
+                f"declaração da câmara ao Tesouro {brl(r.get('totalSiconfi'))}; diferença de {brl(abs(r.get('diferencaTotal') or 0))} "
+                f"({r.get('naturezasDivergentes')} de {(r.get('naturezasConferidas') or 0) + (r.get('naturezasDivergentes') or 0)} tipos de despesa com diferença)."
+                + (f"<br><b>O que encontramos (análise de {data_br(esc['registradoEm'])}):</b> {e(esc['assunto'])}" if esc
+                   else f"<br><b>Nova divergência em {e(mes)}; análise em andamento.</b>")
+                + f"<br>{pedido}{link}</p>")
+    if r.get("resultado") == "confere":
+        return (f"<h2>Conferência com o Tesouro Nacional</h2><p>Os totais empenhados por tipo de despesa, de janeiro a {e(mes)}, batem com a "
+                f"declaração mensal da câmara ao Tesouro (SICONFI): {brl(r.get('totalSiconfi'))} em {r.get('naturezasConferidas')} tipos de despesa. "
+                f"É uma conferência de totais, não de cada empenho.{link}</p>")
+    return (f"<h2>Conferência com o Tesouro Nacional</h2><p class='aviso'><b>Não verificado:</b> "
+            f"{e((r.get('motivo') or 'a conferência não foi feita').removeprefix('não verificado: '))}.</p>")
+
+
 def pagina(nome, sl, c, d, st=None):
     url = f"/camara-municipal/{sl}/"
     ver = (d or {}).get("vereadores") or []
@@ -124,6 +170,8 @@ def pagina(nome, sl, c, d, st=None):
                "notasFiscais": "Notas fiscais da verba indenizatória", "vereadores": "Lista de vereadores"}
         blocos.append("<p class='aviso'><b>Não verificado</b><br>" + "<br>".join(
             f"{e(rot.get(k, k))}: {e(str(v).removeprefix('não verificado: '))}." for k, v in nv.items()) + "</p>")
+    if tem:
+        blocos.append(bloco_siconfi(sl))
     if ver:
         if sub or dia_n:
             def _obs(v):

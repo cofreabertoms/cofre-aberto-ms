@@ -120,6 +120,9 @@ jobs:
       - name: Vereadores das câmaras estão na folha com subsídio ou no TSE 2024
         run: python3 tests/test_vereadores_camaras.py
 
+      - name: Câmaras × Tesouro (SICONFI) — divergência à vista, sem tolerância (sem rede)
+        run: pip install -q requests && python3 tests/test_siconfi_camaras.py
+
       - name: ICP — conferidores na fonte oficial (fonte simulada, sem rede)
         run: python3 tests/test_conferidores.py
       - name: Conferência de Supersalários — campo não informado e divergência com o Anexo VIII

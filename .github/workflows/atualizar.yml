@@ -157,6 +157,11 @@ jobs:
       - name: Mascarar CPF antes de entregar os dados deste robô (LGPD — o artefato é baixável)
         run: python3 scripts/mascarar_cpf.py && python3 tests/test_cpf.py
 
+      - name: Conferência dos totais das câmaras com o Tesouro (SICONFI) — indicador à parte, não entra na nota
+        timeout-minutes: 8
+        continue-on-error: true
+        run: python3 -u scripts/conferir_siconfi_municipios.py --camaras || echo "⚠️ conferência SICONFI das câmaras não terminou — vale a anterior"
+
       - name: Upload artifact — câmaras do interior
         uses: actions/upload-artifact@v4
         with:
@@ -164,6 +169,7 @@ jobs:
           path: |
             dados/camaras/**
             dados/camaras_status.json
+            dados/siconfi_conferencia.json
           retention-days: 1
 
   coletar_verba_camara:
