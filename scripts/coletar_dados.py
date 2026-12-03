@@ -2122,6 +2122,21 @@ def coletar_camara_fiorilli(cfg):
     except Exception as e:
         log(f"  ⚠️ Diárias indisponível para {cfg['cidade']}: {e}")
 
+    # 03/12/2026 (dono): só é "vereador" quem o TSE 2024 confirma (eleito ou suplente) e tem evidência de exercício;
+    # mandato encerrado com fonte em config/vereadores_mandato_encerrado.json fica como ex-vereador (scripts/vereadores_tse.py).
+    # Quem não passa (motorista que "conduz vereador", servidora em curso…) sai da lista; as diárias continuam no total
+    # pago pela Câmara e aparecem só somadas (sem nome).
+    import vereadores_tse as vtse
+    ficam, outros = vtse.separar(vereadores.values(), cfg["cidade"], ANO)
+    if outros is None:
+        log(f"  ⚠️ {cfg['cidade']}: município sem lista do TSE 2024 — vereadores não conferidos")
+    else:
+        for n in outros.pop("nomes"):
+            log(f"  ℹ️ {cfg['cidade']}: {n} não confirmado(a) pelo TSE 2024 nem com mandato encerrado registrado — não entra como vereador")
+        for a_, b_ in outros.pop("juntados"):
+            log(f"  ℹ️ {cfg['cidade']}: {a_} e {b_} são a mesma pessoa (mesmo candidato do TSE) — um registro só")
+    vereadores = {_fiorilli_chave_nome(v["nome"]): v for v in ficam}
+
     if not vereadores and not cfg.get("semVereadoresOk"):
         log(f"  ⚠️ Nenhum dado coletado para {cfg['cidade']} — mantendo dados anteriores")
         return None
@@ -2206,10 +2221,12 @@ def coletar_camara_fiorilli(cfg):
         "sistema": "Fiorilli SCPI 9.0",
         "portalOficial": cfg["portalOficial"],
         "temDadosFinanceiros": True,
-        "totalVereadores": len(lista),
+        "totalVereadores": len([v for v in lista if not v.get("exVereador")]),
         "vereadores": lista,
         "despesasInstitucionais": despesas_institucionais,
     }
+    if outros and outros["pessoas"]:
+        data["diariasNaoVereadores"] = outros
     if not tem_subsidio:
         data["notaFinanceiro"] = "O endpoint de folha de pagamento (subsídio) está indisponível nesta câmara no momento (erro do lado deles). Os valores mostrados são apenas diárias pagas."
     # verba indenizatória por vereador: pelo CÓDIGO do elemento 3.3.90.93 com o vereador como favorecido (scripts/camaras_verba.py)
