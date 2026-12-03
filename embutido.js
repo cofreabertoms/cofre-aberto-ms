@@ -16,7 +16,7 @@
   }, true);
 })();
 
-/* Cofre Aberto MS — menu de navegação nas páginas soltas (03/12/2026).
+/* Cofre Aberto MS — menu de navegação nas páginas soltas (02/12/2026).
    Quem chega pelo Google direto numa página (câmara, município, empresa, órgão, parlamentar, cachê, temas) ganha o mesmo
    menu do painel: barra lateral no computador e barra "Todas as seções" no celular. O menu é montado a partir do mapa do
    site do rodapé (links que já estão no HTML para os buscadores); título, canonical e conteúdo da página não mudam.

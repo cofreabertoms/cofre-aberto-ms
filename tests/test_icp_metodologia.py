@@ -147,7 +147,7 @@ for fid, b in icp["bases"].items():
         check((cob["unidadesConferidas"], cob["percentual"]) == (b["cobertura"]["unidadesConferidas"], b["cobertura"]["percentual"]),
               f"{fid}: cobertura reconstruída do histórico permanente = publicada ({cob['unidadesConferidas']} un., {cob['percentual']}%)")
     n_ = m.nota(b["dimensoes"], b["classe"], b["cobertura"], b["nivel"])
-    if b.get("coberturaCamaras"):  # câmaras do interior: proporcional às câmaras no ar (regra de 03/12/2026)
+    if b.get("coberturaCamaras"):  # câmaras do interior: proporcional às câmaras no ar (regra de 02/12/2026)
         n_ = round(n_ * b["coberturaCamaras"]["noAr"] / b["coberturaCamaras"]["total"])
     check(b["nota"] == n_, f"{fid}: nota 2.0 reproduzível ({b['nota']})")
     if b["cobertura"] is None or b["cobertura"]["resultado"] not in m.COMPATIVEL:

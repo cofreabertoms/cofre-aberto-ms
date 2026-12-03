@@ -6,7 +6,7 @@ Coleta cada câmara de FIORILLI_CAMARAS (scripts/coletar_dados.py) num processo 
 (CAMARA_TEMPO_MAX, padrão 240 s): um portal lento ou fora do ar não atrasa as outras nem o resto da coleta. Quando a
 câmara não responde, o arquivo dela fica como estava (dado anterior mantido) e o status diz por quê.
 
-Regra de fonte fora do ar (03/12/2026, igual para todas as câmaras): na primeira falha a câmara fica "sem resposta";
+Regra de fonte fora do ar (02/12/2026, igual para todas as câmaras): na primeira falha a câmara fica "sem resposta";
 depois de DIAS_FORA (7) dias seguidos sem resposta — contados desde a última coleta que funcionou, ou desde a primeira
 falha conhecida quando nunca foi coletada — passa a "fonte fora do ar desde DD/MM". O robô tenta de novo a cada coleta e,
 quando o portal responde, a câmara volta a ser coletada sozinha. Os avisos de uma câmara já fora do ar saem no log como
@@ -32,7 +32,7 @@ STATUS = cd.DADOS / "camaras_status.json"
 
 
 def _trabalho(cfg, fila):
-    if cfg.get("_foraDoAr"):  # câmara já fora do ar: os avisos dela não são falha da base (regra de 03/12/2026)
+    if cfg.get("_foraDoAr"):  # câmara já fora do ar: os avisos dela não são falha da base (regra de 02/12/2026)
         original = cd.log
         cd.log = lambda m: original(str(m).replace("⚠️", "ℹ️ [fonte fora do ar]"))
     try:

@@ -1930,9 +1930,9 @@ FIORILLI_CAMARAS = [
         "paramAno": "Ano",
         "temServidores": True,
         "portalOficial": "https://camarasonora.ms.gov.br/",
-        # 03/12/2026: testado de servidores no Brasil (2), nos EUA (2) e na Alemanha (check-host.net): conexão recusada em
+        # 02/12/2026: testado de servidores no Brasil (2), nos EUA (2) e na Alemanha (check-host.net): conexão recusada em
         # todos, enquanto o portal de Coxim, no mesmo provedor, abre. Não é bloqueio a estrangeiros: está fora do ar para todos.
-        "notaFonte": "O portal de transparência da Câmara de Sonora está fora do ar para qualquer pessoa, não só para o robô: em 03/12/2026 "
+        "notaFonte": "O portal de transparência da Câmara de Sonora está fora do ar para qualquer pessoa, não só para o robô: em 02/12/2026 "
                      "ele recusou a conexão quando testado de servidores no Brasil e no exterior.",
     },
     {
@@ -1971,7 +1971,7 @@ FIORILLI_CAMARAS = [
      "temServidores": True, "portalOficial": "https://camarapedrogomes.ms.gov.br/", "confirmado": "Câmara Municipal de Pedro Gomes; 10 de 10 vereadores no site"},
     {"cidade": "Selvíria", "urlBase": "http://45.186.221.158:5656/transparenciacm", "empresa": "9", "paramAno": "Ano",
      "temServidores": True, "portalOficial": "https://camaraselviria.ms.gov.br/", "confirmado": "Câmara Municipal de Selvíria; 9 de 9 vereadores no site"},
-    # 03/12/2026 — confirmadas pelo TSE (candidatos de 2024): o site da câmara não lista os vereadores (Iguatemi) ou o
+    # 02/12/2026 — confirmadas pelo TSE (candidatos de 2024): o site da câmara não lista os vereadores (Iguatemi) ou o
     # portal estava em outro endereço (Brasilândia). Nome da entidade nos registros = câmara; vereadores = eleitos/suplentes.
     {"cidade": "Iguatemi", "urlBase": "http://181.191.195.90:5656/transparenciacm", "empresa": "2", "paramAno": "Ano",
      "temServidores": True, "portalOficial": "https://www.camaraiguatemi.ms.gov.br/",
@@ -1989,7 +1989,8 @@ FIORILLI_FORA_DO_AR = [
     {"cidade": "Juti", "primeiraFalha": "2026-12-02", "urlBase": "http://177.73.104.96:5656/transparenciacm", "portalOficial": "https://camarajuti.ms.gov.br/"},
 ]
 
-# Verba indenizatória por vereador: nenhum portal Fiorilli das câmaras a separa (diagnóstico de 02/12/2026).
+# (02/12/2026) Texto antigo, ERRADO: o diagnóstico olhou o nome do elemento (vazio) e não o código; ver camaras_verba.py.
+# Mantido só como registro; não é mais usado.
 VERBA_NAO_VERIFICADA = ("não verificado: o portal de transparência desta câmara não separa verba indenizatória por vereador "
                         "(não há relatório próprio nem elemento de despesa que identifique o vereador)")
 
@@ -2098,6 +2099,11 @@ def coletar_camara_fiorilli(cfg):
                 "categoria": categoria,
                 "valor": valor,
                 "descricao": (r.get("PRODU") or "").strip()[:300] or None,
+                # 02/12/2026: número do empenho, código do elemento e pago/empenhado separados (verba por vereador)
+                "empenho": str(r.get("CODIGO") or "").strip() or None,
+                "elemento": str(r.get("ELEMENTO") or "").strip() or None,
+                "pago": round(_fiorilli_parse_valor(r.get("PAGO")), 2) if r.get("PAGO") not in (None, "") else None,
+                "empenhado": round(_fiorilli_parse_valor(r.get("EMPENHADO")), 2) if r.get("EMPENHADO") not in (None, "") else None,
             })
             por_categoria[categoria] = round(por_categoria.get(categoria, 0) + valor, 2)
             total_geral += valor
@@ -2127,7 +2133,10 @@ def coletar_camara_fiorilli(cfg):
     }
     if not tem_subsidio:
         data["notaFinanceiro"] = "O endpoint de folha de pagamento (subsídio) está indisponível nesta câmara no momento (erro do lado deles). Os valores mostrados são apenas diárias pagas."
-    data["naoVerificado"] = {"verbaIndenizatoria": VERBA_NAO_VERIFICADA}
+    # verba indenizatória por vereador: pelo CÓDIGO do elemento 3.3.90.93 com o vereador como favorecido (scripts/camaras_verba.py)
+    import camaras_verba as cvb
+    data["naoVerificado"] = ({"notasFiscais": "não verificado: " + cvb.TEXTO_NOTAS} if cvb.verba_por_vereador(data)
+                             else {"verbaIndenizatoria": cvb.TEXTO_SEM})
     if not tem_subsidio:
         data["naoVerificado"]["subsidio"] = ("não verificado: " + (cfg.get("motivoSemFolha") or
                                              "a folha de pagamento (subsídio) não respondeu no portal de transparência da câmara")

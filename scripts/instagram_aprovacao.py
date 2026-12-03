@@ -22,6 +22,7 @@ Uso (no workflow, com GH_TOKEN e GITHUB_REPOSITORY):
 """
 import json, os, subprocess, sys
 from datetime import date, datetime, timezone
+from zoneinfo import ZoneInfo
 from pathlib import Path
 
 ROOT = Path(__file__).parent.parent
@@ -44,7 +45,9 @@ def publicar_ligado():
 
 def em_aprovacao(hoje=None):
     ate = cfg().get("aprovacaoAte")
-    return bool(ate) and (hoje or date.today()) <= date.fromisoformat(ate)
+    # dia de Campo Grande, não o do runner (UTC): das 20h à meia-noite o UTC já está no dia seguinte (02/12/2026)
+    hoje = hoje or datetime.now(timezone.utc).astimezone(ZoneInfo("America/Campo_Grande")).date()
+    return bool(ate) and hoje <= date.fromisoformat(ate)
 
 
 def gh(*args, entrada=None):
