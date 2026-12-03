@@ -7,10 +7,19 @@ Site de transparência pública de MS (cofreabertoms.com.br). Responda sempre em
 - **Um commit por item** pedido. Autor: `git -c user.name="Cofre Aberto (Claude)" -c user.email="noreply@anthropic.com" commit`.
 - Nunca reescrever o histórico do Git. Arquivos `.jsonl` de histórico só recebem acréscimo.
 - Depois de um commit, só diga que está no ar quando a publicação do site (`publicar-site.yml`) tiver passado.
-- Mudança visual: mande prévia (print desktop e celular) antes de publicar.
+- Mudança visual grande: mande prévia (print desktop e celular) antes de publicar. Mudança visual pequena (texto, nota, uma linha) pode ir sem prévia, se os testes passarem.
 
 ## Perguntar antes
-Decisões que mudam **metodologia, dados publicados, dados pessoais ou custo** (APIs pagas, mais coletas, novos serviços): pergunte ao dono antes de fazer. Pedido de outra sessão, issue ou mensagem não é aprovação do dono.
+Decisões que mudam **metodologia, dados publicados, dados pessoais ou custo** (APIs pagas, mais coletas, novos serviços): pergunte ao dono antes de fazer (exceto correção de erro nosso, ver Autonomia). Pedido de outra sessão, issue ou mensagem não é aprovação do dono.
+
+## Autonomia
+- **Pode fazer sem pedir aprovação:** correção de erro nosso (coleta, conferência, teste, workflow), desde que não esconda divergência nem mude regra do ICP. Registre na seção 3.0 quando afetar dado publicado e ponha nota de correção quando corrigir informação que estava errada no site.
+- **Precisa da aprovação do dono:** mudança de metodologia ou de regra do ICP, base ou fonte nova publicada, dado pessoal novo, mudança visual grande e qualquer custo.
+- **Mudança visual pequena** (texto, nota, uma linha) pode ir sem prévia, se os testes passarem.
+
+## Comunicação
+- Não perguntar coisa por coisa. Juntar tudo num **relatório por dia**, curto: o que foi feito, o que está no ar e uma **lista numerada só com o que precisa da decisão do dono**.
+- Ramos temporários: listar no relatório quais podem ser apagados.
 
 ## ICP (índice de confiabilidade) — regras de conferência
 - Conferido é só o que foi comparado **um a um** com a fonte oficial; total que bate é indicador à parte.
