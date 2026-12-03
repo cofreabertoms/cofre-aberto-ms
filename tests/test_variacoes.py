@@ -9,6 +9,7 @@ Cofre Aberto MS — testes de variação, formato e exposição (rodam na coleta
                  código, dado corrompido, CPF ou divergência sem registro.)
   variação       compara com o retrato anterior (dados/monitoramento_historico.json): queda de registros > 10% ou do total
                  acumulado do ano > 2% = ERRO (no mesmo ano, o acumulado não cai); aumento > 60% de um dia para o outro = AVISO
+                 Total que é saldo (TOTAL_SALDO: obras em andamento): queda > 15% em um dia = ERRO, no lugar da regra do acumulado
   formato        cada conjunto tem os campos de que o site depende; se a fonte mudar o formato e um campo sumir = ERRO
   versões        meses já fechados (ano anterior do Governo de MS, meses do RREO com mais de 4 meses) não podem mudar
                  de uma versão para outra (git) sem aviso = AVISO
@@ -66,6 +67,33 @@ if not mon:
 
 # ── variação em relação ao retrato anterior ──
 hist = J("monitoramento_historico.json") or {}
+# Total que é SALDO, não soma do ano (aprovado pelo dono em 03/12/2026): obras que terminam saem dos "contratos em
+# andamento", então o total pode cair sem erro. Em vez de "o acumulado não cai" (2%), trava própria: queda > 15% de um
+# dia para o outro = ERRO (barra a publicação). A queda de registros (> 10%) e o aviso de alta (> 60%) continuam.
+TOTAL_SALDO = {"obras": "valor dos contratos de obra em andamento"}
+QUEDA_MAX_SALDO = 0.15
+
+
+def variacao_total(fid, t0, t1, mesmo_ano):
+    """("erro" | "aviso" | "ok", texto) da variação do total de uma base entre dois retratos seguidos."""
+    if fid in TOTAL_SALDO:
+        if t1 < t0 * (1 - QUEDA_MAX_SALDO):
+            return "erro", (f"{fid}: saldo ({TOTAL_SALDO[fid]}) caiu de {t0:,.2f} para {t1:,.2f} ({(t1 / t0 - 1) * 100:.1f}%) "
+                            f"em um dia — mais de {QUEDA_MAX_SALDO:.0%}")
+    elif mesmo_ano and t1 < t0 * 0.98:
+        return "erro", f"{fid}: total acumulado caiu de {t0:,.2f} para {t1:,.2f} ({(t1 / t0 - 1) * 100:.1f}%) — no mesmo ano o acumulado não deveria cair"
+    if t1 > t0 * 1.6:
+        return "aviso", f"{fid}: total subiu de {t0:,.2f} para {t1:,.2f} (+{(t1 / t0 - 1) * 100:.0f}%) em um dia — conferir"
+    return "ok", f"total {fid}"
+
+
+# autoteste da regra (caso real de 03/12/2026: três obras terminaram e o saldo caiu 2,0%)
+for _args, _esperado in [(("obras", 7970938291.12, 7810112091.25, True), "ok"),       # saldo: queda normal
+                         (("obras", 100e6, 84e6, True), "erro"),                      # saldo: queda > 15% barra
+                         (("obras", 100e6, 170e6, True), "aviso"),                    # saldo: alta > 60% avisa
+                         (("governo-ms", 7970938291.12, 7810112091.25, True), "erro")]:  # acumulado: queda > 2% barra
+    if variacao_total(*_args)[0] != _esperado:
+        erros.append(f"autoteste da variação do total: {_args} deveria dar {_esperado}")
 datas = sorted(hist)
 if len(datas) >= 2:
     hoje, ant = hist[datas[-1]], hist[datas[-2]]
@@ -82,12 +110,8 @@ if len(datas) >= 2:
                 ok(f"registros {fid}")
         t1, t0 = h.get("total"), a.get("total")
         if isinstance(t1, (int, float)) and isinstance(t0, (int, float)) and t0 > 1000:
-            if mesmo_ano and t1 < t0 * 0.98:
-                erros.append(f"{fid}: total acumulado caiu de {t0:,.2f} para {t1:,.2f} ({(t1 / t0 - 1) * 100:.1f}%) — no mesmo ano o acumulado não deveria cair")
-            elif t1 > t0 * 1.6:
-                avisos.append(f"{fid}: total subiu de {t0:,.2f} para {t1:,.2f} (+{(t1 / t0 - 1) * 100:.0f}%) em um dia — conferir")
-            else:
-                ok(f"total {fid}")
+            nivel, msg = variacao_total(fid, t0, t1, mesmo_ano)
+            {"erro": erros, "aviso": avisos}.get(nivel, oks).append(msg)
 else:
     avisos.append("histórico do monitoramento com menos de 2 retratos — a comparação de variação começa na próxima coleta")
 
