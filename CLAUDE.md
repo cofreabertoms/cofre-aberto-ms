@@ -20,6 +20,7 @@ Decisões que mudam **metodologia, dados publicados, dados pessoais ou custo** (
 ## Comunicação
 - Não perguntar coisa por coisa. Juntar tudo num **relatório por dia**, curto: o que foi feito, o que está no ar e uma **lista numerada só com o que precisa da decisão do dono**.
 - Ramos temporários: listar no relatório quais podem ser apagados.
+- O relatório do dia sai às **18h (horário de Campo Grande)**, mesmo que nada precise de decisão. Fora desse horário, só chamar o dono se algo estiver **quebrado no ar** (site fora, coleta parada, dado errado publicado).
 
 ## ICP (índice de confiabilidade) — regras de conferência
 - Conferido é só o que foi comparado **um a um** com a fonte oficial; total que bate é indicador à parte.
