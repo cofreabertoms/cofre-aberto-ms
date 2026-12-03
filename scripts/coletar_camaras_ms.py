@@ -32,9 +32,14 @@ STATUS = cd.DADOS / "camaras_status.json"
 
 
 def _trabalho(cfg, fila):
+    original = cd.log
     if cfg.get("_foraDoAr"):  # câmara já fora do ar: os avisos dela não são falha da base (regra de 02/12/2026)
-        original = cd.log
         cd.log = lambda m: original(str(m).replace("⚠️", "ℹ️ [fonte fora do ar]"))
+    else:
+        # câmara que não devolveu nada nesta coleta fica "sem resposta" e entra na cobertura da nota (regra de 02/12/2026):
+        # a linha "Nenhum dado coletado… mantendo dados anteriores" não é falha da base inteira. Os avisos de cada parte do
+        # portal (diárias, folha…) continuam como ⚠️ (contam como aviso). Corrigido em 03/12/2026 (Jardim derrubou a base).
+        cd.log = lambda m: original(str(m).replace("⚠️ Nenhum dado coletado", "ℹ️ [sem resposta] Nenhum dado coletado"))
     try:
         d = cd.coletar_camara_fiorilli(cfg)
         if d:
@@ -145,6 +150,8 @@ def main():
         cd.log(f"Câmara de {cfg['cidade']}: {r['status']} — {r['motivo']}")
     STATUS.write_text(json.dumps({"geradoEm": agora, "tempoMaximoPorCamara": TEMPO_MAX, "camaras": out}, ensure_ascii=False, indent=1), encoding="utf-8")
     n_ok = sum(1 for v in out.values() if v["status"] == "ok")
+    if cd.FIORILLI_CAMARAS and not n_ok:  # nenhuma câmara respondeu: aí sim é falha da base (não é uma câmara sem resposta)
+        print("❌ nenhuma câmara Fiorilli respondeu nesta coleta — a coleta da base falhou; dados anteriores mantidos")
     print(f"✅ câmaras Fiorilli: {n_ok} coletadas de {len(cd.FIORILLI_CAMARAS)}; {len(cd.FIORILLI_FORA_DO_AR)} fora do ar testadas")
 
 

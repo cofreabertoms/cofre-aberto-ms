@@ -51,5 +51,48 @@ check(st["coxim"]["situacao"] == "fora_do_ar", f"7+ dias sem resposta: fora do a
 st = rodar("2026-12-11T00:40:00", set())
 check(st["coxim"]["situacao"] == "no_ar" and not st["coxim"]["semRespostaDesde"], "portal voltou: volta a no ar sozinha")
 check(st["jaraguari"]["situacao"] == "fora_do_ar" and st["jaraguari"]["semRespostaDesde"] == "2026-12-02", "nunca coletada: fora do ar a partir da 1ª falha (02/12)")
+
+# ── 03/12/2026: câmara na 1ª falha ("sem resposta", como Jardim) não derruba a base; nenhuma câmara no ar, sim ──
+import contextlib, io, queue  # noqa: E402
+import registrar_execucao as rx  # noqa: E402
+
+
+def estado_do_log(saida):
+    """Estado da base camaras-ms pelo mesmo leitor de logs do ICP (registrar_execucao)."""
+    texto = "2026-12-03T04:40:00.0Z ##[group]Run python3 scripts/coletar_camaras_ms.py\n" + "".join(
+        f"2026-12-03T04:41:{i % 60:02d}.0Z {l}\n" for i, l in enumerate(saida.splitlines()))
+    an = rx.analisar_log(texto)
+    estado, _ = rx.classificar({"conclusion": "success", "status": "completed", "steps": []}, "ok", an)
+    return rx.estado_bases("coletar_camaras_ms", estado, an, {})["camaras-ms"]
+
+
+def jardim_sem_resposta(cfg):  # o que o coletor escreve quando o portal não responde (log real de 03/12/2026)
+    m.cd.log(f"  ⚠️ Diárias indisponível para {cfg['cidade']}: HTTPConnectionPool(host='x', port=8079): Max retries exceeded")
+    m.cd.log(f"  ⚠️ Nenhum dado coletado para {cfg['cidade']} — mantendo dados anteriores")
+    return None
+
+
+log_original, coletor_original = m.cd.log, m.cd.coletar_camara_fiorilli
+try:
+    m.cd.coletar_camara_fiorilli = jardim_sem_resposta
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        m.cd.log = log_original
+        m._trabalho({"cidade": "Jardim"}, queue.Queue())
+    saida = buf.getvalue()
+    check("ℹ️ [sem resposta] Nenhum dado coletado para Jardim" in saida, "1ª falha: a linha de 'nenhum dado' sai como informação (ℹ️)")
+    check("⚠️ Diárias indisponível para Jardim" in saida, "1ª falha: o aviso da parte do portal continua visível (⚠️)")
+    e = estado_do_log(saida)
+    check(e not in rx.RUIM, f"1ª falha de uma câmara não derruba a base (estado: {e})")
+    bruto = ("⚠️ Diárias indisponível para Jardim: Max retries exceeded\n"
+             "⚠️ Nenhum dado coletado para Jardim — mantendo dados anteriores\n")
+    check(estado_do_log(bruto) in rx.RUIM, "sem a correção, as mesmas linhas derrubariam a base (o teste distingue os casos)")
+finally:
+    m.cd.log, m.cd.coletar_camara_fiorilli = log_original, coletor_original
+buf = io.StringIO()
+with contextlib.redirect_stdout(buf):
+    rodar("2026-12-12T00:40:00", {m.cd._slug(c["cidade"]) for c in m.cd.FIORILLI_CAMARAS})
+e = estado_do_log(buf.getvalue())
+check(e in rx.RUIM, f"nenhuma câmara respondeu: continua falha da base (estado: {e})")
 print(f"{'✅' if not erros else '❌'} {ok} checagens OK · {len(erros)} erros")
 sys.exit(1 if erros else 0)
