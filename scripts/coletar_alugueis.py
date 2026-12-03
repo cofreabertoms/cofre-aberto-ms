@@ -26,6 +26,7 @@ from pathlib import Path
 import requests
 
 import pncp_limite as pl  # noqa: E402  (limite adaptativo de consultas simultâneas ao PNCP)
+import pncp_meses as pm  # noqa: E402  (rodízio dos meses lidos, desde 03/12/2026)
 
 DADOS = Path(__file__).parent.parent / "dados"
 SAIDA, CACHE = DADOS / "alugueis.json", DADOS / "alugueis_cache.json"
@@ -165,7 +166,9 @@ def listar(ini, fim, mod):
                 pl.esperar(espera)
         if d is None:
             MOTIVOS[mes] = f"modalidade {mod}, página {p}: {motivo}" + (" (depois de 2 repetições)" if motivo in ("timeout",) or (motivo or "").startswith(("HTTP 5", "HTTP 429")) else "")
-            print(f"  ⚠️ PNCP {mes}: {MOTIVOS[mes]}")
+            # tempo do passo esgotado é o limite do rodízio (o mês fica para a próxima coleta), não erro do PNCP; a falha da
+            # base, quando houver, sai no resumo do fim (mês atrasado)
+            print(f"  {'ℹ️' if motivo == 'tempo do passo esgotado' else '⚠️'} PNCP {mes}: {MOTIVOS[mes]}")
             return out, False
         out += d.get("data") or []
         if p >= (d.get("totalPaginas") or 1):
@@ -185,20 +188,28 @@ def locador(c):
 
 
 def pncp(cache):
-    meses, ini = [], date(ANO, 1, 1)
-    while ini <= HOJE:
-        fim = min(HOJE, date(ini.year + (ini.month == 12), ini.month % 12 + 1, 1) - timedelta(days=1))
-        meses.append((ini, fim))
-        ini = fim + timedelta(days=1)
+    """Rodízio dos meses (pncp_meses): mês atual e anterior todo dia, os mais novos primeiro; meses fechados por leitura
+    completa mais antiga. Mês sem leitura completa nesta coleta fica com as contratações da coleta anterior; só é falha
+    se estiver atrasado (mês atual/anterior, ou fechado sem leitura completa há mais de 7 dias)."""
+    meses = pm.meses_do_ano(HOJE)
+    estado = cache.setdefault("_meses", {})
     lidos, falhos = [], set()
-    tarefas = [(i, f, m) for i, f in meses for m in (8, 9)]
+    tarefas = [(i, f, m) for i, f in pm.ordem(meses, estado, HOJE) for m in (8, 9)]
+    print("  ordem de leitura: " + ", ".join(dict.fromkeys(pm.chave(i) for i, _, _ in tarefas)))
     with ThreadPoolExecutor(4) as ex:
         for (i, f, m), (r, completo) in zip(tarefas, ex.map(lambda a: listar(*a), tarefas)):
             lidos += r
             if not completo:
                 falhos.add(i.strftime("%Y-%m"))
-    if falhos:
-        print(f"⚠️ PNCP não respondeu todas as páginas de {', '.join(sorted(falhos))} — esses meses ficam com os dados da coleta anterior")
+    sit = pm.atualizar(estado, {pm.chave(i) for i, _ in meses} - falhos, MOTIVOS, meses, HOJE)
+    atrasados = sorted(m for m, x in sit.items() if x == "atrasado")
+    em_dia = sorted(m for m, x in sit.items() if x == "em_dia")
+    if em_dia:
+        print("ℹ️ meses fechados fora da leitura de hoje, em dia no rodízio (última leitura completa há até 7 dias): "
+              + ", ".join(f"{m} (lido em {estado[m]['lidoEm']})" for m in em_dia))
+    if atrasados:
+        print(f"⚠️ PNCP: leitura incompleta de {', '.join(atrasados)} ({'; '.join(sorted({MOTIVOS.get(m) or 'sem motivo' for m in atrasados}))}) "
+              "— esses meses ficam com os dados da coleta anterior")
     alvo = {}
     for x in lidos:
         amp = (x.get("amparoLegal") or {}).get("codigo")
@@ -230,7 +241,7 @@ def pncp(cache):
     mantidos = [c for c in anteriores if c.get("id") not in alvo and (c.get("data") or "")[:7] in falhos]
     if mantidos:
         print(f"  {len(mantidos)} contratações da coleta anterior mantidas (meses incompletos)")
-    return novos + mantidos, sorted(falhos)
+    return novos + mantidos, atrasados, pm.resumo_publico(estado, sit)
 
 
 def main():
@@ -279,7 +290,7 @@ def main():
     datas = sorted(r.get("data") for r in pag if r.get("data"))
 
     # Estado e interior (PNCP)
-    contr, falhos = pncp(cache)
+    contr, falhos, meses_lidos = pncp(cache)
     CACHE.write_text(json.dumps(cache, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     for c in contr:
         l = c.pop("locador") or {}
@@ -305,7 +316,8 @@ def main():
                  "estado": {"total": round(sum(c["valor"] or 0 for c in est), 2), "contratacoes": len(est)},
                  "municipios": {"total": round(sum(c["valor"] or 0 for c in mun), 2), "contratacoes": len(mun)},
                  "porCidade": sorted(({**a, "valor": round(a["valor"], 2)} for a in por_cidade.values()), key=lambda a: -a["valor"]),
-                 "mesesIncompletos": falhos, "motivosMesesIncompletos": {m: MOTIVOS.get(m) for m in falhos}, "lista": contr},
+                 "mesesIncompletos": falhos, "motivosMesesIncompletos": {m: MOTIVOS.get(m) for m in falhos},
+                 "meses": meses_lidos, "lista": contr},
         "comVinculo": len(com_vinc)}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print("  " + pl.resumo())
     print(f"✅ alugueis.json — Prefeitura de CG {brl(sum(a['valor'] for a in lista_pref))} a {len(lista_pref)} locadores; "
