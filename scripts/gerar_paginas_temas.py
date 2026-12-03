@@ -77,6 +77,8 @@ def painel(aba, texto="Ver tudo no painel"):
 
 
 def links_relacionados(atual):
+    if atual == "/apoie/":  # 03/12/2026: a /apoie/ fica sem o "Veja também" (as outras páginas continuam com ele, pelo SEO).
+        return ""           # O menu das páginas soltas não depende disto: é montado do mapa do rodapé (nav.mapa-site, embutido.js).
     itens = [(u, t) for u, t in TEMAS + PERGUNTAS if u != atual]
     return "<h2>Veja também</h2><div class='relacionadas'>" + "".join(f"<div><a href='{u}'>{e(t)}</a></div>" for u, t in itens) + "</div>"
 
