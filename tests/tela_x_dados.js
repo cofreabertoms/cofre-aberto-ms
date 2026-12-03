@@ -22,7 +22,10 @@ const num = t => { // "R$ 21,2 bi" / "R$ 1.234,56" / "2.450" → número (ou int
   p.on("pageerror", e => erros.push("JS: " + e.message));
   const confere = async (aba, sel, esperado, rotulo) => {
     await p.goto(BASE + "cofre-aberto-ms.html#aba=" + aba);
-    await p.waitForFunction(s => { const e = document.querySelector(s); return e && /\d/.test(e.textContent); }, sel, { timeout: 20000 }).catch(() => {});
+    // espera o número de verdade: algumas abas mostram "R$ 0,00" por um instante, antes de o arquivo de dados carregar
+    // (corrigido em 03/12/2026: o teste lia esse zero provisório na aba Prefeitura CG)
+    await p.waitForFunction(([s, zero]) => { const e = document.querySelector(s); return e && (zero ? /\d/ : /[1-9]/).test(e.textContent); },
+                            [sel, esperado === 0], { timeout: 20000 }).catch(() => {});
     const t = await p.$eval(sel, e => e.textContent).catch(() => null);
     const n = num(t);
     if (!n) { erros.push(`${rotulo}: tela sem número ("${t}")`); return; }
