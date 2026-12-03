@@ -1,16 +1,15 @@
 {
- "geradoEm": "2026-12-02T00:41:04",
+ "geradoEm": "2026-12-03T00:40:33",
  "contracheques": 92796,
  "orgaos": 44,
  "mesesCompetencia": [
-  "2026-08",
   "2026-09",
   "2026-10",
   "2026-11"
  ],
- "alertas": 41,
+ "alertas": 40,
  "porTipo": {
-  "faixa": 41
+  "faixa": 40
  },
  "naoAplicadas": {
   "total_externo do Governo do Estado": "a API pública do Estado não expõe a despesa por elemento 3.1.90.xx por mês",
@@ -426,18 +425,17 @@
   "TRT24 — Justiça do Trabalho": {
    "checagens": [
     "duplicidade",
-    "estorno_x_teto",
     "faixa",
     "liquido",
     "rubricas",
     "total_externo",
     "variacao"
    ],
-   "alertas": 1,
+   "alertas": 0,
    "totalExterno": {
-    "site": 5772655.44,
-    "fonte": 5772655.44,
-    "fonteUrl": "https://dadosjusbr.org/orgao/trt24/2026/8",
+    "site": 5016227.06,
+    "fonte": 5016227.06,
+    "fonteUrl": "https://dadosjusbr.org/orgao/trt24/2026/9",
     "resultado": "confere"
    }
   }
