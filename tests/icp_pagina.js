@@ -39,7 +39,7 @@ const norm = t => (t || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase
     if (txt.includes(`Nível ${x.nivel}`) && txt.includes(esperado)) evidOk++;
     else ok(`evidência na tela de ${x.id}`, false, `tela "${txt.trim()}" x esperado nível ${x.nivel} · ${esperado}`);
   }
-  ok("nível e cobertura na tabela = dados (23 bases)", evidOk === bases.length, `${evidOk}/${bases.length}`);
+  ok("nível e cobertura na tabela = dados (todas as bases)", evidOk === bases.length, `${evidOk}/${bases.length}`);
   // 02/12/2026: o bloco de resumo do topo (texto "O que esta nota significa", números grandes e faixa "Painel") saiu da
   // página. A nota geral continua no topo; a situação de cada base (falha, divergência, problema crítico) continua na tabela
   // e na lista "Problemas que a média não esconde".

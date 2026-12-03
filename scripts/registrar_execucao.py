@@ -46,7 +46,8 @@ WORKFLOW = "atualizar.yml"
 # job do workflow → bases do ICP que ele coleta
 JOB_BASES = {
     "coletar_dados": ["deputados", "deputados-estaduais", "senadores", "prefeitura", "camaras-ms", "senado-brasil"],
-    "coletar_camaras_ms": ["camaras-ms"],   # câmaras Fiorilli (job próprio desde 02/12/2026); Dourados (SAPL) segue em coletar_dados
+    "coletar_camaras_ms": ["camaras-ms"],
+    "coletar_prefeituras_ms": ["prefeituras-ms"],   # prefeituras do interior (job próprio desde 03/12/2026)   # câmaras Fiorilli (job próprio desde 02/12/2026); Dourados (SAPL) segue em coletar_dados
     "coletar_verba_camara": ["camara"],
     "coletar_contratos_cg": ["contratos-cg", "shows", "alugueis"],
     "coletar_governo_ms": ["governo-ms", "obras"],
@@ -59,6 +60,7 @@ JOB_BASES = {
 # aparece (a última linha comum com palavra-chave antes dela, no mesmo passo — ex.: "Coletando Câmara Municipal de Jardim…");
 # (3) sem nenhuma das duas, vale para todas as bases do job
 BASE_TXT = [("camara", r"relatórios|Câmara Municipal de Campo Grande|45\.225\.6\.93|gabinete|verba indenizat"),
+            ("prefeituras-ms", r"[Pp]refeitura de (?!Campo Grande)|[Pp]refeituras|prefeituras/"),
             ("camaras-ms", r"Sonora|[Cc]âmara (Municipal )?de (?!Campo Grande)|[Cc]âmaras|camaras/|Fiorilli|SAPL"),
             ("judiciario", r"TJMS|TRT|TRE"), ("supersalarios", r"teto|supersal|zerados"), ("prefeitura", r"Prefeitura|SIG"),
             ("governo-ms", r"Estado|sgi\.ms|primeiroEscalao|transpfolha"), ("emendas", r"emendas|CGU"), ("deputados-estaduais", r"ALEMS|Assembleia"),

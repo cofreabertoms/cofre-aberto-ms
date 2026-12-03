@@ -220,6 +220,27 @@ def rodar(D: Path, checa, igual, soma):
             rep.append((Path(f).stem, r[:2]))
     checa("camaras-ms: nenhum vereador repetido na mesma câmara", not rep, f"repetidos: {rep[:3]}")
 
+    # ── Prefeituras do interior (03/12/2026) ──
+    pref = []
+    for f in sorted(glob.glob(str(D / "prefeituras" / "*.json"))):
+        try:
+            pref.append((Path(f).stem, json.load(open(f, encoding="utf-8"))))
+        except Exception:
+            continue
+    if pref:
+        sem = [s for s, p in pref if not p.get("cidade") or not p.get("ibge") or not isinstance(p.get("despesas"), dict)]
+        checa("prefeituras-ms: campos obrigatórios em toda prefeitura (cidade, IBGE e despesas)", not sem, f"sem campo: {sem[:3]}")
+        tot = [s for s, p in pref if not igual(soma(x.get("empenhado") for x in (p.get("despesas") or {}).get("lista") or []),
+                                                 (p.get("despesas") or {}).get("totalEmpenhado"))]
+        checa("prefeituras-ms: total empenhado = soma dos empenhos", not tot, f"diferem: {tot[:3]}")
+        cnt = [s for s, p in pref if len((p.get("despesas") or {}).get("lista") or []) != (p.get("despesas") or {}).get("empenhos")]
+        checa("prefeituras-ms: número de empenhos = registros da lista", not cnt, f"diferem: {cnt[:3]}")
+        rep_e = [(s, r[:2]) for s, p in pref if (r := repetidos([(x.get("empenho"), x.get("data")) for x in (p.get("despesas") or {}).get("lista") or []
+                                                                 if x.get("empenho")]))]
+        checa("prefeituras-ms: nenhum empenho repetido (número e data)", not rep_e, f"repetidos: {rep_e[:3]}", "aviso")
+        fut = [s for s, p in pref if futuras(x.get("data") for x in (p.get("despesas") or {}).get("lista") or [])]
+        checa("prefeituras-ms: nenhuma data de empenho no futuro", not fut, f"com data futura: {fut[:3]}")
+
     # ── Judiciário (TJMS) ──
     tj = J("tjms_magistrados.json")
     if tj:
