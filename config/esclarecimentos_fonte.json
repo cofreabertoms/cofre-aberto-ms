@@ -1,5 +1,5 @@
 {
- "_leia": "Pedidos de esclarecimento a uma fonte sobre divergência entre publicações oficiais (por órgão e mês). Quando há pedido, o selo \"diverge da fonte original\" de Supersalários acrescenta \"pedido de esclarecimento em preparação\" enquanto \"protocolo\" estiver vazio, e \"pedido de esclarecimento enviado (protocolo nº X)\" quando o protocolo for preenchido. Atualize com o protocolo e a resposta quando houver; a fonte principal só é reavaliada depois da resposta. Desde 03/12/2026 o arquivo registra também divergências de outras bases (campo \"base\"); nelas o número publicado continua o da fonte que o site usa e a divergência continua visível no ICP — o registro só documenta o caso e o pedido.",
+ "_leia": "Pedidos de esclarecimento a uma fonte sobre divergência entre publicações oficiais (por órgão e mês). Quando há pedido, o selo \"diverge da fonte original\" de Supersalários acrescenta \"pedido de esclarecimento em preparação\" enquanto \"protocolo\" estiver vazio, e \"pedido de esclarecimento enviado (protocolo nº X)\" quando o protocolo for preenchido. Atualize com o protocolo e a resposta quando houver; a fonte principal só é reavaliada depois da resposta. Desde 03/12/2026 o arquivo registra também divergências de outras bases (campo \"base\"); nelas o número publicado continua o da fonte que o site usa e a divergência continua visível no ICP — o registro só documenta o caso e o pedido. Câmaras do interior (base \"camaras-ms\", orgaoId \"camara:<cidade>\"): divergência entre o portal da câmara e a declaração mensal ao Tesouro (MSC, SICONFI) no empenhado por tipo de despesa; \"assunto\" é o texto mostrado na página da câmara enquanto o mês da conferência for o do registro (\"mes\"); o site reproduz o portal e não afirma qual dos dois números está certo.",
  "pedidos": [
   {
    "orgaoId": "trt24",
@@ -41,6 +41,61 @@
    "pedidoPor": null,
    "protocolo": null,
    "resposta": null
+  },
+  {
+   "base": "camaras-ms",
+   "mes": "10/2026",
+   "registradoEm": "2026-12-03",
+   "pedidoPor": null,
+   "protocolo": null,
+   "resposta": null,
+   "orgaoId": "camara:sidrolandia",
+   "item": "Câmara Municipal de Sidrolândia · empenhado de janeiro a outubro de 2026 · portal R$ 16.737.469,23 × Tesouro R$ 14.167.266,55",
+   "assunto": "Em janeiro os dois batiam. Até outubro, o portal da câmara soma R$ 2,57 milhões a mais em empenhos do que a declaração ao Tesouro. Sinal de atenção: na própria declaração ao Tesouro, o empenhado acumulado do ano cai de R$ 13,55 milhões (maio) para R$ 9,53 milhões (junho), o que não deveria acontecer, porque um valor acumulado no ano só cresce; de março a maio a declaração repete o mesmo valor."
+  },
+  {
+   "base": "camaras-ms",
+   "mes": "10/2026",
+   "registradoEm": "2026-12-03",
+   "pedidoPor": null,
+   "protocolo": null,
+   "resposta": null,
+   "orgaoId": "camara:chapadao-do-sul",
+   "item": "Câmara Municipal de Chapadão do Sul · empenhado de janeiro a outubro de 2026 · portal R$ 14.208.385,55 × Tesouro R$ 15.494.379,74",
+   "assunto": "Bate de janeiro a setembro; em outubro o Tesouro tem R$ 1,29 milhão a mais. Mesmo contando tudo o que o portal publicou até 02/12/2026, o portal ainda soma R$ 345 mil a menos — por exemplo, R$ 394 mil em equipamentos e material permanente que só aparecem na declaração ao Tesouro."
+  },
+  {
+   "base": "camaras-ms",
+   "mes": "10/2026",
+   "registradoEm": "2026-12-03",
+   "pedidoPor": null,
+   "protocolo": null,
+   "resposta": null,
+   "orgaoId": "camara:amambai",
+   "item": "Câmara Municipal de Amambai · empenhado de janeiro a outubro de 2026 · portal R$ 8.163.112,80 × Tesouro R$ 8.340.099,33",
+   "assunto": "Bate de janeiro a setembro; em outubro o Tesouro tem R$ 177 mil a mais (diárias, material de consumo, serviços de tecnologia e obras). Mesmo contando tudo o que o portal publicou até 01/12/2026, o portal ainda soma R$ 26 mil a menos."
+  },
+  {
+   "base": "camaras-ms",
+   "mes": "10/2026",
+   "registradoEm": "2026-12-03",
+   "pedidoPor": null,
+   "protocolo": null,
+   "resposta": null,
+   "orgaoId": "camara:aquidauana",
+   "item": "Câmara Municipal de Aquidauana · empenhado de janeiro a outubro de 2026 · portal R$ 9.669.067,89 × Tesouro R$ 9.745.320,15",
+   "assunto": "A diferença é de R$ 76.252,26 desde abril. O portal registra três anulações de empenho de pessoal (fevereiro, março e abril; R$ 79.252,26 no total) que não aparecem descontadas na declaração ao Tesouro, e R$ 3.000,00 a mais em diárias de março. Além disso, R$ 55.354,78 de encargos patronais têm classificação diferente nos dois (isso não muda a soma)."
+  },
+  {
+   "base": "camaras-ms",
+   "mes": "10/2026",
+   "registradoEm": "2026-12-03",
+   "pedidoPor": null,
+   "protocolo": null,
+   "resposta": null,
+   "orgaoId": "camara:brasilandia",
+   "item": "Câmara Municipal de Brasilândia · empenhado de janeiro a outubro de 2026 · obrigações patronais: portal R$ 731.600,00 × Tesouro R$ 731.600,04",
+   "assunto": "Diferença de R$ 0,04 nas obrigações patronais (portal R$ 731.600,00; Tesouro R$ 731.600,04). Todos os outros tipos de despesa batem. Pela regra do site, qualquer diferença é divergência."
   }
  ]
 }
