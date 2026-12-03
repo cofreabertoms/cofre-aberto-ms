@@ -57,7 +57,7 @@ check(not ruins, f"endereços antigos: página curta noindex, com o link da Câm
 sys.path.insert(0, str(ROOT / "scripts"))
 from datetime import date  # noqa: E402
 import gerar_paginas_parlamentares as gp  # noqa: E402
-cs = json.load(open(ROOT / "config" / "correcoes_paginas.json", encoding="utf-8"))["correcoes"]
+cs = [c for c in json.load(open(ROOT / "config" / "correcoes_paginas.json", encoding="utf-8"))["correcoes"] if c.get("grupo") == "federal"]  # as outras notas (câmaras) têm teste próprio
 check(len(cs) == 8 and all(c["ate"] == "2027-02-24" and c["para"] > c["de"] for c in cs), "8 correções, até 24/02/2027 (90 dias)")
 for c in cs:
     url = fed.get(f"federal|{c['nome']}")
