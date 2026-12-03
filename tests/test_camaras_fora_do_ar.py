@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cofre Aberto MS — regra de fonte fora do ar das câmaras (03/12/2026), sem rede.
+"""Cofre Aberto MS — regra de fonte fora do ar das câmaras (02/12/2026), sem rede.
 
 Simula coletas: câmara que falha fica "sem resposta" desde a última coleta que funcionou; com 7+ dias seguidos vira
 "fora do ar"; quando volta a responder, volta a "no ar" sozinha; câmara só testada (nunca coletada) segue a mesma regra

@@ -2422,17 +2422,25 @@ function labelEstimativaAnual() {
   const n = mesesDesdeJaneiro();
   return `jan-${MESES_ABREV_CURTO[n - 1]}/${new Date().getFullYear()}`;
 }
+// Datas do site no horário de Campo Grande (02/12/2026). Os robôs gravam hora local de Campo Grande sem fuso
+// ("2026-12-02T00:37:26"): essas aparecem como estão. Datas com fuso (Z ou -04:00) são convertidas para Campo Grande,
+// não para o fuso de quem abre a página.
+const FUSO_CG = "America/Campo_Grande";
+const temFuso = iso => /(?:Z|[+-]\d{2}:?\d{2})$/i.test(String(iso));
+const fusoCG = iso => temFuso(iso) ? { timeZone: FUSO_CG } : {};
+// dia de hoje (ou de N dias atrás) em Campo Grande, AAAA-MM-DD
+const diaCG = (diasAtras = 0) => new Date(Date.now() - diasAtras * 864e5).toLocaleDateString("sv-SE", { timeZone: FUSO_CG });
 function formatDate(iso) {
   if (!iso) return "—";
   if (/^\d{4}-\d{2}-\d{2}$/.test(iso)) {
     const [a, m, d] = iso.split("-");
     return `${d}/${m}/${a}`;
   }
-  return new Date(iso).toLocaleDateString("pt-BR");
+  return new Date(iso).toLocaleDateString("pt-BR", fusoCG(iso));
 }
 function formatDateTime(iso) {
   if (!iso) return "—";
-  return new Date(iso).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
+  return new Date(iso).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit", ...fusoCG(iso) });
 }
 function progressBar(pct, variant = "") {
   const clamped = Math.max(0, Math.min(100, pct));
@@ -4982,7 +4990,7 @@ function renderAlertasContratos(d) {
   let tipo = "", limite = 8;
   // "novo" = apareceu nos últimos 7 dias, sem contar o primeiro dia (quando todos foram registrados de uma vez)
   const base = lista.reduce((m, a) => a.vistoEm < m ? a.vistoEm : m, "9999");
-  const recente = new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10);
+  const recente = diaCG(7);
   filtros.innerHTML = `<button class="active" data-t="">Todos (${lista.length})</button>` +
     tipos.map(([t, n]) => `<button data-t="${t}" title="${escHTML(crit[t] || "")}">${escHTML((lista.find(a => a.tipo === t) || {}).rotulo || t)} (${n})</button>`).join("");
   const desenhar = () => {
@@ -5642,12 +5650,13 @@ carregarJSON("dados/resumo_capa.json").then(d => { if (d) renderCapa(d); });
 function renderAtividade(a) {
   const n = v => (v || 0).toLocaleString("pt-BR");
   const ult = a.ultimaAtualizacao ? new Date(a.ultimaAtualizacao) : null;
-  const hoje = new Date(), ontem = new Date(Date.now() - 864e5);
-  const dia = !ult ? "—" : ult.toDateString() === hoje.toDateString() ? "hoje" : ult.toDateString() === ontem.toDateString() ? "ontem" : formatDate(a.ultimaAtualizacao.slice(0, 10));
-  const hora = ult ? ult.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }) : "";
+  const diaUlt = ult ? (temFuso(a.ultimaAtualizacao) ? ult.toLocaleDateString("sv-SE", { timeZone: FUSO_CG }) : a.ultimaAtualizacao.slice(0, 10)) : "";
+  const dia = !ult ? "—" : diaUlt === diaCG() ? "hoje" : diaUlt === diaCG(1) ? "ontem" : formatDate(diaUlt);
+  const hora = ult ? ult.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit", ...fusoCG(a.ultimaAtualizacao) }) : "";
   // "hoje" só quando a contagem é mesmo de hoje; senão, a data da coleta que trouxe as notas
   const ger = a.geradoEm ? new Date(a.geradoEm) : ult;
-  const rotDia = !ger ? "" : ger.toDateString() === hoje.toDateString() ? "hoje" : ger.toDateString() === ontem.toDateString() ? "ontem" : "em " + formatDate(a.geradoEm.slice(0, 10));
+  const diaGer = ger ? (temFuso(a.geradoEm) ? ger.toLocaleDateString("sv-SE", { timeZone: FUSO_CG }) : a.geradoEm.slice(0, 10)) : "";
+  const rotDia = !ger ? "" : diaGer === diaCG() ? "hoje" : diaGer === diaCG(1) ? "ontem" : "em " + formatDate(diaGer);
   const sinc = document.getElementById("sinc");
   sinc.innerHTML = `<span class="vivo"><i></i>Atualizado</span>
     <span>Última coleta <b>${dia}${hora ? " às " + hora : ""}</b></span>
@@ -5853,7 +5862,7 @@ function renderAuditoria(d) {
   document.getElementById("au-data").textContent = d.ultimaAtualizacao ? formatDate(d.ultimaAtualizacao.slice(0, 10)) : "—";
   const filtros = document.getElementById("au-filtros"), caixa = document.getElementById("au-sinais"), mais = document.getElementById("au-mais");
   const base = lista.reduce((m, a) => a.vistoEm < m ? a.vistoEm : m, "9999");
-  const recente = new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10);
+  const recente = diaCG(7);
   let teste = "", limite = 10;
   const completar = acao => { const fn = window._auCompleta; window._auCompleta = null; mais.textContent = "Carregando todos os sinais…"; fn().then(() => acao && acao()); };
   filtros.innerHTML = `<button class="active" data-t="">Todos (${T.sinais})</button>` +
