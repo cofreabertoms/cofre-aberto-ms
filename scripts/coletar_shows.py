@@ -26,6 +26,7 @@ from pathlib import Path
 import requests
 
 import pncp_limite as pl  # noqa: E402  (limite adaptativo de consultas simultâneas ao PNCP)
+import pncp_meses as pm  # noqa: E402  (rodízio dos meses lidos, desde 03/12/2026)
 
 DADOS = Path(__file__).parent.parent / "dados"
 SAIDA, CACHE = DADOS / "shows.json", DADOS / "shows_cache.json"
@@ -146,17 +147,46 @@ def cidade_show(txt, cidades):
 
 # ------------------------------------------------------------------ coleta
 def listar(ini, fim):
-    out, p = [], 1
+    """Inexigibilidades de MS publicadas no mês: (lista, completo, motivo). completo=False se alguma página não veio
+    (até 3 tentativas por página, com o limite adaptativo; 429 espera o Retry-After) — o mês fica com os dados que já
+    estavam no cache e entra no rodízio (pncp_meses). Antes de 03/12/2026 a leitura parava sem avisar."""
+    out, p, mes = [], 1, ini.strftime("%Y-%m")
     while True:
-        d = get(f"{API}/consulta/v1/contratacoes/publicacao", {"dataInicial": ini.strftime("%Y%m%d"), "dataFinal": fim.strftime("%Y%m%d"),
-                                                               "codigoModalidadeContratacao": 9, "uf": "MS", "pagina": p, "tamanhoPagina": 50})
-        if not d:
-            break
+        prm = {"dataInicial": ini.strftime("%Y%m%d"), "dataFinal": fim.strftime("%Y%m%d"), "codigoModalidadeContratacao": 9,
+               "uf": "MS", "pagina": p, "tamanhoPagina": 50}
+        d, motivo = None, None
+        for t in range(3):
+            if time.monotonic() - T0 > LIMITE:
+                motivo = "tempo do passo esgotado"
+                break
+            espera = 2 * (t + 1)
+            try:
+                r = pl.requisitar(f"{API}/consulta/v1/contratacoes/publicacao", params=prm, headers=H, timeout=60)
+                if r.status_code == 204:  # sem contratação no período: resposta legítima e vazia
+                    return out, True, None
+                if r.status_code == 200:
+                    d = r.json()
+                    break
+                motivo = f"HTTP {r.status_code}"
+                if r.status_code == 429:
+                    espera = pl.espera_429(r)
+                elif r.status_code < 500:
+                    break
+            except requests.Timeout:
+                motivo = "timeout"
+            except (requests.RequestException, ValueError) as e:
+                motivo = type(e).__name__
+            if t < 2:
+                pl.esperar(espera)
+        if d is None:
+            motivo = f"página {p}: {motivo}"
+            # sem a palavra que o registro das execuções liga a Aluguéis: a linha é de Shows
+            print(f"  {'ℹ️' if 'tempo do passo esgotado' in motivo else '⚠️'} shows: inexigibilidades de {mes}, {motivo}")
+            return out, False, motivo
         out += d.get("data") or []
         if p >= (d.get("totalPaginas") or 1):
-            break
+            return out, True, None
         p += 1
-    return out
 
 
 def contratos_orgao(cnpj, desde):
@@ -201,20 +231,32 @@ def main():
     pops = populacoes() or {k: v for k, v in (anterior.get("_populacoes") or {}).items()}
     cidades = {k: v["nome"] for k, v in pops.items()}
 
-    # lista do ano, mês a mês (a API pede janelas curtas)
-    meses = []
-    ini = date(ANO, 1, 1)
-    while ini <= HOJE:
-        fim = min(HOJE, (date(ini.year + (ini.month == 12), ini.month % 12 + 1, 1) - timedelta(days=1)))
-        meses.append((ini, fim))
-        ini = fim + timedelta(days=1)
-    lidos, falhou = [], False
+    # lista do ano, mês a mês (a API pede janelas curtas), em rodízio (pncp_meses): mês atual e anterior todo dia, os
+    # mais novos primeiro; meses fechados pela leitura completa mais antiga. O que já foi lido fica no cache: show
+    # publicado não some quando a leitura de um mês vem incompleta.
+    meses = pm.meses_do_ano(HOJE)
+    estado = cache.setdefault("_meses", {})
+    ordem = pm.ordem(meses, estado, HOJE)
+    print("  ordem de leitura: " + ", ".join(pm.chave(i) for i, _ in ordem))
+    lidos, falhou, incompletos, motivos = [], False, set(), {}
     with ThreadPoolExecutor(4) as ex:
-        for (a, b), r in zip(meses, ex.map(lambda m: listar(*m), meses)):
+        for (a, b), (r, completo, motivo) in zip(ordem, ex.map(lambda m: listar(*m), ordem)):
             lidos += r
-    print(f"  PNCP: {len(lidos)} inexigibilidades em MS em {ANO}")
+            if not completo:
+                incompletos.add(pm.chave(a))
+                motivos[pm.chave(a)] = motivo
+    sit = pm.atualizar(estado, {pm.chave(i) for i, _ in meses} - incompletos, motivos, meses, HOJE)
+    atrasados = sorted(m for m, x in sit.items() if x == "atrasado")
+    em_dia = sorted(m for m, x in sit.items() if x == "em_dia")
+    print(f"  PNCP: {len(lidos)} inexigibilidades em MS em {ANO} lidas nesta coleta ({len(meses) - len(incompletos)} de {len(meses)} meses completos)")
+    if em_dia:
+        print("ℹ️ shows: meses fechados fora da leitura de hoje, em dia no rodízio (última leitura completa há até 7 dias): "
+              + ", ".join(f"{m} (lido em {estado[m]['lidoEm']})" for m in em_dia))
+    if atrasados:
+        print(f"⚠️ shows: leitura incompleta das inexigibilidades de {', '.join(atrasados)} "
+              f"({'; '.join(sorted({motivos.get(m) or 'sem motivo' for m in atrasados}))}) — esses meses ficam com os dados da coleta anterior")
     if not lidos and cache:
-        print("  ⚠️ PNCP sem resposta — mantido o anterior")
+        print("  ⚠️ shows: nenhuma inexigibilidade lida nesta coleta — mantido o anterior")
         falhou = True
 
     for x in lidos:
@@ -275,6 +317,14 @@ def main():
                       "cnpjEmpresa": emp["cnpj"] if emp else None, "objeto": c["objeto"][:400], "link": c["link"]})
     itens.sort(key=lambda x: -x["valor"])
     shows = [x for x in itens if x["tipo"] == "show"]
+    # trava: show já publicado não some do site nem das páginas de cachê (o cache guarda tudo o que já foi lido; isto só
+    # protege contra perda do cache)
+    novos_ids = {x["id"] for x in shows}
+    sumidos = [x for x in anterior.get("shows") or [] if x.get("id") not in novos_ids and str(x.get("publicado") or "")[:4] == str(ANO)]
+    if sumidos:
+        print(f"⚠️ shows: {len(sumidos)} show(s) publicado(s) não vieram nesta coleta — dados anteriores mantidos")
+        shows += sumidos
+        shows.sort(key=lambda x: -x["valor"])
 
     # por órgão / cidade (cidade do órgão contratante; o Estado fica à parte)
     por = {}
@@ -318,7 +368,7 @@ def main():
         "fonteUrl": "https://pncp.gov.br/",
         "totalShows": len(shows), "valorShows": round(sum(x["valor"] for x in shows), 2),
         "outras": {"quantidade": len(itens) - len(shows), "valor": round(sum(x["valor"] for x in itens if x["tipo"] != "show"), 2)},
-        "ranking": ranking, "artistasEmVariosOrgaos": repetidos, "shows": shows,
+        "ranking": ranking, "artistasEmVariosOrgaos": repetidos, "shows": shows, "meses": pm.resumo_publico(estado, sit),
         "outrasContratacoes": [x for x in itens if x["tipo"] != "show"][:300],
         "_populacoes": pops}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print("  " + pl.resumo())
