@@ -1909,6 +1909,7 @@ table.notes-table tr:hover td{background:var(--surface-2);}
       </div>
       <input id="busca-al" class="search-box" type="search" placeholder="buscar órgão, cidade, endereço ou dono do imóvel…" aria-label="Buscar aluguel" style="width:100%;margin:10px 0 12px"/>
       <div class="section-note">Valor total do contrato (em geral 12 meses ou mais), homologado ou, quando ainda não houver, o estimado. Clique no valor para ver a contratação no PNCP. Pessoa física aparece só pelo nome.</div>
+      <div class="section-note" id="al-meses" style="display:none"></div>
       <div class="card card-x-scroll"><table class="ranking" id="tabela-al" data-cartoes><thead><tr><th>Órgão</th><th>Cidade</th><th>Imóvel / objeto</th><th>Dono do imóvel</th><th class="num">Valor do contrato</th></tr></thead><tbody></tbody></table></div>
       <button class="pager-btn" id="al-mais" style="margin-top:10px;display:none">Mostrar mais</button>
     </div>
@@ -7000,6 +7001,19 @@ function renderAlugueis(d) {
       <div class="section-note" style="margin:4px 0">Alugou imóvel para <b>${escHTML(v.onde)}</b>${v.obj ? ` — ${escHTML(v.obj.slice(0, 160))}${v.obj.length > 160 ? "…" : ""}` : ""}</div>
       <ul style="margin:6px 0 0 18px;font-size:.86rem">${v.loc.vinculos.map(x => `<li>${escHTML(x.texto)}</li>`).join("")}</ul></div>`).join("")
     : `<p class="section-note">Nenhum dono de imóvel com ligação encontrada nos dados atuais.</p>`;
+  // data da leitura de cada mês no PNCP (rodízio desde 03/12/2026)
+  const MS_ = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+  const dm = iso => iso ? iso.slice(8, 10) + "/" + iso.slice(5, 7) : "—";
+  const elM = document.getElementById("al-meses");
+  if (elM && (P.meses || []).length) {
+    elM.innerHTML = `<b>Leitura do PNCP por mês</b> (data da última leitura completa): ` + P.meses.map(m => {
+      const rot = MS_[+m.mes.slice(5, 7) - 1];
+      return m.situacao === "atrasado"
+        ? `<span style="color:#e5484d">${rot} ${dm(m.lidoEm)} ⚠️ leitura de hoje incompleta, ficam os dados da leitura anterior</span>`
+        : `${rot} ${dm(m.lidoEm)}`;
+    }).join(" · ") + `. O mês atual e o anterior são relidos todo dia; os meses fechados, em rodízio, cada um pelo menos a cada 7 dias.`;
+    elM.style.display = "";
+  }
   // contratos PNCP
   let esf = "", busca = "", lim = 30;
   const norm = t => (t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
