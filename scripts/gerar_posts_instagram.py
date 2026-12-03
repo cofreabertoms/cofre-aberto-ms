@@ -33,7 +33,8 @@ ROOT = Path(__file__).parent.parent
 DADOS, PASTA = ROOT / "dados", ROOT / "instagram"
 SITE = "https://cofreabertoms.com.br"
 W, H = 1080, 1350
-HOJE = date.today()
+from zoneinfo import ZoneInfo  # noqa: E402
+HOJE = datetime.now(ZoneInfo("America/Campo_Grande")).date()  # dia de Campo Grande (o runner roda em UTC; 02/12/2026)
 VERMELHO, LINHA = (229, 72, 77), (40, 45, 60)
 TEMAS = ["shows",  # "precos" desligado a pedido; para voltar, ponha de novo no começo da lista
          "obras", "vereadores", "publicidade", "entidades", "emendas", "supersalarios"]

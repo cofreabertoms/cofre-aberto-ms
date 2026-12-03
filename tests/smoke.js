@@ -215,7 +215,7 @@ const falha = (msg) => { problemas.push(msg); console.log("  ❌ " + msg); };
     await page.locator('button[data-tab="camaras-ms"]').evaluate((e) => e.click());
     await page.waitForTimeout(1500);
     // 02/12/2026: cada card abre a página própria da câmara (/camara-municipal/<cidade>/), com botão Voltar
-    // 03/12/2026: a aba é um quadro com o índice /camara-municipal/ (menu lateral ao lado); cada câmara abre dentro dele
+    // 02/12/2026: a aba é um quadro com o índice /camara-municipal/ (menu lateral ao lado); cada câmara abre dentro dele
     await page.waitForTimeout(2500);
     const quadro = page.frames().find((f) => /\/camara-municipal\/$/.test(f.url()));
     if (!quadro) falha(`[${nome}] aba Câmaras MS: o índice /camara-municipal/ não abriu no quadro`);

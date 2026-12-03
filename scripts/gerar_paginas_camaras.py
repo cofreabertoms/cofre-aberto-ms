@@ -14,6 +14,7 @@ CPF: nomes de fornecedor com sequência longa de dígitos (MEI traz o CPF na raz
 """
 
 import json, re
+import camaras_verba as cvb
 
 from gerar_paginas_municipios import (CSS_EXTRA, CSS_VOLTAR, barras, carregar, chave, slug, tabela,  # noqa: E402
                                       voltar)
@@ -88,7 +89,14 @@ def pagina(nome, sl, c, d, st=None):
         blocos.append("<div class='resumo-grid'>" + "".join(
             f"<div class='resumo-item'><div class='resumo-val'>{e(v)}</div><div class='resumo-label'>{e(l)}</div></div>" for v, l in itens) + "</div>")
     nota = (d or {}).get("notaFinanceiro") or (c or {}).get("notaSemDados")
-    nv = (d or {}).get("naoVerificado") or {}
+    nv = dict((d or {}).get("naoVerificado") or {})
+    vb = cvb.verba_por_vereador(d) if d else {}
+    if d and (inst.get("despesas") or vb):  # mesmo critério da coleta (código do elemento 3.3.90.93), para todas as câmaras
+        nv.pop("verbaIndenizatoria", None)
+        if vb:
+            nv["notasFiscais"] = "não verificado: " + cvb.TEXTO_NOTAS
+        else:
+            nv["verbaIndenizatoria"] = cvb.TEXTO_SEM
     st = st or {}
     sit, desde = st.get("situacao"), data_br((st.get("semRespostaDesde") or "")[:10])
     nota_fonte = f" {e(st['notaFonte'])}" if st.get("notaFonte") else ""
@@ -111,7 +119,8 @@ def pagina(nome, sl, c, d, st=None):
     elif nota and "subsidio" not in nv:
         blocos.append(f"<p class='aviso'>{e(nota)}</p>")
     if nv:
-        rot = {"subsidio": "Subsídio dos vereadores", "verbaIndenizatoria": "Verba indenizatória por vereador"}
+        rot = {"subsidio": "Subsídio dos vereadores", "verbaIndenizatoria": "Verba indenizatória por vereador",
+               "notasFiscais": "Notas fiscais da verba indenizatória"}
         blocos.append("<p class='aviso'><b>Não verificado</b><br>" + "<br>".join(
             f"{e(rot.get(k, k))}: {e(str(v).removeprefix('não verificado: '))}." for k, v in nv.items()) + "</p>")
     if ver:
@@ -126,6 +135,23 @@ def pagina(nome, sl, c, d, st=None):
             blocos.append("<h2>Vereadores</h2><p>O sistema desta câmara publica a lista de vereadores, mas não os valores pagos a cada um.</p>"
                           + tabela(["Vereador(a)", "Partido"], [f"<tr><td class='f'>{e(v['nome'])}</td><td>{e(v.get('partido') or '—')}</td></tr>"
                                                                  for v in sorted(ver, key=lambda v: v["nome"])]))
+        if vb:
+            # relatório oficial do próprio portal Fiorilli: "Despesas com Verbas Indenizatórias" (atalho público, sem login)
+            portal_f = (((c or {}).get("portalTransparencia") or "") + "?AcessoIndividual=lnkDespesasVerbasIndenizatorias") if (c or {}).get("portalTransparencia") \
+                else (d or {}).get("portalOficial")
+            linhas_vb = []
+            for nome_v, x in sorted(vb.items(), key=lambda kv: -kv[1]["total"]):
+                emps = "".join(f"<li>{data_br(em.get('data'))} · {brl(em.get('valor'))}"
+                               + (f" · empenho {e(em['empenho'])}" if em.get("empenho") else "")
+                               + f" — {e(sem_cpf((em.get('descricao') or '')[:160]))}</li>" for em in x["empenhos"][:24])
+                linhas_vb.append(f"<tr><td class='f'>{e(nome_v)}<details><summary>{len(x['empenhos'])} empenho(s)</summary><ul style='margin:6px 0 0 18px'>{emps}</ul></details></td>"
+                                 f"<td class='num'>{milhar(len(x['empenhos']))}</td><td class='num'>{brl(x['total'])}</td></tr>")
+            blocos.append(f"<h2>Verba indenizatória (ressarcimento) por vereador em {ano}</h2>"
+                          f"<p>Empenhos de indenização (elemento de despesa 3.3.90.93) pagos a cada vereador. <b>O portal mostra o valor pago a cada "
+                          f"vereador, mas não publica as notas fiscais.</b> O valor é o pago informado pelo portal ou, quando ele não traz o pago, o "
+                          f"empenhado; empenho anual \"por estimativa\" (de janeiro a dezembro) pode mostrar o valor reservado para o ano."
+                          + (f" <a href='{e(portal_f)}' target='_blank' rel='noopener'>Ver as verbas indenizatórias no portal de transparência da câmara ↗</a>" if portal_f else "")
+                          + "</p>" + tabela(["Vereador(a)", "#Empenhos", "#Total"], linhas_vb))
         dias = sorted(((x, v["nome"]) for v in ver for x in v.get("diarias") or [] if str(x.get("data", "")).startswith(str(ano))),
                       key=lambda t: t[0].get("data") or "", reverse=True)
         if dias:
@@ -162,11 +188,19 @@ def pagina(nome, sl, c, d, st=None):
     else:
         resumo = f"Câmara Municipal de {nome} (MS): vereadores e gastos em {ano}. Dados ainda não coletados pelo site."
         titulo = f"Câmara Municipal de {nome} (MS) em {ano}: vereadores e gastos | Cofre Aberto MS"
+    correcao = ""
+    try:
+        for cc in json.load(open(ROOT / "config" / "correcoes_paginas.json", encoding="utf-8")).get("correcoes", []):
+            if cc.get("grupo") == "camara-municipal" and cc.get("nome") == nome and HOJE.isoformat() <= str(cc.get("ate")):
+                correcao += (f"<p class='correcao' style='font-size:.82rem;color:var(--ink-soft,#9aa0a6);border-left:3px solid var(--border,#3a3f47);"
+                             f"padding:4px 10px;margin:8px 0 14px'>Correção em {data_br(cc['data'])}: {e(cc.get('texto') or '')}</p>")
+    except Exception:
+        pass
     corpo = f"""{voltar("/camara-municipal/")}
 <p class="breadcrumb"><a href="/">Início</a> / <a href="/camara-municipal/">Câmaras de MS</a> / {e(nome)}</p>
 <article><h1>Câmara Municipal de {e(nome)}<span class="status {'ok' if tem else 'nao'}">{'dados coletados' if tem else 'dados ainda não coletados'}</span></h1>
 <p class="cargo" style="margin-bottom:16px">{e(resumo)}</p>
-{''.join(blocos)}
+{correcao}{''.join(blocos)}
 <p style="margin-top:18px"><a href="/municipio/{sl}/">{e(nome)}: emendas parlamentares e transferências da União →</a></p>
 <div class="acoes" style="margin-top:12px"><a class="btn prim" href="/cofre-aberto-ms.html#aba=camaras-ms">Câmaras MS no painel</a>
 {'<a class="btn" href="/dados/csv/camaras_interior.csv" download>Baixar planilha (CSV)</a>' if tem else ''}</div>
@@ -176,7 +210,7 @@ def pagina(nome, sl, c, d, st=None):
     html = cabecalho(titulo, resumo[:300], url, None, jsonld, tipo="website").replace("</style>", CSS_EXTRA + CSS_VOLTAR + CSS + "</style>", 1) + corpo + RODAPE
     sistema = (d or {}).get("sistema") or (c or {}).get("sistema") or ""
     partes = {"folha": bool(sub), "diárias": bool(dia_n), "despesas": bool(inst.get("totalGeral"))}
-    # grupos do índice (03/12/2026): com dados; sem dados (portal conhecido de sistema já atendido, sem coleta: fora do ar,
+    # grupos do índice (02/12/2026): com dados; sem dados (portal conhecido de sistema já atendido, sem coleta: fora do ar,
     # sem resposta ou código não confirmado); em breve (portal não identificado ou sistema ainda não atendido)
     grupo = "com" if tem else ("sem" if (sistema.startswith("Fiorilli") and (c or {}).get("portal")) else "breve")
     motivo = ""

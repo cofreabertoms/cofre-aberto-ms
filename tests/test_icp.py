@@ -55,7 +55,7 @@ for fid, b in bases.items():
 # ── notas ──
 for fid, b in bases.items():
     n_ = g.met.nota(b["dimensoes"], b["classe"], b.get("cobertura"), b.get("nivel"))
-    cc = b.get("coberturaCamaras")  # câmaras do interior (03/12/2026): nota × câmaras no ar ÷ câmaras acompanhadas
+    cc = b.get("coberturaCamaras")  # câmaras do interior (02/12/2026): nota × câmaras no ar ÷ câmaras acompanhadas
     if cc:
         check(cc["notaSemCobertura"] == n_ and cc["conta"] == f"{n_} × {cc['noAr']}/{cc['total']} = {b['nota']}", f"{fid}: conta da cobertura das câmaras à vista ({cc['conta']})")
         n_ = round(n_ * cc["noAr"] / cc["total"])

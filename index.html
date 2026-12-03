@@ -887,8 +887,10 @@ fetch("dados/atividade.json", { cache: "no-store" }).then(r => r.ok ? r.json() :
   if (!a) return;
   const el = document.getElementById("data-atualizacao"); if (!el) return;
   const n = v => (v || 0).toLocaleString("pt-BR");
-  const g = new Date(a.geradoEm || a.ultimaAtualizacao), h = new Date(), o = new Date(Date.now() - 864e5);
-  const dia = g.toDateString() === h.toDateString() ? "hoje" : g.toDateString() === o.toDateString() ? "ontem" : "em " + g.toLocaleDateString("pt-BR");
+  // dia no horário de Campo Grande (o robô grava hora local de Campo Grande, sem fuso), não no fuso de quem abre a página
+  const CG = "America/Campo_Grande", diaCG = n => new Date(Date.now() - n * 864e5).toLocaleDateString("sv-SE", { timeZone: CG });
+  const iso = String(a.geradoEm || a.ultimaAtualizacao || ""), g = /(?:Z|[+-]\d{2}:?\d{2})$/i.test(iso) ? new Date(iso).toLocaleDateString("sv-SE", { timeZone: CG }) : iso.slice(0, 10);
+  const dia = g === diaCG(0) ? "hoje" : g === diaCG(1) ? "ontem" : "em " + g.split("-").reverse().join("/");
   el.insertAdjacentHTML("afterend", ` · +${n(a.notasHoje)} notas ${dia} · +${n(a.notasSemana)} na semana · ${n(a.registros)} registros`);
 }).catch(() => {});
 </script>
