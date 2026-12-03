@@ -20,7 +20,7 @@ else:
     else:
         print(f"✅ disparo externo: token válido até {vence} ({faltam} dias)")
 try:
-    runs = json.loads(subprocess.run(["gh", "api", "repos/fabriciosantosbatista-code/cofre-aberto-ms/actions/workflows/atualizar.yml/runs?event=workflow_dispatch&per_page=20"],
+    runs = json.loads(subprocess.run(["gh", "api", "repos/cofreabertoms/cofre-aberto-ms/actions/workflows/atualizar.yml/runs?event=workflow_dispatch&per_page=20"],
                                      capture_output=True, text=True, check=True).stdout)["workflow_runs"]
     ext = [r for r in runs if "externo" in (r.get("display_title") or "")]
     if not ext:
