@@ -1,6 +1,46 @@
 {
- "_leia": "Pedidos de esclarecimento a uma fonte sobre divergência entre publicações oficiais (por órgão e mês). Quando há pedido, o selo \"diverge da fonte original\" de Supersalários acrescenta \"pedido de esclarecimento em preparação\" enquanto \"protocolo\" estiver vazio, e \"pedido de esclarecimento enviado (protocolo nº X)\" quando o protocolo for preenchido. Atualize com o protocolo e a resposta quando houver; a fonte principal só é reavaliada depois da resposta.",
+ "_leia": "Pedidos de esclarecimento a uma fonte sobre divergência entre publicações oficiais (por órgão e mês). Quando há pedido, o selo \"diverge da fonte original\" de Supersalários acrescenta \"pedido de esclarecimento em preparação\" enquanto \"protocolo\" estiver vazio, e \"pedido de esclarecimento enviado (protocolo nº X)\" quando o protocolo for preenchido. Atualize com o protocolo e a resposta quando houver; a fonte principal só é reavaliada depois da resposta. Desde 03/12/2026 o arquivo registra também divergências de outras bases (campo \"base\"); nelas o número publicado continua o da fonte que o site usa e a divergência continua visível no ICP — o registro só documenta o caso e o pedido.",
  "pedidos": [
-  {"orgaoId": "trt24", "mes": "08/2026", "assunto": "verba indenizatória de 35% do subsídio que consta no Anexo VIII e não no painel do CNJ; composição dos contracheques de André Luís Moraes de Oliveira e Tomás Bawden de Castro Silva", "registradoEm": "2026-11-21", "protocolo": null, "resposta": null}
+  {
+   "orgaoId": "trt24",
+   "mes": "08/2026",
+   "assunto": "verba indenizatória de 35% do subsídio que consta no Anexo VIII e não no painel do CNJ; composição dos contracheques de André Luís Moraes de Oliveira e Tomás Bawden de Castro Silva",
+   "registradoEm": "2026-11-21",
+   "protocolo": null,
+   "resposta": null
+  },
+  {
+   "base": "emendas",
+   "orgaoId": "cgu",
+   "mes": "04/2026",
+   "item": "202544830021|11319557000378|04/2026",
+   "assunto": "emenda 202544830021, pagamento à DENTECK LTDA (Mundo Novo) em 04/2026: o arquivo de download do Portal da Transparência traz R$ 10.827,18, exatamente o dobro do documento de pagamento 2026DF801169 na API da CGU (R$ 5.413,59)",
+   "registradoEm": "2026-12-03",
+   "pedidoPor": "dono do site (pedido de explicação à CGU)",
+   "protocolo": null,
+   "resposta": null
+  },
+  {
+   "base": "deputados",
+   "orgaoId": "camara-deputados",
+   "mes": "09/2026",
+   "item": "Marcos Pollon · passagem aérea SIGEPA de 14/09/2026 (bilhete 9572301390419)",
+   "assunto": "passagem aérea de R$ 2.158,12 que está na API de despesas da Câmara e não está no arquivo anual da CEAP (Ano-2026.csv.zip, versão de 03/12/2026 02h42) — o site usa o arquivo anual",
+   "registradoEm": "2026-12-03",
+   "pedidoPor": null,
+   "protocolo": null,
+   "resposta": null
+  },
+  {
+   "base": "deputados",
+   "orgaoId": "camara-deputados",
+   "mes": "10/2026",
+   "item": "Rodolfo Nogueira · passagem aérea SIGEPA de 15/10/2026 (bilhete 1272314077852)",
+   "assunto": "passagem aérea de R$ 1.580,14 que está na API de despesas da Câmara e não está no arquivo anual da CEAP (Ano-2026.csv.zip, versão de 03/12/2026 02h42) — o site usa o arquivo anual",
+   "registradoEm": "2026-12-03",
+   "pedidoPor": null,
+   "protocolo": null,
+   "resposta": null
+  }
  ]
 }
