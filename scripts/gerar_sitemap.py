@@ -32,7 +32,7 @@ REFRESH = re.compile(r"<meta[^>]+http-equiv=[\"']refresh[\"']", re.I)
 # (prefixo do caminho, frequência, prioridade) — a primeira regra que casa vale
 FIXAS = {"/": ("daily", "1.0"), "/cofre-aberto-ms.html": ("daily", "0.9"), "/metodologia.html": ("weekly", "0.7"), "/press.html": ("monthly", "0.5"),
          "/vereadores-campo-grande.html": ("daily", "0.8"), "/deputados-estaduais-ms.html": ("daily", "0.8"), "/senadores-ms.html": ("daily", "0.8")}
-SECOES = [("/empresa/", "weekly", "0.5"), ("/orgao/", "weekly", "0.6"), ("/municipio/", "weekly", "0.6"), ("/camara-municipal/", "weekly", "0.5"),
+SECOES = [("/empresa/", "weekly", "0.5"), ("/orgao/", "weekly", "0.6"), ("/municipio/", "weekly", "0.6"), ("/camara-municipal/", "weekly", "0.5"), ("/prefeitura-municipal/", "weekly", "0.5"),
           ("/cache/", "weekly", "0.6"), ("/boletim/", "weekly", "0.6"), ("/confiabilidade/", "daily", "0.4"), ("/perguntas/", "daily", "0.8"),
           ("/vereador/", "daily", "0.7"), ("/deputado-estadual/", "daily", "0.7"), ("/deputado-federal/", "daily", "0.7"), ("/senador/", "daily", "0.5")]
 INDICES = {"/empresa/": ("daily", "0.7"), "/boletim/": ("daily", "0.7"), "/vereador/": ("daily", "0.8"), "/deputado-estadual/": ("daily", "0.8"),
