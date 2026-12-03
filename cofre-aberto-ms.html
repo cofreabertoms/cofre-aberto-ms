@@ -281,15 +281,11 @@ p{margin:0;}
 @media(max-width:640px){.arr-pan-partes{grid-template-columns:1fr}.arr-pan{padding:16px 12px}}
 .aba-pagina{display:block;width:100%;min-height:75vh;border:0;background:transparent;margin-top:4px}
 .aba-pagina-abrir{font-size:.75rem;text-align:right;margin:8px 0 0}.aba-pagina-abrir a{color:var(--ink-caption)}
-.icp-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.icp-card{background:var(--surface);border:1px solid var(--border);border-top:3px solid var(--c);border-radius:var(--radius-sm,10px);padding:12px 14px;cursor:pointer;text-align:left;color:inherit;font:inherit}
-.icp-card b{display:block;font-size:1.6rem;font-variant-numeric:tabular-nums}.icp-card span{font-size:.76rem;color:var(--ink-soft)}
 #tabela-icp td{vertical-align:middle}.icp-selo{display:inline-block;color:#fff;border-radius:999px;padding:2px 10px;font-size:.72rem;font-weight:700;white-space:nowrap}
 .icp-bar{display:grid;grid-template-columns:minmax(120px,230px) 1fr 92px;align-items:center;gap:10px;margin:6px 0;font-size:.84rem}
 .icp-bar i{height:8px;border-radius:6px;background:var(--border);overflow:hidden}.icp-bar i b{display:block;height:100%;background:#1f9d6b}
 .icp-bar em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
 .icp-crit{border:1px solid #d9363e;background:rgba(217,54,62,.08);border-radius:12px;padding:12px 16px}.icp-crit ul{margin:6px 0 0;padding-left:18px;font-size:.86rem}
-.icp-resumo{font-size:.86rem;line-height:1.5;margin:14px 0 4px;max-width:860px;color:var(--ink-soft)}
 .icp-dl{display:grid;grid-template-columns:minmax(140px,230px) minmax(0,1fr);gap:6px 14px;font-size:.86rem;margin:0}.icp-dl dt{color:var(--ink-faint)}.icp-dl dd{margin:0;overflow-wrap:anywhere}
 .icp-det h3{font-size:.95rem;margin:18px 0 6px}.icp-det ul{margin:0;padding-left:18px;font-size:.85rem;overflow-wrap:anywhere}
 @media(max-width:640px){.icp-dl{grid-template-columns:1fr}.icp-dl dt{margin-top:6px}.icp-bar{grid-template-columns:1fr 70px}.icp-bar i{grid-column:1/-1;grid-row:2}}
@@ -1933,23 +1929,9 @@ table.notes-table tr:hover td{background:var(--surface-2);}
         direto na fonte oficial, se estão atualizados, se as contas fecham, se a origem está documentada e se cada registro aponta para o documento original.
         <b>É uma metodologia independente do próprio site, calculada pelos robôs a cada coleta — não é uma certificação oficial do governo nem de órgão de controle.</b>
         Contas que fecham não são tratadas como prova de exatidão: só fica verde a base que o robô consultou de novo na fonte oficial e encontrou o mesmo valor.</div>
-      <div class="icp-resumo" id="icp-resumo"></div>
-      <div class="mini-stats">
-        <div><div class="mini-stat-value" id="icp-total">—</div><div class="mini-stat-label">bases monitoradas</div></div>
-        <div><div class="mini-stat-value" id="icp-abrangente">—</div><div class="mini-stat-label">conferidas na fonte por inteiro</div></div>
-        <div><div class="mini-stat-value" id="icp-parcial">—</div><div class="mini-stat-label">conferidas só em parte (amostra ou recorte)</div></div>
-        <div><div class="mini-stat-value" id="icp-semconf">—</div><div class="mini-stat-label">sem conferência na fonte oficial</div></div>
-        <div><div class="mini-stat-value" id="icp-cobertura">—</div><div class="mini-stat-label" id="icp-cobertura-rot">registros comparados um a um na fonte</div></div>
-        <div><div class="mini-stat-value" id="icp-cobertura-tot">—</div><div class="mini-stat-label" id="icp-cobertura-tot-rot">registros cobertos por totais conferidos</div></div>
-        <div><div class="mini-stat-value" id="icp-criticos-n">—</div><div class="mini-stat-label">bases com problema crítico</div></div>
-      </div>
       <div class="section-note" style="margin-top:10px;max-width:none" id="icp-datas"></div>
     </div>
     <div class="section" id="icp-criticos"></div>
-    <div class="section">
-      <div class="section-head"><h2 class="section-title">Painel</h2></div>
-      <div class="icp-cards" id="icp-cards"></div>
-    </div>
     <div class="section">
       <div class="section-head"><h2 class="section-title">Execução dos robôs na última coleta</h2></div>
       <div class="section-note">Lido do log real de cada robô no GitHub Actions. Quando o log não pode ser lido, a coleta aparece como
@@ -7244,33 +7226,12 @@ const icpBarras = (dims, nomes) => Object.entries(dims).map(([k, v]) =>
   `<div class="icp-bar"><span>${escHTML(nomes[k])}</span><i><b style="width:${v || 0}%"></b></i><em>${v == null ? "Não avaliado" : v}</em></div>`).join("");
 function renderICP(d) {
   ICP = d;
-  const I = d.indicadores, bases = Object.values(d.bases).sort((a, b) => b.importancia - a.importancia || a.nome.localeCompare(b.nome));
+  const bases = Object.values(d.bases).sort((a, b) => b.importancia - a.importancia || a.nome.localeCompare(b.nome));
   document.getElementById("icp-nota").innerHTML = d.nota == null ? "Não avaliado" : `${d.nota}<span style="font-size:.45em;opacity:.7"> / 100</span>`;
-  document.getElementById("icp-total").textContent = I.total;
-  const CR = I.coberturaRegistros || {}, MET = d.metodologia || {};
-  document.getElementById("icp-abrangente").textContent = I.conferenciaAbrangente ?? "—";
-  document.getElementById("icp-parcial").textContent = I.conferenciaParcial ?? "—";
-  document.getElementById("icp-semconf").textContent = I.semVerificacaoOficial ?? "—";
-  document.getElementById("icp-criticos-n").textContent = I.criticos ?? d.criticos.length;
-  document.getElementById("icp-cobertura").textContent = CR.percentualDoTotal == null ? "não calculada" : String(CR.percentualDoTotal).replace(".", ",") + "%";
-  document.getElementById("icp-cobertura-rot").textContent = CR.percentualDoTotal == null ? "registros comparados um a um na fonte" :
-    `registros comparados um a um na fonte (${Number(CR.conferidos).toLocaleString("pt-BR")} de ${Number(CR.registrosTodasAsBases).toLocaleString("pt-BR")})`;
-  document.getElementById("icp-cobertura-tot").textContent = CR.percentualPorTotais == null ? "—" : String(CR.percentualPorTotais).replace(".", ",") + "%";
-  document.getElementById("icp-cobertura-tot-rot").textContent = CR.percentualPorTotais == null ? "registros cobertos por totais conferidos" :
-    `registros cobertos por totais conferidos — órgão ou parlamentar cujo total bateu, sem comparar registro a registro (${Number(CR.porTotais).toLocaleString("pt-BR")})`;
-  document.getElementById("icp-resumo").innerHTML = `<b>O que esta nota significa:</b> ${I.conferenciaAbrangente} de ${I.total} bases foram conferidas por inteiro na fonte oficial,
-    ${I.conferenciaParcial} só em parte, e ${I.semVerificacaoOficial} ainda dependem apenas dos testes internos. ${escHTML(d.aviso || "")}
-    ${MET.anterior && MET.anterior.nota != null ? `<span style="color:var(--ink-faint)">Metodologia ${escHTML(MET.versao)} (desde ${icpDia(MET.desde)}); pela metodologia ${escHTML(MET.anterior.versao)}, a nota seria ${MET.anterior.nota}.</span>` : ""}`;
-  document.getElementById("icp-datas").innerHTML = `Índice atualizado em ${icpData(d.geradoEm)} · última conferência na fonte: ${d.verificacoesRecentes.length ? icpData(d.verificacoesRecentes[0].em) : "—"}`;
+  document.getElementById("icp-datas").innerHTML = `Índice atualizado em ${icpData(d.geradoEm)} · última conferência na fonte: ${d.verificacoesRecentes.length ? icpData(d.verificacoesRecentes[0].em) : "—"}${d.aviso ? " · " + escHTML(d.aviso) : ""}`;
   document.getElementById("icp-criticos").innerHTML = d.criticos.length
     ? `<div class="icp-crit"><b>Problemas que a média não esconde</b><ul>${d.criticos.map(c => `<li><a href="#aba=confiabilidade&p=${c.id}" data-icp="${c.id}">${escHTML(c.nome)}</a> — ${escHTML(c.status)}: ${escHTML(c.motivo)}</li>`).join("")}</ul></div>`
     : `<div class="section-note">Nenhuma base com divergência na fonte, falha de coleta ou nota baixa nesta atualização.</div>`;
-  const cards = [["verde", I.conferenciaAbrangente, "conferidas na fonte por inteiro", "nivel:3"], ["amarelo", I.conferenciaParcial, "conferidas só em parte", "parcial"],
-    ["cinza", I.semVerificacaoOficial, "só com testes internos ou sem evidência", "consistente"],
-    ["amarelo", I.aguardando, "aguardando atualização da fonte", "aguardando_fonte"], ["amarelo", I.revisaoManual, "com revisão manual pendente", "revisao_manual"],
-    ["vermelho", I.divergencias, "com divergência", "divergencia"], ["vermelho", I.falhas, "com falha de coleta", "falha_coleta"]];
-  document.getElementById("icp-cards").innerHTML = cards.map(([c, n, t, st]) =>
-    `<button type="button" class="icp-card" style="--c:${ICP_COR[c]}" ${st ? `data-st="${st}"` : ""}><b>${n}</b><span>${escHTML(t)}</span></button>`).join("");
   document.getElementById("icp-dims").innerHTML = icpBarras(d.dimensoes, d.nomeDimensoes);
   const ex = d.execucao || {}, COR_EXEC = { sem_avisos: "verde", sem_publicacao_nova: "verde", com_avisos: "amarelo", com_erros: "vermelho", parcial: "amarelo",
     falha_execucao: "vermelho", fonte_indisponivel: "vermelho", leitura_indisponivel: "cinza" };
@@ -7310,7 +7271,6 @@ function renderICP(d) {
   };
   const filtra = st => { filtro = st; fl.querySelectorAll("button").forEach(x => x.classList.toggle("ativo", x.dataset.f === st)); aplica(); };
   fl.addEventListener("click", ev => { const x = ev.target.closest("button"); if (x) filtra(x.dataset.f); });
-  document.getElementById("icp-cards").addEventListener("click", ev => { const x = ev.target.closest("[data-st]"); if (x && (x.dataset.st.startsWith("nivel:") || x.dataset.st.split("|").some(k => fl.querySelector(`[data-f="${k}"]`)))) { filtra(x.dataset.st); document.getElementById("tabela-icp").scrollIntoView({ behavior: "smooth", block: "start" }); } });
   document.getElementById("busca-icp").addEventListener("input", aplica);
   tb.addEventListener("click", ev => { const r = ev.target.closest("tr[data-id]"); if (r) icpDetalhe(r.dataset.id); });
   if (window._icpPendente) { icpDetalhe(window._icpPendente); window._icpPendente = null; }
