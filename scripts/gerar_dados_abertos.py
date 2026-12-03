@@ -477,6 +477,18 @@ def status_fontes():
         carregar("status.json").get("ultimaAtualizacao"), f"{cidades - len(paradas)} de {cidades} câmaras atualizadas",
         not paradas, ("sem resposta do portal: " + ", ".join(paradas)) if paradas else None)
 
+    # prefeituras do interior (base prefeituras-ms, 03/12/2026): mesma regra das câmaras (7 dias sem coleta = parada)
+    pref, p_par = 0, []
+    for f in sorted((DADOS / "prefeituras").glob("*.json")):
+        j = carregar(f"prefeituras/{f.name}")
+        pref += 1
+        if not em_dia(j.get("ultimaAtualizacao"), 7):
+            p_par.append(f"{j.get('cidade')} ({data_br(j.get('ultimaAtualizacao'))})")
+    if pref:
+        add("prefeituras-ms", "Portais de transparência das prefeituras (Fiorilli SCPI)", None,
+            carregar("status.json").get("ultimaAtualizacao"), f"{pref - len(p_par)} de {pref} prefeituras atualizadas",
+            not p_par, ("sem resposta do portal: " + ", ".join(p_par)) if p_par else None)
+
     refs, msgs = [], []
     for arq, nome in (("trt24_magistrados.json", "TRT24"), ("tre_ms_magistrados.json", "TRE-MS"), ("tjms_magistrados.json", "TJMS")):
         j = carregar(arq)
