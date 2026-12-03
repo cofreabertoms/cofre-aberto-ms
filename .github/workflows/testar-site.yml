@@ -125,6 +125,9 @@ jobs:
       - name: Câmaras × Tesouro (SICONFI) — divergência à vista, sem tolerância (sem rede)
         run: pip install -q requests && python3 tests/test_siconfi_camaras.py
 
+      - name: Prefeituras do interior — páginas, diárias sem nome de servidor e trava da consolidada (sem rede)
+        run: pip install -q requests && python3 tests/test_prefeituras_ms.py
+
       - name: ICP — conferidores na fonte oficial (fonte simulada, sem rede)
         run: python3 tests/test_conferidores.py
       - name: Conferência de Supersalários — campo não informado e divergência com o Anexo VIII
