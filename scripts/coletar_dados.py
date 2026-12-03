@@ -198,11 +198,14 @@ def carregar_ceap_bulk(ano):
 
     # O arquivo anual da Câmara demora a receber os lançamentos recentes, e em 2026 deixou de trazer as passagens
     # aéreas do SIGEPA. A API tem os dois: completa o que falta no arquivo (o arquivo prevalece quando chegar).
+    # 03/12/2026: olhar o próprio arquivo ANTES de completar os meses encolhidos. Antes, as passagens do SIGEPA trazidas
+    # pela API nesse complemento faziam parecer que o arquivo já tinha SIGEPA, e as passagens novas (de meses que não
+    # encolheram) ficavam de fora — Marcos Pollon (R$ 2.158,12) e Rodolfo Nogueira (R$ 1.580,14) desde 26/11.
+    sigepa_no_arquivo = any("SIGEPA" in c for d in por_dep.values() for c in d["cats"])
     try:
         complementar_encolhidos(por_dep, _notas_publicadas(ano), ano)
     except Exception as e:
         log(f"  ⚠️ complemento dos meses encolhidos falhou: {e} — a proteção da publicação decide")
-    sigepa_no_arquivo = any("SIGEPA" in c for d in por_dep.values() for c in d["cats"])
     ordem = sorted(por_dep)  # só MS (o arquivo já vem filtrado por UF)
     n_api = n_dup = 0
     for dep_id, itens in despesas_api_de(ordem, ano).items():
@@ -459,15 +462,30 @@ def despesas_api_de(dep_ids, ano, limite_seg=9 * 60):
         except Exception:
             return dep_id, None
 
-    res, falhas = {}, 0
+    res, sem = {}, []
     with ThreadPoolExecutor(8) as ex:
         for dep_id, itens in ex.map(um, dep_ids):
             if itens is None:
-                falhas += 1
+                sem.append(dep_id)
             else:
                 res[dep_id] = itens
-    log(f"  API da Câmara: despesas de {len(res)} deputados lidas ({sum(len(v) for v in res.values())} lançamentos)"
-        + (f"; {falhas} sem resposta" if falhas else ""))
+    # 03/12/2026: quem ficou sem resposta na leitura em paralelo é lido de novo, um por vez, com pausa (antes ficava de
+    # fora em silêncio e as passagens do SIGEPA desses deputados não entravam: Pollon e Rodolfo Nogueira desde 26/11)
+    for tentativa in (1, 2):
+        if not sem or time.monotonic() - t0 > limite_seg:
+            break
+        time.sleep(5 * tentativa)
+        de_novo, sem = sem, []
+        for dep_id in de_novo:
+            _, itens = um(dep_id)
+            if itens is None:
+                sem.append(dep_id)
+            else:
+                res[dep_id] = itens
+    log(f"  API da Câmara: despesas de {len(res)} deputados lidas ({sum(len(v) for v in res.values())} lançamentos)")
+    if sem:
+        log(f"  ⚠️ API da Câmara sem resposta para {len(sem)} deputado(s) (ids {', '.join(map(str, sem))}): as notas que ainda "
+            "não estão no arquivo anual desses deputados (inclusive passagens do SIGEPA) não entram nesta coleta")
     return res
 
 
