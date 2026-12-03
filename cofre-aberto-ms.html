@@ -1995,7 +1995,7 @@ table.notes-table tr:hover td{background:var(--surface-2);}
         que <b>não mudou desde a conferência</b> (o robô guarda um resumo — hash — dos campos conferidos; se algum mudar, o registro volta a
         "não conferido"). Registro novo entra como não conferido até ser sorteado. Contas que fecham não contam como conferência.</div>
       <div class="section-note" id="icp-legenda" style="max-width:none"></div>
-      <div class="section-note" style="max-width:none">Documentação completa: <a href="https://github.com/fabriciosantosbatista-code/cofre-aberto-ms/blob/main/ICP_DOCUMENTACAO.md" target="_blank" rel="noopener">ICP_DOCUMENTACAO.md</a> ·
+      <div class="section-note" style="max-width:none">Documentação completa: <a href="https://github.com/cofreabertoms/cofre-aberto-ms/blob/main/ICP_DOCUMENTACAO.md" target="_blank" rel="noopener">ICP_DOCUMENTACAO.md</a> ·
         dados do índice: <a href="dados/icp.json" target="_blank" rel="noopener">icp.json</a> · histórico permanente das conferências: <a href="dados/icp_verificacoes.jsonl" target="_blank" rel="noopener">icp_verificacoes.jsonl</a> ·
         registro das coletas: <a href="dados/icp_execucoes_historico.jsonl" target="_blank" rel="noopener">icp_execucoes_historico.jsonl</a></div>
     </div>
@@ -6107,7 +6107,7 @@ function renderSupersalarios(d) {
       Governo MS: <b>reconsulta na mesma fonte</b> — confirma a leitura; ${escHTML(((cs || {}).rotulos || {}).governoRubricas || "")}.
       TRT24: conferido no arquivo original do órgão (Anexo VIII). TJMS: o portal bloqueia acessos de fora do Brasil, sem o arquivo original.
       ${ck ? `<b>${ck.orgaos} órgãos</b> com checagem automática de integridade e totais em ${Number(ck.contracheques).toLocaleString("pt-BR")} contracheques (${ck.alertas} alerta(s)). ` : ""}
-      <a href="https://github.com/${"fabriciosantosbatista-code/cofre-aberto-ms"}/blob/main/dados/verificacao/conferencia_supersalarios.csv" target="_blank" rel="noopener">Lista da conferência</a>.`;
+      <a href="https://github.com/${"cofreabertoms/cofre-aberto-ms"}/blob/main/dados/verificacao/conferencia_supersalarios.csv" target="_blank" rel="noopener">Lista da conferência</a>.`;
   });
 
   const PG_ORGAO = o => o.startsWith("TJMS") ? "/orgao/tjms/" : o.startsWith("TRT24") ? "/orgao/trt24/" : o.startsWith("TCE-MS") ? "/orgao/tce-ms/" :

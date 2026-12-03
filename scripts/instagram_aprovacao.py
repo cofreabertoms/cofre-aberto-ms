@@ -28,7 +28,7 @@ from pathlib import Path
 ROOT = Path(__file__).parent.parent
 PASTA = ROOT / "instagram"
 ROTULO_RASCUNHO, ROTULO_APROVADO = "instagram-rascunho", "aprovado"
-DONO = "fabriciosantosbatista-code"
+DONO = "cofreabertoms"
 
 
 def cfg():
@@ -149,7 +149,7 @@ def corpo_issue(p, repo):
 
 def main():
     cmd = sys.argv[1] if len(sys.argv) > 1 else "estado"
-    repo = os.environ.get("GITHUB_REPOSITORY", "fabriciosantosbatista-code/cofre-aberto-ms")
+    repo = os.environ.get("GITHUB_REPOSITORY", "cofreabertoms/cofre-aberto-ms")
     if cmd == "estado":
         if not publicar_ligado():
             print("⏸ Instagram pausado (instagram/config.json → publicar: false): não gera nem publica")
