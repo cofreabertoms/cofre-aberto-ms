@@ -14,7 +14,7 @@ O que compara (03/12/2026, opção A aprovada pelo dono):
     além de meio centavo de arredondamento).
   - Natureza que só existe de um lado também é divergência (o lado sem valor conta como zero).
 
-Grava dados/siconfi_conferencia.json: {entidade: {mesReferencia, naturezas: [{natureza, site, siconfi, diferenca}],
+Grava dados/siconfi_conferencia.json (câmaras; com --prefeituras sozinho, dados/siconfi_conferencia_prefeituras.json): {entidade: {mesReferencia, naturezas: [{natureza, site, siconfi, diferenca}],
 resultado: confere|diverge|nao_verificado, motivo}}. Sem dados pessoais (só somas por natureza).
 
 Uso: python3 scripts/conferir_siconfi_municipios.py [--camaras] [--prefeituras]
@@ -32,7 +32,9 @@ DADOS = RAIZ / "dados"
 API = "https://apidatalake.tesouro.gov.br/ords/siconfi/tt"
 CONTAS_EMPENHADO = ("6221301", "6221302", "6221303", "6221304")  # a liquidar, em liquidação, liquidado a pagar, pago
 PODER = {"camara": ("20231",), "prefeitura": ("10131",), "rpps": ("10132",)}
-RPPS = re.compile(r"PREVI|APOSENT|PENS(AO|OES)|\bRPPS\b|INST(ITUTO)?\.? (MUN(ICIPAL)?\.? )?DE PREV")
+# 03/12/2026: "PREV" em qualquer parte (ITAPREV, PREVISCA, "INSTITUTO PREV."), menos "PREVENÇÃO" — antes, nomes abreviados
+# (Aparecida do Taboado, Itaporã) não eram reconhecidos e as aposentadorias entravam no Executivo
+RPPS = re.compile(r"PREV(?!EN)|APOSENT|PENS(AO|OES)|\bRPPS\b")
 
 
 def e_rpps(nome):
@@ -110,8 +112,10 @@ def composicao(tipo, d):
 def conferir(tipo, cidade, d, ibge, ano, mes_max, cache):
     if tipo == "camara" and not any(x.get("natureza") for x in ((d.get("despesasInstitucionais") or {}).get("despesas") or [])):
         return {"resultado": "nao_verificado", "motivo": "a coleta desta câmara ainda não tem a natureza de despesa de cada empenho"}
-    if tipo != "camara" and any("outras entidades" in a for a in d.get("avisos") or []):
-        return {"resultado": "nao_verificado", "motivo": "os fundos do Executivo não foram lidos por completo no portal nesta coleta (tempo)"}
+    av = [a for a in d.get("avisos") or [] if "outras entidades" in a]
+    if tipo != "camara" and av:
+        # 03/12/2026: o motivo repete o aviso da coleta (tempo, código com erro ou entidade da consolidada não lida, com o nome)
+        return {"resultado": "nao_verificado", "motivo": "fundos do Executivo não lidos por completo no portal nesta coleta: " + " | ".join(av)}
     if ibge not in cache:
         cache[ibge] = ultimo_mes(ibge, ano, mes_max)
     mes, itens = cache[ibge]
@@ -167,7 +171,10 @@ def main(tipos):
                                                          f"{r.get('naturezasConferidas')} naturezas batem, {r.get('naturezasDivergentes')} divergem"
                                                          if r.get("naturezas") is not None else f" — {r.get('motivo')}"), flush=True)
             time.sleep(0.3)
-    (DADOS / "siconfi_conferencia.json").write_text(json.dumps({"geradoEm": agora.strftime("%Y-%m-%dT%H:%M:%S"),
+    # 03/12/2026: prefeituras em arquivo próprio — cada job do robô entrega o seu (câmaras e prefeituras rodam em paralelo e
+    # o artefato baixado por último apagaria o resultado do outro)
+    arq = "siconfi_conferencia.json" if "camara" in tipos else "siconfi_conferencia_prefeituras.json"
+    (DADOS / arq).write_text(json.dumps({"geradoEm": agora.strftime("%Y-%m-%dT%H:%M:%S"),
                                                                "metodo": "MSC orçamentária (SICONFI): empenhado acumulado por natureza de despesa (6 dígitos) até o último mês entregue, contra a soma dos empenhos do portal emitidos até o mesmo mês",
                                                                "entidades": out}, ensure_ascii=False, indent=1), encoding="utf-8")
 
