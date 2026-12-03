@@ -4209,10 +4209,12 @@ function renderPrefeitura(data) {
     return _carregandoCompleto;
   };
   const max = Math.max(...Object.values(por), 1);
-  document.getElementById("pref-total").textContent = formatCompact(total);
+  // esqueleto (antes do arquivo de dados chegar): "—", nunca "R$ 0,00" nem a hora atual como data de atualização
+  const carregado = data.totalDespesas != null;
+  document.getElementById("pref-total").textContent = carregado ? formatCompact(total) : "—";
   document.getElementById("pref-ano").textContent = data.ano || ANO_REFERENCIA;
-  document.getElementById("pref-linhas").textContent = (data.totalLinhas || 0).toLocaleString("pt-BR");
-  document.getElementById("pref-data").textContent = data.ultimaAtualizacao ? formatDateTime(data.ultimaAtualizacao) : "—";
+  document.getElementById("pref-linhas").textContent = carregado ? (data.totalLinhas || 0).toLocaleString("pt-BR") : "—";
+  document.getElementById("pref-data").textContent = carregado && data.ultimaAtualizacao ? formatDateTime(data.ultimaAtualizacao) : "—";
   const extra = [];
   if (data.totalEmpenhado) extra.push(`empenhado ${formatCompact(data.totalEmpenhado)}`);
   if (data.totalLiquidado) extra.push(`liquidado ${formatCompact(data.totalLiquidado)}`);
