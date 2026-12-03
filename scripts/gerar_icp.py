@@ -421,6 +421,8 @@ def main():
         if lac:
             pend.append(f"{len(lac)} registro(s) sem o dado no site para comparar com a fonte (lacuna da coleta) — não contam como conferidos")
         avisos = avisos_metodologicos(nivel, cob, classe, estado_atual, f, dims, cats)
+        if fid == "camaras-ms" and (sic := siconfi_camaras()):
+            avisos.append(sic)
         if cobc:
             avisos.insert(0, f"{cobc['noAr']} de {cobc['total']} câmaras no ar. A nota da base é proporcional a isso: {cobc['conta']}."
                              + (f" Fora do ar ou sem resposta: {', '.join(cobc['fora'])}." if cobc["fora"] else ""))
@@ -532,6 +534,21 @@ def main():
 # Bases que voltaram ao ICP: contam só a partir da data da volta. As gerações anteriores da série histórica continuam
 # sem elas (não se recalcula o passado com bases que estavam fora). Presidência e STF saíram em 19/11/2026 e voltaram em 02/12/2026.
 VOLTA = {"presidencia": "2026-12-02", "stf": "2026-12-02"}
+
+
+def siconfi_camaras():
+    """Indicador à parte (03/12/2026): totais das câmaras × declaração mensal ao Tesouro (SICONFI). Total que bate não é
+    conferência um a um e NÃO entra na nota; a divergência aparece aqui e na página da câmara (regra: sempre à vista)."""
+    ents = {k: v for k, v in ((gm.J("siconfi_conferencia.json") or {}).get("entidades") or {}).items() if k.startswith("camara:")}
+    if not ents:
+        return None
+    por = {r: sorted(v.get("cidade") or k for k, v in ents.items() if v.get("resultado") == r) for r in ("confere", "diverge", "nao_verificado")}
+    meses = sorted({v.get("mesReferencia") for v in ents.values() if v.get("mesReferencia")})
+    return (f"Indicador à parte, que não entra na nota: conferência dos totais empenhados por tipo de despesa com a declaração mensal "
+            f"das câmaras ao Tesouro (SICONFI{', até ' + meses[-1] if meses else ''}). {len(por['confere'])} batem, "
+            f"{len(por['diverge'])} divergem" + (f" ({', '.join(por['diverge'])})" if por["diverge"] else "")
+            + f", {len(por['nao_verificado'])} não verificadas." + (" Nas que divergem, a diferença é entre o portal da câmara e a declaração "
+            "ao Tesouro; o site reproduz o portal." if por["diverge"] else ""))
 
 
 def cobertura_camaras():
