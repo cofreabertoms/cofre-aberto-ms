@@ -29,9 +29,6 @@ const norm = t => (t || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase
   const nb = await vis(), espb = bases.filter(x => norm(x.nome + " " + x.orgao + " " + (x.fonteOficial || "")).includes("camara")).length;
   ok("busca 'camara' (sem acento)", nb === espb && nb > 0, `tela ${nb} x dados ${espb}`);
   await p.fill("#busca-icp", "");
-  await p.click('#icp-cards [data-st="nivel:3"]');
-  ok("cartão \"conferidas por inteiro\" filtra a tabela (inclui as reforçadas)", (await vis()) === icp.indicadores.verificadas, `${await vis()} x ${icp.indicadores.verificadas}`);
-  await p.click('#icp-filtros [data-f=""]');
   // metodologia 2.0: tela = dados (nível e cobertura de cada base, resumo de cobertura no topo)
   const pctBR = v => (v > 0 && v < 1 ? v.toFixed(2) : String(Math.round(v * 10) / 10)).replace(".", ",") + "%";
   let evidOk = 0;
@@ -43,13 +40,21 @@ const norm = t => (t || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase
     else ok(`evidência na tela de ${x.id}`, false, `tela "${txt.trim()}" x esperado nível ${x.nivel} · ${esperado}`);
   }
   ok("nível e cobertura na tabela = dados (23 bases)", evidOk === bases.length, `${evidOk}/${bases.length}`);
-  const I = icp.indicadores;
-  ok("topo mostra bases conferidas por inteiro, em parte e sem conferência = dados",
-     (await p.textContent("#icp-abrangente")).trim() == String(I.conferenciaAbrangente) && (await p.textContent("#icp-parcial")).trim() == String(I.conferenciaParcial)
-     && (await p.textContent("#icp-semconf")).trim() == String(I.semVerificacaoOficial) && (await p.textContent("#icp-criticos-n")).trim() == String(I.criticos));
-  const cr = I.coberturaRegistros;
-  ok("cobertura dos registros no topo = dados", (await p.textContent("#icp-cobertura")).trim() === (cr.percentualDoTotal == null ? "não calculada" : String(cr.percentualDoTotal).replace(".", ",") + "%"));
-  ok("resumo explica o que a nota significa", (await p.textContent("#icp-resumo")).includes("conferidas por inteiro"));
+  // 02/12/2026: o bloco de resumo do topo (texto "O que esta nota significa", números grandes e faixa "Painel") saiu da
+  // página. A nota geral continua no topo; a situação de cada base (falha, divergência, problema crítico) continua na tabela
+  // e na lista "Problemas que a média não esconde".
+  ok("bloco de resumo fora da página", !(await p.$("#icp-resumo")) && !(await p.$("#icp-cards")) && !(await p.$("#icp-total")) && !(await p.$("#icp-cobertura")));
+  ok("nota geral no topo = dados", (await p.textContent("#icp-nota")).trim().startsWith(icp.nota == null ? "Não avaliado" : String(icp.nota)));
+  const crit = (await p.textContent("#icp-criticos")) || "";
+  ok("problemas críticos listados = dados", icp.criticos.length ? icp.criticos.every(c => crit.includes(c.nome)) : crit.includes("Nenhuma base"), `${icp.criticos.length} críticos`);
+  const ruins = bases.filter(x => ["falha_coleta", "divergencia"].includes(x.status));
+  let ruinsOk = 0;
+  for (const x of ruins) if (((await p.textContent(`#tabela-icp tr[data-id="${x.id}"] td[data-label="Status"]`)) || "").includes(icp.status[x.status].rotulo)) ruinsOk++;
+  ok("falha de coleta e divergência visíveis na tabela", ruinsOk === ruins.length, `${ruinsOk}/${ruins.length}`);
+  for (const st of ["falha_coleta", "divergencia"]) {
+    const nst = bases.filter(x => x.status === st).length;
+    if (nst) ok(`filtro de ${st} na tabela (${nst})`, !!(await p.$(`#icp-filtros [data-f="${st}"]`)));
+  }
   // base parcial conferida registro a registro (qual é depende dos dados do dia; antes era sempre Shows)
   const parcial = bases.find(b => b.nivel === 2 && b.cobertura && b.cobertura.granularidade === "registro");
   if (parcial) {
