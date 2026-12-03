@@ -1,12 +1,12 @@
 {
- "geradoEm": "2026-12-02T00:45:00",
+ "geradoEm": "2026-12-03T00:43:09",
  "metodo": "Roda no robô diário, depois da coleta (precisa da folha completa, sem CPF: artefato folha-supersalarios-* CIFRADO — artefato de repositório público\né baixável por qualquer usuário logado no GitHub; ver SEGURANCA_ARTEFATOS.md).\nGrupos (os mesmos da antiga lista manual):\n  supersalario   todos os contracheques com líquido acima do teto do mês\n  intermediario  100 sorteados (semente 42, estratificado por órgão) entre bruto acima e líquido abaixo do teto\n  amostra        100 sorteados abaixo do teto (semente = data, estratificado por órgão), com janela de 30 dias + hash\nCada contracheque é reconsultado e recebe status \"confere\", \"diverge\" ou \"não verificado (motivo)\":\n  Governo MS     nova consulta à folha do Estado pelo nome dentro do órgão (mesma matrícula): bruto, eventuais e\n                 líquido. Rótulo: \"mesma fonte — confirma a leitura\". A fonte publica só remuneração fixa, eventuais e\n                 valor após deduções: não é possível separar verbas indenizatórias.\n  TRT24          comparado com a folha lida no portal do próprio TRT24 (Anexo VIII) na mesma coleta\n                 (dados/trt24_magistrados.json): bruto e líquido. Rótulo: \"conferido no arquivo original do órgão\".\n  TJMS           o portal do TJMS bloqueia acessos de fora do Brasil: sem o arquivo original → não verificado.\n  TCE-MS         servidores: nova consulta ao portal do TCE por matrícula (salário-base, outras verbas, líquido).\n                 Membros (contracheque em PDF): não verificado até a dupla extração do PDF do TCE entrar.\nCampo que a fonte não informa (regra de 21/11/2026): o campo fica \"não verificado — <fonte> não informa <campo>\",\nnunca é completado com o nosso próprio número. Ex.: o Anexo VIII do TRT24 não informa os \"descontos diversos\"\n(consignados, pensão): quando o painel do CNJ tem descontos que o Anexo VIII não lista, o líquido não é comparado.\nO contracheque só fica \"confere\" se todos os campos comparados batem; com algum campo não verificado e nenhum\ndivergente, fica \"não verificado\" (o motivo diz o que conferiu). Coluna \"campos\": o status de cada campo.\nDivergência com o Anexo VIII (Judiciário): vai para \"divergenciasFonte\" no JSON, com os dois valores lado a lado e\numa frase neutra sobre a fonte — o site mostra um selo na linha da pessoa (o número publicado continua o do CNJ).\nTeto: config/teto.json (valor, data de início e lei), aplicado pelo mês de cada contracheque.\nRubricas (Judiciário e membros do TCE): config/rubricas.json (remuneratório, indenizatório ou excluído do teto, com a\nbase legal). Rubrica fora da tabela → \"não verificado — rubrica não classificada\" (aviso no log). Não adivinha.",
  "grupos": {
   "supersalario": {
    "confere": 373,
-   "diverge": 30,
+   "diverge": 22,
    "nao_verificado": 18,
-   "total": 421
+   "total": 413
   },
   "intermediario": {
    "confere": 98,
@@ -56,9 +56,6 @@
   "Governo MS — IAGRO": {
    "confere": 1
   },
-  "Governo MS — IMASUL": {
-   "confere": 1
-  },
   "Governo MS — PMMS": {
    "confere": 20
   },
@@ -75,7 +72,7 @@
    "confere": 117
   },
   "Governo MS — SEGOV": {
-   "confere": 1
+   "confere": 2
   },
   "Governo MS — SEJUSP": {
    "confere": 1
@@ -96,7 +93,7 @@
    "confere": 216
   },
   "TRT24 — Justiça do Trabalho": {
-   "diverge": 31,
+   "diverge": 23,
    "confere": 2,
    "nao_verificado": 5
   }
@@ -139,39 +136,18 @@
  ],
  "sinaisAbateTeto": [
   {
-   "nome": "Ademar De Souza Freitas",
+   "nome": "Marcio Vasques Thibau De Almeida",
    "orgao": "TRT24 — Justiça do Trabalho",
-   "mes": "08/2026",
+   "mes": "09/2026",
    "texto": "abate-teto aplicado abaixo do excedente",
-   "detalhe": "retenção de R$ 0,00 menor que o excedente de R$ 5.558,95 do subsídio + vantagens pessoais"
-  },
-  {
-   "nome": "João De Deus Gomes De Souza",
-   "orgao": "TRT24 — Justiça do Trabalho",
-   "mes": "08/2026",
-   "texto": "abate-teto aplicado abaixo do excedente",
-   "detalhe": "retenção de R$ 3.078,20 menor que o excedente de R$ 10.630,87 do subsídio + vantagens pessoais"
+   "detalhe": "retenção de R$ 9.861,90 menor que o excedente de R$ 17.414,57 do subsídio + vantagens pessoais"
   },
   {
    "nome": "Francisco Das Chagas Lima Filho",
    "orgao": "TRT24 — Justiça do Trabalho",
-   "mes": "08/2026",
+   "mes": "09/2026",
    "texto": "abate-teto aplicado abaixo do excedente",
-   "detalhe": "retenção de R$ 2.519,65 menor que o excedente de R$ 10.072,32 do subsídio + vantagens pessoais"
-  },
-  {
-   "nome": "Nicanor De Araújo Lima",
-   "orgao": "TRT24 — Justiça do Trabalho",
-   "mes": "08/2026",
-   "texto": "abate-teto aplicado abaixo do excedente",
-   "detalhe": "retenção de R$ 4.988,21 menor que o excedente de R$ 12.540,88 do subsídio + vantagens pessoais"
-  },
-  {
-   "nome": "Marco Antonio Miranda Mendes",
-   "orgao": "TRT24 — Justiça do Trabalho",
-   "mes": "08/2026",
-   "texto": "abate-teto aplicado abaixo do excedente",
-   "detalhe": "retenção de R$ 0,00 menor que o excedente de R$ 3.218,12 do subsídio + vantagens pessoais"
+   "detalhe": "retenção de R$ 7.769,62 menor que o excedente de R$ 15.322,29 do subsídio + vantagens pessoais"
   },
   {
    "nome": "Vladimir Abreu Da Silva",
@@ -181,13 +157,6 @@
    "detalhe": "retenção de R$ 3.848,40 menor que o excedente de R$ 10.339,67 do subsídio + vantagens pessoais"
   },
   {
-   "nome": "André Luís Moraes De Oliveira",
-   "orgao": "TRT24 — Justiça do Trabalho",
-   "mes": "08/2026",
-   "texto": "abate-teto aplicado abaixo do excedente",
-   "detalhe": "retenção de R$ 883,93 menor que o excedente de R$ 45.359,29 do subsídio + vantagens pessoais"
-  },
-  {
    "nome": "Marcos Jose De Brito Rodrigues",
    "orgao": "TJMS — Tribunal de Justiça",
    "mes": "09/2026",
@@ -195,21 +164,49 @@
    "detalhe": "retenção de R$ 5.940,67 menor que o excedente de R$ 12.431,94 do subsídio + vantagens pessoais"
   },
   {
+   "nome": "Nicanor De Araújo Lima",
+   "orgao": "TRT24 — Justiça do Trabalho",
+   "mes": "09/2026",
+   "texto": "abate-teto aplicado abaixo do excedente",
+   "detalhe": "retenção de R$ 11.954,17 menor que o excedente de R$ 19.506,84 do subsídio + vantagens pessoais"
+  },
+  {
+   "nome": "João De Deus Gomes De Souza",
+   "orgao": "TRT24 — Justiça do Trabalho",
+   "mes": "09/2026",
+   "texto": "abate-teto aplicado abaixo do excedente",
+   "detalhe": "retenção de R$ 9.049,03 menor que o excedente de R$ 16.601,70 do subsídio + vantagens pessoais"
+  },
+  {
+   "nome": "Marco Antonio Miranda Mendes",
+   "orgao": "TRT24 — Justiça do Trabalho",
+   "mes": "09/2026",
+   "texto": "abate-teto aplicado abaixo do excedente",
+   "detalhe": "retenção de R$ 0,00 menor que o excedente de R$ 6.779,17 do subsídio + vantagens pessoais"
+  },
+  {
    "nome": "Tomás Bawden De Castro Silva",
    "orgao": "TRT24 — Justiça do Trabalho",
-   "mes": "08/2026",
+   "mes": "09/2026",
    "texto": "abate-teto aplicado abaixo do excedente",
-   "detalhe": "retenção de R$ 1.210,62 menor que o excedente de R$ 7.722,93 do subsídio + vantagens pessoais"
+   "detalhe": "retenção de R$ 3.585,07 menor que o excedente de R$ 11.137,74 do subsídio + vantagens pessoais"
+  },
+  {
+   "nome": "Mario Luiz Bezerra Salgueiro",
+   "orgao": "TRT24 — Justiça do Trabalho",
+   "mes": "09/2026",
+   "texto": "abate-teto aplicado abaixo do excedente",
+   "detalhe": "retenção de R$ 1.337,66 menor que o excedente de R$ 2.325,73 do subsídio + vantagens pessoais"
   }
  ],
  "abateTeto": [
   [
    "não se aplica",
-   197
+   181
   ],
   [
    "aplicado",
-   48
+   56
   ],
   [
    "retenção",
@@ -218,444 +215,50 @@
  ],
  "divergenciasFonte": [
   {
-   "nome": "Ademar De Souza Freitas",
+   "nome": "Kelly Cristina Monteiro Dias Estadulho",
    "orgaoId": "trt24",
    "orgao": "TRT24 — Justiça do Trabalho",
-   "mes": "08/2026",
+   "mes": "09/2026",
    "grupo": "supersalario",
    "causa": "verba_a_mais",
-   "frase": "o TRT24 publica, no próprio Anexo VIII, uma verba a mais que não consta no painel do CNJ; pedido de esclarecimento em preparação",
+   "frase": "o TRT24 publica, no próprio Anexo VIII, uma verba a mais que não consta no painel do CNJ",
    "valores": [
     {
      "campo": "bruto",
-     "cnj": 140054.15,
-     "anexo": 153967.77
+     "cnj": 113139.6,
+     "anexo": 127053.22
     }
    ]
   },
   {
-   "nome": "Marcelino Gonçalves",
+   "nome": "Christian Gonçalves Mendonça Estadulho",
    "orgaoId": "trt24",
    "orgao": "TRT24 — Justiça do Trabalho",
-   "mes": "08/2026",
+   "mes": "09/2026",
    "grupo": "supersalario",
    "causa": "verba_a_mais",
-   "frase": "o TRT24 publica, no próprio Anexo VIII, uma verba a mais que não consta no painel do CNJ; pedido de esclarecimento em preparação",
+   "frase": "o TRT24 publica, no próprio Anexo VIII, uma verba a mais que não consta no painel do CNJ",
    "valores": [
     {
      "campo": "bruto",
-     "cnj": 124371.68,
-     "anexo": 138285.3
+     "cnj": 110119.66,
+     "anexo": 124033.28
     }
    ]
   },
   {
-   "nome": "João Marcelo Balsanelli",
+   "nome": "Marcio Vasques Thibau De Almeida",
    "orgaoId": "trt24",
    "orgao": "TRT24 — Justiça do Trabalho",
-   "mes": "08/2026",
+   "mes": "09/2026",
    "grupo": "supersalario",
    "causa": "verba_a_mais",
-   "frase": "o TRT24 publica, no próprio Anexo VIII, uma verba a mais que não consta no painel do CNJ; pedido de esclarecimento em preparação",
+   "frase": "o TRT24 publica, no próprio Anexo VIII, uma verba a mais que não consta no painel do CNJ",
    "valores": [
     {
      "campo": "bruto",
-     "cnj": 119303.75,
-     "anexo": 133949.67
-    }
-   ]
-  },
-  {
-   "nome": "Keethlen Fontes Maranhão Montagna",
-   "orgaoId": "trt24",
-   "orgao": "TRT24 — Justiça do Trabalho",
-   "mes": "08/2026",
-   "grupo": "supersalario",
-   "causa": "verba_a_mais",
-   "frase": "o TRT24 publica, no próprio Anexo VIII, uma verba a mais que não consta no painel do CNJ; pedido de esclarecimento em preparação",
-   "valores": [
-    {
-     "campo": "bruto",
-     "cnj": 116361.7,
-     "anexo": 130275.32
-    }
-   ]
-  },
-  {
-   "nome": "Marcio Kurihara Inada",
-   "orgaoId": "trt24",
-   "orgao": "TRT24 — Justiça do Trabalho",
-   "mes": "08/2026",
-   "grupo": "supersalario",
-   "causa": "verba_a_mais",
-   "frase": "o TRT24 publica, no próprio Anexo VIII, uma verba a mais que não consta no painel do CNJ; pedido de esclarecimento em preparação",
-   "valores": [
-    {
-     "campo": "bruto",
-     "cnj": 122494.17,
-     "anexo": 136407.79
-    }
-   ]
-  },
-  {
-   "nome": "Denilson Lima De Souza",
-   "orgaoId": "trt24",
-   "orgao": "TRT24 — Justiça do Trabalho",
-   "mes": "08/2026",
-   "grupo": "supersalario",
-   "causa": "verba_a_mais",
-   "frase": "o TRT24 publica, no próprio Anexo VIII, uma verba a mais que não consta no painel do CNJ; pedido de esclarecimento em preparação",
-   "valores": [
-    {
-     "campo": "bruto",
-     "cnj": 113941.3,
-     "anexo": 127854.92
-    }
-   ]
-  },
-  {
-   "nome": "Bóris Luiz Cardozo De Souza",
-   "orgaoId": "trt24",
-   "orgao": "TRT24 — Justiça do Trabalho",
-   "mes": "08/2026",
-   "grupo": "supersalario",
-   "causa": "verba_a_mais",
-   "frase": "o TRT24 publica, no próprio Anexo VIII, uma verba a mais que não consta no painel do CNJ; pedido de esclarecimento em preparação",
-   "valores": [
-    {
-     "campo": "bruto",
-     "cnj": 111953.64,
-     "anexo": 125867.26
-    }
-   ]
-  },
-  {
-   "nome": "João De Deus Gomes De Souza",
-   "orgaoId": "trt24",
-   "orgao": "TRT24 — Justiça do Trabalho",
-   "mes": "08/2026",
-   "grupo": "supersalario",
-   "causa": "verba_a_mais",
-   "frase": "o TRT24 publica, no próprio Anexo VIII, uma verba a mais que não consta no painel do CNJ; pedido de esclarecimento em preparação",
-   "valores": [
-    {
-     "campo": "bruto",
-     "cnj": 121124.59,
-     "anexo": 135770.51
-    }
-   ]
-  },
-  {
-   "nome": "Carlos Roberto Cunha",
-   "orgaoId": "trt24",
-   "orgao": "TRT24 — Justiça do Trabalho",
-   "mes": "08/2026",
-   "grupo": "supersalario",
-   "causa": "verba_a_mais",
-   "frase": "o TRT24 publica, no próprio Anexo VIII, uma verba a mais que não consta no painel do CNJ; pedido de esclarecimento em preparação",
-   "valores": [
-    {
-     "campo": "bruto",
-     "cnj": 113211.15,
-     "anexo": 127124.77
-    }
-   ]
-  },
-  {
-   "nome": "Francisco Das Chagas Lima Filho",
-   "orgaoId": "trt24",
-   "orgao": "TRT24 — Justiça do Trabalho",
-   "mes": "08/2026",
-   "grupo": "supersalario",
-   "causa": "verba_a_mais",
-   "frase": "o TRT24 publica, no próprio Anexo VIII, uma verba a mais que não consta no painel do CNJ; pedido de esclarecimento em preparação",
-   "valores": [
-    {
-     "campo": "bruto",
-     "cnj": 120390.77,
-     "anexo": 135036.69
-    }
-   ]
-  },
-  {
-   "nome": "Laís Pahins Duarte",
-   "orgaoId": "trt24",
-   "orgao": "TRT24 — Justiça do Trabalho",
-   "mes": "08/2026",
-   "grupo": "supersalario",
-   "causa": "verba_a_mais",
-   "frase": "o TRT24 publica, no próprio Anexo VIII, uma verba a mais que não consta no painel do CNJ; pedido de esclarecimento em preparação",
-   "valores": [
-    {
-     "campo": "bruto",
-     "cnj": 108425.66,
-     "anexo": 122339.28
-    }
-   ]
-  },
-  {
-   "nome": "Daniela Rocha Rodrigues Peruca",
-   "orgaoId": "trt24",
-   "orgao": "TRT24 — Justiça do Trabalho",
-   "mes": "08/2026",
-   "grupo": "supersalario",
-   "causa": "verba_a_mais",
-   "frase": "o TRT24 publica, no próprio Anexo VIII, uma verba a mais que não consta no painel do CNJ; pedido de esclarecimento em preparação",
-   "valores": [
-    {
-     "campo": "bruto",
-     "cnj": 104241.75,
-     "anexo": 118155.36
-    }
-   ]
-  },
-  {
-   "nome": "Renato Luiz Miyasato De Faria",
-   "orgaoId": "trt24",
-   "orgao": "TRT24 — Justiça do Trabalho",
-   "mes": "08/2026",
-   "grupo": "supersalario",
-   "causa": "verba_a_mais",
-   "frase": "o TRT24 publica, no próprio Anexo VIII, uma verba a mais que não consta no painel do CNJ; pedido de esclarecimento em preparação",
-   "valores": [
-    {
-     "campo": "bruto",
-     "cnj": 109647.25,
-     "anexo": 123560.87
-    }
-   ]
-  },
-  {
-   "nome": "Anna Paula Da Silva Santos",
-   "orgaoId": "trt24",
-   "orgao": "TRT24 — Justiça do Trabalho",
-   "mes": "08/2026",
-   "grupo": "supersalario",
-   "causa": "verba_a_mais",
-   "frase": "o TRT24 publica, no próprio Anexo VIII, uma verba a mais que não consta no painel do CNJ; pedido de esclarecimento em preparação",
-   "valores": [
-    {
-     "campo": "bruto",
-     "cnj": 107112.81,
-     "anexo": 121026.43
-    }
-   ]
-  },
-  {
-   "nome": "Ana Paola Emanuelli Balsanelli",
-   "orgaoId": "trt24",
-   "orgao": "TRT24 — Justiça do Trabalho",
-   "mes": "08/2026",
-   "grupo": "supersalario",
-   "causa": "verba_a_mais",
-   "frase": "o TRT24 publica, no próprio Anexo VIII, uma verba a mais que não consta no painel do CNJ; pedido de esclarecimento em preparação",
-   "valores": [
-    {
-     "campo": "bruto",
-     "cnj": 101800.12,
-     "anexo": 115713.74
-    }
-   ]
-  },
-  {
-   "nome": "Júlio César Bebber",
-   "orgaoId": "trt24",
-   "orgao": "TRT24 — Justiça do Trabalho",
-   "mes": "08/2026",
-   "grupo": "supersalario",
-   "causa": "verba_a_mais",
-   "frase": "o TRT24 publica, no próprio Anexo VIII, uma verba a mais que não consta no painel do CNJ; pedido de esclarecimento em preparação",
-   "valores": [
-    {
-     "campo": "bruto",
-     "cnj": 98087.97,
-     "anexo": 112001.59
-    }
-   ]
-  },
-  {
-   "nome": "Alexandre Marques Borba",
-   "orgaoId": "trt24",
-   "orgao": "TRT24 — Justiça do Trabalho",
-   "mes": "08/2026",
-   "grupo": "supersalario",
-   "causa": "verba_a_mais",
-   "frase": "o TRT24 publica, no próprio Anexo VIII, uma verba a mais que não consta no painel do CNJ; pedido de esclarecimento em preparação",
-   "valores": [
-    {
-     "campo": "bruto",
-     "cnj": 96362.91,
-     "anexo": 109850.15
-    }
-   ]
-  },
-  {
-   "nome": "Herbert Gomes Oliva",
-   "orgaoId": "trt24",
-   "orgao": "TRT24 — Justiça do Trabalho",
-   "mes": "08/2026",
-   "grupo": "supersalario",
-   "causa": "verba_a_mais",
-   "frase": "o TRT24 publica, no próprio Anexo VIII, uma verba a mais que não consta no painel do CNJ; pedido de esclarecimento em preparação",
-   "valores": [
-    {
-     "campo": "bruto",
-     "cnj": 100549.82,
-     "anexo": 114126.81
-    }
-   ]
-  },
-  {
-   "nome": "Nicanor De Araújo Lima",
-   "orgaoId": "trt24",
-   "orgao": "TRT24 — Justiça do Trabalho",
-   "mes": "08/2026",
-   "grupo": "supersalario",
-   "causa": "verba_a_mais",
-   "frase": "o TRT24 publica, no próprio Anexo VIII, uma verba a mais que não consta no painel do CNJ; pedido de esclarecimento em preparação",
-   "valores": [
-    {
-     "campo": "bruto",
-     "cnj": 109615.59,
-     "anexo": 124261.51
-    },
-    {
-     "campo": "líquido",
-     "cnj": 82058.21,
-     "anexo": 96704.13
-    }
-   ]
-  },
-  {
-   "nome": "Flávio Da Costa Higa",
-   "orgaoId": "trt24",
-   "orgao": "TRT24 — Justiça do Trabalho",
-   "mes": "08/2026",
-   "grupo": "supersalario",
-   "causa": "verba_a_mais",
-   "frase": "o TRT24 publica, no próprio Anexo VIII, uma verba a mais que não consta no painel do CNJ; pedido de esclarecimento em preparação",
-   "valores": [
-    {
-     "campo": "bruto",
-     "cnj": 90498.38,
-     "anexo": 104412.0
-    },
-    {
-     "campo": "líquido",
-     "cnj": 80043.58,
-     "anexo": 93957.2
-    }
-   ]
-  },
-  {
-   "nome": "Fabiane Ferreira",
-   "orgaoId": "trt24",
-   "orgao": "TRT24 — Justiça do Trabalho",
-   "mes": "08/2026",
-   "grupo": "supersalario",
-   "causa": "verba_a_mais",
-   "frase": "o TRT24 publica, no próprio Anexo VIII, uma verba a mais que não consta no painel do CNJ; pedido de esclarecimento em preparação",
-   "valores": [
-    {
-     "campo": "bruto",
-     "cnj": 82699.81,
-     "anexo": 96366.58
-    }
-   ]
-  },
-  {
-   "nome": "Marco Antonio Miranda Mendes",
-   "orgaoId": "trt24",
-   "orgao": "TRT24 — Justiça do Trabalho",
-   "mes": "08/2026",
-   "grupo": "supersalario",
-   "causa": "verba_a_mais",
-   "frase": "o TRT24 publica, no próprio Anexo VIII, uma verba a mais que não consta no painel do CNJ; pedido de esclarecimento em preparação",
-   "valores": [
-    {
-     "campo": "bruto",
-     "cnj": 96727.49,
-     "anexo": 110641.11
-    }
-   ]
-  },
-  {
-   "nome": "Izidoro Oliveira Paniago",
-   "orgaoId": "trt24",
-   "orgao": "TRT24 — Justiça do Trabalho",
-   "mes": "08/2026",
-   "grupo": "supersalario",
-   "causa": "verba_a_mais",
-   "frase": "o TRT24 publica, no próprio Anexo VIII, uma verba a mais que não consta no painel do CNJ; pedido de esclarecimento em preparação",
-   "valores": [
-    {
-     "campo": "bruto",
-     "cnj": 84891.98,
-     "anexo": 98805.6
-    }
-   ]
-  },
-  {
-   "nome": "Beatriz Maki Shinzato Capucho",
-   "orgaoId": "trt24",
-   "orgao": "TRT24 — Justiça do Trabalho",
-   "mes": "08/2026",
-   "grupo": "supersalario",
-   "causa": "verba_a_mais",
-   "frase": "o TRT24 publica, no próprio Anexo VIII, uma verba a mais que não consta no painel do CNJ; pedido de esclarecimento em preparação",
-   "valores": [
-    {
-     "campo": "bruto",
-     "cnj": 82849.16,
-     "anexo": 96762.78
-    }
-   ]
-  },
-  {
-   "nome": "Leonardo Ely",
-   "orgaoId": "trt24",
-   "orgao": "TRT24 — Justiça do Trabalho",
-   "mes": "08/2026",
-   "grupo": "supersalario",
-   "causa": "verba_a_mais",
-   "frase": "o TRT24 publica, no próprio Anexo VIII, uma verba a mais que não consta no painel do CNJ; pedido de esclarecimento em preparação",
-   "valores": [
-    {
-     "campo": "bruto",
-     "cnj": 90498.38,
-     "anexo": 104412.0
-    }
-   ]
-  },
-  {
-   "nome": "Nadia Pelissari",
-   "orgaoId": "trt24",
-   "orgao": "TRT24 — Justiça do Trabalho",
-   "mes": "08/2026",
-   "grupo": "supersalario",
-   "causa": "verba_a_mais",
-   "frase": "o TRT24 publica, no próprio Anexo VIII, uma verba a mais que não consta no painel do CNJ; pedido de esclarecimento em preparação",
-   "valores": [
-    {
-     "campo": "bruto",
-     "cnj": 83040.04,
-     "anexo": 96953.66
-    }
-   ]
-  },
-  {
-   "nome": "Hélio Duques Dos Santos",
-   "orgaoId": "trt24",
-   "orgao": "TRT24 — Justiça do Trabalho",
-   "mes": "08/2026",
-   "grupo": "supersalario",
-   "causa": "verba_a_mais",
-   "frase": "o TRT24 publica, no próprio Anexo VIII, uma verba a mais que não consta no painel do CNJ; pedido de esclarecimento em preparação",
-   "valores": [
-    {
-     "campo": "bruto",
-     "cnj": 79064.72,
-     "anexo": 92978.34
+     "cnj": 114489.28,
+     "anexo": 129135.2
     }
    ]
   },
@@ -663,36 +266,265 @@
    "nome": "Izabella Ramos Pinto",
    "orgaoId": "trt24",
    "orgao": "TRT24 — Justiça do Trabalho",
-   "mes": "08/2026",
+   "mes": "09/2026",
    "grupo": "supersalario",
    "causa": "verba_a_mais",
-   "frase": "o TRT24 publica, no próprio Anexo VIII, uma verba a mais que não consta no painel do CNJ; pedido de esclarecimento em preparação",
+   "frase": "o TRT24 publica, no próprio Anexo VIII, uma verba a mais que não consta no painel do CNJ",
    "valores": [
     {
      "campo": "bruto",
-     "cnj": 76587.2,
-     "anexo": 90500.82
+     "cnj": 90552.23,
+     "anexo": 104465.85
     }
    ]
   },
   {
-   "nome": "André Luís Moraes De Oliveira",
+   "nome": "Júlio César Bebber",
    "orgaoId": "trt24",
    "orgao": "TRT24 — Justiça do Trabalho",
-   "mes": "08/2026",
+   "mes": "09/2026",
    "grupo": "supersalario",
-   "causa": "composicao",
-   "frase": "o TRT24 publica, no próprio Anexo VIII, uma composição deste contracheque diferente da que consta no painel do CNJ; pedido de esclarecimento em preparação",
+   "causa": "verba_a_mais",
+   "frase": "o TRT24 publica, no próprio Anexo VIII, uma verba a mais que não consta no painel do CNJ",
    "valores": [
     {
      "campo": "bruto",
-     "cnj": 76223.63,
-     "anexo": 70141.09
+     "cnj": 86643.72,
+     "anexo": 100557.34
+    }
+   ]
+  },
+  {
+   "nome": "Cesar Palumbo Fernandes",
+   "orgaoId": "trt24",
+   "orgao": "TRT24 — Justiça do Trabalho",
+   "mes": "09/2026",
+   "grupo": "supersalario",
+   "causa": "verba_a_mais",
+   "frase": "o TRT24 publica, no próprio Anexo VIII, uma verba a mais que não consta no painel do CNJ",
+   "valores": [
+    {
+     "campo": "bruto",
+     "cnj": 84853.36,
+     "anexo": 99499.28
+    }
+   ]
+  },
+  {
+   "nome": "Mara Cleusa Ferreira Jeronymo",
+   "orgaoId": "trt24",
+   "orgao": "TRT24 — Justiça do Trabalho",
+   "mes": "09/2026",
+   "grupo": "supersalario",
+   "causa": "verba_a_mais",
+   "frase": "o TRT24 publica, no próprio Anexo VIII, uma verba a mais que não consta no painel do CNJ",
+   "valores": [
+    {
+     "campo": "bruto",
+     "cnj": 87766.26,
+     "anexo": 101657.44
+    }
+   ]
+  },
+  {
+   "nome": "Hella De Fatima Maeda",
+   "orgaoId": "trt24",
+   "orgao": "TRT24 — Justiça do Trabalho",
+   "mes": "09/2026",
+   "grupo": "supersalario",
+   "causa": "verba_a_mais",
+   "frase": "o TRT24 publica, no próprio Anexo VIII, uma verba a mais que não consta no painel do CNJ",
+   "valores": [
+    {
+     "campo": "bruto",
+     "cnj": 76502.11,
+     "anexo": 90011.79
+    }
+   ]
+  },
+  {
+   "nome": "Francisco Das Chagas Lima Filho",
+   "orgaoId": "trt24",
+   "orgao": "TRT24 — Justiça do Trabalho",
+   "mes": "09/2026",
+   "grupo": "supersalario",
+   "causa": "verba_a_mais",
+   "frase": "o TRT24 publica, no próprio Anexo VIII, uma verba a mais que não consta no painel do CNJ",
+   "valores": [
+    {
+     "campo": "bruto",
+     "cnj": 93845.87,
+     "anexo": 108491.79
+    }
+   ]
+  },
+  {
+   "nome": "Leonardo Ely",
+   "orgaoId": "trt24",
+   "orgao": "TRT24 — Justiça do Trabalho",
+   "mes": "09/2026",
+   "grupo": "supersalario",
+   "causa": "verba_a_mais",
+   "frase": "o TRT24 publica, no próprio Anexo VIII, uma verba a mais que não consta no painel do CNJ",
+   "valores": [
+    {
+     "campo": "bruto",
+     "cnj": 79248.38,
+     "anexo": 93162.0
+    }
+   ]
+  },
+  {
+   "nome": "João Candido",
+   "orgaoId": "trt24",
+   "orgao": "TRT24 — Justiça do Trabalho",
+   "mes": "09/2026",
+   "grupo": "supersalario",
+   "causa": "verba_a_mais",
+   "frase": "o TRT24 publica, no próprio Anexo VIII, uma verba a mais que não consta no painel do CNJ",
+   "valores": [
+    {
+     "campo": "bruto",
+     "cnj": 73808.45,
+     "anexo": 87699.63
+    }
+   ]
+  },
+  {
+   "nome": "Fabiane Ferreira",
+   "orgaoId": "trt24",
+   "orgao": "TRT24 — Justiça do Trabalho",
+   "mes": "09/2026",
+   "grupo": "supersalario",
+   "causa": "verba_a_mais",
+   "frase": "o TRT24 publica, no próprio Anexo VIII, uma verba a mais que não consta no painel do CNJ",
+   "valores": [
+    {
+     "campo": "bruto",
+     "cnj": 67298.26,
+     "anexo": 81189.44
+    }
+   ]
+  },
+  {
+   "nome": "Marcelino Gonçalves",
+   "orgaoId": "trt24",
+   "orgao": "TRT24 — Justiça do Trabalho",
+   "mes": "09/2026",
+   "grupo": "supersalario",
+   "causa": "verba_a_mais",
+   "frase": "o TRT24 publica, no próprio Anexo VIII, uma verba a mais que não consta no painel do CNJ",
+   "valores": [
+    {
+     "campo": "bruto",
+     "cnj": 65385.74,
+     "anexo": 79299.36
+    }
+   ]
+  },
+  {
+   "nome": "Nicanor De Araújo Lima",
+   "orgaoId": "trt24",
+   "orgao": "TRT24 — Justiça do Trabalho",
+   "mes": "09/2026",
+   "grupo": "supersalario",
+   "causa": "composicao",
+   "frase": "o TRT24 publica, no próprio Anexo VIII, uma composição deste contracheque diferente da que consta no painel do CNJ",
+   "valores": [
+    {
+     "campo": "bruto",
+     "cnj": 83036.51,
+     "anexo": 101039.17
     },
     {
      "campo": "líquido",
-     "cnj": 54217.19,
-     "anexo": 43655.63
+     "cnj": 51687.7,
+     "anexo": 69690.36
+    }
+   ]
+  },
+  {
+   "nome": "João Marcelo Balsanelli",
+   "orgaoId": "trt24",
+   "orgao": "TRT24 — Justiça do Trabalho",
+   "mes": "09/2026",
+   "grupo": "supersalario",
+   "causa": "verba_a_mais",
+   "frase": "o TRT24 publica, no próprio Anexo VIII, uma verba a mais que não consta no painel do CNJ",
+   "valores": [
+    {
+     "campo": "bruto",
+     "cnj": 67806.62,
+     "anexo": 82452.54
+    }
+   ]
+  },
+  {
+   "nome": "Renato Luiz Miyasato De Faria",
+   "orgaoId": "trt24",
+   "orgao": "TRT24 — Justiça do Trabalho",
+   "mes": "09/2026",
+   "grupo": "supersalario",
+   "causa": "verba_a_mais",
+   "frase": "o TRT24 publica, no próprio Anexo VIII, uma verba a mais que não consta no painel do CNJ",
+   "valores": [
+    {
+     "campo": "bruto",
+     "cnj": 65754.03,
+     "anexo": 79667.65
+    }
+   ]
+  },
+  {
+   "nome": "Flávio Da Costa Higa",
+   "orgaoId": "trt24",
+   "orgao": "TRT24 — Justiça do Trabalho",
+   "mes": "09/2026",
+   "grupo": "supersalario",
+   "causa": "composicao",
+   "frase": "o TRT24 publica, no próprio Anexo VIII, uma composição deste contracheque diferente da que consta no painel do CNJ",
+   "valores": [
+    {
+     "campo": "bruto",
+     "cnj": 62249.9,
+     "anexo": 76163.52
+    },
+    {
+     "campo": "líquido",
+     "cnj": 50716.88,
+     "anexo": 64630.5
+    }
+   ]
+  },
+  {
+   "nome": "João De Deus Gomes De Souza",
+   "orgaoId": "trt24",
+   "orgao": "TRT24 — Justiça do Trabalho",
+   "mes": "09/2026",
+   "grupo": "supersalario",
+   "causa": "verba_a_mais",
+   "frase": "o TRT24 publica, no próprio Anexo VIII, uma verba a mais que não consta no painel do CNJ",
+   "valores": [
+    {
+     "campo": "bruto",
+     "cnj": 79494.61,
+     "anexo": 94140.53
+    }
+   ]
+  },
+  {
+   "nome": "Marco Antonio Miranda Mendes",
+   "orgaoId": "trt24",
+   "orgao": "TRT24 — Justiça do Trabalho",
+   "mes": "09/2026",
+   "grupo": "supersalario",
+   "causa": "composicao",
+   "frase": "o TRT24 publica, no próprio Anexo VIII, uma composição deste contracheque diferente da que consta no painel do CNJ",
+   "valores": [
+    {
+     "campo": "bruto",
+     "cnj": 71862.85,
+     "anexo": 89078.32
     }
    ]
   },
@@ -700,31 +532,63 @@
    "nome": "Tomás Bawden De Castro Silva",
    "orgaoId": "trt24",
    "orgao": "TRT24 — Justiça do Trabalho",
-   "mes": "08/2026",
+   "mes": "09/2026",
    "grupo": "supersalario",
-   "causa": "composicao",
-   "frase": "o TRT24 publica, no próprio Anexo VIII, uma composição deste contracheque diferente da que consta no painel do CNJ; pedido de esclarecimento em preparação",
+   "causa": "verba_a_mais",
+   "frase": "o TRT24 publica, no próprio Anexo VIII, uma verba a mais que não consta no painel do CNJ",
    "valores": [
     {
      "campo": "bruto",
-     "cnj": 72211.29,
-     "anexo": 90367.68
+     "cnj": 72149.85,
+     "anexo": 86795.77
     }
    ]
   },
   {
-   "nome": "Renato De Moraes Anderson",
+   "nome": "Patrícia Balbuena De Oliveira Bello",
    "orgaoId": "trt24",
    "orgao": "TRT24 — Justiça do Trabalho",
-   "mes": "08/2026",
-   "grupo": "intermediario",
+   "mes": "09/2026",
+   "grupo": "supersalario",
    "causa": "verba_a_mais",
-   "frase": "o TRT24 publica, no próprio Anexo VIII, uma verba a mais que não consta no painel do CNJ; pedido de esclarecimento em preparação",
+   "frase": "o TRT24 publica, no próprio Anexo VIII, uma verba a mais que não consta no painel do CNJ",
    "valores": [
     {
      "campo": "bruto",
-     "cnj": 50012.11,
-     "anexo": 63476.91
+     "cnj": 62280.03,
+     "anexo": 76171.21
+    }
+   ]
+  },
+  {
+   "nome": "Mario Luiz Bezerra Salgueiro",
+   "orgaoId": "trt24",
+   "orgao": "TRT24 — Justiça do Trabalho",
+   "mes": "09/2026",
+   "grupo": "supersalario",
+   "causa": "verba_a_mais",
+   "frase": "o TRT24 publica, no próprio Anexo VIII, uma verba a mais que não consta no painel do CNJ",
+   "valores": [
+    {
+     "campo": "bruto",
+     "cnj": 62605.54,
+     "anexo": 76519.16
+    }
+   ]
+  },
+  {
+   "nome": "Bóris Luiz Cardozo De Souza",
+   "orgaoId": "trt24",
+   "orgao": "TRT24 — Justiça do Trabalho",
+   "mes": "09/2026",
+   "grupo": "intermediario",
+   "causa": "verba_a_mais",
+   "frase": "o TRT24 publica, no próprio Anexo VIII, uma verba a mais que não consta no painel do CNJ",
+   "valores": [
+    {
+     "campo": "bruto",
+     "cnj": 54476.83,
+     "anexo": 68390.45
     }
    ]
   }
@@ -2755,7 +2619,107 @@
   "bc91c4d56bb6": "2026-12-02",
   "b5ff0998b5eb": "2026-12-02",
   "1100ef502f9c": "2026-12-02",
-  "0f12be64bfe1": "2026-12-02"
+  "0f12be64bfe1": "2026-12-02",
+  "a39168dafae7": "2026-12-03",
+  "d94fb924ccf8": "2026-12-03",
+  "d5cc1d99818a": "2026-12-03",
+  "013be50ebc39": "2026-12-03",
+  "03fbd10ce8ee": "2026-12-03",
+  "e5e1c47de3ed": "2026-12-03",
+  "c37e602fa09f": "2026-12-03",
+  "ea3355365daf": "2026-12-03",
+  "ae74f1dd6556": "2026-12-03",
+  "da23abd6b201": "2026-12-03",
+  "7b0f0a4d5bd4": "2026-12-03",
+  "b3efe80e19c0": "2026-12-03",
+  "3780a7419565": "2026-12-03",
+  "e714ac5affe3": "2026-12-03",
+  "599af15c4e21": "2026-12-03",
+  "3f41054b3e25": "2026-12-03",
+  "38ab15b73925": "2026-12-03",
+  "6ea736c29a88": "2026-12-03",
+  "9502c3f3b8cc": "2026-12-03",
+  "b85417a50f64": "2026-12-03",
+  "8e72694c8618": "2026-12-03",
+  "35bfb44c876f": "2026-12-03",
+  "41d0a32c72e6": "2026-12-03",
+  "37edfc8b7dcd": "2026-12-03",
+  "524f985f643b": "2026-12-03",
+  "2e683a5ace1d": "2026-12-03",
+  "5a233d5cb272": "2026-12-03",
+  "c1912b476eff": "2026-12-03",
+  "224cac0e1d58": "2026-12-03",
+  "254e88b31493": "2026-12-03",
+  "d1ad2d0b0e5c": "2026-12-03",
+  "d3e31bac7f5a": "2026-12-03",
+  "d50c82146eaf": "2026-12-03",
+  "56b04f71b1fc": "2026-12-03",
+  "891ffb999620": "2026-12-03",
+  "4f0456a033ba": "2026-12-03",
+  "97fde7c45ce8": "2026-12-03",
+  "cf171abe99dd": "2026-12-03",
+  "30de3b7bd1b1": "2026-12-03",
+  "ee319add7855": "2026-12-03",
+  "26cad0588a6d": "2026-12-03",
+  "ea4ead45f0f2": "2026-12-03",
+  "261e75f38c49": "2026-12-03",
+  "29dae06e228b": "2026-12-03",
+  "97d9293e9d22": "2026-12-03",
+  "dccb6ae2d623": "2026-12-03",
+  "15773f758404": "2026-12-03",
+  "02116bd6b06e": "2026-12-03",
+  "b352a412f186": "2026-12-03",
+  "4973bd631175": "2026-12-03",
+  "ac045fcb356f": "2026-12-03",
+  "e4a252fb8d66": "2026-12-03",
+  "66e7ce7bf546": "2026-12-03",
+  "f28c65ad76dd": "2026-12-03",
+  "f49b200c7076": "2026-12-03",
+  "75636bbf4814": "2026-12-03",
+  "f3d241926b41": "2026-12-03",
+  "adcb3b22c02f": "2026-12-03",
+  "a8cff197f1b6": "2026-12-03",
+  "46c850aa8123": "2026-12-03",
+  "f74fb9cc9893": "2026-12-03",
+  "cde4316e9c1b": "2026-12-03",
+  "79996e6b6a7b": "2026-12-03",
+  "031342934082": "2026-12-03",
+  "5f0ab6d19d00": "2026-12-03",
+  "248d73e1014b": "2026-12-03",
+  "0c14bb796a6d": "2026-12-03",
+  "b3be92fd0555": "2026-12-03",
+  "3276857a7ec5": "2026-12-03",
+  "63503bd83880": "2026-12-03",
+  "bcbb7fd568ee": "2026-12-03",
+  "9fba38be68c8": "2026-12-03",
+  "eb66eaf64678": "2026-12-03",
+  "65b600a747c0": "2026-12-03",
+  "d6160ec92ec3": "2026-12-03",
+  "8c363f625284": "2026-12-03",
+  "7c622e813f50": "2026-12-03",
+  "26c8790d3af3": "2026-12-03",
+  "8cf45e4eab0c": "2026-12-03",
+  "f62a0076d1e1": "2026-12-03",
+  "a9f5d1c71a21": "2026-12-03",
+  "6c98bf2427f7": "2026-12-03",
+  "d257306d40a0": "2026-12-03",
+  "fedb62780035": "2026-12-03",
+  "5496b1dc55ce": "2026-12-03",
+  "4916de2205f3": "2026-12-03",
+  "2ea50e78c10f": "2026-12-03",
+  "db7baa6deeef": "2026-12-03",
+  "91a6460a2d4b": "2026-12-03",
+  "8c147fcfd34e": "2026-12-03",
+  "b6d715172cd8": "2026-12-03",
+  "ef37b225d403": "2026-12-03",
+  "4a6c6d9cdb25": "2026-12-03",
+  "0e1dbaea445f": "2026-12-03",
+  "f7835a909a1e": "2026-12-03",
+  "2a06e8b911e3": "2026-12-03",
+  "e5b6b4b6d757": "2026-12-03",
+  "b37535f2376c": "2026-12-03",
+  "b034546a2d0d": "2026-12-03",
+  "997c85388953": "2026-12-03"
  },
  "rotulos": {
   "governo": "mesma fonte — confirma a leitura",
