@@ -43,7 +43,7 @@ Workflows sem artefato: `releitura-camara-cg.yml`, `leitura-camara-cg.yml` (entr
 
 1. Baixe o artefato na página da execução (Actions → a execução → *Artifacts*) ou pelo terminal:
    ```bash
-   gh run download <id da execução> -R fabriciosantosbatista-code/cofre-aberto-ms -n folha-supersalarios-<id da execução>
+   gh run download <id da execução> -R cofreabertoms/cofre-aberto-ms -n folha-supersalarios-<id da execução>
    ```
    (para os PDFs: `-n pdfs-camara-cg-<id da execução>`). Vem o arquivo `folha-supersalarios.tar.gpg`
    (ou `pdfs-camara-cg.tar.gpg`).

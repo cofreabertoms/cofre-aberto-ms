@@ -70,7 +70,7 @@ Abra o terminal da máquina e copie um comando de cada vez.
 4. Clone o repositório:
 
    ```bash
-   git clone git@github.com:fabriciosantosbatista-code/cofre-aberto-ms.git ~/cofre-aberto-ms
+   git clone git@github.com:cofreabertoms/cofre-aberto-ms.git ~/cofre-aberto-ms
    ```
 
 ## 3. Testar

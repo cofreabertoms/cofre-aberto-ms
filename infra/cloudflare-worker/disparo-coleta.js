@@ -14,7 +14,7 @@
 // "Actions: Read and write" (e Metadata: Read-only, automático) — vale para os dois workflows. O token nunca aparece
 // no código nem no log. Não há rota HTTP: o worker só roda pelos crons (ninguém consegue disparar abrindo um endereço).
 
-const REPO = "https://api.github.com/repos/fabriciosantosbatista-code/cofre-aberto-ms/actions/workflows/";
+const REPO = "https://api.github.com/repos/cofreabertoms/cofre-aberto-ms/actions/workflows/";
 
 const DISPAROS = {
   "37 4 * * *": { workflow: "atualizar.yml", nome: "coleta" },
