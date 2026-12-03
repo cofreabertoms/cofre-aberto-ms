@@ -1,5 +1,5 @@
 {
- "_leia": "Notas de correção exibidas nas páginas de parlamentares (scripts/gerar_paginas_parlamentares.py) até a data 'ate'. Valores 'de' e 'para' fixos, do dia da correção.",
+ "_leia": "Notas de correção exibidas nas páginas de parlamentares (scripts/gerar_paginas_parlamentares.py) até a data 'ate'. Valores 'de' e 'para' fixos, do dia da correção. Grupo \"camara-municipal\": nota de correção de texto (sem \"de\"/\"para\") nas páginas /camara-municipal/<cidade>/ (scripts/gerar_paginas_camaras.py).",
  "correcoes": [
   {
    "grupo": "federal",
@@ -72,6 +72,62 @@
    "de": 319504.41,
    "para": 401496.15,
    "texto": "A página usava uma fonte de dados que não incluía todas as notas; agora usa a mesma base do painel."
+  },
+  {
+   "grupo": "camara-municipal",
+   "nome": "Bonito",
+   "data": "2026-12-02",
+   "ate": "2027-03-02",
+   "texto": "Até esta correção, o site informava que o portal desta câmara não separava a verba indenizatória por vereador. Isso estava errado: o portal mostra o valor pago a cada vereador (empenhos de indenização), mas não publica as notas fiscais. A página passou a mostrar o total da verba de cada vereador."
+  },
+  {
+   "grupo": "camara-municipal",
+   "nome": "Corumbá",
+   "data": "2026-12-02",
+   "ate": "2027-03-02",
+   "texto": "Até esta correção, o site informava que o portal desta câmara não separava a verba indenizatória por vereador. Isso estava errado: o portal mostra o valor pago a cada vereador (empenhos de indenização), mas não publica as notas fiscais. A página passou a mostrar o total da verba de cada vereador."
+  },
+  {
+   "grupo": "camara-municipal",
+   "nome": "Coxim",
+   "data": "2026-12-02",
+   "ate": "2027-03-02",
+   "texto": "Até esta correção, o site informava que o portal desta câmara não separava a verba indenizatória por vereador. Isso estava errado: o portal mostra o valor pago a cada vereador (empenhos de indenização), mas não publica as notas fiscais. A página passou a mostrar o total da verba de cada vereador."
+  },
+  {
+   "grupo": "camara-municipal",
+   "nome": "Ponta Porã",
+   "data": "2026-12-02",
+   "ate": "2027-03-02",
+   "texto": "Até esta correção, o site informava que o portal desta câmara não separava a verba indenizatória por vereador. Isso estava errado: o portal mostra o valor pago a cada vereador (empenhos de indenização), mas não publica as notas fiscais. A página passou a mostrar o total da verba de cada vereador."
+  },
+  {
+   "grupo": "camara-municipal",
+   "nome": "Ribas do Rio Pardo",
+   "data": "2026-12-02",
+   "ate": "2027-03-02",
+   "texto": "Até esta correção, o site informava que o portal desta câmara não separava a verba indenizatória por vereador. Isso estava errado: o portal mostra o valor pago a cada vereador (empenhos de indenização), mas não publica as notas fiscais. A página passou a mostrar o total da verba de cada vereador."
+  },
+  {
+   "grupo": "camara-municipal",
+   "nome": "Sidrolândia",
+   "data": "2026-12-02",
+   "ate": "2027-03-02",
+   "texto": "Até esta correção, o site informava que o portal desta câmara não separava a verba indenizatória por vereador. Isso estava errado: o portal mostra o valor pago a cada vereador (empenhos de indenização), mas não publica as notas fiscais. A página passou a mostrar o total da verba de cada vereador."
+  },
+  {
+   "grupo": "camara-municipal",
+   "nome": "Sonora",
+   "data": "2026-12-02",
+   "ate": "2027-03-02",
+   "texto": "Até esta correção, o site informava que o portal desta câmara não separava a verba indenizatória por vereador. Isso estava errado: o portal mostra o valor pago a cada vereador (empenhos de indenização), mas não publica as notas fiscais. A página passou a mostrar o total da verba de cada vereador."
+  },
+  {
+   "grupo": "camara-municipal",
+   "nome": "Três Lagoas",
+   "data": "2026-12-02",
+   "ate": "2027-03-02",
+   "texto": "Até esta correção, o site informava que o portal desta câmara não separava a verba indenizatória por vereador. Isso estava errado: o portal mostra o valor pago a cada vereador (empenhos de indenização), mas não publica as notas fiscais. A página passou a mostrar o total da verba de cada vereador."
   }
  ]
 }

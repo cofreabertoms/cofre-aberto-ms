@@ -372,7 +372,7 @@ def main():
             status = {4: "verificado_reforcado", 3: "verificado", 2: "parcial", 1: "consistente", 0: "pendente"}[nivel]
         nota = met.nota(dims, classe, cob, nivel)
         cobc = cobertura_camaras() if fid == "camaras-ms" else None
-        if cobc and nota is not None:  # regra de 03/12/2026: nota × (câmaras no ar ÷ câmaras acompanhadas), com a conta à vista
+        if cobc and nota is not None:  # regra de 02/12/2026: nota × (câmaras no ar ÷ câmaras acompanhadas), com a conta à vista
             cobc["notaSemCobertura"] = nota
             nota = round(nota * cobc["noAr"] / cobc["total"])
             cobc["conta"] = f"{cobc['notaSemCobertura']} × {cobc['noAr']}/{cobc['total']} = {nota}"
@@ -535,7 +535,7 @@ VOLTA = {"presidencia": "2026-12-02", "stf": "2026-12-02"}
 
 
 def cobertura_camaras():
-    """Câmaras do interior: quantas das acompanhadas estão no ar (regra de 03/12/2026). Fonte: dados/camaras_status.json
+    """Câmaras do interior: quantas das acompanhadas estão no ar (regra de 02/12/2026). Fonte: dados/camaras_status.json
     (job coletar_camaras_ms) + Dourados (SAPL, coletada em coletar_dados). Sem o arquivo de status (antes da 1ª coleta
     do job), vale a data de cada arquivo de câmara: no ar = coletada nos últimos 2 dias."""
     st = (gm.J("camaras_status.json") or {}).get("camaras") or {}
