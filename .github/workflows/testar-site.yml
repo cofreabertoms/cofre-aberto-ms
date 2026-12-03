@@ -114,6 +114,9 @@ jobs:
       - name: Shows — leitura incompleta do PNCP aparece e show publicado não some (sem rede)
         run: pip install -q requests && python3 tests/test_shows_leitura.py
 
+      - name: Aluguéis — rodízio dos meses do PNCP e a regra de falha (sem rede)
+        run: pip install -q requests && python3 tests/test_pncp_rodizio.py
+
       - name: ICP — conferidores na fonte oficial (fonte simulada, sem rede)
         run: python3 tests/test_conferidores.py
       - name: Conferência de Supersalários — campo não informado e divergência com o Anexo VIII
