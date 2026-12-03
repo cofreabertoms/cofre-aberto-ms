@@ -1,0 +1,13 @@
+{
+ "_leia": "Vereadores com mandato encerrado no ano (cassação, renúncia, morte…), para não serem apagados da lista nem reprovados por tests/test_vereadores_camaras.py quando o TSE deixa de listá-los como eleitos. Cada registro precisa de cidade, nome (como na folha), data, motivo (texto neutro, sem detalhar acusação) e fonte (link). A página mostra a pessoa como \"Ex-vereador(a)\", com o motivo e a fonte, e os pagamentos de quando exercia o mandato. Registro só com autorização do dono.",
+ "registros": [
+  {"cidade": "Iguatemi", "nome": "AGNALDO DOS SANTOS SOUZA", "urna": "AGNALDO ZORBA", "partido": "PSDB",
+   "data": "2026-12-01", "motivo": "mandato perdido por decisão da Justiça Eleitoral; votos retotalizados em 01/12/2026",
+   "fonte": "https://midiamax.com.br/politica/2026/justica-marca-retotalizacao-votos-apos-cassacao-dois-vereadores-iguatemi/",
+   "registradoEm": "2026-12-03", "registradoPor": "dono do site"},
+  {"cidade": "Iguatemi", "nome": "JOSÉ CARLOS DOS SANTOS", "urna": "CARLINHOS MAGRO", "partido": "REPUBLICANOS",
+   "data": "2026-12-01", "motivo": "mandato perdido por decisão da Justiça Eleitoral; votos retotalizados em 01/12/2026",
+   "fonte": "https://midiamax.com.br/politica/2026/justica-marca-retotalizacao-votos-apos-cassacao-dois-vereadores-iguatemi/",
+   "registradoEm": "2026-12-03", "registradoPor": "dono do site"}
+ ]
+}
