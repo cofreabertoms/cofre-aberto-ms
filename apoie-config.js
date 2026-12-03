@@ -3,7 +3,7 @@
    e a página /apoie/ mostra "em breve" no lugar do botão da campanha.
    Para ligar (quando o Apoia.se aprovar a campanha): troque para true. Nada mais precisa mudar. */
 window.APOIE = {
-  apoie: false,                              // campanha "em revisão" no Apoia.se (02/12/2026); o dono avisa quando ligar
+  apoie: true,                               // campanha aprovada e no ar no Apoia.se (ligado em 03/12/2026)
   link: "https://apoia.se/cofreabertoms",    // endereço da campanha (com "ms" no final)
 };
 (function () {
