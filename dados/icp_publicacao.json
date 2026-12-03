@@ -1,6 +1,6 @@
 {
- "em": "2026-12-02T01:14:57",
- "runId": "46811152549",
+ "em": "2026-12-03T01:14:35",
+ "runId": "47036574046",
  "testes": {
   "json": {
    "codigo": 0,
@@ -27,40 +27,29 @@
  "motivos": [
   {
    "teste": "variacoes",
-   "base": "deputados",
-   "texto": "deputados: registros caíram de 2741 para 2020 (-26%) entre 2026-12-01T01:41 e 2026-12-02T00:37"
-  },
-  {
-   "teste": "variacoes",
-   "base": "deputados",
-   "texto": "deputados: total acumulado caiu de 3,497,462.47 para 3,172,172.10 (-9.3%) — no mesmo ano o acumulado não deveria cair"
+   "base": "obras",
+   "texto": "obras: total acumulado caiu de 7,970,938,291.12 para 7,810,112,091.25 (-2.0%) — no mesmo ano o acumulado não deveria cair"
   }
  ],
  "basesAfetadas": [
-  "deputados"
+  "obras"
  ],
  "basesMantidas": {
-  "deputados": {
-   "dadosDe": "30/11",
+  "obras": {
+   "dadosDe": "02/12",
    "arquivos": [
-    "dados/deputados_federais_ms.json",
-    "dados/ceap_federal/MS.json"
+    "dados/obras.json"
    ],
    "motivos": [
     {
      "teste": "variacoes",
-     "base": "deputados",
-     "texto": "deputados: registros caíram de 2741 para 2020 (-26%) entre 2026-12-01T01:41 e 2026-12-02T00:37"
-    },
-    {
-     "teste": "variacoes",
-     "base": "deputados",
-     "texto": "deputados: total acumulado caiu de 3,497,462.47 para 3,172,172.10 (-9.3%) — no mesmo ano o acumulado não deveria cair"
+     "base": "obras",
+     "texto": "obras: total acumulado caiu de 7,970,938,291.12 para 7,810,112,091.25 (-2.0%) — no mesmo ano o acumulado não deveria cair"
     }
    ],
-   "texto": "dados de 30/11: a coleta de hoje não passou no teste de integridade"
+   "texto": "dados de 02/12: a coleta de hoje não passou no teste de integridade"
   }
  },
- "versaoMantida": "3d905ceacc19c46d861ada6f224b698389dd5e73",
- "evidencias": "artefato coleta-bloqueada-46811152549 (30 dias)"
+ "versaoMantida": "8499f333f484ca343fc1fb3cf48505917b4ec469",
+ "evidencias": "artefato coleta-bloqueada-47036574046 (30 dias)"
 }
