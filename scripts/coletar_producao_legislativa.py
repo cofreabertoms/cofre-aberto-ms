@@ -14,6 +14,9 @@ Conta separado: projetos (de lei, lei complementar, emenda à Constituição e d
 Gera dados/producao_legislativa.json; cache dos autores em dados/producao_cache.json.
 """
 
+import sys as _sys_cg, pathlib as _pl_cg  # noqa: E401
+_sys_cg.path.insert(0, str(_pl_cg.Path(__file__).resolve().parent))
+from datas_cg import hoje as _hoje_cg, agora as _agora_cg, agora_local as _agora_local_cg  # noqa: E402,F401 — datas em Campo Grande
 import json, re, time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime
@@ -24,7 +27,7 @@ import requests
 DADOS = Path(__file__).parent.parent / "dados"
 SAIDA, CACHE = DADOS / "producao_legislativa.json", DADOS / "producao_cache.json"
 INICIO = "2023-02-01"
-ANO = date.today().year
+ANO = _hoje_cg().year
 CAM = "https://dadosabertos.camara.leg.br/api/v2"
 SEN = "https://legis.senado.leg.br/dadosabertos"
 H = {"User-Agent": "Mozilla/5.0 (CofreAbertoMS; +https://cofreabertoms.com.br)", "Accept": "application/json"}
@@ -154,7 +157,7 @@ def main():
     if not out:
         print("⚠️ produção legislativa: nada coletado — dados anteriores mantidos", falhas)
         return
-    SAIDA.write_text(json.dumps({"ultimaAtualizacao": datetime.now().strftime("%Y-%m-%dT%H:%M:%S"), "inicio": INICIO, "ano": ANO,
+    SAIDA.write_text(json.dumps({"ultimaAtualizacao": _agora_local_cg().strftime("%Y-%m-%dT%H:%M:%S"), "inicio": INICIO, "ano": ANO,
                                  "fonte": "Câmara dos Deputados e Senado Federal — dados abertos das proposições",
                                  "fonteUrl": "https://dadosabertos.camara.leg.br/", "tipos": NOME_TIPO, "falhas": falhas,
                                  "parlamentares": out}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

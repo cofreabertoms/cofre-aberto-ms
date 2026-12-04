@@ -33,6 +33,9 @@ Saídas: dados/verificacao/conferencia_supersalarios.csv (sem colunas manuais) e
 
 Uso: python3 scripts/verificacao/conferencia_supersalarios.py [--folha ARQ] [--sem-rede]
 """
+import sys as _sys_cg, pathlib as _pl_cg  # noqa: E401
+_sys_cg.path.insert(0, str(_pl_cg.Path(__file__).resolve().parent.parent))
+from datas_cg import hoje as _hoje_cg, agora as _agora_cg, agora_local as _agora_local_cg  # noqa: E402,F401 — datas em Campo Grande
 import csv, gzip, hashlib, json, os, random, re, sys, time, unicodedata
 from collections import Counter, defaultdict
 from datetime import date, datetime, timedelta
@@ -416,7 +419,7 @@ def compara_anexo(ps, oid, teto_de):
 # ── principal ────────────────────────────────────────────────────────────────────────────────────────────────
 def main():
     arq, sem_rede = Path(arg("--folha", FOLHA)), "--sem-rede" in sys.argv
-    hoje = datetime.now().strftime("%Y-%m-%dT%H:%M:%S")
+    hoje = _agora_local_cg().strftime("%Y-%m-%dT%H:%M:%S")
     if not arq.exists():
         print(f"⚠️ folha completa não encontrada ({arq}) — conferência de Supersalários não feita nesta coleta")
         return 0
@@ -444,11 +447,11 @@ def main():
         ant = json.load(open(SAIDA_JSON, encoding="utf-8"))
     except Exception:
         pass
-    limite = (date.today() - timedelta(days=30)).isoformat()
+    limite = (_hoje_cg() - timedelta(days=30)).isoformat()
     janela = {h: em for h, em in (ant.get("amostraJanela") or {}).items() if em >= limite}
     abaixo = [p for p in folha if p["bruto"] <= teto(p)["valor"]]
     faltam = [p for p in abaixo if hash_cc(p) not in janela]
-    amostra = sorted(sorteio(faltam if len(faltam) >= 100 else abaixo, 100, date.today().toordinal()), key=lambda p: -p["bruto"])
+    amostra = sorted(sorteio(faltam if len(faltam) >= 100 else abaixo, 100, _hoje_cg().toordinal()), key=lambda p: -p["bruto"])
     grupos = [("supersalario", p) for p in sup] + [("intermediario", p) for p in inter] + [("amostra", p) for p in amostra]
 
     sel = [p for _, p in grupos]

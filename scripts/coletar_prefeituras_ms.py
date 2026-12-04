@@ -27,6 +27,9 @@ câmaras) e, para a conferência com o SICONFI, os totais por natureza das OUTRA
 Uso: python3 scripts/coletar_prefeituras_ms.py [Cidade ...]
 """
 
+import sys as _sys_cg, pathlib as _pl_cg  # noqa: E401
+_sys_cg.path.insert(0, str(_pl_cg.Path(__file__).resolve().parent))
+from datas_cg import hoje as _hoje_cg, agora as _agora_cg, agora_local as _agora_local_cg  # noqa: E402,F401 — datas em Campo Grande
 import json, multiprocessing as mp, os, re, sys, time, unicodedata
 from collections import defaultdict
 from datetime import datetime
@@ -43,7 +46,7 @@ PARALELO = int(os.environ.get("PREFEITURAS_PARALELO", "6"))
 ENTIDADES_MAX = int(os.environ.get("PREFEITURA_ENTIDADES_MAX", "40"))
 DIAS_FORA = 7
 MIN_SERVIDORES = 100  # uma folha de prefeitura com menos que isso está incompleta (o menor município de MS passa de 200)
-ANO = int(os.environ.get("ANO_REF") or datetime.now().year)
+ANO = int(os.environ.get("ANO_REF") or _agora_local_cg().year)
 UA = {"User-Agent": "Mozilla/5.0 (CofreAbertoMS; transparencia publica)", "Accept": "application/json,*/*"}
 
 DESP = ("Despesas/?Listagem=DespesasGerais&DiaInicioPeriodo=01&MesInicialPeriodo=01&DiaFinalPeriodo=31&MesFinalPeriodo=12"
@@ -148,7 +151,7 @@ def gravar(cfg, cidade, cod, base, hoje, nomes, despesas, por_nat_mes, tot, diar
 def coletar_prefeitura(cfg):
     t_inicio = time.monotonic()
     base, cod, cidade = cfg["urlBase"].rstrip("/"), cfg["empresa"], cfg["cidade"]
-    hoje = datetime.now().strftime("%Y-%m-%dT%H:%M:%S")
+    hoje = _agora_local_cg().strftime("%Y-%m-%dT%H:%M:%S")
     nv, avisos = {}, []
 
     # 1) despesas do ano — e a confirmação da entidade pelo nome
@@ -193,7 +196,7 @@ def coletar_prefeitura(cfg):
 
     # 3) folha: só totais por mês e por órgão; prefeito e vice com nome
     folha, agentes, meses_vazios, meses_pequenos = {}, {}, [], []
-    for m in range(1, (datetime.now().month if ANO == datetime.now().year else 12) + 1):
+    for m in range(1, (_agora_local_cg().month if ANO == _agora_local_cg().year else 12) + 1):
         if time.monotonic() - t_inicio > TEMPO_MAX * 0.6:
             meses_vazios.append(f"{m:02d} (não lido: tempo)")
             continue
@@ -335,7 +338,7 @@ def situacao(desde, agora):
 
 def main(filtro=None):
     cfgs = [c for c in json.load(open(CONFIG, encoding="utf-8"))["prefeituras"] if not filtro or c["cidade"] in filtro]
-    agora = datetime.now().strftime("%Y-%m-%dT%H:%M:%S")
+    agora = _agora_local_cg().strftime("%Y-%m-%dT%H:%M:%S")
     try:
         ant = json.load(open(STATUS, encoding="utf-8")).get("prefeituras") or {}
     except Exception:

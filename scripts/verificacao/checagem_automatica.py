@@ -25,6 +25,9 @@ Saídas:
 Uso: python3 scripts/verificacao/checagem_automatica.py [--folha ARQUIVO] [--saida PASTA]
 """
 
+import sys as _sys_cg, pathlib as _pl_cg  # noqa: E401
+_sys_cg.path.insert(0, str(_pl_cg.Path(__file__).resolve().parent.parent))
+from datas_cg import hoje as _hoje_cg, agora as _agora_cg, agora_local as _agora_local_cg  # noqa: E402,F401 — datas em Campo Grande
 import collections, csv, gzip, json, sys
 from datetime import datetime
 from pathlib import Path
@@ -174,7 +177,7 @@ def main():
             w = csv.DictWriter(f, fieldnames=["tipo", "orgao", "mes", "nome", "matricula", "detalhe", "valor"])
             w.writeheader()
             w.writerows(do_mes)
-    resumo = {"geradoEm": datetime.now().isoformat(timespec="seconds"), "contracheques": len(folha), "orgaos": len(aplicadas),
+    resumo = {"geradoEm": _agora_local_cg().isoformat(timespec="seconds"), "contracheques": len(folha), "orgaos": len(aplicadas),
               "mesesCompetencia": meses_comp, "alertas": len(alertas), "porTipo": dict(collections.Counter(a["tipo"] for a in alertas)),
               "naoAplicadas": {"total_externo do Governo do Estado": "a API pública do Estado não expõe a despesa por elemento 3.1.90.xx por mês",
                                "rubricas fora do Judiciário e dos membros do TCE-MS": "a fonte publica só totais",

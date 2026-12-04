@@ -20,6 +20,9 @@ Grava dados/camara_cg_revisao.json, marca cada nota com "revisar" (lista de moti
 "conferenciaLeitura". Roda no fim da coleta, antes das páginas.
 """
 
+import sys as _sys_cg, pathlib as _pl_cg  # noqa: E401
+_sys_cg.path.insert(0, str(_pl_cg.Path(__file__).resolve().parent))
+from datas_cg import hoje as _hoje_cg, agora as _agora_cg, agora_local as _agora_local_cg  # noqa: E402,F401 — datas em Campo Grande
 import hashlib, json, re, unicodedata
 from collections import Counter
 from datetime import date, datetime
@@ -78,8 +81,8 @@ def main():
     cad = carregar("cnpj_cache.json")
     snap_ant = carregar("camara_cg_snapshot.json")
     rev_ant = carregar("camara_cg_revisao.json")
-    ano = int(cm.get("ano") or date.today().year)
-    hoje = datetime.now().strftime("%Y-%m-%dT%H:%M:%S")
+    ano = int(cm.get("ano") or _hoje_cg().year)
+    hoje = _agora_local_cg().strftime("%Y-%m-%dT%H:%M:%S")
     itens, snap, mudancas = [], {}, list(rev_ant.get("mudancas") or [])
     resumo_v = []
 

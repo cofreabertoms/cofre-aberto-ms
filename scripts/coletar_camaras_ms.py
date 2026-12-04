@@ -19,6 +19,9 @@ Grava dados/camaras/<cidade>.json (pela função de coleta) e dados/camaras_stat
 Uso: python3 scripts/coletar_camaras_ms.py
 """
 
+import sys as _sys_cg, pathlib as _pl_cg  # noqa: E401
+_sys_cg.path.insert(0, str(_pl_cg.Path(__file__).resolve().parent))
+from datas_cg import hoje as _hoje_cg, agora as _agora_cg, agora_local as _agora_local_cg  # noqa: E402,F401 — datas em Campo Grande
 import json, multiprocessing as mp, os, sys, time
 from datetime import datetime
 from pathlib import Path
@@ -105,7 +108,7 @@ def situacao(desde, agora):
 
 
 def main():
-    agora = datetime.now().strftime("%Y-%m-%dT%H:%M:%S")
+    agora = _agora_local_cg().strftime("%Y-%m-%dT%H:%M:%S")
     try:
         ant = json.load(open(STATUS, encoding="utf-8")).get("camaras") or {}
     except Exception:

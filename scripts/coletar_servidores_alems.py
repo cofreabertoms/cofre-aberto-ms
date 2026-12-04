@@ -17,6 +17,9 @@ detalha por servidor.
 Gera dados/alems_servidores.json.  Uso:  python3 scripts/coletar_servidores_alems.py
 """
 
+import sys as _sys_cg, pathlib as _pl_cg  # noqa: E401
+_sys_cg.path.insert(0, str(_pl_cg.Path(__file__).resolve().parent))
+from datas_cg import hoje as _hoje_cg, agora as _agora_cg, agora_local as _agora_local_cg  # noqa: E402,F401 — datas em Campo Grande
 import io, json, re, sys
 from datetime import datetime
 from pathlib import Path
@@ -160,7 +163,7 @@ def main():
         g["vencimentos"] = round(g["vencimentos"], 2)
     deputados = 24
     plap = grupos.get("PLAP", {}).get("quantidade", 0)
-    out = {"ano": ANO, "ultimaAtualizacao": datetime.now().isoformat(timespec="seconds"),
+    out = {"ano": ANO, "ultimaAtualizacao": _agora_local_cg().isoformat(timespec="seconds"),
            "fonte": CONSULTA, "fonteTabela": url_tab, "leiTabela": lei, "atualizadoNaFonte": atualizado,
            "total": len(lista), "comissionados": sum(g["quantidade"] for g in grupos.values() if g["comissionado"]),
            "assessoresGabinete": plap, "deputados": deputados, "mediaPorGabinete": round(plap / deputados, 1),

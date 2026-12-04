@@ -20,6 +20,11 @@ def agora(quando=None):
     return q.astimezone(FUSO)
 
 
+def agora_local(quando=None):
+    """Data e hora de Campo Grande SEM fuso (naive), no mesmo formato que o site sempre gravou ("2026-12-03T00:37:27")."""
+    return agora(quando).replace(tzinfo=None)
+
+
 def hoje(quando=None):
     """Dia de hoje em Campo Grande (date)."""
     return agora(quando).date()

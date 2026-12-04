@@ -12,6 +12,9 @@ dados/verificacao/resumo_conferencia.json com:
 Uso: python3 scripts/verificacao/resumo_conferencia.py
 """
 
+import sys as _sys_cg, pathlib as _pl_cg  # noqa: E401
+_sys_cg.path.insert(0, str(_pl_cg.Path(__file__).resolve().parent.parent))
+from datas_cg import hoje as _hoje_cg, agora as _agora_cg, agora_local as _agora_local_cg  # noqa: E402,F401 — datas em Campo Grande
 import collections, csv, json, sys
 from datetime import datetime
 from pathlib import Path
@@ -61,7 +64,7 @@ def main():
     grupos = collections.defaultdict(list)
     for x in linhas:
         grupos[x["grupo"]].append(x)
-    out = {"geradoEm": datetime.now().isoformat(timespec="seconds"), "confianca": CONF, "metodo": "Clopper–Pearson exato, unilateral",
+    out = {"geradoEm": _agora_local_cg().isoformat(timespec="seconds"), "confianca": CONF, "metodo": "Clopper–Pearson exato, unilateral",
            "legenda": {"S": "confere com o contracheque original", "N": "erro (não confere)", "": "não conferido"}, "grupos": {}}
     for g, ls in grupos.items():
         r = contar(ls)

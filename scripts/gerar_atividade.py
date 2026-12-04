@@ -15,6 +15,9 @@ histórico do git dos últimos 14 dias; sem histórico, marca tudo como antigo
 (nada aparece como novo até a próxima coleta trazer notas de fato novas).
 """
 
+import sys as _sys_cg, pathlib as _pl_cg  # noqa: E401
+_sys_cg.path.insert(0, str(_pl_cg.Path(__file__).resolve().parent))
+from datas_cg import hoje as _hoje_cg, agora as _agora_cg, agora_local as _agora_local_cg  # noqa: E402,F401 — datas em Campo Grande
 import json, subprocess
 from datetime import date, datetime, timedelta
 from pathlib import Path
@@ -23,7 +26,7 @@ RAIZ = Path(__file__).parent.parent
 DADOS = RAIZ / "dados"
 VISTAS = DADOS / "notas_vistas.json"
 SAIDA = DADOS / "atividade.json"
-HOJE = date.today().isoformat()
+HOJE = _hoje_cg().isoformat()
 FONTES = {"camara_municipal.json": ("vereador", "vereadores", "despesas"),
           "deputados_estaduais_ms.json": ("estadual", "vereadores", "despesas"),
           "deputados_federais_ms.json": ("federal", "deputados", "despesas"),
@@ -116,10 +119,10 @@ def main():
     vistas = {k: "antes" if (k.split("|")[0], d) in REPROCESSAMENTOS else d for k, d in vistas.items()}
     VISTAS.write_text(json.dumps(vistas, ensure_ascii=False, separators=(",", ":"), sort_keys=True), encoding="utf-8")
 
-    desde = (date.today() - timedelta(days=6)).isoformat()
+    desde = (_hoje_cg() - timedelta(days=6)).isoformat()
     # só gasto recente: nota publicada na semana com data do gasto de até 60 dias atrás. Notas antigas que a casa
     # publica com atraso (ex.: a Câmara de CG soltando junho a setembro de uma vez) não viram "gastos novos".
-    recente = (date.today() - timedelta(days=60)).isoformat()
+    recente = (_hoje_cg() - timedelta(days=60)).isoformat()
     publicadas = [k for k, d in vistas.items() if d != "antes" and d >= desde]
     novas = [k for k in publicadas if (atuais[k].get("data") or "") >= recente]
     atrasadas = len(publicadas) - len(novas)
@@ -145,7 +148,7 @@ def main():
                  "despesas": len(pref.get("despesas") or []) + len(carregar("governo_ms_credores.json").get("credores") or [])}
     status = carregar("status.json")
     SAIDA.write_text(json.dumps({
-        "geradoEm": datetime.now().strftime("%Y-%m-%dT%H:%M:%S"),
+        "geradoEm": _agora_local_cg().strftime("%Y-%m-%dT%H:%M:%S"),
         "ultimaAtualizacao": status.get("ultimaAtualizacao"),
         "registros": sum(registros.values()), "registrosPorTipo": registros,
         "notasHoje": len(hoje), "valorHoje": round(sum(atuais[k]["valor"] for k in hoje), 2),

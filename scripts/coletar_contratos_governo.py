@@ -17,6 +17,9 @@ público usa):
 Gera dados/governo_ms_contratos.json.
 """
 
+import sys as _sys_cg, pathlib as _pl_cg  # noqa: E401
+_sys_cg.path.insert(0, str(_pl_cg.Path(__file__).resolve().parent))
+from datas_cg import hoje as _hoje_cg, agora as _agora_cg, agora_local as _agora_local_cg  # noqa: E402,F401 — datas em Campo Grande
 import json, re, sys, time
 from datetime import date, datetime
 from pathlib import Path
@@ -25,7 +28,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 import coletar_governo_ms as g  # noqa: E402
 
 DADOS = Path(__file__).parent.parent / "dados"
-ANO = date.today().year
+ANO = _hoje_cg().year
 CT = "/k0156/transpctpublico/v1/contratopublico/consultar"
 
 
@@ -108,7 +111,7 @@ def pagadores():
         if (i.get("situacao") or "ATIVA") != "ATIVA" or i.get("mei") or (i.get("capital") is not None and i["capital"] <= 10000) \
                 or (i.get("abertura") or "") >= f"{ANO - 1}-01-01":
             vig.add(c)
-    ini, fim = date(ANO, 1, 1), date.today()
+    ini, fim = date(ANO, 1, 1), _hoje_cg()
     cred = g.despesas_periodo("despesapordatacredores", ini, fim, 40000)["despesas"]
     # agências de publicidade (aba Publicidade): também quero saber qual órgão do Estado paga cada uma
     try:
@@ -163,7 +166,7 @@ def pagadores():
                 print(f"  ⚠️ pagadores de {c}: {erro}")
             if lst:
                 out[c] = lst
-                quando[c] = date.today().isoformat()
+                quando[c] = _hoje_cg().isoformat()
             elif antes.get(c):
                 out[c] = antes[c]
                 vazios += lst == []
@@ -172,7 +175,7 @@ def pagadores():
                 estado["parar"] = True
                 print(f"  ⚠️ pagadores: interrompido em {estado['feitos']} de {len(alvo)} ({'erro em todas' if erros >= 10 else 'tempo esgotado'}) — mantidos os anteriores")
     minutos = (time.monotonic() - t0) / 60
-    feitas = sum(1 for c in alvo if quando.get(c) == date.today().isoformat())
+    feitas = sum(1 for c in alvo if quando.get(c) == _hoje_cg().isoformat())
     print(f"  pagadores: {feitas} consultadas em {minutos:.1f} min ({feitas / minutos if minutos else 0:.0f} por minuto, 4 em paralelo)")
     if vazios:
         print(f"  pagadores: {vazios} respostas vazias — mantido o valor anterior")
@@ -194,7 +197,7 @@ def main():
         print(f"❌ só {len(ct)} contratos (antes {len(anterior['contratos'])}) — arquivo mantido")
         sys.exit(1)
     (DADOS / "governo_ms_contratos.json").write_text(json.dumps({
-        "ano": ANO, "ultimaAtualizacao": datetime.now().strftime("%Y-%m-%dT%H:%M:%S"),
+        "ano": ANO, "ultimaAtualizacao": _agora_local_cg().strftime("%Y-%m-%dT%H:%M:%S"),
         "fonte": "Portal da Transparência do Estado de MS — contratos públicos, contratos de obras e despesas por credor",
         "totalCelebrado": sum(o.get("valorCelebrado") or 0 for o in orgaos), "orgaos": [
             {"codigo": o["codigo"], "sigla": o["orgao"], "nome": o["nome"], "contratos": o["totalCelebrado"], "valor": o["valorCelebrado"]}

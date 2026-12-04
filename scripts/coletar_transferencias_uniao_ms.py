@@ -11,6 +11,9 @@ gera dados/transferencias_uniao_ms.json.
 Uso: python3 scripts/coletar_transferencias_uniao_ms.py
 """
 
+import sys as _sys_cg, pathlib as _pl_cg  # noqa: E401
+_sys_cg.path.insert(0, str(_pl_cg.Path(__file__).resolve().parent))
+from datas_cg import hoje as _hoje_cg, agora as _agora_cg, agora_local as _agora_local_cg  # noqa: E402,F401 — datas em Campo Grande
 import csv, io, json, sys, time, zipfile
 from datetime import date, datetime
 from pathlib import Path
@@ -22,7 +25,7 @@ CACHE = DADOS / "transferencias_uniao_ms_cache.json"
 SAIDA = DADOS / "transferencias_uniao_ms.json"
 PORTAL = "https://portaldatransparencia.gov.br/download-de-dados/{}"
 UA = {"User-Agent": "Mozilla/5.0 (CofreAbertoMS; +https://cofreabertoms.com.br)"}
-HOJE = date.today()
+HOJE = _hoje_cg()
 ANO = HOJE.year
 csv.field_size_limit(10**7)
 
@@ -119,7 +122,7 @@ def main():
         return 0
     finally:
         CACHE.write_text(json.dumps(cache, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    saida = {"ultimaAtualizacao": datetime.now().strftime("%Y-%m-%dT%H:%M:%S"),
+    saida = {"ultimaAtualizacao": _agora_local_cg().strftime("%Y-%m-%dT%H:%M:%S"),
              "fonte": "Portal da Transparência do Governo Federal (CGU) — transferências (dados abertos)", **ms}
     SAIDA.write_text(json.dumps(saida, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"✅ transferencias_uniao_ms.json — R$ {saida['total']:,.0f} para MS em {ANO} (até {saida['ate']})")

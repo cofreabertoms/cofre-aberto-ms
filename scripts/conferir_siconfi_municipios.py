@@ -20,6 +20,9 @@ resultado: confere|diverge|nao_verificado, motivo}}. Sem dados pessoais (só som
 Uso: python3 scripts/conferir_siconfi_municipios.py [--camaras] [--prefeituras]
 """
 
+import sys as _sys_cg, pathlib as _pl_cg  # noqa: E401
+_sys_cg.path.insert(0, str(_pl_cg.Path(__file__).resolve().parent))
+from datas_cg import hoje as _hoje_cg, agora as _agora_cg, agora_local as _agora_local_cg  # noqa: E402,F401 — datas em Campo Grande
 import json, sys, time, unicodedata, re
 from collections import defaultdict
 from datetime import datetime
@@ -142,7 +145,7 @@ def conferir(tipo, cidade, d, ibge, ano, mes_max, cache):
 
 
 def main(tipos):
-    agora = datetime.now()
+    agora = _agora_local_cg()
     ano, mes_max = agora.year, max(1, agora.month - 1)
     ib, cache, out = ibge_por_cidade(), {}, {}
     pastas = {"camara": "camaras", "prefeitura": "prefeituras"}

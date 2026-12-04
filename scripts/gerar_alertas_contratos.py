@@ -21,13 +21,16 @@ apuração. Cada alerta guarda a data em que apareceu pela primeira vez
 Gera dados/alertas_contratos.json e dados/feeds/contratos-cg.xml.
 """
 
+import sys as _sys_cg, pathlib as _pl_cg  # noqa: E401
+_sys_cg.path.insert(0, str(_pl_cg.Path(__file__).resolve().parent))
+from datas_cg import hoje as _hoje_cg, agora as _agora_cg, agora_local as _agora_local_cg  # noqa: E402,F401 — datas em Campo Grande
 import hashlib, json, re
 from email.utils import format_datetime
 from datetime import date, datetime, timedelta
 
 from gerar_analises import ANO, DADOS, PAINEL, brl, carregar, cnpj_valido, parlamentares, rss, salvar
 
-HOJE = date.today()
+HOJE = _hoje_cg()
 LIMITE_GRANDE = 1_000_000
 LIMITE_SEM_LICITACAO = 500_000
 VITORIAS = 5
@@ -132,7 +135,7 @@ def main():
     alertas.sort(key=lambda a: (a["vistoEm"], a["data"] or "", a["valor"]), reverse=True)
     resumo = {t: sum(1 for a in alertas if a["tipo"] == t) for t in ROTULO}
     salvar("alertas_contratos.json", {
-        "ano": ANO, "ultimaAtualizacao": datetime.now().strftime("%Y-%m-%dT%H:%M:%S"),
+        "ano": ANO, "ultimaAtualizacao": _agora_local_cg().strftime("%Y-%m-%dT%H:%M:%S"),
         "criterios": {"contrato_grande": f"contrato de {brl(LIMITE_GRANDE)} ou mais iniciado nos últimos 45 dias",
                       "sem_licitacao": f"dispensa ou inexigibilidade de {brl(LIMITE_SEM_LICITACAO)} ou mais nos últimos 60 dias",
                       "muitas_vitorias": f"empresa com {VITORIAS} ou mais licitações vencidas no ano",

@@ -22,6 +22,9 @@ Entradas: dados/status_fontes.json (gerar_dados_abertos.py), dados/validacao_fon
 Saídas:   dados/monitoramento.json, dados/monitoramento_historico.json (um retrato por coleta, últimas 800) e /monitoramento/.
 """
 
+import sys as _sys_cg, pathlib as _pl_cg  # noqa: E401
+_sys_cg.path.insert(0, str(_pl_cg.Path(__file__).resolve().parent))
+from datas_cg import hoje as _hoje_cg, agora as _agora_cg, agora_local as _agora_local_cg  # noqa: E402,F401 — datas em Campo Grande
 import json, os, re, subprocess, sys
 from datetime import date, datetime, timedelta
 from pathlib import Path
@@ -128,7 +131,7 @@ FONTES = {
                    "portais de transparência de cada câmara (Fiorilli SCPI; SAPL/Interlegis em Dourados), coletados por coletar_dados.py",
                    "diárias e remuneração por vereador; despesas institucionais quando o portal publica", "ano corrente", 1, 30,
                    lambda: sum(len(v.get("diarias") or []) for a in CAMARAS_INTERIOR for v in J(a).get("vereadores") or []),
-                   lambda: soma(v.get(f"totalDiarias{J(a).get('ano') or datetime.now().year}") or v.get("totalDiarias2026") for a in CAMARAS_INTERIOR for v in J(a).get("vereadores") or []),
+                   lambda: soma(v.get(f"totalDiarias{J(a).get('ano') or _agora_local_cg().year}") or v.get("totalDiarias2026") for a in CAMARAS_INTERIOR for v in J(a).get("vereadores") or []),
                    "câmara + vereador + diária (data e destino)"),
     "prefeituras-ms": ("Prefeituras do interior — empenhos, folha e diárias", PREFEITURAS_INTERIOR,
                        "portais de transparência de cada prefeitura (Fiorilli SCPI, Dados Abertos VersaoJson), coletados por coletar_prefeituras_ms.py",

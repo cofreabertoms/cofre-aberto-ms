@@ -50,13 +50,16 @@ ficaram de fora depois do teste com os dados de nov/2026):
 Gera dados/auditoria.json (guarda "vistoEm" de cada sinal, para o boletim).
 """
 
+import sys as _sys_cg, pathlib as _pl_cg  # noqa: E401
+_sys_cg.path.insert(0, str(_pl_cg.Path(__file__).resolve().parent))
+from datas_cg import hoje as _hoje_cg, agora as _agora_cg, agora_local as _agora_local_cg  # noqa: E402,F401 — datas em Campo Grande
 import hashlib, json, re, statistics, unicodedata
 from datetime import date, datetime, timedelta
 
 from gerar_analises import ANO, DADOS, carregar, cnpj_valido, limpa_nome, salvar
 from coletar_cnpj import abertura_real
 
-HOJE = date.today()
+HOJE = _hoje_cg()
 TESTE_PARENTE = False  # "sócio com o sobrenome do parlamentar": desligado em 16/11/2026
 LIMITE_MEI = 81000.0
 LIM_DISPENSA, LIM_DISPENSA_OBRA = 65492.11, 130984.20  # Decreto 12.807/2025, desde 1º/1/2026
@@ -1006,7 +1009,7 @@ def main():
         d["fortes" if s["nivel"] == "forte" else "medios"] += 1
         d["valor"] += s["valor"]
     salvar("auditoria.json", {
-        "ano": ANO, "ultimaAtualizacao": datetime.now().strftime("%Y-%m-%dT%H:%M:%S"),
+        "ano": ANO, "ultimaAtualizacao": _agora_local_cg().strftime("%Y-%m-%dT%H:%M:%S"),
         "empresasConsultadas": sum(1 for v in cad.values() if not v.get("naoEncontrado")),
         "regras": {t: ROTULO[t] for t in ROTULO},
         "resumo": {t: sum(1 for s in sinais if s["teste"] == t) for t in ROTULO},

@@ -16,12 +16,15 @@ dias ela ficou paralisada no total.
 Gera dados/obras.json.
 """
 
+import sys as _sys_cg, pathlib as _pl_cg  # noqa: E401
+_sys_cg.path.insert(0, str(_pl_cg.Path(__file__).resolve().parent))
+from datas_cg import hoje as _hoje_cg, agora as _agora_cg, agora_local as _agora_local_cg  # noqa: E402,F401 — datas em Campo Grande
 import json
 from datetime import date, datetime
 from pathlib import Path
 
 DADOS = Path(__file__).parent.parent / "dados"
-HOJE = date.today()
+HOJE = _hoje_cg()
 ABERTAS = {"Em Execução", "Em Aberto", "Expirado"}
 
 
@@ -126,7 +129,7 @@ def main():
 
     pref = obras_prefeitura()
     (DADOS / "obras.json").write_text(json.dumps({
-        "geradoEm": datetime.now().strftime("%Y-%m-%dT%H:%M:%S"), "coleta": g.get("ultimaAtualizacao"),
+        "geradoEm": _agora_local_cg().strftime("%Y-%m-%dT%H:%M:%S"), "coleta": g.get("ultimaAtualizacao"),
         "fonte": "Portal da Transparência do Estado de MS — contratos de obras (transpcontrato/ContratosEkronos)",
         "total": soma(obras), "abertas": soma(abertas),
         "resumo": {m: soma([o for o in abertas if m in o["marcas"]]) for m in ("vencida", "lenta", "paralisada", "dobrada")},

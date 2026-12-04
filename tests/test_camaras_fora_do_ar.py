@@ -29,6 +29,8 @@ m.coletar = lambda cfg: ({"status": "sem_resposta", "motivo": "sem resposta", "s
                          else {"status": "ok", "vereadores": 9, "diarias": 1, "despesas": 1, "subsidio": True, "segundos": 1})
 m.testar_fora_do_ar = lambda cfg: {"status": "fora_do_ar", "motivo": "sem resposta"}
 dia = {"v": "2026-12-03T00:40:00"}
+# 03/12/2026: a hora vem de datas_cg (Campo Grande) — simula a função usada pelo coletor
+m._agora_local_cg = lambda: __import__("datetime").datetime.fromisoformat(dia["v"])
 m.datetime = type("D", (), {"now": staticmethod(lambda: __import__("datetime").datetime.fromisoformat(dia["v"])),
                             "fromisoformat": staticmethod(__import__("datetime").datetime.fromisoformat)})
 
