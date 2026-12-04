@@ -263,7 +263,7 @@ def pagina(nome, sl, c, d, st=None):
 <article><h1>Câmara Municipal de {e(nome)}<span class="status {'ok' if tem else 'nao'}">{'dados coletados' if tem else 'dados ainda não coletados'}</span></h1>
 <p class="cargo" style="margin-bottom:16px">{e(resumo)}</p>
 {correcao}{''.join(blocos)}
-<p style="margin-top:18px"><a href="/municipio/{sl}/">{e(nome)}: emendas parlamentares e transferências da União →</a></p>
+{f'<p style="margin-top:18px"><a href="/perguntas/quanto-ganha-um-vereador-de-{sl}/">Quanto ganha um vereador de {e(nome)}? →</a></p>' if (ROOT / "perguntas" / f"quanto-ganha-um-vereador-de-{sl}" / "index.html").exists() else ''}<p style="margin-top:18px"><a href="/municipio/{sl}/">{e(nome)}: emendas parlamentares e transferências da União →</a></p>
 <div class="acoes" style="margin-top:12px"><a class="btn prim" href="/cofre-aberto-ms.html#aba=camaras-ms">Câmaras MS no painel</a>
 {'<a class="btn" href="/dados/csv/camaras_interior.csv" download>Baixar planilha (CSV)</a>' if tem else ''}</div>
 </article>"""
