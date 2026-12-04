@@ -486,9 +486,14 @@ def seo_vereadores_cg(html, vereadores, subsidio, verba_cg):
     html = troca(html, r"<h1>.*?</h1>", f"<h1>Salário e gastos dos vereadores de Campo Grande em {ANO}</h1>", "vereadores: h1")
     html = troca(html, r'<p class="subtitulo">.*?</p>', f'<p class="subtitulo"><strong>{esc(resposta)}</strong> Abaixo, a verba e as notas fiscais de cada um, '
                  f'coletadas do Portal da Transparência da Câmara e atualizadas todos os dias.</p>', "vereadores: resposta")
-    ld = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "url": "https://cofreabertoms.com.br/vereadores-campo-grande.html",
-                     "mainEntity": [{"@type": "Question", "name": "Quanto ganha um vereador de Campo Grande?",
-                                     "acceptedAnswer": {"@type": "Answer", "text": resposta}}]}, ensure_ascii=False)
+    url_v = "https://cofreabertoms.com.br/vereadores-campo-grande.html"
+    ld = json.dumps({"@context": "https://schema.org", "@graph": [
+        {"@type": "FAQPage", "url": url_v, "dateModified": coleta,
+         "mainEntity": [{"@type": "Question", "name": "Quanto ganha um vereador de Campo Grande?",
+                         "acceptedAnswer": {"@type": "Answer", "text": resposta}}]},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Início", "item": "https://cofreabertoms.com.br/"},
+            {"@type": "ListItem", "position": 2, "name": "Vereadores de Campo Grande", "item": url_v}]}]}, ensure_ascii=False)
     bloco = f'<script type="application/ld+json" id="faq-salario">{ld}</script>'
     if 'id="faq-salario"' in html:
         html = re.sub(r'<script type="application/ld\+json" id="faq-salario">.*?</script>', lambda m: bloco, html, flags=re.S)
