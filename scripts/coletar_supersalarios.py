@@ -24,6 +24,9 @@ aqui é só a comparação do bruto com esse valor, não uma afirmação de ileg
 Gera dados/supersalarios.json.  Uso:  python3 scripts/coletar_supersalarios.py
 """
 
+import sys as _sys_cg, pathlib as _pl_cg  # noqa: E401
+_sys_cg.path.insert(0, str(_pl_cg.Path(__file__).resolve().parent))
+from datas_cg import hoje as _hoje_cg, agora as _agora_cg, agora_local as _agora_local_cg  # noqa: E402,F401 — datas em Campo Grande
 import csv, io, json, re, sys, time, zipfile
 from datetime import date, datetime
 from pathlib import Path
@@ -36,7 +39,7 @@ from ano_ref import ano_referencia  # noqa: E402
 ROOT = Path(__file__).parent.parent
 SAIDA = ROOT / "dados" / "supersalarios.json"
 ANO = ano_referencia()
-HOJE = date.today()
+HOJE = _hoje_cg()
 TETO = 46366.19
 TETO_FONTE = "Subsídio de ministro do STF — Lei nº 14.520/2023, em vigor desde fev/2025"
 UA = {"User-Agent": "Mozilla/5.0 (CofreAbertoMS; +https://cofreabertoms.com.br)"}
@@ -477,7 +480,7 @@ def main():
     for p in ranking:
         p["acimaTeto"] = round(max(0, p["bruto"] - TETO), 2)
     acima = [p for p in todos if p["bruto"] > TETO]
-    out = {"ano": ANO, "ultimaAtualizacao": datetime.now().isoformat(timespec="seconds"),
+    out = {"ano": ANO, "ultimaAtualizacao": _agora_local_cg().isoformat(timespec="seconds"),
            "teto": TETO, "tetoFonte": TETO_FONTE,
            "fontes": {"judiciario": "https://dadosjusbr.org/", "governo": "https://www.transparencia.ms.gov.br/",
                       "tce": "https://transparencia.tce.ms.gov.br/"},

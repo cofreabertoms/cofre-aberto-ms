@@ -18,6 +18,9 @@ acessos de fora do Brasil, então esses itens não entram.
 Cache por mês/quadrimestre em dados/stf_cache.json; gera dados/stf.json.
 """
 
+import sys as _sys_cg, pathlib as _pl_cg  # noqa: E401
+_sys_cg.path.insert(0, str(_pl_cg.Path(__file__).resolve().parent))
+from datas_cg import hoje as _hoje_cg, agora as _agora_cg, agora_local as _agora_local_cg  # noqa: E402,F401 — datas em Campo Grande
 import csv, io, json, re, sys, time, zipfile
 from datetime import date, datetime
 from pathlib import Path
@@ -30,7 +33,7 @@ SAIDA = DADOS / "stf.json"
 DJ = "https://api.dadosjusbr.org/v2/dados"
 RGF = "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf"
 UA = {"User-Agent": "Mozilla/5.0 (CofreAbertoMS; +https://cofreabertoms.com.br)"}
-HOJE = date.today()
+HOJE = _hoje_cg()
 SUPERIORES = ["Supremo Tribunal Federal", "Superior Tribunal de Justiça", "Tribunal Superior do Trabalho",
               "Tribunal Superior Eleitoral", "Superior Tribunal Militar"]
 CONTAS = {"DespesaComPessoalBruta": "bruta", "DespesaComPessoalAtivoBruta": "ativos",
@@ -177,7 +180,7 @@ def main():
         anterior = json.load(open(SAIDA, encoding="utf-8"))
     except Exception:
         anterior = {}
-    out = {"ultimaAtualizacao": datetime.now().strftime("%Y-%m-%dT%H:%M:%S"), "subsidio": 46366.19,
+    out = {"ultimaAtualizacao": _agora_local_cg().strftime("%Y-%m-%dT%H:%M:%S"), "subsidio": 46366.19,
            "fontes": {"remuneracao": "DadosJusBr (Transparência Brasil) — contracheques publicados pelo STF",
                       "pessoal": "Tesouro Nacional — SICONFI, Relatório de Gestão Fiscal (Anexo 1, despesa com pessoal)"}}
     for nome, f in (("remuneracao", remuneracao), ("pessoal", pessoal)):

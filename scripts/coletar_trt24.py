@@ -13,6 +13,9 @@ estagiários, pensionistas); este script filtra apenas os cargos de
 magistrado (Desembargador e Juiz, em qualquer variação/nível).
 """
 
+import sys as _sys_cg, pathlib as _pl_cg  # noqa: E401
+_sys_cg.path.insert(0, str(_pl_cg.Path(__file__).resolve().parent))
+from datas_cg import hoje as _hoje_cg, agora as _agora_cg, agora_local as _agora_local_cg  # noqa: E402,F401 — datas em Campo Grande
 import json, re, time, zipfile
 import xml.etree.ElementTree as ET
 from datetime import datetime
@@ -23,7 +26,7 @@ import requests
 
 ROOT = Path(__file__).parent.parent
 DADOS = ROOT / "dados"
-hoje = datetime.now().strftime("%Y-%m-%dT%H:%M:%S")
+hoje = _agora_local_cg().strftime("%Y-%m-%dT%H:%M:%S")
 
 BASE_URL = "https://www.trt24.jus.br"
 PAGINA_REMUNERACAO = f"{BASE_URL}/web/transparencia/remuneracao"
@@ -49,7 +52,7 @@ COLUNAS = [
 
 
 def log(msg):
-    print(f"[{datetime.now().strftime('%H:%M:%S')}] {msg}")
+    print(f"[{_agora_local_cg().strftime('%H:%M:%S')}] {msg}")
 
 
 def salvar(nome, data):

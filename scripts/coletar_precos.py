@@ -19,6 +19,9 @@ Preço por unidade comparável: o valor unitário homologado, convertido para kg
 Gera dados/precos.json; cache em dados/precos_cache.json.
 """
 
+import sys as _sys_cg, pathlib as _pl_cg  # noqa: E401
+_sys_cg.path.insert(0, str(_pl_cg.Path(__file__).resolve().parent))
+from datas_cg import hoje as _hoje_cg, agora as _agora_cg, agora_local as _agora_local_cg  # noqa: E402,F401 — datas em Campo Grande
 import json, re, statistics, sys, time, unicodedata
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta
@@ -30,7 +33,7 @@ DADOS = Path(__file__).parent.parent / "dados"
 SAIDA, CACHE = DADOS / "precos.json", DADOS / "precos_cache.json"
 API = "https://pncp.gov.br/api"
 H = {"User-Agent": "Mozilla/5.0 (CofreAbertoMS; +https://cofreabertoms.com.br)"}
-HOJE = date.today()
+HOJE = _hoje_cg()
 ANO = HOJE.year
 T0 = time.monotonic()
 LIMITE = 14 * 60
@@ -286,7 +289,7 @@ def montar(cache):
                       "maior": round(vals[-1], 2), "orgaos": len({x["orgao"] for x in lst}),
                       "itens": sorted(lst, key=lambda x: -x["precoUnidade"])})
     saida.sort(key=lambda p: -p["compras"])
-    SAIDA.write_text(json.dumps({"ano": ANO, "ultimaAtualizacao": datetime.now().strftime("%Y-%m-%dT%H:%M:%S"),
+    SAIDA.write_text(json.dumps({"ano": ANO, "ultimaAtualizacao": _agora_local_cg().strftime("%Y-%m-%dT%H:%M:%S"),
                                  "fonte": "Portal Nacional de Contratações Públicas (PNCP) — itens e resultados homologados de compras de órgãos de MS",
                                  "fonteUrl": "https://pncp.gov.br/", "produtos": saida}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"✅ precos.json — " + ", ".join(f"{p['nome']}: {p['compras']} preços, mediana R$ {p['mediana']}" for p in saida))

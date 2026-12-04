@@ -128,6 +128,9 @@ jobs:
       - name: Datas no dia de Campo Grande (nota de correção gerada às 23h)
         run: python3 tests/test_datas_cg.py
 
+      - name: Nenhum script usa date.today()/datetime.now() sem fuso (só scripts/datas_cg.py)
+        run: python3 tests/test_sem_fuso.py
+
       - name: Tag do GA4 em todas as páginas publicadas (mesmo ID da capa)
         run: python3 tests/test_tag_ga.py
 

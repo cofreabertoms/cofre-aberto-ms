@@ -22,6 +22,9 @@ Cache por mês/ano em dados/presidencia_cache.json; gera dados/presidencia.json.
 Uso: python3 scripts/coletar_presidencia.py [--rapido]   (--rapido: não baixa viagens)
 """
 
+import sys as _sys_cg, pathlib as _pl_cg  # noqa: E401
+_sys_cg.path.insert(0, str(_pl_cg.Path(__file__).resolve().parent))
+from datas_cg import hoje as _hoje_cg, agora as _agora_cg, agora_local as _agora_local_cg  # noqa: E402,F401 — datas em Campo Grande
 import csv, io, json, re, sys, time, zipfile
 from datetime import date, datetime
 from pathlib import Path
@@ -37,7 +40,7 @@ SAIDA = DADOS / "presidencia.json"
 PORTAL = "https://portaldatransparencia.gov.br/download-de-dados/{}"
 CDN = "https://dadosabertos-download.cgu.gov.br/PortalDaTransparencia/saida/{}"
 UA = {"User-Agent": "Mozilla/5.0 (CofreAbertoMS; +https://cofreabertoms.com.br)"}
-HOJE = date.today()
+HOJE = _hoje_cg()
 ANO = HOJE.year
 MANDATO = 2023  # início do mandato atual
 csv.field_size_limit(10**7)
@@ -308,7 +311,7 @@ def main():
         anterior = json.load(open(SAIDA, encoding="utf-8"))
     except Exception:
         pass
-    saida = {"ultimaAtualizacao": datetime.now().strftime("%Y-%m-%dT%H:%M:%S"),
+    saida = {"ultimaAtualizacao": _agora_local_cg().strftime("%Y-%m-%dT%H:%M:%S"),
              "fonte": "Portal da Transparência do Governo Federal (CGU) — dados abertos",
              "subsidio": [{"desde": d, "valor": v} for d, v in SUBSIDIO]}
     for nome, f in (("cartao", lambda: cartao(cache)), ("viagens", lambda: viagens(cache, rapido)), ("orcamento", orcamento),

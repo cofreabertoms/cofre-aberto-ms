@@ -20,6 +20,9 @@ Uso:  python3 scripts/gerar_posts_instagram.py            # o próximo tema da f
       python3 scripts/gerar_posts_instagram.py shows      # um tema específico
 """
 
+import sys as _sys_cg, pathlib as _pl_cg  # noqa: E401
+_sys_cg.path.insert(0, str(_pl_cg.Path(__file__).resolve().parent))
+from datas_cg import hoje as _hoje_cg, agora as _agora_cg, agora_local as _agora_local_cg  # noqa: E402,F401 — datas em Campo Grande
 import io, json, re, sys
 from datetime import date, datetime
 from pathlib import Path
@@ -418,7 +421,7 @@ def main():
         print(f"  ⏭ {falha.get('tema')}: falhou ao publicar no horário anterior ({falha.get('motivo')}) — fica fora deste horário")
     def liberado_com_regras(tema):
         return tema_liberado(tema)
-    tema, angulo, p = pautas_mod.escolher([x for x in pautas if x[:2] not in excl], hist["publicados"], datetime.now(), liberado_com_regras)
+    tema, angulo, p = pautas_mod.escolher([x for x in pautas if x[:2] not in excl], hist["publicados"], _agora_local_cg(), liberado_com_regras)
     regras = []
     while tema:
         p2, motivo2 = aplicar_regras(p)
@@ -427,7 +430,7 @@ def main():
             break
         print(f"  ⏭ {tema} / {angulo}: {motivo2}")
         excl.add((tema, angulo))
-        tema, angulo, p = pautas_mod.escolher([x for x in pautas if x[:2] not in excl], hist["publicados"], datetime.now(), liberado_com_regras)
+        tema, angulo, p = pautas_mod.escolher([x for x in pautas if x[:2] not in excl], hist["publicados"], _agora_local_cg(), liberado_com_regras)
     if not tema:
         # regra de 28/11/2026: sem combinação nova, o horário fica sem post e sem story (nada de repetir para preencher)
         print(f"⏭ sem post neste horário: {p}")

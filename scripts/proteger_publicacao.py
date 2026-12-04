@@ -33,6 +33,9 @@ Se o teste de CPF falhar mesmo na versão mantida, o script sai com código 1: o
 Uso: python3 scripts/proteger_publicacao.py [--raiz PASTA]   (a raiz só muda nos testes)
 """
 
+import sys as _sys_cg, pathlib as _pl_cg  # noqa: E401
+_sys_cg.path.insert(0, str(_pl_cg.Path(__file__).resolve().parent))
+from datas_cg import hoje as _hoje_cg, agora as _agora_cg, agora_local as _agora_local_cg  # noqa: E402,F401 — datas em Campo Grande
 import json, os, shutil, subprocess, sys
 from datetime import datetime
 from pathlib import Path
@@ -159,7 +162,7 @@ def manter_bases(por_base, mapa):
         if (RAIZ / cmd[0]).exists():
             roda([sys.executable, *cmd])
     with open(BLOQUEIO / "relatorio.md", "w", encoding="utf-8") as f:
-        f.write(f"# Bases mantidas na versão anterior — {datetime.now():%d/%m/%Y %H:%M}\n\nRun: {os.environ.get('GITHUB_RUN_ID', 'local')}\n\n")
+        f.write(f"# Bases mantidas na versão anterior — {_agora_local_cg():%d/%m/%Y %H:%M}\n\nRun: {os.environ.get('GITHUB_RUN_ID', 'local')}\n\n")
         for b, v in mantidas.items():
             f.write(f"## {b} — {v['texto']}\n\n" + "\n".join(f"- **{m['teste']}** · {m['texto']}" for m in v["motivos"]) + "\n\n")
     return mantidas
@@ -217,7 +220,7 @@ def reverter(motivos, res):
     for rel, b in guardar.items():
         (RAIZ / rel).write_bytes(b)
     with open(BLOQUEIO / "relatorio.md", "w", encoding="utf-8") as f:
-        f.write(f"# Coleta bloqueada — {datetime.now():%d/%m/%Y %H:%M}\n\nRun: {os.environ.get('GITHUB_RUN_ID', 'local')}\n\n## Testes que falharam\n\n")
+        f.write(f"# Coleta bloqueada — {_agora_local_cg():%d/%m/%Y %H:%M}\n\nRun: {os.environ.get('GITHUB_RUN_ID', 'local')}\n\n## Testes que falharam\n\n")
         for m in motivos:
             f.write(f"- **{m['teste']}** · base `{m['base']}` · {m['texto']}\n")
         f.write(f"\n## Arquivos alterados nesta coleta e revertidos ({len(mudados)})\n\n" + "\n".join(f"- {r}" for r in mudados[:500]))

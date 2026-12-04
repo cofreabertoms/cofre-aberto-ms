@@ -13,6 +13,9 @@ Lei Anticorrupção) — e guarda só o que interessa ao site:
 Gera dados/sancoes.json, usado por gerar_auditoria.py.
 """
 
+import sys as _sys_cg, pathlib as _pl_cg  # noqa: E401
+_sys_cg.path.insert(0, str(_pl_cg.Path(__file__).resolve().parent))
+from datas_cg import hoje as _hoje_cg, agora as _agora_cg, agora_local as _agora_local_cg  # noqa: E402,F401 — datas em Campo Grande
 import csv, io, json, re, sys, unicodedata, zipfile
 from datetime import date, datetime, timedelta
 from pathlib import Path
@@ -48,7 +51,7 @@ def carregar(nome):
 def baixar(cadastro):
     """O arquivo do dia sai à noite: tenta hoje e volta até 10 dias."""
     for k in range(10):
-        d = (date.today() - timedelta(days=k)).strftime("%Y%m%d")
+        d = (_hoje_cg() - timedelta(days=k)).strftime("%Y%m%d")
         try:
             r = requests.get(URL.format(cadastro, d), headers=UA, timeout=180)
             if r.status_code == 200 and r.content[:2] == b"PK":
@@ -93,7 +96,7 @@ def main():
                     "orgao": (r.get("ÓRGÃO SANCIONADOR") or "").strip(), "uf": (r.get("UF ÓRGÃO SANCIONADOR") or "").strip(),
                     "esfera": (r.get("ESFERA ÓRGÃO SANCIONADOR") or "").strip(), "processo": (r.get("NÚMERO DO PROCESSO") or "").strip(),
                     "fundamento": (r.get("FUNDAMENTAÇÃO LEGAL") or "").strip()[:200]}
-            if fim and fim < f"{date.today().year - 1}-01-01":
+            if fim and fim < f"{_hoje_cg().year - 1}-01-01":
                 continue  # já acabou antes do ano passado
             if len(doc) == 14 and doc[:8] in raizes:
                 empresas.append({"cnpj": doc, "nome": (r.get("RAZÃO SOCIAL - CADASTRO RECEITA") or r.get("NOME DO SANCIONADO") or "").strip(), **item})
@@ -104,7 +107,7 @@ def main():
         print(f"❌ CEIS/CNEP com só {linhas} linhas — arquivo mantido")
         sys.exit(1)
     (DADOS / "sancoes.json").write_text(json.dumps({
-        "ultimaAtualizacao": datetime.now().strftime("%Y-%m-%dT%H:%M:%S"), "arquivos": datas, "linhasLidas": linhas,
+        "ultimaAtualizacao": _agora_local_cg().strftime("%Y-%m-%dT%H:%M:%S"), "arquivos": datas, "linhasLidas": linhas,
         "fonte": "Portal da Transparência (CGU) — CEIS e CNEP", "empresas": empresas, "socios": pessoas},
         ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"✅ sancoes.json — {linhas} sanções lidas; {len(empresas)} de empresas pagas em MS, {len(pessoas)} de sócios dessas empresas")

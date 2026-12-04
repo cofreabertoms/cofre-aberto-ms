@@ -15,6 +15,9 @@ advogados indicados) para atuar nas zonas eleitorais — aparecem com cargo
 tabela é servidor/requisitado/inativo, que este script ignora.
 """
 
+import sys as _sys_cg, pathlib as _pl_cg  # noqa: E401
+_sys_cg.path.insert(0, str(_pl_cg.Path(__file__).resolve().parent))
+from datas_cg import hoje as _hoje_cg, agora as _agora_cg, agora_local as _agora_local_cg  # noqa: E402,F401 — datas em Campo Grande
 import json, re, time
 from datetime import datetime
 from pathlib import Path
@@ -23,7 +26,7 @@ import requests
 
 ROOT = Path(__file__).parent.parent
 DADOS = ROOT / "dados"
-hoje = datetime.now().strftime("%Y-%m-%dT%H:%M:%S")
+hoje = _agora_local_cg().strftime("%Y-%m-%dT%H:%M:%S")
 
 URL_ANEXO8 = "https://cnj2.app.tre-ms.jus.br/anexo8.do"
 HEADERS = {
@@ -41,7 +44,7 @@ COLUNAS_NUMERICAS = [
 
 
 def log(msg):
-    print(f"[{datetime.now().strftime('%H:%M:%S')}] {msg}")
+    print(f"[{_agora_local_cg().strftime('%H:%M:%S')}] {msg}")
 
 
 def salvar(nome, data):

@@ -9,6 +9,9 @@ Fontes:
 - ALEMS: transparencia2.al.ms.gov.br/ceap (API JSON própria, token por deputado)
 """
 
+import sys as _sys_cg, pathlib as _pl_cg  # noqa: E401
+_sys_cg.path.insert(0, str(_pl_cg.Path(__file__).resolve().parent))
+from datas_cg import hoje as _hoje_cg, agora as _agora_cg, agora_local as _agora_local_cg  # noqa: E402,F401 — datas em Campo Grande
 import json, requests, csv, io, os, sys, time
 from datetime import datetime, date, timedelta
 from pathlib import Path
@@ -27,7 +30,7 @@ def despesas_api_por_mes(dep_id, ano, timeout=30, get=None):
     se alguma página não vier — leitura parcial não serve."""
     get = get or (lambda params: requests.get(f"https://dadosabertos.camara.leg.br/api/v2/deputados/{dep_id}/despesas",
                                               params=params, headers=HEADERS, timeout=timeout))
-    hoje = date.today()
+    hoje = _hoje_cg()
     ult = 12 if int(ano) < hoje.year else hoje.month
     out = []
     for mes in range(1, ult + 1):
@@ -55,13 +58,13 @@ MESES_PT = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out"
 
 def mes_fim_periodo():
     """Último mês do período coletado, em português (dez se o ano de referência já fechou)."""
-    return "dez" if ANO < date.today().year else MESES_PT[date.today().month - 1]
+    return "dez" if ANO < _hoje_cg().year else MESES_PT[_hoje_cg().month - 1]
 
 
 def mesmo_ano(dados_ant):
     """Os dados anteriores são do mesmo ano de referência? (na virada, não podem ser reaproveitados)"""
     return (dados_ant or {}).get("ano", 2026) == ANO
-hoje = datetime.now().strftime("%Y-%m-%dT%H:%M:%S")
+hoje = _agora_local_cg().strftime("%Y-%m-%dT%H:%M:%S")
 
 # Headers padrão para evitar bloqueios
 HEADERS = {
@@ -91,7 +94,7 @@ def get_com_retry(url, tentativas=3, **kwargs):
             time.sleep(5)
 
 
-def log(msg): print(f"[{datetime.now().strftime('%H:%M:%S')}] {msg}")
+def log(msg): print(f"[{_agora_local_cg().strftime('%H:%M:%S')}] {msg}")
 def salvar(nome, data):
     path = DADOS / nome
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -265,7 +268,7 @@ LIMITE_TOTAL, LIMITE_NOTAS = 0.98, 0.90
 
 
 def origem_incompleto(hoje=None):
-    return f"API da Câmara (arquivo anual incompleto em {(hoje or date.today()).strftime('%d/%m')})"
+    return f"API da Câmara (arquivo anual incompleto em {(hoje or _hoje_cg()).strftime('%d/%m')})"
 
 
 def _mes_da_nota(n):
@@ -1084,7 +1087,7 @@ def exercicio_senador(p, hoje_iso=None):
     """(em exercício?, texto) pelo exercício mais recente do mandato: sem data de fim, ou com fim depois de hoje = em
     exercício. A lista "atual" da API do Senado traz, no dia da troca, o titular que voltou e o suplente que saiu (e,
     em licença, o suplente em exercício e o titular licenciado): a contagem usa só quem está em exercício."""
-    hoje_iso = hoje_iso or date.today().isoformat()
+    hoje_iso = hoje_iso or _hoje_cg().isoformat()
     m = p.get("Mandato") or {}
     ex = (m.get("Exercicios") or {}).get("Exercicio") or []
     ex = ex if isinstance(ex, list) else [ex]
@@ -1270,7 +1273,7 @@ def _pref_baixar_sig(ano):
     m = _re.search(r'name="_token" value="([^"]+)"', r.text)
     if not m:
         raise RuntimeError("token do formulário não encontrado")
-    fim = date.today() if ano == date.today().year else date(ano, 12, 31)
+    fim = _hoje_cg() if ano == _hoje_cg().year else date(ano, 12, 31)
     r = s.post(base, timeout=600, data={
         "_token": m.group(1), "page": "1", "orderColumn": "dataempenho", "orderDirection": "DESC",
         "download": "json", "periodo-inicio": f"{ano}-01-01", "periodo-fim": fim.isoformat(),
@@ -1313,8 +1316,8 @@ def _pref_atualizar_pagos(linhas, limite_seg=12 * 60, hilos=6):
         cache = json.load(open(PREF_PAGOS_CACHE, encoding="utf-8"))
     except Exception:
         cache = {}
-    hoje_s = date.today().isoformat()
-    ontem_s = (date.today() - timedelta(days=1)).isoformat()
+    hoje_s = _hoje_cg().isoformat()
+    ontem_s = (_hoje_cg() - timedelta(days=1)).isoformat()
     cand = []
     for x in linhas:
         k = f"{x.get('ano')}/{x.get('uge')}/{x.get('num')}"
@@ -1396,7 +1399,7 @@ def _pref_detalhe_central(s, k):
             m = _re.search(r"Saldo a Pagar \*\* ((?:R\$ [\d.,]+ ){9})", txt)
             if m:
                 v = [_pref_num(z) for z in _re.findall(r"R\$ [\d.,]+", m.group(1))]
-                out.update({"e": round(v[4], 2), "l": round(v[5], 2), "p": round(v[6], 2), "d": date.today().isoformat()})
+                out.update({"e": round(v[4], 2), "l": round(v[5], 2), "p": round(v[6], 2), "d": _hoje_cg().isoformat()})
             return out, None
         except Exception as e:
             erro = type(e).__name__
@@ -1410,7 +1413,7 @@ def _pref_orgao_central(linhas, cache, max_paginas=PREF_ORGAO_MAX_PAGINAS, limit
     primeiro). Uma leitura por empenho; o cache (prefeitura_pagos_cache.json) é o checkpoint entre coletas."""
     import time as _time
     from concurrent.futures import ThreadPoolExecutor
-    hoje = date.today()
+    hoje = _hoje_cg()
     cand = []
     for x in linhas:
         if str(x.get("uge") or "").strip() != PREF_UGE_CENTRAL:
@@ -2096,7 +2099,7 @@ def coletar_camara_fiorilli(cfg):
     if cfg.get("temServidores"):
         # A folha do mês corrente costuma não estar publicada ainda —
         # tenta o mês atual e recua até 3 meses se vier vazio.
-        mes_ref = datetime.now().month
+        mes_ref = _agora_local_cg().month
         for tentativa in range(4):
             mes_tentado = mes_ref - tentativa
             if mes_tentado < 1:
