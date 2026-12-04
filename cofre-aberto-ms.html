@@ -3845,8 +3845,8 @@ function renderDeputadosEstaduais(data) {
                   return m ? `${escHTML(m[1].trim())} está licenciado (${escHTML(m[2].trim())}) e o suplente ${escHTML(s.nome)} ocupa a cadeira` : `${escHTML(s.nome)} é suplente em exercício`; });
     fn.innerHTML = `<b>Estimativa: ${cad} cadeiras × subsídio = ${formatBRL(est)}.</b> A ALEMS não publica a folha de pagamento dos deputados.`
       + (sups.length ? ` ${sups.join("; ")}.` : "")
-      + (new Date() <= new Date("2027-03-04T23:59:59")
-          ? ` <span style="display:block;margin-top:6px;font-size:.82rem;border-left:3px solid var(--border);padding:2px 8px">Correção em 04/12/2026: este número era R$ 869.366,00 (25 × o subsídio, contando o titular licenciado e o suplente) e aparecia como folha salarial; agora é a estimativa com as 24 cadeiras, porque a ALEMS não publica a folha dos deputados.</span>` : "");
+      + (new Date() <= new Date("2027-03-03T23:59:59-04:00")
+          ? ` <span style="display:block;margin-top:6px;font-size:.82rem;border-left:3px solid var(--border);padding:2px 8px">Correção em 03/12/2026: este número era R$ 869.366,00 (25 × o subsídio, contando o titular licenciado e o suplente) e aparecia como folha salarial; agora é a estimativa com as 24 cadeiras, porque a ALEMS não publica a folha dos deputados.</span>` : "");
   }
   document.getElementById("depest-qtd").textContent = resumo.totalDeputados ?? deputados.length;
   document.getElementById("depest-subsidio").textContent = formatBRL(resumo.subsidioMensal);
