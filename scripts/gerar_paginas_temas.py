@@ -87,6 +87,10 @@ def pagina(url, titulo, descricao, h1, corpo, jsonld=None, migalha=None):
     ld = jsonld or {"@context": "https://schema.org", "@type": "WebPage", "name": h1, "url": SITE + url,
                     "dateModified": HOJE.isoformat(), "inLanguage": "pt-BR"}
     trilha = f"<a href='/'>Início</a> / {migalha + ' / ' if migalha else ''}{e(h1)}"
+    # 04/12/2026 (SEO): BreadcrumbList nos dados estruturados, igual à trilha visível
+    itens = [("Início", SITE + "/")] + ([("Perguntas", SITE + "/perguntas/")] if migalha and "/perguntas/" in migalha else []) + [(h1, SITE + url)]
+    bc = {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(itens)]}
+    ld = {"@context": "https://schema.org", "@graph": [{k: v for k, v in ld.items() if k != "@context"}, bc]}
     k = re.search(r"<div class='kpi'><b>(.*?)</b><span>(.*?)</span>", corpo)
     limpa = lambda t: re.sub(r"<[^>]+>", "", t).replace("&amp;", "&")
     num, rot = (limpa(k.group(1)), limpa(k.group(2))) if k else (None, None)

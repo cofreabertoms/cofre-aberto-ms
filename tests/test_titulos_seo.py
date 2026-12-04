@@ -47,6 +47,23 @@ confere("/perguntas/quanto-ganha-o-governador-de-ms/", brl(gov["bruto"]), "bruto
 n = f"{ss.get('liquidoAcimaTeto') or 0:,}".replace(",", ".")
 confere("/perguntas/o-que-e-supersalario-e-teto-constitucional/", n, "pessoas acima do teto")
 
+# dados estruturados (04/12/2026): FAQPage com dateModified e BreadcrumbList nas páginas de pergunta, do STF e dos vereadores de CG
+for f in [ROOT / "salario-ministros-stf/index.html", ROOT / "vereadores-campo-grande.html"] + sorted((ROOT / "perguntas").glob("*/index.html")):
+    t = f.read_text(encoding="utf-8")
+    if 'http-equiv="refresh"' in t:
+        continue
+    tipos, dm = [], None
+    for bloco in re.findall(r'<script type="application/ld\+json"[^>]*>(.*?)</script>', t, re.S):
+        j = json.loads(bloco)
+        for x in j.get("@graph", [j]):
+            tipos.append(x.get("@type"))
+            dm = dm or x.get("dateModified")
+    falta = [x for x in ("FAQPage", "BreadcrumbList") if x not in tipos] + ([] if dm else ["dateModified"])
+    if falta:
+        erros.append(f"{f.relative_to(ROOT)}: dados estruturados sem {', '.join(falta)}")
+    else:
+        oks += 1
+
 for x in erros:
     print("❌", x)
 print(f"{'✅' if not erros else '❌'} títulos e descrições (perguntas e STF): {oks} conferências OK · {len(erros)} erro(s)")
