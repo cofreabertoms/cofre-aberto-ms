@@ -474,8 +474,10 @@ def seo_vereadores_cg(html, vereadores, subsidio, verba_cg):
     titulo = f"Salário de vereador em Campo Grande: {brl(subsidio)} em {ANO} | Cofre Aberto MS"
     desc = (f"Vereador de Campo Grande recebe {brl(subsidio)} brutos por mês em {ANO}, mais até {brl(cota)} por ano de verba "
             f"indenizatória. Veja quanto cada vereador gasta.")
+    coleta = (carregar("status.json").get("ultimaAtualizacao") or date.today().isoformat())[:10]
     resposta = (f"Em {ANO}, cada vereador de Campo Grande recebe subsídio bruto de {brl(subsidio)} por mês, mais até {brl(cota)} por ano "
-                f"de verba indenizatória; os {len(vereadores)} vereadores já usaram {brl(verba_cg)} da verba no ano.")
+                f"de verba indenizatória (fonte: Câmara Municipal de Campo Grande; dados de {coleta[8:10]}/{coleta[5:7]}/{coleta[:4]}); "
+                f"os {len(vereadores)} vereadores já usaram {brl(verba_cg)} da verba no ano.")
     esc = lambda t: h_.escape(t, quote=True).replace("\\", "\\\\")
     html = troca(html, r"<title>.*?</title>", f"<title>{esc(titulo)}</title>", "vereadores: title")
     html = troca(html, r'<meta name="description" content="[^"]*"', f'<meta name="description" content="{esc(desc)}"', "vereadores: description")
