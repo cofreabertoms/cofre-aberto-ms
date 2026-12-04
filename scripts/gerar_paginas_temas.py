@@ -243,8 +243,11 @@ def tema_teto_stf():
     corpo += ("<p><a href='/perguntas/o-que-e-supersalario-e-teto-constitucional/'>O que é supersalário e qual é o teto do funcionalismo?</a> · "
               "<a href='/perguntas/quanto-ganha-um-senador/'>Quanto ganha um senador?</a></p>")
     TETO_FAQ[:] = [(f"Quanto ganha um ministro do STF em {ano}?", r)]
-    return ("/salario-ministros-stf/", f"Salário de ministro do STF em {ano}: {brl(teto)} | Cofre Aberto MS",
-            f"O salário de ministro do STF em {ano} é {brl(teto)} por mês, o teto do funcionalismo. Veja quem em MS recebe acima dele.",
+    # 04/12/2026 (SEO, dono): pergunta + número principal no título; descrição com o dado e a fonte
+    lei = ((ss.get("tetoFonte") or "").split("—")[-1].split(", em vigor")[0].strip() or "Lei nº 14.520/2023")
+    return ("/salario-ministros-stf/", f"Quanto ganha um ministro do STF em {ano}: salário de {brl(teto)} | Cofre Aberto MS",
+            f"Ministro do STF recebe {brl(teto)} brutos por mês em {ano}, o teto do funcionalismo; em MS, {milhar(ss.get('liquidoAcimaTeto') or 0)} "
+            f"pessoas ganham acima. Fonte: {lei}.",
             f"Salário dos ministros do STF em {ano}: o teto do funcionalismo", corpo)
 
 
@@ -819,8 +822,9 @@ def perguntas():
             f"<tr><td>{e(p['nome'].title())}</td><td>{e(p['cargo'])}<br><small>{e(p['orgao'])}</small></td><td class='num'>{brl(p['bruto'])}</td><td class='num'>{brl(p['liquido'])}</td></tr>"
             for p in pessoas])
         out.append(("quanto-ganha-o-governador-de-ms", "Quanto ganha o governador de MS?", r, corpo, "governo-ms",
-                    f"Salário do governador de MS em {pe.get('competencia')}: {brl(gov['bruto'])} brutos. Veja também o vice e os secretários.",
-                    f"Salário do governador de MS em {ANO}: {brl(gov['bruto'])} | Cofre Aberto MS"))
+                    f"O governador de MS recebeu {brl(gov['bruto'])} brutos em {pe.get('competencia')}. Veja o vice e os secretários. "
+                    f"Fonte: folha do Governo de MS (Portal da Transparência).",
+                    f"Quanto ganha o governador de MS em {ANO}: salário de {brl(gov['bruto'])} | Cofre Aberto MS"))
     vs = cg.get("vereadores") or []
     if vs:
         sal = float(vs[0].get("salarioBase") or 0)
@@ -842,8 +846,9 @@ def perguntas():
              f"de verba indenizatória da Assembleia Legislativa (ALEMS) para despesas do mandato, com nota fiscal.")
         corpo = f"<div class='resposta'>{e(r)}</div><p><a href='/deputado-estadual/'>Veja quanto cada deputado estadual gastou →</a></p>"
         out.append(("quanto-ganha-um-deputado-estadual-de-ms", "Quanto ganha um deputado estadual de MS?", r, corpo, "deputados-estaduais",
-                    f"Deputado estadual de MS recebe {brl(sal)} brutos por mês em {ANO}, mais até {brl(cota)} por ano de verba indenizatória. Veja quanto cada um gasta.",
-                    f"Salário de deputado estadual de MS em {ANO}: {brl(sal)} | Cofre Aberto MS"))
+                    f"Deputado estadual de MS recebe {brl(sal)} brutos por mês em {ANO}, mais até {brl(cota)} por ano de verba indenizatória. "
+                    f"Fonte: ALEMS (Lei Estadual 6.016/2022).",
+                    f"Quanto ganha um deputado estadual de MS em {ANO}: salário de {brl(sal)} | Cofre Aberto MS"))
     dfs = fed.get("deputados") or []
     if dfs:
         sal = float(dfs[0].get("salarioBase") or 0)
@@ -857,8 +862,9 @@ def perguntas():
         corpo = (f"<div class='resposta'>{e(r)}</div>{nota}<h2>Os {len(dfs)} deputados federais de MS e a cota usada em {ANO}</h2>" + lista_parl("federal", dfs)
                  + "<p><a href='/deputado-federal/'>Veja quanto cada deputado federal gastou →</a></p>")
         out.append(("quanto-ganha-um-deputado-federal", "Quanto ganha um deputado federal?", r, corpo, "deputados",
-                    f"Deputado federal recebe {brl(sal)} brutos por mês em {ANO}, mais a cota parlamentar. Veja quanto cada deputado federal de MS gasta.",
-                    f"Salário de deputado federal em {ANO}: {brl(sal)} | Cofre Aberto MS"))
+                    f"Deputado federal recebe {brl(sal)} brutos por mês em {ANO}, mais a cota parlamentar. "
+                    f"Fonte: Câmara dos Deputados (Decreto Legislativo 172/2022).",
+                    f"Quanto ganha um deputado federal em {ANO}: salário de {brl(sal)} | Cofre Aberto MS"))
     sub_sen = st.get("subsidio") or ss.get("teto")  # stf.json saiu em 18/11/2026; o subsídio de senador é o mesmo valor do teto
     if sub_sen:
         sens = sen.get("senadores") or []
@@ -869,30 +875,40 @@ def perguntas():
                  + "<p><a href='/senador/'>Veja quanto cada senador gastou →</a> · <a href='/salario-ministros-stf/'>O teto do funcionalismo em "
                  f"{ANO}</a></p>")
         out.append(("quanto-ganha-um-senador", "Quanto ganha um senador?", r, corpo, "senadores",
-                    f"Senador recebe {brl(sub_sen)} brutos por mês em {ANO}, mais a cota parlamentar. Veja quanto cada senador de MS gasta.",
-                    f"Salário de senador em {ANO}: {brl(sub_sen)} | Cofre Aberto MS"))
+                    f"Senador recebe {brl(sub_sen)} brutos por mês em {ANO}, o mesmo valor do teto, mais a cota parlamentar (CEAPS). "
+                    f"Fonte: Senado Federal (Decreto Legislativo 172/2022).",
+                    f"Quanto ganha um senador em {ANO}: salário de {brl(sub_sen)} | Cofre Aberto MS"))
     if ss.get("teto"):
         r = (f"Supersalário é quando um servidor público recebe acima do teto constitucional, que é o subsídio de ministro do STF ({brl(ss['teto'])}). "
              f"Em MS, {milhar(ss.get('liquidoAcimaTeto') or 0)} pessoas receberam líquido acima do teto no último mês publicado, quase sempre por verbas "
              f"indenizatórias e outros \"penduricalhos\", que não entram no limite.")
         corpo = f"<div class='resposta'>{e(r)}</div><p><a href='/supersalarios-ms/'>Veja quem recebe acima do teto em MS →</a></p>"
         out.append(("o-que-e-supersalario-e-teto-constitucional", "O que é supersalário e qual é o teto do funcionalismo?", r, corpo, "supersalarios",
-                    f"O teto é {brl(ss['teto'])}. Em MS, {milhar(ss.get('liquidoAcimaTeto') or 0)} pessoas receberam líquido acima dele.",
-                    f"Teto do funcionalismo em {ANO}: {brl(ss['teto'])} — o que é supersalário | Cofre Aberto MS"))
+                    f"Teto do funcionalismo em {ANO}: {brl(ss['teto'])}. Em MS, {milhar(ss.get('liquidoAcimaTeto') or 0)} pessoas receberam líquido "
+                    f"acima dele no último mês. Fonte: folhas dos órgãos e DadosJusBr.",
+                    f"Supersalário: {milhar(ss.get('liquidoAcimaTeto') or 0)} pessoas acima do teto em MS em {ANO} | Cofre Aberto MS"))
     r = ("A cota parlamentar é um valor mensal que deputados e senadores podem usar para pagar despesas do mandato — passagens, combustível, "
          "aluguel de escritório, divulgação, consultorias — com reembolso mediante nota fiscal. Na Câmara dos Deputados se chama CEAP, no Senado CEAPS, "
          "e nas Assembleias e Câmaras Municipais costuma se chamar verba indenizatória. Ela é separada do salário.")
     corpo = f"<div class='resposta'>{e(r)}</div><p>No Cofre Aberto MS cada nota fiscal aparece com fornecedor, CNPJ e valor: " \
             f"<a href='/vereador/'>vereadores de CG</a>, <a href='/deputado-estadual/'>deputados estaduais</a>, <a href='/deputado-federal/'>deputados federais</a> e <a href='/senador/'>senadores</a>.</p>"
+    cota_ms = (sum(float(d.get("cotaGastaAno") or 0) for d in (fed.get("deputados") or []) + (sen.get("senadores") or []))
+               + sum((d.get("verbaIndenizatoria") or {}).get(f"gastoPago{ANO}") or 0 for d in (est.get("vereadores") or []) + (cg.get("vereadores") or [])))
     out.append(("o-que-e-a-cota-parlamentar", "O que é a cota parlamentar?", r, corpo, "deputados",
-                "O que é a cota parlamentar (CEAP, CEAPS, verba indenizatória), para que serve e quanto os parlamentares de MS gastaram."))
+                f"O que é a cota parlamentar (CEAP, CEAPS, verba indenizatória). Parlamentares de MS já usaram {compacto(cota_ms)} em {ANO}. "
+                f"Fonte: Câmara, Senado, ALEMS e Câmara de CG.",
+                f"Cota parlamentar: {compacto(cota_ms)} gastos em MS em {ANO} | Cofre Aberto MS"))
     pix = ((em.get("pix") or {}).get("anos") or {}).get(str(em.get("ano", ANO))) or 0
     r = ("Emendas Pix (transferências especiais) são emendas parlamentares que mandam dinheiro direto para o caixa da prefeitura ou do Estado, "
          "sem convênio nem projeto definido antes. Por isso são mais rápidas e mais difíceis de fiscalizar."
          + (f" Em {em.get('ano', ANO)}, MS recebeu {brl(pix)} em Emendas Pix." if pix else ""))
     corpo = f"<div class='resposta'>{e(r)}</div><p><a href='/municipio/'>Veja quanto cada município de MS recebeu →</a></p>"
+    ano_em = em.get("ano", ANO)
     out.append(("o-que-sao-emendas-pix", "O que são Emendas Pix?", r, corpo, "emendas",
-                "O que são as Emendas Pix (transferências especiais), por que são difíceis de fiscalizar e quanto MS recebeu."))
+                (f"Emendas Pix vão direto para o caixa da prefeitura, sem convênio. MS recebeu {compacto(pix)} em {ano_em}. "
+                 f"Fonte: Portal da Transparência (CGU).") if pix else
+                "O que são as Emendas Pix (transferências especiais), por que são difíceis de fiscalizar e quanto MS recebeu.",
+                *([f"Emendas Pix: MS recebeu {compacto(pix)} em {ano_em} | Cofre Aberto MS"] if pix else [])))
     return out
 
 
@@ -921,8 +937,14 @@ def main():
         f"<a class='mais' href='/perguntas/{s}/'>Ver a resposta completa →</a></div>" for s, p, r, *_ in pergs) + "".join(
         f"<div class='dest'><b><a href='/vereadores-campo-grande.html'>{e(p)}</a></b><small>{e(resumo(r))}</small>"
         f"<a class='mais' href='/vereadores-campo-grande.html'>Ver a resposta completa →</a></div>" for p, r in VEREADOR_CG)
-    paginas.append(("/perguntas/", pagina("/perguntas/", "Perguntas sobre salários e gastos públicos em MS | Cofre Aberto MS",
-                                          "Quanto ganha o governador de MS, um vereador de Campo Grande, um deputado, um senador; o que é a cota parlamentar e as Emendas Pix.",
+    teto = carregar("supersalarios.json").get("teto")
+    sal_est = float(((carregar("deputados_estaduais_ms.json").get("vereadores") or [{}])[0]).get("salarioBase") or 0)
+    tit_idx = (f"Quanto ganham deputados, senadores e governador de MS em {ANO} | Cofre Aberto MS")
+    desc_idx = ((f"Deputado federal e senador ganham {brl(teto)}; deputado estadual de MS, {brl(sal_est)}. Governador, vereador de CG e mais, "
+                 f"com fonte oficial.") if teto and sal_est else
+                "Quanto ganha o governador de MS, um vereador de Campo Grande, um deputado, um senador; o que é a cota parlamentar e as Emendas Pix.")
+    paginas.append(("/perguntas/", pagina("/perguntas/", tit_idx,
+                                          desc_idx,
                                           "Perguntas frequentes sobre o dinheiro público em MS", idx_corpo,
                                           faq_ld("/perguntas/", [(p, r) for _, p, r, *_ in pergs] + VEREADOR_CG))))
     mudou = 0
