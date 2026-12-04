@@ -933,9 +933,75 @@ def perguntas():
     return out
 
 
+MESES_FOLHA = {"janeiro": 1, "fevereiro": 2, "março": 3, "marco": 3, "abril": 4, "maio": 5, "junho": 6, "julho": 7, "agosto": 8,
+               "setembro": 9, "outubro": 10, "novembro": 11, "dezembro": 12}
+
+
+def perguntas_cidades():
+    """04/12/2026 (SEO, aprovado pelo dono): "Quanto ganha um vereador de <cidade>?" só onde o subsídio está confirmado na folha
+    da câmara (subsidioMensal com referenciaFolha, sem "não verificado"). Avisos: fonte fora do ar (folha antiga), parte dos
+    vereadores sem subsídio na folha e valores diferentes entre vereadores. Devolve itens no formato de perguntas()."""
+    from collections import Counter
+    from gerar_paginas_municipios import slug as _slug
+    st = (carregar("camaras_status.json").get("camaras") or {})
+    out = []
+    for arq in sorted((DADOS / "camaras").glob("*.json")):
+        c = carregar(f"camaras/{arq.name}") or {}
+        cidade, sl = c.get("cidade"), arq.stem
+        if not cidade or "subsidio" in (c.get("naoVerificado") or {}):
+            continue
+        ver = [v for v in c.get("vereadores") or [] if not v.get("exVereador")]
+        conf = [v for v in ver if v.get("subsidioMensal") and v.get("referenciaFolha") and not v.get("naoVerificadoSubsidio")]
+        if not conf:
+            continue
+        cont = Counter(round(float(v["subsidioMensal"]), 2) for v in conf)
+        sub, n_sub = cont.most_common(1)[0]
+        outros = sorted(x for x in cont if x != sub)
+        mes = conf[0]["referenciaFolha"].split("-")[-1].strip().lower()
+        coleta = data_br((c.get("ultimaAtualizacao") or "")[:10])
+        fonte = f"folha de {mes} da Câmara Municipal de {cidade}, portal de transparência; dados de {coleta}"
+        if not outros and len(conf) == len(ver):
+            r = f"Em {ANO}, cada um dos {len(ver)} vereadores de {cidade} recebe subsídio de {brl(sub)} brutos por mês (fonte: {fonte})."
+        elif not outros:
+            r = (f"Em {ANO}, o subsídio de vereador de {cidade} é de {brl(sub)} brutos por mês (fonte: {fonte}). {len(conf)} dos {len(ver)} "
+                 f"vereadores aparecem na folha com esse valor; " + ("para o outro, a folha publicada não traz o subsídio." if len(ver) - len(conf) == 1
+                 else f"para os outros {len(ver) - len(conf)}, a folha publicada não traz o subsídio."))
+        elif n_sub * 2 <= len(conf):  # sem maioria: faixa, com cada valor e quantos recebem (nada de "valor do cargo")
+            vals = sorted(cont.items())
+            r = (f"Na folha de {mes} de {ANO}, os vereadores de {cidade} receberam de {brl(vals[0][0])} a {brl(vals[-1][0])} brutos "
+                 f"(fonte: {fonte}): " + "; ".join(f"{brl(v)} para {n} vereador{'es' if n > 1 else ''}" for v, n in vals)
+                 + ". A folha não diz o motivo da diferença (cargo na Mesa Diretora, 13º ou outras verbas), então o site mostra os valores como o portal publica."
+                 + (f" Para {len(ver) - len(conf)} dos {len(ver)} vereadores, a folha publicada não traz o subsídio." if len(conf) < len(ver) else ""))
+        else:
+            r = (f"Em {ANO}, o subsídio mais comum dos vereadores de {cidade} é de {brl(sub)} brutos por mês, pago a {n_sub} dos {len(conf)} "
+                 f"vereadores que aparecem na folha (fonte: {fonte}). Na mesma folha também há " + " e ".join(brl(x) for x in outros)
+                 + " (a folha não diz o motivo da diferença; os valores aparecem como o portal publica)."
+                 + (f" Para {len(ver) - len(conf)} dos {len(ver)} vereadores, a folha publicada não traz o subsídio." if len(conf) < len(ver) else ""))
+        s = st.get(sl) or {}
+        aviso = ""
+        if s.get("situacao") in ("fora_do_ar", "sem_resposta"):
+            aviso = (f"<p class='aviso'><b>Fonte fora do ar desde {data_br((s.get('semRespostaDesde') or '')[:10])}.</b> O portal da câmara não responde; "
+                     f"o valor acima é da folha de {mes}, a última que o site conseguiu ler.</p>")
+        linhas = [f"<tr><td>{e(v['nome'].title())}</td><td class='num'>{brl(v.get('subsidioMensal')) if v in conf else 'não informado na folha'}</td>"
+                  f"<td class='num'>{brl(v.get(f'totalDiarias{ANO}')) if v.get(f'totalDiarias{ANO}') else '—'}</td></tr>"
+                  for v in sorted(ver, key=lambda v: v["nome"])]
+        corpo = (f"<div class='resposta'>{e(r)}</div>{aviso}<h2>Os vereadores de {e(cidade)} em {ANO}</h2>"
+                 + tabela(["Vereador(a)", "#Subsídio mensal (folha)", f"#Diárias em {ANO}"], linhas)
+                 + f"<p><a href='/camara-municipal/{sl}/'>Gastos da Câmara Municipal de {e(cidade)} →</a> · "
+                   f"<a href='/municipio/{sl}/'>{e(cidade)}: emendas e transferências →</a></p>")
+        faixa = n_sub * 2 <= len(conf) and outros
+        valor_txt = f"de {brl(min(cont))} a {brl(max(cont))}" if faixa else brl(sub)
+        out.append((f"quanto-ganha-um-vereador-de-{sl}", f"Quanto ganha um vereador de {cidade}?", r, corpo, "camaras-ms",
+                    f"Vereador de {cidade} recebe {valor_txt} brutos por mês em {ANO}, segundo a folha de {mes} da Câmara. "
+                    f"Fonte: portal de transparência da Câmara Municipal.",
+                    f"Quanto ganha um vereador de {cidade} em {ANO}: {valor_txt} | Cofre Aberto MS"))
+    return out
+
+
 def main():
     temas = [t for t in (tema_apoie(), tema_termometro(), tema_votacoes(), tema_governo(), tema_prefeitura(), tema_supersalarios(), tema_teto_stf(), tema_presidencia(), tema_auditoria(), tema_emendas(), tema_shows(), tema_obras(), tema_publicidade(), tema_entidades(), tema_arrecadacao()) if t]
     pergs = perguntas()
+    cidades = perguntas_cidades()  # 04/12/2026: vereador de cada cidade (só subsídio confirmado na folha)
     # Apoie desligado (apoie: false em apoie-config.js): a página continua existindo, mas sai dos "Veja também" (e do sitemap, em gerar_sitemap.py)
     apoie_on = apoie_config()[0]
     TEMAS[:] = [(u, h1) for u, _, _, h1, _ in temas if apoie_on or u != "/apoie/"]
@@ -947,7 +1013,7 @@ def main():
     for url, tit, desc, h1, corpo in paginas_institucionais():  # não entram no "Veja também"
         html = pagina(url, tit, desc, h1, corpo).replace("com dados de fontes oficiais.", "— versão em vigor.")
         paginas.append((url, html))
-    for s, p, r, corpo, aba, desc, *tit in pergs:
+    for s, p, r, corpo, aba, desc, *tit in pergs + cidades:
         url = f"/perguntas/{s}/"
         corpo += "<p>" + painel(aba) + "</p>"
         # regra de SEO (28/11/2026): title com o cargo + o número + o ano, quando a pergunta tem um número
@@ -957,7 +1023,10 @@ def main():
         f"<div class='dest'><b><a href='/perguntas/{s}/'>{e(p)}</a></b><small>{e(resumo(r))}</small>"
         f"<a class='mais' href='/perguntas/{s}/'>Ver a resposta completa →</a></div>" for s, p, r, *_ in pergs) + "".join(
         f"<div class='dest'><b><a href='/vereadores-campo-grande.html'>{e(p)}</a></b><small>{e(resumo(r))}</small>"
-        f"<a class='mais' href='/vereadores-campo-grande.html'>Ver a resposta completa →</a></div>" for p, r in VEREADOR_CG)
+        f"<a class='mais' href='/vereadores-campo-grande.html'>Ver a resposta completa →</a></div>" for p, r in VEREADOR_CG) + ((
+        "<h2>Quanto ganha um vereador no interior de MS</h2><p>Só as cidades em que o subsídio está confirmado na folha publicada pela câmara.</p>"
+        "<div class='lista-cidades'>" + " · ".join(f"<a href='/perguntas/{s}/'>{e(p.replace('Quanto ganha um vereador de ', '').rstrip('?'))}</a>"
+                                                  for s, p, *_ in cidades) + "</div>") if cidades else "")
     teto = carregar("supersalarios.json").get("teto")
     sal_est = float(((carregar("deputados_estaduais_ms.json").get("vereadores") or [{}])[0]).get("salarioBase") or 0)
     tit_idx = (f"Quanto ganham deputados, senadores e governador de MS em {ANO} | Cofre Aberto MS")

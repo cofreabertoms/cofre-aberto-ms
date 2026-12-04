@@ -64,6 +64,20 @@ for f in [ROOT / "salario-ministros-stf/index.html", ROOT / "vereadores-campo-gr
     else:
         oks += 1
 
+# páginas "Quanto ganha um vereador de <cidade>?" (04/12/2026): todo valor do título está na folha da câmara nos dados
+for f in sorted((ROOT / "perguntas").glob("quanto-ganha-um-vereador-de-*/index.html")):
+    sl = f.parent.name.removeprefix("quanto-ganha-um-vereador-de-")
+    if sl == "campo-grande":
+        continue
+    c = json.load(open(ROOT / "dados" / "camaras" / f"{sl}.json", encoding="utf-8"))
+    folha = {brl(float(v["subsidioMensal"])) for v in c.get("vereadores") or [] if v.get("subsidioMensal") and v.get("referenciaFolha")}
+    tit, desc = meta(f"/perguntas/{f.parent.name}/")
+    vals = re.findall(r"R\$ [\d.]+,\d{2}", tit)
+    if not vals or any(v not in folha for v in vals) or "Fonte:" not in desc:
+        erros.append(f"{f.parent.name}: título {vals} fora da folha {sorted(folha)} ou descrição sem fonte")
+    else:
+        oks += 1
+
 for x in erros:
     print("❌", x)
 print(f"{'✅' if not erros else '❌'} títulos e descrições (perguntas e STF): {oks} conferências OK · {len(erros)} erro(s)")
