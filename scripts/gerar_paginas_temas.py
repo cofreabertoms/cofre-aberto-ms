@@ -217,8 +217,8 @@ def tema_teto_stf():
     if not ss.get("teto"):
         return None
     teto, ano = ss["teto"], ss.get("ano", ANO)
-    r = (f"Em {ano}, o salário (subsídio) de ministro do STF é de {brl(teto)} brutos por mês, valor fixado pela Lei nº 14.520/2023 "
-         f"e em vigor desde fevereiro de 2025. Esse é também o teto constitucional: nenhum servidor público deveria ganhar mais que isso.")
+    r = (f"Em {ano}, o salário (subsídio) de ministro do STF é de {brl(teto)} brutos por mês (fonte: Lei nº 14.520/2023, em vigor desde "
+         f"fevereiro de 2025; dados de {quando()}). Esse é também o teto constitucional: nenhum servidor público deveria ganhar mais que isso.")
     corpo = f"<div class='resposta'>{e(r)}</div>"
     corpo += kpis([(brl(teto), f"subsídio de ministro do STF em {ano}"), (brl(teto * 13), "por ano, com o 13º"),
                    (milhar(ss.get("liquidoAcimaTeto") or 0), "pessoas em MS com líquido acima do teto")])
@@ -251,12 +251,20 @@ def tema_teto_stf():
             f"Salário dos ministros do STF em {ano}: o teto do funcionalismo", corpo)
 
 
+def quando():
+    """Data da última coleta (dados/status.json), para a 1ª frase das respostas: número + fonte + data (04/12/2026, SEO)."""
+    return data_br((carregar("status.json").get("ultimaAtualizacao") or HOJE.isoformat())[:10])
+
+
 def tema_supersalarios():
     ss = carregar("supersalarios.json")
     if not ss.get("teto"):
         return None
     rk = sorted(ss.get("ranking") or [], key=lambda p: -(p.get("liquido") or 0))[:25]
-    corpo = kpis([(brl(ss["teto"]), "teto constitucional (subsídio do STF)"), (milhar(ss.get("liquidoAcimaTeto") or 0), "pessoas com líquido acima do teto"),
+    r0 = (f"Em MS, {milhar(ss.get('liquidoAcimaTeto') or 0)} pessoas receberam salário líquido acima do teto de {brl(ss['teto'])} no último mês "
+          f"publicado por cada órgão (fonte: contracheques dos órgãos e DadosJusBr; dados de {quando()}).")
+    corpo = f"<div class='resposta'>{e(r0)}</div>"
+    corpo += kpis([(brl(ss["teto"]), "teto constitucional (subsídio do STF)"), (milhar(ss.get("liquidoAcimaTeto") or 0), "pessoas com líquido acima do teto"),
                   (milhar(ss.get("acimaTeto") or 0), "com bruto acima do teto"), (milhar(ss.get("totalPessoas") or 0), "contracheques analisados")])
     corpo += ("<p>O teto do funcionalismo é o subsídio de ministro do STF. Mesmo assim, verbas indenizatórias e outros "
               "\"penduricalhos\" fazem muita gente receber mais. Abaixo, os maiores contracheques líquidos do último mês publicado em MS.</p>")
@@ -816,7 +824,8 @@ def perguntas():
     if gov:
         sec = [p for p in pessoas if p["cargo"] not in ("GOVERNADOR", "VICE-GOVERNADOR")]
         r = (f"O governador de Mato Grosso do Sul, {gov['nome'].title()}, recebeu {brl(gov['bruto'])} brutos e {brl(gov['liquido'])} líquidos "
-             f"em {pe.get('competencia')}, segundo a folha de pagamento publicada pelo Governo do Estado. No ano, a soma já chega a {brl(gov.get('somaAno'))}.")
+             f"em {pe.get('competencia')} (fonte: folha de pagamento do Governo do Estado no Portal da Transparência; dados de {quando()}). "
+             f"No ano, a soma já chega a {brl(gov.get('somaAno'))}.")
         corpo = f"<div class='resposta'>{e(r)}</div>"
         corpo += "<h2>Primeiro escalão do Governo de MS (governador, vice, secretários e ex-governadores)</h2>" + tabela(["Nome", "Cargo e órgão", "#Bruto", "#Líquido"], [
             f"<tr><td>{e(p['nome'].title())}</td><td>{e(p['cargo'])}<br><small>{e(p['orgao'])}</small></td><td class='num'>{brl(p['bruto'])}</td><td class='num'>{brl(p['liquido'])}</td></tr>"
@@ -842,7 +851,8 @@ def perguntas():
     if ds:
         sal = float(ds[0].get("salarioBase") or 0)
         cota = (ds[0].get("verbaIndenizatoria") or {}).get(f"cotaAnual{ANO}") or 0
-        r = (f"Em {ANO}, um deputado estadual de Mato Grosso do Sul recebe subsídio bruto de {brl(sal)} por mês. Cada um também pode usar até {brl(cota)} por ano "
+        r = (f"Em {ANO}, um deputado estadual de Mato Grosso do Sul recebe subsídio bruto de {brl(sal)} por mês (fonte: ALEMS, Lei Estadual 6.016/2022; "
+             f"dados de {quando()}). Cada um também pode usar até {brl(cota)} por ano "
              f"de verba indenizatória da Assembleia Legislativa (ALEMS) para despesas do mandato, com nota fiscal.")
         corpo = f"<div class='resposta'>{e(r)}</div><p><a href='/deputado-estadual/'>Veja quanto cada deputado estadual gastou →</a></p>"
         out.append(("quanto-ganha-um-deputado-estadual-de-ms", "Quanto ganha um deputado estadual de MS?", r, corpo, "deputados-estaduais",
@@ -853,7 +863,8 @@ def perguntas():
     if dfs:
         sal = float(dfs[0].get("salarioBase") or 0)
         media = sum(d.get("cotaGastaAno") or 0 for d in dfs) / len(dfs)
-        r = (f"Em {ANO}, um deputado federal recebe salário bruto de {brl(sal)} por mês. Além disso, tem a cota parlamentar (CEAP) para despesas "
+        r = (f"Em {ANO}, um deputado federal recebe salário bruto de {brl(sal)} por mês (fonte: Câmara dos Deputados, Decreto Legislativo 172/2022; "
+             f"dados de {quando()}). Além disso, tem a cota parlamentar (CEAP) para despesas "
              f"do mandato; os {len(dfs)} deputados federais de MS usaram em média {brl(media)} da cota em {ANO}.")
         # nota de correção por 90 dias (28/11/2026 a 26/02/2027)
         nota = ("<p class='correcao' style='font-size:.82rem;color:var(--ink-soft,#9aa0a6);border-left:3px solid var(--border,#3a3f47);padding:4px 10px;margin:8px 0 14px'>"
@@ -868,7 +879,8 @@ def perguntas():
     sub_sen = st.get("subsidio") or ss.get("teto")  # stf.json saiu em 18/11/2026; o subsídio de senador é o mesmo valor do teto
     if sub_sen:
         sens = sen.get("senadores") or []
-        r = (f"Em {ANO}, um senador recebe salário bruto de {brl(sub_sen)} por mês, o mesmo valor do teto do funcionalismo. "
+        r = (f"Em {ANO}, um senador recebe salário bruto de {brl(sub_sen)} por mês, o mesmo valor do teto do funcionalismo (fonte: Senado Federal, "
+             f"Decreto Legislativo 172/2022; dados de {quando()}). "
              f"Também tem a cota para despesas do mandato (CEAPS): os {len(sens)} senadores de MS já usaram "
              f"{brl(sum(float(s.get('cotaGastaAno') or 0) for s in sens))} em {ANO}.")
         corpo = (f"<div class='resposta'>{e(r)}</div><h2>Os {len(sens)} senadores de MS e a cota usada em {ANO}</h2>" + lista_parl("senador", sens)
@@ -879,9 +891,10 @@ def perguntas():
                     f"Fonte: Senado Federal (Decreto Legislativo 172/2022).",
                     f"Quanto ganha um senador em {ANO}: salário de {brl(sub_sen)} | Cofre Aberto MS"))
     if ss.get("teto"):
-        r = (f"Supersalário é quando um servidor público recebe acima do teto constitucional, que é o subsídio de ministro do STF ({brl(ss['teto'])}). "
-             f"Em MS, {milhar(ss.get('liquidoAcimaTeto') or 0)} pessoas receberam líquido acima do teto no último mês publicado, quase sempre por verbas "
-             f"indenizatórias e outros \"penduricalhos\", que não entram no limite.")
+        r = (f"Em MS, {milhar(ss.get('liquidoAcimaTeto') or 0)} pessoas receberam líquido acima do teto de {brl(ss['teto'])} no último mês publicado "
+             f"(fonte: contracheques dos órgãos e DadosJusBr; dados de {quando()}). Supersalário é quando um servidor público recebe acima do teto "
+             f"constitucional (o subsídio de ministro do STF); quase sempre isso acontece por verbas indenizatórias e outros \"penduricalhos\", "
+             f"que não entram no limite.")
         corpo = f"<div class='resposta'>{e(r)}</div><p><a href='/supersalarios-ms/'>Veja quem recebe acima do teto em MS →</a></p>"
         out.append(("o-que-e-supersalario-e-teto-constitucional", "O que é supersalário e qual é o teto do funcionalismo?", r, corpo, "supersalarios",
                     f"Teto do funcionalismo em {ANO}: {brl(ss['teto'])}. Em MS, {milhar(ss.get('liquidoAcimaTeto') or 0)} pessoas receberam líquido "
@@ -890,6 +903,10 @@ def perguntas():
     r = ("A cota parlamentar é um valor mensal que deputados e senadores podem usar para pagar despesas do mandato — passagens, combustível, "
          "aluguel de escritório, divulgação, consultorias — com reembolso mediante nota fiscal. Na Câmara dos Deputados se chama CEAP, no Senado CEAPS, "
          "e nas Assembleias e Câmaras Municipais costuma se chamar verba indenizatória. Ela é separada do salário.")
+    _cota_ms = (sum(float(d.get("cotaGastaAno") or 0) for d in (fed.get("deputados") or []) + (sen.get("senadores") or []))
+                + sum((d.get("verbaIndenizatoria") or {}).get(f"gastoPago{ANO}") or 0 for d in (est.get("vereadores") or []) + (cg.get("vereadores") or [])))
+    r = (r.split(". ", 1)[0] + f". Em {ANO}, os parlamentares de MS já usaram {brl(_cota_ms)} (fonte: Câmara dos Deputados, Senado, ALEMS e "
+         f"Câmara de CG; dados de {quando()}). " + r.split(". ", 1)[1])
     corpo = f"<div class='resposta'>{e(r)}</div><p>No Cofre Aberto MS cada nota fiscal aparece com fornecedor, CNPJ e valor: " \
             f"<a href='/vereador/'>vereadores de CG</a>, <a href='/deputado-estadual/'>deputados estaduais</a>, <a href='/deputado-federal/'>deputados federais</a> e <a href='/senador/'>senadores</a>.</p>"
     cota_ms = (sum(float(d.get("cotaGastaAno") or 0) for d in (fed.get("deputados") or []) + (sen.get("senadores") or []))
@@ -901,7 +918,7 @@ def perguntas():
     pix = ((em.get("pix") or {}).get("anos") or {}).get(str(em.get("ano", ANO))) or 0
     r = ("Emendas Pix (transferências especiais) são emendas parlamentares que mandam dinheiro direto para o caixa da prefeitura ou do Estado, "
          "sem convênio nem projeto definido antes. Por isso são mais rápidas e mais difíceis de fiscalizar."
-         + (f" Em {em.get('ano', ANO)}, MS recebeu {brl(pix)} em Emendas Pix." if pix else ""))
+         + (f" Em {em.get('ano', ANO)}, MS recebeu {brl(pix)} em Emendas Pix (fonte: Portal da Transparência da CGU; dados de {quando()})." if pix else ""))
     corpo = f"<div class='resposta'>{e(r)}</div><p><a href='/municipio/'>Veja quanto cada município de MS recebeu →</a></p>"
     ano_em = em.get("ano", ANO)
     out.append(("o-que-sao-emendas-pix", "O que são Emendas Pix?", r, corpo, "emendas",
