@@ -1,7 +1,7 @@
 {
   "cidade": "Brasilândia",
-  "ultimaAtualizacao": "2026-12-03T00:37:24",
-  "fonte": "Portal Transparência Fiorilli (portal.brasilandia.ms.gov.br:8079) — Dados Abertos — 2026-12-03T00:37:24",
+  "ultimaAtualizacao": "2026-12-04T00:37:24",
+  "fonte": "Portal Transparência Fiorilli (portal.brasilandia.ms.gov.br:8079) — Dados Abertos — 2026-12-04T00:37:24",
   "sistema": "Fiorilli SCPI 9.0",
   "portalOficial": "https://www.cmbras.ms.gov.br/",
   "temDadosFinanceiros": true,
@@ -483,19 +483,22 @@
     }
   ],
   "despesasInstitucionais": {
-    "totalGeral": 5831229.68,
+    "totalGeral": 5942393.07,
     "totalNotas": 325,
+    "entidadeNosRegistros": [
+      "CÂMARA MUNICIPAL DE BRASILÂNDIA"
+    ],
     "porCategoria": {
       "Vencimentos e Vantagens Fixas — Pessoal Civil": 3047547.3,
-      "Obras e Instalações": 720192.46,
+      "Obras e Instalações": 810190.45,
+      "Outros Serviços de Terceiros — Pessoa Jurídica": 529007.09,
       "Obrigações Patronais": 524762.29,
-      "Outros Serviços de Terceiros — Pessoa Jurídica": 521476.76,
       "Diárias — Civil": 403579.85,
-      "Serviços de Consultoria": 244690.55,
+      "Serviços de Consultoria": 257098.02,
       "Serviços de Tecnologia da Informação": 126906.24,
       "Auxílio-Alimentação": 122680.23,
       "Equipamentos e Material Permanente": 70998.88,
-      "Material de Consumo": 35063.34,
+      "Material de Consumo": 36290.94,
       "Elemento 48": 8400.0,
       "Outros Serviços de Terceiros — Pessoa Física": 2290.0,
       "Elemento 31": 1620.0,
@@ -511,6 +514,7 @@
         "descricao": "VALOR QUE SE EMPENHA PARA OCORRER DESPESAS ESTIMÁVEL COM VENCIMENTOS E SALÁRIOS DOS SERVIDORES (AS), DESTA CÂMARA MUNICIPAL, PARA O EXERCÍCIO DE 2026.",
         "empenho": "3",
         "elemento": "11",
+        "natureza": "319011",
         "pago": 2001060.44,
         "empenhado": 2052148.08
       },
@@ -523,6 +527,7 @@
         "descricao": "VALOR QUE SE EMPENHA PARA OCORRER DESPESAS COM SUBSÍDIOS DOS VEREADORES (AS), DESTA CÂMARA MUNICIPAL, PARA O EXERCÍCIO DE 2026.",
         "empenho": "1",
         "elemento": "11",
+        "natureza": "319011",
         "pago": 1032806.61,
         "empenhado": 1157987.52
       },
@@ -535,30 +540,33 @@
         "descricao": "VALOR QUE SE EMPENHA PARA OCORRER DESPESAS ESTIMÁVEL COM OBRIGAÇÕES PATRONAIS PREVIDENCIÁRIAS, DOS SERVIDORES (AS) E VEREADORES (AS), DESTA CÂMARA MUNICIPAL, PARA O EXERCÍCIO DE 2026.",
         "empenho": "5",
         "elemento": "13",
+        "natureza": "319013",
         "pago": 524762.29,
         "empenhado": 731600.0
       },
       {
         "data": "2026-01-15",
-        "fornecedor": "SERVICOS AGRICOLAS CAPAZ LTDA",
+        "fornecedor": "CAPAZ CONSTRUTORA E EMPREENDIMENTOS LTDA",
         "cnpj": "29.323.956/0001-06",
         "categoria": "Obras e Instalações",
-        "valor": 392620.74,
+        "valor": 482618.73,
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000041/25 - Ano Mod.: 2025 - Modalidade: CONCORRÊNCIA ELETRÔNICA - Nº Mod.: 2 - Mod. Formatada: 2 - Contratação de empresa especializada em serviços d",
         "empenho": "44",
         "elemento": "51",
-        "pago": 392620.74,
+        "natureza": "449051",
+        "pago": 482618.73,
         "empenhado": 582801.23
       },
       {
         "data": "2026-04-13",
-        "fornecedor": "SERVICOS AGRICOLAS CAPAZ LTDA",
+        "fornecedor": "CAPAZ CONSTRUTORA E EMPREENDIMENTOS LTDA",
         "cnpj": "29.323.956/0001-06",
         "categoria": "Obras e Instalações",
         "valor": 234985.08,
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000041/25 - Ano Mod.: 2025 - Modalidade: CONCORRÊNCIA ELETRÔNICA - Nº Mod.: 2 - Mod. Formatada: 2 - Contratação de empresa especializada em serviços d",
         "empenho": "109",
         "elemento": "51",
+        "natureza": "449051",
         "pago": 234985.08,
         "empenhado": 280679.95
       },
@@ -571,6 +579,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000033/25 - Ano Mod.: 2025 - Modalidade: CONCORRÊNCIA - Nº Mod.: 1 - Mod. Formatada: 1 - Contratação de agência de publicidade para prestação de servi",
         "empenho": "52",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 126000.0,
         "empenhado": 190471.72
       },
@@ -583,6 +592,7 @@
         "descricao": "VALOR QUE SE EMPENHA PARA OCORRER DESPESAS ESTIMÁVEL COM O AUXÍLIO ALIMENTAÇÃO DOS SERVIDORES (AS), DESTA CÂMARA MUNICIPAL, PARA O EXERCÍCIO DE 2026.",
         "empenho": "6",
         "elemento": "46",
+        "natureza": "339046",
         "pago": 122680.23,
         "empenhado": 129396.0
       },
@@ -591,11 +601,12 @@
         "fornecedor": "MALHEIROS CAPACITAÇÕES E CONSULTORIA LTDA",
         "cnpj": "33.789.466/0001-77",
         "categoria": "Serviços de Consultoria",
-        "valor": 99259.76,
+        "valor": 111667.23,
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000009/25 - Ano Mod.: 2025 - Modalidade: CM - INEXIGIBILIDADE - Nº Mod.: 1 - Mod. Formatada: 1 - Contratação da prestação de serviços de assessoria e",
         "empenho": "70",
         "elemento": "35",
-        "pago": 99259.76,
+        "natureza": "339035",
+        "pago": 111667.23,
         "empenhado": 124074.72
       },
       {
@@ -607,6 +618,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000014/26 - Ano Mod.: 2026 - Modalidade: CONCORRÊNCIA ELETRÔNICA - Nº Mod.: 1 - Mod. Formatada: 1 - Contratação de obra para execução da Construção de",
         "empenho": "186",
         "elemento": "51",
+        "natureza": "449051",
         "pago": 92586.64,
         "empenhado": 471795.44
       },
@@ -619,6 +631,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000028/25 - Ano Mod.: 2025 - Modalidade: CM - INEXIGIBILIDADE - Nº Mod.: 6 - Mod. Formatada: 6 - Contratação da empresa CRIVELLI E INFRAN ASSESSORIA C",
         "empenho": "21",
         "elemento": "35",
+        "natureza": "339035",
         "pago": 84000.0,
         "empenhado": 84000.0
       },
@@ -631,6 +644,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000003/25 - Ano Mod.: 2025 - Modalidade: CARONA Carona - Nº Mod.: 1 - Mod. Formatada: 1 - Adesão à ATA de Registro de Preços nº",
         "empenho": "51",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 81912.51,
         "empenhado": 100115.29
       },
@@ -643,6 +657,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000019/23 - Ano Mod.: 2023 - Modalidade: CM - PREGÃO PRESENCIAL - Nº Mod.: 1 - Mod. Formatada: 1 - SERVIÇO DE LOCAÇÃO DE SOFTWARE E ASSESSORAMENTO COM",
         "empenho": "142",
         "elemento": "40",
+        "natureza": "339040",
         "pago": 43376.5,
         "empenhado": 64405.49
       },
@@ -655,6 +670,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000019/23 - Ano Mod.: 2023 - Modalidade: CM - PREGÃO PRESENCIAL - Nº Mod.: 1 - Mod. Formatada: 1 - SERVIÇO DE LOCAÇÃO DE SOFTWARE E ASSESSORAMENTO COM",
         "empenho": "14",
         "elemento": "40",
+        "natureza": "339040",
         "pago": 43360.94,
         "empenhado": 45483.2
       },
@@ -667,6 +683,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000028/25 - Ano Mod.: 2025 - Modalidade: CM - INEXIGIBILIDADE - Nº Mod.: 6 - Mod. Formatada: 6 - Contratação da empresa CRIVELLI E INFRAN ASSESSORIA C",
         "empenho": "171",
         "elemento": "35",
+        "natureza": "339035",
         "pago": 37670.79,
         "empenhado": 75341.58
       },
@@ -679,6 +696,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000034/25 - Ano Mod.: 2025 - Modalidade: CM - PREGÃO ELETRÔNICO - Nº Mod.: 6 - Mod. Formatada: 6 - Contratação de empresa especializada na prestação d",
         "empenho": "41",
         "elemento": "40",
+        "natureza": "339040",
         "pago": 36000.0,
         "empenhado": 40000.0
       },
@@ -691,6 +709,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000035/25 - Ano Mod.: 2025 - Modalidade: CM - PREGÃO ELETRÔNICO - Nº Mod.: 5 - Mod. Formatada: 5 - registro de preço para eventu",
         "empenho": "201",
         "elemento": "52",
+        "natureza": "449052",
         "pago": 27759.0,
         "empenhado": 27759.0
       },
@@ -703,6 +722,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000005/25 - Ano Mod.: 2025 - Modalidade: DISPENSA ELETRÔNICA - Nº Mod.: 4 - Mod. Formatada: 4 - Contratação de empresa especializada em telecomunicaçõ",
         "empenho": "63",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 27211.86,
         "empenhado": 33258.94
       },
@@ -715,6 +735,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000009/25 - Ano Mod.: 2025 - Modalidade: CM - INEXIGIBILIDADE - Nº Mod.: 1 - Mod. Formatada: 1 - Contratação da prestação de serviços de assessoria e",
         "empenho": "17",
         "elemento": "35",
+        "natureza": "339035",
         "pago": 23760.0,
         "empenhado": 23760.0
       },
@@ -727,6 +748,7 @@
         "descricao": "VALOR QUE SE EMPENHA PARA OCORRER DESPESAS ESTIÁVEL, COM ENERGIA ELÉTRICA, DESTA CÂMARA MUNICIPAL, PARA O EXERCÍCIO DE 2026.",
         "empenho": "7",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 23721.94,
         "empenhado": 45000.0
       },
@@ -739,6 +761,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000046/24 - Ano Mod.: 2024 - Modalidade: DISPENSA ELETRÔNICA - Nº Mod.: 29 - Mod. Formatada: 29 - Contratação de serviços Locação de impressoras e sca",
         "empenho": "16",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 22371.52,
         "empenhado": 25167.96
       },
@@ -751,6 +774,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000034/25 - Ano Mod.: 2025 - Modalidade: CM - PREGÃO ELETRÔNICO - Nº Mod.: 6 - Mod. Formatada: 6 - Contratação de empresa especializada na prestação d",
         "empenho": "40",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 22050.0,
         "empenhado": 25500.0
       },
@@ -763,6 +787,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000035/25 - Ano Mod.: 2025 - Modalidade: CM - PREGÃO ELETRÔNICO - Nº Mod.: 5 - Mod. Formatada: 5 - registro de preço para eventu",
         "empenho": "161",
         "elemento": "52",
+        "natureza": "449052",
         "pago": 21957.92,
         "empenhado": 21957.92
       },
@@ -775,6 +800,7 @@
         "descricao": "VALOR QUE SE EMPENHA PARA OCORRER DESPESAS ESTIMÁVEIS PATRONAIS DA CASSEMS, REF. A SERVIDORES (AS) /VEREADORES (AS), DESTA CÂMARA MUNICIPAL, PARA O EXERCÍCIO DE 2026.",
         "empenho": "10",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 19991.4,
         "empenhado": 30000.0
       },
@@ -787,6 +813,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000020/26 - Ano Mod.: 2026 - Modalidade: CM - INEXIGIBILIDADE - Nº Mod.: 4 - Mod. Formatada: 4 - Contratação da empresa CLESIO M",
         "empenho": "200",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 12720.0,
         "empenhado": 12720.0
       },
@@ -799,6 +826,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000013/26 - Ano Mod.: 2026 - Modalidade: DISPENSA ELETRÔNICA - Nº Mod.: 11 - Mod. Formatada: 11 -  Contratação de serviços de engenharia para a elabor",
         "empenho": "141",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 12267.2,
         "empenhado": 14000.0
       },
@@ -811,6 +839,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000035/25 - Ano Mod.: 2025 - Modalidade: CM - PREGÃO ELETRÔNICO - Nº Mod.: 5 - Mod. Formatada: 5 - registro de preço para eventu",
         "empenho": "162",
         "elemento": "52",
+        "natureza": "449052",
         "pago": 11844.36,
         "empenhado": 11844.36
       },
@@ -823,6 +852,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000029/25 - Ano Mod.: 2025 - Modalidade: CM - INEXIGIBILIDADE - Nº Mod.: 7 - Mod. Formatada: 7 - Contratação da empresa EFFICIEN",
         "empenho": "64",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 11250.0,
         "empenhado": 11250.0
       },
@@ -835,6 +865,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000020/26 - Ano Mod.: 2026 - Modalidade: CM - INEXIGIBILIDADE - Nº Mod.: 4 - Mod. Formatada: 4 - Contratação da empresa CLESIO M",
         "empenho": "185",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 11130.0,
         "empenhado": 11130.0
       },
@@ -847,6 +878,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000020/26 - Ano Mod.: 2026 - Modalidade: CM - INEXIGIBILIDADE - Nº Mod.: 4 - Mod. Formatada: 4 - Contratação da empresa CLESIO M",
         "empenho": "216",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 11130.0,
         "empenhado": 11130.0
       },
@@ -859,6 +891,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000012/25 - Ano Mod.: 2025 - Modalidade: DISPENSA ELETRÔNICA - Nº Mod.: 9 - Mod. Formatada: 9 - Contratação de empresa especializada para fornecimento",
         "empenho": "19",
         "elemento": "30",
+        "natureza": "339030",
         "pago": 9840.0,
         "empenhado": 10560.0
       },
@@ -871,6 +904,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000003/25 - Ano Mod.: 2025 - Modalidade: CARONA Carona - Nº Mod.: 1 - Mod. Formatada: 1 - Adesão à ATA de Registro de Preços nº",
         "empenho": "43",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 9101.39,
         "empenhado": 9101.39
       },
@@ -883,6 +917,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000031/25 - Ano Mod.: 2025 - Modalidade: CM - INEXIGIBILIDADE - Nº Mod.: 8 - Mod. Formatada: 8 - Contratação da empresa CLESIO M",
         "empenho": "84",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 9030.0,
         "empenhado": 9030.0
       },
@@ -895,6 +930,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000031/25 - Ano Mod.: 2025 - Modalidade: CM - INEXIGIBILIDADE - Nº Mod.: 8 - Mod. Formatada: 8 - Contratação da empresa CLESIO M",
         "empenho": "108",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 9030.0,
         "empenhado": 10320.0
       },
@@ -907,6 +943,7 @@
         "descricao": "VALOR QUE SE EMPENHA PARA OCORRER DESPESAS COM RESCISÃO CONTRATUAL A PEDIDO DA SERVIDORA LAURA HELENA TESSAROTO, NO MÊS DE OUTUBRO, DESTA CÂMARA MUNICIPAL.",
         "empenho": "222",
         "elemento": "11",
+        "natureza": "319011",
         "pago": 8910.49,
         "empenhado": 8910.49
       },
@@ -919,6 +956,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000033/22 - Ano Mod.: 2022 - Modalidade: DISPENSA - Nº Mod.: 29 - Mod. Formatada: 29 - CONTRATAÇÃO DE EMPRESA ESPECIALIZADA NO SERVIÇO DE LOCAÇÃO DO R",
         "empenho": "13",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 7800.0,
         "empenhado": 7800.0
       },
@@ -931,6 +969,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000031/25 - Ano Mod.: 2025 - Modalidade: CM - INEXIGIBILIDADE - Nº Mod.: 8 - Mod. Formatada: 8 - Contratação da empresa CLESIO M",
         "empenho": "143",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 7740.0,
         "empenhado": 7740.0
       },
@@ -943,6 +982,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000006/25 - Ano Mod.: 2025 - Modalidade: DISPENSA ELETRÔNICA - Nº Mod.: 7 - Mod. Formatada: 7 - Aquisição de combustível Diesel S10, para atender as n",
         "empenho": "18",
         "elemento": "30",
+        "natureza": "339030",
         "pago": 7228.64,
         "empenhado": 29294.88
       },
@@ -955,6 +995,7 @@
         "descricao": "VALOR QUE SE EMPENHA P/ OCORRER DESPESAS COM 5 (CINCO) DIÁRIAS, SENDO 4 C/ PERNOITE E 1 SEM PERNOITE, PARA A CIDADE DE SÃO PAULO, NOS DIAS 10, 11, 12, 13 E 14 DE FEVEREIRO DE 2026, PARA PARTICIPAR DO",
         "empenho": "56",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 6727.5,
         "empenhado": 6727.5
       },
@@ -967,6 +1008,7 @@
         "descricao": "VALOR QUE SE EMPENHA P/ OCORRER DESPESAS COM 5 (CINCO) DIÁRIAS, SENDO 4 C/ PERNOITE E 1 SEM PERNOITE, PARA A CIDADE DE SÃO PAULO, NOS DIAS 12, 13, 14, 15 E 16 DE MAIO DE 2026, PARA PARTICIPAR DO 1299º",
         "empenho": "129",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 6727.5,
         "empenhado": 6727.5
       },
@@ -979,6 +1021,7 @@
         "descricao": "VALOR QUE SE EMPENHA P/ OCORRER DESPESAS COM 5 (CINCO) DIÁRIAS, SENDO 4 C/ PERNOITE E 1 SEM PERNOITE, PARA A CIDADE DE FOZ DO IGUAÇU/PR, NOS DIAS 03, 04, 05, 06 E 07 DE NOVEMBRO DE 2026, PARA PARTICIP",
         "empenho": "257",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 6727.5,
         "empenhado": 6727.5
       },
@@ -991,6 +1034,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000020/26 - Ano Mod.: 2026 - Modalidade: CM - INEXIGIBILIDADE - Nº Mod.: 4 - Mod. Formatada: 4 - Contratação da empresa CLESIO M",
         "empenho": "270",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 6360.0,
         "empenhado": 6360.0
       },
@@ -1003,6 +1047,7 @@
         "descricao": "VALOR QUE SE EMPENHA P/ OCORRER DESPESAS COM 5 (CINCO) DIÁRIAS, SENDO 4 C/ PERNOITE E 1 SEM PERNOITE, PARA A CIDADE DE SÃO PAULO/SP, NOS DIAS 14, 15, 16, 17 E 18 DE MARÇO DE 2026, PARA PARTICIPAR DO 1",
         "empenho": "110",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 6054.75,
         "empenhado": 6054.75
       },
@@ -1015,6 +1060,7 @@
         "descricao": "VALOR QUE SE EMPENHA P/ OCORRER DESPESAS COM 5 (CINCO) DIÁRIAS, SENDO 4 C/ PERNOITE E 1 SEM PERNOITE, PARA A CIDADE DE SÃO PAULO/SP, NOS DIAS 14, 15, 16, 17 E 18 DE MARÇO DE 2026, PARA PARTICIPAR DO 1",
         "empenho": "111",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 6054.75,
         "empenhado": 6054.75
       },
@@ -1027,6 +1073,7 @@
         "descricao": "VALOR QUE SE EMPENHA P/ OCORRER DESPESAS COM 5 (CINCO) DIÁRIAS, SENDO 4 C/ PERNOITE E 1 SEM PERNOITE, PARA A CIDADE DE SÃO PAULO/SP, NOS DIAS 14, 15, 16, 17 E 18 DE MARÇO DE 2026, PARA PARTICIPAR DO 1",
         "empenho": "112",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 6054.75,
         "empenhado": 6054.75
       },
@@ -1039,6 +1086,7 @@
         "descricao": "VALOR QUE SE EMPENHA P/ OCORRER DESPESAS COM 5 (CINCO) DIÁRIAS, SENDO 4 C/ PERNOITE E 1 SEM PERNOITE, PARA A CIDADE DE SÃO PAULO/SP, NOS DIAS 14, 15, 16, 17 E 18 DE MARÇO DE 2026, PARA PARTICIPAR DO 1",
         "empenho": "113",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 6054.75,
         "empenhado": 6054.75
       },
@@ -1051,6 +1099,7 @@
         "descricao": "VALOR QUE SE EMPENHA P/ OCORRER DESPESAS COM 5 (CINCO) DIÁRIAS, SENDO 4 C/ PERNOITE E 1 SEM PERNOITE, PARA A CIDADE DE SÃO PAULO/SP, NOS DIAS 14, 15, 16, 17 E 18 DE MARÇO DE 2026, PARA PARTICIPAR DO 1",
         "empenho": "114",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 6054.75,
         "empenhado": 6054.75
       },
@@ -1063,6 +1112,7 @@
         "descricao": "VALOR QUE SE EMPENHA P/ OCORRER DESPESAS COM 5 (CINCO) DIÁRIAS, SENDO 4 C/ PERNOITE E 1 SEM PERNOITE, PARA A CIDADE DE SÃO PAULO/SP, NOS DIAS 14, 15, 16, 17 E 18 DE MARÇO DE 2026, PARA PARTICIPAR DO 1",
         "empenho": "115",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 6054.75,
         "empenhado": 6054.75
       },
@@ -1075,6 +1125,7 @@
         "descricao": "VALOR QUE SE EMPENHA P/ OCORRER DESPESAS COM 5 (CINCO) DIÁRIAS, SENDO 4 C/ PERNOITE E 1 SEM PERNOITE, PARA A CIDADE DE SÃO PAULO/SP, NOS DIAS 14, 15, 16, 17 E 18 DE MARÇO DE 2026, PARA PARTICIPAR DO 1",
         "empenho": "116",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 6054.75,
         "empenhado": 6054.75
       },
@@ -1087,6 +1138,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000017/25 - Ano Mod.: 2025 - Modalidade: CM - INEXIGIBILIDADE - Nº Mod.: 5 - Mod. Formatada: 5 - Contratação da empresa KCM ASSE",
         "empenho": "59",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 5560.0,
         "empenhado": 5560.0
       },
@@ -1099,6 +1151,7 @@
         "descricao": "VALOR QUE SE EMPENHA P/ OCORRER DESPESAS COM 5 (CINCO) DIÁRIAS, SENDO 4 C/ PERNOITE E 1 SEM PERNOITE, PARA A CIDADE DE ARAÇATUBA/SP, NOS DIAS 10, 11, 12, 13 E 14 DE MARÇO DE 2026, PARA PARTICIPAR DO C",
         "empenho": "77",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 5071.5,
         "empenhado": 5071.5
       },
@@ -1111,6 +1164,7 @@
         "descricao": "VALOR QUE SE EMPENHA P/ OCORRER DESPESAS COM 5 (CINCO) DIÁRIAS, SENDO 4 C/ PERNOITE E 1 SEM PERNOITE, PARA A CIDADE DE ARAÇATUBA/SP, NOS DIAS 10, 11, 12, 13 E 14 DE MARÇO DE 2026, PARA PARTICIPAR DO C",
         "empenho": "78",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 5071.5,
         "empenhado": 5071.5
       },
@@ -1123,6 +1177,7 @@
         "descricao": "VALOR QUE SE EMPENHA P/ OCORRER DESPESAS COM 5 (CINCO) DIÁRIAS, SENDO 4 C/ PERNOITE E 1 SEM PERNOITE, PARA A CIDADE DE ARAÇATUBA/SP, NOS DIAS 10, 11, 12, 13 E 14 DE MARÇO DE 2026, PARA PARTICIPAR DO C",
         "empenho": "79",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 5071.5,
         "empenhado": 5071.5
       },
@@ -1135,6 +1190,7 @@
         "descricao": "VALOR QUE SE EMPENHA P/ OCORRER DESPESAS COM 5 (CINCO) DIÁRIAS, SENDO 4 C/ PERNOITE E 1 SEM PERNOITE, PARA A CIDADE DE ARAÇATUBA/SP, NOS DIAS 10, 11, 12, 13 E 14 DE MARÇO DE 2026, PARA PARTICIPAR DO C",
         "empenho": "80",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 5071.5,
         "empenhado": 5071.5
       },
@@ -1147,6 +1203,7 @@
         "descricao": "VALOR QUE SE EMPENHA P/ OCORRER DESPESAS COM 5 (CINCO) DIÁRIAS, SENDO 4 C/ PERNOITE E 1 SEM PERNOITE, PARA A CIDADE DE ARAÇATUBA/SP, NOS DIAS 10, 11, 12, 13 E 14 DE MARÇO DE 2026, PARA PARTICIPAR DO C",
         "empenho": "81",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 5071.5,
         "empenhado": 5071.5
       },
@@ -1159,6 +1216,7 @@
         "descricao": "VALOR QUE SE EMPENHA P/ OCORRER DESPESAS COM 5 (CINCO) DIÁRIAS, SENDO 4 C/ PERNOITE E 1 SEM PERNOITE, PARA A CIDADE DE ARAÇATUBA/SP, NOS DIAS 10, 11, 12, 13 E 14 DE MARÇO DE 2026, PARA PARTICIPAR DO C",
         "empenho": "82",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 5071.5,
         "empenhado": 5071.5
       },
@@ -1171,6 +1229,7 @@
         "descricao": "VALOR QUE SE EMPENHA P/ OCORRER DESPESAS COM 5 (CINCO) DIÁRIAS, SENDO 4 C/ PERNOITE E 1 SEM PERNOITE, PARA A CIDADE DE ARAÇATUBA/SP, NOS DIAS 09, 10, 11, 12 E 13 DE JUNHO DE 2026, PARA PARTICIPAR DO C",
         "empenho": "144",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 5071.5,
         "empenhado": 5071.5
       },
@@ -1183,6 +1242,7 @@
         "descricao": "VALOR QUE SE EMPENHA P/ OCORRER DESPESAS COM 5 (CINCO) DIÁRIAS, SENDO 4 C/ PERNOITE E 1 SEM PERNOITE, PARA A CIDADE DE ARAÇATUBA/SP, NOS DIAS 09, 10, 11, 12 E 13 DE JUNHO DE 2026, PARA PARTICIPAR DO C",
         "empenho": "145",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 5071.5,
         "empenhado": 5071.5
       },
@@ -1195,6 +1255,7 @@
         "descricao": "VALOR QUE SE EMPENHA P/ OCORRER DESPESAS COM 5 (CINCO) DIÁRIAS, SENDO 4 C/ PERNOITE E 1 SEM PERNOITE, PARA A CIDADE DE ARAÇATUBA/SP, NOS DIAS 09, 10, 11, 12 E 13 DE JUNHO DE 2026, PARA PARTICIPAR DO C",
         "empenho": "146",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 5071.5,
         "empenhado": 5071.5
       },
@@ -1207,6 +1268,7 @@
         "descricao": "VALOR QUE SE EMPENHA P/ OCORRER DESPESAS COM 5 (CINCO) DIÁRIAS, SENDO 4 C/ PERNOITE E 1 SEM PERNOITE, PARA A CIDADE DE ARAÇATUBA/SP, NOS DIAS 09, 10, 11, 12 E 13 DE JUNHO DE 2026, PARA PARTICIPAR DO C",
         "empenho": "148",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 5071.5,
         "empenhado": 5071.5
       },
@@ -1219,6 +1281,7 @@
         "descricao": "VALOR QUE SE EMPENHA P/ OCORRER DESPESAS COM 5 (CINCO) DIÁRIAS, SENDO 4 C/ PERNOITE E 1 SEM PERNOITE, PARA A CIDADE DE ARAÇATUBA/SP, NOS DIAS 04, 05, 06, 07 E 08 DE AGOSTO DE 2026, PARA PARTICIPAR DO",
         "empenho": "178",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 5071.5,
         "empenhado": 5071.5
       },
@@ -1231,6 +1294,7 @@
         "descricao": "VALOR QUE SE EMPENHA P/ OCORRER DESPESAS COM 5 (CINCO) DIÁRIAS, SENDO 4 C/ PERNOITE E 1 SEM PERNOITE, PARA A CIDADE DE ARAÇATUBA/SP, NOS DIAS 04, 05, 06, 07 E 08 DE AGOSTO DE 2026, PARA PARTICIPAR DO",
         "empenho": "179",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 5071.5,
         "empenhado": 5071.5
       },
@@ -1243,6 +1307,7 @@
         "descricao": "VALOR QUE SE EMPENHA P/ OCORRER DESPESAS COM 5 (CINCO) DIÁRIAS, SENDO 4 C/ PERNOITE E 1 SEM PERNOITE, PARA A CIDADE DE ARAÇATUBA/SP, NOS DIAS 04, 05, 06, 07 E 08 DE AGOSTO DE 2026, PARA PARTICIPAR DO",
         "empenho": "180",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 5071.5,
         "empenhado": 5071.5
       },
@@ -1255,6 +1320,7 @@
         "descricao": "VALOR QUE SE EMPENHA P/ OCORRER DESPESAS COM 4 (QUATRO) DIÁRIAS COM PERNOITE, E 1 (UMA) DIÁRIA SEM PERNOITE, PARA A CIDADE DE PONTA PORÃ/MS, NOS DIAS 08, 09, 10, 11 E 12 DE SETEMBRO DE 2026, PARA PART",
         "empenho": "194",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 5071.5,
         "empenhado": 5071.5
       },
@@ -1267,6 +1333,7 @@
         "descricao": "VALOR QUE SE EMPENHA P/ OCORRER DESPESAS COM 4 (QUATRO) DIÁRIAS COM PERNOITE, E 1 (UMA) DIÁRIA SEM PERNOITE, PARA A CIDADE DE PONTA PORÃ/MS, NOS DIAS 08, 09, 10, 11 E 12 DE SETEMBRO DE 2026, PARA PART",
         "empenho": "196",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 5071.5,
         "empenhado": 5071.5
       },
@@ -1279,6 +1346,7 @@
         "descricao": "VALOR QUE SE EMPENHA P/ OCORRER DESPESAS COM 4 (QUATRO) DIÁRIAS COM PERNOITE, E 1 (UMA) DIÁRIA SEM PERNOITE, PARA A CIDADE DE PONTA PORÃ/MS, NOS DIAS 08, 09, 10, 11 E 12 DE SETEMBRO DE 2026, PARA PART",
         "empenho": "198",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 5071.5,
         "empenhado": 5071.5
       },
@@ -1291,6 +1359,7 @@
         "descricao": "VALOR QUE SE EMPENHA P/ OCORRER DESPESAS COM 4 (QUATRO) DIÁRIAS COM PERNOITE, E 1 (UMA) DIÁRIA SEM PERNOITE, PARA A CIDADE DE PONTA PORÃ/MS, NOS DIAS 08, 09, 10, 11 E 12 DE SETEMBRO DE 2026, PARA PART",
         "empenho": "199",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 5071.5,
         "empenhado": 5071.5
       },
@@ -1303,6 +1372,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000020/25 - Ano Mod.: 2025 - Modalidade: DISPENSA ELETRÔNICA - Nº Mod.: 15 - Mod. Formatada: 15 - Contratação de empresa especializada em engenharia p",
         "empenho": "76",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 4942.96,
         "empenhado": 4943.02
       },
@@ -1315,6 +1385,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000003/26 - Ano Mod.: 2026 - Modalidade: CM - INEXIGIBILIDADE - Nº Mod.: 1 - Mod. Formatada: 1 - Pagamento de inscrição de servidor para participação",
         "empenho": "45",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 4920.0,
         "empenhado": 7380.0
       },
@@ -1327,6 +1398,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000029/25 - Ano Mod.: 2025 - Modalidade: CM - INEXIGIBILIDADE - Nº Mod.: 7 - Mod. Formatada: 7 - Contratação da empresa EFFICIEN",
         "empenho": "124",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 4800.0,
         "empenhado": 4800.0
       },
@@ -1339,6 +1411,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000029/25 - Ano Mod.: 2025 - Modalidade: CM - INEXIGIBILIDADE - Nº Mod.: 7 - Mod. Formatada: 7 - Contratação da empresa EFFICIEN",
         "empenho": "153",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 4800.0,
         "empenhado": 4800.0
       },
@@ -1351,6 +1424,7 @@
         "descricao": "VALOR QUE SE EMPENHA PARA OCORRER DESPESAS ESTIMÁVEL COM O 13º SALÁRIOS DOS SERVIDORES (AS), DESTA CÂMARA MUNICIPAL, PARA O EXERCÍCIO DE 2026.",
         "empenho": "4",
         "elemento": "11",
+        "natureza": "319011",
         "pago": 4769.76,
         "empenhado": 179973.52
       },
@@ -1363,6 +1437,7 @@
         "descricao": "VALOR QUE SE EMPENHA P/ OCORRER DESPESAS COM 4 (QUATRO) DIÁRIAS, SENDO 3 C/ PERNOITE E 1 SEM PERNOITE, PARA A CIDADE DE SÃO PAULO/SP, NOS DIAS 10, 11, 12 E 13 DE NOVEMBRO DE 2026, PARA PARTICIPAR DO 1",
         "empenho": "265",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 4709.25,
         "empenhado": 4709.25
       },
@@ -1375,6 +1450,7 @@
         "descricao": "VALOR QUE SE EMPENHA P/ OCORRER DESPESAS COM 4 (QUATRO) DIÁRIAS, SENDO 3 C/ PERNOITE E 1 SEM PERNOITE, PARA A CIDADE DE SÃO PAULO/SP, NOS DIAS 10, 11, 12 E 13 DE NOVEMBRO DE 2026, PARA PARTICIPAR DO 1",
         "empenho": "266",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 4709.25,
         "empenhado": 4709.25
       },
@@ -1387,6 +1463,7 @@
         "descricao": "VALOR QUE SE EMPENHA P/ OCORRER DESPESAS COM 4 (QUATRO) DIÁRIAS, SENDO 3 C/ PERNOITE E 1 SEM PERNOITE, PARA A CIDADE DE SÃO PAULO/SP, NOS DIAS 10, 11, 12 E 13 DE NOVEMBRO DE 2026, PARA PARTICIPAR DO 1",
         "empenho": "267",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 4709.25,
         "empenhado": 4709.25
       },
@@ -1399,6 +1476,7 @@
         "descricao": "VALOR QUE SE EMPENHA P/ OCORRER DESPESAS COM 4 (QUATRO) DIÁRIAS, SENDO 3 C/ PERNOITE E 1 SEM PERNOITE, PARA A CIDADE DE SÃO PAULO/SP, NOS DIAS 10, 11, 12 E 13 DE NOVEMBRO DE 2026, PARA PARTICIPAR DO 1",
         "empenho": "268",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 4709.25,
         "empenhado": 4709.25
       },
@@ -1411,6 +1489,7 @@
         "descricao": "VALOR QUE SE EMPENHA P/ OCORRER DESPESAS COM 4 (QUATRO) DIÁRIAS COM PERNOITE, E 1 (UMA) DIÁRIA SEM PERNOITE, PARA A CIDADE DE PONTA PORÃ/MS, NOS DIAS 08, 09, 10, 11 E 12 DE SETEMBRO DE 2026, PARA PART",
         "empenho": "192",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 4564.35,
         "empenhado": 4564.35
       },
@@ -1423,6 +1502,7 @@
         "descricao": "VALOR QUE SE EMPENHA P/ OCORRER DESPESAS COM 4 (QUATRO) DIÁRIAS COM PERNOITE, E 1 (UMA) DIÁRIA SEM PERNOITE, PARA A CIDADE DE PONTA PORÃ/MS, NOS DIAS 08, 09, 10, 11 E 12 DE SETEMBRO DE 2026, PARA PART",
         "empenho": "193",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 4564.35,
         "empenhado": 4564.35
       },
@@ -1435,6 +1515,7 @@
         "descricao": "VALOR QUE SE EMPENHA P/ OCORRER DESPESAS COM 4 (QUATRO) DIÁRIAS COM PERNOITE, E 1 (UMA) DIÁRIA SEM PERNOITE, PARA A CIDADE DE PONTA PORÃ/MS, NOS DIAS 08, 09, 10, 11 E 12 DE SETEMBRO DE 2026, PARA PART",
         "empenho": "195",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 4564.35,
         "empenhado": 4564.35
       },
@@ -1447,6 +1528,7 @@
         "descricao": "VALOR QUE SE EMPENHA P/ OCORRER DESPESAS COM 4 (QUATRO) DIÁRIAS COM PERNOITE, E 1 (UMA) DIÁRIA SEM PERNOITE, PARA A CIDADE DE PONTA PORÃ/MS, NOS DIAS 08, 09, 10, 11 E 12 DE SETEMBRO DE 2026, PARA PART",
         "empenho": "197",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 4564.35,
         "empenhado": 4564.35
       },
@@ -1459,6 +1541,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000022/26 - Ano Mod.: 2026 - Modalidade: CM - INEXIGIBILIDADE - Nº Mod.: 5 - Mod. Formatada: 5 - Contratação da empresa JOAQUIM",
         "empenho": "269",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 4470.0,
         "empenhado": 4470.0
       },
@@ -1471,6 +1554,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000017/25 - Ano Mod.: 2025 - Modalidade: CM - INEXIGIBILIDADE - Nº Mod.: 5 - Mod. Formatada: 5 - Contratação da empresa KCM ASSE",
         "empenho": "68",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 4170.0,
         "empenhado": 4170.0
       },
@@ -1483,6 +1567,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000034/25 - Ano Mod.: 2025 - Modalidade: CM - PREGÃO ELETRÔNICO - Nº Mod.: 6 - Mod. Formatada: 6 - Contratação de empresa especializada na prestação d",
         "empenho": "217",
         "elemento": "40",
+        "natureza": "339040",
         "pago": 4168.8,
         "empenhado": 12506.4
       },
@@ -1495,6 +1580,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000020/25 - Ano Mod.: 2025 - Modalidade: DISPENSA ELETRÔNICA - Nº Mod.: 15 - Mod. Formatada: 15 - Contratação de empresa especializada em engenharia p",
         "empenho": "22",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 4155.06,
         "empenhado": 5144.36
       },
@@ -1507,6 +1593,7 @@
         "descricao": "VALOR QUE SE EMPENHA PARA OCORRER DESPESAS COM 4 (QUATRO) DIÁRIAS COM PERNOITE, P/ CAMPO GRANDE, NOS DIAS 15, 16, 17 E 18 DE JUNHO DE 2026,  P/ PARTICIPAÇÃO NO CONGRESSO 2º CONTROLAR MS, COM O TEMA \"C",
         "empenho": "154",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 4057.2,
         "empenhado": 4057.2
       },
@@ -1519,6 +1606,7 @@
         "descricao": "VALOR QUE SE EMPENHA PARA OCORRER DESPESAS COM 4 (QUATRO) DIÁRIAS COM PERNOITE, P/ CAMPO GRANDE, NOS DIAS 15, 16, 17 E 18 DE JUNHO DE 2026,  P/ PARTICIPAÇÃO NO CONGRESSO 2º CONTROLAR MS, COM O TEMA \"C",
         "empenho": "156",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 4057.2,
         "empenhado": 4057.2
       },
@@ -1531,6 +1619,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000035/25 - Ano Mod.: 2025 - Modalidade: CM - PREGÃO ELETRÔNICO - Nº Mod.: 5 - Mod. Formatada: 5 - registro de preço para eventu",
         "empenho": "164",
         "elemento": "52",
+        "natureza": "449052",
         "pago": 3948.12,
         "empenhado": 3948.12
       },
@@ -1543,6 +1632,7 @@
         "descricao": "VALOR QUE SE EMPENHA P/ OCORRER DESPESAS COM 4 (QUATRO) DIÁRIAS, SENDO 3 C/ PERNOITE E 1 SEM PERNOITE, PARA A CIDADE DE ARAÇATUBA/SP, NOS DIAS 11, 12, 13 E 14 DE MARÇO DE 2026, PARA PARTICIPAR DO CURS",
         "empenho": "83",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 3944.5,
         "empenhado": 3944.5
       },
@@ -1555,6 +1645,7 @@
         "descricao": "VALOR QUE SE EMPENHA PARA OCORRER DESPESAS COM 4 (QUATRO) DIÁRIAS, SENDO 3 (TRÊS COM PERNOITE E 1 (UMA) SEM PERNOITE, PARA A CIDADE DE CAMPO GRANDE-MS, NOS DIAS 14, 15, 16 E 17 DE ABRIL DE 2026, PARA",
         "empenho": "117",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 3944.5,
         "empenhado": 3944.5
       },
@@ -1567,6 +1658,7 @@
         "descricao": "VALOR QUE SE EMPENHA PARA OCORRER DESPESAS COM 4 (QUATRO) DIÁRIAS, SENDO 3 (TRÊS COM PERNOITE E 1 (UMA) SEM PERNOITE, PARA A CIDADE DE CAMPO GRANDE-MS, NOS DIAS 14, 15, 16 E 17 DE ABRIL DE 2026, PARA",
         "empenho": "118",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 3944.5,
         "empenhado": 3944.5
       },
@@ -1579,6 +1671,7 @@
         "descricao": "VALOR QUE SE EMPENHA P/ OCORRER DESPESAS COM 4 (QUATRO) DIÁRIAS, SENDO 3 C/ PERNOITE E 1 SEM PERNOITE, PARA A CIDADE DE ARAÇATUBA/SP, NOS DIAS 09, 10, 11, E 12 DE JUNHO DE 2026, PARA PARTICIPAR DO CUR",
         "empenho": "149",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 3944.5,
         "empenhado": 3944.5
       },
@@ -1591,6 +1684,7 @@
         "descricao": "VALOR QUE SE EMPENHA P/ OCORRER DESPESAS COM 4 (QUATRO) DIÁRIAS, SENDO 3 C/ PERNOITE E 1 SEM PERNOITE, PARA A CIDADE DE ARAÇATUBA/SP, NOS DIAS 09, 10, 11, E 12 DE JUNHO DE 2026, PARA PARTICIPAR DO CUR",
         "empenho": "150",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 3944.5,
         "empenhado": 3944.5
       },
@@ -1603,6 +1697,7 @@
         "descricao": "VALOR QUE SE EMPENHA P/ OCORRER DESPESAS COM 4 (QUATRO) DIÁRIAS, SENDO 3 C/ PERNOITE E 1 SEM PERNOITE, PARA A CIDADE DE ARAÇATUBA/SP, NOS DIAS 09, 10, 11, E 12 DE JUNHO DE 2026, PARA PARTICIPAR DO CUR",
         "empenho": "151",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 3944.5,
         "empenhado": 3944.5
       },
@@ -1615,6 +1710,7 @@
         "descricao": "VALOR QUE SE EMPENHA P/ OCORRER DESPESAS COM 4 (QUATRO) DIÁRIAS, SENDO 3 C/ PERNOITE E 1 SEM PERNOITE, PARA A CIDADE DE ARAÇATUBA/SP, NOS DIAS 04, 05, 06 E 07 DE AGOSTO DE 2026, PARA PARTICIPAR DO CUR",
         "empenho": "181",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 3944.5,
         "empenhado": 3944.5
       },
@@ -1627,6 +1723,7 @@
         "descricao": "VALOR QUE SE EMPENHA P/ OCORRER DESPESAS COM 4 (QUATRO) DIÁRIAS, SENDO 3 C/ PERNOITE E 1 SEM PERNOITE, PARA A CIDADE DE ARAÇATUBA/SP, NOS DIAS 04, 05, 06 E 07 DE AGOSTO DE 2026, PARA PARTICIPAR DO CUR",
         "empenho": "182",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 3944.5,
         "empenhado": 3944.5
       },
@@ -1639,6 +1736,7 @@
         "descricao": "VALOR QUE SE EMPENHA P/ OCORRER DESPESAS COM 4 (QUATRO) DIÁRIAS, SENDO 3 C/ PERNOITE E 1 SEM PERNOITE, PARA A CIDADE DE ARAÇATUBA/SP, NOS DIAS 04, 05, 06 E 07 DE AGOSTO DE 2026, PARA PARTICIPAR DO CUR",
         "empenho": "183",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 3944.5,
         "empenhado": 3944.5
       },
@@ -1651,6 +1749,7 @@
         "descricao": "VALOR QUE SE EMPENHA P/ OCORRER DESPESAS COM 4 (QUATRO) DIÁRIAS, SENDO 3 C/ PERNOITE E 1 SEM PERNOITE, PARA A CIDADE DE ARAÇATUBA/SP, NOS DIAS 04, 05, 06 E 07 DE AGOSTO DE 2026, PARA PARTICIPAR DO CUR",
         "empenho": "184",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 3944.5,
         "empenhado": 3944.5
       },
@@ -1663,6 +1762,7 @@
         "descricao": "VALOR QUE SE EMPENHA P/ OCORRER DESPESAS COM 4 (QUATRO) DIÁRIAS, SENDO 3 C/ PERNOITE E 1 SEM PERNOITE, PARA A CIDADE DE ARAÇATUBA/SP, NOS DIAS 13, 14, 15 E 16 DE OUTUBRO DE 2026, PARA PARTICIPAR DO CU",
         "empenho": "205",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 3944.5,
         "empenhado": 3944.5
       },
@@ -1675,6 +1775,7 @@
         "descricao": "VALOR QUE SE EMPENHA P/ OCORRER DESPESAS COM 4 (QUATRO) DIÁRIAS, SENDO 3 C/ PERNOITE E 1 SEM PERNOITE, PARA A CIDADE DE ARAÇATUBA/SP, NOS DIAS 13, 14, 15 E 16 DE OUTUBRO DE 2026, PARA PARTICIPAR DO CU",
         "empenho": "206",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 3944.5,
         "empenhado": 3944.5
       },
@@ -1687,6 +1788,7 @@
         "descricao": "VALOR QUE SE EMPENHA P/ OCORRER DESPESAS COM 4 (QUATRO) DIÁRIAS, SENDO 3 C/ PERNOITE E 1 SEM PERNOITE, PARA A CIDADE DE ARAÇATUBA/SP, NOS DIAS 13, 14, 15 E 16 DE OUTUBRO DE 2026, PARA PARTICIPAR DO CU",
         "empenho": "207",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 3944.5,
         "empenhado": 3944.5
       },
@@ -1699,6 +1801,7 @@
         "descricao": "VALOR QUE SE EMPENHA P/ OCORRER DESPESAS COM 4 (QUATRO) DIÁRIAS, SENDO 3 C/ PERNOITE E 1 SEM PERNOITE, PARA A CIDADE DE ARAÇATUBA/SP, NOS DIAS 13, 14, 15 E 16 DE OUTUBRO DE 2026, PARA PARTICIPAR DO CU",
         "empenho": "208",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 3944.5,
         "empenhado": 3944.5
       },
@@ -1711,6 +1814,7 @@
         "descricao": "VALOR QUE SE EMPENHA P/ OCORRER DESPESAS COM 4 (QUATRO) DIÁRIAS, SENDO 3 C/ PERNOITE E 1 SEM PERNOITE, PARA A CIDADE DE ARAÇATUBA/SP, NOS DIAS 13, 14, 15 E 16 DE OUTUBRO DE 2026, PARA PARTICIPAR DO CU",
         "empenho": "209",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 3944.5,
         "empenhado": 3944.5
       },
@@ -1723,6 +1827,7 @@
         "descricao": "VALOR QUE SE EMPENHA P/ OCORRER DESPESAS COM 4 (QUATRO) DIÁRIAS, SENDO 3 C/ PERNOITE E 1 SEM PERNOITE, PARA A CIDADE DE ARAÇATUBA/SP, NOS DIAS 13, 14, 15 E 16 DE OUTUBRO DE 2026, PARA PARTICIPAR DO CU",
         "empenho": "210",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 3944.5,
         "empenhado": 3944.5
       },
@@ -1735,6 +1840,7 @@
         "descricao": "VALOR QUE SE EMPENHA P/ OCORRER DESPESAS COM 4 (QUATRO) DIÁRIAS, SENDO 3 C/ PERNOITE E 1 SEM PERNOITE, PARA A CIDADE DE ARAÇATUBA/SP, NOS DIAS 13, 14, 15 E 16 DE OUTUBRO DE 2026, PARA PARTICIPAR DO CU",
         "empenho": "211",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 3944.5,
         "empenhado": 3944.5
       },
@@ -1747,6 +1853,7 @@
         "descricao": "VALOR QUE SE EMPENHA P/ OCORRER DESPESAS COM 4 (QUATRO) DIÁRIAS, SENDO 3 C/ PERNOITE E 1 SEM PERNOITE, PARA A CIDADE DE CAMPO GRANDE, NOS DIAS 10, 11, 12 E 13 DE NOVEMBRO DE 2026, PARA PARTICIPAR DO C",
         "empenho": "262",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 3944.5,
         "empenhado": 3944.5
       },
@@ -1759,6 +1866,7 @@
         "descricao": "VALOR QUE SE EMPENHA P/ OCORRER DESPESAS COM 4 (QUATRO) DIÁRIAS, SENDO 3 C/ PERNOITE E 1 SEM PERNOITE, PARA A CIDADE DE CAMPO GRANDE, NOS DIAS 10, 11, 12 E 13 DE NOVEMBRO DE 2026, PARA PARTICIPAR DO C",
         "empenho": "263",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 3944.5,
         "empenhado": 3944.5
       },
@@ -1771,6 +1879,7 @@
         "descricao": "VALOR QUE SE EMPENHA P/ OCORRER DESPESAS COM 4 (QUATRO) DIÁRIAS, SENDO 3 C/ PERNOITE E 1 SEM PERNOITE, PARA A CIDADE DE CAMPO GRANDE, NOS DIAS 10, 11, 12 E 13 DE NOVEMBRO DE 2026, PARA PARTICIPAR DO C",
         "empenho": "264",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 3944.5,
         "empenhado": 3944.5
       },
@@ -1783,6 +1892,7 @@
         "descricao": "VALOR QUE SE EMPENHA PARA OCORRER DESPESAS ESTIMÁVEL COM TARIFAS BANCÁRIAS, DESTA CÂMARA MUNICIPAL, PARA O EXERCÍCIO DE 2026.",
         "empenho": "9",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 3875.6,
         "empenhado": 4000.0
       },
@@ -1795,6 +1905,7 @@
         "descricao": "VALOR QUE SE EMPENHA PARA OCORRER DESPESAS COM SUPRIMENTO DE FUNDOS PARA A SERVIDORA ROSANGELA VIEIRA DOS\r\nSANTOS, DE CONFORMIDADE COM A RESOLUÇÃO N. 005/2025.",
         "empenho": "170",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 3848.9,
         "empenhado": 6549.2
       },
@@ -1807,6 +1918,7 @@
         "descricao": "VALOR QUE SE EMPENHA PARA OCORRER DESPESAS COM 4 (QUATRO) DIÁRIAS, SENDO 3 (TRÊS) COM PERNOITE E 1 (UMA) SEM PERNOITE, P/ CAMPO GRANDE, NOS DIAS 03, 04, 05 E 06 DE FEVEREIRO DE 2026,  P/ PARTICIPAÇÃO",
         "empenho": "49",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 3550.05,
         "empenhado": 3550.05
       },
@@ -1819,6 +1931,7 @@
         "descricao": "VALOR QUE SE EMPENHA PARA OCORRER DESPESAS COM 4 (QUATRO) DIÁRIAS, SENDO 3 (TRÊS) COM PERNOITE E 1 (UMA) SEM PERNOITE, P/ CAMPO GRANDE, NOS DIAS 03, 04, 05 E 06 DE FEVEREIRO DE 2026,  P/ PARTICIPAÇÃO",
         "empenho": "50",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 3550.05,
         "empenhado": 3550.05
       },
@@ -1831,6 +1944,7 @@
         "descricao": "VALOR QUE SE EMPENHA P/ OCORRER DESPESAS COM 4 (QUATRO) DIÁRIAS, SENDO 3 C/ PERNOITE E 1 SEM PERNOITE, PARA A CIDADE DE CAMPO GRANDE, NOS DIAS 10, 11, 12 E 13 DE FEVEREIRO DE 2026, PARA PARTICIPAR DO",
         "empenho": "53",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 3550.05,
         "empenhado": 3550.05
       },
@@ -1843,6 +1957,7 @@
         "descricao": "VALOR QUE SE EMPENHA P/ OCORRER DESPESAS COM 4 (QUATRO) DIÁRIAS, SENDO 3 C/ PERNOITE E 1 SEM PERNOITE, PARA A CIDADE DE CAMPO GRANDE, NOS DIAS 10, 11, 12 E 13 DE FEVEREIRO DE 2026, PARA PARTICIPAR DO",
         "empenho": "54",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 3550.05,
         "empenhado": 3550.05
       },
@@ -1855,6 +1970,7 @@
         "descricao": "VALOR QUE SE EMPENHA P/ OCORRER DESPESAS COM 4 (QUATRO) DIÁRIAS, SENDO 3 C/ PERNOITE E 1 SEM PERNOITE, PARA A CIDADE DE CAMPO GRANDE, NOS DIAS 10, 11, 12 E 13 DE FEVEREIRO DE 2026, PARA PARTICIPAR DO",
         "empenho": "55",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 3550.05,
         "empenhado": 3550.05
       },
@@ -1867,6 +1983,7 @@
         "descricao": "VALOR QUE SE EMPENHA P/ OCORRER DESPESAS COM 4 (QUATRO) DIÁRIAS, SENDO 3 C/ PERNOITE E 1 SEM PERNOITE, PARA A CIDADE DE CAMPO GRANDE, NOS DIAS 10, 11, 12 E 13 DE FEVEREIRO DE 2026, PARA PARTICIPAR DO",
         "empenho": "57",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 3550.05,
         "empenhado": 3550.05
       },
@@ -1879,6 +1996,7 @@
         "descricao": "VALOR QUE SE EMPENHA P/ OCORRER DESPESAS COM 4 (QUATRO) DIÁRIAS, SENDO 3 C/ PERNOITE E 1 SEM PERNOITE, PARA A CIDADE DE CAMPO GRANDE, NOS DIAS 24, 25, 26 E 27 DE FEVEREIRO DE 2026, PARA PARTICIPAR DO",
         "empenho": "65",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 3550.05,
         "empenhado": 3550.05
       },
@@ -1891,6 +2009,7 @@
         "descricao": "VALOR QUE SE EMPENHA P/ OCORRER DESPESAS COM 4 (QUATRO) DIÁRIAS, SENDO 3 C/ PERNOITE E 1 SEM PERNOITE, PARA A CIDADE DE CAMPO GRANDE, NOS DIAS 24, 25, 26 E 27 DE FEVEREIRO DE 2026, PARA PARTICIPAR DO",
         "empenho": "66",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 3550.05,
         "empenhado": 3550.05
       },
@@ -1903,6 +2022,7 @@
         "descricao": "VALOR QUE SE EMPENHA PARA OCORRER DESPESAS COM 4 (QUATRO) DIÁRIAS, SENDO 3 (TRÊS COM PERNOITE E 1 (UMA) SEM PERNOITE, PARA A CIDADE DE CAMPO GRANDE-MS, NOS DIAS 03, 04, 05 E 06 DE MARÇO DE 2026, PARA",
         "empenho": "71",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 3550.05,
         "empenhado": 3550.05
       },
@@ -1915,6 +2035,7 @@
         "descricao": "VALOR QUE SE EMPENHA PARA OCORRER DESPESAS COM 4 (QUATRO) DIÁRIAS, SENDO 3 (TRÊS COM PERNOITE E 1 (UMA) SEM PERNOITE, PARA A CIDADE DE CAMPO GRANDE-MS, NOS DIAS 03, 04, 05 E 06 DE MARÇO DE 2026, PARA",
         "empenho": "72",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 3550.05,
         "empenhado": 3550.05
       },
@@ -1927,6 +2048,7 @@
         "descricao": "VALOR QUE SE EMPENHA PARA OCORRER DESPESAS COM 4 (QUATRO) DIÁRIAS, SENDO 3 (TRÊS COM PERNOITE E 1 (UMA) SEM PERNOITE, PARA A CIDADE DE CAMPO GRANDE-MS, NOS DIAS 03, 04, 05 E 06 DE MARÇO DE 2026, PARA",
         "empenho": "73",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 3550.05,
         "empenhado": 3550.05
       },
@@ -1939,6 +2061,7 @@
         "descricao": "VALOR QUE SE EMPENHA PARA OCORRER DESPESAS COM 4 (QUATRO) DIÁRIAS, SENDO 3 (TRÊS COM PERNOITE E 1 (UMA) SEM PERNOITE, PARA A CIDADE DE CAMPO GRANDE-MS, NOS DIAS 03, 04, 05 E 06 DE MARÇO DE 2026, PARA",
         "empenho": "74",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 3550.05,
         "empenhado": 3550.05
       },
@@ -1951,6 +2074,7 @@
         "descricao": "VALOR QUE SE EMPENHA PARA OCORRER DESPESAS COM 4 (QUATRO) DIÁRIAS, SENDO 3 (TRÊS COM PERNOITE E 1 (UMA) SEM PERNOITE, PARA A CIDADE DE CAMPO GRANDE-MS, NOS DIAS 03, 04, 05 E 06 DE MARÇO DE 2026, PARA",
         "empenho": "75",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 3550.05,
         "empenhado": 3550.05
       },
@@ -1963,6 +2087,7 @@
         "descricao": "VALOR QUE SE EMPENHA PARA OCORRER DESPESAS COM 4 (QUATRO) DIÁRIAS, SENDO 3 (TRÊS) COM PERNOITE, 1 (UMA) SEM PERNOITE, P/ CAMPO GRANDE, NOS DIAS 12, 13, 14 E 15 DE MAIO DE 2026, P/ PARTICIPAR 2º CONTAB",
         "empenho": "126",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 3550.05,
         "empenhado": 3550.05
       },
@@ -1975,6 +2100,7 @@
         "descricao": "VALOR QUE SE EMPENHA PARA OCORRER DESPESAS COM 4 (QUATRO) DIÁRIAS, SENDO 3 (TRÊS) COM PERNOITE, 1 (UMA) SEM PERNOITE, P/ CAMPO GRANDE, NOS DIAS 12, 13, 14 E 15 DE MAIO DE 2026, P/ PARTICIPAR 2º CONTAB",
         "empenho": "127",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 3550.05,
         "empenhado": 3550.05
       },
@@ -1987,6 +2113,7 @@
         "descricao": "VALOR QUE SE EMPENHA PARA OCORRER DESPESAS COM 4 (QUATRO) DIÁRIAS, SENDO 3 (TRÊS) COM PERNOITE, 1 (UMA) SEM PERNOITE, P/ CAMPO GRANDE, NOS DIAS 12, 13, 14 E 15 DE MAIO DE 2026, P/ PARTICIPAR DO CURSO",
         "empenho": "128",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 3550.05,
         "empenhado": 3550.05
       },
@@ -1999,6 +2126,7 @@
         "descricao": "VALOR QUE SE EMPENHA P/ OCORRER DESPESAS COM 4 (QUATRO) DIÁRIAS, SENDO 3 (TRÊS) C/ PERNOITE E 1 (UMA) SEM PERNOITE, PARA A CIDADE DE CAMPO GRANDE, NOS DIAS 26, 27, 28 E 29 DE MAIO DE 2026, PARA PARTIC",
         "empenho": "133",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 3550.05,
         "empenhado": 3550.05
       },
@@ -2011,6 +2139,7 @@
         "descricao": "VALOR QUE SE EMPENHA P/ OCORRER DESPESAS COM 4 (QUATRO) DIÁRIAS, SENDO 3 (TRÊS) C/ PERNOITE E 1 (UMA) SEM PERNOITE, PARA A CIDADE DE CAMPO GRANDE, NOS DIAS 26, 27, 28 E 29 DE MAIO DE 2026, PARA PARTIC",
         "empenho": "134",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 3550.05,
         "empenhado": 3550.05
       },
@@ -2023,6 +2152,7 @@
         "descricao": "VALOR QUE SE EMPENHA P/ OCORRER DESPESAS COM 4 (QUATRO) DIÁRIAS, SENDO 3 (TRÊS) C/ PERNOITE E 1 (UMA) SEM PERNOITE, PARA A CIDADE DE CAMPO GRANDE, NOS DIAS 26, 27, 28 E 29 DE MAIO DE 2026, PARA PARTIC",
         "empenho": "135",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 3550.05,
         "empenhado": 3550.05
       },
@@ -2035,6 +2165,7 @@
         "descricao": "VALOR QUE SE EMPENHA P/ OCORRER DESPESAS COM 4 (QUATRO) DIÁRIAS, SENDO 3 (TRÊS) C/ PERNOITE E 1 (UMA) SEM PERNOITE, PARA A CIDADE DE CAMPO GRANDE, NOS DIAS 26, 27, 28 E 29 DE MAIO DE 2026, PARA PARTIC",
         "empenho": "136",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 3550.05,
         "empenhado": 3550.05
       },
@@ -2047,6 +2178,7 @@
         "descricao": "VALOR QUE SE EMPENHA P/ OCORRER DESPESAS COM 4 (QUATRO) DIÁRIAS, SENDO 3 (TRÊS) C/ PERNOITE E 1 (UMA) SEM PERNOITE, PARA A CIDADE DE CAMPO GRANDE, NOS DIAS 28, 29, 30 E 31 DE JULH DE 2026, PARA PARTIC",
         "empenho": "173",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 3550.05,
         "empenhado": 3550.05
       },
@@ -2059,6 +2191,7 @@
         "descricao": "VALOR QUE SE EMPENHA P/ OCORRER DESPESAS COM 4 (QUATRO) DIÁRIAS, SENDO 3 (TRÊS) C/ PERNOITE E 1 (UMA) SEM PERNOITE, PARA A CIDADE DE CAMPO GRANDE, NOS DIAS 28, 29, 30 E 31 DE JULH DE 2026, PARA PARTIC",
         "empenho": "174",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 3550.05,
         "empenhado": 3550.05
       },
@@ -2071,6 +2204,7 @@
         "descricao": "VALOR QUE SE EMPENHA P/ OCORRER DESPESAS COM 4 (QUATRO) DIÁRIAS, SENDO 3 (TRÊS) C/ PERNOITE E 1 (UMA) SEM PERNOITE, PARA A CIDADE DE CAMPO GRANDE, NOS DIAS 28, 29, 30 E 31 DE JULH DE 2026, PARA PARTIC",
         "empenho": "175",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 3550.05,
         "empenhado": 3550.05
       },
@@ -2083,6 +2217,7 @@
         "descricao": "VALOR QUE SE EMPENHA P/ OCORRER DESPESAS COM 4 (QUATRO) DIÁRIAS, SENDO 3 C/ PERNOITE E 1 SEM PERNOITE, PARA A CIDADE DE CAMPO GRANDE/MS, NOS DIAS 13, 14, 15 E 16 DE OUTUBRO DE 2026, PARA PARTICIPAR DO",
         "empenho": "213",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 3550.05,
         "empenhado": 3550.05
       },
@@ -2095,6 +2230,7 @@
         "descricao": "VALOR QUE SE EMPENHA P/ OCORRER DESPESAS COM 4 (QUATRO) DIÁRIAS, SENDO 3 C/ PERNOITE E 1 SEM PERNOITE, PARA A CIDADE DE CAMPO GRANDE/MS, NOS DIAS 13, 14, 15 E 16 DE OUTUBRO DE 2026, PARA PARTICIPAR DO",
         "empenho": "214",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 3550.05,
         "empenhado": 3550.05
       },
@@ -2107,6 +2243,7 @@
         "descricao": "VALOR QUE SE EMPENHA P/ OCORRER DESPESAS COM 4 (QUATRO) DIÁRIAS, SENDO 3 C/ PERNOITE E 1 SEM PERNOITE, PARA A CIDADE DE CAMPO GRANDE/MS, NOS DIAS 01, 02, 03 E 04 DE DEZEMBRO 2026, PARA PARTICIPAR DO C",
         "empenho": "286",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 3550.05,
         "empenhado": 3550.05
       },
@@ -2119,6 +2256,7 @@
         "descricao": "VALOR QUE SE EMPENHA P/ OCORRER DESPESAS COM 4 (QUATRO) DIÁRIAS, SENDO 3 C/ PERNOITE E 1 SEM PERNOITE, PARA A CIDADE DE CAMPO GRANDE/MS, NOS DIAS 01, 02, 03 E 04 DE DEZEMBRO 2026, PARA PARTICIPAR DO C",
         "empenho": "287",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 3550.05,
         "empenhado": 3550.05
       },
@@ -2131,6 +2269,7 @@
         "descricao": "VALOR QUE SE EMPENHA P/ OCORRER DESPESAS COM 4 (QUATRO) DIÁRIAS, SENDO 3 C/ PERNOITE E 1 SEM PERNOITE, PARA A CIDADE DE CAMPO GRANDE/MS, NOS DIAS 01, 02, 03 E 04 DE DEZEMBRO 2026, PARA PARTICIPAR DO C",
         "empenho": "288",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 3550.05,
         "empenhado": 3550.05
       },
@@ -2143,6 +2282,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000022/26 - Ano Mod.: 2026 - Modalidade: CM - INEXIGIBILIDADE - Nº Mod.: 5 - Mod. Formatada: 5 - Contratação da empresa JOAQUIM",
         "empenho": "215",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 2980.0,
         "empenhado": 2980.0
       },
@@ -2155,8 +2295,35 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000022/26 - Ano Mod.: 2026 - Modalidade: CM - INEXIGIBILIDADE - Nº Mod.: 5 - Mod. Formatada: 5 - Contratação da empresa JOAQUIM",
         "empenho": "224",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 2980.0,
         "empenhado": 2980.0
+      },
+      {
+        "data": "2026-11-23",
+        "fornecedor": "JOAQUIM DO CARMO FRANCA LTDA",
+        "cnpj": "33.736.023/0001-18",
+        "categoria": "Outros Serviços de Terceiros — Pessoa Jurídica",
+        "valor": 2980.0,
+        "descricao": "VALOR QUE SE EMPENHA PARA OCORRER DESPESAS COM  CURSOS PARA ADMINISTRAÇÃO PÚBLICA , COM CAPACITAÇÃO E TREINAMENTOS, PARA ESTA CÂMARA MUNICIPAL.",
+        "empenho": "276",
+        "elemento": "39",
+        "natureza": "339039",
+        "pago": 2980.0,
+        "empenhado": 2980.0
+      },
+      {
+        "data": "2026-10-14",
+        "fornecedor": "G.A.P. GESTAO, AVALIACAO E PERICIA PATRIMONIAL LTD",
+        "cnpj": "34.153.238/0001-79",
+        "categoria": "Outros Serviços de Terceiros — Pessoa Jurídica",
+        "valor": 2914.43,
+        "descricao": "Pedido gerado a partir do resultado da Licitação: 000046/24 - Ano Mod.: 2024 - Modalidade: DISPENSA ELETRÔNICA - Nº Mod.: 29 - Mod. Formatada: 29 - Contratação de serviços Locação de impressoras e sca",
+        "empenho": "219",
+        "elemento": "39",
+        "natureza": "339039",
+        "pago": 2914.43,
+        "empenhado": 8743.29
       },
       {
         "data": "2026-01-12",
@@ -2167,6 +2334,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000005/25 - Ano Mod.: 2025 - Modalidade: DISPENSA ELETRÔNICA - Nº Mod.: 4 - Mod. Formatada: 4 - Contratação de empresa especializada em telecomunicaçõ",
         "empenho": "42",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 2900.0,
         "empenhado": 5800.0
       },
@@ -2179,6 +2347,7 @@
         "descricao": "VALOR QUE SE EMPENHA P/ OCORRER DESPESAS COM 3 (TRÊS) DIÁRIAS, SENDO 2 C/ PERNOITE E 1 SEM PERNOITE, PARA A CIDADE DE CAMPO GRANDE/MS, NOS DIAS 14, 15 E 16 DE OUTUBRO DE 2026, PARA PARTICIPAR DO CURSO",
         "empenho": "212",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2817.5,
         "empenhado": 2817.5
       },
@@ -2191,6 +2360,7 @@
         "descricao": "VALOR QUE SE EMPENHA P/ OCORRER DESPESAS COM 3 (TRÊS) DIÁRIAS, SENDO 2 C/ PERNOITE E 1 SEM PERNOITE, PARA A CIDADE DE CAMPO GRANDE/MS, NOS DIAS 04, 05 E 06 DE NOVEMBRO DE 2026, PARA PARTICIPAR DO CURS",
         "empenho": "258",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2817.5,
         "empenhado": 2817.5
       },
@@ -2203,6 +2373,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000035/25 - Ano Mod.: 2025 - Modalidade: CM - PREGÃO ELETRÔNICO - Nº Mod.: 5 - Mod. Formatada: 5 - registro de preço para eventu",
         "empenho": "163",
         "elemento": "52",
+        "natureza": "449052",
         "pago": 2744.74,
         "empenhado": 2744.74
       },
@@ -2215,6 +2386,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000035/25 - Ano Mod.: 2025 - Modalidade: CM - PREGÃO ELETRÔNICO - Nº Mod.: 5 - Mod. Formatada: 5 - registro de preço para eventu",
         "empenho": "202",
         "elemento": "52",
+        "natureza": "449052",
         "pago": 2744.74,
         "empenhado": 2744.74
       },
@@ -2227,6 +2399,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000016/25 - Ano Mod.: 2025 - Modalidade: CM - INEXIGIBILIDADE - Nº Mod.: 4 - Mod. Formatada: 4 - Contratação, da empresa Aprimor",
         "empenho": "101",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 2592.0,
         "empenhado": 2592.0
       },
@@ -2239,6 +2412,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000034/25 - Ano Mod.: 2025 - Modalidade: CM - PREGÃO ELETRÔNICO - Nº Mod.: 6 - Mod. Formatada: 6 - Contratação de empresa especializada na prestação d",
         "empenho": "218",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 2553.39,
         "empenhado": 7660.17
       },
@@ -2251,6 +2425,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000010/26 - Ano Mod.: 2026 - Modalidade: DISPENSA ELETRÔNICA - Nº Mod.: 9 - Mod. Formatada: 9 - Aquisição de materiais de limpeza, higienização e copa",
         "empenho": "131",
         "elemento": "30",
+        "natureza": "339030",
         "pago": 2308.45,
         "empenhado": 6915.2
       },
@@ -2263,6 +2438,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000012/24 - Ano Mod.: 2024 - Modalidade: DISPENSA ELETRÔNICA - Nº Mod.: 7 - Mod. Formatada: 7 - Contratação de empresa especializada em Adequação e Ma",
         "empenho": "140",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 2285.85,
         "empenhado": 3200.16
       },
@@ -2275,6 +2451,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000012/24 - Ano Mod.: 2024 - Modalidade: DISPENSA ELETRÔNICA - Nº Mod.: 7 - Mod. Formatada: 7 - Contratação de empresa especializada em Adequação e Ma",
         "empenho": "15",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 2189.7,
         "empenhado": 2189.7
       },
@@ -2287,6 +2464,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000021/23 - Ano Mod.: 2023 - Modalidade: DISPENSA - Nº Mod.: 16 - Mod. Formatada: 16 - CONTRATAÇÃO DE EMPRESA ESPECIALIZADA PARA PRESTAÇÃO DE SERVIÇOS",
         "empenho": "12",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 2100.2,
         "empenhado": 2100.2
       },
@@ -2299,6 +2477,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000021/23 - Ano Mod.: 2023 - Modalidade: DISPENSA - Nº Mod.: 16 - Mod. Formatada: 16 - CONTRATAÇÃO DE EMPRESA ESPECIALIZADA PARA PRESTAÇÃO DE SERVIÇOS",
         "empenho": "147",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 2100.2,
         "empenhado": 2940.28
       },
@@ -2311,6 +2490,7 @@
         "descricao": "VALOR QUE SE EMPENHA P/ OCORRER DESPESAS COM 2 (DUAS) DIÁRIAS C/ PERNOITE, PARA A CIDADE DE CAMPO GRANDE, NOS DIAS 24, 25, 26 E 27 DE FEVEREIRO DE 2026, PARA PARTICIPAR DO CURSO DE GESTÃO PÚBLICA MUNI",
         "empenho": "67",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2028.6,
         "empenhado": 2028.6
       },
@@ -2323,6 +2503,7 @@
         "descricao": "VALOR QUE SE EMPENHA P/ OCORRER DESPESAS COM 2 (DUAS) DIÁRIAS C/ PERNOITE , PARA A CIDADE DE CAMPO GRANDE, NOS DIAS 24, 25 E 26 DE NOVEMBRO DE 2026, PARA PARTICIPAR DO CURSO PARA VEREADORES, COM O TEM",
         "empenho": "277",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2028.6,
         "empenhado": 2028.6
       },
@@ -2335,6 +2516,7 @@
         "descricao": "VALOR QUE SE EMPENHA P/ OCORRER DESPESAS COM 2 (DUAS) DIÁRIAS C/ PERNOITE , PARA A CIDADE DE CAMPO GRANDE, NOS DIAS 24, 25 E 26 DE NOVEMBRO DE 2026, PARA PARTICIPAR DO CURSO PARA VEREADORES, COM O TEM",
         "empenho": "278",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2028.6,
         "empenhado": 2028.6
       },
@@ -2347,6 +2529,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000008/26 - Ano Mod.: 2026 - Modalidade: CM - INEXIGIBILIDADE - Nº Mod.: 2 - Mod. Formatada: 2 - Locação das dependências do Clube Recanto das Palmeir",
         "empenho": "86",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 2000.0,
         "empenhado": 2000.0
       },
@@ -2359,6 +2542,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000029/25 - Ano Mod.: 2025 - Modalidade: CM - INEXIGIBILIDADE - Nº Mod.: 7 - Mod. Formatada: 7 - Contratação da empresa EFFICIEN",
         "empenho": "204",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 1900.0,
         "empenhado": 3800.0
       },
@@ -2371,6 +2555,7 @@
         "descricao": "VALOR QUE SE EMPENHA PARA OCORRER DESPESAS ESTIMÁVEL, COM O SERVIÇO DE ÁGUA E ESGOTO, DESTA CÂMARA MUNICIPAL, PARA O EXERCÍCIO DE 2026.",
         "empenho": "8",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 1883.19,
         "empenhado": 5200.0
       },
@@ -2383,6 +2568,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000006/25 - Ano Mod.: 2025 - Modalidade: DISPENSA ELETRÔNICA - Nº Mod.: 7 - Mod. Formatada: 7 - Aquisição de combustível Diesel S10, para atender as n",
         "empenho": "177",
         "elemento": "30",
+        "natureza": "339030",
         "pago": 1879.75,
         "empenhado": 24816.22
       },
@@ -2395,6 +2581,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000019/26 - Ano Mod.: 2026 - Modalidade: DISPENSA ELETRÔNICA - Nº Mod.: 16 - Mod. Formatada: 16 - Contratação de prestação de serviços de seguro veicu",
         "empenho": "191",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 1799.0,
         "empenhado": 1799.0
       },
@@ -2407,6 +2594,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000002/26 - Ano Mod.: 2026 - Modalidade: DISPENSA JUSTIFICADA - Nº Mod.: 3 - Mod. Formatada: 3 - Contratação de empresa especializada para a realizaçã",
         "empenho": "61",
         "elemento": "30",
+        "natureza": "339030",
         "pago": 1789.46,
         "empenhado": 1789.46
       },
@@ -2419,6 +2607,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000010/25 - Ano Mod.: 2025 - Modalidade: DISPENSA ELETRÔNICA - Nº Mod.: 8 - Mod. Formatada: 8 - Aquisição de materiais de limpeza, higienização e copa",
         "empenho": "31",
         "elemento": "30",
+        "natureza": "339030",
         "pago": 1781.8,
         "empenhado": 5650.3
       },
@@ -2431,6 +2620,7 @@
         "descricao": "VALOR QUE SE EMPENHA PARA OCORRER DESPESAS COM 2 (DUAS) DIÁRIAS, SENDO 1 (UMA) COM PERNOITE E 1 (UMA) SEM, PARA A CIDADE DE CAMPO GRANDE-MS, NOS DIAS 08 E 09 DE MARÇO DE 2026, PARA PARTICIPAR DO CURSO",
         "empenho": "105",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 1690.5,
         "empenhado": 1690.5
       },
@@ -2443,6 +2633,7 @@
         "descricao": "VALOR QUE SE EMPENHA PARA OCORRER DESPESAS COM 2 (DUAS) DIÁRIAS, SENDO 1 (UMA) COM PERNOITE E 1 (UMA) SEM, PARA A CIDADE DE CAMPO GRANDE-MS, NOS DIAS 08 E 09 DE MARÇO DE 2026, PARA PARTICIPAR DO CURSO",
         "empenho": "106",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 1690.5,
         "empenhado": 1690.5
       },
@@ -2455,8 +2646,22 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000018/26 - Ano Mod.: 2026 - Modalidade: DISPENSA JUSTIFICADA - Nº Mod.: 14 - Mod. Formatada: 14 - Contratação de empresa especializada para a realiza",
         "empenho": "167",
         "elemento": "30",
+        "natureza": "339030",
         "pago": 1642.59,
         "empenhado": 1642.59
+      },
+      {
+        "data": "2026-11-30",
+        "fornecedor": "EMPORIO EVENTUALL LTDA",
+        "cnpj": "49.286.066/0001-89",
+        "categoria": "Outros Serviços de Terceiros — Pessoa Jurídica",
+        "valor": 1635.9,
+        "descricao": "Pedido gerado a partir do resultado da Licitação: 000011/26 - Ano Mod.: 2026 - Modalidade: DISPENSA ELETRÔNICA - Nº Mod.: 10 - Mod. Formatada: 10 -  Contratação de empresa especializada para fornecime",
+        "empenho": "283",
+        "elemento": "39",
+        "natureza": "339039",
+        "pago": 1635.9,
+        "empenhado": 8646.9
       },
       {
         "data": "2026-01-12",
@@ -2467,6 +2672,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000026/25 - Ano Mod.: 2025 - Modalidade: DISPENSA ELETRÔNICA - Nº Mod.: 18 - Mod. Formatada: 18 - Contratação de serviço para realização de Limpeza da",
         "empenho": "39",
         "elemento": "36",
+        "natureza": "339036",
         "pago": 1620.0,
         "empenhado": 4860.0
       },
@@ -2479,6 +2685,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000001/26 - Ano Mod.: 2026 - Modalidade: DISPENSA ELETRÔNICA - Nº Mod.: 1 - Mod. Formatada: 1 - Aquisição de Placas de Reconhecimento (Troféus) em Acr",
         "empenho": "62",
         "elemento": "31",
+        "natureza": "339031",
         "pago": 1620.0,
         "empenhado": 1620.0
       },
@@ -2491,6 +2698,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000020/26 - Ano Mod.: 2026 - Modalidade: CM - INEXIGIBILIDADE - Nº Mod.: 4 - Mod. Formatada: 4 - Contratação da empresa CLESIO M",
         "empenho": "259",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 1590.0,
         "empenhado": 1590.0
       },
@@ -2503,6 +2711,7 @@
         "descricao": "VALOR QUE SE EMPENHA PARA OCORRER DESPESAS COM 2 (DUAS) DIÁRIAS, SENDO 1 (UMA) COM PERNOITE E 1 (UMA) SEM PERNOITE, P/ CAMPO GRANDE, NOS DIAS 28 E 29 DE ABRIL DE 2026,  P/ PARTICIPAÇÃO NO CURSO DE EME",
         "empenho": "120",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 1521.45,
         "empenhado": 1521.45
       },
@@ -2515,6 +2724,7 @@
         "descricao": "VALOR QUE SE EMPENHA PARA OCORRER DESPESAS COM 2 (DUA) DIÁRIAS, SENDO 1 (UMA) COM PERNOITE E 1 (UMA) SEM PERNOITE, PARA A CIDADE DE CAMPO GRANDE-MS, NOS DIAS 18 E 19 DE JUNHO DE 2026, PARA PARTICIPAR",
         "empenho": "158",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 1521.45,
         "empenhado": 1521.45
       },
@@ -2527,6 +2737,7 @@
         "descricao": "VALOR QUE SE EMPENHA PARA OCORRER DESPESAS COM 2 (DUA) DIÁRIAS, SENDO 1 (UMA) COM PERNOITE E 1 (UMA) SEM PERNOITE, PARA A CIDADE DE CAMPO GRANDE-MS, NOS DIAS 18 E 19 DE JUNHO DE 2026, PARA PARTICIPAR",
         "empenho": "159",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 1521.45,
         "empenhado": 1521.45
       },
@@ -2539,6 +2750,7 @@
         "descricao": "VALOR QUE SE EMPENHA PARA OCORRER DESPESAS COM 2 (DUA) DIÁRIAS, SENDO 1 (UMA) COM PERNOITE E 1 (UMA) SEM PERNOITE, PARA A CIDADE DE CAMPO GRANDE-MS, NOS DIAS 18 E 19 DE JUNHO DE 2026, PARA PARTICIPAR",
         "empenho": "160",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 1521.45,
         "empenhado": 1521.45
       },
@@ -2551,6 +2763,7 @@
         "descricao": "VALOR QUE SE EMPENHA P/ OCORRER DESPESAS COM 2 (DUAS) DIÁRIAS, SENDO 1 (UMA) C/ PERNOITE E 1 (UMA) SEM PERNOITE, PARA A CIDADE DE CAMPO GRANDE, NOS DIAS 27 E 28 DE OUTUBRO DE 2026, PARA PARTICIPAR DO",
         "empenho": "225",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 1521.45,
         "empenhado": 1521.45
       },
@@ -2563,6 +2776,7 @@
         "descricao": "VALOR QUE SE EMPENHA P/ OCORRER DESPESAS COM 2 (DUAS) DIÁRIAS, SENDO 1 (UMA) C/ PERNOITE E 1 (UMA) SEM PERNOITE, PARA A CIDADE DE CAMPO GRANDE, NOS DIAS 27 E 28 DE OUTUBRO DE 2026, PARA PARTICIPAR DO",
         "empenho": "226",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 1521.45,
         "empenhado": 1521.45
       },
@@ -2575,6 +2789,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000016/25 - Ano Mod.: 2025 - Modalidade: CM - INEXIGIBILIDADE - Nº Mod.: 4 - Mod. Formatada: 4 - Contratação, da empresa Aprimor",
         "empenho": "121",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 1296.0,
         "empenhado": 1296.0
       },
@@ -2587,6 +2802,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000012/26 - Ano Mod.: 2026 - Modalidade: CM - INEXIGIBILIDADE - Nº Mod.: 3 - Mod. Formatada: 3 -  Contratação, da empresa Aprimo",
         "empenho": "256",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 1296.0,
         "empenhado": 1296.0
       },
@@ -2599,6 +2815,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000031/25 - Ano Mod.: 2025 - Modalidade: CM - INEXIGIBILIDADE - Nº Mod.: 8 - Mod. Formatada: 8 - Contratação da empresa CLESIO M",
         "empenho": "58",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 1290.0,
         "empenhado": 1290.0
       },
@@ -2611,6 +2828,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000031/25 - Ano Mod.: 2025 - Modalidade: CM - INEXIGIBILIDADE - Nº Mod.: 8 - Mod. Formatada: 8 - Contratação da empresa CLESIO M",
         "empenho": "137",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 1290.0,
         "empenhado": 1290.0
       },
@@ -2623,6 +2841,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000031/25 - Ano Mod.: 2025 - Modalidade: CM - INEXIGIBILIDADE - Nº Mod.: 8 - Mod. Formatada: 8 - Contratação da empresa CLESIO M",
         "empenho": "152",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 1290.0,
         "empenhado": 1290.0
       },
@@ -2635,6 +2854,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000005/26 - Ano Mod.: 2026 - Modalidade: DISPENSA ELETRÔNICA - Nº Mod.: 5 - Mod. Formatada: 5 - Aquisição de gêneros alimentícios, para atender as nec",
         "empenho": "98",
         "elemento": "30",
+        "natureza": "339030",
         "pago": 1268.5,
         "empenhado": 8442.4
       },
@@ -2647,8 +2867,22 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000007/26 - Ano Mod.: 2026 - Modalidade: DISPENSA ELETRÔNICA - Nº Mod.: 7 - Mod. Formatada: 7 - Aquisição de materiais de Materiais de expediente, par",
         "empenho": "107",
         "elemento": "30",
+        "natureza": "339030",
         "pago": 1238.27,
         "empenhado": 9288.96
+      },
+      {
+        "data": "2026-06-26",
+        "fornecedor": "LIDER COMÉRCIO E DISTRIBUIÇÃO LTDA",
+        "cnpj": "40.582.188/0001-48",
+        "categoria": "Material de Consumo",
+        "valor": 1227.6,
+        "descricao": "Pedido gerado a partir do resultado da Licitação: 000015/26 - Ano Mod.: 2026 - Modalidade: DISPENSA ELETRÔNICA - Nº Mod.: 12 - Mod. Formatada: 12 - Aquisição de materiais de limpeza e higienização, pa",
+        "empenho": "165",
+        "elemento": "30",
+        "natureza": "339030",
+        "pago": 1227.6,
+        "empenhado": 7365.6
       },
       {
         "data": "2026-08-12",
@@ -2659,6 +2893,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000017/26 - Ano Mod.: 2026 - Modalidade: DISPENSA ELETRÔNICA - Nº Mod.: 15 - Mod. Formatada: 15 - Contratação de empresa especializada em recarga de e",
         "empenho": "187",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 1175.0,
         "empenhado": 1175.0
       },
@@ -2671,6 +2906,7 @@
         "descricao": "VALOR QUE SE EMPENHA P/ OCORRER DESPESAS COM 1 (uma) DIÁRIA C/ PERNOITE, PARA A CIDADE DE CAMPO GRANDE, NO DIA 21 DE JULHO DE 2026, PARA PARTICIPAR DE REUNIÃO INSTIUCIONAL COM O DIRETOR-PRESIDENTE DO",
         "empenho": "172",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 1127.0,
         "empenhado": 1127.0
       },
@@ -2683,6 +2919,7 @@
         "descricao": "VALOR QUE SE EMPENHA PARA OCORRER DESPESAS COM SUPRIMENTO DE FUNDOS PARA A SERVIDORA ROSANGELA VIEIRA DOS\r\nSANTOS, DE CONFORMIDADE COM A RESOLUÇÃO N. 005/2025.",
         "empenho": "169",
         "elemento": "30",
+        "natureza": "339030",
         "pago": 1111.4,
         "empenhado": 6549.2
       },
@@ -2695,6 +2932,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000006/26 - Ano Mod.: 2026 - Modalidade: DISPENSA ELETRÔNICA - Nº Mod.: 6 - Mod. Formatada: 6 - Aquisição de materiais de limpeza, higienização e copa",
         "empenho": "99",
         "elemento": "30",
+        "natureza": "339030",
         "pago": 1040.0,
         "empenhado": 1280.0
       },
@@ -2707,6 +2945,7 @@
         "descricao": "VALOR QUE SE EMPENHA PARA OCORRER DESPESAS COM SUPRIMENTO DE FUNDOS PARA A SERVIDORA ROSANGELA  VIEIRA DOS SANTOS, DE CONFORMIDADE COM A RESOLUÇÃO N. 02/2021 DE 28 DE JUNHO DE 2021.",
         "empenho": "97",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 1000.0,
         "empenhado": 6549.2
       },
@@ -2719,6 +2958,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000018/26 - Ano Mod.: 2026 - Modalidade: DISPENSA JUSTIFICADA - Nº Mod.: 14 - Mod. Formatada: 14 - Contratação de empresa especializada para a realiza",
         "empenho": "168",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 993.85,
         "empenhado": 993.85
       },
@@ -2731,6 +2971,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000025/25 - Ano Mod.: 2025 - Modalidade: DISPENSA ELETRÔNICA - Nº Mod.: 17 - Mod. Formatada: 17 - Contratação de empresa especializada para prestação",
         "empenho": "188",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 974.9,
         "empenhado": 974.9
       },
@@ -2743,6 +2984,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000006/26 - Ano Mod.: 2026 - Modalidade: DISPENSA ELETRÔNICA - Nº Mod.: 6 - Mod. Formatada: 6 - Aquisição de materiais de limpeza, higienização e copa",
         "empenho": "95",
         "elemento": "30",
+        "natureza": "339030",
         "pago": 825.4,
         "empenhado": 10514.1
       },
@@ -2755,6 +2997,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000020/23 - Ano Mod.: 2023 - Modalidade: DISPENSA - Nº Mod.: 15 - Mod. Formatada: 15 - CONTRATAÇÃO DE EMPRESA PARA FORNECIMENTO DE LINK CONVENCIONAL C",
         "empenho": "122",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 774.0,
         "empenhado": 903.0
       },
@@ -2767,6 +3010,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000002/26 - Ano Mod.: 2026 - Modalidade: DISPENSA JUSTIFICADA - Nº Mod.: 3 - Mod. Formatada: 3 - Contratação de empresa especializada para a realizaçã",
         "empenho": "60",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 747.14,
         "empenhado": 747.14
       },
@@ -2779,6 +3023,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000010/26 - Ano Mod.: 2026 - Modalidade: DISPENSA ELETRÔNICA - Nº Mod.: 9 - Mod. Formatada: 9 - Aquisição de materiais de limpeza, higienização e copa",
         "empenho": "130",
         "elemento": "30",
+        "natureza": "339030",
         "pago": 672.5,
         "empenhado": 4864.05
       },
@@ -2791,6 +3036,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000024/26 - Ano Mod.: 2026 - Modalidade: DISPENSA ELETRÔNICA - Nº Mod.: 19 - Mod. Formatada: 19 - Contratação de serviço para realização de Limpeza da",
         "empenho": "223",
         "elemento": "36",
+        "natureza": "339036",
         "pago": 670.0,
         "empenhado": 2010.0
       },
@@ -2803,6 +3049,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000015/25 - Ano Mod.: 2025 - Modalidade: DISPENSA ELETRÔNICA - Nº Mod.: 12 - Mod. Formatada: 12 - Contratação de serviços de lavagem de veículo, para",
         "empenho": "38",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 620.0,
         "empenhado": 2060.0
       },
@@ -2815,6 +3062,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000015/26 - Ano Mod.: 2026 - Modalidade: DISPENSA ELETRÔNICA - Nº Mod.: 12 - Mod. Formatada: 12 - Aquisição de materiais de limpeza e higienização, pa",
         "empenho": "166",
         "elemento": "30",
+        "natureza": "339030",
         "pago": 557.08,
         "empenhado": 1197.32
       },
@@ -2827,6 +3075,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000020/23 - Ano Mod.: 2023 - Modalidade: DISPENSA - Nº Mod.: 15 - Mod. Formatada: 15 - CONTRATAÇÃO DE EMPRESA PARA FORNECIMENTO DE LINK CONVENCIONAL C",
         "empenho": "11",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 516.0,
         "empenhado": 516.0
       },
@@ -2839,6 +3088,7 @@
         "descricao": "VALOR QUE SE EMPENHA PARA OCORRER DESPESAS COM 01 (UMA) DIÁRIA SEM PERNOITE, PARA A CIDADE DE ARAÇATUBA-SP, PARA LEVAR O VEICULO TOYOTA HILIX,  PLACA  RWI8F57, CD DIESEL 4X4 SR AT, ANO\r\n2023,  DESTA C",
         "empenho": "69",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 507.15,
         "empenhado": 507.15
       },
@@ -2851,6 +3101,7 @@
         "descricao": "VALOR QUE SE EMPENHA P/ OCORRER DESPESAS COM 1 (UMA) DIÁRIA, SEM PERNOITE, PARA A CIDADE DE CAMPO GRANDE, NO DIA 25 DE MARÇO DE 2026, PARA PARTICIPAR DA AUDIÊNCIA PÚBLICA \"O FORNECIMENTO DE ENERGIA EL",
         "empenho": "88",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 507.15,
         "empenhado": 507.15
       },
@@ -2863,6 +3114,7 @@
         "descricao": "VALOR QUE SE EMPENHA P/ OCORRER DESPESAS COM 1 (UMA) DIÁRIA, SEM PERNOITE, PARA A CIDADE DE CAMPO GRANDE, NO DIA 25 DE MARÇO DE 2026, PARA PARTICIPAR DA AUDIÊNCIA PÚBLICA \"O FORNECIMENTO DE ENERGIA EL",
         "empenho": "89",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 507.15,
         "empenhado": 507.15
       },
@@ -2875,6 +3127,7 @@
         "descricao": "VALOR QUE SE EMPENHA P/ OCORRER DESPESAS COM 1 (UMA) DIÁRIA, SEM PERNOITE, PARA A CIDADE DE CAMPO GRANDE, NO DIA 25 DE MARÇO DE 2026, PARA PARTICIPAR DA AUDIÊNCIA PÚBLICA \"O FORNECIMENTO DE ENERGIA EL",
         "empenho": "90",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 507.15,
         "empenhado": 507.15
       },
@@ -2887,6 +3140,7 @@
         "descricao": "VALOR QUE SE EMPENHA P/ OCORRER DESPESAS COM 1 (UMA) DIÁRIA, SEM PERNOITE, PARA A CIDADE DE CAMPO GRANDE, NO DIA 25 DE MARÇO DE 2026, PARA PARTICIPAR DA AUDIÊNCIA PÚBLICA \"O FORNECIMENTO DE ENERGIA EL",
         "empenho": "91",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 507.15,
         "empenhado": 507.15
       },
@@ -2899,6 +3153,7 @@
         "descricao": "VALOR QUE SE EMPENHA P/ OCORRER DESPESAS COM 1 (UMA) DIÁRIA, SEM PERNOITE, PARA A CIDADE DE CAMPO GRANDE, NO DIA 25 DE MARÇO DE 2026, PARA PARTICIPAR DA AUDIÊNCIA PÚBLICA \"O FORNECIMENTO DE ENERGIA EL",
         "empenho": "92",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 507.15,
         "empenhado": 507.15
       },
@@ -2911,6 +3166,7 @@
         "descricao": "VALOR QUE SE EMPENHA P/ OCORRER DESPESAS COM 1 (UMA) DIÁRIA, SEM PERNOITE, PARA A CIDADE DE CAMPO GRANDE, NO DIA 25 DE MARÇO DE 2026, PARA PARTICIPAR DA AUDIÊNCIA PÚBLICA \"O FORNECIMENTO DE ENERGIA EL",
         "empenho": "93",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 507.15,
         "empenhado": 507.15
       },
@@ -2923,6 +3179,7 @@
         "descricao": "VALOR QUE SE EMPENHA PARA OCORRER DESPESAS COM 1 (UMA) DIÁRIA SEM PERNOITE, P/ CAMPO GRANDE, NO DIA 19 DE JUNHO DE 2026,  P/ PARTICIPAÇÃO DE PALESTRA NO TCE/MS, COM O TEMA \"PROTEÇÃO DE DADOS PESSOAIS",
         "empenho": "155",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 507.15,
         "empenhado": 507.15
       },
@@ -2935,6 +3192,7 @@
         "descricao": "VALOR QUE SE EMPENHA PARA OCORRER DESPESAS COM 1 (UMA) DIÁRIA SEM PERNOITE, P/ CAMPO GRANDE, NO DIA 19 DE JUNHO DE 2026,  P/ PARTICIPAÇÃO DE PALESTRA NO TCE/MS, COM O TEMA \"PROTEÇÃO DE DADOS PESSOAIS",
         "empenho": "157",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 507.15,
         "empenhado": 507.15
       },
@@ -2947,6 +3205,7 @@
         "descricao": "VALOR QUE SE EMPENHA PARA OCORRER DESPESAS COM 01 (UMA) DIÁRIA SEM PERNOITE  PARA A CIDADE DE CAMPO GRANDE-MS, NO DIA 19/11/2026, PARA PARTICIPAR DO MOMENTO SOLENE DE OUTORGA DE PRÊMIOS E ENREGA DE CE",
         "empenho": "275",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 507.15,
         "empenhado": 507.15
       },
@@ -2959,6 +3218,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000010/25 - Ano Mod.: 2025 - Modalidade: DISPENSA ELETRÔNICA - Nº Mod.: 8 - Mod. Formatada: 8 - Aquisição de materiais de limpeza, higienização e copa",
         "empenho": "34",
         "elemento": "30",
+        "natureza": "339030",
         "pago": 377.5,
         "empenhado": 810.0
       },
@@ -2971,6 +3231,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000010/25 - Ano Mod.: 2025 - Modalidade: DISPENSA ELETRÔNICA - Nº Mod.: 8 - Mod. Formatada: 8 - Aquisição de materiais de limpeza, higienização e copa",
         "empenho": "32",
         "elemento": "30",
+        "natureza": "339030",
         "pago": 335.0,
         "empenhado": 916.0
       },
@@ -2983,6 +3244,7 @@
         "descricao": "VALOR QUE SE EMPENHA PARA OCORRER DESPESAS COM O PAGAMENTO DO ABONO AO DIA DO SERVIDOR PÚBLICO, CONFORME A LEI Nº 3.318 DE 20 DE OUTUBRO DE 2026.",
         "empenho": "227",
         "elemento": "48",
+        "natureza": "339048",
         "pago": 300.0,
         "empenhado": 300.0
       },
@@ -2995,6 +3257,7 @@
         "descricao": "VALOR QUE SE EMPENHA PARA OCORRER DESPESAS COM O PAGAMENTO DO ABONO AO DIA DO SERVIDOR PÚBLICO, CONFORME A LEI Nº 3.318 DE 20 DE OUTUBRO DE 2026.",
         "empenho": "228",
         "elemento": "48",
+        "natureza": "339048",
         "pago": 300.0,
         "empenhado": 300.0
       },
@@ -3007,6 +3270,7 @@
         "descricao": "VALOR QUE SE EMPENHA PARA OCORRER DESPESAS COM O PAGAMENTO DO ABONO AO DIA DO SERVIDOR PÚBLICO, CONFORME A LEI Nº 3.318 DE 20 DE OUTUBRO DE 2026.",
         "empenho": "229",
         "elemento": "48",
+        "natureza": "339048",
         "pago": 300.0,
         "empenhado": 300.0
       },
@@ -3019,6 +3283,7 @@
         "descricao": "VALOR QUE SE EMPENHA PARA OCORRER DESPESAS COM O PAGAMENTO DO ABONO AO DIA DO SERVIDOR PÚBLICO, CONFORME A LEI Nº 3.318 DE 20 DE OUTUBRO DE 2026.",
         "empenho": "230",
         "elemento": "48",
+        "natureza": "339048",
         "pago": 300.0,
         "empenhado": 300.0
       },
@@ -3031,6 +3296,7 @@
         "descricao": "VALOR QUE SE EMPENHA PARA OCORRER DESPESAS COM O PAGAMENTO DO ABONO AO DIA DO SERVIDOR PÚBLICO, CONFORME A LEI Nº 3.318 DE 20 DE OUTUBRO DE 2026.",
         "empenho": "231",
         "elemento": "48",
+        "natureza": "339048",
         "pago": 300.0,
         "empenhado": 300.0
       },
@@ -3043,6 +3309,7 @@
         "descricao": "VALOR QUE SE EMPENHA PARA OCORRER DESPESAS COM O PAGAMENTO DO ABONO AO DIA DO SERVIDOR PÚBLICO, CONFORME A LEI Nº 3.318 DE 20 DE OUTUBRO DE 2026.",
         "empenho": "232",
         "elemento": "48",
+        "natureza": "339048",
         "pago": 300.0,
         "empenhado": 300.0
       },
@@ -3055,6 +3322,7 @@
         "descricao": "VALOR QUE SE EMPENHA PARA OCORRER DESPESAS COM O PAGAMENTO DO ABONO AO DIA DO SERVIDOR PÚBLICO, CONFORME A LEI Nº 3.318 DE 20 DE OUTUBRO DE 2026.",
         "empenho": "233",
         "elemento": "48",
+        "natureza": "339048",
         "pago": 300.0,
         "empenhado": 300.0
       },
@@ -3067,6 +3335,7 @@
         "descricao": "VALOR QUE SE EMPENHA PARA OCORRER DESPESAS COM O PAGAMENTO DO ABONO AO DIA DO SERVIDOR PÚBLICO, CONFORME A LEI Nº 3.318 DE 20 DE OUTUBRO DE 2026.",
         "empenho": "234",
         "elemento": "48",
+        "natureza": "339048",
         "pago": 300.0,
         "empenhado": 300.0
       },
@@ -3079,6 +3348,7 @@
         "descricao": "VALOR QUE SE EMPENHA PARA OCORRER DESPESAS COM O PAGAMENTO DO ABONO AO DIA DO SERVIDOR PÚBLICO, CONFORME A LEI Nº 3.318 DE 20 DE OUTUBRO DE 2026.",
         "empenho": "235",
         "elemento": "48",
+        "natureza": "339048",
         "pago": 300.0,
         "empenhado": 300.0
       },
@@ -3091,6 +3361,7 @@
         "descricao": "VALOR QUE SE EMPENHA PARA OCORRER DESPESAS COM O PAGAMENTO DO ABONO AO DIA DO SERVIDOR PÚBLICO, CONFORME A LEI Nº 3.318 DE 20 DE OUTUBRO DE 2026.",
         "empenho": "236",
         "elemento": "48",
+        "natureza": "339048",
         "pago": 300.0,
         "empenhado": 300.0
       },
@@ -3103,6 +3374,7 @@
         "descricao": "VALOR QUE SE EMPENHA PARA OCORRER DESPESAS COM O PAGAMENTO DO ABONO AO DIA DO SERVIDOR PÚBLICO, CONFORME A LEI Nº 3.318 DE 20 DE OUTUBRO DE 2026.",
         "empenho": "237",
         "elemento": "48",
+        "natureza": "339048",
         "pago": 300.0,
         "empenhado": 300.0
       },
@@ -3115,6 +3387,7 @@
         "descricao": "VALOR QUE SE EMPENHA PARA OCORRER DESPESAS COM O PAGAMENTO DO ABONO AO DIA DO SERVIDOR PÚBLICO, CONFORME A LEI Nº 3.318 DE 20 DE OUTUBRO DE 2026.",
         "empenho": "238",
         "elemento": "48",
+        "natureza": "339048",
         "pago": 300.0,
         "empenhado": 300.0
       },
@@ -3127,6 +3400,7 @@
         "descricao": "VALOR QUE SE EMPENHA PARA OCORRER DESPESAS COM O PAGAMENTO DO ABONO AO DIA DO SERVIDOR PÚBLICO, CONFORME A LEI Nº 3.318 DE 20 DE OUTUBRO DE 2026.",
         "empenho": "239",
         "elemento": "48",
+        "natureza": "339048",
         "pago": 300.0,
         "empenhado": 300.0
       },
@@ -3139,6 +3413,7 @@
         "descricao": "VALOR QUE SE EMPENHA PARA OCORRER DESPESAS COM O PAGAMENTO DO ABONO AO DIA DO SERVIDOR PÚBLICO, CONFORME A LEI Nº 3.318 DE 20 DE OUTUBRO DE 2026.",
         "empenho": "240",
         "elemento": "48",
+        "natureza": "339048",
         "pago": 300.0,
         "empenhado": 300.0
       },
@@ -3151,6 +3426,7 @@
         "descricao": "VALOR QUE SE EMPENHA PARA OCORRER DESPESAS COM O PAGAMENTO DO ABONO AO DIA DO SERVIDOR PÚBLICO, CONFORME A LEI Nº 3.318 DE 20 DE OUTUBRO DE 2026.",
         "empenho": "241",
         "elemento": "48",
+        "natureza": "339048",
         "pago": 300.0,
         "empenhado": 300.0
       },
@@ -3163,6 +3439,7 @@
         "descricao": "VALOR QUE SE EMPENHA PARA OCORRER DESPESAS COM O PAGAMENTO DO ABONO AO DIA DO SERVIDOR PÚBLICO, CONFORME A LEI Nº 3.318 DE 20 DE OUTUBRO DE 2026.",
         "empenho": "242",
         "elemento": "48",
+        "natureza": "339048",
         "pago": 300.0,
         "empenhado": 300.0
       },
@@ -3175,6 +3452,7 @@
         "descricao": "VALOR QUE SE EMPENHA PARA OCORRER DESPESAS COM O PAGAMENTO DO ABONO AO DIA DO SERVIDOR PÚBLICO, CONFORME A LEI Nº 3.318 DE 20 DE OUTUBRO DE 2026.",
         "empenho": "243",
         "elemento": "48",
+        "natureza": "339048",
         "pago": 300.0,
         "empenhado": 300.0
       },
@@ -3187,6 +3465,7 @@
         "descricao": "VALOR QUE SE EMPENHA PARA OCORRER DESPESAS COM O PAGAMENTO DO ABONO AO DIA DO SERVIDOR PÚBLICO, CONFORME A LEI Nº 3.318 DE 20 DE OUTUBRO DE 2026.",
         "empenho": "244",
         "elemento": "48",
+        "natureza": "339048",
         "pago": 300.0,
         "empenhado": 300.0
       },
@@ -3199,6 +3478,7 @@
         "descricao": "VALOR QUE SE EMPENHA PARA OCORRER DESPESAS COM O PAGAMENTO DO ABONO AO DIA DO SERVIDOR PÚBLICO, CONFORME A LEI Nº 3.318 DE 20 DE OUTUBRO DE 2026.",
         "empenho": "245",
         "elemento": "48",
+        "natureza": "339048",
         "pago": 300.0,
         "empenhado": 300.0
       },
@@ -3211,6 +3491,7 @@
         "descricao": "VALOR QUE SE EMPENHA PARA OCORRER DESPESAS COM O PAGAMENTO DO ABONO AO DIA DO SERVIDOR PÚBLICO, CONFORME A LEI Nº 3.318 DE 20 DE OUTUBRO DE 2026.",
         "empenho": "246",
         "elemento": "48",
+        "natureza": "339048",
         "pago": 300.0,
         "empenhado": 300.0
       },
@@ -3223,6 +3504,7 @@
         "descricao": "VALOR QUE SE EMPENHA PARA OCORRER DESPESAS COM O PAGAMENTO DO ABONO AO DIA DO SERVIDOR PÚBLICO, CONFORME A LEI Nº 3.318 DE 20 DE OUTUBRO DE 2026.",
         "empenho": "247",
         "elemento": "48",
+        "natureza": "339048",
         "pago": 300.0,
         "empenhado": 300.0
       },
@@ -3235,6 +3517,7 @@
         "descricao": "VALOR QUE SE EMPENHA PARA OCORRER DESPESAS COM O PAGAMENTO DO ABONO AO DIA DO SERVIDOR PÚBLICO, CONFORME A LEI Nº 3.318 DE 20 DE OUTUBRO DE 2026.",
         "empenho": "248",
         "elemento": "48",
+        "natureza": "339048",
         "pago": 300.0,
         "empenhado": 300.0
       },
@@ -3247,6 +3530,7 @@
         "descricao": "VALOR QUE SE EMPENHA PARA OCORRER DESPESAS COM O PAGAMENTO DO ABONO AO DIA DO SERVIDOR PÚBLICO, CONFORME A LEI Nº 3.318 DE 20 DE OUTUBRO DE 2026.",
         "empenho": "249",
         "elemento": "48",
+        "natureza": "339048",
         "pago": 300.0,
         "empenhado": 300.0
       },
@@ -3259,6 +3543,7 @@
         "descricao": "VALOR QUE SE EMPENHA PARA OCORRER DESPESAS COM O PAGAMENTO DO ABONO AO DIA DO SERVIDOR PÚBLICO, CONFORME A LEI Nº 3.318 DE 20 DE OUTUBRO DE 2026.",
         "empenho": "250",
         "elemento": "48",
+        "natureza": "339048",
         "pago": 300.0,
         "empenhado": 300.0
       },
@@ -3271,6 +3556,7 @@
         "descricao": "VALOR QUE SE EMPENHA PARA OCORRER DESPESAS COM O PAGAMENTO DO ABONO AO DIA DO SERVIDOR PÚBLICO, CONFORME A LEI Nº 3.318 DE 20 DE OUTUBRO DE 2026.",
         "empenho": "251",
         "elemento": "48",
+        "natureza": "339048",
         "pago": 300.0,
         "empenhado": 300.0
       },
@@ -3283,6 +3569,7 @@
         "descricao": "VALOR QUE SE EMPENHA PARA OCORRER DESPESAS COM O PAGAMENTO DO ABONO AO DIA DO SERVIDOR PÚBLICO, CONFORME A LEI Nº 3.318 DE 20 DE OUTUBRO DE 2026.",
         "empenho": "252",
         "elemento": "48",
+        "natureza": "339048",
         "pago": 300.0,
         "empenhado": 300.0
       },
@@ -3295,6 +3582,7 @@
         "descricao": "VALOR QUE SE EMPENHA PARA OCORRER DESPESAS COM O PAGAMENTO DO ABONO AO DIA DO SERVIDOR PÚBLICO, CONFORME A LEI Nº 3.318 DE 20 DE OUTUBRO DE 2026.",
         "empenho": "253",
         "elemento": "48",
+        "natureza": "339048",
         "pago": 300.0,
         "empenhado": 300.0
       },
@@ -3307,6 +3595,7 @@
         "descricao": "VALOR QUE SE EMPENHA PARA OCORRER DESPESAS COM O PAGAMENTO DO ABONO AO DIA DO SERVIDOR PÚBLICO, CONFORME A LEI Nº 3.318 DE 20 DE OUTUBRO DE 2026.",
         "empenho": "254",
         "elemento": "48",
+        "natureza": "339048",
         "pago": 300.0,
         "empenhado": 300.0
       },
@@ -3319,6 +3608,7 @@
         "descricao": "VALOR QUE SE EMPENHA PARA OCORRER DESPESAS COM 1 (UMA) DIÁRIA SEM PERNOITE, NO DIA 11/03/2026, PARA A CIDADE DE TRÊS LAGOAS/MS, PARA LEVAR O VEÍCULO S-10, PLACA SMJC14, PARA REPAROS NA CONCESSIONÁRIA",
         "empenho": "85",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 289.8,
         "empenhado": 289.8
       },
@@ -3331,6 +3621,7 @@
         "descricao": "VALOR QUE SE EMPENHA PARA OCORRER DESPESAS COM 1 (UMA) DIÁRIA SEM PERNOITE PARA LEVAR O VEÍCULO OFICIAL TOYOT HILUX CD DIESESL 4X4 SR AT, ANO 2023, DESTA CÂMARA MUNICIPAL, PARA REALIZAR REVISÃO DE 70.",
         "empenho": "190",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 289.8,
         "empenhado": 289.8
       },
@@ -3343,6 +3634,7 @@
         "descricao": "VALOR QUE SE EMPENHA PARA OCORRER DESPESAS COM 1 (UMA) DIÁRIA SEM PERNOITE PARA LEVAR O VEÍCULO OFICIAL CHEVROLET/S10 WT DD4A, ANO 2025, PLACA SMJ-5C14, DESTA CÂMARA MUNICIPAL, PARA REALIZAR REVISÃO D",
         "empenho": "203",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 289.8,
         "empenhado": 289.8
       },
@@ -3355,6 +3647,7 @@
         "descricao": "VALOR QUE SE EMPENHA PARA OCORRER DESPESAS COM INSS PATRONAL, REF. A FOLHA DE PAGAMENTO DO MÊS DE JULHO DE 2026, DO MEI ALESSANDRO DO NASCIMENTO SILVA, CONFORME NF 13, POR SERVIÇOS PRESTADOS DE MANUTE",
         "empenho": "176",
         "elemento": "47",
+        "natureza": "339047",
         "pago": 283.78,
         "empenhado": 283.78
       },
@@ -3367,6 +3660,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000007/25 - Ano Mod.: 2025 - Modalidade: DISPENSA ELETRÔNICA - Nº Mod.: 5 - Mod. Formatada: 5 - Aquisição de gás de cozinha GLP para atender as necess",
         "empenho": "23",
         "elemento": "30",
+        "natureza": "339030",
         "pago": 210.0,
         "empenhado": 315.0
       },
@@ -3379,6 +3673,7 @@
         "descricao": "VALOR QUE SE EMPENHA PARA OCORRER DESPESAS COM INSS PATRONAL, REF. A FOLHA DE PAGAMENTO DO MÊS DE MAIO DE 2026, DO MEI ALESSANDRO DO NASCIMENTO SILVA, CONFORME NF 11, POR SERVIÇOS PRESTADOS DE ALVENAR",
         "empenho": "139",
         "elemento": "47",
+        "natureza": "339047",
         "pago": 200.0,
         "empenhado": 200.0
       },
@@ -3391,6 +3686,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000010/25 - Ano Mod.: 2025 - Modalidade: DISPENSA ELETRÔNICA - Nº Mod.: 8 - Mod. Formatada: 8 - Aquisição de materiais de limpeza, higienização e copa",
         "empenho": "36",
         "elemento": "30",
+        "natureza": "339030",
         "pago": 196.0,
         "empenhado": 252.4
       },
@@ -3403,6 +3699,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000010/25 - Ano Mod.: 2025 - Modalidade: DISPENSA ELETRÔNICA - Nº Mod.: 8 - Mod. Formatada: 8 - Aquisição de materiais de limpeza, higienização e copa",
         "empenho": "37",
         "elemento": "30",
+        "natureza": "339030",
         "pago": 168.0,
         "empenhado": 168.0
       },
@@ -3415,6 +3712,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000010/25 - Ano Mod.: 2025 - Modalidade: DISPENSA ELETRÔNICA - Nº Mod.: 8 - Mod. Formatada: 8 - Aquisição de materiais de limpeza, higienização e copa",
         "empenho": "35",
         "elemento": "30",
+        "natureza": "339030",
         "pago": 167.4,
         "empenhado": 167.4
       },
@@ -3427,6 +3725,7 @@
         "descricao": "VALOR QUE SE EMPENHA PARA OCORRER DESPESAS COM OBRIGAÇÕES PATRONAIS PF, REF. AO PRESTADOR DE SERVIÇOS LUCIANO GOMES LIRA, REF. A NF 2, PELOS SERVIÇOS PRESTADOS DE JARDINAGEM, DESTA CÂMARA MUNICIPAL.",
         "empenho": "285",
         "elemento": "47",
+        "natureza": "339047",
         "pago": 134.0,
         "empenhado": 134.0
       },
@@ -3439,6 +3738,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000010/25 - Ano Mod.: 2025 - Modalidade: DISPENSA ELETRÔNICA - Nº Mod.: 8 - Mod. Formatada: 8 - Aquisição de materiais de limpeza, higienização e copa",
         "empenho": "29",
         "elemento": "30",
+        "natureza": "339030",
         "pago": 125.0,
         "empenhado": 250.0
       },
@@ -3451,6 +3751,7 @@
         "descricao": "VALOR QUE SE EMPENHA PARA OCORRER DESPESAS COM OBRIGAÇÕES PATRONAIS PF, REF. AO PRESTADOR DE SERVIÇOS ROBERTO GERSTENBERGER, REF. A NF 7650, PELOS SERVIÇOS PRESTADOS DE JARDINAGEM, DESTA CÂMARA MUNICI",
         "empenho": "48",
         "elemento": "47",
+        "natureza": "339047",
         "pago": 108.0,
         "empenhado": 108.0
       },
@@ -3463,6 +3764,7 @@
         "descricao": "VALOR QUE SE EMPENHA PARA OCORRER DESPESAS COM OBRIGAÇÕES PATRONAIS PF, REF. AO PRESTADOR DE SERVIÇOS ROBERTO GERSTENBERGER, REF. A NF 7840, PELOS SERVIÇOS PRESTADOS DE JARDINAGEM, DESTA CÂMARA MUNICI",
         "empenho": "123",
         "elemento": "47",
+        "natureza": "339047",
         "pago": 108.0,
         "empenhado": 108.0
       },
@@ -3475,6 +3777,7 @@
         "descricao": "VALOR QUE SE EMPENHA PARA OCORRER DESPESAS COM INSS PATRONAL, REF. A FOLHA DE PAGAMENTO DO MÊS DE AGOSTO DE 2026, DO MEI ROBERTO GERSTENBERGER, CONFORME NF 8040, POR SERVIÇOS PRESTADOS DE MANUTENÇÃO E",
         "empenho": "189",
         "elemento": "47",
+        "natureza": "339047",
         "pago": 108.0,
         "empenhado": 108.0
       },
@@ -3487,6 +3790,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000009/26 - Ano Mod.: 2026 - Modalidade: DISPENSA ELETRÔNICA - Nº Mod.: 8 - Mod. Formatada: 8 - Aquisição de Aquisição de gás de cozinha GLP para aten",
         "empenho": "138",
         "elemento": "30",
+        "natureza": "339030",
         "pago": 105.0,
         "empenhado": 420.0
       },
@@ -3499,6 +3803,7 @@
         "descricao": "VALOR QUE SE EMPENHA PARA OCORRER DESPESAS COM INSS PATRONAL, REF. A FOLHA DE PAGAMENTO DO MÊS DE OUTUBRO DE 2026, DO MEI ALESSANDRO DO NASCIMENTO SILVA, CONFORME NF 16, POR SERVIÇOS PRESTADOS DE MANU",
         "empenho": "255",
         "elemento": "47",
+        "natureza": "339047",
         "pago": 80.0,
         "empenhado": 80.0
       },
@@ -3511,6 +3816,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000006/26 - Ano Mod.: 2026 - Modalidade: DISPENSA ELETRÔNICA - Nº Mod.: 6 - Mod. Formatada: 6 - Aquisição de materiais de limpeza, higienização e copa",
         "empenho": "94",
         "elemento": "30",
+        "natureza": "339030",
         "pago": 79.4,
         "empenhado": 3181.6
       },
@@ -3523,6 +3829,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000010/25 - Ano Mod.: 2025 - Modalidade: DISPENSA ELETRÔNICA - Nº Mod.: 8 - Mod. Formatada: 8 - Aquisição de materiais de limpeza, higienização e copa",
         "empenho": "33",
         "elemento": "30",
+        "natureza": "339030",
         "pago": 77.2,
         "empenhado": 77.2
       },
@@ -3535,6 +3842,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000010/25 - Ano Mod.: 2025 - Modalidade: DISPENSA ELETRÔNICA - Nº Mod.: 8 - Mod. Formatada: 8 - Aquisição de materiais de limpeza, higienização e copa",
         "empenho": "30",
         "elemento": "30",
+        "natureza": "339030",
         "pago": 39.0,
         "empenhado": 39.0
       },
@@ -3547,6 +3855,7 @@
         "descricao": "VALOR QUE SE EMPENHA PARA OCORRER DESPESAS COM 13º SALÁRIO DOS VEREADORES (AS), DESTA CÂMARA MUNICIPAL, PARA O EXERCÍCIO DE 2026.",
         "empenho": "2",
         "elemento": "11",
+        "natureza": "319011",
         "pago": 0.0,
         "empenhado": 93890.88
       },
@@ -3559,6 +3868,7 @@
         "descricao": "VALOR QUE SE  EMPENHA PARA OCORRER DESPESAS ESTIÁVEL, COM ENERGIA ELÉTRICA, DESTA CÂMARA MUNICIPAL, PARA O EXERCÍCIO DE 2026.",
         "empenho": "7",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 0.0,
         "empenhado": -10000.0
       },
@@ -3571,6 +3881,7 @@
         "descricao": "VALOR QUE SE EMPENHA PARA OCORRER DESPESAS ESTIMÁVEIS PATRONAIS DA CASSEMS, REF. A SERVIDORES (AS) /VEREADORES (AS), DESTA CÂMARA MUNICIPAL, PARA O EXERCÍCIO DE 2026.",
         "empenho": "10",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 0.0,
         "empenhado": -8000.0
       },
@@ -3583,6 +3894,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000019/23 - Ano Mod.: 2023 - Modalidade: CM - PREGÃO PRESENCIAL - Nº Mod.: 1 - Mod. Formatada: 1 - SERVIÇO DE LOCAÇÃO DE SOFTWARE E ASSESSORAMENTO COM",
         "empenho": "14",
         "elemento": "40",
+        "natureza": "339040",
         "pago": 0.0,
         "empenhado": -2122.26
       },
@@ -3595,6 +3907,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000006/25 - Ano Mod.: 2025 - Modalidade: DISPENSA ELETRÔNICA - Nº Mod.: 7 - Mod. Formatada: 7 - Aquisição de combustível Diesel S10, para atender as n",
         "empenho": "18",
         "elemento": "30",
+        "natureza": "339030",
         "pago": 0.0,
         "empenhado": -22066.24
       },
@@ -3607,6 +3920,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000012/25 - Ano Mod.: 2025 - Modalidade: DISPENSA ELETRÔNICA - Nº Mod.: 9 - Mod. Formatada: 9 - Contratação de empresa especializada para fornecimento",
         "empenho": "19",
         "elemento": "30",
+        "natureza": "339030",
         "pago": 0.0,
         "empenhado": -720.0
       },
@@ -3619,6 +3933,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000014/25 - Ano Mod.: 2025 - Modalidade: DISPENSA ELETRÔNICA - Nº Mod.: 11 - Mod. Formatada: 11 - Contratação de empresa especializada para serviços d",
         "empenho": "20",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 0.0,
         "empenhado": -20829.93
       },
@@ -3631,6 +3946,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000014/25 - Ano Mod.: 2025 - Modalidade: DISPENSA ELETRÔNICA - Nº Mod.: 11 - Mod. Formatada: 11 - Contratação de empresa especializada para serviços d",
         "empenho": "20",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 0.0,
         "empenhado": 37542.21
       },
@@ -3643,6 +3959,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000007/25 - Ano Mod.: 2025 - Modalidade: DISPENSA ELETRÔNICA - Nº Mod.: 5 - Mod. Formatada: 5 - Aquisição de gás de cozinha GLP para atender as necess",
         "empenho": "23",
         "elemento": "30",
+        "natureza": "339030",
         "pago": 0.0,
         "empenhado": -105.0
       },
@@ -3655,6 +3972,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000008/25 - Ano Mod.: 2025 - Modalidade: DISPENSA ELETRÔNICA - Nº Mod.: 6 - Mod. Formatada: 6 - Aquisição de gêneros alimentícios para atender as nece",
         "empenho": "24",
         "elemento": "30",
+        "natureza": "339030",
         "pago": 0.0,
         "empenhado": 2086.0
       },
@@ -3667,6 +3985,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000008/25 - Ano Mod.: 2025 - Modalidade: DISPENSA ELETRÔNICA - Nº Mod.: 6 - Mod. Formatada: 6 - Aquisição de gêneros alimentícios para atender as nece",
         "empenho": "24",
         "elemento": "30",
+        "natureza": "339030",
         "pago": 0.0,
         "empenhado": -2086.0
       },
@@ -3679,6 +3998,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000008/25 - Ano Mod.: 2025 - Modalidade: DISPENSA ELETRÔNICA - Nº Mod.: 6 - Mod. Formatada: 6 - Aquisição de gêneros alimentícios para atender as nece",
         "empenho": "25",
         "elemento": "30",
+        "natureza": "339030",
         "pago": 0.0,
         "empenhado": -1198.8
       },
@@ -3691,6 +4011,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000008/25 - Ano Mod.: 2025 - Modalidade: DISPENSA ELETRÔNICA - Nº Mod.: 6 - Mod. Formatada: 6 - Aquisição de gêneros alimentícios para atender as nece",
         "empenho": "25",
         "elemento": "30",
+        "natureza": "339030",
         "pago": 0.0,
         "empenhado": 1198.8
       },
@@ -3703,6 +4024,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000010/25 - Ano Mod.: 2025 - Modalidade: DISPENSA ELETRÔNICA - Nº Mod.: 8 - Mod. Formatada: 8 - Aquisição de materiais de limpeza, higienização e copa",
         "empenho": "26",
         "elemento": "30",
+        "natureza": "339030",
         "pago": 0.0,
         "empenhado": -272.0
       },
@@ -3715,6 +4037,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000010/25 - Ano Mod.: 2025 - Modalidade: DISPENSA ELETRÔNICA - Nº Mod.: 8 - Mod. Formatada: 8 - Aquisição de materiais de limpeza, higienização e copa",
         "empenho": "26",
         "elemento": "30",
+        "natureza": "339030",
         "pago": 0.0,
         "empenhado": 272.0
       },
@@ -3727,6 +4050,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000010/25 - Ano Mod.: 2025 - Modalidade: DISPENSA ELETRÔNICA - Nº Mod.: 8 - Mod. Formatada: 8 - Aquisição de materiais de limpeza, higienização e copa",
         "empenho": "27",
         "elemento": "30",
+        "natureza": "339030",
         "pago": 0.0,
         "empenhado": -388.0
       },
@@ -3739,6 +4063,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000010/25 - Ano Mod.: 2025 - Modalidade: DISPENSA ELETRÔNICA - Nº Mod.: 8 - Mod. Formatada: 8 - Aquisição de materiais de limpeza, higienização e copa",
         "empenho": "27",
         "elemento": "30",
+        "natureza": "339030",
         "pago": 0.0,
         "empenhado": -467.0
       },
@@ -3751,6 +4076,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000010/25 - Ano Mod.: 2025 - Modalidade: DISPENSA ELETRÔNICA - Nº Mod.: 8 - Mod. Formatada: 8 - Aquisição de materiais de limpeza, higienização e copa",
         "empenho": "27",
         "elemento": "30",
+        "natureza": "339030",
         "pago": 0.0,
         "empenhado": 855.0
       },
@@ -3763,6 +4089,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000010/25 - Ano Mod.: 2025 - Modalidade: DISPENSA ELETRÔNICA - Nº Mod.: 8 - Mod. Formatada: 8 - Aquisição de materiais de limpeza, higienização e copa",
         "empenho": "28",
         "elemento": "30",
+        "natureza": "339030",
         "pago": 0.0,
         "empenhado": -774.5
       },
@@ -3775,6 +4102,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000010/25 - Ano Mod.: 2025 - Modalidade: DISPENSA ELETRÔNICA - Nº Mod.: 8 - Mod. Formatada: 8 - Aquisição de materiais de limpeza, higienização e copa",
         "empenho": "28",
         "elemento": "30",
+        "natureza": "339030",
         "pago": 0.0,
         "empenhado": -3593.0
       },
@@ -3787,6 +4115,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000010/25 - Ano Mod.: 2025 - Modalidade: DISPENSA ELETRÔNICA - Nº Mod.: 8 - Mod. Formatada: 8 - Aquisição de materiais de limpeza, higienização e copa",
         "empenho": "28",
         "elemento": "30",
+        "natureza": "339030",
         "pago": 0.0,
         "empenhado": 4367.5
       },
@@ -3799,6 +4128,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000010/25 - Ano Mod.: 2025 - Modalidade: DISPENSA ELETRÔNICA - Nº Mod.: 8 - Mod. Formatada: 8 - Aquisição de materiais de limpeza, higienização e copa",
         "empenho": "29",
         "elemento": "30",
+        "natureza": "339030",
         "pago": 0.0,
         "empenhado": -125.0
       },
@@ -3811,6 +4141,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000010/25 - Ano Mod.: 2025 - Modalidade: DISPENSA ELETRÔNICA - Nº Mod.: 8 - Mod. Formatada: 8 - Aquisição de materiais de limpeza, higienização e copa",
         "empenho": "31",
         "elemento": "30",
+        "natureza": "339030",
         "pago": 0.0,
         "empenhado": -3868.5
       },
@@ -3823,6 +4154,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000010/25 - Ano Mod.: 2025 - Modalidade: DISPENSA ELETRÔNICA - Nº Mod.: 8 - Mod. Formatada: 8 - Aquisição de materiais de limpeza, higienização e copa",
         "empenho": "32",
         "elemento": "30",
+        "natureza": "339030",
         "pago": 0.0,
         "empenhado": -581.0
       },
@@ -3835,6 +4167,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000010/25 - Ano Mod.: 2025 - Modalidade: DISPENSA ELETRÔNICA - Nº Mod.: 8 - Mod. Formatada: 8 - Aquisição de materiais de limpeza, higienização e copa",
         "empenho": "34",
         "elemento": "30",
+        "natureza": "339030",
         "pago": 0.0,
         "empenhado": -432.5
       },
@@ -3847,6 +4180,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000010/25 - Ano Mod.: 2025 - Modalidade: DISPENSA ELETRÔNICA - Nº Mod.: 8 - Mod. Formatada: 8 - Aquisição de materiais de limpeza, higienização e copa",
         "empenho": "36",
         "elemento": "30",
+        "natureza": "339030",
         "pago": 0.0,
         "empenhado": -56.4
       },
@@ -3859,6 +4193,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000015/25 - Ano Mod.: 2025 - Modalidade: DISPENSA ELETRÔNICA - Nº Mod.: 12 - Mod. Formatada: 12 - Contratação de serviços de lavagem de veículo, para",
         "empenho": "38",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 0.0,
         "empenhado": -1440.0
       },
@@ -3871,6 +4206,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000026/25 - Ano Mod.: 2025 - Modalidade: DISPENSA ELETRÔNICA - Nº Mod.: 18 - Mod. Formatada: 18 - Contratação de serviço para realização de Limpeza da",
         "empenho": "39",
         "elemento": "36",
+        "natureza": "339036",
         "pago": 0.0,
         "empenhado": -3240.0
       },
@@ -3883,6 +4219,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000034/25 - Ano Mod.: 2025 - Modalidade: CM - PREGÃO ELETRÔNICO - Nº Mod.: 6 - Mod. Formatada: 6 - Contratação de empresa especializada na prestação d",
         "empenho": "40",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 0.0,
         "empenhado": -3450.0
       },
@@ -3895,6 +4232,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000034/25 - Ano Mod.: 2025 - Modalidade: CM - PREGÃO ELETRÔNICO - Nº Mod.: 6 - Mod. Formatada: 6 - Contratação de empresa especializada na prestação d",
         "empenho": "41",
         "elemento": "40",
+        "natureza": "339040",
         "pago": 0.0,
         "empenhado": -4000.0
       },
@@ -3907,6 +4245,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000005/25 - Ano Mod.: 2025 - Modalidade: DISPENSA ELETRÔNICA - Nº Mod.: 4 - Mod. Formatada: 4 - Contratação de empresa especializada em telecomunicaçõ",
         "empenho": "42",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 0.0,
         "empenhado": -2900.0
       },
@@ -3919,6 +4258,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000003/26 - Ano Mod.: 2026 - Modalidade: CM - INEXIGIBILIDADE - Nº Mod.: 1 - Mod. Formatada: 1 - Pagamento de inscrição de servidor para participação",
         "empenho": "45",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 0.0,
         "empenhado": -2460.0
       },
@@ -3931,6 +4271,7 @@
         "descricao": "VALOR QUE SE EMPENHA PARA OCORRER DESPESAS COM 01(UMA) SEM PERNOITE  PARA CAMPO GRANDE-MS, NO DIA 03.02.2026, PARA PARTICIPAR DA SESSÃO SOLENE DE ABERTURA DA 4ª SESSÃO LEGISLATIVA  DA 12ª LEGISLATURA,",
         "empenho": "46",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 0.0,
         "empenhado": 507.15
       },
@@ -3943,6 +4284,7 @@
         "descricao": "VALOR QUE SE ANULA PARA OCORRER DESPESAS COM 01(UMA) SEM PERNOITE  PARA CAMPO GRANDE-MS, NO DIA 03.02.2026, PARA PARTICIPAR DA SESSÃO SOLENE DE ABERTURA DA 4ª SESSÃO LEGISLATIVA  DA 12ª LEGISLATURA, N",
         "empenho": "46",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 0.0,
         "empenhado": -507.15
       },
@@ -3955,6 +4297,7 @@
         "descricao": "VALOR QUE SE EMPENHA PARA OCORRER DESPESAS COM 01(UMA) SEM PERNOITE  PARA CAMPO GRANDE-MS, NO DIA 03.02.2026, PARA PARTICIPAR DA SESSÃO SOLENE DE ABERTURA DA 4ª SESSÃO LEGISLATIVA  DA 12ª LEGISLATURA,",
         "empenho": "47",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 0.0,
         "empenhado": 507.15
       },
@@ -3967,6 +4310,7 @@
         "descricao": "VALOR QUE SE ANULA PARA OCORRER DESPESAS COM 01(UMA) SEM PERNOITE  PARA CAMPO GRANDE-MS, NO DIA 03.02.2026, PARA PARTICIPAR DA SESSÃO SOLENE DE ABERTURA DA 4ª SESSÃO LEGISLATIVA  DA 12ª LEGISLATURA, N",
         "empenho": "47",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 0.0,
         "empenhado": -507.15
       },
@@ -3979,6 +4323,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000033/25 - Ano Mod.: 2025 - Modalidade: CONCORRÊNCIA - Nº Mod.: 1 - Mod. Formatada: 1 - Contratação de agência de publicidade para prestação de servi",
         "empenho": "52",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 0.0,
         "empenhado": -32471.72
       },
@@ -3991,6 +4336,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000005/26 - Ano Mod.: 2026 - Modalidade: DISPENSA ELETRÔNICA - Nº Mod.: 5 - Mod. Formatada: 5 - Aquisição de gêneros alimentícios, para atender as nec",
         "empenho": "87",
         "elemento": "30",
+        "natureza": "339030",
         "pago": 0.0,
         "empenhado": 10484.0
       },
@@ -4003,6 +4349,7 @@
         "descricao": "VALOR QUE SE EMPENHA PARA OCORRER DESPESAS COM SUPRIMENTO DE FUNDOS PARA A SERVIDORA ROSANGELA  VIEIRA DOS SANTOS, DE CONFORMIDADE COM A RESOLUÇÃO N. 02/2021 DE 28 DE JUNHO DE 2021.",
         "empenho": "96",
         "elemento": "30",
+        "natureza": "339030",
         "pago": 0.0,
         "empenhado": -6549.2
       },
@@ -4015,6 +4362,7 @@
         "descricao": "VALOR QUE SE EMPENHA PARA OCORRER DESPESAS COM SUPRIMENTO DE FUNDOS PARA A SERVIDORA ROSANGELA  VIEIRA DOS SANTOS, DE CONFORMIDADE COM A RESOLUÇÃO N. 02/2021 DE 28 DE JUNHO DE 2021.",
         "empenho": "96",
         "elemento": "30",
+        "natureza": "339030",
         "pago": 0.0,
         "empenhado": 6549.2
       },
@@ -4027,6 +4375,7 @@
         "descricao": "VALOR QUE SE EMPENHA PARA OCORRER DESPESAS COM SUPRIMENTO DE FUNDOS PARA A SERVIDORA ROSANGELA  VIEIRA DOS SANTOS, DE CONFORMIDADE COM A RESOLUÇÃO N. 02/2021 DE 28 DE JUNHO DE 2021.",
         "empenho": "97",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 0.0,
         "empenhado": -5549.2
       },
@@ -4039,6 +4388,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000006/26 - Ano Mod.: 2026 - Modalidade: DISPENSA ELETRÔNICA - Nº Mod.: 6 - Mod. Formatada: 6 - Aquisição de materiais de limpeza, higienização e copa",
         "empenho": "100",
         "elemento": "30",
+        "natureza": "339030",
         "pago": 0.0,
         "empenhado": 1100.0
       },
@@ -4051,6 +4401,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000006/26 - Ano Mod.: 2026 - Modalidade: DISPENSA ELETRÔNICA - Nº Mod.: 6 - Mod. Formatada: 6 - Aquisição de materiais de limpeza, higienização e copa",
         "empenho": "102",
         "elemento": "30",
+        "natureza": "339030",
         "pago": 0.0,
         "empenhado": 2269.2
       },
@@ -4063,6 +4414,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000006/26 - Ano Mod.: 2026 - Modalidade: DISPENSA ELETRÔNICA - Nº Mod.: 6 - Mod. Formatada: 6 - Aquisição de materiais de limpeza, higienização e copa",
         "empenho": "103",
         "elemento": "30",
+        "natureza": "339030",
         "pago": 0.0,
         "empenhado": 156.0
       },
@@ -4075,6 +4427,7 @@
         "descricao": "VALOR QUE SE EMPENHA P/ OCORRER DESPESAS COM 4 (QUATRO) DIÁRIAS, SENDO 3 C/ PERNOITE E 1 SEM PERNOITE, PARA A CIDADE DE CAMPO GRANDE, NOS DIAS 07, 08, 09, E 10 DE ABRIL DE 2026, PARA PARTICIPAR DO CUR",
         "empenho": "104",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 0.0,
         "empenhado": 3550.05
       },
@@ -4087,6 +4440,7 @@
         "descricao": "VALOR QUE SE EMPENHA P/ OCORRER DESPESAS COM 4 (QUATRO) DIÁRIAS, SENDO 3 C/ PERNOITE E 1 SEM PERNOITE, PARA A CIDADE DE CAMPO GRANDE, NOS DIAS 07, 08, 09, E 10 DE ABRIL DE 2026, PARA PARTICIPAR DO CUR",
         "empenho": "104",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 0.0,
         "empenhado": -3550.05
       },
@@ -4099,6 +4453,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000031/25 - Ano Mod.: 2025 - Modalidade: CM - INEXIGIBILIDADE - Nº Mod.: 8 - Mod. Formatada: 8 - Contratação da empresa CLESIO M",
         "empenho": "108",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 0.0,
         "empenhado": -1290.0
       },
@@ -4111,6 +4466,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000017/25 - Ano Mod.: 2025 - Modalidade: CM - INEXIGIBILIDADE - Nº Mod.: 5 - Mod. Formatada: 5 - Contratação da empresa KCM ASSE",
         "empenho": "119",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 0.0,
         "empenhado": 2780.0
       },
@@ -4123,6 +4479,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000017/25 - Ano Mod.: 2025 - Modalidade: CM - INEXIGIBILIDADE - Nº Mod.: 5 - Mod. Formatada: 5 - Contratação da empresa KCM ASSE",
         "empenho": "125",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 0.0,
         "empenhado": 1390.0
       },
@@ -4135,6 +4492,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000011/26 - Ano Mod.: 2026 - Modalidade: DISPENSA ELETRÔNICA - Nº Mod.: 10 - Mod. Formatada: 10 -  Contratação de empresa especializada para fornecime",
         "empenho": "132",
         "elemento": "30",
+        "natureza": "339030",
         "pago": 0.0,
         "empenhado": 23370.0
       },
@@ -4147,20 +4505,9 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000011/26 - Ano Mod.: 2026 - Modalidade: DISPENSA ELETRÔNICA - Nº Mod.: 10 - Mod. Formatada: 10 -  Contratação de empresa especializada para fornecime",
         "empenho": "132",
         "elemento": "30",
+        "natureza": "339030",
         "pago": 0.0,
         "empenhado": -23370.0
-      },
-      {
-        "data": "2026-06-26",
-        "fornecedor": "LIDER COMÉRCIO E DISTRIBUIÇÃO LTDA",
-        "cnpj": "40.582.188/0001-48",
-        "categoria": "Material de Consumo",
-        "valor": 0.0,
-        "descricao": "Pedido gerado a partir do resultado da Licitação: 000015/26 - Ano Mod.: 2026 - Modalidade: DISPENSA ELETRÔNICA - Nº Mod.: 12 - Mod. Formatada: 12 - Aquisição de materiais de limpeza e higienização, pa",
-        "empenho": "165",
-        "elemento": "30",
-        "pago": 0.0,
-        "empenhado": 7365.6
       },
       {
         "data": "2026-10-13",
@@ -4171,6 +4518,7 @@
         "descricao": "VALOR QUE SE EMPENHA PARA OCORRER DESPESAS COM SUPRIMENTO DE FUNDOS PARA A SERVIDORA ROSANGELA VIEIRA DOS\r\nSANTOS, DE CONFORMIDADE COM A RESOLUÇÃO N. 005/2025.",
         "empenho": "169",
         "elemento": "30",
+        "natureza": "339030",
         "pago": 0.0,
         "empenhado": -5437.8
       },
@@ -4183,6 +4531,7 @@
         "descricao": "VALOR QUE SE EMPENHA PARA OCORRER DESPESAS COM SUPRIMENTO DE FUNDOS PARA A SERVIDORA ROSANGELA VIEIRA DOS\r\nSANTOS, DE CONFORMIDADE COM A RESOLUÇÃO N. 005/2025.",
         "empenho": "170",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 0.0,
         "empenhado": -2700.3
       },
@@ -4195,20 +4544,9 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000029/25 - Ano Mod.: 2025 - Modalidade: CM - INEXIGIBILIDADE - Nº Mod.: 7 - Mod. Formatada: 7 - Contratação da empresa EFFICIEN",
         "empenho": "204",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 0.0,
         "empenhado": -1900.0
-      },
-      {
-        "data": "2026-10-14",
-        "fornecedor": "G.A.P. GESTAO, AVALIACAO E PERICIA PATRIMONIAL LTD",
-        "cnpj": "34.153.238/0001-79",
-        "categoria": "Outros Serviços de Terceiros — Pessoa Jurídica",
-        "valor": 0.0,
-        "descricao": "Pedido gerado a partir do resultado da Licitação: 000046/24 - Ano Mod.: 2024 - Modalidade: DISPENSA ELETRÔNICA - Nº Mod.: 29 - Mod. Formatada: 29 - Contratação de serviços Locação de impressoras e sca",
-        "empenho": "219",
-        "elemento": "39",
-        "pago": 0.0,
-        "empenhado": 8743.29
       },
       {
         "data": "2026-10-15",
@@ -4219,6 +4557,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000030/26 - Ano Mod.: 2026 - Modalidade: DISPENSA ELETRÔNICA - Nº Mod.: 23 - Mod. Formatada: 23 - Aquisição de placas em aço inox para inauguração de",
         "empenho": "220",
         "elemento": "31",
+        "natureza": "339031",
         "pago": 0.0,
         "empenhado": 2142.0
       },
@@ -4231,6 +4570,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000030/26 - Ano Mod.: 2026 - Modalidade: DISPENSA ELETRÔNICA - Nº Mod.: 23 - Mod. Formatada: 23 - Aquisição de placas em aço inox para inauguração de",
         "empenho": "221",
         "elemento": "30",
+        "natureza": "339030",
         "pago": 0.0,
         "empenhado": 830.0
       },
@@ -4243,6 +4583,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000031/26 - Ano Mod.: 2026 - Modalidade: ADESÃO A ATA DE REGISTRO DE PREÇOS - Nº Mod.: 1 - Mod. Formatada: 1 - adesão a Ata de R",
         "empenho": "260",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 0.0,
         "empenhado": 68700.0
       },
@@ -4255,6 +4596,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000026/26 - Ano Mod.: 2026 - Modalidade: DISPENSA ELETRÔNICA - Nº Mod.: 20 - Mod. Formatada: 20 - Contratação empresa especializada em Locação de reló",
         "empenho": "261",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 0.0,
         "empenhado": 800.0
       },
@@ -4267,6 +4609,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000027/26 - Ano Mod.: 2026 - Modalidade: DISPENSA ELETRÔNICA - Nº Mod.: 22 - Mod. Formatada: 22 - Aquisição de vasos sanitários, mictórios, pias, torn",
         "empenho": "271",
         "elemento": "30",
+        "natureza": "339030",
         "pago": 0.0,
         "empenhado": 4534.72
       },
@@ -4279,6 +4622,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000027/26 - Ano Mod.: 2026 - Modalidade: DISPENSA ELETRÔNICA - Nº Mod.: 22 - Mod. Formatada: 22 - Aquisição de vasos sanitários, mictórios, pias, torn",
         "empenho": "272",
         "elemento": "30",
+        "natureza": "339030",
         "pago": 0.0,
         "empenhado": 1029.6
       },
@@ -4291,6 +4635,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000014/26 - Ano Mod.: 2026 - Modalidade: CONCORRÊNCIA ELETRÔNICA - Nº Mod.: 1 - Mod. Formatada: 1 - Contratação de obra para execução da Construção de",
         "empenho": "273",
         "elemento": "51",
+        "natureza": "449051",
         "pago": 0.0,
         "empenhado": 28150.34
       },
@@ -4303,20 +4648,9 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000029/26 - Ano Mod.: 2026 - Modalidade: CONCORRÊNCIA ELETRÔNICA - Nº Mod.: 3 - Mod. Formatada: 3 - Contratação de empresa especializada para a implan",
         "empenho": "274",
         "elemento": "51",
+        "natureza": "449051",
         "pago": 0.0,
         "empenhado": 193999.99
-      },
-      {
-        "data": "2026-11-23",
-        "fornecedor": "JOAQUIM DO CARMO FRANCA LTDA",
-        "cnpj": "33.736.023/0001-18",
-        "categoria": "Outros Serviços de Terceiros — Pessoa Jurídica",
-        "valor": 0.0,
-        "descricao": "VALOR QUE SE EMPENHA PARA OCORRER DESPESAS COM  CURSOS PARA ADMINISTRAÇÃO PÚBLICA , COM CAPACITAÇÃO E TREINAMENTOS, PARA ESTA CÂMARA MUNICIPAL.",
-        "empenho": "276",
-        "elemento": "39",
-        "pago": 0.0,
-        "empenhado": 2980.0
       },
       {
         "data": "2026-11-25",
@@ -4327,6 +4661,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000028/26 - Ano Mod.: 2026 - Modalidade: DISPENSA ELETRÔNICA - Nº Mod.: 21 - Mod. Formatada: 21 - Contratação de empresa especializada em higienização",
         "empenho": "279",
         "elemento": "30",
+        "natureza": "339030",
         "pago": 0.0,
         "empenhado": 460.0
       },
@@ -4339,6 +4674,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000028/26 - Ano Mod.: 2026 - Modalidade: DISPENSA ELETRÔNICA - Nº Mod.: 21 - Mod. Formatada: 21 - Contratação de empresa especializada em higienização",
         "empenho": "280",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 0.0,
         "empenhado": 150.0
       },
@@ -4351,6 +4687,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000032/26 - Ano Mod.: 2026 - Modalidade: DISPENSA ELETRÔNICA - Nº Mod.: 24 - Mod. Formatada: 24 - Contratação de prestação de serviços de seguro veicu",
         "empenho": "281",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 0.0,
         "empenhado": 1500.0
       },
@@ -4363,20 +4700,9 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000023/26 - Ano Mod.: 2026 - Modalidade: DISPENSA ELETRÔNICA - Nº Mod.: 18 - Mod. Formatada: 18 - Contratação de serviços de lavagem de veículo, para",
         "empenho": "282",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 0.0,
         "empenhado": 960.0
-      },
-      {
-        "data": "2026-11-30",
-        "fornecedor": "EMPORIO EVENTUALL LTDA",
-        "cnpj": "49.286.066/0001-89",
-        "categoria": "Outros Serviços de Terceiros — Pessoa Jurídica",
-        "valor": 0.0,
-        "descricao": "Pedido gerado a partir do resultado da Licitação: 000011/26 - Ano Mod.: 2026 - Modalidade: DISPENSA ELETRÔNICA - Nº Mod.: 10 - Mod. Formatada: 10 -  Contratação de empresa especializada para fornecime",
-        "empenho": "283",
-        "elemento": "39",
-        "pago": 0.0,
-        "empenhado": 8646.9
       },
       {
         "data": "2026-11-30",
@@ -4387,6 +4713,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000022/26 - Ano Mod.: 2026 - Modalidade: CM - INEXIGIBILIDADE - Nº Mod.: 5 - Mod. Formatada: 5 - Contratação da empresa JOAQUIM",
         "empenho": "284",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 0.0,
         "empenhado": 4470.0
       },
@@ -4399,6 +4726,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000033/26 - Ano Mod.: 2026 - Modalidade: DISPENSA ELETRÔNICA - Nº Mod.: 25 - Mod. Formatada: 25 - Aquisição de pia/lavatório, visando atender às neces",
         "empenho": "289",
         "elemento": "30",
+        "natureza": "339030",
         "pago": 0.0,
         "empenhado": 3916.0
       }
@@ -4406,5 +4734,6 @@
   },
   "naoVerificado": {
     "verbaIndenizatoria": "não verificado: no portal desta câmara não há empenho de indenização (elemento 3.3.90.93) pago a vereador; se a câmara paga verba indenizatória, ela não aparece separada por vereador"
-  }
+  },
+  "entidadeConfirmada": "Câmara Municipal de Brasilândia; 9 de 9 vereadores eleitos em 2024 (TSE)"
 }
