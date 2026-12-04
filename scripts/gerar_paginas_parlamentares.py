@@ -298,6 +298,22 @@ footer a{color:var(--ink-soft)}
 @media(max-width:640px){.page{padding:0 16px}.perfil img,.perfil .ini{width:72px;height:72px}td,th{padding:7px 8px}}"""
 
 
+# Tag do GA4 (mesma da capa), com o modo de consentimento: sem cookies até o visitante aceitar. Toda página gerada usa
+# esta constante (04/12/2026: as páginas-aviso de deputados de outros estados estavam sem; tests/test_tag_ga.py reprova página sem)
+GA_ID = "G-D3SHQ303HR"
+GA_TAG = f"""<!-- Google tag (gtag.js) — Modo de consentimento: sem cookies até o visitante aceitar -->
+<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){{dataLayer.push(arguments);}}
+  var _ok; try {{ _ok = localStorage.getItem("cofre-cookies") === "sim"; }} catch (e) {{ _ok = false; }}
+  gtag("consent", "default", {{ analytics_storage: _ok ? "granted" : "denied", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" }});
+  gtag("js", new Date());
+  gtag("config", "{GA_ID}", {{ anonymize_ip: true }});
+</script>
+"""
+
+
 def cabecalho(titulo, descricao, url, imagem, jsonld, tipo="profile"):
     img = imagem or f"{SITE}/og-image.png"
     if img.startswith("/"):
@@ -305,17 +321,7 @@ def cabecalho(titulo, descricao, url, imagem, jsonld, tipo="profile"):
     return f"""<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<!-- Google tag (gtag.js) — Modo de consentimento: sem cookies até o visitante aceitar -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-D3SHQ303HR"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){{dataLayer.push(arguments);}}
-  var _ok; try {{ _ok = localStorage.getItem("cofre-cookies") === "sim"; }} catch (e) {{ _ok = false; }}
-  gtag("consent", "default", {{ analytics_storage: _ok ? "granted" : "denied", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" }});
-  gtag("js", new Date());
-  gtag("config", "G-D3SHQ303HR", {{ anonymize_ip: true }});
-</script>
-<meta charset="UTF-8"/>
+{GA_TAG}<meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>{e(titulo)}</title>
 <meta name="description" content="{e(descricao)}"/>
@@ -802,7 +808,7 @@ def pagina_outro_estado(d):
     return f"""<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8"/>
+{GA_TAG}<meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <meta name="robots" content="noindex, follow"/>
 <title>{e(d['nome'])} — fora da cobertura do Cofre Aberto MS</title>
