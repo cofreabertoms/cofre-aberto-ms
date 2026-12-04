@@ -1,7 +1,7 @@
 {
   "cidade": "Itaporã",
-  "ultimaAtualizacao": "2026-12-03T00:37:24",
-  "fonte": "Portal Transparência Fiorilli (transparencia.itapora.ms.gov.br) — Dados Abertos — 2026-12-03T00:37:24",
+  "ultimaAtualizacao": "2026-12-04T00:37:24",
+  "fonte": "Portal Transparência Fiorilli (transparencia.itapora.ms.gov.br) — Dados Abertos — 2026-12-04T00:37:24",
   "sistema": "Fiorilli SCPI 9.0",
   "portalOficial": "https://camaraitapora.ms.gov.br/",
   "temDadosFinanceiros": true,
@@ -1316,17 +1316,20 @@
     }
   ],
   "despesasInstitucionais": {
-    "totalGeral": 6863615.1,
+    "totalGeral": 6892396.87,
     "totalNotas": 433,
+    "entidadeNosRegistros": [
+      "CAMARA MUNICIPAL DE ITAPORÃ"
+    ],
     "porCategoria": {
       "Vencimentos e Vantagens Fixas — Pessoal Civil": 3776570.95,
       "Diárias — Civil": 751412.75,
-      "Outros Serviços de Terceiros — Pessoa Jurídica": 733988.07,
+      "Outros Serviços de Terceiros — Pessoa Jurídica": 736080.07,
       "Obrigações Patronais": 644115.97,
-      "Serviços de Consultoria": 419459.5,
+      "Serviços de Consultoria": 435431.4,
       "Serviços de Tecnologia da Informação": 218102.02,
-      "Aporte para Cobertura de Déficit Atuarial do RPPS": 110161.37,
-      "Material de Consumo": 104475.38,
+      "Aporte para Cobertura de Déficit Atuarial do RPPS": 120176.04,
+      "Material de Consumo": 105178.58,
       "Equipamentos e Material Permanente": 55410.0,
       "Elemento 03": 29919.09,
       "Auxílio-Alimentação": 20000.0
@@ -1341,6 +1344,7 @@
         "descricao": "REFERENTE VENCIMENTOS DOS FUNCIONÁRIOS EFETIVOS DESTE LEGISLATIVO MUNICIPAL CORRESPONDENTE AO MESES DE JANEIRO A DEZEMBRO/2026.",
         "empenho": "2",
         "elemento": "11",
+        "natureza": "319011",
         "pago": 1448633.15,
         "empenhado": 1610000.0
       },
@@ -1353,6 +1357,7 @@
         "descricao": "REFERENTE SUBSIDIOS DOS VEREADORES CORRESPONDENTE AOS MESES DE JANEIRO A DEZEMBRO/2026.",
         "empenho": "1",
         "elemento": "11",
+        "natureza": "319011",
         "pago": 1319697.39,
         "empenhado": 1491831.77
       },
@@ -1365,6 +1370,7 @@
         "descricao": "REFERENTE SALÁRIOS DOS FUNCIONÁRIOS COMISSIONADOS DESTE LEGISLATIVO MUNICIPAL CORRESPONDENTE AOS MESES DE JANEIRO A DEZEMBRO/2026.",
         "empenho": "3",
         "elemento": "11",
+        "natureza": "319011",
         "pago": 1008240.41,
         "empenhado": 1050000.0
       },
@@ -1377,6 +1383,7 @@
         "descricao": "REFERENTE RECOLHIMENTO CONTRIBUIÇÃO PATRONAL INSS EXERCICIO 2026.",
         "empenho": "65",
         "elemento": "13",
+        "natureza": "319013",
         "pago": 422298.34,
         "empenhado": 470000.0
       },
@@ -1389,6 +1396,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000015/22 - Ano Mod.: 2022 - Modalidade: TOMADA DE PREÇOS - Nº Mod.: 1 - Mod. Formatada: 1 - Contratação de Agência de Publicidade e Propaganda para p",
         "empenho": "66",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 300422.05,
         "empenhado": 334936.48
       },
@@ -1401,6 +1409,7 @@
         "descricao": "REFERENTE CONTRIBUIÇÃO PATRONAL ITAPREV DOS FUNCIONÁRIO EFETIVOS DESTE LEGISLATIVO MUNCIIPAL CORRESPONDENTE AO EXERCICIO 2026.",
         "empenho": "30",
         "elemento": "13",
+        "natureza": "319113",
         "pago": 188511.98,
         "empenhado": 250000.0
       },
@@ -1413,6 +1422,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000018/22 - Ano Mod.: 2022 - Modalidade: INEXIGIBILIDADE - Nº Mod.: 2 - Mod. Formatada: 2 - Contratação de empresa de tecnologia da informação para fo",
         "empenho": "12",
         "elemento": "40",
+        "natureza": "339040",
         "pago": 156902.02,
         "empenhado": 171165.84
       },
@@ -1425,6 +1435,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000002/23 - Ano Mod.: 2023 - Modalidade: INEXIGIBILIDADE - Nº Mod.: 1 - Mod. Formatada: 001 - A contratação de escritório de advocacia para prestação",
         "empenho": "54",
         "elemento": "35",
+        "natureza": "339035",
         "pago": 120000.0,
         "empenhado": 132000.0
       },
@@ -1437,8 +1448,22 @@
         "descricao": "REFERENTE APORTE PARA COBERTURA DO DEFICIT ATUARIAL DO RPPS 2026.",
         "empenho": "9",
         "elemento": "97",
+        "natureza": "339197",
         "pago": 106000.0,
         "empenhado": 106000.0
+      },
+      {
+        "data": "2026-06-03",
+        "fornecedor": "JORGE PESSOA FILHO SOCIEDADE INDIVIDUAL DE ADVOCAC",
+        "cnpj": "59.453.804/0001-99",
+        "categoria": "Serviços de Consultoria",
+        "valor": 95831.4,
+        "descricao": "Pedido gerado a partir do resultado da Licitação: 000015/25 - Ano Mod.: 2025 - Modalidade: INEXIGIBILIDADE - Nº Mod.: 3 - Mod. Formatada: 3 - Contratação de escritório de advocacia de notória especial",
+        "empenho": "180",
+        "elemento": "35",
+        "natureza": "339035",
+        "pago": 95831.4,
+        "empenhado": 191662.8
       },
       {
         "data": "2026-01-05",
@@ -1449,20 +1474,9 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000015/25 - Ano Mod.: 2025 - Modalidade: INEXIGIBILIDADE - Nº Mod.: 3 - Mod. Formatada: 3 - Contratação de escritório de advocacia de notória especial",
         "empenho": "15",
         "elemento": "35",
+        "natureza": "339035",
         "pago": 91800.0,
         "empenhado": 91800.0
-      },
-      {
-        "data": "2026-06-03",
-        "fornecedor": "JORGE PESSOA FILHO SOCIEDADE INDIVIDUAL DE ADVOCAC",
-        "cnpj": "59.453.804/0001-99",
-        "categoria": "Serviços de Consultoria",
-        "valor": 79859.5,
-        "descricao": "Pedido gerado a partir do resultado da Licitação: 000015/25 - Ano Mod.: 2025 - Modalidade: INEXIGIBILIDADE - Nº Mod.: 3 - Mod. Formatada: 3 - Contratação de escritório de advocacia de notória especial",
-        "empenho": "180",
-        "elemento": "35",
-        "pago": 79859.5,
-        "empenhado": 191662.8
       },
       {
         "data": "2026-07-10",
@@ -1473,6 +1487,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000011/26 - Ano Mod.: 2026 - Modalidade: INEXIGIBILIDADE - Nº Mod.: 1 - Mod. Formatada: 1 - CONTRATAÇÃO DE PRESTAÇÃO DE SERVIÇOS TÉCNICOS ESPECIALIZAD",
         "empenho": "242",
         "elemento": "35",
+        "natureza": "339035",
         "pago": 71880.0,
         "empenhado": 215640.0
       },
@@ -1485,6 +1500,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000020/25 - Ano Mod.: 2025 - Modalidade: DISPENSA - Nº Mod.: 8 - Mod. Formatada: 8 - CONTRATAÇÃO DE EMPRESA ESPECIALIZADA EM TECNOLOGIA DA INFORMAÇÃO",
         "empenho": "23",
         "elemento": "40",
+        "natureza": "339040",
         "pago": 46980.0,
         "empenhado": 52200.0
       },
@@ -1497,6 +1513,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000008/25 - Ano Mod.: 2025 - Modalidade: INEXIGIBILIDADE - Nº Mod.: 2 - Mod. Formatada: 2 - CONTRATAÇÃO DE ESCRITÓRIO DE ADVOCACIA ESPECIALIZADA PARA",
         "empenho": "14",
         "elemento": "35",
+        "natureza": "339035",
         "pago": 43920.0,
         "empenhado": 43920.0
       },
@@ -1509,6 +1526,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000025/23 - Ano Mod.: 2023 - Modalidade: DISPENSA - Nº Mod.: 16 - Mod. Formatada: 16 - CONTRATAÇÃO DE EMPRESA PARA LOCAÇÃO DE MÁQUINAS COPIADORAS E IM",
         "empenho": "13",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 35154.68,
         "empenhado": 49860.0
       },
@@ -1521,6 +1539,7 @@
         "descricao": "REFERENTE RECOLHIMENTO CONTRIBUIÇÃO PATRONAL INSS COMPETÊNCIA JANEIRO/26.",
         "empenho": "33",
         "elemento": "13",
+        "natureza": "319013",
         "pago": 33305.65,
         "empenhado": 33305.65
       },
@@ -1533,6 +1552,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000014/26 - Ano Mod.: 2026 - Modalidade: DISPENSA - Nº Mod.: 9 - Mod. Formatada: 9 - AQUISIÇÃO DE EQUIPAMENTOS DE INFORMÁTICA E ELETRÔNICOS DESTINADOS",
         "empenho": "370",
         "elemento": "52",
+        "natureza": "449052",
         "pago": 33220.0,
         "empenhado": 33220.0
       },
@@ -1545,6 +1565,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000005/26 - Ano Mod.: 2026 - Modalidade: DISPENSA - Nº Mod.: 1 - Mod. Formatada: 1 - AQUISIÇÃO DE GÊNEROS ALIMENTÍCIOS PARA ATENDER ÀS DEMANDAS DA CÂM",
         "empenho": "167",
         "elemento": "30",
+        "natureza": "339030",
         "pago": 30892.5,
         "empenhado": 46158.27
       },
@@ -1557,6 +1578,7 @@
         "descricao": "REFERENTE PENSÃO CONFORME  LEI MUNICIPAL Nº 272 DE 03 DE JUNHO DE 1998, REFERENTE MES DE JANEIRO A 13º SALARIO/2023.",
         "empenho": "4",
         "elemento": "03",
+        "natureza": "319003",
         "pago": 29919.09,
         "empenhado": 35000.0
       },
@@ -1569,6 +1591,7 @@
         "descricao": "REFERENTE 11 INSCRIÇÕES PARA PARTICIPAÇÃO NO SEMINÁRIO DE CAPACITAÇÃO DO PODER LEGISLATIVO MUNICIPAL A SER REALIZADO NOS DIAS 06 A 10 DE JULHO DE 2026 EM FOZ DO IGUAÇU-PR.",
         "empenho": "234",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 27390.0,
         "empenhado": 27390.0
       },
@@ -1581,6 +1604,7 @@
         "descricao": "REFERENTE 10 INSCRIÇÕES PARA PARTICIPAÇÃO NO CICLO DE PALESTRAS DO PODER LEGISLATIVO MUNICIPAL, REALIZADO NOS DIAS 10 A 13 DE NOVEMBRO DE 2026  EM FOZ DO IGUAÇU-PR.",
         "empenho": "387",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 24900.0,
         "empenhado": 24900.0
       },
@@ -1593,6 +1617,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000009/23 - Ano Mod.: 2023 - Modalidade: DISPENSA - Nº Mod.: 312 - Mod. Formatada: 312 - AQUISIÇÃO MATERIAL DE EXPEDIENTE",
         "empenho": "169",
         "elemento": "30",
+        "natureza": "339030",
         "pago": 24341.95,
         "empenhado": 39286.8
       },
@@ -1605,6 +1630,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000008/26 - Ano Mod.: 2026 - Modalidade: DISPENSA - Nº Mod.: 3 - Mod. Formatada: 3 - CONTRATAÇÃO DE EMPRESA ESPECIALIZADA PARA PRESTAÇÃO DE SERVIÇOS D",
         "empenho": "179",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 20490.0,
         "empenhado": 32060.0
       },
@@ -1617,6 +1643,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000019/25 - Ano Mod.: 2025 - Modalidade: DISPENSA - Nº Mod.: 6 - Mod. Formatada: 6 - CONTRATAÇÃO DE EMPRESA ESPECIALIZADA NA PRESTAÇÃO DE SERVIÇOS GRÁ",
         "empenho": "53",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 20240.0,
         "empenhado": 20240.0
       },
@@ -1629,6 +1656,7 @@
         "descricao": "REFERENTE AUXILIO ALIMENTAÇÃO CONCEDIDO AOS FUNCIONÁRIOS EFETIVOS DESTE LEGISLATIVO MUNICIPAL.",
         "empenho": "262",
         "elemento": "46",
+        "natureza": "339046",
         "pago": 20000.0,
         "empenhado": 30000.0
       },
@@ -1641,6 +1669,7 @@
         "descricao": "REFERENTE 18 INSCRIÇÕES  PARA PARTICIPAÇÃO NO SEMINÁRIO DO LEGISLATIVO E EXECUTIVO MUNICIPAL A SER REALIZADO NOS DIAS 10 A 12 DE JUNHO DE 2026 EM PONTA PORÃ-MS.",
         "empenho": "201",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 17820.0,
         "empenhado": 17820.0
       },
@@ -1653,6 +1682,7 @@
         "descricao": "REFERENTE SERVIÇOS PRESTADOS NO FORNECIMENTO DE ENERGIA ELETRICA PARA O PREDIO DESTE LEGISLATIVO MUNICIPAL.",
         "empenho": "7",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 15000.0,
         "empenhado": 15000.0
       },
@@ -1665,8 +1695,22 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000009/25 - Ano Mod.: 2025 - Modalidade: DISPENSA - Nº Mod.: 1 - Mod. Formatada: 1 - AQUISIÇÃO DE GÊNEROS ALIMENTÍCIOS.",
         "empenho": "16",
         "elemento": "30",
+        "natureza": "339030",
         "pago": 14521.71,
         "empenhado": 14521.71
+      },
+      {
+        "data": "2026-11-03",
+        "fornecedor": "ITAPREV",
+        "cnpj": "12.694.921/0001-80",
+        "categoria": "Aporte para Cobertura de Déficit Atuarial do RPPS",
+        "valor": 14176.04,
+        "descricao": "REFERENTE COMPLEMENTO DO EMPENHO Nº 9, REFERENTE APO9RTE PARA COBERTURA DO DEFICIT ATUARIAL DO RPPS 2026.",
+        "empenho": "363",
+        "elemento": "97",
+        "natureza": "339197",
+        "pago": 14176.04,
+        "empenhado": 14176.04
       },
       {
         "data": "2026-03-05",
@@ -1677,6 +1721,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO TÉCNICO PARA O LEGISLATIVO EM MOVIMENTO COM OS SEGUINTES TEMAS: 1- PRODUÇÃO LEGISLATIVA DO CONGRESSO NACIONAL EM 2025/2026 QUE PODE INFLUENCIA",
         "empenho": "78",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 13350.0,
         "empenhado": 13350.0
       },
@@ -1689,6 +1734,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000002/23 - Ano Mod.: 2023 - Modalidade: INEXIGIBILIDADE - Nº Mod.: 1 - Mod. Formatada: 001 - A contratação de escritório de advocacia para prestação",
         "empenho": "18",
         "elemento": "35",
+        "natureza": "339035",
         "pago": 12000.0,
         "empenhado": 12000.0
       },
@@ -1701,6 +1747,7 @@
         "descricao": "REFERENTE TARIFAS DE TRANSFERÊNCIAS BANCÁRIAS DA CONTA Nº 19616- 9 DO BANCO DO BRASIL S/A PERTENCENTE A ESTE LEGISLATIVO MUNICIPAL.",
         "empenho": "29",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 11907.56,
         "empenhado": 15000.0
       },
@@ -1713,6 +1760,7 @@
         "descricao": "REFERENTE 13 INSCRIÇÕES PARA PARTICIPAÇÃO NO CURSO PARA CONHECIMENTO E ATUALIZAÇÃO DE ATIVIDADES LEGISLATIVAS A SER REALIZADO NOS DIAS 22 A 24 DE ABRIL DE 2026 COM OS SEGUINTES TEMAS: 1- COMO FICAM AS",
         "empenho": "133",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 11570.0,
         "empenhado": 11570.0
       },
@@ -1725,6 +1773,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000005/24 - Ano Mod.: 2024 - Modalidade: DISPENSA - Nº Mod.: 1 - Mod. Formatada: 1 - CONTRATAÇÃO DE EMPRESA PARA PRESTAÇÃO DE SERVIÇOS DE LIMPEZA, INS",
         "empenho": "26",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 11226.51,
         "empenhado": 11226.51
       },
@@ -1737,6 +1786,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000009/23 - Ano Mod.: 2023 - Modalidade: DISPENSA - Nº Mod.: 312 - Mod. Formatada: 312 - AQUISIÇÃO MATERIAL DE EXPEDIENTE",
         "empenho": "19",
         "elemento": "30",
+        "natureza": "339030",
         "pago": 10986.05,
         "empenhado": 20806.55
       },
@@ -1749,6 +1799,7 @@
         "descricao": "REFERENTE 11 INSCRIÇÕES PARA PARTICIPAÇÃO PARA TREINAMENTO E APERFEIÇOAMENTO DE PESSOAL PROMOVIDO PELA UCV/MS.",
         "empenho": "121",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 10967.0,
         "empenhado": 10967.0
       },
@@ -1761,6 +1812,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000006/26 - Ano Mod.: 2026 - Modalidade: DISPENSA - Nº Mod.: 2 - Mod. Formatada: 2 - CONTRATAÇÃO DE EMPRESA ESPECIALIZADA PARA A PRESTAÇÃO DE SERVIÇOS",
         "empenho": "171",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 10943.24,
         "empenhado": 12726.56
       },
@@ -1773,6 +1825,7 @@
         "descricao": "REFERENTE 11 INSCRIÇÕES  PARA PARTICIPACAO NO CURSO LEGISLATIVO ATUANTE E COERENTE NO MUNICIPIO , A SER REALIZADO NOS DIAS 23, 24 E 25 DE SETEMBRO DE 2026, COM OS SEGUINTES TEMAS: 1.CONHECA E PROMOVA",
         "empenho": "325",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 10890.0,
         "empenhado": 10890.0
       },
@@ -1785,6 +1838,7 @@
         "descricao": "REFERENTE 10 INSCRIÇÕES  PARA PARTICIPAÇÃO NO SEMINÁRIO DE CAPACITAÇÃO LEGISLATIVO 2026 A SER REALIZADO NOS DIAS 03 A 06 DE FEVEREIRO NO AUDITÓRIO DA ESCOEX NO TCE/MS EM CAMPO GRANDE-MS.",
         "empenho": "43",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 9900.0,
         "empenhado": 9900.0
       },
@@ -1797,6 +1851,7 @@
         "descricao": "PARTICIPACAO NO CURSO LEGISLATIVO PRESENTE E ATUANTE NO MUNICIPIO , A SER REALIZADO NOS DIAS 09, 10 E 11 DE SETEMBRO DE 2026, COM OS SEGUINTES TEMAS:|1. AS EMENDAS PIX NA LOA 2027 E O SISTEMA DE RASTR",
         "empenho": "308",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 9900.0,
         "empenhado": 9900.0
       },
@@ -1809,6 +1864,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000014/26 - Ano Mod.: 2026 - Modalidade: DISPENSA - Nº Mod.: 9 - Mod. Formatada: 9 - AQUISIÇÃO DE EQUIPAMENTOS DE INFORMÁTICA E ELETRÔNICOS DESTINADOS",
         "empenho": "369",
         "elemento": "52",
+        "natureza": "449052",
         "pago": 9300.0,
         "empenhado": 9300.0
       },
@@ -1821,6 +1877,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000028/25 - Ano Mod.: 2025 - Modalidade: DISPENSA - Nº Mod.: 10 - Mod. Formatada: 10 - CONTRATAÇÃO DE EMPRESA ESPECIALIZADA EM PRESTAÇÃO DE SERVIÇOS D",
         "empenho": "80",
         "elemento": "40",
+        "natureza": "339040",
         "pago": 9000.0,
         "empenhado": 12000.0
       },
@@ -1833,6 +1890,7 @@
         "descricao": "REFERENTE 08 INSCRIÇÕES PARA PARTICIPAÇÃO NO CURSO LEGISLATIVO INTELIGENTE E COERENTE A SER REALIZADO NOS DIA 26 A 28 DE AGOSTO DE 2026 EM CAMPO GRANDE-MS COM OS SEGUINTES TEMAS: 1-MECANISMOS LEGAIS Q",
         "empenho": "294",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 8910.0,
         "empenhado": 8910.0
       },
@@ -1845,6 +1903,7 @@
         "descricao": "REFERENTE  09 INSCRIÇÕES PARA PARTICIPACAO NO CURSO LEGISLATIVOFORTE E ATUANTE NO MUNICIPIO , A SER REALIZADO NOS DIAS 05, 06, 07, 08 E 09 DE OUTUBRO DE 2026, COM OS SEGUINTES TEMAS: .|1. LIDERANCA OR",
         "empenho": "342",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 8910.0,
         "empenhado": 8910.0
       },
@@ -1857,6 +1916,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPACAO NO CURSO LEGISLATIVO TRANSPARENTE E COMPETENTE , A SER REALIZADO NOS DIAS 25, 26 E 27 DE NOVEMBRO DE 2026, COM OS SEGUINTES TEMAS:|1. BASE JURIDICA DAS",
         "empenho": "410",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 8910.0,
         "empenhado": 8910.0
       },
@@ -1869,6 +1929,7 @@
         "descricao": "REFERENTE 10 INSCRIÇÕES  PARA PARTICIPAÇÃO N CURSO DE QUALIFICAÇÃO, CONHECIMENTO E ATUALIZAÇÃO DAS ATIVIDADES LEGISLATIVAS A SER REALIZADO NOS DIAS 19 A 21 DE MAIO DE 2026 EM CAMPO GRANDE-MS COM OS SE",
         "empenho": "168",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 8900.0,
         "empenhado": 8900.0
       },
@@ -1881,6 +1942,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000012/26 - Ano Mod.: 2026 - Modalidade: DISPENSA - Nº Mod.: 6 - Mod. Formatada: 6 - CONTRATAÇÃO DE EMPRESA ESPECIALIZADA PARA A AQUISIÇÃO MESA DE SOM",
         "empenho": "250",
         "elemento": "52",
+        "natureza": "449052",
         "pago": 8900.0,
         "empenhado": 8900.0
       },
@@ -1893,6 +1955,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000018/25 - Ano Mod.: 2025 - Modalidade: DISPENSA - Nº Mod.: 5 - Mod. Formatada: 5 - AQUISIÇÃO DE GÊNEROS ALIMENTÍCIOS PARA COFFE BREAK.",
         "empenho": "22",
         "elemento": "30",
+        "natureza": "339030",
         "pago": 8459.04,
         "empenhado": 39832.43
       },
@@ -1905,6 +1968,7 @@
         "descricao": "REFERENTE 09 INSCRIÇÕES PARA PARTICIPAÇÃO NO TREINAMENTO EM DESENVOLVIMENTO PROFISSIONAL E GERENCIAL A SER REALIZADO NOS DIAS 28 A 31 DE JULHO DE 2026 EM CAMPO GRANDE-MS.",
         "empenho": "261",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 8010.0,
         "empenhado": 8010.0
       },
@@ -1917,6 +1981,7 @@
         "descricao": "REFERENTE 09 INSCRIÇÕES PARA PARTICIPACAO NO CURSO LEGISLATIVO ATUANTE E COERENTE NO MUNICIPIO , A SER REALIZADO NOS DIAS 21, 22 E 23 DEOUTUBRO DE 2026, COM OS SEGUINTES TEMAS:|1. ATUALIZACOES LEGISLA",
         "empenho": "358",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 7920.0,
         "empenhado": 7920.0
       },
@@ -1929,6 +1994,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIARIAS PARA PARTICIPACAO NO CURSO LEGISLATIVO FORTE, ATIVO E RESILIENTE A SER REALIZADO NOS DIAS 16, 17, 18 E 19 DE NOVEMBRO DE 2026, COM OS SEGUINTES TEMAS:|1. PORQUE O PROFES",
         "empenho": "396",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 7920.0,
         "empenhado": 7920.0
       },
@@ -1941,6 +2007,7 @@
         "descricao": "REFERENTE 8 INSCRIÇÕES PARA PARTICIPAÇÃO NO CURSO PARA CONHECIMENTO DAS ATIVIDADES LEGISLATIVAS, A SER REALIZADO NOS DIAS 18 A 20 DE MARÇO DE 2026 EM CAMPO GRANDE-MS, COM OS SEGUINTES TEMAS: 1-ESTUDAN",
         "empenho": "90",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 7120.0,
         "empenhado": 7120.0
       },
@@ -1953,6 +2020,7 @@
         "descricao": "REFERENTE 08 INSCRIÇÕES  PARA PARTICIPAÇÃO NO CURSO LEGISLATIVO INTELIGENTE E COERENTE A SER REALIZADO NOS DIAS 04 A 06 DE AGOSTO DE 2026 EM CAMPO GRANDE-MS COM OS SEGUINTES TEMAS: 1- TERCEIRIZAÇÃO NO",
         "empenho": "271",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 7120.0,
         "empenhado": 7120.0
       },
@@ -1965,6 +2033,7 @@
         "descricao": "REFERENTE 08 INCRIÇÕES PARA PARTICIPAÇÃO NO CURSO LEGISLATIVO INTELIGENTE E OPERANTE A SER REALIZADO NOS DIAS 12 A 14 DE AGOSTO DE 2026 EM CAMPO GRANDE-MS COM OS SEGUINTES TEMAS: 1- OS NOVOS DESAFIOS",
         "empenho": "280",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 7120.0,
         "empenhado": 7120.0
       },
@@ -1977,6 +2046,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000007/23 - Ano Mod.: 2023 - Modalidade: DISPENSA - Nº Mod.: 3 - Mod. Formatada: 3 - CONTRATAÇÃO DE EMPRESA ESPECIALIZADA PARA PRESTAÇÃO DE SERVIÇOS D",
         "empenho": "21",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 7110.0,
         "empenhado": 9480.0
       },
@@ -1989,6 +2059,7 @@
         "descricao": "REFERENTE 07 INSCRIÇÕES  PARA PARTICIPAÇÃO NO CURSO PARA CONHECIMENTO E ATUALIZAÇÃO DAS ATIVIDADES LEGISLATIVAS, A SER REALIZADO NOS DIAS 13 A 15 DE MAIO DE 2026 EM CAMPO GRANDE-MS COM OS SEGUINTES TE",
         "empenho": "156",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 6230.0,
         "empenhado": 6230.0
       },
@@ -2001,6 +2072,7 @@
         "descricao": "REFERENTE 7 INSCRIÇÕES PARA PARTICIPAÇÃO NO CURSO LEGISLATIVO MUNICIPAL ATIVO E PARTICIPATIVO A SER REALIZADO NOS DIAS 17 A 19 DE JUNHO DE 2026 EM CAMPO GRANDE-MS COM OS SEGUINTES TEMAS: 1- BUSCANDO R",
         "empenho": "211",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 6230.0,
         "empenhado": 6230.0
       },
@@ -2013,6 +2085,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000011/25 - Ano Mod.: 2025 - Modalidade: DISPENSA - Nº Mod.: 2 - Mod. Formatada: 2 - AQUISIÇÃO DE PRODUTOS DE HIGIENE, LIMPEZA, COPA E COZINHA.",
         "empenho": "237",
         "elemento": "30",
+        "natureza": "339030",
         "pago": 6197.99,
         "empenhado": 16711.64
       },
@@ -2025,6 +2098,7 @@
         "descricao": "REFERENTE 06 INSCRIÇÕES  PARA PARTICIPACAO NO CURSO LEGISLATIVO ATUANTE E COERENTE NO MUNICIPIO , A SER REALIZADO NOS DIAS 16, 17 E 18 DE SETEMBRO DE2026, COM OS SEGUINTES TEMAS:|1. RIGOR COM GASTOS D",
         "empenho": "317",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 5940.0,
         "empenhado": 5940.0
       },
@@ -2037,6 +2111,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTIFICPAÇÃO NO CICLO DE PALESTRAS DO PODER LEGISLATIVO MUNICIPAL, A SER REALIZADO NOS DIAS 10 A 13 DE NOVEMBRO DE 2026 EM FOZ DO IGUAÇU-PR.",
         "empenho": "374",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 5696.25,
         "empenhado": 5696.25
       },
@@ -2049,6 +2124,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTIFICPAÇÃO NO CICLO DE PALESTRAS DO PODER LEGISLATIVO MUNICIPAL, A SER REALIZADO NOS DIAS 10 A 13 DE NOVEMBRO DE 2026 EM FOZ DO IGUAÇU-PR.",
         "empenho": "375",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 5696.25,
         "empenhado": 5696.25
       },
@@ -2061,6 +2137,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTIFICPAÇÃO NO CICLO DE PALESTRAS DO PODER LEGISLATIVO MUNICIPAL, A SER REALIZADO NOS DIAS 10 A 13 DE NOVEMBRO DE 2026 EM FOZ DO IGUAÇU-PR.",
         "empenho": "376",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 5696.25,
         "empenhado": 5696.25
       },
@@ -2073,6 +2150,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTIFICPAÇÃO NO CICLO DE PALESTRAS DO PODER LEGISLATIVO MUNICIPAL, A SER REALIZADO NOS DIAS 10 A 13 DE NOVEMBRO DE 2026 EM FOZ DO IGUAÇU-PR.",
         "empenho": "377",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 5696.25,
         "empenhado": 5696.25
       },
@@ -2085,6 +2163,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTIFICPAÇÃO NO CICLO DE PALESTRAS DO PODER LEGISLATIVO MUNICIPAL, A SER REALIZADO NOS DIAS 10 A 13 DE NOVEMBRO DE 2026 EM FOZ DO IGUAÇU-PR.",
         "empenho": "378",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 5696.25,
         "empenhado": 5696.25
       },
@@ -2097,6 +2176,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTIFICPAÇÃO NO CICLO DE PALESTRAS DO PODER LEGISLATIVO MUNICIPAL, A SER REALIZADO NOS DIAS 10 A 13 DE NOVEMBRO DE 2026 EM FOZ DO IGUAÇU-PR.",
         "empenho": "379",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 5696.25,
         "empenhado": 5696.25
       },
@@ -2109,6 +2189,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTIFICPAÇÃO NO CICLO DE PALESTRAS DO PODER LEGISLATIVO MUNICIPAL, A SER REALIZADO NOS DIAS 10 A 13 DE NOVEMBRO DE 2026 EM FOZ DO IGUAÇU-PR.",
         "empenho": "380",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 5696.25,
         "empenhado": 5696.25
       },
@@ -2121,6 +2202,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO SEMINÁRIO DE CAPACITAÇÃO DO PODER LEGISLATIVO MUNICIPAL A SER REALIZADO NOS DIAS 06 A 10 DE JULHO DE 2026 EM FOZ DO IGUAÇU-PR.",
         "empenho": "223",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 5696.0,
         "empenhado": 5696.0
       },
@@ -2133,6 +2215,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO SEMINÁRIO DE CAPACITAÇÃO DO PODER LEGISLATIVO MUNICIPAL A SER REALIZADO NOS DIAS 06 A 10 DE JULHO DE 2026 EM FOZ DO IGUAÇU-PR.",
         "empenho": "224",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 5696.0,
         "empenhado": 5696.0
       },
@@ -2145,6 +2228,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO SEMINÁRIO DE CAPACITAÇÃO DO PODER LEGISLATIVO MUNICIPAL A SER REALIZADO NOS DIAS 06 A 10 DE JULHO DE 2026 EM FOZ DO IGUAÇU-PR.",
         "empenho": "225",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 5696.0,
         "empenhado": 5696.0
       },
@@ -2157,6 +2241,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO SEMINÁRIO DE CAPACITAÇÃO DO PODER LEGISLATIVO MUNICIPAL A SER REALIZADO NOS DIAS 06 A 10 DE JULHO DE 2026 EM FOZ DO IGUAÇU-PR.",
         "empenho": "226",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 5696.0,
         "empenhado": 5696.0
       },
@@ -2169,6 +2254,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO SEMINÁRIO DE CAPACITAÇÃO DO PODER LEGISLATIVO MUNICIPAL A SER REALIZADO NOS DIAS 06 A 10 DE JULHO DE 2026 EM FOZ DO IGUAÇU-PR.",
         "empenho": "227",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 5696.0,
         "empenhado": 5696.0
       },
@@ -2181,6 +2267,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO SEMINÁRIO DE CAPACITAÇÃO DO PODER LEGISLATIVO MUNICIPAL A SER REALIZADO NOS DIAS 06 A 10 DE JULHO DE 2026 EM FOZ DO IGUAÇU-PR.",
         "empenho": "228",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 5696.0,
         "empenhado": 5696.0
       },
@@ -2193,6 +2280,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO SEMINÁRIO DE CAPACITAÇÃO DO PODER LEGISLATIVO MUNICIPAL A SER REALIZADO NOS DIAS 06 A 10 DE JULHO DE 2026 EM FOZ DO IGUAÇU-PR.",
         "empenho": "229",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 5696.0,
         "empenhado": 5696.0
       },
@@ -2205,6 +2293,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO SEMINÁRIO DE CAPACITAÇÃO DO PODER LEGISLATIVO MUNICIPAL A SER REALIZADO NOS DIAS 06 A 10 DE JULHO DE 2026 EM FOZ DO IGUAÇU-PR.",
         "empenho": "230",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 5696.0,
         "empenhado": 5696.0
       },
@@ -2217,6 +2306,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO SEMINÁRIO DE CAPACITAÇÃO DO PODER LEGISLATIVO MUNICIPAL A SER REALIZADO NOS DIAS 06 A 10 DE JULHO DE 2026 EM FOZ DO IGUAÇU-PR.",
         "empenho": "231",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 5696.0,
         "empenhado": 5696.0
       },
@@ -2229,6 +2319,7 @@
         "descricao": "REFERENTE 6 INSCRIÇÕES PARA PARTICIPAÇÃO NO CURSO DE QUALIFICAÇÃO DE VEREADORES PARA BOAS PRÁTICAS LEGISLATIVAS A SER REALIZADO NOS DIAS 25 A 27 DE FEVEREIRO DE 2026 EM CAMPO GRANDE-MS COM OS SEGUINTE",
         "empenho": "64",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 5340.0,
         "empenhado": 5340.0
       },
@@ -2241,6 +2332,7 @@
         "descricao": "REFERENTE 6 INSCRIÇÕES  PARA PARTICIPAÇÃO NO CURSO PARA CONHECIMENTO DAS ATIVIDADES LEGISLATIVAS, A SER REALIZADO NOS DIAS 18 A 20 DE MARÇO DE 2026 EM CAMPO GRANDE-MS, COM OS SEGUINTES TEMAS: 1-ESTUDA",
         "empenho": "97",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 5340.0,
         "empenhado": 5340.0
       },
@@ -2253,6 +2345,7 @@
         "descricao": "REFERENTE 06 INSCRIÇÕES PARA PARTICIPAÇÃO NO CURSO PARA CONHECIMENTO E ATUALIZAÇÃO DAS ATIVIDADES LEGISLATIVAS, A SER REALIZADO NOS DIAS 06 A 08 DE MAIO DE 2026 EM CAMPO GRANDE-MS COM OS SEGUINTES TEM",
         "empenho": "148",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 5340.0,
         "empenhado": 5340.0
       },
@@ -2265,6 +2358,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000020/25 - Ano Mod.: 2025 - Modalidade: DISPENSA - Nº Mod.: 8 - Mod. Formatada: 8 - CONTRATAÇÃO DE EMPRESA ESPECIALIZADA EM TECNOLOGIA DA INFORMAÇÃO",
         "empenho": "357",
         "elemento": "40",
+        "natureza": "339040",
         "pago": 5220.0,
         "empenhado": 65283.36
       },
@@ -2277,6 +2371,7 @@
         "descricao": "REFERENTE 5 INSCRIÇÕES PARA PARTICIPAÇÃO NO CURSO DE QUJALIFICAÇÃO PARA O LEGISLATIVO MUNICIPAL A SER REALIZADO NOS DIAS 10 A 12 DE FEVEREIRO DE 2026 EM CAMPO GRANDE-MS  COM OS SEGUINTES TEMAS: 1- CON",
         "empenho": "51",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 4450.0,
         "empenhado": 4450.0
       },
@@ -2289,6 +2384,7 @@
         "descricao": "REFERENTE 05 INSCRIÇÕES PARA PARTICIPAÇÃO NO CURSO LEGISLATIVO MUNICIPAL ATIVO E PARTICIPATIVO, A SER REALIZADO NOS DIAS 24 A 26 DE JUNHO DE 2026 EM CAMPO GRANDE-MS COM OS SEGUINTES TEMAS: 1- PREFEITO",
         "empenho": "217",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 4450.0,
         "empenhado": 4450.0
       },
@@ -2301,20 +2397,22 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO SEMINÁRIO DE CAPACITAÇÃO LEGISLATIVO 2026 A SER REALIZADO NOS DIAS 03 A 06 DE FEVEREIRO NO AUDITÓRIO DA ESCOEX NO TCE/MS EM CAMPO GRANDE-MS.",
         "empenho": "31",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 4340.0,
         "empenhado": 4340.0
       },
       {
-        "data": "2026-11-03",
-        "fornecedor": "ITAPREV",
-        "cnpj": "12.694.921/0001-80",
-        "categoria": "Aporte para Cobertura de Déficit Atuarial do RPPS",
-        "valor": 4161.37,
-        "descricao": "REFERENTE COMPLEMENTO DO EMPENHO Nº 9, REFERENTE APO9RTE PARA COBERTURA DO DEFICIT ATUARIAL DO RPPS 2026.",
-        "empenho": "363",
-        "elemento": "97",
-        "pago": 4161.37,
-        "empenhado": 14176.04
+        "data": "2026-09-15",
+        "fornecedor": "ROCHA & CABREIRA LTDA",
+        "cnpj": "19.615.586/0001-27",
+        "categoria": "Outros Serviços de Terceiros — Pessoa Jurídica",
+        "valor": 4184.0,
+        "descricao": "Pedido gerado a partir do resultado da Licitação: 000016/26 - Ano Mod.: 2026 - Modalidade: DISPENSA - Nº Mod.: 8 - Mod. Formatada: 8 - CONTRATAÇÃO DE EMPRESA ESPECIALIZADA PARA PRESTAÇÃO CONTINUADA DE",
+        "empenho": "316",
+        "elemento": "39",
+        "natureza": "339039",
+        "pago": 4184.0,
+        "empenhado": 25604.0
       },
       {
         "data": "2026-09-17",
@@ -2325,6 +2423,7 @@
         "descricao": "REFERENTE 2 INSCRIÇÕES PARA PARTICIPAÇÃO NO LABORATÓRIO DE CAPACITAÇÃO REALIZADO NOS DIAS 07 E 08 DE JULHO DE 2026, COM O TEMA: \" TRANSPARÊNCIA, EMENDAS IMPOSITIVAS, LGPD\"",
         "empenho": "318",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 4100.0,
         "empenhado": 4100.0
       },
@@ -2337,6 +2436,7 @@
         "descricao": "REFERENTE 04 PARA PARTICIPAÇÃO  NO CURSO LEGISLATIVO ATUANTE E COERENTE NO MUNICIPIO , A SER REALIZADO NOS DIAS 14, 15 E 16 DE OUTUBRO DE 2026, COM OSSEGUINTES TEMAS:|1. CONHECENDO O GUIA DE GESTAO MU",
         "empenho": "348",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 3960.0,
         "empenhado": 3960.0
       },
@@ -2349,6 +2449,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO SEMINÁRIO DE CAPACITAÇÃO LEGISLATIVO 2026 A SER REALIZADO NOS DIAS 03 A 06 DE FEVEREIRO NO AUDITÓRIO DA ESCOEX NO TCE/MS EM CAMPO GRANDE-MS.",
         "empenho": "32",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 3797.5,
         "empenhado": 3797.5
       },
@@ -2361,6 +2462,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO SEMINÁRIO DE CAPACITAÇÃO LEGISLATIVO 2026 A SER REALIZADO NOS DIAS 03 A 06 DE FEVEREIRO NO AUDITÓRIO DA ESCOEX NO TCE/MS EM CAMPO GRANDE-MS.",
         "empenho": "34",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 3797.5,
         "empenhado": 3797.5
       },
@@ -2373,6 +2475,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO SEMINÁRIO DE CAPACITAÇÃO LEGISLATIVO 2026 A SER REALIZADO NOS DIAS 03 A 06 DE FEVEREIRO NO AUDITÓRIO DA ESCOEX NO TCE/MS EM CAMPO GRANDE-MS.",
         "empenho": "35",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 3797.5,
         "empenhado": 3797.5
       },
@@ -2385,6 +2488,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO SEMINÁRIO DE CAPACITAÇÃO LEGISLATIVO 2026 A SER REALIZADO NOS DIAS 03 A 06 DE FEVEREIRO NO AUDITÓRIO DA ESCOEX NO TCE/MS EM CAMPO GRANDE-MS.",
         "empenho": "36",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 3797.5,
         "empenhado": 3797.5
       },
@@ -2397,6 +2501,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO SEMINÁRIO DE CAPACITAÇÃO LEGISLATIVO 2026 A SER REALIZADO NOS DIAS 03 A 06 DE FEVEREIRO NO AUDITÓRIO DA ESCOEX NO TCE/MS EM CAMPO GRANDE-MS.",
         "empenho": "37",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 3797.5,
         "empenhado": 3797.5
       },
@@ -2409,6 +2514,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO SEMINÁRIO DE CAPACITAÇÃO LEGISLATIVO 2026 A SER REALIZADO NOS DIAS 03 A 06 DE FEVEREIRO NO AUDITÓRIO DA ESCOEX NO TCE/MS EM CAMPO GRANDE-MS.",
         "empenho": "38",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 3797.5,
         "empenhado": 3797.5
       },
@@ -2421,6 +2527,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO SEMINÁRIO DE CAPACITAÇÃO LEGISLATIVO 2026 A SER REALIZADO NOS DIAS 03 A 06 DE FEVEREIRO NO AUDITÓRIO DA ESCOEX NO TCE/MS EM CAMPO GRANDE-MS.",
         "empenho": "39",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 3797.5,
         "empenhado": 3797.5
       },
@@ -2433,6 +2540,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO SEMINÁRIO DE CAPACITAÇÃO LEGISLATIVO 2026 A SER REALIZADO NOS DIAS 03 A 06 DE FEVEREIRO NO AUDITÓRIO DA ESCOEX NO TCE/MS EM CAMPO GRANDE-MS.",
         "empenho": "40",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 3797.5,
         "empenhado": 3797.5
       },
@@ -2445,6 +2553,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO SEMINÁRIO DE CAPACITAÇÃO LEGISLATIVO 2026 A SER REALIZADO NOS DIAS 03 A 06 DE FEVEREIRO NO AUDITÓRIO DA ESCOEX NO TCE/MS EM CAMPO GRANDE-MS.",
         "empenho": "41",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 3797.5,
         "empenhado": 3797.5
       },
@@ -2457,6 +2566,7 @@
         "descricao": "EMPENHO REFERNTE CONCESSÃO DE DIÁRIAS PARA PARTICIPACAO NO CURSO LEGISLATIVO ATUANTE E COERENTE NO MUNICIPIO , A SER REALIZADO NOS DIAS 16, 17 E 18 DE SETEMBRO DE2026, COM OS SEGUINTES TEMAS:|1. RIGOR",
         "empenho": "311",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 3797.5,
         "empenhado": 3797.5
       },
@@ -2469,6 +2579,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPACAO NO CURSO LEGISLATIVO ATUANTE E COERENTE NO MUNICIPIO , A SER REALIZADO NOS DIAS 21, 22 E 23 DEOUTUBRO DE 2026, COM OS SEGUINTES TEMAS:|1. ATUALIZACOES",
         "empenho": "351",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 3797.5,
         "empenhado": 3797.5
       },
@@ -2481,6 +2592,7 @@
         "descricao": "REFERENTE 4 INCRIÇÕES PARA PARTICIPAÇÃO NO SEMINÁRIO LEGISLATIVO COM O TEMA \" VEREADOR EM AÇÃO, PODER, RESPONSABILIDADE E RESULTADOS NO MANDATO\", A SER REALIZADO NOS DIAS 18 A 20 DE AGOSTO DE 2026 EM",
         "empenho": "285",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 3560.0,
         "empenhado": 3560.0
       },
@@ -2493,6 +2605,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO SEMINÁRIO DE CAPACITAÇÃO DO PODER LEGISLATIVO MUNICIPAL A SER REALIZADO NOS DIAS 06 A 10 DE JULHO DE 2026 EM FOZ DO IGUAÇU-PR.",
         "empenho": "232",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 3318.0,
         "empenhado": 3318.0
       },
@@ -2505,6 +2618,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO SEMINÁRIO DE CAPACITAÇÃO DO PODER LEGISLATIVO MUNICIPAL A SER REALIZADO NOS DIAS 06 A 10 DE JULHO DE 2026 EM FOZ DO IGUAÇU-PR.",
         "empenho": "233",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 3318.0,
         "empenhado": 3318.0
       },
@@ -2517,6 +2631,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTIFICPAÇÃO NO CICLO DE PALESTRAS DO PODER LEGISLATIVO MUNICIPAL, A SER REALIZADO NOS DIAS 10 A 13 DE NOVEMBRO DE 2026 EM FOZ DO IGUAÇU-PR.",
         "empenho": "381",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 3318.0,
         "empenhado": 3318.0
       },
@@ -2529,6 +2644,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTIFICPAÇÃO NO CICLO DE PALESTRAS DO PODER LEGISLATIVO MUNICIPAL, A SER REALIZADO NOS DIAS 10 A 13 DE NOVEMBRO DE 2026 EM FOZ DO IGUAÇU-PR.",
         "empenho": "382",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 3318.0,
         "empenhado": 3318.0
       },
@@ -2541,6 +2657,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTIFICPAÇÃO NO CICLO DE PALESTRAS DO PODER LEGISLATIVO MUNICIPAL, A SER REALIZADO NOS DIAS 10 A 13 DE NOVEMBRO DE 2026 EM FOZ DO IGUAÇU-PR.",
         "empenho": "383",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 3318.0,
         "empenhado": 3318.0
       },
@@ -2553,6 +2670,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000012/25 - Ano Mod.: 2025 - Modalidade: DISPENSA - Nº Mod.: 3 - Mod. Formatada: 3 - CONTRATAÇÃO DE EMPRESA PARA PRESTAÇÃO DE SERVIÇOS DE PODA DE ÁRVO",
         "empenho": "17",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 3305.0,
         "empenhado": 4610.0
       },
@@ -2565,6 +2683,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CONGRESSO DOS VEREADORES DE MATO GROSSO DO SUL A REALIZAR-SE NOS DIAS 08 A 10 DE ABRIL DE 2026 EM CAMPO GRANDE-MS.",
         "empenho": "105",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 3255.0,
         "empenhado": 3255.0
       },
@@ -2577,6 +2696,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CONGRESSO DOS VEREADORES DE MATO GROSSO DO SUL A REALIZAR-SE NOS DIAS 08 A 10 DE ABRIL DE 2026 EM CAMPO GRANDE-MS.",
         "empenho": "106",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 3255.0,
         "empenhado": 3255.0
       },
@@ -2589,6 +2709,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CONGRESSO DOS VEREADORES DE MATO GROSSO DO SUL A REALIZAR-SE NOS DIAS 08 A 10 DE ABRIL DE 2026 EM CAMPO GRANDE-MS.",
         "empenho": "107",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 3255.0,
         "empenhado": 3255.0
       },
@@ -2601,6 +2722,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CONGRESSO DOS VEREADORES DE MATO GROSSO DO SUL A REALIZAR-SE NOS DIAS 08 A 10 DE ABRIL DE 2026 EM CAMPO GRANDE-MS.",
         "empenho": "108",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 3255.0,
         "empenhado": 3255.0
       },
@@ -2613,6 +2735,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CONGRESSO DOS VEREADORES DE MATO GROSSO DO SUL A REALIZAR-SE NOS DIAS 08 A 10 DE ABRIL DE 2026 EM CAMPO GRANDE-MS.",
         "empenho": "109",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 3255.0,
         "empenhado": 3255.0
       },
@@ -2625,6 +2748,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CONGRESSO DOS VEREADORES DE MATO GROSSO DO SUL A REALIZAR-SE NOS DIAS 08 A 10 DE ABRIL DE 2026 EM CAMPO GRANDE-MS.",
         "empenho": "110",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 3255.0,
         "empenhado": 3255.0
       },
@@ -2637,6 +2761,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CONGRESSO DOS VEREADORES DE MATO GROSSO DO SUL A REALIZAR-SE NOS DIAS 08 A 10 DE ABRIL DE 2026 EM CAMPO GRANDE-MS.",
         "empenho": "111",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 3255.0,
         "empenhado": 3255.0
       },
@@ -2649,6 +2774,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CONGRESSO DOS VEREADORES DE MATO GROSSO DO SUL A REALIZAR-SE NOS DIAS 08 A 10 DE ABRIL DE 2026 EM CAMPO GRANDE-MS.",
         "empenho": "112",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 3255.0,
         "empenhado": 3255.0
       },
@@ -2661,6 +2787,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CONGRESSO DOS VEREADORES DE MATO GROSSO DO SUL A REALIZAR-SE NOS DIAS 08 A 10 DE ABRIL DE 2026 EM CAMPO GRANDE-MS.",
         "empenho": "113",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 3255.0,
         "empenhado": 3255.0
       },
@@ -2673,6 +2800,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CONGRESSO DOS VEREADORES DE MATO GROSSO DO SUL A REALIZAR-SE NOS DIAS 08 A 10 DE ABRIL DE 2026 EM CAMPO GRANDE-MS.",
         "empenho": "114",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 3255.0,
         "empenhado": 3255.0
       },
@@ -2685,6 +2813,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000011/25 - Ano Mod.: 2025 - Modalidade: DISPENSA - Nº Mod.: 2 - Mod. Formatada: 2 - AQUISIÇÃO DE PRODUTOS DE HIGIENE, LIMPEZA, COPA E COZINHA.",
         "empenho": "10",
         "elemento": "30",
+        "natureza": "339030",
         "pago": 3090.24,
         "empenhado": 3090.24
       },
@@ -2697,6 +2826,7 @@
         "descricao": "REFERENTE 03 INSCRIÇÕES PARA PARTICIPAÇÃO NA OFICINA DE CAPACITAÇÃO PARA O LEGISLATIVO MUNICIPAL A SER REALIZADO NOS DIAS 23 A 25 DE JUNHO DE 2026 EM CAMPO GRANDE-MS.",
         "empenho": "221",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 2970.0,
         "empenhado": 2970.0
       },
@@ -2709,6 +2839,7 @@
         "descricao": "REFERENTE 03 INSCRIÇÕES PARA PARTICIPACAO NO CURSO LEGISLATIVO ATUANTE E COERENTE NO MUNICIPIO , A SER REALIZADO NOS DIAS 04, 05 E 06 DE NOVEMBRO DE 2026, COM OS SEGUINTES TEMAS:|1. VEREADORES CONHECA",
         "empenho": "367",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 2970.0,
         "empenhado": 2970.0
       },
@@ -2721,6 +2852,7 @@
         "descricao": "REFERENTE COMPLEMENTO DO EMPENHO Nº 007/2026 REFERENTE SERVIÇOS DE ENERGIA ELETRICA PARA O PREDIO DESTE LEGISLATIVO MUNICIPAL.",
         "empenho": "359",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 2741.26,
         "empenhado": 6000.0
       },
@@ -2733,6 +2865,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO DE QUJALIFICAÇÃO PARA O LEGISLATIVO MUNICIPAL A SER REALIZADO NOS DIAS 10 A 12 DE FEVEREIRO DE 2026 EM CAMPO GRANDE-MS  COM OS SEGUINTES TEMAS",
         "empenho": "46",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -2745,6 +2878,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO DE QUJALIFICAÇÃO PARA O LEGISLATIVO MUNICIPAL A SER REALIZADO NOS DIAS 10 A 12 DE FEVEREIRO DE 2026 EM CAMPO GRANDE-MS  COM OS SEGUINTES TEMAS",
         "empenho": "47",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -2757,6 +2891,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO DE QUJALIFICAÇÃO PARA O LEGISLATIVO MUNICIPAL A SER REALIZADO NOS DIAS 10 A 12 DE FEVEREIRO DE 2026 EM CAMPO GRANDE-MS  COM OS SEGUINTES TEMAS",
         "empenho": "48",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -2769,6 +2904,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO DE QUJALIFICAÇÃO PARA O LEGISLATIVO MUNICIPAL A SER REALIZADO NOS DIAS 10 A 12 DE FEVEREIRO DE 2026 EM CAMPO GRANDE-MS  COM OS SEGUINTES TEMAS",
         "empenho": "49",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -2781,6 +2917,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO DE QUJALIFICAÇÃO PARA O LEGISLATIVO MUNICIPAL A SER REALIZADO NOS DIAS 10 A 12 DE FEVEREIRO DE 2026 EM CAMPO GRANDE-MS  COM OS SEGUINTES TEMAS",
         "empenho": "50",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -2793,6 +2930,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO DE QUALIFICAÇÃO DE VEREADORES PARA BOAS PRÁTICAS LEGISLATIVAS A SER REALIZADO NOS DIAS 25 A 27 DE FEVEREIRO DE 2026 EM CAMPO GRANDE-MS COM OS",
         "empenho": "55",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -2805,6 +2943,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO DE QUALIFICAÇÃO DE VEREADORES PARA BOAS PRÁTICAS LEGISLATIVAS A SER REALIZADO NOS DIAS 25 A 27 DE FEVEREIRO DE 2026 EM CAMPO GRANDE-MS COM OS",
         "empenho": "56",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -2817,6 +2956,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO DE QUALIFICAÇÃO DE VEREADORES PARA BOAS PRÁTICAS LEGISLATIVAS A SER REALIZADO NOS DIAS 25 A 27 DE FEVEREIRO DE 2026 EM CAMPO GRANDE-MS COM OS",
         "empenho": "57",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -2829,6 +2969,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO DE QUALIFICAÇÃO DE VEREADORES PARA BOAS PRÁTICAS LEGISLATIVAS A SER REALIZADO NOS DIAS 25 A 27 DE FEVEREIRO DE 2026 EM CAMPO GRANDE-MS COM OS",
         "empenho": "58",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -2841,6 +2982,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO DE QUALIFICAÇÃO DE VEREADORES PARA BOAS PRÁTICAS LEGISLATIVAS A SER REALIZADO NOS DIAS 25 A 27 DE FEVEREIRO DE 2026 EM CAMPO GRANDE-MS COM OS",
         "empenho": "59",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -2853,6 +2995,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO DE QUALIFICAÇÃO DE VEREADORES PARA BOAS PRÁTICAS LEGISLATIVAS A SER REALIZADO NOS DIAS 25 A 27 DE FEVEREIRO DE 2026 EM CAMPO GRANDE-MS COM OS",
         "empenho": "60",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -2865,6 +3008,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO TÉCNICO PARA O LEGISLATIVO EM MOVIMENTO COM OS SEGUINTES TEMAS: 1- PRODUÇÃO LEGISLATIVA DO CONGRESSO NACIONAL EM 2025/2026 QUE PODE INFLUENCIA",
         "empenho": "67",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -2877,6 +3021,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO TÉCNICO PARA O LEGISLATIVO EM MOVIMENTO COM OS SEGUINTES TEMAS: 1- PRODUÇÃO LEGISLATIVA DO CONGRESSO NACIONAL EM 2025/2026 QUE PODE INFLUENCIA",
         "empenho": "68",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -2889,6 +3034,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO TÉCNICO PARA O LEGISLATIVO EM MOVIMENTO COM OS SEGUINTES TEMAS: 1- PRODUÇÃO LEGISLATIVA DO CONGRESSO NACIONAL EM 2025/2026 QUE PODE INFLUENCIA",
         "empenho": "69",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -2901,6 +3047,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO TÉCNICO PARA O LEGISLATIVO EM MOVIMENTO COM OS SEGUINTES TEMAS: 1- PRODUÇÃO LEGISLATIVA DO CONGRESSO NACIONAL EM 2025/2026 QUE PODE INFLUENCIA",
         "empenho": "70",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -2913,6 +3060,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO TÉCNICO PARA O LEGISLATIVO EM MOVIMENTO COM OS SEGUINTES TEMAS: 1- PRODUÇÃO LEGISLATIVA DO CONGRESSO NACIONAL EM 2025/2026 QUE PODE INFLUENCIA",
         "empenho": "71",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -2925,6 +3073,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO TÉCNICO PARA O LEGISLATIVO EM MOVIMENTO COM OS SEGUINTES TEMAS: 1- PRODUÇÃO LEGISLATIVA DO CONGRESSO NACIONAL EM 2025/2026 QUE PODE INFLUENCIA",
         "empenho": "72",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -2937,6 +3086,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO TÉCNICO PARA O LEGISLATIVO EM MOVIMENTO COM OS SEGUINTES TEMAS: 1- PRODUÇÃO LEGISLATIVA DO CONGRESSO NACIONAL EM 2025/2026 QUE PODE INFLUENCIA",
         "empenho": "73",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -2949,6 +3099,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO TÉCNICO PARA O LEGISLATIVO EM MOVIMENTO COM OS SEGUINTES TEMAS: 1- PRODUÇÃO LEGISLATIVA DO CONGRESSO NACIONAL EM 2025/2026 QUE PODE INFLUENCIA",
         "empenho": "76",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -2961,6 +3112,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO TÉCNICO PARA O LEGISLATIVO EM MOVIMENTO COM OS SEGUINTES TEMAS: 1- PRODUÇÃO LEGISLATIVA DO CONGRESSO NACIONAL EM 2025/2026 QUE PODE INFLUENCIA",
         "empenho": "77",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -2973,6 +3125,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO DE QUALIFICAÇÃO DE VEREADORES E FUNCIONÁRIOS A SER REALIZADO NOS DIAS 11 A 13 DE MARÇO DE 2026 COM OS SEGUINTES TEMAS: 1- REVISÃO E OU DISCUSS",
         "empenho": "84",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -2985,6 +3138,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO DE QUALIFICAÇÃO DE VEREADORES E FUNCIONÁRIOS A SER REALIZADO NOS DIAS 11 A 13 DE MARÇO DE 2026 COM OS SEGUINTES TEMAS: 1- REVISÃO E OU DISCUSS",
         "empenho": "85",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -2997,6 +3151,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO DE QUALIFICAÇÃO DE VEREADORES E FUNCIONÁRIOS A SER REALIZADO NOS DIAS 11 A 13 DE MARÇO DE 2026 COM OS SEGUINTES TEMAS: 1- REVISÃO E OU DISCUSS",
         "empenho": "86",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -3009,6 +3164,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO DE QUALIFICAÇÃO DE VEREADORES E FUNCIONÁRIOS A SER REALIZADO NOS DIAS 11 A 13 DE MARÇO DE 2026 COM OS SEGUINTES TEMAS: 1- REVISÃO E OU DISCUSS",
         "empenho": "87",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -3021,6 +3177,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO DE QUALIFICAÇÃO DE VEREADORES E FUNCIONÁRIOS A SER REALIZADO NOS DIAS 11 A 13 DE MARÇO DE 2026 COM OS SEGUINTES TEMAS: 1- REVISÃO E OU DISCUSS",
         "empenho": "88",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -3033,6 +3190,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO DE QUALIFICAÇÃO DE VEREADORES E FUNCIONÁRIOS A SER REALIZADO NOS DIAS 11 A 13 DE MARÇO DE 2026 COM OS SEGUINTES TEMAS: 1- REVISÃO E OU DISCUSS",
         "empenho": "89",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -3045,6 +3203,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO PARA CONHECIMENTO DAS ATIVIDADES LEGISLATIVAS, A SER REALIZADO NOS DIAS 18 A 20 DE MARÇO DE 2026 EM CAMPO GRANDE-MS, COM OS SEGUINTES TEMAS: 1",
         "empenho": "91",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -3057,6 +3216,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO PARA CONHECIMENTO DAS ATIVIDADES LEGISLATIVAS, A SER REALIZADO NOS DIAS 18 A 20 DE MARÇO DE 2026 EM CAMPO GRANDE-MS, COM OS SEGUINTES TEMAS: 1",
         "empenho": "92",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -3069,6 +3229,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO PARA CONHECIMENTO DAS ATIVIDADES LEGISLATIVAS, A SER REALIZADO NOS DIAS 18 A 20 DE MARÇO DE 2026 EM CAMPO GRANDE-MS, COM OS SEGUINTES TEMAS: 1",
         "empenho": "93",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -3081,6 +3242,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO PARA CONHECIMENTO DAS ATIVIDADES LEGISLATIVAS, A SER REALIZADO NOS DIAS 18 A 20 DE MARÇO DE 2026 EM CAMPO GRANDE-MS, COM OS SEGUINTES TEMAS: 1",
         "empenho": "94",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -3093,6 +3255,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO PARA CONHECIMENTO DAS ATIVIDADES LEGISLATIVAS, A SER REALIZADO NOS DIAS 18 A 20 DE MARÇO DE 2026 EM CAMPO GRANDE-MS, COM OS SEGUINTES TEMAS: 1",
         "empenho": "95",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -3105,6 +3268,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO PARA CONHECIMENTO DAS ATIVIDADES LEGISLATIVAS, A SER REALIZADO NOS DIAS 18 A 20 DE MARÇO DE 2026 EM CAMPO GRANDE-MS, COM OS SEGUINTES TEMAS: 1",
         "empenho": "96",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -3117,6 +3281,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO I CONGRESSO SUL-FRONTEIRA A SER REALIZADO NOS DIAS 15 A 17 DE ABRIL DE 2026 NO CENTRO DE CONVENÇÕES DE PONTA PORÃ-MS.",
         "empenho": "122",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -3129,6 +3294,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO I CONGRESSO SUL-FRONTEIRA A SER REALIZADO NOS DIAS 15 A 17 DE ABRIL DE 2026 NO CENTRO DE CONVENÇÕES DE PONTA PORÃ-MS.",
         "empenho": "123",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -3141,6 +3307,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO PARA CONHECIMENTO E ATUALIZAÇÃO DE ATIVIDADES LEGISLATIVAS A SER REALIZADO NOS DIAS 22 A 24 DE ABRIL DE 2026 COM OS SEGUINTES TEMAS: 1- COMO F",
         "empenho": "124",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -3153,6 +3320,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO PARA CONHECIMENTO E ATUALIZAÇÃO DE ATIVIDADES LEGISLATIVAS A SER REALIZADO NOS DIAS 22 A 24 DE ABRIL DE 2026 COM OS SEGUINTES TEMAS: 1- COMO F",
         "empenho": "125",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -3165,6 +3333,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO PARA CONHECIMENTO E ATUALIZAÇÃO DE ATIVIDADES LEGISLATIVAS A SER REALIZADO NOS DIAS 22 A 24 DE ABRIL DE 2026 COM OS SEGUINTES TEMAS: 1- COMO F",
         "empenho": "126",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -3177,6 +3346,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO PARA CONHECIMENTO E ATUALIZAÇÃO DE ATIVIDADES LEGISLATIVAS A SER REALIZADO NOS DIAS 22 A 24 DE ABRIL DE 2026 COM OS SEGUINTES TEMAS: 1- COMO F",
         "empenho": "127",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -3189,6 +3359,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO PARA CONHECIMENTO E ATUALIZAÇÃO DE ATIVIDADES LEGISLATIVAS A SER REALIZADO NOS DIAS 22 A 24 DE ABRIL DE 2026 COM OS SEGUINTES TEMAS: 1- COMO F",
         "empenho": "128",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -3201,6 +3372,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO PARA CONHECIMENTO E ATUALIZAÇÃO DE ATIVIDADES LEGISLATIVAS A SER REALIZADO NOS DIAS 22 A 24 DE ABRIL DE 2026 COM OS SEGUINTES TEMAS: 1- COMO F",
         "empenho": "129",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -3213,6 +3385,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO PARA CONHECIMENTO E ATUALIZAÇÃO DE ATIVIDADES LEGISLATIVAS A SER REALIZADO NOS DIAS 22 A 24 DE ABRIL DE 2026 COM OS SEGUINTES TEMAS: 1- COMO F",
         "empenho": "130",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -3225,6 +3398,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO PARA CONHECIMENTO E ATUALIZAÇÃO DE ATIVIDADES LEGISLATIVAS A SER REALIZADO NOS DIAS 22 A 24 DE ABRIL DE 2026 COM OS SEGUINTES TEMAS: 1- COMO F",
         "empenho": "131",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -3237,6 +3411,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO PARA CONHECIMENTO E ATUALIZAÇÃO DE ATIVIDADES LEGISLATIVAS A SER REALIZADO NOS DIAS 22 A 24 DE ABRIL DE 2026 COM OS SEGUINTES TEMAS: 1- COMO F",
         "empenho": "132",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -3249,6 +3424,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO PARA CONHECIMENTO E ATUALIZAÇÃO DAS ATIVIDADES LEGISLATIVAS, A SER REALIZADO NOS DIAS 06 A 08 DE MAIO DE 2026 EM CAMPO GRANDE-MS COM OS SEGUIN",
         "empenho": "142",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -3261,6 +3437,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO PARA CONHECIMENTO E ATUALIZAÇÃO DAS ATIVIDADES LEGISLATIVAS, A SER REALIZADO NOS DIAS 06 A 08 DE MAIO DE 2026 EM CAMPO GRANDE-MS COM OS SEGUIN",
         "empenho": "143",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -3273,6 +3450,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO PARA CONHECIMENTO E ATUALIZAÇÃO DAS ATIVIDADES LEGISLATIVAS, A SER REALIZADO NOS DIAS 06 A 08 DE MAIO DE 2026 EM CAMPO GRANDE-MS COM OS SEGUIN",
         "empenho": "144",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -3285,6 +3463,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO PARA CONHECIMENTO E ATUALIZAÇÃO DAS ATIVIDADES LEGISLATIVAS, A SER REALIZADO NOS DIAS 06 A 08 DE MAIO DE 2026 EM CAMPO GRANDE-MS COM OS SEGUIN",
         "empenho": "145",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -3297,6 +3476,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO PARA CONHECIMENTO E ATUALIZAÇÃO DAS ATIVIDADES LEGISLATIVAS, A SER REALIZADO NOS DIAS 06 A 08 DE MAIO DE 2026 EM CAMPO GRANDE-MS COM OS SEGUIN",
         "empenho": "146",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -3309,6 +3489,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO PARA CONHECIMENTO E ATUALIZAÇÃO DAS ATIVIDADES LEGISLATIVAS, A SER REALIZADO NOS DIAS 13 A 15 DE MAIO DE 2026 EM CAMPO GRANDE-MS COM OS SEGUIN",
         "empenho": "149",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -3321,6 +3502,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO PARA CONHECIMENTO E ATUALIZAÇÃO DAS ATIVIDADES LEGISLATIVAS, A SER REALIZADO NOS DIAS 13 A 15 DE MAIO DE 2026 EM CAMPO GRANDE-MS COM OS SEGUIN",
         "empenho": "150",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -3333,6 +3515,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO PARA CONHECIMENTO E ATUALIZAÇÃO DAS ATIVIDADES LEGISLATIVAS, A SER REALIZADO NOS DIAS 13 A 15 DE MAIO DE 2026 EM CAMPO GRANDE-MS COM OS SEGUIN",
         "empenho": "151",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -3345,6 +3528,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO PARA CONHECIMENTO E ATUALIZAÇÃO DAS ATIVIDADES LEGISLATIVAS, A SER REALIZADO NOS DIAS 13 A 15 DE MAIO DE 2026 EM CAMPO GRANDE-MS COM OS SEGUIN",
         "empenho": "152",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -3357,6 +3541,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO PARA CONHECIMENTO E ATUALIZAÇÃO DAS ATIVIDADES LEGISLATIVAS, A SER REALIZADO NOS DIAS 13 A 15 DE MAIO DE 2026 EM CAMPO GRANDE-MS COM OS SEGUIN",
         "empenho": "153",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -3369,6 +3554,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO PARA CONHECIMENTO E ATUALIZAÇÃO DAS ATIVIDADES LEGISLATIVAS, A SER REALIZADO NOS DIAS 13 A 15 DE MAIO DE 2026 EM CAMPO GRANDE-MS COM OS SEGUIN",
         "empenho": "154",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -3381,6 +3567,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO N CURSO DE QUALIFICAÇÃO, CONHECIMENTO E ATUALIZAÇÃO DAS ATIVIDADES LEGISLATIVAS A SER REALIZADO NOS DIAS 19 A 21 DE MAIO DE 2026 EM CAMPO GRANDE-MS COM",
         "empenho": "157",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -3393,6 +3580,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO N CURSO DE QUALIFICAÇÃO, CONHECIMENTO E ATUALIZAÇÃO DAS ATIVIDADES LEGISLATIVAS A SER REALIZADO NOS DIAS 19 A 21 DE MAIO DE 2026 EM CAMPO GRANDE-MS COM",
         "empenho": "158",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -3405,6 +3593,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO N CURSO DE QUALIFICAÇÃO, CONHECIMENTO E ATUALIZAÇÃO DAS ATIVIDADES LEGISLATIVAS A SER REALIZADO NOS DIAS 19 A 21 DE MAIO DE 2026 EM CAMPO GRANDE-MS COM",
         "empenho": "159",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -3417,6 +3606,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO N CURSO DE QUALIFICAÇÃO, CONHECIMENTO E ATUALIZAÇÃO DAS ATIVIDADES LEGISLATIVAS A SER REALIZADO NOS DIAS 19 A 21 DE MAIO DE 2026 EM CAMPO GRANDE-MS COM",
         "empenho": "160",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -3429,6 +3619,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO N CURSO DE QUALIFICAÇÃO, CONHECIMENTO E ATUALIZAÇÃO DAS ATIVIDADES LEGISLATIVAS A SER REALIZADO NOS DIAS 19 A 21 DE MAIO DE 2026 EM CAMPO GRANDE-MS COM",
         "empenho": "161",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -3441,6 +3632,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO N CURSO DE QUALIFICAÇÃO, CONHECIMENTO E ATUALIZAÇÃO DAS ATIVIDADES LEGISLATIVAS A SER REALIZADO NOS DIAS 19 A 21 DE MAIO DE 2026 EM CAMPO GRANDE-MS COM",
         "empenho": "162",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -3453,6 +3645,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO N CURSO DE QUALIFICAÇÃO, CONHECIMENTO E ATUALIZAÇÃO DAS ATIVIDADES LEGISLATIVAS A SER REALIZADO NOS DIAS 19 A 21 DE MAIO DE 2026 EM CAMPO GRANDE-MS COM",
         "empenho": "163",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -3465,6 +3658,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO N CURSO DE QUALIFICAÇÃO, CONHECIMENTO E ATUALIZAÇÃO DAS ATIVIDADES LEGISLATIVAS A SER REALIZADO NOS DIAS 19 A 21 DE MAIO DE 2026 EM CAMPO GRANDE-MS COM",
         "empenho": "164",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -3477,6 +3671,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO N CURSO DE QUALIFICAÇÃO, CONHECIMENTO E ATUALIZAÇÃO DAS ATIVIDADES LEGISLATIVAS A SER REALIZADO NOS DIAS 19 A 21 DE MAIO DE 2026 EM CAMPO GRANDE-MS COM",
         "empenho": "165",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -3489,6 +3684,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO N CURSO DE QUALIFICAÇÃO, CONHECIMENTO E ATUALIZAÇÃO DAS ATIVIDADES LEGISLATIVAS A SER REALIZADO NOS DIAS 19 A 21 DE MAIO DE 2026 EM CAMPO GRANDE-MS COM",
         "empenho": "166",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -3501,6 +3697,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIA PARA PARTICIPAÇÃO NO SEMINÁRIO DO LEGISLATIVO E EXECUTIVO MUNICIPAL A SER REALIZADO NOS DIAS 10 A 12 DE JUNHO DE 2026 EM PONTA PORÃ-MS.",
         "empenho": "183",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -3513,6 +3710,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIA PARA PARTICIPAÇÃO NO SEMINÁRIO DO LEGISLATIVO E EXECUTIVO MUNICIPAL A SER REALIZADO NOS DIAS 10 A 12 DE JUNHO DE 2026 EM PONTA PORÃ-MS.",
         "empenho": "184",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -3525,6 +3723,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIA PARA PARTICIPAÇÃO NO SEMINÁRIO DO LEGISLATIVO E EXECUTIVO MUNICIPAL A SER REALIZADO NOS DIAS 10 A 12 DE JUNHO DE 2026 EM PONTA PORÃ-MS.",
         "empenho": "185",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -3537,6 +3736,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIA PARA PARTICIPAÇÃO NO SEMINÁRIO DO LEGISLATIVO E EXECUTIVO MUNICIPAL A SER REALIZADO NOS DIAS 10 A 12 DE JUNHO DE 2026 EM PONTA PORÃ-MS.",
         "empenho": "186",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -3549,6 +3749,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIA PARA PARTICIPAÇÃO NO SEMINÁRIO DO LEGISLATIVO E EXECUTIVO MUNICIPAL A SER REALIZADO NOS DIAS 10 A 12 DE JUNHO DE 2026 EM PONTA PORÃ-MS.",
         "empenho": "187",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -3561,6 +3762,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIA PARA PARTICIPAÇÃO NO SEMINÁRIO DO LEGISLATIVO E EXECUTIVO MUNICIPAL A SER REALIZADO NOS DIAS 10 A 12 DE JUNHO DE 2026 EM PONTA PORÃ-MS.",
         "empenho": "188",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -3573,6 +3775,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIA PARA PARTICIPAÇÃO NO SEMINÁRIO DO LEGISLATIVO E EXECUTIVO MUNICIPAL A SER REALIZADO NOS DIAS 10 A 12 DE JUNHO DE 2026 EM PONTA PORÃ-MS.",
         "empenho": "189",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -3585,6 +3788,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIA PARA PARTICIPAÇÃO NO SEMINÁRIO DO LEGISLATIVO E EXECUTIVO MUNICIPAL A SER REALIZADO NOS DIAS 10 A 12 DE JUNHO DE 2026 EM PONTA PORÃ-MS.",
         "empenho": "190",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -3597,6 +3801,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIA PARA PARTICIPAÇÃO NO SEMINÁRIO DO LEGISLATIVO E EXECUTIVO MUNICIPAL A SER REALIZADO NOS DIAS 10 A 12 DE JUNHO DE 2026 EM PONTA PORÃ-MS.",
         "empenho": "191",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -3609,6 +3814,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIA PARA PARTICIPAÇÃO NO SEMINÁRIO DO LEGISLATIVO E EXECUTIVO MUNICIPAL A SER REALIZADO NOS DIAS 10 A 12 DE JUNHO DE 2026 EM PONTA PORÃ-MS.",
         "empenho": "192",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -3621,6 +3827,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIA PARA PARTICIPAÇÃO NO SEMINÁRIO DO LEGISLATIVO E EXECUTIVO MUNICIPAL A SER REALIZADO NOS DIAS 10 A 12 DE JUNHO DE 2026 EM PONTA PORÃ-MS.",
         "empenho": "193",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -3633,6 +3840,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO LEGISLATIVO MUNICIPAL ATIVO E PARTICIPATIVO A SER REALIZADO NOS DIAS 17 A 19 DE JUNHO DE 2026 EM CAMPO GRANDE-MS COM OS SEGUINTES TEMAS: 1- BU",
         "empenho": "203",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -3645,6 +3853,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO LEGISLATIVO MUNICIPAL ATIVO E PARTICIPATIVO A SER REALIZADO NOS DIAS 17 A 19 DE JUNHO DE 2026 EM CAMPO GRANDE-MS COM OS SEGUINTES TEMAS: 1- BU",
         "empenho": "205",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -3657,6 +3866,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO LEGISLATIVO MUNICIPAL ATIVO E PARTICIPATIVO A SER REALIZADO NOS DIAS 17 A 19 DE JUNHO DE 2026 EM CAMPO GRANDE-MS COM OS SEGUINTES TEMAS: 1- BU",
         "empenho": "206",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -3669,6 +3879,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO LEGISLATIVO MUNICIPAL ATIVO E PARTICIPATIVO A SER REALIZADO NOS DIAS 17 A 19 DE JUNHO DE 2026 EM CAMPO GRANDE-MS COM OS SEGUINTES TEMAS: 1- BU",
         "empenho": "207",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -3681,6 +3892,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO LEGISLATIVO MUNICIPAL ATIVO E PARTICIPATIVO A SER REALIZADO NOS DIAS 17 A 19 DE JUNHO DE 2026 EM CAMPO GRANDE-MS COM OS SEGUINTES TEMAS: 1- BU",
         "empenho": "208",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -3693,6 +3905,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO LEGISLATIVO MUNICIPAL ATIVO E PARTICIPATIVO A SER REALIZADO NOS DIAS 17 A 19 DE JUNHO DE 2026 EM CAMPO GRANDE-MS COM OS SEGUINTES TEMAS: 1- BU",
         "empenho": "209",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -3705,6 +3918,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO LEGISLATIVO MUNICIPAL ATIVO E PARTICIPATIVO, A SER REALIZADO NOS DIAS 24 A 26 DE JUNHO DE 2026 EM CAMPO GRANDE-MS COM OS SEGUINTES TEMAS: 1- P",
         "empenho": "212",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -3717,6 +3931,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO LEGISLATIVO MUNICIPAL ATIVO E PARTICIPATIVO, A SER REALIZADO NOS DIAS 24 A 26 DE JUNHO DE 2026 EM CAMPO GRANDE-MS COM OS SEGUINTES TEMAS: 1- P",
         "empenho": "213",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -3729,6 +3944,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO LEGISLATIVO MUNICIPAL ATIVO E PARTICIPATIVO, A SER REALIZADO NOS DIAS 24 A 26 DE JUNHO DE 2026 EM CAMPO GRANDE-MS COM OS SEGUINTES TEMAS: 1- P",
         "empenho": "214",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -3741,6 +3957,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO LEGISLATIVO MUNICIPAL ATIVO E PARTICIPATIVO, A SER REALIZADO NOS DIAS 24 A 26 DE JUNHO DE 2026 EM CAMPO GRANDE-MS COM OS SEGUINTES TEMAS: 1- P",
         "empenho": "215",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -3753,6 +3970,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO LEGISLATIVO MUNICIPAL ATIVO E PARTICIPATIVO, A SER REALIZADO NOS DIAS 24 A 26 DE JUNHO DE 2026 EM CAMPO GRANDE-MS COM OS SEGUINTES TEMAS: 1- P",
         "empenho": "216",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -3765,6 +3983,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO LEGISLATIVO INTEGRDO E PARTICIPATIVO A SER REALIZADO NOS DIAS 07 A 10 DE JULHO DE 2026 COM OS SEGUINTES TEMAS: 1-ENTENDA O QUE MAIS CONTRIBUI",
         "empenho": "235",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -3777,6 +3996,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO LEGISLATIVO INTEGRDO E PARTICIPATIVO A SER REALIZADO NOS DIAS 07 A 10 DE JULHO DE 2026 COM OS SEGUINTES TEMAS: 1-ENTENDA O QUE MAIS CONTRIBUI",
         "empenho": "238",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -3789,6 +4009,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO TREINAMENTO EM DESENVOLVIMENTO PROFISSIONAL E GERENCIAL A SER REALIZADO NOS DIAS 28 A 31 DE JULHO DE 2026 EM CAMPO GRANDE-MS.",
         "empenho": "260",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -3801,6 +4022,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO LEGISLATIVO INTELIGENTE E COERENTE A SER REALIZADO NOS DIAS 04 A 06 DE AGOSTO DE 2026 EM CAMPO GRANDE-MS COM OS SEGUINTES TEMAS: 1- TERCEIRIZA",
         "empenho": "266",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -3813,6 +4035,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO LEGISLATIVO INTELIGENTE E COERENTE A SER REALIZADO NOS DIAS 04 A 06 DE AGOSTO DE 2026 EM CAMPO GRANDE-MS COM OS SEGUINTES TEMAS: 1- TERCEIRIZA",
         "empenho": "267",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -3825,6 +4048,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO LEGISLATIVO INTELIGENTE E COERENTE A SER REALIZADO NOS DIAS 04 A 06 DE AGOSTO DE 2026 EM CAMPO GRANDE-MS COM OS SEGUINTES TEMAS: 1- TERCEIRIZA",
         "empenho": "268",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -3837,6 +4061,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO LEGISLATIVO INTELIGENTE E COERENTE A SER REALIZADO NOS DIAS 04 A 06 DE AGOSTO DE 2026 EM CAMPO GRANDE-MS COM OS SEGUINTES TEMAS: 1- TERCEIRIZA",
         "empenho": "269",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -3849,6 +4074,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO LEGISLATIVO INTELIGENTE E COERENTE A SER REALIZADO NOS DIAS 04 A 06 DE AGOSTO DE 2026 EM CAMPO GRANDE-MS COM OS SEGUINTES TEMAS: 1- TERCEIRIZA",
         "empenho": "270",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -3861,6 +4087,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO LEGISLATIVO INTELIGENTE E OPERANTE A SER REALIZADO NOS DIAS 12 A 14 DE AGOSTO DE 2026 EM CAMPO GRANDE-MS COM OS SEGUINTES TEMAS: 1- OS NOVOS D",
         "empenho": "272",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -3873,6 +4100,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO LEGISLATIVO INTELIGENTE E OPERANTE A SER REALIZADO NOS DIAS 12 A 14 DE AGOSTO DE 2026 EM CAMPO GRANDE-MS COM OS SEGUINTES TEMAS: 1- OS NOVOS D",
         "empenho": "273",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -3885,6 +4113,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO LEGISLATIVO INTELIGENTE E OPERANTE A SER REALIZADO NOS DIAS 12 A 14 DE AGOSTO DE 2026 EM CAMPO GRANDE-MS COM OS SEGUINTES TEMAS: 1- OS NOVOS D",
         "empenho": "274",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -3897,6 +4126,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO LEGISLATIVO INTELIGENTE E OPERANTE A SER REALIZADO NOS DIAS 12 A 14 DE AGOSTO DE 2026 EM CAMPO GRANDE-MS COM OS SEGUINTES TEMAS: 1- OS NOVOS D",
         "empenho": "275",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -3909,6 +4139,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO LEGISLATIVO INTELIGENTE E OPERANTE A SER REALIZADO NOS DIAS 12 A 14 DE AGOSTO DE 2026 EM CAMPO GRANDE-MS COM OS SEGUINTES TEMAS: 1- OS NOVOS D",
         "empenho": "276",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -3921,6 +4152,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO LEGISLATIVO INTELIGENTE E OPERANTE A SER REALIZADO NOS DIAS 12 A 14 DE AGOSTO DE 2026 EM CAMPO GRANDE-MS COM OS SEGUINTES TEMAS: 1- OS NOVOS D",
         "empenho": "277",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -3933,6 +4165,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO LEGISLATIVO INTELIGENTE E OPERANTE A SER REALIZADO NOS DIAS 12 A 14 DE AGOSTO DE 2026 EM CAMPO GRANDE-MS COM OS SEGUINTES TEMAS: 1- OS NOVOS D",
         "empenho": "278",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -3945,6 +4178,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO SEMINÁRIO LEGISLATIVO COM O TEMA \" VEREADOR EM AÇÃO, PODER, RESPONSABILIDADE E RESULTADOS NO MANDATO\", A SER REALIZADO NOS DIAS 18 A 20 DE AGOSTO DE",
         "empenho": "281",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -3957,6 +4191,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO SEMINÁRIO LEGISLATIVO COM O TEMA \" VEREADOR EM AÇÃO, PODER, RESPONSABILIDADE E RESULTADOS NO MANDATO\", A SER REALIZADO NOS DIAS 18 A 20 DE AGOSTO DE",
         "empenho": "282",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -3969,6 +4204,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO SEMINÁRIO LEGISLATIVO COM O TEMA \" VEREADOR EM AÇÃO, PODER, RESPONSABILIDADE E RESULTADOS NO MANDATO\", A SER REALIZADO NOS DIAS 18 A 20 DE AGOSTO DE",
         "empenho": "283",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -3981,6 +4217,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO SEMINÁRIO LEGISLATIVO COM O TEMA \" VEREADOR EM AÇÃO, PODER, RESPONSABILIDADE E RESULTADOS NO MANDATO\", A SER REALIZADO NOS DIAS 18 A 20 DE AGOSTO DE",
         "empenho": "284",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -3993,6 +4230,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO LEGISLATIVO INTELIGENTE E COERENTE A SER REALIZADO NOS DIA 26 A 28 DE AGOSTO DE 2026 EM CAMPO GRANDE-MS COM OS SEGUINTES TEMAS: 1-MECANISMOS L",
         "empenho": "286",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -4005,6 +4243,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO LEGISLATIVO INTELIGENTE E COERENTE A SER REALIZADO NOS DIA 26 A 28 DE AGOSTO DE 2026 EM CAMPO GRANDE-MS COM OS SEGUINTES TEMAS: 1-MECANISMOS L",
         "empenho": "287",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -4017,6 +4256,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO LEGISLATIVO INTELIGENTE E COERENTE A SER REALIZADO NOS DIA 26 A 28 DE AGOSTO DE 2026 EM CAMPO GRANDE-MS COM OS SEGUINTES TEMAS: 1-MECANISMOS L",
         "empenho": "288",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -4029,6 +4269,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO LEGISLATIVO INTELIGENTE E COERENTE A SER REALIZADO NOS DIA 26 A 28 DE AGOSTO DE 2026 EM CAMPO GRANDE-MS COM OS SEGUINTES TEMAS: 1-MECANISMOS L",
         "empenho": "289",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -4041,6 +4282,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO LEGISLATIVO INTELIGENTE E COERENTE A SER REALIZADO NOS DIA 26 A 28 DE AGOSTO DE 2026 EM CAMPO GRANDE-MS COM OS SEGUINTES TEMAS: 1-MECANISMOS L",
         "empenho": "290",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -4053,6 +4295,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO LEGISLATIVO INTELIGENTE E COERENTE A SER REALIZADO NOS DIA 26 A 28 DE AGOSTO DE 2026 EM CAMPO GRANDE-MS COM OS SEGUINTES TEMAS: 1-MECANISMOS L",
         "empenho": "291",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -4065,6 +4308,7 @@
         "descricao": "PARTICIPACAO NO CURSO LEGISLATIVO PRESENTE E ATUANTE NO MUNICIPIO , A SER REALIZADO NOS DIAS 09, 10 E 11 DE SETEMBRO DE 2026, COM OS SEGUINTES TEMAS:|1. AS EMENDAS PIX NA LOA 2027 E O SISTEMA DE RASTR",
         "empenho": "297",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -4077,6 +4321,7 @@
         "descricao": "PARTICIPACAO NO CURSO LEGISLATIVO PRESENTE E ATUANTE NO MUNICIPIO , A SER REALIZADO NOS DIAS 09, 10 E 11 DE SETEMBRO DE 2026, COM OS SEGUINTES TEMAS:|1. AS EMENDAS PIX NA LOA 2027 E O SISTEMA DE RASTR",
         "empenho": "298",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -4089,6 +4334,7 @@
         "descricao": "PARTICIPACAO NO CURSO LEGISLATIVO PRESENTE E ATUANTE NO MUNICIPIO , A SER REALIZADO NOS DIAS 09, 10 E 11 DE SETEMBRO DE 2026, COM OS SEGUINTES TEMAS:|1. AS EMENDAS PIX NA LOA 2027 E O SISTEMA DE RASTR",
         "empenho": "299",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -4101,6 +4347,7 @@
         "descricao": "PARTICIPACAO NO CURSO LEGISLATIVO PRESENTE E ATUANTE NO MUNICIPIO , A SER REALIZADO NOS DIAS 09, 10 E 11 DE SETEMBRO DE 2026, COM OS SEGUINTES TEMAS:|1. AS EMENDAS PIX NA LOA 2027 E O SISTEMA DE RASTR",
         "empenho": "300",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -4113,6 +4360,7 @@
         "descricao": "PARTICIPACAO NO CURSO LEGISLATIVO PRESENTE E ATUANTE NO MUNICIPIO , A SER REALIZADO NOS DIAS 09, 10 E 11 DE SETEMBRO DE 2026, COM OS SEGUINTES TEMAS:|1. AS EMENDAS PIX NA LOA 2027 E O SISTEMA DE RASTR",
         "empenho": "301",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -4125,6 +4373,7 @@
         "descricao": "PARTICIPACAO NO CURSO LEGISLATIVO PRESENTE E ATUANTE NO MUNICIPIO , A SER REALIZADO NOS DIAS 09, 10 E 11 DE SETEMBRO DE 2026, COM OS SEGUINTES TEMAS:|1. AS EMENDAS PIX NA LOA 2027 E O SISTEMA DE RASTR",
         "empenho": "302",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -4137,6 +4386,7 @@
         "descricao": "EMPENHO REFERNTE CONCESSÃO DE DIÁRIAS PARA PARTICIPACAO NO CURSO LEGISLATIVO ATUANTE E COERENTE NO MUNICIPIO , A SER REALIZADO NOS DIAS 16, 17 E 18 DE SETEMBRO DE2026, COM OS SEGUINTES TEMAS:|1. RIGOR",
         "empenho": "310",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -4149,6 +4399,7 @@
         "descricao": "EMPENHO REFERNTE CONCESSÃO DE DIÁRIAS PARA PARTICIPACAO NO CURSO LEGISLATIVO ATUANTE E COERENTE NO MUNICIPIO , A SER REALIZADO NOS DIAS 16, 17 E 18 DE SETEMBRO DE2026, COM OS SEGUINTES TEMAS:|1. RIGOR",
         "empenho": "312",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -4161,6 +4412,7 @@
         "descricao": "EMPENHO REFERNTE CONCESSÃO DE DIÁRIAS PARA PARTICIPACAO NO CURSO LEGISLATIVO ATUANTE E COERENTE NO MUNICIPIO , A SER REALIZADO NOS DIAS 16, 17 E 18 DE SETEMBRO DE2026, COM OS SEGUINTES TEMAS:|1. RIGOR",
         "empenho": "313",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -4173,6 +4425,7 @@
         "descricao": "EMPENHO REFERNTE CONCESSÃO DE DIÁRIAS PARA PARTICIPACAO NO CURSO LEGISLATIVO ATUANTE E COERENTE NO MUNICIPIO , A SER REALIZADO NOS DIAS 16, 17 E 18 DE SETEMBRO DE2026, COM OS SEGUINTES TEMAS:|1. RIGOR",
         "empenho": "314",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -4185,6 +4438,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPACAO NO CURSO LEGISLATIVO ATUANTE E COERENTE NO MUNICIPIO , A SER REALIZADO NOS DIAS 23, 24 E 25 DE SETEMBRO DE 2026, COM OS SEGUINTES TEMAS: 1.CONHECA E PR",
         "empenho": "319",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -4197,6 +4451,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPACAO NO CURSO LEGISLATIVO ATUANTE E COERENTE NO MUNICIPIO , A SER REALIZADO NOS DIAS 23, 24 E 25 DE SETEMBRO DE 2026, COM OS SEGUINTES TEMAS: 1.CONHECA E PR",
         "empenho": "320",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -4209,6 +4464,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPACAO NO CURSO LEGISLATIVO ATUANTE E COERENTE NO MUNICIPIO , A SER REALIZADO NOS DIAS 23, 24 E 25 DE SETEMBRO DE 2026, COM OS SEGUINTES TEMAS: 1.CONHECA E PR",
         "empenho": "321",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -4221,6 +4477,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPACAO NO CURSO LEGISLATIVO ATUANTE E COERENTE NO MUNICIPIO , A SER REALIZADO NOS DIAS 23, 24 E 25 DE SETEMBRO DE 2026, COM OS SEGUINTES TEMAS: 1.CONHECA E PR",
         "empenho": "322",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -4233,6 +4490,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPACAO NO CURSO LEGISLATIVO ATUANTE E COERENTE NO MUNICIPIO , A SER REALIZADO NOS DIAS 23, 24 E 25 DE SETEMBRO DE 2026, COM OS SEGUINTES TEMAS: 1.CONHECA E PR",
         "empenho": "323",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -4245,6 +4503,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPACAO NO CURSO LEGISLATIVO ATUANTE E COERENTE NO MUNICIPIO , A SER REALIZADO NOS DIAS 23, 24 E 25 DE SETEMBRO DE 2026, COM OS SEGUINTES TEMAS: 1.CONHECA E PR",
         "empenho": "324",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -4257,6 +4516,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPACAO NO CURSO LEGISLATIVO ATUANTE E COERENTE NO MUNICIPIO , A SER REALIZADO NOS DIAS 23, 24 E 25 DE SETEMBRO DE 2026, COM OS SEGUINTES TEMAS: 1.CONHECA E PR",
         "empenho": "326",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -4269,6 +4529,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPACAO NO CURSO LEGISLATIVO ATUANTE E COERENTE NO MUNICIPIO , A SER REALIZADO NOS DIAS 23, 24 E 25 DE SETEMBRO DE 2026, COM OS SEGUINTES TEMAS: 1.CONHECA E PR",
         "empenho": "327",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -4281,6 +4542,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPACAO NO CURSO LEGISLATIVO ATUANTE E COERENTE NO MUNICIPIO , A SER REALIZADO NOS DIAS 23, 24 E 25 DE SETEMBRO DE 2026, COM OS SEGUINTES TEMAS: 1.CONHECA E PR",
         "empenho": "328",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -4293,6 +4555,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPACAO NO CURSO LEGISLATIVO ATUANTE E COERENTE NO MUNICIPIO , A SER REALIZADO NOS DIAS 23, 24 E 25 DE SETEMBRO DE 2026, COM OS SEGUINTES TEMAS: 1.CONHECA E PR",
         "empenho": "331",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -4305,6 +4568,7 @@
         "descricao": "PARTICIPACAO NO CURSO LEGISLATIVO FORTE E ATUANTE NO MUNICIPIO , A SER REALIZADO NOS DIAS 05, 06, 07, 08 E 09 DE OUTUBRO DE\r\n2026, COM OS SEGUINTES TEMAS: PARTICIPANTES: 09 (NSCRICOES).|1. LIDERANCA O",
         "empenho": "333",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -4317,6 +4581,7 @@
         "descricao": "PARTICIPACAO NO CURSO LEGISLATIVO FORTE E ATUANTE NO MUNICIPIO , A SER REALIZADO NOS DIAS 05, 06, 07, 08 E 09 DE OUTUBRO DE\r\n2026, COM OS SEGUINTES TEMAS: PARTICIPANTES: 09 (NSCRICOES).|1. LIDERANCA O",
         "empenho": "334",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -4329,6 +4594,7 @@
         "descricao": "PARTICIPACAO NO CURSO LEGISLATIVO FORTE E ATUANTE NO MUNICIPIO , A SER REALIZADO NOS DIAS 05, 06, 07, 08 E 09 DE OUTUBRO DE\r\n2026, COM OS SEGUINTES TEMAS: PARTICIPANTES: 09 (NSCRICOES).|1. LIDERANCA O",
         "empenho": "335",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -4341,6 +4607,7 @@
         "descricao": "PARTICIPACAO NO CURSO LEGISLATIVO FORTE E ATUANTE NO MUNICIPIO , A SER REALIZADO NOS DIAS 05, 06, 07, 08 E 09 DE OUTUBRO DE\r\n2026, COM OS SEGUINTES TEMAS: PARTICIPANTES: 09 (NSCRICOES).|1. LIDERANCA O",
         "empenho": "336",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -4353,6 +4620,7 @@
         "descricao": "PARTICIPACAO NO CURSO LEGISLATIVO FORTE E ATUANTE NO MUNICIPIO , A SER REALIZADO NOS DIAS 05, 06, 07, 08 E 09 DE OUTUBRO DE\r\n2026, COM OS SEGUINTES TEMAS: PARTICIPANTES: 09 (NSCRICOES).|1. LIDERANCA O",
         "empenho": "337",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -4365,6 +4633,7 @@
         "descricao": "PARTICIPACAO NO CURSO LEGISLATIVO FORTE E ATUANTE NO MUNICIPIO , A SER REALIZADO NOS DIAS 05, 06, 07, 08 E 09 DE OUTUBRO DE\r\n2026, COM OS SEGUINTES TEMAS: PARTICIPANTES: 09 (NSCRICOES).|1. LIDERANCA O",
         "empenho": "338",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -4377,6 +4646,7 @@
         "descricao": "PARTICIPACAO NO CURSO LEGISLATIVO FORTE E ATUANTE NO MUNICIPIO , A SER REALIZADO NOS DIAS 05, 06, 07, 08 E 09 DE OUTUBRO DE\r\n2026, COM OS SEGUINTES TEMAS: PARTICIPANTES: 09 (NSCRICOES).|1. LIDERANCA O",
         "empenho": "339",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -4389,6 +4659,7 @@
         "descricao": "PARTICIPACAO NO CURSO LEGISLATIVO FORTE E ATUANTE NO MUNICIPIO , A SER REALIZADO NOS DIAS 05, 06, 07, 08 E 09 DE OUTUBRO DE\r\n2026, COM OS SEGUINTES TEMAS: PARTICIPANTES: 09 (NSCRICOES).|1. LIDERANCA O",
         "empenho": "340",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -4401,6 +4672,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO  NO CURSO LEGISLATIVO ATUANTE E COERENTE NO MUNICIPIO , A SER REALIZADO NOS DIAS 14, 15 E 16 DE OUTUBRO DE 2026, COM OSSEGUINTES TEMAS:|1. CONHECENDO O",
         "empenho": "343",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -4413,6 +4685,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO  NO CURSO LEGISLATIVO ATUANTE E COERENTE NO MUNICIPIO , A SER REALIZADO NOS DIAS 14, 15 E 16 DE OUTUBRO DE 2026, COM OSSEGUINTES TEMAS:|1. CONHECENDO O",
         "empenho": "344",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -4425,6 +4698,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO  NO CURSO LEGISLATIVO ATUANTE E COERENTE NO MUNICIPIO , A SER REALIZADO NOS DIAS 14, 15 E 16 DE OUTUBRO DE 2026, COM OSSEGUINTES TEMAS:|1. CONHECENDO O",
         "empenho": "345",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -4437,6 +4711,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO  NO CURSO LEGISLATIVO ATUANTE E COERENTE NO MUNICIPIO , A SER REALIZADO NOS DIAS 14, 15 E 16 DE OUTUBRO DE 2026, COM OSSEGUINTES TEMAS:|1. CONHECENDO O",
         "empenho": "346",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -4449,6 +4724,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPACAO NO CURSO LEGISLATIVO ATUANTE E COERENTE NO MUNICIPIO , A SER REALIZADO NOS DIAS 21, 22 E 23 DEOUTUBRO DE 2026, COM OS SEGUINTES TEMAS:|1. ATUALIZACOES",
         "empenho": "349",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -4461,6 +4737,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPACAO NO CURSO LEGISLATIVO ATUANTE E COERENTE NO MUNICIPIO , A SER REALIZADO NOS DIAS 21, 22 E 23 DEOUTUBRO DE 2026, COM OS SEGUINTES TEMAS:|1. ATUALIZACOES",
         "empenho": "350",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -4473,6 +4750,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPACAO NO CURSO LEGISLATIVO ATUANTE E COERENTE NO MUNICIPIO , A SER REALIZADO NOS DIAS 21, 22 E 23 DEOUTUBRO DE 2026, COM OS SEGUINTES TEMAS:|1. ATUALIZACOES",
         "empenho": "352",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -4485,6 +4763,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPACAO NO CURSO LEGISLATIVO ATUANTE E COERENTE NO MUNICIPIO , A SER REALIZADO NOS DIAS 21, 22 E 23 DEOUTUBRO DE 2026, COM OS SEGUINTES TEMAS:|1. ATUALIZACOES",
         "empenho": "353",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -4497,6 +4776,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPACAO NO CURSO LEGISLATIVO ATUANTE E COERENTE NO MUNICIPIO , A SER REALIZADO NOS DIAS 21, 22 E 23 DEOUTUBRO DE 2026, COM OS SEGUINTES TEMAS:|1. ATUALIZACOES",
         "empenho": "354",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -4509,6 +4789,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPACAO NO CURSO LEGISLATIVO ATUANTE E COERENTE NO MUNICIPIO , A SER REALIZADO NOS DIAS 21, 22 E 23 DEOUTUBRO DE 2026, COM OS SEGUINTES TEMAS:|1. ATUALIZACOES",
         "empenho": "355",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -4521,6 +4802,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPACAO NO CURSO LEGISLATIVO ATUANTE E COERENTE NO MUNICIPIO , A SER REALIZADO NOS DIAS 21, 22 E 23 DEOUTUBRO DE 2026, COM OS SEGUINTES TEMAS:|1. ATUALIZACOES",
         "empenho": "356",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -4533,6 +4815,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPACAO NO CURSO LEGISLATIVO ATUANTE E COERENTE NO MUNICIPIO , A SER REALIZADO NOS DIAS 26, 27, 28, 29 E 30 DE OUTUBRO DE 2026, COM OS SEGUINTES TEMAS:|1. O CH",
         "empenho": "360",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -4545,6 +4828,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPACAO NO CURSO LEGISLATIVO ATUANTE E COERENTE NO MUNICIPIO , A SER REALIZADO NOS DIAS 04, 05 E 06 DE NOVEMBRO DE 2026, COM OS SEGUINTES TEMAS:|1. VEREADORES",
         "empenho": "364",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -4557,6 +4841,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPACAO NO CURSO LEGISLATIVO ATUANTE E COERENTE NO MUNICIPIO , A SER REALIZADO NOS DIAS 04, 05 E 06 DE NOVEMBRO DE 2026, COM OS SEGUINTES TEMAS:|1. VEREADORES",
         "empenho": "365",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -4569,6 +4854,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPACAO NO CURSO LEGISLATIVO ATUANTE E COERENTE NO MUNICIPIO , A SER REALIZADO NOS DIAS 04, 05 E 06 DE NOVEMBRO DE 2026, COM OS SEGUINTES TEMAS:|1. VEREADORES",
         "empenho": "366",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -4581,6 +4867,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO SEMINÁRIO DE VEREADORES A SER REALIZADO NOS DIAS 11 A 13 DE NOVEMBRO/26 EM PONTA PORÃ-MS COM O TEMA \" GESTÃO PUBLICA EM FOCO: CONTRATOS ADMINISTRATI",
         "empenho": "384",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -4593,6 +4880,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO SEMINÁRIO DE VEREADORES A SER REALIZADO NOS DIAS 11 A 13 DE NOVEMBRO/26 EM PONTA PORÃ-MS COM O TEMA \" GESTÃO PUBLICA EM FOCO: CONTRATOS ADMINISTRATI",
         "empenho": "385",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -4605,6 +4893,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO SEMINÁRIO DE VEREADORES A SER REALIZADO NOS DIAS 11 A 13 DE NOVEMBRO/26 EM PONTA PORÃ-MS COM O TEMA \" GESTÃO PUBLICA EM FOCO: CONTRATOS ADMINISTRATI",
         "empenho": "386",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -4617,6 +4906,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIARIAS PARA PARTICIPACAO NO CURSO LEGISLATIVO FORTE, ATIVO E RESILIENTE A SER REALIZADO NOS DIAS 16, 17, 18 E 19 DE NOVEMBRO DE 2026, COM OS SEGUINTES TEMAS:|1. PORQUE O PROFES",
         "empenho": "393",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -4629,6 +4919,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIARIAS PARA PARTICIPACAO NO CURSO LEGISLATIVO FORTE, ATIVO E RESILIENTE A SER REALIZADO NOS DIAS 16, 17, 18 E 19 DE NOVEMBRO DE 2026, COM OS SEGUINTES TEMAS:|1. PORQUE O PROFES",
         "empenho": "394",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -4641,6 +4932,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIARIAS PARA PARTICIPACAO NO CURSO LEGISLATIVO FORTE, ATIVO E RESILIENTE A SER REALIZADO NOS DIAS 16, 17, 18 E 19 DE NOVEMBRO DE 2026, COM OS SEGUINTES TEMAS:|1. PORQUE O PROFES",
         "empenho": "395",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -4653,6 +4945,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPACAO NO CURSO LEGISLATIVO TRANSPARENTE E COMPETENTE , A SER REALIZADO NOS DIAS 25, 26 E 27 DE NOVEMBRO DE 2026, COM OS SEGUINTES TEMAS:|1. BASE JURIDICA DAS",
         "empenho": "401",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -4665,6 +4958,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPACAO NO CURSO LEGISLATIVO TRANSPARENTE E COMPETENTE , A SER REALIZADO NOS DIAS 25, 26 E 27 DE NOVEMBRO DE 2026, COM OS SEGUINTES TEMAS:|1. BASE JURIDICA DAS",
         "empenho": "402",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -4677,6 +4971,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPACAO NO CURSO LEGISLATIVO TRANSPARENTE E COMPETENTE , A SER REALIZADO NOS DIAS 25, 26 E 27 DE NOVEMBRO DE 2026, COM OS SEGUINTES TEMAS:|1. BASE JURIDICA DAS",
         "empenho": "403",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -4689,6 +4984,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPACAO NO CURSO LEGISLATIVO TRANSPARENTE E COMPETENTE , A SER REALIZADO NOS DIAS 25, 26 E 27 DE NOVEMBRO DE 2026, COM OS SEGUINTES TEMAS:|1. BASE JURIDICA DAS",
         "empenho": "404",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -4701,6 +4997,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPACAO NO CURSO LEGISLATIVO TRANSPARENTE E COMPETENTE , A SER REALIZADO NOS DIAS 25, 26 E 27 DE NOVEMBRO DE 2026, COM OS SEGUINTES TEMAS:|1. BASE JURIDICA DAS",
         "empenho": "405",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -4713,6 +5010,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPACAO NO CURSO LEGISLATIVO TRANSPARENTE E COMPETENTE , A SER REALIZADO NOS DIAS 25, 26 E 27 DE NOVEMBRO DE 2026, COM OS SEGUINTES TEMAS:|1. BASE JURIDICA DAS",
         "empenho": "406",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 2712.5,
         "empenhado": 2712.5
       },
@@ -4725,6 +5023,7 @@
         "descricao": "O município de Itaporã-MS possui cerca de 25.000 habitantes, sendo que a Câmara Municipal conta com 11 (onze) vereadores e cerca de 28 (vinte e oito) colaboradores, sendo  onde acontecem 6 sessões no",
         "empenho": "120",
         "elemento": "52",
+        "natureza": "449052",
         "pago": 2455.0,
         "empenhado": 2455.0
       },
@@ -4737,20 +5036,9 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000011/25 - Ano Mod.: 2025 - Modalidade: DISPENSA - Nº Mod.: 2 - Mod. Formatada: 2 - AQUISIÇÃO DE PRODUTOS DE HIGIENE, LIMPEZA, COPA E COZINHA.",
         "empenho": "11",
         "elemento": "30",
+        "natureza": "339030",
         "pago": 2206.83,
         "empenhado": 12995.71
-      },
-      {
-        "data": "2026-09-15",
-        "fornecedor": "ROCHA & CABREIRA LTDA",
-        "cnpj": "19.615.586/0001-27",
-        "categoria": "Outros Serviços de Terceiros — Pessoa Jurídica",
-        "valor": 2092.0,
-        "descricao": "Pedido gerado a partir do resultado da Licitação: 000016/26 - Ano Mod.: 2026 - Modalidade: DISPENSA - Nº Mod.: 8 - Mod. Formatada: 8 - CONTRATAÇÃO DE EMPRESA ESPECIALIZADA PARA PRESTAÇÃO CONTINUADA DE",
-        "empenho": "316",
-        "elemento": "39",
-        "pago": 2092.0,
-        "empenhado": 25604.0
       },
       {
         "data": "2026-10-06",
@@ -4761,6 +5049,7 @@
         "descricao": "O município de Itaporã-MS possui cerca de 25.000 habitantes, sendo que a Câmara Municipal conta com 11 (onze) vereadores e cerca de 28 (vinte e oito) colaboradores, sendo  onde acontecem 6 sessões no",
         "empenho": "332",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 2000.0,
         "empenhado": 2000.0
       },
@@ -4773,6 +5062,7 @@
         "descricao": "REFERENTE 2 INSCRIÇÕES PARA PARTICIPACAO NO CURSO LEGISLATIVO ATUANTE E COERENTE NO MUNICIPIO , A SER REALIZADO NOS DIAS 26, 27, 28, 29 E 30 DE OUTUBRO DE 2026, COM OS SEGUINTES TEMAS:|1. O CHEFE DE G",
         "empenho": "362",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 1980.0,
         "empenhado": 1980.0
       },
@@ -4785,6 +5075,7 @@
         "descricao": "REFERENTE 3 INSCRIÇÕES PARA PARTICIPAÇÃO NO I CONGRESSO SUL-FRONTEIRA A SER REALIZADO NOS DIAS 15 A 17 DE ABRIL DE 2026 NO CENTRO DE CONVENÇÕES DE PONTA PORÃ-MS.",
         "empenho": "119",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 1800.0,
         "empenhado": 1800.0
       },
@@ -4797,6 +5088,7 @@
         "descricao": "REFERENTE 02 INSCRIÇÕES  PARA PARTICIPAÇÃO NO CURSO PRESENCIAL A SER REALIZADO NOS DIAS 25 A 27 DE FEVEREIRO DE 2026 EM CAMPO GRANDE-MS CONFORME NOTA FISCAL EM ANEXO.",
         "empenho": "63",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 1780.0,
         "empenhado": 1780.0
       },
@@ -4809,8 +5101,22 @@
         "descricao": "REFERENTE 2 INSCRIÇÕES PARA PARTICIPAÇÃO NO CURSO LEGISLATIVO INTEGRDO E PARTICIPATIVO A SER REALIZADO NOS DIAS 07 A 10 DE JULHO DE 2026 COM OS SEGUINTES TEMAS: 1-ENTENDA O QUE MAIS CONTRIBUI PARA O C",
         "empenho": "241",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 1780.0,
         "empenhado": 1780.0
+      },
+      {
+        "data": "2026-07-08",
+        "fornecedor": "DISTRIBUIDORA DE GAS PEDRA BONITA LTDA",
+        "cnpj": "04.557.926/0001-33",
+        "categoria": "Material de Consumo",
+        "valor": 1728.7,
+        "descricao": "Pedido gerado a partir do resultado da Licitação: 000017/25 - Ano Mod.: 2025 - Modalidade: DISPENSA - Nº Mod.: 4 - Mod. Formatada: 4 - AQUISIÇÃO DE ÁGUA MINERAL E GÁS DE COZINHA GLP DE 13 KG.",
+        "empenho": "239",
+        "elemento": "30",
+        "natureza": "339030",
+        "pago": 1728.7,
+        "empenhado": 4922.51
       },
       {
         "data": "2026-02-24",
@@ -4821,6 +5127,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO PRESENCIAL A SER REALIZADO NOS DIAS 25 A 27 DE FEVEREIRO DE 2026 EM CAMPO GRANDE-MS CONFORME REQUERIMENTO EM ANEXO.",
         "empenho": "61",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 1580.0,
         "empenhado": 1580.0
       },
@@ -4833,6 +5140,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO PRESENCIAL A SER REALIZADO NOS DIAS 25 A 27 DE FEVEREIRO DE 2026 EM CAMPO GRANDE-MS CONFORME REQUERIMENTO EM ANEXO.",
         "empenho": "62",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 1580.0,
         "empenhado": 1580.0
       },
@@ -4845,6 +5153,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO TÉCNICO PARA O LEGISLATIVO EM MOVIMENTO COM OS SEGUINTES TEMAS: 1- PRODUÇÃO LEGISLATIVA DO CONGRESSO NACIONAL EM 2025/2026 QUE PODE INFLUENCIA",
         "empenho": "74",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 1580.0,
         "empenhado": 1580.0
       },
@@ -4857,6 +5166,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO TÉCNICO PARA O LEGISLATIVO EM MOVIMENTO COM OS SEGUINTES TEMAS: 1- PRODUÇÃO LEGISLATIVA DO CONGRESSO NACIONAL EM 2025/2026 QUE PODE INFLUENCIA",
         "empenho": "75",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 1580.0,
         "empenhado": 1580.0
       },
@@ -4869,6 +5179,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO DE QUALIFICAÇÃO DE VEREADORES E FUNCIONÁRIOS A SER REALIZADO NOS DIAS 11 A 13 DE MARÇO DE 2026 COM OS SEGUINTES TEMAS: 1- REVISÃO E OU DISCUSS",
         "empenho": "81",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 1580.0,
         "empenhado": 1580.0
       },
@@ -4881,6 +5192,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO DE QUALIFICAÇÃO DE VEREADORES E FUNCIONÁRIOS A SER REALIZADO NOS DIAS 11 A 13 DE MARÇO DE 2026 COM OS SEGUINTES TEMAS: 1- REVISÃO E OU DISCUSS",
         "empenho": "82",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 1580.0,
         "empenhado": 1580.0
       },
@@ -4893,6 +5205,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO DE QUALIFICAÇÃO DE VEREADORES E FUNCIONÁRIOS A SER REALIZADO NOS DIAS 11 A 13 DE MARÇO DE 2026 COM OS SEGUINTES TEMAS: 1- REVISÃO E OU DISCUSS",
         "empenho": "83",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 1580.0,
         "empenhado": 1580.0
       },
@@ -4905,6 +5218,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO  NO FÓRUM ESTADUAL DE MOBILIDADE E SEGURANÇA VIÁRIA A REALIZAR-SE NOS DIAS 25 A 27 DE MARÇO DE 2026 EM ÇAMPO GRANDE-MS  COM O TEMA \"NO TRÂNSITO, ENXEGA",
         "empenho": "98",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 1580.0,
         "empenhado": 1580.0
       },
@@ -4917,6 +5231,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO  NO FÓRUM ESTADUAL DE MOBILIDADE E SEGURANÇA VIÁRIA A REALIZAR-SE NOS DIAS 25 A 27 DE MARÇO DE 2026 EM ÇAMPO GRANDE-MS  COM O TEMA \"NO TRÂNSITO, ENXEGA",
         "empenho": "99",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 1580.0,
         "empenhado": 1580.0
       },
@@ -4929,6 +5244,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NA CAPACITAÇÃO PARA MEMBROS DE COMISSÕES DE DEFESA PRÉVIA E JARI A REALIZAR-SE NOS DIAS 15 A 17 DE ABRIL DE 2026 EM CAMPO GRANDE-MS.",
         "empenho": "115",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 1580.0,
         "empenhado": 1580.0
       },
@@ -4941,6 +5257,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO I CONGRESSO SUL-FRONTEIRA A SER REALIZADO NOS DIAS 15 A 17 DE ABRIL DE 2026 NO CENTRO DE CONVENÇÕES DE PONTA PORÃ-MS.",
         "empenho": "116",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 1580.0,
         "empenhado": 1580.0
       },
@@ -4953,6 +5270,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO I CONGRESSO SUL-FRONTEIRA A SER REALIZADO NOS DIAS 15 A 17 DE ABRIL DE 2026 NO CENTRO DE CONVENÇÕES DE PONTA PORÃ-MS.",
         "empenho": "117",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 1580.0,
         "empenhado": 1580.0
       },
@@ -4965,6 +5283,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO I CONGRESSO SUL-FRONTEIRA A SER REALIZADO NOS DIAS 15 A 17 DE ABRIL DE 2026 NO CENTRO DE CONVENÇÕES DE PONTA PORÃ-MS.",
         "empenho": "118",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 1580.0,
         "empenhado": 1580.0
       },
@@ -4977,6 +5296,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO PARA CONHECIMENTO E ATUALIZAÇÃO DAS ATIVIDADES LEGISLATIVAS, A SER REALIZADO NOS DIAS 28 A 30 DE ABRIL DE 2026 EM CAMPO GRANDE-MS COM O SEGUIN",
         "empenho": "134",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 1580.0,
         "empenhado": 1580.0
       },
@@ -4989,6 +5309,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO PARA CONHECIMENTO E ATUALIZAÇÃO DAS ATIVIDADES LEGISLATIVAS, A SER REALIZADO NOS DIAS 28 A 30 DE ABRIL DE 2026 EM CAMPO GRANDE-MS COM O SEGUIN",
         "empenho": "135",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 1580.0,
         "empenhado": 1580.0
       },
@@ -5001,6 +5322,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO PARA CONHECIMENTO E ATUALIZAÇÃO DAS ATIVIDADES LEGISLATIVAS, A SER REALIZADO NOS DIAS 28 A 30 DE ABRIL DE 2026 EM CAMPO GRANDE-MS COM O SEGUIN",
         "empenho": "136",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 1580.0,
         "empenhado": 1580.0
       },
@@ -5013,6 +5335,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO PARA CONHECIMENTO E ATUALIZAÇÃO DAS ATIVIDADES LEGISLATIVAS, A SER REALIZADO NOS DIAS 28 A 30 DE ABRIL DE 2026 EM CAMPO GRANDE-MS COM O SEGUIN",
         "empenho": "137",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 1580.0,
         "empenhado": 1580.0
       },
@@ -5025,6 +5348,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO PARA CONHECIMENTO E ATUALIZAÇÃO DAS ATIVIDADES LEGISLATIVAS, A SER REALIZADO NOS DIAS 06 A 08 DE MAIO DE 2026 EM CAMPO GRANDE-MS COM OS SEGUIN",
         "empenho": "147",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 1580.0,
         "empenhado": 1580.0
       },
@@ -5037,6 +5361,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO PARA CONHECIMENTO E ATUALIZAÇÃO DAS ATIVIDADES LEGISLATIVAS, A SER REALIZADO NOS DIAS 13 A 15 DE MAIO DE 2026 EM CAMPO GRANDE-MS COM OS SEGUIN",
         "empenho": "155",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 1580.0,
         "empenhado": 1580.0
       },
@@ -5049,6 +5374,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIA PARA PARTICIPAÇÃO NO SEMINÁRIO DO LEGISLATIVO E EXECUTIVO MUNICIPAL A SER REALIZADO NOS DIAS 10 A 12 DE JUNHO DE 2026 EM PONTA PORÃ-MS.",
         "empenho": "194",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 1580.0,
         "empenhado": 1580.0
       },
@@ -5061,6 +5387,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIA PARA PARTICIPAÇÃO NO SEMINÁRIO DO LEGISLATIVO E EXECUTIVO MUNICIPAL A SER REALIZADO NOS DIAS 10 A 12 DE JUNHO DE 2026 EM PONTA PORÃ-MS.",
         "empenho": "195",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 1580.0,
         "empenhado": 1580.0
       },
@@ -5073,6 +5400,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIA PARA PARTICIPAÇÃO NO SEMINÁRIO DO LEGISLATIVO E EXECUTIVO MUNICIPAL A SER REALIZADO NOS DIAS 10 A 12 DE JUNHO DE 2026 EM PONTA PORÃ-MS.",
         "empenho": "196",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 1580.0,
         "empenhado": 1580.0
       },
@@ -5085,6 +5413,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIA PARA PARTICIPAÇÃO NO SEMINÁRIO DO LEGISLATIVO E EXECUTIVO MUNICIPAL A SER REALIZADO NOS DIAS 10 A 12 DE JUNHO DE 2026 EM PONTA PORÃ-MS.",
         "empenho": "197",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 1580.0,
         "empenhado": 1580.0
       },
@@ -5097,6 +5426,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIA PARA PARTICIPAÇÃO NO SEMINÁRIO DO LEGISLATIVO E EXECUTIVO MUNICIPAL A SER REALIZADO NOS DIAS 10 A 12 DE JUNHO DE 2026 EM PONTA PORÃ-MS.",
         "empenho": "198",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 1580.0,
         "empenhado": 1580.0
       },
@@ -5109,6 +5439,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIA PARA PARTICIPAÇÃO NO SEMINÁRIO DO LEGISLATIVO E EXECUTIVO MUNICIPAL A SER REALIZADO NOS DIAS 10 A 12 DE JUNHO DE 2026 EM PONTA PORÃ-MS.",
         "empenho": "199",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 1580.0,
         "empenhado": 1580.0
       },
@@ -5121,6 +5452,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIA PARA PARTICIPAÇÃO NO SEMINÁRIO DO LEGISLATIVO E EXECUTIVO MUNICIPAL A SER REALIZADO NOS DIAS 10 A 12 DE JUNHO DE 2026 EM PONTA PORÃ-MS.",
         "empenho": "200",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 1580.0,
         "empenhado": 1580.0
       },
@@ -5133,6 +5465,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO LEGISLATIVO MUNICIPAL ATIVO E PARTICIPATIVO A SER REALIZADO NOS DIAS 17 A 19 DE JUNHO DE 2026 EM CAMPO GRANDE-MS COM OS SEGUINTES TEMAS: 1- BU",
         "empenho": "204",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 1580.0,
         "empenhado": 1580.0
       },
@@ -5145,6 +5478,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NA OFICINA DE CAPACITAÇÃO PARA O LEGISLATIVO MUNICIPAL A SER REALIZADO NOS DIAS 23 A 25 DE JUNHO DE 2026 EM CAMPO GRANDE-MS.",
         "empenho": "218",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 1580.0,
         "empenhado": 1580.0
       },
@@ -5157,6 +5491,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NA OFICINA DE CAPACITAÇÃO PARA O LEGISLATIVO MUNICIPAL A SER REALIZADO NOS DIAS 23 A 25 DE JUNHO DE 2026 EM CAMPO GRANDE-MS.",
         "empenho": "219",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 1580.0,
         "empenhado": 1580.0
       },
@@ -5169,6 +5504,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NA OFICINA DE CAPACITAÇÃO PARA O LEGISLATIVO MUNICIPAL A SER REALIZADO NOS DIAS 23 A 25 DE JUNHO DE 2026 EM CAMPO GRANDE-MS.",
         "empenho": "220",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 1580.0,
         "empenhado": 1580.0
       },
@@ -5181,6 +5517,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO TREINAMENTO EM DESENVOLVIMENTO PROFISSIONAL E GERENCIAL A SER REALIZADO NOS DIAS 28 A 31 DE JULHO DE 2026 EM CAMPO GRANDE-MS.",
         "empenho": "252",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 1580.0,
         "empenhado": 1580.0
       },
@@ -5193,6 +5530,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO TREINAMENTO EM DESENVOLVIMENTO PROFISSIONAL E GERENCIAL A SER REALIZADO NOS DIAS 28 A 31 DE JULHO DE 2026 EM CAMPO GRANDE-MS.",
         "empenho": "253",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 1580.0,
         "empenhado": 1580.0
       },
@@ -5205,6 +5543,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO TREINAMENTO EM DESENVOLVIMENTO PROFISSIONAL E GERENCIAL A SER REALIZADO NOS DIAS 28 A 31 DE JULHO DE 2026 EM CAMPO GRANDE-MS.",
         "empenho": "254",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 1580.0,
         "empenhado": 1580.0
       },
@@ -5217,6 +5556,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO TREINAMENTO EM DESENVOLVIMENTO PROFISSIONAL E GERENCIAL A SER REALIZADO NOS DIAS 28 A 31 DE JULHO DE 2026 EM CAMPO GRANDE-MS.",
         "empenho": "255",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 1580.0,
         "empenhado": 1580.0
       },
@@ -5229,6 +5569,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO TREINAMENTO EM DESENVOLVIMENTO PROFISSIONAL E GERENCIAL A SER REALIZADO NOS DIAS 28 A 31 DE JULHO DE 2026 EM CAMPO GRANDE-MS.",
         "empenho": "256",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 1580.0,
         "empenhado": 1580.0
       },
@@ -5241,6 +5582,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO TREINAMENTO EM DESENVOLVIMENTO PROFISSIONAL E GERENCIAL A SER REALIZADO NOS DIAS 28 A 31 DE JULHO DE 2026 EM CAMPO GRANDE-MS.",
         "empenho": "257",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 1580.0,
         "empenhado": 1580.0
       },
@@ -5253,6 +5595,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO TREINAMENTO EM DESENVOLVIMENTO PROFISSIONAL E GERENCIAL A SER REALIZADO NOS DIAS 28 A 31 DE JULHO DE 2026 EM CAMPO GRANDE-MS.",
         "empenho": "258",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 1580.0,
         "empenhado": 1580.0
       },
@@ -5265,6 +5608,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO TREINAMENTO EM DESENVOLVIMENTO PROFISSIONAL E GERENCIAL A SER REALIZADO NOS DIAS 28 A 31 DE JULHO DE 2026 EM CAMPO GRANDE-MS.",
         "empenho": "259",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 1580.0,
         "empenhado": 1580.0
       },
@@ -5277,6 +5621,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO LEGISLATIVO INTELIGENTE E COERENTE A SER REALIZADO NOS DIAS 04 A 06 DE AGOSTO DE 2026 EM CAMPO GRANDE-MS COM OS SEGUINTES TEMAS: 1- TERCEIRIZA",
         "empenho": "263",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 1580.0,
         "empenhado": 1580.0
       },
@@ -5289,6 +5634,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO LEGISLATIVO INTELIGENTE E COERENTE A SER REALIZADO NOS DIAS 04 A 06 DE AGOSTO DE 2026 EM CAMPO GRANDE-MS COM OS SEGUINTES TEMAS: 1- TERCEIRIZA",
         "empenho": "264",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 1580.0,
         "empenhado": 1580.0
       },
@@ -5301,6 +5647,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO LEGISLATIVO INTELIGENTE E COERENTE A SER REALIZADO NOS DIAS 04 A 06 DE AGOSTO DE 2026 EM CAMPO GRANDE-MS COM OS SEGUINTES TEMAS: 1- TERCEIRIZA",
         "empenho": "265",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 1580.0,
         "empenhado": 1580.0
       },
@@ -5313,6 +5660,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO LEGISLATIVO INTELIGENTE E OPERANTE A SER REALIZADO NOS DIAS 12 A 14 DE AGOSTO DE 2026 EM CAMPO GRANDE-MS COM OS SEGUINTES TEMAS: 1- OS NOVOS D",
         "empenho": "279",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 1580.0,
         "empenhado": 1580.0
       },
@@ -5325,6 +5673,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO LEGISLATIVO INTELIGENTE E COERENTE A SER REALIZADO NOS DIA 26 A 28 DE AGOSTO DE 2026 EM CAMPO GRANDE-MS COM OS SEGUINTES TEMAS: 1-MECANISMOS L",
         "empenho": "292",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 1580.0,
         "empenhado": 1580.0
       },
@@ -5337,6 +5686,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CURSO LEGISLATIVO INTELIGENTE E COERENTE A SER REALIZADO NOS DIA 26 A 28 DE AGOSTO DE 2026 EM CAMPO GRANDE-MS COM OS SEGUINTES TEMAS: 1-MECANISMOS L",
         "empenho": "293",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 1580.0,
         "empenhado": 1580.0
       },
@@ -5349,6 +5699,7 @@
         "descricao": "PARTICIPACAO NO CURSO LEGISLATIVO PRESENTE E ATUANTE NO MUNICIPIO , A SER REALIZADO NOS DIAS 09, 10 E 11 DE SETEMBRO DE 2026, COM OS SEGUINTES TEMAS:|1. AS EMENDAS PIX NA LOA 2027 E O SISTEMA DE RASTR",
         "empenho": "303",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 1580.0,
         "empenhado": 1580.0
       },
@@ -5361,6 +5712,7 @@
         "descricao": "PARTICIPACAO NO CURSO LEGISLATIVO PRESENTE E ATUANTE NO MUNICIPIO , A SER REALIZADO NOS DIAS 09, 10 E 11 DE SETEMBRO DE 2026, COM OS SEGUINTES TEMAS:|1. AS EMENDAS PIX NA LOA 2027 E O SISTEMA DE RASTR",
         "empenho": "304",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 1580.0,
         "empenhado": 1580.0
       },
@@ -5373,6 +5725,7 @@
         "descricao": "PARTICIPACAO NO CURSO LEGISLATIVO PRESENTE E ATUANTE NO MUNICIPIO , A SER REALIZADO NOS DIAS 09, 10 E 11 DE SETEMBRO DE 2026, COM OS SEGUINTES TEMAS:|1. AS EMENDAS PIX NA LOA 2027 E O SISTEMA DE RASTR",
         "empenho": "305",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 1580.0,
         "empenhado": 1580.0
       },
@@ -5385,6 +5738,7 @@
         "descricao": "PARTICIPACAO NO CURSO LEGISLATIVO PRESENTE E ATUANTE NO MUNICIPIO , A SER REALIZADO NOS DIAS 09, 10 E 11 DE SETEMBRO DE 2026, COM OS SEGUINTES TEMAS:|1. AS EMENDAS PIX NA LOA 2027 E O SISTEMA DE RASTR",
         "empenho": "306",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 1580.0,
         "empenhado": 1580.0
       },
@@ -5397,6 +5751,7 @@
         "descricao": "PARTICIPACAO NO CURSO LEGISLATIVO PRESENTE E ATUANTE NO MUNICIPIO , A SER REALIZADO NOS DIAS 09, 10 E 11 DE SETEMBRO DE 2026, COM OS SEGUINTES TEMAS:|1. AS EMENDAS PIX NA LOA 2027 E O SISTEMA DE RASTR",
         "empenho": "307",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 1580.0,
         "empenhado": 1580.0
       },
@@ -5409,6 +5764,7 @@
         "descricao": "EMPENHO REFERNTE CONCESSÃO DE DIÁRIAS PARA PARTICIPACAO NO CURSO LEGISLATIVO ATUANTE E COERENTE NO MUNICIPIO , A SER REALIZADO NOS DIAS 16, 17 E 18 DE SETEMBRO DE2026, COM OS SEGUINTES TEMAS:|1. RIGOR",
         "empenho": "315",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 1580.0,
         "empenhado": 1580.0
       },
@@ -5421,6 +5777,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPACAO NO CURSO LEGISLATIVO ATUANTE E COERENTE NO MUNICIPIO , A SER REALIZADO NOS DIAS 23, 24 E 25 DE SETEMBRO DE 2026, COM OS SEGUINTES TEMAS: 1.CONHECA E PR",
         "empenho": "329",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 1580.0,
         "empenhado": 1580.0
       },
@@ -5433,6 +5790,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPACAO NO CURSO LEGISLATIVO ATUANTE E COERENTE NO MUNICIPIO , A SER REALIZADO NOS DIAS 23, 24 E 25 DE SETEMBRO DE 2026, COM OS SEGUINTES TEMAS: 1.CONHECA E PR",
         "empenho": "330",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 1580.0,
         "empenhado": 1580.0
       },
@@ -5445,6 +5803,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPACAO NO CURSO LEGISLATIVO ATUANTE E COERENTE NO MUNICIPIO , A SER REALIZADO NOS DIAS 26, 27, 28, 29 E 30 DE OUTUBRO DE 2026, COM OS SEGUINTES TEMAS:|1. O CH",
         "empenho": "361",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 1580.0,
         "empenhado": 1580.0
       },
@@ -5457,6 +5816,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIARIAS PARA PARTICIPACAO NO CURSO LEGISLATIVO FORTE, ATIVO E RESILIENTE A SER REALIZADO NOS DIAS 16, 17, 18 E 19 DE NOVEMBRO DE 2026, COM OS SEGUINTES TEMAS:|1. PORQUE O PROFES",
         "empenho": "388",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 1580.0,
         "empenhado": 1580.0
       },
@@ -5469,6 +5829,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIARIAS PARA PARTICIPACAO NO CURSO LEGISLATIVO FORTE, ATIVO E RESILIENTE A SER REALIZADO NOS DIAS 16, 17, 18 E 19 DE NOVEMBRO DE 2026, COM OS SEGUINTES TEMAS:|1. PORQUE O PROFES",
         "empenho": "389",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 1580.0,
         "empenhado": 1580.0
       },
@@ -5481,6 +5842,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIARIAS PARA PARTICIPACAO NO CURSO LEGISLATIVO FORTE, ATIVO E RESILIENTE A SER REALIZADO NOS DIAS 16, 17, 18 E 19 DE NOVEMBRO DE 2026, COM OS SEGUINTES TEMAS:|1. PORQUE O PROFES",
         "empenho": "390",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 1580.0,
         "empenhado": 1580.0
       },
@@ -5493,6 +5855,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIARIAS PARA PARTICIPACAO NO CURSO LEGISLATIVO FORTE, ATIVO E RESILIENTE A SER REALIZADO NOS DIAS 16, 17, 18 E 19 DE NOVEMBRO DE 2026, COM OS SEGUINTES TEMAS:|1. PORQUE O PROFES",
         "empenho": "391",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 1580.0,
         "empenhado": 1580.0
       },
@@ -5505,6 +5868,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIARIAS PARA PARTICIPACAO NO CURSO LEGISLATIVO FORTE, ATIVO E RESILIENTE A SER REALIZADO NOS DIAS 16, 17, 18 E 19 DE NOVEMBRO DE 2026, COM OS SEGUINTES TEMAS:|1. PORQUE O PROFES",
         "empenho": "392",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 1580.0,
         "empenhado": 1580.0
       },
@@ -5517,6 +5881,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO 14º PREMIO CETRAN DE EDUCAÇÃO  E SEGURANÇA NO TRANSITO A SER REALIZADO NOS DIAS 18 A 20 DE NOVEMBRO DE 2026 NA ADEPOL/MS EM CAMPO GRANDE-MS.",
         "empenho": "397",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 1580.0,
         "empenhado": 1580.0
       },
@@ -5529,6 +5894,7 @@
         "descricao": "EFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO 14º PREMIO CETRAN DE EDUCAÇÃO  E SEGURANÇA NO TRANSITO A SER REALIZADO NOS DIAS 18 A 20 DE NOVEMBRO DE 2026 NA ADEPOL/MS EM CAMPO GRANDE-MS.",
         "empenho": "398",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 1580.0,
         "empenhado": 1580.0
       },
@@ -5541,6 +5907,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPACAO NO CURSO LEGISLATIVO TRANSPARENTE E COMPETENTE , A SER REALIZADO NOS DIAS 25, 26 E 27 DE NOVEMBRO DE 2026, COM OS SEGUINTES TEMAS:|1. BASE JURIDICA DAS",
         "empenho": "407",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 1580.0,
         "empenhado": 1580.0
       },
@@ -5553,6 +5920,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPACAO NO CURSO LEGISLATIVO TRANSPARENTE E COMPETENTE , A SER REALIZADO NOS DIAS 25, 26 E 27 DE NOVEMBRO DE 2026, COM OS SEGUINTES TEMAS:|1. BASE JURIDICA DAS",
         "empenho": "408",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 1580.0,
         "empenhado": 1580.0
       },
@@ -5565,6 +5933,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPACAO NO CURSO LEGISLATIVO TRANSPARENTE E COMPETENTE , A SER REALIZADO NOS DIAS 25, 26 E 27 DE NOVEMBRO DE 2026, COM OS SEGUINTES TEMAS:|1. BASE JURIDICA DAS",
         "empenho": "409",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 1580.0,
         "empenhado": 1580.0
       },
@@ -5577,6 +5946,7 @@
         "descricao": "REFERENTE SERVIÇOS PRESTADOS NO FORNECIMENTO DE AGUA PARA O PRÉDIO DESTE LEGISLATIVO MUNICIPAL.",
         "empenho": "5",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 1526.79,
         "empenhado": 3000.0
       },
@@ -5589,6 +5959,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000017/25 - Ano Mod.: 2025 - Modalidade: DISPENSA - Nº Mod.: 4 - Mod. Formatada: 4 - AQUISIÇÃO DE ÁGUA MINERAL E GÁS DE COZINHA GLP DE 13 KG.",
         "empenho": "27",
         "elemento": "30",
+        "natureza": "339030",
         "pago": 1524.91,
         "empenhado": 3931.19
       },
@@ -5601,6 +5972,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA REUNIÃO COM O DEPUADO ESTADUAL PAULO CORREA NOS DIAS 30 E 31 DE MARÇO DE 2026 PARA TRATAR DE ASSUNTOS ADMINISTRATIVOS, ENTRE OUTROS ASSUNTOS DE INTERESSE DO MUNICIP",
         "empenho": "100",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 1085.0,
         "empenhado": 1085.0
       },
@@ -5613,6 +5985,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA REUNIÃO COM A  DEPUTADA ESTADUAL MARA CASEIRO NO 31 DE MARÇO DE 2026 PARA TRATAR DE ASSUNTOS DE INTERESSE DO MUNICIPIO DE ITAPORÃ-MS.",
         "empenho": "101",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 1085.0,
         "empenhado": 1085.0
       },
@@ -5625,6 +5998,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA REUNIÃO COM A  DEPUTADA ESTADUAL MARA CASEIRO NO 31 DE MARÇO DE 2026 PARA TRATAR DE ASSUNTOS DE INTERESSE DO MUNICIPIO DE ITAPORÃ-MS.",
         "empenho": "102",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 1085.0,
         "empenhado": 1085.0
       },
@@ -5637,6 +6011,7 @@
         "descricao": "HISTÓRICO",
         "empenho": "103",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 1085.0,
         "empenhado": 1085.0
       },
@@ -5649,20 +6024,9 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000009/26 - Ano Mod.: 2026 - Modalidade: DISPENSA - Nº Mod.: 5 - Mod. Formatada: 5 - CONTRATAÇÃO DE EMPRESA ESPECIALIZADA PARA A AQUISIÇÃO DE SOFTWARE",
         "empenho": "172",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 1076.66,
         "empenhado": 1076.66
-      },
-      {
-        "data": "2026-07-08",
-        "fornecedor": "DISTRIBUIDORA DE GAS PEDRA BONITA LTDA",
-        "cnpj": "04.557.926/0001-33",
-        "categoria": "Material de Consumo",
-        "valor": 1025.5,
-        "descricao": "Pedido gerado a partir do resultado da Licitação: 000017/25 - Ano Mod.: 2025 - Modalidade: DISPENSA - Nº Mod.: 4 - Mod. Formatada: 4 - AQUISIÇÃO DE ÁGUA MINERAL E GÁS DE COZINHA GLP DE 13 KG.",
-        "empenho": "239",
-        "elemento": "30",
-        "pago": 1025.5,
-        "empenhado": 4922.51
       },
       {
         "data": "2026-02-09",
@@ -5673,6 +6037,7 @@
         "descricao": "O município de Itaporã/MS possui cerca de 25.000 habitantes, sendo  que o prédio da Câmara  Municipal se  encontra localizado  na sede do município, onde acontecem 6 sessões no mês, sendo duas dessas",
         "empenho": "44",
         "elemento": "52",
+        "natureza": "449052",
         "pago": 998.0,
         "empenhado": 998.0
       },
@@ -5685,6 +6050,7 @@
         "descricao": "REFERENTE 1 INSCRIÇÃO PARA PARTICIPACAO NO CURSO LEGISLATIVO PRESENTE E ATUANTE NO MUNICIPIO , A SER REALIZADO NOS DIAS 09, 10 E 11 DE SETEMBRO DE 2026, COM OS SEGUINTES TEMAS:|1. AS EMENDAS PIX NA LO",
         "empenho": "309",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 990.0,
         "empenhado": 990.0
       },
@@ -5697,6 +6063,7 @@
         "descricao": "REFERENTE TARIFAS BANCÁRIAS DA CONTA Nº 575274097-1 DA AGÊNCIA 4940 PERTENCENTE A ESTE LEGISLATIVO MUNICIPAL.",
         "empenho": "45",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 830.0,
         "empenhado": 1000.0
       },
@@ -5709,6 +6076,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NA ETAPA DA COPA ASSOMASUL DE FUTEBOL A SER REALIZADA NO DIAS  17 A 19 DE JULHO EM INOCÊNCIAMS.",
         "empenho": "248",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 632.0,
         "empenhado": 632.0
       },
@@ -5721,6 +6089,7 @@
         "descricao": "O município de Itaporã-MS possui cerca de 25.000 habitantes, sendo que a Câmara Municipal conta com 11 (onze) vereadores e cerca de 28 (vinte e oito) colaboradores.\r\n\r\nA presente justificativa visa fu",
         "empenho": "42",
         "elemento": "30",
+        "natureza": "339030",
         "pago": 600.0,
         "empenhado": 600.0
       },
@@ -5733,6 +6102,7 @@
         "descricao": "REFERENTE SERVIÇOS PRESTADOS NA POSTAGEM DE CORRESPONDÊNCIAS DESTE LEGISLATIVO MUNICIPAL.",
         "empenho": "8",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 576.61,
         "empenhado": 1000.0
       },
@@ -5745,6 +6115,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIA PARA VIAGEM A CIDADE DE CAMPO GRANDE-MS ACOMPANHANDO O PREFEITO MUNICIPAL EM VISITA A DEPUTADOS ESTADUAIS NA ASSEMBLEIA LEGISLATIVA PARA TRATAR DE ASSUNTOS DO INTERESSE D",
         "empenho": "138",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 542.5,
         "empenhado": 542.5
       },
@@ -5757,6 +6128,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIA PARA VIAGEM A CIDADE DE CAMPO GRANDE-MS PARA REUNIÃO COM O DEPUTADO FEDERAL DAGOBERTO NOGUEIRA PARA TRATAR DE ASSUNTOS INERENTES A LIBERAÇÃO DE EMENDA PARLAMENTAR PARA O",
         "empenho": "139",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 542.5,
         "empenhado": 542.5
       },
@@ -5769,6 +6141,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIA PARA VIAGEM A CIDADE DE CAMPO GRANDE-MS PARA REUNIÃO COM O DEPUTADO FEDERAL DAGOBERTO NOGUEIRA PARA TRATAR DE ASSUNTOS INERENTES A LIBERAÇÃO DE EMENDA PARLAMENTAR PARA O",
         "empenho": "140",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 542.5,
         "empenhado": 542.5
       },
@@ -5781,6 +6154,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIA PARA PARTICIPAÇÃO NO ENCONTRO \" GOVERNANÇA E INOVAÇÃO COM A PLATAFORM NACIONAL DE SAÚDE, REALIZADO PELA ESCOLA SUPERIOR DE CONTROLE EXTERNO-ESCOES, NO IDA 14 DE MAIO DE 2",
         "empenho": "170",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 542.5,
         "empenhado": 542.5
       },
@@ -5793,6 +6167,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIA PARA PARTICIPAÇÃO NO 1º SEMINÁRIO CONTRUINDO A SUSTENTABILIDADE NA GESTÃO PÚBLICA A SER REALIZADA NO DIA 29/05/2026 NA ECOEX NO TCE/MS EM CAMPO GRANDE-MS.",
         "empenho": "173",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 542.5,
         "empenhado": 542.5
       },
@@ -5805,6 +6180,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIA PARA REUNIÃO COM O DEPUTADO ESTADUAL GERSON CLARO EM CAMPO GRANDE-MS PARA TRATAR DE ASSUNTO DO INTERESSE DESTE MUNICIPIO.",
         "empenho": "175",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 542.5,
         "empenhado": 542.5
       },
@@ -5817,6 +6193,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIA PARA REUNIÃO COM A SERNADORA SORAYA THRONICKE PARA TRATAR DE ASSUNTOS REFERENTES AO MUNICIPIO DE ITAPORÃ-MS.",
         "empenho": "177",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 542.5,
         "empenhado": 542.5
       },
@@ -5829,6 +6206,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIARIA PARA  REUNIÃO COM A SERNADORA SORAYA THRONICKE PARA TRATAR DE ASSUNTOS REFERENTES AO MUNICIPIO DE ITAPORÃ-MS.",
         "empenho": "178",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 542.5,
         "empenhado": 542.5
       },
@@ -5841,6 +6219,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIA PARA REUNIÃO COM O ASSESSOR DO SENADOR NELSINHO TRAD ALEXANDRE TROCHE NICOLAU PARA TRATAR DE ASSUNTOS RELACIONADOS A EMENDAS PARLAMENTARES PARA O MUNICIPIO DE ITAPORÃ-MS.",
         "empenho": "181",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 542.5,
         "empenhado": 542.5
       },
@@ -5853,6 +6232,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIA PARA REUNIÃO COM O ASSESSOR DO SENADOR NELSINHO TRAD ALEXANDRE TROCHE NICOLAU PARA TRATAR DE ASSUNTOS RELACIONADOS A EMENDAS PARLAMENTARES PARA O MUNICIPIO DE ITAPORÃ-MS.",
         "empenho": "182",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 542.5,
         "empenhado": 542.5
       },
@@ -5865,6 +6245,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIA PARA REUNIÃO COM O CHEFE DE GABINETE DA PRESIDÊNCIA DA ASSEMBLEIA LEGISLATIVA, DONIZETE APARECIDO DA SILVA PARA TRATAR DE ASSUNTOS DO INTERESSE DO MUNICIPIO DE ITAPORÃ-MS",
         "empenho": "210",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 542.5,
         "empenhado": 542.5
       },
@@ -5877,6 +6258,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIA PARA REUNIÃO NO GABINETE DO DEPUTADO FEDERAL VANDER LOUBET NO ESCRITÓRIO DE REPRESENTAÇÃO DO MANDATO EM CAMPO GRANDE-MS NO DIA 06 DE JULHO DE 2026.",
         "empenho": "222",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 542.5,
         "empenhado": 542.5
       },
@@ -5889,6 +6271,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIA PARA REUNIÃO COM O DEPUTADO ESTADUAL LONDRES MACHADO A SER REALIZADA NO DIA 14 DE JULHO DE 2026 NA ASSEMBLEIA LEGISLATIVA DO MATO GROSSO DO SUL.",
         "empenho": "244",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 542.5,
         "empenhado": 542.5
       },
@@ -5901,6 +6284,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIA PARA REUNIÃO COM O CHEFE DE GABINETE DA PRESIDENCIA DA ASSEMBLEIA LEGISLTIVA, DONIZETE APARECIDO DA SILVA A SER REALIZADA NO DIA 14 DE JULHO DE 2026 PARA TRATAR DE ASSUNT",
         "empenho": "245",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 542.5,
         "empenhado": 542.5
       },
@@ -5913,6 +6297,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIA PARA REUNIÃO COM O CHEFE DE GABINETE DA PRESIDENCIA DA ASSEMBLEIA LEGISLTIVA, DONIZETE APARECIDO DA SILVA A SER REALIZADA NO DIA 14 DE JULHO DE 2026 PARA TRATAR DE ASSUNT",
         "empenho": "246",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 542.5,
         "empenhado": 542.5
       },
@@ -5925,6 +6310,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIA PARA VIAGEM A CIDADE DE CAMPO GRANDE-MS PARA REUNIÃO COM O DEPUTADO ESTADUAL LONDRES MACHADO NA ASSEMBLEIA LEGISLATIVA DO ESTADO DO MATO GROSSO DO SUL.",
         "empenho": "247",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 542.5,
         "empenhado": 542.5
       },
@@ -5937,6 +6323,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIA PARA VIAGEM A CIDADE DE CAMPO GRANDE-MS PARA REUNIÃO COM O CHEFE DE GABINETE DA PRESIDÊNCIA DA ASSEMBLÉIA LEGISLATIVO, DONIZETE APARECIDO DA SILVA PARA TRATAR DE ASSUNTOS",
         "empenho": "399",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 542.5,
         "empenhado": 542.5
       },
@@ -5949,6 +6336,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000017/25 - Ano Mod.: 2025 - Modalidade: DISPENSA - Nº Mod.: 4 - Mod. Formatada: 4 - AQUISIÇÃO DE ÁGUA MINERAL E GÁS DE COZINHA GLP DE 13 KG.",
         "empenho": "28",
         "elemento": "30",
+        "natureza": "339030",
         "pago": 339.0,
         "empenhado": 1243.0
       },
@@ -5961,6 +6349,7 @@
         "descricao": "REFERENTE  EMISSÃO DE CERTIFICADO DIGITAL ECPF A3 TOKEN PARA A CONTROLADORA INTERNA DESTE LEGISLATIVO LUANA RIGOTTI CAIANO COSTALONGA.",
         "empenho": "243",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 330.0,
         "empenhado": 330.0
       },
@@ -5973,6 +6362,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIA PARA PARTICIPAÇÃO NA 22ª COPA ASSOMAUL DE FUTEBOL EM CARACOL-MS NO DIA 23 A 24 DE MAIO DE 2026..",
         "empenho": "174",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 316.0,
         "empenhado": 316.0
       },
@@ -5985,6 +6375,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIA PARA REUNIÃO COM JEAN SERGIO CLAVISSO FOGAÇÃO ASSESSOR DO DEPUTADO ESTADUAL LIDIO LOPES.",
         "empenho": "176",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 316.0,
         "empenhado": 316.0
       },
@@ -5997,6 +6388,7 @@
         "descricao": "FERENTE CONCESSÃO DE DIÁRIA PARA VIAGEM A CIDADE DE CAMPO GRANDE-MS ACOMPANHANDO O PRESIDENTE DESTE LEGISLATIVO EM REUNIÃO COM O CHEFE DE GABINETE DA PRESIDÊNCIA DA ASSEMBLÉIA LEGISLATIVO, DONIZETE AP",
         "empenho": "400",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 316.0,
         "empenhado": 316.0
       },
@@ -6009,6 +6401,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000012/26 - Ano Mod.: 2026 - Modalidade: DISPENSA - Nº Mod.: 6 - Mod. Formatada: 6 - CONTRATAÇÃO DE EMPRESA ESPECIALIZADA PARA A AQUISIÇÃO MESA DE SOM",
         "empenho": "249",
         "elemento": "52",
+        "natureza": "449052",
         "pago": 280.0,
         "empenhado": 280.0
       },
@@ -6021,6 +6414,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000017/25 - Ano Mod.: 2025 - Modalidade: DISPENSA - Nº Mod.: 4 - Mod. Formatada: 4 - AQUISIÇÃO DE ÁGUA MINERAL E GÁS DE COZINHA GLP DE 13 KG.",
         "empenho": "240",
         "elemento": "30",
+        "natureza": "339030",
         "pago": 236.66,
         "empenhado": 1420.0
       },
@@ -6033,6 +6427,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000012/26 - Ano Mod.: 2026 - Modalidade: DISPENSA - Nº Mod.: 6 - Mod. Formatada: 6 - CONTRATAÇÃO DE EMPRESA ESPECIALIZADA PARA A AQUISIÇÃO MESA DE SOM",
         "empenho": "251",
         "elemento": "52",
+        "natureza": "449052",
         "pago": 165.0,
         "empenhado": 165.0
       },
@@ -6045,6 +6440,7 @@
         "descricao": "REFERENTE SERVIÇOS PRESTADOS EM EXAME DEMISSIONAL E EXAME ADMINISSIONAL DO SR. EDUARDO HENRIQUE SOARES, FUNCIONÁRIO DESTE LEGISLATIVO MUNICIPAL.",
         "empenho": "341",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 140.0,
         "empenhado": 140.0
       },
@@ -6057,6 +6453,7 @@
         "descricao": "REFERENTE AQUISIÇÃO DE 2 SUPORTE PRETO DE CPU COM RODINHAS A SEREM UTILIZADOS NO SETOR DE LICITAÇÃO DESTE LEGISLATIVO MUNICIPAL.",
         "empenho": "79",
         "elemento": "52",
+        "natureza": "449052",
         "pago": 92.0,
         "empenhado": 92.0
       },
@@ -6069,6 +6466,7 @@
         "descricao": "REFERENTE JUROS BOLETO LOCAÇÃO DE COPIADORAS PARA ESTE LEGISLATIVO MUNICIPAL.",
         "empenho": "202",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 74.66,
         "empenhado": 74.66
       },
@@ -6081,6 +6479,7 @@
         "descricao": "REFERENTE SERVIÇOS PRESTADOS DE EXAME DEMISSIONAL DO EX FUNCIONÁRIO DESTE LEGISLATIVO MUNICIPAL LEONARDO DA SILVA TEXEIRA.",
         "empenho": "347",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 65.0,
         "empenhado": 65.0
       },
@@ -6093,6 +6492,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000014/26 - Ano Mod.: 2026 - Modalidade: DISPENSA - Nº Mod.: 9 - Mod. Formatada: 9 - AQUISIÇÃO DE EQUIPAMENTOS DE INFORMÁTICA E ELETRÔNICOS DESTINADOS",
         "empenho": "368",
         "elemento": "30",
+        "natureza": "339030",
         "pago": 53.0,
         "empenhado": 53.0
       },
@@ -6105,6 +6505,7 @@
         "descricao": "REFERENTE CONTAS TELEFONICAS DA LINHA 3451-1835 PERTENCENTE A ESTE LEGISLATIVO MUINICIPAL.",
         "empenho": "6",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 48.37,
         "empenhado": 1000.0
       },
@@ -6117,6 +6518,7 @@
         "descricao": "REFERENTE JUROS BOLETO.",
         "empenho": "141",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 15.51,
         "empenhado": 15.51
       },
@@ -6129,6 +6531,7 @@
         "descricao": "REFERENTE JUROS RECOLHIMENTO ISS.",
         "empenho": "296",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 0.17,
         "empenhado": 0.17
       },
@@ -6141,6 +6544,7 @@
         "descricao": "REFERENTE SALÁRIOS DOS FUNCIONÁRIOS COMISSIONADOS DESTE LEGISLATIVO MUNICIPAL CORRESPONDENTE AOS MESES DE JANEIRO A DEZEMBRO/2026.",
         "empenho": "3",
         "elemento": "11",
+        "natureza": "319011",
         "pago": 0.0,
         "empenhado": -33305.65
       },
@@ -6153,6 +6557,7 @@
         "descricao": "REFERENTE CONTAS TELEFONICAS DA LINHA 3451-1835 PERTENCENTE A ESTE LEGISLATIVO MUINICIPAL.",
         "empenho": "6",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 0.0,
         "empenhado": -951.63
       },
@@ -6165,6 +6570,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000011/25 - Ano Mod.: 2025 - Modalidade: DISPENSA - Nº Mod.: 2 - Mod. Formatada: 2 - AQUISIÇÃO DE PRODUTOS DE HIGIENE, LIMPEZA, COPA E COZINHA.",
         "empenho": "11",
         "elemento": "30",
+        "natureza": "339030",
         "pago": 0.0,
         "empenhado": -10788.88
       },
@@ -6177,6 +6583,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000025/23 - Ano Mod.: 2023 - Modalidade: DISPENSA - Nº Mod.: 16 - Mod. Formatada: 16 - CONTRATAÇÃO DE EMPRESA PARA LOCAÇÃO DE MÁQUINAS COPIADORAS E IM",
         "empenho": "13",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 0.0,
         "empenhado": -14067.32
       },
@@ -6189,6 +6596,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000012/25 - Ano Mod.: 2025 - Modalidade: DISPENSA - Nº Mod.: 3 - Mod. Formatada: 3 - CONTRATAÇÃO DE EMPRESA PARA PRESTAÇÃO DE SERVIÇOS DE PODA DE ÁRVO",
         "empenho": "17",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 0.0,
         "empenhado": -1305.0
       },
@@ -6201,6 +6609,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000009/23 - Ano Mod.: 2023 - Modalidade: DISPENSA - Nº Mod.: 312 - Mod. Formatada: 312 - AQUISIÇÃO MATERIAL DE EXPEDIENTE",
         "empenho": "19",
         "elemento": "30",
+        "natureza": "339030",
         "pago": 0.0,
         "empenhado": -9820.5
       },
@@ -6213,6 +6622,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000015/22 - Ano Mod.: 2022 - Modalidade: TOMADA DE PREÇOS - Nº Mod.: 1 - Mod. Formatada: 1 - Contratação de Agência de Publicidade e Propaganda para p",
         "empenho": "20",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 0.0,
         "empenhado": 14425.95
       },
@@ -6225,6 +6635,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000015/22 - Ano Mod.: 2022 - Modalidade: TOMADA DE PREÇOS - Nº Mod.: 1 - Mod. Formatada: 1 - Contratação de Agência de Publicidade e Propaganda para p",
         "empenho": "20",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 0.0,
         "empenhado": -14425.95
       },
@@ -6237,6 +6648,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000007/23 - Ano Mod.: 2023 - Modalidade: DISPENSA - Nº Mod.: 3 - Mod. Formatada: 3 - CONTRATAÇÃO DE EMPRESA ESPECIALIZADA PARA PRESTAÇÃO DE SERVIÇOS D",
         "empenho": "21",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 0.0,
         "empenhado": -2370.0
       },
@@ -6249,6 +6661,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000018/25 - Ano Mod.: 2025 - Modalidade: DISPENSA - Nº Mod.: 5 - Mod. Formatada: 5 - AQUISIÇÃO DE GÊNEROS ALIMENTÍCIOS PARA COFFE BREAK.",
         "empenho": "22",
         "elemento": "30",
+        "natureza": "339030",
         "pago": 0.0,
         "empenhado": -31373.39
       },
@@ -6261,6 +6674,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000020/25 - Ano Mod.: 2025 - Modalidade: DISPENSA - Nº Mod.: 8 - Mod. Formatada: 8 - CONTRATAÇÃO DE EMPRESA ESPECIALIZADA EM TECNOLOGIA DA INFORMAÇÃO",
         "empenho": "23",
         "elemento": "40",
+        "natureza": "339040",
         "pago": 0.0,
         "empenhado": -5220.0
       },
@@ -6273,6 +6687,7 @@
         "descricao": "O município de Itaporã/MS possui cerca de 25.000 habitantes, sendo  que o prédio da Câmara  Municipal se  encontra localizado  na sede do município, onde acontecem 6 sessões no mês, sendo duas dessas",
         "empenho": "24",
         "elemento": "52",
+        "natureza": "449052",
         "pago": 0.0,
         "empenhado": 92.0
       },
@@ -6285,6 +6700,7 @@
         "descricao": "O município de Itaporã/MS possui cerca de 25.000 habitantes, sendo  que o prédio da Câmara  Municipal se  encontra localizado  na sede do município, onde acontecem 6 sessões no mês, sendo duas dessas",
         "empenho": "25",
         "elemento": "52",
+        "natureza": "449052",
         "pago": 0.0,
         "empenhado": 998.0
       },
@@ -6297,6 +6713,7 @@
         "descricao": "O município de Itaporã/MS possui cerca de 25.000 habitantes, sendo  que o prédio da Câmara  Municipal se  encontra localizado  na sede do município, onde acontecem 6 sessões no mês, sendo duas dessas",
         "empenho": "25",
         "elemento": "52",
+        "natureza": "449052",
         "pago": 0.0,
         "empenhado": -998.0
       },
@@ -6309,6 +6726,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000017/25 - Ano Mod.: 2025 - Modalidade: DISPENSA - Nº Mod.: 4 - Mod. Formatada: 4 - AQUISIÇÃO DE ÁGUA MINERAL E GÁS DE COZINHA GLP DE 13 KG.",
         "empenho": "27",
         "elemento": "30",
+        "natureza": "339030",
         "pago": 0.0,
         "empenhado": -2406.28
       },
@@ -6321,6 +6739,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000017/25 - Ano Mod.: 2025 - Modalidade: DISPENSA - Nº Mod.: 4 - Mod. Formatada: 4 - AQUISIÇÃO DE ÁGUA MINERAL E GÁS DE COZINHA GLP DE 13 KG.",
         "empenho": "28",
         "elemento": "30",
+        "natureza": "339030",
         "pago": 0.0,
         "empenhado": -904.0
       },
@@ -6333,6 +6752,7 @@
         "descricao": "REFERENTE CONTRIBUIÇÃO PATRONAL ITAPREV DOS FUNCIONÁRIO EFETIVOS DESTE LEGISLATIVO MUNCIIPAL CORRESPONDENTE AO EXERCICIO 2026.",
         "empenho": "30",
         "elemento": "13",
+        "natureza": "319113",
         "pago": 0.0,
         "empenhado": -18585.79
       },
@@ -6345,6 +6765,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000019/25 - Ano Mod.: 2025 - Modalidade: DISPENSA - Nº Mod.: 6 - Mod. Formatada: 6 - CONTRATAÇÃO DE EMPRESA ESPECIALIZADA NA PRESTAÇÃO DE SERVIÇOS GRÁ",
         "empenho": "52",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 0.0,
         "empenhado": 6800.0
       },
@@ -6357,6 +6778,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000019/25 - Ano Mod.: 2025 - Modalidade: DISPENSA - Nº Mod.: 6 - Mod. Formatada: 6 - CONTRATAÇÃO DE EMPRESA ESPECIALIZADA NA PRESTAÇÃO DE SERVIÇOS GRÁ",
         "empenho": "52",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 0.0,
         "empenhado": -6800.0
       },
@@ -6369,6 +6791,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CONGRESSO DOS VEREADORES DE MATO GROSSO DO SUL A REALIZAR-SE NOS DIAS 08 A 10 DE ABRIL DE 2026 EM CAMPO GRANDE-MS.",
         "empenho": "104",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 0.0,
         "empenhado": 3255.0
       },
@@ -6381,6 +6804,7 @@
         "descricao": "REFERENTE CONCESSÃO DE DIÁRIAS PARA PARTICIPAÇÃO NO CONGRESSO DOS VEREADORES DE MATO GROSSO DO SUL A REALIZAR-SE NOS DIAS 08 A 10 DE ABRIL DE 2026 EM CAMPO GRANDE-MS.",
         "empenho": "104",
         "elemento": "14",
+        "natureza": "339014",
         "pago": 0.0,
         "empenhado": -3255.0
       },
@@ -6393,6 +6817,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000009/23 - Ano Mod.: 2023 - Modalidade: DISPENSA - Nº Mod.: 312 - Mod. Formatada: 312 - AQUISIÇÃO MATERIAL DE EXPEDIENTE",
         "empenho": "169",
         "elemento": "30",
+        "natureza": "339030",
         "pago": 0.0,
         "empenhado": -8000.0
       },
@@ -6405,6 +6830,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000015/25 - Ano Mod.: 2025 - Modalidade: INEXIGIBILIDADE - Nº Mod.: 3 - Mod. Formatada: 3 - Contratação de escritório de advocacia de notória especial",
         "empenho": "180",
         "elemento": "35",
+        "natureza": "339035",
         "pago": 0.0,
         "empenhado": -79859.5
       },
@@ -6417,6 +6843,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000015/25 - Ano Mod.: 2025 - Modalidade: INEXIGIBILIDADE - Nº Mod.: 3 - Mod. Formatada: 3 - Contratação de escritório de advocacia de notória especial",
         "empenho": "180",
         "elemento": "35",
+        "natureza": "339035",
         "pago": 0.0,
         "empenhado": -15971.9
       },
@@ -6429,6 +6856,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000011/25 - Ano Mod.: 2025 - Modalidade: DISPENSA - Nº Mod.: 2 - Mod. Formatada: 2 - AQUISIÇÃO DE PRODUTOS DE HIGIENE, LIMPEZA, COPA E COZINHA.",
         "empenho": "236",
         "elemento": "30",
+        "natureza": "339030",
         "pago": 0.0,
         "empenhado": 3357.43
       },
@@ -6441,6 +6869,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000011/26 - Ano Mod.: 2026 - Modalidade: INEXIGIBILIDADE - Nº Mod.: 1 - Mod. Formatada: 1 - CONTRATAÇÃO DE PRESTAÇÃO DE SERVIÇOS TÉCNICOS ESPECIALIZAD",
         "empenho": "242",
         "elemento": "35",
+        "natureza": "339035",
         "pago": 0.0,
         "empenhado": -125790.0
       },
@@ -6453,6 +6882,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000018/25 - Ano Mod.: 2025 - Modalidade: DISPENSA - Nº Mod.: 5 - Mod. Formatada: 5 - AQUISIÇÃO DE GÊNEROS ALIMENTÍCIOS PARA COFFE BREAK.",
         "empenho": "295",
         "elemento": "30",
+        "natureza": "339030",
         "pago": 0.0,
         "empenhado": 50402.16
       },
@@ -6465,6 +6895,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000018/25 - Ano Mod.: 2025 - Modalidade: DISPENSA - Nº Mod.: 5 - Mod. Formatada: 5 - AQUISIÇÃO DE GÊNEROS ALIMENTÍCIOS PARA COFFE BREAK.",
         "empenho": "295",
         "elemento": "30",
+        "natureza": "339030",
         "pago": 0.0,
         "empenhado": -35000.0
       },
@@ -6477,6 +6908,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000016/26 - Ano Mod.: 2026 - Modalidade: DISPENSA - Nº Mod.: 8 - Mod. Formatada: 8 - CONTRATAÇÃO DE EMPRESA ESPECIALIZADA PARA PRESTAÇÃO CONTINUADA DE",
         "empenho": "316",
         "elemento": "39",
+        "natureza": "339039",
         "pago": 0.0,
         "empenhado": -19328.0
       },
@@ -6489,6 +6921,7 @@
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000020/25 - Ano Mod.: 2025 - Modalidade: DISPENSA - Nº Mod.: 8 - Mod. Formatada: 8 - CONTRATAÇÃO DE EMPRESA ESPECIALIZADA EM TECNOLOGIA DA INFORMAÇÃO",
         "empenho": "357",
         "elemento": "40",
+        "natureza": "339040",
         "pago": 0.0,
         "empenhado": -49623.36
       },
@@ -6501,6 +6934,7 @@
         "descricao": "REFERENTE COMPLEMENTO DO EMPENHO Nº 002/2026 VENCIMENTOS DOS FUNCIONÁRIOS EFETIVOS DESTE LEGISLATIVO MUNICIPAL.",
         "empenho": "371",
         "elemento": "11",
+        "natureza": "319011",
         "pago": 0.0,
         "empenhado": 30000.0
       },
@@ -6513,6 +6947,7 @@
         "descricao": "REFERENTE COMPLEMENTO DO EMPENHO Nº 003/2026 REFERENTE SALÁRIOS DOS FUNCIONÁRIOS COMISSIONADOS DESTE LEGISLATIVO MUNICIPAL.",
         "empenho": "372",
         "elemento": "11",
+        "natureza": "319011",
         "pago": 0.0,
         "empenhado": 130000.0
       },
@@ -6525,6 +6960,7 @@
         "descricao": "REFERENTE COMPLEMENTO DO EMPENHO Nº 065/2026 REFERENTE CONTRIBUIÇÃO PATRONAL INSS EXERCICIO 2026.",
         "empenho": "373",
         "elemento": "13",
+        "natureza": "319013",
         "pago": 0.0,
         "empenhado": 50000.0
       }

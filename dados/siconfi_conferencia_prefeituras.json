@@ -1,0 +1,8597 @@
+{
+ "geradoEm": "2026-12-04T00:52:09",
+ "metodo": "MSC orçamentária (SICONFI): empenhado acumulado por natureza de despesa (6 dígitos) até o último mês entregue, contra a soma dos empenhos do portal emitidos até o mesmo mês",
+ "entidades": {
+  "prefeitura:agua-clara": {
+   "cidade": "Água Clara",
+   "tipo": "prefeitura",
+   "ibge": "5000203",
+   "coletaDoSite": "2026-12-04T00:47:25",
+   "resultado": "diverge",
+   "mesReferencia": "10/2026",
+   "totalSite": 179366639.12,
+   "totalSiconfi": 179366652.2,
+   "diferencaTotal": -13.08,
+   "entidadesSomadas": [
+    "PREFEITURA MUNICIPAL DE AGUA CLARA MS",
+    "FUNDO MUNICIPAL DE SAUDE DE AGUA CLARA-MS",
+    "FUNDO MUNICIPAL DE ASSISTENCIA SOCIAL DE AGUA CLARA",
+    "FUNDO MUNICIPAL DE DESENVOLVIMENTO E ENSINO BASICO"
+   ],
+   "naturezas": [
+    {
+     "natureza": "319008",
+     "site": 381930.35,
+     "siconfi": 381930.35,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319011",
+     "site": 56911288.51,
+     "siconfi": 56911288.51,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319013",
+     "site": 5314024.05,
+     "siconfi": 5314024.05,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319091",
+     "site": 501792.4,
+     "siconfi": 501792.4,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319094",
+     "site": 3762726.09,
+     "siconfi": 3762726.09,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319113",
+     "site": 6564724.06,
+     "siconfi": 6564724.06,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "329021",
+     "site": 3803269.06,
+     "siconfi": 3803269.06,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "335043",
+     "site": 6859618.44,
+     "siconfi": 6859618.44,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339014",
+     "site": 581648.86,
+     "siconfi": 581648.86,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339030",
+     "site": 6987063.79,
+     "siconfi": 6987063.79,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339031",
+     "site": 18981.5,
+     "siconfi": 18981.5,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339032",
+     "site": 7511834.64,
+     "siconfi": 7511834.64,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339035",
+     "site": 1977506.16,
+     "siconfi": 1977506.16,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339036",
+     "site": 951562.56,
+     "siconfi": 951562.56,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339039",
+     "site": 46078364.51,
+     "siconfi": 46078377.59,
+     "diferenca": -13.08
+    },
+    {
+     "natureza": "339040",
+     "site": 1408947.27,
+     "siconfi": 1408947.27,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339041",
+     "site": 2400.0,
+     "siconfi": 2400.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339047",
+     "site": 2071304.13,
+     "siconfi": 2071304.13,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339048",
+     "site": 21010.0,
+     "siconfi": 21010.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339091",
+     "site": 718996.38,
+     "siconfi": 718996.38,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339092",
+     "site": 135188.87,
+     "siconfi": 135188.87,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339093",
+     "site": 236510.35,
+     "siconfi": 236510.35,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449030",
+     "site": 82039.78,
+     "siconfi": 82039.78,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449039",
+     "site": 156075.79,
+     "siconfi": 156075.79,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449051",
+     "site": 16448967.47,
+     "siconfi": 16448967.47,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449052",
+     "site": 3711888.72,
+     "siconfi": 3711888.72,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449061",
+     "site": 2722500.0,
+     "siconfi": 2722500.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "469071",
+     "site": 3444475.38,
+     "siconfi": 3444475.38,
+     "diferenca": 0.0
+    }
+   ],
+   "naturezasConferidas": 27,
+   "naturezasDivergentes": 1,
+   "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5000203&an_referencia=2026&me_referencia=10&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
+  },
+  "rpps:agua-clara": {
+   "cidade": "Água Clara",
+   "tipo": "rpps",
+   "ibge": "5000203",
+   "coletaDoSite": "2026-12-04T00:47:25",
+   "resultado": "confere",
+   "mesReferencia": "10/2026",
+   "totalSite": 8164134.8,
+   "totalSiconfi": 8164134.8,
+   "diferencaTotal": 0.0,
+   "entidadesSomadas": [
+    "INSTITUTO MUNICIPAL DE PREVIDENCIA SOCIAL"
+   ],
+   "naturezas": [
+    {
+     "natureza": "319001",
+     "site": 6200960.24,
+     "siconfi": 6200960.24,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319003",
+     "site": 633439.93,
+     "siconfi": 633439.93,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319011",
+     "site": 197366.67,
+     "siconfi": 197366.67,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319013",
+     "site": 27700.88,
+     "siconfi": 27700.88,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319091",
+     "site": 455462.12,
+     "siconfi": 455462.12,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339014",
+     "site": 47621.5,
+     "siconfi": 47621.5,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339030",
+     "site": 2279.9,
+     "siconfi": 2279.9,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339033",
+     "site": 9930.0,
+     "siconfi": 9930.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339035",
+     "site": 466636.84,
+     "siconfi": 466636.84,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339036",
+     "site": 38200.0,
+     "siconfi": 38200.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339039",
+     "site": 39151.19,
+     "siconfi": 39151.19,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339040",
+     "site": 30348.0,
+     "siconfi": 30348.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339041",
+     "site": 389.64,
+     "siconfi": 389.64,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339047",
+     "site": 7635.48,
+     "siconfi": 7635.48,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339093",
+     "site": 7012.41,
+     "siconfi": 7012.41,
+     "diferenca": 0.0
+    }
+   ],
+   "naturezasConferidas": 15,
+   "naturezasDivergentes": 0,
+   "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5000203&an_referencia=2026&me_referencia=10&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
+  },
+  "prefeitura:alcinopolis": {
+   "cidade": "Alcinópolis",
+   "tipo": "prefeitura",
+   "ibge": "5000252",
+   "coletaDoSite": "2026-12-04T00:37:30",
+   "resultado": "diverge",
+   "mesReferencia": "10/2026",
+   "totalSite": 78656866.18,
+   "totalSiconfi": 78656866.18,
+   "diferencaTotal": 0.0,
+   "entidadesSomadas": [
+    "PREFEITURA MUNICIPAL DE ALCINOPOLIS",
+    "FUNDO MUN DE SAÚDE DE ALCINÓPOLIS-MS",
+    "FUNDO MUN DE ASSISTÊNCIA SOCIAL",
+    "FUNDO MUN MEIO AMBIENTE E TURISMO",
+    "FUNDO MUN DE CULTURA",
+    "FUNDO MUN DIREITOS CRIANÇA ADOLESCENTE",
+    "FUNDO MUN M.D.ED.V.P.ED-FUNDEB",
+    "FUNDO MUNICIPAL DE HABITAÇÃO DE INTERESSE SOCIAL D",
+    "FUNDO MUNICIPAL DE DIREITOS DA PESSOA IDOSA DE ALC"
+   ],
+   "naturezas": [
+    {
+     "natureza": "319004",
+     "site": 47874.01,
+     "siconfi": 47874.01,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319011",
+     "site": 31750116.54,
+     "siconfi": 31750116.54,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319013",
+     "site": 5776736.9,
+     "siconfi": 5776736.9,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319016",
+     "site": 239221.0,
+     "siconfi": 239221.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319091",
+     "site": 17440.26,
+     "siconfi": 17440.26,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "335041",
+     "site": 16125.64,
+     "siconfi": 16125.64,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "335043",
+     "site": 2326200.0,
+     "siconfi": 2326200.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "337041",
+     "site": 54931.76,
+     "siconfi": 54931.76,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339014",
+     "site": 761522.57,
+     "siconfi": 761522.57,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339018",
+     "site": 175060.0,
+     "siconfi": 175060.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339030",
+     "site": 8444493.44,
+     "siconfi": 8444493.44,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339031",
+     "site": 23400.0,
+     "siconfi": 23400.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339032",
+     "site": 408703.36,
+     "siconfi": 408703.36,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339033",
+     "site": 13976.0,
+     "siconfi": 13976.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339035",
+     "site": 1398460.86,
+     "siconfi": 1398460.86,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339036",
+     "site": 198955.58,
+     "siconfi": 198955.58,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339039",
+     "site": 18476372.72,
+     "siconfi": 18476372.72,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339040",
+     "site": 585513.68,
+     "siconfi": 585513.68,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339041",
+     "site": 17940.6,
+     "siconfi": 17940.6,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339043",
+     "site": 33600.0,
+     "siconfi": 0,
+     "diferenca": 33600.0
+    },
+    {
+     "natureza": "339045",
+     "site": 0,
+     "siconfi": 33600.0,
+     "diferenca": -33600.0
+    },
+    {
+     "natureza": "339046",
+     "site": 283510.0,
+     "siconfi": 283510.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339047",
+     "site": 717504.65,
+     "siconfi": 717504.65,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339048",
+     "site": 276459.45,
+     "siconfi": 276459.45,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339091",
+     "site": 36212.59,
+     "siconfi": 36212.59,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339092",
+     "site": 510267.6,
+     "siconfi": 510267.6,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339093",
+     "site": 63465.81,
+     "siconfi": 63465.81,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339096",
+     "site": 2942.4,
+     "siconfi": 2942.4,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "447100",
+     "site": 0,
+     "siconfi": 223500.0,
+     "diferenca": -223500.0
+    },
+    {
+     "natureza": "447170",
+     "site": 223500.0,
+     "siconfi": 0,
+     "diferenca": 223500.0
+    },
+    {
+     "natureza": "449014",
+     "site": 3890.0,
+     "siconfi": 3890.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449030",
+     "site": 225693.27,
+     "siconfi": 225693.27,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449039",
+     "site": 480033.97,
+     "siconfi": 480033.97,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449051",
+     "site": 3548112.76,
+     "siconfi": 3548112.76,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449052",
+     "site": 1516413.41,
+     "siconfi": 1516413.41,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449093",
+     "site": 2215.35,
+     "siconfi": 2215.35,
+     "diferenca": 0.0
+    }
+   ],
+   "naturezasConferidas": 32,
+   "naturezasDivergentes": 4,
+   "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5000252&an_referencia=2026&me_referencia=10&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
+  },
+  "prefeitura:amambai": {
+   "cidade": "Amambai",
+   "tipo": "prefeitura",
+   "ibge": "5000609",
+   "coletaDoSite": "2026-12-04T00:37:30",
+   "resultado": "diverge",
+   "mesReferencia": "10/2026",
+   "totalSite": 276325690.25,
+   "totalSiconfi": 298907362.93,
+   "diferencaTotal": -22581672.68,
+   "entidadesSomadas": [
+    "PREFEITURA MUNICIPAL DE AMAMBAI",
+    "FUNDO MUNICIPAL DE ASSISTÊNCIA SOCIAL",
+    "FUNDEB - FDO DE MAN. DES. ED. BASIC E VAL. MAGIST.",
+    "FMDCA - FUNDO MUN. PARA INFÂNCIA E ADOLESCENCIA",
+    "FUNDO MUNICIPAL DE SAÚDE",
+    "FUMAV - FUNDO MUNICIPAL PARA CONTORNO VIARIO DE AM"
+   ],
+   "naturezas": [
+    {
+     "natureza": "319001",
+     "site": 251759.37,
+     "siconfi": 274978.05,
+     "diferenca": -23218.68
+    },
+    {
+     "natureza": "319003",
+     "site": 188279.4,
+     "siconfi": 207149.91,
+     "diferenca": -18870.51
+    },
+    {
+     "natureza": "319011",
+     "site": 91282271.42,
+     "siconfi": 100482445.75,
+     "diferenca": -9200174.33
+    },
+    {
+     "natureza": "319013",
+     "site": 4932653.02,
+     "siconfi": 5504504.26,
+     "diferenca": -571851.24
+    },
+    {
+     "natureza": "319016",
+     "site": 380881.94,
+     "siconfi": 419446.75,
+     "diferenca": -38564.81
+    },
+    {
+     "natureza": "319094",
+     "site": 1198893.05,
+     "siconfi": 1267357.06,
+     "diferenca": -68464.01
+    },
+    {
+     "natureza": "319113",
+     "site": 18143731.37,
+     "siconfi": 20593379.58,
+     "diferenca": -2449648.21
+    },
+    {
+     "natureza": "329021",
+     "site": 4823218.73,
+     "siconfi": 4929733.04,
+     "diferenca": -106514.31
+    },
+    {
+     "natureza": "329022",
+     "site": 2671.94,
+     "siconfi": 2671.94,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "335041",
+     "site": 114593.4,
+     "siconfi": 120237.8,
+     "diferenca": -5644.4
+    },
+    {
+     "natureza": "335043",
+     "site": 25134928.45,
+     "siconfi": 25790957.55,
+     "diferenca": -656029.1
+    },
+    {
+     "natureza": "339008",
+     "site": 335695.46,
+     "siconfi": 348084.32,
+     "diferenca": -12388.86
+    },
+    {
+     "natureza": "339014",
+     "site": 1351814.65,
+     "siconfi": 1373755.65,
+     "diferenca": -21941.0
+    },
+    {
+     "natureza": "339030",
+     "site": 24674506.57,
+     "siconfi": 28969398.79,
+     "diferenca": -4294892.22
+    },
+    {
+     "natureza": "339031",
+     "site": 351008.3,
+     "siconfi": 351106.3,
+     "diferenca": -98.0
+    },
+    {
+     "natureza": "339032",
+     "site": 4122274.64,
+     "siconfi": 4095752.38,
+     "diferenca": 26522.26
+    },
+    {
+     "natureza": "339035",
+     "site": 1532060.28,
+     "siconfi": 1532060.28,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339036",
+     "site": 3026373.17,
+     "siconfi": 3304384.52,
+     "diferenca": -278011.35
+    },
+    {
+     "natureza": "339039",
+     "site": 34478267.57,
+     "siconfi": 36937182.69,
+     "diferenca": -2458915.12
+    },
+    {
+     "natureza": "339040",
+     "site": 872639.82,
+     "siconfi": 876095.64,
+     "diferenca": -3455.82
+    },
+    {
+     "natureza": "339046",
+     "site": 3254665.02,
+     "siconfi": 3619565.02,
+     "diferenca": -364900.0
+    },
+    {
+     "natureza": "339047",
+     "site": 2631470.0,
+     "siconfi": 2631470.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339048",
+     "site": 1821223.17,
+     "siconfi": 2011868.46,
+     "diferenca": -190645.29
+    },
+    {
+     "natureza": "339093",
+     "site": 135262.19,
+     "siconfi": 185890.69,
+     "diferenca": -50628.5
+    },
+    {
+     "natureza": "339197",
+     "site": 2767440.18,
+     "siconfi": 2767440.18,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449051",
+     "site": 34260709.52,
+     "siconfi": 34304332.62,
+     "diferenca": -43623.1
+    },
+    {
+     "natureza": "449052",
+     "site": 5405427.32,
+     "siconfi": 7148235.61,
+     "diferenca": -1742808.29
+    },
+    {
+     "natureza": "449061",
+     "site": 2856097.32,
+     "siconfi": 2856097.32,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449093",
+     "site": 9781.39,
+     "siconfi": 16689.18,
+     "diferenca": -6907.79
+    },
+    {
+     "natureza": "469071",
+     "site": 5985091.59,
+     "siconfi": 5985091.59,
+     "diferenca": 0.0
+    }
+   ],
+   "naturezasConferidas": 6,
+   "naturezasDivergentes": 24,
+   "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5000609&an_referencia=2026&me_referencia=10&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
+  },
+  "rpps:amambai": {
+   "cidade": "Amambai",
+   "tipo": "rpps",
+   "ibge": "5000609",
+   "coletaDoSite": "2026-12-04T00:37:30",
+   "resultado": "diverge",
+   "mesReferencia": "10/2026",
+   "totalSite": 19281899.31,
+   "totalSiconfi": 21377466.6,
+   "diferencaTotal": -2095567.29,
+   "entidadesSomadas": [
+    "PREVIBAI - FUNDO M. DE PREVIDENCIA"
+   ],
+   "naturezas": [
+    {
+     "natureza": "319001",
+     "site": 16202682.66,
+     "siconfi": 17876719.61,
+     "diferenca": -1674036.95
+    },
+    {
+     "natureza": "319003",
+     "site": 2439314.58,
+     "siconfi": 2670139.63,
+     "diferenca": -230825.05
+    },
+    {
+     "natureza": "319011",
+     "site": 131130.0,
+     "siconfi": 131130.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "335041",
+     "site": 12703.2,
+     "siconfi": 12703.2,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339014",
+     "site": 35773.67,
+     "siconfi": 35773.67,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339030",
+     "site": 12207.93,
+     "siconfi": 21911.63,
+     "diferenca": -9703.7
+    },
+    {
+     "natureza": "339035",
+     "site": 216756.48,
+     "siconfi": 391662.96,
+     "diferenca": -174906.48
+    },
+    {
+     "natureza": "339036",
+     "site": 27918.0,
+     "siconfi": 27918.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339039",
+     "site": 177266.65,
+     "siconfi": 183361.76,
+     "diferenca": -6095.11
+    },
+    {
+     "natureza": "339046",
+     "site": 250.0,
+     "siconfi": 250.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339047",
+     "site": 15916.14,
+     "siconfi": 15916.14,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449052",
+     "site": 9980.0,
+     "siconfi": 9980.0,
+     "diferenca": 0.0
+    }
+   ],
+   "naturezasConferidas": 7,
+   "naturezasDivergentes": 5,
+   "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5000609&an_referencia=2026&me_referencia=10&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
+  },
+  "prefeitura:aparecida-do-taboado": {
+   "cidade": "Aparecida do Taboado",
+   "tipo": "prefeitura",
+   "ibge": "5001003",
+   "coletaDoSite": "2026-12-04T00:37:30",
+   "resultado": "diverge",
+   "mesReferencia": "10/2026",
+   "totalSite": 225181955.44,
+   "totalSiconfi": 225181955.44,
+   "diferencaTotal": 0.0,
+   "entidadesSomadas": [
+    "MUNICIPIO DE APARECIDA DO TABOADO",
+    "FUNDO MUNICIPAL DE ASSISTENCIA SOCIAL DE APARECIDA",
+    "FUNDO MUNICIPAL DE SAUDE",
+    "FUNDO  MUN. DE EDUCAÇÃO DE AP TABOADO/MS - FUNDEB",
+    "FUNDO MUNICIPAL CULTURA AP. DO TABOADO",
+    "FUNDACAO DE TURISMO DE APARECIDA DO TABOADO"
+   ],
+   "naturezas": [
+    {
+     "natureza": "319004",
+     "site": 1349925.75,
+     "siconfi": 1349925.75,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319011",
+     "site": 68492016.91,
+     "siconfi": 68492016.91,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319013",
+     "site": 4513612.53,
+     "siconfi": 4513612.53,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319016",
+     "site": 300000.0,
+     "siconfi": 300000.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319091",
+     "site": 70000.0,
+     "siconfi": 70000.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319094",
+     "site": 1682483.6,
+     "siconfi": 1682483.6,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319113",
+     "site": 9947492.62,
+     "siconfi": 9947492.62,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "329021",
+     "site": 2788681.07,
+     "siconfi": 2788681.07,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "329022",
+     "site": 427332.75,
+     "siconfi": 427332.75,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "335041",
+     "site": 385928.04,
+     "siconfi": 385928.04,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "335043",
+     "site": 2372981.91,
+     "siconfi": 2372981.91,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "336045",
+     "site": 395714.0,
+     "siconfi": 395714.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339008",
+     "site": 219050.0,
+     "siconfi": 219050.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339014",
+     "site": 252754.46,
+     "siconfi": 252754.46,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339030",
+     "site": 14598401.79,
+     "siconfi": 14598401.79,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339031",
+     "site": 77000.0,
+     "siconfi": 77000.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339032",
+     "site": 2148733.53,
+     "siconfi": 2148733.53,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339035",
+     "site": 821444.32,
+     "siconfi": 821444.32,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339036",
+     "site": 2152958.29,
+     "siconfi": 2152958.29,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339039",
+     "site": 68316933.08,
+     "siconfi": 69284715.66,
+     "diferenca": -967782.58
+    },
+    {
+     "natureza": "339040",
+     "site": 1264221.39,
+     "siconfi": 1264221.39,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339041",
+     "site": 3000.0,
+     "siconfi": 3000.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339046",
+     "site": 6135260.92,
+     "siconfi": 6135260.92,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339047",
+     "site": 1732000.0,
+     "siconfi": 1732000.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339048",
+     "site": 202550.73,
+     "siconfi": 202550.73,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339091",
+     "site": 1828124.37,
+     "siconfi": 1828124.37,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339092",
+     "site": 279113.44,
+     "siconfi": 279113.44,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339093",
+     "site": 761301.64,
+     "siconfi": 761301.64,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339095",
+     "site": 2000.0,
+     "siconfi": 2000.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339197",
+     "site": 4624623.41,
+     "siconfi": 4624623.41,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449030",
+     "site": 100937.1,
+     "siconfi": 100937.1,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449051",
+     "site": 17853555.78,
+     "siconfi": 17853555.78,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449052",
+     "site": 3725949.25,
+     "siconfi": 3725949.25,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449061",
+     "site": 114995.46,
+     "siconfi": 114995.46,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449093",
+     "site": 967782.58,
+     "siconfi": 0,
+     "diferenca": 967782.58
+    },
+    {
+     "natureza": "469071",
+     "site": 4273094.72,
+     "siconfi": 4273094.72,
+     "diferenca": 0.0
+    }
+   ],
+   "naturezasConferidas": 34,
+   "naturezasDivergentes": 2,
+   "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5001003&an_referencia=2026&me_referencia=10&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
+  },
+  "rpps:aparecida-do-taboado": {
+   "cidade": "Aparecida do Taboado",
+   "tipo": "rpps",
+   "ibge": "5001003",
+   "coletaDoSite": "2026-12-04T00:37:30",
+   "resultado": "confere",
+   "mesReferencia": "10/2026",
+   "totalSite": 23949804.82,
+   "totalSiconfi": 23949804.82,
+   "diferencaTotal": 0.0,
+   "entidadesSomadas": [
+    "INSTITUTO PREV. MUN. DE AP. DO TABOADO-IPAMAT"
+   ],
+   "naturezas": [
+    {
+     "natureza": "319001",
+     "site": 18954730.91,
+     "siconfi": 18954730.91,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319003",
+     "site": 3472500.0,
+     "siconfi": 3472500.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319011",
+     "site": 320793.44,
+     "siconfi": 320793.44,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319091",
+     "site": 327651.16,
+     "siconfi": 327651.16,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319113",
+     "site": 53000.0,
+     "siconfi": 53000.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "335041",
+     "site": 12703.2,
+     "siconfi": 12703.2,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339014",
+     "site": 6032.88,
+     "siconfi": 6032.88,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339030",
+     "site": 7512.36,
+     "siconfi": 7512.36,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339035",
+     "site": 172371.1,
+     "siconfi": 172371.1,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339036",
+     "site": 102684.2,
+     "siconfi": 102684.2,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339039",
+     "site": 19299.01,
+     "siconfi": 19299.01,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339040",
+     "site": 75818.22,
+     "siconfi": 75818.22,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339047",
+     "site": 25500.0,
+     "siconfi": 25500.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339086",
+     "site": 94462.22,
+     "siconfi": 94462.22,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339191",
+     "site": 291317.12,
+     "siconfi": 291317.12,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339197",
+     "site": 6200.0,
+     "siconfi": 6200.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449052",
+     "site": 7229.0,
+     "siconfi": 7229.0,
+     "diferenca": 0.0
+    }
+   ],
+   "naturezasConferidas": 17,
+   "naturezasDivergentes": 0,
+   "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5001003&an_referencia=2026&me_referencia=10&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
+  },
+  "prefeitura:aquidauana": {
+   "cidade": "Aquidauana",
+   "tipo": "prefeitura",
+   "ibge": "5001102",
+   "coletaDoSite": "2026-12-04T00:37:30",
+   "resultado": "diverge",
+   "mesReferencia": "10/2026",
+   "totalSite": 382617476.66,
+   "totalSiconfi": 382617476.66,
+   "diferencaTotal": 0.0,
+   "entidadesSomadas": [
+    "MUNICIPIO DE AQUIDAUANA",
+    "FUNDO MUNICIPAL DE SAUDE DE AQUIDAUANA",
+    "FUNDO DE ASSISTENCIA SOCIAL DE AQUIDAUANA",
+    "FUNDO MUNICIPAL DE CULTURA DE AQUIDAUANA",
+    "FUNDO MUN. DA CRIANCA E ADOLESC.DE AQUIDAUANA",
+    "FUNDO MUN. DIREITOS DA PESSOA IDOSA AQUIDAUANA",
+    "FUNDO MUNICIPAL DE HABITACAO DE INTERESSE SOCIAL",
+    "FUNDO MUNICIPAL DE MEIO AMBIENTE DE AQUIDAUANA - M",
+    "FUNDEB"
+   ],
+   "naturezas": [
+    {
+     "natureza": "319011",
+     "site": 141632053.23,
+     "siconfi": 141632053.23,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319013",
+     "site": 11260208.58,
+     "siconfi": 11260208.58,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319091",
+     "site": 118901.3,
+     "siconfi": 118901.3,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319094",
+     "site": 31307.75,
+     "siconfi": 31307.75,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319113",
+     "site": 6909624.59,
+     "siconfi": 6909624.59,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "333041",
+     "site": 444117.68,
+     "siconfi": 444117.68,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "334041",
+     "site": 493275.45,
+     "siconfi": 493275.45,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "335030",
+     "site": 58572.0,
+     "siconfi": 58572.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "335039",
+     "site": 543000.0,
+     "siconfi": 543000.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "335041",
+     "site": 1674274.75,
+     "siconfi": 1674274.75,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "335043",
+     "site": 7337593.98,
+     "siconfi": 7337593.98,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "335085",
+     "site": 438204.03,
+     "siconfi": 438204.03,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "337100",
+     "site": 0,
+     "siconfi": 100000.0,
+     "diferenca": -100000.0
+    },
+    {
+     "natureza": "337170",
+     "site": 100000.0,
+     "siconfi": 0,
+     "diferenca": 100000.0
+    },
+    {
+     "natureza": "339008",
+     "site": 11955.69,
+     "siconfi": 11955.69,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339014",
+     "site": 406395.0,
+     "siconfi": 406395.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339030",
+     "site": 34897913.18,
+     "siconfi": 34897913.18,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339031",
+     "site": 83343.05,
+     "siconfi": 83343.05,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339032",
+     "site": 2875115.96,
+     "siconfi": 2875115.96,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339033",
+     "site": 719831.64,
+     "siconfi": 719831.64,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339035",
+     "site": 2728128.0,
+     "siconfi": 2728128.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339036",
+     "site": 1379128.39,
+     "siconfi": 1379128.39,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339039",
+     "site": 107842201.17,
+     "siconfi": 107842201.17,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339040",
+     "site": 1831297.0,
+     "siconfi": 1831297.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339043",
+     "site": 28081.8,
+     "siconfi": 0,
+     "diferenca": 28081.8
+    },
+    {
+     "natureza": "339045",
+     "site": 3600.0,
+     "siconfi": 3600.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339047",
+     "site": 4001114.87,
+     "siconfi": 4001114.87,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339048",
+     "site": 25910.82,
+     "siconfi": 25910.82,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339067",
+     "site": 102685.05,
+     "siconfi": 102685.05,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339091",
+     "site": 4349361.49,
+     "siconfi": 4349361.49,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339092",
+     "site": 1077697.68,
+     "siconfi": 1105779.48,
+     "diferenca": -28081.8
+    },
+    {
+     "natureza": "339093",
+     "site": 1777264.87,
+     "siconfi": 1777264.87,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339096",
+     "site": 36407.39,
+     "siconfi": 36407.39,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449014",
+     "site": 170.0,
+     "siconfi": 170.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449030",
+     "site": 201998.88,
+     "siconfi": 201998.88,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449039",
+     "site": 65537.13,
+     "siconfi": 65537.13,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449051",
+     "site": 35829780.77,
+     "siconfi": 35829780.77,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449052",
+     "site": 3119966.16,
+     "siconfi": 3119966.16,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449061",
+     "site": 214285.68,
+     "siconfi": 214285.68,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449092",
+     "site": 64651.7,
+     "siconfi": 64651.7,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "469071",
+     "site": 7902519.95,
+     "siconfi": 7902519.95,
+     "diferenca": 0.0
+    }
+   ],
+   "naturezasConferidas": 37,
+   "naturezasDivergentes": 4,
+   "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5001102&an_referencia=2026&me_referencia=10&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
+  },
+  "prefeitura:aral-moreira": {
+   "cidade": "Aral Moreira",
+   "tipo": "prefeitura",
+   "ibge": "5001243",
+   "coletaDoSite": "2026-12-04T00:37:30",
+   "resultado": "diverge",
+   "mesReferencia": "10/2026",
+   "totalSite": 96189348.88,
+   "totalSiconfi": 96189348.88,
+   "diferencaTotal": 0.0,
+   "entidadesSomadas": [
+    "MUNICIPIO DE ARAL MOREIRA",
+    "FUNDO MUNICIPAL SAUDE ARAL MOREIRA",
+    "FUNDEB",
+    "FUNDO MUNICIPAL ASSISTENCIA SOCIAL ARAL MOREIRA",
+    "FUNDO MUN. HABITACAO INTERESSE SOCIAL ARAL MOREIRA",
+    "FUNDO MUNICIPAL DE MEIO AMBIENTE ARAL MOREIRA"
+   ],
+   "naturezas": [
+    {
+     "natureza": "319004",
+     "site": 1379.38,
+     "siconfi": 1379.38,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319011",
+     "site": 39674749.1,
+     "siconfi": 39674749.1,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319013",
+     "site": 3474291.8,
+     "siconfi": 3474291.8,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319091",
+     "site": 370050.12,
+     "siconfi": 370050.12,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319094",
+     "site": 173159.08,
+     "siconfi": 173159.08,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319113",
+     "site": 4065080.95,
+     "siconfi": 4065080.95,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "337100",
+     "site": 0,
+     "siconfi": 659180.63,
+     "diferenca": -659180.63
+    },
+    {
+     "natureza": "337170",
+     "site": 659180.63,
+     "siconfi": 0,
+     "diferenca": 659180.63
+    },
+    {
+     "natureza": "339014",
+     "site": 1115480.5,
+     "siconfi": 1115480.5,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339030",
+     "site": 14910958.73,
+     "siconfi": 14910958.73,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339031",
+     "site": 13630.0,
+     "siconfi": 13630.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339032",
+     "site": 3633502.58,
+     "siconfi": 3633502.58,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339035",
+     "site": 1664796.84,
+     "siconfi": 1664796.84,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339036",
+     "site": 494150.83,
+     "siconfi": 494150.83,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339039",
+     "site": 13983092.58,
+     "siconfi": 13983092.58,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339040",
+     "site": 916745.16,
+     "siconfi": 916745.16,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339047",
+     "site": 390000.0,
+     "siconfi": 390000.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339048",
+     "site": 121558.0,
+     "siconfi": 121558.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339091",
+     "site": 248482.24,
+     "siconfi": 248482.24,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339092",
+     "site": 7808.05,
+     "siconfi": 7808.05,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339093",
+     "site": 19175.58,
+     "siconfi": 19175.58,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449051",
+     "site": 6007254.18,
+     "siconfi": 6007254.18,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449052",
+     "site": 1469293.6,
+     "siconfi": 1469293.6,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449093",
+     "site": 262523.26,
+     "siconfi": 262523.26,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "469071",
+     "site": 2513005.69,
+     "siconfi": 2513005.69,
+     "diferenca": 0.0
+    }
+   ],
+   "naturezasConferidas": 23,
+   "naturezasDivergentes": 2,
+   "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5001243&an_referencia=2026&me_referencia=10&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
+  },
+  "rpps:aral-moreira": {
+   "cidade": "Aral Moreira",
+   "tipo": "rpps",
+   "ibge": "5001243",
+   "coletaDoSite": "2026-12-04T00:37:30",
+   "resultado": "confere",
+   "mesReferencia": "10/2026",
+   "totalSite": 2773736.84,
+   "totalSiconfi": 2773736.84,
+   "diferencaTotal": 0.0,
+   "entidadesSomadas": [
+    "FUNDO MUN.DE PREVIDENCIA SOCIAL DE ARAL MOREIRA-MS"
+   ],
+   "naturezas": [
+    {
+     "natureza": "319001",
+     "site": 2035873.08,
+     "siconfi": 2035873.08,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319003",
+     "site": 348099.02,
+     "siconfi": 348099.02,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319011",
+     "site": 112620.0,
+     "siconfi": 112620.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339014",
+     "site": 19234.0,
+     "siconfi": 19234.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339035",
+     "site": 171100.0,
+     "siconfi": 171100.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339036",
+     "site": 20267.64,
+     "siconfi": 20267.64,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339039",
+     "site": 18669.84,
+     "siconfi": 18669.84,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339040",
+     "site": 46144.26,
+     "siconfi": 46144.26,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449052",
+     "site": 1729.0,
+     "siconfi": 1729.0,
+     "diferenca": 0.0
+    }
+   ],
+   "naturezasConferidas": 9,
+   "naturezasDivergentes": 0,
+   "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5001243&an_referencia=2026&me_referencia=10&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
+  },
+  "prefeitura:bataguassu": {
+   "cidade": "Bataguassu",
+   "tipo": "prefeitura",
+   "ibge": "5001904",
+   "coletaDoSite": "2026-12-04T00:37:30",
+   "resultado": "diverge",
+   "mesReferencia": "10/2026",
+   "totalSite": 220535001.87,
+   "totalSiconfi": 220535001.87,
+   "diferencaTotal": 0.0,
+   "entidadesSomadas": [
+    "MUNICIPIO DE BATAGUASSU",
+    "FUNDO MUNICIPAL DE SAUDE DE BATAGUASSU",
+    "FUNDO MUNICIPAL DE ASSISTENCIA SOCIAL",
+    "FUNDO DE MANUTENÇÃO E DESENVOLVIMENTO DA EDUCAÇÃO",
+    "FUNDO MUNICIPAL DOS DIREITOS DA CRIANCA E DO ADOLE"
+   ],
+   "naturezas": [
+    {
+     "natureza": "317100",
+     "site": 0,
+     "siconfi": 96544.3,
+     "diferenca": -96544.3
+    },
+    {
+     "natureza": "317170",
+     "site": 96544.3,
+     "siconfi": 0,
+     "diferenca": 96544.3
+    },
+    {
+     "natureza": "319001",
+     "site": 1536363.51,
+     "siconfi": 1536363.51,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319003",
+     "site": 80000.0,
+     "siconfi": 80000.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319004",
+     "site": 11046417.34,
+     "siconfi": 11046417.34,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319011",
+     "site": 55785362.38,
+     "siconfi": 55785362.38,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319013",
+     "site": 11787357.73,
+     "siconfi": 11787357.73,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319091",
+     "site": 7375.06,
+     "siconfi": 7375.06,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319094",
+     "site": 1106134.23,
+     "siconfi": 1106134.23,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "335041",
+     "site": 8009358.19,
+     "siconfi": 8009358.19,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "335043",
+     "site": 12933100.27,
+     "siconfi": 12933100.27,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "336045",
+     "site": 42000.0,
+     "siconfi": 42000.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "337100",
+     "site": 0,
+     "siconfi": 143700.86,
+     "diferenca": -143700.86
+    },
+    {
+     "natureza": "337170",
+     "site": 143700.86,
+     "siconfi": 0,
+     "diferenca": 143700.86
+    },
+    {
+     "natureza": "339014",
+     "site": 482290.0,
+     "siconfi": 482290.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339030",
+     "site": 14197193.28,
+     "siconfi": 14197193.28,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339031",
+     "site": 246457.02,
+     "siconfi": 246457.02,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339032",
+     "site": 2642181.33,
+     "siconfi": 2642181.33,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339033",
+     "site": 42752.61,
+     "siconfi": 42752.61,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339035",
+     "site": 885003.76,
+     "siconfi": 885003.76,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339036",
+     "site": 787876.05,
+     "siconfi": 787876.05,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339039",
+     "site": 43757788.94,
+     "siconfi": 43757788.94,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339040",
+     "site": 685331.9,
+     "siconfi": 685331.9,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339045",
+     "site": 72000.0,
+     "siconfi": 72000.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339046",
+     "site": 1856014.95,
+     "siconfi": 1856014.95,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339047",
+     "site": 1074529.73,
+     "siconfi": 1074529.73,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339048",
+     "site": 465321.52,
+     "siconfi": 465321.52,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339091",
+     "site": 1019297.23,
+     "siconfi": 1019297.23,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339093",
+     "site": 208068.31,
+     "siconfi": 208068.31,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "447100",
+     "site": 0,
+     "siconfi": 2240.0,
+     "diferenca": -2240.0
+    },
+    {
+     "natureza": "447170",
+     "site": 2240.0,
+     "siconfi": 0,
+     "diferenca": 2240.0
+    },
+    {
+     "natureza": "449051",
+     "site": 43868431.96,
+     "siconfi": 43868431.96,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449052",
+     "site": 3828009.41,
+     "siconfi": 3828009.41,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "469071",
+     "site": 1840500.0,
+     "siconfi": 1840500.0,
+     "diferenca": 0.0
+    }
+   ],
+   "naturezasConferidas": 28,
+   "naturezasDivergentes": 6,
+   "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5001904&an_referencia=2026&me_referencia=10&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
+  },
+  "prefeitura:bela-vista": {
+   "cidade": "Bela Vista",
+   "tipo": "prefeitura",
+   "ibge": "5002100",
+   "coletaDoSite": "2026-12-04T00:38:29",
+   "resultado": "diverge",
+   "mesReferencia": "09/2026",
+   "totalSite": 146931031.94,
+   "totalSiconfi": 153846227.8,
+   "diferencaTotal": -6915195.86,
+   "entidadesSomadas": [
+    "PREFEITURA MUNICIPAL DE BELA VISTA",
+    "FUNDO MUNICIPAL DE SAÚDE",
+    "FUNDO MUNICIPAL DE ASSISTENCIA SOCIAL",
+    "FUNDO MUNICIPAL DA CRIANÇA E ADOLESCENTE",
+    "FUNDO MUN.MANUT.E DESEN. ED. BAS. E DE VAL. PROFIS"
+   ],
+   "naturezas": [
+    {
+     "natureza": "319001",
+     "site": 731410.78,
+     "siconfi": 731410.78,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319003",
+     "site": 256374.49,
+     "siconfi": 256374.49,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319004",
+     "site": 15607400.48,
+     "siconfi": 15607400.48,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319011",
+     "site": 36120462.67,
+     "siconfi": 38188089.16,
+     "diferenca": -2067626.49
+    },
+    {
+     "natureza": "319013",
+     "site": 8946117.38,
+     "siconfi": 9318702.96,
+     "diferenca": -372585.58
+    },
+    {
+     "natureza": "319091",
+     "site": 174441.48,
+     "siconfi": 174441.48,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319092",
+     "site": 2137076.46,
+     "siconfi": 2137076.46,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319094",
+     "site": 112890.62,
+     "siconfi": 112890.62,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "329021",
+     "site": 250037.51,
+     "siconfi": 250037.51,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "335041",
+     "site": 3446499.98,
+     "siconfi": 3446499.98,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "335043",
+     "site": 10580418.32,
+     "siconfi": 10619418.32,
+     "diferenca": -39000.0
+    },
+    {
+     "natureza": "337100",
+     "site": 0,
+     "siconfi": 202011.44,
+     "diferenca": -202011.44
+    },
+    {
+     "natureza": "337170",
+     "site": 130582.84,
+     "siconfi": 0,
+     "diferenca": 130582.84
+    },
+    {
+     "natureza": "337192",
+     "site": 71428.6,
+     "siconfi": 0,
+     "diferenca": 71428.6
+    },
+    {
+     "natureza": "339014",
+     "site": 1669242.42,
+     "siconfi": 1695549.39,
+     "diferenca": -26306.97
+    },
+    {
+     "natureza": "339030",
+     "site": 6489291.06,
+     "siconfi": 7491467.42,
+     "diferenca": -1002176.36
+    },
+    {
+     "natureza": "339032",
+     "site": 3566192.01,
+     "siconfi": 3566192.01,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339033",
+     "site": 4064.59,
+     "siconfi": 4064.59,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339035",
+     "site": 589200.0,
+     "siconfi": 633817.35,
+     "diferenca": -44617.35
+    },
+    {
+     "natureza": "339036",
+     "site": 443505.86,
+     "siconfi": 447805.86,
+     "diferenca": -4300.0
+    },
+    {
+     "natureza": "339039",
+     "site": 35129572.37,
+     "siconfi": 38049385.3,
+     "diferenca": -2919812.93
+    },
+    {
+     "natureza": "339040",
+     "site": 1895046.23,
+     "siconfi": 1895046.23,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339047",
+     "site": 1743169.34,
+     "siconfi": 1800779.16,
+     "diferenca": -57609.82
+    },
+    {
+     "natureza": "339048",
+     "site": 475489.6,
+     "siconfi": 475489.6,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339091",
+     "site": 811956.71,
+     "siconfi": 852030.9,
+     "diferenca": -40074.19
+    },
+    {
+     "natureza": "339092",
+     "site": 496531.11,
+     "siconfi": 497831.64,
+     "diferenca": -1300.53
+    },
+    {
+     "natureza": "339093",
+     "site": 218669.44,
+     "siconfi": 218669.44,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449030",
+     "site": 5100.0,
+     "siconfi": 5100.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449051",
+     "site": 9382548.54,
+     "siconfi": 9382548.54,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449052",
+     "site": 1294379.17,
+     "siconfi": 1634164.81,
+     "diferenca": -339785.64
+    },
+    {
+     "natureza": "469071",
+     "site": 4151931.88,
+     "siconfi": 4151931.88,
+     "diferenca": 0.0
+    }
+   ],
+   "naturezasConferidas": 16,
+   "naturezasDivergentes": 15,
+   "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5002100&an_referencia=2026&me_referencia=9&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
+  },
+  "prefeitura:bonito": {
+   "cidade": "Bonito",
+   "tipo": "prefeitura",
+   "ibge": "5002209",
+   "coletaDoSite": "2026-12-04T00:38:32",
+   "resultado": "diverge",
+   "mesReferencia": "10/2026",
+   "totalSite": 223993779.18,
+   "totalSiconfi": 223993779.18,
+   "diferencaTotal": 0.0,
+   "entidadesSomadas": [
+    "PREFEITURA MUNICIPAL DE BONITO",
+    "FUNDO MUNICIPAL DE SAÚDE - BONITO",
+    "FMAS-FUNDO MUNICIPAL DE ASSISTÊNCIA SOCIAL- BONITO",
+    "FUMTUR - FUNDO MUNICIPAL DO TURISMO - BONITO",
+    "FUNDO MUNICIPAL DE MEIO AMBIENTE - BONITO",
+    "FUNDEB - BONITO",
+    "FUNDO MUNICIPAL DE HABITAÇÃO DE INTERESSE SOCIAL"
+   ],
+   "naturezas": [
+    {
+     "natureza": "319004",
+     "site": 5550.44,
+     "siconfi": 5550.44,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319011",
+     "site": 78120736.07,
+     "siconfi": 78120736.07,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319013",
+     "site": 6146486.68,
+     "siconfi": 6146486.68,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319092",
+     "site": 391504.65,
+     "siconfi": 391504.65,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319113",
+     "site": 11298684.24,
+     "siconfi": 11298684.24,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "329021",
+     "site": 3456789.55,
+     "siconfi": 3456789.55,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "329100",
+     "site": 0,
+     "siconfi": 22636.54,
+     "diferenca": -22636.54
+    },
+    {
+     "natureza": "329121",
+     "site": 9026.84,
+     "siconfi": 0,
+     "diferenca": 9026.84
+    },
+    {
+     "natureza": "329122",
+     "site": 13609.7,
+     "siconfi": 0,
+     "diferenca": 13609.7
+    },
+    {
+     "natureza": "335041",
+     "site": 949023.0,
+     "siconfi": 949023.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "335043",
+     "site": 14736282.77,
+     "siconfi": 14736282.77,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "337100",
+     "site": 0,
+     "siconfi": 1465638.56,
+     "diferenca": -1465638.56
+    },
+    {
+     "natureza": "337170",
+     "site": 1465638.56,
+     "siconfi": 0,
+     "diferenca": 1465638.56
+    },
+    {
+     "natureza": "339006",
+     "site": 0,
+     "siconfi": 9733.5,
+     "diferenca": -9733.5
+    },
+    {
+     "natureza": "339008",
+     "site": 0,
+     "siconfi": 4326.0,
+     "diferenca": -4326.0
+    },
+    {
+     "natureza": "339014",
+     "site": 1081216.51,
+     "siconfi": 1081216.51,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339030",
+     "site": 22772363.07,
+     "siconfi": 22772363.07,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339032",
+     "site": 4064321.3,
+     "siconfi": 4064321.3,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339033",
+     "site": 163132.97,
+     "siconfi": 163132.97,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339035",
+     "site": 3237024.76,
+     "siconfi": 3237024.76,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339036",
+     "site": 1810045.61,
+     "siconfi": 1810045.61,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339039",
+     "site": 44353495.48,
+     "siconfi": 44353495.48,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339040",
+     "site": 2881888.73,
+     "siconfi": 2881888.73,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339041",
+     "site": 0,
+     "siconfi": 98767.5,
+     "diferenca": -98767.5
+    },
+    {
+     "natureza": "339043",
+     "site": 112827.0,
+     "siconfi": 0,
+     "diferenca": 112827.0
+    },
+    {
+     "natureza": "339047",
+     "site": 2109575.05,
+     "siconfi": 2109575.05,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339048",
+     "site": 1769756.09,
+     "siconfi": 1769756.09,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339091",
+     "site": 1871745.36,
+     "siconfi": 1871745.36,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339092",
+     "site": 1889619.86,
+     "siconfi": 1889619.86,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339093",
+     "site": 728942.0,
+     "siconfi": 728942.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449030",
+     "site": 69.6,
+     "siconfi": 69.6,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449051",
+     "site": 12195573.81,
+     "siconfi": 12195573.81,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449052",
+     "site": 1151058.05,
+     "siconfi": 1151058.05,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449093",
+     "site": 197054.18,
+     "siconfi": 197054.18,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "469071",
+     "site": 3485908.06,
+     "siconfi": 3485908.06,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "469100",
+     "site": 0,
+     "siconfi": 1524829.19,
+     "diferenca": -1524829.19
+    },
+    {
+     "natureza": "469171",
+     "site": 1524829.19,
+     "siconfi": 0,
+     "diferenca": 1524829.19
+    }
+   ],
+   "naturezasConferidas": 26,
+   "naturezasDivergentes": 11,
+   "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5002209&an_referencia=2026&me_referencia=10&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
+  },
+  "rpps:bonito": {
+   "cidade": "Bonito",
+   "tipo": "rpps",
+   "ibge": "5002209",
+   "coletaDoSite": "2026-12-04T00:38:32",
+   "resultado": "confere",
+   "mesReferencia": "10/2026",
+   "totalSite": 19501402.03,
+   "totalSiconfi": 19501402.03,
+   "diferencaTotal": 0.0,
+   "entidadesSomadas": [
+    "INSTITUTO DE PREV DOS SERVIDORES MUNICIPAIS-BONITO"
+   ],
+   "naturezas": [
+    {
+     "natureza": "319001",
+     "site": 16317770.06,
+     "siconfi": 16317770.06,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319003",
+     "site": 2400000.0,
+     "siconfi": 2400000.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319011",
+     "site": 277274.1,
+     "siconfi": 277274.1,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "335041",
+     "site": 12703.2,
+     "siconfi": 12703.2,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339014",
+     "site": 77546.07,
+     "siconfi": 77546.07,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339030",
+     "site": 4252.18,
+     "siconfi": 4252.18,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339035",
+     "site": 90235.72,
+     "siconfi": 90235.72,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339036",
+     "site": 95945.64,
+     "siconfi": 95945.64,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339039",
+     "site": 112214.18,
+     "siconfi": 112214.18,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339040",
+     "site": 84850.1,
+     "siconfi": 84850.1,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339092",
+     "site": 20770.78,
+     "siconfi": 20770.78,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449052",
+     "site": 7840.0,
+     "siconfi": 7840.0,
+     "diferenca": 0.0
+    }
+   ],
+   "naturezasConferidas": 12,
+   "naturezasDivergentes": 0,
+   "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5002209&an_referencia=2026&me_referencia=10&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
+  },
+  "prefeitura:brasilandia": {
+   "cidade": "Brasilândia",
+   "tipo": "prefeitura",
+   "ibge": "5002308",
+   "coletaDoSite": "2026-12-04T00:38:49",
+   "resultado": "diverge",
+   "mesReferencia": "10/2026",
+   "totalSite": 162869676.28,
+   "totalSiconfi": 162869676.28,
+   "diferencaTotal": 0.0,
+   "entidadesSomadas": [
+    "MUNICÍPIO DE BRASILANDIA",
+    "FUNDO MUN. DE SAÚDE DE BRASILANDIA",
+    "FUNDO MUN. DE ASSISTENCIA SOCIAL",
+    "FUNDEB",
+    "FUNDO MUN. DOS DIREITOS DA CRIANÇA E ADOLESCENTE"
+   ],
+   "naturezas": [
+    {
+     "natureza": "319001",
+     "site": 63000.0,
+     "siconfi": 63000.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319003",
+     "site": 445000.0,
+     "siconfi": 445000.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319011",
+     "site": 55605164.33,
+     "siconfi": 55605164.33,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319013",
+     "site": 9874983.95,
+     "siconfi": 9874983.95,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "329021",
+     "site": 3887517.95,
+     "siconfi": 3887517.95,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "329022",
+     "site": 1046840.61,
+     "siconfi": 1046840.61,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "335018",
+     "site": 610478.4,
+     "siconfi": 610478.4,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "335041",
+     "site": 3471296.19,
+     "siconfi": 3471296.19,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "335043",
+     "site": 9914301.04,
+     "siconfi": 9914301.04,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "337100",
+     "site": 0,
+     "siconfi": 222485.16,
+     "diferenca": -222485.16
+    },
+    {
+     "natureza": "337170",
+     "site": 222485.16,
+     "siconfi": 0,
+     "diferenca": 222485.16
+    },
+    {
+     "natureza": "339014",
+     "site": 434225.83,
+     "siconfi": 434225.83,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339030",
+     "site": 8620927.65,
+     "siconfi": 8620927.65,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339031",
+     "site": 74000.0,
+     "siconfi": 74000.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339032",
+     "site": 3401312.14,
+     "siconfi": 3401312.14,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339034",
+     "site": 688347.36,
+     "siconfi": 688347.36,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339035",
+     "site": 1402361.95,
+     "siconfi": 1402361.95,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339036",
+     "site": 293378.07,
+     "siconfi": 293378.07,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339039",
+     "site": 32107728.2,
+     "siconfi": 32107728.2,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339047",
+     "site": 1390100.0,
+     "siconfi": 1390100.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339048",
+     "site": 1132686.51,
+     "siconfi": 1132686.51,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339091",
+     "site": 1368484.19,
+     "siconfi": 1368484.19,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339093",
+     "site": 15204.6,
+     "siconfi": 15204.6,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449030",
+     "site": 480000.0,
+     "siconfi": 480000.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449039",
+     "site": 5049807.61,
+     "siconfi": 5049807.61,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449051",
+     "site": 5223766.8,
+     "siconfi": 5223766.8,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449052",
+     "site": 2359973.48,
+     "siconfi": 2359973.48,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "469071",
+     "site": 13686304.26,
+     "siconfi": 13686304.26,
+     "diferenca": 0.0
+    }
+   ],
+   "naturezasConferidas": 26,
+   "naturezasDivergentes": 2,
+   "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5002308&an_referencia=2026&me_referencia=10&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
+  },
+  "prefeitura:cassilandia": {
+   "cidade": "Cassilândia",
+   "tipo": "prefeitura",
+   "ibge": "5002902",
+   "coletaDoSite": "2026-12-04T00:38:59",
+   "resultado": "diverge",
+   "mesReferencia": "10/2026",
+   "totalSite": 207493845.2,
+   "totalSiconfi": 207494754.2,
+   "diferencaTotal": -909.0,
+   "entidadesSomadas": [
+    "Prefeitura Municipal de Cassilândia",
+    "FEPG-FUNDO ESPECIAL DA PROCURADORIA GERAL DE CASSILANDIA-MS",
+    "FMAS - Fundo Municipal de Assistência Social",
+    "FMDCA - Fundo Mun. dos Dir. da Criança e do Adolescente",
+    "FMS - Fundo Municipal de Saúde",
+    "FUNDEB- Fundo Nac. de Valorização do Ensino Básico",
+    "FMA - Fundo Municipal do Meio Ambiente"
+   ],
+   "naturezas": [
+    {
+     "natureza": "319004",
+     "site": 1220000.0,
+     "siconfi": 1220000.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319011",
+     "site": 80222965.55,
+     "siconfi": 80222965.55,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319013",
+     "site": 3944100.0,
+     "siconfi": 3944100.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319091",
+     "site": 33846.16,
+     "siconfi": 33846.16,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319113",
+     "site": 8089000.0,
+     "siconfi": 8089000.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "329021",
+     "site": 375348.07,
+     "siconfi": 375348.07,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "335043",
+     "site": 20815809.44,
+     "siconfi": 20815809.44,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339008",
+     "site": 1270811.54,
+     "siconfi": 1270811.54,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339014",
+     "site": 1652127.42,
+     "siconfi": 1652127.42,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339018",
+     "site": 33400.0,
+     "siconfi": 33400.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339030",
+     "site": 16096697.09,
+     "siconfi": 16097606.09,
+     "diferenca": -909.0
+    },
+    {
+     "natureza": "339031",
+     "site": 144391.0,
+     "siconfi": 144391.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339032",
+     "site": 1391330.49,
+     "siconfi": 1391330.49,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339035",
+     "site": 1107979.56,
+     "siconfi": 1107979.56,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339036",
+     "site": 851808.55,
+     "siconfi": 851808.55,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339039",
+     "site": 41400167.87,
+     "siconfi": 41400167.87,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339040",
+     "site": 1879714.03,
+     "siconfi": 1879714.03,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339043",
+     "site": 160564.0,
+     "siconfi": 0,
+     "diferenca": 160564.0
+    },
+    {
+     "natureza": "339047",
+     "site": 2700000.0,
+     "siconfi": 2700000.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339048",
+     "site": 617164.48,
+     "siconfi": 617164.48,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339091",
+     "site": 1534803.85,
+     "siconfi": 1534803.85,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339093",
+     "site": 190373.29,
+     "siconfi": 190373.29,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339099",
+     "site": 0,
+     "siconfi": 160564.0,
+     "diferenca": -160564.0
+    },
+    {
+     "natureza": "339197",
+     "site": 7108287.63,
+     "siconfi": 7108287.63,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449051",
+     "site": 4841055.99,
+     "siconfi": 4841055.99,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449052",
+     "site": 6468082.33,
+     "siconfi": 6468082.33,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449061",
+     "site": 1851494.05,
+     "siconfi": 1851494.05,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449092",
+     "site": 45.01,
+     "siconfi": 45.01,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "469071",
+     "site": 82349.52,
+     "siconfi": 82349.52,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "469100",
+     "site": 0,
+     "siconfi": 1410128.28,
+     "diferenca": -1410128.28
+    },
+    {
+     "natureza": "469171",
+     "site": 1410128.28,
+     "siconfi": 0,
+     "diferenca": 1410128.28
+    }
+   ],
+   "naturezasConferidas": 26,
+   "naturezasDivergentes": 5,
+   "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5002902&an_referencia=2026&me_referencia=10&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
+  },
+  "rpps:cassilandia": {
+   "cidade": "Cassilândia",
+   "tipo": "rpps",
+   "ibge": "5002902",
+   "coletaDoSite": "2026-12-04T00:38:59",
+   "resultado": "confere",
+   "mesReferencia": "10/2026",
+   "totalSite": 22032597.9,
+   "totalSiconfi": 22032597.9,
+   "diferencaTotal": 0.0,
+   "entidadesSomadas": [
+    "PREVISCA - Inst. de Prev. dos Serv. Mun. de Cassilândia - MS"
+   ],
+   "naturezas": [
+    {
+     "natureza": "319001",
+     "site": 18900000.0,
+     "siconfi": 18900000.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319003",
+     "site": 2050000.0,
+     "siconfi": 2050000.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319011",
+     "site": 588541.67,
+     "siconfi": 588541.67,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319013",
+     "site": 16509.03,
+     "siconfi": 16509.03,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339014",
+     "site": 62850.34,
+     "siconfi": 62850.34,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339030",
+     "site": 1935.0,
+     "siconfi": 1935.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339033",
+     "site": 6446.9,
+     "siconfi": 6446.9,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339035",
+     "site": 154783.4,
+     "siconfi": 154783.4,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339036",
+     "site": 42000.0,
+     "siconfi": 42000.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339039",
+     "site": 143862.42,
+     "siconfi": 143862.42,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339040",
+     "site": 9000.0,
+     "siconfi": 9000.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339091",
+     "site": 37685.99,
+     "siconfi": 37685.99,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339093",
+     "site": 18983.15,
+     "siconfi": 18983.15,
+     "diferenca": 0.0
+    }
+   ],
+   "naturezasConferidas": 13,
+   "naturezasDivergentes": 0,
+   "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5002902&an_referencia=2026&me_referencia=10&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
+  },
+  "prefeitura:chapadao-do-sul": {
+   "cidade": "Chapadão do Sul",
+   "tipo": "prefeitura",
+   "ibge": "5002951",
+   "coletaDoSite": "2026-12-04T00:39:07",
+   "resultado": "diverge",
+   "mesReferencia": "10/2026",
+   "totalSite": 355499672.59,
+   "totalSiconfi": 367858153.6,
+   "diferencaTotal": -12358481.01,
+   "entidadesSomadas": [
+    "MUNICIPIO DE CHAPADAO DO SUL",
+    "FMDU - Fundo Municipal do Desenvolvimento Urbano",
+    "FMMA - Fundo Municipal de Meio Ambiente e de Rep. Difusos",
+    "FUNDEB - Fundo Mun Manut Desenv Educ Básica e Val Prof Educ",
+    "FMC - Fundo Municipal de Cultura",
+    "FMS - Fundo Municipal de Saúde de Chapadão do Sul",
+    "FMAD - Fundo Municipal Antidrogas",
+    "FMAS - Fundo Municipal de Assistência Social",
+    "FMCA - Fundo Municipal da Criança e do Adolescente",
+    "FMHIS - Fundo Municipal de Habitação de Interesse Social",
+    "FMAP - Fundo Mun de Assistência à Procuradoria Municipal",
+    "FMDI - Fundo Mun de Direitos do Idoso de Chapadão do Sul"
+   ],
+   "naturezas": [
+    {
+     "natureza": "319004",
+     "site": 45475809.39,
+     "siconfi": 46645302.3,
+     "diferenca": -1169492.91
+    },
+    {
+     "natureza": "319011",
+     "site": 101613352.09,
+     "siconfi": 104831221.62,
+     "diferenca": -3217869.53
+    },
+    {
+     "natureza": "319013",
+     "site": 8761081.75,
+     "siconfi": 9048452.23,
+     "diferenca": -287370.48
+    },
+    {
+     "natureza": "319016",
+     "site": 2654227.69,
+     "siconfi": 2817489.89,
+     "diferenca": -163262.2
+    },
+    {
+     "natureza": "319091",
+     "site": 1443076.49,
+     "siconfi": 1910115.4,
+     "diferenca": -467038.91
+    },
+    {
+     "natureza": "319092",
+     "site": 248.82,
+     "siconfi": 248.82,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319094",
+     "site": 8803406.6,
+     "siconfi": 8873342.72,
+     "diferenca": -69936.12
+    },
+    {
+     "natureza": "319113",
+     "site": 12245879.26,
+     "siconfi": 12322311.19,
+     "diferenca": -76431.93
+    },
+    {
+     "natureza": "319192",
+     "site": 41346.98,
+     "siconfi": 41346.98,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "329021",
+     "site": 730000.0,
+     "siconfi": 730000.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "335041",
+     "site": 2248236.73,
+     "siconfi": 2348236.73,
+     "diferenca": -100000.0
+    },
+    {
+     "natureza": "335043",
+     "site": 8629581.0,
+     "siconfi": 9015543.0,
+     "diferenca": -385962.0
+    },
+    {
+     "natureza": "337041",
+     "site": 127000.0,
+     "siconfi": 127000.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "337100",
+     "site": 0,
+     "siconfi": 75600.0,
+     "diferenca": -75600.0
+    },
+    {
+     "natureza": "337170",
+     "site": 75600.0,
+     "siconfi": 0,
+     "diferenca": 75600.0
+    },
+    {
+     "natureza": "337239",
+     "site": 62400.0,
+     "siconfi": 62400.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339014",
+     "site": 2635499.09,
+     "siconfi": 2742596.84,
+     "diferenca": -107097.75
+    },
+    {
+     "natureza": "339030",
+     "site": 25742736.72,
+     "siconfi": 28623647.31,
+     "diferenca": -2880910.59
+    },
+    {
+     "natureza": "339031",
+     "site": 242857.14,
+     "siconfi": 262857.14,
+     "diferenca": -20000.0
+    },
+    {
+     "natureza": "339032",
+     "site": 10418481.16,
+     "siconfi": 10776876.23,
+     "diferenca": -358395.07
+    },
+    {
+     "natureza": "339033",
+     "site": 15746.7,
+     "siconfi": 17046.7,
+     "diferenca": -1300.0
+    },
+    {
+     "natureza": "339035",
+     "site": 1802373.15,
+     "siconfi": 1802373.15,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339036",
+     "site": 868011.59,
+     "siconfi": 871715.33,
+     "diferenca": -3703.74
+    },
+    {
+     "natureza": "339039",
+     "site": 72384843.04,
+     "siconfi": 75214793.96,
+     "diferenca": -2829950.92
+    },
+    {
+     "natureza": "339040",
+     "site": 2283409.5,
+     "siconfi": 2529978.62,
+     "diferenca": -246569.12
+    },
+    {
+     "natureza": "339047",
+     "site": 3648021.66,
+     "siconfi": 3650882.56,
+     "diferenca": -2860.9
+    },
+    {
+     "natureza": "339048",
+     "site": 1580153.15,
+     "siconfi": 1632589.76,
+     "diferenca": -52436.61
+    },
+    {
+     "natureza": "339091",
+     "site": 2543296.44,
+     "siconfi": 2827470.25,
+     "diferenca": -284173.81
+    },
+    {
+     "natureza": "339092",
+     "site": 72645.33,
+     "siconfi": 85022.83,
+     "diferenca": -12377.5
+    },
+    {
+     "natureza": "339093",
+     "site": 2133191.56,
+     "siconfi": 2152392.26,
+     "diferenca": -19200.7
+    },
+    {
+     "natureza": "339139",
+     "site": 2300000.0,
+     "siconfi": 2300000.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339197",
+     "site": 9732580.2,
+     "siconfi": 9732580.2,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "445052",
+     "site": 58379.14,
+     "siconfi": 58379.14,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449030",
+     "site": 103295.93,
+     "siconfi": 108642.04,
+     "diferenca": -5346.11
+    },
+    {
+     "natureza": "449051",
+     "site": 15823135.39,
+     "siconfi": 14938921.83,
+     "diferenca": 884213.56
+    },
+    {
+     "natureza": "449052",
+     "site": 6394916.46,
+     "siconfi": 6875924.13,
+     "diferenca": -481007.67
+    },
+    {
+     "natureza": "449061",
+     "site": 1204500.0,
+     "siconfi": 1204500.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "469071",
+     "site": 600352.44,
+     "siconfi": 600352.44,
+     "diferenca": 0.0
+    }
+   ],
+   "naturezasConferidas": 11,
+   "naturezasDivergentes": 27,
+   "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5002951&an_referencia=2026&me_referencia=10&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
+  },
+  "rpps:chapadao-do-sul": {
+   "cidade": "Chapadão do Sul",
+   "tipo": "rpps",
+   "ibge": "5002951",
+   "coletaDoSite": "2026-12-04T00:39:07",
+   "resultado": "diverge",
+   "mesReferencia": "10/2026",
+   "totalSite": 25207717.03,
+   "totalSiconfi": 25731780.44,
+   "diferencaTotal": -524063.41,
+   "entidadesSomadas": [
+    "IPMCS - Instituto Previdência Social Serv Mun Chap do Sul"
+   ],
+   "naturezas": [
+    {
+     "natureza": "319001",
+     "site": 22017258.0,
+     "siconfi": 22017258.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319003",
+     "site": 1450000.0,
+     "siconfi": 1450000.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319011",
+     "site": 253483.33,
+     "siconfi": 253483.33,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319013",
+     "site": 20000.0,
+     "siconfi": 20000.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "335041",
+     "site": 12814.6,
+     "siconfi": 23400.6,
+     "diferenca": -10586.0
+    },
+    {
+     "natureza": "339014",
+     "site": 198686.57,
+     "siconfi": 207178.07,
+     "diferenca": -8491.5
+    },
+    {
+     "natureza": "339030",
+     "site": 20228.49,
+     "siconfi": 21533.38,
+     "diferenca": -1304.89
+    },
+    {
+     "natureza": "339033",
+     "site": 48856.19,
+     "siconfi": 58629.62,
+     "diferenca": -9773.43
+    },
+    {
+     "natureza": "339035",
+     "site": 292439.55,
+     "siconfi": 292439.55,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339036",
+     "site": 1639.31,
+     "siconfi": 1639.31,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339039",
+     "site": 182524.08,
+     "siconfi": 203754.08,
+     "diferenca": -21230.0
+    },
+    {
+     "natureza": "339040",
+     "site": 79085.3,
+     "siconfi": 79085.3,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339047",
+     "site": 29719.46,
+     "siconfi": 29719.46,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339086",
+     "site": 179913.39,
+     "siconfi": 246750.98,
+     "diferenca": -66837.59
+    },
+    {
+     "natureza": "339093",
+     "site": 10928.76,
+     "siconfi": 10928.76,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449052",
+     "site": 410140.0,
+     "siconfi": 815980.0,
+     "diferenca": -405840.0
+    }
+   ],
+   "naturezasConferidas": 9,
+   "naturezasDivergentes": 7,
+   "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5002951&an_referencia=2026&me_referencia=10&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
+  },
+  "prefeitura:coronel-sapucaia": {
+   "cidade": "Coronel Sapucaia",
+   "tipo": "prefeitura",
+   "ibge": "5003157",
+   "coletaDoSite": "2026-12-04T00:39:38",
+   "resultado": "diverge",
+   "mesReferencia": "10/2026",
+   "totalSite": 111276554.16,
+   "totalSiconfi": 111276554.16,
+   "diferencaTotal": 0.0,
+   "entidadesSomadas": [
+    "PREFEITURA MUNICIPAL DE CORONEL SAPUCAIA",
+    "FUNDO MUNICIPAL DE SAUDE CORONEL SAPUCAIA",
+    "FUNDO MUNICIPAL DE ASSISTENCIA SOCIAL",
+    "FUNDO MUNICIPAL DE ARTE E CULTURA",
+    "FUNDO DE MANUT E DESENV DA EDUC BASICA E VAL DOS P",
+    "FUNDO MUNICIPAL DE MEIO AMBIENTE"
+   ],
+   "naturezas": [
+    {
+     "natureza": "319003",
+     "site": 34041.0,
+     "siconfi": 34041.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319004",
+     "site": 16093980.91,
+     "siconfi": 16093980.91,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319011",
+     "site": 21221545.2,
+     "siconfi": 21221545.2,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319013",
+     "site": 3450302.2,
+     "siconfi": 3450302.2,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319113",
+     "site": 4093529.47,
+     "siconfi": 4093529.47,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "335041",
+     "site": 153000.0,
+     "siconfi": 153000.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "335043",
+     "site": 176000.0,
+     "siconfi": 176000.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "335085",
+     "site": 95000.0,
+     "siconfi": 95000.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "337100",
+     "site": 0,
+     "siconfi": 76470.52,
+     "diferenca": -76470.52
+    },
+    {
+     "natureza": "337170",
+     "site": 76470.52,
+     "siconfi": 0,
+     "diferenca": 76470.52
+    },
+    {
+     "natureza": "339008",
+     "site": 36011.0,
+     "siconfi": 36011.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339014",
+     "site": 806065.37,
+     "siconfi": 806065.37,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339030",
+     "site": 10465562.76,
+     "siconfi": 10466052.76,
+     "diferenca": -490.0
+    },
+    {
+     "natureza": "339031",
+     "site": 7980.0,
+     "siconfi": 7980.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339032",
+     "site": 2694630.54,
+     "siconfi": 2694630.54,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339035",
+     "site": 480700.0,
+     "siconfi": 480700.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339036",
+     "site": 170787.09,
+     "siconfi": 170787.09,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339039",
+     "site": 22021806.41,
+     "siconfi": 22021316.41,
+     "diferenca": 490.0
+    },
+    {
+     "natureza": "339040",
+     "site": 1092265.14,
+     "siconfi": 1092265.14,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339041",
+     "site": 10000.0,
+     "siconfi": 10000.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339047",
+     "site": 1127512.55,
+     "siconfi": 1127512.55,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339048",
+     "site": 265453.7,
+     "siconfi": 265453.7,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339091",
+     "site": 1539523.55,
+     "siconfi": 1539523.55,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339092",
+     "site": 38755.5,
+     "siconfi": 38755.5,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339093",
+     "site": 62501.8,
+     "siconfi": 62501.8,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449030",
+     "site": 58747.07,
+     "siconfi": 58747.07,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449039",
+     "site": 359.11,
+     "siconfi": 359.11,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449051",
+     "site": 21782159.37,
+     "siconfi": 21782159.37,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449052",
+     "site": 1970301.9,
+     "siconfi": 1970301.9,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449061",
+     "site": 935000.0,
+     "siconfi": 935000.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449092",
+     "site": 49905.39,
+     "siconfi": 49905.39,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449093",
+     "site": 192656.61,
+     "siconfi": 192656.61,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "469071",
+     "site": 74000.0,
+     "siconfi": 74000.0,
+     "diferenca": 0.0
+    }
+   ],
+   "naturezasConferidas": 29,
+   "naturezasDivergentes": 4,
+   "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5003157&an_referencia=2026&me_referencia=10&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
+  },
+  "rpps:coronel-sapucaia": {
+   "cidade": "Coronel Sapucaia",
+   "tipo": "rpps",
+   "ibge": "5003157",
+   "coletaDoSite": "2026-12-04T00:39:38",
+   "resultado": "confere",
+   "mesReferencia": "10/2026",
+   "totalSite": 3577039.99,
+   "totalSiconfi": 3577039.99,
+   "diferencaTotal": 0.0,
+   "entidadesSomadas": [
+    "INST. DE PREV. SOCIAL DOS SERV. DE CORONEL SAPUCA"
+   ],
+   "naturezas": [
+    {
+     "natureza": "319001",
+     "site": 3105084.16,
+     "siconfi": 3105084.16,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319003",
+     "site": 95180.11,
+     "siconfi": 95180.11,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319011",
+     "site": 56400.0,
+     "siconfi": 56400.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339014",
+     "site": 700.0,
+     "siconfi": 700.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339030",
+     "site": 8252.0,
+     "siconfi": 8252.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339035",
+     "site": 187936.07,
+     "siconfi": 187936.07,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339036",
+     "site": 22400.0,
+     "siconfi": 22400.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339039",
+     "site": 44633.32,
+     "siconfi": 44633.32,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339040",
+     "site": 21250.0,
+     "siconfi": 21250.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339047",
+     "site": 2000.0,
+     "siconfi": 2000.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339086",
+     "site": 14156.33,
+     "siconfi": 14156.33,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339093",
+     "site": 450.0,
+     "siconfi": 450.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449052",
+     "site": 18598.0,
+     "siconfi": 18598.0,
+     "diferenca": 0.0
+    }
+   ],
+   "naturezasConferidas": 13,
+   "naturezasDivergentes": 0,
+   "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5003157&an_referencia=2026&me_referencia=10&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
+  },
+  "prefeitura:costa-rica": {
+   "cidade": "Costa Rica",
+   "tipo": "prefeitura",
+   "ibge": "5003256",
+   "coletaDoSite": "2026-12-04T00:39:46",
+   "resultado": "diverge",
+   "mesReferencia": "10/2026",
+   "totalSite": 224763376.53,
+   "totalSiconfi": 235770552.0,
+   "diferencaTotal": -11007175.47,
+   "entidadesSomadas": [
+    "PREFEITURA MUNICIPAL DE COSTA RICA",
+    "FUNDO MUN. DES. EDUC. BASIC - FUNDEB / C",
+    "FUNDO MUNICIPAL DE SAÚDE",
+    "FUNDO MUNICIPAL DE ASSISTÊNCIA SOCIAL",
+    "FUNDO MUNIC HABITAÇÃO E INTERESSE SOCIAL",
+    "FUNDO MUNICIPAL DE CULTURA - FMC",
+    "FUNDO MUNICIPAL DE DEFESA CIVIL",
+    "FUNDO MUNICIPAL DO IDOSO"
+   ],
+   "naturezas": [
+    {
+     "natureza": "319011",
+     "site": 64968789.33,
+     "siconfi": 67608789.33,
+     "diferenca": -2640000.0
+    },
+    {
+     "natureza": "319013",
+     "site": 7367173.61,
+     "siconfi": 7775554.43,
+     "diferenca": -408380.82
+    },
+    {
+     "natureza": "319113",
+     "site": 7766692.61,
+     "siconfi": 7916692.61,
+     "diferenca": -150000.0
+    },
+    {
+     "natureza": "329021",
+     "site": 380899.96,
+     "siconfi": 380899.96,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "335039",
+     "site": 39098057.44,
+     "siconfi": 39098057.44,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "335041",
+     "site": 7417884.86,
+     "siconfi": 7417884.86,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "335043",
+     "site": 2030780.59,
+     "siconfi": 2030780.59,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "337100",
+     "site": 0,
+     "siconfi": 159120.0,
+     "diferenca": -159120.0
+    },
+    {
+     "natureza": "337170",
+     "site": 159120.0,
+     "siconfi": 0,
+     "diferenca": 159120.0
+    },
+    {
+     "natureza": "339008",
+     "site": 10213.87,
+     "siconfi": 10213.87,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339014",
+     "site": 1679972.58,
+     "siconfi": 1747357.85,
+     "diferenca": -67385.27
+    },
+    {
+     "natureza": "339030",
+     "site": 13555760.69,
+     "siconfi": 14564484.39,
+     "diferenca": -1008723.7
+    },
+    {
+     "natureza": "339032",
+     "site": 4947802.22,
+     "siconfi": 4947802.22,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339034",
+     "site": 9600887.67,
+     "siconfi": 9600887.67,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339035",
+     "site": 1376846.72,
+     "siconfi": 1376846.72,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339036",
+     "site": 637385.27,
+     "siconfi": 778351.27,
+     "diferenca": -140966.0
+    },
+    {
+     "natureza": "339039",
+     "site": 38501737.14,
+     "siconfi": 44712004.45,
+     "diferenca": -6210267.31
+    },
+    {
+     "natureza": "339040",
+     "site": 639146.83,
+     "siconfi": 639146.83,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339041",
+     "site": 376950.0,
+     "siconfi": 376950.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339047",
+     "site": 2547480.91,
+     "siconfi": 2547480.91,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339048",
+     "site": 2613445.26,
+     "siconfi": 2613445.26,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339091",
+     "site": 685589.74,
+     "siconfi": 685589.74,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339093",
+     "site": 39172.33,
+     "siconfi": 39172.33,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "447100",
+     "site": 0,
+     "siconfi": 223500.0,
+     "diferenca": -223500.0
+    },
+    {
+     "natureza": "447170",
+     "site": 223500.0,
+     "siconfi": 0,
+     "diferenca": 223500.0
+    },
+    {
+     "natureza": "449030",
+     "site": 1324689.84,
+     "siconfi": 1324689.84,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449051",
+     "site": 7317688.64,
+     "siconfi": 7629688.64,
+     "diferenca": -312000.0
+    },
+    {
+     "natureza": "449052",
+     "site": 6366673.05,
+     "siconfi": 6436125.42,
+     "diferenca": -69452.37
+    },
+    {
+     "natureza": "449061",
+     "site": 640966.86,
+     "siconfi": 640966.86,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "469071",
+     "site": 2488068.51,
+     "siconfi": 2488068.51,
+     "diferenca": 0.0
+    }
+   ],
+   "naturezasConferidas": 17,
+   "naturezasDivergentes": 13,
+   "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5003256&an_referencia=2026&me_referencia=10&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
+  },
+  "prefeitura:coxim": {
+   "cidade": "Coxim",
+   "tipo": "prefeitura",
+   "ibge": "5003306",
+   "coletaDoSite": "2026-12-04T00:39:51",
+   "resultado": "diverge",
+   "mesReferencia": "10/2026",
+   "totalSite": 249514319.04,
+   "totalSiconfi": 251381716.15,
+   "diferencaTotal": -1867397.11,
+   "entidadesSomadas": [
+    "Prefeitura Municipal de Coxim",
+    "FUNDO MUNICIPAL DE ASSISTÊNCIA SOCIAL",
+    "FMDCA",
+    "FUNDO MUNICIPAL DE SAÚDE DE COXIM",
+    "FUNDAÇÃO CULTURA DESPORTO LAZER CLARICE RONDON DE COXIM",
+    "FUNDO MUN. DE PROT.RECUP.MEIO AMBIENTE INT.DIFUSOS LESADO",
+    "F.DE MAN.E DES.DA EDUC.BÁS.E DE VAL.DOS PROF.DA ED. DE COXIM",
+    "FUNDO MUNICIPAL DE HABITAÇÃO DE INTERESSE SOCIAL DE COXIM",
+    "FUNDO MUNICIPAL DO IDOSO",
+    "FUNDO MUNICIPAL DE RESÍDUOS SÓLIDOS",
+    "FUNDO MUNICIPAL DE DEFESA DOS DIREITOS DO CONSUMIDOR-FMDDC"
+   ],
+   "naturezas": [
+    {
+     "natureza": "319011",
+     "site": 104645764.8,
+     "siconfi": 104645764.8,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319013",
+     "site": 4756463.61,
+     "siconfi": 4764674.99,
+     "diferenca": -8211.38
+    },
+    {
+     "natureza": "319091",
+     "site": 19840.77,
+     "siconfi": 19873.19,
+     "diferenca": -32.42
+    },
+    {
+     "natureza": "319113",
+     "site": 19377055.48,
+     "siconfi": 21159610.18,
+     "diferenca": -1782554.7
+    },
+    {
+     "natureza": "335041",
+     "site": 670887.85,
+     "siconfi": 670887.85,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "335043",
+     "site": 39650410.77,
+     "siconfi": 39650410.77,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "337100",
+     "site": 0,
+     "siconfi": 50400.0,
+     "diferenca": -50400.0
+    },
+    {
+     "natureza": "337170",
+     "site": 50400.0,
+     "siconfi": 0,
+     "diferenca": 50400.0
+    },
+    {
+     "natureza": "337235",
+     "site": 63966.32,
+     "siconfi": 0,
+     "diferenca": 63966.32
+    },
+    {
+     "natureza": "337239",
+     "site": 763674.64,
+     "siconfi": 763674.64,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "337299",
+     "site": 0,
+     "siconfi": 63966.32,
+     "diferenca": -63966.32
+    },
+    {
+     "natureza": "339014",
+     "site": 1291819.15,
+     "siconfi": 1292215.07,
+     "diferenca": -395.92
+    },
+    {
+     "natureza": "339030",
+     "site": 13169319.18,
+     "siconfi": 13379075.75,
+     "diferenca": -209756.57
+    },
+    {
+     "natureza": "339031",
+     "site": 8200.0,
+     "siconfi": 8200.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339032",
+     "site": 1145206.29,
+     "siconfi": 1145206.29,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339035",
+     "site": 176760.0,
+     "siconfi": 176760.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339036",
+     "site": 1392533.76,
+     "siconfi": 1392533.76,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339039",
+     "site": 31262022.3,
+     "siconfi": 31128500.84,
+     "diferenca": 133521.46
+    },
+    {
+     "natureza": "339040",
+     "site": 697576.68,
+     "siconfi": 697576.68,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339047",
+     "site": 2519482.18,
+     "siconfi": 2519482.18,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339048",
+     "site": 486485.43,
+     "siconfi": 486485.43,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339091",
+     "site": 2306977.8,
+     "siconfi": 2306945.38,
+     "diferenca": 32.42
+    },
+    {
+     "natureza": "339092",
+     "site": 1167191.6,
+     "siconfi": 1167191.6,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339093",
+     "site": 206261.07,
+     "siconfi": 206261.07,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339197",
+     "site": 886763.65,
+     "siconfi": 886763.65,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449051",
+     "site": 14236898.23,
+     "siconfi": 14236898.23,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449052",
+     "site": 2366357.48,
+     "siconfi": 2366357.48,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "469071",
+     "site": 6196000.0,
+     "siconfi": 6196000.0,
+     "diferenca": 0.0
+    }
+   ],
+   "naturezasConferidas": 17,
+   "naturezasDivergentes": 11,
+   "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5003306&an_referencia=2026&me_referencia=10&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
+  },
+  "prefeitura:dois-irmaos-do-buriti": {
+   "cidade": "Dois Irmãos do Buriti",
+   "tipo": "prefeitura",
+   "ibge": "5003488",
+   "coletaDoSite": "2026-12-04T00:40:27",
+   "resultado": "diverge",
+   "mesReferencia": "10/2026",
+   "totalSite": 99282913.58,
+   "totalSiconfi": 105457274.47,
+   "diferencaTotal": -6174360.89,
+   "entidadesSomadas": [
+    "PREF. MUN. DE DOIS IRMÃOS DO BURITI",
+    "FUNDO MUNICIPAL DE SAÚDE",
+    "FUNDO MUNICIPAL DE ASSISTÊNCIA SOCIAL",
+    "FUNDO MUN. MAN. EDUC. BÁS. E VAL. MAG. – FUNDEB",
+    "FUNDO MUNICIPAL DE MEIO AMBIENTE"
+   ],
+   "naturezas": [
+    {
+     "natureza": "319011",
+     "site": 48426748.37,
+     "siconfi": 48679269.14,
+     "diferenca": -252520.77
+    },
+    {
+     "natureza": "319013",
+     "site": 1499321.08,
+     "siconfi": 1618225.67,
+     "diferenca": -118904.59
+    },
+    {
+     "natureza": "319091",
+     "site": 554617.45,
+     "siconfi": 589853.12,
+     "diferenca": -35235.67
+    },
+    {
+     "natureza": "319092",
+     "site": 2409560.09,
+     "siconfi": 2409560.09,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319113",
+     "site": 4938387.36,
+     "siconfi": 4942874.25,
+     "diferenca": -4486.89
+    },
+    {
+     "natureza": "329021",
+     "site": 40402.35,
+     "siconfi": 40402.35,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "335043",
+     "site": 356324.65,
+     "siconfi": 356324.65,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "337100",
+     "site": 0,
+     "siconfi": 46664.38,
+     "diferenca": -46664.38
+    },
+    {
+     "natureza": "337170",
+     "site": 46664.38,
+     "siconfi": 0,
+     "diferenca": 46664.38
+    },
+    {
+     "natureza": "339008",
+     "site": 106389.04,
+     "siconfi": 106454.04,
+     "diferenca": -65.0
+    },
+    {
+     "natureza": "339014",
+     "site": 331645.0,
+     "siconfi": 369975.0,
+     "diferenca": -38330.0
+    },
+    {
+     "natureza": "339030",
+     "site": 13300726.62,
+     "siconfi": 14397387.78,
+     "diferenca": -1096661.16
+    },
+    {
+     "natureza": "339031",
+     "site": 34497.5,
+     "siconfi": 35046.5,
+     "diferenca": -549.0
+    },
+    {
+     "natureza": "339032",
+     "site": 313396.69,
+     "siconfi": 313396.69,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339033",
+     "site": 1630.0,
+     "siconfi": 1630.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339035",
+     "site": 874936.92,
+     "siconfi": 874936.92,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339036",
+     "site": 4119357.54,
+     "siconfi": 4358420.07,
+     "diferenca": -239062.53
+    },
+    {
+     "natureza": "339039",
+     "site": 11902889.42,
+     "siconfi": 12436319.48,
+     "diferenca": -533430.06
+    },
+    {
+     "natureza": "339040",
+     "site": 575140.42,
+     "siconfi": 583611.02,
+     "diferenca": -8470.6
+    },
+    {
+     "natureza": "339047",
+     "site": 1519289.08,
+     "siconfi": 1519802.17,
+     "diferenca": -513.09
+    },
+    {
+     "natureza": "339048",
+     "site": 6000.0,
+     "siconfi": 6000.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339091",
+     "site": 19452.0,
+     "siconfi": 19452.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339092",
+     "site": 48451.9,
+     "siconfi": 48451.9,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339093",
+     "site": 47628.4,
+     "siconfi": 47711.54,
+     "diferenca": -83.14
+    },
+    {
+     "natureza": "449051",
+     "site": 2984084.53,
+     "siconfi": 5915790.26,
+     "diferenca": -2931705.73
+    },
+    {
+     "natureza": "449052",
+     "site": 2203993.9,
+     "siconfi": 3099308.79,
+     "diferenca": -895314.89
+    },
+    {
+     "natureza": "449093",
+     "site": 204748.52,
+     "siconfi": 204748.52,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "469071",
+     "site": 2136881.89,
+     "siconfi": 2155909.66,
+     "diferenca": -19027.77
+    },
+    {
+     "natureza": "469100",
+     "site": 0,
+     "siconfi": 279748.48,
+     "diferenca": -279748.48
+    },
+    {
+     "natureza": "469171",
+     "site": 279748.48,
+     "siconfi": 0,
+     "diferenca": 279748.48
+    }
+   ],
+   "naturezasConferidas": 10,
+   "naturezasDivergentes": 20,
+   "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5003488&an_referencia=2026&me_referencia=10&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
+  },
+  "prefeitura:eldorado": {
+   "cidade": "Eldorado",
+   "tipo": "prefeitura",
+   "ibge": "5003751",
+   "coletaDoSite": "2026-12-04T00:41:00",
+   "resultado": "diverge",
+   "mesReferencia": "10/2026",
+   "totalSite": 97139674.51,
+   "totalSiconfi": 101313158.19,
+   "diferencaTotal": -4173483.68,
+   "entidadesSomadas": [
+    "MUNICIPIO DE ELDORADO",
+    "FUNDO MUNICIPAL DE SAÚDE - ELDORADO",
+    "FUNDO MUNICIPAL DE ASSISTÊNCIA SOCIAL - ELDORADO",
+    "FUNDO MUNICIPAL DE EDUCAÇÃO FUNDAMENTAL",
+    "FUNDO MUNICIPAL DA CRIANÇA E ADOLESCENTE"
+   ],
+   "naturezas": [
+    {
+     "natureza": "319004",
+     "site": 7322849.58,
+     "siconfi": 7322849.58,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319011",
+     "site": 34193370.19,
+     "siconfi": 34193370.19,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319013",
+     "site": 2853024.87,
+     "siconfi": 2853024.87,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319016",
+     "site": 1200.0,
+     "siconfi": 1200.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319094",
+     "site": 17256.56,
+     "siconfi": 17256.56,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319113",
+     "site": 5102198.41,
+     "siconfi": 5102198.41,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "335018",
+     "site": 20000.0,
+     "siconfi": 20000.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "335043",
+     "site": 5239141.48,
+     "siconfi": 5239141.48,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339008",
+     "site": 4480.0,
+     "siconfi": 4480.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339014",
+     "site": 1073725.0,
+     "siconfi": 1073725.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339030",
+     "site": 9377352.65,
+     "siconfi": 9416158.48,
+     "diferenca": -38805.83
+    },
+    {
+     "natureza": "339031",
+     "site": 1450.0,
+     "siconfi": 1450.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339032",
+     "site": 381270.35,
+     "siconfi": 381270.35,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339033",
+     "site": 98624.0,
+     "siconfi": 98624.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339035",
+     "site": 936537.99,
+     "siconfi": 936537.99,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339036",
+     "site": 214952.03,
+     "siconfi": 214952.03,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339039",
+     "site": 14046610.78,
+     "siconfi": 18145060.04,
+     "diferenca": -4098449.26
+    },
+    {
+     "natureza": "339040",
+     "site": 279449.91,
+     "siconfi": 279449.91,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339047",
+     "site": 459048.72,
+     "siconfi": 495277.31,
+     "diferenca": -36228.59
+    },
+    {
+     "natureza": "339091",
+     "site": 188715.98,
+     "siconfi": 188715.98,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339092",
+     "site": 182163.87,
+     "siconfi": 182163.87,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339093",
+     "site": 158293.33,
+     "siconfi": 158293.33,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449051",
+     "site": 10332781.39,
+     "siconfi": 10332781.39,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449052",
+     "site": 3520191.75,
+     "siconfi": 3520191.75,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449092",
+     "site": 16580.0,
+     "siconfi": 16580.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "469071",
+     "site": 1065073.65,
+     "siconfi": 1065073.65,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "469100",
+     "site": 0,
+     "siconfi": 53332.02,
+     "diferenca": -53332.02
+    },
+    {
+     "natureza": "469171",
+     "site": 53332.02,
+     "siconfi": 0,
+     "diferenca": 53332.02
+    }
+   ],
+   "naturezasConferidas": 23,
+   "naturezasDivergentes": 5,
+   "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5003751&an_referencia=2026&me_referencia=10&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
+  },
+  "prefeitura:gloria-de-dourados": {
+   "cidade": "Glória de Dourados",
+   "tipo": "prefeitura",
+   "ibge": "5004007",
+   "coletaDoSite": "2026-12-04T00:41:11",
+   "resultado": "nao_verificado",
+   "motivo": "fundos do Executivo não lidos por completo no portal nesta coleta: outras entidades do Executivo não lidas (aparecem com empenho na consulta consolidada): FUNDO MUNICIPAL DO TURISMO - FUNTUR (código 15): R$ 8.200,00"
+  },
+  "prefeitura:guia-lopes-da-laguna": {
+   "cidade": "Guia Lopes da Laguna",
+   "tipo": "prefeitura",
+   "ibge": "5004106",
+   "coletaDoSite": "2026-12-04T00:41:25",
+   "resultado": "diverge",
+   "mesReferencia": "10/2026",
+   "totalSite": 65863022.84,
+   "totalSiconfi": 65890727.97,
+   "diferencaTotal": -27705.13,
+   "entidadesSomadas": [
+    "PREFEITURA MUN DE GUIA LOPES DA LAGUNA",
+    "FUNDO MUNICIPAL DE SAÚDE DE G.L.L/MS",
+    "FUNDO MUNICIPAL DE ASSISTÊNCIA SOCIAL DE G.L.L",
+    "FUNDO MUN. P/ INFÂNCIA E ADOLESCÊNCIA",
+    "FUNDEB"
+   ],
+   "naturezas": [
+    {
+     "natureza": "319001",
+     "site": 440401.44,
+     "siconfi": 440401.44,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319003",
+     "site": 193568.28,
+     "siconfi": 193568.28,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319004",
+     "site": 643910.52,
+     "siconfi": 643910.52,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319011",
+     "site": 24376110.49,
+     "siconfi": 24376110.49,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319013",
+     "site": 2310366.01,
+     "siconfi": 2310366.01,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319091",
+     "site": 245000.0,
+     "siconfi": 245000.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319092",
+     "site": 1700.0,
+     "siconfi": 1700.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319094",
+     "site": 627497.42,
+     "siconfi": 627497.42,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319113",
+     "site": 3996113.63,
+     "siconfi": 4017404.04,
+     "diferenca": -21290.41
+    },
+    {
+     "natureza": "329021",
+     "site": 788000.0,
+     "siconfi": 788000.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "329100",
+     "site": 0,
+     "siconfi": 13000.0,
+     "diferenca": -13000.0
+    },
+    {
+     "natureza": "329121",
+     "site": 13000.0,
+     "siconfi": 0,
+     "diferenca": 13000.0
+    },
+    {
+     "natureza": "335030",
+     "site": 28000.0,
+     "siconfi": 28000.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "335039",
+     "site": 59341.3,
+     "siconfi": 59341.3,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "335041",
+     "site": 655408.03,
+     "siconfi": 655408.03,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "335043",
+     "site": 4233400.8,
+     "siconfi": 4233400.8,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "337100",
+     "site": 0,
+     "siconfi": 273677.8,
+     "diferenca": -273677.8
+    },
+    {
+     "natureza": "337170",
+     "site": 273677.8,
+     "siconfi": 0,
+     "diferenca": 273677.8
+    },
+    {
+     "natureza": "339008",
+     "site": 39591.0,
+     "siconfi": 39591.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339014",
+     "site": 1030170.91,
+     "siconfi": 1030170.91,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339030",
+     "site": 5385597.02,
+     "siconfi": 5385597.02,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339031",
+     "site": 82237.25,
+     "siconfi": 82237.25,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339032",
+     "site": 965753.74,
+     "siconfi": 965753.74,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339033",
+     "site": 5015.0,
+     "siconfi": 5015.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339035",
+     "site": 1081554.49,
+     "siconfi": 1081554.49,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339036",
+     "site": 93039.04,
+     "siconfi": 93039.04,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339039",
+     "site": 7290599.45,
+     "siconfi": 7290599.45,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339040",
+     "site": 1088582.73,
+     "siconfi": 1088582.73,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339041",
+     "site": 17831.3,
+     "siconfi": 17831.3,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339046",
+     "site": 10060.0,
+     "siconfi": 10060.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339047",
+     "site": 420527.49,
+     "siconfi": 420527.49,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339048",
+     "site": 384339.89,
+     "siconfi": 384339.89,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339091",
+     "site": 283488.9,
+     "siconfi": 289903.62,
+     "diferenca": -6414.72
+    },
+    {
+     "natureza": "339092",
+     "site": 158384.58,
+     "siconfi": 158384.58,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339093",
+     "site": 62896.0,
+     "siconfi": 62896.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "445041",
+     "site": 120000.0,
+     "siconfi": 120000.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449039",
+     "site": 20000.0,
+     "siconfi": 20000.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449051",
+     "site": 5560170.09,
+     "siconfi": 5560170.09,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449052",
+     "site": 1336109.95,
+     "siconfi": 1336109.95,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449092",
+     "site": 5000.0,
+     "siconfi": 5000.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449093",
+     "site": 67662.68,
+     "siconfi": 67662.68,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "469071",
+     "site": 960574.36,
+     "siconfi": 960574.36,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "469100",
+     "site": 0,
+     "siconfi": 508341.25,
+     "diferenca": -508341.25
+    },
+    {
+     "natureza": "469171",
+     "site": 508341.25,
+     "siconfi": 0,
+     "diferenca": 508341.25
+    }
+   ],
+   "naturezasConferidas": 36,
+   "naturezasDivergentes": 8,
+   "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5004106&an_referencia=2026&me_referencia=10&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
+  },
+  "prefeitura:iguatemi": {
+   "cidade": "Iguatemi",
+   "tipo": "prefeitura",
+   "ibge": "5004304",
+   "coletaDoSite": "2026-12-04T00:41:28",
+   "resultado": "diverge",
+   "mesReferencia": "10/2026",
+   "totalSite": 143891351.56,
+   "totalSiconfi": 143917550.56,
+   "diferencaTotal": -26199.0,
+   "entidadesSomadas": [
+    "PREFEITURA MUNICIPAL DE IGUATEMI",
+    "FUNDO MUNICIPAL DE MANUT.DESENV.EDUCAÇÃO BÁSICA E VAL.MAGISTÉRIO - FUNDEB",
+    "FUNDO MUNICIPAL DE SAUDE",
+    "FUNDO MUNICIPAL DE ASSISTENCIA SOCIAL",
+    "FUNDO MUNICIPAL DOS DIREITOS DA CRIANÇA E DO ADOLESCENTE",
+    "FUNDO MUNICIPAL DE HABITAÇÃO E INTERESSE SOCIAL",
+    "FUNDO MUNICIPAL DE MEIO AMBIENTE",
+    "FUNDO MUNICIPAL DOS DIREITOS DA PESSOA IDOSA"
+   ],
+   "naturezas": [
+    {
+     "natureza": "319003",
+     "site": 202000.0,
+     "siconfi": 202000.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319004",
+     "site": 10970902.04,
+     "siconfi": 10970902.04,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319011",
+     "site": 42468793.66,
+     "siconfi": 42468793.66,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319013",
+     "site": 9724529.72,
+     "siconfi": 9724529.72,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319094",
+     "site": 606213.27,
+     "siconfi": 606213.27,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "329021",
+     "site": 169500.0,
+     "siconfi": 169500.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "335041",
+     "site": 2205920.0,
+     "siconfi": 2225920.0,
+     "diferenca": -20000.0
+    },
+    {
+     "natureza": "335043",
+     "site": 6176416.2,
+     "siconfi": 6176416.2,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "337100",
+     "site": 0,
+     "siconfi": 84462.8,
+     "diferenca": -84462.8
+    },
+    {
+     "natureza": "337170",
+     "site": 84462.8,
+     "siconfi": 0,
+     "diferenca": 84462.8
+    },
+    {
+     "natureza": "339014",
+     "site": 835144.41,
+     "siconfi": 835144.41,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339030",
+     "site": 14842046.0,
+     "siconfi": 14842046.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339031",
+     "site": 143639.6,
+     "siconfi": 143639.6,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339032",
+     "site": 2934196.63,
+     "siconfi": 2934196.63,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339033",
+     "site": 28000.0,
+     "siconfi": 28000.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339035",
+     "site": 1376649.21,
+     "siconfi": 1382848.21,
+     "diferenca": -6199.0
+    },
+    {
+     "natureza": "339036",
+     "site": 35200.0,
+     "siconfi": 35200.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339039",
+     "site": 18862605.65,
+     "siconfi": 18862605.65,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339040",
+     "site": 1489076.87,
+     "siconfi": 1489076.87,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339046",
+     "site": 2598500.0,
+     "siconfi": 2598500.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339047",
+     "site": 1406400.0,
+     "siconfi": 1406400.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339048",
+     "site": 538883.61,
+     "siconfi": 538883.61,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339091",
+     "site": 110495.87,
+     "siconfi": 110495.87,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339092",
+     "site": 41360.0,
+     "siconfi": 41360.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449039",
+     "site": 362997.48,
+     "siconfi": 362997.48,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449051",
+     "site": 18523269.04,
+     "siconfi": 18523269.04,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449052",
+     "site": 4280303.52,
+     "siconfi": 4280303.52,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449061",
+     "site": 1850100.0,
+     "siconfi": 1850100.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449092",
+     "site": 95670.2,
+     "siconfi": 95670.2,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449093",
+     "site": 198075.78,
+     "siconfi": 198075.78,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "469071",
+     "site": 730000.0,
+     "siconfi": 730000.0,
+     "diferenca": 0.0
+    }
+   ],
+   "naturezasConferidas": 27,
+   "naturezasDivergentes": 4,
+   "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5004304&an_referencia=2026&me_referencia=10&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
+  },
+  "prefeitura:inocencia": {
+   "cidade": "Inocência",
+   "tipo": "prefeitura",
+   "ibge": "5004403",
+   "coletaDoSite": "2026-12-04T00:42:02",
+   "resultado": "confere",
+   "mesReferencia": "10/2026",
+   "totalSite": 183260244.95,
+   "totalSiconfi": 183260244.95,
+   "diferencaTotal": 0.0,
+   "entidadesSomadas": [
+    "MUNICÍPIO DE INOCENCIA",
+    "FUNDO MUNICIPAL DE ASSISTENCIA SOCIAL",
+    "FUNDO MUNICIPAL DE SAÚDE",
+    "FUNDO MUNICIPAL DE EDUCAÇÃO - FUNDEB",
+    "FUNDO MUNICIPAL DA INFÂNCIA E ADOLESCÊNCIA"
+   ],
+   "naturezas": [
+    {
+     "natureza": "319004",
+     "site": 34608507.12,
+     "siconfi": 34608507.12,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319011",
+     "site": 30368354.89,
+     "siconfi": 30368354.89,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319013",
+     "site": 5522410.93,
+     "siconfi": 5522410.93,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319091",
+     "site": 5255.61,
+     "siconfi": 5255.61,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319094",
+     "site": 764871.66,
+     "siconfi": 764871.66,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319113",
+     "site": 4012248.18,
+     "siconfi": 4012248.18,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "329021",
+     "site": 344626.74,
+     "siconfi": 344626.74,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "335043",
+     "site": 535000.0,
+     "siconfi": 535000.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339008",
+     "site": 3349.83,
+     "siconfi": 3349.83,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339014",
+     "site": 1290329.72,
+     "siconfi": 1290329.72,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339018",
+     "site": 192000.0,
+     "siconfi": 192000.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339030",
+     "site": 16638209.61,
+     "siconfi": 16638209.61,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339031",
+     "site": 2200.0,
+     "siconfi": 2200.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339032",
+     "site": 2264015.2,
+     "siconfi": 2264015.2,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339033",
+     "site": 41192.0,
+     "siconfi": 41192.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339035",
+     "site": 2366761.02,
+     "siconfi": 2366761.02,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339036",
+     "site": 301784.25,
+     "siconfi": 301784.25,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339039",
+     "site": 37053979.18,
+     "siconfi": 37053979.18,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339040",
+     "site": 1937180.56,
+     "siconfi": 1937180.56,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339047",
+     "site": 2072676.06,
+     "siconfi": 2072676.06,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339048",
+     "site": 861271.4,
+     "siconfi": 861271.4,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339093",
+     "site": 152108.7,
+     "siconfi": 152108.7,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339197",
+     "site": 4600000.0,
+     "siconfi": 4600000.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449051",
+     "site": 21795507.7,
+     "siconfi": 21795507.7,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449052",
+     "site": 11182664.12,
+     "siconfi": 11182664.12,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449061",
+     "site": 1392743.38,
+     "siconfi": 1392743.38,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "469071",
+     "site": 2950997.09,
+     "siconfi": 2950997.09,
+     "diferenca": 0.0
+    }
+   ],
+   "naturezasConferidas": 27,
+   "naturezasDivergentes": 0,
+   "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5004403&an_referencia=2026&me_referencia=10&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
+  },
+  "rpps:inocencia": {
+   "cidade": "Inocência",
+   "tipo": "rpps",
+   "ibge": "5004403",
+   "coletaDoSite": "2026-12-04T00:42:02",
+   "resultado": "confere",
+   "mesReferencia": "10/2026",
+   "totalSite": 5531834.5,
+   "totalSiconfi": 5531834.5,
+   "diferencaTotal": 0.0,
+   "entidadesSomadas": [
+    "FUNDO DE PREVIDENCIA PRÓPRIA DO MUNICIPIO INOCENCIA-INOPREV"
+   ],
+   "naturezas": [
+    {
+     "natureza": "319001",
+     "site": 4877580.4,
+     "siconfi": 4877580.4,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319003",
+     "site": 324879.43,
+     "siconfi": 324879.43,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319011",
+     "site": 54283.3,
+     "siconfi": 54283.3,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319113",
+     "site": 3919.37,
+     "siconfi": 3919.37,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339035",
+     "site": 152989.65,
+     "siconfi": 152989.65,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339036",
+     "site": 3390.87,
+     "siconfi": 3390.87,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339039",
+     "site": 33521.42,
+     "siconfi": 33521.42,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339040",
+     "site": 63898.06,
+     "siconfi": 63898.06,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339047",
+     "site": 7988.56,
+     "siconfi": 7988.56,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339086",
+     "site": 9383.44,
+     "siconfi": 9383.44,
+     "diferenca": 0.0
+    }
+   ],
+   "naturezasConferidas": 10,
+   "naturezasDivergentes": 0,
+   "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5004403&an_referencia=2026&me_referencia=10&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
+  },
+  "prefeitura:itapora": {
+   "cidade": "Itaporã",
+   "tipo": "prefeitura",
+   "ibge": "5004502",
+   "coletaDoSite": "2026-12-04T00:42:07",
+   "resultado": "diverge",
+   "mesReferencia": "10/2026",
+   "totalSite": 146449693.35,
+   "totalSiconfi": 146449693.35,
+   "diferencaTotal": 0.0,
+   "entidadesSomadas": [
+    "PREFEITURA MUNICIPAL DE ITAPORA",
+    "FUNDO MUNICIPAL CRIANÇA E DO ADOLESCENTE",
+    "FUNDEB",
+    "FUNDO MUNICIPAL DE SAÚDE",
+    "FUNDO MUNICIPAL DE ASSISTÊNCIA SOCIAL"
+   ],
+   "naturezas": [
+    {
+     "natureza": "319011",
+     "site": 62114705.49,
+     "siconfi": 62114705.49,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319013",
+     "site": 3729541.42,
+     "siconfi": 3729541.42,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319092",
+     "site": 7379.82,
+     "siconfi": 7379.82,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319094",
+     "site": 1362659.01,
+     "siconfi": 1362659.01,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319113",
+     "site": 2997416.23,
+     "siconfi": 2997416.23,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "329021",
+     "site": 1610000.0,
+     "siconfi": 1610000.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "335041",
+     "site": 13691188.49,
+     "siconfi": 13691188.49,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "335043",
+     "site": 591768.82,
+     "siconfi": 591768.82,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "335085",
+     "site": 600000.0,
+     "siconfi": 600000.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339014",
+     "site": 524245.3,
+     "siconfi": 524245.3,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339030",
+     "site": 11759072.34,
+     "siconfi": 11759072.34,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339031",
+     "site": 14400.0,
+     "siconfi": 14400.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339032",
+     "site": 425905.13,
+     "siconfi": 425905.13,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339035",
+     "site": 1061418.59,
+     "siconfi": 1061418.59,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339036",
+     "site": 632103.42,
+     "siconfi": 632103.42,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339039",
+     "site": 15189465.57,
+     "siconfi": 15189465.57,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339040",
+     "site": 807062.06,
+     "siconfi": 807062.06,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339047",
+     "site": 1803975.03,
+     "siconfi": 1803975.03,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339048",
+     "site": 320800.0,
+     "siconfi": 320800.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339091",
+     "site": 980901.25,
+     "siconfi": 980901.25,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339092",
+     "site": 106875.31,
+     "siconfi": 106875.31,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339093",
+     "site": 1431.27,
+     "siconfi": 1431.27,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339197",
+     "site": 5660290.2,
+     "siconfi": 5660290.2,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449030",
+     "site": 15732.97,
+     "siconfi": 38780.97,
+     "diferenca": -23048.0
+    },
+    {
+     "natureza": "449039",
+     "site": 7047301.94,
+     "siconfi": 7047301.94,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449051",
+     "site": 2221411.09,
+     "siconfi": 2221411.09,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449052",
+     "site": 2456218.53,
+     "siconfi": 2433170.53,
+     "diferenca": 23048.0
+    },
+    {
+     "natureza": "449092",
+     "site": 3278289.12,
+     "siconfi": 3278289.12,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449093",
+     "site": 135392.08,
+     "siconfi": 135392.08,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "469071",
+     "site": 5239042.87,
+     "siconfi": 5239042.87,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "469100",
+     "site": 0,
+     "siconfi": 63700.0,
+     "diferenca": -63700.0
+    },
+    {
+     "natureza": "469171",
+     "site": 63700.0,
+     "siconfi": 0,
+     "diferenca": 63700.0
+    }
+   ],
+   "naturezasConferidas": 28,
+   "naturezasDivergentes": 4,
+   "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5004502&an_referencia=2026&me_referencia=10&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
+  },
+  "rpps:itapora": {
+   "cidade": "Itaporã",
+   "tipo": "rpps",
+   "ibge": "5004502",
+   "coletaDoSite": "2026-12-04T00:42:07",
+   "resultado": "confere",
+   "mesReferencia": "10/2026",
+   "totalSite": 7719513.02,
+   "totalSiconfi": 7719513.02,
+   "diferencaTotal": 0.0,
+   "entidadesSomadas": [
+    "ITAPREV"
+   ],
+   "naturezas": [
+    {
+     "natureza": "319001",
+     "site": 5680956.23,
+     "siconfi": 5680956.23,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319003",
+     "site": 1363492.37,
+     "siconfi": 1363492.37,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319011",
+     "site": 208606.05,
+     "siconfi": 208606.05,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319096",
+     "site": 64952.47,
+     "siconfi": 64952.47,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "335041",
+     "site": 13903.2,
+     "siconfi": 13903.2,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339014",
+     "site": 52920.0,
+     "siconfi": 52920.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339030",
+     "site": 11473.18,
+     "siconfi": 11473.18,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339033",
+     "site": 3000.0,
+     "siconfi": 3000.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339035",
+     "site": 72259.95,
+     "siconfi": 72259.95,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339036",
+     "site": 16444.88,
+     "siconfi": 16444.88,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339039",
+     "site": 143591.12,
+     "siconfi": 143591.12,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339040",
+     "site": 59129.84,
+     "siconfi": 59129.84,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339047",
+     "site": 9476.55,
+     "siconfi": 9476.55,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339086",
+     "site": 619.56,
+     "siconfi": 619.56,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449052",
+     "site": 18687.62,
+     "siconfi": 18687.62,
+     "diferenca": 0.0
+    }
+   ],
+   "naturezasConferidas": 15,
+   "naturezasDivergentes": 0,
+   "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5004502&an_referencia=2026&me_referencia=10&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
+  },
+  "prefeitura:ivinhema": {
+   "cidade": "Ivinhema",
+   "tipo": "prefeitura",
+   "ibge": "5004700",
+   "coletaDoSite": "2026-12-04T00:42:21",
+   "resultado": "diverge",
+   "mesReferencia": "10/2026",
+   "totalSite": 208349250.05,
+   "totalSiconfi": 208349250.05,
+   "diferencaTotal": 0.0,
+   "entidadesSomadas": [
+    "MUNICIPIO DE IVINHEMA",
+    "FUNDO MUNICIPAL DE SAUDE DE IVINHEMA",
+    "FUNDO MUNICIPAL ASSISTENCIA SOCIAL",
+    "FUNDEB-FUNDO MAN. DES.DA EDUCAÇÃO BASICA",
+    "FUNDO MUNICIPAL DE INVESTIMENTO SOCIAL",
+    "FUNDO DA INFANCIA E DA ADOLESCENCIA",
+    "FUNDAÇÃO DE MEIO AMBIENTE E TURISMO",
+    "FUNDO MUNICIPAL DO IDOSO"
+   ],
+   "naturezas": [
+    {
+     "natureza": "317100",
+     "site": 0,
+     "siconfi": 96544.3,
+     "diferenca": -96544.3
+    },
+    {
+     "natureza": "317170",
+     "site": 96544.3,
+     "siconfi": 0,
+     "diferenca": 96544.3
+    },
+    {
+     "natureza": "319003",
+     "site": 19452.0,
+     "siconfi": 19452.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319004",
+     "site": 1122371.57,
+     "siconfi": 1122371.57,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319011",
+     "site": 75828467.85,
+     "siconfi": 75828467.85,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319013",
+     "site": 4032248.8,
+     "siconfi": 4032248.8,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319091",
+     "site": 53300.0,
+     "siconfi": 53300.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319094",
+     "site": 832585.22,
+     "siconfi": 832585.22,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319113",
+     "site": 16765560.76,
+     "siconfi": 16765560.76,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "335041",
+     "site": 952522.0,
+     "siconfi": 952522.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "335043",
+     "site": 3819056.84,
+     "siconfi": 3819056.84,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "337100",
+     "site": 0,
+     "siconfi": 123700.86,
+     "diferenca": -123700.86
+    },
+    {
+     "natureza": "337170",
+     "site": 123700.86,
+     "siconfi": 0,
+     "diferenca": 123700.86
+    },
+    {
+     "natureza": "339008",
+     "site": 93220.01,
+     "siconfi": 93220.01,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339014",
+     "site": 547186.75,
+     "siconfi": 547186.75,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339030",
+     "site": 15513758.87,
+     "siconfi": 15513758.87,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339032",
+     "site": 2730650.39,
+     "siconfi": 2730650.39,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339033",
+     "site": 3668.66,
+     "siconfi": 3668.66,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339035",
+     "site": 1001722.94,
+     "siconfi": 1001722.94,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339036",
+     "site": 1575047.37,
+     "siconfi": 1575047.37,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339037",
+     "site": 3150.0,
+     "siconfi": 3150.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339039",
+     "site": 47801525.2,
+     "siconfi": 47801525.2,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339040",
+     "site": 781136.56,
+     "siconfi": 781136.56,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339047",
+     "site": 2192287.08,
+     "siconfi": 2192287.08,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339048",
+     "site": 548248.7,
+     "siconfi": 548248.7,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339049",
+     "site": 17565.0,
+     "siconfi": 17565.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339091",
+     "site": 1770973.39,
+     "siconfi": 1770973.39,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339092",
+     "site": 200260.45,
+     "siconfi": 200260.45,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339093",
+     "site": 89664.67,
+     "siconfi": 89664.67,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "447100",
+     "site": 0,
+     "siconfi": 2240.0,
+     "diferenca": -2240.0
+    },
+    {
+     "natureza": "447170",
+     "site": 2240.0,
+     "siconfi": 0,
+     "diferenca": 2240.0
+    },
+    {
+     "natureza": "449030",
+     "site": 822.9,
+     "siconfi": 822.9,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449039",
+     "site": 1160.0,
+     "siconfi": 1160.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449051",
+     "site": 16709241.25,
+     "siconfi": 16709241.25,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449052",
+     "site": 2779511.96,
+     "siconfi": 2779511.96,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449093",
+     "site": 74687.01,
+     "siconfi": 74687.01,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "469071",
+     "site": 5897452.79,
+     "siconfi": 5897452.79,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "469100",
+     "site": 0,
+     "siconfi": 4368257.9,
+     "diferenca": -4368257.9
+    },
+    {
+     "natureza": "469171",
+     "site": 4368257.9,
+     "siconfi": 0,
+     "diferenca": 4368257.9
+    }
+   ],
+   "naturezasConferidas": 31,
+   "naturezasDivergentes": 8,
+   "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5004700&an_referencia=2026&me_referencia=10&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
+  },
+  "prefeitura:jaraguari": {
+   "cidade": "Jaraguari",
+   "tipo": "prefeitura",
+   "ibge": "5004908",
+   "coletaDoSite": "2026-12-04T00:42:23",
+   "resultado": "diverge",
+   "mesReferencia": "10/2026",
+   "totalSite": 75574188.6,
+   "totalSiconfi": 77483160.9,
+   "diferencaTotal": -1908972.3,
+   "entidadesSomadas": [
+    "PREFEITURA MUNICIPAL DE JARAGUARI",
+    "Fundo Municipal de Saúde de Jaraguari",
+    "FUNDO MUNICIPAL DE ASSISTÊNCIA SOCIAL",
+    "Fundo Municipal Investimentos Sociais-Jaraguari",
+    "Manut.Desenv.Educ.Bás.de Val.Prof.Educ.FUNDEB-Jaraguari",
+    "Fundo Mun Direitos Criança Adolecente-Jaraguari",
+    "Fundo Municipal de Habitação de Jaraguari - MS",
+    "Fundo Municipal do Meio Ambiente de Jaraguari",
+    "Fundo Mun. de Desenv. Rural Sustentável - FMDRS",
+    "Fundo Municipal do Turismo - FMTUR"
+   ],
+   "naturezas": [
+    {
+     "natureza": "319001",
+     "site": 750000.0,
+     "siconfi": 750000.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319011",
+     "site": 33691389.5,
+     "siconfi": 34198375.36,
+     "diferenca": -506985.86
+    },
+    {
+     "natureza": "319013",
+     "site": 5989376.19,
+     "siconfi": 6082376.19,
+     "diferenca": -93000.0
+    },
+    {
+     "natureza": "319091",
+     "site": 95021.13,
+     "siconfi": 95021.13,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "334239",
+     "site": 48160.0,
+     "siconfi": 48160.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "335043",
+     "site": 9884.0,
+     "siconfi": 9884.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339014",
+     "site": 386010.0,
+     "siconfi": 417990.0,
+     "diferenca": -31980.0
+    },
+    {
+     "natureza": "339030",
+     "site": 2432333.18,
+     "siconfi": 2599995.63,
+     "diferenca": -167662.45
+    },
+    {
+     "natureza": "339032",
+     "site": 1423290.67,
+     "siconfi": 1423290.67,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339033",
+     "site": 7925.0,
+     "siconfi": 7925.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339035",
+     "site": 1693608.98,
+     "siconfi": 1912545.57,
+     "diferenca": -218936.59
+    },
+    {
+     "natureza": "339036",
+     "site": 131221.12,
+     "siconfi": 135337.12,
+     "diferenca": -4116.0
+    },
+    {
+     "natureza": "339039",
+     "site": 18037436.14,
+     "siconfi": 18869484.54,
+     "diferenca": -832048.4
+    },
+    {
+     "natureza": "339040",
+     "site": 1000.0,
+     "siconfi": 1000.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339047",
+     "site": 602630.0,
+     "siconfi": 602630.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339048",
+     "site": 462059.4,
+     "siconfi": 462059.4,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339091",
+     "site": 146543.88,
+     "siconfi": 146543.88,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339093",
+     "site": 178317.77,
+     "siconfi": 178317.77,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449051",
+     "site": 7674545.31,
+     "siconfi": 7674545.31,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449052",
+     "site": 1413436.33,
+     "siconfi": 1432679.33,
+     "diferenca": -19243.0
+    },
+    {
+     "natureza": "469071",
+     "site": 400000.0,
+     "siconfi": 435000.0,
+     "diferenca": -35000.0
+    }
+   ],
+   "naturezasConferidas": 12,
+   "naturezasDivergentes": 9,
+   "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5004908&an_referencia=2026&me_referencia=10&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
+  },
+  "prefeitura:miranda": {
+   "cidade": "Miranda",
+   "tipo": "prefeitura",
+   "ibge": "5005608",
+   "coletaDoSite": "2026-12-04T00:42:34",
+   "resultado": "diverge",
+   "mesReferencia": "10/2026",
+   "totalSite": 170451830.32,
+   "totalSiconfi": 170519829.84,
+   "diferencaTotal": -67999.52,
+   "entidadesSomadas": [
+    "PREFEITURA MUNICIPAL DE MIRANDA",
+    "FUNDO MUNICIPAL DE EDUCACAO E CULTURA",
+    "FUNDO MUNICIPAL DE SAUDE",
+    "FUNDO MUNICIPAL DE ASSISTENCIA SOCIAL",
+    "FUNDO DE  MANUT. E DESENV. DA EDUC. BASICA E VALOR",
+    "FUNDO MUNICIPAL DOS DIREITOS DA CRIANÇA E DO ADOLE",
+    "FUNDO MUNICIPAL DE INVESTIMENTO SOCIAL",
+    "FUNDO MUNICIPAL DE MEIO AMBIENTE",
+    "FUNDO MUNICIPAL DE CULTURA"
+   ],
+   "naturezas": [
+    {
+     "natureza": "319003",
+     "site": 235000.0,
+     "siconfi": 235000.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319004",
+     "site": 521358.01,
+     "siconfi": 521358.01,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319011",
+     "site": 88960040.26,
+     "siconfi": 88960040.26,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319013",
+     "site": 2865483.24,
+     "siconfi": 2865483.24,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319091",
+     "site": 1179.36,
+     "siconfi": 1179.36,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319092",
+     "site": 3124786.0,
+     "siconfi": 3124786.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319094",
+     "site": 10284150.19,
+     "siconfi": 10284150.19,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "329022",
+     "site": 0.0,
+     "siconfi": 67999.52,
+     "diferenca": -67999.52
+    },
+    {
+     "natureza": "335030",
+     "site": 240.0,
+     "siconfi": 240.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "335043",
+     "site": 1177023.0,
+     "siconfi": 1177023.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339027",
+     "site": 125.14,
+     "siconfi": 125.14,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339030",
+     "site": 16391880.58,
+     "siconfi": 16391880.58,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339032",
+     "site": 1203728.16,
+     "siconfi": 1203728.16,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339033",
+     "site": 20933.83,
+     "siconfi": 20933.83,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339035",
+     "site": 3901211.13,
+     "siconfi": 3901211.13,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339036",
+     "site": 1122854.21,
+     "siconfi": 1122854.21,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339037",
+     "site": 2772214.01,
+     "siconfi": 2772214.01,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339039",
+     "site": 24700344.95,
+     "siconfi": 24700344.95,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339040",
+     "site": 1382709.23,
+     "siconfi": 1382709.23,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339041",
+     "site": 377647.44,
+     "siconfi": 377647.44,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339047",
+     "site": 753673.98,
+     "siconfi": 753673.98,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339048",
+     "site": 192706.0,
+     "siconfi": 192706.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339091",
+     "site": 146960.45,
+     "siconfi": 146960.45,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339092",
+     "site": 1577531.6,
+     "siconfi": 1577531.6,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339093",
+     "site": 111731.92,
+     "siconfi": 111731.92,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449030",
+     "site": 147720.6,
+     "siconfi": 147720.6,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449039",
+     "site": 180886.29,
+     "siconfi": 180886.29,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449040",
+     "site": 446.76,
+     "siconfi": 446.76,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449051",
+     "site": 1738597.78,
+     "siconfi": 1738597.78,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449052",
+     "site": 1589333.44,
+     "siconfi": 1589333.44,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449092",
+     "site": 806129.85,
+     "siconfi": 806129.85,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449093",
+     "site": 939977.83,
+     "siconfi": 939977.83,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "469071",
+     "site": 3223225.08,
+     "siconfi": 3223225.08,
+     "diferenca": 0.0
+    }
+   ],
+   "naturezasConferidas": 32,
+   "naturezasDivergentes": 1,
+   "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5005608&an_referencia=2026&me_referencia=10&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
+  },
+  "prefeitura:paraiso-das-aguas": {
+   "cidade": "Paraíso das Águas",
+   "tipo": "prefeitura",
+   "ibge": "5006275",
+   "coletaDoSite": "2026-12-04T00:43:23",
+   "resultado": "diverge",
+   "mesReferencia": "10/2026",
+   "totalSite": 107337256.36,
+   "totalSiconfi": 109182201.37,
+   "diferencaTotal": -1844945.01,
+   "entidadesSomadas": [
+    "PREFEITURA MUNICIPAL DE PARAÍSO DAS ÁGUAS",
+    "FUNDEB DE PARAÍSO DAS ÁGUAS - MS",
+    "FUNDO MUN. DE ASSISTENCIA SOCIAL DE PARAISO DAS AGUAS",
+    "FUNDO MUNICIPAL DE SAUDE DE PARAISO DAS AGUAS  - MS",
+    "FUNDO MUNICIPAL DE PROTEÇÃO À INFÂNCIA E ADOLESCÊNCIA",
+    "FUNDO MUN. HABITAÇÃO INTER. SOCIAL PARAÍSO DAS ÁGUAS",
+    "FUNDO MUNICIPAL DE MEIO AMBIENTE DE PARAISO DAS AGUAS",
+    "FUNDO MUN. DE DIREITOS DO IDOSO DE PARAÍSO DAS ÁGUAS"
+   ],
+   "naturezas": [
+    {
+     "natureza": "319004",
+     "site": 9319084.16,
+     "siconfi": 9319084.16,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319011",
+     "site": 23732198.27,
+     "siconfi": 24375198.27,
+     "diferenca": -643000.0
+    },
+    {
+     "natureza": "319013",
+     "site": 4562294.39,
+     "siconfi": 4672294.41,
+     "diferenca": -110000.02
+    },
+    {
+     "natureza": "319016",
+     "site": 141721.99,
+     "siconfi": 189221.99,
+     "diferenca": -47500.0
+    },
+    {
+     "natureza": "329021",
+     "site": 260000.0,
+     "siconfi": 260000.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "335041",
+     "site": 92921.0,
+     "siconfi": 92921.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "335043",
+     "site": 3060555.73,
+     "siconfi": 3060555.73,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "337041",
+     "site": 94800.0,
+     "siconfi": 94800.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339014",
+     "site": 839153.58,
+     "siconfi": 843447.45,
+     "diferenca": -4293.87
+    },
+    {
+     "natureza": "339030",
+     "site": 8413859.5,
+     "siconfi": 8669806.57,
+     "diferenca": -255947.07
+    },
+    {
+     "natureza": "339032",
+     "site": 2589985.54,
+     "siconfi": 2589985.54,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339034",
+     "site": 4914063.91,
+     "siconfi": 4914063.91,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339035",
+     "site": 942131.9,
+     "siconfi": 942131.9,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339036",
+     "site": 1055254.36,
+     "siconfi": 1055254.36,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339039",
+     "site": 23652469.93,
+     "siconfi": 24286487.5,
+     "diferenca": -634017.57
+    },
+    {
+     "natureza": "339040",
+     "site": 686999.2,
+     "siconfi": 774809.04,
+     "diferenca": -87809.84
+    },
+    {
+     "natureza": "339047",
+     "site": 1755883.14,
+     "siconfi": 1775883.14,
+     "diferenca": -20000.0
+    },
+    {
+     "natureza": "339048",
+     "site": 55000.0,
+     "siconfi": 55000.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339091",
+     "site": 108528.88,
+     "siconfi": 108528.88,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339092",
+     "site": 0,
+     "siconfi": 4494.88,
+     "diferenca": -4494.88
+    },
+    {
+     "natureza": "339093",
+     "site": 387099.07,
+     "siconfi": 387099.07,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339139",
+     "site": 122052.81,
+     "siconfi": 122052.81,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449051",
+     "site": 10321942.04,
+     "siconfi": 10321942.04,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449052",
+     "site": 7699603.28,
+     "siconfi": 7737485.04,
+     "diferenca": -37881.76
+    },
+    {
+     "natureza": "449061",
+     "site": 2337653.68,
+     "siconfi": 2337653.68,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "469071",
+     "site": 192000.0,
+     "siconfi": 192000.0,
+     "diferenca": 0.0
+    }
+   ],
+   "naturezasConferidas": 16,
+   "naturezasDivergentes": 10,
+   "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5006275&an_referencia=2026&me_referencia=10&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
+  },
+  "prefeitura:paranaiba": {
+   "cidade": "Paranaíba",
+   "tipo": "prefeitura",
+   "ibge": "5006309",
+   "coletaDoSite": "2026-12-04T00:42:49",
+   "resultado": "diverge",
+   "mesReferencia": "10/2026",
+   "totalSite": 312989708.58,
+   "totalSiconfi": 312989708.58,
+   "diferencaTotal": 0.0,
+   "entidadesSomadas": [
+    "MUNICIPIO DE PARANAIBA",
+    "FUNDO MUNICIPAL DE MEIO AMBIENTE",
+    "FUNDO MUN. DES. ED. BÁSICA E DE VAL. DOS PROF. ED. - FUNDEB",
+    "FUNDO DO ESTUDANTE UNIVERSITÁRIO",
+    "FUNDO MUNICIPAL DE SAÚDE",
+    "FUNDO MUNICIPAL DE ASSISTENCIA SOCIAL",
+    "FUNDO MUNICIPAL DE INVESTIMENTOS SOCIAIS",
+    "FUNDO MUN. DA INFANCIA E DA ADOLESCENCIA",
+    "FUNDO MUN. DE HABITAÇÃO DE INTERESSE SOCIAL",
+    "FUNDO MUNICIPAL DO IDOSO"
+   ],
+   "naturezas": [
+    {
+     "natureza": "319004",
+     "site": 32061410.04,
+     "siconfi": 32061410.04,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319011",
+     "site": 70942966.96,
+     "siconfi": 70942966.96,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319013",
+     "site": 8806032.24,
+     "siconfi": 8806032.24,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319016",
+     "site": 541899.98,
+     "siconfi": 541899.98,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319091",
+     "site": 4184980.69,
+     "siconfi": 4184980.69,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319092",
+     "site": 23082.65,
+     "siconfi": 23082.65,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319094",
+     "site": 1448106.5,
+     "siconfi": 1448106.5,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319113",
+     "site": 15171361.02,
+     "siconfi": 15171361.02,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "329021",
+     "site": 1668000.0,
+     "siconfi": 1668000.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "329022",
+     "site": 1531308.56,
+     "siconfi": 1531308.56,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "335039",
+     "site": 3474000.0,
+     "siconfi": 3474000.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "335041",
+     "site": 716292.64,
+     "siconfi": 716292.64,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "335043",
+     "site": 7954063.68,
+     "siconfi": 7954063.68,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339008",
+     "site": 10595.0,
+     "siconfi": 10595.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339014",
+     "site": 747313.75,
+     "siconfi": 747313.75,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339030",
+     "site": 25187109.78,
+     "siconfi": 25187109.78,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339032",
+     "site": 4456291.07,
+     "siconfi": 4456291.07,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339033",
+     "site": 119929.41,
+     "siconfi": 119929.41,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339034",
+     "site": 259920.0,
+     "siconfi": 259920.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339035",
+     "site": 1270213.2,
+     "siconfi": 1270213.2,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339036",
+     "site": 2006081.3,
+     "siconfi": 2006081.3,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339039",
+     "site": 73924769.72,
+     "siconfi": 73924769.72,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339040",
+     "site": 1010203.32,
+     "siconfi": 1010203.32,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339043",
+     "site": 282292.65,
+     "siconfi": 0,
+     "diferenca": 282292.65
+    },
+    {
+     "natureza": "339046",
+     "site": 2439000.0,
+     "siconfi": 2439000.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339047",
+     "site": 3464000.0,
+     "siconfi": 3464000.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339048",
+     "site": 272640.88,
+     "siconfi": 272640.88,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339049",
+     "site": 105217.67,
+     "siconfi": 105217.67,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339091",
+     "site": 10512345.89,
+     "siconfi": 10512345.89,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339092",
+     "site": 10207.56,
+     "siconfi": 10207.56,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339093",
+     "site": 73861.41,
+     "siconfi": 73861.41,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339099",
+     "site": 0,
+     "siconfi": 282292.65,
+     "diferenca": -282292.65
+    },
+    {
+     "natureza": "449030",
+     "site": 1212835.72,
+     "siconfi": 1212835.72,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449039",
+     "site": 4042525.68,
+     "siconfi": 4042525.68,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449051",
+     "site": 17650314.27,
+     "siconfi": 17650314.27,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449052",
+     "site": 5990362.57,
+     "siconfi": 5990362.57,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449061",
+     "site": 2150136.16,
+     "siconfi": 2150136.16,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449092",
+     "site": 21225.99,
+     "siconfi": 21225.99,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449093",
+     "site": 974377.33,
+     "siconfi": 974377.33,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "469071",
+     "site": 3405372.2,
+     "siconfi": 3405372.2,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "469100",
+     "site": 0,
+     "siconfi": 2867061.09,
+     "diferenca": -2867061.09
+    },
+    {
+     "natureza": "469171",
+     "site": 2867061.09,
+     "siconfi": 0,
+     "diferenca": 2867061.09
+    }
+   ],
+   "naturezasConferidas": 38,
+   "naturezasDivergentes": 4,
+   "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5006309&an_referencia=2026&me_referencia=10&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
+  },
+  "prefeitura:paranhos": {
+   "cidade": "Paranhos",
+   "tipo": "prefeitura",
+   "ibge": "5006358",
+   "coletaDoSite": "2026-12-04T00:43:05",
+   "resultado": "diverge",
+   "mesReferencia": "10/2026",
+   "totalSite": 82643150.5,
+   "totalSiconfi": 82646989.13,
+   "diferencaTotal": -3838.63,
+   "entidadesSomadas": [
+    "PREFEITURA MUNICIPAL DE PARANHOS",
+    "FUNDO MUN.ASSISTÊNCIA SOCIAL DE PARANHOS",
+    "FUNDO MUNICIPAL DE SAÚDE PARANHOS",
+    "FUNDO MUN.APOIO A CULTURA - PARANHOS",
+    "FUNDO MUNICIPAL MEIO AMBIENTE PARANHOS",
+    "FUNDEB DE PARANHOS",
+    "FUNDO MUN.HABITAÇÃO DE PARANHOS"
+   ],
+   "naturezas": [
+    {
+     "natureza": "319004",
+     "site": 10857728.26,
+     "siconfi": 10857728.26,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319011",
+     "site": 25396394.3,
+     "siconfi": 25394117.5,
+     "diferenca": 2276.8
+    },
+    {
+     "natureza": "319013",
+     "site": 2830718.38,
+     "siconfi": 2830718.38,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319094",
+     "site": 387733.32,
+     "siconfi": 387733.32,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319113",
+     "site": 3581563.76,
+     "siconfi": 3707553.53,
+     "diferenca": -125989.77
+    },
+    {
+     "natureza": "335043",
+     "site": 475331.52,
+     "siconfi": 475331.52,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "337100",
+     "site": 0,
+     "siconfi": 74483.27,
+     "diferenca": -74483.27
+    },
+    {
+     "natureza": "337170",
+     "site": 74483.27,
+     "siconfi": 0,
+     "diferenca": 74483.27
+    },
+    {
+     "natureza": "339004",
+     "site": 782296.69,
+     "siconfi": 782296.69,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339014",
+     "site": 664485.9,
+     "siconfi": 664485.9,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339030",
+     "site": 13182069.03,
+     "siconfi": 13207887.24,
+     "diferenca": -25818.21
+    },
+    {
+     "natureza": "339032",
+     "site": 1361086.87,
+     "siconfi": 1361086.87,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339035",
+     "site": 242077.5,
+     "siconfi": 242077.5,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339036",
+     "site": 445236.08,
+     "siconfi": 445236.08,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339039",
+     "site": 12744415.8,
+     "siconfi": 12743068.25,
+     "diferenca": 1347.55
+    },
+    {
+     "natureza": "339040",
+     "site": 134290.6,
+     "siconfi": 134290.6,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339046",
+     "site": 378250.0,
+     "siconfi": 378250.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339047",
+     "site": 1397896.27,
+     "siconfi": 1397896.27,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339048",
+     "site": 145000.0,
+     "siconfi": 145000.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339091",
+     "site": 505209.27,
+     "siconfi": 505209.27,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449039",
+     "site": 2685.45,
+     "siconfi": 2685.45,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449051",
+     "site": 611780.38,
+     "siconfi": 611780.38,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449052",
+     "site": 5952417.85,
+     "siconfi": 5808072.85,
+     "diferenca": 144345.0
+    },
+    {
+     "natureza": "449061",
+     "site": 100000.0,
+     "siconfi": 100000.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "469071",
+     "site": 390000.0,
+     "siconfi": 390000.0,
+     "diferenca": 0.0
+    }
+   ],
+   "naturezasConferidas": 18,
+   "naturezasDivergentes": 7,
+   "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5006358&an_referencia=2026&me_referencia=10&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
+  },
+  "rpps:paranhos": {
+   "cidade": "Paranhos",
+   "tipo": "rpps",
+   "ibge": "5006358",
+   "coletaDoSite": "2026-12-04T00:43:05",
+   "resultado": "diverge",
+   "mesReferencia": "10/2026",
+   "totalSite": 4653248.71,
+   "totalSiconfi": 3802364.84,
+   "diferencaTotal": 850883.87,
+   "entidadesSomadas": [
+    "INST.PREVID.DOS SERVIDORES DE PARANHOS"
+   ],
+   "naturezas": [
+    {
+     "natureza": "319001",
+     "site": 3769553.59,
+     "siconfi": 3041681.52,
+     "diferenca": 727872.07
+    },
+    {
+     "natureza": "319003",
+     "site": 360841.65,
+     "siconfi": 289458.61,
+     "diferenca": 71383.04
+    },
+    {
+     "natureza": "319011",
+     "site": 227796.14,
+     "siconfi": 188983.65,
+     "diferenca": 38812.49
+    },
+    {
+     "natureza": "319013",
+     "site": 40000.0,
+     "siconfi": 40000.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319086",
+     "site": 5680.76,
+     "siconfi": 5680.76,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "335041",
+     "site": 8892.24,
+     "siconfi": 8892.24,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339014",
+     "site": 10738.82,
+     "siconfi": 4792.74,
+     "diferenca": 5946.08
+    },
+    {
+     "natureza": "339030",
+     "site": 2580.19,
+     "siconfi": 2580.19,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339035",
+     "site": 138000.0,
+     "siconfi": 138000.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339036",
+     "site": 29517.6,
+     "siconfi": 29517.6,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339039",
+     "site": 41647.72,
+     "siconfi": 34777.53,
+     "diferenca": 6870.19
+    },
+    {
+     "natureza": "449052",
+     "site": 18000.0,
+     "siconfi": 18000.0,
+     "diferenca": 0.0
+    }
+   ],
+   "naturezasConferidas": 7,
+   "naturezasDivergentes": 5,
+   "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5006358&an_referencia=2026&me_referencia=10&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
+  },
+  "prefeitura:pedro-gomes": {
+   "cidade": "Pedro Gomes",
+   "tipo": "prefeitura",
+   "ibge": "5006408",
+   "coletaDoSite": "2026-12-04T00:43:55",
+   "resultado": "diverge",
+   "mesReferencia": "10/2026",
+   "totalSite": 70073664.45,
+   "totalSiconfi": 70504682.76,
+   "diferencaTotal": -431018.31,
+   "entidadesSomadas": [
+    "PREFEITURA MUNICIPAL DE PEDRO GOMES/MS",
+    "FUNDO MUNICIPAL DE SAUDE - FMS",
+    "FUNDO MUN. MANUT. DESENV. ED. BÁSICA - FUNDEB",
+    "FUNDO MUNICIPAL DE MEIO AMBIENTE E TURISMO - FMMAT",
+    "FUNDO MUNICIPAL DE ASSISTENCIA SOCIAL - FMAS",
+    "FUNDO MUN.DE DESENVOLVIMENTO RURAL - FMDR",
+    "FUNDO MUNICIPAL INVESTIMENTO SOCIAL - FMIS",
+    "FUNDO MUNICIPAL DA CRIANÇA E ADOLESCENTE - FMIA"
+   ],
+   "naturezas": [
+    {
+     "natureza": "319001",
+     "site": 121270.0,
+     "siconfi": 121270.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319003",
+     "site": 116951.49,
+     "siconfi": 116951.49,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319004",
+     "site": 7858638.37,
+     "siconfi": 7858638.37,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319011",
+     "site": 15403113.45,
+     "siconfi": 15403113.45,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319013",
+     "site": 4603404.86,
+     "siconfi": 4603404.86,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319016",
+     "site": 884580.42,
+     "siconfi": 884580.42,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319091",
+     "site": 560789.54,
+     "siconfi": 560789.54,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "329021",
+     "site": 170999.9,
+     "siconfi": 170999.9,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "329022",
+     "site": 29000.0,
+     "siconfi": 29000.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "335041",
+     "site": 383746.36,
+     "siconfi": 383746.36,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "335043",
+     "site": 421542.8,
+     "siconfi": 421542.8,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "337100",
+     "site": 0,
+     "siconfi": 81600.0,
+     "diferenca": -81600.0
+    },
+    {
+     "natureza": "337170",
+     "site": 81600.0,
+     "siconfi": 0,
+     "diferenca": 81600.0
+    },
+    {
+     "natureza": "339008",
+     "site": 52871.1,
+     "siconfi": 52871.1,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339014",
+     "site": 1083034.2,
+     "siconfi": 1083034.2,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339030",
+     "site": 10030003.3,
+     "siconfi": 10060243.09,
+     "diferenca": -30239.79
+    },
+    {
+     "natureza": "339031",
+     "site": 1893.5,
+     "siconfi": 1893.5,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339032",
+     "site": 1365411.26,
+     "siconfi": 1365411.26,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339035",
+     "site": 983797.4,
+     "siconfi": 983797.4,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339036",
+     "site": 345531.36,
+     "siconfi": 345531.36,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339037",
+     "site": 4800.0,
+     "siconfi": 4800.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339039",
+     "site": 13087825.81,
+     "siconfi": 13087825.81,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339040",
+     "site": 594173.92,
+     "siconfi": 594173.92,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339046",
+     "site": 21600.0,
+     "siconfi": 21600.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339047",
+     "site": 655248.91,
+     "siconfi": 655248.91,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339048",
+     "site": 355090.84,
+     "siconfi": 355090.84,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339091",
+     "site": 827988.5,
+     "siconfi": 827988.5,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339092",
+     "site": 206762.56,
+     "siconfi": 206762.56,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339093",
+     "site": 11387.23,
+     "siconfi": 11387.23,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449014",
+     "site": 9983.79,
+     "siconfi": 9983.79,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449030",
+     "site": 82428.0,
+     "siconfi": 82428.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449032",
+     "site": 1300.0,
+     "siconfi": 0,
+     "diferenca": 1300.0
+    },
+    {
+     "natureza": "449036",
+     "site": 0,
+     "siconfi": 1300.0,
+     "diferenca": -1300.0
+    },
+    {
+     "natureza": "449039",
+     "site": 827538.53,
+     "siconfi": 827538.53,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449051",
+     "site": 5167107.87,
+     "siconfi": 5567886.39,
+     "diferenca": -400778.52
+    },
+    {
+     "natureza": "449052",
+     "site": 2722249.18,
+     "siconfi": 2722249.18,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "469071",
+     "site": 1000000.0,
+     "siconfi": 1000000.0,
+     "diferenca": 0.0
+    }
+   ],
+   "naturezasConferidas": 31,
+   "naturezasDivergentes": 6,
+   "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5006408&an_referencia=2026&me_referencia=10&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
+  },
+  "prefeitura:ponta-pora": {
+   "cidade": "Ponta Porã",
+   "tipo": "prefeitura",
+   "ibge": "5006606",
+   "coletaDoSite": "2026-12-04T00:44:08",
+   "resultado": "diverge",
+   "mesReferencia": "10/2026",
+   "totalSite": 509994232.28,
+   "totalSiconfi": 510014232.28,
+   "diferencaTotal": -20000.0,
+   "entidadesSomadas": [
+    "PREFEITURA MUNICIPAL DE PONTA PORA",
+    "FUNDO MUN. ASSISTENCIA SOCIAL DE PONTA PORA",
+    "FUNDO MUNICIPAL DA CRIANCA/ADOLESC DE PONTA PORA",
+    "FUNDEB",
+    "FUNDO MUNICIPAL DE SAUDE DE PONTA PORA",
+    "FUNDO MUNICIPAL DE DIREITOS DO IDOSO",
+    "FUNDO DE APOIO A COMUNIDADE"
+   ],
+   "naturezas": [
+    {
+     "natureza": "319011",
+     "site": 198552079.79,
+     "siconfi": 198552079.79,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319013",
+     "site": 13923519.28,
+     "siconfi": 13923519.28,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319094",
+     "site": 1667631.18,
+     "siconfi": 1667631.18,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319113",
+     "site": 17752522.92,
+     "siconfi": 17752522.92,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "329021",
+     "site": 8954605.72,
+     "siconfi": 8954605.72,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "335043",
+     "site": 6769595.5,
+     "siconfi": 6769595.5,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "336045",
+     "site": 1176207.8,
+     "siconfi": 1176207.8,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "337100",
+     "site": 0,
+     "siconfi": 180000.0,
+     "diferenca": -180000.0
+    },
+    {
+     "natureza": "337170",
+     "site": 180000.0,
+     "siconfi": 0,
+     "diferenca": 180000.0
+    },
+    {
+     "natureza": "339008",
+     "site": 91778.57,
+     "siconfi": 91778.57,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339014",
+     "site": 556510.0,
+     "siconfi": 556510.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339018",
+     "site": 205494.17,
+     "siconfi": 205494.17,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339030",
+     "site": 32606011.52,
+     "siconfi": 32606011.52,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339032",
+     "site": 6836414.43,
+     "siconfi": 6836414.43,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339033",
+     "site": 165977.22,
+     "siconfi": 165977.22,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339035",
+     "site": 1634176.65,
+     "siconfi": 1634176.65,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339036",
+     "site": 1440139.12,
+     "siconfi": 1460139.12,
+     "diferenca": -20000.0
+    },
+    {
+     "natureza": "339039",
+     "site": 119297663.51,
+     "siconfi": 119297663.51,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339040",
+     "site": 901856.86,
+     "siconfi": 901856.86,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339041",
+     "site": 62253.03,
+     "siconfi": 62253.03,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339047",
+     "site": 3588665.78,
+     "siconfi": 3588665.78,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339091",
+     "site": 1479997.67,
+     "siconfi": 1479997.67,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339092",
+     "site": 289895.69,
+     "siconfi": 289895.69,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339093",
+     "site": 773803.98,
+     "siconfi": 773803.98,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339197",
+     "site": 5226931.3,
+     "siconfi": 5226931.3,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449030",
+     "site": 78805.95,
+     "siconfi": 78805.95,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449036",
+     "site": 30000.0,
+     "siconfi": 30000.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449039",
+     "site": 924288.78,
+     "siconfi": 924288.78,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449051",
+     "site": 41789120.13,
+     "siconfi": 41789120.13,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449052",
+     "site": 3439969.27,
+     "siconfi": 3439969.27,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449061",
+     "site": 3943147.65,
+     "siconfi": 3943147.65,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449093",
+     "site": 1182036.75,
+     "siconfi": 1182036.75,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "469071",
+     "site": 34473132.06,
+     "siconfi": 34473132.06,
+     "diferenca": 0.0
+    }
+   ],
+   "naturezasConferidas": 30,
+   "naturezasDivergentes": 3,
+   "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5006606&an_referencia=2026&me_referencia=10&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
+  },
+  "rpps:ponta-pora": {
+   "cidade": "Ponta Porã",
+   "tipo": "rpps",
+   "ibge": "5006606",
+   "coletaDoSite": "2026-12-04T00:44:08",
+   "resultado": "confere",
+   "mesReferencia": "10/2026",
+   "totalSite": 58708475.49,
+   "totalSiconfi": 58708475.49,
+   "diferencaTotal": 0.0,
+   "entidadesSomadas": [
+    "INST DE PREV SOCIAL DOS SERVIDORES MUN DE PONTA PORA"
+   ],
+   "naturezas": [
+    {
+     "natureza": "319001",
+     "site": 50112000.0,
+     "siconfi": 50112000.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319003",
+     "site": 5990000.0,
+     "siconfi": 5990000.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319011",
+     "site": 1690000.0,
+     "siconfi": 1690000.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319013",
+     "site": 114809.99,
+     "siconfi": 114809.99,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319086",
+     "site": 287320.64,
+     "siconfi": 287320.64,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319113",
+     "site": 110000.0,
+     "siconfi": 110000.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339014",
+     "site": 26450.0,
+     "siconfi": 26450.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339030",
+     "site": 26171.96,
+     "siconfi": 26171.96,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339033",
+     "site": 48290.0,
+     "siconfi": 48290.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339035",
+     "site": 63485.0,
+     "siconfi": 63485.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339036",
+     "site": 24057.8,
+     "siconfi": 24057.8,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339039",
+     "site": 58679.27,
+     "siconfi": 58679.27,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339040",
+     "site": 104374.18,
+     "siconfi": 104374.18,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339047",
+     "site": 10069.6,
+     "siconfi": 10069.6,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339067",
+     "site": 20767.05,
+     "siconfi": 20767.05,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449052",
+     "site": 22000.0,
+     "siconfi": 22000.0,
+     "diferenca": 0.0
+    }
+   ],
+   "naturezasConferidas": 16,
+   "naturezasDivergentes": 0,
+   "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5006606&an_referencia=2026&me_referencia=10&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
+  },
+  "prefeitura:ribas-do-rio-pardo": {
+   "cidade": "Ribas do Rio Pardo",
+   "tipo": "prefeitura",
+   "ibge": "5007109",
+   "coletaDoSite": "2026-12-04T00:44:18",
+   "resultado": "diverge",
+   "mesReferencia": "10/2026",
+   "totalSite": 363222871.63,
+   "totalSiconfi": 363227707.73,
+   "diferencaTotal": -4836.1,
+   "entidadesSomadas": [
+    "MUNICIPIO DE RIBAS DO RIO PARDO",
+    "FUNDO MUNICIPAL DE SAUDE",
+    "FUNDO MUN. DE ASSISTENCIA SOCIAL",
+    "FUNDEB",
+    "FUNDO MUNICIPAL DOS DIREITOS DA CRIANCA E DO ADOLE",
+    "FUNDO MUNICIPAL DE HABITAÇÃO DE INTERESSE SOCIAL",
+    "FUNDO MUN. DE MEIO AMBIENTE",
+    "FUNDO MUNICIPAL DE CULTURA DE RIBAS DO RIO PARDO",
+    "FUNDO MUNICIPAL DOS DIREITOS DA PESSOA IDOSA DE RIBAS DO RIO PARDO"
+   ],
+   "naturezas": [
+    {
+     "natureza": "319011",
+     "site": 135706490.25,
+     "siconfi": 135706490.25,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319013",
+     "site": 26464356.28,
+     "siconfi": 26464356.28,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319016",
+     "site": 520000.0,
+     "siconfi": 520000.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319091",
+     "site": 569575.48,
+     "siconfi": 569575.48,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319092",
+     "site": 65197.32,
+     "siconfi": 65197.32,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319094",
+     "site": 1580392.66,
+     "siconfi": 1580392.66,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "329021",
+     "site": 9040920.19,
+     "siconfi": 9040920.19,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "329022",
+     "site": 422097.26,
+     "siconfi": 422097.26,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "335041",
+     "site": 463794.03,
+     "siconfi": 463794.03,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "335043",
+     "site": 5430639.45,
+     "siconfi": 5430639.45,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "335085",
+     "site": 172500.0,
+     "siconfi": 172500.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339014",
+     "site": 562688.63,
+     "siconfi": 562849.73,
+     "diferenca": -161.1
+    },
+    {
+     "natureza": "339030",
+     "site": 25392880.25,
+     "siconfi": 25397555.25,
+     "diferenca": -4675.0
+    },
+    {
+     "natureza": "339031",
+     "site": 62900.0,
+     "siconfi": 62900.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339032",
+     "site": 5641986.38,
+     "siconfi": 5641986.38,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339035",
+     "site": 1556821.42,
+     "siconfi": 1556821.42,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339036",
+     "site": 482467.08,
+     "siconfi": 482467.08,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339039",
+     "site": 84872536.04,
+     "siconfi": 84872536.04,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339040",
+     "site": 299615.54,
+     "siconfi": 299615.54,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339041",
+     "site": 404480.0,
+     "siconfi": 404480.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339046",
+     "site": 5385292.85,
+     "siconfi": 5385292.85,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339047",
+     "site": 3080014.05,
+     "siconfi": 3080014.05,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339048",
+     "site": 18600.0,
+     "siconfi": 18600.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339091",
+     "site": 1669493.25,
+     "siconfi": 1669493.25,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339092",
+     "site": 200847.24,
+     "siconfi": 206316.44,
+     "diferenca": -5469.2
+    },
+    {
+     "natureza": "339093",
+     "site": 832623.57,
+     "siconfi": 827154.37,
+     "diferenca": 5469.2
+    },
+    {
+     "natureza": "449039",
+     "site": 616898.37,
+     "siconfi": 616898.37,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449051",
+     "site": 36830779.2,
+     "siconfi": 36830779.2,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449052",
+     "site": 3061585.62,
+     "siconfi": 3061585.62,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449061",
+     "site": 612316.93,
+     "siconfi": 612316.93,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449092",
+     "site": 3203841.47,
+     "siconfi": 3203841.47,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "469071",
+     "site": 7998240.82,
+     "siconfi": 7998240.82,
+     "diferenca": 0.0
+    }
+   ],
+   "naturezasConferidas": 28,
+   "naturezasDivergentes": 4,
+   "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5007109&an_referencia=2026&me_referencia=10&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
+  },
+  "prefeitura:santa-rita-do-pardo": {
+   "cidade": "Santa Rita do Pardo",
+   "tipo": "prefeitura",
+   "ibge": "5007554",
+   "coletaDoSite": "2026-12-04T00:45:25",
+   "resultado": "diverge",
+   "mesReferencia": "10/2026",
+   "totalSite": 90899978.94,
+   "totalSiconfi": 90899978.94,
+   "diferencaTotal": 0.0,
+   "entidadesSomadas": [
+    "PREFEITURA MUNICIPAL SANTA RITA DO PARDO",
+    "FUNDO MUNICIPAL DE SAUDE DE SANTA RITA DO PARDO",
+    "FUNDO MUNICIPAL ASS SOCIAL SANTA RITA DO PARDO",
+    "FUNDEB SANTA RITA DO PARDO",
+    "FUND MUN INF ADOLESCENCIA SANTA RITA DO PARDO"
+   ],
+   "naturezas": [
+    {
+     "natureza": "319001",
+     "site": 32420.0,
+     "siconfi": 32420.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319003",
+     "site": 75121.64,
+     "siconfi": 75121.64,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319004",
+     "site": 1272406.0,
+     "siconfi": 1272406.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319011",
+     "site": 30345771.75,
+     "siconfi": 30345771.75,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319013",
+     "site": 5359152.21,
+     "siconfi": 5359152.21,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319091",
+     "site": 260051.04,
+     "siconfi": 260051.04,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319092",
+     "site": 136191.26,
+     "siconfi": 136191.26,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319094",
+     "site": 488902.52,
+     "siconfi": 488902.52,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "329021",
+     "site": 17019.03,
+     "siconfi": 17019.03,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "335043",
+     "site": 376775.4,
+     "siconfi": 376775.4,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "337100",
+     "site": 0,
+     "siconfi": 900000.0,
+     "diferenca": -900000.0
+    },
+    {
+     "natureza": "337170",
+     "site": 900000.0,
+     "siconfi": 0,
+     "diferenca": 900000.0
+    },
+    {
+     "natureza": "339014",
+     "site": 645048.78,
+     "siconfi": 645048.78,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339030",
+     "site": 9078087.29,
+     "siconfi": 9078087.29,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339031",
+     "site": 3100.0,
+     "siconfi": 3100.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339032",
+     "site": 1706786.49,
+     "siconfi": 1706786.49,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339033",
+     "site": 21342.98,
+     "siconfi": 21342.98,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339034",
+     "site": 1560.0,
+     "siconfi": 1560.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339035",
+     "site": 1971959.49,
+     "siconfi": 1971959.49,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339036",
+     "site": 112670.92,
+     "siconfi": 112670.92,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339037",
+     "site": 700.0,
+     "siconfi": 700.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339039",
+     "site": 20251460.88,
+     "siconfi": 20251460.88,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339040",
+     "site": 1318936.8,
+     "siconfi": 1318936.8,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339047",
+     "site": 868475.26,
+     "siconfi": 868475.26,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339048",
+     "site": 41630.0,
+     "siconfi": 41630.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339091",
+     "site": 43199.96,
+     "siconfi": 43199.96,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339092",
+     "site": 449108.21,
+     "siconfi": 449108.21,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339093",
+     "site": 324450.76,
+     "siconfi": 324450.76,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449030",
+     "site": 47365.2,
+     "siconfi": 47365.2,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449039",
+     "site": 9000.0,
+     "siconfi": 9000.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449051",
+     "site": 11671315.42,
+     "siconfi": 11671315.42,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449052",
+     "site": 2882631.88,
+     "siconfi": 2882631.88,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449061",
+     "site": 60804.0,
+     "siconfi": 60804.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449092",
+     "site": 13275.69,
+     "siconfi": 13275.69,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "469071",
+     "site": 113258.08,
+     "siconfi": 113258.08,
+     "diferenca": 0.0
+    }
+   ],
+   "naturezasConferidas": 33,
+   "naturezasDivergentes": 2,
+   "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5007554&an_referencia=2026&me_referencia=10&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
+  },
+  "prefeitura:selviria": {
+   "cidade": "Selvíria",
+   "tipo": "prefeitura",
+   "ibge": "5007802",
+   "coletaDoSite": "2026-12-04T00:45:52",
+   "resultado": "diverge",
+   "mesReferencia": "10/2026",
+   "totalSite": 107760214.79,
+   "totalSiconfi": 107775182.5,
+   "diferencaTotal": -14967.71,
+   "entidadesSomadas": [
+    "PREFEITURA MUNICIPAL DE SELVIRIA",
+    "FUNDO MUNICIPAL DE SAUDE",
+    "FUNDO DE MANU. E DESENV. DE EDUCACAO BASICA - FUNDEB",
+    "FUNDO MUNICIPAL DE ASSISTENCIA SOCIAL",
+    "FUNDACAO MUNICIPAL DO MEIO AMBIENTE E TURISMO-FUMMTUR"
+   ],
+   "naturezas": [
+    {
+     "natureza": "319001",
+     "site": 108097.91,
+     "siconfi": 108097.91,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319003",
+     "site": 43314.08,
+     "siconfi": 43314.08,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319011",
+     "site": 40234091.47,
+     "siconfi": 40234091.47,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319013",
+     "site": 5764379.89,
+     "siconfi": 5764379.89,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319091",
+     "site": 57943.37,
+     "siconfi": 57943.37,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319094",
+     "site": 64027.16,
+     "siconfi": 64027.16,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "329021",
+     "site": 3628063.81,
+     "siconfi": 3628063.81,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "335043",
+     "site": 1355207.3,
+     "siconfi": 1355207.3,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339014",
+     "site": 1119606.5,
+     "siconfi": 1119606.5,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339018",
+     "site": 2677141.64,
+     "siconfi": 2677141.64,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339030",
+     "site": 11657934.09,
+     "siconfi": 11657934.09,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339031",
+     "site": 26100.0,
+     "siconfi": 26100.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339032",
+     "site": 1020152.52,
+     "siconfi": 1020152.52,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339033",
+     "site": 4500.0,
+     "siconfi": 4500.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339035",
+     "site": 202500.0,
+     "siconfi": 202500.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339036",
+     "site": 1677870.85,
+     "siconfi": 1677870.85,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339039",
+     "site": 26787839.16,
+     "siconfi": 26802806.87,
+     "diferenca": -14967.71
+    },
+    {
+     "natureza": "339047",
+     "site": 1036293.7,
+     "siconfi": 1036293.7,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339091",
+     "site": 480326.6,
+     "siconfi": 480326.6,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339092",
+     "site": 1614731.27,
+     "siconfi": 1614731.27,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339093",
+     "site": 101796.83,
+     "siconfi": 101796.83,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449039",
+     "site": 621008.38,
+     "siconfi": 621008.38,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449051",
+     "site": 695482.29,
+     "siconfi": 695482.29,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449052",
+     "site": 1605546.86,
+     "siconfi": 1605546.86,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449093",
+     "site": 973232.78,
+     "siconfi": 973232.78,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "469071",
+     "site": 4203026.33,
+     "siconfi": 4203026.33,
+     "diferenca": 0.0
+    }
+   ],
+   "naturezasConferidas": 25,
+   "naturezasDivergentes": 1,
+   "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5007802&an_referencia=2026&me_referencia=10&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
+  },
+  "prefeitura:sete-quedas": {
+   "cidade": "Sete Quedas",
+   "tipo": "prefeitura",
+   "ibge": "5007703",
+   "coletaDoSite": "2026-12-04T00:46:49",
+   "resultado": "diverge",
+   "mesReferencia": "10/2026",
+   "totalSite": 61023777.37,
+   "totalSiconfi": 61023777.37,
+   "diferencaTotal": 0.0,
+   "entidadesSomadas": [
+    "PREFEITURA MUNICIPAL DE SETE QUEDAS",
+    "FUNDO MUNICIPAL DE SAÚDE DE SETE QUEDAS",
+    "FUNDO DE MANUTENÇÃO E DESENVOLVIMENTO DA EDUCAÇÃO BÁSICA E DE VALORIZAÇÃO DOS PR",
+    "FUNDO MUNICIPAL DE ASSISTÊNCIA SOCIAL DE SETE QUEDAS",
+    "FUNDO MUNICIPAL DOS DIREITOS DA CRIANÇA E DO ADOLESCENTE'"
+   ],
+   "naturezas": [
+    {
+     "natureza": "319004",
+     "site": 9831526.26,
+     "siconfi": 9831526.26,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319011",
+     "site": 16105458.17,
+     "siconfi": 16105458.17,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319013",
+     "site": 1450411.91,
+     "siconfi": 1450411.91,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319113",
+     "site": 2133162.79,
+     "siconfi": 2133162.79,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "335041",
+     "site": 223243.5,
+     "siconfi": 223243.5,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "335043",
+     "site": 1457372.04,
+     "siconfi": 1457372.04,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "336045",
+     "site": 53323.6,
+     "siconfi": 53323.6,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "337100",
+     "site": 0,
+     "siconfi": 584839.13,
+     "diferenca": -584839.13
+    },
+    {
+     "natureza": "337170",
+     "site": 584839.13,
+     "siconfi": 0,
+     "diferenca": 584839.13
+    },
+    {
+     "natureza": "339014",
+     "site": 1095739.0,
+     "siconfi": 1095739.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339030",
+     "site": 9289429.91,
+     "siconfi": 9289429.91,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339031",
+     "site": 141741.6,
+     "siconfi": 141741.6,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339032",
+     "site": 769730.1,
+     "siconfi": 769730.1,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339033",
+     "site": 194136.76,
+     "siconfi": 194136.76,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339035",
+     "site": 1286942.54,
+     "siconfi": 1286942.54,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339036",
+     "site": 300395.94,
+     "siconfi": 300395.94,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339037",
+     "site": 55972.02,
+     "siconfi": 55972.02,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339039",
+     "site": 9457769.19,
+     "siconfi": 9457769.19,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339040",
+     "site": 799561.45,
+     "siconfi": 799561.45,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339041",
+     "site": 130217.64,
+     "siconfi": 130217.64,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339046",
+     "site": 27720.0,
+     "siconfi": 27720.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339047",
+     "site": 421257.12,
+     "siconfi": 421257.12,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339048",
+     "site": 82800.0,
+     "siconfi": 82800.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339091",
+     "site": 89557.72,
+     "siconfi": 89557.72,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339092",
+     "site": 4004.85,
+     "siconfi": 4004.85,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339093",
+     "site": 325417.18,
+     "siconfi": 325417.18,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339197",
+     "site": 1800000.0,
+     "siconfi": 1800000.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449051",
+     "site": 1001887.6,
+     "siconfi": 1001887.6,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449052",
+     "site": 1876136.35,
+     "siconfi": 1876136.35,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449092",
+     "site": 34023.0,
+     "siconfi": 34023.0,
+     "diferenca": 0.0
+    }
+   ],
+   "naturezasConferidas": 28,
+   "naturezasDivergentes": 2,
+   "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5007703&an_referencia=2026&me_referencia=10&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
+  },
+  "prefeitura:tres-lagoas": {
+   "cidade": "Três Lagoas",
+   "tipo": "prefeitura",
+   "ibge": "5008305",
+   "coletaDoSite": "2026-12-04T00:47:21",
+   "resultado": "diverge",
+   "mesReferencia": "10/2026",
+   "totalSite": 1187692947.53,
+   "totalSiconfi": 1190187613.18,
+   "diferencaTotal": -2494665.65,
+   "entidadesSomadas": [
+    "PREFEITURA MUNICIPAL DE TRÊS LAGOAS",
+    "FUNDO MUNICIPAL DE SAÚDE",
+    "FUNDO MUNICIPAL DE ASSISTÊNCIA SOCIAL",
+    "FUNCAD",
+    "FUNDO MUNICIPAL DE MEIO AMBIENTE",
+    "FUNDEB",
+    "FUNDO MUNICIPAL DE HABITAÇÃO E INTERESSE SOCIAL"
+   ],
+   "naturezas": [
+    {
+     "natureza": "319001",
+     "site": 754893.39,
+     "siconfi": 754893.39,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319003",
+     "site": 1292497.3,
+     "siconfi": 1292497.3,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319004",
+     "site": 8783243.61,
+     "siconfi": 8783243.61,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319011",
+     "site": 406225668.73,
+     "siconfi": 406225668.73,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319013",
+     "site": 15618764.62,
+     "siconfi": 15618764.62,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319091",
+     "site": 290181.91,
+     "siconfi": 290181.91,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319094",
+     "site": 3302657.68,
+     "siconfi": 3302657.68,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319113",
+     "site": 46438174.93,
+     "siconfi": 46438174.93,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "335041",
+     "site": 2428231.27,
+     "siconfi": 2428231.27,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "335043",
+     "site": 26318035.43,
+     "siconfi": 26318035.43,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "336783",
+     "site": 3681524.0,
+     "siconfi": 3681524.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "337100",
+     "site": 0,
+     "siconfi": 96000.0,
+     "diferenca": -96000.0
+    },
+    {
+     "natureza": "337170",
+     "site": 96000.0,
+     "siconfi": 0,
+     "diferenca": 96000.0
+    },
+    {
+     "natureza": "339008",
+     "site": 159159.9,
+     "siconfi": 159159.9,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339014",
+     "site": 319573.0,
+     "siconfi": 319573.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339030",
+     "site": 22720684.95,
+     "siconfi": 22720684.95,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339031",
+     "site": 170625.0,
+     "siconfi": 170625.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339032",
+     "site": 16923342.83,
+     "siconfi": 16923342.83,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339035",
+     "site": 3404820.03,
+     "siconfi": 3404820.03,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339036",
+     "site": 2823528.8,
+     "siconfi": 2823528.8,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339039",
+     "site": 373380948.84,
+     "siconfi": 373380948.84,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339040",
+     "site": 10820233.59,
+     "siconfi": 10820233.59,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339046",
+     "site": 33161190.01,
+     "siconfi": 33161190.01,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339047",
+     "site": 11332324.91,
+     "siconfi": 11332324.91,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339048",
+     "site": 387424.66,
+     "siconfi": 387424.66,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339091",
+     "site": 13788309.52,
+     "siconfi": 13788309.52,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339092",
+     "site": 295304.63,
+     "siconfi": 295304.63,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339093",
+     "site": 7340477.99,
+     "siconfi": 7340477.99,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339197",
+     "site": 20707212.96,
+     "siconfi": 20707212.96,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "446782",
+     "site": 8427252.28,
+     "siconfi": 8427252.28,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449051",
+     "site": 113088701.84,
+     "siconfi": 115583367.49,
+     "diferenca": -2494665.65
+    },
+    {
+     "natureza": "449052",
+     "site": 2793489.43,
+     "siconfi": 2793489.43,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449093",
+     "site": 458663.03,
+     "siconfi": 458663.03,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "469071",
+     "site": 29959806.46,
+     "siconfi": 29959806.46,
+     "diferenca": 0.0
+    }
+   ],
+   "naturezasConferidas": 31,
+   "naturezasDivergentes": 3,
+   "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5008305&an_referencia=2026&me_referencia=10&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
+  }
+ }
+}
