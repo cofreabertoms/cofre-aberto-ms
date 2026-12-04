@@ -12,7 +12,9 @@ from datetime import date
 
 
 def ano_referencia(hoje=None):
-    hoje = hoje or date.today()
+    if hoje is None:  # dia de Campo Grande (o servidor roda em UTC)
+        from datas_cg import hoje as _hoje_cg
+        hoje = _hoje_cg()
     return hoje.year if hoje.month >= 2 else hoje.year - 1
 
 
