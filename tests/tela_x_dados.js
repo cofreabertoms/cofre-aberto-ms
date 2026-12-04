@@ -32,6 +32,13 @@ const num = t => { // "R$ 21,2 bi" / "R$ 1.234,56" / "2.450" → número (ou int
     if (Math.abs(n.v - esperado) <= n.tol) oks.push(`${rotulo}: "${t.trim()}" ✓`);
     else erros.push(`${rotulo}: tela "${t.trim()}" (${n.v.toLocaleString("pt-BR")}) x dados ${esperado.toLocaleString("pt-BR")}`);
   };
+  // 04/12/2026: ao abrir, o painel usa só o resumo do ICP; o icp.json completo (~6 MB) é da aba Confiabilidade
+  {
+    const pedidos = []; const ouvir = r => pedidos.push(r.url()); p.on("request", ouvir);
+    await p.goto(BASE + "cofre-aberto-ms.html"); await p.waitForTimeout(2500); p.off("request", ouvir);
+    const completo = pedidos.some(u => /\/dados\/icp\.json/.test(u)), resumo = pedidos.some(u => /icp_resumo\.json/.test(u));
+    (!completo && resumo ? oks : erros).push(`Painel ao abrir: ${resumo ? "resumo do ICP" : "SEM o resumo do ICP"}${completo ? " e o icp.json completo (não deveria)" : ", sem o icp.json completo"}` + (!completo && resumo ? " ✓" : ""));
+  }
   const soma = a => a.reduce((s, x) => s + (x || 0), 0);
   const fed = J("deputados_federais_ms.json").deputados;
   await confere("deputados", "#dep-total", soma(fed.map(d => d.cotaGastaAno)), "Dep. federais MS: total CEAP");
