@@ -128,6 +128,9 @@ jobs:
       - name: Tag do GA4 em todas as páginas publicadas (mesmo ID da capa)
         run: python3 tests/test_tag_ga.py
 
+      - name: Títulos das perguntas e do STF com o número dos dados e a fonte
+        run: python3 tests/test_titulos_seo.py
+
       - name: Prefeituras do interior — páginas, diárias sem nome de servidor e trava da consolidada (sem rede)
         run: pip install -q requests && python3 tests/test_prefeituras_ms.py
 
