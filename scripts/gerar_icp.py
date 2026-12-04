@@ -34,7 +34,7 @@ revisão manual pendente 70 · sem conferência na fonte 80.
 ICP GERAL = média das notas das bases avaliadas, com peso pela importância (3 = gasto principal de governo ou
 parlamentar, 2 = recorte relevante, 1 = complementar). Problemas críticos aparecem destacados à parte, qualquer que seja a média.
 
-SAÍDAS: dados/icp.json, dados/monitoramento.json (compatibilidade), dados/monitoramento_historico.json,
+SAÍDAS: dados/icp.json, dados/icp_resumo.json (selos do painel), dados/monitoramento.json (compatibilidade), dados/monitoramento_historico.json,
         /confiabilidade/ (página do ICP), /confiabilidade/<base>/ (uma por base), /monitoramento/ (redireciona).
 """
 
@@ -532,6 +532,13 @@ def main():
                                  for k, v in sorted((exec_atual.get("jobs") or {}).items())],
                         "historico": len(exec_hist)}}
     (DADOS / "icp.json").write_text(json.dumps(icp, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    # 04/12/2026: resumo leve para o painel (selo de cada aba). O icp.json completo (~6 MB) só carrega na aba Confiabilidade.
+    resumo = {"geradoEm": icp.get("geradoEm"), "nota": icp.get("nota"), "bases": {
+        k: {"statusCor": b.get("statusCor"), "statusRotulo": b.get("statusRotulo"), "nota": b.get("nota"), "nivel": b.get("nivel"),
+            "motivo": b.get("motivo"), "avisosMetodologicos": (b.get("avisosMetodologicos") or [])[:1],
+            "cobertura": {kk: (b.get("cobertura") or {}).get(kk) for kk in ("calculavel", "percentual")}}
+        for k, b in (icp.get("bases") or {}).items()}}
+    (DADOS / "icp_resumo.json").write_text(json.dumps(resumo, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     if (os.environ.get("GITHUB_RUN_ID") or "--registrar-historico" in sys.argv) and not os.environ.get("ICP_SEM_HISTORICO"):
       # só as gerações do robô entram no histórico; o recálculo depois da conferência de Supersalários (mesma execução) não
       with open(DADOS / "icp_notas_historico.jsonl", "a", encoding="utf-8") as h:  # histórico PERMANENTE das notas (só acrescenta)
