@@ -1,0 +1,53 @@
+#!/usr/bin/env python3
+"""Títulos e descrições das páginas de pergunta e do STF (04/12/2026): o número principal do título e da descrição é o
+mesmo dos arquivos de dados, e a descrição cita a fonte. Recalcula cada número do JSON, sem usar o gerador."""
+import json, re, sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+J = lambda n: json.load(open(ROOT / "dados" / n, encoding="utf-8"))
+erros, oks = [], 0
+
+
+def brl(v):
+    s = f"{v:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
+    return f"R$ {s}"
+
+
+def meta(url):
+    t = (ROOT / url.strip("/") / "index.html").read_text(encoding="utf-8")
+    tit = re.search(r"<title>([^<]*)</title>", t).group(1)
+    desc = re.search(r'<meta name="description" content="([^"]*)"', t).group(1)
+    return tit.replace("&amp;", "&"), desc.replace("&amp;", "&")
+
+
+def confere(url, numero, nome):
+    global oks
+    tit, desc = meta(url)
+    for onde, txt in (("título", tit), ("descrição", desc)):
+        if numero not in txt:
+            erros.append(f"{url}: {nome} {numero} não está no {onde} (\"{txt}\")")
+        else:
+            oks += 1
+    if "Fonte:" not in desc:
+        erros.append(f"{url}: descrição sem a fonte (\"{desc}\")")
+    else:
+        oks += 1
+
+
+ss = J("supersalarios.json")
+teto = ss["teto"]
+confere("/salario-ministros-stf/", brl(teto), "subsídio do STF")
+confere("/perguntas/quanto-ganha-um-deputado-federal/", brl(float(J("deputados_federais_ms.json")["deputados"][0]["salarioBase"])), "salário")
+confere("/perguntas/quanto-ganha-um-deputado-estadual-de-ms/", brl(float(J("deputados_estaduais_ms.json")["vereadores"][0]["salarioBase"])), "salário")
+st = J("stf.json")
+confere("/perguntas/quanto-ganha-um-senador/", brl(st.get("subsidio") or teto), "salário")
+gov = next(p for p in J("governo_ms.json")["primeiroEscalao"]["pessoas"] if p["cargo"] == "GOVERNADOR")
+confere("/perguntas/quanto-ganha-o-governador-de-ms/", brl(gov["bruto"]), "bruto")
+n = f"{ss.get('liquidoAcimaTeto') or 0:,}".replace(",", ".")
+confere("/perguntas/o-que-e-supersalario-e-teto-constitucional/", n, "pessoas acima do teto")
+
+for x in erros:
+    print("❌", x)
+print(f"{'✅' if not erros else '❌'} títulos e descrições (perguntas e STF): {oks} conferências OK · {len(erros)} erro(s)")
+sys.exit(1 if erros else 0)
