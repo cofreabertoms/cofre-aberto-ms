@@ -4228,7 +4228,11 @@ function renderPrefeitura(data) {
     laiBox.innerHTML = `<b>Fonte parada desde ${formatDate(data.ultimoEmpenho)}:</b> o portal de transparência da Prefeitura não publica empenhos ` +
       `com data posterior a ${formatDate(data.ultimoEmpenho)} (conferido na consulta pública e na exportação). A publicação já havia ficado ` +
       `interrompida de 02/10/2026 a 25/11/2026 e foi retomada em 25/11/2026, após pedido de acesso à informação do Cofre Aberto MS ` +
-      `(SIC2026318); depois disso, parou de novo. Os números desta aba vão até o último empenho publicado.`;
+      `(SIC2026318); depois disso, parou de novo. Os números desta aba vão até o último empenho publicado.` +
+      // pedido de 03/12/2026 (config/esclarecimentos_fonte.json, orgaoId "prefeitura-cg"): só enquanto a parada for a de 24/11
+      (String(data.ultimoEmpenho).slice(0, 10) === "2026-11-24"
+        ? ` <b>Pedido de esclarecimento enviado em 03/12/2026 (prazo: 23/12/2026)</b>, protocolo nº SIC2026345, sobre a publicação parada e o órgão da SEMADI (UG 0505F) na exportação.`
+        : "");
   }
   const lista = document.getElementById("pref-secretarias");
   if (!lista) return;
