@@ -21,6 +21,9 @@ Gera também /boletim/ (índice), dados/feeds/boletim.xml e o texto pronto para
 WhatsApp de cada semana.
 """
 
+import sys as _sys_cg, pathlib as _pl_cg  # noqa: E401
+_sys_cg.path.insert(0, str(_pl_cg.Path(__file__).resolve().parent))
+from datas_cg import hoje as _hoje_cg, agora as _agora_cg, agora_local as _agora_local_cg  # noqa: E402,F401 — datas em Campo Grande
 import hashlib, json, re
 from datetime import date, datetime, timedelta
 from email.utils import format_datetime
@@ -29,7 +32,7 @@ from urllib.parse import quote
 from gerar_analises import ANO, DADOS, ROOT, brl, carregar, limpa_nome, parlamentares, rss, salvar
 from gerar_paginas_parlamentares import SITE, RODAPE, cabecalho, compacto, data_br, e, escreve_se_mudou, milhar
 
-HOJE = date.today()
+HOJE = _hoje_cg()
 PASTA = ROOT / "boletim"
 ESTADO = "boletim_estado.json"
 MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"]

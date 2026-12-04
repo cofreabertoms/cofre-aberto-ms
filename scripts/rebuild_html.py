@@ -4,15 +4,18 @@ Cofre Aberto MS — Rebuild do HTML com dados atualizados
 Roda após coletar_dados.py para embutir os JSONs no HTML
 """
 
+import sys as _sys_cg, pathlib as _pl_cg  # noqa: E401
+_sys_cg.path.insert(0, str(_pl_cg.Path(__file__).resolve().parent))
+from datas_cg import hoje as _hoje_cg, agora as _agora_cg, agora_local as _agora_local_cg  # noqa: E402,F401 — datas em Campo Grande
 import json, re
 from pathlib import Path
 from datetime import datetime
 
 ROOT = Path(__file__).parent.parent
 DADOS = ROOT / "dados"
-hoje = datetime.now().strftime("%d/%m/%Y %H:%M")
+hoje = _agora_local_cg().strftime("%d/%m/%Y %H:%M")
 
-def log(msg): print(f"[{datetime.now().strftime('%H:%M:%S')}] {msg}")
+def log(msg): print(f"[{_agora_local_cg().strftime('%H:%M:%S')}] {msg}")
 
 def carregar_json(nome):
     path = DADOS / nome

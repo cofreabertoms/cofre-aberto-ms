@@ -18,6 +18,9 @@ fora dos totais.
 Gera dados/entidades.json.
 """
 
+import sys as _sys_cg, pathlib as _pl_cg  # noqa: E401
+_sys_cg.path.insert(0, str(_pl_cg.Path(__file__).resolve().parent))
+from datas_cg import hoje as _hoje_cg, agora as _agora_cg, agora_local as _agora_local_cg  # noqa: E402,F401 — datas em Campo Grande
 import json, re
 from datetime import date, datetime
 from pathlib import Path
@@ -27,7 +30,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from coletar_cnpj import abertura_real  # noqa: E402
 
 DADOS = Path(__file__).parent.parent / "dados"
-HOJE = date.today()
+HOJE = _hoje_cg()
 NATUREZAS = {"Associação Privada", "Fundação Privada", "Organização Religiosa", "Organização Social (OS)", "Serviço Social Autônomo"}
 _SERV = (r"SERVIDOR|POLICIA|MILITAR|PROFESSOR|APOSENTAD|SUBTENENTE|SARGENTO|OFICIA|DELEGAD|FISCA|BOMBEIRO|PRA[CÇ]AS|"
          r"AGENTES PENIT|PENSIONIST|MAGISTRAD|PROMOTOR|DEFENSOR|PROCURADOR|AUDITOR|TRABALHADORES EM EDUCA|FUNCION|MEMBROS")
@@ -161,7 +164,7 @@ def main():
         return round(sum(e[campo] for e in principais), 2)
 
     (DADOS / "entidades.json").write_text(json.dumps({
-        "ano": pref.get("ano") or HOJE.year, "geradoEm": datetime.now().strftime("%Y-%m-%dT%H:%M:%S"),
+        "ano": pref.get("ano") or HOJE.year, "geradoEm": _agora_local_cg().strftime("%Y-%m-%dT%H:%M:%S"),
         "fontes": {"estado": carregar("governo_ms.json").get("ultimaAtualizacao"), "prefeitura": pref.get("ultimaAtualizacao"),
                    "emendas": em.get("ultimaAtualizacao")},
         "total": round(sum(e["total"] for e in principais), 2), "estado": soma("estado"), "prefeitura": soma("prefeitura"),

@@ -22,8 +22,11 @@ Gera dados/governo_ms.json com:
 Uso:  python3 scripts/coletar_governo_ms.py
 """
 
+import sys as _sys_cg, pathlib as _pl_cg  # noqa: E401
+_sys_cg.path.insert(0, str(_pl_cg.Path(__file__).resolve().parent))
+from datas_cg import hoje as _hoje_cg, agora as _agora_cg, agora_local as _agora_local_cg  # noqa: E402,F401 — datas em Campo Grande
 import base64, csv, io, json, re, sys, time
-from datetime import date, datetime
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 import requests
@@ -44,7 +47,7 @@ MESES = ["janeiro", "fevereiro", "marco", "abril", "maio", "junho", "julho",
          "agosto", "setembro", "outubro", "novembro", "dezembro"]
 
 ANO = ano_referencia()
-HOJE = date.today()
+HOJE = _hoje_cg()
 sess = requests.Session()
 sess.headers.update(UA)
 
@@ -83,7 +86,7 @@ def requisitar(url, params=None, timeout=180):
         ra = r.headers.get("Retry-After")
         espera = int(ra) if (ra or "").isdigit() else random.uniform(30, 60)
         cab = {k: v for k, v in r.headers.items() if k.lower() not in ("set-cookie", "authorization")}
-        print(f"  ↻ {url.replace(API, '')}: HTTP {r.status_code} às {datetime.utcnow().strftime('%H:%M:%S')} UTC — {_validade(tok)} — "
+        print(f"  ↻ {url.replace(API, '')}: HTTP {r.status_code} às {datetime.now(timezone.utc).replace(tzinfo=None).strftime('%H:%M:%S')} UTC — {_validade(tok)} — "
               f"cabeçalhos {cab} — nova tentativa {t + 1}/{REPETICOES} em {espera:.0f} s")
         time.sleep(espera)
     return r
@@ -342,7 +345,7 @@ def main():
     mesmo_ano = anterior.get("ano") == ANO
     print(f"🏛️  Governo do Estado de MS — {ANO}")
     out = {"ano": ANO, "fonte": PORTAL, "fonteApi": API,
-           "ultimaAtualizacao": datetime.now().isoformat(timespec="seconds")}
+           "ultimaAtualizacao": _agora_local_cg().isoformat(timespec="seconds")}
     ok = 0
     try:
         out["totais"], out["orgaos"], out["credores"], out["meses"] = coletar_despesas()

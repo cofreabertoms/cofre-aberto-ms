@@ -20,6 +20,9 @@ Uso (no workflow, com GH_TOKEN e GITHUB_REPOSITORY):
   python3 scripts/instagram_aprovacao.py abrir         → abre a issue do rascunho (instagram/proximo.json)
   python3 scripts/instagram_aprovacao.py fechar N      → comenta o link do post publicado e fecha a issue N
 """
+import sys as _sys_cg, pathlib as _pl_cg  # noqa: E401
+_sys_cg.path.insert(0, str(_pl_cg.Path(__file__).resolve().parent))
+from datas_cg import hoje as _hoje_cg, agora as _agora_cg, agora_local as _agora_local_cg  # noqa: E402,F401 — datas em Campo Grande
 import json, os, subprocess, sys
 from datetime import date, datetime, timezone
 from zoneinfo import ZoneInfo
@@ -97,7 +100,7 @@ def expirar(i):
     except Exception:
         hist = {"publicados": []}
     tema = next((l.split(":", 1)[1].strip() for l in (i.get("body") or "").splitlines() if l.startswith("tema:")), None)
-    hist.setdefault("recusados", []).append({"issue": i["number"], "tema": tema, "data": datetime.now().strftime("%Y-%m-%dT%H:%M:%S"),
+    hist.setdefault("recusados", []).append({"issue": i["number"], "tema": tema, "data": _agora_local_cg().strftime("%Y-%m-%dT%H:%M:%S"),
                                              "motivo": f"expirado ({DIAS_EXPIRA} dias sem aprovação)"})
     hf.write_text(json.dumps(hist, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"⏰ rascunho expirado: issue #{i['number']} ({tema}) fechada sem aprovação depois de {DIAS_EXPIRA} dias")

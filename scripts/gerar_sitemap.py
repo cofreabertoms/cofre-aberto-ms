@@ -16,6 +16,9 @@ Também grava dados/sitemap_resumo.json (total e endereços que saíram, com o m
 Uso: python3 scripts/gerar_sitemap.py
 """
 
+import sys as _sys_cg, pathlib as _pl_cg  # noqa: E401
+_sys_cg.path.insert(0, str(_pl_cg.Path(__file__).resolve().parent))
+from datas_cg import hoje as _hoje_cg, agora as _agora_cg, agora_local as _agora_local_cg  # noqa: E402,F401 — datas em Campo Grande
 import json, re, subprocess
 from datetime import date
 from pathlib import Path
@@ -24,7 +27,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://cofreabertoms.com.br"
 SAIDA = ROOT / "sitemap.xml"
 RESUMO = ROOT / "dados" / "sitemap_resumo.json"
-HOJE = date.today().isoformat()
+HOJE = _hoje_cg().isoformat()
 FORA = {"dados", "cartoes", "fotos", "fonts", "vendor", "instagram", "capa", ".well-known"}  # pastas sem páginas para buscadores
 NOINDEX = re.compile(r"<meta[^>]+name=[\"']robots[\"'][^>]+content=[\"'][^\"']*noindex", re.I)
 REFRESH = re.compile(r"<meta[^>]+http-equiv=[\"']refresh[\"']", re.I)

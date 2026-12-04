@@ -12,6 +12,9 @@ médio dos últimos 12 meses desde então. Os valores por mês são os oficiais.
 Gera dados/receitas.json.
 """
 
+import sys as _sys_cg, pathlib as _pl_cg  # noqa: E401
+_sys_cg.path.insert(0, str(_pl_cg.Path(__file__).resolve().parent))
+from datas_cg import hoje as _hoje_cg, agora as _agora_cg, agora_local as _agora_local_cg  # noqa: E402,F401 — datas em Campo Grande
 import json, sys, time
 from datetime import date, datetime
 from pathlib import Path
@@ -22,7 +25,7 @@ DADOS = Path(__file__).parent.parent / "dados"
 SAIDA = DADOS / "receitas.json"
 API = "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rreo"
 H = {"User-Agent": "Mozilla/5.0 (CofreAbertoMS; +https://cofreabertoms.com.br)"}
-ANO = date.today().year
+ANO = _hoje_cg().year
 
 ENTES = {
     "estado": {"id": 50, "esfera": "E", "nome": "Governo do Estado de MS",
@@ -114,7 +117,7 @@ def main():
         print("❌ sem dados de arrecadação — arquivo mantido")
         sys.exit(1)
     SAIDA.write_text(json.dumps({
-        "ano": ANO, "ultimaAtualizacao": datetime.now().strftime("%Y-%m-%dT%H:%M:%S"),
+        "ano": ANO, "ultimaAtualizacao": _agora_local_cg().strftime("%Y-%m-%dT%H:%M:%S"),
         "fonte": "Tesouro Nacional — Siconfi, Relatório Resumido da Execução Orçamentária (RREO), Anexo 3",
         "fonteUrl": "https://siconfi.tesouro.gov.br/",
         "entes": out}, ensure_ascii=False, indent=1), encoding="utf-8")

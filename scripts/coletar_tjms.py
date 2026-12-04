@@ -26,6 +26,9 @@ num único bloco de texto por linha. A estratégia:
      antes de tentar casar os termos de magistrado.
 """
 
+import sys as _sys_cg, pathlib as _pl_cg  # noqa: E401
+_sys_cg.path.insert(0, str(_pl_cg.Path(__file__).resolve().parent))
+from datas_cg import hoje as _hoje_cg, agora as _agora_cg, agora_local as _agora_local_cg  # noqa: E402,F401 — datas em Campo Grande
 import json, re, time
 from datetime import datetime
 from io import BytesIO
@@ -36,7 +39,7 @@ from pypdf import PdfReader
 
 ROOT = Path(__file__).parent.parent
 DADOS = ROOT / "dados"
-hoje = datetime.now().strftime("%Y-%m-%dT%H:%M:%S")
+hoje = _agora_local_cg().strftime("%Y-%m-%dT%H:%M:%S")
 
 BASE_URL = "https://www5.tjms.jus.br"
 PAGINA_LISTAGEM = f"{BASE_URL}/transparencia/resolucaoCNJ215/detalhamentoFolha.php"
@@ -67,7 +70,7 @@ COLUNAS_NUMERICAS = [
 
 
 def log(msg):
-    print(f"[{datetime.now().strftime('%H:%M:%S')}] {msg}")
+    print(f"[{_agora_local_cg().strftime('%H:%M:%S')}] {msg}")
 
 
 def salvar(nome, data):
@@ -203,7 +206,7 @@ def _mes_ord(mes_ref):
 def coletar_via_dadosjusbr():
     import csv, io, zipfile
     from datetime import date
-    hoje_d = date.today()
+    hoje_d = _hoje_cg()
     base = hoje_d.year * 12 + hoje_d.month - 1
     for k in range(0, 7):  # do mês corrente até 6 meses atrás
         ano, mes = divmod(base - k, 12)

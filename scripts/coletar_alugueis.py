@@ -18,6 +18,9 @@ alugar imóvel de doador é permitido, mas merece explicação sobre preço e es
 Gera dados/alugueis.json; cache das compras do PNCP em dados/alugueis_cache.json.
 """
 
+import sys as _sys_cg, pathlib as _pl_cg  # noqa: E401
+_sys_cg.path.insert(0, str(_pl_cg.Path(__file__).resolve().parent))
+from datas_cg import hoje as _hoje_cg, agora as _agora_cg, agora_local as _agora_local_cg  # noqa: E402,F401 — datas em Campo Grande
 import json, re, time, unicodedata
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta
@@ -32,7 +35,7 @@ DADOS = Path(__file__).parent.parent / "dados"
 SAIDA, CACHE = DADOS / "alugueis.json", DADOS / "alugueis_cache.json"
 API = "https://pncp.gov.br/api"
 H = {"User-Agent": "Mozilla/5.0 (CofreAbertoMS; +https://cofreabertoms.com.br)"}
-HOJE = date.today()
+HOJE = _hoje_cg()
 ANO = HOJE.year
 T0 = time.monotonic()
 LIMITE = 20 * 60  # o job tem 50 min; o PNCP leva ~9 s por página e cada repetição espera 30–60 s
@@ -306,7 +309,7 @@ def main():
     com_vinc = [a for a in lista_pref if a["vinculos"]] + [c for c in contr if c["locador"] and c["locador"]["vinculos"]]
 
     SAIDA.write_text(json.dumps({
-        "ano": ANO, "ultimaAtualizacao": datetime.now().strftime("%Y-%m-%dT%H:%M:%S"),
+        "ano": ANO, "ultimaAtualizacao": _agora_local_cg().strftime("%Y-%m-%dT%H:%M:%S"),
         "prefeitura": {"total": round(sum(a["valor"] for a in lista_pref), 2), "pagamentos": len(pag), "locadores": len(lista_pref),
                        "ate": datas[-1] if datas else None, "coleta": pref.get("ultimaAtualizacao"),
                        "fonte": "SIG-Transparência da Prefeitura de Campo Grande — despesas nas categorias de locação de imóveis",

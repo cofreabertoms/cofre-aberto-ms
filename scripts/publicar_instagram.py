@@ -19,6 +19,9 @@ Segredos do GitHub (Settings → Secrets and variables → Actions):
 Sem IG_TOKEN, não publica nada (só avisa). Grava o resultado em instagram/historico.json.
 """
 
+import sys as _sys_cg, pathlib as _pl_cg  # noqa: E401
+_sys_cg.path.insert(0, str(_pl_cg.Path(__file__).resolve().parent))
+from datas_cg import hoje as _hoje_cg, agora as _agora_cg, agora_local as _agora_local_cg  # noqa: E402,F401 — datas em Campo Grande
 import json, os, subprocess, sys, time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -276,7 +279,7 @@ def main():
     cont = chamar("POST", f"{uid}/media", token, media_type="CAROUSEL", children=",".join(filhos), caption=post["legenda"])["id"]
     mid = publicar_conteiner(uid, token, cont, post, hist, hist_f)
     link = chamar("GET", mid, token, fields="permalink").get("permalink")
-    hist["publicados"].append({"tema": post["tema"], "angulo": post.get("angulo"), "numero": post.get("numero"), "numeros": post.get("numeros"), "data": datetime.now().strftime("%Y-%m-%dT%H:%M:%S"), "imagens": post["imagens"],
+    hist["publicados"].append({"tema": post["tema"], "angulo": post.get("angulo"), "numero": post.get("numero"), "numeros": post.get("numeros"), "data": _agora_local_cg().strftime("%Y-%m-%dT%H:%M:%S"), "imagens": post["imagens"],
                                "id": mid, "link": link, "conta": eu.get("username")})
     hist_f.write_text(json.dumps(hist, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"✅ publicado no Instagram (@{eu.get('username')}): {link}")
@@ -308,7 +311,7 @@ def publicar_conteiner(uid, token, cont, post, hist, hist_f, espera=time.sleep, 
                 if n < 3:
                     espera(20)
     hist.setdefault("falhas", []).append({"tema": post.get("tema"), "angulo": post.get("angulo"),
-                                          "data": datetime.now().strftime("%Y-%m-%dT%H:%M:%S"), "motivo": motivo})
+                                          "data": _agora_local_cg().strftime("%Y-%m-%dT%H:%M:%S"), "motivo": motivo})
     hist_f.write_text(json.dumps(hist, ensure_ascii=False, indent=2), encoding="utf-8")
     sys.exit(f"❌ post não publicado: {motivo} — registrado; a base {post.get('tema')} fica fora do próximo horário")
 
@@ -342,7 +345,7 @@ def publicar_story(post, uid, token, eu, hist, hist_f, ap, espera=time.sleep):
     except Exception as e:
         print(f"⚠️ story não publicado: {e}")
         return None
-    hist["publicados"][-1].update({"story": post.get("story"), "storyId": sid, "storyEm": datetime.now().strftime("%Y-%m-%dT%H:%M:%S")})
+    hist["publicados"][-1].update({"story": post.get("story"), "storyId": sid, "storyEm": _agora_local_cg().strftime("%Y-%m-%dT%H:%M:%S")})
     hist_f.write_text(json.dumps(hist, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"✅ story publicado no Instagram (@{eu.get('username')}): id {sid}")
     return sid

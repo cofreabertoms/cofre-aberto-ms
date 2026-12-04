@@ -15,13 +15,16 @@ Roda no fim da coleta diária (depois de gerar_analises.py) e gera:
    página de Metodologia.
 """
 
+import sys as _sys_cg, pathlib as _pl_cg  # noqa: E401
+_sys_cg.path.insert(0, str(_pl_cg.Path(__file__).resolve().parent))
+from datas_cg import hoje as _hoje_cg, agora as _agora_cg, agora_local as _agora_local_cg  # noqa: E402,F401 — datas em Campo Grande
 import csv, io, json
 from datetime import date, datetime
 from pathlib import Path
 
 ROOT = Path(__file__).parent.parent
 DADOS = ROOT / "dados"
-HOJE = date.today()
+HOJE = _hoje_cg()
 import sys as _sys
 _sys.path.insert(0, str(Path(__file__).parent))
 from ano_ref import ano_referencia
@@ -516,7 +519,7 @@ def status_fontes():
         if dd is not None and dd > (8 if v is st.get("eleicoes") else 3) and v["nivel"] == "ok":  # TSE: o coletor refaz a cada 7 dias
             v["nivel"] = "atencao"
             v["mensagem"] = v["mensagem"] or "a coleta automática não atualizou esta fonte nos últimos dias"
-    saida = {"geradoEm": datetime.now().strftime("%Y-%m-%dT%H:%M:%S"), "fontes": st}
+    saida = {"geradoEm": _agora_local_cg().strftime("%Y-%m-%dT%H:%M:%S"), "fontes": st}
     (DADOS / "status_fontes.json").write_text(json.dumps(saida, ensure_ascii=False, indent=1), encoding="utf-8")
     return st
 

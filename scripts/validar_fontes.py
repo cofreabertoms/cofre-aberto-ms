@@ -27,6 +27,9 @@ site e aparece como divergência. O valor "mudou_na_fonte" só existe em registr
 Grava dados/validacao_fontes.json. Uma fonte fora do ar fica "indisponível" (nunca "confere").
 """
 
+import sys as _sys_cg, pathlib as _pl_cg  # noqa: E401
+_sys_cg.path.insert(0, str(_pl_cg.Path(__file__).resolve().parent))
+from datas_cg import hoje as _hoje_cg, agora as _agora_cg, agora_local as _agora_local_cg  # noqa: E402,F401 — datas em Campo Grande
 import json, os, random, re, sys, time, unicodedata
 from datetime import date, datetime
 from pathlib import Path
@@ -202,7 +205,7 @@ def v_obras():
     import coletar_governo_ms as g
     ob = J("obras.json")
     obras = ob.get("obras") or []
-    ano = int((ob.get("coleta") or ob.get("geradoEm") or str(date.today().year))[:4])
+    ano = int((ob.get("coleta") or ob.get("geradoEm") or str(_hoje_cg().year))[:4])
     fonte, falhou = {}, False
     try:
         for pag in range(1, 51):
@@ -274,8 +277,8 @@ def v_publicidade():
     pb = J("publicidade.json")
     ags = [a for a in pb.get("agencias") or [] if a.get("estado")]
     cred = J("governo_ms_credores.json")
-    ini = date(int(pb.get("ano") or date.today().year), 1, 1)
-    fim = date.fromisoformat((cred.get("ultimaAtualizacao") or (pb.get("estado") or {}).get("coleta") or date.today().isoformat())[:10])
+    ini = date(int(pb.get("ano") or _hoje_cg().year), 1, 1)
+    fim = date.fromisoformat((cred.get("ultimaAtualizacao") or (pb.get("estado") or {}).get("coleta") or _hoje_cg().isoformat())[:10])
     itens = []
     try:
         d = g.despesas_periodo("despesapordatacredores", ini, fim, 40000)
@@ -304,7 +307,7 @@ def v_publicidade():
         if not m:
             raise RuntimeError("token do formulário não encontrado")
         r = sess.post(base, timeout=240, data={"_token": m.group(1), "page": "1", "orderColumn": "dataempenho", "orderDirection": "DESC", "download": "json",
-                                               "periodo-inicio": ini.isoformat(), "periodo-fim": date.today().isoformat(), "orgao": "", "fornecedor": "",
+                                               "periodo-inicio": ini.isoformat(), "periodo-fim": _hoje_cg().isoformat(), "orgao": "", "fornecedor": "",
                                                "cpf_cnpj": "", "categoria": "88"})
         r.raise_for_status()
         linhas = r.json()
@@ -421,11 +424,11 @@ def v_emendas(n_emendas=30):
     idp = lambda x: f"{x['emenda']}|{_dig(x.get('doc')) or norm(x.get('favorecido'))}|{x['mes']}"
     valem = ja_conferidos_na_janela("emendas")
     emendas = sorted({x["emenda"] for x in pags})
-    random.seed(date.today().toordinal())
+    random.seed(_hoje_cg().toordinal())
     pendentes = [e for e in emendas if not all(idp(x) in valem for x in pags if x["emenda"] == e)]
     escolhidas = random.sample(pendentes, min(n_emendas, len(pendentes)))
     escolhidas += [e for e in sorted(set(emendas) - set(pendentes), key=lambda e: min(valem.get(idp(x), "") for x in pags if x["emenda"] == e))][:max(0, n_emendas - len(escolhidas))]
-    ano = str(em.get("ano") or date.today().year)
+    ano = str(em.get("ano") or _hoje_cg().year)
     itens, chamadas, motivos, dobro = [], 0, {}, []
     com_parte_total = set()
     for e in escolhidas:
@@ -524,8 +527,8 @@ def v_contratos_cg():
     import coletar_contratos_cg as cc
     d = J("prefeitura_contratos.json")
     cts = d.get("contratos") or []
-    ano = int(d.get("ano") or date.today().year)
-    fim = date.today() if ano == date.today().year else date(ano, 12, 31)
+    ano = int(d.get("ano") or _hoje_cg().year)
+    fim = _hoje_cg() if ano == _hoje_cg().year else date(ano, 12, 31)
     try:
         brutos = cc.consulta("/contratos/consulta", {"orderColumn": "contratos.data_inicio", "orderDirection": "DESC",
                                                       "periodo-inicio": f"{ano}-01-01", "periodo-fim": fim.isoformat(), "tipo": "", "orgao": "",
@@ -802,7 +805,7 @@ def _um_a_um(res, base, por_unidade, campos):
 
 def v_senado():
     s = J("senadores_ms.json")
-    d = get(f"https://adm.senado.gov.br/adm-dadosabertos/api/v1/senadores/despesas_ceaps/{s.get('ano') or date.today().year}", timeout=180)
+    d = get(f"https://adm.senado.gov.br/adm-dadosabertos/api/v1/senadores/despesas_ceaps/{s.get('ano') or _hoje_cg().year}", timeout=180)
     itens = []
     for p in s.get("senadores") or []:
         f = round(sum(float(x.get("valorReembolsado") or 0) for x in d if str(x.get("codSenador")) == str(p["id"])), 2) if d else None
@@ -920,7 +923,7 @@ def v_camara():
     incompletas = []
     for p in d.get("deputados") or []:
         # mês a mês, ordenado pela data: no ano inteiro a paginação repete, pula ou perde notas (com ou sem ordenação)
-        ult = 12 if int(d.get("ano") or 0) < date.today().year else date.today().month
+        ult = 12 if int(d.get("ano") or 0) < _hoje_cg().year else _hoje_cg().month
         todos, ok, motivo = ler_camara_deputado(p, d.get("ano"), ult)
         if not ok:  # regra de 03/12/2026: leitura incompleta = não verificado, com o motivo (não é divergência)
             incompletas.append({"deputado": p["nome"], "motivo": motivo})
@@ -1046,7 +1049,7 @@ def _amostra_governo(folha, n=100):
     gov = [p for p in folha if p.get("orgaoId") == "governo" and p.get("matricula")]
     if not gov:
         return [], {}
-    random.seed(date.today().toordinal())
+    random.seed(_hoje_cg().toordinal())
     por = {}
     for p in sorted(gov, key=lambda p: (p.get("orgaoSigla") or "", p["matricula"])):
         por.setdefault(p.get("orgaoSigla"), []).append(p)
@@ -1334,7 +1337,7 @@ def v_pncp(arquivo, chave_lista, rotulo, base, n=8):
     lst = d.get(chave_lista) if chave_lista else None
     if lst is None:
         lst = (d.get("pncp") or {}).get("lista") or []
-    random.seed(date.today().toordinal())
+    random.seed(_hoje_cg().toordinal())
     if n is None:
         escolhidos = lst
     else:  # amostra diária (semente = data): primeiro o que ainda não vale na janela de 30 dias (novo, alterado ou nunca sorteado)

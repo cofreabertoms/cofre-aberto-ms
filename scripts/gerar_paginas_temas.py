@@ -16,6 +16,9 @@ no formato em que as pessoas pesquisam e números atualizados a cada coleta:
 Tudo vem dos arquivos de dados/ já coletados. O sitemap é montado por gerar_sitemap.py.
 """
 
+import sys as _sys_cg, pathlib as _pl_cg  # noqa: E401
+_sys_cg.path.insert(0, str(_pl_cg.Path(__file__).resolve().parent))
+from datas_cg import hoje as _hoje_cg, agora as _agora_cg, agora_local as _agora_local_cg  # noqa: E402,F401 — datas em Campo Grande
 import json, re, sys
 from pathlib import Path
 
@@ -341,7 +344,7 @@ def _fim_mes(mm_aaaa):
 def termometro():
     """Quanto tempo cada órgão leva para publicar: dias desde o dado mais recente publicado x prazo esperado."""
     from datetime import date
-    hoje = HOJE if isinstance(HOJE, date) else date.today()
+    hoje = HOJE if isinstance(HOJE, date) else _hoje_cg()
     MES = {"jan": "01", "fev": "02", "mar": "03", "abr": "04", "mai": "05", "jun": "06", "jul": "07", "ago": "08", "set": "09", "out": "10", "nov": "11", "dez": "12"}
     linhas = []
 

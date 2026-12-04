@@ -14,6 +14,9 @@ nas votações nominais do plenário — o momento em que o voto de cada um fica
 Gera dados/votacoes.json; cache em dados/votacoes_cache.json.
 """
 
+import sys as _sys_cg, pathlib as _pl_cg  # noqa: E401
+_sys_cg.path.insert(0, str(_pl_cg.Path(__file__).resolve().parent))
+from datas_cg import hoje as _hoje_cg, agora as _agora_cg, agora_local as _agora_local_cg  # noqa: E402,F401 — datas em Campo Grande
 import json, re, sys, time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta
@@ -26,7 +29,7 @@ CACHE, SAIDA = DADOS / "votacoes_cache.json", DADOS / "votacoes.json"
 H = {"Accept": "application/json", "User-Agent": "Mozilla/5.0 (CofreAbertoMS; +https://cofreabertoms.com.br)"}
 CAM = "https://dadosabertos.camara.leg.br/api/v2"
 SEN = "https://legis.senado.leg.br/dadosabertos"
-HOJE = date.today()
+HOJE = _hoje_cg()
 ANO = HOJE.year
 T0 = time.monotonic()
 LIMITE = 9 * 60  # a API da Câmara às vezes fica muito lenta: passou disso, para de ler votações novas e usa o cache
@@ -183,7 +186,7 @@ def main():
     if not cam and not sen:
         print("❌ sem votações — arquivo mantido")
         sys.exit(1)
-    SAIDA.write_text(json.dumps({"ano": ANO, "ultimaAtualizacao": datetime.now().strftime("%Y-%m-%dT%H:%M:%S"),
+    SAIDA.write_text(json.dumps({"ano": ANO, "ultimaAtualizacao": _agora_local_cg().strftime("%Y-%m-%dT%H:%M:%S"),
                                  "fonte": "Câmara dos Deputados (dadosabertos.camara.leg.br) e Senado Federal (legis.senado.leg.br) — votações nominais do plenário",
                                  "parlamentares": cam + sen, "quadroCamara": quadro, "quadroSenado": quadro_sen},
                                 ensure_ascii=False, indent=1), encoding="utf-8")

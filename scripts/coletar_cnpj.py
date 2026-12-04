@@ -15,6 +15,9 @@ Usado por gerar_auditoria.py.
 Uso:  python3 scripts/coletar_cnpj.py [limite_de_consultas]
 """
 
+import sys as _sys_cg, pathlib as _pl_cg  # noqa: E401
+_sys_cg.path.insert(0, str(_pl_cg.Path(__file__).resolve().parent))
+from datas_cg import hoje as _hoje_cg, agora as _agora_cg, agora_local as _agora_local_cg  # noqa: E402,F401 — datas em Campo Grande
 import json, re, sys, time
 from datetime import date, datetime, timedelta
 from pathlib import Path
@@ -135,7 +138,7 @@ def resumir(d):
             "socios": [{"nome": q.get("nome_socio"), "qualificacao": q.get("qualificacao_socio"),
                         "entrada": q.get("data_entrada_sociedade"),
                         "cpf": re.sub(r"\D", "", str(q.get("cnpj_cpf_do_socio") or ""))[:6] or None} for q in d.get("qsa") or []],
-            "consultadoEm": date.today().isoformat()}
+            "consultadoEm": _hoje_cg().isoformat()}
 
 
 def consultar(c):
@@ -146,7 +149,7 @@ def consultar(c):
                 if r.status_code == 200:
                     return resumir(r.json())
                 if r.status_code in (400, 404):
-                    return {"naoEncontrado": True, "consultadoEm": date.today().isoformat()}
+                    return {"naoEncontrado": True, "consultadoEm": _hoje_cg().isoformat()}
                 if r.status_code == 429:
                     time.sleep(10 * (t + 1))
                     continue
@@ -163,7 +166,7 @@ def main():
     except Exception:
         cache = {}
     alvo = cnpjs_alvo()
-    hoje = date.today()
+    hoje = _hoje_cg()
     # novos primeiro, depois os vencidos e os consultados antes de o endereço ser guardado (sem "cep")
     novos_ = [c for c in alvo if c not in cache]
     velhos = [c for c in alvo if c in cache and ((hoje - date.fromisoformat(cache[c].get("consultadoEm", "2000-01-01"))) > VALIDADE
@@ -201,7 +204,7 @@ def main():
         else:
             arq.unlink(missing_ok=True)
     print(f"✅ cnpj_cache.json — {novos} consultados, {falhas} falhas, {len(cache)} no cache "
-          f"({CACHE.stat().st_size // 1024} KB) · {datetime.now():%H:%M}")
+          f"({CACHE.stat().st_size // 1024} KB) · {_agora_local_cg():%H:%M}")
 
 
 if __name__ == "__main__":

@@ -17,6 +17,9 @@ dados/licitacoes_governo_cache.json; gera dados/governo_ms_licitacoes.json.
 Uso: python3 scripts/coletar_licitacoes_governo.py [limite_de_compras_novas]
 """
 
+import sys as _sys_cg, pathlib as _pl_cg  # noqa: E401
+_sys_cg.path.insert(0, str(_pl_cg.Path(__file__).resolve().parent))
+from datas_cg import hoje as _hoje_cg, agora as _agora_cg, agora_local as _agora_local_cg  # noqa: E402,F401 — datas em Campo Grande
 import json, sys, time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta
@@ -29,7 +32,7 @@ CACHE = DADOS / "licitacoes_governo_cache.json"
 SAIDA = DADOS / "governo_ms_licitacoes.json"
 API = "https://pncp.gov.br/api"
 UA = {"User-Agent": "Mozilla/5.0 (CofreAbertoMS; +https://cofreabertoms.com.br)"}
-HOJE = date.today()
+HOJE = _hoje_cg()
 ANO = HOJE.year
 MODALIDADES = {4: "Concorrência eletrônica", 5: "Concorrência presencial", 6: "Pregão eletrônico", 7: "Pregão presencial",
                8: "Dispensa", 9: "Inexigibilidade", 12: "Credenciamento"}
@@ -163,7 +166,7 @@ def main():
         d["estimado"] += c.get("estimado") or 0
         d["homologado"] += c.get("homologado") or 0
     SAIDA.write_text(json.dumps({
-        "ano": ANO, "ultimaAtualizacao": datetime.now().strftime("%Y-%m-%dT%H:%M:%S"),
+        "ano": ANO, "ultimaAtualizacao": _agora_local_cg().strftime("%Y-%m-%dT%H:%M:%S"),
         "fonte": "Portal Nacional de Contratações Públicas (PNCP) — órgãos da esfera estadual de MS",
         "total": len(lst), "homologadas": sum(1 for c in lst if c.get("homologado")),
         "comResultado": sum(1 for c in lst if (c.get("res") or {}).get("vencedores")),

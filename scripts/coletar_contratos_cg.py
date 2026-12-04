@@ -22,6 +22,9 @@ não são compras: ficam fora dos totais de "contratos de compras e serviços"
 Uso:  python3 scripts/coletar_contratos_cg.py
 """
 
+import sys as _sys_cg, pathlib as _pl_cg  # noqa: E401
+_sys_cg.path.insert(0, str(_pl_cg.Path(__file__).resolve().parent))
+from datas_cg import hoje as _hoje_cg, agora as _agora_cg, agora_local as _agora_local_cg  # noqa: E402,F401 — datas em Campo Grande
 import json, re, sys, unicodedata
 from datetime import date, datetime
 from pathlib import Path
@@ -35,7 +38,7 @@ ROOT = Path(__file__).parent.parent
 SAIDA = ROOT / "dados" / "prefeitura_contratos.json"
 BASE = "https://sig-transparencia.campogrande.ms.gov.br"
 ANO = ano_referencia()
-HOJE = date.today()
+HOJE = _hoje_cg()
 NAO_COMPRA = {"DIVIDA", "DÍVIDA", "DEMANDA JUDICIAL"}
 
 
@@ -219,7 +222,7 @@ def main():
         "comVencedor": sum(1 for l in licitacoes if l["vencedores"]),
         "contratosComCnpj": sum(1 for c in contratos if c["cnpj"]),
     }
-    out = {"ano": ANO, "ultimaAtualizacao": datetime.now().isoformat(timespec="seconds"),
+    out = {"ano": ANO, "ultimaAtualizacao": _agora_local_cg().isoformat(timespec="seconds"),
            "fonte": BASE + "/contratos/consulta", "fonteLicitacoes": BASE + "/licitacoes/consulta",
            "resumo": resumo, "fornecedores": fornecedores[:500], "contratos": contratos, "licitacoes": licitacoes}
     SAIDA.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")

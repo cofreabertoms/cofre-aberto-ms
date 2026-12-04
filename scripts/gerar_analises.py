@@ -24,6 +24,9 @@ Gera, a partir dos JSONs já coletados:
    receber por e-mail via serviço de RSS→e-mail.
 """
 
+import sys as _sys_cg, pathlib as _pl_cg  # noqa: E401
+_sys_cg.path.insert(0, str(_pl_cg.Path(__file__).resolve().parent))
+from datas_cg import hoje as _hoje_cg, agora as _agora_cg, agora_local as _agora_local_cg  # noqa: E402,F401 — datas em Campo Grande
 import hashlib, json, re, unicodedata
 from datetime import date, datetime
 from email.utils import format_datetime
@@ -167,7 +170,7 @@ def gerar_conexoes(lista):
         })
     conexoes.sort(key=lambda c: (-c["numPagadores"], -c["total"]))
     salvar("conexoes_fornecedores.json", {
-        "ultimaAtualizacao": datetime.now().strftime("%Y-%m-%dT%H:%M:%S"),
+        "ultimaAtualizacao": _agora_local_cg().strftime("%Y-%m-%dT%H:%M:%S"),
         "ano": ANO,
         "nota": ("Empresas que receberam de dois ou mais pagadores públicos de MS em "
                  f"{ANO}. Um fornecedor em comum NÃO indica irregularidade — companhias "
@@ -222,11 +225,11 @@ def gerar_evolucao(lista):
             "cotaAnual": (v.get("verbaIndenizatoria") or {}).get(f"cotaAnual{ANO}"),
         })
     salvar("evolucao_mensal.json", {
-        "ultimaAtualizacao": datetime.now().strftime("%Y-%m-%dT%H:%M:%S"),
+        "ultimaAtualizacao": _agora_local_cg().strftime("%Y-%m-%dT%H:%M:%S"),
         "ano": ANO, "anoAnterior": ANO - 1,
-        "mesAtual": date.today().month,
+        "mesAtual": _hoje_cg().month,
         # último mês já fechado do ano de referência (dez se o ano já virou no calendário)
-        "mesFechado": 12 if ANO < date.today().year else max(1, date.today().month - 1),
+        "mesFechado": 12 if ANO < _hoje_cg().year else max(1, _hoje_cg().month - 1),
         "nota": ("Valores por mês de competência da despesa. Deputados federais e senadores: "
                  "notas da CEAP/CEAPS; deputados estaduais: CEAP da ALEMS; vereadores de CG: "
                  "verba indenizatória declarada (Atos 027/028), sem histórico de anos anteriores."),
@@ -238,7 +241,7 @@ def gerar_evolucao(lista):
 # 3. Feeds RSS
 # ------------------------------------------------------------------
 def rss(titulo, link, descricao, itens):
-    agora = format_datetime(datetime.now().astimezone())
+    agora = format_datetime(_agora_cg())
     xml = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>',
            f"<title>{escape(titulo)}</title>", f"<link>{escape(link)}</link>",
@@ -293,7 +296,7 @@ def gerar_feeds(lista):
         "Cofre Aberto MS — novas notas fiscais de políticos de MS", PAINEL,
         "Notas fiscais mais recentes de vereadores de Campo Grande, deputados estaduais, deputados federais e senadores de MS.",
         geral[:150]), encoding="utf-8")
-    salvar("feeds/index.json", {"ultimaAtualizacao": datetime.now().strftime("%Y-%m-%dT%H:%M:%S"),
+    salvar("feeds/index.json", {"ultimaAtualizacao": _agora_local_cg().strftime("%Y-%m-%dT%H:%M:%S"),
                                 "geral": "dados/feeds/todas.xml", "parlamentares": indice})
     print(f"✅ feeds RSS: {len(indice)} parlamentares + geral")
 

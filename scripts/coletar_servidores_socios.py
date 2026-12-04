@@ -13,6 +13,9 @@ Só entram servidores ativos (aposentados e pensionistas podem ser sócios
 livremente). Gera dados/servidores_socios.json, usado por gerar_auditoria.py.
 """
 
+import sys as _sys_cg, pathlib as _pl_cg  # noqa: E401
+_sys_cg.path.insert(0, str(_pl_cg.Path(__file__).resolve().parent))
+from datas_cg import hoje as _hoje_cg, agora as _agora_cg, agora_local as _agora_local_cg  # noqa: E402,F401 — datas em Campo Grande
 import json, re, sys, time, unicodedata
 from datetime import date, datetime
 from pathlib import Path
@@ -23,7 +26,7 @@ ROOT = Path(__file__).parent.parent
 DADOS = ROOT / "dados"
 UA = {"User-Agent": "Mozilla/5.0 (CofreAbertoMS; +https://cofreabertoms.com.br)"}
 FOLHA = "https://gw.sgi.ms.gov.br/d0125/transpfolhadepagamento/v1"
-ANO = date.today().year
+ANO = _hoje_cg().year
 
 
 
@@ -140,7 +143,7 @@ def main():
         print(f"❌ folha do Estado com só {len(linhas)} registros — arquivo mantido")
         sys.exit(1)
     (DADOS / "servidores_socios.json").write_text(json.dumps({
-        "ultimaAtualizacao": datetime.now().strftime("%Y-%m-%dT%H:%M:%S"), "mesFolha": mes, "registrosFolha": len(linhas),
+        "ultimaAtualizacao": _agora_local_cg().strftime("%Y-%m-%dT%H:%M:%S"), "mesFolha": mes, "registrosFolha": len(linhas),
         "sociosComCpf": len(socios), "achados": achados, "acumulos": acumulos}, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"✅ servidores_socios.json — folha {mes} ({len(linhas)} registros) × {len(socios)} sócios: {len(achados)} servidores ativos sócios")
 

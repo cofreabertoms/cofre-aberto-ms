@@ -20,6 +20,9 @@ anterior, ficam em "pendentes" (o ICP mostra) e entram primeiro na próxima cole
 Uso: python3 scripts/coletar_aditivos_cg.py [limite_de_paginas]
 """
 
+import sys as _sys_cg, pathlib as _pl_cg  # noqa: E401
+_sys_cg.path.insert(0, str(_pl_cg.Path(__file__).resolve().parent))
+from datas_cg import hoje as _hoje_cg, agora as _agora_cg, agora_local as _agora_local_cg  # noqa: E402,F401 — datas em Campo Grande
 import html, json, os, re, sys, time
 from datetime import date, datetime, timedelta
 from pathlib import Path
@@ -70,11 +73,11 @@ def detalhe(reg):
             "valorContrato": num(campo(t, "Valor do Contrato", ["Valor Total"])),
             "valorTotal": num(campo(t, "Valor Total", ["Valor Empenhado"])),
             "pago": num(campo(t, "Valor Pago", ["Quantidade de Aditivos", "Valor a Executar"])),
-            "aditivos": [a for a in adit if a is not None], "consultadoEm": date.today().isoformat()}
+            "aditivos": [a for a in adit if a is not None], "consultadoEm": _hoje_cg().isoformat()}
 
 
 def gravar(cache, pendentes=0, motivo=None):
-    ARQ.write_text(json.dumps({"ultimaAtualizacao": datetime.now().strftime("%Y-%m-%dT%H:%M:%S"),
+    ARQ.write_text(json.dumps({"ultimaAtualizacao": _agora_local_cg().strftime("%Y-%m-%dT%H:%M:%S"),
                                "fonte": "SIG-Transparência da Prefeitura de Campo Grande — detalhe de cada contrato",
                                "pendentes": pendentes, "motivoPendentes": motivo,
                                "contratos": cache}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
@@ -87,7 +90,7 @@ def main():
         cache = json.load(open(ARQ, encoding="utf-8")).get("contratos", {})
     except Exception:
         cache = {}
-    hoje = date.today()
+    hoje = _hoje_cg()
     brutos = consulta("/contratos/consulta", {"orderColumn": "contratos.data_inicio", "orderDirection": "DESC",
                                               "periodo-inicio": f"{hoje.year - 5}-01-01", "periodo-fim": hoje.isoformat()})
     alvo = [x for x in brutos if (x.get("descr_situacao") or "").strip() in ATIVOS and (x.get("descr_tipo") or "").strip().upper() not in NAO_COMPRA
