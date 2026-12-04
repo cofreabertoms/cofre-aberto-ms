@@ -1055,6 +1055,10 @@ def coletar_dep_estaduais():
             "totalNotasFiscais": len(gastos["notas"]),
         })
 
+    # 04/12/2026: o site novo da ALEMS não tem página de perfil de deputado — o endereço antigo (/Deputados/Visualizar/N) dá 404
+    for d in deps:
+        if "/Deputados/Visualizar/" in str(d.get("urlPerfil") or ""):
+            d.pop("urlPerfil", None)
     data = {
         **dados_ant,
         "ano": ANO,
