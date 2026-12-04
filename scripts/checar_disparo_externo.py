@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Cofre Aberto MS — saúde do disparo externo da coleta (Cloudflare Worker). Usado pela vistoria da manhã.
 Imprime uma linha por item: ✅ / ⚠️. Código 1 se houver aviso. Só leitura (gh api)."""
+import sys as _sys_cg, pathlib as _pl_cg  # noqa: E401
+_sys_cg.path.insert(0, str(_pl_cg.Path(__file__).resolve().parent))
+from datas_cg import hoje as _hoje_cg, agora as _agora_cg, agora_local as _agora_local_cg  # noqa: E402,F401 — datas em Campo Grande
 import json, subprocess, sys
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -12,7 +15,7 @@ vence = cfg.get("tokenVenceEm")
 if not vence:
     avisos.append("⚠️ disparo externo: data de vencimento do token não informada (config/disparo_externo.json → tokenVenceEm)")
 else:
-    faltam = (date.fromisoformat(vence) - date.today()).days
+    faltam = (date.fromisoformat(vence) - _hoje_cg()).days
     if faltam < 0:
         avisos.append(f"⚠️ disparo externo: o token GH_TOKEN VENCEU em {vence} — a coleta principal não está sendo disparada; renove")
     elif faltam <= int(cfg.get("avisarDiasAntes") or 30):

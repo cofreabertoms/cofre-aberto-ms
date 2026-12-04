@@ -18,6 +18,9 @@ Gera dados/shows.json; cache em dados/shows_cache.json (contratação já lida n
 são relidas para pegar o valor homologado e a empresa).
 """
 
+import sys as _sys_cg, pathlib as _pl_cg  # noqa: E401
+_sys_cg.path.insert(0, str(_pl_cg.Path(__file__).resolve().parent))
+from datas_cg import hoje as _hoje_cg, agora as _agora_cg, agora_local as _agora_local_cg  # noqa: E402,F401 — datas em Campo Grande
 import json, re, sys, time, unicodedata
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta
@@ -33,7 +36,7 @@ SAIDA, CACHE = DADOS / "shows.json", DADOS / "shows_cache.json"
 API = "https://pncp.gov.br/api"
 ENTES = "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/entes"
 H = {"User-Agent": "Mozilla/5.0 (CofreAbertoMS; +https://cofreabertoms.com.br)"}
-HOJE = date.today()
+HOJE = _hoje_cg()
 ANO = HOJE.year
 T0 = time.monotonic()
 LIMITE = 11 * 60
@@ -363,7 +366,7 @@ def main():
         print("❌ sem dados novos — arquivo mantido")
         sys.exit(1)
     SAIDA.write_text(json.dumps({
-        "ano": ANO, "ultimaAtualizacao": datetime.now().strftime("%Y-%m-%dT%H:%M:%S"),
+        "ano": ANO, "ultimaAtualizacao": _agora_local_cg().strftime("%Y-%m-%dT%H:%M:%S"),
         "fonte": "Portal Nacional de Contratações Públicas (PNCP) — inexigibilidades do art. 74, II da Lei 14.133/2021 (profissional do setor artístico) em MS",
         "fonteUrl": "https://pncp.gov.br/",
         "totalShows": len(shows), "valorShows": round(sum(x["valor"] for x in shows), 2),

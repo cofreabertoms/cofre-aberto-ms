@@ -19,6 +19,9 @@ Os doadores ficam guardados pelo nome e pelos 6 dígitos do meio do CPF (o trech
 Receita já publica no quadro de sócios), não pelo CPF inteiro; e só os de quem tem mandato hoje.
 """
 
+import sys as _sys_cg, pathlib as _pl_cg  # noqa: E401
+_sys_cg.path.insert(0, str(_pl_cg.Path(__file__).resolve().parent))
+from datas_cg import hoje as _hoje_cg, agora as _agora_cg, agora_local as _agora_local_cg  # noqa: E402,F401 — datas em Campo Grande
 import csv, io, json, re, sys, time, unicodedata, zipfile
 from datetime import datetime
 from pathlib import Path
@@ -148,7 +151,7 @@ def main():
     if "--se-velho" in sys.argv:  # no robô diário: o TSE só muda com retificações, basta 1 vez por semana
         try:
             ult = json.load(open(DADOS / "tse_campanhas.json", encoding="utf-8"))["ultimaAtualizacao"]
-            if (datetime.now() - datetime.fromisoformat(ult)).days < 7:
+            if (_agora_local_cg() - datetime.fromisoformat(ult)).days < 7:
                 print(f"  tse_campanhas.json de {ult[:10]} — ainda vale (refaz a cada 7 dias)")
                 return
         except Exception:
@@ -342,7 +345,7 @@ def main():
                 x["valor"] += v[1]
                 x["candidatos"].append(d["urna"].title())
     (DADOS / "eleicoes.json").write_text(json.dumps({
-        "ultimaAtualizacao": datetime.now().strftime("%Y-%m-%dT%H:%M:%S"),
+        "ultimaAtualizacao": _agora_local_cg().strftime("%Y-%m-%dT%H:%M:%S"),
         "fonte": "TSE — Portal de Dados Abertos (candidaturas, bens declarados e prestação de contas)",
         "eleitos2026": sorted(eleitos, key=lambda x: ("GDSF".find(x["cargo"][0]), -x["receitas"])),
         "atuais": atuais,
@@ -354,7 +357,7 @@ def main():
         print(f"❌ só {len(saida)} parlamentares encontrados no TSE — arquivo mantido")
         sys.exit(1)
     (DADOS / "tse_campanhas.json").write_text(json.dumps({
-        "ultimaAtualizacao": datetime.now().strftime("%Y-%m-%dT%H:%M:%S"),
+        "ultimaAtualizacao": _agora_local_cg().strftime("%Y-%m-%dT%H:%M:%S"),
         "fonte": "TSE — Portal de Dados Abertos (prestação de contas eleitorais de candidatos)",
         "naoEncontrados": faltam, "candidatosMS": len(pessoas), "sobrenomes": sobrenomes, "parlamentares": saida}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"✅ tse_campanhas.json — {len(saida)} parlamentares; sem correspondência no TSE: {', '.join(faltam) or 'nenhum'}")

@@ -14,6 +14,9 @@ Para cada órgão diz também a situação: publica diárias, declara zero, ou n
 publica nada. Gera dados/diarias_comparacao.json (aba Governo MS do painel).
 """
 
+import sys as _sys_cg, pathlib as _pl_cg  # noqa: E401
+_sys_cg.path.insert(0, str(_pl_cg.Path(__file__).resolve().parent))
+from datas_cg import hoje as _hoje_cg, agora as _agora_cg, agora_local as _agora_local_cg  # noqa: E402,F401 — datas em Campo Grande
 import json
 from datetime import datetime
 
@@ -79,7 +82,7 @@ def main():
                        "detalhe": f"diárias de vereadores em {com} de {cidades} câmaras com dados"})
 
     orgaos.sort(key=lambda o: -(o["total"] or 0))
-    salvar("diarias_comparacao.json", {"ano": ANO, "ultimaAtualizacao": datetime.now().strftime("%Y-%m-%dT%H:%M:%S"),
+    salvar("diarias_comparacao.json", {"ano": ANO, "ultimaAtualizacao": _agora_local_cg().strftime("%Y-%m-%dT%H:%M:%S"),
                                        "nota": "Valores pagos no ano segundo o que cada órgão publica. Deputados federais e senadores não recebem diárias: as viagens entram na cota parlamentar.",
                                        "orgaos": orgaos})
     print("✅ diarias_comparacao.json — " + ", ".join(f"{o['orgao']}: R$ {o['total']:,.0f} ({o['situacao']})" for o in orgaos))

@@ -15,6 +15,9 @@ recebeu do Estado no ano — na prática, publicidade, já que é o serviço des
 Gera dados/publicidade.json.
 """
 
+import sys as _sys_cg, pathlib as _pl_cg  # noqa: E401
+_sys_cg.path.insert(0, str(_pl_cg.Path(__file__).resolve().parent))
+from datas_cg import hoje as _hoje_cg, agora as _agora_cg, agora_local as _agora_local_cg  # noqa: E402,F401 — datas em Campo Grande
 import json, re
 from datetime import datetime
 from pathlib import Path
@@ -101,11 +104,11 @@ def main():
         a["orgaosPrefeitura"] = sorted(([o, round(v, 2)] for o, v in a["orgaosPrefeitura"].items()), key=lambda t: -t[1])
         lista.append(a)
     lista.sort(key=lambda a: -a["total"])
-    ano = pref.get("ano") or datetime.now().year
+    ano = pref.get("ano") or _agora_local_cg().year
     meses = [{"mes": f"{ano}-{i:02d}", "rotulo": MESES[i - 1], "valor": round(por_mes.get(f"{ano}-{i:02d}", 0), 2)} for i in range(1, 13)]
     datas = sorted(r.get("data") for r in pref.get("despesas") or [] if r.get("data"))
     (DADOS / "publicidade.json").write_text(json.dumps({
-        "ano": ano, "geradoEm": datetime.now().strftime("%Y-%m-%dT%H:%M:%S"),
+        "ano": ano, "geradoEm": _agora_local_cg().strftime("%Y-%m-%dT%H:%M:%S"),
         "estado": {"total": round(sum(a["estado"] for a in lista), 2), "agencias": sum(1 for a in lista if a["estado"]),
                    "coleta": carregar("governo_ms.json").get("ultimaAtualizacao"),
                    "fonte": "Portal da Transparência do Estado de MS — despesas por credor (pagamentos do ano)"},

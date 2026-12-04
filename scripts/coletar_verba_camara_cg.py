@@ -41,6 +41,9 @@ cooperativo de ~30s; se ultrapassado, o item é pulado nesta execução e
 tentado de novo na próxima (não atualiza o hash no cache).
 """
 
+import sys as _sys_cg, pathlib as _pl_cg  # noqa: E401
+_sys_cg.path.insert(0, str(_pl_cg.Path(__file__).resolve().parent))
+from datas_cg import hoje as _hoje_cg, agora as _agora_cg, agora_local as _agora_local_cg  # noqa: E402,F401 — datas em Campo Grande
 import hashlib, json, os, re, sys, threading, time, unicodedata
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, date
@@ -82,7 +85,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from ano_ref import ano_referencia
 ANO = ano_referencia()  # vira em 1º de fevereiro (scripts/ano_ref.py)
 ANO_STR = str(ANO)
-hoje = datetime.now().strftime("%Y-%m-%dT%H:%M:%S")
+hoje = _agora_local_cg().strftime("%Y-%m-%dT%H:%M:%S")
 
 BASE_URL = "http://45.225.6.93:8079/transparencia"
 HEADERS_AJAX = {
@@ -102,7 +105,7 @@ MESES_NUM = {"janeiro": "01", "fevereiro": "02", "marco": "03", "março": "03", 
              "setembro": "09", "outubro": "10", "novembro": "11", "dezembro": "12",
              "feverero": "02", "punho": "06"}
 
-def log(msg): print(f"[{datetime.now().strftime('%H:%M:%S')}] {msg}")
+def log(msg): print(f"[{_agora_local_cg().strftime('%H:%M:%S')}] {msg}")
 
 # ============================================================
 # DECODIFICAÇÃO E PARSING DO TEXTO DO PDF
@@ -768,13 +771,13 @@ def coletar_verba_indenizatoria():
                 continue
             cache[chave_cache(alvo)] = {
                 "nome": nome, "ato": ato, "sha256": extra, "parser": PARSER_VERSAO, "dupla": bool(alvo.get("_dupla")),
-                "processadoEm": datetime.now().strftime("%Y-%m-%dT%H:%M:%S"),
+                "processadoEm": _agora_local_cg().strftime("%Y-%m-%dT%H:%M:%S"),
             }
             cache_mudou = True
 
     try:  # manifesto dos PDFs: o que foi baixado hoje, com hash (prova de qual documento foi lido)
         man = json.load(open(MANIFESTO_PDFS, encoding="utf-8")) if MANIFESTO_PDFS.exists() else {}
-        agora = datetime.now().strftime("%Y-%m-%dT%H:%M:%S")
+        agora = _agora_local_cg().strftime("%Y-%m-%dT%H:%M:%S")
         for alvo in alvos:
             sha = alvo.get("_sha256")
             if not sha:
@@ -829,7 +832,7 @@ def data_valida(data_br):
         d, m, a = (int(x) for x in data_br.split("/"))
         if a != int(ANO_STR):
             return False
-        return date(a, m, d) <= date.today()
+        return date(a, m, d) <= _hoje_cg()
     except (ValueError, TypeError):
         return False
 
@@ -968,7 +971,7 @@ def mesclar_dados(resultado_extraido):
         if VERIFICADO_SEM_MUDANCA and ARQUIVO_CAMARA.exists():
             # nada novo, mas o portal foi consultado: registra a verificação (o painel e o termômetro mostram "verificado em")
             atual = json.load(open(ARQUIVO_CAMARA, encoding="utf-8"))
-            atual["ultimaVerificacao"] = datetime.now().strftime("%Y-%m-%dT%H:%M:%S")
+            atual["ultimaVerificacao"] = _agora_local_cg().strftime("%Y-%m-%dT%H:%M:%S")
             json.dump(atual, open(ARQUIVO_CAMARA, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
             log(" ✅ PDFs conferidos, sem mudança — verificação registrada")
             return
@@ -1111,7 +1114,7 @@ def mesclar_dados(resultado_extraido):
             (v.get("verbaIndenizatoria") or {}).get(f"gastoPago{ANO_STR}") or 0
             for v in atual["vereadores"]), 2)
         atual["fonte"] = re.sub(r",\s*(atualizado em\s*)?\d{2}/\d{2}/\d{4}\.?$", "", atual.get("fonte", "")).rstrip(". ") + \
-            f", atualizado em {datetime.now().strftime('%d/%m/%Y')}."
+            f", atualizado em {_agora_local_cg().strftime('%d/%m/%Y')}."
         json.dump(atual, open(ARQUIVO_CAMARA, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
         log(f"✅ camara_municipal.json atualizado — {vereadores_atualizados} vereadores, {total_notas_novas} notas fiscais novas")
     else:
@@ -1148,7 +1151,7 @@ def _valor_fiorilli(v):
 def baixar_folha_servidores():
     sessao = requests.Session()
     sessao.headers.update({"User-Agent": HEADERS_AJAX["User-Agent"]})
-    hoje_d = date.today()
+    hoje_d = _hoje_cg()
     for k in range(0, 4):
         ano, mes = divmod(hoje_d.year * 12 + hoje_d.month - 1 - k, 12)
         mes += 1
@@ -1264,7 +1267,7 @@ def coletar_diarias_camara():
     log("Verificando diárias publicadas — Câmara Municipal de Campo Grande...")
     sessao = requests.Session()
     sessao.headers.update({"User-Agent": HEADERS_AJAX["User-Agent"]})
-    ano = date.today().year if date.today().month >= 2 else date.today().year - 1
+    ano = _hoje_cg().year if _hoje_cg().month >= 2 else _hoje_cg().year - 1
     registros, respondeu = [], False
     for param in (f"Ano={ano}&ConectarExercicio={ano}", f"Exercicio={ano}"):
         url = (f"{BASE_URL}/VersaoJson/Despesas/?Listagem=Diarias&DiaInicioPeriodo=01&MesInicialPeriodo=01"
@@ -1288,7 +1291,7 @@ def coletar_diarias_camara():
         f["valor"] += _valor_fiorilli(d.get("VALOR"))
         f["quantidade"] += 1
     atual = json.load(open(ARQUIVO_CAMARA, encoding="utf-8"))
-    atual["diarias"] = {"ano": ano, "verificadoEm": datetime.now().isoformat(timespec="seconds"),
+    atual["diarias"] = {"ano": ano, "verificadoEm": _agora_local_cg().isoformat(timespec="seconds"),
                         "registros": len(registros), "total": round(sum(f["valor"] for f in por.values()), 2),
                         "favorecidos": sorted(({**f, "valor": round(f["valor"], 2)} for f in por.values()), key=lambda f: -f["valor"])[:50],
                         "fonte": f"{BASE_URL}/ (Despesas → Diárias)"}

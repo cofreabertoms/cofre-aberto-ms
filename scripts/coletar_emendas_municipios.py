@@ -21,6 +21,9 @@ Gera dados/emendas_municipios.json com, para o ano de referência (mês do pagam
 Uso:  python3 scripts/coletar_emendas_municipios.py [caminho_do_zip]
 """
 
+import sys as _sys_cg, pathlib as _pl_cg  # noqa: E401
+_sys_cg.path.insert(0, str(_pl_cg.Path(__file__).resolve().parent))
+from datas_cg import hoje as _hoje_cg, agora as _agora_cg, agora_local as _agora_local_cg  # noqa: E402,F401 — datas em Campo Grande
 import csv, io, json, re, sys, unicodedata, zipfile
 from datetime import datetime
 from pathlib import Path
@@ -227,7 +230,7 @@ def main():
     for f in fav:
         f["autores"] = pares(f["autores"], "autor")
 
-    out = {"ano": ANO, "ultimaAtualizacao": datetime.now().isoformat(timespec="seconds"), "fonte": URL,
+    out = {"ano": ANO, "ultimaAtualizacao": _agora_local_cg().isoformat(timespec="seconds"), "fonte": URL,
            "mesMaisRecente": f"{ultimo_mes[4:]}/{ultimo_mes[:4]}" if ultimo_mes else None,
            "totalMS": round(total_ms, 2), "pagamentos": pag_ms, "totalMunicipios": len(lista_m),
            "municipios": lista_m, "autores": lista_a, "favorecidos": fav,

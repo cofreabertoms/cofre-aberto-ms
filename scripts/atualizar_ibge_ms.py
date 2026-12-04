@@ -17,6 +17,9 @@ população (em geral em agosto) ou nova malha.
     python3 scripts/atualizar_ibge_ms.py
 """
 
+import sys as _sys_cg, pathlib as _pl_cg  # noqa: E401
+_sys_cg.path.insert(0, str(_pl_cg.Path(__file__).resolve().parent))
+from datas_cg import hoje as _hoje_cg, agora as _agora_cg, agora_local as _agora_local_cg  # noqa: E402,F401 — datas em Campo Grande
 import json, math, sys, urllib.request
 from datetime import date
 from pathlib import Path
@@ -159,7 +162,7 @@ def main():
     saida = {
         "fonte": "IBGE — malha municipal (API de malhas, qualidade intermediária) e população residente estimada (tabela 6579)",
         "urls": {"malha": URL_MALHA, "municipios": URL_MUN, "populacao": URL_POP},
-        "baixadoEm": date.today().isoformat(), "anoPopulacao": ano_pop,
+        "baixadoEm": _hoje_cg().isoformat(), "anoPopulacao": ano_pop,
         "viewBox": f"0 0 {LARGURA} {math.ceil(altura)}",
         "pontosOriginais": len(todos), "pontosSimplificados": sum(len(v) for v in simples.values()),
         "municipios": municipios,

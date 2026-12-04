@@ -18,13 +18,16 @@ Uso:  python3 scripts/verificar_dados.py [--relatorio arquivo.md]
 Saída: código 1 se houver algum ERRO, 0 caso contrário.
 """
 
+import sys as _sys_cg, pathlib as _pl_cg  # noqa: E401
+_sys_cg.path.insert(0, str(_pl_cg.Path(__file__).resolve().parent))
+from datas_cg import hoje as _hoje_cg, agora as _agora_cg, agora_local as _agora_local_cg  # noqa: E402,F401 — datas em Campo Grande
 import json, re, subprocess, sys
 from datetime import date, datetime
 from pathlib import Path
 
 ROOT = Path(__file__).parent.parent
 DADOS = ROOT / "dados"
-HOJE = date.today()
+HOJE = _hoje_cg()
 sys.path.insert(0, str(Path(__file__).parent))
 from ano_ref import ano_referencia
 ANO = ano_referencia()
