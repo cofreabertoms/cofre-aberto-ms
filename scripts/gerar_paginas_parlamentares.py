@@ -698,6 +698,7 @@ def pagina(p, irmaos):
 {f'<a class="btn" href="{feed}">🔔 Seguir notas novas (RSS)</a>' if feed else ''}
 {f'<a class="btn" href="{e(p["urlOficial"])}" target="_blank" rel="noopener">Fonte oficial ↗</a>' if p.get('urlOficial') else ''}
 </div>
+{quanto_ganha(p['grupo'])}
 {grafico(ev, ANO)}
 {bloco_cat}
 {bloco_equipe(p)}
@@ -721,6 +722,25 @@ def pagina(p, irmaos):
 
 
 _PRODUCAO = None
+
+
+def quanto_ganha(grupo):
+    """04/12/2026 (SEO, dono): link para a página de salário do cargo, com o número dos dados (páginas de pergunta)."""
+    if grupo == "vereador":
+        v = (carregar("camara_municipal.json").get("vereadores") or [{}])[0]
+        sal, perg, url = v.get("salarioBase"), "Quanto ganha um vereador de Campo Grande?", "/vereadores-campo-grande.html"
+    elif grupo == "estadual":
+        v = (carregar("deputados_estaduais_ms.json").get("vereadores") or [{}])[0]
+        sal, perg, url = v.get("salarioBase"), "Quanto ganha um deputado estadual de MS?", "/perguntas/quanto-ganha-um-deputado-estadual-de-ms/"
+    elif grupo == "federal":
+        v = (carregar("deputados_federais_ms.json").get("deputados") or [{}])[0]
+        sal, perg, url = v.get("salarioBase"), "Quanto ganha um deputado federal?", "/perguntas/quanto-ganha-um-deputado-federal/"
+    else:
+        sal = carregar("stf.json").get("subsidio") or carregar("supersalarios.json").get("teto")
+        perg, url = "Quanto ganha um senador?", "/perguntas/quanto-ganha-um-senador/"
+    if not sal:
+        return ""
+    return f"<p class='quanto-ganha' style='margin:14px 0'><a href='{url}'>{e(perg)} {brl(float(sal))} por mês em {ANO} →</a></p>"
 
 
 def bloco_producao(p):
@@ -793,7 +813,7 @@ def indice(grupo, lst):
     corpo = f"""<p class="breadcrumb"><a href="/">Início</a> / {e(g['plural'])}</p>
 <article><h1>{e(g['plural'])}</h1>
 <p class="cargo" style="margin-bottom:18px">Gastos de {e(g['cota'])} em {ANO} — clique num nome para ver as notas fiscais, os fornecedores e a evolução mês a mês.</p>
-{corpo_lista}</article>
+{quanto_ganha(grupo)}{corpo_lista}</article>
 """
     return cabecalho(titulo, desc, url, None, jsonld, tipo="website") + corpo + RODAPE
 
