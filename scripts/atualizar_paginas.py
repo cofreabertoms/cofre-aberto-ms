@@ -16,6 +16,7 @@ import sys as _sys
 from pathlib import Path
 _sys.path.insert(0, str(Path(__file__).parent))
 from ano_ref import ano_referencia
+from datas_cg import hoje as _hoje_cg  # 03/12/2026: datas no dia de Campo Grande
 ANO = ano_referencia()
 
 ROOT = Path(__file__).parent.parent
@@ -122,7 +123,7 @@ def atualizar_kit_imprensa(cg, est, fed, sen, pref, emendas, mags, status, cx, c
     total_cat = sum(x.get("valor") or 0 for x in carregar("resumo_capa.json").get("dinheiro") or []) or \
         (gov_tot + pref_tot + verba_cg + ceap_est + ceap_fed + ceaps_sen + emendas_tot)
 
-    data_ref = (status.get("ultimaAtualizacao") or date.today().isoformat())[:10]
+    data_ref = (status.get("ultimaAtualizacao") or _hoje_cg().isoformat())[:10]
     a, m, d = data_ref.split("-")
     html = troca_auto(html, "data", f'<p class="nota">Última atualização: {int(d)} de {MESES_EXTENSO[int(m) - 1]} de {a} '
                                     f'(números recalculados automaticamente a cada coleta diária)</p>')
@@ -262,7 +263,7 @@ def main():
         sum((d.get("verbaIndenizatoria") or {}).get(f"gastoPago{ANO}") or 0 for d in deps_est)
     verba_cg = sum((v.get("verbaIndenizatoria") or {}).get(f"gastoPago{ANO}") or 0 for v in vereadores)
     ativos = sum((m.get("resumo") or {}).get("totalAtivos") or 0 for m in mags if "TRE" not in str(m.get("fonte", "")))  # juízes eleitorais = juízes do TJMS
-    mes_fim = "Dez" if ANO < date.today().year else MESES[date.today().month - 1]
+    mes_fim = "Dez" if ANO < _hoje_cg().year else MESES[_hoje_cg().month - 1]
     periodo = f"Jan–{mes_fim}/{ANO}"
 
     # ---------------- index.html (capa) ----------------
@@ -474,7 +475,7 @@ def seo_vereadores_cg(html, vereadores, subsidio, verba_cg):
     titulo = f"Salário de vereador em Campo Grande: {brl(subsidio)} em {ANO} | Cofre Aberto MS"
     desc = (f"Vereador de Campo Grande recebe {brl(subsidio)} brutos por mês em {ANO}, mais até {brl(cota)} por ano de verba "
             f"indenizatória. Veja quanto cada vereador gasta.")
-    coleta = (carregar("status.json").get("ultimaAtualizacao") or date.today().isoformat())[:10]
+    coleta = (carregar("status.json").get("ultimaAtualizacao") or _hoje_cg().isoformat())[:10]
     resposta = (f"Em {ANO}, cada vereador de Campo Grande recebe subsídio bruto de {brl(subsidio)} por mês, mais até {brl(cota)} por ano "
                 f"de verba indenizatória (fonte: Câmara Municipal de Campo Grande; dados de {coleta[8:10]}/{coleta[5:7]}/{coleta[:4]}); "
                 f"os {len(vereadores)} vereadores já usaram {brl(verba_cg)} da verba no ano.")
@@ -592,7 +593,7 @@ def resumo_capa():
     n_parl = len(cg.get("vereadores", [])) + len(est.get("vereadores", [])) + len(fed.get("deputados", [])) + len(sen.get("senadores", []))
     n_notas = (sum(len(v.get("despesas") or []) for v in cg.get("vereadores", [])) + sum(len(d.get("despesas") or []) for d in est.get("vereadores", []))
                + sum(len(d.get("despesas") or []) for d in fed.get("deputados", [])) + sum(len(x.get("notasCeaps") or []) for x in sen.get("senadores", [])))
-    out = {"ano": ANO, "atualizado": date.today().isoformat(),
+    out = {"ano": ANO, "atualizado": _hoje_cg().isoformat(),
            "dinheiro": [{"nome": "Governo do Estado de MS", "valor": round(gov_pago, 2), "aba": "governo-ms"},
                         {"nome": "Prefeitura de Campo Grande", "valor": round(pref_pago, 2), "aba": "prefeitura"},
                         {"nome": "Emendas parlamentares pagas em MS", "valor": round(em.get("totalMS") or 0, 2), "aba": "emendas"},

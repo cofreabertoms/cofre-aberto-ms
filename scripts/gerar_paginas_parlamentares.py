@@ -30,7 +30,8 @@ import sys as _sys
 _sys.path.insert(0, str(Path(__file__).parent))
 from ano_ref import ano_referencia
 ANO = ano_referencia()
-HOJE = date.today()
+from datas_cg import hoje as _hoje_cg  # 03/12/2026: dia de Campo Grande, não UTC (notas de correção)
+HOJE = _hoje_cg()
 MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"]
 COR_ATUAL, COR_ANTERIOR = "#3987e5", "#d95926"   # mesmas cores validadas da aba Evolução
 
