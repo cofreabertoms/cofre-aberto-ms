@@ -62,6 +62,14 @@ const num = t => { // "R$ 21,2 bi" / "R$ 1.234,56" / "2.450" → número (ou int
   await confere("obras", "#ob-n", ob.comProblema.obras, "Obras: com sinal");
   const cm = J("camara_municipal.json");
   await confere("camara", "#tab-camara .hero-number", soma(cm.vereadores.map(v => (v.gabinete || {}).gastoPessoalMensal)), "Câmara CG: pessoal dos gabinetes no mês (soma dos 29)");
+  // ── ALEMS (04/12/2026): estimativa = cadeiras (deputados − suplentes em exercício) × subsídio; não é folha ──
+  {
+    const dj = J("deputados_estaduais_ms.json"), dl = dj.vereadores, sup = dl.filter(d => /suplente em exerc/i.test(d.status || "")).length;
+    await confere("deputados-estaduais", "#depest-folha", (dl.length - sup) * dj.resumo.subsidioMensal, "Dep. estaduais: estimativa cadeiras × subsídio");
+    const nota = await p.$eval("#depest-folha-nota", e => e.textContent).catch(() => "");
+    const ok = /Estimativa: \d+ cadeiras × subsídio/.test(nota) && /não publica a folha/.test(nota);
+    (ok ? oks : erros).push(`Dep. estaduais: nota da estimativa ${ok ? "✓" : `ausente ou incompleta ("${nota.slice(0, 80)}")`}`);
+  }
   console.log(`✅ ${oks.length} números iguais · ❌ ${erros.length} diferentes`);
   oks.forEach(x => console.log("  ✓", x)); erros.forEach(x => console.log("  ❌", x));
   await b.close();
