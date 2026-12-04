@@ -93,19 +93,14 @@ nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0
 .btn-secondary:hover{border-color:var(--accent);color:var(--accent);}
 
 /* STATS BAR */
-.stats-bar{display:grid;gap:1px;background:var(--border);border:1px solid var(--border);border-radius:16px;overflow:hidden;margin:60px 0;}
-/* Desktop: 3 colunas × 4 linhas = 12 cards (no celular, 2 × 6) */
-@media (min-width: 768px) {
-  .stats-bar {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-/* Mobile: 2 colunas */
+.stats-bar{display:flex;flex-wrap:wrap;gap:1px;background:var(--border);border:1px solid var(--border);border-radius:16px;overflow:hidden;margin:60px 0;}
+/* 04/12/2026: linhas flexíveis — com 13 ou 14 cards, a última linha ocupa a largura toda (sem buraco) */
+.stats-bar>.stat-item{flex:1 1 calc(33.333% - 1px);}
+.stats-bar>.stat-item[hidden]{display:none;}
 @media (max-width: 767px) {
-  .stats-bar {
-    grid-template-columns: repeat(2, 1fr);
-  }
+  .stats-bar>.stat-item{flex-basis:calc(50% - 1px);}
 }
+.stat-sub{font-size:.72rem;color:var(--ink-caption);margin-top:4px;line-height:1.35;}
 .stat-item{background:var(--surface);padding:24px 20px;text-align:center;}
 .stat-val{font-family:"Sora",sans-serif;font-size:2rem;font-weight:800;letter-spacing:-.03em;background:linear-gradient(135deg,var(--ink),var(--ink-soft));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
 .stat-label{font-size:.75rem;color:var(--ink-caption);text-transform:uppercase;letter-spacing:.07em;margin-top:6px;font-weight:600;}
@@ -470,7 +465,18 @@ footer .footer-links a.footer-whatsapp:hover{color:#25D366;}
   <div class="stats-bar">
     <div class="stat-item">
       <div class="stat-val" data-count="65">65</div>
-      <div class="stat-label">Parlamentares de MS</div>
+      <div class="stat-label">Parlamentares com notas fiscais</div>
+      <div class="stat-sub" id="stat-parl-sub">64 cadeiras + 1 suplente em exercício</div>
+    </div>
+    <div class="stat-item" id="stat-camaras">
+      <div class="stat-val" data-count="270">270</div>
+      <div class="stat-label">Vereadores de câmaras do interior</div>
+      <div class="stat-sub" id="stat-camaras-sub">em 23 câmaras com dados publicados</div>
+    </div>
+    <div class="stat-item" id="stat-prefeituras" hidden>
+      <div class="stat-val" data-count="0">0</div>
+      <div class="stat-label">Prefeituras do interior acompanhadas</div>
+      <div class="stat-sub">com dados publicados</div>
     </div>
     <div class="stat-item">
       <div class="stat-val" data-count="11743">11.743</div>

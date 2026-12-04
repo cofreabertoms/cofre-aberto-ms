@@ -891,7 +891,7 @@ table.notes-table tr:hover td{background:var(--surface-2);}
   <!-- ===================== DEPUTADOS ESTADUAIS MS ===================== -->
   <section class="tabpanel" id="tab-deputados-estaduais">
     <div class="hero">
-      <div class="hero-label">Assembleia Legislativa de MS (ALEMS) · 25 deputados estaduais</div>
+      <div class="hero-label">Assembleia Legislativa de MS (ALEMS) · <span id="depest-label-qtd">—</span> deputados estaduais</div>
       <div class="hero-number" id="depest-folha">R$ —</div>
       <div class="hero-desc">
         de folha salarial mensal — subsídio de <b>R$ 34.774,64/mês</b> por deputado estadual,
@@ -901,7 +901,7 @@ table.notes-table tr:hover td{background:var(--surface-2);}
       <div class="mini-stats">
         <div>
           <div class="mini-stat-value" id="depest-qtd">—</div>
-          <div class="mini-stat-label">deputados estaduais</div>
+          <div class="mini-stat-label">deputados estaduais<span id="depest-composicao"></span></div>
         </div>
         <div>
           <div class="mini-stat-value" id="depest-subsidio">—</div>
@@ -3817,7 +3817,11 @@ function renderDeputadosEstaduais(data) {
   const resumo = data.resumo || {};
 
   document.getElementById("depest-folha").textContent = formatBRL(resumo.folhaSalarialMensal);
-  document.getElementById("depest-qtd").textContent = resumo.totalDeputados ?? deputados.length;
+  // 04/12/2026: 25 = 24 cadeiras + suplente em exercício (o titular licenciado continua na lista com as notas de antes da licença)
+  const depN = deputados.length, depSup = deputados.filter(d => /suplente em exerc/i.test(d.status || "")).length;
+  document.getElementById("depest-qtd").textContent = depN;
+  document.getElementById("depest-label-qtd").textContent = depN;
+  document.getElementById("depest-composicao").textContent = depSup ? ` (${depN - depSup} cadeiras + ${depSup} suplente${depSup > 1 ? "s" : ""} em exercício)` : "";
   document.getElementById("depest-subsidio").textContent = formatBRL(resumo.subsidioMensal);
   document.getElementById("depest-subsidio-anual").textContent = formatCompact((resumo.subsidioMensal || 0) * 13);
   document.getElementById("depest-th-ceap").textContent = `CEAP ${resumo.periodoColetado || ""}`.trim();

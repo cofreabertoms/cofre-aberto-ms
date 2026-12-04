@@ -279,7 +279,22 @@ def main():
                      rf'\1{attr}>{valor_txt}\3', f"capa: {rotulo}")
 
     n_parl = len(vereadores) + len(deps_est) + len(deps_fed) + len(senadores)
-    html = stat(html, "Parlamentares de MS", n_parl, n_parl)
+    # 04/12/2026 (dono): conta só quem tem notas fiscais; suplente em exercício aparece à parte (ALEMS: 24 cadeiras + 1)
+    n_sup = sum(1 for x in vereadores + deps_est + deps_fed + senadores if re.search(r"suplente em exerc", str(x.get("status") or ""), re.I))
+    html = stat(html, "Parlamentares com notas fiscais", n_parl, n_parl)
+    comp = f"{n_parl - n_sup} cadeiras + {n_sup} suplente{'s' if n_sup > 1 else ''} em exercício" if n_sup else f"{n_parl} cadeiras"
+    html = troca(html, r'(<div class="stat-sub" id="stat-parl-sub">)[^<]*(</div>)', rf"\g<1>{comp}\2", "capa: composição dos parlamentares")
+    # vereadores das câmaras do interior: só os confirmados (TSE 2024) e em exercício (sem ex-vereador), nas câmaras com dados
+    cams = [carregar(f"camaras/{a.name}") or {} for a in sorted((DADOS / "camaras").glob("*.json"))]
+    cams = [c for c in cams if (c.get("vereadores") or ((c.get("despesasInstitucionais") or {}).get("totalGeral")))]
+    n_ver_int = sum(1 for c in cams for v in c.get("vereadores") or [] if not v.get("exVereador"))
+    html = stat(html, "Vereadores de câmaras do interior", milhar(n_ver_int), n_ver_int)
+    html = troca(html, r'(<div class="stat-sub" id="stat-camaras-sub">)[^<]*(</div>)',
+                 rf"\g<1>em {len(cams)} câmara{'s' if len(cams) != 1 else ''} com dados publicados\2", "capa: câmaras com dados")
+    # prefeituras do interior com dados publicados (base prefeituras-ms): o card só aparece depois da 1ª coleta
+    n_pref = sum(1 for a in (DADOS / "prefeituras").glob("*.json") if (carregar(f"prefeituras/{a.name}") or {}).get("cidade"))
+    html = stat(html, "Prefeituras do interior acompanhadas", milhar(n_pref), n_pref)
+    html = troca(html, r'(<div class="stat-item" id="stat-prefeituras")(?: hidden)?(>)', rf"\1{'' if n_pref else ' hidden'}\2", "capa: card das prefeituras")
     html = stat(html, "Notas fiscais de parlamentares", milhar(n_total), n_total)
     html = re.sub(r'(<span data-auto="notas">)[^<]*(</span>)', rf"\g<1>{milhar(n_total)}\2", html)
     gov_p = (carregar("governo_ms.json").get("totais") or {}).get("pago")
