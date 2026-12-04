@@ -1,0 +1,16 @@
+{
+ "_leia": "Partido de deputado estadual quando a coleta da ALEMS não traz (o portal da CEAP não informa partido; o cadastro antigo tinha \"—\"). Fonte oficial: lista de autoridades publicada pela ALEMS. Partido null = a fonte não informa: o site mostra \"não informado pela fonte\". Aplicado por scripts/coletar_dados.py (coletar_alems) a cada coleta; conferir de novo quando a ALEMS publicar uma lista nova.",
+ "fonte": "https://al.ms.gov.br/upload/Pdf/2026_11_10_11_44_30_lista-de-autoridades-10-11-26.pdf",
+ "fonteNome": "ALEMS — Lista de autoridades (10/11/2026)",
+ "conferidoEm": "2026-12-04",
+ "deputados": {
+  "João Cesar Mattogrosso": {
+   "partido": "PSDB",
+   "comoNaFonte": "Deputado João César Mattogrosso - PSDB"
+  },
+  "Neno Razuk": {
+   "partido": null,
+   "motivo": "não informado pela fonte (o nome não consta da lista de deputados da ALEMS de 10/11/2026)"
+  }
+ }
+}

@@ -1055,6 +1055,13 @@ def coletar_dep_estaduais():
             "totalNotasFiscais": len(gastos["notas"]),
         })
 
+    # 04/12/2026: partido de quem está sem partido no cadastro, pela lista oficial da ALEMS (config/partidos_alems.json)
+    try:
+        import partidos_alems
+        for n in partidos_alems.aplicar(deps):
+            log(f"  ℹ️ partido de {n} preenchido pela lista oficial da ALEMS (config/partidos_alems.json)")
+    except Exception as e:
+        log(f"  ⚠️ partidos da ALEMS não aplicados: {e}")
     data = {
         **dados_ant,
         "ano": ANO,
