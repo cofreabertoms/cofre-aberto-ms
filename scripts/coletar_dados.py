@@ -1059,6 +1059,7 @@ def coletar_dep_estaduais():
     for d in deps:
         if "/Deputados/Visualizar/" in str(d.get("urlPerfil") or ""):
             d.pop("urlPerfil", None)
+    (dados_ant.get("resumo") or {}).pop("folhaSalarialMensal", None)  # 04/12/2026: era 25 × subsídio, chamado de "folha"
     data = {
         **dados_ant,
         "ano": ANO,
@@ -1067,6 +1068,7 @@ def coletar_dep_estaduais():
         "resumo": {
             **(dados_ant.get("resumo") or {}),
             "totalDeputados": len(deps),
+            **estimativa_folha_alems(deps, (dados_ant.get("resumo") or {}).get("subsidioMensal")),
             f"totalVerbaIndenizatoriaPaga{ANO}": round(total_geral, 2),
             "periodoColetado": f"Jan–{mes_fim_periodo().capitalize()}/{ANO}",
         },
@@ -2066,6 +2068,20 @@ def entidade_e_camara(nome, cidade):
     resto = _re.sub(r"^(CAMARA|CM)( MUNICIPAL)?( DE| DO| DA| DOS)?\b", "", n).strip()
     resto = _re.sub(r"\b(MS|MATO GROSSO DO SUL|ESTADO DE)\b", "", resto).strip()
     return not resto or difflib.SequenceMatcher(None, resto, c).ratio() >= 0.8
+
+
+def estimativa_folha_alems(deps, subsidio):
+    """04/12/2026 (dono): a ALEMS não publica a folha dos deputados. O painel mostra uma ESTIMATIVA: cadeiras × subsídio, com as
+    cadeiras = deputados na lista − suplentes em exercício (o titular licenciado continua na lista com as notas de antes da
+    licença). Não afirma se o licenciado recebe ou não da Assembleia."""
+    sup = [d for d in deps if _re.search(r"suplente em exerc", str(d.get("status") or ""), _re.I)]
+    cadeiras = len(deps) - len(sup)
+    out = {"cadeiras": cadeiras, "suplentesEmExercicio": [
+        {"nome": d.get("nome"), "status": d.get("status")} for d in sup]}
+    if subsidio:
+        out["folhaSalarialMensalEstimada"] = round(cadeiras * float(subsidio), 2)
+        out["folhaNota"] = "estimativa (cadeiras × subsídio): a ALEMS não publica a folha de pagamento dos deputados"
+    return out
 
 
 def coletar_camara_fiorilli(cfg):

@@ -908,11 +908,12 @@ table.notes-table tr:hover td{background:var(--surface-2);}
     <div class="hero">
       <div class="hero-label">Assembleia Legislativa de MS (ALEMS) · 25 deputados estaduais</div>
       <div class="hero-number" id="depest-folha">R$ —</div>
-      <div class="hero-desc">
-        de folha salarial mensal — subsídio de <b>R$ 34.774,64/mês</b> por deputado estadual,
+      <div class="hero-desc" id="depest-folha-desc">
+        por mês em subsídios (estimativa) — subsídio de <b id="depest-sub-txt">—</b> por deputado estadual,
         fixado pela Lei Estadual 6.016/2022 desde fev/2025, sem vinculação automática ao
         subsídio dos deputados federais.
       </div>
+      <div class="section-note" id="depest-folha-nota" style="margin-top:8px;max-width:none"></div>
       <div class="mini-stats">
         <div>
           <div class="mini-stat-value" id="depest-qtd">—</div>
@@ -3831,7 +3832,22 @@ function renderDeputadosEstaduais(data) {
   const deputados = data.vereadores || [];
   const resumo = data.resumo || {};
 
-  document.getElementById("depest-folha").textContent = formatBRL(resumo.folhaSalarialMensal);
+  // 04/12/2026 (dono): a ALEMS não publica a folha dos deputados — o número é estimativa (cadeiras × subsídio), sem dizer se o
+  // titular licenciado recebe ou não da Assembleia
+  const cad = resumo.cadeiras ?? (deputados.length - deputados.filter(d => /suplente em exerc/i.test(d.status || "")).length);
+  const est = resumo.folhaSalarialMensalEstimada ?? (resumo.subsidioMensal ? cad * resumo.subsidioMensal : null);
+  document.getElementById("depest-folha").textContent = formatBRL(est);
+  const subTxt = document.getElementById("depest-sub-txt"); if (subTxt) subTxt.textContent = resumo.subsidioMensal ? `${formatBRL(resumo.subsidioMensal)}/mês` : "—";
+  const fn = document.getElementById("depest-folha-nota");
+  if (fn && est) {
+    const sups = (resumo.suplentesEmExercicio || deputados.filter(d => /suplente em exerc/i.test(d.status || "")))
+      .map(s => { const m = /substituindo ([^,)]+), licenciado para ([^)]+)/i.exec(s.status || "");
+                  return m ? `${escHTML(m[1].trim())} está licenciado (${escHTML(m[2].trim())}) e o suplente ${escHTML(s.nome)} ocupa a cadeira` : `${escHTML(s.nome)} é suplente em exercício`; });
+    fn.innerHTML = `<b>Estimativa: ${cad} cadeiras × subsídio = ${formatBRL(est)}.</b> A ALEMS não publica a folha de pagamento dos deputados.`
+      + (sups.length ? ` ${sups.join("; ")}.` : "")
+      + (new Date() <= new Date("2027-03-04T23:59:59")
+          ? ` <span style="display:block;margin-top:6px;font-size:.82rem;border-left:3px solid var(--border);padding:2px 8px">Correção em 04/12/2026: este número era R$ 869.366,00 (25 × o subsídio, contando o titular licenciado e o suplente) e aparecia como folha salarial; agora é a estimativa com as 24 cadeiras, porque a ALEMS não publica a folha dos deputados.</span>` : "");
+  }
   document.getElementById("depest-qtd").textContent = resumo.totalDeputados ?? deputados.length;
   document.getElementById("depest-subsidio").textContent = formatBRL(resumo.subsidioMensal);
   document.getElementById("depest-subsidio-anual").textContent = formatCompact((resumo.subsidioMensal || 0) * 13);
