@@ -73,6 +73,13 @@ for f in sorted((ROOT / "perguntas").glob("quanto-ganha-um-vereador-de-*/index.h
     folha = {brl(float(v["subsidioMensal"])) for v in c.get("vereadores") or [] if v.get("subsidioMensal") and v.get("referenciaFolha")}
     tit, desc = meta(f"/perguntas/{f.parent.name}/")
     vals = re.findall(r"R\$ [\d.]+,\d{2}", tit)
+    if not folha:  # 05/12/2026: folha sem subsídio nesta coleta → página sem valor, com "não verificado" e o motivo
+        corpo = f.read_text(encoding="utf-8")
+        if vals or "R$" in desc or "Não verificado" not in corpo or "Fonte:" not in desc:
+            erros.append(f"{f.parent.name}: folha sem subsídio nos dados, mas a página não está como não verificado ({vals})")
+        else:
+            oks += 1
+        continue
     if not vals or any(v not in folha for v in vals) or "Fonte:" not in desc:
         erros.append(f"{f.parent.name}: título {vals} fora da folha {sorted(folha)} ou descrição sem fonte")
     else:
