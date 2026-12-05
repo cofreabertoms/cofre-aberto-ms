@@ -951,11 +951,26 @@ def perguntas_cidades():
     for arq in sorted((DADOS / "camaras").glob("*.json")):
         c = carregar(f"camaras/{arq.name}") or {}
         cidade, sl = c.get("cidade"), arq.stem
-        if not cidade or "subsidio" in (c.get("naoVerificado") or {}):
+        if not cidade:
             continue
         ver = [v for v in c.get("vereadores") or [] if not v.get("exVereador")]
         conf = [v for v in ver if v.get("subsidioMensal") and v.get("referenciaFolha") and not v.get("naoVerificadoSubsidio")]
-        if not conf:
+        if "subsidio" in (c.get("naoVerificado") or {}) or not conf:
+            # 05/12/2026: página já publicada e folha sem subsídio confirmado nesta coleta (ex.: Bonito, folha não respondeu em
+            # 04/12) — a página fica, sem valor e com "não verificado" e o motivo; nunca o valor antigo sem aviso
+            if (ROOT / "perguntas" / f"quanto-ganha-um-vereador-de-{sl}").is_dir():
+                coleta = data_br((c.get("ultimaAtualizacao") or "")[:10])
+                mot = (c.get("naoVerificado") or {}).get("subsidio") or "não verificado: a folha publicada pela câmara não traz o subsídio dos vereadores"
+                mot = mot.removeprefix("não verificado: ")
+                r = (f"Não verificado na coleta de {coleta}: {mot}. O site não mostra o subsídio dos vereadores de {cidade} até a folha "
+                     f"voltar a responder (fonte: portal de transparência da Câmara Municipal de {cidade}).")
+                corpo = (f"<div class='resposta'>{e(r)}</div>"
+                         f"<p><a href='/camara-municipal/{sl}/'>Gastos da Câmara Municipal de {e(cidade)} →</a> · "
+                         f"<a href='/municipio/{sl}/'>{e(cidade)}: emendas e transferências →</a></p>")
+                out.append((f"quanto-ganha-um-vereador-de-{sl}", f"Quanto ganha um vereador de {cidade}?", r, corpo, "camaras-ms",
+                            f"Subsídio dos vereadores de {cidade} não verificado: a folha da Câmara não respondeu na coleta de {coleta}. "
+                            f"Fonte: portal de transparência da Câmara Municipal.",
+                            f"Quanto ganha um vereador de {cidade} em {ANO}? | Cofre Aberto MS", "nao_verificado"))
             continue
         cont = Counter(round(float(v["subsidioMensal"]), 2) for v in conf)
         sub, n_sub = cont.most_common(1)[0]
@@ -1020,6 +1035,7 @@ def main():
         url = f"/perguntas/{s}/"
         corpo += "<p>" + painel(aba) + "</p>"
         # regra de SEO (28/11/2026): title com o cargo + o número + o ano, quando a pergunta tem um número
+        tit = tit[:1]  # o 8º item, quando há, só marca a cidade "não verificado" (fora do índice)
         paginas.append((url, pagina(url, tit[0] if tit else f"{p} ({ANO}) | Cofre Aberto MS", desc, p, corpo, faq_ld(url, [(p, r)]),
                                     migalha="<a href='/perguntas/'>Perguntas</a>")))
     idx_corpo = "<p>Respostas curtas, com números atualizados todo dia a partir de fontes oficiais.</p>" + "".join(
@@ -1029,7 +1045,7 @@ def main():
         f"<a class='mais' href='/vereadores-campo-grande.html'>Ver a resposta completa →</a></div>" for p, r in VEREADOR_CG) + ((
         "<h2>Quanto ganha um vereador no interior de MS</h2><p>Só as cidades em que o subsídio está confirmado na folha publicada pela câmara.</p>"
         "<div class='lista-cidades'>" + " · ".join(f"<a href='/perguntas/{s}/'>{e(p.replace('Quanto ganha um vereador de ', '').rstrip('?'))}</a>"
-                                                  for s, p, *_ in cidades) + "</div>") if cidades else "")
+                                                  for s, p, *x in cidades if len(x) < 6) + "</div>") if cidades else "")
     teto = carregar("supersalarios.json").get("teto")
     sal_est = float(((carregar("deputados_estaduais_ms.json").get("vereadores") or [{}])[0]).get("salarioBase") or 0)
     tit_idx = (f"Quanto ganham deputados, senadores e governador de MS em {ANO} | Cofre Aberto MS")
