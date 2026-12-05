@@ -1,7 +1,7 @@
 {
  "cidade": "Aparecida do Taboado",
  "ibge": "5001003",
- "ultimaAtualizacao": "2026-12-04T00:37:30",
+ "ultimaAtualizacao": "2026-12-04T23:40:41",
  "sistema": "Fiorilli SCPI",
  "fonte": "Portal de transparência da prefeitura (Fiorilli, 143.0.127.202:8079) — Dados Abertos (VersaoJson) — 2026-12-04",
  "portalOficial": "https://www.aparecidadotaboado.ms.gov.br/",
@@ -10,10 +10,10 @@
   "MUNICIPIO DE APARECIDA DO TABOADO"
  ],
  "despesas": {
-  "totalEmpenhado": 130922163.74,
-  "totalLiquidado": 99677176.28,
-  "totalPago": 98641436.45,
-  "empenhos": 3319,
+  "totalEmpenhado": 130990214.02,
+  "totalLiquidado": 99682626.34,
+  "totalPago": 98804672.63,
+  "empenhos": 3326,
   "empenhadoPorNaturezaMes": {
    "319004": {
     "10": 844925.75,
@@ -57,7 +57,8 @@
     "08": 5478.57,
     "09": 20847.99,
     "10": 15730.63,
-    "11": 27479.21
+    "11": 27479.21,
+    "12": 69237.88
    },
    "319113": {
     "01": 4000000.0,
@@ -104,7 +105,7 @@
     "09": 4524.66,
     "10": 13415.22,
     "11": 29799.25,
-    "12": 4683.42
+    "12": 3095.82
    },
    "339030": {
     "01": 4924431.59,
@@ -158,7 +159,7 @@
     "09": 385316.78,
     "10": 384065.77,
     "11": 540524.53,
-    "12": 84964.13
+    "12": 85364.13
    },
    "339040": {
     "01": 626928.46,
@@ -287,13 +288,90 @@
   },
   "lista": [
    {
+    "data": "2026-12-04",
+    "empenho": "779",
+    "natureza": "339039",
+    "fornecedor": "CONFEDERAÇÃO NACIONAL DOS MUNICÍPIOS",
+    "documento": "00.703.157/0001-83",
+    "empenhado": -2324.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Anulação que se faz para ajuste orçamentário"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "2784",
+    "natureza": "339039",
+    "fornecedor": "CONFEDERAÇÃO NACIONAL DOS MUNICÍPIOS",
+    "documento": "00.703.157/0001-83",
+    "empenhado": 3054.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "complemento ao empenho 779/2026 - VALOR QUE SE EMPENHA, POR ESTIMATIVA, VISANDO GARANTIR A RESERVA ORÇAMENTÁRIA DE DESPESAS DE CARATER CONTINUO DA ADMINISTRAÇÃO PÚBLICA, CONFORME PREVISTO NO § 2º DO A"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "2783",
+    "natureza": "319094",
+    "fornecedor": "GABRIEL SOARES DA SILVA",
+    "documento": "054.XXX.XXX-14",
+    "empenhado": 45578.13,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Valor que se empenha conforme solicitação da Secretaria Municipal de Obras, através de seu secretário o Sr. Adriano de Souza, solicita o empenho e liquidação da Rescisão de Contrato de Trabalho do Ser"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "2782",
+    "natureza": "319094",
+    "fornecedor": "ALLISON ALVES RODRIGUES SOUTO",
+    "documento": "049.XXX.XXX-45",
+    "empenhado": 23659.75,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Valor que se empenha conforme solicitação da Secretaria Municipal de Obras, através de seu secretário o Sr. Adriano de Souza,\r\nsolicita o empenho e liquidação da Rescisão de Contrato de Trabalho do se"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "2781",
+    "natureza": "339014",
+    "fornecedor": "FATIMO APARECIDO BARBOSA DIAS",
+    "documento": "338.XXX.XXX-20",
+    "empenhado": -1587.6,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Valor anulado devido ao campeonato ter sido cancelado."
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "2774",
+    "natureza": "339039",
+    "fornecedor": "CONFEDERAÇÃO NACIONAL DOS MUNICÍPIOS",
+    "documento": "00.703.157/0001-83",
+    "empenhado": -200.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Anulação que se faz para ajuste orçamentário"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "119",
+    "natureza": "339039",
+    "fornecedor": "CONFEDERAÇÃO NACIONAL DOS MUNICÍPIOS",
+    "documento": "00.703.157/0001-83",
+    "empenhado": -130.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Anulação que se faz para ajuste orçamentário"
+   },
+   {
     "data": "2026-12-03",
     "empenho": "2781",
     "natureza": "339014",
     "fornecedor": "FATIMO APARECIDO BARBOSA DIAS",
     "documento": "338.XXX.XXX-20",
     "empenhado": 1587.6,
-    "liquidado": 1587.6,
+    "liquidado": 0.0,
     "pago": 0.0,
     "descricao": "Valor que se empenha referente a concessão de 03 (TRES) DIÁRIAS ao Secretário Municipal, que irá a cidade de Campo Grande/MS, para acompanhar a delegação dos atletas do \"FUTEBOL ADULTO MASCULINO\", que"
    },
@@ -305,7 +383,7 @@
     "documento": "688.XXX.XXX-72",
     "empenhado": 400.0,
     "liquidado": 400.0,
-    "pago": 0.0,
+    "pago": 400.0,
     "descricao": "VALOR QUE SE EMPENHA REFERENTE A CONCESSÃO DE SUPRIMENTO DE FUNDOS AO MOTORISTA RONI C. DE OLIVEIRA QUE SAIRÁ DE BONITO/MS, PARA LEVAR O PREFEITO JOSE NATAN À CAMPO GRANDE-MS NO DIA 03/12, DEVIDO A DI"
    },
    {
@@ -316,7 +394,7 @@
     "documento": "688.XXX.XXX-72",
     "empenhado": 211.68,
     "liquidado": 211.68,
-    "pago": 0.0,
+    "pago": 211.68,
     "descricao": "VALOR QUE SE EMPENHA REFERENTE A CONCESSÃO DE 01(UM) AUXILIO ALIMENTAÇÃO AO MOTORISTA RONI C. DE OLIVEIRA, QUE SAIRÁ DE BONITO/MS, PARA LEVAR O PREFEITO JOSE NATAN À CAMPO GRANDE-MS NO DIA 03/12, DEVI"
    },
    {
@@ -327,7 +405,7 @@
     "documento": "020.XXX.XXX-22",
     "empenhado": 1428.84,
     "liquidado": 1428.84,
-    "pago": 0.0,
+    "pago": 1428.84,
     "descricao": "VALOR QUE SE EMPENHA REFERENTE A CONCESSÃO DE 02(DUAS)DIÁRIAS AO PREFEITO JOSE NATAN, QUE IRÁ À CAMPO GRANDE-MS, NO DIA 03/12 DEVIDO A DISTÂNCIA, PARA PARTICIPAR NO DIA 4/12, DO PRÊMIO CIDADES EXCELEN"
    },
    {
@@ -338,7 +416,7 @@
     "documento": "357.XXX.XXX-15",
     "empenhado": 105.84,
     "liquidado": 105.84,
-    "pago": 0.0,
+    "pago": 105.84,
     "descricao": "Valor que se empenha referente a concessão de 01(UM) Auxilio Alimentação ao motorista que realizará o deslocamento até o município de Fernandópolis/SP, no dia 03 de dezembro de 2026, para transportar"
    },
    {
@@ -349,7 +427,7 @@
     "documento": "164.XXX.XXX-91",
     "empenhado": 238.14,
     "liquidado": 238.14,
-    "pago": 0.0,
+    "pago": 238.14,
     "descricao": "Valor que se empenha referente a concessão de 02 (DUAS) Diárias ao Servidor Municipal que irá a cidade de JALES/SP, para acompanhar as atletas do \"HANDEBOL INFANTIL FEMININO\", que estarão participando"
    },
    {
@@ -360,7 +438,7 @@
     "documento": "695.XXX.XXX-20",
     "empenhado": 211.68,
     "liquidado": 211.68,
-    "pago": 0.0,
+    "pago": 211.68,
     "descricao": "Valor que se empenha referente a concessão de 02(DOIS) Auxilios Alimentação ao Servidor Municipal que irá a cidade de JALES/SP, para levar as atletas do \"HANDEBOL INFANTIL FEMININO\", que estarão parti"
    },
    {
@@ -733,8 +811,8 @@
     "fornecedor": "INSS - INSTITUTO NACIONAL DO SEGURO SOCIAL",
     "documento": "29.979.036/0001-40",
     "empenhado": 174000.0,
-    "liquidado": 159407.98,
-    "pago": 0.0,
+    "liquidado": 159407.91,
+    "pago": 159407.91,
     "descricao": "complemento ao empenho nº 1755/2026 - EMPENHO ESTIMATIVO QUE SE FAZ VISANDO A GARANTIA DE RESERVA ORÇAMENTÁRIA PARA DESPESAS DE CARÁTER CONTINUADO, EM ATENÇÃO AO ARTIGO 60º, § 2º DA LEI Nº 4.320/64 -"
    },
    {
@@ -3131,7 +3209,7 @@
     "fornecedor": "JOÃO LUCAS OLIVEIRA DE SOUSA",
     "documento": "074.XXX.XXX-26",
     "empenhado": 300.0,
-    "liquidado": 0.0,
+    "liquidado": 150.0,
     "pago": 0.0,
     "descricao": "Valor que se empenha referente - Solicitação: 01989/26 - CONCESSÃO DE AUXILIO FINANCEIRO - BOLSA MUSICA, CRIADO POR LEI E REGULAMENTADO PELO DECRETO 049/2026"
    },
@@ -3373,7 +3451,7 @@
     "fornecedor": "KAUAN KOZOWSKI",
     "documento": "067.XXX.XXX-16",
     "empenhado": 300.0,
-    "liquidado": 0.0,
+    "liquidado": 150.0,
     "pago": 0.0,
     "descricao": "Valor que se empenha referente - Solicitação: 01987/26\r\nCONCESSÃO DE AUXILIO FINANCEIRO - BOLSA MUSICA, CRIADO POR LEI E REGULAMENTADO PELO DECRETO 049/2026"
    },
@@ -3384,7 +3462,7 @@
     "fornecedor": "GZ COMERCIO E SERVICOS LTDA",
     "documento": "53.852.451/0001-13",
     "empenhado": 1050.7,
-    "liquidado": 0.0,
+    "liquidado": 1050.7,
     "pago": 0.0,
     "descricao": "Valor que se empenha conforme pedido gerado a partir do resultado Solicitação: 01943/26\r\nSolicitação gerada a partir do resultado da Licitação de Registro de Preços: 000183/25 - Ano Mod.: 2025 - Modal"
    },
@@ -3461,7 +3539,7 @@
     "fornecedor": "ELIAS ESCOBAR NERI",
     "documento": "079.XXX.XXX-55",
     "empenhado": 300.0,
-    "liquidado": 0.0,
+    "liquidado": 150.0,
     "pago": 0.0,
     "descricao": "Valor que se empenha referente - Solicitação: 01976/26 - CONCESSÃO DE AUXILIO FINANCEIRO - BOLSA MUSICA, CRIADO POR LEI E REGULAMENTADO PELO DECRETO 049/2026"
    },
@@ -3659,7 +3737,7 @@
     "fornecedor": "LEMA COMERCIO DE PRODUTOS DE LIMPEZA EIRELI",
     "documento": "40.686.937/0001-87",
     "empenhado": 10204.62,
-    "liquidado": 4522.48,
+    "liquidado": 4785.18,
     "pago": 4522.48,
     "descricao": "Valor que se empenha conforme pedido gerado a partir do resultado Solicitação: 01964/26\r\nSolicitação gerada a partir do resultado da Licitação de Registro de Preços: 000056/26 - Ano Mod.: 2026 - Modal"
    },
@@ -3681,7 +3759,7 @@
     "fornecedor": "LEMA COMERCIO DE PRODUTOS DE LIMPEZA EIRELI",
     "documento": "40.686.937/0001-87",
     "empenhado": 15785.8,
-    "liquidado": 7358.86,
+    "liquidado": 9795.11,
     "pago": 7358.86,
     "descricao": "Valor que se empenha conforme pedido gerado a partir do resultado Solicitação: 01961/26\r\nSolicitação gerada a partir do resultado da Licitação de Registro de Preços: 000056/26 - Ano Mod.: 2026 - Modal"
    },
@@ -3703,7 +3781,7 @@
     "fornecedor": "LEMA COMERCIO DE PRODUTOS DE LIMPEZA EIRELI",
     "documento": "40.686.937/0001-87",
     "empenhado": 2333.73,
-    "liquidado": 1256.98,
+    "liquidado": 1553.98,
     "pago": 1256.98,
     "descricao": "Valor que se empenha conforme pedido gerado a partir do resultado Solicitação: 01962/26\r\nSolicitação gerada a partir do resultado da Licitação de Registro de Preços: 000056/26 - Ano Mod.: 2026 - Modal"
    },
@@ -4363,7 +4441,7 @@
     "fornecedor": "ELIZA JANY TABUA PEREIRA DOS SANTOS",
     "documento": "080.XXX.XXX-79",
     "empenhado": 300.0,
-    "liquidado": 150.0,
+    "liquidado": 300.0,
     "pago": 150.0,
     "descricao": "Valor que se empenha referente - Solicitação: 01907/26 - CONCESSÃO DE AUXILIO FINANCEIRO - BOLSA MUSICACRIADO POR LEI E REGULAMENTADO PELO DECRETO 049/2026"
    },
@@ -6651,7 +6729,7 @@
     "fornecedor": "MAYKON ALMEIDA BRITO DOS SANTOS LTDA",
     "documento": "55.456.920/0001-00",
     "empenhado": 7837.5,
-    "liquidado": 1776.5,
+    "liquidado": 4535.3,
     "pago": 1776.5,
     "descricao": "Valor que se empenha referente - Licitação: 000091/26 - Ano Mod.: 2026 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 38 - Mod. Formatada: 38 - AQUISIÇÃO DE PÃO FRANCÊS, DESTINADA AO ATENDIMENTO DAS NECES"
    },
@@ -7476,7 +7554,7 @@
     "fornecedor": "JOÃO GABRIEL MARTINS FARIA",
     "documento": "067.XXX.XXX-30",
     "empenhado": 450.0,
-    "liquidado": 300.0,
+    "liquidado": 450.0,
     "pago": 300.0,
     "descricao": "Valor que se empenha referente - Solicitação: 01741/26 - CONCESSÃO DE AUXILIO FINANCEIRO - BOLSA MUSICA, CRIADO POR LEI REGULAMENTADO PELO DECRETO 049/2026"
    },
@@ -10127,7 +10205,7 @@
     "fornecedor": "MANUELA PEREIRA DA SILVA BRITTO",
     "documento": "087.XXX.XXX-80",
     "empenhado": 600.0,
-    "liquidado": 450.0,
+    "liquidado": 600.0,
     "pago": 450.0,
     "descricao": "Valor que se empenha referente - Solicitação: 01587/26 - CONCESSÃO DE AUXILIO FINANCEIRO - BOLSA MÚSICA CRIADO POR LEI E REGULAMENTADO PELO DECRETO 049/2026."
    },
@@ -12833,7 +12911,7 @@
     "fornecedor": "ANDELY SOPHIA OLIVEIRA AMORIM SENA",
     "documento": "069.XXX.XXX-05",
     "empenhado": 750.0,
-    "liquidado": 600.0,
+    "liquidado": 750.0,
     "pago": 600.0,
     "descricao": "Valor que se empenha referente - Solicitação: 01007/26 - CONCESSÃO DE AUXÍLIO FINANCEIRO - BOLSA MÚSICA CRIADO POR LEI E REGULAMENTADO PELO DECRETO 049/2026."
    },
@@ -12844,7 +12922,7 @@
     "fornecedor": "ISADORA AMORIM SENA SOUZA",
     "documento": "070.XXX.XXX-03",
     "empenhado": 750.0,
-    "liquidado": 600.0,
+    "liquidado": 750.0,
     "pago": 600.0,
     "descricao": "Valor que se empenha referente - Solicitação: 00998/26 - CONCESSÃO DE AUXÍLIO FINANCEIRO - BOLSA MÚSICA CRIADO POR LEI E REGULAMENTADO PELO DECRETO 049/2026."
    },
@@ -16156,7 +16234,7 @@
     "documento": "29.979.036/0001-40",
     "empenhado": 700000.0,
     "liquidado": 663372.12,
-    "pago": 662140.5,
+    "pago": 663372.12,
     "descricao": "EMPENHO ESTIMATIVO QUE SE FAZ VISANDO A GARANTIA DE RESERVA ORÇAMENTÁRIA PARA DESPESAS DE CARÁTER CONTINUADO, EM ATENÇÃO AO ARTIGO 60º, § 2º DA LEI Nº 4.320/64 - INSS PARTE PATRONAL SOBRE FOPAG 2026 -"
    },
    {
@@ -19290,7 +19368,7 @@
     "fornecedor": "JOSÉ EMERSON DA SILVA",
     "documento": "123.XXX.XXX-42",
     "empenhado": 1050.0,
-    "liquidado": 900.0,
+    "liquidado": 1050.0,
     "pago": 900.0,
     "descricao": "Valor que se empenha referente - Solicitação: 01023/26\r\nCONCESSÃO DE AUXÍLIO FINANCEIRO - BOLSA MÚSICA CRIADO POR LEI E REGULAMENTADO PELO DECRETO 049/2026."
    },
@@ -19312,7 +19390,7 @@
     "fornecedor": "THAILHENE BEATRIZ DA SILVA",
     "documento": "108.XXX.XXX-37",
     "empenhado": 1050.0,
-    "liquidado": 900.0,
+    "liquidado": 1050.0,
     "pago": 900.0,
     "descricao": "Valor que se empenha referente - Solicitação: 01024/26\r\nCONCESSÃO DE AUXÍLIO FINANCEIRO - BOLSA MÚSICA CRIADO POR LEI E REGULAMENTADO PELO DECRETO 049/2026"
    },
@@ -19334,7 +19412,7 @@
     "fornecedor": "WIDDYCK GABRIEL SILVA MIRANDA",
     "documento": "114.XXX.XXX-31",
     "empenhado": 1050.0,
-    "liquidado": 900.0,
+    "liquidado": 1050.0,
     "pago": 900.0,
     "descricao": "Valor que se empenha referente Solicitação: 01022/26\r\nCONCESSÃO DE AUXÍLIO FINANCEIRO - BOLSA MÚSICA CRIADO POR LEI E REGULAMENTADO PELO DECRETO 049/2026."
    },
@@ -19356,7 +19434,7 @@
     "fornecedor": "NILTO VIANA DA SILVA",
     "documento": "056.XXX.XXX-36",
     "empenhado": 1050.0,
-    "liquidado": 900.0,
+    "liquidado": 1050.0,
     "pago": 900.0,
     "descricao": "Valor que se empenha referente - Solicitação: 01027/26\r\nCONCESSÃO DE AUXÍLIO FINANCEIRO - BOLSA MÚSICA CRIADO POR LEI E REGULAMENTADO PELO DECRETO 049/2026"
    },
@@ -19367,7 +19445,7 @@
     "fornecedor": "RAPHAEL ALGEMIRO DOS SANTOS BRAGA",
     "documento": "045.XXX.XXX-46",
     "empenhado": 1050.0,
-    "liquidado": 900.0,
+    "liquidado": 1050.0,
     "pago": 900.0,
     "descricao": "Valor que se empenha referente - Solicitação: 01028/26\r\nCONCESSÃO DE AUXÍLIO FINANCEIRO - BOLSA MÚSICA CRIADO POR LEI E REGULAMENTADO PELO DECRETO 049/2026"
    },
@@ -19389,7 +19467,7 @@
     "fornecedor": "VANDERLEY MONTEIRO DOS SANTOS JUNIOR",
     "documento": "042.XXX.XXX-93",
     "empenhado": 1050.0,
-    "liquidado": 900.0,
+    "liquidado": 1050.0,
     "pago": 900.0,
     "descricao": "Valor que se empenha referente - Solicitação: 01001/26\r\nCONCESSÃO DE AUXÍLIO FINANCEIRO - BOLSA MÚSICA CRIADO POR LEI E REGULAMENTADO PELO DECRETO 049/2026."
    },
@@ -19411,7 +19489,7 @@
     "fornecedor": "THAILA GABRIELI BATISTA DE OLIVEIRA",
     "documento": "110.XXX.XXX-29",
     "empenhado": 1050.0,
-    "liquidado": 900.0,
+    "liquidado": 1050.0,
     "pago": 900.0,
     "descricao": "Valor que se empenha referente - Solicitação: 01009/26 -CONCESSÃO DE AUXÍLIO FINANCEIRO - BOLSA MÚSICA CRIADO POR LEI E REGULAMENTADO PELO DECRETO 049/2026."
    },
@@ -19422,7 +19500,7 @@
     "fornecedor": "JOÃO GUILHERME TOMAZ DE FREITAS FARIA",
     "documento": "070.XXX.XXX-70",
     "empenhado": 1050.0,
-    "liquidado": 900.0,
+    "liquidado": 1050.0,
     "pago": 900.0,
     "descricao": "Valor que se empenha referente - Solicitação: 01010/26 - CONCESSÃO DE AUXÍLIO FINANCEIRO - BOLSA MÚSICA CRIADO POR LEI E REGULAMENTADO PELO DECRETO 049/2026."
    },
@@ -19444,7 +19522,7 @@
     "fornecedor": "RAFAELI CAMILI DE PAULA SILVA",
     "documento": "068.XXX.XXX-70",
     "empenhado": 1050.0,
-    "liquidado": 900.0,
+    "liquidado": 1050.0,
     "pago": 900.0,
     "descricao": "Valor que se empenha referente - CONCESSÃO DE AUXÍLIO FINANCEIRO - BOLSA MÚSICA CRIADO POR LEI E REGULAMENTADO PELO DECRETO 049/2026."
    },
@@ -19466,7 +19544,7 @@
     "fornecedor": "VIVIANE SANTOS SILVA",
     "documento": "573.XXX.XXX-52",
     "empenhado": 1050.0,
-    "liquidado": 900.0,
+    "liquidado": 1050.0,
     "pago": 900.0,
     "descricao": "Valor que se empenha referente - Solicitação: 01006/26 - CONCESSÃO DE AUXILIO FINANCEIRO  - BOLSA MUSICA CRIADO POR LEI E REGULAMENTADO PELO DECRETO 049/2026"
    },
@@ -19488,7 +19566,7 @@
     "fornecedor": "JANYELI VITORIA TABUA PEREIRA DOS SANTOS",
     "documento": "074.XXX.XXX-59",
     "empenhado": 1050.0,
-    "liquidado": 900.0,
+    "liquidado": 1050.0,
     "pago": 900.0,
     "descricao": "Valor que se empenha referente - Solicitação: 00997/26 - CONCESSÃO DE AUXILIO FINANCEIRO  - BOLSA MUSICA CRIADO POR LEI E REGULAMENTADO PELO DECRETO 049/2026"
    },
@@ -19510,7 +19588,7 @@
     "fornecedor": "VINÍCIUS DOS SANTOS VANIN",
     "documento": "071.XXX.XXX-70",
     "empenhado": 1050.0,
-    "liquidado": 900.0,
+    "liquidado": 1050.0,
     "pago": 900.0,
     "descricao": "Valor que se empenha referente - Solicitação: 01012/26\r\nCONCESSÃO DE AUXÍLIO FINANCEIRO - BOLSA MÚSICA CRIADO POR LEI E REGULAMENTADO PELO DECRETO 049/2026."
    },
@@ -19554,7 +19632,7 @@
     "fornecedor": "Hislana França da Silva",
     "documento": "141.XXX.XXX-64",
     "empenhado": 1050.0,
-    "liquidado": 900.0,
+    "liquidado": 1050.0,
     "pago": 900.0,
     "descricao": "Valor que se empenha referente -  Solicitação: 00991/26\r\nConcessão de auxílio financeiro através do Bolsa Música, criado através de lei municipal e regulamentado pelo decreto 049/2026."
    },
@@ -19565,7 +19643,7 @@
     "fornecedor": "JOSE HILTON GONÇALVES DA SILVA JUNIOR",
     "documento": "141.XXX.XXX-98",
     "empenhado": 1050.0,
-    "liquidado": 900.0,
+    "liquidado": 1050.0,
     "pago": 900.0,
     "descricao": "Valor que se empenha referente - Solicitação: 00996/26\r\nCONCESSÃO DE AUXILIO FINANCEIRO  - BOLSA MUSICA CRIADO POR LEI EM REGULAMENTADO PELO DECRETO 049/2026"
    },
@@ -33777,7 +33855,7 @@
     "fornecedor": "INSS - INSTITUTO NACIONAL DO SEGURO SOCIAL",
     "documento": "29.979.036/0001-40",
     "empenhado": 47083.36,
-    "liquidado": 36317.09,
+    "liquidado": 33248.9,
     "pago": 33248.9,
     "descricao": "EMPENHO ESTIMATIVO QUE SE FAZ VISANDO A GARANTIA DE RESERVA ORÇAMENTÁRIA PARA DESPESAS DE CARÁTER CONTINUADO, EM ATENÇÃO AO ARTIGO 60º, § 2º DA LEI Nº 4.320/64 - INSS PARTE PATRONAL SOBRE FOPAG 2026 -"
    },
@@ -34085,8 +34163,8 @@
     "fornecedor": "ASSOCIACAO G7",
     "documento": "06.146.868/0001-80",
     "empenhado": 34277.64,
-    "liquidado": 34277.17,
-    "pago": 31420.7,
+    "liquidado": 34277.64,
+    "pago": 31421.17,
     "descricao": "VALOR QUE SE EMPENHA PROVENIENTE AO PRIMEIRO ADITIVO DO TERMO DE FOMENTO Nº 006/2025. O REFERIDO CONVÊNIO TERÁ VIGÊNCIA NO EXERCÍCIO DE 2026, O CONCEDENTE REPASSARÁ PARA O CONVENENTE A IMPORTÂNCIA DE"
    },
    {
@@ -38805,7 +38883,7 @@
   },
   "5": {
    "nome": "FUNDO MUNICIPAL DE SAUDE",
-   "empenhos": 2290,
+   "empenhos": 2291,
    "empenhadoPorNaturezaMes": {
     "319011": {
      "01": 9481867.5,
@@ -38917,7 +38995,7 @@
      "09": -392844.13,
      "10": -1062288.73,
      "11": 547519.78,
-     "12": 771.87
+     "12": 1371.87
     },
     "339040": {
      "01": 76600.0,
