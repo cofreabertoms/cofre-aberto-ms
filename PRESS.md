@@ -27,20 +27,20 @@ O projeto nasceu da constatação de que, embora esses dados sejam legalmente p�
 
 | Número | O que é |
 |---|---|
-| **26.987** | Notas fiscais e empenhos individuais catalogados (fornecedor, CNPJ e valor) |
-| **R$ 28,7 bi+** | Total de gastos públicos catalogados em 2026 (Governo do Estado, Prefeitura de CG, verba indenizatória, CEAP estadual e federal, CEAPS, emendas parlamentares pagas em MS) |
-| **R$ 22,9 bi** | Pagos pelo Governo do Estado de MS em 2026 |
-| **R$ 5,1 bi** | Pagos pela Prefeitura de Campo Grande em 2026, em 15.174 empenhos |
+| **27.118** | Notas fiscais e empenhos individuais catalogados (fornecedor, CNPJ e valor) |
+| **R$ 28,8 bi+** | Total de gastos públicos catalogados em 2026 (Governo do Estado, Prefeitura de CG, verba indenizatória, CEAP estadual e federal, CEAPS, emendas parlamentares pagas em MS) |
+| **R$ 23,0 bi** | Pagos pelo Governo do Estado de MS em 2026 |
+| **R$ 5,1 bi** | Pagos pela Prefeitura de Campo Grande em 2026, em 15.253 empenhos |
 | **R$ 5,8 mi** | Verba indenizatória paga aos 29 vereadores de Campo Grande em 2026 |
-| **R$ 14,1 mi** | CEAP paga aos 25 deputados estaduais de MS em 2026 |
-| **R$ 3,6 mi** | CEAP dos 8 deputados federais de MS em 2026 |
+| **R$ 14,3 mi** | CEAP paga aos 25 deputados estaduais de MS em 2026 |
+| **R$ 3,7 mi** | CEAP dos 8 deputados federais de MS em 2026 |
 | **R$ 1,3 mi** | CEAPS dos 3 senadores de MS em 2026 |
 | **R$ 390,1 mi** | Emendas parlamentares pagas em Mato Grosso do Sul em 2026 |
 | **R$ 5,1 mi/mês** | Folha de pessoal dos 29 gabinetes da Câmara de Campo Grande (690 funcionários, novembro/2026) |
 | **R$ 24,0 mi/mês** | Folha bruta dos 286 magistrados ativos de MS (TJMS e TRT24, com a gratificação eleitoral do TRE-MS) |
-| **559** | Empresas pagas por mais de um político de MS ou também pela Prefeitura (aba Conexões) |
+| **560** | Empresas pagas por mais de um político de MS ou também pela Prefeitura (aba Conexões) |
 | **413** | Pessoas com líquido acima do teto constitucional no último mês publicado (aba Supersalários) |
-| **359** | Sinais de atenção da Auditoria automática (29 de nível forte) |
+| **362** | Sinais de atenção da Auditoria automática (28 de nível forte) |
 | **100%** | Dos dados vêm de fontes oficiais — estimativas são sempre marcadas (ver Metodologia) |
 
 Todos os números são recalculados automaticamente pela coleta diária e podem variar ligeiramente a cada consulta — os valores acima refletem o estado do painel na data desta atualização.
