@@ -1617,6 +1617,10 @@ def janela_coleta(agora_utc=None):
 TETO_BASE_SEG = {"shows": 840, "alugueis": 300, "emendas": 300, "supersalarios": 180, "entidades": 150, "deputados": 150,
                  "votacoes": 90, "obras": 90}
 TETO_PADRAO_SEG = 60
+# 05/12/2026: Shows e Aluguéis (PNCP) saíram do passo principal — 3 coletas seguidas (02 a 04/12) estouraram os 840 s e
+# 300 s com o PNCP mais lento, e a conferência parcial é descartada. Rodam no job próprio "conferir_pncp", depois da
+# publicação, com estes tetos (CONFERENCIA_TETOS no workflow), a mesma amostra e as mesmas regras.
+TETO_JOB_PNCP_SEG = {"shows": 1500, "alugueis": 600}
 AVISO_SEM_CONFERENCIA = 3  # coletas seguidas sem conferência de uma base → aviso na vistoria
 
 
@@ -1624,6 +1628,30 @@ AVISO_SEM_CONFERENCIA = 3  # coletas seguidas sem conferência de uma base → a
 # mantida na versão anterior ou a publicação inteira foi bloqueada, não há como comparar a versão que está no site.
 CONFERE_DADOS_DA_COLETA = {"supersalarios"}
 NAO_APLICADA = "versão: conferência não aplicada (a base foi mantida na versão anterior e esta conferência compara os dados da coleta)"
+
+
+def segundos_ate_fim_da_janela(agora_utc=None):
+    """Segundos que faltam para fechar a janela de JANELA_COLETA_H h da coleta (COLETA_INICIO); None se não houver
+    início registrado. 05/12/2026: a conferência para no fim da janela (antes, a janela só era vista no começo)."""
+    from datetime import timezone
+    ini = os.environ.get("COLETA_INICIO")
+    if not ini:
+        return None
+    try:
+        t_ini = datetime.fromisoformat(ini.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return JANELA_COLETA_H * 3600 - ((agora_utc or datetime.now(timezone.utc)) - t_ini).total_seconds()
+
+
+def tetos_do_ambiente():
+    """CONFERENCIA_TETOS="shows=1500,alugueis=600": teto de cada base pedida no job próprio."""
+    out = {}
+    for par in (os.environ.get("CONFERENCIA_TETOS") or "").split(","):
+        if "=" in par:
+            b, v = par.split("=", 1)
+            out[b.strip()] = int(v)
+    return out
 
 
 def bases_mantidas_nesta_coleta():
@@ -1721,6 +1749,7 @@ def main():
     # CONFERENCIA_PULAR lista as bases que o passo principal não confere; CONFERENCIA_TETO_SEG troca o teto das bases pedidas
     pular = {b for b in os.environ.get("CONFERENCIA_PULAR", "").split(",") if b}
     teto_env = int(os.environ.get("CONFERENCIA_TETO_SEG") or 0)
+    tetos_env = tetos_do_ambiente()
     vale, motivo = janela_coleta()
     if not vale:
         return relatorio_fora_da_janela(so, motivo)
@@ -1728,6 +1757,10 @@ def main():
     out = dict(ant.get("fontes") or {})
     t0, prazo = time.monotonic(), int(os.environ.get("CONFERENCIA_PRAZO_MIN", "28")) * 60  # o passo do workflow tem 35 min
     PRAZO["fim"] = t0 + prazo  # vale também dentro de cada base (19/11/2026: Shows ficou 31 min esperando o PNCP)
+    restante = segundos_ate_fim_da_janela()
+    if restante is not None and restante < prazo:  # nada é conferido depois de fechar a janela de 2 h da coleta
+        prazo = max(0, int(restante))
+        print(f"  prazo da conferência limitado ao fim da janela de {JANELA_COLETA_H} h da coleta: {prazo} s")
     fim_total = t0 + prazo
     ordem = ordem_conferencia(CONFERENCIAS, out)
     print("  ordem desta coleta (a conferida há mais tempo primeiro): " + ", ".join(f for f, _ in ordem))
@@ -1744,7 +1777,8 @@ def main():
                 out[fonte] = {**out[fonte], "ultimaTentativa": AGORA, "ultimaTentativaResultado": NAO_APLICADA}
             print(f"  {fonte:20} {NAO_APLICADA} — nenhum resultado gravado")
             continue
-        teto = teto_env if (teto_env and so) else TETO_BASE_SEG.get(fonte, TETO_PADRAO_SEG)
+        teto = (tetos_env.get(fonte) if (so and fonte in tetos_env) else teto_env if (teto_env and so)
+                else TETO_BASE_SEG.get(fonte, TETO_PADRAO_SEG))
         agora = time.monotonic()
         if fim_total - agora < min(teto, TETO_PADRAO_SEG) / 2:  # sem tempo nem para começar: fica a conferência anterior
             if out.get(fonte):
@@ -1759,10 +1793,11 @@ def main():
             r = {"resultado": "indisponivel", "em": AGORA, "nota": erro_conferencia(e)}
         gasto = round(time.monotonic() - agora)
         if PRAZO["esgotado"]:  # a base não foi conferida por inteiro no prazo: não grava resultado parcial
+            pelo = f"teto da base, {teto} s" if agora + teto <= fim_total else f"fim do prazo da conferência, {round(fim_total - agora)} s"
             if out.get(fonte):
-                out[fonte] = {**marcar_sem_conferencia(out[fonte], f"não conferida nesta coleta (tempo esgotado: teto da base, {teto} s)"),
+                out[fonte] = {**marcar_sem_conferencia(out[fonte], f"não conferida nesta coleta (tempo esgotado: {pelo})"),
                               "duracaoUltimaTentativaSeg": gasto}
-            print(f"  {fonte:20} não conferida nesta coleta (tempo esgotado no teto da base, {teto} s) — fica a conferência anterior")
+            print(f"  {fonte:20} não conferida nesta coleta (tempo esgotado: {pelo}) — fica a conferência anterior")
             continue
         r = registrar(fonte, r, out)
         r["duracaoSeg"] = r.get("duracaoSeg") or gasto
