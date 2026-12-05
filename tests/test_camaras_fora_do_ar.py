@@ -24,6 +24,7 @@ def check(c, msg):
 
 tmp = Path(tempfile.mkdtemp())
 m.STATUS = tmp / "status.json"
+m.cd.DADOS = tmp  # 05/12/2026: sem ler dados/camaras/*.json reais (a data da última coleta real mudava a contagem de dias)
 falham = set()
 m.coletar = lambda cfg: ({"status": "sem_resposta", "motivo": "sem resposta", "segundos": 1} if m.cd._slug(cfg["cidade"]) in falham
                          else {"status": "ok", "vereadores": 9, "diarias": 1, "despesas": 1, "subsidio": True, "segundos": 1})
