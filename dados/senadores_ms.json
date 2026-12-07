@@ -1,7 +1,7 @@
 {
-  "ultimaAtualizacao": "2026-12-05T23:17:55",
+  "ultimaAtualizacao": "2026-12-06T23:33:27",
   "ano": 2026,
-  "fonte": "API do Senado Federal (adm.senado.gov.br) — 2026-12-05T23:17:55",
+  "fonte": "API do Senado Federal (adm.senado.gov.br) — 2026-12-06T23:33:27",
   "total": 3,
   "senadores": [
     {
@@ -344,17 +344,6 @@
         {
           "data": "2026-09-02",
           "mes": 9,
-          "categoria": "Aluguel de imóveis para escritório político",
-          "fornecedor": "Arqueiro Gestão Patrimonial-LTDA-LOCADORA",
-          "cnpjCpf": "15.815.173/0001-35",
-          "doc": "52",
-          "tipoDocumento": "Recibo",
-          "detalhamento": "Referente ao pagamento do aluguel no mês de setembro.",
-          "valor": 4550.0
-        },
-        {
-          "data": "2026-09-02",
-          "mes": 9,
           "categoria": "Divulgação da atividade parlamentar",
           "fornecedor": "GABRIEL SOARES DOS SANTOS",
           "cnpjCpf": "64.765.741/0001-46",
@@ -373,6 +362,17 @@
           "tipoDocumento": "Nota Fiscal Eletrônica",
           "detalhamento": "Referente ao pagamento de divulgação de atividade parlamentar.",
           "valor": 30000.0
+        },
+        {
+          "data": "2026-09-02",
+          "mes": 9,
+          "categoria": "Aluguel de imóveis para escritório político",
+          "fornecedor": "Arqueiro Gestão Patrimonial-LTDA-LOCADORA",
+          "cnpjCpf": "15.815.173/0001-35",
+          "doc": "52",
+          "tipoDocumento": "Recibo",
+          "detalhamento": "Referente ao pagamento do aluguel no mês de setembro.",
+          "valor": 4550.0
         },
         {
           "data": "2026-09-01",
@@ -1345,7 +1345,7 @@
       ],
       "totalNotasFiscais": 112,
       "escritorioApoio": "AV. AMÉRICA, 759 – VILA PLANALTO, CAMPO GRANDE/MS – CEP 79009-060",
-      "fonteCeaps": "adm.senado.gov.br — dados de 2026-12-05T23:17:55",
+      "fonteCeaps": "adm.senado.gov.br — dados de 2026-12-06T23:33:27",
       "nota": "",
       "emExercicio": true
     },
@@ -3236,6 +3236,17 @@
         },
         {
           "data": "2026-03-09",
+          "mes": 2,
+          "categoria": "Locomoção, hospedagem, alimentação, combustíveis e lubrificantes",
+          "fornecedor": "Hoteis Martins Ltda",
+          "cnpjCpf": "01.511.724/0001-62",
+          "doc": "73318",
+          "tipoDocumento": "Nota Fiscal Eletrônica",
+          "detalhamento": null,
+          "valor": 623.7
+        },
+        {
+          "data": "2026-03-09",
           "mes": 3,
           "categoria": "Locomoção, hospedagem, alimentação, combustíveis e lubrificantes",
           "fornecedor": "Hoteis Martins Ltda",
@@ -3266,17 +3277,6 @@
           "tipoDocumento": "Nota Fiscal Eletrônica",
           "detalhamento": null,
           "valor": 1218.0
-        },
-        {
-          "data": "2026-03-09",
-          "mes": 2,
-          "categoria": "Locomoção, hospedagem, alimentação, combustíveis e lubrificantes",
-          "fornecedor": "Hoteis Martins Ltda",
-          "cnpjCpf": "01.511.724/0001-62",
-          "doc": "73318",
-          "tipoDocumento": "Nota Fiscal Eletrônica",
-          "detalhamento": null,
-          "valor": 623.7
         },
         {
           "data": "2026-03-08",
@@ -3579,28 +3579,6 @@
           "data": "2026-02-14",
           "mes": 2,
           "categoria": "Locomoção, hospedagem, alimentação, combustíveis e lubrificantes",
-          "fornecedor": "Posto Parada 67",
-          "cnpjCpf": "14.362.291/0001-72",
-          "doc": "470002",
-          "tipoDocumento": "Nota Fiscal Eletrônica",
-          "detalhamento": null,
-          "valor": 169.36
-        },
-        {
-          "data": "2026-02-14",
-          "mes": 2,
-          "categoria": "Locomoção, hospedagem, alimentação, combustíveis e lubrificantes",
-          "fornecedor": "Visualiza Aluguel de Carros",
-          "cnpjCpf": "09.315.090/0001-84",
-          "doc": "5093",
-          "tipoDocumento": "Recibo",
-          "detalhamento": null,
-          "valor": 7000.0
-        },
-        {
-          "data": "2026-02-14",
-          "mes": 2,
-          "categoria": "Locomoção, hospedagem, alimentação, combustíveis e lubrificantes",
           "fornecedor": "POSTO MARCELO P DE SOUZA LTDA",
           "cnpjCpf": "48.337.648/0001-84",
           "doc": "830093",
@@ -3620,15 +3598,26 @@
           "valor": 525.43
         },
         {
-          "data": "2026-02-13",
+          "data": "2026-02-14",
           "mes": 2,
           "categoria": "Locomoção, hospedagem, alimentação, combustíveis e lubrificantes",
           "fornecedor": "Posto Parada 67",
           "cnpjCpf": "14.362.291/0001-72",
-          "doc": "67706",
+          "doc": "470002",
           "tipoDocumento": "Nota Fiscal Eletrônica",
           "detalhamento": null,
-          "valor": 390.04
+          "valor": 169.36
+        },
+        {
+          "data": "2026-02-14",
+          "mes": 2,
+          "categoria": "Locomoção, hospedagem, alimentação, combustíveis e lubrificantes",
+          "fornecedor": "Visualiza Aluguel de Carros",
+          "cnpjCpf": "09.315.090/0001-84",
+          "doc": "5093",
+          "tipoDocumento": "Recibo",
+          "detalhamento": null,
+          "valor": 7000.0
         },
         {
           "data": "2026-02-13",
@@ -3651,6 +3640,17 @@
           "tipoDocumento": "Nota Fiscal Eletrônica",
           "detalhamento": null,
           "valor": 265.0
+        },
+        {
+          "data": "2026-02-13",
+          "mes": 2,
+          "categoria": "Locomoção, hospedagem, alimentação, combustíveis e lubrificantes",
+          "fornecedor": "Posto Parada 67",
+          "cnpjCpf": "14.362.291/0001-72",
+          "doc": "67706",
+          "tipoDocumento": "Nota Fiscal Eletrônica",
+          "detalhamento": null,
+          "valor": 390.04
         },
         {
           "data": "2026-02-12",
@@ -3711,23 +3711,23 @@
           "data": "2026-02-08",
           "mes": 2,
           "categoria": "Locomoção, hospedagem, alimentação, combustíveis e lubrificantes",
-          "fornecedor": "Posto Parada 67",
-          "cnpjCpf": "14.362.291/0001-72",
-          "doc": "468484",
-          "tipoDocumento": "Nota Fiscal Eletrônica",
-          "detalhamento": null,
-          "valor": 395.05
-        },
-        {
-          "data": "2026-02-08",
-          "mes": 2,
-          "categoria": "Locomoção, hospedagem, alimentação, combustíveis e lubrificantes",
           "fornecedor": "MARINHO CIA LTDA",
           "cnpjCpf": "04.982.983/0001-60",
           "doc": "1228125",
           "tipoDocumento": "Nota Fiscal Eletrônica",
           "detalhamento": null,
           "valor": 430.0
+        },
+        {
+          "data": "2026-02-08",
+          "mes": 2,
+          "categoria": "Locomoção, hospedagem, alimentação, combustíveis e lubrificantes",
+          "fornecedor": "Posto Parada 67",
+          "cnpjCpf": "14.362.291/0001-72",
+          "doc": "468484",
+          "tipoDocumento": "Nota Fiscal Eletrônica",
+          "detalhamento": null,
+          "valor": 395.05
         },
         {
           "data": "2026-02-07",
@@ -3744,23 +3744,23 @@
           "data": "2026-02-05",
           "mes": 2,
           "categoria": "Locomoção, hospedagem, alimentação, combustíveis e lubrificantes",
-          "fornecedor": "Ribeiro de Mendonça Baston e Cia Ltda",
-          "cnpjCpf": "16.045.015/0001-06",
-          "doc": "1033926",
-          "tipoDocumento": "Nota Fiscal Eletrônica",
-          "detalhamento": null,
-          "valor": 275.72
-        },
-        {
-          "data": "2026-02-05",
-          "mes": 2,
-          "categoria": "Locomoção, hospedagem, alimentação, combustíveis e lubrificantes",
           "fornecedor": "MARCO MARCHETTI HOTEIS LTDA - SAN MARCO HOTEL",
           "cnpjCpf": "00.480.608/0001-60",
           "doc": "37652",
           "tipoDocumento": "Nota Fiscal Eletrônica",
           "detalhamento": null,
           "valor": 1472.9
+        },
+        {
+          "data": "2026-02-05",
+          "mes": 2,
+          "categoria": "Locomoção, hospedagem, alimentação, combustíveis e lubrificantes",
+          "fornecedor": "Ribeiro de Mendonça Baston e Cia Ltda",
+          "cnpjCpf": "16.045.015/0001-06",
+          "doc": "1033926",
+          "tipoDocumento": "Nota Fiscal Eletrônica",
+          "detalhamento": null,
+          "valor": 275.72
         },
         {
           "data": "2026-02-04",
@@ -3775,17 +3775,6 @@
         },
         {
           "data": "2026-02-03",
-          "mes": 2,
-          "categoria": "Locomoção, hospedagem, alimentação, combustíveis e lubrificantes",
-          "fornecedor": "Ribeiro de Mendonça Baston e Cia Ltda",
-          "cnpjCpf": "16.045.015/0001-06",
-          "doc": "1033098",
-          "tipoDocumento": "Nota Fiscal Eletrônica",
-          "detalhamento": null,
-          "valor": 436.27
-        },
-        {
-          "data": "2026-02-03",
           "mes": 1,
           "categoria": "Divulgação da atividade parlamentar",
           "fornecedor": "MS MIDIA INDOOR E OUTDOOR LTDA ME",
@@ -3794,6 +3783,17 @@
           "tipoDocumento": "Nota Fiscal Eletrônica",
           "detalhamento": null,
           "valor": 13000.0
+        },
+        {
+          "data": "2026-02-03",
+          "mes": 2,
+          "categoria": "Locomoção, hospedagem, alimentação, combustíveis e lubrificantes",
+          "fornecedor": "Ribeiro de Mendonça Baston e Cia Ltda",
+          "cnpjCpf": "16.045.015/0001-06",
+          "doc": "1033098",
+          "tipoDocumento": "Nota Fiscal Eletrônica",
+          "detalhamento": null,
+          "valor": 436.27
         },
         {
           "data": "2026-02-02",
@@ -4128,7 +4128,7 @@
       ],
       "totalNotasFiscais": 242,
       "escritorioApoio": "AV. PROF. LUIZ ALEXANDRE DE OLIVEIRA, 879 – TÉRREO, ROYAL PARK, CAMPO GRANDE/MS – CEP 79021-430 | Tel: (67) 3222-8738",
-      "fonteCeaps": "adm.senado.gov.br — dados de 2026-12-05T23:17:55",
+      "fonteCeaps": "adm.senado.gov.br — dados de 2026-12-06T23:33:27",
       "nota": "",
       "emExercicio": true
     },
@@ -4806,17 +4806,6 @@
         },
         {
           "data": "2026-07-02",
-          "mes": 6,
-          "categoria": "Locomoção, hospedagem, alimentação, combustíveis e lubrificantes",
-          "fornecedor": "Daleth Veículos LTDA EPP Village Rent a Car",
-          "cnpjCpf": "04.515.963/0001-89",
-          "doc": "986",
-          "tipoDocumento": "Nota Fiscal Eletrônica",
-          "detalhamento": "Referente à locação de veículo para uso no estado de Mato Grosso do Sul - 06-2026.",
-          "valor": 4500.0
-        },
-        {
-          "data": "2026-07-02",
           "mes": 7,
           "categoria": "Contratação de consultorias, assessorias, pesquisas, trabalhos técnicos e outros serviços de apoio ao exercício do mandato parlamentar",
           "fornecedor": "Agência Estado S.A",
@@ -4825,6 +4814,17 @@
           "tipoDocumento": "Nota Fiscal Eletrônica",
           "detalhamento": "Broadcast Estadão - licença de conteúdo jornalístico e periódico 07-2026.",
           "valor": 4686.3
+        },
+        {
+          "data": "2026-07-02",
+          "mes": 6,
+          "categoria": "Locomoção, hospedagem, alimentação, combustíveis e lubrificantes",
+          "fornecedor": "Daleth Veículos LTDA EPP Village Rent a Car",
+          "cnpjCpf": "04.515.963/0001-89",
+          "doc": "986",
+          "tipoDocumento": "Nota Fiscal Eletrônica",
+          "detalhamento": "Referente à locação de veículo para uso no estado de Mato Grosso do Sul - 06-2026.",
+          "valor": 4500.0
         },
         {
           "data": "2026-07-01",
@@ -4887,10 +4887,10 @@
           "categoria": "Passagens aéreas, aquáticas e terrestres nacionais",
           "fornecedor": "Aerotur Serviços",
           "cnpjCpf": "05.120.923/0001-09",
-          "doc": "2292426302",
+          "doc": "2292425332",
           "tipoDocumento": "Fatura",
           "detalhamento": null,
-          "valor": 2020.85
+          "valor": 2381.68
         },
         {
           "data": "2026-06-19",
@@ -4898,10 +4898,10 @@
           "categoria": "Passagens aéreas, aquáticas e terrestres nacionais",
           "fornecedor": "Aerotur Serviços",
           "cnpjCpf": "05.120.923/0001-09",
-          "doc": "2292425332",
+          "doc": "2292426302",
           "tipoDocumento": "Fatura",
           "detalhamento": null,
-          "valor": 2381.68
+          "valor": 2020.85
         },
         {
           "data": "2026-06-14",
@@ -6061,7 +6061,7 @@
       ],
       "totalNotasFiscais": 169,
       "escritorioApoio": "",
-      "fonteCeaps": "adm.senado.gov.br — dados de 2026-12-05T23:17:55",
+      "fonteCeaps": "adm.senado.gov.br — dados de 2026-12-06T23:33:27",
       "nota": "",
       "emExercicio": true
     }
