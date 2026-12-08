@@ -1,9 +1,9 @@
 {
- "geradoEm": "2026-12-08T01:14:04",
+ "geradoEm": "2026-12-08T13:41:04",
  "fontes": {
   "governo-ms": {
    "resultado": "confere",
-   "em": "2026-12-08T01:14:04",
+   "em": "2026-12-08T13:41:04",
    "metodo": "consulta nova ao portal do Estado (mesmo período da coleta): valor pago de cada órgão e totais do ano",
    "fonteUrl": "https://www.transparencia.ms.gov.br/",
    "conferidos": 68,
@@ -499,12 +499,12 @@
     "TOTAL pago"
    ],
    "registrosAbrangidos": 24815,
-   "coletaRunId": "47987938314",
-   "duracaoSeg": 5
+   "coletaRunId": "48113557332",
+   "duracaoSeg": 12
   },
   "deputados-estaduais": {
    "resultado": "confere",
-   "em": "2026-12-08T01:14:04",
+   "em": "2026-12-08T13:41:04",
    "metodo": "portal da ALEMS (/ceap/data): total do ano de cada deputado",
    "fonteUrl": "https://transparencia2.al.ms.gov.br/ceap",
    "conferidos": 25,
@@ -614,8 +614,8 @@
     },
     {
      "item": "Paulo Duarte",
-     "site": 562183.42,
-     "fonte": 562183.42,
+     "site": 616951.37,
+     "fonte": 616951.37,
      "diferenca": 0.0
     },
     {
@@ -638,8 +638,8 @@
     },
     {
      "item": "Renato Câmara",
-     "site": 551266.05,
-     "fonte": 551266.05,
+     "site": 597427.14,
+     "fonte": 597427.14,
      "diferenca": 0.0
     },
     {
@@ -666,7 +666,7 @@
    "granularidade": "unidade",
    "unidade": "deputado estadual (total da CEAP no ano)",
    "unidadesBase": 25,
-   "registrosBase": 6085,
+   "registrosBase": 6135,
    "selecao": "todas as unidades publicadas",
    "responsavel": "validar_fontes.py — conferência automática do robô diário (consulta própria à fonte, independente da coleta)",
    "metodologia": "ICP 2.0",
@@ -698,13 +698,13 @@
     "Zeca do PT",
     "Zé Teixeira"
    ],
-   "registrosAbrangidos": 6085,
-   "coletaRunId": "47987938314",
+   "registrosAbrangidos": 6135,
+   "coletaRunId": "48113557332",
    "duracaoSeg": 2
   },
   "senadores": {
    "resultado": "confere",
-   "em": "2026-12-08T01:14:04",
+   "em": "2026-12-08T13:41:04",
    "metodo": "dados abertos do Senado (despesas_ceaps): soma do ano de cada senador de MS e cada reembolso",
    "fonteUrl": "https://adm.senado.gov.br/adm-dadosabertos/",
    "conferidos": 3,
@@ -763,113 +763,73 @@
    },
    "naoAchadosNaFonte": 0,
    "casadosHoje": 523,
-   "coletaRunId": "47987938314",
+   "aguardandoFonte": [
+    {
+     "item": "Tereza Cristina",
+     "totalSenado": 306989.49,
+     "somaNotas": 300581.1,
+     "diferenca": 6408.39,
+     "texto": "o Senado já informa R$ 306.989,49 no total de 2026; R$ 6.408,39 ainda sem nota individual publicada"
+    }
+   ],
+   "coletaRunId": "48113557332",
    "duracaoSeg": 5
   },
   "deputados": {
-   "resultado": "diverge",
-   "em": "2026-12-08T01:14:04",
+   "resultado": "confere",
+   "em": "2026-12-08T13:41:04",
    "metodo": "API da Câmara: soma do valor líquido do ano de cada deputado federal de MS e cada nota",
    "fonteUrl": "https://dadosabertos.camara.leg.br/",
    "conferidos": 8,
-   "divergentes": [
-    {
-     "item": "Beto Pereira",
-     "site": 417283.31,
-     "fonte": 404357.21,
-     "diferenca": 12926.1
-    },
-    {
-     "item": "Camila Jara",
-     "site": 588335.67,
-     "fonte": 520319.31,
-     "diferenca": 68016.36
-    },
-    {
-     "item": "Dagoberto Nogueira",
-     "site": 499281.08,
-     "fonte": 497513.21,
-     "diferenca": 1767.87
-    },
-    {
-     "item": "Dr. Luiz Ovando",
-     "site": 294193.99,
-     "fonte": 309088.52,
-     "diferenca": -14894.53
-    },
-    {
-     "item": "Geraldo Resende",
-     "site": 596265.56,
-     "fonte": 589132.78,
-     "diferenca": 7132.78
-    },
-    {
-     "item": "Marcos Pollon",
-     "site": 338411.99,
-     "fonte": 261506.11,
-     "diferenca": 76905.88
-    },
-    {
-     "item": "Rodolfo Nogueira",
-     "site": 507770.8,
-     "fonte": 556846.78,
-     "diferenca": -49075.98
-    },
-    {
-     "item": "Vander Loubet",
-     "site": 419757.75,
-     "fonte": 340219.38,
-     "diferenca": 79538.37
-    }
-   ],
+   "divergentes": [],
    "comparados": [
     {
      "item": "Beto Pereira",
-     "site": 417283.31,
-     "fonte": 404357.21,
-     "diferenca": 12926.1
+     "site": 433569.14,
+     "fonte": 433569.14,
+     "diferenca": 0.0
     },
     {
      "item": "Camila Jara",
-     "site": 588335.67,
-     "fonte": 520319.31,
-     "diferenca": 68016.36
+     "site": 611674.67,
+     "fonte": 611674.65,
+     "diferenca": 0.02
     },
     {
      "item": "Dagoberto Nogueira",
-     "site": 499281.08,
-     "fonte": 497513.21,
-     "diferenca": 1767.87
+     "site": 518109.87,
+     "fonte": 518109.87,
+     "diferenca": 0.0
     },
     {
      "item": "Dr. Luiz Ovando",
-     "site": 294193.99,
-     "fonte": 309088.52,
-     "diferenca": -14894.53
+     "site": 310313.66,
+     "fonte": 310313.66,
+     "diferenca": 0.0
     },
     {
      "item": "Geraldo Resende",
      "site": 596265.56,
-     "fonte": 589132.78,
-     "diferenca": 7132.78
+     "fonte": 596265.56,
+     "diferenca": 0.0
     },
     {
      "item": "Marcos Pollon",
-     "site": 338411.99,
-     "fonte": 261506.11,
-     "diferenca": 76905.88
+     "site": 338988.75,
+     "fonte": 338988.75,
+     "diferenca": 0.0
     },
     {
      "item": "Rodolfo Nogueira",
-     "site": 507770.8,
-     "fonte": 556846.78,
-     "diferenca": -49075.98
+     "site": 567770.8,
+     "fonte": 567770.79,
+     "diferenca": 0.01
     },
     {
      "item": "Vander Loubet",
      "site": 419757.75,
-     "fonte": 340219.38,
-     "diferenca": 79538.37
+     "fonte": 419757.75,
+     "diferenca": 0.0
     }
    ],
    "naoObtidos": 0,
@@ -877,7 +837,7 @@
    "granularidade": "unidade",
    "unidade": "deputado federal (total da CEAP no ano)",
    "unidadesBase": 8,
-   "registrosBase": 2787,
+   "registrosBase": 2806,
    "selecao": "todas as unidades publicadas",
    "responsavel": "validar_fontes.py — conferência automática do robô diário (consulta própria à fonte, independente da coleta)",
    "metodologia": "ICP 2.0",
@@ -892,22 +852,26 @@
     "Rodolfo Nogueira",
     "Vander Loubet"
    ],
-   "registrosAbrangidos": 2787,
-   "registrosPorTotais": 2787,
-   "registrosConferidosUmAUm": 2490,
-   "digestsUmAUm": {},
-   "naoAchadosNaFonte": 477,
-   "ambiguasNaFonte": 31,
-   "casadosHoje": 2261,
-   "divergentesRegistros": [
-    {
-     "item": "Marcos Pollon · ('13347016000117', '134034556', '2026-04-03')",
-     "site": 9177.23,
-     "fonte": 9177.23,
-     "diferenca": 0.0,
-     "registro": true
+   "registrosAbrangidos": 2806,
+   "registrosPorTotais": 2806,
+   "registrosConferidosUmAUm": 2758,
+   "digestsUmAUm": {
+    "Beto Pereira": {
+     "n": 216,
+     "hash": "c05671b9680c3cd8"
+    },
+    "Rodolfo Nogueira": {
+     "n": 498,
+     "hash": "90b4fc406e4c8dd4"
+    },
+    "Vander Loubet": {
+     "n": 376,
+     "hash": "52823862e37752f5"
     }
-   ],
+   },
+   "naoAchadosNaFonte": 0,
+   "ambiguasNaFonte": 32,
+   "casadosHoje": 2758,
    "leiturasIncompletas": [],
    "problemasNaFonte": [
     {
@@ -1007,12 +971,12 @@
      "deputado": "Dr. Luiz Ovando"
     }
    ],
-   "coletaRunId": "47987938314",
-   "duracaoSeg": 68
+   "coletaRunId": "48113557332",
+   "duracaoSeg": 53
   },
   "arrecadacao": {
    "resultado": "confere",
-   "em": "2026-12-08T01:14:04",
+   "em": "2026-12-08T13:41:04",
    "metodo": "Siconfi RREO Anexo 3 (2026/5º bim, 2025/6º bim): ICMS mês a mês",
    "fonteUrl": "https://siconfi.tesouro.gov.br/",
    "conferidos": 22,
@@ -1188,12 +1152,12 @@
    "registrosAbrangidos": 22,
    "registrosConferidosUmAUm": 22,
    "registrosPorTotais": 0,
-   "coletaRunId": "47987938314",
-   "duracaoSeg": 2
+   "coletaRunId": "48113557332",
+   "duracaoSeg": 1
   },
   "supersalarios": {
    "resultado": "confere",
-   "em": "2026-12-08T01:14:04",
+   "em": "2026-12-08T13:41:04",
    "metodo": "órgão por órgão no mês publicado: TJMS e TRT24 no DadosJusBr; os 39 órgãos do Governo numa consulta nova à folha do Estado filtrada por órgão (pessoas e total bruto); TCE-MS (servidores) numa consulta nova ao portal do TCE; mais 100 contracheques do Governo sorteados por dia (semente = data), um a um",
    "fonteUrl": "https://www.transparencia.ms.gov.br/",
    "conferidos": 285,
@@ -2249,7 +2213,7 @@
    "independencia": "mesma fonte da coleta (folha do Estado, portal do TCE-MS e DadosJusBr), por outra consulta: confirma a leitura, não é fonte independente",
    "fonteIndependente": {
     "resultado": "confere",
-    "em": "2026-12-08T01:14:04",
+    "em": "2026-12-08T13:41:04",
     "periodo": "2º quadrimestre de 2026",
     "mesFolha": "10/2026",
     "tolerancia": 10,
@@ -2274,8 +2238,8 @@
     "fonteUrl": "https://siconfi.tesouro.gov.br/",
     "nota": "fonte independente, só no agregado do Poder Executivo; não conta contracheque conferido"
    },
-   "coletaRunId": "47987938314",
-   "duracaoSeg": 117
+   "coletaRunId": "48113557332",
+   "duracaoSeg": 112
   },
   "shows": {
    "resultado": "confere",
@@ -3753,7 +3717,7 @@
   },
   "votacoes": {
    "resultado": "confere",
-   "em": "2026-12-08T01:14:04",
+   "em": "2026-12-08T13:41:04",
    "metodo": "API da Câmara (/votacoes/{id}/votos): todas as votações nominais do ano; item = voto de um deputado de MS (100 = igual ao site, 0 = diferente)",
    "fonteUrl": "https://dadosabertos.camara.leg.br/",
    "conferidos": 1176,
@@ -4642,12 +4606,12 @@
    "registrosAbrangidos": 147,
    "registrosConferidosUmAUm": 147,
    "registrosPorTotais": 0,
-   "coletaRunId": "47987938314",
-   "duracaoSeg": 44
+   "coletaRunId": "48113557332",
+   "duracaoSeg": 54
   },
   "producao": {
    "resultado": "confere",
-   "em": "2026-12-08T01:14:04",
+   "em": "2026-12-08T13:41:04",
    "metodo": "Câmara (/proposicoes, filtro de tipo na API) e Senado (/processo do autor): nº de projetos de cada parlamentar de MS desde 01/02/2023",
    "fonteUrl": "https://dadosabertos.camara.leg.br/",
    "conferidos": 11,
@@ -4673,8 +4637,8 @@
     },
     {
      "item": "Dr. Luiz Ovando",
-     "site": 65,
-     "fonte": 65.0,
+     "site": 66,
+     "fonte": 66.0,
      "diferenca": 0.0
     },
     {
@@ -4725,7 +4689,7 @@
    "granularidade": "unidade",
    "unidade": "parlamentar (nº de projetos na legislatura)",
    "unidadesBase": 11,
-   "registrosBase": 1117,
+   "registrosBase": 1118,
    "selecao": "todos os deputados federais e senadores de MS",
    "responsavel": "validar_fontes.py — conferência automática do robô diário (consulta própria à fonte, independente da coleta)",
    "metodologia": "ICP 2.0",
@@ -4743,9 +4707,9 @@
     "Tereza Cristina",
     "Vander Loubet"
    ],
-   "registrosAbrangidos": 1117,
-   "registrosPorTotais": 1117,
-   "registrosConferidosUmAUm": 1117,
+   "registrosAbrangidos": 1118,
+   "registrosPorTotais": 1118,
+   "registrosConferidosUmAUm": 1118,
    "digestsUmAUm": {
     "Beto Pereira": {
      "n": 41,
@@ -4760,8 +4724,8 @@
      "hash": "c45253c4ec8f4480"
     },
     "Dr. Luiz Ovando": {
-     "n": 65,
-     "hash": "bd577d0359d1b620"
+     "n": 66,
+     "hash": "05b7f5f3400bdd89"
     },
     "Geraldo Resende": {
      "n": 70,
@@ -4793,13 +4757,13 @@
     }
    },
    "naoAchadosNaFonte": 0,
-   "casadosHoje": 1117,
-   "coletaRunId": "47987938314",
-   "duracaoSeg": 15
+   "casadosHoje": 1118,
+   "coletaRunId": "48113557332",
+   "duracaoSeg": 17
   },
   "judiciario": {
    "resultado": "confere",
-   "em": "2026-12-08T01:14:04",
+   "em": "2026-12-08T13:41:04",
    "metodo": "DadosJusBr (contracheques do TJMS enviados ao CNJ, 09/2026): nº de magistrados ativos e soma do subsídio",
    "fonteUrl": "https://dadosjusbr.org/",
    "conferidos": 2,
@@ -4833,12 +4797,12 @@
     "soma do subsídio"
    ],
    "registrosAbrangidos": 227,
-   "coletaRunId": "47987938314",
+   "coletaRunId": "48113557332",
    "duracaoSeg": 0
   },
   "entidades": {
    "resultado": "confere",
-   "em": "2026-12-08T01:14:04",
+   "em": "2026-12-08T13:41:04",
    "metodo": "cadastro CNPJ (minhareceita.org): todas as entidades; item = abertura, município ou situação cadastral (100 = igual ao site, 0 = diferente)",
    "fonteUrl": "https://minhareceita.org/",
    "conferidos": 2937,
@@ -5277,24 +5241,6 @@
      "diferenca": 0.0
     },
     {
-     "item": "01305146000108 · abertura",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "01305146000108 · município",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "01305146000108 · situação",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
      "item": "01367712000106 · abertura",
      "site": 100.0,
      "fonte": 100.0,
@@ -5308,6 +5254,24 @@
     },
     {
      "item": "01367712000106 · situação",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "01305146000108 · abertura",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "01305146000108 · município",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "01305146000108 · situação",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
@@ -7548,16 +7512,29 @@
     "44056192000123",
     "70366828000143"
    ],
-   "coletaRunId": "47987938314",
-   "duracaoSeg": 86
+   "coletaRunId": "48113557332",
+   "duracaoSeg": 96
   },
   "obras": {
-   "resultado": "confere",
-   "em": "2026-12-08T01:14:04",
+   "resultado": "diverge",
+   "em": "2026-12-08T13:41:04",
    "metodo": "portal do Estado (contratos de obras, ContratosEkronos): reconsulta de todas as obras do site; item = valor, situação, empresa, datas, % executado e dias aditados/paralisados (100 = igual, 0 = diferente)",
    "fonteUrl": "https://www.transparencia.ms.gov.br/",
-   "conferidos": 2277,
-   "divergentes": [],
+   "conferidos": 2286,
+   "divergentes": [
+    {
+     "item": "130/2023|27/003.646/2023|03492162000182 · situacao",
+     "site": 100.0,
+     "fonte": 0.0,
+     "diferenca": 100.0
+    },
+    {
+     "item": "130/2023|27/003.646/2023|03492162000182 · executado",
+     "site": 100.0,
+     "fonte": 0.0,
+     "diferenca": 100.0
+    }
+   ],
    "comparados": [
     {
      "item": "243/2020|57/101.416/2020|08594032000174 · valor",
@@ -8284,12 +8261,12 @@
    "nota": "",
    "granularidade": "registro",
    "unidade": "obra (contrato)",
-   "unidadesBase": 253,
-   "registrosBase": 253,
+   "unidadesBase": 254,
+   "registrosBase": 254,
    "selecao": "todas as obras da base (reconsulta total)",
    "responsavel": "validar_fontes.py — conferência automática do robô diário (consulta própria à fonte, independente da coleta)",
    "metodologia": "ICP 2.0",
-   "unidadesConferidas": 253,
+   "unidadesConferidas": 254,
    "idsConferidos": [
     "001/2024/SEILOG|79/007.517/2023|09493058000199",
     "001/2025/SEILOG|79/010.167/2024|18418424000136",
@@ -8348,6 +8325,7 @@
     "025/2026|79/007.574/2025|18422308000190",
     "026/2026|79/012.851/2025|10749710000172",
     "027/2026|79/012.324/2025|14042710000199",
+    "028/2022|57/006.666/2021|05323630000110",
     "028/2024|79/012.168/2023|03225646000165",
     "028/2026|79/007.818/2025|30891106000193",
     "028/2026|79/008.964/2024|82595174000109",
@@ -8508,6 +8486,7 @@
     "129/2026|79/004.372/2026|12058497000188",
     "130/2021|57/002.594/2021|05442641000110",
     "130/2022|57/010.145/2021|03618386000198",
+    "130/2023|27/003.646/2023|03492162000182",
     "130/2026|79/004.586/2026|19431243000102",
     "132/2026|79/006.895/2026|23864908000149",
     "133/2023|27/003.966/2023|03492162000182",
@@ -8530,7 +8509,6 @@
     "166/2022|57/001.235/2022|49670524000189",
     "174/2022|57/001.409/2022|55996615000101",
     "190/2022|57/002.086/2022|26472911000105",
-    "231/2020|57/100.482/2020|00984641000128",
     "234/2020|57/100.461/2020|07238773000150",
     "236/2020|57/100.462/2020|36798718000112",
     "237/2020|57/100.528/2020|07649405000102",
@@ -8545,7 +8523,7 @@
     "CONCESSÃO SES 001/2026|27/009.945/2025|65330274000194",
     "EX 007/2023 - SEILOG|79/002.650/2023|05684254000190"
    ],
-   "registrosAbrangidos": 253,
+   "registrosAbrangidos": 254,
    "hashes": {
     "001/2024/SEILOG|79/007.517/2023|09493058000199": "02bef50c6070",
     "001/2025/SEILOG|79/010.167/2024|18418424000136": "b2f28222b9af",
@@ -8569,7 +8547,7 @@
     "007/2025/SEILOG|79/017.901/2024|57632705000149": "841799d1e765",
     "007/2025|79/012.077/2024|82595174000109": "845ea822ebb9",
     "007/2026/SEILOG|79/004.125/2025|05679838000177": "f740e62db87f",
-    "007/2026|29/076.878/2025|14471207000159": "16f3dc240ddf",
+    "007/2026|29/076.878/2025|14471207000159": "7f6c637f5538",
     "009/2026|79/005.127/2025|35184440000120": "c6a9048071c7",
     "010/2026/SEILOG|79/009.850/2025|55122357000134": "c6f922af10e5",
     "010/2026|79/008.016/2025|07649405000102": "7403a97b82fa",
@@ -8595,7 +8573,7 @@
     "022/2026|79/011.584/2025|03796810000194": "8a102036ae4c",
     "023/2021|57/101.261/2020|05864917000158": "f214439ae32d",
     "023/2024|79/011.267/2023|12058497000188": "6dfd29690415",
-    "023/2025|31/045.453/2024|02947216000194": "17d05ce71ab0",
+    "023/2025|31/045.453/2024|02947216000194": "71dd74fc5326",
     "023/2026|79/010.136/2025|46603862000100": "58da1281d2bb",
     "023/2026|79/013.949/2024|49249373000190": "73d4faaa319f",
     "024/2024|29/028.219/2023|07085880000195": "ac6e8a50157d",
@@ -8604,6 +8582,7 @@
     "025/2026|79/007.574/2025|18422308000190": "474e6ac81a5d",
     "026/2026|79/012.851/2025|10749710000172": "5551563e13d6",
     "027/2026|79/012.324/2025|14042710000199": "f7c463783bd2",
+    "028/2022|57/006.666/2021|05323630000110": "d40d3a4b1a40",
     "028/2024|79/012.168/2023|03225646000165": "0abd5587d901",
     "028/2026|79/007.818/2025|30891106000193": "f0d2d120d4ea",
     "028/2026|79/008.964/2024|82595174000109": "d66501be03aa",
@@ -8674,7 +8653,7 @@
     "070/2025|79/002.389/2025|62735850000195": "acb14c26325a",
     "071/2023|29/027.552/2023|15705611000102": "ca3f44cc53c3",
     "071/2025|79/015.250/2024|10435739000180": "4aca78054649",
-    "071/2026|79/009.911/2025|00777086000163": "d61bf00df0f7",
+    "071/2026|79/009.911/2025|00777086000163": "0ad571099c75",
     "073/2025|79/014.538/2024|05919414000132": "a022e6e3eef4",
     "075/2025|79/002.583/2025|54843644000170": "247e32b96fa1",
     "075/2026|85/013.503/2024|04349790000176": "481202c7642b",
@@ -8697,7 +8676,7 @@
     "083/2023|57/101.785/2020|00779059000120": "89bf994f3b4f",
     "083/2025|79/015.260/2024|01557107000106": "be2732394a77",
     "083/2026|87/000.066/2025|01326359000116": "04a81a7466f1",
-    "085/2025|79/015.137/2024|15463342000115": "767a737d6f26",
+    "085/2025|79/015.137/2024|15463342000115": "37e35d06a806",
     "085/2026|27/011.850/2026|00948820000100": "d7f17ac1720e",
     "086/2025|79/003.135/2025|03006548000137": "2f3de43ec67d",
     "086/2026|27/012.027/2026|00948820000100": "776e060d6cc5",
@@ -8706,7 +8685,7 @@
     "088/2025|79/006.987/2025|26631473000180": "84b01b9d88c3",
     "088/2026|79/001.826/2026|28660716000134": "39b21037a9c8",
     "089/2025|79/007.173/2025|82595174000109": "b588867f9142",
-    "090/2025|79/007.527/2025|51531120000156": "4d2ec335772f",
+    "090/2025|79/007.527/2025|51531120000156": "0763b44eb37c",
     "090/2026|79/014.093/2025|03560676000128": "f64a0d52ac55",
     "091/2025|79/001.888/2025|31535574000198": "df5fb2d86680",
     "092/2026|79/001.685/2026|82595174000109": "fe47b62f4d23",
@@ -8734,7 +8713,7 @@
     "110/2025|79/007.616/2025|03966620000178": "4dcdc642045a",
     "111/2025|79/006.533/2025|40950858000131": "7aca7be4b51e",
     "112/2025|79/005.667/2025|02011044000142": "d919be7603ab",
-    "112/2026|79/004.256/2026|17634508000144": "0a9d8da19a9a",
+    "112/2026|79/004.256/2026|17634508000144": "2c471f8ac2b4",
     "113/2021|57/004.588/2021|07725339000102": "0324cf6cc617",
     "113/2025|79/004.849/2025|59598029000160": "62805107127d",
     "113/2026|79/003.204/2026|24610826000130": "865e54908631",
@@ -8783,10 +8762,9 @@
     "158/2026|79/003.721/2026|47787075000128": "a6300a407358",
     "159/2022|57/001.407/2022|07150434000117": "ecbb824b9f0b",
     "160/2022|57/001.405/2022|44061083000102": "91d9daa6b96f",
-    "166/2022|57/001.235/2022|49670524000189": "5693a489838a",
+    "166/2022|57/001.235/2022|49670524000189": "74688b5ab105",
     "174/2022|57/001.409/2022|55996615000101": "a2d48c7d059f",
     "190/2022|57/002.086/2022|26472911000105": "5506ba38d359",
-    "231/2020|57/100.482/2020|00984641000128": "484c5bf8046f",
     "234/2020|57/100.461/2020|07238773000150": "6d6778b4db77",
     "236/2020|57/100.462/2020|36798718000112": "fab0a091fe8d",
     "237/2020|57/100.528/2020|07649405000102": "dd928a972256",
@@ -8804,12 +8782,12 @@
    "registrosConferidosUmAUm": 253,
    "registrosPorTotais": 0,
    "independencia": "reconsulta na mesma fonte (portal do Estado) — confirma a leitura, não é fonte independente",
-   "coletaRunId": "47987938314",
-   "duracaoSeg": 78
+   "coletaRunId": "48113557332",
+   "duracaoSeg": 42
   },
   "publicidade": {
    "resultado": "confere",
-   "em": "2026-12-08T01:14:04",
+   "em": "2026-12-08T13:41:04",
    "metodo": "portal do Estado (pagamentos do ano por credor) e SIG-Transparência da Prefeitura (empenhos de publicidade): pago e empenhado de cada agência no Estado; empenhado de cada empenho na Prefeitura",
    "fonteUrl": "https://www.transparencia.ms.gov.br/",
    "conferidos": 40,
@@ -9056,12 +9034,12 @@
      "diferenca": 0.0
     }
    ],
-   "naoObtidos": 75,
+   "naoObtidos": 76,
    "nota": " Parte da Prefeitura: o SIG não devolveu nenhum empenho de publicidade — não conferida.",
    "granularidade": "registro",
    "unidade": "agência no Estado / empenho na Prefeitura",
-   "unidadesBase": 95,
-   "registrosBase": 95,
+   "unidadesBase": 96,
+   "registrosBase": 96,
    "selecao": "todas as agências pagas pelo Estado e todos os empenhos de publicidade da Prefeitura",
    "responsavel": "validar_fontes.py — conferência automática do robô diário (consulta própria à fonte, independente da coleta)",
    "metodologia": "ICP 2.0",
@@ -9095,12 +9073,12 @@
     "SIG-Transparência da Prefeitura de Campo Grande"
    ],
    "independencia": "reconsulta na mesma fonte (portal do Estado e SIG da Prefeitura) — confirma a leitura, não é fonte independente",
-   "coletaRunId": "47987938314",
+   "coletaRunId": "48113557332",
    "duracaoSeg": 10
   },
   "eleicoes": {
    "resultado": "confere",
-   "em": "2026-12-08T01:14:04",
+   "em": "2026-12-08T13:41:04",
    "metodo": "DivulgaCand do TSE: cada eleito de MS em 2026 — nome completo, partido, cargo, situação e total de bens (100 = igual, 0 = diferente)",
    "fonteUrl": "https://divulgacandcontas.tse.jus.br/",
    "conferidos": 175,
@@ -9922,8 +9900,8 @@
     }
    },
    "independencia": "DivulgaCand do TSE: outro serviço do mesmo órgão (a coleta usa os arquivos de dados abertos do TSE) — confirma os dados da candidatura, não é fonte independente do TSE",
-   "coletaRunId": "47987938314",
-   "duracaoSeg": 12
+   "coletaRunId": "48113557332",
+   "duracaoSeg": 13
   },
   "emendas": {
    "resultado": "confere",
@@ -10436,7 +10414,7 @@
   },
   "contratos-cg": {
    "resultado": "confere",
-   "em": "2026-12-08T01:14:04",
+   "em": "2026-12-08T13:41:04",
    "metodo": "SIG-Transparência da Prefeitura (consulta de contratos do ano): contrato a contrato — valor, situação, fornecedor e objeto (100 = igual, 0 = diferente)",
    "fonteUrl": "https://sig-transparencia.campogrande.ms.gov.br/contratos/consulta",
    "conferidos": 1504,
@@ -11933,7 +11911,7 @@
    "registrosConferidosUmAUm": 376,
    "registrosPorTotais": 0,
    "independencia": "reconsulta na mesma fonte (SIG-Transparência da Prefeitura) — confirma a leitura, não é fonte independente",
-   "coletaRunId": "47987938314",
+   "coletaRunId": "48113557332",
    "duracaoSeg": 2
   }
  }

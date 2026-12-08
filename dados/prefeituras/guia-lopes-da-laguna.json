@@ -1,7 +1,7 @@
 {
  "cidade": "Guia Lopes da Laguna",
  "ibge": "5004106",
- "ultimaAtualizacao": "2026-12-08T00:41:02",
+ "ultimaAtualizacao": "2026-12-08T13:08:28",
  "sistema": "Fiorilli SCPI",
  "fonte": "Portal de transparência da prefeitura (Fiorilli, 45.171.204.95:8079) — Dados Abertos (VersaoJson) — 2026-12-08",
  "portalOficial": "http://www.guialopesdalaguna.ms.gov.br/site/",
@@ -10,10 +10,10 @@
   "PREFEITURA MUN DE GUIA LOPES DA LAGUNA"
  ],
  "despesas": {
-  "totalEmpenhado": 36332578.0,
-  "totalLiquidado": 30471533.97,
-  "totalPago": 28606350.1,
-  "empenhos": 1904,
+  "totalEmpenhado": 36274967.26,
+  "totalLiquidado": 30567318.27,
+  "totalPago": 28608710.96,
+  "empenhos": 1917,
   "empenhadoPorNaturezaMes": {
    "319001": {
     "01": 39200.12,
@@ -42,7 +42,8 @@
     "08": 436760.13,
     "09": 1495534.67,
     "10": 688525.81,
-    "11": 1024265.58
+    "11": 1025157.13,
+    "12": -30512.79
    },
    "319013": {
     "01": 91649.37,
@@ -55,7 +56,8 @@
     "08": -179000.0,
     "09": -16602.15,
     "10": -57791.94,
-    "11": 142904.88
+    "11": 143060.0,
+    "12": 3431.37
    },
    "319091": {
     "01": 120000.0,
@@ -76,7 +78,8 @@
     "08": 4586.05,
     "09": 9022.57,
     "10": 28528.92,
-    "11": 18594.24
+    "11": 18594.24,
+    "12": 29856.62
    },
    "319113": {
     "01": 113402.18,
@@ -180,7 +183,8 @@
     "08": -83956.97,
     "09": 69528.77,
     "10": -112026.44,
-    "11": -75977.2
+    "11": -75977.2,
+    "12": -76432.61
    },
    "339040": {
     "01": 547108.0,
@@ -213,6 +217,9 @@
    },
    "449030": {
     "11": 17000.0
+   },
+   "449032": {
+    "12": 15000.0
    },
    "449039": {
     "10": 20000.0
@@ -254,6 +261,127 @@
   },
   "lista": [
    {
+    "data": "2026-12-04",
+    "empenho": "1706",
+    "natureza": "339039",
+    "fornecedor": "CORBRUM TRANSPORTE ESCOLAR TURISMO EIREL",
+    "documento": "08.439.490/0002-10",
+    "empenhado": 80112.88,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação: 000032/23 - Ano Mod.: 2023 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 14 - Mod. Formatada: 14 - TRANSPORTE ESCOLAR"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "1705",
+    "natureza": "319013",
+    "fornecedor": "INSS- INSTIT. NACIONAL DO SEGURO SOCIAL",
+    "documento": "29.979.036/0001-40",
+    "empenhado": 3154.22,
+    "liquidado": 3154.22,
+    "pago": 0.0,
+    "descricao": "INSS PATRONAL RESCISÃO SERVIDORES DEPTO DE ESPORTES"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "1704",
+    "natureza": "319094",
+    "fornecedor": "PREFEITURA MUNICIPAL DE GUIA LOPES DA LAGUNA",
+    "documento": "03.403.896/0001-48",
+    "empenhado": 27839.07,
+    "liquidado": 27839.07,
+    "pago": 1548.0,
+    "descricao": "RESCISÃO SERVIDORES DO DEPTO DE ESPORTES"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "1429",
+    "natureza": "339039",
+    "fornecedor": "CORBRUM TRANSPORTE ESCOLAR TURISMO EIREL",
+    "documento": "08.439.490/0002-10",
+    "empenhado": -80113.47,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação: 000032/23 - Ano Mod.: 2023 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 14 - Mod. Formatada: 14 - TRANSPORTE ESCOLAR"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "1428",
+    "natureza": "339039",
+    "fornecedor": "CORBRUM TRANSPORTE ESCOLAR TURISMO EIREL",
+    "documento": "08.439.490/0002-10",
+    "empenhado": -82985.06,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação: 000032/23 - Ano Mod.: 2023 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 14 - Mod. Formatada: 14 - TRANSPORTE ESCOLAR"
+   },
+   {
+    "data": "2026-12-02",
+    "empenho": "952",
+    "natureza": "319011",
+    "fornecedor": "PREFEITURA MUNICIPAL DE GUIA LOPES DA LAGUNA",
+    "documento": "03.403.896/0001-48",
+    "empenhado": -8312.79,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "VALOR QUE SE EMPENHA COM A FOLHA DE PAGAMENTO ESTIMADA PARA 2026 TRANSPORTE"
+   },
+   {
+    "data": "2026-12-02",
+    "empenho": "929",
+    "natureza": "319011",
+    "fornecedor": "PREFEITURA MUNICIPAL DE GUIA LOPES DA LAGUNA",
+    "documento": "03.403.896/0001-48",
+    "empenhado": -22200.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "VALOR QUE SE EMPENHA COM A FOLHA DE PAGAMENTO ESTIMADA PARA 2026  - ESPORTES"
+   },
+   {
+    "data": "2026-12-02",
+    "empenho": "1703",
+    "natureza": "319013",
+    "fornecedor": "INSS- INSTIT. NACIONAL DO SEGURO SOCIAL",
+    "documento": "29.979.036/0001-40",
+    "empenhado": 277.15,
+    "liquidado": 277.15,
+    "pago": 0.0,
+    "descricao": "INSS PATRONAL RESCISÃO KARLA MICAELE VIEIRA DA SILVA"
+   },
+   {
+    "data": "2026-12-02",
+    "empenho": "1702",
+    "natureza": "319094",
+    "fornecedor": "PREFEITURA MUNICIPAL DE GUIA LOPES DA LAGUNA",
+    "documento": "03.403.896/0001-48",
+    "empenhado": 2017.55,
+    "liquidado": 2017.55,
+    "pago": 119.46,
+    "descricao": "RESCISÃO KARLA MICAELE VIERA DA SILVA"
+   },
+   {
+    "data": "2026-12-02",
+    "empenho": "1701",
+    "natureza": "449032",
+    "fornecedor": "APM- ESCOLA MUNICIPAL BASÍLIO BARBOSA",
+    "documento": "24.616.054/0001-44",
+    "empenhado": 15000.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "VALOR QUE SE EMPENHA COM O TERMO DE FOMENTO Nº 017/2026."
+   },
+   {
+    "data": "2026-12-02",
+    "empenho": "1700",
+    "natureza": "339039",
+    "fornecedor": "ATITUDE AMBIENTAL LTDA",
+    "documento": "07.075.504/0005-43",
+    "empenhado": 6553.04,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação: 000110/24 - Ano Mod.: 2024 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 43 - Mod. Formatada: 43 - Contratação de empresa especializada em prestação de s"
+   },
+   {
     "data": "2026-11-30",
     "empenho": "896",
     "natureza": "339039",
@@ -285,6 +413,28 @@
     "liquidado": 0.0,
     "pago": 0.0,
     "descricao": "VALOR QUE SE EMPENHA COM A DESPESAS COM ENERGIA ELETRICA PARA O EXERCICIO DE 2026 DAS UNIDADES CONSUMIDORAS : 10/3039376-3, 10/3372254-7, 10/3407211-6, 10/2872231-2, 10/3108143-3, 10/206433-5, 10/2064"
+   },
+   {
+    "data": "2026-11-30",
+    "empenho": "1699",
+    "natureza": "319013",
+    "fornecedor": "INSS- INSTIT. NACIONAL DO SEGURO SOCIAL",
+    "documento": "29.979.036/0001-40",
+    "empenhado": 155.12,
+    "liquidado": 155.12,
+    "pago": 0.0,
+    "descricao": "INSS PATRONAL FOLHA"
+   },
+   {
+    "data": "2026-11-30",
+    "empenho": "1698",
+    "natureza": "319011",
+    "fornecedor": "PREFEITURA MUNICIPAL DE GUIA LOPES DA LAGUNA",
+    "documento": "03.403.896/0001-48",
+    "empenhado": 891.55,
+    "liquidado": 891.55,
+    "pago": 66.86,
+    "descricao": "FOLHA DE PAGAMENTO"
    },
    {
     "data": "2026-11-30",
@@ -2075,7 +2225,7 @@
     "fornecedor": "COMERCIAL NORDESTE LTDA",
     "documento": "14.811.425/0001-95",
     "empenhado": 14641.0,
-    "liquidado": 0.0,
+    "liquidado": 14641.0,
     "pago": 0.0,
     "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000058/25 - Ano Mod.: 2025 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 15 - Mod. Formatada: 15 - O REGISTRO DE PREÇO VISANDO AQUI"
    },
@@ -5958,7 +6108,7 @@
     "fornecedor": "VISA SOLUCOES E REPRESENTACOES LTDA",
     "documento": "65.264.003/0001-88",
     "empenhado": 978.5,
-    "liquidado": 0.0,
+    "liquidado": 978.5,
     "pago": 0.0,
     "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000027/26 - Ano Mod.: 2026 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 11 - Mod. Formatada: 11 - AQUISIÇÃO DE MATERIAIS DE EXPEDI"
    },
@@ -5969,7 +6119,7 @@
     "fornecedor": "VISA SOLUCOES E REPRESENTACOES LTDA",
     "documento": "65.264.003/0001-88",
     "empenhado": 450.11,
-    "liquidado": 0.0,
+    "liquidado": 450.11,
     "pago": 0.0,
     "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000027/26 - Ano Mod.: 2026 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 11 - Mod. Formatada: 11 - AQUISIÇÃO DE MATERIAIS DE EXPEDI"
    },
@@ -9808,7 +9958,7 @@
     "fornecedor": "MK ASSESSORIA E CONSULTORIA EM GESTAO PUBLICA E TR",
     "documento": "41.837.935/0001-04",
     "empenhado": 80000.0,
-    "liquidado": 60000.0,
+    "liquidado": 70000.0,
     "pago": 30500.0,
     "descricao": "Pedido gerado a partir do resultado da Licitação: 000025/25 - Ano Mod.: 2025 - Modalidade: INEXIGIBILIDADE - Nº Mod.: 9 - Mod. Formatada: 9 - CONTRATAÇÃO DE EMPRESA PARA PRESTAÇÃO DE SERVIÇOS TÉCNICOS"
    },
@@ -13130,8 +13280,8 @@
     "fornecedor": "BENTO & CARVALHO - LTDA.",
     "documento": "13.713.290/0001-62",
     "empenhado": 55965.24,
-    "liquidado": 49746.88,
-    "pago": 26117.12,
+    "liquidado": 55965.24,
+    "pago": 26428.04,
     "descricao": "Pedido gerado a partir do resultado da Licitação: 000131/22 - Ano Mod.: 2022 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 60 - Mod. Formatada: 60 - ontratação de empresa para prestações de serviços médi"
    },
    {
@@ -14472,7 +14622,7 @@
     "fornecedor": "AGAESSE ASSESSORIA E PLANEJAMENTO LTDA",
     "documento": "04.117.097/0001-78",
     "empenhado": 228492.9,
-    "liquidado": 205643.61,
+    "liquidado": 228492.9,
     "pago": 137095.74,
     "descricao": "Pedido gerado a partir do resultado da Licitação: 000001/25 - Ano Mod.: 2025 - Modalidade: INEXIGIBILIDADE - Nº Mod.: 1 - Mod. Formatada: 1 - SERVICOS DE ASSESSORA  E CONSULTORIA CONTÁBIL"
    },
@@ -20984,8 +21134,8 @@
     "fornecedor": "ATITUDE AMBIENTAL LTDA",
     "documento": "07.075.504/0005-43",
     "empenhado": 75748.56,
-    "liquidado": 69436.18,
-    "pago": 57442.66,
+    "liquidado": 75748.56,
+    "pago": 57758.28,
     "descricao": "Pedido gerado a partir do resultado da Licitação: 000110/24 - Ano Mod.: 2024 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 43 - Mod. Formatada: 43 - Contratação de empresa especializada em prestação de s"
    },
    {
@@ -23818,7 +23968,7 @@
  "outrasEntidadesExecutivo": {
   "2": {
    "nome": "FUNDO MUNICIPAL DE SAÚDE DE G.L.L/MS",
-   "empenhos": 1525,
+   "empenhos": 1530,
    "empenhadoPorNaturezaMes": {
     "319011": {
      "01": 712510.73,
@@ -23831,7 +23981,7 @@
      "08": 357215.43,
      "09": 375982.91,
      "10": 462368.15,
-     "11": 540170.42
+     "11": 532670.42
     },
     "319013": {
      "01": 51999.66,
@@ -23842,7 +23992,8 @@
      "08": -38242.23,
      "09": 10789.35,
      "10": -28897.18,
-     "11": -1447.0
+     "11": -1447.0,
+     "12": 621.93
     },
     "319094": {
      "01": 26959.02,
@@ -23852,7 +24003,8 @@
      "08": 32713.62,
      "09": 23374.18,
      "10": 10176.63,
-     "11": 3647.77
+     "11": 3647.77,
+     "12": 6628.75
     },
     "319113": {
      "01": 139902.19,
@@ -23906,7 +24058,8 @@
      "08": 54610.15,
      "09": 53056.97,
      "10": 49548.25,
-     "11": 87122.14
+     "11": 87122.14,
+     "12": 2478.63
     },
     "339030": {
      "01": 906000.46,
@@ -24009,7 +24162,7 @@
   },
   "4": {
    "nome": "FUNDO MUNICIPAL DE ASSISTÊNCIA SOCIAL DE G.L.L",
-   "empenhos": 456,
+   "empenhos": 458,
    "empenhadoPorNaturezaMes": {
     "319011": {
      "03": 88459.02,
@@ -24054,7 +24207,7 @@
      "08": 13617.88,
      "09": 11232.65,
      "10": 12929.43,
-     "11": 8438.6
+     "11": 11515.52
     },
     "339030": {
      "01": 92941.25,
@@ -24067,7 +24220,7 @@
      "08": 5734.86,
      "09": 49339.05,
      "10": 14093.78,
-     "11": 24973.09
+     "11": 27576.38
     },
     "339032": {
      "10": 5685.2
@@ -24123,7 +24276,7 @@
   },
   "7": {
    "nome": "FUNDEB",
-   "empenhos": 235,
+   "empenhos": 237,
    "empenhadoPorNaturezaMes": {
     "319004": {
      "01": 303866.41,
@@ -24154,7 +24307,8 @@
      "08": 1764.86,
      "09": 109271.09,
      "10": 21119.57,
-     "11": 841.88
+     "11": 841.88,
+     "12": 108.85
     },
     "319094": {
      "01": 8804.26,
@@ -24164,7 +24318,8 @@
      "06": 7409.38,
      "07": 191252.28,
      "08": 13056.31,
-     "11": 5873.72
+     "11": 5873.72,
+     "12": 1501.26
     },
     "319113": {
      "01": 155590.38,
