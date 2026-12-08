@@ -1,7 +1,7 @@
 {
  "cidade": "Santa Rita do Pardo",
  "ibge": "5007554",
- "ultimaAtualizacao": "2026-12-08T00:44:30",
+ "ultimaAtualizacao": "2026-12-08T13:10:54",
  "sistema": "Fiorilli SCPI",
  "fonte": "Portal de transparência da prefeitura (Fiorilli, 177.190.74.214:8079) — Dados Abertos (VersaoJson) — 2026-12-08",
  "portalOficial": "http://www.santaritadopardo.ms.gov.br/",
@@ -10,10 +10,10 @@
   "PREFEITURA MUNICIPAL SANTA RITA DO PARDO"
  ],
  "despesas": {
-  "totalEmpenhado": 63762822.08,
-  "totalLiquidado": 54689470.55,
-  "totalPago": 54247451.02,
-  "empenhos": 2601,
+  "totalEmpenhado": 63765469.4,
+  "totalLiquidado": 54903077.01,
+  "totalPago": 54362642.66,
+  "empenhos": 2602,
   "empenhadoPorNaturezaMes": {
    "319001": {
     "01": 3242.0,
@@ -195,7 +195,7 @@
     "09": 1314410.7,
     "10": 3046889.19,
     "11": 916034.86,
-    "12": 170717.82
+    "12": 173365.14
    },
    "339040": {
     "01": 443697.21,
@@ -291,13 +291,24 @@
   "lista": [
    {
     "data": "2026-12-07",
+    "empenho": "2396",
+    "natureza": "339039",
+    "fornecedor": "ASSOMASUL ASSOCIAÇÃO DOS MUNICIPIOS DO M",
+    "documento": "15.497.217/0001-26",
+    "empenhado": 2647.32,
+    "liquidado": 2647.32,
+    "pago": 2647.32,
+    "descricao": "REFERENTE DESPESAS COM CONTRIBUIÇÃO JUNTO A ASSOMASUL EM DEZEMBRO DE 2026."
+   },
+   {
+    "data": "2026-12-07",
     "empenho": "2395",
     "natureza": "339014",
     "fornecedor": "CLAUDINEI DE SOUZA FERREIRA",
     "documento": "364.XXX.XXX-00",
     "empenhado": 109.57,
     "liquidado": 109.57,
-    "pago": 0.0,
+    "pago": 109.57,
     "descricao": "REFERENTE A CONCESSÃO DE 1/2 DIÁRIA(S)  AO (A) SERVIDOR (A) PARA VIAGEM A SERVIÇO DO MUNICÍPIO ATÉ A CIDADE DE TRÊS LAGOAS-MS, NO(S) DIA(S) 07/12/2026. A SERVIÇO DA SEC. EDUCAÇÃO, CULTURA, ESPORTE E L"
    },
    {
@@ -308,7 +319,7 @@
     "documento": "121.XXX.XXX-18",
     "empenhado": 109.57,
     "liquidado": 109.57,
-    "pago": 0.0,
+    "pago": 109.57,
     "descricao": "REFERENTE A CONCESSÃO DE 1/2 DIÁRIA(S)  AO (A) SERVIDOR (A) PARA VIAGEM A SERVIÇO DO MUNICÍPIO ATÉ A CIDADE DE BATAYPORÃ-M.S, NO(S) DIA(S) 04/12/2026. BUSCAR MILHO PARA ATENDER A ASSOCIAÇÃO DOS PEQUEN"
    },
    {
@@ -319,7 +330,7 @@
     "documento": "956.XXX.XXX-15",
     "empenhado": 182.62,
     "liquidado": 182.62,
-    "pago": 0.0,
+    "pago": 182.62,
     "descricao": "REFERENTE A CONCESSÃO DE 1/2 DIÁRIA(S)  AO (A) SERVIDOR (A) PARA VIAGEM A SERVIÇO DO MUNICÍPIO ATÉ A CIDADE DE PRES. PRUDENTE - SP, NO(S) DIA(S) 07/12/2026. A SERVIÇO DA SEC. DE EDUCAÇÃO, CULTURA, ESP"
    },
    {
@@ -330,7 +341,7 @@
     "documento": "662.XXX.XXX-30",
     "empenhado": 219.15,
     "liquidado": 219.15,
-    "pago": 0.0,
+    "pago": 219.15,
     "descricao": "REFERENTE A CONCESSÃO DE 01 DIÁRIA(S)  AO (A) SERVIDOR (A) PARA VIAGEM A SERVIÇO DO MUNICÍPIO ATÉ A CIDADE DE FIGUEIRÃO- MS, NO(S) DIA(S) 05/12/2026. DEVOLVER INSTRUMENTOS MUSICAIS. CONFORME RELATÓRIO"
    },
    {
@@ -341,7 +352,7 @@
     "documento": "437.XXX.XXX-99",
     "empenhado": 292.2,
     "liquidado": 292.2,
-    "pago": 0.0,
+    "pago": 292.2,
     "descricao": "REFERENTE A CONCESSÃO DE 01 DIÁRIA(S)  AO (A) SERVIDOR (A) PARA VIAGEM A SERVIÇO DO MUNICÍPIO ATÉ A CIDADE DE FIGUEIRÃO- MS, NO(S) DIA(S) 05/12/2026. DEVOLVER INSTRUMENTOS MUSICAIS. CONFORME RELATÓRIO"
    },
    {
@@ -363,7 +374,7 @@
     "documento": "15.417.520/0001-71",
     "empenhado": 108.39,
     "liquidado": 108.39,
-    "pago": 0.0,
+    "pago": 108.39,
     "descricao": "REFERENTE DESPESA COM ART N.º 1904363 REFERENTE A LIGAÇÃO DO PADRÃO DE ENTRADA DE ENERGIA ELETRICA TIPO T2, TRIFÁSICO PARA ATENDER AO PREDIO DO C.R.A.S"
    },
    {
@@ -604,7 +615,7 @@
     "fornecedor": "61.060.352 RAFAEL UILIAN DOS REIS FERNANDES",
     "documento": "61.060.352/0001-27",
     "empenhado": 13000.0,
-    "liquidado": 0.0,
+    "liquidado": 13000.0,
     "pago": 0.0,
     "descricao": "REFERENTE A CONTRATAÇÃO DE A SERVIÇOS DE LOCAÇÃO DE PAINEL DE LED PARA USO EXTERNO (OUTUDOOR) MEDINDO 4,50 METROS DE LARGURA POR 2,00 METROS DE ALTURA PARA ATENDER A SEC. DE EDUCAÇÃO, CULTURA, ESPORTE"
    },
@@ -1110,7 +1121,7 @@
     "fornecedor": "PRODUTOS ALIMENTICIOS GULART LTDA",
     "documento": "54.710.114/0001-54",
     "empenhado": 4687.2,
-    "liquidado": 0.0,
+    "liquidado": 4687.2,
     "pago": 0.0,
     "descricao": "EMPENHO PARCIAL DA ATA N .º 002/2026 REFERENTE AO FORNECIMENTO DE REFEIÇÕES (MARMITEX) PARA ATENDER A SECRETARIA DE OBRAS, SERVIÇOS URBANOS E OFICINA."
    },
@@ -1121,7 +1132,7 @@
     "fornecedor": "PRODUTOS ALIMENTICIOS GULART LTDA",
     "documento": "54.710.114/0001-54",
     "empenhado": 55.8,
-    "liquidado": 0.0,
+    "liquidado": 55.8,
     "pago": 0.0,
     "descricao": "EMPENHO PARCIAL DA ATA N .º 002/2026 REFERENTE AO FORNECIMENTO DE REFEIÇÕES (MARMITEX) PARA ATENDER A SECRETARIA DE EDUCAÇÃO, CULTURA, ESPORTE E LAZER."
    },
@@ -1132,7 +1143,7 @@
     "fornecedor": "PRODUTOS ALIMENTICIOS GULART LTDA",
     "documento": "54.710.114/0001-54",
     "empenhado": 223.2,
-    "liquidado": 0.0,
+    "liquidado": 223.2,
     "pago": 0.0,
     "descricao": "EMPENHO PARCIAL DA ATA N .º 002/2026 REFERENTE AO FORNECIMENTO DE REFEIÇÕES (MARMITEX) PARA ATENDER A SECRETARIA DE  AGRON. DESENV. ECONOMICO, MEIO AMBIENTE E ESTRADAS."
    },
@@ -1396,8 +1407,8 @@
     "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
     "documento": "09.179.444/0001-00",
     "empenhado": 9160.0,
-    "liquidado": 0.0,
-    "pago": 0.0,
+    "liquidado": 9160.0,
+    "pago": 9160.0,
     "descricao": "EMPENHO PARCIAL DO 1º TERMO ADITIVO DO CONTRATO Nº 009/2025, SERVIÇOS DE GESTÃO DE FROTAS COM FORNECIMENTO DE COMBUSTÍVEIS, PEÇAS E MANUTENÇÃO DE VEÍCULOS DA FROTA MUNICIPAL DA PREFEITURA DE SANTA RIT"
    },
    {
@@ -1407,8 +1418,8 @@
     "fornecedor": "EURICO SANTANA LIMA FILHO",
     "documento": "17.533.121/0001-00",
     "empenhado": 3710.0,
-    "liquidado": 0.0,
-    "pago": 0.0,
+    "liquidado": 3710.0,
+    "pago": 3710.0,
     "descricao": "ATA Nº 003/2025 REFERENTE PRESTAÇÃO DE SERVIÇO DE MANUTENÇÃO, HIGIENIZAÇÃO E LIMPEZA DE AR CONDICIONADO E EQUIPAMENTOS PARA ATENDER A SEC. DE EDUCAÇÃO, CULTURA, ESPORTE E LAZER / MANUTENÇÃO DA EDUCAÇÃ"
    },
    {
@@ -1418,8 +1429,8 @@
     "fornecedor": "EURICO SANTANA LIMA FILHO",
     "documento": "17.533.121/0001-00",
     "empenhado": 9915.0,
-    "liquidado": 0.0,
-    "pago": 0.0,
+    "liquidado": 9915.0,
+    "pago": 9915.0,
     "descricao": "ATA Nº 003/2025 REFERENTE PRESTAÇÃO DE SERVIÇO DE MANUTENÇÃO, HIGIENIZAÇÃO E LIMPEZA DE AR CONDICIONADO E EQUIPAMENTOS PARA ATENDER A SEC. DE EDUCAÇÃO, CULTURA, ESPORTE E LAZER / MANUTENÇÃO DO ENSINO"
    },
    {
@@ -1429,8 +1440,8 @@
     "fornecedor": "EURICO SANTANA LIMA FILHO",
     "documento": "17.533.121/0001-00",
     "empenhado": 2010.0,
-    "liquidado": 0.0,
-    "pago": 0.0,
+    "liquidado": 2010.0,
+    "pago": 2010.0,
     "descricao": "ATA Nº 003/2025 REFERENTE PRESTAÇÃO DE SERVIÇO DE MANUTENÇÃO, HIGIENIZAÇÃO E LIMPEZA DE AR CONDICIONADO  PARA ATENDER A SEC. DE OBRAS, SERVIÇOS URBANOS E OFICINA."
    },
    {
@@ -1550,8 +1561,8 @@
     "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
     "documento": "09.179.444/0001-00",
     "empenhado": 50000.0,
-    "liquidado": 0.0,
-    "pago": 0.0,
+    "liquidado": 35636.0,
+    "pago": 35636.0,
     "descricao": "EMPENHO PARCIAL DO 1º TERMO ADITIVO DO CONTRATO Nº 009/2025, SERVIÇOS DE GESTÃO DE FROTAS COM FORNECIMENTO DE COMBUSTÍVEIS, PEÇAS E MANUTENÇÃO DE VEÍCULOS DA FROTA MUNICIPAL DA PREFEITURA DE SANTA RIT"
    },
    {
@@ -1935,7 +1946,7 @@
     "fornecedor": "ASSOCIACAO DOS PEQUENOS PRODUTORES RURAIS DO ASSEN",
     "documento": "07.281.349/0001-98",
     "empenhado": 4393.15,
-    "liquidado": 1556.63,
+    "liquidado": 4393.15,
     "pago": 1556.63,
     "descricao": "EMPENHO PARCIAL DO CONTRATO N.º 014/2026 REFERENTE AQUISIÇÃO DE GÊNEROS ALIMENTÍCIOS, (MERENDA ESCOLAR) PROVENIENTES DA AGRICULTURA FAMILIAR PARA ATENDER AS DEMANDAS DA SECRETARIA DE EDUCAÇÃO, CULTURA"
    },
@@ -2276,8 +2287,8 @@
     "fornecedor": "GULART & CIA LTDA",
     "documento": "05.330.582/0001-98",
     "empenhado": 408.2,
-    "liquidado": 0.0,
-    "pago": 0.0,
+    "liquidado": 408.2,
+    "pago": 408.2,
     "descricao": "EMPENHO PARCIAL DA ATA N.º 011/2026 REFERENTE AQUISIÇÃO DE GENEROS ALIMENTICIOS PARA ATENDER A SEC. DE EDUCAÇÃO, CULTURA, ESPORTE E LAZER."
    },
    {
@@ -2364,8 +2375,8 @@
     "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
     "documento": "09.179.444/0001-00",
     "empenhado": 20000.0,
-    "liquidado": 200.0,
-    "pago": 200.0,
+    "liquidado": 2650.0,
+    "pago": 2650.0,
     "descricao": "EMPENHO PARCIAL DO 1º TERMO ADITIVO DO CONTRATO Nº 009/2025, SERVIÇOS DE GESTÃO DE FROTAS COM FORNECIMENTO DE COMBUSTÍVEIS, PEÇAS E MANUTENÇÃO DE VEÍCULOS DA FROTA MUNICIPAL DA PREFEITURA DE SANTA RIT"
    },
    {
@@ -2683,7 +2694,7 @@
     "fornecedor": "GRB COMERCIO SERVICOS E TRANSPORTE LTDA",
     "documento": "24.702.112/0001-52",
     "empenhado": 790.35,
-    "liquidado": 263.45,
+    "liquidado": 544.45,
     "pago": 263.45,
     "descricao": "ATA N.º 016/2026 REFERENTE AQUISIÇÃO DE GENEROS ALIMENTICIOS PARA ATENDER A SEC. DE EDUCAÇÃO, CULTURA, ESPORTE E LAZER / MANUTENÇÃO DA MERENDA ESCOLAR / INFANTIL PRE ESCOLA."
    },
@@ -3266,8 +3277,8 @@
     "fornecedor": "GULART & CIA LTDA EPP",
     "documento": "05.330.582/0002-79",
     "empenhado": 2411.6,
-    "liquidado": 1739.7,
-    "pago": 1739.7,
+    "liquidado": 2411.6,
+    "pago": 2411.6,
     "descricao": "EMPENHO PARCIAL DA ATA N.º 012/2026 REFERENTE AQUISIÇÃO DE GÁS DE COZINHA P45 E P13 PARA ATENDER A SEC. DE EDUCAÇÃO, CULTURA, ESPORTE E LAZER /MANUTENÇÃO DO ENSINO FUNDAMENTAL."
    },
    {
@@ -3277,8 +3288,8 @@
     "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
     "documento": "09.179.444/0001-00",
     "empenhado": 50000.0,
-    "liquidado": 0.0,
-    "pago": 0.0,
+    "liquidado": 5975.5,
+    "pago": 5975.5,
     "descricao": "EMPENHO PARCIAL DO 1º TERMO ADITIVO DO CONTRATO Nº 009/2025, SERVIÇOS DE GESTÃO DE FROTAS COM FORNECIMENTO DE COMBUSTÍVEIS, PEÇAS E MANUTENÇÃO DE VEÍCULOS DA FROTA MUNICIPAL DA PREFEITURA DE SANTA RIT"
    },
    {
@@ -3365,8 +3376,8 @@
     "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
     "documento": "09.179.444/0001-00",
     "empenhado": 10000.0,
-    "liquidado": 0.0,
-    "pago": 0.0,
+    "liquidado": 2200.41,
+    "pago": 2200.41,
     "descricao": "EMPENHO PARCIAL DO 1º TERMO ADITIVO DO CONTRATO Nº 009/2025, SERVIÇOS DE GESTÃO DE FROTAS COM FORNECIMENTO DE COMBUSTÍVEIS, PEÇAS E MANUTENÇÃO DE VEÍCULOS DA FROTA MUNICIPAL DA PREFEITURA DE SANTA RIT"
    },
    {
@@ -4058,7 +4069,7 @@
     "fornecedor": "GRB COMERCIO SERVICOS E TRANSPORTE LTDA",
     "documento": "24.702.112/0001-52",
     "empenhado": 1882.75,
-    "liquidado": 1123.05,
+    "liquidado": 1423.75,
     "pago": 1123.05,
     "descricao": "ATA N.º 016/2026 REFERENTE AQUISIÇÃO DE GENEROS ALIMENTICIOS PARA ATENDER A SEC. DE EDUCAÇÃO, CULTURA, ESPORTE E LAZER / MANUTENÇÃO DA MERENDA ESCOLAR / INFANTIL CRECHE."
    },
@@ -4091,7 +4102,7 @@
     "fornecedor": "ART COMERCIO E SERVICOS LTDA",
     "documento": "53.981.905/0001-56",
     "empenhado": 375.0,
-    "liquidado": 0.0,
+    "liquidado": 375.0,
     "pago": 0.0,
     "descricao": "EMPENHO PARCIAL DA ATA N.º 004/2026 REFERENTE AQUISIÇÃO DE   MATERIAIS ELÉTRICOS DIVERSOS PARA ATENDER A SEC. DE OBRAS, SERV. URBANOS E OFICINA."
    },
@@ -4168,8 +4179,8 @@
     "fornecedor": "KPS COMÉRCIO DE ALIMENTOS E SERVIÇOS LTDA",
     "documento": "27.024.068/0001-67",
     "empenhado": 248.9,
-    "liquidado": 99.26,
-    "pago": 99.26,
+    "liquidado": 184.64,
+    "pago": 184.64,
     "descricao": "ATA N.º 016/2026 REFERENTE AQUISIÇÃO DE GENEROS ALIMENTICIOS PARA ATENDER A SEC. DE EDUCAÇÃO, CULTURA, ESPORTE E LAZER / MANUTENÇÃO DA MERENDA ESCOLAR / INFANTIL CRECHE."
    },
    {
@@ -4245,8 +4256,8 @@
     "fornecedor": "KPS COMÉRCIO DE ALIMENTOS E SERVIÇOS LTDA",
     "documento": "27.024.068/0001-67",
     "empenhado": 200.32,
-    "liquidado": 107.1,
-    "pago": 107.1,
+    "liquidado": 146.02,
+    "pago": 146.02,
     "descricao": "ATA N.º 016/2026 REFERENTE AQUISIÇÃO DE GENEROS ALIMENTICIOS PARA ATENDER A SEC. DE EDUCAÇÃO, CULTURA, ESPORTE E LAZER / MANUTENÇÃO DA MERENDA ESCOLAR / INFANTIL PRE ESCOLA."
    },
    {
@@ -4267,8 +4278,8 @@
     "fornecedor": "KPS COMÉRCIO DE ALIMENTOS E SERVIÇOS LTDA",
     "documento": "27.024.068/0001-67",
     "empenhado": 1005.54,
-    "liquidado": 920.46,
-    "pago": 920.46,
+    "liquidado": 1005.54,
+    "pago": 1005.54,
     "descricao": "ATA N.º 016/2026 REFERENTE AQUISIÇÃO DE GENEROS ALIMENTICIOS PARA ATENDER A SEC. DE EDUCAÇÃO, CULTURA, ESPORTE E LAZER / MANUTENÇÃO DA MERENDA ESCOLAR / ENSINO FUNDAMENTAL."
    },
    {
@@ -4278,7 +4289,7 @@
     "fornecedor": "GRB COMERCIO SERVICOS E TRANSPORTE LTDA",
     "documento": "24.702.112/0001-52",
     "empenhado": 8142.85,
-    "liquidado": 5493.45,
+    "liquidado": 7546.85,
     "pago": 5493.45,
     "descricao": "ATA N.º 016/2026 REFERENTE AQUISIÇÃO DE GENEROS ALIMENTICIOS PARA ATENDER A SEC. DE EDUCAÇÃO, CULTURA, ESPORTE E LAZER / MANUTENÇÃO DA MERENDA ESCOLAR / ENSINO FUNDAMENTAL."
    },
@@ -4553,7 +4564,7 @@
     "fornecedor": "HARMONIA SERVICOS ADMINISTRATIVOS LTDA",
     "documento": "29.853.526/0001-04",
     "empenhado": 1350.0,
-    "liquidado": 0.0,
+    "liquidado": 1350.0,
     "pago": 0.0,
     "descricao": "EMPENHO PARCIAL DA ATA N.º 004/2026 REFERENTE AQUISIÇÃO DE   MATERIAIS ELÉTRICOS DIVERSOS PARA ATENDER A SEC. DE OBRAS, SERV. URBANOS E OFICINA."
    },
@@ -6016,8 +6027,8 @@
     "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
     "documento": "09.179.444/0001-00",
     "empenhado": 25000.0,
-    "liquidado": 14053.26,
-    "pago": 14053.26,
+    "liquidado": 19097.0,
+    "pago": 19097.0,
     "descricao": "EMPENHO PARCIAL DO 1º TERMO ADITIVO DO CONTRATO Nº 009/2025, SERVIÇOS DE GESTÃO DE FROTAS COM FORNECIMENTO DE COMBUSTÍVEIS, PEÇAS E MANUTENÇÃO DE VEÍCULOS DA FROTA MUNICIPAL DA PREFEITURA DE SANTA RIT"
    },
    {
@@ -6181,8 +6192,8 @@
     "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
     "documento": "09.179.444/0001-00",
     "empenhado": 10000.0,
-    "liquidado": 9635.49,
-    "pago": 9635.49,
+    "liquidado": 9845.51,
+    "pago": 9845.51,
     "descricao": "EMPENHO PARCIAL DO 1º TERMO ADITIVO DO CONTRATO Nº 009/2025, SERVIÇOS DE GESTÃO DE FROTAS COM FORNECIMENTO DE COMBUSTÍVEIS, PEÇAS E MANUTENÇÃO DE VEÍCULOS DA FROTA MUNICIPAL DA PREFEITURA DE SANTA RIT"
    },
    {
@@ -6544,8 +6555,8 @@
     "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
     "documento": "09.179.444/0001-00",
     "empenhado": 10000.0,
-    "liquidado": 7440.21,
-    "pago": 7440.21,
+    "liquidado": 9668.95,
+    "pago": 9668.95,
     "descricao": "EMPENHO PARCIAL DO 1º TERMO ADITIVO DO CONTRATO Nº 009/2025, SERVIÇOS DE GESTÃO DE FROTAS COM FORNECIMENTO DE COMBUSTÍVEIS, PEÇAS E MANUTENÇÃO DE VEÍCULOS DA FROTA MUNICIPAL DA PREFEITURA DE SANTA RIT"
    },
    {
@@ -8084,8 +8095,8 @@
     "fornecedor": "BASILIO ADVOGADOS ASSOCIADOS",
     "documento": "18.007.000/0001-89",
     "empenhado": 71658.9,
-    "liquidado": 47772.6,
-    "pago": 47772.6,
+    "liquidado": 71658.9,
+    "pago": 71658.9,
     "descricao": "Empenho parcial do 4º Termo Aditivo ao Contrato nº 087/2022, Serviços de Consultoria e Assessoria Técnica/Jurídica especializados na área de Direito Público, visando suprir às necessidades da Prefeitu"
    },
    {
@@ -8887,8 +8898,8 @@
     "fornecedor": "GULART & CIA LTDA EPP",
     "documento": "05.330.582/0002-79",
     "empenhado": 1104.0,
-    "liquidado": 828.0,
-    "pago": 828.0,
+    "liquidado": 966.0,
+    "pago": 966.0,
     "descricao": "EMPENHO PARCIAL DA ATA N.º 012/2026 REFERENTE AQUISIÇÃO DE GÁS DE COZINHA P13 PARA ATENDER A SEC. DE ADMINISTRAÇÃO E GOVERNO."
    },
    {
@@ -9745,8 +9756,8 @@
     "fornecedor": "GULART & CIA LTDA EPP",
     "documento": "05.330.582/0002-79",
     "empenhado": 6719.0,
-    "liquidado": 6443.0,
-    "pago": 6443.0,
+    "liquidado": 6719.0,
+    "pago": 6719.0,
     "descricao": "EMPENHO PARCIAL DA ATA N.º 012/2026 REFERENTE AQUISIÇÃO DE GÁS DE COZINHA P45 E P13 PARA ATENDER A SEC. DE EDUCAÇÃO, CULTURA, ESPORTE E LAZER /MANUTENÇÃO DO ENSINO FUNDAMENTAL."
    },
    {
@@ -18700,7 +18711,7 @@
     "documento": "57.794.545/0001-34",
     "empenhado": 4223.2,
     "liquidado": 375.42,
-    "pago": 187.71,
+    "pago": 375.42,
     "descricao": "EMPENHO DO 1º TERMO ADITIVO DO CONTRATO N.º 020/2025 REFERENTE AQUISIÇÃO DE CERTIFICADO DIGITAL A1 PARA PESSOA FÍSICA E CERTIFICADO DIGITAL A1 PARA PESSOA JURÍDICA, PARA ATENDER AS DIVERSAS SECRETARIA"
    },
    {
@@ -23792,7 +23803,7 @@
     "fornecedor": "INOVARE DESENVOLVIMENTO GERENCIAL LTDA",
     "documento": "29.892.829/0001-28",
     "empenhado": 204750.6,
-    "liquidado": 119437.85,
+    "liquidado": 153562.95,
     "pago": 119437.85,
     "descricao": "3º TERMO ADITIVO AO CONTRATO 008/2023, EMPRESA ESPECIALIZADA PARA PRESTAR SERVIÇO DE  ASSESSORIA E CONSULTORIA EM CONTABILIDADE, FINANÇAS PÚBLICAS, CONVÊNIOS, PARCERIAS VOLUNTÁRIAS COM ENTIDADES DA SO"
    },
@@ -25409,8 +25420,8 @@
     "fornecedor": "CONSULTORIA E PLANEJAMENTO AMBIENTAL AZ LTDA",
     "documento": "39.506.223/0001-60",
     "empenhado": 86471.04,
-    "liquidado": 28823.68,
-    "pago": 28823.68,
+    "liquidado": 36029.6,
+    "pago": 36029.6,
     "descricao": "4º TERMO ADITIVO AO CONTRATO Nº 015/2022, RELATIVO ASSESSORIA E CONSULTORIA EM GESTÃO E GERENCIAMENTO AMBIENTAL, VISANDO A MELHORIA NOS ÍNDICES DO ICMS ECOLÓGICO, BEM COMO O LICENCIAMENTO AMBIENTAL DE"
    },
    {
@@ -27697,7 +27708,7 @@
     "fornecedor": "R3GED GESTAO DE DOCUMENTOS LTDA",
     "documento": "21.268.622/0001-75",
     "empenhado": 443697.21,
-    "liquidado": 403361.1,
+    "liquidado": 443697.21,
     "pago": 403361.1,
     "descricao": "EMPENHO PARCIAL DO 3º TERMO ADITIVO DO CONTRATO Nº 113/2022, EMPRESA ESPECIALIZADA PARA PRESTAÇÃO DE SERVIÇOS DE LOCAÇÃO  DE SOFTWARES INTEGRADOS DE GESTÃO PÚBLICA, MEDIANTE FORNECIMENTO DE LICENÇA DE"
    },
@@ -28903,9 +28914,45 @@
   ]
  },
  "diarias": {
-  "total": 241839.03,
-  "quantidade": 447,
+  "total": 243263.49,
+  "quantidade": 453,
   "lista": [
+   {
+    "data": "2026-12-08",
+    "favorecido": null,
+    "cargo": "Assessor Técnico I",
+    "valor": 292.2
+   },
+   {
+    "data": "2026-12-08",
+    "favorecido": null,
+    "cargo": "ASSESSOR TECNICO II",
+    "valor": 219.15
+   },
+   {
+    "data": "2026-12-08",
+    "favorecido": null,
+    "cargo": "AUXILIAR DE SERVIÇOS GERAIS",
+    "valor": 109.57
+   },
+   {
+    "data": "2026-12-08",
+    "favorecido": null,
+    "cargo": "ASSESSOR TECNICO II",
+    "valor": 109.57
+   },
+   {
+    "data": "2026-12-08",
+    "favorecido": null,
+    "cargo": "DIRETOR DE DEPARTAMENTO",
+    "valor": 511.35
+   },
+   {
+    "data": "2026-12-08",
+    "favorecido": null,
+    "cargo": null,
+    "valor": 182.62
+   },
    {
     "data": "2026-12-03",
     "favorecido": null,

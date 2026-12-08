@@ -22,16 +22,6 @@
    "obs": "o portal não publica dados financeiros em formato aberto"
   },
   {
-   "orgao": "Prefeitura de Campo Grande",
-   "dado": "despesas (empenhos)",
-   "ultimo": "2026-11-24",
-   "dias": 14,
-   "prazo": 3,
-   "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
-   "nivel": "ruim",
-   "obs": ""
-  },
-  {
    "orgao": "Câmara Municipal de Campo Grande",
    "dado": "verba indenizatória dos vereadores",
    "ultimo": "2026-09-30",
@@ -142,16 +132,6 @@
    "obs": "o atraso aqui é dos senadores, que apresentam as notas depois"
   },
   {
-   "orgao": "Assembleia Legislativa (ALEMS)",
-   "dado": "notas da verba indenizatória",
-   "ultimo": "2026-12-04",
-   "dias": 4,
-   "prazo": 45,
-   "base": "dado mensal: até 45 dias depois do fim do mês",
-   "nivel": "ok",
-   "obs": ""
-  },
-  {
    "orgao": "Câmara dos Deputados",
    "dado": "notas da cota parlamentar (CEAP)",
    "ultimo": "2026-12-05",
@@ -160,6 +140,26 @@
    "base": "a Câmara aceita notas até 90 dias depois da despesa",
    "nivel": "ok",
    "obs": "o atraso aqui é dos deputados, que apresentam as notas depois"
+  },
+  {
+   "orgao": "Assembleia Legislativa (ALEMS)",
+   "dado": "notas da verba indenizatória",
+   "ultimo": "2026-12-07",
+   "dias": 1,
+   "prazo": 45,
+   "base": "dado mensal: até 45 dias depois do fim do mês",
+   "nivel": "ok",
+   "obs": ""
+  },
+  {
+   "orgao": "Prefeitura de Campo Grande",
+   "dado": "despesas (empenhos)",
+   "ultimo": "2026-12-08",
+   "dias": 0,
+   "prazo": 3,
+   "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
+   "nivel": "ok",
+   "obs": ""
   },
   {
    "orgao": "Governo do Estado de MS",
