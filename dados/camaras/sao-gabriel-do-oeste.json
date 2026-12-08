@@ -1,7 +1,7 @@
 {
   "cidade": "São Gabriel do Oeste",
-  "ultimaAtualizacao": "2026-12-06T23:33:34",
-  "fonte": "Portal Transparência Fiorilli (appsaogabriel.rcmsuporte.com.br:8086) — Dados Abertos — 2026-12-06T23:33:34",
+  "ultimaAtualizacao": "2026-12-08T00:37:32",
+  "fonte": "Portal Transparência Fiorilli (appsaogabriel.rcmsuporte.com.br:8086) — Dados Abertos — 2026-12-08T00:37:32",
   "sistema": "Fiorilli SCPI 9.0",
   "portalOficial": "https://camarasgo.ms.gov.br/",
   "temDadosFinanceiros": true,
@@ -642,8 +642,8 @@
     }
   ],
   "despesasInstitucionais": {
-    "totalGeral": 9395231.65,
-    "totalNotas": 733,
+    "totalGeral": 9394481.65,
+    "totalNotas": 736,
     "entidadeNosRegistros": [
       "CÂMARA MUNICIPAL DE SÃO GABRIEL DO OESTE"
     ],
@@ -659,11 +659,12 @@
       "Serviços de Consultoria": 254938.72,
       "Outros Benefícios Assistenciais do Servidor": 147870.12,
       "Aporte para Cobertura de Déficit Atuarial do RPPS": 129500.76,
-      "Material de Consumo": 53639.55,
+      "Material de Consumo": 52889.55,
       "Indenizações e Restituições": 34843.13,
       "Passagens e Despesas com Locomoção": 11217.66,
       "Elemento 31": 1599.95,
-      "Contribuições": 1500.0
+      "Contribuições": 1500.0,
+      "Obras e Instalações": 0.0
     },
     "despesas": [
       {
@@ -3696,19 +3697,6 @@
         "empenhado": 3030.9
       },
       {
-        "data": "2026-11-10",
-        "fornecedor": "EDGAR DUTRA MARTOS",
-        "cnpj": "041.XXX.XXX-08",
-        "categoria": "Material de Consumo",
-        "valor": 3000.0,
-        "descricao": "VALOR REF. A CONCESSÃO DE SUPRIMENTO DE FUNDOS, PARA DESPESAS URGENTES E INADIÁVEIS, CONFORME AUTORIZAÇÃO NO DESPACHO DE PEDIDO. RESOLUÇÃO N. 286 DE 2025 E PROCESSO ADMINISTRATIVO N. 126/2026.",
-        "empenho": "576",
-        "elemento": "30",
-        "natureza": "339030",
-        "pago": 3000.0,
-        "empenhado": 3000.0
-      },
-      {
         "data": "2026-03-26",
         "fornecedor": "GENESIO ANTONIO GIROLOMETTO",
         "cnpj": "14.936.012/0001-37",
@@ -4136,6 +4124,19 @@
         "natureza": "339040",
         "pago": 2250.0,
         "empenhado": 3150.0
+      },
+      {
+        "data": "2026-11-10",
+        "fornecedor": "EDGAR DUTRA MARTOS",
+        "cnpj": "041.XXX.XXX-08",
+        "categoria": "Material de Consumo",
+        "valor": 2250.0,
+        "descricao": "VALOR REF. A CONCESSÃO DE SUPRIMENTO DE FUNDOS, PARA DESPESAS URGENTES E INADIÁVEIS, CONFORME AUTORIZAÇÃO NO DESPACHO DE PEDIDO. RESOLUÇÃO N. 286 DE 2025 E PROCESSO ADMINISTRATIVO N. 126/2026.",
+        "empenho": "576",
+        "elemento": "30",
+        "natureza": "339030",
+        "pago": 2250.0,
+        "empenhado": 3000.0
       },
       {
         "data": "2026-09-14",
@@ -10014,6 +10015,19 @@
         "empenhado": -1335.35
       },
       {
+        "data": "2026-12-07",
+        "fornecedor": "EDGAR DUTRA MARTOS",
+        "cnpj": "041.XXX.XXX-08",
+        "categoria": "Material de Consumo",
+        "valor": 0.0,
+        "descricao": "VALOR REF. A CONCESSÃO DE SUPRIMENTO DE FUNDOS, PARA DESPESAS URGENTES E INADIÁVEIS, CONFORME AUTORIZAÇÃO NO DESPACHO DE PEDIDO. RESOLUÇÃO N. 286 DE 2025 E PROCESSO ADMINISTRATIVO N. 126/2026.",
+        "empenho": "576",
+        "elemento": "30",
+        "natureza": "339030",
+        "pago": 0.0,
+        "empenhado": -750.0
+      },
+      {
         "data": "2026-11-18",
         "fornecedor": "68.694.230 EDGARD DOS SANTOS NASCIMENTO",
         "cnpj": "68.694.230/0001-31",
@@ -10194,13 +10208,39 @@
         "natureza": "339030",
         "pago": 0.0,
         "empenhado": 144.59
+      },
+      {
+        "data": "2026-12-07",
+        "fornecedor": "LOUISE PEREIRA VELOZO CIUPAK",
+        "cnpj": "28.468.172/0001-03",
+        "categoria": "Outros Serviços de Terceiros — Pessoa Jurídica",
+        "valor": 0.0,
+        "descricao": "VALOR REF. A CONTRATAÇÃO DE EMPRESA ESPECIALIZADA PARA PRESTAÇÃO DE SERVIÇOS DE DECORAÇÃO, AMBIENTAÇÃO E ORNAMENTAÇÃO DO ESPAÇO DESTINADO Á REALIZAÇÃO DA SOLENIDADE DE ENTREGA DE TÍTULOS DE CIDADÃO HO",
+        "empenho": "646",
+        "elemento": "39",
+        "natureza": "339039",
+        "pago": 0.0,
+        "empenhado": 2300.0
+      },
+      {
+        "data": "2026-12-07",
+        "fornecedor": "DEMAYER ENGENHARIA LTDA",
+        "cnpj": "34.992.862/0001-60",
+        "categoria": "Obras e Instalações",
+        "valor": 0.0,
+        "descricao": "VALOR REF. A CONTRATAÇÃO DE EMPRESA ESPECIALIZADA PARA EXECUÇÃO DE REFORMA NO PRÉDIO ANTIGO DA CAMARA MUNICIPAL DE SÃO GABRIEL DO OESTE, DESTINADA A RECUPERAÇÃO, CONSERVAÇÃO, ADEQUAÇÃO E MODERNIZAÇÃO",
+        "empenho": "647",
+        "elemento": "51",
+        "natureza": "449051",
+        "pago": 0.0,
+        "empenhado": 271987.52
       }
     ]
   },
   "notaFinanceiro": "O endpoint de folha de pagamento (subsídio) está indisponível nesta câmara no momento (erro do lado deles). Os valores mostrados são apenas diárias pagas.",
   "naoVerificado": {
     "notasFiscais": "não verificado: o portal mostra o valor pago a cada vereador, mas não publica as notas fiscais",
-    "subsidio": "não verificado: a folha de pagamento da câmara não responde no portal de transparência (erro do sistema da câmara) (tentativa em 2026-12-06)"
+    "subsidio": "não verificado: a folha de pagamento da câmara não responde no portal de transparência (erro do sistema da câmara) (tentativa em 2026-12-08)"
   },
   "entidadeConfirmada": "Câmara Municipal de São Gabriel do Oeste; 10 de 12 vereadores no site"
 }
