@@ -1,19 +1,19 @@
 {
  "cidade": "Eldorado",
  "ibge": "5003751",
- "ultimaAtualizacao": "2026-12-06T23:37:10",
+ "ultimaAtualizacao": "2026-12-08T00:40:30",
  "sistema": "Fiorilli SCPI",
- "fonte": "Portal de transparência da prefeitura (Fiorilli, scpi.eldorado.rcmsuporte.com.br) — Dados Abertos (VersaoJson) — 2026-12-06",
+ "fonte": "Portal de transparência da prefeitura (Fiorilli, scpi.eldorado.rcmsuporte.com.br) — Dados Abertos (VersaoJson) — 2026-12-08",
  "portalOficial": "https://eldorado.ms.gov.br/",
  "codigoEntidade": "2",
  "entidadeNosRegistros": [
   "MUNICIPIO DE ELDORADO"
  ],
  "despesas": {
-  "totalEmpenhado": 51855040.84,
-  "totalLiquidado": 40528447.68,
-  "totalPago": 39687147.04,
-  "empenhos": 2564,
+  "totalEmpenhado": 51875850.36,
+  "totalLiquidado": 41315603.91,
+  "totalPago": 39806839.89,
+  "empenhos": 2590,
   "empenhadoPorNaturezaMes": {
    "319004": {
     "04": 427789.87,
@@ -21,7 +21,7 @@
     "08": 66119.43,
     "09": 154941.38,
     "10": 479809.4,
-    "11": 162602.15
+    "11": 166676.42
    },
    "319011": {
     "01": 11634990.07,
@@ -33,12 +33,13 @@
     "08": 26263.29,
     "09": -946809.17,
     "10": 1218273.59,
-    "11": 1010493.99
+    "11": 1028594.68
    },
    "319013": {
     "01": 555300.0,
     "04": 279000.0,
-    "09": -23834.34
+    "09": -23834.34,
+    "11": 15020.2
    },
    "319016": {
     "06": 1200.0
@@ -52,7 +53,7 @@
     "04": 157000.0,
     "06": 161000.0,
     "10": -470000.0,
-    "11": -534435.74
+    "11": -523441.13
    },
    "335018": {
     "09": 20000.0
@@ -90,7 +91,7 @@
     "08": 414710.01,
     "09": 329402.95,
     "10": 265822.78,
-    "11": 349222.28
+    "11": 359206.03
    },
    "339031": {
     "07": 1450.0
@@ -129,7 +130,7 @@
     "08": 764385.03,
     "09": -438084.01,
     "10": -102355.55,
-    "11": 5466.93
+    "11": -31897.07
    },
    "339040": {
     "01": 18600.0,
@@ -231,6 +232,259 @@
    },
    {
     "data": "2026-11-30",
+    "empenho": "991",
+    "natureza": "319013",
+    "fornecedor": "INSS",
+    "documento": "00.394.528/0001-92",
+    "empenhado": -13390.23,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "ANULAÇÃO DO EMPENHO POR INSUFICIÊNCIA DE SALDO NA DATA, PARA POSTERIOR REEMPENHO EM DATA COM DISPONIBILIDADE ORÇAMENTÁRIA."
+   },
+   {
+    "data": "2026-11-30",
+    "empenho": "2416",
+    "natureza": "319013",
+    "fornecedor": "INSS - INSTITUTO NACIONAL DO SEGURO SOCIAL",
+    "documento": "29.979.036/0001-40",
+    "empenhado": 30556.87,
+    "liquidado": 30556.87,
+    "pago": 0.0,
+    "descricao": "VALOR QUE SE EMPENHA NESTA DATA, REFERENTE À ESTIMATIVA DE CONTRIBUIÇÃO PREVIDENCIÁRIA PATRONAL (INSS / RGPS), COMPETÊNCIA MÊS 11/2026."
+   },
+   {
+    "data": "2026-11-30",
+    "empenho": "2415",
+    "natureza": "339030",
+    "fornecedor": "SUPOCAR AUTO PECAS E ACESSORIOS LTDA",
+    "documento": "39.951.957/0001-59",
+    "empenhado": 1953.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "VALOR QUE SE EMPENHA NESTA DATA, REFERENTE A AQUISIÇÃO DE PEÇAS."
+   },
+   {
+    "data": "2026-11-30",
+    "empenho": "2414",
+    "natureza": "339030",
+    "fornecedor": "SUPOCAR AUTO PECAS E ACESSORIOS LTDA",
+    "documento": "39.951.957/0001-59",
+    "empenhado": 2920.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "VALOR QUE SE EMPENHA NESTA DATA, REFERENTE A AQUISIÇÃO DE PEÇAS."
+   },
+   {
+    "data": "2026-11-30",
+    "empenho": "2413",
+    "natureza": "339039",
+    "fornecedor": "SERRALHERIA MARINGA LTDA",
+    "documento": "00.904.199/0001-82",
+    "empenhado": 900.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "VALOR QUE SE EMPENHA NESTA DATA, REFERENTE A PRESTAÇÃO DE SERVIÇO."
+   },
+   {
+    "data": "2026-11-30",
+    "empenho": "2412",
+    "natureza": "339039",
+    "fornecedor": "41.570.315 ROGERIO RODRIGUES DE LIMA",
+    "documento": "41.570.315/0001-51",
+    "empenhado": 1100.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "VALOR QUE SE EMPENHA NESTA DATA, REFERENTE A PRESTAÇÃO DE SERVIÇO."
+   },
+   {
+    "data": "2026-11-30",
+    "empenho": "2411",
+    "natureza": "339039",
+    "fornecedor": "41.570.315 ROGERIO RODRIGUES DE LIMA",
+    "documento": "41.570.315/0001-51",
+    "empenhado": 200.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "VALOR QUE SE EMPENHA NESTA DATA, REFERENTE A AQUISIÇÃO DE PRESTAÇÃO DE SERVIÇO."
+   },
+   {
+    "data": "2026-11-30",
+    "empenho": "2410",
+    "natureza": "339039",
+    "fornecedor": "41.570.315 ROGERIO RODRIGUES DE LIMA",
+    "documento": "41.570.315/0001-51",
+    "empenhado": 1100.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "VALOR QUE SE EMPENHA NESTA DATA, REFERENTE A AQUISIÇÃO DE PRESTAÇÃO DE SERVIÇO."
+   },
+   {
+    "data": "2026-11-30",
+    "empenho": "2409",
+    "natureza": "339039",
+    "fornecedor": "41.570.315 ROGERIO RODRIGUES DE LIMA",
+    "documento": "41.570.315/0001-51",
+    "empenhado": 1600.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "VALOR QUE SE EMPENHA NESTA DATA, REFERENTE A AQUISIÇÃO DE PRESTAÇÃO DE SERVIÇO."
+   },
+   {
+    "data": "2026-11-30",
+    "empenho": "2408",
+    "natureza": "339039",
+    "fornecedor": "ULTIMATE INFORMATICA LTDA",
+    "documento": "23.271.480/0001-20",
+    "empenhado": 190.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "VALOR QUE SE EMPENHA NESTA DATA, REFERENTE A AQUISIÇÃO DE PRESTAÇÃO DE SERVIÇO."
+   },
+   {
+    "data": "2026-11-30",
+    "empenho": "2407",
+    "natureza": "339039",
+    "fornecedor": "ULTIMATE INFORMATICA LTDA",
+    "documento": "23.271.480/0001-20",
+    "empenhado": 1210.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "VALOR QUE SE EMPENHA NESTA DATA, REFERENTE A AQUISIÇÃO DE PRESTAÇÃO DE SERVIÇO C.E.I ITAMAR EVARISTA."
+   },
+   {
+    "data": "2026-11-30",
+    "empenho": "2406",
+    "natureza": "339039",
+    "fornecedor": "PIROLI PECAS E SERVIÇOS MECANICO LTDA",
+    "documento": "32.561.159/0001-71",
+    "empenhado": 9950.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "VALOR QUE SE EMPENHA NESTA DATA, REFERENTE A AQUISIÇÃO PRESTAÇÃO SERVIÇO DE MECÂNICA."
+   },
+   {
+    "data": "2026-11-30",
+    "empenho": "2405",
+    "natureza": "339030",
+    "fornecedor": "SILVA E SILVA LTDA",
+    "documento": "08.298.989/0001-73",
+    "empenhado": 597.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "REFERENTE A AQUISIÇÃO DE ITENS PARA A ESCOLA MUNICIPAL SEBASTIÃO DE PAULA."
+   },
+   {
+    "data": "2026-11-30",
+    "empenho": "2404",
+    "natureza": "339030",
+    "fornecedor": "SILVA E SILVA LTDA",
+    "documento": "08.298.989/0001-73",
+    "empenhado": 790.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "VALOR QUE SE EMPENHA NESTA DATA, REFERENTE A AQUISIÇÃO DE MATERIAL DE CONSUMO."
+   },
+   {
+    "data": "2026-11-30",
+    "empenho": "2403",
+    "natureza": "339030",
+    "fornecedor": "SILVA E SILVA LTDA",
+    "documento": "08.298.989/0001-73",
+    "empenhado": 776.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "VALOR QUE SE EMPENHA NESTA DATA, REFERENTE A AQUISIÇÃO DE MATERIAL DE CONSUMO."
+   },
+   {
+    "data": "2026-11-30",
+    "empenho": "2402",
+    "natureza": "339030",
+    "fornecedor": "SILVA E SILVA LTDA",
+    "documento": "08.298.989/0001-73",
+    "empenhado": 2001.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "VALOR QUE SE EMPENHA NESTA DATA, REFERENTE A AQUISIÇÃO DE MATERIAL DE CONSUMO."
+   },
+   {
+    "data": "2026-11-30",
+    "empenho": "2401",
+    "natureza": "339030",
+    "fornecedor": "SILVA E SILVA LTDA",
+    "documento": "08.298.989/0001-73",
+    "empenhado": 525.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "VALOR QUE SE EMPENHA NESTA DATA, REFERENTE A AQUISIÇÃO DE MATERIAL DE CONSUMO."
+   },
+   {
+    "data": "2026-11-30",
+    "empenho": "2400",
+    "natureza": "339030",
+    "fornecedor": "SILVA E SILVA LTDA",
+    "documento": "08.298.989/0001-73",
+    "empenhado": 421.75,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "VALOR QUE SE EMPENHA NESTA DATA, REFERENTE A AQUISIÇÃO DE MATERIAL DE CONSUMO."
+   },
+   {
+    "data": "2026-11-30",
+    "empenho": "2399",
+    "natureza": "339039",
+    "fornecedor": "JOSUÉ AFONSO DE SOUZA - ME",
+    "documento": "86.805.744/0001-07",
+    "empenhado": 5186.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação: 000091/24 - Ano Mod.: 2024 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 44 - Mod. Formatada: 000044 - Registro de preços visando a futura contratação de"
+   },
+   {
+    "data": "2026-11-30",
+    "empenho": "2398",
+    "natureza": "319011",
+    "fornecedor": "FOLHA DE PAGAMENTO - ADMINISTRAÇÃO",
+    "documento": "03.741.675/0001-80",
+    "empenhado": 68111.8,
+    "liquidado": 68030.76,
+    "pago": 18831.8,
+    "descricao": "VALOR QUE SE EMPENHA NESTA DATA REFERENTE A ESTIMATIVA DE FOLHA DE PAGAMENTO ADMINISTRAÇÃO REF. MÊS 11/2026. (EFETIVOS/COMISSIONADOS - DEP. MEIO AMBIENTE E DE AGRICULTURA E PECUÁRIA)"
+   },
+   {
+    "data": "2026-11-30",
+    "empenho": "2398",
+    "natureza": "319011",
+    "fornecedor": "FOLHA DE PAGAMENTO - ADMINISTRAÇÃO",
+    "documento": "03.741.675/0001-80",
+    "empenhado": -81.04,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "DESPESA NÃO PROCESSADA"
+   },
+   {
+    "data": "2026-11-30",
+    "empenho": "2397",
+    "natureza": "319004",
+    "fornecedor": "FOLHA DE PAGAMENTO - ADMINISTRAÇÃO",
+    "documento": "03.741.675/0001-80",
+    "empenhado": 4074.27,
+    "liquidado": 4074.27,
+    "pago": 212.78,
+    "descricao": "VALOR QUE SE EMPENHA NESTA DATA, REFERENTE À ESTIMATIVA DA FOLHA DE PAGAMENTO DOS CONTRATADOS, PARA O ANO DE 2026. (CONTRATADOS DEP. AGRICULTURA)"
+   },
+   {
+    "data": "2026-11-30",
+    "empenho": "2396",
+    "natureza": "319113",
+    "fornecedor": "INSTITUTO DE PREVIDENCIA SOCIAL DOS SERVIDORES MUN",
+    "documento": "20.461.735/0001-20",
+    "empenhado": 10994.61,
+    "liquidado": 10994.61,
+    "pago": 0.0,
+    "descricao": "VALOR QUE SE EMPENHA NESTA DATA, REFERENTE AO PAGAMENTO DA CONTRIBUIÇÃO PATRONAL DEVIDA AO RPPS, INCIDENTE SOBRE A FOLHA DE PAGAMENTO DA EDUCAÇÃO 70 %, COMPETÊNCIA NOVEMBRO/2026."
+   },
+   {
+    "data": "2026-11-30",
     "empenho": "2395",
     "natureza": "339030",
     "fornecedor": "AUTO POSTO ELDORADO MS LTDA",
@@ -247,9 +501,9 @@
     "fornecedor": "INSTITUTO DE PREVIDENCIA SOCIAL DOS SERVIDORES MUN",
     "documento": "20.461.735/0001-20",
     "empenhado": 28865.83,
-    "liquidado": 0.0,
+    "liquidado": 28865.83,
     "pago": 0.0,
-    "descricao": "VALOR QUE SE EMPENHA NESTA DATA, REFERENTE AO PAGAMENTO DA CONTRIBUIÇÃO PATRONAL DEVIDA AO RPPS, COMPETÊNCIA-NOVEMBRO/2026,"
+    "descricao": "VALOR QUE SE EMPENHA NESTA DATA, REFERENTE AO PAGAMENTO DA CONTRIBUIÇÃO PATRONAL DEVIDA AO RPPS, INCIDENTE SOBRE A FOLHA DE PAGAMENTO DA EDUCAÇÃO 30 %,  COMPETÊNCIA NOVEMBRO/2026."
    },
    {
     "data": "2026-11-30",
@@ -269,8 +523,8 @@
     "fornecedor": "FOLHA DE PAGAMENTO - EDUCAÇÃO",
     "documento": "03.741.675/0001-80",
     "empenhado": 162602.15,
-    "liquidado": 0.0,
-    "pago": 0.0,
+    "liquidado": 162602.15,
+    "pago": 12623.36,
     "descricao": "VALOR QUE SE EMPENHA NESTA DATA, REFERENTE À FOLHA DE PAGAMENTO DA EDUCAÇÃO FUNDAMENTAL - CONTRATADOS - 11/26."
    },
    {
@@ -280,8 +534,8 @@
     "fornecedor": "FOLHA DE PAGAMENTO - EDUCAÇÃO",
     "documento": "03.741.675/0001-80",
     "empenhado": 153066.65,
-    "liquidado": 0.0,
-    "pago": 0.0,
+    "liquidado": 153066.65,
+    "pago": 57536.96,
     "descricao": "VALOR QUE SE EMPENHA NESTA DATA, REFERENTE À FOLHA DE PAGAMENTO DA EDUCAÇÃO FUNDAMENTAL - EFETIVOS - 11/26."
    },
    {
@@ -291,9 +545,20 @@
     "fornecedor": "FOLHA DE PAGAMENTO - ADMINISTRAÇÃO",
     "documento": "03.741.675/0001-80",
     "empenhado": 834010.0,
-    "liquidado": 705252.29,
-    "pago": 211122.2,
+    "liquidado": 784079.93,
+    "pago": 231916.64,
     "descricao": "VALOR QUE SE EMPENHA NESTA DATA REFERENTE A ESTIMATIVA DE FOLHA DE PAGAMENTO ADMINISTRAÇÃO REF. MÊS 11/2026."
+   },
+   {
+    "data": "2026-11-30",
+    "empenho": "2390",
+    "natureza": "319011",
+    "fornecedor": "FOLHA DE PAGAMENTO - ADMINISTRAÇÃO",
+    "documento": "03.741.675/0001-80",
+    "empenhado": -49930.07,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "DESPESA NÃO PROCESSADA"
    },
    {
     "data": "2026-11-30",
@@ -302,6 +567,28 @@
     "fornecedor": "INSTITUTO DE PREVIDENCIA SOCIAL DOS SERVIDORES MUN",
     "documento": "20.461.735/0001-20",
     "empenhado": -5514.52,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Cancelamento em razão da não utilização do saldo empenhado."
+   },
+   {
+    "data": "2026-11-30",
+    "empenho": "182",
+    "natureza": "319013",
+    "fornecedor": "INSS - INSTITUTO NACIONAL DO SEGURO SOCIAL",
+    "documento": "29.979.036/0001-40",
+    "empenhado": -2146.44,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "DESPESAS NÃO PROCESSADA"
+   },
+   {
+    "data": "2026-11-30",
+    "empenho": "1765",
+    "natureza": "339039",
+    "fornecedor": "WM LOCADORA DE VEICULOS E SERVICOS LTDA",
+    "documento": "11.343.701/0001-40",
+    "empenhado": -58800.0,
     "liquidado": 0.0,
     "pago": 0.0,
     "descricao": "Cancelamento em razão da não utilização do saldo empenhado."
@@ -4152,7 +4439,7 @@
     "fornecedor": "CASSEMS",
     "documento": "04.311.093/0001-26",
     "empenhado": 65000.0,
-    "liquidado": 18257.43,
+    "liquidado": 36380.23,
     "pago": 18257.43,
     "descricao": "VALOR QUE SE EMPENHA EM CARÁTER ESTIMATIVO PARA ATENDER AS DESPESAS COM O RECOLHIMENTO DA CONTRIBUIÇÃO PATRONAL DESTINA À CASSEMS."
    },
@@ -4328,7 +4615,7 @@
     "fornecedor": "CASSEMS",
     "documento": "04.311.093/0001-26",
     "empenhado": 60000.0,
-    "liquidado": 16119.85,
+    "liquidado": 31388.94,
     "pago": 16119.85,
     "descricao": "VALOR QUE SE EMPENHA NESTA DATA REFERENTE A ESTIMATIVA DE CASSEMS PATRONAL."
    },
@@ -4350,8 +4637,8 @@
     "fornecedor": "FOLHA DE PAGAMENTO - ADMINISTRAÇÃO",
     "documento": "03.741.675/0001-80",
     "empenhado": 156059.47,
-    "liquidado": 80564.35,
-    "pago": 80564.35,
+    "liquidado": 139737.34,
+    "pago": 85261.63,
     "descricao": "VALOR QUE SE EMPENHA NESTA DATA, REFERENTE À ESTIMATIVA DA FOLHA DE PAGAMENTO DOS CONTRATADOS, PARA O ANO DE 2026."
    },
    {
@@ -13887,7 +14174,7 @@
     "fornecedor": "FOLHA DE PAGAMENTO - EDUCAÇÃO",
     "documento": "03.741.675/0001-80",
     "empenhado": 700.0,
-    "liquidado": 325.0,
+    "liquidado": 390.0,
     "pago": 325.0,
     "descricao": "VALOR QUE SE EMPENHA NESTA DATA, REFERENTE A ESTIMATIVA DO SALÁRIO FAMÍLIA DA FOLHA DE PAGAMENTO EDUCAÇÃO INFANTIL PRÉ-ESCOLA."
    },
@@ -13898,7 +14185,7 @@
     "fornecedor": "FOLHA DE PAGAMENTO - EDUCAÇÃO",
     "documento": "03.741.675/0001-80",
     "empenhado": 2000.0,
-    "liquidado": 910.0,
+    "liquidado": 975.0,
     "pago": 910.0,
     "descricao": "VALOR QUE SE EMPENHA NESTA DATA, REFERENTE A ESTIMATIVA DO SALÁRIO FAMÍLIA DA FOLHA DE PAGAMENTO EDUCAÇÃO INFANTIL - CRECHE."
    },
@@ -17121,8 +17408,8 @@
     "fornecedor": "FOLHA DE PAGAMENTO - ADMINISTRAÇÃO",
     "documento": "03.741.675/0001-80",
     "empenhado": 280000.0,
-    "liquidado": 196000.0,
-    "pago": 196000.0,
+    "liquidado": 224000.0,
+    "pago": 200996.23,
     "descricao": "VALOR QUE SE EMPENHA NESTA DATA, REFERENTE À ESTIMATIVA DA FOLHA DE PAGAMENTO DO GABINETE, PARA O ANO DE 2026."
    },
    {
@@ -17209,7 +17496,7 @@
     "fornecedor": "INSS",
     "documento": "00.394.528/0001-92",
     "empenhado": 110000.0,
-    "liquidado": 65166.72,
+    "liquidado": 93675.91,
     "pago": 65166.72,
     "descricao": "O VALOR QUE SE EMPENHA NESTA DATA REFERENTE ESTIMATIVA INSS PATRONAL-FOLHA FUNDAMENTAL."
    },
@@ -19739,7 +20026,7 @@
     "fornecedor": "FOLHA DE PAGAMENTO - ADMINISTRAÇÃO",
     "documento": "03.741.675/0001-80",
     "empenhado": 1000.0,
-    "liquidado": 455.0,
+    "liquidado": 520.0,
     "pago": 455.0,
     "descricao": "O VALOR QUE SE EMPENHA NESTA DATA REFERENTE ESTIMATIVA DE SALARIO FAMILIA."
    },
@@ -26361,7 +26648,7 @@
     "fornecedor": "INSTITUTO DE PREVIDENCIA SOCIAL DOS SERVIDORES MUN",
     "documento": "20.461.735/0001-20",
     "empenhado": 2900000.0,
-    "liquidado": 1286279.94,
+    "liquidado": 1384010.01,
     "pago": 1186998.54,
     "descricao": "O VALOR QUE SE EMPENHA NESTA DATA REFERENTE A ESTIMATIVA DE RPPS PATRONAL 2026."
    },
@@ -26372,7 +26659,7 @@
     "fornecedor": "INSS - INSTITUTO NACIONAL DO SEGURO SOCIAL",
     "documento": "29.979.036/0001-40",
     "empenhado": 45300.0,
-    "liquidado": 33047.68,
+    "liquidado": 36185.99,
     "pago": 33047.68,
     "descricao": "O VALOR QUE SE EMPENHA NESTA DATA REFERENTE A ESTIMATIVA DE INSS PATRONAL 2026. CONSELHO TUTELAR."
    },
