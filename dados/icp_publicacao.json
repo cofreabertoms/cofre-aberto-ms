@@ -1,13 +1,13 @@
 {
- "em": "2026-12-09T12:43:44",
- "runId": "48352042881",
+ "em": "2026-12-09T12:59:30",
+ "runId": "48355351304",
  "testes": {
   "json": {
    "codigo": 0,
    "erros": 0
   },
   "contencao": {
-   "codigo": 1,
+   "codigo": 0,
    "erros": 0
   },
   "cpf": {
@@ -23,48 +23,6 @@
    "erros": 0
   }
  },
- "resultado": "bloqueado",
- "motivos": [
-  {
-   "teste": "contencao",
-   "base": "geral",
-   "texto": "o teste contencao não produziu resultado (código 1): Traceback (most recent call last):\n  File \"/home/runner/work/cofre-aberto-ms/cofre-aberto-ms/tests/test_contencao.py\", line 18, in <module>\n    import yaml\nModuleNotFoundError: No module named 'yaml'\n"
-  }
- ],
- "basesAfetadas": [
-  "geral"
- ],
- "versaoMantida": "6c20ad6159d2c2a9e66c59b6503fbdbd92ba9c5b",
- "arquivosRevertidos": 139,
- "arquivosNovosRetidos": 0,
- "evidencias": "artefato coleta-bloqueada-48352042881 (30 dias)",
- "versaoMantidaTambemFalha": [
-  {
-   "teste": "contencao",
-   "base": "geral",
-   "texto": "o teste contencao não produziu resultado (código 1): Traceback (most recent call last):\n  File \"/home/runner/work/cofre-aberto-ms/cofre-aberto-ms/tests/test_contencao.py\", line 18, in <module>\n    import yaml\nModuleNotFoundError: No module named 'yaml'\n"
-  }
- ],
- "testesDepoisDeReverter": {
-  "json": {
-   "codigo": 0,
-   "erros": 0
-  },
-  "contencao": {
-   "codigo": 1,
-   "erros": 0
-  },
-  "cpf": {
-   "codigo": 0,
-   "erros": 0
-  },
-  "integridade": {
-   "codigo": 0,
-   "erros": 0
-  },
-  "variacoes": {
-   "codigo": 0,
-   "erros": 0
-  }
- }
+ "resultado": "publicado",
+ "motivos": []
 }
