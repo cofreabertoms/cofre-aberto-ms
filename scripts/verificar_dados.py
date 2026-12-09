@@ -161,7 +161,8 @@ def main():
     fed = carregar("deputados_federais_ms.json")
     if fed:
         d = fed.get("deputados", [])
-        checa(len(d) == 8, "Dep. federais MS: 8 deputados", f"**Dep. federais MS**: {len(d)} deputados (esperado 8)")
+        ex_ = [x for x in d if x.get("emExercicio", True)]  # quem saiu de exercício no ano continua no arquivo, com as notas (05/12/2026)
+        checa(len(ex_) == 8, "Dep. federais MS: 8 deputados em exercício", f"**Dep. federais MS**: {len(ex_)} deputados em exercício (esperado 8)")
         checa(all(x.get("cotaGastaAno") is not None for x in d), "Dep. federais MS: CEAP de todos",
               "**Dep. federais MS**: deputado(s) sem CEAP (cotaGastaAno vazio) — fonte da Câmara falhou?")
         datas = [n.get("data") for x in d for n in (x.get("despesas") or []) if n.get("data")]

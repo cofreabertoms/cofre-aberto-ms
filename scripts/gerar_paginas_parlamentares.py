@@ -193,7 +193,7 @@ def coleta():
                           totalNotas=d.get("totalNotasFiscais") or len(notas),
                           categorias={c["categoria"]: c["valor"] for c in d.get("ceapCategorias") or []},
                           extra={}, aba="deputados", ms=ms, id=d["id"],
-                          urlOficial=d.get("urlPerfil")))
+                          urlOficial=d.get("urlPerfil"), situacaoExercicio=d.get("situacaoExercicio")))
     sen_ms = {x["id"]: x for x in carregar("senadores_ms.json").get("senadores", [])}  # MS: total = soma das notas publicadas
     _nac = carregar("senadores_brasil.json").get("senadores", [])
     _ids_nac = {x["id"] for x in _nac}
