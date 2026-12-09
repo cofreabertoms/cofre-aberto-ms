@@ -47,6 +47,9 @@ check(bool(conf) and "COLETA_INICIO" in conf["run"] and "deputados=" in conf.get
       "meio do dia: confere os deputados na mesma execução, com o início da coleta e teto próprio")
 reg = next((s for s in st.values() if "registrar_execucao.py" in str(s.get("run"))), {})
 check(reg.get("env", {}).get("REGISTRO_SO") == "deputados", "meio do dia: registra só a base deputados")
+inst = next((s for s in st.values() if "pip install" in str(s.get("run"))), {})
+check(all(m in inst.get("run", "") for m in ("requests", "pyyaml")),
+      "meio do dia: instala o pyyaml (sem ele a proteção da publicação bloqueou a 1ª coleta, 09/12/2026)")
 grava = next((s for s in st.values() if "git push" in str(s.get("run"))), {})
 check("for t in 1 2 3 4 5" in grava.get("run", "") and "--autostash" in grava.get("run", ""), "meio do dia: grava com novas tentativas")
 check([c["cron"] for c in (d.get("on") or d[True])["schedule"]] == ["41 18 * * *"], "reserva do GitHub às 14h41 de Campo Grande")
