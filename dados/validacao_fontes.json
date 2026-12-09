@@ -1,5 +1,5 @@
 {
- "geradoEm": "2026-12-09T01:14:00",
+ "geradoEm": "2026-12-09T12:44:27",
  "fontes": {
   "governo-ms": {
    "resultado": "confere",
@@ -777,108 +777,84 @@
   },
   "deputados": {
    "resultado": "diverge",
-   "em": "2026-12-09T01:14:00",
+   "em": "2026-12-09T12:44:27",
    "metodo": "API da Câmara: soma do valor líquido do ano de cada deputado federal de MS e cada nota",
    "fonteUrl": "https://dadosabertos.camara.leg.br/",
    "conferidos": 8,
    "divergentes": [
     {
-     "item": "Beto Pereira",
-     "site": 433569.14,
-     "fonte": 393053.32,
-     "diferenca": 40515.82
-    },
-    {
      "item": "Camila Jara",
      "site": 611674.67,
-     "fonte": 580882.04,
-     "diferenca": 30792.63
-    },
-    {
-     "item": "Dagoberto Nogueira",
-     "site": 518109.87,
-     "fonte": 486162.94,
-     "diferenca": 31946.93
-    },
-    {
-     "item": "Dr. Luiz Ovando",
-     "site": 310313.66,
-     "fonte": 293762.55,
-     "diferenca": 16551.11
+     "fonte": 611876.88,
+     "diferenca": -202.21
     },
     {
      "item": "Geraldo Resende",
      "site": 596265.56,
-     "fonte": 581599.08,
-     "diferenca": 14666.48
+     "fonte": 599265.56,
+     "diferenca": -3000.0
     },
     {
      "item": "Marcos Pollon",
      "site": 338988.75,
-     "fonte": 275629.7,
-     "diferenca": 63359.05
+     "fonte": 340366.72,
+     "diferenca": -1377.97
     },
     {
      "item": "Rodolfo Nogueira",
      "site": 567770.8,
-     "fonte": 559577.63,
-     "diferenca": 8193.17
-    },
-    {
-     "item": "Vander Loubet",
-     "site": 419757.75,
-     "fonte": 372983.52,
-     "diferenca": 46774.23
+     "fonte": 568232.11,
+     "diferenca": -461.31
     }
    ],
    "comparados": [
     {
      "item": "Beto Pereira",
      "site": 433569.14,
-     "fonte": 393053.32,
-     "diferenca": 40515.82
+     "fonte": 433569.14,
+     "diferenca": 0.0
     },
     {
      "item": "Camila Jara",
      "site": 611674.67,
-     "fonte": 580882.04,
-     "diferenca": 30792.63
+     "fonte": 611876.88,
+     "diferenca": -202.21
     },
     {
      "item": "Dagoberto Nogueira",
      "site": 518109.87,
-     "fonte": 486162.94,
-     "diferenca": 31946.93
+     "fonte": 518109.87,
+     "diferenca": 0.0
     },
     {
      "item": "Dr. Luiz Ovando",
      "site": 310313.66,
-     "fonte": 293762.55,
-     "diferenca": 16551.11
+     "fonte": 310313.66,
+     "diferenca": 0.0
     },
     {
      "item": "Geraldo Resende",
      "site": 596265.56,
-     "fonte": 581599.08,
-     "diferenca": 14666.48
+     "fonte": 599265.56,
+     "diferenca": -3000.0
     },
     {
      "item": "Marcos Pollon",
      "site": 338988.75,
-     "fonte": 275629.7,
-     "diferenca": 63359.05
+     "fonte": 340366.72,
+     "diferenca": -1377.97
     },
     {
      "item": "Rodolfo Nogueira",
      "site": 567770.8,
-     "fonte": 559577.63,
-     "diferenca": 8193.17
+     "fonte": 568232.11,
+     "diferenca": -461.31
     },
     {
      "item": "Vander Loubet",
      "site": 419757.75,
-     "fonte": 372983.52,
-     "diferenca": 46774.23
+     "fonte": 419757.75,
+     "diferenca": 0.0
     }
    ],
    "naoObtidos": 0,
@@ -903,11 +879,24 @@
    ],
    "registrosAbrangidos": 2806,
    "registrosPorTotais": 2806,
-   "registrosConferidosUmAUm": 2501,
-   "digestsUmAUm": {},
-   "naoAchadosNaFonte": 411,
-   "ambiguasNaFonte": 30,
-   "casadosHoje": 2349,
+   "registrosConferidosUmAUm": 2758,
+   "digestsUmAUm": {
+    "Beto Pereira": {
+     "n": 216,
+     "hash": "c05671b9680c3cd8"
+    },
+    "Rodolfo Nogueira": {
+     "n": 498,
+     "hash": "90b4fc406e4c8dd4"
+    },
+    "Vander Loubet": {
+     "n": 376,
+     "hash": "52823862e37752f5"
+    }
+   },
+   "naoAchadosNaFonte": 0,
+   "ambiguasNaFonte": 32,
+   "casadosHoje": 2758,
    "leiturasIncompletas": [],
    "problemasNaFonte": [
     {
@@ -1007,8 +996,8 @@
      "deputado": "Dr. Luiz Ovando"
     }
    ],
-   "coletaRunId": "48229825728",
-   "duracaoSeg": 61
+   "coletaRunId": "48352042881",
+   "duracaoSeg": 56
   },
   "arrecadacao": {
    "resultado": "confere",

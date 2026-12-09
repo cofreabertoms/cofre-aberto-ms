@@ -430,7 +430,7 @@
   "judiciario": "com_avisos",
   "supersalarios": "sem_avisos",
   "camara": "sem_avisos",
-  "deputados": "com_erros",
+  "deputados": "falha_execucao",
   "deputados-estaduais": "sem_avisos",
   "senadores": "sem_avisos",
   "prefeitura": "sem_avisos",
@@ -813,5 +813,8 @@
   },
   "versaoMantida": "c2171eeb1f1b986ec617c685f0de0d125790b26d",
   "evidencias": "artefato coleta-bloqueada-48229825728 (30 dias)"
+ },
+ "basesDeOutraExecucao": {
+  "deputados": "48352042881"
  }
 }
