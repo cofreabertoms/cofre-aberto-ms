@@ -3986,7 +3986,7 @@ function renderDeputadosEstaduais(data) {
               <td style="white-space:nowrap">${formatDate(n.data)}</td>
               <td>${n.fornecedor || "—"}</td>
               <td style="font-size:0.72rem;opacity:.7">${n.cnpj || "—"}</td>
-              <td style="font-size:0.78rem">${n.categoria || "—"}</td>
+              <td style="font-size:0.78rem">${n.categoria || "—"}${n.legislatura ? `<br><small style="opacity:.7">${n.legislatura.split(" ")[0]} legislatura</small>` : ""}</td>
               <td class="num">${formatBRL(n.valor)}</td>
               <td>${n.urlPdf
                 ? `<a href="${n.urlPdf}" target="_blank" style="font-size:0.75rem">PDF</a>`

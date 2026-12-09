@@ -117,6 +117,12 @@ check([n.get("legislatura") for n in est.get("Saiu", {}).get("despesas") or []] 
       "ALEMS: cada nota com a legislatura (janeiro na 12ª, fevereiro na 13ª)")
 check(est.get("Saiu", {}).get("legislaturasNoAno") == ["12ª (2023–2027)"], "ALEMS: legislaturas em que o deputado teve gasto no ano")
 
+# a legislatura aparece na tabela de notas (painel e página do deputado)
+html = (ROOT / "cofre-aberto-ms.html").read_text(encoding="utf-8")
+check("n.legislatura ? `<br><small" in html, "painel: a tabela de notas da ALEMS mostra a legislatura")
+gp = (ROOT / "scripts/gerar_paginas_parlamentares.py").read_text(encoding="utf-8")
+check('x.get("legislatura")' in gp and "legislatura\"" in gp, "página do deputado: a nota mostra a legislatura")
+
 # ---------- Senado: fim de mandato ----------
 cd.requests.get = lambda url, **kw: Resp({"ListaParlamentarEmExercicio": {"Parlamentares": {"Parlamentar": [
     {"IdentificacaoParlamentar": {"CodigoParlamentar": "200", "NomeParlamentar": "Novo B", "NomeParlamentarFormatado": "Novo B",
