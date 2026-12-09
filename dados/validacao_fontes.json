@@ -1,5 +1,5 @@
 {
- "geradoEm": "2026-12-09T12:44:27",
+ "geradoEm": "2026-12-09T12:59:31",
  "fontes": {
   "governo-ms": {
    "resultado": "confere",
@@ -776,37 +776,12 @@
    "duracaoSeg": 5
   },
   "deputados": {
-   "resultado": "diverge",
-   "em": "2026-12-09T12:44:27",
+   "resultado": "confere",
+   "em": "2026-12-09T12:59:31",
    "metodo": "API da Câmara: soma do valor líquido do ano de cada deputado federal de MS e cada nota",
    "fonteUrl": "https://dadosabertos.camara.leg.br/",
    "conferidos": 8,
-   "divergentes": [
-    {
-     "item": "Camila Jara",
-     "site": 611674.67,
-     "fonte": 611876.88,
-     "diferenca": -202.21
-    },
-    {
-     "item": "Geraldo Resende",
-     "site": 596265.56,
-     "fonte": 599265.56,
-     "diferenca": -3000.0
-    },
-    {
-     "item": "Marcos Pollon",
-     "site": 338988.75,
-     "fonte": 340366.72,
-     "diferenca": -1377.97
-    },
-    {
-     "item": "Rodolfo Nogueira",
-     "site": 567770.8,
-     "fonte": 568232.11,
-     "diferenca": -461.31
-    }
-   ],
+   "divergentes": [],
    "comparados": [
     {
      "item": "Beto Pereira",
@@ -816,9 +791,9 @@
     },
     {
      "item": "Camila Jara",
-     "site": 611674.67,
+     "site": 611876.9,
      "fonte": 611876.88,
-     "diferenca": -202.21
+     "diferenca": 0.02
     },
     {
      "item": "Dagoberto Nogueira",
@@ -834,21 +809,21 @@
     },
     {
      "item": "Geraldo Resende",
-     "site": 596265.56,
+     "site": 599265.56,
      "fonte": 599265.56,
-     "diferenca": -3000.0
+     "diferenca": 0.0
     },
     {
      "item": "Marcos Pollon",
-     "site": 338988.75,
+     "site": 340366.72,
      "fonte": 340366.72,
-     "diferenca": -1377.97
+     "diferenca": 0.0
     },
     {
      "item": "Rodolfo Nogueira",
-     "site": 567770.8,
+     "site": 568232.12,
      "fonte": 568232.11,
-     "diferenca": -461.31
+     "diferenca": 0.01
     },
     {
      "item": "Vander Loubet",
@@ -862,7 +837,7 @@
    "granularidade": "unidade",
    "unidade": "deputado federal (total da CEAP no ano)",
    "unidadesBase": 8,
-   "registrosBase": 2806,
+   "registrosBase": 2812,
    "selecao": "todas as unidades publicadas",
    "responsavel": "validar_fontes.py — conferência automática do robô diário (consulta própria à fonte, independente da coleta)",
    "metodologia": "ICP 2.0",
@@ -877,17 +852,17 @@
     "Rodolfo Nogueira",
     "Vander Loubet"
    ],
-   "registrosAbrangidos": 2806,
-   "registrosPorTotais": 2806,
-   "registrosConferidosUmAUm": 2758,
+   "registrosAbrangidos": 2812,
+   "registrosPorTotais": 2812,
+   "registrosConferidosUmAUm": 2764,
    "digestsUmAUm": {
     "Beto Pereira": {
      "n": 216,
      "hash": "c05671b9680c3cd8"
     },
     "Rodolfo Nogueira": {
-     "n": 498,
-     "hash": "90b4fc406e4c8dd4"
+     "n": 499,
+     "hash": "ddd57697d3668a56"
     },
     "Vander Loubet": {
      "n": 376,
@@ -896,7 +871,7 @@
    },
    "naoAchadosNaFonte": 0,
    "ambiguasNaFonte": 32,
-   "casadosHoje": 2758,
+   "casadosHoje": 2764,
    "leiturasIncompletas": [],
    "problemasNaFonte": [
     {
@@ -996,8 +971,8 @@
      "deputado": "Dr. Luiz Ovando"
     }
    ],
-   "coletaRunId": "48352042881",
-   "duracaoSeg": 56
+   "coletaRunId": "48355351304",
+   "duracaoSeg": 52
   },
   "arrecadacao": {
    "resultado": "confere",
