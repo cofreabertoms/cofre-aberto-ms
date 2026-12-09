@@ -1,6 +1,6 @@
 {
- "em": "2026-12-08T13:41:04",
- "runId": "48113557332",
+ "em": "2026-12-09T01:12:40",
+ "runId": "48229825728",
  "testes": {
   "json": {
    "codigo": 0,
@@ -23,6 +23,44 @@
    "erros": 0
   }
  },
- "resultado": "publicado",
- "motivos": []
+ "resultado": "publicado_parcial",
+ "motivos": [
+  {
+   "teste": "variacoes",
+   "base": "deputados",
+   "texto": "deputados: registros caíram de 2806 para 2058 (-27%) entre 2026-12-08T14:24 e 2026-12-09T00:37"
+  },
+  {
+   "teste": "variacoes",
+   "base": "deputados",
+   "texto": "deputados: total acumulado caiu de 3,796,450.20 para 3,321,834.40 (-12.5%) — no mesmo ano o acumulado não deveria cair"
+  }
+ ],
+ "basesAfetadas": [
+  "deputados"
+ ],
+ "basesMantidas": {
+  "deputados": {
+   "dadosDe": "08/12",
+   "arquivos": [
+    "dados/deputados_federais_ms.json",
+    "dados/ceap_federal/MS.json"
+   ],
+   "motivos": [
+    {
+     "teste": "variacoes",
+     "base": "deputados",
+     "texto": "deputados: registros caíram de 2806 para 2058 (-27%) entre 2026-12-08T14:24 e 2026-12-09T00:37"
+    },
+    {
+     "teste": "variacoes",
+     "base": "deputados",
+     "texto": "deputados: total acumulado caiu de 3,796,450.20 para 3,321,834.40 (-12.5%) — no mesmo ano o acumulado não deveria cair"
+    }
+   ],
+   "texto": "dados de 08/12: a coleta de hoje não passou no teste de integridade"
+  }
+ },
+ "versaoMantida": "c2171eeb1f1b986ec617c685f0de0d125790b26d",
+ "evidencias": "artefato coleta-bloqueada-48229825728 (30 dias)"
 }
