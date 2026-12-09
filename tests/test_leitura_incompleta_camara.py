@@ -82,6 +82,62 @@ check(r["leiturasIncompletas"] == [{"deputado": "Fulano", "motivo": "página 1 d
 check(not any(x["item"] == "Fulano" for x in r.get("divergentes") or []), "leitura incompleta não vira divergência")
 check("Fulano" in r["nota"], "a nota da conferência diz quem não foi verificado")
 
+# regra de 09/12/2026: tipo de despesa inteiro (que o site tem em 2+ deputados) com zero itens na API para TODOS → leitura
+# incompleta, depois de 2 novas leituras; número diferente mas plausível continua divergência
+def comb(v):
+    return {"valorLiquido": v, "tipoDespesa": "COMBUSTÍVEIS E LUBRIFICANTES.", "valorDocumento": abs(v)}
+
+
+def pas(v):
+    return {"valorLiquido": v, "tipoDespesa": "PASSAGEM AÉREA - SIGEPA", "valorDocumento": abs(v)}
+
+
+site = lambda i, n: {"id": i, "nome": n, "cotaGastaAno": 300.0, "despesas": [
+    {"valor": 100.0, "mes": 1, "data": "2026-01-10", "categoria": "COMBUSTÍVEIS E LUBRIFICANTES."},
+    {"valor": 200.0, "mes": 1, "data": "2026-01-11", "categoria": "PASSAGEM AÉREA - SIGEPA"}]}
+d2 = {"ano": 2026, "deputados": [site(1, "Fulano"), site(2, "Beltrano")]}
+_J, _um = vf.J, vf._um_a_um
+
+
+def rodar(respostas):
+    cont, esperas = {"n": 0}, []
+    def ler_dep(p):
+        cont["n"] += 1
+        return respostas[min((cont["n"] - 1) // 2, len(respostas) - 1)](p)
+    vf.J, vf._um_a_um = (lambda n: d2), (lambda *a, **k: None)
+    try:
+        r = vf.v_camara(ler_dep=ler_dep, espera=esperas.append)
+    finally:
+        vf.J, vf._um_a_um = _J, _um
+    return r, cont["n"], esperas
+
+
+sem_passagem = lambda p: ([comb(100.0)], True, None)
+com_passagem = lambda p: ([comb(100.0), pas(200.0)], True, None)
+r, n, esp = rodar([sem_passagem])
+check(n == 6 and len(esp) == 2, f"passagens zeradas para todos: 3 leituras de todos os deputados ({n} leituras, {len(esp)} esperas)")
+check(r["resultado"] == "indisponivel" and len(r["leiturasIncompletas"]) == 2 and not r.get("divergentes"),
+      f"passagens zeradas para todos: ninguém em divergência, todos não verificados ({r['resultado']})")
+check("passagem aérea - sigepa" in r["nota"] and "o site tem 2" in r["nota"] and r["nota"].startswith("leitura incompleta"),
+      f"motivo visível na nota ({r['nota'][:120]})")
+check(r.get("tiposZerados") == {"PASSAGEM AÉREA - SIGEPA": 2}, "tipo zerado registrado")
+r, n, esp = rodar([sem_passagem, com_passagem])
+check(n == 4 and r["resultado"] == "confere", f"passagens voltam na 2ª leitura: vale a 2ª leitura, comparada normalmente ({n}, {r['resultado']})")
+um_sem = lambda p: ([comb(100.0)] if p["id"] == 1 else [comb(100.0), pas(200.0)], True, None)
+r, n, esp = rodar([um_sem])
+check(n == 2 and r["resultado"] == "diverge" and [x["item"] for x in r["divergentes"]] == ["Fulano"],
+      "só um deputado sem passagens: continua divergência (não é tipo zerado para todos)")
+plausivel = lambda p: ([comb(100.0), pas(150.0)], True, None)
+r, n, esp = rodar([plausivel])
+check(n == 2 and r["resultado"] == "diverge", "número diferente mas plausível: divergência, sem nova leitura")
+um_dep = {"ano": 2026, "deputados": [site(1, "Fulano"), {**site(2, "Beltrano"), "despesas": site(2, "B")["despesas"][:1]}]}
+vf.J, vf._um_a_um = (lambda n: um_dep), (lambda *a, **k: None)
+try:
+    r = vf.v_camara(ler_dep=sem_passagem, espera=lambda s: None)
+finally:
+    vf.J, vf._um_a_um = _J, _um
+check(r["resultado"] == "diverge" and not r.get("tiposZerados"), "tipo que o site tem em só 1 deputado: não entra na regra (divergência)")
+
 # ICP: contagem dos últimos 14 dias (sempre aparece, mesmo zero)
 ag = datetime(2026, 12, 4, 2, 0)
 hist = [{"base": "deputados", "em": "2026-12-03T01:15:00", "leiturasIncompletas": [{"deputado": "A"}, {"deputado": "B"}]},
