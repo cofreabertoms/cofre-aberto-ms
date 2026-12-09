@@ -1,7 +1,7 @@
 {
   "cidade": "Paranaíba",
-  "ultimaAtualizacao": "2026-12-08T13:04:52",
-  "fonte": "Portal Transparência Fiorilli (45.184.83.32:8079) — Dados Abertos — 2026-12-08T13:04:52",
+  "ultimaAtualizacao": "2026-12-09T00:37:29",
+  "fonte": "Portal Transparência Fiorilli (45.184.83.32:8079) — Dados Abertos — 2026-12-09T00:37:29",
   "sistema": "Fiorilli SCPI 9.0",
   "portalOficial": "https://cmparanaiba.ms.gov.br/",
   "temDadosFinanceiros": true,
@@ -1046,15 +1046,15 @@
     }
   ],
   "despesasInstitucionais": {
-    "totalGeral": 11240134.83,
-    "totalNotas": 391,
+    "totalGeral": 11244418.12,
+    "totalNotas": 393,
     "entidadeNosRegistros": [
       "CÂMARA MUNICIPAL DE PARANAÍBA - MS"
     ],
     "porCategoria": {
       "Vencimentos e Vantagens Fixas — Pessoal Civil": 6960173.07,
       "Obrigações Patronais": 1374706.03,
-      "Diárias — Civil": 968728.33,
+      "Diárias — Civil": 973011.62,
       "Outros Serviços de Terceiros — Pessoa Jurídica": 939000.09,
       "Serviços de Consultoria": 756510.27,
       "Despesas de Exercícios Anteriores": 110881.35,
@@ -4135,6 +4135,19 @@
         "empenhado": 2499.86
       },
       {
+        "data": "2026-12-08",
+        "fornecedor": "JOSE ANTONIO LOPES COSTA",
+        "cnpj": "710.XXX.XXX-15",
+        "categoria": "Diárias — Civil",
+        "valor": 2499.86,
+        "descricao": "REFERE-SE À CONCESSÃO DE 2,7% DE DIÁRIAS PARA ALIMENTAÇÃO E HOSPEDAGENS COM DESTINO À CIDADE DE CAMPO GRANDE-MS, PARA COMPARECER A ASSEMBLEIA LEGISLATIVA COM VISTA AO GABINETE DA DEPUTADA MARA CASEIRO",
+        "empenho": "378",
+        "elemento": "14",
+        "natureza": "339014",
+        "pago": 2499.86,
+        "empenhado": 2499.86
+      },
+      {
         "data": "2026-02-23",
         "fornecedor": "DAIANA MOURA STREGE BERGANTINI",
         "cnpj": "011.XXX.XXX-11",
@@ -4792,6 +4805,19 @@
         "valor": 1783.43,
         "descricao": "REFERE-SE À CONCESSÃO DE 2,7% DE DIÁRIAS PARA ALIMENTAÇÃO E HOSPEDAGENS COM DESTINO À CIDADE DE CAMPO GRANDE-MS. OBJETIVO DA VIAGEM É ACOMPANHAR O VEREADOR MARCOS HENRIQUE DE CAMARGO, EM COMPROMISSOS",
         "empenho": "340",
+        "elemento": "14",
+        "natureza": "339014",
+        "pago": 1783.43,
+        "empenhado": 1783.43
+      },
+      {
+        "data": "2026-12-08",
+        "fornecedor": "JOSE ALVES FERRAZ",
+        "cnpj": "321.XXX.XXX-49",
+        "categoria": "Diárias — Civil",
+        "valor": 1783.43,
+        "descricao": "REFERE-SE À CONCESSÃO DE 2,7% DE DIÁRIAS PARA ALIMENTAÇÃO E HOSPEDAGENS COM DESTINO À CIDADE DE CAMPO GRANDE-MS, PARA ACOMPANHAR O VEREADOR JOSE ANTONIO LOPES COSTA, NA AGENDA INSTITUCIONAL, COM VISIT",
+        "empenho": "377",
         "elemento": "14",
         "natureza": "339014",
         "pago": 1783.43,
@@ -6154,6 +6180,6 @@
   "notaFinanceiro": "O endpoint de folha de pagamento (subsídio) está indisponível nesta câmara no momento (erro do lado deles). Os valores mostrados são apenas diárias pagas.",
   "naoVerificado": {
     "verbaIndenizatoria": "não verificado: no portal desta câmara não há empenho de indenização (elemento 3.3.90.93) pago a vereador; se a câmara paga verba indenizatória, ela não aparece separada por vereador",
-    "subsidio": "não verificado: a folha de pagamento (subsídio) não respondeu no portal de transparência da câmara (tentativa em 2026-12-08)"
+    "subsidio": "não verificado: a folha de pagamento (subsídio) não respondeu no portal de transparência da câmara (tentativa em 2026-12-09)"
   }
 }
