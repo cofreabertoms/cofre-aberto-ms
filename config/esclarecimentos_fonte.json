@@ -1,5 +1,5 @@
 {
- "_leia": "Pedidos de esclarecimento a uma fonte sobre divergência entre publicações oficiais (por órgão e mês). Quando há pedido, o selo \"diverge da fonte original\" de Supersalários acrescenta \"pedido de esclarecimento em preparação\" enquanto \"protocolo\" estiver vazio, e \"pedido de esclarecimento enviado (protocolo nº X)\" quando o protocolo for preenchido. Atualize com o protocolo e a resposta quando houver; a fonte principal só é reavaliada depois da resposta. Desde 03/12/2026 o arquivo registra também divergências de outras bases (campo \"base\"); nelas o número publicado continua o da fonte que o site usa e a divergência continua visível no ICP — o registro só documenta o caso e o pedido. Câmaras do interior (base \"camaras-ms\", orgaoId \"camara:<cidade>\"): divergência entre o portal da câmara e a declaração mensal ao Tesouro (MSC, SICONFI) no empenhado por tipo de despesa; \"assunto\" é o texto mostrado na página da câmara enquanto o mês da conferência for o do registro (\"mes\"); o site reproduz o portal e não afirma qual dos dois números está certo.",
+ "_leia": "Pedidos de esclarecimento a uma fonte sobre divergência entre publicações oficiais (por órgão e mês). Quando há pedido, o selo \"diverge da fonte original\" de Supersalários acrescenta \"pedido de esclarecimento em preparação\" enquanto \"protocolo\" estiver vazio, e \"pedido de esclarecimento enviado (protocolo nº X)\" quando o protocolo for preenchido. Atualize com o protocolo e a resposta quando houver; a fonte principal só é reavaliada depois da resposta. Desde 03/12/2026 o arquivo registra também divergências de outras bases (campo \"base\"); nelas o número publicado continua o da fonte que o site usa e a divergência continua visível no ICP — o registro só documenta o caso e o pedido. Câmaras do interior (base \"camaras-ms\", orgaoId \"camara:<cidade>\"): divergência entre o portal da câmara e a declaração mensal ao Tesouro (MSC, SICONFI) no empenhado por tipo de despesa; \"assunto\" é o texto mostrado na página da câmara enquanto o mês da conferência for o do registro (\"mes\"); o site reproduz o portal e não afirma qual dos dois números está certo. Desde 09/12/2026 os pedidos de acesso à informação à CGU e a órgãos federais vão pelo Informa.BR (informabr.cgu.gov.br), que substituiu o Fala.BR para pedidos de LAI.",
  "pedidos": [
   {
    "orgaoId": "trt24",
@@ -16,9 +16,12 @@
    "item": "202544830021|11319557000378|04/2026",
    "assunto": "emenda 202544830021, pagamento à DENTECK LTDA (Mundo Novo) em 04/2026: o arquivo de download do Portal da Transparência traz R$ 10.827,18, exatamente o dobro do documento de pagamento 2026DF801169 na API da CGU (R$ 5.413,59) — no mesmo pedido único à CGU que o caso da emenda 202514050013 (decisão do dono em 09/12/2026)",
    "registradoEm": "2026-12-03",
-   "pedidoPor": "dono do site (pedido de explicação à CGU)",
-   "protocolo": null,
-   "resposta": null
+   "pedidoPor": "dono do site (pedido único à CGU com os dois casos)",
+   "protocolo": "00106.029228/2026-41",
+   "resposta": null,
+   "enviadoEm": "2026-12-09",
+   "prazo": "2026-12-30",
+   "canal": "Informa.BR (informabr.cgu.gov.br)"
   },
   {
    "base": "emendas",
@@ -28,8 +31,11 @@
    "assunto": "emenda 202514050013, pagamento à REPREMIG REPRESENTACAO E COMERCIO DE MINAS GERAIS LTDA (Ladário) em 04/2026: o arquivo de download do Portal da Transparência traz R$ 10.483,20, exatamente o dobro do documento de pagamento na API da CGU (R$ 5.241,60) — no mesmo pedido único à CGU que o caso da emenda 202544830021",
    "registradoEm": "2026-12-09",
    "pedidoPor": "dono do site (pedido único à CGU com os dois casos)",
-   "protocolo": null,
-   "resposta": null
+   "protocolo": "00106.029228/2026-41",
+   "resposta": null,
+   "enviadoEm": "2026-12-09",
+   "prazo": "2026-12-30",
+   "canal": "Informa.BR (informabr.cgu.gov.br)"
   },
   {
    "base": "deputados",
