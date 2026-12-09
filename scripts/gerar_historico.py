@@ -39,29 +39,72 @@ def normaliza_nome(n):
     return re.sub(r"^Dep\.?\s*", "", n or "", flags=re.I).strip()
 
 
-def federais_ms():
-    bulk = cd.carregar_ceap_bulk(ANO) or {}
-    atuais = json.load(open(DADOS / "deputados_federais_ms.json", encoding="utf-8"))["deputados"]
+# Transição de mandatos (05/12/2026, item 1): o histórico do ano tem TODOS que exerceram mandato no ano, não só quem
+# está em exercício hoje — federais pelo arquivo anual da Câmara filtrado pela UF (MS), senadores pela lista do Senado
+# de cada legislatura do ano (UF MS) somada aos do arquivo do site, estaduais por quem tem gasto no ano na ALEMS.
+def nome_deputado_api(dep_id):
+    try:
+        x = cd.get_com_retry(f"https://dadosabertos.camara.leg.br/api/v2/deputados/{dep_id}").json().get("dados", {})
+        us = x.get("ultimoStatus") or {}
+        return us.get("nomeEleitoral") or us.get("nome") or x.get("nomeCivil")
+    except Exception:
+        return None
+
+
+def federais_ms(bulk=None, atuais=None, nome_api=None):
+    if bulk is None:
+        bulk = cd.carregar_ceap_bulk(ANO) or {}   # o arquivo anual já vem filtrado por UF = MS
+    if atuais is None:
+        atuais = json.load(open(DADOS / "deputados_federais_ms.json", encoding="utf-8"))["deputados"]
+    nomes = {d["id"]: d.get("nome") for d in atuais}
     saida = {}
-    for d in atuais:
+    for dep_id in sorted(set(bulk) | set(nomes)):
         m = mensal_vazio()
-        for n in (bulk.get(d["id"]) or {}).get("despesas", []):
+        for n in (bulk.get(dep_id) or {}).get("despesas", []):
             if n.get("mes"):
                 m[n["mes"] - 1] += n["valor"] or 0
-        saida[str(d["id"])] = {"nome": d["nome"], "mensal": [round(x, 2) for x in m]}
+        nome = nomes.get(dep_id) or (nome_api or nome_deputado_api)(dep_id) or str(dep_id)
+        saida[str(dep_id)] = {"nome": nome, "mensal": [round(x, 2) for x in m],
+                              **({} if dep_id in nomes else {"exerceuNoAno": True})}
     return saida
 
 
-def senadores_ms():
-    notas = cd.carregar_notas_ceaps_senado(ANO) or {}
-    atuais = json.load(open(DADOS / "senadores_ms.json", encoding="utf-8"))["senadores"]
+def legislaturas_do_ano(ano):
+    """Legislaturas do Congresso que cobrem o ano (a 57ª vai de 01/02/2023 a 31/01/2027)."""
+    return sorted({57 + (ano - 1 - 2023) // 4, 57 + (ano - 2023) // 4})
+
+
+def senadores_lista_ms(ano, get=None):
+    """{id: nome} dos senadores de MS (titulares e suplentes que exerceram) nas legislaturas do ano, pela API do Senado."""
+    get = get or (lambda url: requests.get(url, headers={**cd.HEADERS, "Accept": "application/json"}, timeout=60).json())
+    ids = {}
+    for leg in legislaturas_do_ano(ano):
+        try:
+            ps = get(f"https://legis.senado.leg.br/dadosabertos/senador/lista/legislatura/{leg}")
+            ps = ((ps.get("ListaParlamentarLegislatura") or {}).get("Parlamentares") or {}).get("Parlamentar") or []
+            for p in ps if isinstance(ps, list) else [ps]:
+                ip = p.get("IdentificacaoParlamentar") or {}
+                if ip.get("UfParlamentar") == "MS" and ip.get("CodigoParlamentar"):
+                    ids[int(ip["CodigoParlamentar"])] = ip.get("NomeParlamentar")
+        except Exception as e:
+            cd.log(f"  ⚠️ lista do Senado da {leg}ª legislatura indisponível: {e} — vale a lista do site")
+    return ids
+
+
+def senadores_ms(notas=None, atuais=None, lista=None):
+    notas = (cd.carregar_notas_ceaps_senado(ANO) or {}) if notas is None else notas
+    if atuais is None:
+        atuais = json.load(open(DADOS / "senadores_ms.json", encoding="utf-8"))["senadores"]
+    lista = senadores_lista_ms(ANO) if lista is None else lista
+    nomes = {int(s["id"]): s["nome"] for s in atuais}
+    extra = [{"id": i, "nome": n, "_lista": True} for i, n in lista.items() if i not in nomes and notas.get(i)]
     saida = {}
-    for s in atuais:
+    for s in [{"id": int(x["id"]), "nome": x["nome"]} for x in atuais] + extra:
         m = mensal_vazio()
         for n in notas.get(s["id"], []):
             if n.get("mes"):
                 m[int(n["mes"]) - 1] += n["valor"] or 0
-        saida[str(s["id"])] = {"nome": s["nome"], "mensal": [round(x, 2) for x in m]}
+        saida[str(s["id"])] = {"nome": s["nome"], "mensal": [round(x, 2) for x in m], **({"exerceuNoAno": True} if s.get("_lista") else {})}
     return saida
 
 

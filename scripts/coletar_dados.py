@@ -569,6 +569,8 @@ def coletar_dep_federais_ms():
         ceap_ant = {k: {kk: vv for kk, vv in v.items() if kk not in ("cotaGastaAno", "ceapCategorias", "totalNotasFiscais", "despesas")}
                     for k, v in ceap_ant.items()}
 
+    # quem está em exercício hoje (lista da API); None = lista indisponível (vale a marcação da coleta anterior)
+    em_exercicio = {d["id"] for d in deputados} if deputados else None
     if not deputados:
         # Lista da API fora do ar: reaproveita a lista anterior (o CEAP vem do arquivo completo)
         if not ceap_ant or carregar_ceap_bulk(ANO) is None:
@@ -591,6 +593,13 @@ def coletar_dep_federais_ms():
             if a:
                 deputados.append({"id": dep_id, "nome": a.get("nome"), "siglaPartido": a.get("partido"), "urlFoto": a.get("foto"), "_ant": a})
             log(f"  ⚠️ suplente {dep_id} no arquivo anual sem dados na API: {e}")
+    # Transição de mandatos (05/12/2026, item 1): quem exerceu mandato no ano e saiu (fim de mandato, licença, troca com
+    # suplente) continua no site com as notas do ano, marcado — mesmo que ainda não apareça no arquivo anual
+    if mesmo_ano(dados_ant):
+        for a in (dados_ant.get("deputados") or []):
+            if a["id"] not in {d["id"] for d in deputados} and a.get("despesas"):
+                deputados.append({"id": a["id"], "nome": a.get("nome"), "siglaPartido": a.get("partido"), "urlFoto": a.get("foto"), "_ant": a})
+                log(f"  + deputado(a) de MS que exerceu mandato no ano e saiu de exercício: {a.get('nome')} ({a['id']})")
     log(f"  {len(deputados)} deputados federais de MS encontrados")
 
     resultado = []
@@ -620,6 +629,15 @@ def coletar_dep_federais_ms():
             "despesas": ant.get("despesas", []),
         }
         ceap = ceap_do_deputado(dep_id, ceap_anterior, d.get("nome"), incluir_notas=True)
+        exerce = (dep_id in em_exercicio) if em_exercicio is not None else ant.get("emExercicio", True) is not False
+        situacao = None
+        if not exerce:  # fora de exercício hoje: a página mostra os gastos do período em que exerceu, com a situação da Câmara
+            datas = sorted(str(n.get("data"))[:10] for n in ceap.get("despesas") or [] if n.get("data"))
+            st_ = (det.get("ultimoStatus") or {}).get("situacao")
+            br_ = lambda x: f"{x[8:10]}/{x[5:7]}/{x[:4]}"
+            situacao = ((f"{st_.lower()} — " if st_ and st_.lower() != "exercício" else "")
+                        + f"gastos do período em que exerceu o mandato em {ANO}"
+                        + (f" (notas de {br_(datas[0])} a {br_(datas[-1])})" if datas else ""))
 
         resultado.append({
             "id": dep_id,
@@ -635,6 +653,8 @@ def coletar_dep_federais_ms():
             "urlCeap": f"https://dadosabertos.camara.leg.br/api/v2/deputados/{dep_id}/despesas?ano={ANO}",
             "salarioBase": 46366.19,  # Decreto Legislativo 172/2022: R$ 46.366,19 desde fev/2025 (era 41.650,92, valor de abr/2023)
             **ceap,
+            "emExercicio": exerce,
+            **({"situacaoExercicio": situacao} if situacao else {}),
         })
         log(f"  ✓ {d.get('nome')} — CEAP: R$ {ceap['cotaGastaAno']:,.2f}" if ceap["cotaGastaAno"] else f"  ✓ {d.get('nome')}")
 
@@ -654,6 +674,16 @@ def coletar_dep_federais_ms():
 # ============================================================
 # 2. SENADORES DE MS — API do Senado
 # ============================================================
+def mandato_fim_senador(p):
+    """Data de fim do mandato (AAAA-MM-DD) na lista do Senado: fim da 2ª legislatura do mandato (ou da 1ª)."""
+    m = p.get("Mandato") or {}
+    for k in ("SegundaLegislaturaDoMandato", "PrimeiraLegislaturaDoMandato"):
+        fim = ((m.get(k) or {}).get("DataFim") or "")[:10]
+        if fim:
+            return fim
+    return None
+
+
 def buscar_recursos_senador(sen_id, ano):
     """Busca CEAPS, gastos extras, benefícios e pessoal de um senador na API oficial.
     A API redireciona (302) de ergon-ng-reports para adm-dadosabertos e agrupa tudo
@@ -789,7 +819,8 @@ def coletar_senadores_ms():
                 if sid_ not in atuais and (s_.get("notasCeaps") or (notas_ceaps or {}).get(sid_)):
                     saidos.append({"IdentificacaoParlamentar": {"CodigoParlamentar": str(sid_), "NomeParlamentar": s_.get("nome"),
                                                                 "NomeParlamentarFormatado": s_.get("nome"), "SiglaPartidoParlamentar": s_.get("partido"),
-                                                                "UrlFotoParlamentar": s_.get("foto")}, "_foraDeExercicio": True})
+                                                                "UrlFotoParlamentar": s_.get("foto")}, "_foraDeExercicio": True,
+                                   "_mandatoFim": s_.get("mandatoFim")})
     except Exception:
         pass
     if saidos:
@@ -865,12 +896,16 @@ def coletar_senadores_ms():
             "fonteCeaps": f"adm.senado.gov.br — dados de {hoje}",
             "nota": "" if total_ceaps else f"Dados de {ANO} ainda não publicados. Exibindo {ano_dados}.",
             "emExercicio": not p.get("_foraDeExercicio"),
+            # fim do mandato (transição de mandatos, 05/12/2026): da lista do Senado; quem saiu guarda o da coleta anterior
+            "mandatoFim": mandato_fim_senador(p) or p.get("_mandatoFim"),
         })
         if p.get("_foraDeExercicio"):  # saiu de exercício: a página mostra os gastos do período em que exerceu
             datas = sorted(str(n.get("data"))[:10] for n in notas if n.get("data"))
             br = lambda d: f"{d[8:10]}/{d[5:7]}/{d[:4]}"
+            fim_m = resultado[-1]["mandatoFim"]
             resultado[-1]["periodoNotas"] = {"de": datas[0], "ate": datas[-1]} if datas else None
-            resultado[-1]["situacaoExercicio"] = (f"gastos do período em que exerceu o mandato em {ANO}"
+            resultado[-1]["situacaoExercicio"] = ((f"mandato encerrado em {br(fim_m)} — " if fim_m and fim_m < _hoje_cg().isoformat() else "")
+                                                  + f"gastos do período em que exerceu o mandato em {ANO}"
                                                   + (f" (notas de {br(datas[0])} a {br(datas[-1])})" if datas else ""))
         log(f"  ✓ {ident.get('NomeParlamentar')} — CEAPS {ano_dados}: R$ {total_ceaps:,.2f} — {len(notas)} notas")
 
@@ -902,6 +937,24 @@ def _alems_parse_data(txt):
         return f"{a}-{m}-{d}"
     except:
         return txt
+
+
+def legislatura_alems(mes=None, data=None, ano=None):
+    """Legislatura da ALEMS de uma nota (transição de mandatos, 05/12/2026): a 12ª vai de 01/02/2023 a 31/01/2027; cada
+    uma dura 4 anos e começa em 1º de fevereiro. Usa o mês de lançamento (janeiro = legislatura anterior); sem mês, a data."""
+    ano = ano or ANO
+    try:
+        m = int(str(mes or "").strip()[:2])
+    except ValueError:
+        m = None
+    if not m and _re.match(r"\d{4}-\d{2}", str(data or "")):
+        ano, m = int(str(data)[:4]), int(str(data)[5:7])
+    if not m:
+        return None
+    inicio = ano if m >= 2 else ano - 1
+    n = 12 + (inicio - 2023) // 4
+    a0 = 2023 + 4 * (n - 12)
+    return f"{n}ª ({a0}–{a0 + 4})"
 
 
 def coletar_dep_estaduais():
@@ -994,6 +1047,7 @@ def coletar_dep_estaduais():
                             "data": _alems_parse_data(n.get("emissao", "")),
                             "valor": round(_alems_parse_valor(n.get("valor")), 2),
                             "urlPdf": n.get("comprovante", ""),
+                            "legislatura": legislatura_alems(n.get("mes"), _alems_parse_data(n.get("emissao", ""))),
                         })
                     if not pag.get("hasMore"):
                         break
@@ -1056,6 +1110,8 @@ def coletar_dep_estaduais():
             },
             "despesas": gastos["notas"],
             "totalNotasFiscais": len(gastos["notas"]),
+            # transição de mandatos (05/12/2026): em quais legislaturas o deputado teve gasto no ano
+            "legislaturasNoAno": sorted({n["legislatura"] for n in gastos["notas"] if n.get("legislatura")}),
         })
 
     # 04/12/2026: o site novo da ALEMS não tem página de perfil de deputado — o endereço antigo (/Deputados/Visualizar/N) dá 404
