@@ -151,6 +151,9 @@ jobs:
       - name: Senado de MS — titular e suplente que trocam no ano continuam no site (caso simulado)
         run: pip install -q requests && python3 tests/test_senado_suplente.py
 
+      - name: Gravação da coleta — une com o main mesmo com arquivo alterado fora da lista e tenta o envio de novo (repositórios temporários)
+        run: pip install -q pyyaml && python3 tests/test_gravar_coleta.py
+
       - name: LGPD — nenhum artefato do Actions com dado pessoal sem criptografia (artefato de repositório público é baixável)
         run: pip install -q pyyaml && python3 tests/test_artefatos.py
 

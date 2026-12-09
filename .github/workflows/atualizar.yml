@@ -69,8 +69,11 @@ jobs:
           # (26/11/2026: a reserva rodou às 14h57, mais de 12 h depois da coleta das 00h37, e coletou de novo)
           cg = timezone(timedelta(hours=-4))
           inicio = datetime.now(cg).replace(hour=0, minute=0, second=0, microsecond=0)
+          # 09/12/2026: conta pelo início da coleta (run_started_at), não pelo fim: a coleta do vigia que começou às 23h e
+          # terminou depois da meia-noite contava como coleta do dia seguinte, e a reserva se encerrava mesmo com a
+          # coleta das 00h37 tendo falhado (06 e 07/12)
           ok = [r for r in runs if str(r["id"]) != os.environ["RUN"]
-                and datetime.fromisoformat(r["updated_at"].replace("Z", "+00:00")) >= inicio]
+                and datetime.fromisoformat((r.get("run_started_at") or r["created_at"]).replace("Z", "+00:00")) >= inicio]
           saida = open(os.environ["GITHUB_OUTPUT"], "a")
           if not ok:
               print("▶️ nenhuma coleta com sucesso hoje (dia de Campo Grande) — a reserva do GitHub coleta agora"); saida.write("coletar=true\n"); sys.exit(0)
@@ -956,8 +959,13 @@ jobs:
             done
           }
 
+          # 09/12/2026: --autostash (07/12: arquivo alterado fora da lista de publicação travou o pull — "You have unstaged
+          # changes" — e a função devolvia sucesso sem ter unido nada; o push foi recusado e a coleta não gravou)
           sincronizar() {
-            git pull --rebase origin main && return 0
+            git pull --rebase --autostash origin main && return 0
+            if ! git diff --name-only --diff-filter=U | grep -q .; then
+              echo "⚠️ git pull falhou sem conflito de arquivo"; git rebase --abort 2>/dev/null; return 1
+            fi
             tentativas=0
             while git diff --name-only --diff-filter=U | grep -q . && [ "$tentativas" -lt 5 ]; do
               tentativas=$((tentativas + 1))
@@ -995,7 +1003,14 @@ jobs:
             git commit -m "🤖 Sitemap refeito sobre o main unido — $(date +'%d/%m/%Y %H:%M') BRT"
             sincronizar || { echo "❌ Falha ao sincronizar com origin/main"; exit 1; }
           fi
-          git push origin main
+          # 09/12/2026: se o main mudou de novo entre a união e o envio, une e envia de novo (até 5 vezes) antes de falhar
+          for t in 1 2 3 4 5; do
+            if git push origin main; then echo "✅ coleta gravada no main (tentativa $t)"; break; fi
+            [ "$t" = 5 ] && { echo "❌ a coleta não foi gravada: o envio foi recusado 5 vezes"; exit 1; }
+            echo "↻ envio recusado (o main mudou) — unindo de novo em $((15 * t)) s (tentativa $t/5)"
+            sleep $((15 * t))
+            sincronizar || { echo "❌ Falha ao sincronizar com origin/main"; exit 1; }
+          done
 
   # ------------------------------------------------------------------
   # Saúde dos dados + teste do painel. Os coletores mantêm o dado antigo
