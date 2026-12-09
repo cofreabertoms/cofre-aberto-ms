@@ -112,6 +112,7 @@ jobs:
       - name: Coletar dados
         env:
           PORTAL_TRANSPARENCIA_API_KEY: ${{ secrets.PORTAL_TRANSPARENCIA_API_KEY }}
+          COLETA_PULAR: deputados-federais   # coleta própria do meio do dia (deputados-federais.yml, 09/12/2026)
         run: python3 scripts/coletar_dados.py
 
       - name: Histórico do ano que fechou (só na primeira coleta após a virada)
@@ -894,7 +895,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PORTAL_TRANSPARENCIA_API_KEY: ${{ secrets.PORTAL_TRANSPARENCIA_API_KEY }}
-          CONFERENCIA_PULAR: emendas,shows,alugueis   # jobs próprios depois da publicação: conferir_emendas e conferir_pncp (05/12/2026)
+          CONFERENCIA_PULAR: emendas,shows,alugueis,deputados   # jobs próprios: conferir_emendas e conferir_pncp (05/12/2026); deputados na coleta do meio do dia (09/12/2026)
         run: |
           export COLETA_INICIO=$(gh api repos/${{ github.repository }}/actions/runs/${{ github.run_id }} --jq .run_started_at 2>/dev/null || true)
           python3 -u scripts/validar_fontes.py || echo "⚠️ validar_fontes.py falhou — conferência anterior mantida"
@@ -902,6 +903,7 @@ jobs:
       - name: ICP — registro da execução dos robôs (logs reais), notas e páginas /confiabilidade/
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REGISTRO_PULAR: deputados   # registrada pela coleta do meio do dia (deputados-federais.yml)
         run: |
           export COLETA_INICIO=$(gh api repos/${{ github.repository }}/actions/runs/${{ github.run_id }} --jq .run_started_at 2>/dev/null || true)
           python3 scripts/registrar_execucao.py || echo "⚠️ registrar_execucao.py falhou — execução registrada como não verificada"

@@ -401,6 +401,8 @@ def main():
         tentativa = None
         if va.get("ultimaTentativaResultado") and va.get("ultimaTentativa", "") > uv_.get("em", ""):
             tentativa = {"em": va["ultimaTentativa"], "rotulo": "tempo esgotado" if "tempo esgotado" in va["ultimaTentativaResultado"] else va["ultimaTentativaResultado"]}
+            if str(va.get("ultimaTentativaMotivo") or "").startswith("leitura incompleta"):  # 09/12/2026: o motivo fica visível
+                tentativa["rotulo"] = "não verificado — " + va["ultimaTentativaMotivo"]
             pend.append(f"conferência de {tentativa['em'][8:10]}/{tentativa['em'][5:7]}: {tentativa['rotulo']} — vale a última conferência válida"
                         + (f", de {uv_['em'][8:10]}/{uv_['em'][5:7]}/{uv_['em'][:4]}" if uv_.get("em") else " (nenhuma)"))
         vencida = bool(uv_.get("em")) and (AGORA - datetime.fromisoformat(uv_["em"][:19])).days > 30

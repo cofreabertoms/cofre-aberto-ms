@@ -52,7 +52,8 @@ check("gh workflow run publicar-site.yml" in img["run"] and w["permissions"].get
 # worker: cada cron dispara o seu workflow, com origem externo
 js = (ROOT / "infra/cloudflare-worker/disparo-coleta.js").read_text(encoding="utf-8")
 mapa = dict(re.findall(r'"([0-9*/ ,-]+)":\s*\{\s*workflow:\s*"([a-z-]+\.yml)"', js))
-check(mapa == {"37 4 * * *": "atualizar.yml", "47 15 * * *": "instagram.yml", "0 23 * * *": "instagram.yml"}, f"worker: crons → workflows {mapa}")
+check(mapa == {"37 4 * * *": "atualizar.yml", "47 15 * * *": "instagram.yml", "0 23 * * *": "instagram.yml",
+               "7 17 * * *": "deputados-federais.yml"}, f"worker: crons → workflows {mapa}")
 check("DISPAROS[event.cron]" in js and 'origem: "externo"' in js, "worker escolhe o workflow por event.cron e manda origem=externo")
 ig_crons = sorted(c for c, wf in mapa.items() if wf == "instagram.yml")
 check(ig_crons == sorted(c["cron"] for c in on["schedule"]), "crons do worker e reservas do GitHub nos mesmos horários (11h47 e 19h00)")
