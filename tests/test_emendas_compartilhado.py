@@ -46,7 +46,8 @@ d = copy.deepcopy(base)
 check(ce.anexar_notas_fonte(d) == 1, "nota da Denteck anexada")
 t = (d["favorecidos"][0].get("notasFonte") or [""])[0]
 check(t == "Emenda 202544830021 (Tarcisio Motta): o arquivo de download da CGU traz R$ 10.827,18 em 04/2026, exatamente o dobro do "
-          "documento de pagamento na API da CGU (R$ 5.413,59).", f"texto da nota: {t}")
+          "documento de pagamento na API da CGU (R$ 5.413,59); pedido de esclarecimento enviado em 09/12/2026 (protocolo "
+          "00106.029228/2026-41, prazo 30/12/2026).", f"texto da nota: {t}")
 check(d["municipios"][0]["favorecidos"][0].get("notasFonte") == [t] and d["autores"][0]["favorecidos"][0].get("notasFonte") == [t],
       "nota nas listas do município e do autor")
 check("notasFonte" not in d["autores"][1]["favorecidos"][0], "a nota não aparece no mesmo favorecido na lista de outro autor")
