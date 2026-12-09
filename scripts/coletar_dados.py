@@ -2304,12 +2304,28 @@ if __name__ == "__main__":
     log("=" * 50)
 
     erros = []
+    # 09/12/2026 (aprovado pelo dono): deputados federais saem da coleta da madrugada e vão para a coleta própria do meio do
+    # dia (workflow deputados-federais.yml). Às 00h37 a API da Câmara deixou de mandar as passagens aéreas em 7 de 12 noites;
+    # nas coletas de dia e no fim da tarde veio completa. COLETA_PULAR=deputados-federais: a madrugada não mexe no arquivo.
+    # COLETA_SO=deputados-federais: só os deputados federais (sem gerar_status: o status.json é da coleta da madrugada).
+    _pular = {x.strip() for x in os.environ.get("COLETA_PULAR", "").split(",") if x.strip()}
+    if os.environ.get("COLETA_SO") == "deputados-federais":
+        try:
+            coletar_dep_federais_ms()
+        except Exception as e:
+            log(f"❌ Dep. Federais MS: {e}")
+            sys.exit(1)
+        log("✅ deputados federais coletados (coleta do meio do dia)")
+        sys.exit(0)
 
-    try:
-        coletar_dep_federais_ms()
-    except Exception as e:
-        erros.append(f"Dep. Federais MS: {e}")
-        log(f"❌ {e}")
+    if "deputados-federais" in _pular:
+        log("Deputados federais de MS: coletados na coleta própria do meio do dia (deputados-federais.yml) — arquivo mantido")
+    else:
+        try:
+            coletar_dep_federais_ms()
+        except Exception as e:
+            erros.append(f"Dep. Federais MS: {e}")
+            log(f"❌ {e}")
 
     try:
         coletar_senadores_ms()

@@ -55,6 +55,7 @@ JOB_BASES = {
     "coletar_emendas_alems": ["emendas"],
     "coletar_tjms": ["judiciario", "supersalarios"], "coletar_trt24": ["judiciario"], "coletar_tre_ms": ["judiciario"],
     "coletar_fontes_auditoria": ["auditoria", "supersalarios"],
+    "coletar_deputados_federais": ["deputados"],   # coleta do meio do dia (deputados-federais.yml, desde 09/12/2026)
 }
 # a qual base pertence uma linha de aviso: (1) pela palavra-chave da própria linha; (2) senão, pelo trecho do log em que ela
 # aparece (a última linha comum com palavra-chave antes dela, no mesmo passo — ex.: "Coletando Câmara Municipal de Jardim…");
@@ -358,8 +359,33 @@ def main():
                 reg["bases"][b] = "com_erros"
     if "--comparar" in args:
         return comparar(repo, reg)
+    # 09/12/2026: deputados federais coletados na coleta própria do meio do dia (deputados-federais.yml).
+    # REGISTRO_PULAR (madrugada): a base não é registrada por esta execução; o estado atual dela continua o da coleta do
+    # meio do dia. REGISTRO_SO (meio do dia): só essas bases são registradas; as outras ficam como estavam.
+    pular = {b for b in os.environ.get("REGISTRO_PULAR", "").split(",") if b}
+    so = {b for b in os.environ.get("REGISTRO_SO", "").split(",") if b}
+    ant = J("icp_execucoes.json") or {}
+    linha_bases = {b: e for b, e in reg["bases"].items() if b not in pular and (not so or b in so)}
+    origem = dict(ant.get("basesDeOutraExecucao") or {})
+    lida = {k: reg.get(k) for k in ("inicio", "fim", "leitura")}
+    if so:
+        reg = {**ant, "bases": {**(ant.get("bases") or {}), **linha_bases},
+               "basesDeOutraExecucao": {**origem, **{b: str(run) for b in linha_bases}}}
+    else:
+        reg["bases"] = dict(linha_bases)
+        reg["basesDeOutraExecucao"] = {}
+        for b in pular:
+            if b in (ant.get("bases") or {}):
+                reg["bases"][b] = ant["bases"][b]
+                reg["basesDeOutraExecucao"][b] = origem.get(b) or str(ant.get("runId"))
     (DADOS / "icp_execucoes.json").write_text(json.dumps(reg, ensure_ascii=False, indent=1), encoding="utf-8")
-    linha = {"runId": reg["runId"], "inicio": reg.get("inicio"), "fim": reg.get("fim"), "leitura": reg["leitura"], "bases": reg["bases"],
+    if so:
+        linha = {"runId": str(run), **lida, "bases": linha_bases, "coletaPropria": sorted(so)}
+        with open(DADOS / "icp_execucoes_historico.jsonl", "a", encoding="utf-8") as h:
+            h.write(json.dumps(linha, ensure_ascii=False) + "\n")
+        print(f"✅ execução {run} (coleta própria: {', '.join(sorted(so))}) — " + ", ".join(f"{b} {e}" for b, e in linha_bases.items()))
+        return 0
+    linha = {"runId": reg["runId"], "inicio": reg.get("inicio"), "fim": reg.get("fim"), "leitura": reg["leitura"], "bases": linha_bases,
              "publicacao": (reg["publicacao"] or {}).get("resultado"),
              "jobs": {k: {"estado": v["estado"], "conclusao": v["conclusao"], "nAvisos": v["nAvisos"], "nErros": v["nErros"], "avisos": v["avisos"][:5]}
                       for k, v in reg["jobs"].items()}}

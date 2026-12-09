@@ -1,0 +1,155 @@
+name: Atualizar dados — deputados federais (meio do dia)
+# 09/12/2026 (aprovado pelo dono): coleta e conferência dos deputados federais de MS saem da madrugada. Às 00h37 de
+# Campo Grande a API da Câmara deixou de mandar as passagens aéreas em 7 de 12 noites (27/11 a 09/12); nas coletas de
+# 13h04, 20h23, 22h20, 23h17, 23h33, 00h54 e 01h01 veio completa. Esta coleta roda às 13h07 de Campo Grande, disparada de
+# fora do GitHub (Cloudflare Worker cofre-disparo-coleta, cron "7 17 * * *", origem "externo"); o agendamento abaixo é
+# só reserva e não coleta se já houve coleta com sucesso hoje. O nome tem "Atualizar dados": a conferência só entra no
+# ICP dentro desta mesma execução e até 2 h depois do início dela (validar_fontes.janela_coleta).
+run-name: "Atualizar dados — deputados federais — ${{ github.event_name == 'schedule' && 'agendada (reserva do GitHub)' || inputs.origem || 'manual' }}"
+
+on:
+  schedule:
+    - cron: '41 18 * * *'   # reserva: 14h41 de Campo Grande
+  workflow_dispatch:
+    inputs:
+      origem:
+        description: "Quem disparou: manual ou externo (Cloudflare Worker)"
+        type: choice
+        options: [manual, externo]
+        default: manual
+
+# mesma fila da coleta da madrugada: as duas nunca rodam ao mesmo tempo (gravam os mesmos arquivos do ICP)
+concurrency:
+  group: coleta-diaria
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  actions: write   # ler o log desta execução (registro do ICP) e disparar a publicação do site
+
+env:
+  TZ: America/Campo_Grande
+
+jobs:
+  coletar_deputados_federais:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Reserva do GitHub — coletar ou encerrar
+        id: reserva
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - <<'EOF'
+          import json, os, subprocess
+          from datetime import datetime, timedelta, timezone
+          runs = json.loads(subprocess.run(["gh", "api", f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/workflows/deputados-federais.yml/runs?status=success&per_page=10"],
+                                           capture_output=True, text=True, check=True).stdout)["workflow_runs"]
+          inicio = datetime.now(timezone(timedelta(hours=-4))).replace(hour=0, minute=0, second=0, microsecond=0)
+          ok = [r for r in runs if str(r["id"]) != os.environ["GITHUB_RUN_ID"] and "reserva" not in (r.get("display_title") or "")
+                and datetime.fromisoformat((r.get("run_started_at") or r["created_at"]).replace("Z", "+00:00")) >= inicio]
+          coletar = "false" if ok else "true"
+          print(f"⏭ já houve coleta dos deputados federais hoje ({ok[0]['id']}) — reserva encerrada sem coletar" if ok
+                else "▶️ nenhuma coleta dos deputados federais hoje — a reserva do GitHub coleta agora")
+          open(os.environ["GITHUB_OUTPUT"], "a").write(f"coletar={coletar}\n")
+          EOF
+
+      - name: Checkout
+        if: steps.reserva.outputs.coletar != 'false'
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Python 3.11
+        if: steps.reserva.outputs.coletar != 'false'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Instalar dependências
+        if: steps.reserva.outputs.coletar != 'false'
+        run: pip install -q requests Pillow pypdf
+
+      - name: Coletar os deputados federais (API e arquivo anual da Câmara)
+        if: steps.reserva.outputs.coletar != 'false'
+        env:
+          COLETA_SO: deputados-federais
+        run: python3 scripts/coletar_dados.py
+
+      - name: Páginas e arquivos que usam as notas dos deputados federais
+        if: steps.reserva.outputs.coletar != 'false'
+        run: |
+          python3 scripts/mascarar_cpf.py && python3 tests/test_cpf.py
+          for s in gerar_analises gerar_auditoria gerar_dados_abertos gerar_paginas_parlamentares gerar_paginas_empresas \
+                   gerar_paginas_temas gerar_atividade gerar_painel_leve atualizar_paginas; do
+            python3 scripts/$s.py || echo "⚠️ $s.py falhou — versão anterior mantida"
+          done
+          python3 scripts/mascarar_cpf.py --paginas
+
+      - name: Proteger a publicação — CPF, integridade, formato e variações (falhou = mantém a versão publicada)
+        if: steps.reserva.outputs.coletar != 'false'
+        run: python3 scripts/proteger_publicacao.py
+
+      - name: Conferir os deputados federais na API da Câmara (mesma execução, até 2 h depois do início)
+        if: steps.reserva.outputs.coletar != 'false'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CONFERENCIA_PRAZO_MIN: "16"
+          CONFERENCIA_TETOS: "deputados=900"
+        run: |
+          export COLETA_INICIO=$(gh api repos/${{ github.repository }}/actions/runs/${{ github.run_id }} --jq .run_started_at 2>/dev/null || true)
+          python3 -u scripts/validar_fontes.py deputados || echo "⚠️ validar_fontes.py falhou — conferência anterior mantida"
+
+      - name: ICP — registro da execução, notas e páginas /confiabilidade/
+        if: steps.reserva.outputs.coletar != 'false'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REGISTRO_SO: deputados
+        run: |
+          python3 scripts/registrar_execucao.py || echo "⚠️ registrar_execucao.py falhou — execução registrada como não verificada"
+          python3 scripts/gerar_icp.py || echo "⚠️ gerar_icp.py falhou — índice anterior mantido"
+          python3 scripts/gerar_sitemap.py || { echo "❌ gerar_sitemap.py falhou"; exit 1; }
+          python3 scripts/mascarar_cpf.py --paginas
+          python3 tests/test_cpf.py
+
+      - name: Gravar no main (une e envia de novo até 5 vezes)
+        if: steps.reserva.outputs.coletar != 'false'
+        run: |
+          git config user.name "Cofre Aberto Bot"
+          git config user.email "bot@cofreabertoms.com.br"
+          git add dados/validacao_fontes.json dados/icp_verificacoes.jsonl $(grep -v "^#" .github/publicar.txt)
+          if git diff --staged --quiet; then echo "Sem mudanças"; exit 0; fi
+          git commit -q -m "🤖 Deputados federais: coleta e conferência do meio do dia — $(date +'%d/%m/%Y %H:%M') BRT"
+          unir() {
+            git pull --rebase --autostash origin main && return 0
+            for n in 1 2 3 4 5; do
+              conf=$(git diff --name-only --diff-filter=U)
+              [ -z "$conf" ] && break
+              for f in $conf; do
+                if [ "${f##*.}" = "jsonl" ]; then   # histórico que só cresce: une as linhas das duas versões
+                  git show ":2:$f" > /tmp/a 2>/dev/null || : > /tmp/a
+                  git show ":3:$f" > /tmp/b 2>/dev/null || : > /tmp/b
+                  python3 -c "import sys;a=open('/tmp/a').read().splitlines();b=open('/tmp/b').read().splitlines();v=set(a);open(sys.argv[1],'w').write('\n'.join(a+[l for l in b if l not in v])+'\n')" "$f"
+                else
+                  git checkout --theirs -- "$f"   # no rebase, "theirs" = este commit (a coleta do meio do dia)
+                fi
+                git add "$f"
+              done
+              GIT_EDITOR=true git rebase --continue && return 0
+            done
+            git rebase --abort 2>/dev/null; return 1
+          }
+          for t in 1 2 3 4 5; do
+            unir && git push -q origin HEAD:main && { echo "✅ coleta gravada no main (tentativa $t)"; exit 0; }
+            echo "↻ não gravou (o main mudou) — nova tentativa em $((15 * t)) s ($t/5)"; sleep $((15 * t))
+          done
+          echo "❌ a coleta dos deputados federais não foi gravada: o envio foi recusado 5 vezes"; exit 1
+
+      - name: Publicar o site agora
+        if: steps.reserva.outputs.coletar != 'false'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run publicar-site.yml --ref main -R ${{ github.repository }} && echo "🚀 publicação do site disparada"

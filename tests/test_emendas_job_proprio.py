@@ -75,8 +75,8 @@ check(j.get("needs") == ["commit_e_push"], "job conferir_emendas depois da publi
 passo = [s for s in j.get("steps", []) if "validar_fontes.py emendas" in str(s.get("run"))]
 check(passo and passo[0]["env"].get("CONFERENCIA_TETO_SEG") == "1080", "job roda só Emendas com teto de 1080 s")
 principal = [s for s in w["jobs"]["commit_e_push"]["steps"] if "validar_fontes.py" in str(s.get("run"))]
-check(principal and set(principal[0]["env"].get("CONFERENCIA_PULAR", "").split(",")) == {"emendas", "shows", "alugueis"},
-      "passo principal pula Emendas, Shows e Aluguéis")
+check(principal and set(principal[0]["env"].get("CONFERENCIA_PULAR", "").split(",")) == {"emendas", "shows", "alugueis", "deputados"},
+      "passo principal pula Emendas, Shows, Aluguéis e Deputados federais (coleta do meio do dia)")
 j = w["jobs"].get("conferir_pncp") or {}
 check(j.get("needs") == ["commit_e_push"], "job conferir_pncp depois da publicação")
 passo = [s for s in j.get("steps", []) if "validar_fontes.py shows alugueis" in str(s.get("run"))]

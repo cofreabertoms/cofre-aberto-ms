@@ -917,14 +917,60 @@ def ler_camara_deputado(p, ano, ult, ler=None, espera=None):
     return [], False, f"{motivo}; {t + 1} leitura(s)"
 
 
-def v_camara():
+TENTATIVAS_TIPO_ZERADO = 3  # 1 leitura de todos + 2 novas leituras antes de marcar o tipo zerado como leitura incompleta
+
+
+def _tipo(x):
+    return " ".join(str(x or "").upper().strip().rstrip(".").split())
+
+
+def tipos_zerados(deps, leituras, ult):
+    """Regra de 09/12/2026 (aprovada pelo dono): tipo de despesa que o site tem (versão publicada, a da véspera) em pelo
+    menos 2 deputados e que a API devolve com ZERO itens para TODOS os deputados lidos → leitura incompleta da API (não
+    divergência). Devolve {tipo: nº de itens no site}. Número diferente mas plausível não entra aqui (continua divergência)."""
+    lidos = [p for p in deps if (leituras.get(p["nome"]) or (None, False))[1]]
+    if not lidos:
+        return {}
+    no_site, deps_tipo = {}, {}
+    for p in lidos:
+        for x in p.get("despesas") or []:
+            if (x.get("mes") or int(str(x.get("data") or "0000-00")[5:7] or 0)) > ult:
+                continue
+            t = _tipo(x.get("categoria"))
+            if t:
+                no_site[t] = no_site.get(t, 0) + 1
+                deps_tipo.setdefault(t, set()).add(p["nome"])
+    na_api = {_tipo(x.get("tipoDespesa")) for p in lidos for x in leituras[p["nome"]][0]}
+    return {t: n for t, n in sorted(no_site.items()) if len(deps_tipo[t]) >= 2 and t not in na_api}
+
+
+def v_camara(ler_dep=None, espera=None):
     d = J("deputados_federais_ms.json")
     itens, por_notas, problemas = [], {}, []
     incompletas = []
-    for p in d.get("deputados") or []:
-        # mês a mês, ordenado pela data: no ano inteiro a paginação repete, pula ou perde notas (com ou sem ordenação)
-        ult = 12 if int(d.get("ano") or 0) < _hoje_cg().year else _hoje_cg().month
-        todos, ok, motivo = ler_camara_deputado(p, d.get("ano"), ult)
+    espera = espera or time.sleep
+    deps = d.get("deputados") or []
+    # mês a mês, ordenado pela data: no ano inteiro a paginação repete, pula ou perde notas (com ou sem ordenação)
+    ult = 12 if int(d.get("ano") or 0) < _hoje_cg().year else _hoje_cg().month
+    ler_dep = ler_dep or (lambda p: ler_camara_deputado(p, d.get("ano"), ult))
+    leituras = {p["nome"]: ler_dep(p) for p in deps}
+    zerados = tipos_zerados(deps, leituras, ult)
+    for t in range(1, TENTATIVAS_TIPO_ZERADO):  # regra de 09/12/2026: tenta de novo (2 vezes) antes de marcar
+        if not zerados or PRAZO.get("esgotado"):
+            break
+        print(f"    tipo(s) de despesa com zero itens na API para todos os deputados: {', '.join(zerados)} — nova leitura ({t + 1}/{TENTATIVAS_TIPO_ZERADO})")
+        espera(60 * t)
+        leituras = {p["nome"]: ler_dep(p) for p in deps}
+        zerados = tipos_zerados(deps, leituras, ult)
+    motivo_tipo = None
+    if zerados:
+        motivo_tipo = ("a API da Câmara não devolveu nenhum item de " + "; ".join(f"{t.lower()} (o site tem {n} na versão publicada)"
+                                                                                  for t, n in zerados.items())
+                       + f" para nenhum dos deputados; {TENTATIVAS_TIPO_ZERADO} leituras")
+    for p in deps:
+        todos, ok, motivo = leituras[p["nome"]]
+        if ok and motivo_tipo:  # regra de 09/12/2026: tipo inteiro zerado para todos = leitura incompleta (não verificado)
+            ok, motivo = False, motivo_tipo
         if not ok:  # regra de 03/12/2026: leitura incompleta = não verificado, com o motivo (não é divergência)
             incompletas.append({"deputado": p["nome"], "motivo": motivo})
             itens.append((p["nome"], p.get("cotaGastaAno") or 0, None))
@@ -962,7 +1008,11 @@ def v_camara():
     if por_notas and res["resultado"] != "indisponivel":
         _um_a_um(res, "deputados", por_notas, ("cnpjCpfFornecedor", "doc", "data", "valor"))
     res["leiturasIncompletas"] = incompletas  # mostradas no ICP (e contadas nos últimos 14 dias)
-    if incompletas:
+    if zerados:
+        res["tiposZerados"] = zerados
+    if motivo_tipo and len(incompletas) == len(deps):  # a nota vira o motivo visível da tentativa (ultimaTentativaMotivo)
+        res["nota"] = f"leitura incompleta da API da Câmara (nenhum deputado verificado): {motivo_tipo}"
+    elif incompletas:
         res["nota"] = (res.get("nota") or "") + (f" {len(incompletas)} deputado(s) não verificado(s) nesta conferência: leitura incompleta da "
                                                   "API da Câmara (" + "; ".join(f"{x['deputado']}: {x['motivo']}" for x in incompletas) + ").")
     if problemas:  # não contam como conferidas e não derrubam a base
@@ -1550,6 +1600,13 @@ def erro_conferencia(e):
 def registrar(fonte, r, out):
     """Grava a conferência: mantém a última bem-sucedida quando a fonte não responde hoje; conferência feita agora vai para
     o histórico permanente (só acrescenta), com os hashes dos registros conferidos quando houver."""
+    if r["resultado"] == "indisponivel" and r.get("leiturasIncompletas"):
+        # 09/12/2026: leitura incompleta de todos (ex.: tipo de despesa zerado na API) também vai para o histórico, com o
+        # motivo — entra na contagem de leituras incompletas dos últimos 14 dias e não vale como conferência
+        with open(HISTORICO, "a", encoding="utf-8") as h:
+            h.write(json.dumps({"em": AGORA, "base": fonte, "resultado": "indisponivel", "nota": r.get("nota", ""),
+                                "coletaRunId": os.environ.get("GITHUB_RUN_ID"), "leiturasIncompletas": r["leiturasIncompletas"],
+                                **({"tiposZerados": r["tiposZerados"]} if r.get("tiposZerados") else {})}, ensure_ascii=False) + "\n")
     if r["resultado"] == "indisponivel" and (out.get(fonte) or {}).get("resultado") in ("confere", "mudou_na_fonte", "diverge"):
         # o motivo da tentativa fica gravado (antes sumia: Emendas ficou "indisponível" de 21 a 24/11 sem dizer por quê)
         r = {**out[fonte], "ultimaTentativa": AGORA, "ultimaTentativaResultado": "indisponivel",
