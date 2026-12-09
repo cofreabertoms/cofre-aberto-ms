@@ -70,7 +70,7 @@ jobs:
 
       - name: Instalar dependências
         if: steps.reserva.outputs.coletar != 'false'
-        run: pip install -q requests Pillow pypdf
+        run: pip install -q requests Pillow pypdf pyyaml   # pyyaml: os testes da proteção da publicação (test_contencao) precisam
 
       - name: Coletar os deputados federais (API e arquivo anual da Câmara)
         if: steps.reserva.outputs.coletar != 'false'
