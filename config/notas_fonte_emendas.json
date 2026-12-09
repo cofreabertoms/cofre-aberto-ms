@@ -1,11 +1,25 @@
 {
  "_leia": "Notas neutras sobre a FONTE de Emendas (arquivo de download da CGU), mostradas no site junto ao favorecido. O número publicado continua o do arquivo. A coleta só anexa a nota enquanto o pagamento (emenda + favorecido + mês) no arquivo ainda tiver valorDownload; se a CGU corrigir o arquivo, a nota some sozinha. Decidido em 22/11/2026. Em 09/12/2026 o dono decidiu fazer um pedido único à CGU com os casos registrados aqui (config/esclarecimentos_fonte.json).",
  "notas": [
-  {"emenda": "202544830021", "doc": "11319557000378", "mes": "04/2026", "valorDownload": 10827.18, "valorApi": 5413.59,
+  {
+   "emenda": "202544830021",
+   "doc": "11319557000378",
+   "mes": "04/2026",
+   "valorDownload": 10827.18,
+   "valorApi": 5413.59,
    "documentoApi": "2026DF801169",
-   "nota": "o arquivo de download da CGU traz R$ 10.827,18 em 04/2026, exatamente o dobro do documento de pagamento na API da CGU (R$ 5.413,59)"},
-  {"emenda": "202514050013", "doc": "65149197000251", "mes": "04/2026", "valorDownload": 10483.20, "valorApi": 5241.60,
+   "nota": "o arquivo de download da CGU traz R$ 10.827,18 em 04/2026, exatamente o dobro do documento de pagamento na API da CGU (R$ 5.413,59); pedido de esclarecimento enviado em 09/12/2026 (protocolo 00106.029228/2026-41, prazo 30/12/2026)",
+   "protocolo": "00106.029228/2026-41"
+  },
+  {
+   "emenda": "202514050013",
+   "doc": "65149197000251",
+   "mes": "04/2026",
+   "valorDownload": 10483.2,
+   "valorApi": 5241.6,
    "documentoApi": null,
-   "nota": "o arquivo de download da CGU traz R$ 10.483,20 em 04/2026, exatamente o dobro do documento de pagamento na API da CGU (R$ 5.241,60)"}
+   "nota": "o arquivo de download da CGU traz R$ 10.483,20 em 04/2026, exatamente o dobro do documento de pagamento na API da CGU (R$ 5.241,60); pedido de esclarecimento enviado em 09/12/2026 (protocolo 00106.029228/2026-41, prazo 30/12/2026)",
+   "protocolo": "00106.029228/2026-41"
+  }
  ]
 }
