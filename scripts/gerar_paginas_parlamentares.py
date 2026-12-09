@@ -641,6 +641,8 @@ def pagina(p, irmaos):
         if x.get("url"):
             forn = f'<a href="{e(x["url"])}" target="_blank" rel="noopener nofollow">{forn}</a>'
         sub = e((x.get("categoria") or x.get("descricao") or "")[:90])
+        if x.get("legislatura"):  # ALEMS (transição de mandatos): a legislatura de cada nota
+            sub += f" · {e(str(x['legislatura']).split(' ')[0])} legislatura"
         if x.get("origem"):
             sub += f" · <i>{e(x['origem'])}</i>"
         if x.get("possivelDuplicidade"):
