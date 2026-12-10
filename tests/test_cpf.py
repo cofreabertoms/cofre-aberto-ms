@@ -27,6 +27,18 @@ import json, random, re, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+from mascarar_cpf import ambiguo_e_cnpj, nome_do_registro  # noqa: E402
+
+
+def ambiguo_pessoa(v, nome):
+    """G: CPF que começa com 0, completado com "000": passa também no dígito do CNPJ. É pessoa se o nome não é de empresa
+    nem o da Receita (mesma regra de scripts/mascarar_cpf.py)."""
+    s = str(v)
+    if "*" in s or not re.fullmatch(r"[\d.\-/\s]+", s.strip() or "x"):
+        return False
+    d = re.sub(r"\D", "", s)
+    return len(d) == 14 and d.startswith("0000") and dv_cnpj(d) and dv_cpf(d[3:]) and not ambiguo_e_cnpj(d, nome)
 
 
 def dv_cpf(d):
@@ -115,7 +127,10 @@ def achar(texto, tipo_arq):
                 objs = []
         def walk(o):
             if isinstance(o, dict):
+                nome = nome_do_registro(o)
                 for k, v in o.items():
+                    if isinstance(v, str) and eh_chave_doc(k) and ambiguo_pessoa(v, nome):
+                        soma(f"G: campo '{k}' com CPF completado por zeros (vale também como CNPJ)")
                     if isinstance(v, (str, int)) and not isinstance(v, bool) and eh_chave_doc(k) and cpf_em_valor(v):
                         # número da nota (doc/documento) ao lado do documento do fornecedor: só é CPF se for o do fornecedor
                         forn = [x for x in o if x != k and ("cpf" in x.lower() or "cnpj" in x.lower())]
@@ -134,6 +149,7 @@ def achar(texto, tipo_arq):
             sep = ";" if ";" in l and l.count(";") >= l.count(",") else ","
             cab = [c.strip().strip('"').lower() for c in l.split(sep)]
             pes = [i for i, c in enumerate(cab) if "cpf" in c or "cnpj" in c]
+            cn = next((i for i, c in enumerate(cab) if c in ("fornecedor", "nome", "credor", "favorecido", "razao_social")), None)
             num = [i for i, c in enumerate(cab) if re.fullmatch(r"documento|doc|num_documento|numero_documento", c)]
             if pes or num:
                 for row in linhas[h + 1:]:
@@ -141,6 +157,8 @@ def achar(texto, tipo_arq):
                     for i in pes:
                         if i < len(cel) and cpf_em_valor(cel[i]):
                             soma("D: coluna de CPF/CNPJ do CSV")
+                        elif i < len(cel) and ambiguo_pessoa(cel[i], cel[cn] if cn is not None and cn < len(cel) else None):
+                            soma("G: coluna de CPF/CNPJ do CSV com CPF completado por zeros")
                     for i in num:
                         if i < len(cel) and cpf_em_valor(cel[i]) and (not pes or any(j < len(cel) and igual_ao_fornecedor(cel[i], cel[j]) for j in pes)):
                             soma("D: coluna de documento do CSV")
@@ -186,6 +204,23 @@ def autoteste():
         (f'{{"cnpjCpf":"{c}","doc":"{c}"}}', "json", True), (f'{{"cnpjCpf":"{mas}","doc":"{c}"}}', "json", True),
         (f"cnpj_cpf;documento\n12.345.678/0001-95;{c}", "csv", False), (f"cnpj_cpf;documento\n{mas};{c}", "csv", True), (f"nome;cpf;valor\nFulano;{mas};10,00", "csv", False), ("<td>00.360.305/0001-04</td>", "html", False),
     ]
+    # CPF que começa com 0 completado com "000" pode valer também como CNPJ (cerca de 1 em 8; Prefeitura de CG, achado em 10/12/2026)
+    z = None
+    for _ in range(200000):
+        x = "0" + "".join(str(rng.randint(0, 9)) for _ in range(8))
+        for a in range(10):
+            for b in range(10):
+                if dv_cpf(x + str(a) + str(b)) and dv_cnpj("000" + x + str(a) + str(b)):
+                    z = x + str(a) + str(b)
+                    break
+            if z:
+                break
+        if z:
+            break
+    casos += [(f'{{"cnpj":"000{z}","fornecedor":"FULANA DE TAL"}}', "json", True),
+              (f'{{"cnpj":"000{z}","fornecedor":"FULANA SA DE TAL"}}', "json", True),
+              (f'{{"cnpj":"000{z}","fornecedor":"EMPRESA DE TAL LTDA"}}', "json", False),
+              (f"fornecedor;cnpj\nFULANA DE TAL;000{z}", "csv", True)]
     falhas = [i for i, (t, tp, deve) in enumerate(casos) if bool(achar(t, tp)) != deve]
     return len(casos), falhas
 
