@@ -17,6 +17,11 @@ Decisões que mudam **metodologia, dados publicados, dados pessoais ou custo** (
 - **Precisa da aprovação do dono:** mudança de metodologia ou de regra do ICP, base ou fonte nova publicada, dado pessoal novo, mudança visual grande e qualquer custo.
 - **Mudança visual pequena** (texto, nota, uma linha) pode ir sem prévia, se os testes passarem.
 
+## Autonomia ampliada (dono, 10/12/2026)
+- **Decida sozinho e siga em frente** em tudo que as regras já cobrem: CPF e nomes de pessoas comuns (nunca publicar), texto neutro com "sinal de atenção", nada de afrouxar o ICP, erro nosso corrigido, prévia que segue o padrão de uma prévia já aprovada (mesmo tipo de página ou de bloco) e casos parecidos com decisões que o dono já tomou.
+- **Só pergunte o que é realmente novo:** reescrever o histórico do Git, qualquer custo em dinheiro, base ou fonte nova de grande porte, mudança de regra do ICP e publicar algo que pode causar problema jurídico (acusação a pessoa, dado sensível).
+- Junte tudo no relatório das 18h, com **no máximo 3 decisões**. Sem decisão pendente, escreva "nada para decidir".
+
 ## Comunicação
 - Não perguntar coisa por coisa. Juntar tudo num **relatório por dia**, curto: o que foi feito, o que está no ar e uma **lista numerada só com o que precisa da decisão do dono**.
 - Ramos temporários: listar no relatório quais podem ser apagados.
