@@ -146,8 +146,50 @@ def resumo(hash_portal, ibge_esperado=None, consultas_re=r"diári|execução det
             print(f"      campos: {', '.join(campos)[:600]}")
 
 
+PREF_RE = re.compile(r"\bPREFEIT[OA]\b|VICE.?PREFEIT", re.I)
+
+
+def prefeito(hash_portal, ibge_esperado=None, limite=60000):
+    """Só agentes políticos: os registros de PREFEITO e VICE-PREFEITO da consulta de remunerações (nunca servidor).
+    Mostra só os campos de valor, cargo e competência desses registros (CPF e matrícula nunca)."""
+    b = Betha(hash_portal)
+    p = b.portal() or {}
+    print(f"\n================ {hash_portal}\n  portal: {p.get('nome')} · município {p.get('municipio')} · IBGE {p.get('codigoIbge')}")
+    if ibge_esperado and str(p.get("codigoIbge")) != str(ibge_esperado):
+        print(f"  ⛔ entidade NÃO confirmada (IBGE {p.get('codigoIbge')}, esperado {ibge_esperado}) — nada lido")
+        return
+    alvo = [(g.get("nome"), c) for g in b.menu() for c in g.get("consultas") or []
+            if c.get("tipo") == "CONSULTA_PADRAO" and re.search(r"remunera|subs[ií]dio|agentes? pol", (c.get("titulo") or "") + " " + (g.get("nome") or ""), re.I)]
+    for grupo, c in alvo:
+        print(f"  → [{grupo}] {c['id']} {c['titulo']}")
+        off, total, achados, campos = 0, None, [], set()
+        while True:
+            j = b.post(f"busca-textual/{c['id']}", {}, sortBy="null", sortDirection="null", offset=off, limit=500, hiperlink="false") or {}
+            total = j.get("totalHits", 0) if total is None else total
+            hits = [h.get("sourceAsMap") or {} for h in j.get("hits") or []]
+            for x in hits:
+                campos.update(x)
+                if any(isinstance(v, str) and PREF_RE.search(v) for k, v in x.items() if "nome" not in k.lower()):
+                    achados.append(x)
+            off += len(hits)
+            if not hits or off >= total or off >= limite:
+                break
+        print(f"      registros: {total} (lidos {off}) · campos: {', '.join(sorted(campos))[:700]}")
+        seguros = lambda x: {k: v for k, v in x.items() if not re.search(r"cpf|matr|documento|pis|rg\b|endere", k, re.I)}
+        for x in achados[:24]:
+            print("      PREF " + json.dumps(seguros(x), ensure_ascii=False)[:700])
+
+
 if __name__ == "__main__":
     args = sys.argv[1:]
+    if args and args[0] == "--prefeito":
+        for a in args[1:]:
+            h, _, ib = a.partition(":")
+            try:
+                prefeito(h, ib or None)
+            except Exception as e:
+                print(f"\n================ {h}\n  ⚠️ erro: {str(e)[:200]}")
+        sys.exit(0)
     if args and args[0] == "--resumo":
         for a in args[1:]:
             h, _, ib = a.partition(":")
