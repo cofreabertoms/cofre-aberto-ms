@@ -29,6 +29,7 @@ CSS = """
 .lim{display:inline-block;font-size:.75rem;font-weight:700;border-radius:999px;padding:3px 10px;border:1px solid var(--border);white-space:nowrap}
 .lim-ok{color:#2dd4a0;border-color:#2dd4a04d;background:#2dd4a01a}.lim-sinal{color:#f5b942;border-color:#f5b9424d;background:#f5b9421a}
 .lim-nv{color:var(--ink-soft)}
+h2.camada{border-top:2px solid var(--border);padding-top:18px;margin-top:30px}
 """
 
 
@@ -134,7 +135,7 @@ def bloco_limites(sl):
     a = r.get("art29A") or {}
     if a.get("resultado") in ("confere", "sinal"):
         sic = r.get("siconfi2025") or {}
-        conta = (f"Gasto de {a['ano']}: {brl(a['despesa'])} (sem inativos). Limite: {a['percentual']:g}% de {brl(sic.get('receitaBase'))} "
+        conta = (f"Gasto de {a['ano']}: {brl(a['despesa'])} (despesa empenhada, sem inativos). Limite: {a['percentual']:g}% de {brl(sic.get('receitaBase'))} "
                  f"(tributos e transferências dos arts. 153, §5º, 158 e 159 recebidos pelo município em {a['ano'] - 1}) = {brl(a['limite'])}. "
                  f"Uso: {str(a['usoPercentual']).replace('.', ',')}% do limite.")
         h = a.get("comCompensacaoHidrica")
@@ -185,6 +186,80 @@ def bloco_limites(sl):
                "IBGE (Censo 2022 e estimativas); TSE (eleitos em 2024).</p>"))
 
 
+def _camada(sl):
+    cb = (carregar("camada_basica.json") or {}).get("municipios") or {}
+    pn = (carregar("pncp_entes.json") or {}).get("municipios") or {}
+    r = next((v for v in cb.values() if slug(v.get("cidade") or "") == sl), None)
+    return r, (pn.get(r["ibge"]) if r else None)
+
+
+def bloco_pncp_camara(pn):
+    if not pn:
+        return ("<h3>Contratos e licitações no PNCP</h3><p class='aviso'><b>Não verificado:</b> o Portal Nacional de Contratações Públicas "
+                "ainda não foi consultado para esta câmara.</p>")
+    cam = pn.get("camara") or {}
+    if not cam.get("cnpj"):
+        return f"<h3>Contratos e licitações no PNCP</h3><p class='aviso'><b>Não verificado:</b> {e(cam.get('motivo') or '')}.</p>"
+    if cam.get("erro"):
+        return f"<h3>Contratos e licitações no PNCP</h3><p class='aviso'><b>Não verificado:</b> {e(cam['erro'])} na consulta de {data_br(pn.get('consultadoEm'))}.</p>"
+    ct, lic = cam.get("contratos") or [], cam.get("contratacoes") or []
+    h = (f"<h3>Contratos e licitações no PNCP</h3><p>Publicados pela câmara (CNPJ {e(cam['cnpj'][:2])}.{e(cam['cnpj'][2:5])}.{e(cam['cnpj'][5:8])}/"
+         f"{e(cam['cnpj'][8:12])}-{e(cam['cnpj'][12:])}) no Portal Nacional de Contratações Públicas desde 01/01/2025: "
+         f"{milhar(len(ct))} {'contrato' if len(ct) == 1 else 'contratos'} e {milhar(len(lic))} {'licitação ou contratação direta' if len(lic) == 1 else 'licitações e contratações diretas'}.</p>")
+    if ct:
+        h += tabela(["Assinatura", "Fornecedor", "Objeto", "#Valor", "Documento"], [
+            f"<tr><td>{data_br(x.get('assinatura'))}</td><td class='f'>{e(x.get('fornecedor') or '')}</td><td class='f'>{e((x.get('objeto') or '')[:160])}</td>"
+            f"<td class='num'>{brl(x.get('valor'))}</td><td>{('<a href=' + chr(39) + e(x['link']) + chr(39) + ' target=_blank rel=noopener>PNCP ↗</a>') if x.get('link') else '—'}</td></tr>"
+            for x in sorted(ct, key=lambda x: x.get("assinatura") or "", reverse=True)[:15]])
+    if lic:
+        h += tabela(["Publicação", "Modalidade", "Objeto", "#Valor estimado", "Documento"], [
+            f"<tr><td>{data_br(x.get('publicacao'))}</td><td>{e(x.get('modalidade') or '')}</td><td class='f'>{e((x.get('objeto') or '')[:160])}</td>"
+            f"<td class='num'>{brl(x.get('valorEstimado')) if x.get('valorEstimado') else '—'}</td><td>{('<a href=' + chr(39) + e(x['link']) + chr(39) + ' target=_blank rel=noopener>PNCP ↗</a>') if x.get('link') else '—'}</td></tr>"
+            for x in sorted(lic, key=lambda x: x.get("publicacao") or "", reverse=True)[:15]])
+    return h
+
+
+def bloco_basico(sl, nome, tem_detalhe):
+    """10/12/2026 (pedido do dono): camada básica, só fontes nacionais que cobrem todas as câmaras — TSE (eleitos de 2024),
+    SICONFI (despesa, pessoal, repasse, RGF), limites da Constituição (SICONFI + IBGE) e PNCP."""
+    r, pn = _camada(sl)
+    if not r:
+        return ""
+    t, sic = r.get("tse") or {}, r.get("siconfi") or {}
+    h = ["<h2 class='camada'>Dados básicos (fontes nacionais)</h2><p>Para todas as câmaras de MS, com fontes que cobrem todas as cidades: "
+         "eleitos do TSE, declarações do município ao Tesouro Nacional (SICONFI) e o Portal Nacional de Contratações Públicas (PNCP). "
+         "Os valores do SICONFI são os totais que o próprio município declarou; não são conferidos empenho a empenho.</p>"]
+    if t.get("eleitos"):
+        h.append(f"<h3>Vereadores eleitos em 2024 ({milhar(t['vagas'])} vagas)</h3>" + tabela(["Vereador(a)", "Nome de urna", "Partido"], [
+            f"<tr><td class='f'>{e(v['nome'])}</td><td>{e(v.get('urna') or '')}</td><td>{e(v.get('partido') or '')}</td></tr>" for v in t["eleitos"]])
+            + "<p class='nota'>Fonte: TSE, candidaturas de 2024. Mostra quem foi eleito; o TSE não informa os suplentes que assumiram depois.</p>")
+    a25, a26 = sic.get("ano2025") or {}, sic.get("ano2026") or {}
+    c25, c26 = a25.get("camara") or {}, (a26 or {}).get("camara") or {}
+    if c25.get("total") or c26.get("total"):
+        rgf = ((sic.get("rgf") or {}).get("camara")) or {}
+        lin = [f"<tr><td>Despesa total (liquidada)</td><td class='num'>{brl(c25.get('total'))}</td><td class='num'>{brl(c26.get('total')) if a26 else '—'}</td></tr>",
+               f"<tr><td>Despesa com pessoal (liquidada)</td><td class='num'>{brl(c25.get('pessoal'))}</td><td class='num'>{brl(c26.get('pessoal')) if a26 else '—'}</td></tr>",
+               f"<tr><td>Repasse recebido da prefeitura</td><td class='num'>{brl(a25.get('repasseCamara')) if a25.get('repasseCamara') else 'não informado'}</td>"
+               f"<td class='num'>{(brl(a26.get('repasseCamara')) if a26.get('repasseCamara') else 'não informado') if a26 else '—'}</td></tr>"]
+        h.append(f"<h3>Despesa e repasse (SICONFI)</h3>" + tabela(["", "#2025", f"#2026 até {e((a26 or {}).get('ate') or '—')}"], lin))
+        if rgf.get("dtp12m") is not None:
+            h.append(f"<p>Despesa total com pessoal nos últimos 12 meses, pelo Relatório de Gestão Fiscal ({e(rgf['periodo'])} de {rgf['ano']}): "
+                     f"<b>{brl(rgf['dtp12m'])}</b>" + (f", {str(rgf['percentualRCL']).replace('.', ',')}% da receita corrente líquida" if rgf.get("percentualRCL") is not None else "")
+                     + f" (<a href='{e(rgf['fonteUrl'])}' target='_blank' rel='noopener'>RGF ↗</a>).</p>")
+        else:
+            h.append("<p class='aviso'><b>Não verificado:</b> o Relatório de Gestão Fiscal do Legislativo não está no SICONFI para 2025 nem 2026.</p>")
+        h.append(f"<p class='nota'>Fonte: <a href='{e(sic.get('fonteMsc') or '')}' target='_blank' rel='noopener'>SICONFI — Matriz de Saldos Contábeis ↗</a>"
+                 f"{' (2026 até ' + e(a26['ate']) + ')' if a26 else ''}.</p>")
+    else:
+        h.append("<p class='aviso'><b>Não verificado:</b> a declaração do município ao Tesouro (SICONFI) não traz a despesa da câmara"
+                 + (f" ({e(r['erroSiconfi'])})" if r.get("erroSiconfi") else "") + ".</p>")
+    lim = bloco_limites(sl)
+    if lim:
+        h.append(lim.replace("<h2>Limites da Constituição</h2>", "<h3>Limites da Constituição</h3>", 1))
+    h.append(bloco_pncp_camara(pn))
+    return "".join(h)
+
+
 def pagina(nome, sl, c, d, st=None):
     url = f"/camara-municipal/{sl}/"
     ver = (d or {}).get("vereadores") or []
@@ -229,7 +304,7 @@ def pagina(nome, sl, c, d, st=None):
                       + ("Os números abaixo são da última coleta que funcionou." if tem else "") + "</p>")
     elif sit == "no_ar_sem_codigo":
         blocos.append("<p class='aviso'><b>Portal voltou a responder.</b> A coleta começa depois de confirmado o código da câmara no portal.</p>")
-    if not tem:
+    if not tem and not _camada(sl)[0]:  # com a camada básica, o aviso fica em "Dados detalhados"
         blocos.append("<p class='aviso'><b>Dados ainda não coletados.</b> O site ainda não reúne os gastos desta câmara. "
                       + ("Enquanto isso, os dados podem ser consultados no portal oficial da própria câmara." if (c or {}).get("portal")
                          else "O portal de transparência desta câmara ainda está sendo identificado.") + "</p>")
@@ -308,9 +383,17 @@ def pagina(nome, sl, c, d, st=None):
         fonte.append(f"<a href='{e(portal)}' target='_blank' rel='noopener'>Portal oficial da Câmara de {e(nome)} ↗</a>")
     if d and d.get("ultimaAtualizacao"):
         fonte.append(f"Coletado em {data_br(d['ultimaAtualizacao'][:10])}.")
-    lim = bloco_limites(sl)
-    if lim:
-        blocos.append(lim)
+    basico = bloco_basico(sl, nome, tem)
+    if basico:  # 10/12/2026: camada básica primeiro; o que vem do portal da câmara fica em "Dados detalhados"
+        cab_det = "<h2 class='camada'>Dados detalhados (portal da câmara)</h2>"
+        if not tem:
+            cab_det += ("<p>O site ainda não coleta o portal de transparência desta câmara, por isso não há folha, diárias nem empenho a "
+                        "empenho. Falta: " + ("confirmar o código da câmara no portal antes de coletar." if sit == "no_ar_sem_codigo" else
+                                              "o portal responder (fora do ar)." if sit in ("fora_do_ar", "sem_resposta") else
+                                              "o sistema do portal ainda não é lido pelo robô." if (c or {}).get("sistema") else
+                                              "identificar o portal de transparência da câmara.") + "</p>"
+                        + (f"<p class='aviso'>{e(c['notaSemDados'])}</p>" if (c or {}).get("notaSemDados") else ""))
+        blocos = [basico, cab_det] + blocos
     blocos.append("<h2>Fonte</h2><p>" + " ".join(fonte or ["Portal de transparência ainda não identificado."]) + "</p>")
 
     if dia_n or inst.get("totalGeral"):
@@ -323,7 +406,9 @@ def pagina(nome, sl, c, d, st=None):
         resumo = f"Câmara Municipal de {nome}: os {n_at} vereadores. Os valores pagos ainda não estão disponíveis em dados abertos."
         titulo = f"Câmara de {nome} (MS): os {n_at} vereadores em {ano} | Cofre Aberto MS"
     else:
-        resumo = f"Câmara Municipal de {nome} (MS): vereadores e gastos em {ano}. Dados ainda não coletados pelo site."
+        resumo = (f"Câmara Municipal de {nome} (MS): vereadores eleitos, despesa declarada ao Tesouro, limites da Constituição e contratos no PNCP. "
+                  "O portal da câmara ainda não é coletado pelo site." if _camada(sl)[0] else
+                  f"Câmara Municipal de {nome} (MS): vereadores e gastos em {ano}. Dados ainda não coletados pelo site.")
         titulo = f"Câmara Municipal de {nome} (MS) em {ano}: vereadores e gastos | Cofre Aberto MS"
     correcao = ""
     try:
@@ -335,7 +420,7 @@ def pagina(nome, sl, c, d, st=None):
         pass
     corpo = f"""{voltar("/camara-municipal/")}
 <p class="breadcrumb"><a href="/">Início</a> / <a href="/camara-municipal/">Câmaras de MS</a> / {e(nome)}</p>
-<article><h1>Câmara Municipal de {e(nome)}<span class="status {'ok' if tem else 'nao'}">{'dados coletados' if tem else 'dados ainda não coletados'}</span></h1>
+<article><h1>Câmara Municipal de {e(nome)}<span class="status {'ok' if tem else 'nao'}">{'dados detalhados' if tem else ('dados básicos' if _camada(sl)[0] else 'dados ainda não coletados')}</span></h1>
 <p class="cargo" style="margin-bottom:16px">{e(resumo)}</p>
 {correcao}{''.join(blocos)}
 {f'<p style="margin-top:18px"><a href="/perguntas/quanto-ganha-um-vereador-de-{sl}/">Quanto ganha um vereador de {e(nome)}? →</a></p>' if (ROOT / "perguntas" / f"quanto-ganha-um-vereador-de-{sl}" / "index.html").exists() else ''}<p style="margin-top:18px"><a href="/municipio/{sl}/">{e(nome)}: emendas parlamentares e transferências da União →</a></p>
@@ -401,11 +486,12 @@ def main():
     sec_sem = tab("<th>Câmara</th><th>Sistema</th><th>Por que ainda não há dados</th>", [
         linha(p, f"<td>{e(p['sistema'] or '—')}</td>", f"<td>{e(p['motivo'])}</td>") for p in G["sem"]])
     sec_breve = tab("<th>Câmara</th><th>Sistema</th>", [linha(p, f"<td>{e(p['sistema'] or 'portal ainda não identificado')}</td>") for p in G["breve"]])
-    idx = cabecalho(f"Câmaras municipais de MS: {len(com)} de {len(paginas)} com dados coletados em {ANO} | Cofre Aberto MS",
+    n_bas = len([1 for v in ((carregar("camada_basica.json") or {}).get("municipios") or {}).values() if slug(v.get("cidade") or "") in {p["slug"] for p in paginas}]) if any("slug" in p for p in paginas) else len(paginas)
+    idx = cabecalho(f"Câmaras municipais de MS: {n_bas} com dados básicos, {len(com)} com dados detalhados | Cofre Aberto MS",
                     f"As câmaras dos {len(paginas)} municípios do interior de MS: vereadores, subsídio, diárias e gastos de cada câmara, quando publicados em dados abertos.",
                     "/camara-municipal/", None, {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Câmaras municipais de MS", "url": SITE + "/camara-municipal/"},
                     tipo="website").replace("</style>", CSS_EXTRA + CSS + "</style>", 1) + f"""<p class="breadcrumb"><a href="/">Início</a> / Câmaras de MS</p>
-<article><h1>Câmaras municipais de MS</h1><p class="cargo" style="margin-bottom:12px">{len(paginas)} câmaras do interior; {len(com)} com dados coletados pelo site.
+<article><h1>Câmaras municipais de MS</h1><p class="cargo" style="margin-bottom:12px">{n_bas} câmaras com dados básicos (TSE, SICONFI e PNCP); {len(com)} com dados detalhados (portal da câmara).
 A Câmara de Campo Grande tem <a href="/vereadores-campo-grande.html">página própria</a>. Clique no nome para ver vereadores, diárias e gastos.</p>
 <input class="busca" id="busca-cam" type="search" placeholder="buscar cidade…" oninput="var q=this.value.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z]/g,'');document.querySelectorAll('.grupo-cam tbody tr').forEach(function(t){{t.style.display=t.dataset.n.indexOf(q)>-1?'':'none'}})">
 <section class="grupo-cam" id="com-dados"><h2>Com dados ({len(G['com'])})</h2>
