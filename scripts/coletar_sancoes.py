@@ -14,6 +14,8 @@ Gera dados/sancoes.json, usado por gerar_auditoria.py.
 """
 
 import sys as _sys_cg, pathlib as _pl_cg  # noqa: E401
+sys_path_cpf = __import__('sys').path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parent))
+import cpf_privado  # noqa: E402  dígitos de CPF só em memória (privado/cpf6, cifrado no repositório)
 _sys_cg.path.insert(0, str(_pl_cg.Path(__file__).resolve().parent))
 from datas_cg import hoje as _hoje_cg, agora as _agora_cg, agora_local as _agora_local_cg  # noqa: E402,F401 — datas em Campo Grande
 import csv, io, json, re, sys, unicodedata, zipfile
@@ -76,9 +78,12 @@ def universo():
 
 
 def main():
+    if not cpf_privado.disponivel("socios"):
+        print("⚠️ cofre de dígitos de CPF indisponível (privado/cpf6): cruzamento não refeito, dados anteriores mantidos")
+        return
     raizes = universo()
     socios = {}
-    for c, info in carregar("cnpj_cache.json").items():
+    for c, info in cpf_privado.completar_cache(carregar("cnpj_cache.json")).items():
         for q in info.get("socios") or []:
             if q.get("cpf") and q.get("nome"):
                 socios.setdefault((norm(q["nome"]), q["cpf"]), []).append(c)

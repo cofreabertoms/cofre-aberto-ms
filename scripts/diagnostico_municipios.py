@@ -13,6 +13,8 @@ repositório: imprime uma linha "MUN|{json}" por município e um resumo. Para ca
 Educado com os servidores: uma requisição por vez em cada município, tempo-limite curto, poucos endereços por cidade.
 """
 import concurrent.futures as cf, json, re, time, unicodedata, urllib.parse
+sys_path_cpf = __import__('sys').path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parent))
+import cpf_privado  # noqa: E402  dígitos de CPF só em memória (privado/cpf6, cifrado no repositório)
 import requests
 
 UA = {"User-Agent": "Mozilla/5.0 (CofreAbertoMS; transparencia publica; diagnostico)", "Accept": "*/*"}
@@ -537,7 +539,7 @@ def decima_primeira_passada():
     nome, nenhum CPF."""
     import csv, io, zipfile, unicodedata as ud
     norm_ = lambda t: re.sub(r"\s+", " ", ud.normalize("NFD", t or "").encode("ascii", "ignore").decode().upper()).strip()
-    cad = json.load(open("dados/cnpj_cache.json", encoding="utf-8"))
+    cad = cpf_privado.completar_cache(json.load(open("dados/cnpj_cache.json", encoding="utf-8")))
     socios = {}
     for cnpj, v in cad.items():
         for s_ in v.get("socios") or []:

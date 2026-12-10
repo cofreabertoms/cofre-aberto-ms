@@ -51,6 +51,8 @@ Gera dados/auditoria.json (guarda "vistoEm" de cada sinal, para o boletim).
 """
 
 import sys as _sys_cg, pathlib as _pl_cg  # noqa: E401
+sys_path_cpf = __import__('sys').path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parent))
+import cpf_privado  # noqa: E402  dígitos de CPF só em memória (privado/cpf6, cifrado no repositório)
 _sys_cg.path.insert(0, str(_pl_cg.Path(__file__).resolve().parent))
 from datas_cg import hoje as _hoje_cg, agora as _agora_cg, agora_local as _agora_local_cg  # noqa: E402,F401 — datas em Campo Grande
 import hashlib, json, re, statistics, unicodedata
@@ -152,7 +154,10 @@ def notas_parlamentares():
 
 
 def main():
-    cad = carregar("cnpj_cache.json") or {}
+    if not cpf_privado.disponivel():
+        print("⚠️ cofre de dígitos de CPF indisponível (privado/cpf6): cruzamento não refeito, dados anteriores mantidos")
+        return
+    cad = cpf_privado.completar_cache(carregar("cnpj_cache.json") or {})
     notas = notas_parlamentares()
     emp_idx = carregar("empresas_index.json") or {}
     anterior = {s["id"]: s for s in (carregar("auditoria.json") or {}).get("sinais", [])}
@@ -300,7 +305,7 @@ def main():
                               f"Capital social: {brl(info.get('capital'))}"], "Governo de MS", c, "#aba=governo-ms")
 
     # ── Campanhas (TSE): sócio = parlamentar, sócio doador e fornecedor da campanha ──
-    tse = (carregar("tse_campanhas.json") or {}).get("parlamentares", {})
+    tse = cpf_privado.completar_tse((carregar("tse_campanhas.json") or {}).get("parlamentares", {}))
     grupo_de = {}
     for n in notas:
         grupo_de[n["p"]] = n["grupo"]

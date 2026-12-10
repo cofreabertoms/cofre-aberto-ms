@@ -442,6 +442,11 @@ jobs:
       #   timeout-minutes: 17
       #   run: python3 -u scripts/coletar_precos.py || echo "⚠️ coletar_precos.py falhou — dados anteriores mantidos"
 
+      - name: Abrir o cofre dos dígitos de CPF (só em memória nos cruzamentos; nunca em arquivo público)
+        env:
+          ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
+        run: bash scripts/cofre_cpf.sh abrir
+
       - name: Aluguel de imóveis (Prefeitura de CG e PNCP) e ligação política dos donos
         timeout-minutes: 25   # o coletor para sozinho aos 20 min (LIMITE) e grava o que obteve
         continue-on-error: true   # opcional: estourar o tempo não derruba o job (o erro fica no log e no ICP)
@@ -549,6 +554,11 @@ jobs:
       - name: Instalar dependências
         run: pip install requests
 
+      - name: Abrir o cofre dos dígitos de CPF (só em memória nos cruzamentos; nunca em arquivo público)
+        env:
+          ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
+        run: bash scripts/cofre_cpf.sh abrir
+
       - name: Campanhas dos parlamentares e do Executivo no TSE (1 vez por semana)
         timeout-minutes: 15
         continue-on-error: true   # opcional: estourar o tempo não derruba o job (o erro fica no log e no ICP)
@@ -558,6 +568,19 @@ jobs:
         timeout-minutes: 10
         continue-on-error: true   # opcional: estourar o tempo não derruba o job (o erro fica no log e no ICP)
         run: python3 scripts/coletar_sancoes.py || echo "⚠️ coletar_sancoes.py falhou — sanções anteriores mantidas"
+
+      - name: Fechar o cofre de CPF — parte TSE (cifra de novo só se mudou)
+        env:
+          ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
+        run: bash scripts/cofre_cpf.sh fechar tse
+
+      - name: Upload artifact — cofre de CPF cifrado (parte TSE)
+        uses: actions/upload-artifact@v4
+        with:
+          name: cofre-cpf6-tse
+          path: cofre_novo/cpf6-tse.tar.gpg
+          if-no-files-found: ignore
+          retention-days: 1
 
       - name: Transferências da União para MS (CGU) — páginas de município
         timeout-minutes: 30
@@ -634,6 +657,11 @@ jobs:
       - name: Instalar dependências
         run: pip install requests
 
+      - name: Abrir o cofre dos dígitos de CPF (só em memória nos cruzamentos; nunca em arquivo público)
+        env:
+          ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
+        run: bash scripts/cofre_cpf.sh abrir
+
       - name: Cadastro na Receita das empresas novas (CNPJ, incremental)
         timeout-minutes: 15
         continue-on-error: true   # opcional: estourar o tempo não derruba o job (o erro fica no log e no ICP)
@@ -643,6 +671,19 @@ jobs:
         timeout-minutes: 15
         continue-on-error: true   # opcional: estourar o tempo não derruba o job (o erro fica no log e no ICP)
         run: python3 scripts/coletar_servidores_socios.py || echo "⚠️ coletar_servidores_socios.py falhou — cruzamento anterior mantido"
+
+      - name: Fechar o cofre de CPF — parte sócios (cifra de novo só se mudou)
+        env:
+          ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
+        run: bash scripts/cofre_cpf.sh fechar socios
+
+      - name: Upload artifact — cofre de CPF cifrado (parte sócios)
+        uses: actions/upload-artifact@v4
+        with:
+          name: cofre-cpf6-socios
+          path: cofre_novo/cpf6-socios.tar.gpg
+          if-no-files-found: ignore
+          retention-days: 1
 
       - name: Contratos e obras do Governo do Estado (+ órgão que paga as empresas acompanhadas)
         timeout-minutes: 30
@@ -782,6 +823,19 @@ jobs:
         with:
           name: dados-auditoria
           path: dados/
+
+      - name: Baixar o cofre de CPF cifrado (partes que mudaram nesta coleta)
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          pattern: cofre-cpf6-*
+          path: cifrado/
+          merge-multiple: true
+
+      - name: Abrir o cofre dos dígitos de CPF (só em memória nos cruzamentos; nunca em arquivo público)
+        env:
+          ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
+        run: bash scripts/cofre_cpf.sh abrir
 
       - name: Supersalários — inclui a Câmara CG coletada hoje
         run: pip install requests -q && python3 scripts/coletar_supersalarios.py --so-camara || echo "⚠️ Câmara CG fora dos supersalários hoje"
@@ -928,6 +982,14 @@ jobs:
           name: coleta-bloqueada-${{ github.run_id }}
           path: bloqueio/
           retention-days: 30
+
+      - name: Nenhum dígito de CPF nos arquivos públicos (o que sobrar vai para o cofre cifrado)
+        env:
+          ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
+        run: |
+          python3 scripts/cpf_privado.py --retirar
+          for p in tse socios; do bash scripts/cofre_cpf.sh fechar $p; done
+          if ls cofre_novo/*.gpg >/dev/null 2>&1; then mkdir -p cifrado && mv cofre_novo/*.gpg cifrado/; fi
 
       - name: Commit e push
         run: |
