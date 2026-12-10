@@ -153,6 +153,10 @@ def notas_parlamentares():
     return out
 
 
+# página de consulta do TSE (DivulgaCandContas). O endereço com o caminho do candidato não pôde ser validado (10/12/2026).
+TSE_CONSULTA = "https://divulgacandcontas.tse.jus.br/divulga/"
+
+
 def main():
     if not cpf_privado.disponivel():
         print("⚠️ cofre de dígitos de CPF indisponível (privado/cpf6): cruzamento não refeito, dados anteriores mantidos")
@@ -166,7 +170,7 @@ def main():
     def id_de(teste, chave):
         return hashlib.sha1(("|".join([teste] + [str(c) for c in chave])).encode()).hexdigest()[:12]
 
-    def add(teste, chave, titulo, descricao, valor, evid, quem=None, cnpj=None, link=None, par=None):
+    def add(teste, chave, titulo, descricao, valor, evid, quem=None, cnpj=None, link=None, par=None, extra=None):
         # par = (a, b): sinal de duas empresas. A fonte lista as vencedoras em ordem que muda de uma coleta para outra;
         # o sinal fica com o id que já tinha (em qualquer das duas ordens) e com a data em que foi visto pela 1ª vez.
         ids = [id_de(teste, chave)]
@@ -184,6 +188,7 @@ def main():
                        "cnpj": c or None, "empresa": (cad.get(c) or {}).get("razao") if c else None,
                        "paginaEmpresa": f"/empresa/{c[:8]}/" if c and c[:8] in emp_idx else None, "link": link,
                        "cnpjs": sorted(dig(x) for x in par) if par else None,
+                       **({"linkTse": TSE_CONSULTA} if teste in ("socio_doador", "doador_executivo") else {}), **(extra or {}),
                        "vistoEm": min(vistos) if vistos else HOJE.isoformat()})
 
     # recebimentos por empresa (CNPJ completo) e por pagador
@@ -393,13 +398,15 @@ def main():
                 dd = doad.get(norm(q.get("nome")))
                 if dd and mesma_pessoa(q["nome"], q.get("cpf"), dd[0], dd[2] if len(dd) > 2 else None):
                     conf = "nome e 6 dígitos do meio do CPF iguais" if q.get("cpf") and len(dd) > 2 and dd[2] else "mesmo nome completo"
-                    add("socio_doador", (c, p, norm(q["nome"])), f"{info.get('razao') or c}: sócio doou {brl(dd[1])} à campanha de {p}",
-                        f"{q['nome']} ({q.get('qualificacao') or 'sócio'}) doou {brl(dd[1])} para a campanha de {p} em {anos_de(dd, d)} ({conf}, "
+                    # 10/12/2026 (dono): sem o nome de quem doou (pessoa física) — uma regra só no site todo
+                    add("socio_doador", (c, p, norm(q["nome"])), f"{info.get('razao') or c}: sócio(a) doou {brl(dd[1])} à campanha de {p}",
+                        f"Sócio(a) da empresa {info.get('razao') or c} doou {brl(dd[1])} à campanha de {p} em {anos_de(dd, d)} ({conf}, "
                         f"segundo o TSE e a Receita). Depois, {p} pagou {brl(pg['total'])} à empresa com a cota/verba em {ANO}. "
                         f"Doar e depois prestar serviço não é proibido, mas é um conflito de interesse que merece transparência.",
                         pg["total"], [f"Doação em {anos_de(dd, d)}: {brl(dd[1])} (TSE — prestação de contas)",
                                       f"Pago pela cota/verba em {ANO}: {brl(pg['total'])}", f"Sócio desde {data_br(q.get('entrada'))}"],
-                        p, c, pg["n"]["url"])
+                        p, c, pg["n"]["url"], extra={"doacao": {"empresa": info.get("razao") or c, "candidato": p, "ano": anos_de(dd, d), "valor": dd[1],
+                                                         "pagamento": f"Em {ANO}, {p} pagou {brl(pg['total'])} à empresa com a cota/verba de gabinete."}})
             fc = forn.get(c) or next((v for k, v in forn.items() if k[:8] == c[:8]), None)
             # só serviços de confiança pessoal (advocacia, contabilidade, marketing, consultoria, comunicação) de quem atende
             # no máximo 2 parlamentares — posto, locadora, gráfica e rede social atendem todo mundo, na campanha e fora dela
@@ -443,12 +450,13 @@ def main():
                 dd = doad.get(norm(q.get("nome")))
                 if dd and mesma_pessoa(q["nome"], q.get("cpf"), dd[0], dd[2] if len(dd) > 2 else None):
                     conf = "nome e 6 dígitos do meio do CPF iguais" if q.get("cpf") and len(dd) > 2 and dd[2] else "mesmo nome completo"
-                    add("doador_executivo", (c, quem_e, norm(q["nome"])), f"{info.get('razao') or c}: sócio doou {brl(dd[1])} à campanha de {d['urna'].title()}",
-                        f"{q['nome']} ({q.get('qualificacao') or 'sócio'}) doou {brl(dd[1])} para a campanha de {d['nomeCompleto']} ({quem_e}, eleição de "
-                        f"{d['ano']}) — {conf}, segundo o TSE e a Receita. A empresa: {txt_rec}. Doar não é proibido e não impede a empresa de "
+                    add("doador_executivo", (c, quem_e, norm(q["nome"])), f"{info.get('razao') or c}: sócio(a) doou {brl(dd[1])} à campanha de {d['urna'].title()}",
+                        f"Sócio(a) da empresa {info.get('razao') or c} doou {brl(dd[1])} à campanha de {d['urna'].title()} ({quem_e}) em "
+                        f"{d['ano']} — {conf}, segundo o TSE e a Receita. A empresa: {txt_rec}. Doar não é proibido e não impede a empresa de "
                         f"contratar; é um conflito de interesse que merece transparência, sobretudo em contratação sem licitação.",
                         max(recebe.values()), [f"Doação em {d['ano']}: {brl(dd[1])} (TSE)"] + [f"{brl(v)} {k}" for k, v in recebe.items()]
-                        + [f"Sócio desde {data_br(q.get('entrada'))}"], pagador, c, "#aba=governo-ms" if estado else "#aba=contratos-cg")
+                        + [f"Sócio desde {data_br(q.get('entrada'))}"], pagador, c, "#aba=governo-ms" if estado else "#aba=contratos-cg", extra={"doacao": {"empresa": info.get("razao") or c, "candidato": d["urna"].title(), "cargo": quem_e, "ano": str(d["ano"]),
+                                                           "valor": dd[1], "pagamento": f"A empresa: {txt_rec}."}})
                     break
             fc = (d.get("fornecedores") or {}).get(c) or next((v for k, v in (d.get("fornecedores") or {}).items() if k[:8] == c[:8]), None)
             pessoal = any((info.get("cnae") or "").startswith(x) for x in ("69", "70", "73", "74", "59", "82", "62", "90", "94", "18"))

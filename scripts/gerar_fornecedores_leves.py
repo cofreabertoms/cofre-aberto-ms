@@ -17,6 +17,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gerar_paginas_empresas as ge  # noqa: E402
+import bloco_doacao  # noqa: E402
 from gerar_paginas_parlamentares import ANO, GA_TAG, SITE, brl, e  # noqa: E402
 from datas_cg import hoje as _hoje_cg  # noqa: E402
 
@@ -130,6 +131,8 @@ def pagina(raiz, nome, cnpjs, pg, maiores, sinais):
     linhas = "".join(f"<tr><td>{e(k)}</td><td class='n'>{brl(v)}</td></tr>" for k, v in sorted(pg.items(), key=lambda kv: -kv[1]))
     mai = "".join(f"<tr><td>{e(str(d or '')[:10])}</td><td>{e(p)}</td><td>{e(sem_cpf(h))}</td><td class='n'>{brl(v)}</td></tr>"
                   for v, d, p, h in sorted(maiores, key=lambda t: -t[0])[:10])
+    doa = bloco_doacao.bloco([s_ for s_ in sinais if s_.get("teste") in bloco_doacao.TESTES and s_.get("doacao")], "empresa").replace("class='aviso'", "class='av'")
+    sinais = [s_ for s_ in sinais if s_.get("teste") not in bloco_doacao.TESTES]
     sin = "".join(f"<li>{e(s_.get('titulo') or s_.get('tipo') or 'sinal de atenção')} — <a href='/cofre-aberto-ms.html#aba=auditoria&sinal={e(str(s_.get('id')))}'>ver na Auditoria</a></li>" for s_ in sinais)
     return f"""<!doctype html><html lang="pt-br"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(nome)} — quanto recebeu do poder público em MS em {ANO} | Cofre Aberto MS</title>
@@ -140,6 +143,7 @@ def pagina(raiz, nome, cnpjs, pg, maiores, sinais):
 {"<p>" + e(desc) + "</p>" if total else f"<p class='av'>Sem pagamento nas bases do site em {ANO}. A página continua no ar com o histórico de quando a empresa recebeu.</p>"}
 {f"<h2>Total por pagador em {ANO}</h2><div class='tw'><table><thead><tr><th>Pagador</th><th class='n'>Valor</th></tr></thead><tbody>{linhas}</tbody></table></div>" if linhas else ""}
 {f"<h2>Maiores pagamentos</h2><div class='tw'><table><thead><tr><th>Data</th><th>Pagador</th><th>Descrição</th><th class='n'>Valor</th></tr></thead><tbody>{mai}</tbody></table></div>" if mai else ""}
+{doa}
 {f"<h2>Sinais de atenção</h2><p class='av'>Sinal de atenção não é acusação: muitos têm explicação legal.</p><ul>{sin}</ul>" if sin else ""}
 <p class="sub">Fontes: as bases do Cofre Aberto MS (cotas de parlamentares, Prefeitura de Campo Grande, Governo de MS, emendas, prefeituras e
 câmaras do interior), cada uma com a fonte oficial na sua página. Valores do ano de {ANO}; filiais somadas pela raiz do CNPJ.</p>

@@ -25,6 +25,7 @@ from urllib.parse import quote
 sys.path.insert(0, str(Path(__file__).parent))
 from gerar_analises import cnpj_valido, fmt_cnpj, limpa_nome, parlamentares  # noqa: E402
 from coletar_cnpj import matriz  # noqa: E402
+import bloco_doacao  # noqa: E402
 from gerar_paginas_parlamentares import (ANO, CSS, DADOS, HOJE, ROOT, RODAPE, SITE, brl, cabecalho, compacto,  # noqa: E402
                                          data_br, e, escreve_se_mudou, milhar)
 
@@ -204,7 +205,10 @@ def pagina(x, nome):
         corpo.append(f"""<h2>Cadastro na Receita Federal</h2>
 <p>Dados do CNPJ {fmt_cnpj(cnpjs[0])}, consultados em {data_br(cad.get('consultadoEm'))} na BrasilAPI (espelho público do cadastro da Receita).</p>
 <div class="tabela-wrap"><table><tbody>{tab}</tbody></table></div>""")
-    sinais = [s_ for s_ in SINAIS if (s_.get("cnpj") or "")[:8] == raiz]
+    if (bd := bloco_doacao.bloco(bloco_doacao.da_empresa(raiz), "empresa")):
+        corpo.append(bd)
+    # os sinais de doação já aparecem no bloco acima (sem repetir)
+    sinais = [s_ for s_ in SINAIS if (s_.get("cnpj") or "")[:8] == raiz and s_.get("teste") not in bloco_doacao.TESTES]
     if sinais:
         cards = "".join(f"<li style='margin-bottom:8px'><b>{e(s_['rotulo'])}</b> (nível {e(s_['nivel'])}): {e(s_['descricao'])} "
                         f"<a href='/cofre-aberto-ms.html#aba=auditoria&sinal={s_['id']}'>ver na Auditoria →</a></li>" for s_ in sinais)
