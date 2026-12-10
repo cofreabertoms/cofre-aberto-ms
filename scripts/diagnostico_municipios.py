@@ -492,12 +492,18 @@ def decima_passada():
             if x.get("empenhado", 0) > 0:
                 emp.setdefault((so_dig(x.get("documento")), round(x["empenhado"], 2)), []).append(x.get("empenho"))
         itens, pag, tipos, erro = [], 1, {}, None
-        while pag <= 30:
-            try:
-                r = S.get("https://pncp.gov.br/api/consulta/v1/contratos", params={"dataInicial": "20260101", "dataFinal": "20261130",
-                          "cnpjOrgao": cnpj, "pagina": pag, "tamanhoPagina": 500}, timeout=(10, 120))
-            except Exception as e:
-                erro = type(e).__name__
+        while pag <= 40:
+            r = None
+            for tent in range(5):  # o PNCP oscila (504): novas tentativas com espera crescente
+                try:
+                    r = S.get("https://pncp.gov.br/api/consulta/v1/contratos", params={"dataInicial": "20260101", "dataFinal": "20261130",
+                              "cnpjOrgao": cnpj, "pagina": pag, "tamanhoPagina": 50}, timeout=(10, 90))
+                    if r.status_code not in (429, 500, 502, 503, 504):
+                        break
+                except Exception as e:
+                    erro = type(e).__name__
+                time.sleep(5 * (tent + 1))
+            if r is None:
                 break
             if r.status_code == 204:
                 break
