@@ -55,10 +55,11 @@ def diagnosticar(pg, url):
     except Exception as e:
         print("  ⚠️ texto:", str(e)[:150])
     print(f"  chamadas de dados: {len(vistas)}")
+    cheio = os.environ.get("CHEIO")  # regex: chamadas cujo corpo sai inteiro (até 20 mil caracteres)
     for m, u, st, ct, n, corpo in vistas[:60]:
         print(f"  · {m} {st} {ct} {n} bytes  {limpa(u, 300)}")
         if corpo and n:
-            print("      ", limpa(corpo.replace("\n", " "), 400))
+            print("      ", limpa(corpo.replace("\n", " "), 20000 if cheio and re.search(cheio, u) else 400))
     pg.remove_listener("response", resp)
 
 
