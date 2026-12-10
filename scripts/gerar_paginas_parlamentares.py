@@ -359,6 +359,7 @@ def cabecalho(titulo, descricao, url, imagem, jsonld, tipo="profile"):
 
 
 from mapa_site import MAPA_HTML  # noqa: E402
+import bloco_doacao  # noqa: E402  doação de campanha × pagamento (10/12/2026)
 from cartoes import cartao  # noqa: E402
 
 RODAPE = MAPA_HTML + f"""<footer><span>© {ANO} Cofre Aberto MS — dados públicos de fontes oficiais, coletados automaticamente.</span>
@@ -710,7 +711,7 @@ def pagina(p, irmaos):
 {bloco_patrimonio(p)}
 {bloco_votacoes(p)}
 {bloco_notas}
-{bloco_cx}
+{(lambda b: b + chr(10) if b else "")(bloco_doacao.bloco(bloco_doacao.do_politico(p["nome"]), "politico"))}{bloco_cx}
 {bloco_irmaos}
 <h2>Como citar</h2>
 <div class="citar">COFRE ABERTO MS. <i>{e(p['nome'])} ({e(cargo)}): gastos de {e(g['cota'])} em {ANO}</i>. Fonte dos dados: {e(FONTE_OFICIAL[p['grupo']])}. Coletados em {data_br(fonte_data)}. Disponível em: {e(url_abs)}. Acesso em: {data_br(HOJE.isoformat())}.</div>

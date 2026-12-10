@@ -27,6 +27,7 @@ from gerar_paginas_parlamentares import (ANO, DADOS, HOJE, ROOT, RODAPE, SITE, b
                                          escreve_se_mudou, milhar)
 from gerar_paginas_municipios import CSS_EXTRA, barras, tabela  # noqa: E402
 from cartoes import cartao  # noqa: E402
+import bloco_doacao  # noqa: E402
 
 CSS_TEMA = CSS_EXTRA + """
 .dest{border:1px solid var(--border);border-radius:12px;padding:14px 16px;background:var(--surface);margin:10px 0}
@@ -159,6 +160,7 @@ def tema_governo():
         corpo += (f"<h2>Salário do governador e do secretariado</h2><p>O governador {e(gov['nome'].title())} recebeu <strong>{brl(gov['bruto'])}</strong> brutos "
                   f"({brl(gov['liquido'])} líquidos) em {e(g['primeiroEscalao'].get('competencia', ''))}. "
                   f"<a href='/perguntas/quanto-ganha-o-governador-de-ms/'>Veja quanto ganham o governador, o vice e os secretários →</a></p>")
+    corpo += bloco_doacao.bloco(bloco_doacao.do_executivo("Governo de MS"), "politico")
     corpo += "<p>" + painel("governo-ms", "Despesas, contratos, obras e licitações do Governo no painel") + "</p>"
     corpo += f"<p class='aviso'>Fonte: Portal da Transparência do Estado de MS ({e(g.get('fonte') or 'transparencia.ms.gov.br')}).</p>"
     return ("/governo-ms/", f"Gastos do Governo de MS em {ano}: órgãos, empresas e contratos | Cofre Aberto MS",
