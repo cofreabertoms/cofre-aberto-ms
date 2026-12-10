@@ -1,0 +1,157 @@
+"""Cofre Aberto MS — leitor do Portal da Transparência Betha Cloud (transparencia.betha.cloud).
+
+O portal é uma página que só funciona no navegador, mas busca os dados numa API pública
+(api.transparencia.betha.cloud/transparencia/api), sem login: o navegador recebe um token anônimo e um cabeçalho
+"app-context" com o portal. Este módulo abre o portal uma vez no navegador (Playwright) só para pegar esses dois
+cabeçalhos e depois lê a API direto, página por página.
+
+Regras:
+- entidade confirmada pelo nome e pelo código IBGE que o próprio portal devolve (/api/portal) antes de qualquer leitura;
+- o token nunca vai para o log nem para arquivo;
+- modo diagnóstico (--resumo): só contagens e totais por consulta e por ano; nomes só de vereadores (agentes políticos).
+
+Uso (diagnóstico): python3 scripts/betha_transparencia.py --resumo HASH[:IBGE] [HASH[:IBGE] ...]
+"""
+import json, re, sys, time
+from collections import defaultdict
+import requests
+
+API = "https://api.transparencia.betha.cloud/transparencia/api"
+PORTAL = "https://transparencia.betha.cloud/#/"
+UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36 CofreAbertoMS"
+
+
+def cabecalhos(hash_portal):
+    """Abre o portal no navegador e devolve os cabeçalhos que a página usa na API (authorization, app-context)."""
+    from playwright.sync_api import sync_playwright
+    achados = {}
+    with sync_playwright() as p:
+        b = p.chromium.launch()
+        pg = b.new_page(user_agent=UA, locale="pt-BR")
+
+        def req(r):
+            h = r.headers or {}
+            if "api.transparencia.betha.cloud" in r.url and h.get("authorization") and h.get("app-context") and not achados:
+                achados.update({"authorization": h["authorization"], "app-context": h["app-context"]})
+        pg.on("request", req)
+        pg.goto(PORTAL + hash_portal, wait_until="networkidle", timeout=90000)
+        for _ in range(20):
+            if achados:
+                break
+            pg.wait_for_timeout(500)
+        b.close()
+    if not achados:
+        raise RuntimeError("o portal não fez chamada à API com token (página mudou?)")
+    return {**achados, "accept": "application/json, text/plain, */*", "content-type": "application/json;charset=UTF-8",
+            "referer": "https://transparencia.betha.cloud/", "user-agent": UA}
+
+
+class Betha:
+    def __init__(self, hash_portal):
+        self.hash = hash_portal
+        self.h = cabecalhos(hash_portal)
+        self.s = requests.Session()
+
+    def get(self, caminho, **params):
+        for t in range(4):
+            try:
+                r = self.s.get(f"{API}/{caminho}", headers=self.h, params=params, timeout=(10, 90))
+                if r.status_code == 401 and t < 3:  # token vencido: pega outro
+                    self.h = cabecalhos(self.hash)
+                    continue
+                r.raise_for_status()
+                return r.json() if r.text else None
+            except requests.RequestException:
+                if t == 3:
+                    raise
+                time.sleep(3 * (t + 1))
+
+    def post(self, caminho, corpo=None, **params):
+        for t in range(4):
+            try:
+                r = self.s.post(f"{API}/{caminho}", headers=self.h, params=params, data=json.dumps(corpo or {}), timeout=(10, 120))
+                if r.status_code == 401 and t < 3:
+                    self.h = cabecalhos(self.hash)
+                    continue
+                r.raise_for_status()
+                return r.json() if r.text else None
+            except requests.RequestException:
+                if t == 3:
+                    raise
+                time.sleep(3 * (t + 1))
+
+    def portal(self):
+        return self.get("portal")
+
+    def menu(self):
+        return self.get("menu") or []
+
+    def registros(self, consulta, lote=100, limite=200000):
+        """Todos os registros de uma consulta (busca-textual paginada)."""
+        out, off, total = [], 0, None
+        while True:
+            j = self.post(f"busca-textual/{consulta}", {}, sortBy="null", sortDirection="null", offset=off, limit=lote, hiperlink="false") or {}
+            total = j.get("totalHits", 0) if total is None else total
+            hits = j.get("hits") or []
+            out += [h.get("sourceAsMap") or {} for h in hits]
+            off += len(hits)
+            if not hits or off >= total or off >= limite:
+                return out, total
+
+
+def _ano(x):
+    for k in ("dataEmpenho", "dataPagamento", "data", "dataLiquidacao", "competencia", "anoExercicio"):
+        v = x.get(k)
+        if v:
+            m = re.match(r"(\d{4})", str(v))
+            if m:
+                return m.group(1)
+    return "?"
+
+
+def _valor(x):
+    for k in ("valorEmpenho", "valorPagoEmpenho", "valorPagamento", "valor", "valorLiquidadoEmpenho"):
+        v = x.get(k)
+        if isinstance(v, (int, float)):
+            return float(v)
+    return 0.0
+
+
+def resumo(hash_portal, ibge_esperado=None, consultas_re=r"diári|execução detalhada|ceap|cota|despesas por credor|contratos|servidores|empenh"):
+    b = Betha(hash_portal)
+    p = b.portal() or {}
+    print(f"\n================ {hash_portal}\n  portal: {p.get('nome')} · município {p.get('municipio')} · IBGE {p.get('codigoIbge')}")
+    if ibge_esperado and str(p.get("codigoIbge")) != str(ibge_esperado):
+        print(f"  ⛔ entidade NÃO confirmada: o portal é de IBGE {p.get('codigoIbge')}, esperado {ibge_esperado} — nada lido")
+        return
+    for g in b.menu():
+        for c in g.get("consultas") or []:
+            marca = "→" if re.search(consultas_re, (c.get("titulo") or "") + " " + (g.get("nome") or ""), re.I) and c.get("tipo") == "CONSULTA_PADRAO" else " "
+            print(f"  {marca} [{g.get('nome')}] {c.get('id')} {c.get('titulo')} ({c.get('tipo')})")
+            if marca != "→":
+                continue
+            try:
+                regs, total = b.registros(c["id"], lote=500, limite=3000)
+            except Exception as e:
+                print(f"      ⚠️ leitura: {str(e)[:120]}")
+                continue
+            por_ano = defaultdict(lambda: [0, 0.0])
+            for x in regs:
+                a = por_ano[_ano(x)]
+                a[0] += 1
+                a[1] += _valor(x)
+            campos = sorted({k for x in regs[:50] for k in x})
+            print(f"      registros: {total} (lidos {len(regs)}, os mais recentes) · por ano: " +
+                  ", ".join(f"{a}: {n} / R$ {v:,.2f}" for a, (n, v) in sorted(por_ano.items())))
+            print(f"      campos: {', '.join(campos)[:600]}")
+
+
+if __name__ == "__main__":
+    args = sys.argv[1:]
+    if args and args[0] == "--resumo":
+        for a in args[1:]:
+            h, _, ib = a.partition(":")
+            try:
+                resumo(h, ib or None)
+            except Exception as e:
+                print(f"\n================ {h}\n  ⚠️ erro: {str(e)[:200]}")
