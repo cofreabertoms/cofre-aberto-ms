@@ -100,7 +100,9 @@ def _contratos(cnpj, ini, fim, limite=None):
 def contratacoes(cnpj, ate):
     """Licitações e contratações diretas publicadas (todas as modalidades), desde DESDE."""
     out = []
-    for mod, (ini, fim) in [(m_, w_) for m_ in range(1, 15) for w_ in ((DESDE, "20251231"), ("20260101", ate))]:
+    # modalidades usadas por câmaras: concorrência eletrônica (4) e presencial (5), pregão eletrônico (6) e presencial (7),
+    # dispensa (8), inexigibilidade (9) e credenciamento (12)
+    for mod, (ini, fim) in [(m_, w_) for m_ in (4, 5, 6, 7, 8, 9, 12) for w_ in ((DESDE, "20251231"), ("20260101", ate))]:
         pag = 1
         while True:
             j = get(f"{API}/contratacoes/publicacao", {"dataInicial": ini, "dataFinal": fim, "codigoModalidadeContratacao": mod,
@@ -148,8 +150,9 @@ def main(args):
                "municipios": dict(sorted(out.items()))}, open(SAIDA, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"✅ PNCP: {len(out)} municípios")
     if "--log" in args:
-        print("PNCP_JSON_INICIO")
-        print(json.dumps({k: out[k] for k in out if not so or sa(out[k]["cidade"]) in so}, ensure_ascii=False))
+        txt = json.dumps({k: out[k] for k in out if not so or sa(out[k]["cidade"]) in so}, ensure_ascii=False)
+        for i in range(0, len(txt), 3000):  # em pedaços: o log do Actions descarta linha muito longa
+            print("PNCPJ|" + txt[i:i + 3000])
         print("PNCP_JSON_FIM")
 
 
