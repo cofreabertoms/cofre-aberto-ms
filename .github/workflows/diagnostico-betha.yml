@@ -1,0 +1,28 @@
+name: Diagnóstico Betha Cloud (só leitura)
+
+# Manual: confirma a entidade de cada portal Betha (nome e IBGE devolvidos pelo próprio portal) e resume as consultas
+# de dados (contagem e total por ano, nomes dos campos), sem gravar nada. Ver scripts/betha_transparencia.py.
+on:
+  workflow_dispatch:
+    inputs:
+      portais:
+        description: 'HASH:IBGE separados por espaço (HASH = o que vem depois de transparencia.betha.cloud/#/)'
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  diagnostico:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -q requests playwright && python3 -m playwright install --with-deps chromium
+      - name: Diagnóstico (só leitura)
+        env:
+          PORTAIS: ${{ inputs.portais }}
+        run: python3 -u scripts/betha_transparencia.py --resumo $PORTAIS
