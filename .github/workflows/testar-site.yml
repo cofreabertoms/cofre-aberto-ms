@@ -110,6 +110,9 @@ jobs:
       - name: Sitemap não perde endereços sem motivo (compara com o commit anterior)
         run: python3 tests/test_sitemap.py --antes HEAD~1
 
+      - name: Páginas leves de fornecedor (lista só cresce, sem CPF)
+        run: python3 tests/test_fornecedores_leves.py
+
       - name: Câmaras — regra de fonte fora do ar (7 dias) e volta sozinha (sem rede)
         run: pip install -q requests && python3 tests/test_camaras_fora_do_ar.py
 
