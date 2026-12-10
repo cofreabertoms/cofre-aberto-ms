@@ -527,3 +527,53 @@ def decima_passada():
 
 if __name__ == "__main__" and __import__("os").environ.get("DIAG") == "10":
     decima_passada()
+
+
+# ---------------------------------------------------------------- 11ª passada (DIAG=11): doador de campanha × sócio de fornecedor
+def decima_primeira_passada():
+    """10/12/2026 (pedido do dono, item 2): quantos doadores de campanha de 2022 e 2024 em MS (pessoa física; empresa não
+    pode doar desde 2015) são sócios de empresas que já recebem dinheiro público nas bases do site. Casamento pelo nome
+    do sócio na Receita + os 6 dígitos do meio do CPF (o que a Receita publica mascarado). Só contagens no log: nenhum
+    nome, nenhum CPF."""
+    import csv, io, zipfile, unicodedata as ud
+    norm_ = lambda t: re.sub(r"\s+", " ", ud.normalize("NFD", t or "").encode("ascii", "ignore").decode().upper()).strip()
+    cad = json.load(open("dados/cnpj_cache.json", encoding="utf-8"))
+    socios = {}
+    for cnpj, v in cad.items():
+        for s_ in v.get("socios") or []:
+            if s_.get("nome") and s_.get("cpf") and len(s_["cpf"]) == 6:
+                socios.setdefault((norm_(s_["nome"]), s_["cpf"]), set()).add(cnpj[:8])
+    print(f"SOC|sócios pessoa física com nome e dígitos do meio do CPF no cadastro: {len(socios)} (empresas: {len(cad)})", flush=True)
+    for ano in (2024, 2022):
+        url = f"https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_{ano}.zip"
+        caminho = f"/tmp/pc{ano}.zip"
+        t0 = time.monotonic()
+        with S.get(url, stream=True, timeout=(10, 600)) as r:
+            with open(caminho, "wb") as f:
+                for bl in r.iter_content(1 << 20):
+                    f.write(bl)
+        z = zipfile.ZipFile(caminho)
+        nomes = [n for n in z.namelist() if re.search(r"receitas_candidatos_.*_MS\.csv$", n, re.I)]
+        print(f"TSE|{ano}: baixado em {round(time.monotonic() - t0)} s; arquivos de receitas MS: {nomes}", flush=True)
+        doadores, casados, valor, eleitos, cargos = set(), set(), 0.0, set(), {}
+        for n in nomes:
+            with z.open(n) as fh:
+                for row in csv.DictReader(io.TextIOWrapper(fh, encoding="latin-1"), delimiter=";"):
+                    doc = re.sub(r"\D", "", row.get("NR_CPF_CNPJ_DOADOR") or "")
+                    if len(doc) != 11:
+                        continue
+                    chave = (norm_(row.get("NM_DOADOR") or row.get("NM_DOADOR_RFB")), doc[3:9])
+                    doadores.add(chave)
+                    if chave in socios:
+                        casados.add(chave)
+                        valor += float((row.get("VR_RECEITA") or "0").replace(",", "."))
+                        eleitos.add(row.get("SQ_CANDIDATO"))
+                        cargos[row.get("DS_CARGO")] = cargos.get(row.get("DS_CARGO"), 0) + 1
+        print("TSE|" + json.dumps({"ano": ano, "doadoresPessoaFisica": len(doadores), "doadoresQueSaoSocios": len(casados),
+                                   "valorDoadoPorSocios": round(valor, 2), "candidatosQueReceberam": len(eleitos), "doacoesPorCargo": cargos},
+                                  ensure_ascii=False), flush=True)
+        __import__("os").remove(caminho)
+
+
+if __name__ == "__main__" and __import__("os").environ.get("DIAG") == "11":
+    decima_primeira_passada()
