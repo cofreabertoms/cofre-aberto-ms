@@ -1,5 +1,5 @@
 {
- "geradoEm": "2026-12-10T01:12:10",
+ "geradoEm": "2026-12-10T03:58:04",
  "fontes": {
   "governo-ms": {
    "resultado": "confere",
@@ -780,23 +780,38 @@
    "duracaoUltimaTentativaSeg": 60
   },
   "deputados": {
-   "resultado": "confere",
-   "em": "2026-12-09T12:59:31",
+   "resultado": "diverge",
+   "em": "2026-12-10T03:58:04",
    "metodo": "API da Câmara: soma do valor líquido do ano de cada deputado federal de MS e cada nota",
    "fonteUrl": "https://dadosabertos.camara.leg.br/",
    "conferidos": 8,
-   "divergentes": [],
+   "divergentes": [
+    {
+     "item": "Camila Jara · ('39763306000135', '00000112', '2026-10-28')",
+     "site": 2607.0,
+     "fonte": 2607.0,
+     "diferenca": 0.0,
+     "registro": true
+    },
+    {
+     "item": "Marcos Pollon · ('13347016000117', '134034556', '2026-04-03')",
+     "site": 9177.23,
+     "fonte": 9177.23,
+     "diferenca": 0.0,
+     "registro": true
+    }
+   ],
    "comparados": [
     {
      "item": "Beto Pereira",
-     "site": 433569.14,
-     "fonte": 433569.14,
-     "diferenca": 0.0
+     "site": 449526.64,
+     "fonte": 449526.59,
+     "diferenca": 0.05
     },
     {
      "item": "Camila Jara",
-     "site": 611876.9,
-     "fonte": 611876.88,
+     "site": 612394.6,
+     "fonte": 612394.58,
      "diferenca": 0.02
     },
     {
@@ -807,8 +822,8 @@
     },
     {
      "item": "Dr. Luiz Ovando",
-     "site": 310313.66,
-     "fonte": 310313.66,
+     "site": 311456.04,
+     "fonte": 311456.04,
      "diferenca": 0.0
     },
     {
@@ -819,14 +834,14 @@
     },
     {
      "item": "Marcos Pollon",
-     "site": 340366.72,
-     "fonte": 340366.72,
+     "site": 340741.04,
+     "fonte": 340741.04,
      "diferenca": 0.0
     },
     {
      "item": "Rodolfo Nogueira",
-     "site": 568232.12,
-     "fonte": 568232.11,
+     "site": 602232.12,
+     "fonte": 602232.11,
      "diferenca": 0.01
     },
     {
@@ -841,7 +856,7 @@
    "granularidade": "unidade",
    "unidade": "deputado federal (total da CEAP no ano)",
    "unidadesBase": 8,
-   "registrosBase": 2812,
+   "registrosBase": 2821,
    "selecao": "todas as unidades publicadas",
    "responsavel": "validar_fontes.py — conferência automática do robô diário (consulta própria à fonte, independente da coleta)",
    "metodologia": "ICP 2.0",
@@ -856,17 +871,17 @@
     "Rodolfo Nogueira",
     "Vander Loubet"
    ],
-   "registrosAbrangidos": 2812,
-   "registrosPorTotais": 2812,
-   "registrosConferidosUmAUm": 2764,
+   "registrosAbrangidos": 2821,
+   "registrosPorTotais": 2821,
+   "registrosConferidosUmAUm": 2781,
    "digestsUmAUm": {
     "Beto Pereira": {
-     "n": 216,
-     "hash": "c05671b9680c3cd8"
+     "n": 217,
+     "hash": "1c2e1e5129550ca3"
     },
     "Rodolfo Nogueira": {
-     "n": 499,
-     "hash": "ddd57697d3668a56"
+     "n": 500,
+     "hash": "ad80df52d058bcc4"
     },
     "Vander Loubet": {
      "n": 376,
@@ -874,8 +889,24 @@
     }
    },
    "naoAchadosNaFonte": 0,
-   "ambiguasNaFonte": 32,
-   "casadosHoje": 2764,
+   "ambiguasNaFonte": 22,
+   "casadosHoje": 2781,
+   "divergentesRegistros": [
+    {
+     "item": "Camila Jara · ('39763306000135', '00000112', '2026-10-28')",
+     "site": 2607.0,
+     "fonte": 2607.0,
+     "diferenca": 0.0,
+     "registro": true
+    },
+    {
+     "item": "Marcos Pollon · ('13347016000117', '134034556', '2026-04-03')",
+     "site": 9177.23,
+     "fonte": 9177.23,
+     "diferenca": 0.0,
+     "registro": true
+    }
+   ],
    "leiturasIncompletas": [],
    "problemasNaFonte": [
     {
@@ -975,8 +1006,8 @@
      "deputado": "Dr. Luiz Ovando"
     }
    ],
-   "coletaRunId": "48355351304",
-   "duracaoSeg": 52
+   "coletaRunId": "48499614817",
+   "duracaoSeg": 47
   },
   "arrecadacao": {
    "resultado": "confere",
