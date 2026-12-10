@@ -38,7 +38,14 @@ def diagnosticar(pg, url):
                     corpo = r.text()
                 except Exception:
                     pass
-                vistas.append((r.request.method, r.url, r.status, ct.split(";")[0], len(corpo or ""), corpo))
+                req = r.request
+                extra = ""
+                cheio = os.environ.get("CHEIO")
+                if cheio and re.search(cheio, r.url):  # cabeçalhos e corpo do pedido (tokens mascarados)
+                    hs = {k: (v if len(v) < 40 else v[:6] + "…[mascarado]") for k, v in (req.headers or {}).items()
+                          if k.lower() not in ("cookie", "user-agent", "accept-language", "sec-ch-ua", "sec-ch-ua-platform", "sec-ch-ua-mobile")}
+                    extra = f"\n       cabeçalhos: {limpa(json.dumps(hs, ensure_ascii=False), 1500)}\n       corpo do pedido: {limpa(req.post_data or '', 1500)}"
+                vistas.append((req.method, r.url + extra, r.status, ct.split(";")[0], len(corpo or ""), corpo))
         except Exception:
             pass
 
@@ -57,9 +64,9 @@ def diagnosticar(pg, url):
     print(f"  chamadas de dados: {len(vistas)}")
     cheio = os.environ.get("CHEIO")  # regex: chamadas cujo corpo sai inteiro (até 20 mil caracteres)
     for m, u, st, ct, n, corpo in vistas[:60]:
-        print(f"  · {m} {st} {ct} {n} bytes  {limpa(u, 300)}")
+        print(f"  · {m} {st} {ct} {n} bytes  {limpa(u, 3500)}")
         if corpo and n:
-            print("      ", limpa(corpo.replace("\n", " "), 20000 if cheio and re.search(cheio, u) else 400))
+            print("      ", limpa(corpo.replace("\n", " "), 1500 if cheio and re.search(cheio, u) else 400))
     pg.remove_listener("response", resp)
 
 
