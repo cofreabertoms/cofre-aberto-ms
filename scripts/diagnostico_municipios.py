@@ -475,3 +475,47 @@ def sexta_passada():
 
 if __name__ == "__main__" and __import__("os").environ.get("DIAG") == "6":
     sexta_passada()
+
+
+# ---------------------------------------------------------------- 10ª passada (DIAG=10): PNCP como fonte independente (10/12/2026)
+def decima_passada():
+    """Para 3 prefeituras, quantos contratos de 2026 o PNCP tem (por tipo de instrumento) e quantos casam um a um com um
+    empenho do portal (mesmo CNPJ do fornecedor e mesmo valor). Só contagens no log, sem nomes."""
+    import unicodedata as ud
+    so_dig = lambda t: re.sub(r"\D", "", str(t or ""))
+    for slug, cnpj in (("bonito", "03073673000160"), ("aquidauana", "03452307000111"), ("tres-lagoas", "03184066000177")):
+        d = json.load(open(f"dados/prefeituras/{slug}.json", encoding="utf-8"))
+        emp = {}
+        for x in (d.get("despesas") or {}).get("lista") or []:
+            if x.get("empenhado", 0) > 0:
+                emp.setdefault((so_dig(x.get("documento")), round(x["empenhado"], 2)), []).append(x.get("empenho"))
+        itens, pag, tipos, erro = [], 1, {}, None
+        while pag <= 30:
+            try:
+                r = S.get("https://pncp.gov.br/api/consulta/v1/contratos", params={"dataInicial": "20260101", "dataFinal": "20261130",
+                          "cnpjOrgao": cnpj, "pagina": pag, "tamanhoPagina": 500}, timeout=(10, 120))
+            except Exception as e:
+                erro = type(e).__name__
+                break
+            if r.status_code == 204:
+                break
+            if r.status_code != 200:
+                erro = r.status_code
+                break
+            j = r.json()
+            itens += j.get("data") or []
+            if pag >= (j.get("totalPaginas") or 1):
+                break
+            pag += 1
+        casam = 0
+        for c in itens:
+            t = ((c.get("tipoContrato") or {}).get("nome")) or "?"
+            tipos[t] = tipos.get(t, 0) + 1
+            if (so_dig(c.get("niFornecedor")), round(float(c.get("valorGlobal") or c.get("valorInicial") or 0), 2)) in emp:
+                casam += 1
+        print("PNCPEMP|" + json.dumps({"prefeitura": slug, "empenhosPortal": sum(len(v) for v in emp.values()), "contratosPNCP2026": len(itens),
+                                       "porTipo": tipos, "casamUmAUm": casam, "erro": erro}, ensure_ascii=False), flush=True)
+
+
+if __name__ == "__main__" and __import__("os").environ.get("DIAG") == "10":
+    decima_passada()
