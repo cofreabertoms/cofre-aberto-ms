@@ -25,7 +25,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import limites_camaras as lc  # noqa: E402
-from datas_cg import hoje  # noqa: E402
+from datas_cg import hoje, agora_local  # noqa: E402
 import requests  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -186,7 +186,7 @@ def main(args):
         if sl:
             r["limites"] = {k: lim[sl].get(k) for k in ("art29A", "art29A1")}
         out[ib] = r
-    json.dump({"geradoEm": h.isoformat(), "fontes": {"tse": "https://cdn.tse.jus.br/estatistica/sead/odsele/consulta_cand/consulta_cand_2024.zip",
+    json.dump({"geradoEm": agora_local().strftime("%Y-%m-%dT%H:%M:%S"), "fontes": {"tse": "https://cdn.tse.jus.br/estatistica/sead/odsele/consulta_cand/consulta_cand_2024.zip",
                                                      "siconfi": API, "ibge": "config/populacao_ibge_ms.json"},
                "municipios": dict(sorted(out.items()))}, open(SAIDA, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     erros = [(out[ib]["cidade"], e) for ib, _, e in res if e and e != "cache"]
