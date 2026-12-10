@@ -92,7 +92,9 @@ jobs:
           if git diff --cached --quiet; then echo "imagens sem mudança"; exit 0; fi
           git commit -m "Instagram: imagens do post de $(TZ=America/Campo_Grande date +%d/%m)"
           for i in 1 2 3 4; do git pull -q --rebase origin main && git push -q origin main && break; sleep $((i*10)); done
-          gh workflow run publicar-site.yml --ref main && echo "▶️ publicação do site disparada para as imagens novas"
+          # a API do GitHub às vezes responde 504 no disparo (10/12/2026): tenta de novo antes de desistir
+          for i in 1 2 3 4; do gh workflow run publicar-site.yml --ref main && echo "▶️ publicação do site disparada para as imagens novas" && exit 0; sleep $((i*15)); done
+          echo "❌ não foi possível disparar a publicação do site (API do GitHub)"; exit 1
 
       - name: Abrir a issue do rascunho para aprovação (não publica)
         if: steps.estado.outputs.acao == 'gerar_rascunho'
