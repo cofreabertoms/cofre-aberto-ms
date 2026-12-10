@@ -1,0 +1,55 @@
+# Cofre Aberto MS
+
+> Site independente de transparência pública de Mato Grosso do Sul (cofreabertoms.com.br). Reúne, todo dia, dados oficiais de gastos públicos de MS — parlamentares, Governo do Estado, Prefeitura de Campo Grande, câmaras e prefeituras do interior, Judiciário, emendas, contratos e shows — e mostra, para cada base, o quanto cada número foi conferido na fonte oficial (Índice de Confiabilidade Pública, ICP). Não é um site do governo nem certificação oficial.
+
+O site só publica o que as fontes oficiais publicam. Cada página cita a fonte e a data da coleta. Quando o site não consegue comparar um número com a fonte, ele aparece como "não verificado", com o motivo; quando o número do site e o da fonte diferem, a divergência fica visível. Os cruzamentos da auditoria são "sinais de atenção", não acusações.
+
+## Páginas principais
+
+- [Painel](https://cofreabertoms.com.br/cofre-aberto-ms.html): todas as bases em abas (gastos, notas fiscais, rankings, auditoria e confiabilidade).
+- [Perguntas frequentes](https://cofreabertoms.com.br/perguntas/): quanto ganham deputados, senadores, governador, vereadores e prefeitos de MS, com fonte e data.
+- [Vereadores de Campo Grande](https://cofreabertoms.com.br/vereadores-campo-grande.html), [Deputados estaduais](https://cofreabertoms.com.br/deputados-estaduais-ms.html), [Senadores de MS](https://cofreabertoms.com.br/senadores-ms.html): uma página por parlamentar em /vereador/, /deputado-estadual/, /deputado-federal/ e /senador/.
+- [Municípios](https://cofreabertoms.com.br/municipio/), [Câmaras do interior](https://cofreabertoms.com.br/camara-municipal/), [Prefeituras do interior](https://cofreabertoms.com.br/prefeitura-municipal/).
+- [Cachês de shows](https://cofreabertoms.com.br/cache/): quanto órgãos de MS pagaram a artistas (PNCP).
+- [Supersalários](https://cofreabertoms.com.br/supersalarios-ms/), [Emendas parlamentares](https://cofreabertoms.com.br/emendas-parlamentares-ms/), [Obras atrasadas](https://cofreabertoms.com.br/obras-atrasadas-ms/), [Governo de MS](https://cofreabertoms.com.br/governo-ms/), [Prefeitura de Campo Grande](https://cofreabertoms.com.br/prefeitura-campo-grande/).
+- [Empresas](https://cofreabertoms.com.br/empresa/) e [órgãos](https://cofreabertoms.com.br/orgao/): quem recebeu e quem pagou.
+- [Auditoria](https://cofreabertoms.com.br/auditoria/): sinais de atenção gerados por cruzamento das bases (não são acusação).
+
+## Bases e fontes oficiais
+
+- Câmara Municipal de Campo Grande: verba indenizatória e pessoal dos gabinetes (Portal da Transparência da Câmara).
+- Assembleia Legislativa de MS (ALEMS): CEAP dos deputados estaduais (Portal da Transparência da ALEMS).
+- Deputados federais de MS: CEAP (arquivo anual e API de dados abertos da Câmara dos Deputados).
+- Senadores de MS: CEAPS (dados abertos do Senado Federal).
+- Prefeitura de Campo Grande: despesas, contratos e licitações (SIG-Transparência).
+- Governo de MS: despesas, contratos, obras e folha (Portal da Transparência do Estado).
+- Emendas parlamentares pagas em MS (Portal da Transparência do Governo Federal, CGU).
+- Folhas de pagamento e supersalários: Estado, TJMS, TCE-MS, TRT24, TRE-MS e Câmara de CG (portais dos órgãos, Anexo VIII da Res. CNJ 102/2009, DadosJusBr).
+- Arrecadação e declarações ao Tesouro: Tesouro Nacional (SICONFI).
+- Shows, aluguéis e contratações: Portal Nacional de Contratações Públicas (PNCP).
+- Câmaras e prefeituras do interior: portais de transparência de cada uma (Fiorilli SCPI, SAPL).
+- Votações e produção legislativa: dados abertos da Câmara e do Senado. Eleições e patrimônio declarado: TSE.
+- Presidência da República: cartão de pagamento e viagens (CGU). STF: contracheques (DadosJusBr) e despesa com pessoal (SICONFI).
+
+## Metodologia (ICP)
+
+- [Metodologia](https://cofreabertoms.com.br/metodologia.html) e [Confiabilidade dos dados](https://cofreabertoms.com.br/confiabilidade/): o Índice de Confiabilidade Pública (ICP) dá a cada base uma nota de 0 a 100 e um nível de evidência.
+- Conferido é só o que foi comparado um a um com a fonte oficial, por um caminho independente da coleta; total que bate é indicador à parte.
+- A conferência só vale se rodar na mesma execução da coleta, até 2 horas depois do início; um registro conferido vale 30 dias enquanto não mudar (controle por hash).
+- Diferença entre o site e a fonte é divergência e fica visível; não há tolerância de "mudou na fonte".
+- Campo que a fonte não informa fica "não verificado", com o motivo; o site nunca completa com número próprio.
+- O peso de cada base reflete a relevância do gasto que ela cobre, não a qualidade da conferência; pesos e fórmula são públicos e não mudam para subir a nota. As mudanças de regra ficam registradas, com data, na página de Metodologia.
+- Valor publicado que muda por correção ganha nota de correção datada na própria página e entra no registro de correções.
+
+## Dados abertos
+
+- [Dados abertos](https://cofreabertoms.com.br/metodologia.html#dados-abertos): planilhas CSV e arquivos JSON publicados pelo site (pasta /dados/), atualizados a cada coleta diária.
+
+## Licença
+
+- Dados (pasta /dados/, inclusive as planilhas CSV): Creative Commons Atribuição 4.0 (CC BY 4.0). Podem ser reutilizados, inclusive comercialmente, citando "Cofre Aberto MS (cofreabertoms.com.br)", a fonte oficial de cada dado e a data de acesso.
+- Código, layout, textos e organização das páginas: todos os direitos reservados ao Cofre Aberto MS. Ver [Termos de uso](https://cofreabertoms.com.br/termos/).
+
+## Contato
+
+- Instagram: [@cofre_abertoms](https://www.instagram.com/cofre_abertoms/). Imprensa: [press](https://cofreabertoms.com.br/press.html).

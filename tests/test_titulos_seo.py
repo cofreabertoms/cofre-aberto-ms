@@ -85,6 +85,19 @@ for f in sorted((ROOT / "perguntas").glob("quanto-ganha-um-vereador-de-*/index.h
     else:
         oks += 1
 
+# /llms.txt (10/12/2026): publicado, com as bases, a metodologia e a licença (dados CC BY 4.0; código e textos reservados)
+llms = (ROOT / "llms.txt").read_text(encoding="utf-8") if (ROOT / "llms.txt").exists() else ""
+site_txt = (ROOT / ".github" / "site.txt").read_text(encoding="utf-8").split()
+for trecho in ("# Cofre Aberto MS", "CC BY 4.0", "todos os direitos reservados", "ICP", "PNCP", "não verificado"):
+    if trecho not in llms:
+        erros.append(f"llms.txt sem \"{trecho}\"")
+    else:
+        oks += 1
+if "llms.txt" not in site_txt:
+    erros.append("llms.txt fora da lista de publicação (.github/site.txt)")
+if "MIT" in llms.split():
+    erros.append("llms.txt cita licença MIT")
+
 for x in erros:
     print("❌", x)
 print(f"{'✅' if not erros else '❌'} títulos e descrições (perguntas e STF): {oks} conferências OK · {len(erros)} erro(s)")
