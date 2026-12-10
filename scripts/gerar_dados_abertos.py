@@ -492,6 +492,17 @@ def status_fontes():
             carregar("status.json").get("ultimaAtualizacao"), f"{pref - len(p_par)} de {pref} prefeituras atualizadas",
             not p_par, ("sem resposta do portal: " + ", ".join(p_par)) if p_par else None)
 
+    # camada básica (base camada-basica, aprovada pelo dono em 10/12/2026): fontes nacionais para os 79 municípios
+    cb = carregar("camada_basica.json")
+    if cb.get("municipios"):
+        ms = cb["municipios"].values()
+        meses = [(m.get("siconfi") or {}).get("mesReferencia") for m in ms if (m.get("siconfi") or {}).get("mesReferencia")]
+        ult = max(meses, key=lambda t: (t[3:], t[:2])) if meses else None
+        sem = [m.get("cidade") for m in ms if not (m.get("siconfi") or {}).get("mesReferencia")]
+        add("camada-basica", "TSE, Tesouro Nacional (SICONFI) e PNCP", "https://apidatalake.tesouro.gov.br/ords/siconfi/tt",
+            cb.get("geradoEm"), f"SICONFI até {ult}" if ult else None, len(sem) <= 5,
+            ("sem dado do SICONFI: " + ", ".join(sem[:8])) if sem else None)
+
     refs, msgs = [], []
     for arq, nome in (("trt24_magistrados.json", "TRT24"), ("tre_ms_magistrados.json", "TRE-MS"), ("tjms_magistrados.json", "TJMS")):
         j = carregar(arq)

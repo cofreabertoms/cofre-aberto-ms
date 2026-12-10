@@ -220,6 +220,33 @@ def rodar(D: Path, checa, igual, soma):
             rep.append((Path(f).stem, r[:2]))
     checa("camaras-ms: nenhum vereador repetido na mesma câmara", not rep, f"repetidos: {rep[:3]}")
 
+    # ── Camada básica: câmaras e prefeituras pelas fontes nacionais (10/12/2026) ──
+    cb = (J("camada_basica.json").get("municipios") or {})
+    if cb:
+        ms = list(cb.values())
+        checa("camada-basica: os 79 municípios de MS (IBGE de 7 dígitos, começando por 50)", len(cb) == 79 and all(str(k).startswith("50") and len(str(k)) == 7 for k in cb),
+              f"{len(cb)} municípios")
+        sem = [m.get("cidade") or m.get("ibge") for m in ms if not m.get("cidade") or not m.get("ibge") or not (m.get("tse") or {}).get("vagas")
+               or not isinstance(m.get("siconfi"), dict)]
+        checa("camada-basica: campos obrigatórios em todo município (cidade, IBGE, vagas do TSE e bloco do SICONFI)", not sem, f"sem campo: {sem[:3]}")
+        rep_c = repetidos([m.get("cidade") for m in ms]) + repetidos([m.get("ibge") for m in ms])
+        checa("camada-basica: nenhum município repetido (cidade e IBGE únicos)", not rep_c, f"repetidos: {rep_c[:3]}")
+        vag = [m.get("cidade") for m in ms if len((m.get("tse") or {}).get("eleitos") or []) != (m.get("tse") or {}).get("vagas")]
+        checa("camada-basica: eleitos do TSE = vagas da câmara", not vag, f"diferem: {vag[:3]}")
+        pref = [m.get("cidade") for m in ms if not ((m.get("tse") or {}).get("prefeito") or {}).get("nome")]
+        checa("camada-basica: prefeito eleito do TSE em todo município", not pref, f"sem prefeito: {pref[:3]}")
+        pes = [m.get("cidade") for m in ms for a_ in ("ano2025", "ano2026") for k_ in ("camara", "prefeitura")
+               if (((m.get("siconfi") or {}).get(a_) or {}).get(k_) or {}).get("pessoal", 0) > (((m.get("siconfi") or {}).get(a_) or {}).get(k_) or {}).get("total", 0) + 0.01]
+        checa("camada-basica: despesa com pessoal nunca maior que a despesa total (SICONFI)", not pes, f"maior: {sorted(set(pes))[:3]}")
+        neg = [m.get("cidade") for m in ms for a_ in ("ano2025", "ano2026") for k_ in ("camara", "prefeitura")
+               if (((m.get("siconfi") or {}).get(a_) or {}).get(k_) or {}).get("total", 0) < 0]
+        checa("camada-basica: nenhum total negativo no SICONFI", not neg, f"negativos: {neg[:3]}")
+        fut = [m.get("cidade") for m in ms if (m.get("siconfi") or {}).get("mesReferencia")
+               and (int(m["siconfi"]["mesReferencia"][3:]), int(m["siconfi"]["mesReferencia"][:2])) > (date.today().year, date.today().month)]
+        checa("camada-basica: nenhum mês de referência no futuro", not fut, f"no futuro: {fut[:3]}")
+        sf = [m.get("cidade") for m in ms if not (m.get("siconfi") or {}).get("mesReferencia")]
+        checa("camada-basica: SICONFI lido em todo município", not sf, f"sem SICONFI: {sf[:5]}", "aviso")
+
     # ── Prefeituras do interior (03/12/2026) ──
     pref = []
     for f in sorted(glob.glob(str(D / "prefeituras" / "*.json"))):

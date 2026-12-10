@@ -569,6 +569,11 @@ jobs:
         continue-on-error: true   # opcional: estourar o tempo não derruba o job (o erro fica no log e no ICP)
         run: python3 scripts/coletar_sancoes.py || echo "⚠️ coletar_sancoes.py falhou — sanções anteriores mantidas"
 
+      - name: Camada básica de câmaras e prefeituras (TSE + SICONFI; cada município relido a cada 7 dias) — base camada-basica do ICP
+        timeout-minutes: 20
+        continue-on-error: true   # opcional: estourar o tempo não derruba o job (o erro fica no log e no ICP)
+        run: python3 scripts/camada_basica.py || echo "⚠️ camada_basica.py falhou — camada básica anterior mantida"
+
       - name: Fechar o cofre de CPF — parte TSE (cifra de novo só se mudou)
         env:
           ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
@@ -621,6 +626,7 @@ jobs:
           name: dados-federais
           path: |
             dados/tse_campanhas.json
+            dados/camada_basica.json
             dados/eleicoes.json
             dados/sancoes.json
             dados/transferencias_uniao_ms.json
@@ -910,8 +916,6 @@ jobs:
         run: python3 scripts/gerar_paginas_cache.py || echo "⚠️ gerar_paginas_cache.py falhou — páginas anteriores mantidas"
       - name: Gerar uma página por município (+ sitemap)
         run: python3 scripts/gerar_paginas_municipios.py || echo "⚠️ gerar_paginas_municipios.py falhou — páginas anteriores mantidas"
-      - name: Camada básica de câmaras e prefeituras (TSE + SICONFI; cada município relido a cada 7 dias)
-        run: python3 scripts/camada_basica.py || echo "⚠️ camada_basica.py falhou — camada básica anterior mantida"
       - name: Limites da Constituição das câmaras (arts. 29, IV e VI, e 29-A; SICONFI de 2025 guardado em dados/camaras_limites.json)
         run: python3 scripts/limites_camaras.py || echo "⚠️ limites_camaras.py falhou — limites anteriores mantidos"
       - name: Gerar uma página por câmara municipal do interior (+ sitemap)

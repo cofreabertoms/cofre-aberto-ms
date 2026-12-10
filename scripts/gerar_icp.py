@@ -114,6 +114,14 @@ EXTRA = {
                        ["Cada prefeitura tem portal próprio; quando um portal não responde, o robô mantém o último dado daquela prefeitura.",
                         "A conferência com o Tesouro (SICONFI) é de totais por tipo de despesa: fica como indicador à parte e não conta como registro conferido.",
                         "Folha publicada só em totais (sem nome de servidor); diárias somadas por cargo."]),
+    # 10/12/2026 (dono, opção C): peso 1 = complementar; só totais de fontes nacionais (a conferência é de totais, não de registros)
+    "camada-basica": ("TSE, Tesouro Nacional (SICONFI) e PNCP", 1,
+                      lambda: (lambda ms: (sum(1 for m in ms if (m.get("siconfi") or {}).get("fonteMsc") and (m.get("tse") or {}).get("eleicao")), len(ms)) if ms else None)(
+                          list((gm.J("camada_basica.json").get("municipios") or {}).values())),
+                      ["Só totais de fontes nacionais (TSE, SICONFI e PNCP), para todas as câmaras e prefeituras, inclusive as sem portal coletado.",
+                       "O SICONFI é o que o próprio município declara ao Tesouro; não é conferido registro a registro.",
+                       "O PNCP fica \"não verificado\" enquanto a consulta dos robôs não responde.",
+                       "Não muda as bases camaras-ms e prefeituras-ms, que continuam medindo os portais coletados."]),
     "judiciario": ("TJMS, TRT24, TRE-MS", 2, None, []),
     "presidencia": ("Presidência da República (CGU)", 1, None, []),
     "stf": ("Supremo Tribunal Federal", 1, None, []),

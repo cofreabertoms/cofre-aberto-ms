@@ -51,7 +51,7 @@ JOB_BASES = {
     "coletar_verba_camara": ["camara"],
     "coletar_contratos_cg": ["contratos-cg", "shows", "alugueis"],
     "coletar_governo_ms": ["governo-ms", "obras"],
-    "coletar_fontes_federais": ["eleicoes", "presidencia", "stf", "votacoes", "producao", "arrecadacao"],
+    "coletar_fontes_federais": ["eleicoes", "presidencia", "stf", "votacoes", "producao", "arrecadacao", "camada-basica"],
     "coletar_emendas_alems": ["emendas"],
     "coletar_tjms": ["judiciario", "supersalarios"], "coletar_trt24": ["judiciario"], "coletar_tre_ms": ["judiciario"],
     "coletar_fontes_auditoria": ["auditoria", "supersalarios"],
@@ -72,7 +72,8 @@ SCRIPT_BASES = {"coletar_contratos_governo": ["auditoria"], "coletar_licitacoes_
                 "coletar_cnpj": ["auditoria"], "coletar_alugueis": ["alugueis"], "coletar_shows": ["shows"],
                 "coletar_contratos_cg": ["contratos-cg"], "coletar_verba_camara_cg": ["camara"], "coletar_presidencia": ["presidencia"],
                 "coletar_stf": ["stf"], "coletar_tse": ["eleicoes"], "coletar_votacoes": ["votacoes"],
-                "coletar_producao_legislativa": ["producao"], "coletar_receitas": ["arrecadacao"]}
+                "coletar_producao_legislativa": ["producao"], "coletar_receitas": ["arrecadacao"],
+                "camada_basica": ["camada-basica"]}
 PASSO = re.compile(r"##\[group\]Run .*?scripts/(\w+)\.py")
 # linhas que são o eco do comando do script (não a saída dele)
 ECO = re.compile(r"\x1b\[36;1m|\[36;1m|echo \"|\|\| echo|^\s*#|^##\[group\]Run |^shell: ")

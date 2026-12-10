@@ -3,6 +3,7 @@ import json, re
 
 # (base, padrão no nome/mensagem da conferência). O primeiro que casar vence.
 REGRAS = [
+    ("camada-basica", r"^Camada básica|camada_basica|camada-basica|camaras_limites"),
     ("prefeituras-ms", r"^Prefeituras do interior|prefeituras/|prefeituras-ms"),
     ("camaras-ms", r"^Câmaras do interior|camaras/|Câmaras municipais do interior|camaras-ms"),
     ("camara", r"^CG[ :]|Câmara CG|camara_municipal|Câmara Municipal de Campo Grande|camara_cg|Painel leve da Câmara|^camara\b"),
