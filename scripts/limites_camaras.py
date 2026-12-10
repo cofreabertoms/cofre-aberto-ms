@@ -37,6 +37,10 @@ BASE = ("11", "171151", "171152", "171153", "172150", "172151", "172152", "17215
 ANO_FECHADO = 2025
 
 
+def brl(v):
+    return "R$ " + f"{v:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
+
+
 def sa(t):
     return unicodedata.normalize("NFD", t or "").encode("ascii", "ignore").decode().lower().strip()
 
@@ -124,10 +128,16 @@ def main():
     ant = json.load(open(SAIDA, encoding="utf-8")) if SAIDA.exists() else {}
     cache = {k: v.get("siconfi2025") for k, v in (ant.get("camaras") or {}).items() if v.get("siconfi2025")}
     out = {}
-    for arq in sorted((DADOS / "camaras").glob("*.json")):
-        d = json.load(open(arq, encoding="utf-8"))
-        nome, sl = d.get("cidade"), arq.stem
-        if not nome or sa(nome) not in por_nome:
+    # 10/12/2026 (camada básica, pedido do dono): todas as câmaras do interior, não só as com portal coletado. Sem portal
+    # coletado, o subsídio fica "não verificado"; o resto sai só de SICONFI, IBGE e TSE.
+    import re as _re
+    slug = lambda t: _re.sub(r"[^a-z0-9]+", "-", sa(t)).strip("-")
+    camaras = {arq.stem: json.load(open(arq, encoding="utf-8")) for arq in sorted((DADOS / "camaras").glob("*.json"))}
+    lista = sorted({slug(v["nome"]): v["nome"] for v in pop.values() if sa(v["nome"]) != "campo grande"}.items())
+    for sl, nome_pop in lista:
+        d = camaras.get(sl) or {"cidade": nome_pop, "semPortal": True}
+        nome = d.get("cidade") or nome_pop
+        if sa(nome) not in por_nome:
             continue
         ib, p = por_nome[sa(nome)]
         c22, e21 = p["censo2022"], p["estimativa2021"]
@@ -140,7 +150,21 @@ def main():
             except Exception as ex:
                 print(f"  ⚠️ {nome}: SICONFI não respondeu ({type(ex).__name__})", flush=True)
                 s = None
-        if s:
+        # 10/12/2026: coerência da declaração da câmara. Câmara não gasta muito além do que recebe; se a MSC não traz o
+        # repasse ou a despesa passa dele em mais de 10%, a declaração está incoerente (ex.: despesa de outro órgão lançada
+        # no Poder Legislativo, ou repasse incompleto) e os dois limites ficam "não verificado", com os números à vista.
+        incoerente = None
+        if s and (not s.get("repasse") or s["despesa"] > s["repasse"] * 1.10):
+            incoerente = ("a declaração ao Tesouro não traz o repasse recebido pela câmara" if not s.get("repasse") else
+                          f"na declaração ao Tesouro, a despesa empenhada da câmara em {ANO_FECHADO} ({brl(s['despesa'])}) passa do repasse recebido "
+                          f"({brl(s['repasse'])}) em mais de 10%, o que indica lançamento incompleto ou de outro órgão")
+            if not s.get("repasse"):
+                incoerente += f" e a despesa lançada no Poder Legislativo é de {brl(s['despesa'])}"
+        if s and incoerente:
+            r["siconfi2025"] = s
+            r["art29A"] = {"resultado": "nao_verificado", "motivo": incoerente}
+            r["art29A1"] = {"resultado": "nao_verificado", "motivo": incoerente}
+        elif s:
             r["siconfi2025"] = s
             pc = pct_29a(c22)
             lim = round(s["receitaBase"] * pc / 100, 2)
@@ -169,7 +193,9 @@ def main():
         conf = [round(float(v["subsidioMensal"]), 2) for v in ver if v.get("subsidioMensal") and v.get("referenciaFolha") and not v.get("naoVerificadoSubsidio")]
         lim_c, lim_e = round(dep * pct_vi(c22) / 100, 2), round(dep * pct_vi(e21) / 100, 2)
         vi = {"deputadoEstadual": dep, "percentualCenso": pct_vi(c22), "percentualEstimativa": pct_vi(e21), "limiteCenso": lim_c, "limiteEstimativa": lim_e}
-        if "subsidio" in (d.get("naoVerificado") or {}) or not conf:
+        if d.get("semPortal"):
+            vi.update(resultado="nao_verificado", motivo="o site ainda não coleta a folha desta câmara (portal de transparência não coletado)")
+        elif "subsidio" in (d.get("naoVerificado") or {}) or not conf:
             vi.update(resultado="nao_verificado", motivo="a folha publicada pela câmara não traz o subsídio dos vereadores nesta coleta")
         else:
             v, n = Counter(conf).most_common(1)[0]

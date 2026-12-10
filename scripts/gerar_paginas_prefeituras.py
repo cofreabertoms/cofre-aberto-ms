@@ -32,6 +32,7 @@ CSS = """
 .status{display:inline-block;font-size:.72rem;font-weight:700;border-radius:999px;padding:3px 10px;border:1px solid var(--border);margin-left:6px;vertical-align:middle}
 .status.ok{color:#2dd4a0;border-color:#2dd4a04d;background:#2dd4a01a}.status.nao{color:var(--ink-soft)}.status.div{color:#f5a742;border-color:#f5a7424d;background:#f5a7421a}
 .lst td:first-child a{color:var(--ink);font-weight:600}
+h2.camada{border-top:2px solid var(--border);padding-top:18px;margin-top:30px}
 .conf td.pos{color:#f5a742}.conf td.neg{color:#6aabf1}
 .nota-p{font-size:.85rem;color:var(--ink-soft)}
 """
@@ -120,6 +121,88 @@ def bloco_conf(r, rotulo, quem, analise):
     return h + (f"<p class='aviso'><b>Não verificado:</b> {e((r.get('motivo') or 'a conferência não foi feita').removeprefix('não verificado: '))}.</p>")
 
 
+def _camada(sl):
+    from gerar_paginas_municipios import slug as _slug
+    cb = (jload(DADOS_P / "camada_basica.json").get("municipios") or {})
+    pn = (jload(DADOS_P / "pncp_entes.json").get("municipios") or {})
+    r = next((v for v in cb.values() if _slug(v.get("cidade") or "") == sl), None)
+    return r, (pn.get(r["ibge"]) if r else None)
+
+
+def bloco_basico_pref(sl):
+    """10/12/2026 (pedido do dono): camada básica das prefeituras — prefeito e vice eleitos (TSE), despesa total e com
+    pessoal (SICONFI), RGF do Executivo e contratos publicados no PNCP."""
+    r, pn = _camada(sl)
+    if not r:
+        return ""
+    t, sic = r.get("tse") or {}, r.get("siconfi") or {}
+    h = ["<h2 class='camada'>Dados básicos (fontes nacionais)</h2><p>Para todas as prefeituras de MS, com fontes que cobrem todas as cidades: "
+         "eleitos do TSE, declarações do município ao Tesouro Nacional (SICONFI) e o Portal Nacional de Contratações Públicas (PNCP). "
+         "Os valores do SICONFI são os totais que o próprio município declarou; não são conferidos empenho a empenho.</p>"]
+    if t.get("prefeito"):
+        el = (" (" + e(t.get("eleicao") or "") + ", " + e(t.get("dataEleicao") or "") + ")") if t.get("eleicao") and "Suplementar" in (t.get("eleicao") or "") else ""
+        h.append("<h3>Prefeito e vice eleitos em 2024</h3>" + tabela(["Cargo", "Nome", "Nome de urna", "Partido"], [
+            f"<tr><td>{c}</td><td class='f'>{e(x['nome'])}</td><td>{e(x.get('urna') or '')}</td><td>{e(x.get('partido') or '')}</td></tr>"
+            for c, x in (("Prefeito(a)", t["prefeito"]), ("Vice-prefeito(a)", t.get("vice"))) if x])
+            + f"<p class='nota'>Fonte: TSE, candidaturas de 2024{el}. É o resultado da eleição; quem está no cargo hoje pode ser outra pessoa.</p>")
+    a25, a26 = sic.get("ano2025") or {}, sic.get("ano2026") or {}
+    p25, p26 = a25.get("prefeitura") or {}, (a26 or {}).get("prefeitura") or {}
+    if p25.get("total") or p26.get("total"):
+        lin = [f"<tr><td>Despesa total do Executivo (liquidada)</td><td class='num'>{brl(p25.get('total'))}</td><td class='num'>{brl(p26.get('total')) if a26 else '—'}</td></tr>",
+               f"<tr><td>Despesa com pessoal (liquidada)</td><td class='num'>{brl(p25.get('pessoal'))}</td><td class='num'>{brl(p26.get('pessoal')) if a26 else '—'}</td></tr>"]
+        h.append("<h3>Despesa (SICONFI)</h3>" + tabela(["", "#2025", f"#2026 até {e((a26 or {}).get('ate') or '—')}"], lin))
+        rgf = ((sic.get("rgf") or {}).get("prefeitura")) or {}
+        if rgf.get("dtp12m") is not None:
+            h.append(f"<p>Despesa total com pessoal do Executivo nos últimos 12 meses, pelo Relatório de Gestão Fiscal ({e(rgf['periodo'])} de {rgf['ano']}): "
+                     f"<b>{brl(rgf['dtp12m'])}</b>" + (f", {str(rgf['percentualRCL']).replace('.', ',')}% da receita corrente líquida (o limite da Lei de "
+                     "Responsabilidade Fiscal para o Executivo municipal é 54%)" if rgf.get("percentualRCL") is not None else "")
+                     + f" (<a href='{e(rgf['fonteUrl'])}' target='_blank' rel='noopener'>RGF ↗</a>).</p>")
+        else:
+            h.append("<p class='aviso'><b>Não verificado:</b> o Relatório de Gestão Fiscal do Executivo não está no SICONFI para 2025 nem 2026.</p>")
+        h.append(f"<p class='nota'>Fonte: <a href='{e(sic.get('fonteMsc') or '')}' target='_blank' rel='noopener'>SICONFI — Matriz de Saldos Contábeis ↗</a>. "
+                 "Inclui os fundos municipais (saúde, educação, assistência) declarados no Executivo.</p>")
+    else:
+        h.append("<p class='aviso'><b>Não verificado:</b> a declaração do município ao Tesouro (SICONFI) não traz a despesa do Executivo.</p>")
+    pf = (pn or {}).get("prefeitura") or {}
+    if not pn:
+        h.append("<h3>Contratos no PNCP</h3><p class='aviso'><b>Não verificado:</b> o PNCP ainda não foi consultado para esta prefeitura.</p>")
+    elif pf.get("erro"):
+        h.append(f"<h3>Contratos no PNCP</h3><p class='aviso'><b>Não verificado:</b> {e(pf['erro'])}.</p>")
+    else:
+        ct = pf.get("contratos") or []
+        h.append(f"<h3>Contratos no PNCP</h3><p>{milhar(pf.get('totalContratos') or 0)} contratos publicados pela prefeitura no Portal Nacional de "
+                 f"Contratações Públicas desde 01/01/2025. Os mais recentes:</p>" + (tabela(["Assinatura", "Fornecedor", "Objeto", "#Valor", "Documento"], [
+                     f"<tr><td>{data_br(x.get('assinatura'))}</td><td class='f'>{e(x.get('fornecedor') or '')}</td><td class='f'>{e((x.get('objeto') or '')[:160])}</td>"
+                     f"<td class='num'>{brl(x.get('valor'))}</td><td>{('<a href=' + chr(39) + e(x['link']) + chr(39) + ' target=_blank rel=noopener>PNCP ↗</a>') if x.get('link') else '—'}</td></tr>"
+                     for x in ct[:15]]) if ct else "")
+                 + f"<p><a href='https://pncp.gov.br/app/contratos?q=&cnpjOrgao={e(pf.get('cnpj') or '')}' target='_blank' rel='noopener'>Todos os contratos no PNCP ↗</a></p>")
+    return "".join(h)
+
+
+def pagina_basica(sl, r):
+    """Página de prefeitura sem coleta detalhada: só a camada básica, com o aviso do que falta e por quê."""
+    nome = r["cidade"]
+    url = f"/prefeitura-municipal/{sl}/"
+    sic = (r.get("siconfi") or {}).get("ano2025") or {}
+    tot = (sic.get("prefeitura") or {}).get("total")
+    resumo = (f"Prefeitura de {nome} (MS): " + (f"{compacto(tot)} de despesa em 2025 (SICONFI), " if tot else "") +
+              "prefeito e vice eleitos (TSE) e contratos no PNCP.")
+    corpo = f"""{voltar("/prefeitura-municipal/")}
+<p class="breadcrumb"><a href="/">Início</a> / <a href="/prefeitura-municipal/">Prefeituras de MS</a> / {e(nome)}</p>
+<article><h1>Prefeitura de {e(nome)}</h1>
+<p class="cargo" style="margin-bottom:16px">{e(resumo)}</p>
+{bloco_basico_pref(sl)}
+<h2 class='camada'>Dados detalhados (portal da prefeitura)</h2><p>O site ainda não coleta o portal de transparência desta prefeitura, por isso
+não há empenho a empenho, folha nem diárias. Falta: ler o sistema do portal (ainda não lido pelo robô) e confirmar a entidade pelo nome antes de coletar.</p>
+<p style="margin-top:18px"><a href="/camara-municipal/{sl}/">Câmara Municipal de {e(nome)} →</a> · <a href="/municipio/{sl}/">emendas e transferências da União →</a></p>
+</article>"""
+    jsonld = {"@context": "https://schema.org", "@type": "GovernmentOrganization", "name": f"Prefeitura Municipal de {nome}", "url": SITE + url,
+              "areaServed": {"@type": "City", "name": f"{nome} (MS)"}}
+    titulo = f"Prefeitura de {nome} (MS): " + (f"{compacto(tot)} de despesa em 2025" if tot else "dados básicos") + " | Cofre Aberto MS"
+    html = cabecalho(titulo, resumo[:300], url, None, jsonld, tipo="website").replace("</style>", CSS_EXTRA + CSS_VOLTAR + CSS + "</style>", 1) + corpo + RODAPE
+    return {"slug": sl, "nome": nome, "html": html, "basica": True}
+
+
 def pagina(sl, d, conf, rpps, st, analises):
     nome = d["cidade"]
     url = f"/prefeitura-municipal/{sl}/"
@@ -152,6 +235,9 @@ def pagina(sl, d, conf, rpps, st, analises):
         rot = {"folha": "Folha de pagamento", "diarias": "Diárias", "despesas": "Despesas"}
         blocos.append("<p class='aviso'><b>Não verificado</b><br>" + "<br>".join(
             f"{e(rot.get(k, k))}: {e(str(v).removeprefix('não verificado: '))}." for k, v in nv.items()) + "</p>")
+    basico = bloco_basico_pref(sl)
+    if basico:  # 10/12/2026: camada básica primeiro; o resto vem do portal da prefeitura
+        blocos = [basico, "<h2 class='camada'>Dados detalhados (portal da prefeitura)</h2>"] + blocos
     blocos.append(bloco_conf(conf, "Conferência com o Tesouro Nacional", "da prefeitura", analises.get(f"prefeitura:{sl}")))
     if rpps:
         blocos.append(bloco_conf(rpps, "Previdência própria × Tesouro Nacional", "da previdência municipal", analises.get(f"rpps:{sl}")))
@@ -250,6 +336,16 @@ def main():
     PASTA.mkdir(parents=True, exist_ok=True)
     for p in paginas:
         escreve_se_mudou(PASTA / p["slug"] / "index.html", p["html"])
+    # 10/12/2026: prefeituras sem coleta detalhada ganham página com a camada básica (Campo Grande tem página própria)
+    from gerar_paginas_municipios import slug as _slug2
+    feitas0 = {p["slug"] for p in paginas}
+    basicas = []
+    for r in sorted((jload(DADOS_P / "camada_basica.json").get("municipios") or {}).values(), key=lambda r: chave(r.get("cidade") or "")):
+        sl_ = _slug2(r.get("cidade") or "")
+        if sl_ and sl_ not in feitas0 and sl_ != "campo-grande":
+            b = pagina_basica(sl_, r)
+            basicas.append(b)
+            escreve_se_mudou(PASTA / sl_ / "index.html", b["html"])
     rot = {"confere": "confere", "nao_verificado": "não verificado", None: "—"}
     def r_conf(p):
         return ("diverge (só classificação; total bate)" if p["soClasse"] else "diverge") if p["conf"] == "diverge" else rot.get(p["conf"], p["conf"])
@@ -258,6 +354,10 @@ def main():
                      f"<td class='num'>{brl(p['empenhado'])}</td><td>{e(r_conf(p))}</td><td>{e(rot.get(p['rpps'], p['rpps']) if p['rpps'] else '—')}</td></tr>"
                      for p in paginas)
     feitas = {p["slug"] for p in paginas}
+    for b in basicas:
+        feitas.add(b["slug"])
+        linhas += (f"<tr data-n='{e(chave(b['nome']).lower())}'><td><a href='/prefeitura-municipal/{b['slug']}/'>{e(b['nome'])}</a> "
+                   f"<span class='status nao'>dados básicos</span></td><td class='num'>—</td><td colspan='2'>só fontes nacionais (TSE, SICONFI, PNCP)</td></tr>")
     from gerar_paginas_municipios import slug as _slug
     for c in sorted(cfg, key=lambda c: chave(c["cidade"])):
         sl = _slug(c["cidade"])
@@ -281,7 +381,7 @@ não verificado: {cont['não verificado']}. Quando diverge, o site mostra os doi
 <div class='tabela-wrap'><table class='lst'><thead><tr><th>Prefeitura</th><th class='num'>Empenhado em {ANO}</th><th>Tesouro (Executivo)</th><th>Previdência própria</th></tr></thead>
 <tbody>{linhas}</tbody></table></div></article>""" + RODAPE
     escreve_se_mudou(PASTA / "index.html", idx)
-    print(f"✅ {len(paginas)} páginas de prefeitura + índice /prefeitura-municipal/ — confere {cont['confere']}, diverge {cont['diverge']}, "
+    print(f"✅ {len(paginas)} páginas de prefeitura com dados detalhados + {len(basicas)} só com dados básicos + índice /prefeitura-municipal/ — confere {cont['confere']}, diverge {cont['diverge']}, "
           f"não verificado {cont['não verificado']}")
 
 

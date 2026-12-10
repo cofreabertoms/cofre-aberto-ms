@@ -230,7 +230,8 @@ const falha = (msg) => { problemas.push(msg); console.log("  ❌ " + msg); };
       const mm = tx.match(BAD);
       if (mm) falha(`[${nome}] ${onde}: mostra ${[...new Set(mm)]}`);
       if (!(await pc.$("a.voltar"))) falha(`[${nome}] ${onde}: sem botão Voltar`);
-      if (!/dados coletados|Dados ainda não coletados/.test(tx)) falha(`[${nome}] ${onde}: sem dados nem aviso de dados não coletados`);
+      // 10/12/2026: selos "dados detalhados" (portal coletado) e "dados básicos" (só fontes nacionais)
+      if (!/dados detalhados|dados básicos|Dados ainda não coletados/.test(tx)) falha(`[${nome}] ${onde}: sem dados nem aviso de dados não coletados`);
     }
     await page.goto(BASE + "cofre-aberto-ms.html", { waitUntil: "load" });
     await page.waitForTimeout(4000);
