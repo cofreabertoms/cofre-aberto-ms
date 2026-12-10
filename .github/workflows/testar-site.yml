@@ -143,6 +143,9 @@ jobs:
       - name: Limites da Constituição das câmaras (faixas, população dupla, três contas de Selvíria)
         run: pip install -q requests && python3 tests/test_limites_camaras.py
 
+      - name: Camada básica de câmaras e prefeituras (TSE, SICONFI, uma página por entidade, sem CPF)
+        run: python3 tests/test_camada_basica.py
+
       - name: Prefeituras do interior — páginas, diárias sem nome de servidor e trava da consolidada (sem rede)
         run: pip install -q requests && python3 tests/test_prefeituras_ms.py
 
