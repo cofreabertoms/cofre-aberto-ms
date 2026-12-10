@@ -146,7 +146,8 @@ def resumo(hash_portal, ibge_esperado=None, consultas_re=r"diári|execução det
             print(f"      campos: {', '.join(campos)[:600]}")
 
 
-PREF_RE = re.compile(r"\bPREFEIT[OA]\b|VICE.?PREFEIT", re.I)
+# 11/12/2026: só o CARGO exato de prefeito ou vice (nunca "Gabinete do Prefeito" no organograma, que é de servidor)
+PREF_RE = re.compile(r"^\s*(VICE.?)?PREFEIT[OA]( MUNICIPAL)?\s*$", re.I)
 
 
 def prefeito(hash_portal, ibge_esperado=None, limite=60000):
@@ -169,13 +170,14 @@ def prefeito(hash_portal, ibge_esperado=None, limite=60000):
             hits = [h.get("sourceAsMap") or {} for h in j.get("hits") or []]
             for x in hits:
                 campos.update(x)
-                if any(isinstance(v, str) and PREF_RE.search(v) for k, v in x.items() if "nome" not in k.lower()):
+                if any(isinstance(x.get(k), str) and PREF_RE.search(x[k]) for k in ("cargoAtual", "cargo", "classificacaoCargoAtual")):
                     achados.append(x)
             off += len(hits)
             if not hits or off >= total or off >= limite:
                 break
         print(f"      registros: {total} (lidos {off}) · campos: {', '.join(sorted(campos))[:700]}")
-        seguros = lambda x: {k: v for k, v in x.items() if not re.search(r"cpf|matr|documento|pis|rg\b|endere", k, re.I)}
+        # sem nome (nem do prefeito: o nome vem do TSE), sem CPF, matrícula ou lotação
+        seguros = lambda x: {k: v for k, v in x.items() if not re.search(r"nome|cpf|matr|documento|pis|rg\b|endere|organograma", k, re.I)}
         for x in achados[:24]:
             print("      PREF " + json.dumps(seguros(x), ensure_ascii=False)[:700])
 
