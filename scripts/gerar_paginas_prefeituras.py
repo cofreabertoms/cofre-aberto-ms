@@ -188,7 +188,7 @@ def pagina_basica(sl, r):
     resumo = (f"Prefeitura de {nome} (MS): " + (f"{compacto(tot)} de despesa em 2025 (SICONFI), " if tot else "") +
               "prefeito e vice eleitos (TSE) e contratos no PNCP.")
     corpo = f"""{voltar("/prefeitura-municipal/")}
-<p class="breadcrumb"><a href="/">Início</a> / <a href="/prefeitura-municipal/">Prefeituras de MS</a> / {e(nome)}</p>
+<p class="breadcrumb"><a href="/">Início</a> / <a href="/prefeitura-municipal/">Prefeituras de MS</a> / {e(nome)} · <a href="/prefeitos/">Ver todos os prefeitos de MS</a></p>
 <article><h1>Prefeitura de {e(nome)}</h1>
 <p class="cargo" style="margin-bottom:16px">{e(resumo)}</p>
 {bloco_basico_pref(sl)}
@@ -305,7 +305,7 @@ def pagina(sl, d, conf, rpps, st, analises):
     selo = {"confere": ("ok", "confere com o Tesouro"), "diverge": ("div", "diverge do Tesouro"), "nao_verificado": ("nao", "não verificado")}
     cls, txt = selo.get((conf or {}).get("resultado"), ("nao", "sem conferência"))
     corpo = f"""{voltar("/prefeitura-municipal/")}
-<p class="breadcrumb"><a href="/">Início</a> / <a href="/prefeitura-municipal/">Prefeituras de MS</a> / {e(nome)}</p>
+<p class="breadcrumb"><a href="/">Início</a> / <a href="/prefeitura-municipal/">Prefeituras de MS</a> / {e(nome)} · <a href="/prefeitos/">Ver todos os prefeitos de MS</a></p>
 <article><h1>Prefeitura de {e(nome)}<span class="status {cls}">{txt}</span></h1>
 <p class="cargo" style="margin-bottom:16px">{e(resumo)}</p>
 {''.join(blocos)}
@@ -390,7 +390,7 @@ def main():
     idx = cabecalho(f"Prefeituras de MS: {len(paginas)} prefeituras do interior com gastos coletados em {ANO} | Cofre Aberto MS",
                     f"Empenhos, folha, diárias e a conferência com o Tesouro Nacional de {len(paginas)} prefeituras do interior de MS.",
                     "/prefeitura-municipal/", None, {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Prefeituras de MS",
-                                                     "url": SITE + "/prefeitura-municipal/"}, tipo="website").replace("</style>", CSS_EXTRA + CSS + "</style>", 1) + f"""<p class="breadcrumb"><a href="/">Início</a> / Prefeituras de MS</p>
+                                                     "url": SITE + "/prefeitura-municipal/"}, tipo="website").replace("</style>", CSS_EXTRA + CSS + "</style>", 1) + f"""<p class="breadcrumb"><a href="/">Início</a> / <a href="/prefeitos/">Ver todos os prefeitos de MS</a> · Prefeituras de MS</p>
 <article><h1>Prefeituras de MS</h1><p class="cargo" style="margin-bottom:12px">{len(paginas)} prefeituras do interior com gastos coletados do portal de transparência
 (sistema Fiorilli). A Prefeitura de Campo Grande tem <a href="/prefeitura-campo-grande/">página própria</a>.</p>
 <p><b>Conferência com o Tesouro Nacional:</b> os totais empenhados por tipo de despesa são comparados com a declaração mensal de cada

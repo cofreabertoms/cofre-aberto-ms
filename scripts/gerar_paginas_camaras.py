@@ -419,7 +419,7 @@ def pagina(nome, sl, c, d, st=None):
     except Exception:
         pass
     corpo = f"""{voltar("/camara-municipal/")}
-<p class="breadcrumb"><a href="/">Início</a> / <a href="/camara-municipal/">Câmaras de MS</a> / {e(nome)}</p>
+<p class="breadcrumb"><a href="/">Início</a> / <a href="/camara-municipal/">Câmaras de MS</a> / {e(nome)} · <a href="/vereadores/">Ver todos os vereadores de MS</a></p>
 <article><h1>Câmara Municipal de {e(nome)}<span class="status {'ok' if tem else 'nao'}">{'dados detalhados' if tem else ('dados básicos' if _camada(sl)[0] else 'dados ainda não coletados')}</span></h1>
 <p class="cargo" style="margin-bottom:16px">{e(resumo)}</p>
 {correcao}{''.join(blocos)}
@@ -496,7 +496,7 @@ def main():
     idx = cabecalho(f"Câmaras municipais de MS: {n_bas} com dados básicos, {len(com)} com dados detalhados | Cofre Aberto MS",
                     f"As câmaras dos {len(paginas)} municípios do interior de MS: vereadores, subsídio, diárias e gastos de cada câmara, quando publicados em dados abertos.",
                     "/camara-municipal/", None, {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Câmaras municipais de MS", "url": SITE + "/camara-municipal/"},
-                    tipo="website").replace("</style>", CSS_EXTRA + CSS + "</style>", 1) + f"""<p class="breadcrumb"><a href="/">Início</a> / Câmaras de MS</p>
+                    tipo="website").replace("</style>", CSS_EXTRA + CSS + "</style>", 1) + f"""<p class="breadcrumb"><a href="/">Início</a> / Câmaras de MS · <a href="/vereadores/">Ver todos os vereadores de MS</a></p>
 <article><h1>Câmaras municipais de MS</h1><p class="cargo" style="margin-bottom:12px">{n_bas} câmaras com dados básicos (TSE, SICONFI e PNCP); {len(com)} com dados detalhados (portal da câmara).
 A Câmara de Campo Grande tem <a href="/vereadores-campo-grande.html">página própria</a>. Clique no nome para ver vereadores, diárias e gastos.</p>
 <input class="busca" id="busca-cam" type="search" placeholder="buscar cidade…" oninput="var q=this.value.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z]/g,'');document.querySelectorAll('.grupo-cam tbody tr').forEach(function(t){{t.style.display=t.dataset.n.indexOf(q)>-1?'':'none'}})">
