@@ -73,5 +73,15 @@ cs.CACHE.write_text(json.dumps(c), encoding="utf-8")
 d3, s3 = rodar_shows(set(), faltam={"2026-05"})
 check("S-2026-05" in {x["id"] for x in d3["shows"]}, "shows: mesmo com o cache perdido, show publicado não some (dados anteriores mantidos)")
 check(estado_base(s3, "coletar_shows", "shows") in rx.RUIM, "shows: show que sumiu da fonte fica registrado como falha")
+# 10/12/2026: nome do artista para antes de "-Data", "DATA" não é artista, nome de empresa não é artista
+for txt, esperado in [
+    ('Apresentação Musical com a dupla Alex e Yvan -Data: no dia 18 de janeiro de 2026', "Alex e Yvan"),
+    ('Apresentação musical com o cantor Surungo Bueno -Local: praça central', "Surungo Bueno"),
+    ('show artístico com a MAA PRODUÇÕES ARTISTICA EIRELI a ser executado no dia 09', None),
+    ('Contratação da empresa MARIANA FAGUNDES PRODUÇOES LTDA com apresentação da Cantora MARIANA FAGUNDES, para realização do Show', "MARIANA FAGUNDES"),
+    ('Contratação da dupla Chitãozinho & Xororó para show no aniversário da cidade', "Chitãozinho & Xororó"),
+]:
+    got = cs.artista(txt)
+    check(got == esperado, f"shows: artista em {txt[:45]!r}… = {got!r} (esperado {esperado!r})")
 print(f"{'✅' if not erros else '❌'} {ok} checagens OK · {len(erros)} erros")
 sys.exit(1 if erros else 0)
