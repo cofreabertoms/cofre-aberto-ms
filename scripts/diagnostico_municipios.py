@@ -203,7 +203,7 @@ def main():
     print(f"FIM em {round(time.monotonic() - t0)} s", flush=True)
 
 
-if __name__ == "__main__" and __import__("os").environ.get("DIAG") not in ("2", "3", "4", "5"):
+if __name__ == "__main__" and (__import__("os").environ.get("DIAG") or "1") == "1":  # 10/12/2026: só a 1ª passada (antes rodava para qualquer número fora de 2 a 5)
     main()
 
 
