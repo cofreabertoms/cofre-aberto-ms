@@ -12,6 +12,10 @@ on:
         description: 'betha ou quality'
         default: 'betha'
         required: true
+      modo:
+        description: '--resumo (consultas e totais) ou --prefeito (só prefeito e vice, Betha)'
+        default: '--resumo'
+        required: false
 
 permissions:
   contents: read
@@ -30,4 +34,5 @@ jobs:
         env:
           PORTAIS: ${{ inputs.portais }}
           LEITOR: ${{ inputs.leitor }}
-        run: python3 -u scripts/${LEITOR}_transparencia.py --resumo $PORTAIS
+          MODO: ${{ inputs.modo || '--resumo' }}
+        run: python3 -u scripts/${LEITOR}_transparencia.py $MODO $PORTAIS
