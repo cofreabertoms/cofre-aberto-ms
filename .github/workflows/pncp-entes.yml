@@ -1,0 +1,38 @@
+name: PNCP — câmaras e prefeituras (camada básica, só leitura)
+
+# Manual: lê no PNCP os contratos das prefeituras e os contratos e licitações das câmaras de MS (câmara só com o CNPJ
+# confirmado pelo nome e pela UF) e entrega dados/pncp_entes.json como arquivo da execução (artefato), sem commit.
+# Dados públicos de contratos; fornecedor pessoa física sai só como "pessoa física". Ver scripts/coletar_pncp_entes.py.
+on:
+  workflow_dispatch:
+    inputs:
+      so:
+        description: 'Opcional: só estas cidades, separadas por vírgula (vazio = os 79 municípios)'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  pncp:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -q requests
+      - name: Ler o PNCP
+        env:
+          SO: ${{ inputs.so }}
+        run: |
+          if [ -n "$SO" ]; then python3 -u scripts/coletar_pncp_entes.py --so "$SO"; else python3 -u scripts/coletar_pncp_entes.py; fi
+      - name: Sem CPF no arquivo
+        run: python3 tests/test_cpf.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pncp-entes
+          path: dados/pncp_entes.json
+          retention-days: 7
