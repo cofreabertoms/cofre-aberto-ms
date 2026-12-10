@@ -1,0 +1,29 @@
+name: Diagnóstico de chamadas internas (navegador)
+
+# Manual: abre as URLs num navegador (Playwright) no runner do GitHub e lista as chamadas internas de dados (XHR/JSON)
+# que a página faz — para saber se portais que só funcionam no navegador (Betha Cloud, Quality Sistemas) têm uma
+# chamada legível sem login. Só leitura: não grava nada; CPF e tokens saem mascarados no log. Ver scripts/diagnostico_xhr.py.
+on:
+  workflow_dispatch:
+    inputs:
+      urls:
+        description: 'URLs separadas por espaço'
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  diagnostico:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -q playwright && python3 -m playwright install --with-deps chromium
+      - name: Diagnóstico (só leitura)
+        env:
+          URLS: ${{ inputs.urls }}
+        run: python3 -u scripts/diagnostico_xhr.py
