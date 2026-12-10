@@ -16,6 +16,8 @@ Uso:  python3 scripts/coletar_cnpj.py [limite_de_consultas]
 """
 
 import sys as _sys_cg, pathlib as _pl_cg  # noqa: E401
+sys_path_cpf = __import__('sys').path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parent))
+import cpf_privado  # noqa: E402  dígitos de CPF só em memória (privado/cpf6, cifrado no repositório)
 _sys_cg.path.insert(0, str(_pl_cg.Path(__file__).resolve().parent))
 from datas_cg import hoje as _hoje_cg, agora as _agora_cg, agora_local as _agora_local_cg  # noqa: E402,F401 — datas em Campo Grande
 import json, re, sys, time
@@ -134,7 +136,8 @@ def resumir(d):
                                                    d.get("complemento")) if x).strip() or None,
             "bairro": d.get("bairro") or None, "cep": re.sub(r"\D", "", str(d.get("cep") or "")) or None,
             "telefones": [re.sub(r"\D", "", t) for t in (d.get("ddd_telefone_1"), d.get("ddd_telefone_2")) if t and len(re.sub(r"\D", "", t)) >= 10],
-            # "cpf": os 6 dígitos do meio do CPF do sócio, como a Receita publica (***123456**)
+            # "cpf": os 6 dígitos do meio do CPF do sócio, como a Receita publica (***123456**) — só até gravar: gravar() leva
+            # os dígitos para o cofre e deixa "cpf": null no arquivo público
             "socios": [{"nome": q.get("nome_socio"), "qualificacao": q.get("qualificacao_socio"),
                         "entrada": q.get("data_entrada_sociedade"),
                         "cpf": re.sub(r"\D", "", str(q.get("cnpj_cpf_do_socio") or ""))[:6] or None} for q in d.get("qsa") or []],
@@ -157,6 +160,13 @@ def consultar(c):
                 time.sleep(3)
         # tenta a próxima base
     return None
+
+
+def gravar(cache):
+    """Arquivo público sem os dígitos do CPF dos sócios: vão para o cofre (privado/cpf6, cifrado no repositório)."""
+    if cpf_privado.retirar_cache(cache):
+        cpf_privado.salvar("socios")
+    CACHE.write_text(json.dumps(cache, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 
 def main():
@@ -191,9 +201,9 @@ def main():
             novos += 1
         if (i + 1) % 200 == 0:
             print(f"  {i + 1}/{len(pendentes)}")
-            CACHE.write_text(json.dumps(cache, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+            gravar(cache)
         time.sleep(0.35)
-    CACHE.write_text(json.dumps(cache, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    gravar(cache)
     if reconsultar:  # sai da lista o que foi consultado agora; o que falhou fica para a próxima
         feitos = {c for c in reconsultar if (cache.get(c) or {}).get("consultadoEm") == hoje.isoformat()}
         resto = [c for c in reconsultar if c not in feitos]
