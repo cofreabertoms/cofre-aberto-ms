@@ -36,6 +36,14 @@ ROOT = Path(__file__).parent.parent
 DADOS, PASTA = ROOT / "dados", ROOT / "instagram"
 SITE = "https://cofreabertoms.com.br"
 UTM = "utm_source=instagram&utm_medium=social"  # 04/12/2026 (dono): visitas vindas do Instagram separadas no GA4
+
+
+def link_instagram(caminho, campanha, ancora=""):
+    """10/12/2026 (dono): todo link do Instagram com utm_campaign = tema do post ("bio" para o link da bio)."""
+    return f"{SITE}{caminho}?{UTM}&utm_campaign={campanha}" + (f"#{ancora}" if ancora else "")
+
+
+LINK_BIO = link_instagram("/", "bio")  # o dono cola este endereço na bio do perfil (a bio não é mudada pelo robô)
 W, H = 1080, 1350
 from zoneinfo import ZoneInfo  # noqa: E402
 HOJE = datetime.now(ZoneInfo("America/Campo_Grande")).date()  # dia de Campo Grande (o runner roda em UTC; 02/12/2026)
@@ -455,7 +463,7 @@ def main():
     legenda = (p["legenda"] + f"\n\n🔗 Veja tudo no site: cofreabertoms.com.br (link na bio)\nFonte: {p['fonte']}.\n\n{TAGS}")
     (PASTA / "proximo.json").write_text(json.dumps({"tema": p["tema"], "angulo": p.get("angulo"), "numero": p["numero"], "numeros": p.get("numeros"), "data": HOJE.isoformat(), "imagens": nomes,
                                                     "urls": [f"{SITE}/instagram/{x}" for x in nomes], "legenda": legenda,
-                                                    "link": f"{SITE}/cofre-aberto-ms.html?{UTM}#aba={p['aba']}",
+                                                    "link": link_instagram("/cofre-aberto-ms.html", p["tema"], f"aba={p['aba']}"),
                                                     "regras": "; ".join(regras), "story": nome_story,
                                                     "storyUrl": f"{SITE}/instagram/{nome_story}"}, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"✅ post do Instagram: {p['tema']} / {p.get('angulo')} (número principal {p['numero']}) — {', '.join(nomes)} (post nº {n + 1})")
