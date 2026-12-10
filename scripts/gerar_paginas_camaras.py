@@ -26,6 +26,9 @@ CSS = """
 .status{display:inline-block;font-size:.72rem;font-weight:700;border-radius:999px;padding:3px 10px;border:1px solid var(--border);margin-left:6px;vertical-align:middle}
 .status.ok{color:#2dd4a0;border-color:#2dd4a04d;background:#2dd4a01a}.status.nao{color:var(--ink-soft)}
 .lst td:first-child a{color:var(--ink);font-weight:600}
+.lim{display:inline-block;font-size:.75rem;font-weight:700;border-radius:999px;padding:3px 10px;border:1px solid var(--border);white-space:nowrap}
+.lim-ok{color:#2dd4a0;border-color:#2dd4a04d;background:#2dd4a01a}.lim-sinal{color:#f5b942;border-color:#f5b9424d;background:#f5b9421a}
+.lim-nv{color:var(--ink-soft)}
 """
 
 
@@ -111,6 +114,75 @@ def bloco_siconfi(sl):
                 f"É uma conferência de totais, não de cada empenho.{link}</p>")
     return (f"<h2>Conferência com o Tesouro Nacional</h2><p class='aviso'><b>Não verificado:</b> "
             f"{e((r.get('motivo') or 'a conferência não foi feita').removeprefix('não verificado: '))}.</p>")
+
+
+def _milhar(n):
+    return f"{n:,}".replace(",", ".")
+
+
+def bloco_limites(sl):
+    """10/12/2026 (aprovado pelo dono): limites da Constituição — gasto total (art. 29-A), folha × 70% do repasse
+    (art. 29-A, § 1º), subsídio (art. 29, VI) e número de vereadores (art. 29, IV), com a conta, a fonte e o resultado.
+    Dados de scripts/limites_camaras.py (dados/camaras_limites.json)."""
+    r = ((carregar("camaras_limites.json") or {}).get("camaras") or {}).get(sl)
+    if not r:
+        return ""
+    ROT = {"confere": "<span class='lim lim-ok'>Dentro do limite</span>", "sinal": "<span class='lim lim-sinal'>Sinal de atenção</span>",
+           "nao_verificado": "<span class='lim lim-nv'>Não verificado</span>"}
+    pop = r["populacao"]
+    linhas = []
+    a = r.get("art29A") or {}
+    if a.get("resultado") in ("confere", "sinal"):
+        sic = r.get("siconfi2025") or {}
+        conta = (f"Gasto de {a['ano']}: {brl(a['despesa'])} (sem inativos). Limite: {a['percentual']:g}% de {brl(sic.get('receitaBase'))} "
+                 f"(tributos e transferências dos arts. 153, §5º, 158 e 159 recebidos pelo município em {a['ano'] - 1}) = {brl(a['limite'])}. "
+                 f"Uso: {str(a['usoPercentual']).replace('.', ',')}% do limite.")
+        h = a.get("comCompensacaoHidrica")
+        if h:
+            conta += (f" Pela regra estrita, o gasto passa do limite. Incluindo a compensação pelo uso de recursos hídricos "
+                      f"({brl(h['compensacaoHidrica'])}) na base, o limite seria {brl(h['limite'])} e o gasto "
+                      + ("ficaria dentro." if h["dentro"] else f"ainda passaria, por {brl(a['despesa'] - h['limite'])}.")
+                      + (f" O repasse feito pela prefeitura ({brl(sic.get('repasse'))}) corresponde a uma base de {brl(a['baseImplicitaNoRepasse'])}."
+                         if a.get("baseImplicitaNoRepasse") else ""))
+        linhas.append(("Gasto total da câmara (art. 29-A da Constituição)", conta, ROT[a["resultado"]]))
+    else:
+        linhas.append(("Gasto total da câmara (art. 29-A da Constituição)", e(a.get("motivo") or ""), ROT["nao_verificado"]))
+    f = r.get("art29A1") or {}
+    if f.get("resultado") in ("confere", "sinal"):
+        linhas.append(("Folha × 70% do repasse (art. 29-A, § 1º)",
+                       f"Folha de {f['ano']} (vencimentos, contratos temporários e outras despesas variáveis, sem encargos): {brl(f['folha'])}. "
+                       f"Repasse recebido: {brl(f['repasse'])}; 70% = {brl(f['limite'])}. Uso: {str(f['usoPercentual']).replace('.', ',')}% do repasse.",
+                       ROT[f["resultado"]]))
+    else:
+        linhas.append(("Folha × 70% do repasse (art. 29-A, § 1º)", e(f.get("motivo") or ""), ROT["nao_verificado"]))
+    v = r.get("art29VI") or {}
+    faixa = (f"limite de {v.get('percentualCenso')}% do subsídio do deputado estadual de MS ({brl(v.get('deputadoEstadual'))}) = {brl(v.get('limiteCenso'))} "
+             f"pelo Censo 2022 ({_milhar(pop['censo2022'])} hab.)")
+    if v.get("limiteEstimativa") != v.get("limiteCenso"):
+        faixa += f"; {brl(v.get('limiteEstimativa'))} pela estimativa de 2021 ({_milhar(pop['estimativa2021'])} hab.)"
+    if v.get("subsidio"):
+        txt = f"Subsídio na folha ({e((v.get('referencia') or '').lower())}): {brl(v['subsidio'])}; {faixa}."
+        if v["resultado"] == "nao_verificado":
+            txt += " Fica dentro por uma população e fora pela outra; o site ainda não confirmou qual delas a lei municipal usou."
+    else:
+        txt = f"{e(v.get('motivo') or '')}. Para referência: {faixa}."
+    linhas.append(("Subsídio do vereador (art. 29, VI)", txt, ROT[v.get("resultado") or "nao_verificado"]))
+    n = r.get("art29IV") or {}
+    if n.get("vagas"):
+        txt = (f"{n['vagas']} vereadores eleitos em 2024 (TSE). Máximo: {n['maxCenso']} pelo Censo 2022 ({_milhar(pop['censo2022'])} hab.)"
+               + (f"; {n['maxEstimativa']} pela estimativa de 2021 ({_milhar(pop['estimativa2021'])} hab.)" if n["maxEstimativa"] != n["maxCenso"] else "") + ".")
+        if n["resultado"] == "nao_verificado":
+            txt += " Fica dentro por uma população e fora pela outra; o site ainda não confirmou qual delas a lei orgânica usou."
+    else:
+        txt = e(n.get("motivo") or "")
+    linhas.append(("Número de vereadores (art. 29, IV)", txt, ROT[n.get("resultado") or "nao_verificado"]))
+    corpo = [f"<tr><td><b>{e(t)}</b></td><td class='f'>{c}</td><td>{res}</td></tr>" for t, c, res in linhas]
+    return ("<h2>Limites da Constituição</h2><p>Conta feita pelo site com dados oficiais: declaração do município ao Tesouro Nacional "
+            "(SICONFI, exercício fechado de 2025), população do IBGE, eleitos do TSE e a folha publicada pela câmara. "
+            "Passar do limite é um sinal de atenção, não uma conclusão: a câmara e o Tribunal de Contas podem ter explicação.</p>"
+            + tabela(["Regra", "Conta", "Resultado"], corpo)
+            + (f"<p class='nota'>Fonte: <a href='{e((r.get('siconfi2025') or {}).get('fonteUrl') or '')}' target='_blank' rel='noopener'>SICONFI — MSC de dezembro de 2025 ↗</a>; "
+               "IBGE (Censo 2022 e estimativas); TSE (eleitos em 2024).</p>"))
 
 
 def pagina(nome, sl, c, d, st=None):
@@ -236,6 +308,9 @@ def pagina(nome, sl, c, d, st=None):
         fonte.append(f"<a href='{e(portal)}' target='_blank' rel='noopener'>Portal oficial da Câmara de {e(nome)} ↗</a>")
     if d and d.get("ultimaAtualizacao"):
         fonte.append(f"Coletado em {data_br(d['ultimaAtualizacao'][:10])}.")
+    lim = bloco_limites(sl)
+    if lim:
+        blocos.append(lim)
     blocos.append("<h2>Fonte</h2><p>" + " ".join(fonte or ["Portal de transparência ainda não identificado."]) + "</p>")
 
     if dia_n or inst.get("totalGeral"):

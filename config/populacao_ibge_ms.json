@@ -1,0 +1,483 @@
+{
+ "_doc": "População dos municípios de MS pelo IBGE, para os limites constitucionais das câmaras (art. 29, IV e VI; art. 29-A). Censo 2022 (tabela 4709) e estimativas (tabela 6579): 2021 (a última antes do Censo) e 2024. Gerado em 10/12/2026 a partir da API do IBGE; muda só com nova publicação do IBGE.",
+ "fontes": {
+  "censo2022": "https://servicodados.ibge.gov.br/api/v3/agregados/4709/periodos/2022/variaveis/93?localidades=N6[N3[50]]",
+  "estimativas": "https://servicodados.ibge.gov.br/api/v3/agregados/6579/periodos/2021|2024|2025/variaveis/9324?localidades=N6[N3[50]]"
+ },
+ "municipios": {
+  "5000203": {
+   "nome": "Água Clara",
+   "censo2022": 16741,
+   "estimativa2021": 16025,
+   "estimativa2024": 17647
+  },
+  "5000252": {
+   "nome": "Alcinópolis",
+   "censo2022": 4537,
+   "estimativa2021": 5489,
+   "estimativa2024": 4648
+  },
+  "5000609": {
+   "nome": "Amambai",
+   "censo2022": 39325,
+   "estimativa2021": 40247,
+   "estimativa2024": 41414
+  },
+  "5000708": {
+   "nome": "Anastácio",
+   "censo2022": 24114,
+   "estimativa2021": 25336,
+   "estimativa2024": 24741
+  },
+  "5000807": {
+   "nome": "Anaurilândia",
+   "censo2022": 7653,
+   "estimativa2021": 9116,
+   "estimativa2024": 7735
+  },
+  "5000856": {
+   "nome": "Angélica",
+   "censo2022": 10729,
+   "estimativa2021": 11081,
+   "estimativa2024": 11203
+  },
+  "5000906": {
+   "nome": "Antônio João",
+   "censo2022": 9303,
+   "estimativa2021": 9082,
+   "estimativa2024": 9641
+  },
+  "5001003": {
+   "nome": "Aparecida do Taboado",
+   "censo2022": 27674,
+   "estimativa2021": 26386,
+   "estimativa2024": 29446
+  },
+  "5001102": {
+   "nome": "Aquidauana",
+   "censo2022": 46803,
+   "estimativa2021": 48184,
+   "estimativa2024": 48561
+  },
+  "5001243": {
+   "nome": "Aral Moreira",
+   "censo2022": 10748,
+   "estimativa2021": 12511,
+   "estimativa2024": 11085
+  },
+  "5001508": {
+   "nome": "Bandeirantes",
+   "censo2022": 7940,
+   "estimativa2021": 7281,
+   "estimativa2024": 8276
+  },
+  "5001904": {
+   "nome": "Bataguassu",
+   "censo2022": 23031,
+   "estimativa2021": 23620,
+   "estimativa2024": 24004
+  },
+  "5002001": {
+   "nome": "Batayporã",
+   "censo2022": 10712,
+   "estimativa2021": 11368,
+   "estimativa2024": 10953
+  },
+  "5002100": {
+   "nome": "Bela Vista",
+   "censo2022": 21613,
+   "estimativa2021": 24842,
+   "estimativa2024": 21965
+  },
+  "5002159": {
+   "nome": "Bodoquena",
+   "censo2022": 8567,
+   "estimativa2021": 7802,
+   "estimativa2024": 8849
+  },
+  "5002209": {
+   "nome": "Bonito",
+   "censo2022": 23659,
+   "estimativa2021": 22401,
+   "estimativa2024": 24761
+  },
+  "5002308": {
+   "nome": "Brasilândia",
+   "censo2022": 11579,
+   "estimativa2021": 11835,
+   "estimativa2024": 11840
+  },
+  "5002407": {
+   "nome": "Caarapó",
+   "censo2022": 30612,
+   "estimativa2021": 31005,
+   "estimativa2024": 32406
+  },
+  "5002605": {
+   "nome": "Camapuã",
+   "censo2022": 13583,
+   "estimativa2021": 13675,
+   "estimativa2024": 13920
+  },
+  "5002704": {
+   "nome": "Campo Grande",
+   "censo2022": 898100,
+   "estimativa2021": 916001,
+   "estimativa2024": 954537
+  },
+  "5002803": {
+   "nome": "Caracol",
+   "censo2022": 5036,
+   "estimativa2021": 6247,
+   "estimativa2024": 5115
+  },
+  "5002902": {
+   "nome": "Cassilândia",
+   "censo2022": 20988,
+   "estimativa2021": 22063,
+   "estimativa2024": 21549
+  },
+  "5002951": {
+   "nome": "Chapadão do Sul",
+   "censo2022": 30993,
+   "estimativa2021": 26499,
+   "estimativa2024": 33791
+  },
+  "5003108": {
+   "nome": "Corguinho",
+   "censo2022": 4783,
+   "estimativa2021": 6158,
+   "estimativa2024": 4893
+  },
+  "5003157": {
+   "nome": "Coronel Sapucaia",
+   "censo2022": 14289,
+   "estimativa2021": 15449,
+   "estimativa2024": 14661
+  },
+  "5003207": {
+   "nome": "Corumbá",
+   "censo2022": 96268,
+   "estimativa2021": 112669,
+   "estimativa2024": 99107
+  },
+  "5003256": {
+   "nome": "Costa Rica",
+   "censo2022": 26037,
+   "estimativa2021": 21456,
+   "estimativa2024": 28163
+  },
+  "5003306": {
+   "nome": "Coxim",
+   "censo2022": 32151,
+   "estimativa2021": 33547,
+   "estimativa2024": 33390
+  },
+  "5003454": {
+   "nome": "Deodápolis",
+   "censo2022": 13663,
+   "estimativa2021": 13043,
+   "estimativa2024": 14210
+  },
+  "5003488": {
+   "nome": "Dois Irmãos do Buriti",
+   "censo2022": 11100,
+   "estimativa2021": 11547,
+   "estimativa2024": 11470
+  },
+  "5003504": {
+   "nome": "Douradina",
+   "censo2022": 5578,
+   "estimativa2021": 6025,
+   "estimativa2024": 5749
+  },
+  "5003702": {
+   "nome": "Dourados",
+   "censo2022": 243367,
+   "estimativa2021": 227990,
+   "estimativa2024": 260640
+  },
+  "5003751": {
+   "nome": "Eldorado",
+   "censo2022": 11386,
+   "estimativa2021": 12447,
+   "estimativa2024": 11633
+  },
+  "5003801": {
+   "nome": "Fátima do Sul",
+   "censo2022": 20609,
+   "estimativa2021": 19152,
+   "estimativa2024": 21388
+  },
+  "5003900": {
+   "nome": "Figueirão",
+   "censo2022": 3539,
+   "estimativa2021": 3066,
+   "estimativa2024": 3709
+  },
+  "5004007": {
+   "nome": "Glória de Dourados",
+   "censo2022": 10444,
+   "estimativa2021": 9934,
+   "estimativa2024": 10777
+  },
+  "5004106": {
+   "nome": "Guia Lopes da Laguna",
+   "censo2022": 9940,
+   "estimativa2021": 9754,
+   "estimativa2024": 10135
+  },
+  "5004304": {
+   "nome": "Iguatemi",
+   "censo2022": 13808,
+   "estimativa2021": 16273,
+   "estimativa2024": 14017
+  },
+  "5004403": {
+   "nome": "Inocência",
+   "censo2022": 8404,
+   "estimativa2021": 7566,
+   "estimativa2024": 8712
+  },
+  "5004502": {
+   "nome": "Itaporã",
+   "censo2022": 24137,
+   "estimativa2021": 25478,
+   "estimativa2024": 25075
+  },
+  "5004601": {
+   "nome": "Itaquiraí",
+   "censo2022": 19423,
+   "estimativa2021": 21604,
+   "estimativa2024": 19996
+  },
+  "5004700": {
+   "nome": "Ivinhema",
+   "censo2022": 27821,
+   "estimativa2021": 23277,
+   "estimativa2024": 29613
+  },
+  "5004809": {
+   "nome": "Japorã",
+   "censo2022": 8148,
+   "estimativa2021": 9372,
+   "estimativa2024": 8409
+  },
+  "5004908": {
+   "nome": "Jaraguari",
+   "censo2022": 7139,
+   "estimativa2021": 7342,
+   "estimativa2024": 7425
+  },
+  "5005004": {
+   "nome": "Jardim",
+   "censo2022": 23981,
+   "estimativa2021": 26375,
+   "estimativa2024": 24509
+  },
+  "5005103": {
+   "nome": "Jateí",
+   "censo2022": 3586,
+   "estimativa2021": 4015,
+   "estimativa2024": 3620
+  },
+  "5005152": {
+   "nome": "Juti",
+   "censo2022": 6729,
+   "estimativa2021": 6861,
+   "estimativa2024": 7009
+  },
+  "5005202": {
+   "nome": "Ladário",
+   "censo2022": 21522,
+   "estimativa2021": 24040,
+   "estimativa2024": 22290
+  },
+  "5005251": {
+   "nome": "Laguna Carapã",
+   "censo2022": 6799,
+   "estimativa2021": 7496,
+   "estimativa2024": 7012
+  },
+  "5005400": {
+   "nome": "Maracaju",
+   "censo2022": 45047,
+   "estimativa2021": 48944,
+   "estimativa2024": 47558
+  },
+  "5005608": {
+   "nome": "Miranda",
+   "censo2022": 25536,
+   "estimativa2021": 28423,
+   "estimativa2024": 26487
+  },
+  "5005681": {
+   "nome": "Mundo Novo",
+   "censo2022": 19193,
+   "estimativa2021": 18578,
+   "estimativa2024": 19937
+  },
+  "5005707": {
+   "nome": "Naviraí",
+   "censo2022": 50457,
+   "estimativa2021": 56484,
+   "estimativa2024": 52707
+  },
+  "5005806": {
+   "nome": "Nioaque",
+   "censo2022": 13220,
+   "estimativa2021": 13794,
+   "estimativa2024": 13412
+  },
+  "5006002": {
+   "nome": "Nova Alvorada do Sul",
+   "censo2022": 21822,
+   "estimativa2021": 22967,
+   "estimativa2024": 23054
+  },
+  "5006200": {
+   "nome": "Nova Andradina",
+   "censo2022": 48563,
+   "estimativa2021": 56057,
+   "estimativa2024": 50610
+  },
+  "5006259": {
+   "nome": "Novo Horizonte do Sul",
+   "censo2022": 4721,
+   "estimativa2021": 3556,
+   "estimativa2024": 4811
+  },
+  "5006275": {
+   "nome": "Paraíso das Águas",
+   "censo2022": 5510,
+   "estimativa2021": 5751,
+   "estimativa2024": 5777
+  },
+  "5006309": {
+   "nome": "Paranaíba",
+   "censo2022": 40957,
+   "estimativa2021": 42401,
+   "estimativa2024": 42543
+  },
+  "5006358": {
+   "nome": "Paranhos",
+   "censo2022": 12921,
+   "estimativa2021": 14576,
+   "estimativa2024": 13323
+  },
+  "5006408": {
+   "nome": "Pedro Gomes",
+   "censo2022": 6941,
+   "estimativa2021": 7568,
+   "estimativa2024": 6974
+  },
+  "5006606": {
+   "nome": "Ponta Porã",
+   "censo2022": 92017,
+   "estimativa2021": 95320,
+   "estimativa2024": 97577
+  },
+  "5006903": {
+   "nome": "Porto Murtinho",
+   "censo2022": 12859,
+   "estimativa2021": 17460,
+   "estimativa2024": 12864
+  },
+  "5007109": {
+   "nome": "Ribas do Rio Pardo",
+   "censo2022": 23150,
+   "estimativa2021": 25310,
+   "estimativa2024": 23996
+  },
+  "5007208": {
+   "nome": "Rio Brilhante",
+   "censo2022": 37601,
+   "estimativa2021": 38844,
+   "estimativa2024": 39936
+  },
+  "5007307": {
+   "nome": "Rio Negro",
+   "censo2022": 4841,
+   "estimativa2021": 4758,
+   "estimativa2024": 4933
+  },
+  "5007406": {
+   "nome": "Rio Verde de Mato Grosso",
+   "censo2022": 19818,
+   "estimativa2021": 20025,
+   "estimativa2024": 20393
+  },
+  "5007505": {
+   "nome": "Rochedo",
+   "censo2022": 5199,
+   "estimativa2021": 5120,
+   "estimativa2024": 5407
+  },
+  "5007554": {
+   "nome": "Santa Rita do Pardo",
+   "censo2022": 7027,
+   "estimativa2021": 7948,
+   "estimativa2024": 7174
+  },
+  "5007695": {
+   "nome": "São Gabriel do Oeste",
+   "censo2022": 29579,
+   "estimativa2021": 27660,
+   "estimativa2024": 31694
+  },
+  "5007703": {
+   "nome": "Sete Quedas",
+   "censo2022": 10994,
+   "estimativa2021": 10751,
+   "estimativa2024": 11301
+  },
+  "5007802": {
+   "nome": "Selvíria",
+   "censo2022": 8142,
+   "estimativa2021": 6555,
+   "estimativa2024": 8593
+  },
+  "5007901": {
+   "nome": "Sidrolândia",
+   "censo2022": 47118,
+   "estimativa2021": 60792,
+   "estimativa2024": 49374
+  },
+  "5007935": {
+   "nome": "Sonora",
+   "censo2022": 14516,
+   "estimativa2021": 20158,
+   "estimativa2024": 14822
+  },
+  "5007950": {
+   "nome": "Tacuru",
+   "censo2022": 10808,
+   "estimativa2021": 11795,
+   "estimativa2024": 11159
+  },
+  "5007976": {
+   "nome": "Taquarussu",
+   "censo2022": 3625,
+   "estimativa2021": 3588,
+   "estimativa2024": 3730
+  },
+  "5008008": {
+   "nome": "Terenos",
+   "censo2022": 17652,
+   "estimativa2021": 22721,
+   "estimativa2024": 18139
+  },
+  "5008305": {
+   "nome": "Três Lagoas",
+   "censo2022": 132152,
+   "estimativa2021": 125137,
+   "estimativa2024": 141435
+  },
+  "5008404": {
+   "nome": "Vicentina",
+   "censo2022": 6336,
+   "estimativa2021": 6115,
+   "estimativa2024": 6476
+  }
+ }
+}
