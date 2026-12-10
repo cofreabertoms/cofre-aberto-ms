@@ -41,6 +41,7 @@ def rodar(cad_, licit_, anterior, hoje):
     ga.salvar = lambda nome, d: saida.__setitem__(nome, d)
     ga.notas_parlamentares = lambda: []
     ga.HOJE = hoje
+    ga.cpf_privado.disponivel = lambda *partes: True  # o teste não usa dígitos de CPF (cofre vazio)
     ga.main()
     return [s for s in saida["auditoria.json"]["sinais"] if s["teste"] == "socios_licitacao"]
 

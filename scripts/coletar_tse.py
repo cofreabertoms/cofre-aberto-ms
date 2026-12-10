@@ -15,11 +15,14 @@ Gera dados/tse_campanhas.json, usado por gerar_auditoria.py para dois testes:
 sócio da empresa que doou para a campanha do parlamentar que paga a empresa, e
 fornecedor da campanha que depois passou a receber da cota/verba.
 
-Os doadores ficam guardados pelo nome e pelos 6 dígitos do meio do CPF (o trecho que a
-Receita já publica no quadro de sócios), não pelo CPF inteiro; e só os de quem tem mandato hoje.
+Os doadores ficam guardados pelo nome (só os de quem tem mandato hoje). Os 6 dígitos do meio do CPF de
+candidatos e doadores, usados para separar homônimos, NÃO vão para o arquivo público: ficam no cofre cifrado
+(scripts/cpf_privado.py, parte "tse") e entram nos cruzamentos só em memória (decisão do dono, 10/12/2026).
 """
 
 import sys as _sys_cg, pathlib as _pl_cg  # noqa: E401
+sys_path_cpf = __import__('sys').path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parent))
+import cpf_privado  # noqa: E402  dígitos de CPF só em memória (privado/cpf6, cifrado no repositório)
 _sys_cg.path.insert(0, str(_pl_cg.Path(__file__).resolve().parent))
 from datas_cg import hoje as _hoje_cg, agora as _agora_cg, agora_local as _agora_local_cg  # noqa: E402,F401 — datas em Campo Grande
 import csv, io, json, re, sys, time, unicodedata, zipfile
@@ -356,6 +359,10 @@ def main():
     if len([k for k in saida if not k.startswith(("executivo|", "eleito2026|"))]) < 40:
         print(f"❌ só {len(saida)} parlamentares encontrados no TSE — arquivo mantido")
         sys.exit(1)
+    # dígitos do CPF de candidatos e doadores: só no cofre (privado/cpf6, cifrado no repositório), nunca no arquivo público
+    cpf_privado.cofre()["candidatos"], cpf_privado.cofre()["doadores"] = {}, {}
+    cpf_privado.retirar_tse(saida)
+    cpf_privado.salvar("tse")
     (DADOS / "tse_campanhas.json").write_text(json.dumps({
         "ultimaAtualizacao": _agora_local_cg().strftime("%Y-%m-%dT%H:%M:%S"),
         "fonte": "TSE — Portal de Dados Abertos (prestação de contas eleitorais de candidatos)",

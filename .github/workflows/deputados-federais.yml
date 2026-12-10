@@ -78,6 +78,12 @@ jobs:
           COLETA_SO: deputados-federais
         run: python3 scripts/coletar_dados.py
 
+      - name: Abrir o cofre dos dígitos de CPF (a auditoria cruza sócios e doadores; só em memória)
+        if: steps.reserva.outputs.coletar != 'false'
+        env:
+          ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
+        run: bash scripts/cofre_cpf.sh abrir
+
       - name: Páginas e arquivos que usam as notas dos deputados federais
         if: steps.reserva.outputs.coletar != 'false'
         run: |

@@ -1,0 +1,50 @@
+name: Cofre de CPF — tirar os dígitos dos arquivos públicos
+
+# Uso pontual (disparo manual): tira os 6 dígitos de CPF que ainda estejam em dados/tse_campanhas.json e
+# dados/cnpj_cache.json, guarda no cofre cifrado (cifrado/cpf6-*.tar.gpg) e grava. Decisão do dono, 10/12/2026.
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: coleta-diaria
+  cancel-in-progress: false
+
+jobs:
+  cofre:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Abrir, tirar dos arquivos públicos e fechar o cofre
+        env:
+          ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
+        run: |
+          [ -n "$ARTEFATO_CHAVE" ] || { echo "❌ sem ARTEFATO_CHAVE: nada é feito"; exit 1; }
+          bash scripts/cofre_cpf.sh abrir
+          python3 scripts/cpf_privado.py --retirar
+          for p in tse socios; do bash scripts/cofre_cpf.sh fechar $p; done
+          if ls cofre_novo/*.gpg >/dev/null 2>&1; then mkdir -p cifrado && mv cofre_novo/*.gpg cifrado/; fi
+          # prova de volta: decifra o que vai ser gravado e confere que tem os dígitos
+          rm -rf privado/cpf6 && bash scripts/cofre_cpf.sh abrir
+          python3 - <<'PY'
+          import sys; sys.path.insert(0, "scripts"); import cpf_privado as c
+          d = c.cofre(); n = {k: len(v) for k, v in d.items()}
+          print("🔐 cofre decifrado de volta:", n)
+          sys.exit(0 if c.disponivel() and n["socios"] > 1000 and n["doadores"] > 100 else 1)
+          PY
+      - name: Nenhum fragmento de CPF nos arquivos públicos
+        run: python3 tests/test_cpf.py
+      - name: Gravar
+        run: |
+          git config user.name "Cofre Aberto Bot"
+          git config user.email "bot@cofreabertoms.com.br"
+          git add cifrado/ dados/tse_campanhas.json dados/cnpj_cache.json
+          git diff --staged --quiet && { echo "Sem mudanças"; exit 0; }
+          git commit -m "🔐 Dígitos de CPF fora dos arquivos públicos (cofre cifrado)"
+          for i in 1 2 3 4; do git pull --rebase -q && git push && exit 0; sleep $((i*10)); done
+          exit 1
