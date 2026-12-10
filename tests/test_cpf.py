@@ -31,6 +31,19 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from mascarar_cpf import ambiguo_e_cnpj, nome_do_registro  # noqa: E402
 
 
+def fragmento(k, v):
+    """H: dígitos de CPF (6 ou mais, sem a máscara do Portal) em campo de pessoa. Decisão do dono em 10/12/2026: os dígitos
+    servem só para o cruzamento, em memória ou no cofre cifrado (scripts/cpf_privado.py). De 6 a 11 dígitos (CPF tem
+    11; 12 ou mais é CNPJ, às vezes com dígito faltando na fonte); o CPF inteiro já é pego pelas outras regras."""
+    if "cpf" not in k.lower() or isinstance(v, bool) or not isinstance(v, (str, int)):
+        return False
+    t = str(v).strip()
+    if "*" in t or not re.fullmatch(r"[\d.\-/\s]+", t or "x"):
+        return False
+    d = re.sub(r"\D", "", t)
+    return 6 <= len(d) <= 11
+
+
 def ambiguo_pessoa(v, nome):
     """G: CPF que começa com 0, completado com "000": passa também no dígito do CNPJ. É pessoa se o nome não é de empresa
     nem o da Receita (mesma regra de scripts/mascarar_cpf.py)."""
@@ -129,6 +142,12 @@ def achar(texto, tipo_arq):
             if isinstance(o, dict):
                 nome = nome_do_registro(o)
                 for k, v in o.items():
+                    if fragmento(k, v):
+                        soma(f"H: campo '{k}' com fragmento de CPF (6 ou mais dígitos)")
+                    if k == "doadores" and isinstance(v, dict):  # tse_campanhas: [nome, valor, cpf6, anos]
+                        for x in v.values():
+                            if isinstance(x, list) and len(x) > 2 and isinstance(x[2], (str, int)) and re.fullmatch(r"\d{6,}", str(x[2])):
+                                soma("H: CPF parcial de doador (TSE)")
                     if isinstance(v, str) and eh_chave_doc(k) and ambiguo_pessoa(v, nome):
                         soma(f"G: campo '{k}' com CPF completado por zeros (vale também como CNPJ)")
                     if isinstance(v, (str, int)) and not isinstance(v, bool) and eh_chave_doc(k) and cpf_em_valor(v):
@@ -220,7 +239,10 @@ def autoteste():
     casos += [(f'{{"cnpj":"000{z}","fornecedor":"FULANA DE TAL"}}', "json", True),
               (f'{{"cnpj":"000{z}","fornecedor":"FULANA SA DE TAL"}}', "json", True),
               (f'{{"cnpj":"000{z}","fornecedor":"EMPRESA DE TAL LTDA"}}', "json", False),
-              (f"fornecedor;cnpj\nFULANA DE TAL;000{z}", "csv", True)]
+              (f"fornecedor;cnpj\nFULANA DE TAL;000{z}", "csv", True),
+              ('{"socios":[{"nome":"FULANO","cpf":"123456"}]}', "json", True), ('{"socios":[{"nome":"FULANO","cpf":null}]}', "json", False),
+              ('{"x":{"cpf6":"654321"}}', "json", True), ('{"p":{"doadores":{"FULANO":["Fulano",10.0,"654321",[2022]]}}}', "json", True),
+              ('{"p":{"doadores":{"FULANO":["Fulano",10.0,null,[2022]]}}}', "json", False), ('{"cnpjCpf":"12345678000195"}', "json", False)]
     falhas = [i for i, (t, tp, deve) in enumerate(casos) if bool(achar(t, tp)) != deve]
     return len(casos), falhas
 
