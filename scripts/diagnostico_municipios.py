@@ -483,7 +483,9 @@ def decima_passada():
     empenho do portal (mesmo CNPJ do fornecedor e mesmo valor). Só contagens no log, sem nomes."""
     import unicodedata as ud
     so_dig = lambda t: re.sub(r"\D", "", str(t or ""))
-    for slug, cnpj in (("bonito", "03073673000160"), ("aquidauana", "03452307000111"), ("tres-lagoas", "03184066000177")):
+    entes = {e["municipio"]: e["cnpj"] for e in json.load(open("config/municipios_diag.json", encoding="utf-8"))["entes"]}
+    for slug, nome in (("bonito", "Bonito"), ("aquidauana", "Aquidauana"), ("tres-lagoas", "Três Lagoas")):
+        cnpj = entes[nome]  # CNPJ da prefeitura pela configuração (nunca digitado à mão)
         d = json.load(open(f"dados/prefeituras/{slug}.json", encoding="utf-8"))
         emp = {}
         for x in (d.get("despesas") or {}).get("lista") or []:
