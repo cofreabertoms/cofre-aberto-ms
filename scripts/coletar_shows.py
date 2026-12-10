@@ -77,7 +77,7 @@ def limpa(t):
 
 
 # ------------------------------------------------------------------ leitura do texto
-_PARA = (r"(?=\s*(?:,|;|\.|\*|•|–|-\s|\(|“|\"|$)|\s+(?:para|no|na|nos|nas|durante|em|com|a\s+ser|que|dia|data|evento|previst[oa]|"
+_PARA = (r"(?=\s*(?:,|;|\.|\*|•|–|-\s|-\s*(?:data|dia|local|evento|hor[aá]rio)\b|\(|“|\"|$)|\s+e\s+a\s+realiza|\s+justifica|\s+(?:para|no|na|nos|nas|durante|em|com|a\s+ser|que|dia|data|evento|previst[oa]|"
          r"realizad[oa]|apresenta[cç][aã]o|show|de\s+renome|pela|pelo|junto|acompanhad[oa])\b)")
 _ART = [
     r"(?:apresentad[oa]|realizad[oa])\s+pel[oa]s?\s+(?:cantor[a]?|dupla(?:\s+sertaneja)?|banda|grupo|dj|artista)?\s*[“\"']([^”\"']{2,60})[”\"']",
@@ -87,7 +87,9 @@ _ART = [
     r"artista[s]?\s*:?\s*(?:contrata[cç][aã]o\s+(?:d[oa]s?\s+)?(?:cantor[a]?|dupla|banda|grupo)?\s*)?([A-ZÀ-Ú][^,;\.\*•\(\)“”\"]{1,60}?)" + _PARA,
 ]
 _RUIM = re.compile(r"^(empresa|contrata|presta|servi|show|apresenta|para|um|uma|01|1\b|o |a |de |do |da |renome|nacional|evento|municipal|munic|"
-                   r"fundamenta|teatral|dura[cç][aã]o|durante|previst|m[ií]nimo|musical|art[ií]stic|local|exclusiv|represent|inexig|profission)", re.I)
+                   r"fundamenta|teatral|dura[cç][aã]o|durante|previst|m[ií]nimo|musical|art[ií]stic|local|exclusiv|represent|inexig|profission|data\b)", re.I)
+# 10/12/2026: nome de empresa não é nome de artista (ex.: "MAA PRODUÇÕES ARTISTICA EIRELI")
+_EMPRESA = re.compile(r"\b(eireli|ltda|s/?a|me|epp|produ[cç](?:[oõ]es|ao|ão)|eventos|promo[cç](?:[oõ]es)|cnpj)\b", re.I)
 
 
 def artista(txt):
@@ -95,7 +97,7 @@ def artista(txt):
         for m in re.finditer(p, txt, re.I):
             a = limpa(m.group(1)).strip(" -–:*•\"'“”")
             a = re.sub(r"\s+(e\s+banda|e\s+seus?\s+\w+)$", "", a, flags=re.I) if len(a) > 40 else a
-            if 2 <= len(a) <= 50 and not _RUIM.match(a) and not re.search(r"\d{2}/\d{2}|R\$", a):
+            if 2 <= len(a) <= 50 and not _RUIM.match(a) and not _EMPRESA.search(a) and not re.search(r"\d{2}/\d{2}|R\$", a):
                 return a
     return None
 
