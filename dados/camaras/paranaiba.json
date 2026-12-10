@@ -1,7 +1,7 @@
 {
   "cidade": "Paranaíba",
-  "ultimaAtualizacao": "2026-12-09T00:37:29",
-  "fonte": "Portal Transparência Fiorilli (45.184.83.32:8079) — Dados Abertos — 2026-12-09T00:37:29",
+  "ultimaAtualizacao": "2026-12-10T00:37:32",
+  "fonte": "Portal Transparência Fiorilli (45.184.83.32:8079) — Dados Abertos — 2026-12-10T00:37:32",
   "sistema": "Fiorilli SCPI 9.0",
   "portalOficial": "https://cmparanaiba.ms.gov.br/",
   "temDadosFinanceiros": true,
@@ -1046,13 +1046,13 @@
     }
   ],
   "despesasInstitucionais": {
-    "totalGeral": 11244418.12,
-    "totalNotas": 393,
+    "totalGeral": 11321594.87,
+    "totalNotas": 396,
     "entidadeNosRegistros": [
       "CÂMARA MUNICIPAL DE PARANAÍBA - MS"
     ],
     "porCategoria": {
-      "Vencimentos e Vantagens Fixas — Pessoal Civil": 6960173.07,
+      "Vencimentos e Vantagens Fixas — Pessoal Civil": 7037349.82,
       "Obrigações Patronais": 1374706.03,
       "Diárias — Civil": 973011.62,
       "Outros Serviços de Terceiros — Pessoa Jurídica": 939000.09,
@@ -1340,6 +1340,19 @@
         "empenhado": 60582.76
       },
       {
+        "data": "2026-12-09",
+        "fornecedor": "CAMARA MUNICIPAL DE PARANAIBA",
+        "cnpj": "03.629.284/0001-78",
+        "categoria": "Vencimentos e Vantagens Fixas — Pessoal Civil",
+        "valor": 41807.88,
+        "descricao": "REFERE-SE À EMPENHO PARA PAGAMENTO FECHAMENTO DO 13º SÁLARIO DOS SERVIDORES COMISSIONADO DO LEGISLATIVO MUNICIPAL.",
+        "empenho": "380",
+        "elemento": "11",
+        "natureza": "319011",
+        "pago": 41807.88,
+        "empenhado": 142819.52
+      },
+      {
         "data": "2026-08-10",
         "fornecedor": "BASTOS, CLARO & DUAILIBI ADVOGADOS ASSOCIADOS",
         "cnpj": "08.761.038/0001-99",
@@ -1377,6 +1390,19 @@
         "natureza": "339035",
         "pago": 37573.2,
         "empenhado": 50097.6
+      },
+      {
+        "data": "2026-12-09",
+        "fornecedor": "CAMARA MUNICIPAL DE PARANAIBA",
+        "cnpj": "03.629.284/0001-78",
+        "categoria": "Vencimentos e Vantagens Fixas — Pessoal Civil",
+        "valor": 35368.87,
+        "descricao": "REFERE-SE À EMPENHO PARA PAGAMENTO DO FECHAMENTO DO 13º SÁLARIO DOS ELETIVOS (VEREADORES) DO LEGISLATIVO MUNICIPAL.",
+        "empenho": "381",
+        "elemento": "11",
+        "natureza": "319011",
+        "pago": 35368.87,
+        "empenhado": 67810.47
       },
       {
         "data": "2026-05-04",
@@ -6174,12 +6200,25 @@
         "natureza": "339040",
         "pago": 0.0,
         "empenhado": 398.0
+      },
+      {
+        "data": "2026-12-09",
+        "fornecedor": "CAMARA MUNICIPAL DE PARANAIBA",
+        "cnpj": "03.629.284/0001-78",
+        "categoria": "Vencimentos e Vantagens Fixas — Pessoal Civil",
+        "valor": 0.0,
+        "descricao": "REFERE-SE À EMPENHO PARA PAGAMENTO DO FECHAMANTO DO 13º SÁLARIO DOS SERVIDORES EFETIVOS DO LEGISLATIVO MUNICIPAL.",
+        "empenho": "379",
+        "elemento": "11",
+        "natureza": "319011",
+        "pago": 0.0,
+        "empenhado": 89181.9
       }
     ]
   },
   "notaFinanceiro": "O endpoint de folha de pagamento (subsídio) está indisponível nesta câmara no momento (erro do lado deles). Os valores mostrados são apenas diárias pagas.",
   "naoVerificado": {
     "verbaIndenizatoria": "não verificado: no portal desta câmara não há empenho de indenização (elemento 3.3.90.93) pago a vereador; se a câmara paga verba indenizatória, ela não aparece separada por vereador",
-    "subsidio": "não verificado: a folha de pagamento (subsídio) não respondeu no portal de transparência da câmara (tentativa em 2026-12-09)"
+    "subsidio": "não verificado: a folha de pagamento (subsídio) não respondeu no portal de transparência da câmara (tentativa em 2026-12-10)"
   }
 }
