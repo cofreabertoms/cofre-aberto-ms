@@ -141,7 +141,8 @@ hist = [h for h in (json.loads(l) for l in open(ROOT / "dados/icp_verificacoes.j
 agora = datetime.fromisoformat(icp["geradoEm"])
 # 03/12/2026: prefeituras-ms entra no ICP a partir da 1ª coleta (antes disso, 23 bases)
 _n_bases = 23 + (1 if any((ROOT / "dados" / "prefeituras").glob("*.json")) else 0) \
-    + (1 if (ROOT / "dados" / "camada_basica.json").exists() else 0)  # 10/12/2026: camada-basica (opção C, aprovada pelo dono)
+    + (1 if "camada-basica" in (json.load(open(ROOT / "dados" / "monitoramento.json", encoding="utf-8")).get("fontes") or {}) else 0)
+# 10/12/2026: camada-basica (opção C, aprovada pelo dono) entra quando o monitoramento da mesma coleta a inclui
 check(len(icp["bases"]) == _n_bases, f"{len(icp['bases'])} bases no ICP (esperado {_n_bases})")
 for fid, b in icp["bases"].items():
     hb = [h for h in hist if h.get("base") == fid]
