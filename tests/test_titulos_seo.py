@@ -5,6 +5,7 @@ import json, re, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+SITE_URL = "https://cofreabertoms.com.br"
 J = lambda n: json.load(open(ROOT / "dados" / n, encoding="utf-8"))
 erros, oks = [], 0
 
@@ -97,6 +98,29 @@ if "llms.txt" not in site_txt:
     erros.append("llms.txt fora da lista de publicação (.github/site.txt)")
 if "MIT" in llms.split():
     erros.append("llms.txt cita licença MIT")
+
+# capa (10/12/2026): busca pelo nome — descrição começa por "Cofre Aberto MS" e cabe no resultado; WebSite + Organization
+capa = (ROOT / "index.html").read_text(encoding="utf-8")
+desc_capa = re.search(r'<meta name="description" content="([^"]*)"', capa).group(1)
+if not desc_capa.startswith("Cofre Aberto MS") or len(desc_capa) > 160:
+    erros.append(f"capa: descrição deve começar por \"Cofre Aberto MS\" e ter até 160 caracteres ({len(desc_capa)})")
+else:
+    oks += 1
+g = []
+for bloco in re.findall(r'<script type="application/ld\+json"[^>]*>(.*?)</script>', capa, re.S):
+    j = json.loads(bloco)
+    g += j.get("@graph", [j])
+tipos_capa = {x.get("@type"): x for x in g}
+org, web, sec = tipos_capa.get("Organization") or {}, tipos_capa.get("WebSite") or {}, tipos_capa.get("ItemList") or {}
+if not (org.get("logo") and org.get("sameAs") and web.get("url") and len(sec.get("itemListElement") or []) >= 8):
+    erros.append("capa: dados estruturados sem Organization (logo, sameAs), WebSite ou lista das seções principais")
+else:
+    for it in sec["itemListElement"]:
+        cam = it["url"].replace(SITE_URL, "")
+        alvo = ROOT / cam.strip("/")
+        if not (alvo.is_file() or (alvo / "index.html").is_file()):
+            erros.append(f"capa: seção {it['name']} aponta para página que não existe ({cam})")
+    oks += 1
 
 for x in erros:
     print("❌", x)
