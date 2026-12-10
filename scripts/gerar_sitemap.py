@@ -128,6 +128,15 @@ def main():
         rel = arq.relative_to(ROOT).as_posix()
         lastmod = HOJE if (mud is None or rel in mud or not ant.get(url)) else ant[url]
         entram.append((url, lastmod) + regra(url, sen_ms))
+    # páginas leves de fornecedor (geradas na publicação, fora do repositório): lastmod = data de entrada na lista
+    try:
+        from gerar_fornecedores_leves import urls_leves
+        ja = {e[0] for e in entram}
+        for url, desde in urls_leves():
+            if url not in ja:
+                entram.append((url, ant.get(url) or desde) + regra(url, sen_ms))
+    except FileNotFoundError:
+        pass
     ordem = lambda e: (0 if e[0] in FIXAS else 1, e[0])
     entram.sort(key=ordem)
     xml = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
@@ -135,7 +144,8 @@ def main():
            + "\n</urlset>\n")
     urls = {e[0] for e in entram}
     saiu = sorted(set(ant) - urls)
-    existentes = {u for u, _ in paginas()}
+    existentes = {u for u, _ in paginas()} | urls
+
     motivo = {u: fora.get(u) or ("arquivo removido" if u not in existentes else "sem motivo") for u in saiu}
     if not SAIDA.exists() or SAIDA.read_text(encoding="utf-8") != xml:
         SAIDA.write_text(xml, encoding="utf-8")

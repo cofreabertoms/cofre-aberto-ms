@@ -43,6 +43,8 @@ def montar(destino):
     for f in arquivos:
         (destino / f).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(ROOT / f, destino / f)
+    # páginas leves de fornecedor: geradas aqui, fora do repositório (lista versionada em dados/fornecedores_lista.json)
+    subprocess.run([sys.executable, str(ROOT / "scripts" / "gerar_fornecedores_leves.py"), str(destino)], check=True)
     # toda URL do sitemap tem de existir no site montado
     sm = (destino / "sitemap.xml").read_text(encoding="utf-8")
     sem = []
