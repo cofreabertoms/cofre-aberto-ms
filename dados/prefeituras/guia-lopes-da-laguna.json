@@ -1,19 +1,19 @@
 {
  "cidade": "Guia Lopes da Laguna",
  "ibge": "5004106",
- "ultimaAtualizacao": "2026-12-09T00:41:21",
+ "ultimaAtualizacao": "2026-12-10T00:41:27",
  "sistema": "Fiorilli SCPI",
- "fonte": "Portal de transparência da prefeitura (Fiorilli, 45.171.204.95:8079) — Dados Abertos (VersaoJson) — 2026-12-09",
+ "fonte": "Portal de transparência da prefeitura (Fiorilli, 45.171.204.95:8079) — Dados Abertos (VersaoJson) — 2026-12-10",
  "portalOficial": "http://www.guialopesdalaguna.ms.gov.br/site/",
  "codigoEntidade": "1",
  "entidadeNosRegistros": [
   "PREFEITURA MUN DE GUIA LOPES DA LAGUNA"
  ],
  "despesas": {
-  "totalEmpenhado": 36251646.75,
-  "totalLiquidado": 30572612.91,
-  "totalPago": 28616711.6,
-  "empenhos": 1922,
+  "totalEmpenhado": 36475664.95,
+  "totalLiquidado": 30800483.44,
+  "totalPago": 28852483.14,
+  "empenhos": 1936,
   "empenhadoPorNaturezaMes": {
    "319001": {
     "01": 39200.12,
@@ -98,7 +98,8 @@
     "08": 82713.11,
     "09": 83083.44,
     "10": 22203.45,
-    "11": 57894.27
+    "11": 57894.27,
+    "12": 53105.73
    },
    "329121": {
     "07": 13000.0
@@ -129,7 +130,8 @@
     "08": 27152.5,
     "09": 15559.27,
     "10": 18254.23,
-    "11": 23737.75
+    "11": 23737.75,
+    "12": 2478.63
    },
    "339030": {
     "01": 1718202.03,
@@ -142,7 +144,8 @@
     "08": 103723.26,
     "09": 111978.76,
     "10": 79883.38,
-    "11": 252366.62
+    "11": 252366.62,
+    "12": -245.0
    },
    "339031": {
     "10": 82237.25
@@ -184,7 +187,7 @@
     "09": 69528.77,
     "10": -112026.44,
     "11": -75977.2,
-    "12": -99753.12
+    "12": -97719.8
    },
    "339040": {
     "01": 547108.0,
@@ -199,7 +202,8 @@
     "01": 300000.0,
     "06": 50000.0,
     "08": 30000.0,
-    "09": 40527.49
+    "09": 40527.49,
+    "12": 36645.52
    },
    "339091": {
     "01": 200000.0
@@ -247,7 +251,8 @@
     "08": 63437.32,
     "09": 29484.89,
     "10": 104706.78,
-    "11": 27425.64
+    "11": 27425.64,
+    "12": 130000.0
    },
    "469171": {
     "01": 180000.0,
@@ -260,6 +265,17 @@
    }
   },
   "lista": [
+   {
+    "data": "2026-12-04",
+    "empenho": "41",
+    "natureza": "339039",
+    "fornecedor": "ENERGISA MS- DIST. DE ENERGIA S.A",
+    "documento": "15.413.826/0001-50",
+    "empenhado": -1466.68,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "VALOR QUE SE EMPENHA COM A DESPESAS COM ENERGIA ELETRICA PARA O EXERCICIO DE 2026 DAS UNIDADES CONSUMIDORAS : 10/3039376-3, 10/3372254-7, 10/3407211-6, 10/2872231-2, 10/3108143-3, 10/206433-5, 10/2064"
+   },
    {
     "data": "2026-12-04",
     "empenho": "40",
@@ -306,13 +322,145 @@
    },
    {
     "data": "2026-12-04",
+    "empenho": "1717",
+    "natureza": "339014",
+    "fornecedor": "ROSIANE NOGUEIRA ESCOBAR FERNANDES",
+    "documento": "292.XXX.XXX-64",
+    "empenhado": 1709.4,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "VALOR QUE SE EMPENHA REFERENTE A CUSTEIO DE VIAGEM"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "1716",
+    "natureza": "339014",
+    "fornecedor": "JOSE APARECIDO FERNANDES",
+    "documento": "366.XXX.XXX-87",
+    "empenhado": 256.41,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "VALOR QUE SE EMPENHA REFERENTE A CUSTEIO DE DIARIA"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "1715",
+    "natureza": "339014",
+    "fornecedor": "TCHARLES HENRIQUE CABRAL FERNANDES",
+    "documento": "080.XXX.XXX-95",
+    "empenhado": 512.82,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "VALOR QUE SE EMPENHA REFERENTE A CUSTEIO DE DIARIA"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "1714",
+    "natureza": "339039",
+    "fornecedor": "CAIXA EC. FEDERAL-  MATRIZ",
+    "documento": "00.360.305/0001-04",
+    "empenhado": 200.0,
+    "liquidado": 119.12,
+    "pago": 119.12,
+    "descricao": "TARIFA"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "1713",
+    "natureza": "339039",
+    "fornecedor": "BANCO DO BRASIL S/A",
+    "documento": "00.000.000/0001-91",
+    "empenhado": 3300.0,
+    "liquidado": 3055.53,
+    "pago": 3055.53,
+    "descricao": "TARIFA BANCARIA"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "1712",
+    "natureza": "469071",
+    "fornecedor": "BANCO DO BRASIL S/A",
+    "documento": "00.000.000/0001-91",
+    "empenhado": 2955.66,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "VALOR DA DIVIDA CONTRATUAL BANCO DO BRASIL"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "1711",
+    "natureza": "329021",
+    "fornecedor": "BANCO DO BRASIL S/A",
+    "documento": "00.000.000/0001-91",
+    "empenhado": 53105.73,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "JUROS DA DIVIDA"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "1710",
+    "natureza": "339047",
+    "fornecedor": "MINISTÉRIO DA FAZENDA",
+    "documento": "00.394.460/0001-41",
+    "empenhado": 40145.52,
+    "liquidado": 35205.45,
+    "pago": 35205.45,
+    "descricao": "PASEP"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "1710",
+    "natureza": "339047",
+    "fornecedor": "MINISTÉRIO DA FAZENDA",
+    "documento": "00.394.460/0001-41",
+    "empenhado": -1500.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "PASEP"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "1710",
+    "natureza": "339047",
+    "fornecedor": "MINISTÉRIO DA FAZENDA",
+    "documento": "00.394.460/0001-41",
+    "empenhado": -2000.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "PASEP"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "1709",
+    "natureza": "469071",
+    "fornecedor": "INSS- INSTIT. NACIONAL DO SEGURO SOCIAL",
+    "documento": "29.979.036/0001-40",
+    "empenhado": 63564.3,
+    "liquidado": 63564.3,
+    "pago": 63564.3,
+    "descricao": "parcelamento inss"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "1708",
+    "natureza": "469071",
+    "fornecedor": "INSS- INSTIT. NACIONAL DO SEGURO SOCIAL",
+    "documento": "29.979.036/0001-40",
+    "empenhado": 63480.04,
+    "liquidado": 63480.04,
+    "pago": 63480.04,
+    "descricao": "parcelamento inss"
+   },
+   {
+    "data": "2026-12-04",
     "empenho": "1707",
     "natureza": "339039",
     "fornecedor": "ASSOMASUL - ASSOC.DOS MUN. DE MS.",
     "documento": "15.497.217/0001-26",
     "empenhado": 10589.28,
     "liquidado": 5294.64,
-    "pago": 0.0,
+    "pago": 5294.64,
     "descricao": "VALOR QUE SE EMPENHA COM DESPESAS DE PUBLICAÇÕES AO DIÁRIO OFICIAL PARA O EXERCICIO DE 2026."
    },
    {
@@ -347,6 +495,17 @@
     "liquidado": 27839.07,
     "pago": 1548.0,
     "descricao": "RESCISÃO SERVIDORES DO DEPTO DE ESPORTES"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "1641",
+    "natureza": "339030",
+    "fornecedor": "SIN CARD CARTOES LTDA",
+    "documento": "12.753.920/0001-60",
+    "empenhado": -245.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "VALOR QUE SE EMPENHA COM A CONTRATAÇÃO DE EMPRESA RESPONSÁVEL PELO GERENCIAMENTO NAS DESPESAS EM MANUTENÇÃO PREVENTIVA E CORRETIVA DOS VEICULOS OFICIAIS DO MUNICIPIO DE GUIA LOPES LAGUNA, CONFORME CON"
    },
    {
     "data": "2026-12-04",
@@ -488,7 +647,7 @@
     "documento": "03.403.896/0001-48",
     "empenhado": 891.55,
     "liquidado": 891.55,
-    "pago": 66.86,
+    "pago": 891.55,
     "descricao": "FOLHA DE PAGAMENTO"
    },
    {
@@ -1147,7 +1306,7 @@
     "fornecedor": "SIN CARD CARTOES LTDA",
     "documento": "12.753.920/0001-60",
     "empenhado": 21300.86,
-    "liquidado": 0.0,
+    "liquidado": 5097.69,
     "pago": 0.0,
     "descricao": "VALOR QUE SE EMPENHA COM A CONTRATAÇÃO DE EMPRESA RESPONSÁVEL PELO GERENCIAMENTO NAS DESPESAS EM MANUTENÇÃO PREVENTIVA E CORRETIVA DOS VEICULOS OFICIAIS DO MUNICIPIO DE GUIA LOPES LAGUNA, CONFORME CON"
    },
@@ -1158,7 +1317,7 @@
     "fornecedor": "SIN CARD CARTOES LTDA",
     "documento": "12.753.920/0001-60",
     "empenhado": 70269.3,
-    "liquidado": 0.0,
+    "liquidado": 22349.76,
     "pago": 0.0,
     "descricao": "VALOR QUE SE EMPENHA COM A CONTRATAÇÃO DE EMPRESA RESPONSÁVEL PELO GERENCIAMENTO NAS DESPESAS EM MANUTENÇÃO PREVENTIVA E CORRETIVA DOS VEICULOS OFICIAIS DO MUNICIPIO DE GUIA LOPES LAGUNA, CONFORME CON"
    },
@@ -1213,8 +1372,8 @@
     "fornecedor": "MARCUS VINICIUS DUARTE FERREIRA",
     "documento": "731.XXX.XXX-72",
     "empenhado": 844.95,
-    "liquidado": 0.0,
-    "pago": 0.0,
+    "liquidado": 844.95,
+    "pago": 844.95,
     "descricao": "VALOR QUE SE EMPENHA COM DIÁRIA PARA CUSTEAR DESPESAS COM VIAGEM CONFORME RELATORIO AUTORIZADO EM ANEXO."
    },
    {
@@ -1599,7 +1758,7 @@
     "documento": "14.811.425/0001-95",
     "empenhado": 8166.16,
     "liquidado": 8166.16,
-    "pago": 0.0,
+    "pago": 8166.16,
     "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000098/25 - Ano Mod.: 2025 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 33 - Mod. Formatada: 33 - Aquisição de gêneros alimentício"
    },
    {
@@ -1610,7 +1769,7 @@
     "documento": "06.090.722/0001-60",
     "empenhado": 1515.75,
     "liquidado": 1515.75,
-    "pago": 0.0,
+    "pago": 1515.75,
     "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000033/25 - Ano Mod.: 2025 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 4 - Mod. Formatada: 4 - Aquisição de Gás GLP P-13 e P-45 q"
    },
    {
@@ -1621,7 +1780,7 @@
     "documento": "14.668.308/0001-14",
     "empenhado": 327.0,
     "liquidado": 327.0,
-    "pago": 0.0,
+    "pago": 327.0,
     "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000033/25 - Ano Mod.: 2025 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 4 - Mod. Formatada: 4 - Aquisição de Gás GLP P-13 e P-45 q"
    },
    {
@@ -1632,7 +1791,7 @@
     "documento": "06.090.722/0001-60",
     "empenhado": 1515.75,
     "liquidado": 1515.75,
-    "pago": 0.0,
+    "pago": 1515.75,
     "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000033/25 - Ano Mod.: 2025 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 4 - Mod. Formatada: 4 - Aquisição de Gás GLP P-13 e P-45 q"
    },
    {
@@ -2380,7 +2539,7 @@
     "documento": "14.811.425/0001-95",
     "empenhado": 5275.44,
     "liquidado": 5275.44,
-    "pago": 0.0,
+    "pago": 5275.44,
     "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000098/25 - Ano Mod.: 2025 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 33 - Mod. Formatada: 33 - Aquisição de gêneros alimentício"
    },
    {
@@ -2391,7 +2550,7 @@
     "documento": "14.811.425/0001-95",
     "empenhado": 6598.5,
     "liquidado": 6598.5,
-    "pago": 0.0,
+    "pago": 6598.5,
     "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000098/25 - Ano Mod.: 2025 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 33 - Mod. Formatada: 33 - Aquisição de gêneros alimentício"
    },
    {
@@ -2545,7 +2704,7 @@
     "documento": "14.811.425/0001-95",
     "empenhado": 8663.17,
     "liquidado": 8663.17,
-    "pago": 0.0,
+    "pago": 8663.17,
     "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000098/25 - Ano Mod.: 2025 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 33 - Mod. Formatada: 33 - Aquisição de gêneros alimentício"
    },
    {
@@ -2666,7 +2825,7 @@
     "documento": "06.048.539/0001-05",
     "empenhado": 33828.59,
     "liquidado": 28067.59,
-    "pago": 15187.65,
+    "pago": 28067.59,
     "descricao": "Pedido gerado a partir do resultado da Licitação: 000034/24 - Ano Mod.: 2024 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 16 - Mod. Formatada: 16 - CONTRATAÇÃO DE MEPRESA ESPECIALIZAD NA PRESTAÇÃO DE SE"
    },
    {
@@ -2974,7 +3133,7 @@
     "documento": "00.394.460/0001-41",
     "empenhado": 15000.0,
     "liquidado": 15000.0,
-    "pago": 13907.36,
+    "pago": 14679.22,
     "descricao": "VALOR DE CONTRIBUIÇÃO DEBITADO EM CONTA PASEP"
    },
    {
@@ -4788,8 +4947,8 @@
     "fornecedor": "BANCO DO BRASIL S/A",
     "documento": "00.000.000/0001-91",
     "empenhado": 5000.0,
-    "liquidado": 3812.69,
-    "pago": 3812.69,
+    "liquidado": 3825.96,
+    "pago": 3825.96,
     "descricao": "VALOR QUE SE EMPENHA COM TARIFA BANCARIA"
    },
    {
@@ -10035,7 +10194,7 @@
     "fornecedor": "SH INFORMÁTICA LTDA",
     "documento": "06.048.539/0001-05",
     "empenhado": 270688.88,
-    "liquidado": 224575.96,
+    "liquidado": 244716.38,
     "pago": 89551.95,
     "descricao": "Pedido gerado a partir do resultado da Licitação: 000034/24 - Ano Mod.: 2024 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 16 - Mod. Formatada: 16 - CONTRATAÇÃO DE MEPRESA ESPECIALIZAD NA PRESTAÇÃO DE SE"
    },
@@ -10047,7 +10206,7 @@
     "documento": "06.048.539/0001-05",
     "empenhado": 20000.0,
     "liquidado": 8122.2,
-    "pago": 2892.3,
+    "pago": 8122.2,
     "descricao": "Pedido gerado a partir do resultado da Licitação: 000034/24 - Ano Mod.: 2024 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 16 - Mod. Formatada: 16 - CONTRATAÇÃO DE MEPRESA ESPECIALIZAD NA PRESTAÇÃO DE SE"
    },
    {
@@ -14336,7 +14495,7 @@
     "fornecedor": "CIDEMA-CONSÓRCIO INTERMUNICIPAL",
     "documento": "02.715.410/0001-44",
     "empenhado": 70000.0,
-    "liquidado": 42000.0,
+    "liquidado": 56000.0,
     "pago": 14000.0,
     "descricao": "Pedido gerado a partir do resultado da Licitação: 000014/26 - Ano Mod.: 2026 - Modalidade: DISPENSA - Nº Mod.: 4 - Mod. Formatada: 4 - Transferência de recursos públicos do município de Guia Lopes da"
    },
@@ -19287,7 +19446,7 @@
     "documento": "11.140.400/0001-19",
     "empenhado": 71109.61,
     "liquidado": 64645.1,
-    "pago": 58432.06,
+    "pago": 64645.1,
     "descricao": "Pedido gerado a partir do resultado da Licitação: 000146/23 - Ano Mod.: 2023 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 51 - Mod. Formatada: 51 -  Prestação de serviços de Implantação, Administração e"
    },
    {
@@ -19298,7 +19457,7 @@
     "documento": "11.140.400/0001-19",
     "empenhado": 71109.61,
     "liquidado": 64645.1,
-    "pago": 52219.02,
+    "pago": 58432.06,
     "descricao": "Pedido gerado a partir do resultado da Licitação: 000146/23 - Ano Mod.: 2023 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 51 - Mod. Formatada: 51 -  Prestação de serviços de Implantação, Administração e"
    },
    {
@@ -21405,9 +21564,15 @@
   ]
  },
  "diarias": {
-  "total": 403225.13,
-  "quantidade": 432,
+  "total": 404070.08,
+  "quantidade": 433,
   "lista": [
+   {
+    "data": "2026-12-04",
+    "favorecido": null,
+    "cargo": "VEREADOR",
+    "valor": 844.95
+   },
    {
     "data": "2026-11-30",
     "favorecido": null,
@@ -24023,7 +24188,7 @@
  "outrasEntidadesExecutivo": {
   "2": {
    "nome": "FUNDO MUNICIPAL DE SAÚDE DE G.L.L/MS",
-   "empenhos": 1530,
+   "empenhos": 1534,
    "empenhadoPorNaturezaMes": {
     "319011": {
      "01": 712510.73,
@@ -24114,7 +24279,7 @@
      "09": 53056.97,
      "10": 49548.25,
      "11": 87122.14,
-     "12": 2478.63
+     "12": 12735.03
     },
     "339030": {
      "01": 906000.46,
@@ -24217,7 +24382,7 @@
   },
   "4": {
    "nome": "FUNDO MUNICIPAL DE ASSISTÊNCIA SOCIAL DE G.L.L",
-   "empenhos": 458,
+   "empenhos": 460,
    "empenhadoPorNaturezaMes": {
     "319011": {
      "03": 88459.02,
@@ -24275,7 +24440,8 @@
      "08": 5734.86,
      "09": 49339.05,
      "10": 14093.78,
-     "11": 27576.38
+     "11": 27576.38,
+     "12": 5811.1
     },
     "339032": {
      "10": 5685.2
@@ -24393,7 +24559,7 @@
   }
  },
  "naoVerificado": {
-  "folha": "não verificado: o portal de transparência da prefeitura não publica a folha de pagamento de 2026 (a consulta volta vazia ou com erro em todos os meses; tentativa em 2026-12-09)"
+  "folha": "não verificado: o portal de transparência da prefeitura não publica a folha de pagamento de 2026 (a consulta volta vazia ou com erro em todos os meses; tentativa em 2026-12-10)"
  },
  "avisos": []
 }
