@@ -9,6 +9,10 @@ on:
       urls:
         description: 'URLs separadas por espaço'
         required: true
+      cheio:
+        description: 'Opcional: regex das chamadas cujo corpo sai inteiro no log (até 20 mil caracteres)'
+        required: false
+        default: ''
 
 permissions:
   contents: read
@@ -26,4 +30,5 @@ jobs:
       - name: Diagnóstico (só leitura)
         env:
           URLS: ${{ inputs.urls }}
+          CHEIO: ${{ inputs.cheio }}
         run: python3 -u scripts/diagnostico_xhr.py
