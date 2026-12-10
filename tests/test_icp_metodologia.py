@@ -14,7 +14,7 @@ Cenários sintéticos (scripts/icp_metodologia.py):
   · divergência reduz a precisão (≤ 40) e o limite estatístico
   · um único teste aprovado não vale integridade 100
 Regressão com as 23 bases publicadas (dados/icp.json):
-  · nota 2.0 reproduzida a partir das dimensões, cobertura e nível; nota geral com as 23 bases (24 com prefeituras-ms, depois da 1ª coleta)
+  · nota 2.0 reproduzida a partir das dimensões, cobertura e nível; nota geral com as 23 bases (+ prefeituras-ms depois da 1ª coleta, + camada-basica desde 10/12/2026)
   · cobertura reconstruída de forma independente a partir do histórico permanente das conferências
   · nível de evidência recalculado; verde só com nível ≥ 3; nenhuma base sem conferência acima de 70
   · histórico das notas: o retrato da metodologia 1.0 está preservado e nenhuma linha antiga foi apagada
@@ -140,7 +140,8 @@ hist = [h for h in (json.loads(l) for l in open(ROOT / "dados/icp_verificacoes.j
         if str(h.get("coletaRunId")) not in _inv]  # mesma regra do ICP: execuções inválidas ficam fora (25/11/2026)
 agora = datetime.fromisoformat(icp["geradoEm"])
 # 03/12/2026: prefeituras-ms entra no ICP a partir da 1ª coleta (antes disso, 23 bases)
-_n_bases = 23 + (1 if any((ROOT / "dados" / "prefeituras").glob("*.json")) else 0)
+_n_bases = 23 + (1 if any((ROOT / "dados" / "prefeituras").glob("*.json")) else 0) \
+    + (1 if (ROOT / "dados" / "camada_basica.json").exists() else 0)  # 10/12/2026: camada-basica (opção C, aprovada pelo dono)
 check(len(icp["bases"]) == _n_bases, f"{len(icp['bases'])} bases no ICP (esperado {_n_bases})")
 for fid, b in icp["bases"].items():
     hb = [h for h in hist if h.get("base") == fid]
