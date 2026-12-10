@@ -1,4 +1,4 @@
-name: Diagnóstico Betha Cloud (só leitura)
+name: Diagnóstico Betha Cloud e Quality (só leitura)
 
 # Manual: confirma a entidade de cada portal Betha (nome e IBGE devolvidos pelo próprio portal) e resume as consultas
 # de dados (contagem e total por ano, nomes dos campos), sem gravar nada. Ver scripts/betha_transparencia.py.
@@ -6,7 +6,11 @@ on:
   workflow_dispatch:
     inputs:
       portais:
-        description: 'HASH:IBGE separados por espaço (HASH = o que vem depois de transparencia.betha.cloud/#/)'
+        description: 'Betha: HASH:IBGE (o que vem depois de transparencia.betha.cloud/#/); Quality: slug da entidade (ex.: camara_municipal_de_miranda). Separados por espaço'
+        required: true
+      leitor:
+        description: 'betha ou quality'
+        default: 'betha'
         required: true
 
 permissions:
@@ -25,4 +29,5 @@ jobs:
       - name: Diagnóstico (só leitura)
         env:
           PORTAIS: ${{ inputs.portais }}
-        run: python3 -u scripts/betha_transparencia.py --resumo $PORTAIS
+          LEITOR: ${{ inputs.leitor }}
+        run: python3 -u scripts/${LEITOR}_transparencia.py --resumo $PORTAIS
