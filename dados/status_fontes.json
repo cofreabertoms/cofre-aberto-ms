@@ -1,10 +1,10 @@
 {
- "geradoEm": "2026-12-10T03:56:18",
+ "geradoEm": "2026-12-10T19:08:47",
  "fontes": {
   "camara": {
    "fonte": "Portal da Transparência da Câmara Municipal de Campo Grande (SCPI Fiorilli)",
    "url": "http://45.225.6.93:8079/transparencia/",
-   "coleta": "2026-12-10T02:03:45",
+   "coleta": "2026-12-10T17:25:40",
    "dadoMaisRecente": "verba indenizatória até set/2026",
    "nivel": "ok",
    "mensagem": null
@@ -76,7 +76,7 @@
   "auditoria": {
    "fonte": "Cruzamento das bases do site com a Receita Federal (BrasilAPI / Minha Receita), o TSE e a folha do Estado",
    "url": "https://brasilapi.com.br/docs#tag/CNPJ",
-   "coleta": "2026-12-10T03:56:17",
+   "coleta": "2026-12-10T19:08:46",
    "dadoMaisRecente": "5066 empresas checadas na Receita",
    "nivel": "ok",
    "mensagem": null
@@ -185,6 +185,14 @@
    "nivel": "ok",
    "mensagem": null
   },
+  "camada-basica": {
+   "fonte": "TSE, Tesouro Nacional (SICONFI) e PNCP",
+   "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt",
+   "coleta": "2026-12-10",
+   "dadoMaisRecente": "SICONFI até 10/2026",
+   "nivel": "ok",
+   "mensagem": null
+  },
   "judiciario": {
    "fonte": "Anexo VIII (Res. CNJ 102/2009) — portais do TRT24 e TRE-MS; TJMS via DadosJusBr",
    "url": "https://dadosjusbr.org/",
@@ -204,7 +212,7 @@
   "conexoes": {
    "fonte": "Cruzamento das notas fiscais de todas as fontes acima",
    "url": null,
-   "coleta": "2026-12-10T03:56:12",
+   "coleta": "2026-12-10T19:08:43",
    "dadoMaisRecente": "gerado a cada coleta",
    "nivel": "ok",
    "mensagem": null
@@ -212,7 +220,7 @@
   "evolucao": {
    "fonte": "Notas fiscais das fontes acima + histórico do ano anterior",
    "url": null,
-   "coleta": "2026-12-10T03:56:12",
+   "coleta": "2026-12-10T19:08:43",
    "dadoMaisRecente": "gerado a cada coleta",
    "nivel": "ok",
    "mensagem": null
