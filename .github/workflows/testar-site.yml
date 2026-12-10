@@ -137,6 +137,9 @@ jobs:
       - name: Títulos das perguntas e do STF com o número dos dados e a fonte
         run: python3 tests/test_titulos_seo.py
 
+      - name: Páginas "Quanto ganha o prefeito de <cidade>" (valor e fonte da folha; fora quem não tem valor na folha mais recente)
+        run: python3 tests/test_paginas_alcance.py
+
       - name: Prefeituras do interior — páginas, diárias sem nome de servidor e trava da consolidada (sem rede)
         run: pip install -q requests && python3 tests/test_prefeituras_ms.py
 

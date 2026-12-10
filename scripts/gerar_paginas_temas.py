@@ -86,7 +86,7 @@ def links_relacionados(atual):
     return "<h2>Veja também</h2><div class='relacionadas'>" + "".join(f"<div><a href='{u}'>{e(t)}</a></div>" for u, t in itens) + "</div>"
 
 
-def pagina(url, titulo, descricao, h1, corpo, jsonld=None, migalha=None):
+def pagina(url, titulo, descricao, h1, corpo, jsonld=None, migalha=None, com_cartao=True):
     ld = jsonld or {"@context": "https://schema.org", "@type": "WebPage", "name": h1, "url": SITE + url,
                     "dateModified": HOJE.isoformat(), "inLanguage": "pt-BR"}
     trilha = f"<a href='/'>Início</a> / {migalha + ' / ' if migalha else ''}{e(h1)}"
@@ -102,7 +102,8 @@ def pagina(url, titulo, descricao, h1, corpo, jsonld=None, migalha=None):
         m = re.search(r"(R\$\s?[\d.]+(?:,\d{2})?)\s+([^,.;:]{2,40}?)(?=\s+e\s|[,.;:]|$)", limpa(rsp.group(1))) if rsp else None
         if m:
             num, rot = m.group(1), m.group(2)
-    img = cartao("tema-" + (url.strip("/").replace("/", "-") or "inicio"), h1,
+    # 10/12/2026: com_cartao=False usa a imagem padrão do site (evita centenas de JPGs nas páginas de cada artista)
+    img = None if not com_cartao else cartao("tema-" + (url.strip("/").replace("/", "-") or "inicio"), h1,
                  "Pergunta respondida com dados oficiais" if url.startswith("/perguntas/") and url != "/perguntas/" else "Mato Grosso do Sul",
                  num, rot)
     html = cabecalho(titulo, descricao, url, img, ld, tipo="article").replace("</style>", CSS_TEMA + "</style>", 1)
@@ -940,6 +941,82 @@ MESES_FOLHA = {"janeiro": 1, "fevereiro": 2, "março": 3, "marco": 3, "abril": 4
                "setembro": 9, "outubro": 10, "novembro": 11, "dezembro": 12}
 
 
+MESES_NOME = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"]
+
+
+def valor_folha(meses_vals):
+    """{mês: valor} → (texto do valor, rótulo, faixa?). Valor mais frequente quando aparece em pelo menos metade dos meses;
+    senão a faixa (mín.–máx.), sem escolher um valor que a folha não confirma."""
+    from collections import Counter
+    vals = [round(v, 2) for v in meses_vals.values() if v and v > 0]
+    if not vals:
+        return None
+    v, n = Counter(vals).most_common(1)[0]
+    if n * 2 >= len(vals):
+        return brl(v), f"valor bruto em {n} de {len(vals)} meses da folha de {ANO}", False
+    return f"de {brl(min(vals))} a {brl(max(vals))}", f"valor bruto que varia mês a mês na folha de {ANO}", True
+
+
+def perguntas_prefeitos():
+    """10/12/2026 (aprovado pelo dono em 04/12): "Quanto ganha o prefeito de <cidade>?" com a folha da prefeitura (coleta
+    prefeituras-ms). Fica de fora a prefeitura sem prefeito com valor na folha mais recente (ex.: Pedro Gomes, com R$ 0,00;
+    Coxim, sem o prefeito na folha). Aviso quando a folha mais recente é antiga (Aral Moreira, agosto)."""
+    out = []
+    pasta = DADOS / "prefeituras"
+    for arq in sorted(pasta.glob("*.json")) if pasta.exists() else []:
+        c = carregar(f"prefeituras/{arq.name}") or {}
+        cidade_, sl = c.get("cidade"), arq.stem
+        pv = ((c.get("folha") or {}).get("prefeitoVice")) or {}
+        if not cidade_ or not pv:
+            continue
+        meses = sorted(pv, key=lambda m: int(m))
+        ult = meses[-1]
+        eh_vice = lambda x: "VICE" in str(x.get("cargo") or "").upper()
+        pref_ult = [x for x in pv[ult] if not eh_vice(x) and (x.get("proventos") or 0) > 0]
+        if not pref_ult:
+            continue  # prefeito sem valor (ou fora) da folha mais recente: não confirmado, fica de fora
+        nome_pref = pref_ult[0].get("nome") or ""
+        vals_p = {m: x["proventos"] for m in meses for x in pv[m] if not eh_vice(x) and x.get("nome") == nome_pref}
+        vals_v = {m: x["proventos"] for m in meses for x in pv[m] if eh_vice(x)}
+        vp = valor_folha(vals_p)
+        if not vp:
+            continue
+        vv = valor_folha(vals_v)
+        mes_ult = MESES_NOME[int(ult) - 1]
+        coleta = data_br((c.get("ultimaAtualizacao") or "")[:10])
+        fonte = f"folha de pagamento da Prefeitura Municipal de {cidade_}, portal de transparência; dados de {coleta}"
+        nome_t = " ".join(w if len(w) <= 2 or w.lower() in ("da", "de", "do", "das", "dos") else w.capitalize() for w in nome_pref.lower().split())
+        r = (f"Em {ANO}, o salário bruto de prefeito de {cidade_} ({nome_t}) é {vp[0]} por mês ({vp[1]}; fonte: {fonte}).")
+        if vp[2]:
+            r += " A folha não diz o motivo da diferença entre os meses (13º, férias ou outras verbas), então o site mostra os valores como o portal publica."
+        if vv:
+            r += f" O salário bruto de vice-prefeito é {vv[0]} ({vv[1]})."
+        elif vals_v:
+            r += " O cargo de vice-prefeito aparece na folha com R$ 0,00 (motivo não informado pela fonte)."
+        aviso = ""
+        mes_coleta = int((c.get("ultimaAtualizacao") or "0000-12")[5:7] or 12)
+        if mes_coleta - int(ult) >= 2:  # folha com mais de um mês de atraso em relação à coleta
+            aviso = (f"<p class='aviso'><b>Folha mais recente: {mes_ult}.</b> O portal da prefeitura não publicou a folha dos meses seguintes "
+                     f"até a coleta de {coleta}.</p>")
+        linhas = []
+        for m in meses:
+            p_ = next((x for x in pv[m] if not eh_vice(x)), None)
+            v_ = next((x for x in pv[m] if eh_vice(x)), None)
+            linhas.append(f"<tr><td>{MESES_NOME[int(m) - 1].capitalize()}</td><td class='num'>{brl(p_['proventos']) if p_ else '—'}</td>"
+                          f"<td class='num'>{brl(v_['proventos']) if v_ else '—'}</td></tr>")
+        corpo = (f"<div class='resposta'>{e(r)}</div>{aviso}<h2>Prefeito e vice na folha de {ANO}, mês a mês</h2>"
+                 + tabela(["Mês", "#Prefeito (bruto)", "#Vice-prefeito (bruto)"], linhas)
+                 + "<p>Valor bruto (proventos) de cada mês, como a folha publicada pela prefeitura traz. Pode incluir 13º, férias e "
+                   "outras verbas do mês.</p>"
+                 + f"<p><a href='/prefeitura-municipal/{sl}/'>Gastos da Prefeitura de {e(cidade_)} →</a> · "
+                   f"<a href='/municipio/{sl}/'>{e(cidade_)}: emendas e transferências →</a></p>")
+        out.append((f"quanto-ganha-o-prefeito-de-{sl}", f"Quanto ganha o prefeito de {cidade_}?", r, corpo, "pg-municipios",
+                    f"Salário bruto de prefeito de {cidade_} (MS) em {ANO}: {vp[0]} por mês, segundo a folha da prefeitura. "
+                    f"Fonte: portal de transparência da Prefeitura Municipal.",
+                    f"Quanto ganha o prefeito de {cidade_} em {ANO}: {vp[0]} | Cofre Aberto MS"))
+    return out
+
+
 def perguntas_cidades():
     """04/12/2026 (SEO, aprovado pelo dono): "Quanto ganha um vereador de <cidade>?" só onde o subsídio está confirmado na folha
     da câmara (subsidioMensal com referenciaFolha, sem "não verificado"). Avisos: fonte fora do ar (folha antiga), parte dos
@@ -1020,6 +1097,7 @@ def main():
     temas = [t for t in (tema_apoie(), tema_termometro(), tema_votacoes(), tema_governo(), tema_prefeitura(), tema_supersalarios(), tema_teto_stf(), tema_presidencia(), tema_auditoria(), tema_emendas(), tema_shows(), tema_obras(), tema_publicidade(), tema_entidades(), tema_arrecadacao()) if t]
     pergs = perguntas()
     cidades = perguntas_cidades()  # 04/12/2026: vereador de cada cidade (só subsídio confirmado na folha)
+    prefeitos = perguntas_prefeitos()  # 10/12/2026: prefeito de cada cidade do interior (folha da prefeitura)
     # Apoie desligado (apoie: false em apoie-config.js): a página continua existindo, mas sai dos "Veja também" (e do sitemap, em gerar_sitemap.py)
     apoie_on = apoie_config()[0]
     TEMAS[:] = [(u, h1) for u, _, _, h1, _ in temas if apoie_on or u != "/apoie/"]
@@ -1031,7 +1109,7 @@ def main():
     for url, tit, desc, h1, corpo in paginas_institucionais():  # não entram no "Veja também"
         html = pagina(url, tit, desc, h1, corpo).replace("com dados de fontes oficiais.", "— versão em vigor.")
         paginas.append((url, html))
-    for s, p, r, corpo, aba, desc, *tit in pergs + cidades:
+    for s, p, r, corpo, aba, desc, *tit in pergs + cidades + prefeitos:
         url = f"/perguntas/{s}/"
         corpo += "<p>" + painel(aba) + "</p>"
         # regra de SEO (28/11/2026): title com o cargo + o número + o ano, quando a pergunta tem um número
@@ -1045,7 +1123,10 @@ def main():
         f"<a class='mais' href='/vereadores-campo-grande.html'>Ver a resposta completa →</a></div>" for p, r in VEREADOR_CG) + ((
         "<h2>Quanto ganha um vereador no interior de MS</h2><p>Só as cidades em que o subsídio está confirmado na folha publicada pela câmara.</p>"
         "<div class='lista-cidades'>" + " · ".join(f"<a href='/perguntas/{s}/'>{e(p.replace('Quanto ganha um vereador de ', '').rstrip('?'))}</a>"
-                                                  for s, p, *x in cidades if len(x) < 6) + "</div>") if cidades else "")
+                                                  for s, p, *x in cidades if len(x) < 6) + "</div>") if cidades else "") + ((
+        "<h2>Quanto ganha o prefeito no interior de MS</h2><p>Pela folha de pagamento publicada por cada prefeitura.</p>"
+        "<div class='lista-cidades'>" + " · ".join(f"<a href='/perguntas/{s}/'>{e(p.replace('Quanto ganha o prefeito de ', '').rstrip('?'))}</a>"
+                                                  for s, p, *_ in prefeitos) + "</div>") if prefeitos else "")
     teto = carregar("supersalarios.json").get("teto")
     sal_est = float(((carregar("deputados_estaduais_ms.json").get("vereadores") or [{}])[0]).get("salarioBase") or 0)
     tit_idx = (f"Quanto ganham deputados, senadores e governador de MS em {ANO} | Cofre Aberto MS")
