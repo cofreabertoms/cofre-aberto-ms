@@ -846,6 +846,9 @@ jobs:
       - name: Gerar uma página por empresa (+ sitemap)
         run: python3 scripts/gerar_paginas_empresas.py || echo "⚠️ gerar_paginas_empresas.py falhou — páginas anteriores mantidas"
 
+      - name: Lista de fornecedores com página leve (só cresce; as páginas são geradas na publicação)
+        run: python3 scripts/gerar_fornecedores_leves.py --lista || echo "⚠️ gerar_fornecedores_leves.py --lista falhou — lista anterior mantida"
+
       - name: Gerar uma página por órgão (+ sitemap)
         run: python3 scripts/gerar_paginas_orgaos.py || echo "⚠️ gerar_paginas_orgaos.py falhou — páginas anteriores mantidas"
 

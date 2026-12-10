@@ -40,7 +40,17 @@ def arquivo(u):
     return ROOT / p / "index.html" if (p == "" or p.endswith("/")) else ROOT / p
 
 
+try:  # páginas leves de fornecedor: geradas na publicação, fora do repositório (scripts/gerar_fornecedores_leves.py)
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from gerar_fornecedores_leves import urls_leves
+    LEVES = {u for u, _ in urls_leves()}
+except Exception:
+    LEVES = set()
+
+
 def motivo(u):
+    if u in LEVES:
+        return None
     a = arquivo(u)
     if not a.exists():
         return "arquivo removido"
