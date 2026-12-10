@@ -135,6 +135,11 @@ def mesmo_cpf(c11, fornecedor):
 MASCARA_DE = {}
 
 
+def _add(alvos, k, v, c):
+    alvos.add((k, str(v)))
+    MASCARA_DE[(k, str(v))] = c
+
+
 def alvos_json(o, alvos):
     """Percorre o JSON e junta os pares (chave, valor) que são CPF de pessoa."""
     if isinstance(o, dict):
@@ -148,14 +153,13 @@ def alvos_json(o, alvos):
             if not c:
                 continue
             if chave_pessoa(k):
-                alvos.add((k, str(v)))
-                MASCARA_DE[(k, str(v))] = c
+                _add(alvos, k, v, c)
             elif kl in NUMERO_DOC:
                 outros = [x for x in forn if x != k]
                 if not outros or any(mesmo_cpf(c, o[x]) for x in outros):
-                    alvos.add((k, str(v)))
+                    _add(alvos, k, v, c)
             elif kl.startswith("documento") and "numero" not in kl:
-                alvos.add((k, str(v)))
+                _add(alvos, k, v, c)
         for v in o.values():
             alvos_json(v, alvos)
     elif isinstance(o, list):
@@ -168,7 +172,11 @@ def troca_pares(texto, alvos):
     def f(m):
         k, v = m.group(2), m.group(3) if m.group(3) is not None else m.group(4)
         if (k, v) in alvos:
-            return f'{m.group(1)}"{mascara(MASCARA_DE.get((k, v)) or cpf_do_valor(v))}"'
+            c = MASCARA_DE.get((k, v)) or cpf_do_valor(v)
+            if not c:  # decidido como CPF pelo nome do registro (caso "0000..."): os 11 dígitos finais
+                d = re.sub(r"\D", "", v)
+                c = d[3:] if len(d) == 14 else d
+            return f'{m.group(1)}"{mascara(c)}"'
         return m.group(0)
     return PAR.sub(f, texto)
 
