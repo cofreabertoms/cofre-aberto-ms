@@ -354,11 +354,30 @@ def main():
                      f"<td class='num'>{brl(p['empenhado'])}</td><td>{e(r_conf(p))}</td><td>{e(rot.get(p['rpps'], p['rpps']) if p['rpps'] else '—')}</td></tr>"
                      for p in paginas)
     feitas = {p["slug"] for p in paginas}
+    # 10/12/2026: grupo "Só dados básicos" com o motivo de ainda não haver o detalhado (como no índice das câmaras)
+    from gerar_paginas_municipios import slug as _slug
+    cfg_sl = {_slug(c["cidade"]): c for c in cfg}
+    try:
+        from pathlib import Path as _P
+        betha = {_slug(x.get("cidade") or "") for x in (jload(_P(__file__).resolve().parent.parent / "config" / "betha_portais.json").get("portais") or [])
+                 if x.get("tipo") == "prefeitura"}
+    except Exception:
+        betha = set()
+
+    def motivo_pref(sl_):
+        st_ = status.get(sl_) or {}
+        if st_.get("situacao") in ("fora_do_ar", "sem_resposta"):
+            return {"fora_do_ar": "fonte fora do ar desde ", "sem_resposta": "sem resposta desde "}[st_["situacao"]] + data_br((st_.get("semRespostaDesde") or "")[:10])
+        if sl_ in cfg_sl:
+            return "portal Fiorilli identificado; aguardando a primeira coleta"
+        if sl_ in betha:
+            return "sistema Betha ainda não coletado pelo site"
+        return "portal da prefeitura ainda não coletado"
+    linhas_b = ""
     for b in basicas:
         feitas.add(b["slug"])
-        linhas += (f"<tr data-n='{e(chave(b['nome']).lower())}'><td><a href='/prefeitura-municipal/{b['slug']}/'>{e(b['nome'])}</a> "
-                   f"<span class='status nao'>dados básicos</span></td><td class='num'>—</td><td colspan='2'>só fontes nacionais (TSE, SICONFI, PNCP)</td></tr>")
-    from gerar_paginas_municipios import slug as _slug
+        linhas_b += (f"<tr data-n='{e(chave(b['nome']).lower())}'><td><a href='/prefeitura-municipal/{b['slug']}/'>{e(b['nome'])}</a></td>"
+                     f"<td>TSE, SICONFI e PNCP</td><td>{e(motivo_pref(b['slug']))}</td></tr>")
     for c in sorted(cfg, key=lambda c: chave(c["cidade"])):
         sl = _slug(c["cidade"])
         if sl in feitas:
@@ -366,8 +385,8 @@ def main():
         s = status.get(sl) or {}
         mot = ({"fora_do_ar": "fonte fora do ar desde ", "sem_resposta": "sem resposta desde "}.get(s.get("situacao"), "")
                + data_br((s.get("semRespostaDesde") or "")[:10])) if s.get("situacao") in ("fora_do_ar", "sem_resposta") else "aguardando a primeira coleta"
-        linhas += (f"<tr data-n='{e(chave(c['cidade']).lower())}'><td>{e(c['cidade'])} <span class='status nao'>sem dados</span></td>"
-                   f"<td class='num'>—</td><td colspan='2'>{e(mot)}; os dados entram quando o portal responder</td></tr>")
+        linhas_b += (f"<tr data-n='{e(chave(c['cidade']).lower())}'><td>{e(c['cidade'])}</td><td>—</td>"
+                     f"<td>{e(mot)}; os dados entram quando o portal responder</td></tr>")
     idx = cabecalho(f"Prefeituras de MS: {len(paginas)} prefeituras do interior com gastos coletados em {ANO} | Cofre Aberto MS",
                     f"Empenhos, folha, diárias e a conferência com o Tesouro Nacional de {len(paginas)} prefeituras do interior de MS.",
                     "/prefeitura-municipal/", None, {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Prefeituras de MS",
@@ -378,8 +397,15 @@ def main():
 prefeitura ao Tesouro (SICONFI). É uma conferência de totais, não de cada empenho. Confere: {cont['confere']} · diverge: {cont['diverge']} ·
 não verificado: {cont['não verificado']}. Quando diverge, o site mostra os dois números e reproduz o portal.</p>
 <input class="busca" type="search" placeholder="buscar cidade…" oninput="var q=this.value.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z]/g,'');document.querySelectorAll('.lst tbody tr').forEach(function(t){{t.style.display=t.dataset.n.indexOf(q)>-1?'':'none'}})">
+<section class="grupo-pref" id="detalhados"><h2>Dados detalhados ({len(paginas)})</h2>
+<p>Portal da prefeitura coletado (empenhos, folha em totais e diárias), mais os dados básicos das fontes nacionais.</p>
 <div class='tabela-wrap'><table class='lst'><thead><tr><th>Prefeitura</th><th class='num'>Empenhado em {ANO}</th><th>Tesouro (Executivo)</th><th>Previdência própria</th></tr></thead>
-<tbody>{linhas}</tbody></table></div></article>""" + RODAPE
+<tbody>{linhas}</tbody></table></div></section>
+<section class="grupo-pref" id="so-basicos"><h2>Só dados básicos ({linhas_b.count("<tr ")})</h2>
+<p>Prefeito eleito (TSE), despesa e pessoal (Tesouro Nacional, SICONFI) e contratos no PNCP. Clique no nome para ver. Ao lado, o motivo de
+ainda não haver os dados detalhados do portal da prefeitura.</p>
+<div class='tabela-wrap'><table class='lst'><thead><tr><th>Prefeitura</th><th>Dados básicos</th><th>Por que ainda não há o detalhado</th></tr></thead>
+<tbody>{linhas_b}</tbody></table></div></section></article>""" + RODAPE
     escreve_se_mudou(PASTA / "index.html", idx)
     print(f"✅ {len(paginas)} páginas de prefeitura com dados detalhados + {len(basicas)} só com dados básicos + índice /prefeitura-municipal/ — confere {cont['confere']}, diverge {cont['diverge']}, "
           f"não verificado {cont['não verificado']}")
