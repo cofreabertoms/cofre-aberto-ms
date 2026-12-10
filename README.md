@@ -185,6 +185,6 @@ cofre-aberto-ms/
 
 ## Licença
 
-Dados públicos. Código sob licença MIT.
+Dados sob CC BY 4.0. Código, layout e textos com todos os direitos reservados — veja LICENSE.md.
 
 Desenvolvido com ❤️ para a transparência pública de Mato Grosso do Sul.
