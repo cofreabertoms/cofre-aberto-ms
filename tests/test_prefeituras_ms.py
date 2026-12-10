@@ -33,6 +33,17 @@ check("consolidada: fundo com empenho e não lido sai com o nome e o código", e
       and "código 15" in faltam[0], faltam)
 
 
+# 10/12/2026: entidade que a consulta por código não devolve é lida das linhas da consolidada (mesma fonte)
+_out = {"4": {"nome": "FUNDO MUNICIPAL DE SAUDE"}}
+f3, e3 = cp.entidades_nao_lidas("x", "1", ["PREFEITURA MUNICIPAL DE TESTE"], _out, completar=True,
+                                ler=lambda: [{"EMPRESA": "1", "NOMEEMPRESA": "PREFEITURA MUNICIPAL DE TESTE", "EMPENHADO": "10,00"},
+                                             {"EMPRESA": "15", "NOMEEMPRESA": "FUNDO MUNICIPAL DO TURISMO - FUNTUR", "EMPENHADO": "8.200,00",
+                                              "DATAE": "15/03/2026", "CATEGORIA": "3", "GRUPONATUREZA": "3", "MODALIDADE": "90", "ELEMENTO": "39"},
+                                             {"EMPRESA": "3", "NOMEEMPRESA": "CAMARA MUNICIPAL DE TESTE", "EMPENHADO": "99,00"}])
+check("consolidada completa: fundo com erro na consulta por código entra pelas linhas da consolidada, com a origem",
+      e3 is None and "15" in _out and _out["15"].get("origem") and "3" not in _out, (f3, _out))
+
+
 def _falha():
     raise RuntimeError("fora")
 
