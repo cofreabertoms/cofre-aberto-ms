@@ -44,16 +44,19 @@ def get(url, params, tent=5):
     return None
 
 
-def cnpj_camara(cidade):
-    """CNPJ da câmara pela busca do PNCP, confirmado pelo nome do órgão e pela UF."""
+def cnpj_camara(cidade, ibge):
+    """CNPJ da câmara pelo cadastro de órgãos do PNCP (busca pelo nome), aceito só com: razão social igual a "CÂMARA
+    MUNICIPAL DE <cidade>", Poder Legislativo municipal e uma unidade do órgão com o código IBGE do município."""
     alvo = sa(f"CAMARA MUNICIPAL DE {cidade}")
-    for tipo in ("contrato", "edital"):
-        j = get("https://pncp.gov.br/api/search/", {"q": f"camara municipal de {cidade}", "tipos_documento": tipo, "ordenacao": "-data",
-                                                    "pagina": 1, "tam_pagina": 50, "status": "todos"})
-        for it in (j or {}).get("items") or []:
-            nome, uf = sa(it.get("orgao_nome")), (it.get("uf") or "").upper()
-            if uf == "MS" and (nome == alvo or nome.replace("CAMARA MUNICIPAL DE VEREADORES DE", "CAMARA MUNICIPAL DE") == alvo):
-                return re.sub(r"\D", "", it.get("orgao_cnpj") or ""), it.get("orgao_nome")
+    for nome in (f"camara municipal de {cidade}", f"camara municipal de {sa(cidade).lower()}"):
+        lst = get("https://pncp.gov.br/api/pncp/v1/orgaos/", {"razaoSocial": nome}) or []
+        for o in lst if isinstance(lst, list) else []:
+            if sa(o.get("razaoSocial")) != alvo or o.get("poderId") != "L" or o.get("esferaId") != "M":
+                continue
+            cnpj = re.sub(r"\D", "", o.get("cnpj") or "")
+            un = get(f"https://pncp.gov.br/api/pncp/v1/orgaos/{cnpj}/unidades", {}) or []
+            if any(str((u.get("municipio") or {}).get("codigoIbge") or u.get("codigoIbge") or "") == str(ibge) for u in (un if isinstance(un, list) else [])):
+                return cnpj, o.get("razaoSocial")
     return None, None
 
 
@@ -62,9 +65,21 @@ def eh_pj(ni):
 
 
 def contratos(cnpj, ate, limite=None):
+    """Contratos desde DESDE, em janelas de um ano (a API recusa período maior que 365 dias)."""
+    out, total = [], 0
+    for ini, fim in ((DESDE, "20251231"), ("20260101", ate)):
+        o, t, err = _contratos(cnpj, ini, fim, limite)
+        if err:
+            return out + o, None, err
+        out += o
+        total += t or 0
+    return out, total, None
+
+
+def _contratos(cnpj, ini, fim, limite=None):
     out, pag, total = [], 1, None
     while True:
-        j = get(f"{API}/contratos", {"dataInicial": DESDE, "dataFinal": ate, "cnpjOrgao": cnpj, "pagina": pag, "tamanhoPagina": 50})
+        j = get(f"{API}/contratos", {"dataInicial": ini, "dataFinal": fim, "cnpjOrgao": cnpj, "pagina": pag, "tamanhoPagina": 50})
         if j is None:
             return out, total, "o PNCP não respondeu"
         total = j.get("totalRegistros", total or 0)
@@ -85,10 +100,10 @@ def contratos(cnpj, ate, limite=None):
 def contratacoes(cnpj, ate):
     """Licitações e contratações diretas publicadas (todas as modalidades), desde DESDE."""
     out = []
-    for mod in range(1, 15):
+    for mod, (ini, fim) in [(m_, w_) for m_ in range(1, 15) for w_ in ((DESDE, "20251231"), ("20260101", ate))]:
         pag = 1
         while True:
-            j = get(f"{API}/contratacoes/publicacao", {"dataInicial": DESDE, "dataFinal": ate, "codigoModalidadeContratacao": mod,
+            j = get(f"{API}/contratacoes/publicacao", {"dataInicial": ini, "dataFinal": fim, "codigoModalidadeContratacao": mod,
                                                          "cnpj": cnpj, "pagina": pag, "tamanhoPagina": 50}, tent=3)
             if not j:
                 break
@@ -116,11 +131,11 @@ def main(args):
         if so and sa(cidade) not in so:
             continue
         r = {"cidade": cidade, "ibge": e["ibge"], "consultadoEm": hoje().isoformat()}
-        pc, tot, err = contratos(e["cnpj"], ate, limite=300)
+        pc, tot, err = contratos(e["cnpj"], ate, limite=50)
         r["prefeitura"] = {"cnpj": e["cnpj"], "totalContratos": tot, "contratos": sorted(pc, key=lambda c: c.get("assinatura") or "", reverse=True)[:30],
-                           "valorContratos": round(sum(float(c.get("valor") or 0) for c in pc), 2) if not err and tot == len(pc) else None, "erro": err}
+                           "erro": err}
         if sa(cidade) != "CAMPO GRANDE":
-            cc, nome = cnpj_camara(cidade)
+            cc, nome = cnpj_camara(cidade, e["ibge"])
             if cc:
                 ct, totc, errc = contratos(cc, ate)
                 r["camara"] = {"cnpj": cc, "nomeNoPncp": nome, "totalContratos": totc, "contratos": ct, "erro": errc,
@@ -132,6 +147,10 @@ def main(args):
     json.dump({"geradoEm": hoje().isoformat(), "fonte": "Portal Nacional de Contratações Públicas (PNCP), API de consulta", "desde": DESDE,
                "municipios": dict(sorted(out.items()))}, open(SAIDA, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"✅ PNCP: {len(out)} municípios")
+    if "--log" in args:
+        print("PNCP_JSON_INICIO")
+        print(json.dumps({k: out[k] for k in out if not so or sa(out[k]["cidade"]) in so}, ensure_ascii=False))
+        print("PNCP_JSON_FIM")
 
 
 if __name__ == "__main__":
