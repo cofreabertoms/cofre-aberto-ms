@@ -49,8 +49,13 @@ jobs:
           inicio = datetime.now(timezone(timedelta(hours=-4))).replace(hour=0, minute=0, second=0, microsecond=0)
           ok = [r for r in runs if str(r["id"]) != os.environ["GITHUB_RUN_ID"] and "reserva" not in (r.get("display_title") or "")
                 and datetime.fromisoformat((r.get("run_started_at") or r["created_at"]).replace("Z", "+00:00")) >= inicio]
-          coletar = "false" if ok else "true"
+          agora = datetime.now(timezone(timedelta(hours=-4)))
+          # 10/12/2026: o GitHub atrasou a reserva de 09/12 em ~13 h e ela coletou às 03h53 — justamente o horário em que a API
+          # da Câmara omite as passagens. A reserva só coleta das 13h às 23h59 de Campo Grande; fora disso encerra.
+          fora = not (13 <= agora.hour <= 23)
+          coletar = "false" if (ok or fora) else "true"
           print(f"⏭ já houve coleta dos deputados federais hoje ({ok[0]['id']}) — reserva encerrada sem coletar" if ok
+                else f"⏹ reserva do GitHub rodou às {agora:%Hh%M} de Campo Grande, fora da janela (13h–23h59) — não coleta" if fora
                 else "▶️ nenhuma coleta dos deputados federais hoje — a reserva do GitHub coleta agora")
           open(os.environ["GITHUB_OUTPUT"], "a").write(f"coletar={coletar}\n")
           EOF
