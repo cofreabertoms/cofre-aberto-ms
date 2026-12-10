@@ -99,6 +99,14 @@ check(not s3[0] and "fora da janela" in s3[1], f"reserva às 02h11 não publica:
 check(not pi.decidir_dia("schedule", {"publicados": []}, datetime(2026, 12, 2, 1, 30, tzinfo=timezone.utc), cron="0 23 * * *")[0], "reserva às 21h30 não publica (janela da noite 18h30–21h00)")
 check(pi.decidir_dia("schedule", {"publicados": []}, datetime(2026, 12, 1, 16, 50, tzinfo=timezone.utc), cron="47 15 * * *")[0], "reserva às 12h50 publica (janela da manhã 11h00–13h00)")
 
+# 10/12/2026 (dono): todo link do Instagram com utm_source, utm_medium e utm_campaign = tema
+import gerar_posts_instagram as gpi  # noqa: E402
+lk = gpi.link_instagram("/cofre-aberto-ms.html", "obras", "aba=obras")
+check(lk == "https://cofreabertoms.com.br/cofre-aberto-ms.html?utm_source=instagram&utm_medium=social&utm_campaign=obras#aba=obras", f"link do post com UTM e campanha: {lk}")
+check(gpi.LINK_BIO.endswith("/?utm_source=instagram&utm_medium=social&utm_campaign=bio"), f"link da bio com UTM: {gpi.LINK_BIO}")
+src = (ROOT / "scripts/gerar_posts_instagram.py").read_text(encoding="utf-8")
+check('"link": link_instagram(' in src and "?{UTM}#" not in src, "o post usa link_instagram (com a campanha)")
+
 for e in erros:
     print("❌", e)
 print(f"✅ {len(oks)} checagens OK · ❌ {len(erros)} erros")
