@@ -54,16 +54,66 @@ def mascara(c11):
     return f"***.{c11[3:6]}.{c11[6:9]}-**"
 
 
-def cpf_do_valor(v):
-    """Os 11 dígitos se o valor for um CPF sem máscara (11 dígitos, ou "000"+11 que não é CNPJ); senão None."""
+# CPF que começa com 0, completado com "000" (14 dígitos), às vezes passa também no dígito do CNPJ (cerca de 1 em 8;
+# achado em 10/12/2026 na Prefeitura de CG). Nesse caso ambíguo ("0000..." que vale como CNPJ e como CPF), só é CNPJ
+# o que a Receita confirma (dados/cnpj_cache.json com razão social) e cujo nome bate — ou nome claramente de empresa.
+EMPRESA_RE = re.compile(r"(\bS\.A\b\.?|\bS/A\b|\bSA\.?$|\b(BANCO|LTDA|EIRELI|EPP|ME|PASEP|INSS|FGTS|IRRF|DARF|GPS|FOLHA|CONSIGNA\w*|SINDICATO|ASSOCIA\w*|COOPERATIVA|INSTITUTO|FUNDA\w*|COMPANHIA|CIA|"
+                        r"COM[EÉ]RCIO|IND[UÚ]STRIA|SERVI[CÇ]OS?|CONSTRU\w*|DISTRIBUIDORA|ENGENHARIA|CONSULTORIA|TECNOLOGIA)\b)", re.I)
+_REAIS = None
+
+
+def _cnpj_reais():
+    global _REAIS
+    if _REAIS is None:
+        try:
+            cad = json.loads((DADOS / "cnpj_cache.json").read_text(encoding="utf-8"))
+            _REAIS = {k[:8]: v.get("razao") for k, v in cad.items() if k.startswith("0000") and isinstance(v, dict) and v.get("razao")}
+        except (OSError, ValueError):
+            _REAIS = {}
+    return _REAIS
+
+
+def _palavra(t):
+    import unicodedata
+    w = re.sub(r"[^A-Z0-9 ]", " ", unicodedata.normalize("NFKD", str(t or "").upper()).encode("ascii", "ignore").decode()).split()
+    return w[0] if w else ""
+
+
+def ambiguo_e_cnpj(d, nome=None):
+    razao = _cnpj_reais().get(d[:8])  # pela raiz: a filial nem sempre está no cadastro
+    if nome is None or not str(nome).strip() or "*" in str(nome):
+        return bool(razao)
+    if razao and _palavra(razao) == _palavra(nome):
+        return True
+    return bool(EMPRESA_RE.search(str(nome)))
+
+
+def cpf_do_valor(v, nome=None):
+    """Os 11 dígitos se o valor for um CPF sem máscara (11 dígitos, ou "000"+11 que não é CNPJ); senão None.
+    nome: o fornecedor do mesmo registro, para desempatar o caso "0000..." que vale como CNPJ e como CPF."""
     s = str(v).strip()
-    if not s or "*" in s or "/" in s or not re.fullmatch(r"[\d .\-]+", s):
+    if not s or "*" in s or not re.fullmatch(r"[\d .\-/]+", s):
         return None
     d = re.sub(r"\D", "", s)
-    if len(d) == 11:
+    if "/" in s and not (len(d) == 14 and d.startswith("0000")):
+        return None
+    if len(d) == 11 and "/" not in s:
         return d
-    if len(d) == 14 and d.startswith("000") and not cnpj_valido(d):
-        return d[3:]
+    if len(d) == 14 and d.startswith("000"):
+        if not cnpj_valido(d):
+            return None if "/" in s else d[3:]
+        if d.startswith("0000") and dv_cpf(d[3:]) and not ambiguo_e_cnpj(d, nome):
+            return d[3:]
+    return None
+
+
+NOME_CAMPOS = ("fornecedor", "nome", "razao", "razaoSocial", "credor", "favorecido", "nomeFornecedor", "beneficiario")
+
+
+def nome_do_registro(o):
+    for k in NOME_CAMPOS:
+        if isinstance(o.get(k), str):
+            return o[k]
     return None
 
 
@@ -82,19 +132,24 @@ def mesmo_cpf(c11, fornecedor):
     return fd == c11
 
 
+MASCARA_DE = {}
+
+
 def alvos_json(o, alvos):
     """Percorre o JSON e junta os pares (chave, valor) que são CPF de pessoa."""
     if isinstance(o, dict):
         forn = [k for k in o if chave_pessoa(k)]
+        nome = nome_do_registro(o)
         for k, v in o.items():
             if isinstance(v, bool) or not isinstance(v, (str, int)):
                 continue
             kl = k.lower()
-            c = cpf_do_valor(v)
+            c = cpf_do_valor(v, nome)
             if not c:
                 continue
             if chave_pessoa(k):
                 alvos.add((k, str(v)))
+                MASCARA_DE[(k, str(v))] = c
             elif kl in NUMERO_DOC:
                 outros = [x for x in forn if x != k]
                 if not outros or any(mesmo_cpf(c, o[x]) for x in outros):
@@ -113,7 +168,7 @@ def troca_pares(texto, alvos):
     def f(m):
         k, v = m.group(2), m.group(3) if m.group(3) is not None else m.group(4)
         if (k, v) in alvos:
-            return f'{m.group(1)}"{mascara(cpf_do_valor(v))}"'
+            return f'{m.group(1)}"{mascara(MASCARA_DE.get((k, v)) or cpf_do_valor(v))}"'
         return m.group(0)
     return PAR.sub(f, texto)
 
@@ -141,6 +196,7 @@ def csv_colunas(t):
         cab = [c.strip().strip('"').strip("﻿").lower() for c in l.split(sep)]
         pessoa = [i for i, c in enumerate(cab) if "cpf" in c or "cnpj" in c]
         numero = [i for i, c in enumerate(cab) if c in ("documento", "doc", "num_documento", "numero_documento")]
+        col_nome = next((i for i, c in enumerate(cab) if c in ("fornecedor", "nome", "credor", "favorecido", "razao_social")), None)
         if pessoa or numero:
             break
     else:
@@ -152,7 +208,8 @@ def csv_colunas(t):
             nonlocal mudou
             bruto = cel[i].strip()
             aspas = bruto.startswith('"')
-            c = cpf_do_valor(bruto.strip('"'))
+            nm = cel[col_nome].strip().strip('"') if col_nome is not None and col_nome < len(cel) else None
+            c = cpf_do_valor(bruto.strip('"'), nm)
             if c:
                 cel[i] = f'"{mascara(c)}"' if aspas else mascara(c)
                 mudou = True
