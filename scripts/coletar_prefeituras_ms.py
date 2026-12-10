@@ -284,7 +284,7 @@ def coletar_prefeitura(cfg):
     # "não verificado" com o nome da entidade — um fundo real nunca some da soma em silêncio. Consolidada indisponível:
     # vale a regra anterior (só o que foi lido por código).
     if time.monotonic() - t_inicio <= TEMPO_MAX * 0.95:
-        faltam, erro_cons = entidades_nao_lidas(base, cod, nomes, outras)
+        faltam, erro_cons = entidades_nao_lidas(base, cod, nomes, outras, completar=True)
         if erro_cons:
             print(f"  ℹ️ {cidade}: consulta consolidada indisponível ({erro_cons}); vale a leitura por código", flush=True)
         elif faltam:
@@ -297,9 +297,13 @@ def coletar_prefeitura(cfg):
             "naoVerificado": sorted(nv), "avisos": avisos}
 
 
-def entidades_nao_lidas(base, cod, nomes, outras, ler=None):
+def entidades_nao_lidas(base, cod, nomes, outras, ler=None, completar=False):
     """(["NOME (R$ x)" das entidades com empenho na consolidada que não foram lidas], erro ou None). Câmara fica de fora
-    (é outro Poder). Comparação pelo nome do órgão, sem acento e sem diferença de caixa."""
+    (é outro Poder). Comparação pelo nome do órgão, sem acento e sem diferença de caixa.
+    10/12/2026 (correção de erro nosso): com completar=True, a entidade que a consulta por código não devolve (o portal
+    responde erro 500 para ela, como o FUNTUR de Glória de Dourados, código 15) é lida das linhas da própria consulta
+    consolidada do portal (mesma fonte, mesmo formato) e entra em `outras` com "origem"; só fica em "faltam" a que não
+    tem código na consolidada."""
     ler = ler or (lambda: get_json(f"{base}/VersaoJson/" + DESP.format(a=ANO, e=cod).replace("MostraDadosConsolidado=False",
                                                                                            "MostraDadosConsolidado=True"),
                                    tentativas=2, timeout=300))
@@ -315,6 +319,24 @@ def entidades_nao_lidas(base, cod, nomes, outras, ler=None):
         soma[(str(r.get("EMPRESA") or "").strip(), str(r.get("NOMEEMPRESA") or "").strip())] += valor(r.get("EMPENHADO"))
     lidos = {norm(n) for n in nomes} | {norm(o.get("nome")) for o in outras.values() if o.get("nome")}
     cods = {str(cod)} | {str(c) for c in outras}
+    if completar:
+        novas = defaultdict(list)
+        for r in rr:
+            c, n = str(r.get("EMPRESA") or "").strip(), str(r.get("NOMEEMPRESA") or "").strip()
+            if c and c not in cods and norm(n) not in lidos and not re.search(r"\bCAMARA\b", norm(n)):
+                novas[(c, n)].append(r)
+        for (c, n), linhas in novas.items():
+            pn = defaultdict(lambda: defaultdict(float))
+            for r in linhas:
+                nat, d = natureza(r), data_iso(r.get("DATAE"))
+                if nat and d:
+                    pn[nat][d[5:7]] += valor(r.get("EMPENHADO"))
+            if not pn:
+                continue
+            outras[c] = {"nome": n or None, "empenhos": len(linhas), "origem": "consulta consolidada do portal (a consulta por código dá erro na fonte)",
+                         "empenhadoPorNaturezaMes": {k: {m: round(v, 2) for m, v in sorted(ms.items())} for k, ms in sorted(pn.items())}}
+        lidos |= {norm(o.get("nome")) for o in outras.values() if o.get("nome")}
+        cods |= {str(c) for c in outras}
     faltam = [f"{n or 'entidade sem nome'}{f' (código {c})' if c else ''}: R$ {v:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
               for (c, n), v in sorted(soma.items(), key=lambda x: -abs(x[1]))
               if abs(v) >= 0.005 and c not in cods and norm(n) not in lidos and not re.search(r"\bCAMARA\b", norm(n))]
