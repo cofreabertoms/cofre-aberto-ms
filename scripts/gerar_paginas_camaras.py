@@ -18,6 +18,7 @@ import camaras_verba as cvb
 
 from gerar_paginas_municipios import (CSS_EXTRA, CSS_VOLTAR, barras, carregar, chave, slug, tabela,  # noqa: E402
                                       voltar)
+import faq_municipal  # noqa: E402  perguntas frequentes (11/12/2026)
 from gerar_paginas_parlamentares import (ANO, DADOS, HOJE, ROOT, RODAPE, SITE, brl, cabecalho, compacto, data_br, e,  # noqa: E402
                                          escreve_se_mudou, milhar)
 
@@ -430,6 +431,9 @@ def pagina(nome, sl, c, d, st=None):
                              f"padding:4px 10px;margin:8px 0 14px'>Correção em {data_br(cc['data'])}: {e(cc.get('texto') or '')}</p>")
     except Exception:
         pass
+    _cb, _pn = _camada(sl)
+    _ref = next((v.get("referenciaFolha") for v in ver if v.get("subsidioMensal")), None)
+    faq_html, faq_ld = faq_municipal.camara(nome, _cb, n_at, max(set(sub), key=sub.count) if sub else None, _ref, _pn)
     corpo = f"""{voltar("/camara-municipal/")}
 <p class="breadcrumb"><a href="/">Início</a> / <a href="/camara-municipal/">Câmaras de MS</a> / {e(nome)} · <a href="/vereadores/">Ver todos os vereadores de MS</a></p>
 <article><h1>Câmara Municipal de {e(nome)}<span class="status {'ok' if tem else 'nao'}">{'dados detalhados' if tem else ('dados básicos' if _camada(sl)[0] else 'dados ainda não coletados')}</span></h1>
@@ -438,10 +442,11 @@ def pagina(nome, sl, c, d, st=None):
 {f'<p style="margin-top:18px"><a href="/perguntas/quanto-ganha-um-vereador-de-{sl}/">Quanto ganha um vereador de {e(nome)}? →</a></p>' if (ROOT / "perguntas" / f"quanto-ganha-um-vereador-de-{sl}" / "index.html").exists() else ''}<p style="margin-top:18px"><a href="/municipio/{sl}/">{e(nome)}: emendas parlamentares e transferências da União →</a></p>
 <div class="acoes" style="margin-top:12px"><a class="btn prim" href="/cofre-aberto-ms.html#aba=camaras-ms">Câmaras MS no painel</a>
 {'<a class="btn" href="/dados/csv/camaras_interior.csv" download>Baixar planilha (CSV)</a>' if tem else ''}</div>
+{faq_html}
 </article>"""
-    jsonld = {"@context": "https://schema.org", "@type": "GovernmentOrganization", "name": f"Câmara Municipal de {nome}", "url": SITE + url,
-              "areaServed": {"@type": "City", "name": f"{nome} (MS)"}}
-    html = cabecalho(titulo, resumo[:300], url, None, jsonld, tipo="website").replace("</style>", CSS_EXTRA + CSS_VOLTAR + CSS + "</style>", 1) + corpo + RODAPE
+    org = {"@type": "GovernmentOrganization", "name": f"Câmara Municipal de {nome}", "url": SITE + url, "areaServed": {"@type": "City", "name": f"{nome} (MS)"}}
+    jsonld = {"@context": "https://schema.org", "@graph": [org] + ([faq_ld] if faq_ld else [])}
+    html = cabecalho(titulo, resumo[:300], url, None, jsonld, tipo="website").replace("</style>", CSS_EXTRA + CSS_VOLTAR + CSS + faq_municipal.CSS + "</style>", 1) + corpo + RODAPE
     sistema = (d or {}).get("sistema") or (c or {}).get("sistema") or ""
     partes = {"folha": bool(sub), "diárias": bool(dia_n), "despesas": bool(inst.get("totalGeral"))}
     # grupos do índice (02/12/2026): com dados; sem dados (portal conhecido de sistema já atendido, sem coleta: fora do ar,
