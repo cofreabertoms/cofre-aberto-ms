@@ -1,5 +1,5 @@
 {
- "geradoEm": "2026-12-11T01:04:27",
+ "geradoEm": "2026-12-11T13:12:34",
  "fontes": {
   "governo-ms": {
    "resultado": "confere",
@@ -767,27 +767,12 @@
    "duracaoSeg": 4
   },
   "deputados": {
-   "resultado": "diverge",
-   "em": "2026-12-10T03:58:04",
+   "resultado": "confere",
+   "em": "2026-12-11T13:12:34",
    "metodo": "API da Câmara: soma do valor líquido do ano de cada deputado federal de MS e cada nota",
    "fonteUrl": "https://dadosabertos.camara.leg.br/",
    "conferidos": 8,
-   "divergentes": [
-    {
-     "item": "Camila Jara · ('39763306000135', '00000112', '2026-10-28')",
-     "site": 2607.0,
-     "fonte": 2607.0,
-     "diferenca": 0.0,
-     "registro": true
-    },
-    {
-     "item": "Marcos Pollon · ('13347016000117', '134034556', '2026-04-03')",
-     "site": 9177.23,
-     "fonte": 9177.23,
-     "diferenca": 0.0,
-     "registro": true
-    }
-   ],
+   "divergentes": [],
    "comparados": [
     {
      "item": "Beto Pereira",
@@ -797,38 +782,38 @@
     },
     {
      "item": "Camila Jara",
-     "site": 612394.6,
-     "fonte": 612394.58,
+     "site": 614974.6,
+     "fonte": 614974.58,
      "diferenca": 0.02
     },
     {
      "item": "Dagoberto Nogueira",
-     "site": 518109.87,
-     "fonte": 518109.87,
+     "site": 527909.87,
+     "fonte": 527909.87,
      "diferenca": 0.0
     },
     {
      "item": "Dr. Luiz Ovando",
-     "site": 311456.04,
-     "fonte": 311456.04,
+     "site": 311691.57,
+     "fonte": 311691.57,
      "diferenca": 0.0
     },
     {
      "item": "Geraldo Resende",
-     "site": 599265.56,
-     "fonte": 599265.56,
+     "site": 613693.72,
+     "fonte": 613693.72,
      "diferenca": 0.0
     },
     {
      "item": "Marcos Pollon",
-     "site": 340741.04,
-     "fonte": 340741.04,
+     "site": 341461.04,
+     "fonte": 341461.04,
      "diferenca": 0.0
     },
     {
      "item": "Rodolfo Nogueira",
-     "site": 602232.12,
-     "fonte": 602232.11,
+     "site": 602692.04,
+     "fonte": 602692.03,
      "diferenca": 0.01
     },
     {
@@ -843,7 +828,7 @@
    "granularidade": "unidade",
    "unidade": "deputado federal (total da CEAP no ano)",
    "unidadesBase": 8,
-   "registrosBase": 2821,
+   "registrosBase": 2835,
    "selecao": "todas as unidades publicadas",
    "responsavel": "validar_fontes.py — conferência automática do robô diário (consulta própria à fonte, independente da coleta)",
    "metodologia": "ICP 2.0",
@@ -858,17 +843,17 @@
     "Rodolfo Nogueira",
     "Vander Loubet"
    ],
-   "registrosAbrangidos": 2821,
-   "registrosPorTotais": 2821,
-   "registrosConferidosUmAUm": 2781,
+   "registrosAbrangidos": 2835,
+   "registrosPorTotais": 2835,
+   "registrosConferidosUmAUm": 2786,
    "digestsUmAUm": {
     "Beto Pereira": {
      "n": 217,
      "hash": "1c2e1e5129550ca3"
     },
     "Rodolfo Nogueira": {
-     "n": 500,
-     "hash": "ad80df52d058bcc4"
+     "n": 501,
+     "hash": "8306a66d0d6d0332"
     },
     "Vander Loubet": {
      "n": 376,
@@ -876,24 +861,8 @@
     }
    },
    "naoAchadosNaFonte": 0,
-   "ambiguasNaFonte": 22,
-   "casadosHoje": 2781,
-   "divergentesRegistros": [
-    {
-     "item": "Camila Jara · ('39763306000135', '00000112', '2026-10-28')",
-     "site": 2607.0,
-     "fonte": 2607.0,
-     "diferenca": 0.0,
-     "registro": true
-    },
-    {
-     "item": "Marcos Pollon · ('13347016000117', '134034556', '2026-04-03')",
-     "site": 9177.23,
-     "fonte": 9177.23,
-     "diferenca": 0.0,
-     "registro": true
-    }
-   ],
+   "ambiguasNaFonte": 33,
+   "casadosHoje": 2786,
    "leiturasIncompletas": [],
    "problemasNaFonte": [
     {
@@ -993,12 +962,8 @@
      "deputado": "Dr. Luiz Ovando"
     }
    ],
-   "coletaRunId": "48499614817",
-   "duracaoSeg": 47,
-   "ultimaTentativa": "2026-12-10T19:09:48",
-   "ultimaTentativaResultado": "não conferida nesta coleta (tempo esgotado: teto da base, 900 s)",
-   "coletasSemConferencia": 1,
-   "duracaoUltimaTentativaSeg": 1036
+   "coletaRunId": "48832784707",
+   "duracaoSeg": 63
   },
   "arrecadacao": {
    "resultado": "confere",
