@@ -23,6 +23,8 @@ import json, os, re
 from pathlib import Path
 
 from gerar_paginas_municipios import CSS_EXTRA, CSS_VOLTAR, barras, chave, tabela, voltar  # noqa: E402
+import faq_municipal  # noqa: E402  perguntas frequentes (11/12/2026)
+from gerar_paginas_municipios import slug as _slug_fq  # noqa: E402
 from gerar_paginas_parlamentares import (ANO, DADOS, HOJE, ROOT, RODAPE, SITE, brl, cabecalho, compacto, data_br, e,  # noqa: E402
                                          escreve_se_mudou, milhar)
 
@@ -179,9 +181,18 @@ def bloco_basico_pref(sl):
     return "".join(h)
 
 
+def _faq(sl, nome):
+    cb = next((v for v in (jload(DADOS_P / "camada_basica.json").get("municipios") or {}).values() if _slug_fq(v.get("cidade") or "") == sl), None)
+    pn = (jload(DADOS_P / "pncp_entes.json").get("municipios") or {}).get((cb or {}).get("ibge")) if cb else None
+    from gerar_paginas_agentes import salario_prefeito
+    sal = salario_prefeito(sl)
+    return faq_municipal.prefeitura(nome, cb, sal[0] if sal else None, f"{sal[1]} de {ANO}" if sal else None, pn)
+
+
 def pagina_basica(sl, r):
     """Página de prefeitura sem coleta detalhada: só a camada básica, com o aviso do que falta e por quê."""
     nome = r["cidade"]
+    faq_html, faq_ld = _faq(sl, nome)
     url = f"/prefeitura-municipal/{sl}/"
     sic = (r.get("siconfi") or {}).get("ano2025") or {}
     tot = (sic.get("prefeitura") or {}).get("total")
@@ -195,16 +206,18 @@ def pagina_basica(sl, r):
 <h2 class='camada'>Dados detalhados (portal da prefeitura)</h2><p>O site ainda não coleta o portal de transparência desta prefeitura, por isso
 não há empenho a empenho, folha nem diárias. Falta: ler o sistema do portal (ainda não lido pelo robô) e confirmar a entidade pelo nome antes de coletar.</p>
 <p style="margin-top:18px"><a href="/camara-municipal/{sl}/">Câmara Municipal de {e(nome)} →</a> · <a href="/municipio/{sl}/">emendas e transferências da União →</a></p>
+{faq_html}
 </article>"""
-    jsonld = {"@context": "https://schema.org", "@type": "GovernmentOrganization", "name": f"Prefeitura Municipal de {nome}", "url": SITE + url,
-              "areaServed": {"@type": "City", "name": f"{nome} (MS)"}}
+    org = {"@type": "GovernmentOrganization", "name": f"Prefeitura Municipal de {nome}", "url": SITE + url, "areaServed": {"@type": "City", "name": f"{nome} (MS)"}}
+    jsonld = {"@context": "https://schema.org", "@graph": [org] + ([faq_ld] if faq_ld else [])}
     titulo = f"Prefeitura de {nome} (MS): " + (f"{compacto(tot)} de despesa em 2025" if tot else "dados básicos") + " | Cofre Aberto MS"
-    html = cabecalho(titulo, resumo[:300], url, None, jsonld, tipo="website").replace("</style>", CSS_EXTRA + CSS_VOLTAR + CSS + "</style>", 1) + corpo + RODAPE
+    html = cabecalho(titulo, resumo[:300], url, None, jsonld, tipo="website").replace("</style>", CSS_EXTRA + CSS_VOLTAR + CSS + faq_municipal.CSS + "</style>", 1) + corpo + RODAPE
     return {"slug": sl, "nome": nome, "html": html, "basica": True}
 
 
 def pagina(sl, d, conf, rpps, st, analises):
     nome = d["cidade"]
+    faq_html, faq_ld = _faq(sl, nome)
     url = f"/prefeitura-municipal/{sl}/"
     de = d.get("despesas") or {}
     di = d.get("diarias") or {}
@@ -310,10 +323,11 @@ def pagina(sl, d, conf, rpps, st, analises):
 <p class="cargo" style="margin-bottom:16px">{e(resumo)}</p>
 {''.join(blocos)}
 <p style="margin-top:18px"><a href="/camara-municipal/{sl}/">Câmara Municipal de {e(nome)} →</a> · <a href="/municipio/{sl}/">emendas e transferências da União →</a></p>
+{faq_html}
 </article>"""
-    jsonld = {"@context": "https://schema.org", "@type": "GovernmentOrganization", "name": f"Prefeitura Municipal de {nome}", "url": SITE + url,
-              "areaServed": {"@type": "City", "name": f"{nome} (MS)"}}
-    html = cabecalho(titulo, resumo[:300], url, None, jsonld, tipo="website").replace("</style>", CSS_EXTRA + CSS_VOLTAR + CSS + "</style>", 1) + corpo + RODAPE
+    org = {"@type": "GovernmentOrganization", "name": f"Prefeitura Municipal de {nome}", "url": SITE + url, "areaServed": {"@type": "City", "name": f"{nome} (MS)"}}
+    jsonld = {"@context": "https://schema.org", "@graph": [org] + ([faq_ld] if faq_ld else [])}
+    html = cabecalho(titulo, resumo[:300], url, None, jsonld, tipo="website").replace("</style>", CSS_EXTRA + CSS_VOLTAR + CSS + faq_municipal.CSS + "</style>", 1) + corpo + RODAPE
     return {"slug": sl, "nome": nome, "empenhado": de.get("totalEmpenhado") or 0, "conf": (conf or {}).get("resultado"),
             "soClasse": (conf or {}).get("resultado") == "diverge" and abs((conf or {}).get("diferencaTotal") or 0) < 0.005,
             "rpps": (rpps or {}).get("resultado"), "html": html}
