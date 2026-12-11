@@ -398,6 +398,9 @@ jobs:
       - name: Coletar despesas, diárias e primeiro escalão (Governo do Estado de MS)
         run: python3 scripts/coletar_governo_ms.py
 
+      - name: Agências, autarquias, fundações e estatais — gasto por grupo de despesa e por credor
+        run: python3 scripts/coletar_agencias_estatais.py || echo "⚠️ coletar_agencias_estatais.py falhou — dados anteriores mantidos"
+
       - name: Mascarar CPF antes de entregar os dados deste robô (LGPD — o artefato é baixável)
         run: python3 scripts/mascarar_cpf.py && python3 tests/test_cpf.py  # LGPD: sem CPF, ou o pacote não é enviado
 
@@ -408,6 +411,7 @@ jobs:
           path: |
             dados/governo_ms.json
             dados/governo_ms_credores.json
+            dados/agencias_estatais.json
           retention-days: 1
 
   coletar_contratos_cg:
@@ -926,6 +930,9 @@ jobs:
 
       - name: Índices Prefeitos de MS (/prefeitos/) e Vereadores de MS (/vereadores/)
         run: python3 scripts/gerar_paginas_agentes.py || echo "⚠️ gerar_paginas_agentes.py falhou — páginas anteriores mantidas"
+
+      - name: Agências e estatais de MS (/agencias-e-estatais/)
+        run: python3 scripts/gerar_paginas_agencias.py || echo "⚠️ gerar_paginas_agencias.py falhou — páginas anteriores mantidas"
 
       - name: Páginas por tema e perguntas frequentes (para as buscas) (+ sitemap)
         run: python3 scripts/gerar_paginas_temas.py || echo "⚠️ gerar_paginas_temas.py falhou — páginas anteriores mantidas"

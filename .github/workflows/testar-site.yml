@@ -148,6 +148,8 @@ jobs:
 
       - name: Camada básica de câmaras e prefeituras (TSE, SICONFI, uma página por entidade, sem CPF)
         run: python3 tests/test_camada_basica.py
+      - name: Agências e estatais de MS — páginas, conferência de totais, sem dado pessoal e item no menu
+        run: python3 tests/test_agencias_estatais.py
 
       - name: Prefeituras do interior — páginas, diárias sem nome de servidor e trava da consolidada (sem rede)
         run: pip install -q requests && python3 tests/test_prefeituras_ms.py
