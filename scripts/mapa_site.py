@@ -11,8 +11,8 @@ P = "/cofre-aberto-ms.html#aba="
 WHATS = "https://wa.me/5567982095384?text=Ol%C3%A1!%20Vim%20pelo%20Cofre%20Aberto%20MS%20e%20gostaria%20de%20saber%20mais."
 GRUPOS = [
     ("Parlamentares", "#3987e5", [("Senado MS", P + "senadores"), ("Dep. Federais MS", P + "deputados"), ("Dep. Estaduais MS", P + "deputados-estaduais"),
-                                  ("Câmara CG", P + "camara"), ("Câmaras MS", P + "camaras-ms")]),
-    ("Executivo", "#199e70", [("Governo MS", P + "governo-ms"), ("Prefeitura CG", P + "prefeitura"), ("Contratos CG", P + "contratos-cg"), ("Arrecadação", P + "arrecadacao")]),
+                                  ("Câmara CG", P + "camara"), ("Câmaras MS", P + "camaras-ms"), ("Vereadores MS", "/vereadores/")]),
+    ("Executivo", "#199e70", [("Governo MS", P + "governo-ms"), ("Agências e estatais", "/agencias-e-estatais/"), ("Prefeitura CG", P + "prefeitura"), ("Prefeitos MS", "/prefeitos/"), ("Contratos CG", P + "contratos-cg"), ("Arrecadação", P + "arrecadacao")]),
     ("Emendas", "#d95926", [("Emendas Parlamentares", P + "emendas"), ("Emendas Municípios", P + "pg-municipios")]),
     ("Justiça e salários", "#9085e9", [("Judiciário MS", P + "judiciario"), ("Supersalários", P + "supersalarios")]),
     ("Fiscalização", "#c98500", [("Auditoria", P + "auditoria"), ("Conexões", P + "conexoes"), ("Obras atrasadas", P + "obras"), ("Shows", P + "shows"), ("Aluguéis", P + "alugueis"), ("Publicidade", P + "publicidade"), ("ONGs e entidades", P + "entidades"), ("Votos e projetos", P + "votacoes"),
