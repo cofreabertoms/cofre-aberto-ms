@@ -267,7 +267,8 @@ def indice(paginas, ag):
     def item_nd(s, n):
         x = por_sigla.get(s)
         if x and x.get("totalContratos") is not None:
-            return f"<li><a href='{URL}{x['slug']}/'><strong>{e(s)}</strong></a> — {e(n)}: {milhar(x['totalContratos'])} contratos no PNCP</li>"
+            return (f"<li><a href='{URL}{x['slug']}/'><strong>{e(s)}</strong></a> — {e(n)}: "
+                    + (f"{milhar(x['totalContratos'])} contratos no PNCP</li>" if x["totalContratos"] else "nenhum contrato publicado no PNCP</li>"))
         return f"<li><strong>{e(s)}</strong> — {e(n)}: ainda não coletada</li>"
     nd = "".join(item_nd(s, n) for s, n in NAO_DEPENDENTES)
     return cabecalho(f"{TITULO}: quanto gastam em {ag['ano']} | Cofre Aberto MS",
@@ -303,7 +304,11 @@ def pagina_estatal(x, fonte):
     total = x.get("totalContratos")
     corpo = (f"<p><strong>{milhar(total)}</strong> contratos publicados no PNCP desde {data_br(x['desde'][:4] + '-' + x['desde'][4:6] + '-' + x['desde'][6:])}. "
              "Os mais recentes:</p>" + tabela(["Fornecedor e objeto", "#Valor"], linhas)) if total else (
-             "<p>Nenhum contrato desta empresa aparece no PNCP no período consultado.</p>")
+             f"<p>Nenhum contrato desta empresa aparece no PNCP desde {data_br(x['desde'][:4] + '-' + x['desde'][4:6] + '-' + x['desde'][6:])}"
+             + (" (a empresa está cadastrada no PNCP" + (f" e publicou {milhar(x['licitacoes'])} licitações" if x.get("licitacoes") else ", sem licitações publicadas") + ")"
+                if x.get("cadastradaNoPncp") else " (a empresa não aparece no cadastro de órgãos do PNCP)")
+             + ". As estatais seguem a Lei 13.303/2016 e não estão entre os órgãos que a Lei 14.133/2021 obriga a publicar no PNCP; os contratos "
+             "delas ficam no portal da própria empresa, que ainda não é coletado.</p>")
     if x.get("erro"):
         corpo += f"<p class='aviso'>A última leitura do PNCP ficou incompleta ({e(x['erro'])}); a lista pode estar parcial.</p>"
     jsonld = {"@context": "https://schema.org", "@graph": [

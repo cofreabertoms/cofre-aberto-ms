@@ -33,9 +33,13 @@ def main():
             print(f"  ⚠️ {e['sigla']}: {err} — mantido o anterior")
             continue
         cts = sorted(cts, key=lambda c: c.get("assinatura") or "", reverse=True)
+        # 0 contrato pode ser "não publica no PNCP" ou "o PNCP não respondeu": o cadastro do órgão e as licitações desempatam
+        cad = pe.get(f"https://pncp.gov.br/api/pncp/v1/orgaos/{e['cnpj']}", {}, tent=3)
+        lic = pe.contratacoes(e["cnpj"], ate) if not cts else []
         out[e["slug"]] = {**e, "desde": pe.DESDE, "totalContratos": total, "lidos": len(cts), "contratos": cts[:60],
+                          "cadastradaNoPncp": bool(cad and (cad.get("cnpj") or cad.get("razaoSocial"))), "licitacoes": len(lic),
                           "erro": err, "consultadoEm": agora_local().isoformat(timespec="seconds")}
-        print(f"  {e['sigla']}: {total} contratos no PNCP desde {pe.DESDE} ({len(cts)} lidos)" + (f" ⚠️ {err}" if err else ""))
+        print(f"  {e['sigla']}: {total} contratos no PNCP desde {pe.DESDE} ({len(cts)} lidos) · cadastro no PNCP: {'sim' if cad else 'não'} · {len(lic)} licitações" + (f" ⚠️ {err}" if err else ""))
     SAIDA.write_text(json.dumps({"fonte": "PNCP — Portal Nacional de Contratações Públicas (API de consulta)", "fonteUrl": "https://pncp.gov.br",
                                  "ultimaAtualizacao": agora_local().isoformat(timespec="seconds"), "estatais": out},
                                 ensure_ascii=False, indent=1), encoding="utf-8")
