@@ -28,6 +28,16 @@ checa(ga.tipo("FUNDAÇÃO DE CULTURA") == "Fundação" and ga.tipo("EMPRESA DE G
       and ga.tipo("DEPARTAMENTO ESTADUAL DE TRANSITO") == "Autarquia", "tipo() pelo nome")
 checa(ga.pct(64.53) == "64,5%" and ga.pct(-3, sinal=True) == "-3,0%", "percentual com vírgula")
 
+# 1b. página da estatal não dependente (dados sintéticos): fornecedor PF e CPF com zeros nunca aparecem
+x = {"sigla": "TESTE", "slug": "teste", "nome": "Empresa Teste S.A.", "desde": "20250101", "totalContratos": 3, "consultadoEm": "2026-12-11T10:00:00",
+     "contratos": [{"fornecedor": "pessoa física", "cnpjFornecedor": None, "valor": 10, "assinatura": "2026-01-02", "numero": "1", "objeto": "x"},
+                   {"fornecedor": "FULANO", "cnpjFornecedor": "00012345678909", "valor": 20, "assinatura": "2026-01-03", "numero": "2", "objeto": "y"},
+                   {"fornecedor": "EMPRESA X LTDA", "cnpjFornecedor": "11222333000181", "valor": 30, "assinatura": "2026-01-04", "numero": "3", "objeto": "z",
+                    "link": "https://pncp.gov.br/app/contratos/1/2026/1"}]}
+u_, h_ = ga.pagina_estatal(x, {})
+checa(u_ == "/agencias-e-estatais/teste/" and "FULANO" not in h_ and "12345678909" not in h_ and "EMPRESA X LTDA" in h_ and "Pessoa física" in h_,
+      "página da estatal: só empresa pelo nome; PF e CPF com zeros viram 'Pessoa física'")
+
 # 2. dados e páginas
 d = json.load(open(ROOT / "dados" / "agencias_estatais.json", encoding="utf-8"))
 gov = {o["codigo"]: o for o in json.load(open(ROOT / "dados" / "governo_ms.json", encoding="utf-8"))["orgaos"]}

@@ -36,6 +36,8 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install -q requests
+      - name: Estatais que não dependem do orçamento (MSGÁS e Sanesul) — contratos no PNCP
+        run: python3 -u scripts/coletar_pncp_estatais.py || echo "⚠️ coletar_pncp_estatais.py falhou — dados anteriores mantidos"
       - name: Ler o PNCP (rodízio, com limite de tempo)
         env:
           SO: ${{ inputs.so }}
@@ -48,7 +50,7 @@ jobs:
         run: |
           git config user.name "Cofre Aberto Bot"
           git config user.email "bot@cofreabertoms.com.br"
-          git add dados/pncp_entes.json
+          git add dados/pncp_entes.json $(ls dados/pncp_estatais.json 2>/dev/null)
           git diff --staged --quiet && { echo "Sem mudanças"; exit 0; }
           git commit -q -m "🤖 PNCP: contratos de câmaras e prefeituras (rodízio) — $(TZ=America/Campo_Grande date +'%d/%m/%Y %H:%M')"
           for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin main && exit 0; sleep $((i*15)); done
