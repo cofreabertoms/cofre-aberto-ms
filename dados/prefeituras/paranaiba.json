@@ -1,19 +1,19 @@
 {
  "cidade": "Paranaíba",
  "ibge": "5006309",
- "ultimaAtualizacao": "2026-12-10T00:42:58",
+ "ultimaAtualizacao": "2026-12-11T00:42:37",
  "sistema": "Fiorilli SCPI",
- "fonte": "Portal de transparência da prefeitura (Fiorilli, 45.184.83.32:8079) — Dados Abertos (VersaoJson) — 2026-12-10",
+ "fonte": "Portal de transparência da prefeitura (Fiorilli, 45.184.83.32:8079) — Dados Abertos (VersaoJson) — 2026-12-11",
  "portalOficial": null,
  "codigoEntidade": "1",
  "entidadeNosRegistros": [
   "MUNICIPIO DE PARANAIBA"
  ],
  "despesas": {
-  "totalEmpenhado": 162780329.98,
-  "totalLiquidado": 131673997.2,
-  "totalPago": 127225827.14,
-  "empenhos": 5162,
+  "totalEmpenhado": 162830533.21,
+  "totalLiquidado": 134172823.38,
+  "totalPago": 132933398.1,
+  "empenhos": 5181,
   "empenhadoPorNaturezaMes": {
    "319004": {
     "01": 382071.62,
@@ -101,11 +101,13 @@
    },
    "329021": {
     "01": 1668000.0,
-    "11": 9711.33
+    "11": 9711.33,
+    "12": -18472.98
    },
    "329022": {
     "01": 1531308.56,
-    "11": 888.67
+    "11": 888.67,
+    "12": 18336.84
    },
    "335041": {
     "04": 150000.0,
@@ -155,7 +157,7 @@
     "09": 570646.74,
     "10": 599443.99,
     "11": 1268065.64,
-    "12": 220868.52
+    "12": 237811.52
    },
    "339032": {
     "04": 1313852.0,
@@ -214,7 +216,7 @@
     "09": 966474.68,
     "10": 454806.02,
     "11": 939316.51,
-    "12": 121848.42
+    "12": 144047.92
    },
    "339040": {
     "01": 764306.0,
@@ -238,7 +240,8 @@
    },
    "339047": {
     "01": 3464000.0,
-    "11": 100000.0
+    "11": 100000.0,
+    "12": -1.47
    },
    "339048": {
     "01": 16210.0,
@@ -293,7 +296,8 @@
     "07": -36580.5,
     "08": -5704.08,
     "10": -4312.0,
-    "11": 50000.0
+    "11": 50000.0,
+    "12": 1380.0
    },
    "449039": {
     "03": 1783073.12,
@@ -326,7 +330,7 @@
     "09": 1096852.22,
     "10": 677418.76,
     "11": 455928.81,
-    "12": 42263.6
+    "12": 52083.89
    },
    "449061": {
     "09": 2150136.16
@@ -342,7 +346,8 @@
     "11": 4308.87
    },
    "469071": {
-    "01": 3405372.2
+    "01": 3405372.2,
+    "12": -1.95
    },
    "469171": {
     "01": 2433233.4,
@@ -355,13 +360,178 @@
   "lista": [
    {
     "data": "2026-12-09",
+    "empenho": "7956",
+    "natureza": "339039",
+    "fornecedor": "M2G SERVICOS SEGURANCA E VIGILANCIA LTDA",
+    "documento": "50.625.304/0001-12",
+    "empenhado": 21901.5,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000111/24 - Ano Mod.: 2024 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 40 - Mod. Formatada: 40 - Formação de Registro de Preços p"
+   },
+   {
+    "data": "2026-12-09",
+    "empenho": "7954",
+    "natureza": "449052",
+    "fornecedor": "A V M MÓVEIS E CADEIRAS LTDA",
+    "documento": "49.648.661/0001-17",
+    "empenhado": 5004.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000106/26 - Ano Mod.: 2026 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 36 - Mod. Formatada: 36 - Formação de Registro de Preços p"
+   },
+   {
+    "data": "2026-12-09",
+    "empenho": "7953",
+    "natureza": "449052",
+    "fornecedor": "L J MONDARDO E CIA LTDA",
+    "documento": "04.158.848/0001-02",
+    "empenhado": 976.29,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000106/26 - Ano Mod.: 2026 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 36 - Mod. Formatada: 36 - Formação de Registro de Preços p"
+   },
+   {
+    "data": "2026-12-09",
+    "empenho": "7952",
+    "natureza": "449052",
+    "fornecedor": "MOLINA SOLUCOES EM MOBILIARIO LTDA",
+    "documento": "69.426.048/0001-62",
+    "empenhado": 3840.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000106/26 - Ano Mod.: 2026 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 36 - Mod. Formatada: 36 - Formação de Registro de Preços p"
+   },
+   {
+    "data": "2026-12-09",
+    "empenho": "7951",
+    "natureza": "339030",
+    "fornecedor": "KLEYLTA RANIELLE DA SILVA CORDEIRO LTDA",
+    "documento": "20.155.737/0001-90",
+    "empenhado": 3410.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000167/26 - Ano Mod.: 2026 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 61 - Mod. Formatada: 61 - Contratação de Microempresa, Emp"
+   },
+   {
+    "data": "2026-12-09",
+    "empenho": "7950",
+    "natureza": "339030",
+    "fornecedor": "FERNANDA MARIA DA SILVA DEUS LTDA",
+    "documento": "55.948.661/0001-35",
+    "empenhado": 5464.5,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000167/26 - Ano Mod.: 2026 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 61 - Mod. Formatada: 61 - Contratação de Microempresa, Emp"
+   },
+   {
+    "data": "2026-12-09",
+    "empenho": "7949",
+    "natureza": "339030",
+    "fornecedor": "64.270.062 MARIA ETELVINA DE ALCANTARA TANAJURA ME",
+    "documento": "64.270.062/0001-04",
+    "empenhado": 5607.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000167/26 - Ano Mod.: 2026 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 61 - Mod. Formatada: 61 - Contratação de Microempresa, Emp"
+   },
+   {
+    "data": "2026-12-09",
+    "empenho": "7948",
+    "natureza": "339030",
+    "fornecedor": "M. R. M. P. L. COMERCIO DE ALIMENTOS LTDA",
+    "documento": "53.141.150/0001-81",
+    "empenhado": 2461.5,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000090/25 - Ano Mod.: 2025 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 35 - Mod. Formatada: 35 - Contratação de Microempresa , Em"
+   },
+   {
+    "data": "2026-12-09",
+    "empenho": "7947",
+    "natureza": "449030",
+    "fornecedor": "AVM MOVEIS E CADEIRAS LTDA",
+    "documento": "49.648.661/0001-17",
+    "empenhado": 1380.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Contratação de empresa no ramo pertinente para AQUISIÇÃO DE SMART TV, visando atender as necessidades da Secretara Municipal de Governo e Relações Institucionais do Município de Paranaíba-MS. Processo"
+   },
+   {
+    "data": "2026-12-09",
+    "empenho": "7946",
+    "natureza": "469071",
+    "fornecedor": "INSTITUTO NACIONAL DO SEGURO SOCIAL-INSS",
+    "documento": "29.979.036/0457-56",
+    "empenhado": 17361.76,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "VLR. REF. A DESPESAS COM\r\nPARCELAMENTO PREVIDENCIARIO N°642135789 MODALIDADE ESPECIAL LEI N°13.485/17."
+   },
+   {
+    "data": "2026-12-09",
+    "empenho": "7945",
+    "natureza": "329021",
+    "fornecedor": "MINISTERIO DA FAZENDA",
+    "documento": "00.394.460/0058-87",
+    "empenhado": 38927.02,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "VLR. REF. A DESPESAS COM  \r\nJUROS DIVIDA PASEP, REF PROCESSO 10140.720792/2010-71, INSCRIÇÃO N°13.7.16.00043-88, NEGOCIAÇÃO N°1017710, PARCELA 118/120."
+   },
+   {
+    "data": "2026-12-09",
+    "empenho": "7944",
+    "natureza": "329022",
+    "fornecedor": "MINISTERIO DA FAZENDA",
+    "documento": "00.394.460/0058-87",
+    "empenhado": 16594.61,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "VLR. REF. A DESPESAS COM  \r\nMULTA DIVIDA PASEP, REF PROCESSO 10140.720792/2010-71, INSCRIÇÃO N°13.7.16.00043-88, NEGOCIAÇÃO N°1017710, PARCELA 118/120."
+   },
+   {
+    "data": "2026-12-09",
+    "empenho": "7943",
+    "natureza": "329022",
+    "fornecedor": "INSTITUTO NACIONAL DO SEGURO SOCIAL-INSS",
+    "documento": "29.979.036/0457-56",
+    "empenhado": 1742.23,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "VLR. REF. A DESPESAS COM  MULTA PARCELAMENTO ESPECIAL DEBITOS PREVIDENCIARIOS DOS ENTES FEDERATIVOS LEI 13.485/2017 - NEGOCIAÇÃO N°1307285 - PROCURADORIA DA FAZENDA NACIONAL DO MATO GRASSO DO SUL, PAR"
+   },
+   {
+    "data": "2026-12-09",
+    "empenho": "7942",
+    "natureza": "339047",
+    "fornecedor": "MINISTERIO DA FAZENDA",
+    "documento": "00.394.460/0058-87",
+    "empenhado": 2998.53,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "VLR. REF. A DESPESAS COM CONTRIBUIÇÃO PASEP (1% RECEITA MENSAL), RETIDO DO ITR, REF AO EXERCICIO DE 2026."
+   },
+   {
+    "data": "2026-12-09",
+    "empenho": "7940",
+    "natureza": "339039",
+    "fornecedor": "CONFEDERAÇÃO NACIONAL DOS MUNICIPIOS",
+    "documento": "00.703.157/0001-83",
+    "empenhado": 298.0,
+    "liquidado": 298.0,
+    "pago": 298.0,
+    "descricao": "VLR. REF. A DESPESAS COM CONTRIBUIÇÃO DA CONFEDERAÇÃO NACIONAL DOS MUNICIPIOS, REF AO EXERCICIO DE 2026."
+   },
+   {
+    "data": "2026-12-09",
     "empenho": "7928",
     "natureza": "339039",
     "fornecedor": "OLIVEIRA & ABDUL AHAD ADVOGADOS ASSOCIADOS",
     "documento": "21.075.217/0001-30",
     "empenhado": 2900.0,
-    "liquidado": 0.0,
-    "pago": 0.0,
+    "liquidado": 2900.0,
+    "pago": 2900.0,
     "descricao": "Tendo em vista a necessidade urgente ou emergente de concessão de pagamento da entrada dos honorários advocatícios, referente ao acordo realizado com o ECAD, em atendimento ao Show de Natal com o Padr"
    },
    {
@@ -371,8 +541,8 @@
     "fornecedor": "ECAD-ESCRITORIO CENTRAL DE ARREC. E DIST",
     "documento": "00.474.973/0001-62",
     "empenhado": 29000.0,
-    "liquidado": 0.0,
-    "pago": 0.0,
+    "liquidado": 29000.0,
+    "pago": 29000.0,
     "descricao": "Tendo em vista a necessidade urgente ou emergente de concessão do pagamento de acordo realizado com o ECAD, referente ao Show de Natal com o Padre Alessandro Campos que acontecerá no dia 20 de dezembr"
    },
    {
@@ -415,8 +585,8 @@
     "fornecedor": "MUNICIPIO DE PARANAIBA",
     "documento": "03.343.118/0001-00",
     "empenhado": 1038031.3,
-    "liquidado": 0.0,
-    "pago": 0.0,
+    "liquidado": 1038031.3,
+    "pago": 1038031.3,
     "descricao": "VLR. REF. A DESPESAS COM 13°SALARIO REF AO EXERCICIO DE 2026 - EFETIVOS E EFETIVOS EM COMISSÃO."
    },
    {
@@ -426,8 +596,8 @@
     "fornecedor": "MUNICIPIO DE PARANAIBA",
     "documento": "03.343.118/0001-00",
     "empenhado": 198305.66,
-    "liquidado": 0.0,
-    "pago": 0.0,
+    "liquidado": 198305.66,
+    "pago": 198305.66,
     "descricao": "VLR. REF. A DESPESAS COM 13°SALARIO REF AO EXERCICIO DE 2026 - CONTRATADOS."
    },
    {
@@ -437,8 +607,8 @@
     "fornecedor": "MUNICIPIO DE PARANAIBA",
     "documento": "03.343.118/0001-00",
     "empenhado": 487375.18,
-    "liquidado": 0.0,
-    "pago": 0.0,
+    "liquidado": 487375.18,
+    "pago": 487375.18,
     "descricao": "VLR. REF. A DESPESAS COM 13°SALARIO REF AO EXERCICIO DE 2026 - COMISSIONADOS."
    },
    {
@@ -448,8 +618,8 @@
     "fornecedor": "MUNICIPIO DE PARANAIBA",
     "documento": "03.343.118/0001-00",
     "empenhado": 96349.96,
-    "liquidado": 0.0,
-    "pago": 0.0,
+    "liquidado": 96349.96,
+    "pago": 96349.96,
     "descricao": "VLR. REF. A DESPESAS COM 13°SALARIO REF AO EXERCICIO DE 2026 - SECRETARIOS."
    },
    {
@@ -459,8 +629,8 @@
     "fornecedor": "MUNICIPIO DE PARANAIBA",
     "documento": "03.343.118/0001-00",
     "empenhado": 37296.75,
-    "liquidado": 0.0,
-    "pago": 0.0,
+    "liquidado": 37296.75,
+    "pago": 37296.75,
     "descricao": "VLR. REF. A DESPESAS COM 13°SALARIO REF AO EXERCICIO DE 2026 - SECRETARIOS EFETIVOS."
    },
    {
@@ -470,8 +640,8 @@
     "fornecedor": "MUNICIPIO DE PARANAIBA",
     "documento": "03.343.118/0001-00",
     "empenhado": 28685.56,
-    "liquidado": 0.0,
-    "pago": 0.0,
+    "liquidado": 28685.56,
+    "pago": 28685.56,
     "descricao": "VLR. REF. A DESPESAS COM 13°SALARIO REF AO EXERCICIO DE 2026 - CONTRATADOS."
    },
    {
@@ -481,8 +651,8 @@
     "fornecedor": "MUNICIPIO DE PARANAIBA",
     "documento": "03.343.118/0001-00",
     "empenhado": 20679.42,
-    "liquidado": 0.0,
-    "pago": 0.0,
+    "liquidado": 20679.42,
+    "pago": 20679.42,
     "descricao": "VLR. REF. A DESPESAS COM 13°SALARIO REF AO EXERCICIO DE 2026 - EFETIVOS."
    },
    {
@@ -495,6 +665,50 @@
     "liquidado": 913.7,
     "pago": 913.7,
     "descricao": "VLR. REF. A DESPESAS COM AGUA E ESGOTO, URBANISMO/ PRAÇAS, CEMITERIO, BOMBAS RURAL, USINA DE ASFALTO, CASA DE VELORIO, EXERCICIO 2026."
+   },
+   {
+    "data": "2026-12-09",
+    "empenho": "55",
+    "natureza": "329021",
+    "fornecedor": "CAIXA ECONOMICA FEDERAL",
+    "documento": "00.360.305/0001-04",
+    "empenhado": -57400.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "VLR. REF. A DESPESAS COM TARIFA BANCARIA DA DIVIDA DO CONTRATO N°0528336-39 FINISA ESTIMATIVO. ANULAÇÃO DE EMPENHO ESTIMATIVO."
+   },
+   {
+    "data": "2026-12-09",
+    "empenho": "33",
+    "natureza": "469071",
+    "fornecedor": "INSTITUTO NACIONAL DO SEGURO SOCIAL-INSS",
+    "documento": "29.979.036/0457-56",
+    "empenhado": -12500.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "VLR. REF. A DESPESAS COM  PARCELAMENTO ESPECIAL DEBITOS PREVIDENCIARIOS DOS ENTES FEDERATIVOS LEI 13.485/2017 - NEGOCIAÇÃO N°1307285 - PROCURADORIA DA FAZENDA NACIONAL DO MATO GRASSO DO SUL, PARCELAME"
+   },
+   {
+    "data": "2026-12-09",
+    "empenho": "31",
+    "natureza": "469071",
+    "fornecedor": "MINISTERIO DA FAZENDA",
+    "documento": "00.394.460/0058-87",
+    "empenhado": -4863.71,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "VLR. REF. A DESPESAS COM AMORTIZAÇÃO DIVIDA PASEP, REF PROCESSO 10140.720792/2010-71, INSCRIÇÃO N°13.7.16.00043-88, NEGOCIAÇÃO N°1017710, PARCELA 107 A 118/120. ANULAÇÃO DE EMPENHO ESTIMATIVO."
+   },
+   {
+    "data": "2026-12-09",
+    "empenho": "174",
+    "natureza": "339047",
+    "fornecedor": "MINISTERIO DA FAZENDA",
+    "documento": "00.394.460/0058-87",
+    "empenhado": -3000.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "VLR. REF. A DESPESAS COM CONTRIBUIÇÃO PASEP (1% RECEITA MENSAL), REF. AO EXERCICIO DE 2026. ANULAÇÃO DE EMPENHO ESTIMATIVO."
    },
    {
     "data": "2026-12-08",
@@ -713,7 +927,7 @@
     "documento": "03.979.663/0001-98",
     "empenhado": 44.76,
     "liquidado": 44.76,
-    "pago": 0.0,
+    "pago": 44.76,
     "descricao": "VLR. REF. A DESPESAS COM  BLOQUEIO JUDICIAL - MEDICAMENTO - PROCESSO DE N. 0801742-55.2026.8.12.0018 - ANA MARIA DE PAULA."
    },
    {
@@ -724,7 +938,7 @@
     "documento": "03.979.663/0001-98",
     "empenhado": 736.05,
     "liquidado": 736.05,
-    "pago": 0.0,
+    "pago": 736.05,
     "descricao": "VLR. REF. A DESPESAS COM  BLOQUEIO JUDICIAL - MEDICAMENTO - PROCESSO DE N. 0804902-30.2022.8.12.0018 - MARIA APARECIDA RODRIGUES SANTANA."
    },
    {
@@ -735,7 +949,7 @@
     "documento": "03.979.663/0001-98",
     "empenhado": 317.27,
     "liquidado": 317.27,
-    "pago": 0.0,
+    "pago": 317.27,
     "descricao": "VLR. REF. A DESPESAS COM  BLOQUEIO JUDICIAL - MEDICAMENTO - PROCESSO DE N. 0807122-30.2024.8.12.0018 - DAVI FERNANDES DOS SANTOS."
    },
    {
@@ -768,7 +982,7 @@
     "documento": "03.979.663/0001-98",
     "empenhado": 8250.0,
     "liquidado": 8250.0,
-    "pago": 0.0,
+    "pago": 8250.0,
     "descricao": "VLR. REF. A DESPESAS COM  BLOQUEIO JUDICIAL - MEDICAMENTO - PROCESSO DE N. 0804029-25.2025.12.0018 - NILDA ALVES FERREIRA DE SOUZA."
    },
    {
@@ -779,7 +993,7 @@
     "documento": "03.979.663/0001-98",
     "empenhado": 135.01,
     "liquidado": 135.01,
-    "pago": 0.0,
+    "pago": 135.01,
     "descricao": "VLR. REF. A DESPESAS COM  BLOQUEIO JUDICIAL - MEDICAMENTO - PROCESSO DE N. 0807122-30.2024.12.0018 - DAVI FERNANDES DOS SANTOS."
    },
    {
@@ -790,7 +1004,7 @@
     "documento": "03.979.663/0001-98",
     "empenhado": 105.0,
     "liquidado": 105.0,
-    "pago": 0.0,
+    "pago": 105.0,
     "descricao": "VLR. REF. A DESPESAS COM  BLOQUEIO JUDICIAL - MEDICAMENTO - PROCESSO DE N. 0801742-55.2026.12.0018 - ANA MARIA DE PAULA."
    },
    {
@@ -801,7 +1015,7 @@
     "documento": "03.979.663/0001-98",
     "empenhado": 175.27,
     "liquidado": 175.27,
-    "pago": 0.0,
+    "pago": 175.27,
     "descricao": "VLR. REF. A DESPESAS COM  BLOQUEIO JUDICIAL - MEDICAMENTO - PROCESSO DE N. 0802499-83.2025.12.0018 - ELIANA TOSTA DE OLIVEIRA."
    },
    {
@@ -812,7 +1026,7 @@
     "documento": "03.979.663/0001-98",
     "empenhado": 896.4,
     "liquidado": 896.4,
-    "pago": 0.0,
+    "pago": 896.4,
     "descricao": "VLR. REF. A DESPESAS COM  BLOQUEIO JUDICIAL - MEDICAMENTO - PROCESSO DE N. 0804955-06.2025.12.0018 - JOANA DARC DE OLIVEIRA."
    },
    {
@@ -823,7 +1037,7 @@
     "documento": "03.979.663/0001-98",
     "empenhado": 745.26,
     "liquidado": 745.26,
-    "pago": 0.0,
+    "pago": 745.26,
     "descricao": "VLR. REF. A DESPESAS COM  BLOQUEIO JUDICIAL - MEDICAMENTO - PROCESSO DE N. 0800544-61.2018.12.0018 - WALDIR DE FREITAS CHAVES NETO."
    },
    {
@@ -834,7 +1048,7 @@
     "documento": "03.979.663/0001-98",
     "empenhado": 674.4,
     "liquidado": 674.4,
-    "pago": 0.0,
+    "pago": 674.4,
     "descricao": "VLR. REF. A DESPESAS COM  BLOQUEIO JUDICIAL - MEDICAMENTO - PROCESSO DE N. 0800533-90.2022.12.0018 - ELIANA FREITAS OLIVEIRA."
    },
    {
@@ -856,7 +1070,7 @@
     "documento": "03.979.663/0001-98",
     "empenhado": 705.0,
     "liquidado": 705.0,
-    "pago": 0.0,
+    "pago": 705.0,
     "descricao": "VLR. REF. A DESPESAS COM  BLOQUEIO JUDICIAL - MEDICAMENTO - PROCESSO DE N. 0803678-18.2026.12.0018 - TANANDA ALMEIDA MARTINS."
    },
    {
@@ -878,7 +1092,7 @@
     "documento": "03.979.663/0001-98",
     "empenhado": 858.23,
     "liquidado": 858.23,
-    "pago": 0.0,
+    "pago": 858.23,
     "descricao": "VLR. REF. A DESPESAS COM  BLOQUEIO JUDICIAL - MEDICAMENTO - PROCESSO DE N. 0803574-26.2026.12.0018 - HELENA FERREIRA DE SOUZA."
    },
    {
@@ -1032,7 +1246,7 @@
     "documento": "03.343.118/0001-00",
     "empenhado": 792586.82,
     "liquidado": 792586.82,
-    "pago": 66943.8,
+    "pago": 792586.82,
     "descricao": "VLR. REF. A DESPESAS COM 13°SALARIO REF AO EXERCICIO DE 2026 - CONTRATADOS."
    },
    {
@@ -1043,7 +1257,7 @@
     "documento": "03.343.118/0001-00",
     "empenhado": 100121.8,
     "liquidado": 100121.8,
-    "pago": 10195.38,
+    "pago": 100121.8,
     "descricao": "VLR. REF. A DESPESAS COM 13°SALARIO REF AO EXERCICIO DE 2026 - COMISSIONADOS."
    },
    {
@@ -1054,7 +1268,7 @@
     "documento": "03.343.118/0001-00",
     "empenhado": 1072241.9,
     "liquidado": 1072241.9,
-    "pago": 133713.32,
+    "pago": 1072241.9,
     "descricao": "VLR. REF. A DESPESAS COM 13°SALARIO REF AO EXERCICIO DE 2026 - EFETIVOS."
    },
    {
@@ -1065,7 +1279,7 @@
     "documento": "03.343.118/0001-00",
     "empenhado": 5164.33,
     "liquidado": 5164.33,
-    "pago": 524.5,
+    "pago": 5164.33,
     "descricao": "VLR. REF. A DESPESAS COM 13°SALARIO REF AO EXERCICIO DE 2026 - COMISSIONADOS."
    },
    {
@@ -1076,7 +1290,7 @@
     "documento": "03.343.118/0001-00",
     "empenhado": 483259.66,
     "liquidado": 483259.66,
-    "pago": 37662.19,
+    "pago": 483259.66,
     "descricao": "VLR. REF. A DESPESAS COM 13°SALARIO REF AO EXERCICIO DE 2026 - CONTRATADOS."
    },
    {
@@ -1087,7 +1301,7 @@
     "documento": "03.343.118/0001-00",
     "empenhado": 5633.82,
     "liquidado": 5633.82,
-    "pago": 590.23,
+    "pago": 5633.82,
     "descricao": "VLR. REF. A DESPESAS COM 13°SALARIO REF AO EXERCICIO DE 2026 - COMISSIONADOS."
    },
    {
@@ -1098,7 +1312,7 @@
     "documento": "03.343.118/0001-00",
     "empenhado": 474298.91,
     "liquidado": 474298.91,
-    "pago": 61882.52,
+    "pago": 474298.91,
     "descricao": "VLR. REF. A DESPESAS COM 13°SALARIO REF AO EXERCICIO DE 2026 - EFETIVOS."
    },
    {
@@ -1109,7 +1323,7 @@
     "documento": "03.343.118/0001-00",
     "empenhado": 298258.23,
     "liquidado": 298258.23,
-    "pago": 23104.34,
+    "pago": 298258.23,
     "descricao": "VLR. REF. A DESPESAS COM 13°SALARIO REF AO EXERCICIO DE 2026 - CONTRATADOS."
    },
    {
@@ -1120,7 +1334,7 @@
     "documento": "03.343.118/0001-00",
     "empenhado": 15023.51,
     "liquidado": 15023.51,
-    "pago": 1510.36,
+    "pago": 15023.51,
     "descricao": "VLR. REF. A DESPESAS COM 13°SALARIO REF AO EXERCICIO DE 2026 - COMISSIONADOS."
    },
    {
@@ -1131,7 +1345,7 @@
     "documento": "03.343.118/0001-00",
     "empenhado": 406700.89,
     "liquidado": 406700.89,
-    "pago": 52473.11,
+    "pago": 406700.89,
     "descricao": "VLR. REF. A DESPESAS COM 13°SALARIO REF AO EXERCICIO DE 2026 - EFETIVOS."
    },
    {
@@ -1142,7 +1356,7 @@
     "documento": "03.343.118/0001-00",
     "empenhado": 34186.66,
     "liquidado": 34186.66,
-    "pago": 4426.41,
+    "pago": 34186.66,
     "descricao": "VLR. REF. A DESPESAS COM 13°SALARIO REF AO EXERCICIO DE 2026 - CEDIDOS."
    },
    {
@@ -1153,7 +1367,7 @@
     "documento": "03.343.118/0001-00",
     "empenhado": 60855.76,
     "liquidado": 60855.76,
-    "pago": 7065.63,
+    "pago": 60855.76,
     "descricao": "VLR. REF. A DESPESAS COM 13°SALARIO REF AO EXERCICIO DE 2026 - EFETIVOS E EFETIVOS EM COMISSÃO."
    },
    {
@@ -1164,7 +1378,7 @@
     "documento": "03.343.118/0001-00",
     "empenhado": 12042.71,
     "liquidado": 12042.71,
-    "pago": 1132.28,
+    "pago": 12042.71,
     "descricao": "VLR. REF. A DESPESAS COM 13°SALARIO REF AO EXERCICIO DE 2026 - COMISSIONADOS."
    },
    {
@@ -1175,7 +1389,7 @@
     "documento": "03.343.118/0001-00",
     "empenhado": 9324.19,
     "liquidado": 9324.19,
-    "pago": 988.07,
+    "pago": 9324.19,
     "descricao": "VLR. REF. A DESPESAS COM 13°SALARIO REF AO EXERCICIO DE 2026 - SECRETARIA."
    },
    {
@@ -1351,7 +1565,7 @@
     "documento": "03.343.118/0001-00",
     "empenhado": 8030.77,
     "liquidado": 8030.77,
-    "pago": 1078.92,
+    "pago": 8030.77,
     "descricao": "VLR. REF. A DESPESAS COM 13°SALARIO REF AO EXERCICIO DE 2026 - EFETIVOS."
    },
    {
@@ -1362,7 +1576,7 @@
     "documento": "03.343.118/0001-00",
     "empenhado": 49487.04,
     "liquidado": 49487.04,
-    "pago": 4526.23,
+    "pago": 49487.04,
     "descricao": "VLR. REF. A DESPESAS COM 13°SALARIO REF AO EXERCICIO DE 2026 - CONTRATADOS."
    },
    {
@@ -1373,7 +1587,7 @@
     "documento": "03.343.118/0001-00",
     "empenhado": 36777.05,
     "liquidado": 36777.05,
-    "pago": 3258.96,
+    "pago": 36777.05,
     "descricao": "VLR. REF. A DESPESAS COM 13°SALARIO REF AO EXERCICIO DE 2026 - CONTRATADOS."
    },
    {
@@ -1384,7 +1598,7 @@
     "documento": "03.343.118/0001-00",
     "empenhado": 12756.7,
     "liquidado": 12756.7,
-    "pago": 1560.71,
+    "pago": 12756.7,
     "descricao": "VLR. REF. A DESPESAS COM 13°SALARIO REF AO EXERCICIO DE 2026 - EFETIVOS."
    },
    {
@@ -1395,7 +1609,7 @@
     "documento": "03.343.118/0001-00",
     "empenhado": 26162.4,
     "liquidado": 26162.4,
-    "pago": 3662.74,
+    "pago": 26162.4,
     "descricao": "VLR. REF. A DESPESAS COM 13°SALARIO REF AO EXERCICIO DE 2026 - EFETIVOS."
    },
    {
@@ -1406,7 +1620,7 @@
     "documento": "03.343.118/0001-00",
     "empenhado": 1329.56,
     "liquidado": 1329.56,
-    "pago": 83.81,
+    "pago": 1329.56,
     "descricao": "VLR. REF. A DESPESAS COM 13°SALARIO REF AO EXERCICIO DE 2026 - CONTRATADOS."
    },
    {
@@ -1417,7 +1631,7 @@
     "documento": "03.343.118/0001-00",
     "empenhado": 29888.39,
     "liquidado": 29888.39,
-    "pago": 3625.18,
+    "pago": 29888.39,
     "descricao": "VLR. REF. A DESPESAS COM 13°SALARIO REF AO EXERCICIO DE 2026 - EFETIVOS."
    },
    {
@@ -3221,7 +3435,7 @@
     "documento": "03.979.663/0001-98",
     "empenhado": 14589.0,
     "liquidado": 14589.0,
-    "pago": 0.0,
+    "pago": 14589.0,
     "descricao": "VLR. REF. A DESPESAS COM REQUISIÇÃO DE ROPV, OFÍCIO Nº 4113.10/2026, PROCESSO DE N.1604989-65.2026.8.12.0000, GUIA N°5318288,  REQUERENTE: MARIA APARECIDA MARTINS OLIVEIRA."
    },
    {
@@ -3265,7 +3479,7 @@
     "documento": "03.979.663/0001-98",
     "empenhado": 2711.59,
     "liquidado": 2711.59,
-    "pago": 0.0,
+    "pago": 2711.59,
     "descricao": "VLR. REF. A DESPESAS COM REQUISIÇÃO DE ROPV, OFÍCIO Nº 075/2026, PROCESSO DE N.0800890-02.2024.8.12.0018, GUIA N°5318191,  REQUERENTE: CECILIA ASSIS DE PAULA ROSSI."
    },
    {
@@ -3287,7 +3501,7 @@
     "documento": "03.979.663/0001-98",
     "empenhado": 807.77,
     "liquidado": 807.77,
-    "pago": 0.0,
+    "pago": 807.77,
     "descricao": "VLR. REF. A DESPESAS COM REQUISIÇÃO DE ROPV, OFÍCIO Nº 078/2026, PROCESSO DE N.0806448-52.2024.8.12.0018, GUIA N°5318200,  REQUERENTE: CECILIA ASSIS DE PAULA ROSSI."
    },
    {
@@ -3298,7 +3512,7 @@
     "documento": "03.979.663/0001-98",
     "empenhado": 5385.13,
     "liquidado": 5385.13,
-    "pago": 0.0,
+    "pago": 5385.13,
     "descricao": "VLR. REF. A DESPESAS COM REQUISIÇÃO DE ROPV, OFÍCIO Nº 079/2026, PROCESSO DE N.0806448-52.2024.8.12.0018, GUIA N°5318202,  REQUERENTE: JANE KARLA SILVA MALAQUIAS."
    },
    {
@@ -3309,7 +3523,7 @@
     "documento": "03.979.663/0001-98",
     "empenhado": 4058.92,
     "liquidado": 4058.92,
-    "pago": 0.0,
+    "pago": 4058.92,
     "descricao": "VLR. REF. A DESPESAS COM REQUISIÇÃO DE ROPV, OFÍCIO Nº 339/2026, PROCESSO DE N.0804408-34.2023.8.12.0018, GUIA N°5318223,  REQUERENTE: GUSTAVO RODRIGUES FERREIRA."
    },
    {
@@ -3320,7 +3534,7 @@
     "documento": "03.979.663/0001-98",
     "empenhado": 145.09,
     "liquidado": 145.09,
-    "pago": 0.0,
+    "pago": 145.09,
     "descricao": "VLR. REF. A DESPESAS COM REQUISIÇÃO DE ROPV, OFÍCIO Nº 094/2026, PROCESSO DE N.0803048-30.2024.8.12.0018, GUIA N°5318230,  REQUERENTE: DANIELA PERES CAROSIO DE OLIVEIRA"
    },
    {
@@ -3331,7 +3545,7 @@
     "documento": "03.979.663/0001-98",
     "empenhado": 2602.62,
     "liquidado": 2602.62,
-    "pago": 0.0,
+    "pago": 2602.62,
     "descricao": "VLR. REF. A DESPESAS COM REQUISIÇÃO DE ROPV, OFÍCIO Nº 372/2026, PROCESSO DE N.0801578-61.2024.8.12.0018, GUIA N°5318244,  REQUERENTE: QUEIROZ ARANTES SOCIEDADE INDIVIDUAL DE ADVOCACIA."
    },
    {
@@ -3342,7 +3556,7 @@
     "documento": "03.979.663/0001-98",
     "empenhado": 1743.38,
     "liquidado": 1743.38,
-    "pago": 0.0,
+    "pago": 1743.38,
     "descricao": "VLR. REF. A DESPESAS COM REQUISIÇÃO DE ROPV, OFÍCIO Nº 076/2026, PROCESSO DE N.0803374-87.2024.8.12.0018, GUIA N°5318193,  REQUERENTE: QUEIROZ ARANTES SOCIEDADE INDIVIDUAL DE ADVOCACIA."
    },
    {
@@ -3353,7 +3567,7 @@
     "documento": "03.979.663/0001-98",
     "empenhado": 8856.83,
     "liquidado": 8856.83,
-    "pago": 0.0,
+    "pago": 8856.83,
     "descricao": "VLR. REF. A DESPESAS COM REQUISIÇÃO DE ROPV, OFÍCIO Nº 338/2026, PROCESSO DE N.0805863-97.2024.8.12.0018, GUIA N°5318219,  REQUERENTE: QUEIROZ ARANTES SOCIEDADE INDIVIDUAL DE ADVOCACIA."
    },
    {
@@ -3397,7 +3611,7 @@
     "documento": "03.979.663/0001-98",
     "empenhado": 1523.6,
     "liquidado": 1523.6,
-    "pago": 0.0,
+    "pago": 1523.6,
     "descricao": "VLR. REF. A DESPESAS COM REQUISIÇÃO DE ROPV, OFÍCIO Nº 375/2026, PROCESSO DE N.0804149-05.2024.8.12.0018, GUIA N°5318250,  REQUERENTE: DOUGLAS TOSTA DA SILVA."
    },
    {
@@ -3408,7 +3622,7 @@
     "documento": "03.979.663/0001-98",
     "empenhado": 1245.35,
     "liquidado": 1245.35,
-    "pago": 0.0,
+    "pago": 1245.35,
     "descricao": "VLR. REF. A DESPESAS COM REQUISIÇÃO DE ROPV, OFÍCIO Nº 096/2026, PROCESSO DE N.0805083-26.2025.8.12.0018, GUIA N°5318232,  REQUERENTE: VINICIUS ANTONIO DA SILVA."
    },
    {
@@ -3419,7 +3633,7 @@
     "documento": "03.979.663/0001-98",
     "empenhado": 1358.86,
     "liquidado": 1358.86,
-    "pago": 0.0,
+    "pago": 1358.86,
     "descricao": "VLR. REF. A DESPESAS COM REQUISIÇÃO DE ROPV, OFÍCIO Nº 101/2026, PROCESSO DE N.0806107-26.2024.8.12.0018, GUIA N°5318238,  REQUERENTE: VINICIUS ANTONIO DA SILVA."
    },
    {
@@ -3430,7 +3644,7 @@
     "documento": "03.979.663/0001-98",
     "empenhado": 3611.17,
     "liquidado": 3611.17,
-    "pago": 0.0,
+    "pago": 3611.17,
     "descricao": "VLR. REF. A DESPESAS COM REQUISIÇÃO DE ROPV, OFÍCIO Nº 374/2026, PROCESSO DE N.0802555-87.2023.8.12.0018, GUIA N°5318246,  REQUERENTE: VINICIUS ANTONIO DA SILVA."
    },
    {
@@ -3441,7 +3655,7 @@
     "documento": "03.979.663/0001-98",
     "empenhado": 1185.28,
     "liquidado": 1185.28,
-    "pago": 0.0,
+    "pago": 1185.28,
     "descricao": "VLR. REF. A DESPESAS COM REQUISIÇÃO DE ROPV, OFÍCIO Nº 409/2026, PROCESSO DE N.0805556-46.2024.8.12.0018, GUIA N°5318177,  REQUERENTE: VINICIUS ANTONIO DA SILVA."
    },
    {
@@ -3452,7 +3666,7 @@
     "documento": "03.979.663/0001-98",
     "empenhado": 2941.29,
     "liquidado": 2941.29,
-    "pago": 0.0,
+    "pago": 2941.29,
     "descricao": "VLR. REF. A DESPESAS COM REQUISIÇÃO DE ROPV, OFÍCIO Nº 377/2026, PROCESSO DE N.0801450-75.2023.8.12.0018, GUIA N°5318287,  REQUERENTE: DIEGO OLIVEIRA SOCIEDADE INDIVIDUAL DE ADVOCACIA."
    },
    {
@@ -3463,7 +3677,7 @@
     "documento": "03.979.663/0001-98",
     "empenhado": 1086.49,
     "liquidado": 1086.49,
-    "pago": 0.0,
+    "pago": 1086.49,
     "descricao": "VLR. REF. A DESPESAS COM REQUISIÇÃO DE ROPV, OFÍCIO Nº 376/2026, PROCESSO DE N.0804149-05.2024.8.12.0018, GUIA N°5318251,  REQUERENTE: DIEGO OLIVEIRA SOCIEDADE INDIVIDUAL DE ADVOCACIA."
    },
    {
@@ -3474,7 +3688,7 @@
     "documento": "03.979.663/0001-98",
     "empenhado": 2106.63,
     "liquidado": 2106.63,
-    "pago": 0.0,
+    "pago": 2106.63,
     "descricao": "VLR. REF. A DESPESAS COM REQUISIÇÃO DE ROPV, OFÍCIO Nº 379/2026, PROCESSO DE N.0805813-71.2024.8.12.0018, GUIA N°5318253,  REQUERENTE: ARTHUR JENSON BERETTA SOCIEDADE INDIVIDUAL DE ADVOCACIA."
    },
    {
@@ -3485,7 +3699,7 @@
     "documento": "03.979.663/0001-98",
     "empenhado": 1034.71,
     "liquidado": 1034.71,
-    "pago": 0.0,
+    "pago": 1034.71,
     "descricao": "VLR. REF. A DESPESAS COM REQUISIÇÃO DE ROPV, OFÍCIO Nº 380/2026, PROCESSO DE N.0801475-54.2024.8.12.0018, GUIA N°5318283,  REQUERENTE: ARTHUR JENSON BERETTA SOCIEDADE INDIVIDUAL DE ADVOCACIA."
    },
    {
@@ -3496,7 +3710,7 @@
     "documento": "03.979.663/0001-98",
     "empenhado": 5956.56,
     "liquidado": 5956.56,
-    "pago": 0.0,
+    "pago": 5956.56,
     "descricao": "VLR. REF. A DESPESAS COM REQUISIÇÃO DE ROPV, OFÍCIO Nº 097/2026, PROCESSO DE N.0804753-63.2024.8.12.0018, GUIA N°5318235,  REQUERENTE: ARTHUR JENSON BERETTA SOCIEDADE INDIVIDUAL DE ADVOCACIA."
    },
    {
@@ -3507,7 +3721,7 @@
     "documento": "03.979.663/0001-98",
     "empenhado": 2122.23,
     "liquidado": 2122.23,
-    "pago": 0.0,
+    "pago": 2122.23,
     "descricao": "VLR. REF. A DESPESAS COM REQUISIÇÃO DE ROPV, OFÍCIO Nº 093/2026, PROCESSO DE N.0801693-82.2024.8.12.0018, GUIA N°5318228,  REQUERENTE: ARTHUR JENSON BERETTA SOCIEDADE INDIVIDUAL DE ADVOCACIA."
    },
    {
@@ -3518,7 +3732,7 @@
     "documento": "03.979.663/0001-98",
     "empenhado": 427.32,
     "liquidado": 427.32,
-    "pago": 0.0,
+    "pago": 427.32,
     "descricao": "VLR. REF. A DESPESAS COM REQUISIÇÃO DE ROPV, OFÍCIO Nº 074/2026, PROCESSO DE N.0807032-22.2024.8.12.0018, GUIA N°5318187,  REQUERENTE: ARTHUR JENSON BERETTA SOCIEDADE INDIVIDUAL DE ADVOCACIA."
    },
    {
@@ -3529,7 +3743,7 @@
     "documento": "03.979.663/0001-98",
     "empenhado": 6799.9,
     "liquidado": 6799.9,
-    "pago": 0.0,
+    "pago": 6799.9,
     "descricao": "VLR. REF. A DESPESAS COM REQUISIÇÃO DE ROPV, OFÍCIO Nº 381/2026, PROCESSO DE N.0808420-57.2024.8.12.0018, GUIA N°5318286,  REQUERENTE: FUNADEP."
    },
    {
@@ -3540,7 +3754,7 @@
     "documento": "03.979.663/0001-98",
     "empenhado": 519.85,
     "liquidado": 519.85,
-    "pago": 0.0,
+    "pago": 519.85,
     "descricao": "VLR. REF. A DESPESAS COM REQUISIÇÃO DE ROPV, OFÍCIO Nº 378/2026, PROCESSO DE N.0802195-21.2024.8.12.0018, GUIA N°5318252,  REQUERENTE: FUNADEP."
    },
    {
@@ -3551,7 +3765,7 @@
     "documento": "03.979.663/0001-98",
     "empenhado": 565.21,
     "liquidado": 565.21,
-    "pago": 0.0,
+    "pago": 565.21,
     "descricao": "VLR. REF. A DESPESAS COM REQUISIÇÃO DE ROPV, OFÍCIO Nº 371/2026, PROCESSO DE N.0806418-51.2023.8.12.0018, GUIA N°5318241,  REQUERENTE: FUNADEP."
    },
    {
@@ -3562,7 +3776,7 @@
     "documento": "03.979.663/0001-98",
     "empenhado": 1230.4,
     "liquidado": 1230.4,
-    "pago": 0.0,
+    "pago": 1230.4,
     "descricao": "VLR. REF. A DESPESAS COM REQUISIÇÃO DE ROPV, OFÍCIO Nº 100/2026, PROCESSO DE N.0802619-97.2023.8.12.0018, GUIA N°5318237,  REQUERENTE: FUNADEP."
    },
    {
@@ -3573,7 +3787,7 @@
     "documento": "03.979.663/0001-98",
     "empenhado": 1277.57,
     "liquidado": 1277.57,
-    "pago": 0.0,
+    "pago": 1277.57,
     "descricao": "VLR. REF. A DESPESAS COM REQUISIÇÃO DE ROPV, OFÍCIO Nº 092/2026, PROCESSO DE N.0800306-95.2025.8.12.0018, GUIA N°5318225,  REQUERENTE: FUNADEP."
    },
    {
@@ -3584,7 +3798,7 @@
     "documento": "03.979.663/0001-98",
     "empenhado": 620.18,
     "liquidado": 620.18,
-    "pago": 0.0,
+    "pago": 620.18,
     "descricao": "VLR. REF. A DESPESAS COM REQUISIÇÃO DE ROPV, OFÍCIO Nº 337/2026, PROCESSO DE N.0804163-28.2020.8.12.0018, GUIA N°5318215,  REQUERENTE: FUNADEP."
    },
    {
@@ -3595,7 +3809,7 @@
     "documento": "03.979.663/0001-98",
     "empenhado": 625.27,
     "liquidado": 625.27,
-    "pago": 0.0,
+    "pago": 625.27,
     "descricao": "VLR. REF. A DESPESAS COM REQUISIÇÃO DE ROPV, OFÍCIO Nº 336/2026, PROCESSO DE N.0804434-66.2022.8.12.0018, GUIA N°5318209,  REQUERENTE: FUNADEP."
    },
    {
@@ -3606,7 +3820,7 @@
     "documento": "03.979.663/0001-98",
     "empenhado": 423.61,
     "liquidado": 423.61,
-    "pago": 0.0,
+    "pago": 423.61,
     "descricao": "VLR. REF. A DESPESAS COM REQUISIÇÃO DE ROPV, OFÍCIO Nº 077/2026, PROCESSO DE N.0803641-59.2024.8.12.0018, GUIA N°5318207,  REQUERENTE: FUNADEP."
    },
    {
@@ -3617,7 +3831,7 @@
     "documento": "03.979.663/0001-98",
     "empenhado": 3293.29,
     "liquidado": 3293.29,
-    "pago": 0.0,
+    "pago": 3293.29,
     "descricao": "VLR. REF. A DESPESAS COM REQUISIÇÃO DE ROPV, OFÍCIO Nº 077/2026, PROCESSO DE N.0800161-05.2026.8.12.0018, GUIA N°5318196,  REQUERENTE: FUNADEP."
    },
    {
@@ -3628,7 +3842,7 @@
     "documento": "03.979.663/0001-98",
     "empenhado": 1109.06,
     "liquidado": 1109.06,
-    "pago": 0.0,
+    "pago": 1109.06,
     "descricao": "VLR. REF. A DESPESAS COM REQUISIÇÃO DE ROPV, OFÍCIO Nº 073/2026, PROCESSO DE N.0806684-38.2023.8.12.0018, GUIA N°5318183,  REQUERENTE: FUNADEP."
    },
    {
@@ -3639,7 +3853,7 @@
     "documento": "03.979.663/0001-98",
     "empenhado": 1011.9,
     "liquidado": 1011.9,
-    "pago": 0.0,
+    "pago": 1011.9,
     "descricao": "VLR. REF. A DESPESAS COM REQUISIÇÃO DE ROPV, OFÍCIO Nº 410/2026, PROCESSO DE N.0800882-30.2021.8.12.0018, GUIA N°5318181,  REQUERENTE: FUNADEP."
    },
    {
@@ -3650,7 +3864,7 @@
     "documento": "03.979.663/0001-98",
     "empenhado": 968.21,
     "liquidado": 968.21,
-    "pago": 0.0,
+    "pago": 968.21,
     "descricao": "VLR. REF. A DESPESAS COM REQUISIÇÃO DE ROPV, OFÍCIO Nº 408/2026, PROCESSO DE N.0804823-56.2019.8.12.0018, GUIA N°5318174,  REQUERENTE: FUNADEP."
    },
    {
@@ -3661,7 +3875,7 @@
     "documento": "03.979.663/0001-98",
     "empenhado": 924.11,
     "liquidado": 924.11,
-    "pago": 0.0,
+    "pago": 924.11,
     "descricao": "VLR. REF. A DESPESAS COM REQUISIÇÃO DE ROPV, OFÍCIO Nº 406/2026, PROCESSO DE N.0802012-16.2025.8.12.0018, GUIA N°5318169,  REQUERENTE: FUNADEP."
    },
    {
@@ -3672,7 +3886,7 @@
     "documento": "03.979.663/0001-98",
     "empenhado": 422.19,
     "liquidado": 422.19,
-    "pago": 0.0,
+    "pago": 422.19,
     "descricao": "VLR. REF. A DESPESAS COM REQUISIÇÃO DE ROPV, OFÍCIO Nº 397/2026, PROCESSO DE N.0800878-51.2025.8.12.0018, GUIA N°5318166,  REQUERENTE: FUNADEP."
    },
    {
@@ -4441,8 +4655,8 @@
     "fornecedor": "KARITEH SERVICOS ENGENHARIA E EVENTOS LTDA",
     "documento": "09.624.225/0001-93",
     "empenhado": 940.0,
-    "liquidado": 0.0,
-    "pago": 0.0,
+    "liquidado": 940.0,
+    "pago": 940.0,
     "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000183/25 - Ano Mod.: 2025 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 74 - Mod. Formatada: 74 - Formação de Registro de Preços p"
    },
    {
@@ -5046,8 +5260,8 @@
     "fornecedor": "GAMBERO & VIEIRA LTDA",
     "documento": "15.144.872/0001-09",
     "empenhado": 375.0,
-    "liquidado": 0.0,
-    "pago": 0.0,
+    "liquidado": 375.0,
+    "pago": 375.0,
     "descricao": "Contratação de empresa no ramo pertinente para AQUISIÇÃO DE MATERIAIS E EQUIPAMENTOS DE PROCESSAMENTO DE DADOS (IMPRESSORA COM TANQUE DE TINTA E MOUSE SEM FIO), destinados à Escola Municipal João Chav"
    },
    {
@@ -5057,7 +5271,7 @@
     "fornecedor": "GAMBERO & VIEIRA LTDA",
     "documento": "15.144.872/0001-09",
     "empenhado": 7770.0,
-    "liquidado": 0.0,
+    "liquidado": 7770.0,
     "pago": 0.0,
     "descricao": "Contratação de empresa no ramo pertinente para AQUISIÇÃO DE MATERIAIS E EQUIPAMENTOS DE PROCESSAMENTO DE DADOS (IMPRESSORA COM TANQUE DE TINTA E MOUSE SEM FIO), destinados à Escola Municipal João Chav"
    },
@@ -5629,8 +5843,8 @@
     "fornecedor": "CLIMATIZAR AR CONDICIONADO LTDA",
     "documento": "29.605.804/0001-04",
     "empenhado": 220.0,
-    "liquidado": 0.0,
-    "pago": 0.0,
+    "liquidado": 220.0,
+    "pago": 220.0,
     "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000075/26 - Ano Mod.: 2026 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 22 - Mod. Formatada: 22 - Formação de Registro de Preços p"
    },
    {
@@ -5992,7 +6206,7 @@
     "fornecedor": "GZ COMERCIO E SERVICOS LTDA",
     "documento": "53.852.451/0001-13",
     "empenhado": 6031.41,
-    "liquidado": 0.0,
+    "liquidado": 6031.41,
     "pago": 0.0,
     "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000133/26 - Ano Mod.: 2026 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 46 - Mod. Formatada: 46 - Formação de Registro de Preços p"
    },
@@ -6223,7 +6437,7 @@
     "fornecedor": "ADRIANA GANDIN GOMES MASSITELLI - ME",
     "documento": "16.612.877/0001-73",
     "empenhado": 10960.0,
-    "liquidado": 0.0,
+    "liquidado": 10960.0,
     "pago": 0.0,
     "descricao": "BANDEIRAS - Contratação de empresa pertinente no ramo para aquisição de BANDEIRAS PERSONALIZADAS, para decorar os trevos da cidade, sob responsabilidade da Secretaria Municipal de Urbanismo, Habitação"
    },
@@ -6498,8 +6712,8 @@
     "fornecedor": "MINISTERIO DA FAZENDA",
     "documento": "00.394.460/0058-87",
     "empenhado": 100000.0,
-    "liquidado": 41025.24,
-    "pago": 41025.24,
+    "liquidado": 90464.99,
+    "pago": 90464.99,
     "descricao": "VLR. REF. A DESPESAS COM CONTRIBUIÇÃO PASEP (1% RECEITA MENSAL), RETIDO DO FPM, REF AO EXERCICIO DE 2026."
    },
    {
@@ -7884,8 +8098,8 @@
     "fornecedor": "M. R. M. P. L. COMERCIO DE ALIMENTOS LTDA",
     "documento": "53.141.150/0001-81",
     "empenhado": 16207.5,
-    "liquidado": 9914.75,
-    "pago": 9914.75,
+    "liquidado": 12907.0,
+    "pago": 12907.0,
     "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000014/26 - Ano Mod.: 2026 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 5 - Mod. Formatada: 5 - Formação de Registro de Preços par"
    },
    {
@@ -7895,8 +8109,8 @@
     "fornecedor": "M. R. M. P. L. COMERCIO DE ALIMENTOS LTDA",
     "documento": "53.141.150/0001-81",
     "empenhado": 16207.5,
-    "liquidado": 9914.75,
-    "pago": 9914.75,
+    "liquidado": 12907.0,
+    "pago": 12907.0,
     "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000014/26 - Ano Mod.: 2026 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 5 - Mod. Formatada: 5 - Formação de Registro de Preços par"
    },
    {
@@ -7906,8 +8120,8 @@
     "fornecedor": "M. R. M. P. L. COMERCIO DE ALIMENTOS LTDA",
     "documento": "53.141.150/0001-81",
     "empenhado": 78430.0,
-    "liquidado": 38273.72,
-    "pago": 38273.72,
+    "liquidado": 51342.5,
+    "pago": 51342.5,
     "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000014/26 - Ano Mod.: 2026 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 5 - Mod. Formatada: 5 - Formação de Registro de Preços par"
    },
    {
@@ -8412,8 +8626,8 @@
     "fornecedor": "MAXIMUS CONSTRUCOES E SERVICOS LTDA",
     "documento": "41.868.162/0001-23",
     "empenhado": 1014387.78,
-    "liquidado": 378004.68,
-    "pago": 378004.68,
+    "liquidado": 689251.73,
+    "pago": 393567.03,
     "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000101/21 - Ano Mod.: 2021 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 41 - Mod. Formatada: 41 - Formação de Registro para contra"
    },
    {
@@ -12482,7 +12696,7 @@
     "fornecedor": "AVM MOVEIS E CADEIRAS LTDA",
     "documento": "49.648.661/0001-17",
     "empenhado": 3290.0,
-    "liquidado": 0.0,
+    "liquidado": 3290.0,
     "pago": 0.0,
     "descricao": "Contratação de empresa no ramo pertinente para AQUISIÇÃO DE MATERIAIS ESPORTIVOS Visando atender as necessidades da Escola Municipal João Chaves dos Santos, mediante aplicação de recursos provenientes"
    },
@@ -12493,8 +12707,8 @@
     "fornecedor": "AVM MOVEIS E CADEIRAS LTDA",
     "documento": "49.648.661/0001-17",
     "empenhado": 4200.0,
-    "liquidado": 0.0,
-    "pago": 0.0,
+    "liquidado": 4200.0,
+    "pago": 4200.0,
     "descricao": "Contratação de empresa no ramo pertinente para AQUISIÇÃO DE MATERIAIS ESPORTIVOS Visando atender as necessidades da Escola Municipal João Chaves dos Santos, mediante aplicação de recursos provenientes"
    },
    {
@@ -15749,8 +15963,8 @@
     "fornecedor": "M. R. M. P. L. COMERCIO DE ALIMENTOS LTDA",
     "documento": "53.141.150/0001-81",
     "empenhado": 34001.42,
-    "liquidado": 23427.14,
-    "pago": 23427.14,
+    "liquidado": 26064.62,
+    "pago": 26064.62,
     "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000014/26 - Ano Mod.: 2026 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 5 - Mod. Formatada: 5 - Formação de Registro de Preços par"
    },
    {
@@ -15760,8 +15974,8 @@
     "fornecedor": "M. R. M. P. L. COMERCIO DE ALIMENTOS LTDA",
     "documento": "53.141.150/0001-81",
     "empenhado": 162335.41,
-    "liquidado": 124764.07,
-    "pago": 124764.07,
+    "liquidado": 143010.71,
+    "pago": 143010.71,
     "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000014/26 - Ano Mod.: 2026 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 5 - Mod. Formatada: 5 - Formação de Registro de Preços par"
    },
    {
@@ -15771,8 +15985,8 @@
     "fornecedor": "M. R. M. P. L. COMERCIO DE ALIMENTOS LTDA",
     "documento": "53.141.150/0001-81",
     "empenhado": 33955.57,
-    "liquidado": 28787.19,
-    "pago": 28787.19,
+    "liquidado": 31418.77,
+    "pago": 31418.77,
     "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000014/26 - Ano Mod.: 2026 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 5 - Mod. Formatada: 5 - Formação de Registro de Preços par"
    },
    {
@@ -15925,8 +16139,8 @@
     "fornecedor": "M & A COMERCIO LTDA",
     "documento": "62.778.833/0001-35",
     "empenhado": 11427.74,
-    "liquidado": 3004.08,
-    "pago": 3004.08,
+    "liquidado": 3697.14,
+    "pago": 3697.14,
     "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000014/26 - Ano Mod.: 2026 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 5 - Mod. Formatada: 5 - Formação de Registro de Preços par"
    },
    {
@@ -16915,8 +17129,8 @@
     "fornecedor": "PAULO ANTONIO BASSO EIRELI",
     "documento": "07.180.312/0001-73",
     "empenhado": 65895.0,
-    "liquidado": 43930.0,
-    "pago": 43930.0,
+    "liquidado": 65895.0,
+    "pago": 45028.25,
     "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000206/23 - Ano Mod.: 2023 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 112 - Mod. Formatada: 112 - Formação de Registro de Preços"
    },
    {
@@ -18752,8 +18966,8 @@
     "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
     "documento": "09.179.444/0001-00",
     "empenhado": 4500.0,
-    "liquidado": 1557.34,
-    "pago": 1557.34,
+    "liquidado": 1828.36,
+    "pago": 1828.36,
     "descricao": "VLR. REF. A DESPESAS COM CONTRATAÇÃO DE EMPRESA ESPECIALIZADA NA PRESTAÇÃO DE SERVIÇO DE INTERMEDIAÇÃO E GERENCIAMENTO DE FORNECIMENTO DE COMBUSTÍVEL, MANUTENÇÃO VEICULAR E RASTREAMENTO, COM IMPLANTAÇ"
    },
    {
@@ -18961,8 +19175,8 @@
     "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
     "documento": "09.179.444/0001-00",
     "empenhado": 95000.0,
-    "liquidado": 92608.63,
-    "pago": 92608.63,
+    "liquidado": 92858.63,
+    "pago": 92858.63,
     "descricao": "VLR. REF. A DESPESAS COM CONTRATAÇÃO DE EMPRESA ESPECIALIZADA NA PRESTAÇÃO DE SERVIÇO DE INTERMEDIAÇÃO E GERENCIAMENTO DE FORNECIMENTO DE COMBUSTÍVEL, MANUTENÇÃO VEICULAR E RASTREAMENTO, COM IMPLANTAÇ"
    },
    {
@@ -19214,8 +19428,8 @@
     "fornecedor": "MAXIMUS CONSTRUCOES E SERVICOS LTDA",
     "documento": "41.868.162/0001-23",
     "empenhado": 1681235.19,
-    "liquidado": 1007603.79,
-    "pago": 1007603.79,
+    "liquidado": 1034211.19,
+    "pago": 1008934.16,
     "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000101/21 - Ano Mod.: 2021 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 41 - Mod. Formatada: 41 - Formação de Registro para contra"
    },
    {
@@ -22877,8 +23091,8 @@
     "fornecedor": "WILSON PEREIRA DA SILVA - TACOS",
     "documento": "05.006.683/0001-08",
     "empenhado": 2035.1,
-    "liquidado": 65.13,
-    "pago": 65.13,
+    "liquidado": 193.48,
+    "pago": 193.48,
     "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000040/26 - Ano Mod.: 2026 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 12 - Mod. Formatada: 12 - Formação de Registro de Preços p"
    },
    {
@@ -27453,8 +27667,8 @@
     "fornecedor": "PAULO ANTONIO BASSO EIRELI",
     "documento": "07.180.312/0001-73",
     "empenhado": 263580.0,
-    "liquidado": 153755.0,
-    "pago": 153755.0,
+    "liquidado": 197685.0,
+    "pago": 154853.25,
     "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000206/23 - Ano Mod.: 2023 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 112 - Mod. Formatada: 112 - Formação de Registro de Preços"
    },
    {
@@ -36540,7 +36754,7 @@
     "documento": "24.030.525/0001-38",
     "empenhado": 33608.0,
     "liquidado": 33608.0,
-    "pago": 25206.0,
+    "pago": 33608.0,
     "descricao": "Pedido gerado a partir do resultado da Licitação: 000217/23 - Ano Mod.: 2023 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 119 - Mod. Formatada: 119 - Contratação de empresa especializada no ramo pertine"
    },
    {
@@ -39091,8 +39305,8 @@
     "fornecedor": "AMAURI GONÇALVES DA SILVA",
     "documento": "285.XXX.XXX-87",
     "empenhado": 12280.0,
-    "liquidado": 8424.08,
-    "pago": 8424.08,
+    "liquidado": 12280.0,
+    "pago": 12280.0,
     "descricao": "Pedido gerado a partir do resultado da Licitação: 000026/26 - Ano Mod.: 2026 - Modalidade: INEXIGIBILIDADE Chamamento Público - Nº Mod.: 1000 - Mod. Formatada: 1000 - Aquisição parcelada de gêneros al"
    },
    {
@@ -40774,8 +40988,8 @@
     "fornecedor": "M & A COMERCIO LTDA",
     "documento": "62.778.833/0001-35",
     "empenhado": 24207.6,
-    "liquidado": 15282.9,
-    "pago": 15282.9,
+    "liquidado": 16195.7,
+    "pago": 16195.7,
     "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000014/26 - Ano Mod.: 2026 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 5 - Mod. Formatada: 5 - Formação de Registro de Preços par"
    },
    {
@@ -41313,8 +41527,8 @@
     "fornecedor": "M. R. M. P. L. COMERCIO DE ALIMENTOS LTDA",
     "documento": "53.141.150/0001-81",
     "empenhado": 100862.5,
-    "liquidado": 95273.34,
-    "pago": 95273.34,
+    "liquidado": 98266.27,
+    "pago": 98266.27,
     "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000014/26 - Ano Mod.: 2026 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 5 - Mod. Formatada: 5 - Formação de Registro de Preços par"
    },
    {
@@ -41324,8 +41538,8 @@
     "fornecedor": "M. R. M. P. L. COMERCIO DE ALIMENTOS LTDA",
     "documento": "53.141.150/0001-81",
     "empenhado": 101698.6,
-    "liquidado": 95717.75,
-    "pago": 95717.75,
+    "liquidado": 98744.85,
+    "pago": 98744.85,
     "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000014/26 - Ano Mod.: 2026 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 5 - Mod. Formatada: 5 - Formação de Registro de Preços par"
    },
    {
@@ -41335,8 +41549,8 @@
     "fornecedor": "M. R. M. P. L. COMERCIO DE ALIMENTOS LTDA",
     "documento": "53.141.150/0001-81",
     "empenhado": 420518.7,
-    "liquidado": 403722.99,
-    "pago": 403722.99,
+    "liquidado": 412931.96,
+    "pago": 412931.96,
     "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000014/26 - Ano Mod.: 2026 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 5 - Mod. Formatada: 5 - Formação de Registro de Preços par"
    },
    {
@@ -41654,7 +41868,7 @@
     "fornecedor": "INSTITUTO NACIONAL DO SEGURO SOCIAL-INSS",
     "documento": "29.979.036/0457-56",
     "empenhado": 2000000.0,
-    "liquidado": 1845405.25,
+    "liquidado": 1845405.27,
     "pago": 1498789.1,
     "descricao": "VLR. REF. A DESPESAS COM CONTRIBUIÇÕES PREVIDENCIÁRIAS - INSS, REF. AO EXERCICIO DE 2026."
    },
@@ -42765,8 +42979,8 @@
     "fornecedor": "DEVANIR DOMINGOS DE SALES & CIA LTDA",
     "documento": "04.508.700/0001-42",
     "empenhado": 5425.0,
-    "liquidado": 0.0,
-    "pago": 0.0,
+    "liquidado": 5425.0,
+    "pago": 5425.0,
     "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000014/26 - Ano Mod.: 2026 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 5 - Mod. Formatada: 5 - Formação de Registro de Preços par"
    },
    {
@@ -42820,8 +43034,8 @@
     "fornecedor": "V. H. TAKEMOTO",
     "documento": "22.615.313/0001-97",
     "empenhado": 10345.0,
-    "liquidado": 7484.49,
-    "pago": 7484.49,
+    "liquidado": 8497.19,
+    "pago": 8497.19,
     "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000014/26 - Ano Mod.: 2026 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 5 - Mod. Formatada: 5 - Formação de Registro de Preços par"
    },
    {
@@ -42831,8 +43045,8 @@
     "fornecedor": "V. H. TAKEMOTO",
     "documento": "22.615.313/0001-97",
     "empenhado": 10345.0,
-    "liquidado": 7476.7,
-    "pago": 7476.7,
+    "liquidado": 8489.4,
+    "pago": 8489.4,
     "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000014/26 - Ano Mod.: 2026 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 5 - Mod. Formatada: 5 - Formação de Registro de Preços par"
    },
    {
@@ -56911,8 +57125,8 @@
     "fornecedor": "CONFEDERAÇÃO NACIONAL DOS MUNICIPIOS",
     "documento": "00.703.157/0001-83",
     "empenhado": 22000.0,
-    "liquidado": 20432.0,
-    "pago": 20432.0,
+    "liquidado": 22000.0,
+    "pago": 22000.0,
     "descricao": "VLR. REF. A DESPESAS COM CONTRIBUIÇÃO DA CONFEDERAÇÃO NACIONAL DOS MUNICIPIOS, REF AO EXERCICIO DE 2026."
    },
    {
@@ -56933,7 +57147,7 @@
     "fornecedor": "MINISTERIO DA FAZENDA",
     "documento": "00.394.460/0058-87",
     "empenhado": 50000.0,
-    "liquidado": 49998.81,
+    "liquidado": 50000.0,
     "pago": 49998.81,
     "descricao": "VLR. REF. A DESPESAS COM CONTRIBUIÇÃO PASEP (1% RECEITA MENSAL), RETIDO DO ITR, REF AO EXERCICIO DE 2026."
    },
@@ -60946,7 +61160,7 @@
   },
   "11": {
    "nome": "FUNDO MUNICIPAL DE SAÚDE",
-   "empenhos": 1788,
+   "empenhos": 1789,
    "empenhadoPorNaturezaMes": {
     "319004": {
      "01": 603072.82,
@@ -61066,7 +61280,7 @@
      "09": 171117.29,
      "10": 64162.75,
      "11": 290132.08,
-     "12": 17810.28
+     "12": 29278.93
     },
     "339033": {
      "01": 554.0,
@@ -61147,7 +61361,7 @@
   },
   "12": {
    "nome": "FUNDO MUNICIPAL DE ASSISTENCIA SOCIAL",
-   "empenhos": 901,
+   "empenhos": 903,
    "empenhadoPorNaturezaMes": {
     "319004": {
      "01": 40799.81,
@@ -61174,7 +61388,7 @@
      "09": 69950.07,
      "10": -30014.9,
      "11": 163641.5,
-     "12": 218295.56
+     "12": 220895.4
     },
     "319013": {
      "01": 8516.61,
@@ -61270,7 +61484,7 @@
      "09": 49078.98,
      "10": 97776.0,
      "11": -11953.7,
-     "12": 902.7
+     "12": 10822.7
     },
     "339046": {
      "01": 114600.0,

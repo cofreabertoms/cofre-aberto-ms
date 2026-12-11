@@ -1,15 +1,15 @@
 {
- "geradoEm": "2026-12-10T00:41:12",
- "contracheques": 92794,
+ "geradoEm": "2026-12-11T00:39:57",
+ "contracheques": 92919,
  "orgaos": 44,
  "mesesCompetencia": [
   "2026-09",
-  "2026-10",
   "2026-11"
  ],
- "alertas": 40,
+ "alertas": 64,
  "porTipo": {
-  "faixa": 40
+  "faixa": 63,
+  "variacao": 1
  },
  "naoAplicadas": {
   "total_externo do Governo do Estado": "a API pública do Estado não expõe a despesa por elemento 3.1.90.xx por mês",
@@ -56,12 +56,11 @@
   "Governo MS — AGEPEN": {
    "checagens": [
     "duplicidade",
-    "estorno_x_teto",
     "faixa",
     "liquido_maior_que_bruto",
     "variacao"
    ],
-   "alertas": 1
+   "alertas": 0
   },
   "Governo MS — AGEPREV": {
    "checagens": [
@@ -107,17 +106,16 @@
     "liquido_maior_que_bruto",
     "variacao"
    ],
-   "alertas": 3
+   "alertas": 18
   },
   "Governo MS — CGE": {
    "checagens": [
     "duplicidade",
-    "estorno_x_teto",
     "faixa",
     "liquido_maior_que_bruto",
     "variacao"
    ],
-   "alertas": 1
+   "alertas": 0
   },
   "Governo MS — DETRAN": {
    "checagens": [
@@ -137,7 +135,7 @@
     "liquido_maior_que_bruto",
     "variacao"
    ],
-   "alertas": 1
+   "alertas": 2
   },
   "Governo MS — ESCOLAGOV": {
    "checagens": [
@@ -273,7 +271,7 @@
     "liquido_maior_que_bruto",
     "variacao"
    ],
-   "alertas": 29
+   "alertas": 38
   },
   "Governo MS — SAD": {
    "checagens": [
@@ -310,7 +308,7 @@
     "liquido_maior_que_bruto",
     "variacao"
    ],
-   "alertas": 2
+   "alertas": 4
   },
   "Governo MS — SEFAZ": {
    "checagens": [
@@ -324,12 +322,11 @@
   "Governo MS — SEGOV": {
    "checagens": [
     "duplicidade",
-    "estorno_x_teto",
     "faixa",
     "liquido_maior_que_bruto",
     "variacao"
    ],
-   "alertas": 1
+   "alertas": 0
   },
   "Governo MS — SEILOG": {
    "checagens": [
@@ -338,7 +335,7 @@
     "liquido_maior_que_bruto",
     "variacao"
    ],
-   "alertas": 0
+   "alertas": 1
   },
   "Governo MS — SEJUSP": {
    "checagens": [
@@ -379,12 +376,11 @@
   "Governo MS — UEMS": {
    "checagens": [
     "duplicidade",
-    "estorno_x_teto",
     "faixa",
     "liquido_maior_que_bruto",
     "variacao"
    ],
-   "alertas": 1
+   "alertas": 0
   },
   "TCE-MS — Tribunal de Contas (membros)": {
    "checagens": [

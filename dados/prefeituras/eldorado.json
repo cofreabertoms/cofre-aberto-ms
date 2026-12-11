@@ -1,19 +1,19 @@
 {
  "cidade": "Eldorado",
  "ibge": "5003751",
- "ultimaAtualizacao": "2026-12-10T00:40:50",
+ "ultimaAtualizacao": "2026-12-11T00:40:19",
  "sistema": "Fiorilli SCPI",
- "fonte": "Portal de transparência da prefeitura (Fiorilli, scpi.eldorado.rcmsuporte.com.br) — Dados Abertos (VersaoJson) — 2026-12-10",
+ "fonte": "Portal de transparência da prefeitura (Fiorilli, scpi.eldorado.rcmsuporte.com.br) — Dados Abertos (VersaoJson) — 2026-12-11",
  "portalOficial": "https://eldorado.ms.gov.br/",
  "codigoEntidade": "2",
  "entidadeNosRegistros": [
   "MUNICIPIO DE ELDORADO"
  ],
  "despesas": {
-  "totalEmpenhado": 51897560.15,
+  "totalEmpenhado": 51907360.15,
   "totalLiquidado": 41316965.31,
   "totalPago": 39808201.29,
-  "empenhos": 2615,
+  "empenhos": 2616,
   "empenhadoPorNaturezaMes": {
    "319004": {
     "04": 427789.87,
@@ -130,7 +130,7 @@
     "08": 764385.03,
     "09": -438084.01,
     "10": -102355.55,
-    "11": -1436.14
+    "11": 8363.86
    },
    "339040": {
     "01": 18600.0,
@@ -241,6 +241,17 @@
     "liquidado": 0.0,
     "pago": 0.0,
     "descricao": "ANULAÇÃO DO EMPENHO POR INSUFICIÊNCIA DE SALDO NA DATA, PARA POSTERIOR REEMPENHO EM DATA COM DISPONIBILIDADE ORÇAMENTÁRIA."
+   },
+   {
+    "data": "2026-11-30",
+    "empenho": "2438",
+    "natureza": "339039",
+    "fornecedor": "WILTON BORGES - ENCOMENDAS",
+    "documento": "04.802.653/0001-45",
+    "empenhado": 9800.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "VALOR QUE SE EMPENHA NESTA DATA, REFERENTE À PRESTAÇÃO DE SERVIÇOS DE TERCEIROS (PESSOA JURÍDICA), EXECUTADOS NESTA DATA."
    },
    {
     "data": "2026-11-30",
@@ -31524,14 +31535,15 @@
   },
   "5": {
    "nome": "FUNDO MUNICIPAL DE ASSISTÊNCIA SOCIAL - ELDORADO",
-   "empenhos": 658,
+   "empenhos": 661,
    "empenhadoPorNaturezaMes": {
     "319004": {
      "04": 8342.79,
      "05": 41000.0,
      "08": 53434.2,
      "10": 0.0,
-     "11": 12983.52
+     "11": 12983.52,
+     "12": 27661.02
     },
     "319011": {
      "01": 136014.8,
@@ -31543,7 +31555,8 @@
      "07": 109719.8,
      "08": -53434.2,
      "10": 0.0,
-     "11": 51367.64
+     "11": 51367.64,
+     "12": 34085.77
     },
     "319013": {
      "01": 7568.12,
@@ -31619,7 +31632,7 @@
      "08": 38596.87,
      "09": 41639.18,
      "10": 47011.64,
-     "11": -35158.62
+     "11": -35058.62
     },
     "449052": {
      "01": 3475.0,

@@ -1,7 +1,7 @@
 {
   "cidade": "Jardim",
-  "ultimaAtualizacao": "2026-12-10T00:37:32",
-  "fonte": "Portal Transparência Fiorilli (200.209.160.171:8079) — Dados Abertos — 2026-12-10T00:37:32",
+  "ultimaAtualizacao": "2026-12-11T00:37:30",
+  "fonte": "Portal Transparência Fiorilli (200.209.160.171:8079) — Dados Abertos — 2026-12-11T00:37:30",
   "sistema": "Fiorilli SCPI 9.0",
   "portalOficial": "https://camaramunicipaldejardim.ms.gov.br/",
   "temDadosFinanceiros": true,
@@ -1838,13 +1838,13 @@
     }
   ],
   "despesasInstitucionais": {
-    "totalGeral": 6505436.48,
-    "totalNotas": 538,
+    "totalGeral": 6776590.66,
+    "totalNotas": 539,
     "entidadeNosRegistros": [
       "CÂMARA MUNICIPAL DE JARDIM"
     ],
     "porCategoria": {
-      "Vencimentos e Vantagens Fixas — Pessoal Civil": 3234685.05,
+      "Vencimentos e Vantagens Fixas — Pessoal Civil": 3505839.23,
       "Diárias — Civil": 1104700.0,
       "Serviços de Consultoria": 669692.08,
       "Obrigações Patronais": 608426.27,
@@ -1860,13 +1860,26 @@
         "fornecedor": "CAMARA MUNICIPAL DE JARDIM",
         "cnpj": "01.952.654/0001-88",
         "categoria": "Vencimentos e Vantagens Fixas — Pessoal Civil",
-        "valor": 1258400.0,
+        "valor": 1372800.0,
         "descricao": "VALOR QUE SE EMPENHA REFERENTE A FOLHA DE PAGAMENTO - VEREADORES NO ANO DE 2026.",
         "empenho": "21",
         "elemento": "11",
         "natureza": "319011",
-        "pago": 1258400.0,
+        "pago": 1372800.0,
         "empenhado": 1500000.0
+      },
+      {
+        "data": "2026-07-28",
+        "fornecedor": "CAMARA MUNICIPAL DE JARDIM",
+        "cnpj": "01.952.654/0001-88",
+        "categoria": "Vencimentos e Vantagens Fixas — Pessoal Civil",
+        "valor": 1049132.12,
+        "descricao": "VALOR QUE SE EMPENHA REFERENTE A FOLHA DE PAGAMENTO - COMISSIONADOS/2026.",
+        "empenho": "302",
+        "elemento": "11",
+        "natureza": "319011",
+        "pago": 1049132.12,
+        "empenhado": 1140000.0
       },
       {
         "data": "2026-01-05",
@@ -1880,19 +1893,6 @@
         "natureza": "319011",
         "pago": 1000000.0,
         "empenhado": 1000000.0
-      },
-      {
-        "data": "2026-07-28",
-        "fornecedor": "CAMARA MUNICIPAL DE JARDIM",
-        "cnpj": "01.952.654/0001-88",
-        "categoria": "Vencimentos e Vantagens Fixas — Pessoal Civil",
-        "valor": 892377.94,
-        "descricao": "VALOR QUE SE EMPENHA REFERENTE A FOLHA DE PAGAMENTO - COMISSIONADOS/2026.",
-        "empenho": "302",
-        "elemento": "11",
-        "natureza": "319011",
-        "pago": 892377.94,
-        "empenhado": 1140000.0
       },
       {
         "data": "2026-01-05",
@@ -8848,6 +8848,19 @@
         "natureza": "339039",
         "pago": 0.0,
         "empenhado": 1000.0
+      },
+      {
+        "data": "2026-12-10",
+        "fornecedor": "RG INFORMATICA PRESTADORA DE SERVICOS EM TECNOLOGI",
+        "cnpj": "08.532.637/0001-30",
+        "categoria": "Serviços de Consultoria",
+        "valor": 0.0,
+        "descricao": "VALOR QUE SE EMPENHA REFERENTE A CONTRATAÇÃO DE EMPRESA ESPECIALIZADA PARA PRESTAÇÃO DE SERVIÇOS TÉCNICOS VOLTADOS À REGULARIZAÇÃO, ANÁLISE E CORREÇÕES CADASTRAIS, BEM COMO À ORIENTAÇÃO E CAPACITAÇÃO",
+        "empenho": "521",
+        "elemento": "35",
+        "natureza": "339035",
+        "pago": 0.0,
+        "empenhado": 5385.87
       }
     ]
   },
@@ -8859,6 +8872,6 @@
   "notaFinanceiro": "O endpoint de folha de pagamento (subsídio) está indisponível nesta câmara no momento (erro do lado deles). Os valores mostrados são apenas diárias pagas.",
   "naoVerificado": {
     "verbaIndenizatoria": "não verificado: no portal desta câmara não há empenho de indenização (elemento 3.3.90.93) pago a vereador; se a câmara paga verba indenizatória, ela não aparece separada por vereador",
-    "subsidio": "não verificado: a folha de pagamento (subsídio) não respondeu no portal de transparência da câmara (tentativa em 2026-12-10)"
+    "subsidio": "não verificado: a folha de pagamento (subsídio) não respondeu no portal de transparência da câmara (tentativa em 2026-12-11)"
   }
 }

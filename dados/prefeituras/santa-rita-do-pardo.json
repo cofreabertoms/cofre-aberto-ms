@@ -1,19 +1,19 @@
 {
  "cidade": "Santa Rita do Pardo",
  "ibge": "5007554",
- "ultimaAtualizacao": "2026-12-10T00:45:27",
+ "ultimaAtualizacao": "2026-12-11T00:44:57",
  "sistema": "Fiorilli SCPI",
- "fonte": "Portal de transparência da prefeitura (Fiorilli, 177.190.74.214:8079) — Dados Abertos (VersaoJson) — 2026-12-10",
+ "fonte": "Portal de transparência da prefeitura (Fiorilli, 177.190.74.214:8079) — Dados Abertos (VersaoJson) — 2026-12-11",
  "portalOficial": "http://www.santaritadopardo.ms.gov.br/",
  "codigoEntidade": "1",
  "entidadeNosRegistros": [
   "PREFEITURA MUNICIPAL SANTA RITA DO PARDO"
  ],
  "despesas": {
-  "totalEmpenhado": 64038973.06,
-  "totalLiquidado": 55031298.09,
-  "totalPago": 54860822.6,
-  "empenhos": 2621,
+  "totalEmpenhado": 64102208.52,
+  "totalLiquidado": 55196457.98,
+  "totalPago": 55015363.39,
+  "empenhos": 2627,
   "empenhadoPorNaturezaMes": {
    "319001": {
     "01": 3242.0,
@@ -109,7 +109,8 @@
    "337170": {
     "02": 31200.0,
     "03": 500000.0,
-    "08": 368800.0
+    "08": 368800.0,
+    "12": 4537.56
    },
    "339014": {
     "01": 7482.92,
@@ -137,7 +138,7 @@
     "09": 145109.1,
     "10": 519794.63,
     "11": 539862.15,
-    "12": 104551.65
+    "12": 103109.65
    },
    "339031": {
     "01": 1000.0,
@@ -195,7 +196,7 @@
     "09": 1314410.7,
     "10": 3046889.19,
     "11": 916034.86,
-    "12": 346796.24
+    "12": 390456.24
    },
    "339040": {
     "01": 443697.21,
@@ -218,7 +219,7 @@
     "09": 120643.54,
     "10": 89435.8,
     "11": 51319.19,
-    "12": 50573.66
+    "12": 67053.56
    },
    "339091": {
     "01": 1792.35,
@@ -292,14 +293,80 @@
   },
   "lista": [
    {
+    "data": "2026-12-10",
+    "empenho": "2420",
+    "natureza": "339039",
+    "fornecedor": "VERTICE PUBLICIDADE LTDA",
+    "documento": "04.328.891/0001-60",
+    "empenhado": 30000.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "EMPENHO PARCIAL DO 6º TERMO ADITIVO DO CONTRATO 069/2022 REFERENTE CONTRATAÇÃO DE AGENCIA DE PROPAGANDA PARA A PRESTAÇÃO DE SERVIÇOS NOS SETORES DE PUBLICIDADE E PROPAGANDA PARA ATENDER A SECR. DE ADM"
+   },
+   {
+    "data": "2026-12-10",
+    "empenho": "2419",
+    "natureza": "339039",
+    "fornecedor": "NP TECNOLOGIA E GESTAO DE DADOS LTDA",
+    "documento": "07.797.967/0001-95",
+    "empenhado": 12750.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "EMPENHO DO CONTRATO N.º091/2026REFERENTE A ASSINATURA ANUAL DE ACESSO A FERRAMENTA DE PESQUISAS E COMPARAÇÃO DE PREÇOS PRATICADOS PELA ADMINISTRAÇÃO PUBLICA ( BANCO DE PREÇOS)  PARA ATENDER AS NECESSI"
+   },
+   {
+    "data": "2026-12-10",
+    "empenho": "2418",
+    "natureza": "339047",
+    "fornecedor": "SECRETARIA DA RECEITA FEDERAL DO BRASIL",
+    "documento": "00.394.460/0058-87",
+    "empenhado": 16479.9,
+    "liquidado": 16479.9,
+    "pago": 16479.9,
+    "descricao": "REFERENTE RECOLHIMENTO DE PASEP RELATIVO A RECEITA ORÇAMENTÁRIA EM 10/12/2026, F.P.M.."
+   },
+   {
+    "data": "2026-12-10",
+    "empenho": "2417",
+    "natureza": "337170",
+    "fornecedor": "CONSORCIO PUBLICO DE DESENVOLVIMENTO DO VALE DO IV",
+    "documento": "14.173.522/0001-08",
+    "empenhado": 4537.56,
+    "liquidado": 4537.56,
+    "pago": 4537.56,
+    "descricao": "Empenho parcial do Contrato nº 004/2026, Consórcio de Desenvolvimento do Vale do Ivinhema - CODEVALE, para execução de atividades inerentes ao serviço de inspeção municipal - SIM e adesão ao sistema d"
+   },
+   {
+    "data": "2026-12-10",
+    "empenho": "2416",
+    "natureza": "339039",
+    "fornecedor": "CNM-CONFEDERAÇÃO NACIONAL DOS MUNICIPIOS",
+    "documento": "00.703.157/0001-83",
+    "empenhado": 910.0,
+    "liquidado": 910.0,
+    "pago": 910.0,
+    "descricao": "REFERENTE DESPESAS COM CONTRIBUIÇÃO JUNTO A CNM-CONFEDERAÇÃO NACIONAL DO MUNICÍPIOS EM DEZEMBRO DE 2026."
+   },
+   {
+    "data": "2026-12-10",
+    "empenho": "112",
+    "natureza": "339030",
+    "fornecedor": "COMERCIAL K & D LTDA",
+    "documento": "17.182.696/0001-17",
+    "empenhado": -1442.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "EMPENHO PARCIAL DA ATA N.º 012/2025 REFERENTE AQUISIÇÃO DE MATERIAIS DE EXPEDIENTE DIVERSOS PARA ATENDER AS DEMANDAS DA SEC. DE EDUCAÇÃO, CULTURA, ESPORTE E LAZER.\r\n(SALDO NÃO UTILIZADO)"
+   },
+   {
     "data": "2026-12-09",
     "empenho": "2415",
     "natureza": "339030",
     "fornecedor": "HLS SERVICOS E PRODUCOES LTDA",
     "documento": "64.968.757/0001-56",
     "empenhado": 44205.0,
-    "liquidado": 0.0,
-    "pago": 0.0,
+    "liquidado": 44205.0,
+    "pago": 44205.0,
     "descricao": "DISPENSA N.º 017/2026 REFERENTE A AQUISIÇÃO DE MATERIAS ELÉTRICOS E DE ILUMINAÇÃO DECORATIVA (DIVERSOS)  PARA ATENDER A SEC. DE EDUCAÇÃO, CULTURA, ESPORTE E LAZER / DIFUSÃO CULTURAL - DECORAÇÃO NATALI"
    },
    {
@@ -310,7 +377,7 @@
     "documento": "956.XXX.XXX-15",
     "empenhado": 50.4,
     "liquidado": 50.4,
-    "pago": 0.0,
+    "pago": 50.4,
     "descricao": "REFERENTE A CONCESSÃO DE ADIANTAMENTO PARA SUPRIR DESPESAS COM PEDÁGIO EM VIAGEM A SERVIÇO DO MUNICÍPIO ATÉ A CIDADE DE PRESIDENTE PRUDENTE - S.P  NO(S) DIA(S) 07/12/2026. CONFORME RELATORIO ANEXO."
    },
    {
@@ -321,7 +388,7 @@
     "documento": "042.XXX.XXX-42",
     "empenhado": 146.1,
     "liquidado": 146.1,
-    "pago": 0.0,
+    "pago": 146.1,
     "descricao": "REFERENTE A CONCESSÃO DE 1/2 DIÁRIA(S)  AO (A) SERVIDOR (A) PARA VIAGEM A SERVIÇO DO MUNICÍPIO ATÉ A CIDADE DE CAMPO GRANDE- MS, NO(S) DIA(S) 08/12/2026 A SERVIÇO DA SECRETARIA DE GOVERNO. CONFORME RE"
    },
    {
@@ -332,7 +399,7 @@
     "documento": "042.XXX.XXX-42",
     "empenhado": 146.1,
     "liquidado": 146.1,
-    "pago": 0.0,
+    "pago": 146.1,
     "descricao": "REFERENTE A CONCESSÃO DE 1/2 DIÁRIA(S)  AO (A) SERVIDOR (A) PARA VIAGEM A SERVIÇO DO MUNICÍPIO ATÉ A CIDADE DE CAMPO GRANDE- MS, NO(S) DIA(S) 26/11/2026 A SERVIÇO DA SECRETARIA DE GOVERNO. CONFORME RE"
    },
    {
@@ -343,7 +410,7 @@
     "documento": "042.XXX.XXX-42",
     "empenhado": 146.1,
     "liquidado": 146.1,
-    "pago": 0.0,
+    "pago": 146.1,
     "descricao": "REFERENTE A CONCESSÃO DE 1/2 DIÁRIA(S)  AO (A) SERVIDOR (A) PARA VIAGEM A SERVIÇO DO MUNICÍPIO ATÉ A CIDADE DE CAMPO GRANDE- MS, NO(S) DIA(S) 19/11/2026 A SERVIÇO DA SECRETARIA DE GOVERNO. CONFORME RE"
    },
    {
@@ -705,7 +772,7 @@
     "fornecedor": "T CARDOSO DA SILVA MECANICA ME",
     "documento": "10.420.581/0001-74",
     "empenhado": 12975.0,
-    "liquidado": 0.0,
+    "liquidado": 11400.0,
     "pago": 0.0,
     "descricao": "EMPENHO PARCIAL DA ATA N.º 001/2025 REFERENTE A CONTRATAÇÃO DE PRESTAÇÃO DE SERVIÇOS DE  TORNO E SOLDA (ÔNIBUS) PARA ATENDER AS DEMANDAS DA SEC. DE EDUCAÇÃO, CULTURA, ESPORTE E LAZER / MANUTENÇÃO DO T"
    },
@@ -1212,7 +1279,7 @@
     "documento": "637.XXX.XXX-68",
     "empenhado": 292.2,
     "liquidado": 292.2,
-    "pago": 0.0,
+    "pago": 292.2,
     "descricao": "REFERENTE A CONCESSÃO DE 01 DIÁRIA(S)  AO (A) SERVIDOR (A) PARA VIAGEM A SERVIÇO DO MUNICÍPIO ATÉ A CIDADE DE CAMPO GRANDE- MS, NO(S) DIA(S) 01/12/2026. - LEVAR ALUNOS E PROFESSORES DA ESCOLA ESTADUAL"
    },
    {
@@ -7294,8 +7361,8 @@
     "fornecedor": "SECRETARIA DA RECEITA FEDERAL DO BRASIL",
     "documento": "00.394.460/0058-87",
     "empenhado": 70000.0,
-    "liquidado": 50066.68,
-    "pago": 50066.68,
+    "liquidado": 56516.5,
+    "pago": 56516.5,
     "descricao": "EMPENHO PRÉVIO E PARCIAL RELATIVO AO PASEP DO EXERCÍCIO DE 2026."
    },
    {
@@ -7712,8 +7779,8 @@
     "fornecedor": "EMPRESA DE SANEAMENTO DE MATO GROSSO DO",
     "documento": "03.982.931/0001-20",
     "empenhado": 500.0,
-    "liquidado": 210.31,
-    "pago": 210.31,
+    "liquidado": 277.73,
+    "pago": 277.73,
     "descricao": "EMPENHO PRÉVIO PARCIAL REFERENTE AO FORNECIMENTO DE ÁGUA DO PRÉDIO  DE USO DA SEC. DE ADMINISTRAÇÃO E GOVERNO, RELATIVO AO EXERCÍCIO DE 2026. ''CARTÓRIO ELEITORAL''."
    },
    {
@@ -10187,8 +10254,8 @@
     "fornecedor": "CONSORCIO PUBLICO DE DESENVOLVIMENTO DO VALE DO IV",
     "documento": "14.173.522/0001-08",
     "empenhado": 368800.0,
-    "liquidado": 300034.2,
-    "pago": 300034.2,
+    "liquidado": 368800.0,
+    "pago": 368800.0,
     "descricao": "Empenho parcial do Contrato nº 004/2026, Consórcio de Desenvolvimento do Vale do Ivinhema - CODEVALE, para execução de atividades inerentes ao serviço de inspeção municipal - SIM e adesão ao sistema d"
    },
    {
@@ -15224,7 +15291,7 @@
     "natureza": "339014",
     "fornecedor": "TAISLAN HENRIQUE ORLANDI PASSARIN",
     "documento": "012.XXX.XXX-70",
-    "empenhado": 803.55,
+    "empenhado": -803.55,
     "liquidado": 0.0,
     "pago": 0.0,
     "descricao": "REFERENTE A CONCESSÃO DE 01 DIÁRIA(S)  AO (A) SERVIDOR (A) PARA VIAGEM A SERVIÇO DO MUNICÍPIO ATÉ A CIDADE DE CAMPO GRANDE-MS, NO(S) DIA(S) 09/06/2026. LOCAL: CENTRO DE EVENTOS DO SHOPPING BOSQUE DOS"
@@ -15235,7 +15302,7 @@
     "natureza": "339014",
     "fornecedor": "TAISLAN HENRIQUE ORLANDI PASSARIN",
     "documento": "012.XXX.XXX-70",
-    "empenhado": -803.55,
+    "empenhado": 803.55,
     "liquidado": 0.0,
     "pago": 0.0,
     "descricao": "REFERENTE A CONCESSÃO DE 01 DIÁRIA(S)  AO (A) SERVIDOR (A) PARA VIAGEM A SERVIÇO DO MUNICÍPIO ATÉ A CIDADE DE CAMPO GRANDE-MS, NO(S) DIA(S) 09/06/2026. LOCAL: CENTRO DE EVENTOS DO SHOPPING BOSQUE DOS"
@@ -23992,8 +24059,8 @@
     "fornecedor": "CONSORCIO PUBLICO DE DESENVOLVIMENTO DO VALE DO IV",
     "documento": "14.173.522/0001-08",
     "empenhado": 115637.64,
-    "liquidado": 106001.17,
-    "pago": 106001.17,
+    "liquidado": 115637.64,
+    "pago": 115637.64,
     "descricao": "CONTRATO 001/2026, REFERENTE A TRANSFERÊNCIAS DE RECURSOS PÚBLICOS PARA PROMOVER O ADEQUADO FUNCIONAMENTO E MANUTENÇÃO DO \"CODEVALE\", ENGLOBANDO DESPESAS ADMINISTRATIVAS E DE MANUTENÇÃO."
    },
    {
@@ -25004,8 +25071,8 @@
     "fornecedor": "CONSORCIO PUBLICO DE DESENVOLVIMENTO DO VALE DO IV",
     "documento": "14.173.522/0001-08",
     "empenhado": 31200.0,
-    "liquidado": 28600.0,
-    "pago": 28600.0,
+    "liquidado": 31200.0,
+    "pago": 31200.0,
     "descricao": "Contrato nº 002/2026, referente a execução de atividades inerentes a saúde pública com atribuições de planejar, desenvolver, orientar, coordenar e executar a política de saúde, no âmbito do CODEVALE,"
    },
    {
@@ -29118,16 +29185,46 @@
     "fornecedor": "BANCO DO BRASIL S/A",
     "documento": "00.000.000/5504-26",
     "empenhado": 25000.0,
-    "liquidado": 21493.4,
-    "pago": 21493.4,
+    "liquidado": 21601.32,
+    "pago": 21601.32,
     "descricao": "EMPENHO PRÉVIO E PARCIAL RELATIVO A TARIFAS BANCÁRIAS DO EXERCÍCIO DE 2026."
    }
   ]
  },
  "diarias": {
-  "total": 247427.34,
-  "quantidade": 454,
+  "total": 248208.24,
+  "quantidade": 459,
   "lista": [
+   {
+    "data": "2026-12-10",
+    "favorecido": null,
+    "cargo": "MOTORISTA",
+    "valor": 292.2
+   },
+   {
+    "data": "2026-12-10",
+    "favorecido": null,
+    "cargo": "ASSESSOR TÉCNICO II",
+    "valor": 146.1
+   },
+   {
+    "data": "2026-12-10",
+    "favorecido": null,
+    "cargo": "ASSESSOR TÉCNICO II",
+    "valor": 146.1
+   },
+   {
+    "data": "2026-12-10",
+    "favorecido": null,
+    "cargo": "ASSESSOR TÉCNICO II",
+    "valor": 146.1
+   },
+   {
+    "data": "2026-12-10",
+    "favorecido": null,
+    "cargo": null,
+    "valor": 50.4
+   },
    {
     "data": "2026-12-09",
     "favorecido": "CLEUDENIDE FERREIRA DE FREITAS",
@@ -32592,7 +32689,7 @@
  "outrasEntidadesExecutivo": {
   "2": {
    "nome": "FUNDO MUNICIPAL DE SAUDE DE SANTA RITA DO PARDO",
-   "empenhos": 4440,
+   "empenhos": 4470,
    "empenhadoPorNaturezaMes": {
     "319011": {
      "01": 753607.0,
@@ -32633,7 +32730,7 @@
      "09": 41928.54,
      "10": 39468.23,
      "11": 40476.48,
-     "12": 13609.03
+     "12": 16954.67
     },
     "339030": {
      "01": 295788.44,
@@ -32647,7 +32744,7 @@
      "09": 538666.89,
      "10": 320127.04,
      "11": 311629.58,
-     "12": 154839.96
+     "12": 155149.96
     },
     "339032": {
      "04": 65141.75,
@@ -32694,7 +32791,7 @@
      "09": 175113.6,
      "10": 232075.25,
      "11": 442008.61,
-     "12": 186252.34
+     "12": 85632.34
     },
     "339040": {
      "03": 80750.0,
@@ -32731,7 +32828,7 @@
   },
   "3": {
    "nome": "FUNDO MUNICIPAL ASS SOCIAL SANTA RITA DO PARDO",
-   "empenhos": 1038,
+   "empenhos": 1040,
    "empenhadoPorNaturezaMes": {
     "319011": {
      "01": 201978.12,
@@ -32775,7 +32872,7 @@
      "09": 1387.92,
      "10": 2147.63,
      "11": 7012.78,
-     "12": 1460.99
+     "12": 1548.65
     },
     "339030": {
      "01": 44802.57,
@@ -32843,7 +32940,7 @@
      "09": 4730.0,
      "10": 5300.0,
      "11": 5850.0,
-     "12": 3950.0
+     "12": 4350.0
     },
     "339092": {
      "01": 9017.85,

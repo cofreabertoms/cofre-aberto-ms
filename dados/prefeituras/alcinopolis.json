@@ -1,23 +1,24 @@
 {
  "cidade": "Alcinópolis",
  "ibge": "5000252",
- "ultimaAtualizacao": "2026-12-10T00:37:31",
+ "ultimaAtualizacao": "2026-12-11T00:37:28",
  "sistema": "Fiorilli SCPI",
- "fonte": "Portal de transparência da prefeitura (Fiorilli, pmalcinopolis.rcmsuporte.com.br:8079) — Dados Abertos (VersaoJson) — 2026-12-10",
+ "fonte": "Portal de transparência da prefeitura (Fiorilli, pmalcinopolis.rcmsuporte.com.br:8079) — Dados Abertos (VersaoJson) — 2026-12-11",
  "portalOficial": "http://www.alcinopolis.ms.gov.br/",
  "codigoEntidade": "1",
  "entidadeNosRegistros": [
   "PREFEITURA MUNICIPAL DE ALCINOPOLIS"
  ],
  "despesas": {
-  "totalEmpenhado": 50861456.99,
-  "totalLiquidado": 39538878.19,
+  "totalEmpenhado": 50642808.89,
+  "totalLiquidado": 39793484.36,
   "totalPago": 38308539.5,
-  "empenhos": 2342,
+  "empenhos": 2382,
   "empenhadoPorNaturezaMes": {
    "319004": {
     "02": 49500.0,
-    "06": -1625.99
+    "06": -1625.99,
+    "12": -8980.39
    },
    "319011": {
     "01": 6263645.78,
@@ -28,7 +29,8 @@
     "08": 877455.36,
     "09": 317152.0,
     "10": 2070803.19,
-    "11": 869092.66
+    "11": 869092.66,
+    "12": -261473.75
    },
    "319013": {
     "01": 1055078.0,
@@ -41,7 +43,8 @@
     "08": 194643.46,
     "09": 248323.39,
     "10": 516734.44,
-    "11": 91274.4
+    "11": 80274.4,
+    "12": -38517.34
    },
    "319016": {
     "01": 14199.02,
@@ -105,7 +108,7 @@
     "09": 678487.7,
     "10": 582363.74,
     "11": 463307.4,
-    "12": 58778.41
+    "12": 59503.21
    },
    "339031": {
     "02": 4700.0,
@@ -163,7 +166,7 @@
     "09": 101421.22,
     "10": 602387.56,
     "11": 814294.05,
-    "12": 615562.3
+    "12": 745120.88
    },
    "339040": {
     "01": 32824.84,
@@ -177,7 +180,7 @@
     "09": 28908.83,
     "10": 28807.04,
     "11": 28622.13,
-    "12": 36602.36
+    "12": 7642.36
    },
    "339041": {
     "01": 4957.98,
@@ -274,6 +277,413 @@
    }
   },
   "lista": [
+   {
+    "data": "2026-12-10",
+    "empenho": "464",
+    "natureza": "319004",
+    "fornecedor": "MUNICIPIO DE ALCINÓPOLIS - MS",
+    "documento": "37.226.651/0001-04",
+    "empenhado": -8980.39,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "VALOR QUE SE EMPENHA REF. A ESTIMATIVA FOLHA"
+   },
+   {
+    "data": "2026-12-10",
+    "empenho": "2189",
+    "natureza": "319013",
+    "fornecedor": "INSS - PARTE EMPREGADOR",
+    "documento": "29.979.036/0001-40",
+    "empenhado": 2846.24,
+    "liquidado": 2846.24,
+    "pago": 0.0,
+    "descricao": "VALOR QUE SE EMPENHA INSS - PARTE EMPREGADOR"
+   },
+   {
+    "data": "2026-12-10",
+    "empenho": "2188",
+    "natureza": "319013",
+    "fornecedor": "INSS - PARTE EMPREGADOR",
+    "documento": "29.979.036/0001-40",
+    "empenhado": 5852.28,
+    "liquidado": 5852.28,
+    "pago": 0.0,
+    "descricao": "VALOR QUE SE EMPENHA REF. A INSS - PARTE EMPREGADOR"
+   },
+   {
+    "data": "2026-12-10",
+    "empenho": "2187",
+    "natureza": "319013",
+    "fornecedor": "INSS - PARTE EMPREGADOR",
+    "documento": "29.979.036/0001-40",
+    "empenhado": 19403.12,
+    "liquidado": 19403.12,
+    "pago": 0.0,
+    "descricao": "VALOR QUE SE EMPENHA REF. A INSS - PARTE EMPREGADOR"
+   },
+   {
+    "data": "2026-12-10",
+    "empenho": "2186",
+    "natureza": "319013",
+    "fornecedor": "INSS - PARTE EMPREGADOR",
+    "documento": "29.979.036/0001-40",
+    "empenhado": 22920.53,
+    "liquidado": 22920.53,
+    "pago": 0.0,
+    "descricao": "VALOR QUE SE EMPENHA REF. INSS - PARTE EMPREGADOR"
+   },
+   {
+    "data": "2026-12-10",
+    "empenho": "2185",
+    "natureza": "319011",
+    "fornecedor": "MUNICIPIO DE ALCINÓPOLIS - MS",
+    "documento": "37.226.651/0001-04",
+    "empenhado": 7537.98,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "VALOR QUE SE EMPENHA REF. A FOLHA 13º SALARIO"
+   },
+   {
+    "data": "2026-12-10",
+    "empenho": "2184",
+    "natureza": "319011",
+    "fornecedor": "MUNICIPIO DE ALCINÓPOLIS - MS",
+    "documento": "37.226.651/0001-04",
+    "empenhado": 10521.23,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "VALOR QUE SE EMPENHA REF. A FOLHA 13º SALARIO"
+   },
+   {
+    "data": "2026-12-10",
+    "empenho": "2183",
+    "natureza": "319011",
+    "fornecedor": "MUNICIPIO DE ALCINÓPOLIS - MS",
+    "documento": "37.226.651/0001-04",
+    "empenhado": 30241.83,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "VALOR QUE SE EMPENHA REF. A FOLHA 13º SALARIO"
+   },
+   {
+    "data": "2026-12-10",
+    "empenho": "2182",
+    "natureza": "319011",
+    "fornecedor": "MUNICIPIO DE ALCINÓPOLIS - MS",
+    "documento": "37.226.651/0001-04",
+    "empenhado": 66812.35,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "VALOR QUE SE EMPENHA REF. A FOLHA 13º SALARIO"
+   },
+   {
+    "data": "2026-12-10",
+    "empenho": "2181",
+    "natureza": "319011",
+    "fornecedor": "MUNICIPIO DE ALCINÓPOLIS - MS",
+    "documento": "37.226.651/0001-04",
+    "empenhado": 164586.58,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "VALOR QUE SE EMPENHA REF. A FOLHA 13º SALARIO"
+   },
+   {
+    "data": "2026-12-10",
+    "empenho": "2179",
+    "natureza": "339030",
+    "fornecedor": "CHURRASCARIA BONATTO LTDA",
+    "documento": "32.757.799/0001-51",
+    "empenhado": 724.8,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000053/26 - Ano Mod.: 2026 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 10 - Mod. Formatada: 10 - Aquisição de Refeições e Marmite"
+   },
+   {
+    "data": "2026-12-10",
+    "empenho": "2178",
+    "natureza": "339039",
+    "fornecedor": "IGOR DE ARAUJO VARGAS",
+    "documento": "45.183.448/0001-26",
+    "empenhado": 129558.58,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação: 001330/25 - Ano Mod.: 2025 - Modalidade: INEXIGIBILIDADE - Nº Mod.: 1330 - Mod. Formatada: 1330/25 - SERVIÇOS ESPECIALIZADOS PARA CONSULTORIA DE ENGEN"
+   },
+   {
+    "data": "2026-12-10",
+    "empenho": "2177",
+    "natureza": "319011",
+    "fornecedor": "MUNICIPIO DE ALCINÓPOLIS - MS",
+    "documento": "37.226.651/0001-04",
+    "empenhado": 16983.3,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "VALOR QUE SE EMPENHA REF. A FOLHA 13º SALARIO"
+   },
+   {
+    "data": "2026-12-10",
+    "empenho": "2176",
+    "natureza": "319011",
+    "fornecedor": "MUNICIPIO DE ALCINÓPOLIS - MS",
+    "documento": "37.226.651/0001-04",
+    "empenhado": 7400.08,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "VALOR QUE SE EMPENHA REF. A FOLHA 13º SALARIO"
+   },
+   {
+    "data": "2026-12-10",
+    "empenho": "2175",
+    "natureza": "319011",
+    "fornecedor": "MUNICIPIO DE ALCINÓPOLIS - MS",
+    "documento": "37.226.651/0001-04",
+    "empenhado": 114966.7,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "VALOR QUE SE EMPENHA REF. A FOLHA 13º SALARIO"
+   },
+   {
+    "data": "2026-12-10",
+    "empenho": "2174",
+    "natureza": "319011",
+    "fornecedor": "MUNICIPIO DE ALCINÓPOLIS - MS",
+    "documento": "37.226.651/0001-04",
+    "empenhado": 126462.73,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "VALOR QUE SE EMPENHA REF. A FOLHA 13º SALARIO"
+   },
+   {
+    "data": "2026-12-10",
+    "empenho": "2173",
+    "natureza": "319011",
+    "fornecedor": "MUNICIPIO DE ALCINÓPOLIS - MS",
+    "documento": "37.226.651/0001-04",
+    "empenhado": 52578.38,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "VALOR QUE SE EMPENHA REF. A FOLHA 13º SALARIO"
+   },
+   {
+    "data": "2026-12-10",
+    "empenho": "2172",
+    "natureza": "319011",
+    "fornecedor": "MUNICIPIO DE ALCINÓPOLIS - MS",
+    "documento": "37.226.651/0001-04",
+    "empenhado": 1951.18,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "VALOR QUE SE EMPENHA REF. A FOLHA 13º SALARIO"
+   },
+   {
+    "data": "2026-12-10",
+    "empenho": "2171",
+    "natureza": "319011",
+    "fornecedor": "MUNICIPIO DE ALCINÓPOLIS - MS",
+    "documento": "37.226.651/0001-04",
+    "empenhado": 59858.09,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "VALOR QUE SE EMPENHA REF. A FOLHA 13º SALARIO"
+   },
+   {
+    "data": "2026-12-10",
+    "empenho": "2170",
+    "natureza": "319011",
+    "fornecedor": "MUNICIPIO DE ALCINÓPOLIS - MS",
+    "documento": "37.226.651/0001-04",
+    "empenhado": 12157.5,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "VALOR QUE SE EMPENHA REF. A FOLHA 13º SALARIO"
+   },
+   {
+    "data": "2026-12-10",
+    "empenho": "2169",
+    "natureza": "319011",
+    "fornecedor": "MUNICIPIO DE ALCINÓPOLIS - MS",
+    "documento": "37.226.651/0001-04",
+    "empenhado": 66747.12,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "VALOR QUE SE EMPENHA REF. A FOLHA 13º SALARIO"
+   },
+   {
+    "data": "2026-12-10",
+    "empenho": "2137",
+    "natureza": "319013",
+    "fornecedor": "INSS - PARTE EMPREGADOR",
+    "documento": "29.979.036/0001-40",
+    "empenhado": -2947.42,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "VALOR QUE SE EMPENHA REF. A INSS - PARTE EMPREGADOR"
+   },
+   {
+    "data": "2026-12-10",
+    "empenho": "2136",
+    "natureza": "319013",
+    "fornecedor": "INSS - PARTE EMPREGADOR",
+    "documento": "29.979.036/0001-40",
+    "empenhado": -1059.75,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "VALOR QUE SE EMPENHA REF. A ESTIMATIVA INSS - PARTE EMPREGADOR"
+   },
+   {
+    "data": "2026-12-10",
+    "empenho": "2065",
+    "natureza": "319011",
+    "fornecedor": "MUNICIPIO DE ALCINÓPOLIS - MS",
+    "documento": "37.226.651/0001-04",
+    "empenhado": -369400.91,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "VALOR QUE SE EMPENHA REF. A ESTIMATIVA DA FOLHA DE PAGAMENTO"
+   },
+   {
+    "data": "2026-12-10",
+    "empenho": "1958",
+    "natureza": "319013",
+    "fornecedor": "INSS - PARTE EMPREGADOR",
+    "documento": "29.979.036/0001-40",
+    "empenhado": -13716.54,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "VALOR QUE SE EMPENHA REF. A ESTIMATIVA INSS - PARTE EMPREGADOR"
+   },
+   {
+    "data": "2026-12-10",
+    "empenho": "1955",
+    "natureza": "319013",
+    "fornecedor": "INSS - PARTE EMPREGADOR",
+    "documento": "29.979.036/0001-40",
+    "empenhado": -52213.45,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "VALOR QUE SE EMPENHA REF. A ESTIMATIVA INSS - PARTE EMPREGADOR"
+   },
+   {
+    "data": "2026-12-10",
+    "empenho": "1858",
+    "natureza": "319011",
+    "fornecedor": "MUNICIPIO DE ALCINÓPOLIS - MS",
+    "documento": "37.226.651/0001-04",
+    "empenhado": -179843.86,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "VALOR QUE SE EMPENHA REF. A ESTIMATIVA DA FOLHA PAGAMENTO"
+   },
+   {
+    "data": "2026-12-10",
+    "empenho": "1856",
+    "natureza": "319011",
+    "fornecedor": "MUNICIPIO DE ALCINÓPOLIS - MS",
+    "documento": "37.226.651/0001-04",
+    "empenhado": -160918.75,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "VALOR QUE SE EMPENHA REF. A ESTIMATIVA DA FOLHA PAGAMENTO"
+   },
+   {
+    "data": "2026-12-10",
+    "empenho": "1854",
+    "natureza": "319011",
+    "fornecedor": "MUNICIPIO DE ALCINÓPOLIS - MS",
+    "documento": "37.226.651/0001-04",
+    "empenhado": -206999.81,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "VALOR QUE SE EMPENHA REF. A ESTIMATIVA DA FOLHA"
+   },
+   {
+    "data": "2026-12-10",
+    "empenho": "1676",
+    "natureza": "319013",
+    "fornecedor": "INSS - PARTE EMPREGADOR",
+    "documento": "29.979.036/0001-40",
+    "empenhado": -886.24,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "VALOR QUE SE EMPENHA REF. A INSS - PARTE EMPREGADOR"
+   },
+   {
+    "data": "2026-12-10",
+    "empenho": "1664",
+    "natureza": "319013",
+    "fornecedor": "INSS - PARTE EMPREGADOR",
+    "documento": "29.979.036/0001-40",
+    "empenhado": -7231.31,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "VALOR QUE SE EMPENHA REF. A ESTIMATIVA INSS - PARTE EMPREGADOR"
+   },
+   {
+    "data": "2026-12-10",
+    "empenho": "1349",
+    "natureza": "319013",
+    "fornecedor": "INSS - PARTE EMPREGADOR",
+    "documento": "29.979.036/0001-40",
+    "empenhado": -9453.68,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "VALOR QUE SE EMPENHA REF. A INSS - PARTE EMPREGADOR"
+   },
+   {
+    "data": "2026-12-10",
+    "empenho": "1280",
+    "natureza": "319011",
+    "fornecedor": "MUNICIPIO DE ALCINÓPOLIS - MS",
+    "documento": "37.226.651/0001-04",
+    "empenhado": -25196.26,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "VALOR QUE SE EMPENHA REF. A ESTIMATIVA DA FOLHA PAGAMENTO"
+   },
+   {
+    "data": "2026-12-10",
+    "empenho": "1279",
+    "natureza": "319011",
+    "fornecedor": "MUNICIPIO DE ALCINÓPOLIS - MS",
+    "documento": "37.226.651/0001-04",
+    "empenhado": -11948.82,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "VALOR QUE SE EMPENHA REF. A ESTIMATIVA FOLHA DE PAGAMENTO"
+   },
+   {
+    "data": "2026-12-10",
+    "empenho": "1268",
+    "natureza": "319011",
+    "fornecedor": "MUNICIPIO DE ALCINÓPOLIS - MS",
+    "documento": "37.226.651/0001-04",
+    "empenhado": -33757.25,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "VALOR QUE SE EMPENHA REF.  A ESTIMATIVA DA FOLHA PAGAMENTO"
+   },
+   {
+    "data": "2026-12-10",
+    "empenho": "1142",
+    "natureza": "319013",
+    "fornecedor": "INSS - PARTE EMPREGADOR",
+    "documento": "29.979.036/0001-40",
+    "empenhado": -2031.12,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "VALOR QUE SE EMPENHA REF. A ESTIMATIVA INSS - PARTE EMPREGADOR"
+   },
+   {
+    "data": "2026-12-10",
+    "empenho": "1090",
+    "natureza": "319011",
+    "fornecedor": "MUNICIPIO DE ALCINÓPOLIS - MS",
+    "documento": "37.226.651/0001-04",
+    "empenhado": -12213.14,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "VALOR QUE SE EMPENHA REF. A ESTIMATIVA DA FOLHA DE PAGAMENTO"
+   },
    {
     "data": "2026-12-09",
     "empenho": "2139",
@@ -935,6 +1345,17 @@
     "descricao": "VALOR QUE SE EMPENHA REF. A RESTITUIÇÃO GUIA IPTU PAGA EM DUPLICIDADE, CONFORME REQUERIMENTO E COMPROVANTES EM ANEXOS."
    },
    {
+    "data": "2026-12-04",
+    "empenho": "1245",
+    "natureza": "339040",
+    "fornecedor": "GENESIS COMERCIO E TECNOLOGIA LTDA",
+    "documento": "24.781.967/0001-16",
+    "empenhado": -31500.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação: 000297/23 - Ano Mod.: 2023 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 2 - Mod. Formatada: 2 - LOCAÇÃO DE PONTO ELETRONICO"
+   },
+   {
     "data": "2026-12-03",
     "empenho": "2130",
     "natureza": "339092",
@@ -1010,6 +1431,17 @@
     "liquidado": 0.0,
     "pago": 0.0,
     "descricao": "VALOR QUE SE EMPENHA REF. ESTIMATIVA DE TARIFA BANCÁRIA."
+   },
+   {
+    "data": "2026-12-01",
+    "empenho": "2180",
+    "natureza": "339040",
+    "fornecedor": "F. I. BOAVENTURA",
+    "documento": "21.322.270/0001-99",
+    "empenhado": 2540.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação: 000198/23 - Ano Mod.: 2023 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 3 - Mod. Formatada: 3 - Prestação de serviços de cessão de uso de software para"
    },
    {
     "data": "2026-12-01",
@@ -1101,6 +1533,17 @@
    },
    {
     "data": "2026-11-30",
+    "empenho": "2138",
+    "natureza": "319013",
+    "fornecedor": "NATHALIA FERNANDA CARIDADE BARBOSA",
+    "documento": "377.XXX.XXX-01",
+    "empenhado": -11000.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "VALOR QUE SE EMPENHA REF. A ESTIMATIVA INSS - PARTE EMPREGADOR"
+   },
+   {
+    "data": "2026-11-30",
     "empenho": "2137",
     "natureza": "319013",
     "fornecedor": "INSS - PARTE EMPREGADOR",
@@ -1117,7 +1560,7 @@
     "fornecedor": "INSS - PARTE EMPREGADOR",
     "documento": "29.979.036/0001-40",
     "empenhado": 82000.0,
-    "liquidado": 40500.41,
+    "liquidado": 80940.25,
     "pago": 0.0,
     "descricao": "VALOR QUE SE EMPENHA REF. A ESTIMATIVA INSS - PARTE EMPREGADOR"
    },
@@ -3680,7 +4123,7 @@
     "fornecedor": "INSS - PARTE EMPREGADOR",
     "documento": "29.979.036/0001-40",
     "empenhado": 200000.0,
-    "liquidado": 127377.73,
+    "liquidado": 186283.46,
     "pago": 0.0,
     "descricao": "VALOR QUE SE EMPENHA REF. A ESTIMATIVA INSS - PARTE EMPREGADOR"
    },
@@ -3691,7 +4134,7 @@
     "fornecedor": "INSS - PARTE EMPREGADOR",
     "documento": "29.979.036/0001-40",
     "empenhado": 95000.0,
-    "liquidado": 46724.24,
+    "liquidado": 69027.69,
     "pago": 0.0,
     "descricao": "VALOR QUE SE EMPENHA REF. A ESTIMATIVA INSS - PARTE EMPREGADOR"
    },
@@ -3713,7 +4156,7 @@
     "fornecedor": "INSS - PARTE EMPREGADOR",
     "documento": "29.979.036/0001-40",
     "empenhado": 157000.0,
-    "liquidado": 58808.41,
+    "liquidado": 104786.55,
     "pago": 0.0,
     "descricao": "VALOR QUE SE EMPENHA REF. A ESTIMATIVA INSS - PARTE EMPREGADOR"
    },
@@ -6210,7 +6653,7 @@
     "fornecedor": "INSS - PARTE EMPREGADOR",
     "documento": "29.979.036/0001-40",
     "empenhado": 16000.0,
-    "liquidado": 11492.15,
+    "liquidado": 15113.76,
     "pago": 0.0,
     "descricao": "VALOR QUE SE EMPENHA REF. A INSS - PARTE EMPREGADOR"
    },
@@ -6309,7 +6752,7 @@
     "fornecedor": "INSS - PARTE EMPREGADOR",
     "documento": "29.979.036/0001-40",
     "empenhado": 110000.0,
-    "liquidado": 78636.69,
+    "liquidado": 102768.69,
     "pago": 0.0,
     "descricao": "VALOR QUE SE EMPENHA REF. A ESTIMATIVA INSS - PARTE EMPREGADOR"
    },
@@ -12292,7 +12735,7 @@
     "natureza": "339014",
     "fornecedor": "APARECIDO GOMES DE MORAIS",
     "documento": "018.XXX.XXX-09",
-    "empenhado": -435.0,
+    "empenhado": 435.0,
     "liquidado": 0.0,
     "pago": 0.0,
     "descricao": "VALOR QUE SE EMPENHA REF. A DIARIA PARA DESLOCAMENTO A MIRANDA PARA PARTICIPAR DA 22ª COPA ASSOMASUL DE FUTEBOL 2026, REPRESENTANDO MUNICIPIO DE ALCINOPOLIS."
@@ -12303,7 +12746,7 @@
     "natureza": "339014",
     "fornecedor": "APARECIDO GOMES DE MORAIS",
     "documento": "018.XXX.XXX-09",
-    "empenhado": 435.0,
+    "empenhado": -435.0,
     "liquidado": 0.0,
     "pago": 0.0,
     "descricao": "VALOR QUE SE EMPENHA REF. A DIARIA PARA DESLOCAMENTO A MIRANDA PARA PARTICIPAR DA 22ª COPA ASSOMASUL DE FUTEBOL 2026, REPRESENTANDO MUNICIPIO DE ALCINOPOLIS."
@@ -13052,7 +13495,7 @@
     "fornecedor": "INSS - PARTE EMPREGADOR",
     "documento": "29.979.036/0001-40",
     "empenhado": 43500.0,
-    "liquidado": 34203.1,
+    "liquidado": 39066.1,
     "pago": 11995.4,
     "descricao": "VALOR QUE SE EMPENHA REF. A ESTIMATIVA INSS - PARTE EMPREGADOR"
    },
@@ -13074,7 +13517,7 @@
     "fornecedor": "INSS - PARTE EMPREGADOR",
     "documento": "29.979.036/0001-40",
     "empenhado": 20000.0,
-    "liquidado": 15304.0,
+    "liquidado": 17968.88,
     "pago": 5146.42,
     "descricao": "VALOR QUE SE EMPENHA REF. A ESTIMATIVA INSS - PARTE EMPREGADOR"
    },
@@ -14558,7 +15001,7 @@
     "natureza": "339039",
     "fornecedor": "CONSORCIO TAQUARI",
     "documento": "59.331.754/0001-77",
-    "empenhado": -59353.81,
+    "empenhado": 59353.81,
     "liquidado": 0.0,
     "pago": 0.0,
     "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 002911/25 - Ano Mod.: 2024 - Modalidade: PREGÃO ELETRÔNICO Carona - Nº Mod.: 7 - Mod. Formatada: 7 - Contratação de empresa para"
@@ -14569,7 +15012,7 @@
     "natureza": "339039",
     "fornecedor": "CONSORCIO TAQUARI",
     "documento": "59.331.754/0001-77",
-    "empenhado": 59353.81,
+    "empenhado": -59353.81,
     "liquidado": 0.0,
     "pago": 0.0,
     "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 002911/25 - Ano Mod.: 2024 - Modalidade: PREGÃO ELETRÔNICO Carona - Nº Mod.: 7 - Mod. Formatada: 7 - Contratação de empresa para"
@@ -22204,7 +22647,7 @@
     "fornecedor": "INSS - PARTE EMPREGADOR",
     "documento": "29.979.036/0001-40",
     "empenhado": 20500.0,
-    "liquidado": 10482.82,
+    "liquidado": 11158.17,
     "pago": 7570.29,
     "descricao": "VALOR QUE SE EMPENHA REF. A ESTIMATIVA INSS-PARTE EMPREGADOR."
    },
@@ -27943,7 +28386,7 @@
  "outrasEntidadesExecutivo": {
   "2": {
    "nome": "FUNDO MUN DE SAÚDE DE ALCINÓPOLIS-MS",
-   "empenhos": 1687,
+   "empenhos": 1735,
    "empenhadoPorNaturezaMes": {
     "319011": {
      "01": 4681700.0,
@@ -27954,7 +28397,8 @@
      "08": 760301.27,
      "09": 470518.71,
      "10": 1829701.61,
-     "11": 123045.53
+     "11": 123045.53,
+     "12": 100037.93
     },
     "319013": {
      "01": 718300.0,
@@ -27965,7 +28409,8 @@
      "07": 25000.0,
      "09": 95768.83,
      "10": 53309.51,
-     "11": 179232.11
+     "11": 179232.11,
+     "12": 46553.83
     },
     "319016": {
      "03": 7500.0
@@ -27982,7 +28427,7 @@
      "09": 35849.0,
      "10": 26675.87,
      "11": 11985.63,
-     "12": 1115.0
+     "12": 9325.0
     },
     "339030": {
      "01": 212520.76,
@@ -27996,7 +28441,7 @@
      "09": 99127.84,
      "10": 214914.75,
      "11": 165765.96,
-     "12": 25146.11
+     "12": 78217.57
     },
     "339032": {
      "02": 31200.0
@@ -28033,7 +28478,7 @@
      "09": 387064.08,
      "10": 536165.44,
      "11": 312827.74,
-     "12": 277652.86
+     "12": 340421.16
     },
     "339040": {
      "01": 5004.44,
@@ -28310,7 +28755,7 @@
   },
   "6": {
    "nome": "FUNDO MUN DE CULTURA",
-   "empenhos": 151,
+   "empenhos": 152,
    "empenhadoPorNaturezaMes": {
     "319011": {
      "02": 93650.0,
@@ -28360,7 +28805,7 @@
      "09": 125952.15,
      "10": 31959.41,
      "11": 8420.0,
-     "12": 1592.0
+     "12": 4592.0
     },
     "339040": {
      "04": 1429.84,
@@ -28397,11 +28842,12 @@
   },
   "8": {
    "nome": "FUNDO MUN DIREITOS CRIANÇA ADOLESCENTE",
-   "empenhos": 17,
+   "empenhos": 18,
    "empenhadoPorNaturezaMes": {
     "319011": {
      "01": 45000.0,
-     "06": 1709.68
+     "06": 1709.68,
+     "12": 1882.37
     },
     "319013": {
      "01": 7200.0
@@ -28523,7 +28969,7 @@
   }
  },
  "naoVerificado": {
-  "folha": "não verificado: o portal de transparência da prefeitura não publica a folha de pagamento de 2026 (a consulta volta vazia ou com erro em todos os meses; tentativa em 2026-12-10)"
+  "folha": "não verificado: o portal de transparência da prefeitura não publica a folha de pagamento de 2026 (a consulta volta vazia ou com erro em todos os meses; tentativa em 2026-12-11)"
  },
  "avisos": []
 }

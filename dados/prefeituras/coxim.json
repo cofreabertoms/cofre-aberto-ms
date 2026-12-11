@@ -1,19 +1,19 @@
 {
  "cidade": "Coxim",
  "ibge": "5003306",
- "ultimaAtualizacao": "2026-12-10T00:40:31",
+ "ultimaAtualizacao": "2026-12-11T00:40:13",
  "sistema": "Fiorilli SCPI",
- "fonte": "Portal de transparência da prefeitura (Fiorilli, pmcoxim.rcmsuporte.com.br:8079) — Dados Abertos (VersaoJson) — 2026-12-10",
+ "fonte": "Portal de transparência da prefeitura (Fiorilli, pmcoxim.rcmsuporte.com.br:8079) — Dados Abertos (VersaoJson) — 2026-12-11",
  "portalOficial": "https://coxim.ms.gov.br/",
  "codigoEntidade": "2",
  "entidadeNosRegistros": [
   "Prefeitura Municipal de Coxim"
  ],
  "despesas": {
-  "totalEmpenhado": 94487693.71,
-  "totalLiquidado": 87911309.39,
-  "totalPago": 80114560.14,
-  "empenhos": 1972,
+  "totalEmpenhado": 93637313.06,
+  "totalLiquidado": 87207881.41,
+  "totalPago": 81118137.32,
+  "empenhos": 1977,
   "empenhadoPorNaturezaMes": {
    "319004": {
     "01": 1300000.0,
@@ -70,7 +70,8 @@
    "337170": {
     "03": 8400.0,
     "04": 33600.0,
-    "07": 8400.0
+    "07": 8400.0,
+    "12": 30893.47
    },
    "337235": {
     "06": 63966.32,
@@ -94,7 +95,8 @@
     "08": 13830.2,
     "09": 11583.39,
     "10": 12372.41,
-    "11": 26335.98
+    "11": 26335.98,
+    "12": 1640.96
    },
    "339030": {
     "01": 879060.98,
@@ -142,7 +144,7 @@
     "09": 1158342.59,
     "10": 1258730.98,
     "11": 991163.59,
-    "12": -85098.61
+    "12": -81250.04
    },
    "339040": {
     "01": 234821.02,
@@ -190,7 +192,8 @@
    },
    "339197": {
     "01": 1500000.0,
-    "08": -613236.35
+    "08": -613236.35,
+    "12": -886763.65
    },
    "449051": {
     "02": 573851.13,
@@ -225,6 +228,39 @@
    }
   },
   "lista": [
+   {
+    "data": "2026-12-10",
+    "empenho": "1732",
+    "natureza": "339039",
+    "fornecedor": "CONFAZ - CONSELHO DOS SEC MUN DE RECEITA",
+    "documento": "10.464.578/0001-52",
+    "empenhado": 3600.0,
+    "liquidado": 3600.0,
+    "pago": 0.0,
+    "descricao": "REFERENTE A MENSALIDADE ANUAL - EXERCÍCIO DE 2026, DO MUNICÍPIO A FAVOR DO CONFAZ-M/MS."
+   },
+   {
+    "data": "2026-12-10",
+    "empenho": "1730",
+    "natureza": "337170",
+    "fornecedor": "CONSORCIO INTERMUNICIPAL  - COINTA",
+    "documento": "02.104.328/0001-83",
+    "empenhado": 30893.47,
+    "liquidado": 8400.0,
+    "pago": 0.0,
+    "descricao": "contratação de empresa especializada para a\r\nexecução de serviços de terraplanagem, compreendendo corte e aterro, compactação do solo, melhoramento do subleito, drenagem superficial e demais intervenç"
+   },
+   {
+    "data": "2026-12-10",
+    "empenho": "1729",
+    "natureza": "339014",
+    "fornecedor": "FLAVIO DIAS",
+    "documento": "006.XXX.XXX-07",
+    "empenhado": 1640.96,
+    "liquidado": 1640.96,
+    "pago": 0.0,
+    "descricao": "DIARIA PARA CUMPRIR AGENDA EM CAMPO GRANDE /MS"
+   },
    {
     "data": "2026-12-09",
     "empenho": "931",
@@ -502,6 +538,28 @@
    },
    {
     "data": "2026-12-03",
+    "empenho": "30",
+    "natureza": "339197",
+    "fornecedor": "PREVIDENCIA MUNICIPAL",
+    "documento": "04.942.949/0001-61",
+    "empenhado": -886763.65,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "REFERENTE A PARTE DEFICIT ATUARIAL"
+   },
+   {
+    "data": "2026-12-03",
+    "empenho": "1731",
+    "natureza": "339039",
+    "fornecedor": "ENERGISA MATO GROSSO DO SUL - DISTRIBUIDORA DE ENE",
+    "documento": "15.413.826/0001-50",
+    "empenhado": 248.57,
+    "liquidado": 248.57,
+    "pago": 248.57,
+    "descricao": "REFERENTE AO PAGAMENTO DE ENRGISA ELÉTRICA  DA UC Nº [CPF omitido], LOCALIZADA NA AV. PRESIDENTE GETÚLIO VARGAS, 1638, CENTRO."
+   },
+   {
+    "data": "2026-12-03",
     "empenho": "12",
     "natureza": "319011",
     "fornecedor": "FOLHA DE PAGAMENTO",
@@ -673,7 +731,7 @@
     "documento": "003.XXX.XXX-56",
     "empenhado": 5200.0,
     "liquidado": 5200.0,
-    "pago": 0.0,
+    "pago": 5200.0,
     "descricao": "Suprimento de fundo para aquisição de amortecedores e realização de serviço de balanceamento"
    },
    {
@@ -739,7 +797,7 @@
     "documento": "017.XXX.XXX-24",
     "empenhado": 5200.0,
     "liquidado": 5200.0,
-    "pago": 0.0,
+    "pago": 5200.0,
     "descricao": "rREFERENTE PRESTAÇÃO DE SERVIÇO DE VISTORIA DOS ONIBUS"
    },
    {
@@ -750,7 +808,7 @@
     "documento": "037.XXX.XXX-94",
     "empenhado": 5300.0,
     "liquidado": 5300.0,
-    "pago": 0.0,
+    "pago": 5300.0,
     "descricao": "CONFORME CI 81/2026- APLICAÇÃO ATENDERA AS DESPESAS CONTIDAS NO ART 68 E 69 DA LEI 4320/19964"
    },
    {
@@ -761,7 +819,7 @@
     "documento": "036.XXX.XXX-07",
     "empenhado": 3000.0,
     "liquidado": 3000.0,
-    "pago": 0.0,
+    "pago": 3000.0,
     "descricao": "CONCESSÃO DE SUPRIMENTO DE FUNDOS."
    },
    {
@@ -772,7 +830,7 @@
     "documento": "036.XXX.XXX-07",
     "empenhado": 2300.0,
     "liquidado": 2300.0,
-    "pago": 0.0,
+    "pago": 2300.0,
     "descricao": "CONCESSÃO DE SUPRIMENTO DE FUNDOS."
    },
    {
@@ -783,7 +841,7 @@
     "documento": "03.510.211/0001-62",
     "empenhado": 323290.15,
     "liquidado": 323290.15,
-    "pago": 0.0,
+    "pago": 323290.15,
     "descricao": "REF FOLHA PAGAMENTO REF SEC. DESENV. SUSTENTAVEL. NOVEMBRO/2026."
    },
    {
@@ -793,7 +851,7 @@
     "fornecedor": "ORGANIZACAO TAGO S/C LTDA",
     "documento": "03.862.596/0001-27",
     "empenhado": 5000.0,
-    "liquidado": 0.0,
+    "liquidado": 5000.0,
     "pago": 0.0,
     "descricao": "Pedido gerado a partir do resultado da Licitação: 000210/25 - Ano Mod.: 2025 - Modalidade: INEXIGIBILIDADE - Nº Mod.: 28 - Mod. Formatada: 28 - Contratação de empresa especializada em consultoria admi"
    },
@@ -804,7 +862,7 @@
     "fornecedor": "IEL - INSTITUTO EUVALDO LODI/MS",
     "documento": "15.411.218/0001-06",
     "empenhado": 11369.93,
-    "liquidado": 0.0,
+    "liquidado": 11369.93,
     "pago": 0.0,
     "descricao": "REPASSE REFERENTE ESTAGIARIO"
    },
@@ -816,7 +874,7 @@
     "documento": "00.472.805/0025-05",
     "empenhado": 155860.2,
     "liquidado": 155860.2,
-    "pago": 0.0,
+    "pago": 154363.94,
     "descricao": "Pedido gerado a partir do resultado da Licitação: 000020/26 - Ano Mod.: 2026 - Modalidade: DISPENSA - Nº Mod.: 13 - Mod. Formatada: 13 - contrato entre o Município de Coxim e o Consórcio Intermunicipa"
    },
    {
@@ -859,7 +917,7 @@
     "fornecedor": "COMSYSTEM COMP E SISTEMAS LTDA-EPP",
     "documento": "37.556.958/0001-73",
     "empenhado": 8816.04,
-    "liquidado": 0.0,
+    "liquidado": 8816.04,
     "pago": 0.0,
     "descricao": "Pedido gerado a partir do resultado da Licitação: 000157/23 - Ano Mod.: 2023 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 22 - Mod. Formatada:  - contratação de empresa especializada para fornecimento d"
    },
@@ -882,7 +940,7 @@
     "documento": "03.510.211/0001-62",
     "empenhado": 680241.93,
     "liquidado": 305035.39,
-    "pago": 0.0,
+    "pago": 305035.39,
     "descricao": "ESTIMATIVA FOLHA GABINETE/GESTAO 2026."
    },
    {
@@ -1267,7 +1325,7 @@
     "documento": "64.807.713/0001-44",
     "empenhado": 20246.8,
     "liquidado": 20246.8,
-    "pago": 0.0,
+    "pago": 20246.8,
     "descricao": "Pedido gerado a partir do resultado da Licitação: 000018/26 - Ano Mod.: 2026 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 3 - Mod. Formatada: 3 - Contratação de empresa para prestação de serviços de tra"
    },
    {
@@ -1278,7 +1336,7 @@
     "documento": "32.391.079/0001-15",
     "empenhado": 18718.96,
     "liquidado": 18718.96,
-    "pago": 0.0,
+    "pago": 18718.96,
     "descricao": "Pedido gerado a partir do resultado da Licitação: 000001/23 - Ano Mod.: 2023 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 1 - Mod. Formatada: 1 - Contratação de empresa(s) para prestação de serviços de"
    },
    {
@@ -1289,7 +1347,7 @@
     "documento": "13.856.891/0001-24",
     "empenhado": 27228.9,
     "liquidado": 27228.9,
-    "pago": 0.0,
+    "pago": 27228.9,
     "descricao": "Pedido gerado a partir do resultado da Licitação: 000001/23 - Ano Mod.: 2023 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 1 - Mod. Formatada: 1 - Contratação de empresa(s) para prestação de serviços de"
    },
    {
@@ -1311,7 +1369,7 @@
     "documento": "07.796.580/0001-14",
     "empenhado": 14567.8,
     "liquidado": 14567.8,
-    "pago": 0.0,
+    "pago": 14567.8,
     "descricao": "Pedido gerado a partir do resultado da Licitação: 000001/23 - Ano Mod.: 2023 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 1 - Mod. Formatada: 1 - Contratação de empresa(s) para prestação de serviços de"
    },
    {
@@ -1454,7 +1512,7 @@
     "documento": "421.XXX.XXX-49",
     "empenhado": 5300.0,
     "liquidado": 5300.0,
-    "pago": 0.0,
+    "pago": 5300.0,
     "descricao": "CONCESSÃO DE SUPRIMENTO DE FUNDOS."
    },
    {
@@ -1485,9 +1543,9 @@
     "natureza": "339039",
     "fornecedor": "AGENCIA ESTADUAL DE ADMINISTRACAO DO SIS",
     "documento": "03.983.632/0001-00",
-    "empenhado": -214.5,
-    "liquidado": 0.0,
-    "pago": 0.0,
+    "empenhado": 30000.0,
+    "liquidado": 29785.5,
+    "pago": 29785.5,
     "descricao": "REFERENTE A TERMO DE CONVENIO001/20224- AGEPEN -"
    },
    {
@@ -1496,9 +1554,9 @@
     "natureza": "339039",
     "fornecedor": "AGENCIA ESTADUAL DE ADMINISTRACAO DO SIS",
     "documento": "03.983.632/0001-00",
-    "empenhado": 30000.0,
-    "liquidado": 29785.5,
-    "pago": 29785.5,
+    "empenhado": -214.5,
+    "liquidado": 0.0,
+    "pago": 0.0,
     "descricao": "REFERENTE A TERMO DE CONVENIO001/20224- AGEPEN -"
    },
    {
@@ -1520,7 +1578,7 @@
     "documento": "200.XXX.XXX-20",
     "empenhado": 1031.0,
     "liquidado": 1031.0,
-    "pago": 0.0,
+    "pago": 1031.0,
     "descricao": "Pedido gerado a partir do resultado da Licitação: 000118/25 - Ano Mod.: 2025 - Modalidade: INEXIGIBILIDADE Chamamento Público - Nº Mod.: 11 - Mod. Formatada: 11 - Chamada Pública para a aquisição de g"
    },
    {
@@ -1531,7 +1589,7 @@
     "documento": "045.XXX.XXX-06",
     "empenhado": 3626.0,
     "liquidado": 3626.0,
-    "pago": 0.0,
+    "pago": 3626.0,
     "descricao": "Pedido gerado a partir do resultado da Licitação: 000118/25 - Ano Mod.: 2025 - Modalidade: INEXIGIBILIDADE Chamamento Público - Nº Mod.: 11 - Mod. Formatada: 11 - Chamada Pública para a aquisição de g"
    },
    {
@@ -2157,7 +2215,7 @@
     "fornecedor": "J.R.P.GUIMARAES",
     "documento": "32.598.679/0001-59",
     "empenhado": 7848.84,
-    "liquidado": 5886.63,
+    "liquidado": 7848.84,
     "pago": 0.0,
     "descricao": "Pedido gerado a partir do resultado da Licitação: 000368/22 - Ano Mod.: 2022 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 55 - Mod. Formatada:  - Contratação de empresa especializada para fornecimento d"
    },
@@ -2279,7 +2337,7 @@
     "documento": "955.XXX.XXX-49",
     "empenhado": 5096.4,
     "liquidado": 5096.4,
-    "pago": 0.0,
+    "pago": 5096.4,
     "descricao": "Pedido gerado a partir do resultado da Licitação: 000118/25 - Ano Mod.: 2025 - Modalidade: INEXIGIBILIDADE Chamamento Público - Nº Mod.: 11 - Mod. Formatada: 11 - Chamada Pública para a aquisição de g"
    },
    {
@@ -2290,7 +2348,7 @@
     "documento": "111.XXX.XXX-68",
     "empenhado": 843.0,
     "liquidado": 843.0,
-    "pago": 0.0,
+    "pago": 843.0,
     "descricao": "Pedido gerado a partir do resultado da Licitação: 000118/25 - Ano Mod.: 2025 - Modalidade: INEXIGIBILIDADE Chamamento Público - Nº Mod.: 11 - Mod. Formatada: 11 - Chamada Pública para a aquisição de g"
    },
    {
@@ -2301,7 +2359,7 @@
     "documento": "356.XXX.XXX-00",
     "empenhado": 7081.0,
     "liquidado": 7081.0,
-    "pago": 0.0,
+    "pago": 7081.0,
     "descricao": "Pedido gerado a partir do resultado da Licitação: 000118/25 - Ano Mod.: 2025 - Modalidade: INEXIGIBILIDADE Chamamento Público - Nº Mod.: 11 - Mod. Formatada: 11 - Chamada Pública para a aquisição de g"
    },
    {
@@ -2377,7 +2435,7 @@
     "fornecedor": "J.R.P.GUIMARAES",
     "documento": "32.598.679/0001-59",
     "empenhado": 7848.84,
-    "liquidado": 5886.63,
+    "liquidado": 7848.84,
     "pago": 0.0,
     "descricao": "Pedido gerado a partir do resultado da Licitação: 000368/22 - Ano Mod.: 2022 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 55 - Mod. Formatada:  - Contratação de empresa especializada para fornecimento d"
    },
@@ -3247,7 +3305,7 @@
     "documento": "03.510.211/0001-62",
     "empenhado": 1890000.0,
     "liquidado": 1709758.07,
-    "pago": 1291751.89,
+    "pago": 1594862.35,
     "descricao": "ESTIMATIVA FOLHA GABINETE/GESTAO 2026."
    },
    {
@@ -4710,7 +4768,7 @@
     "documento": "90.180.605/0001-02",
     "empenhado": 1222.52,
     "liquidado": 1222.52,
-    "pago": 0.0,
+    "pago": 1222.52,
     "descricao": "Pedido gerado a partir do resultado da Licitação: 000134/23 - Ano Mod.: 2023 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 21 - Mod. Formatada:  - PROCESSO LICITATORIO PARA AQUISIÇÃO DE SEGURO DOS VEICUL"
    },
    {
@@ -4720,7 +4778,7 @@
     "fornecedor": "COMSYSTEM COMP E SISTEMAS LTDA-EPP",
     "documento": "37.556.958/0001-73",
     "empenhado": 2534.31,
-    "liquidado": 1689.54,
+    "liquidado": 2534.31,
     "pago": 0.0,
     "descricao": "Pedido gerado a partir do resultado da Licitação: 000028/22 - Ano Mod.: 2022 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 16 - Mod. Formatada:  - Manutenção preventiva e corretiva de equipamentos de inf"
    },
@@ -4731,7 +4789,7 @@
     "fornecedor": "J.R.P.GUIMARAES",
     "documento": "32.598.679/0001-59",
     "empenhado": 15697.68,
-    "liquidado": 11773.26,
+    "liquidado": 15697.68,
     "pago": 0.0,
     "descricao": "Pedido gerado a partir do resultado da Licitação: 000368/22 - Ano Mod.: 2022 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 55 - Mod. Formatada:  - Contratação de empresa especializada para fornecimento d"
    },
@@ -6139,7 +6197,7 @@
     "fornecedor": "EMPRESA JORNALÍSTICA NOCKO LTDA - ME",
     "documento": "03.339.711/0001-83",
     "empenhado": 43780.0,
-    "liquidado": 32835.0,
+    "liquidado": 43780.0,
     "pago": 10945.0,
     "descricao": "Pedido gerado a partir do resultado da Licitação: 000138/26 - Ano Mod.: 2026 - Modalidade: INEXIGIBILIDADE - Nº Mod.: 21 - Mod. Formatada: 21 - Contratação de pessoa jurídica especializada para presta"
    },
@@ -7316,7 +7374,7 @@
     "fornecedor": "FOCCUS CONSULTORIA LTDA",
     "documento": "16.798.077/0001-99",
     "empenhado": 104000.0,
-    "liquidado": 91000.0,
+    "liquidado": 104000.0,
     "pago": 26000.0,
     "descricao": "Pedido gerado a partir do resultado da Licitação: 000055/26 - Ano Mod.: 2026 - Modalidade: INEXIGIBILIDADE - Nº Mod.: 7 - Mod. Formatada: 7 - CONTRATAÇÃO DE EMPRESA ESPECIALIZADA PARA PRESTAÇÃO DE SER"
    },
@@ -8669,7 +8727,7 @@
     "fornecedor": "CLARICE DE SOUZA NEVES",
     "documento": "475.XXX.XXX-72",
     "empenhado": 8020.8,
-    "liquidado": 6684.0,
+    "liquidado": 8020.8,
     "pago": 6684.0,
     "descricao": "LOCAÇÃO DE IMOVEL PARA INSTALAÇÃO DO CORREIO COMUNITÁRIO DE SILVIOLANDIA,"
    },
@@ -9230,7 +9288,7 @@
     "fornecedor": "WALDOMIRO ALTAFINI",
     "documento": "159.XXX.XXX-87",
     "empenhado": 41557.82,
-    "liquidado": 25260.3,
+    "liquidado": 29470.35,
     "pago": 25260.3,
     "descricao": "EMPENHO PRÉVIO LOCAÇÃO."
    },
@@ -9428,8 +9486,8 @@
     "fornecedor": "BANCO DO BRASIL S/A",
     "documento": "00.000.000/0552-55",
     "empenhado": 350.0,
-    "liquidado": 123.5,
-    "pago": 123.5,
+    "liquidado": 136.77,
+    "pago": 136.77,
     "descricao": "REFERENTE TARIFA BANCÁRIA."
    },
    {
@@ -13245,7 +13303,7 @@
     "fornecedor": "COMSYSTEM COMP E SISTEMAS LTDA-EPP",
     "documento": "37.556.958/0001-73",
     "empenhado": 310770.0,
-    "liquidado": 276240.0,
+    "liquidado": 310770.0,
     "pago": 207180.0,
     "descricao": "Pedido gerado a partir do resultado da Licitação: 000703/22 - Ano Mod.: 2022 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 96 - Mod. Formatada:  - Contratação de empresa especializada para licenciamento"
    },
@@ -14136,7 +14194,7 @@
     "fornecedor": "COMSYSTEM COMP E SISTEMAS LTDA-EPP",
     "documento": "37.556.958/0001-73",
     "empenhado": 24709.68,
-    "liquidado": 19218.64,
+    "liquidado": 21964.16,
     "pago": 13727.6,
     "descricao": "Pedido gerado a partir do resultado da Licitação: 000028/22 - Ano Mod.: 2022 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 16 - Mod. Formatada:  - Manutenção preventiva e corretiva de equipamentos de inf"
    },
@@ -15446,7 +15504,7 @@
     "documento": "14.016.493/0001-62",
     "empenhado": 156746.0,
     "liquidado": 119126.99,
-    "pago": 92480.17,
+    "pago": 119126.99,
     "descricao": "Pedido gerado a partir do resultado da Licitação: 000001/23 - Ano Mod.: 2023 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 1 - Mod. Formatada: 1 - Contratação de empresa(s) para prestação de serviços de"
    },
    {
@@ -15457,7 +15515,7 @@
     "documento": "07.804.802/0001-01",
     "empenhado": 183168.0,
     "liquidado": 142291.5,
-    "pago": 86088.96,
+    "pago": 142291.5,
     "descricao": "Pedido gerado a partir do resultado da Licitação: 000001/23 - Ano Mod.: 2023 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 1 - Mod. Formatada: 1 - Contratação de empresa(s) para prestação de serviços de"
    },
    {
@@ -15534,7 +15592,7 @@
     "documento": "01.569.672/0001-85",
     "empenhado": 156870.0,
     "liquidado": 121982.25,
-    "pago": 80003.7,
+    "pago": 120413.55,
     "descricao": "Pedido gerado a partir do resultado da Licitação: 000001/23 - Ano Mod.: 2023 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 1 - Mod. Formatada: 1 - Contratação de empresa(s) para prestação de serviços de"
    },
    {
@@ -19581,8 +19639,8 @@
     "fornecedor": "BANCO DO BRASIL S/A",
     "documento": "00.000.000/0552-55",
     "empenhado": 300.0,
-    "liquidado": 131.94,
-    "pago": 131.94,
+    "liquidado": 158.48,
+    "pago": 158.48,
     "descricao": "PAGTO TARIFA BANCÁRIA."
    },
    {
@@ -20505,7 +20563,7 @@
     "fornecedor": "COMSYSTEM COMP E SISTEMAS LTDA-EPP",
     "documento": "37.556.958/0001-73",
     "empenhado": 119000.0,
-    "liquidado": 102000.0,
+    "liquidado": 110500.0,
     "pago": 84575.0,
     "descricao": "Pedido gerado a partir do resultado da Licitação: 000591/23 - Ano Mod.: 2023 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 60 - Mod. Formatada:  - Contratação de empresa especializada, para prestação de"
    },
@@ -21462,8 +21520,8 @@
     "fornecedor": "PREVIDENCIA MUNICIPAL",
     "documento": "04.942.949/0001-61",
     "empenhado": 1500000.0,
-    "liquidado": 886763.65,
-    "pago": 886763.65,
+    "liquidado": 0.0,
+    "pago": 0.0,
     "descricao": "REFERENTE A PARTE DEFICIT ATUARIAL"
    },
    {
@@ -21660,8 +21718,8 @@
     "fornecedor": "RECEITA FEDERAL",
     "documento": "00.394.460/0066-97",
     "empenhado": 2500000.0,
-    "liquidado": 2236262.76,
-    "pago": 2235698.76,
+    "liquidado": 2291401.99,
+    "pago": 2290837.99,
     "descricao": "RELATIVO À PREVISÃO DE CUSTO COM RETENÇÃO DO PASEP"
    },
    {
@@ -21759,8 +21817,8 @@
     "fornecedor": "BANCO DO BRASIL S/A",
     "documento": "00.000.000/0552-55",
     "empenhado": 40000.0,
-    "liquidado": 39648.15,
-    "pago": 39647.82,
+    "liquidado": 39887.41,
+    "pago": 39887.08,
     "descricao": "REFERENTE A ESTIMATVA COM DESPESA DE TARIFA BANCÁRIA"
    },
    {
@@ -21792,8 +21850,8 @@
     "fornecedor": "FOLHA DE PAGAMENTO",
     "documento": "03.510.211/0001-62",
     "empenhado": 8354000.0,
-    "liquidado": 7077961.07,
-    "pago": 6578793.46,
+    "liquidado": 7082841.96,
+    "pago": 7078445.89,
     "descricao": "Estimativa da folha do ano de 2026. SEC. OBRAS"
    },
    {
@@ -23163,7 +23221,7 @@
   },
   "5": {
    "nome": "FUNDO MUNICIPAL DE SAÚDE DE COXIM",
-   "empenhos": 1804,
+   "empenhos": 1805,
    "empenhadoPorNaturezaMes": {
     "319011": {
      "01": 27794580.6,
@@ -23223,7 +23281,7 @@
      "09": 171326.12,
      "10": 304145.04,
      "11": 307193.72,
-     "12": -311.99
+     "12": 4988.01
     },
     "339032": {
      "01": 222161.48,
@@ -23299,7 +23357,7 @@
   },
   "10": {
    "nome": "FUNDAÇÃO CULTURA DESPORTO LAZER CLARICE RONDON DE COXIM",
-   "empenhos": 121,
+   "empenhos": 125,
    "empenhadoPorNaturezaMes": {
     "335041": {
      "10": 543623.85,
@@ -23314,7 +23372,8 @@
      "04": 0.0,
      "07": 18705.93,
      "08": 270.0,
-     "10": 8885.2
+     "10": 8885.2,
+     "12": 682.08
     },
     "339031": {
      "04": 8200.0
@@ -23335,7 +23394,7 @@
      "08": 5000.0,
      "10": 5000.0,
      "11": 13.27,
-     "12": 100.0
+     "12": 12600.0
     },
     "449052": {
      "08": 1700.0
