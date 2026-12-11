@@ -128,10 +128,18 @@ def main(args):
     ate = hoje().strftime("%Y%m%d")
     ant = json.load(open(SAIDA, encoding="utf-8")).get("municipios", {}) if SAIDA.exists() else {}
     out = dict(ant)
+    # 11/12/2026: rodízio com limite de tempo — o PNCP é lento (2 cidades levaram 40 min). Lê primeiro quem nunca foi
+    # consultado e depois quem foi consultado há mais tempo, até esgotar --minutos; o resto fica para a próxima execução.
+    minutos = float(args[args.index("--minutos") + 1]) if "--minutos" in args else None
+    inicio = time.time()
+    entes = sorted(entes, key=lambda e: (ant.get(e["ibge"]) or {}).get("consultadoEm") or "")
     for e in entes:
         cidade = e["municipio"]
         if so and sa(cidade) not in so:
             continue
+        if minutos and (time.time() - inicio) / 60 > minutos:
+            print(f"⏸ tempo esgotado ({minutos:g} min): as próximas cidades ficam para a próxima execução", flush=True)
+            break
         r = {"cidade": cidade, "ibge": e["ibge"], "consultadoEm": hoje().isoformat()}
         pc, tot, err = contratos(e["cnpj"], ate, limite=50)
         r["prefeitura"] = {"cnpj": e["cnpj"], "totalContratos": tot, "contratos": sorted(pc, key=lambda c: c.get("assinatura") or "", reverse=True)[:30],
@@ -145,6 +153,8 @@ def main(args):
             else:
                 r["camara"] = {"cnpj": None, "motivo": "a câmara não foi encontrada no PNCP com o nome confirmado (sem publicação ou outro nome de órgão)"}
         out[e["ibge"]] = r
+        json.dump({"geradoEm": hoje().isoformat(), "fonte": "Portal Nacional de Contratações Públicas (PNCP), API de consulta", "desde": DESDE,
+                   "municipios": dict(sorted(out.items()))}, open(SAIDA, "w", encoding="utf-8"), ensure_ascii=False, indent=1)  # salva a cada cidade
         print(f"  {cidade}: prefeitura {tot} contratos{' (' + err + ')' if err else ''}; câmara {((r.get('camara') or {}).get('totalContratos'))}", flush=True)
     json.dump({"geradoEm": hoje().isoformat(), "fonte": "Portal Nacional de Contratações Públicas (PNCP), API de consulta", "desde": DESDE,
                "municipios": dict(sorted(out.items()))}, open(SAIDA, "w", encoding="utf-8"), ensure_ascii=False, indent=1)

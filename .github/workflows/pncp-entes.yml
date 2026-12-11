@@ -1,38 +1,55 @@
-name: PNCP — câmaras e prefeituras (camada básica, só leitura)
+name: PNCP — câmaras e prefeituras (camada básica)
 
-# Manual: lê no PNCP os contratos das prefeituras e os contratos e licitações das câmaras de MS (câmara só com o CNPJ
-# confirmado pelo nome e pela UF) e entrega dados/pncp_entes.json como arquivo da execução (artefato), sem commit.
-# Dados públicos de contratos; fornecedor pessoa física sai só como "pessoa física". Ver scripts/coletar_pncp_entes.py.
+# Lê no PNCP os contratos das prefeituras e os contratos e licitações das câmaras de MS (câmara só com o CNPJ confirmado
+# pelo nome e pela UF) e grava dados/pncp_entes.json. Rodízio com limite de tempo (o PNCP é lento): cada execução lê as
+# cidades consultadas há mais tempo e grava o que conseguiu (11/12/2026, item 2 do pedido do dono). Dados públicos de
+# contratos; fornecedor pessoa física sai só como "pessoa física". Ver scripts/coletar_pncp_entes.py.
 on:
+  schedule:
+    - cron: '23 9 * * *'    # 05h23 de Campo Grande, depois da coleta da madrugada
+    - cron: '53 20 * * *'   # 16h53 de Campo Grande
   workflow_dispatch:
     inputs:
       so:
-        description: 'Opcional: só estas cidades, separadas por vírgula (vazio = os 79 municípios)'
+        description: 'Opcional: só estas cidades, separadas por vírgula (vazio = rodízio pelos 79 municípios)'
         required: false
         default: ''
+      minutos:
+        description: 'Tempo máximo de leitura, em minutos'
+        required: false
+        default: '150'
+
+concurrency:
+  group: coleta-diaria
+  cancel-in-progress: false
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   pncp:
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    timeout-minutes: 200
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
       - run: pip install -q requests
-      - name: Ler o PNCP
+      - name: Ler o PNCP (rodízio, com limite de tempo)
         env:
           SO: ${{ inputs.so }}
+          MINUTOS: ${{ inputs.minutos || '150' }}
         run: |
-          if [ -n "$SO" ]; then python3 -u scripts/coletar_pncp_entes.py --so "$SO" --log; else python3 -u scripts/coletar_pncp_entes.py; fi
+          if [ -n "$SO" ]; then python3 -u scripts/coletar_pncp_entes.py --so "$SO" --minutos "$MINUTOS"; else python3 -u scripts/coletar_pncp_entes.py --minutos "$MINUTOS"; fi
       - name: Sem CPF no arquivo
         run: python3 tests/test_cpf.py
-      - uses: actions/upload-artifact@v4
-        with:
-          name: pncp-entes
-          path: dados/pncp_entes.json
-          retention-days: 7
+      - name: Gravar
+        run: |
+          git config user.name "Cofre Aberto Bot"
+          git config user.email "bot@cofreabertoms.com.br"
+          git add dados/pncp_entes.json
+          git diff --staged --quiet && { echo "Sem mudanças"; exit 0; }
+          git commit -q -m "🤖 PNCP: contratos de câmaras e prefeituras (rodízio) — $(TZ=America/Campo_Grande date +'%d/%m/%Y %H:%M')"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin main && exit 0; sleep $((i*15)); done
+          exit 1
