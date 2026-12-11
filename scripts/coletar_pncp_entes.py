@@ -15,6 +15,7 @@ import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from datas_cg import hoje  # noqa: E402
+import mascarar_cpf  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 SAIDA = ROOT / "dados" / "pncp_entes.json"
@@ -60,8 +61,14 @@ def cnpj_camara(cidade, ibge):
     return None, None
 
 
-def eh_pj(ni):
-    return len(re.sub(r"\D", "", ni or "")) == 14
+def eh_pj(ni, nome=None):
+    """CNPJ de 14 dígitos que não seja CPF completado com zeros ("000" + CPF também passa como CNPJ)."""
+    return len(re.sub(r"\D", "", ni or "")) == 14 and not mascarar_cpf.cpf_do_valor(ni or "", nome)
+
+
+def sem_cpf(t):
+    """MEI leva o CPF do dono no nome, e o objeto às vezes cita CPF: os dígitos nunca vão para o arquivo."""
+    return re.sub(r"\s{2,}", " ", re.sub(r"(?<!\d)\d{3}\.?\d{3}\.?\d{3}-?\d{2}(?!\d)", "", t or "")).strip(" -")
 
 
 def contratos(cnpj, ate, limite=None):
@@ -86,9 +93,9 @@ def _contratos(cnpj, ini, fim, limite=None):
         for c in j.get("data") or []:
             ctrl = c.get("numeroControlePNCP") or ""
             m = re.match(r"(\d{14})-2-(\d+)/(\d{4})", ctrl)
-            out.append({"numero": c.get("numeroContratoEmpenho"), "objeto": (c.get("objetoContrato") or "")[:300],
-                        "fornecedor": (c.get("nomeRazaoSocialFornecedor") or "").strip() if eh_pj(c.get("niFornecedor")) else "pessoa física",
-                        "cnpjFornecedor": re.sub(r"\D", "", c.get("niFornecedor") or "") if eh_pj(c.get("niFornecedor")) else None,
+            out.append({"numero": c.get("numeroContratoEmpenho"), "objeto": sem_cpf(c.get("objetoContrato"))[:300],
+                        "fornecedor": sem_cpf(c.get("nomeRazaoSocialFornecedor")) if eh_pj(c.get("niFornecedor"), c.get("nomeRazaoSocialFornecedor")) else "pessoa física",
+                        "cnpjFornecedor": re.sub(r"\D", "", c.get("niFornecedor") or "") if eh_pj(c.get("niFornecedor"), c.get("nomeRazaoSocialFornecedor")) else None,
                         "valor": c.get("valorGlobal") or c.get("valorInicial"), "assinatura": c.get("dataAssinatura"),
                         "tipo": ((c.get("tipoContrato") or {}).get("nome")),
                         "link": f"https://pncp.gov.br/app/contratos/{m.group(1)}/{m.group(3)}/{int(m.group(2))}" if m else None})
@@ -112,7 +119,7 @@ def contratacoes(cnpj, ate):
             for c in j.get("data") or []:
                 ctrl = c.get("numeroControlePNCP") or ""
                 m = re.match(r"(\d{14})-1-(\d+)/(\d{4})", ctrl)
-                out.append({"numero": c.get("numeroCompra"), "modalidade": c.get("modalidadeNome"), "objeto": (c.get("objetoCompra") or "")[:300],
+                out.append({"numero": c.get("numeroCompra"), "modalidade": c.get("modalidadeNome"), "objeto": sem_cpf(c.get("objetoCompra"))[:300],
                             "valorEstimado": c.get("valorTotalEstimado"), "valorHomologado": c.get("valorTotalHomologado"),
                             "publicacao": (c.get("dataPublicacaoPncp") or "")[:10], "situacao": c.get("situacaoCompraNome"),
                             "link": f"https://pncp.gov.br/app/editais/{m.group(1)}/{m.group(3)}/{int(m.group(2))}" if m else None})
