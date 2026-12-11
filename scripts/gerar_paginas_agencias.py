@@ -261,7 +261,15 @@ def indice(paginas, ag):
     periodo = ag.get("periodo") or ["", ""]
     jsonld = {"@context": "https://schema.org", "@graph": [
         {"@type": "ItemList", "name": TITULO, "numberOfItems": len(itens), "itemListElement": itens}, breadcrumb((TITULO, URL))]}
-    nd = "".join(f"<li><strong>{e(s)}</strong> — {e(n)}</li>" for s, n in NAO_DEPENDENTES)
+    est = (J("pncp_estatais.json").get("estatais") or {})
+    por_sigla = {x["sigla"]: x for x in est.values()}
+
+    def item_nd(s, n):
+        x = por_sigla.get(s)
+        if x and x.get("totalContratos") is not None:
+            return f"<li><a href='{URL}{x['slug']}/'><strong>{e(s)}</strong></a> — {e(n)}: {milhar(x['totalContratos'])} contratos no PNCP</li>"
+        return f"<li><strong>{e(s)}</strong> — {e(n)}: ainda não coletada</li>"
+    nd = "".join(item_nd(s, n) for s, n in NAO_DEPENDENTES)
     return cabecalho(f"{TITULO}: quanto gastam em {ag['ano']} | Cofre Aberto MS",
                      f"As {len(paginas)} agências, autarquias, fundações e estatais do Governo de MS (Detran, Agesul, Agepen, Iagro, Agems e outras): "
                      f"gasto em {ag['ano']}, pessoal, diárias, maiores fornecedores e contratos.", URL, None, jsonld,
@@ -277,15 +285,47 @@ maiores fornecedores e os contratos, tudo pelo Portal da Transparência de MS.</
 do Portal e com o valor que o Cofre já publica no painel do Governo MS. Este tema ainda não entra no índice de confiabilidade (ICP).</p>
 <h2>Estatais que não dependem do orçamento</h2>
 <p>Estas empresas do Estado se sustentam com a própria receita e não aparecem nas despesas do Portal da Transparência de MS. Os números delas
-ainda não foram coletados:</p><ul>{nd}</ul>
+vêm do PNCP (só contratos; gastos e pessoal ficam no portal de cada empresa e ainda não foram coletados):</p><ul>{nd}</ul>
 <p class="aviso">Fonte: Portal da Transparência do Estado de MS (despesas por órgão e por credor, folha, diárias e contratos). Pessoas físicas
 nunca aparecem pelo nome nestas páginas. Veja também o <a href="/cofre-aberto-ms.html#aba=governo-ms">painel do Governo MS</a> e a lista de
 <a href="/orgao/">salários por órgão</a>.</p></article>""" + RODAPE
 
 
+def pagina_estatal(x, fonte):
+    url = f"{URL}{x['slug']}/"
+    cts = x.get("contratos") or []
+    linhas = []
+    for c in cts[:20]:
+        forn = "Pessoa física" if not c.get("cnpjFornecedor") or fl.cpf_com_zeros({c["cnpjFornecedor"]}, c.get("fornecedor") or "") else fl.sem_cpf(c.get("fornecedor") or "")
+        lk = f" · <a href='{e(c['link'])}' target='_blank' rel='noopener'>ver no PNCP</a>" if c.get("link") else ""
+        linhas.append(f"<tr><td>{e(forn)}<small>{e((c.get('objeto') or '')[:160])}</small><small>{e(c.get('tipo') or 'Contrato')} · nº {e(str(c.get('numero') or ''))}"
+                      f" · assinado em {data_br(c.get('assinatura'))}{lk}</small></td><td class='num' style='white-space:nowrap'>{brl(c.get('valor') or 0)}</td></tr>")
+    total = x.get("totalContratos")
+    corpo = (f"<p><strong>{milhar(total)}</strong> contratos publicados no PNCP desde {data_br(x['desde'][:4] + '-' + x['desde'][4:6] + '-' + x['desde'][6:])}. "
+             "Os mais recentes:</p>" + tabela(["Fornecedor e objeto", "#Valor"], linhas)) if total else (
+             "<p>Nenhum contrato desta empresa aparece no PNCP no período consultado.</p>")
+    if x.get("erro"):
+        corpo += f"<p class='aviso'>A última leitura do PNCP ficou incompleta ({e(x['erro'])}); a lista pode estar parcial.</p>"
+    jsonld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "Organization", "name": x["nome"], "alternateName": x["sigla"], "url": SITE + url},
+        breadcrumb((TITULO, URL), (x["sigla"], url))]}
+    return url, cabecalho(f"{x['sigla']}: contratos no PNCP | Cofre Aberto MS",
+                          f"{x['sigla']} ({x['nome']}): contratos publicados no Portal Nacional de Contratações Públicas, com fornecedor, objeto e valor.",
+                          url, None, jsonld, tipo="website").replace("</style>", CSS_EXTRA + CSS + "</style>", 1) + f"""
+<p class="breadcrumb"><a href="/">Início</a> / <a href="{URL}">{TITULO}</a> / {e(x['sigla'])}</p>
+<article><h1>{e(x['sigla'])} <span class='ag-tipo'>Estatal não dependente</span></h1>
+<p class="cargo" style="margin-bottom:6px">{e(x['nome'])} — empresa do Estado que se sustenta com a própria receita: não aparece nas despesas do
+Portal da Transparência de MS. Gastos, pessoal e diárias ficam no portal da própria empresa e ainda não foram coletados.</p>
+<h2>Contratos</h2>{corpo}
+<p class="aviso">Fonte: <a href="https://pncp.gov.br" target="_blank" rel="noopener">PNCP — Portal Nacional de Contratações Públicas</a>,
+consultado em {data_br((x.get('consultadoEm') or '')[:10])}. Fornecedor pessoa física aparece só como "pessoa física". Este tema ainda não entra
+no índice de confiabilidade (ICP). Veja as <a href="{URL}">outras agências e estatais</a>.</p></article>""" + RODAPE
+
+
 def urls():
     ag = J("agencias_estatais.json")
-    return [URL] + [f"{URL}{sl(UNIDADES[u['codigo']][0])}/" for u in ag.get("unidades", []) if u["codigo"] in UNIDADES]
+    est = [f"{URL}{x['slug']}/" for x in (J("pncp_estatais.json").get("estatais") or {}).values() if x.get("totalContratos") is not None]
+    return [URL] + [f"{URL}{sl(UNIDADES[u['codigo']][0])}/" for u in ag.get("unidades", []) if u["codigo"] in UNIDADES] + est
 
 
 def main():
@@ -299,6 +339,14 @@ def main():
         c = PASTA / sl(p["sigla"]) / "index.html"
         validos.add(c.parent)
         mudou += escreve_se_mudou(c, p["html"])
+    est = J("pncp_estatais.json")
+    for x in (est.get("estatais") or {}).values():
+        if x.get("totalContratos") is None:
+            continue
+        url, h = pagina_estatal(x, est)
+        c = PASTA / x["slug"] / "index.html"
+        validos.add(c.parent)
+        mudou += escreve_se_mudou(c, h)
     for d in PASTA.iterdir():
         if d.is_dir() and d not in validos:
             for f in d.iterdir():
