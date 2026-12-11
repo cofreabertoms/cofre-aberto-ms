@@ -177,9 +177,21 @@ def bloco_limites(sl):
     else:
         txt = e(n.get("motivo") or "")
     linhas.append(("Número de vereadores (art. 29, IV)", txt, ROT[n.get("resultado") or "nao_verificado"]))
+    # 11/12/2026 (pedido do dono): pessoal da câmara × 6% da receita corrente líquida (LRF, art. 20, III, a), pelo RGF do Tesouro
+    cb = next((m for m in ((carregar("camada_basica.json") or {}).get("municipios") or {}).values() if slug(m.get("cidade") or "") == sl), {})
+    rg = (((cb.get("siconfi") or {}).get("rgf") or {}).get("camara")) or {}
+    if isinstance(rg.get("percentualRCL"), (int, float)) and rg.get("dtp12m"):
+        pc = rg["percentualRCL"]
+        txt = (f"Despesa com pessoal da câmara nos 12 meses até o {e(rg.get('periodo'))} de {rg.get('ano')}: {brl(rg['dtp12m'])} = "
+               f"{str(pc).replace('.', ',')}% da receita corrente líquida do município. Limite: 6% (prudencial: 5,7%; alerta: 5,4%). "
+               f"Fonte: <a href='{e(rg.get('fonteUrl') or '')}' rel='noopener'>Relatório de Gestão Fiscal, Anexo 1 (SICONFI)</a>.")
+        linhas.append(("Pessoal × 6% da receita corrente líquida (LRF, art. 20)", txt, ROT["confere" if pc <= 6 else "sinal"]))
+    else:
+        linhas.append(("Pessoal × 6% da receita corrente líquida (LRF, art. 20)",
+                       "A câmara não entregou o Relatório de Gestão Fiscal ao Tesouro (SICONFI) no período, ou ele veio sem o percentual.", ROT["nao_verificado"]))
     corpo = [f"<tr><td><b>{e(t)}</b></td><td class='f'>{c}</td><td>{res}</td></tr>" for t, c, res in linhas]
-    return ("<h2>Limites da Constituição</h2><p>Conta feita pelo site com dados oficiais: declaração do município ao Tesouro Nacional "
-            "(SICONFI, exercício fechado de 2025), população do IBGE, eleitos do TSE e a folha publicada pela câmara. "
+    return ("<h2>Limites da Constituição e da LRF</h2><p>Conta feita pelo site com dados oficiais: declaração do município ao Tesouro Nacional "
+            "(SICONFI, exercício fechado de 2025, e o Relatório de Gestão Fiscal mais recente), população do IBGE, eleitos do TSE e a folha publicada pela câmara. "
             "Passar do limite é um sinal de atenção, não uma conclusão: a câmara e o Tribunal de Contas podem ter explicação.</p>"
             + tabela(["Regra", "Conta", "Resultado"], corpo)
             + (f"<p class='nota'>Fonte: <a href='{e((r.get('siconfi2025') or {}).get('fonteUrl') or '')}' target='_blank' rel='noopener'>SICONFI — MSC de dezembro de 2025 ↗</a>; "
