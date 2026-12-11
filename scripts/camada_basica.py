@@ -90,9 +90,11 @@ def ultimo_mes(ib, ano, ate):
 
 def rgf(ib, poder, ano):
     """DTP dos últimos 12 meses e % da RCL no último período entregue do ano (quadrimestral ou semestral)."""
-    for per, n in (("Q", 3), ("S", 2), ("Q", 2), ("S", 1), ("Q", 1)):
+    # 11/12/2026: municípios com menos de 50 mil habitantes entregam o "RGF Simplificado" (semestral); antes só o completo era lido
+    for tipo, per, n in (("RGF", "Q", 3), ("RGF Simplificado", "S", 2), ("RGF", "S", 2), ("RGF", "Q", 2), ("RGF Simplificado", "S", 1),
+                         ("RGF", "S", 1), ("RGF", "Q", 1)):
         try:
-            r = requests.get(f"{API}/rgf", params={"an_exercicio": ano, "in_periodicidade": per, "nr_periodo": n, "co_tipo_demonstrativo": "RGF",
+            r = requests.get(f"{API}/rgf", params={"an_exercicio": ano, "in_periodicidade": per, "nr_periodo": n, "co_tipo_demonstrativo": tipo,
                                                    "co_poder": poder, "id_ente": ib}, timeout=(10, 120))
             it = r.json().get("items") or [] if r.ok else []
         except Exception:
@@ -103,7 +105,7 @@ def rgf(ib, poder, ano):
             pct = next((i["valor"] for i in dtp if "RCL" in (i.get("coluna") or "") and "Ajustada" in (i.get("coluna") or "")), None) \
                 or next((i["valor"] for i in dtp if "RCL" in (i.get("coluna") or "")), None)
             return {"ano": ano, "periodo": f"{n}º {'quadrimestre' if per == 'Q' else 'semestre'}", "dtp12m": val, "percentualRCL": pct,
-                    "fonteUrl": f"{API}/rgf?an_exercicio={ano}&in_periodicidade={per}&nr_periodo={n}&co_tipo_demonstrativo=RGF&co_poder={poder}&id_ente={ib}"}
+                    "tipo": tipo, "fonteUrl": f"{API}/rgf?an_exercicio={ano}&in_periodicidade={per}&nr_periodo={n}&co_tipo_demonstrativo={tipo.replace(' ', '%20')}&co_poder={poder}&id_ente={ib}"}
     return None
 
 
