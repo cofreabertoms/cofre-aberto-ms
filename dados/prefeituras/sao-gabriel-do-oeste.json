@@ -1,19 +1,19 @@
 {
  "cidade": "São Gabriel do Oeste",
  "ibge": "5007695",
- "ultimaAtualizacao": "2026-12-11T00:46:23",
+ "ultimaAtualizacao": "2026-12-12T00:47:50",
  "sistema": "Fiorilli SCPI",
- "fonte": "Portal de transparência da prefeitura (Fiorilli, appsaogabriel.rcmsuporte.com.br:8086) — Dados Abertos (VersaoJson) — 2026-12-11",
+ "fonte": "Portal de transparência da prefeitura (Fiorilli, appsaogabriel.rcmsuporte.com.br:8086) — Dados Abertos (VersaoJson) — 2026-12-12",
  "portalOficial": null,
  "codigoEntidade": "14",
  "entidadeNosRegistros": [
   "MUNICÍPIO DE SÃO GABRIEL DO OESTE"
  ],
  "despesas": {
-  "totalEmpenhado": 77630572.05,
-  "totalLiquidado": 71044648.68,
-  "totalPago": 67338541.66,
-  "empenhos": 4159,
+  "totalEmpenhado": 77660585.18,
+  "totalLiquidado": 71057418.11,
+  "totalPago": 67339763.28,
+  "empenhos": 4164,
   "empenhadoPorNaturezaMes": {
    "319004": {
     "01": 11935.92,
@@ -46,7 +46,8 @@
     "08": 110584.92,
     "09": 97674.85,
     "10": 89364.62,
-    "11": 92621.19
+    "11": 92621.19,
+    "12": 2381.43
    },
    "319091": {
     "01": 116104.51,
@@ -139,7 +140,7 @@
     "09": 535626.71,
     "10": 62340.37,
     "11": 24270.11,
-    "12": -90303.25
+    "12": -90703.25
    },
    "339031": {
     "01": 5600.0,
@@ -202,7 +203,7 @@
     "09": 1226753.56,
     "10": 742741.28,
     "11": 612338.11,
-    "12": 363510.86
+    "12": 391542.56
    },
    "339040": {
     "01": 1021025.89,
@@ -341,6 +342,39 @@
    }
   },
   "lista": [
+   {
+    "data": "2026-12-11",
+    "empenho": "53",
+    "natureza": "339039",
+    "fornecedor": "HSTU SERVICOS DE SAUDE LTDA",
+    "documento": "05.348.094/0001-08",
+    "empenhado": -1661.26,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Referente serviços de assistência médica e odontológica com atendimento regional no sistema Autogestão, contemplando seguro de acidentes pessoais, assistência funeral familiar e serviços de telemedici"
+   },
+   {
+    "data": "2026-12-11",
+    "empenho": "3927",
+    "natureza": "339039",
+    "fornecedor": "HSTU SERVICOS DE SAUDE LTDA",
+    "documento": "05.348.094/0001-08",
+    "empenhado": 29692.96,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Referente serviços de assistência médica e odontológica com atendimento regional no sistema Autogestão, contemplando seguro de acidentes pessoais, assistência funeral familiar e serviços de telemedici"
+   },
+   {
+    "data": "2026-12-11",
+    "empenho": "3926",
+    "natureza": "319013",
+    "fornecedor": "INSTITUTO NACIONAL DO SEGURO SOCIAL",
+    "documento": "29.979.036/0001-40",
+    "empenhado": 2381.43,
+    "liquidado": 2381.43,
+    "pago": 0.0,
+    "descricao": "Referente INSS patronal autonomos novembro/2026, protocolo 25987/2026"
+   },
    {
     "data": "2026-12-10",
     "empenho": "828",
@@ -1086,7 +1120,7 @@
     "documento": "03.983.632/0001-00",
     "empenhado": 1621.0,
     "liquidado": 1621.0,
-    "pago": 0.0,
+    "pago": 1621.0,
     "descricao": "Referente serviços de trabalhadores prisionais conforme termo de cooperação mutua com a AGEPEN n.º053/2022, referente novembro/26, processo FlowDocs 18247/2025."
    },
    {
@@ -1272,7 +1306,7 @@
     "fornecedor": "67.929.427 MAIARA MARTINS MESQUITA",
     "documento": "67.929.427/0001-40",
     "empenhado": 10788.0,
-    "liquidado": 0.0,
+    "liquidado": 10788.0,
     "pago": 0.0,
     "descricao": "Referente serviço de buffet para atender o Encontro de Bandas e Fanfarras, evento integrante da programação oficial do \"Luzes do Cerrado\" do Município de São Gabriel do Oeste - MS. Protocolo 25409. Em"
    },
@@ -1319,6 +1353,17 @@
     "liquidado": 32.42,
     "pago": 32.42,
     "descricao": "Referente emolumentos judiciais processo de execução fiscal nº0801089-95.2014.8.12.0043,01 guia. Requerido:DProteco Construções Ltda. Protocolo 25302/26"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "3436",
+    "natureza": "339030",
+    "fornecedor": "LEO LUIS GRISON",
+    "documento": "367.XXX.XXX-68",
+    "empenhado": -399.38,
+    "liquidado": -399.38,
+    "pago": 0.0,
+    "descricao": "Referente concessão de suprimento para materiais. Protocolo 21203/26"
    },
    {
     "data": "2026-12-04",
@@ -1792,6 +1837,17 @@
     "liquidado": -2619.17,
     "pago": 0.0,
     "descricao": "Referente concessão de suprimento de fundos para materiais."
+   },
+   {
+    "data": "2026-12-02",
+    "empenho": "3436",
+    "natureza": "339030",
+    "fornecedor": "LEO LUIS GRISON",
+    "documento": "367.XXX.XXX-68",
+    "empenhado": -0.62,
+    "liquidado": -0.62,
+    "pago": 0.0,
+    "descricao": "Referente concessão de suprimento para materiais. Protocolo 21203/26"
    },
    {
     "data": "2026-12-01",
@@ -6531,7 +6587,7 @@
     "documento": "367.XXX.XXX-68",
     "empenhado": 2000.0,
     "liquidado": 2000.0,
-    "pago": 2000.0,
+    "pago": 1600.62,
     "descricao": "Referente concessão de suprimento para materiais. Protocolo 21203/26"
    },
    {
@@ -47763,7 +47819,7 @@
  "outrasEntidadesExecutivo": {
   "3": {
    "nome": "FUNDO MUNICIPAL DE SAUDE",
-   "empenhos": 2141,
+   "empenhos": 2146,
    "empenhadoPorNaturezaMes": {
     "319001": {
      "01": 3945.25,
@@ -47840,7 +47896,8 @@
      "01": 2732063.63,
      "04": 180000.0,
      "05": 1247400.0,
-     "11": 264600.0
+     "11": 264600.0,
+     "12": -20637.89
     },
     "339008": {
      "01": 6890.0,
@@ -47892,7 +47949,8 @@
      "08": 45349.2,
      "09": 62575.6,
      "10": 179296.01,
-     "11": 149162.82
+     "11": 149162.82,
+     "12": -1771.34
     },
     "339036": {
      "01": 208013.33,
@@ -47994,7 +48052,7 @@
      "09": 52250.9,
      "10": 13754.86,
      "11": 302918.46,
-     "12": -58980.0
+     "12": -69145.0
     },
     "449092": {
      "10": 6290.97
@@ -48312,7 +48370,7 @@
   },
   "9": {
    "nome": "FUNDO DE EDUCACAO MUNICIPAL DE SAO GABRIEL DO OEST",
-   "empenhos": 3495,
+   "empenhos": 3500,
    "empenhadoPorNaturezaMes": {
     "319001": {
      "01": 289912.87,
@@ -48427,7 +48485,7 @@
      "09": 70145.65,
      "10": 35012.83,
      "11": 176062.69,
-     "12": 2987.25
+     "12": 2449.3
     },
     "339032": {
      "02": 355761.0,
@@ -48473,7 +48531,7 @@
      "09": 142023.4,
      "10": 83962.26,
      "11": 263656.98,
-     "12": 24900.0
+     "12": 24730.0
     },
     "339040": {
      "01": 520150.0,
@@ -48559,7 +48617,7 @@
   },
   "15": {
    "nome": "SAAE SERVIÇO AUTÔNOMO DE ÁGUA E ESGOTO",
-   "empenhos": 709,
+   "empenhos": 724,
    "empenhadoPorNaturezaMes": {
     "319004": {
      "01": 39371.53,
@@ -48644,7 +48702,7 @@
      "09": 9483.77,
      "10": 350643.26,
      "11": 11866.01,
-     "12": -17.31
+     "12": 25232.22
     },
     "339032": {
      "02": 8525.0,
@@ -48675,7 +48733,7 @@
      "09": 225483.21,
      "10": 122312.6,
      "11": 230275.32,
-     "12": 179281.64
+     "12": 148708.84
     },
     "339040": {
      "01": 218151.84,
@@ -48688,7 +48746,7 @@
      "09": 10536.1,
      "10": 16532.07,
      "11": 19424.5,
-     "12": 3117.28
+     "12": 6817.28
     },
     "339046": {
      "01": 137000.0,
@@ -48721,7 +48779,10 @@
      "09": 493.5,
      "10": 484.4,
      "11": 1219.64,
-     "12": 510.3
+     "12": 798.22
+    },
+    "339197": {
+     "12": 200785.79
     },
     "449051": {
      "01": 134680.26,
@@ -48741,7 +48802,7 @@
   },
   "16": {
    "nome": "FUNSAUDE - FUNDAÇÃO DE SAÚDE PÚB. DO MUN. DE S.G.O",
-   "empenhos": 959,
+   "empenhos": 961,
    "empenhadoPorNaturezaMes": {
     "319011": {
      "01": 1219924.07,
@@ -48841,7 +48902,7 @@
      "09": 1337324.46,
      "10": 361588.54,
      "11": 518548.8,
-     "12": 7471.71
+     "12": 5985.84
     },
     "339040": {
      "01": 48750.0,

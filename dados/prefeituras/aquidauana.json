@@ -1,19 +1,19 @@
 {
  "cidade": "Aquidauana",
  "ibge": "5001102",
- "ultimaAtualizacao": "2026-12-11T00:37:28",
+ "ultimaAtualizacao": "2026-12-12T00:37:29",
  "sistema": "Fiorilli SCPI",
- "fonte": "Portal de transparência da prefeitura (Fiorilli, pmaquidauana.rcmsuporte.com.br:8079) — Dados Abertos (VersaoJson) — 2026-12-11",
+ "fonte": "Portal de transparência da prefeitura (Fiorilli, pmaquidauana.rcmsuporte.com.br:8079) — Dados Abertos (VersaoJson) — 2026-12-12",
  "portalOficial": "https://aquidauana.ms.gov.br/",
  "codigoEntidade": "1",
  "entidadeNosRegistros": [
   "MUNICIPIO DE AQUIDAUANA"
  ],
  "despesas": {
-  "totalEmpenhado": 159349938.61,
-  "totalLiquidado": 134963383.57,
-  "totalPago": 126595535.1,
-  "empenhos": 2537,
+  "totalEmpenhado": 153612091.73,
+  "totalLiquidado": 135630539.53,
+  "totalPago": 126732822.87,
+  "empenhos": 2727,
   "empenhadoPorNaturezaMes": {
    "319011": {
     "01": 25042125.17,
@@ -48,10 +48,12 @@
     "05": 796000.0,
     "08": 100123.55,
     "09": 99000.0,
-    "10": -725138.38
+    "10": -725138.38,
+    "12": -17385.53
    },
    "333041": {
-    "04": 444117.68
+    "04": 444117.68,
+    "12": -111029.42
    },
    "334041": {
     "04": 493275.45
@@ -60,7 +62,8 @@
     "02": 58572.0
    },
    "335039": {
-    "08": 543000.0
+    "08": 543000.0,
+    "12": -475125.0
    },
    "335041": {
     "02": 30000.0,
@@ -100,7 +103,8 @@
     "08": 19010.0,
     "09": 5080.0,
     "10": 19200.0,
-    "11": 1650.0
+    "11": 1650.0,
+    "12": 2340.0
    },
    "339030": {
     "01": 4196616.06,
@@ -114,7 +118,7 @@
     "09": 1678833.11,
     "10": -768700.86,
     "11": 1239727.58,
-    "12": -137827.25
+    "12": -1834432.46
    },
    "339031": {
     "05": 56760.0
@@ -135,7 +139,7 @@
     "08": 31500.0,
     "09": 58776.0,
     "10": 43332.0,
-    "12": -299161.51
+    "12": -404607.68
    },
    "339036": {
     "01": 318298.28,
@@ -148,7 +152,8 @@
     "08": 3966.53,
     "09": 8835.43,
     "10": -104301.85,
-    "11": 121781.8
+    "11": 121781.8,
+    "12": -122950.0
    },
    "339039": {
     "01": 15219504.86,
@@ -162,7 +167,7 @@
     "09": 275915.54,
     "10": 1681794.43,
     "11": 679896.83,
-    "12": -573824.37
+    "12": -2909365.12
    },
    "339040": {
     "01": 1241434.17,
@@ -172,7 +177,7 @@
     "07": 17998.0,
     "08": 49952.0,
     "10": 29954.64,
-    "12": -7917.3
+    "12": -36764.3
    },
    "339045": {
     "04": 3600.0
@@ -199,7 +204,8 @@
     "08": 138513.84,
     "09": 442408.35,
     "10": 335005.28,
-    "11": -8100.0
+    "11": -8100.0,
+    "12": 14038.07
    },
    "339092": {
     "01": 668962.71,
@@ -213,7 +219,7 @@
     "09": 18749.61,
     "10": 7917.39,
     "11": -8324.85,
-    "12": -9208.9
+    "12": -36059.19
    },
    "339093": {
     "01": 85057.72,
@@ -226,12 +232,14 @@
     "08": 68839.14,
     "09": 701150.32,
     "10": 71522.05,
-    "11": 11380.3
+    "11": 11380.3,
+    "12": -40086.25
    },
    "339096": {
     "03": 270.0,
     "05": 5338.85,
-    "08": 30798.54
+    "08": 30798.54,
+    "12": -4818.85
    },
    "449014": {
     "06": 170.0
@@ -256,7 +264,7 @@
     "09": 1233024.02,
     "10": -310367.94,
     "11": 99960.86,
-    "12": -361651.05
+    "12": -1151191.53
    },
    "449052": {
     "01": 34591.18,
@@ -279,12 +287,111 @@
   },
   "lista": [
    {
+    "data": "2026-12-09",
+    "empenho": "2212",
+    "natureza": "449051",
+    "fornecedor": "COPLAN CONSTRUCOES PLANEJAMENTO IND E COMERCIO LTD",
+    "documento": "03.225.646/0001-65",
+    "empenhado": 419698.36,
+    "liquidado": 419698.36,
+    "pago": 25601.59,
+    "descricao": "Pedido gerado a partir do resultado da Licitação: 000001/25 - Ano Mod.: 2025 - Modalidade: CONCORRÊNCIA ELETRÔNICA - Nº Mod.: 1 - Mod. Formatada: 1 - Contratação de empresa especializada para execução"
+   },
+   {
+    "data": "2026-12-09",
+    "empenho": "2211",
+    "natureza": "339091",
+    "fornecedor": "TRIBUNAL DE JUSTICA DO ESTADO MATO GROSSO DO SUL",
+    "documento": "03.979.663/0001-98",
+    "empenhado": 28500.0,
+    "liquidado": 28500.0,
+    "pago": 0.0,
+    "descricao": "REFERENTE AO PAGAMENTO DE ROPV GUIA Nº:  5351779"
+   },
+   {
+    "data": "2026-12-09",
+    "empenho": "2210",
+    "natureza": "339014",
+    "fornecedor": "HELTON MARTINEZ VALHIENTES",
+    "documento": "007.XXX.XXX-90",
+    "empenhado": 1040.0,
+    "liquidado": 1040.0,
+    "pago": 0.0,
+    "descricao": "Servidor da SEMEL que estará atuando como Motorista do Município com a Escolinha B10 FC no Campeonato Estadual de Futsal SUB-14 na cidade de Chapadão do Sul - MS no período de 15 a 19 de outubro de 20"
+   },
+   {
+    "data": "2026-12-09",
+    "empenho": "2209",
+    "natureza": "339039",
+    "fornecedor": "CONSELHO DA COMUNIDADE DA COMARCA DE AQUIDAUANA",
+    "documento": "09.481.213/0001-57",
+    "empenhado": 8510.24,
+    "liquidado": 8510.24,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação: 000204/23 - Ano Mod.: 2023 - Modalidade: DISPENSA - Nº Mod.: 86 - Mod. Formatada: 86 - Contratação do Conselho da Comunidade da Comarca de Aquidauana"
+   },
+   {
+    "data": "2026-12-09",
+    "empenho": "2208",
+    "natureza": "339039",
+    "fornecedor": "CONSELHO DA COMUNIDADE DA COMARCA DE AQUIDAUANA",
+    "documento": "09.481.213/0001-57",
+    "empenhado": 39755.03,
+    "liquidado": 39755.03,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação: 000203/23 - Ano Mod.: 2023 - Modalidade: DISPENSA - Nº Mod.: 85 - Mod. Formatada: 85 - Contratação do Conselho da Comunidade da Comarca de Aquidauana"
+   },
+   {
+    "data": "2026-12-09",
+    "empenho": "2207",
+    "natureza": "339014",
+    "fornecedor": "HELTON MARTINEZ VALHIENTES",
+    "documento": "007.XXX.XXX-90",
+    "empenhado": 520.0,
+    "liquidado": 520.0,
+    "pago": 0.0,
+    "descricao": "Motorista da SEMEL que irá levar a banda da Escola Estadual Cândido Mariano na apresentação do aniversário de Ládario 2026 na cidade de Ladário - MS no período de 01 a 03 de setembro de 2026."
+   },
+   {
+    "data": "2026-12-09",
+    "empenho": "2206",
+    "natureza": "339014",
+    "fornecedor": "HELTON MARTINEZ VALHIENTES",
+    "documento": "007.XXX.XXX-90",
+    "empenhado": 780.0,
+    "liquidado": 780.0,
+    "pago": 0.0,
+    "descricao": "Realizará o transporte dos atletas que irão participar do Festival da Melhor Idade do MS em Dourados."
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "999",
+    "natureza": "339039",
+    "fornecedor": "ASSOCIACAO RECREATIVA PARAGUAIA DE AQUIDAUANA",
+    "documento": "33.751.793/0001-30",
+    "empenhado": -12000.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação: 000054/26 - Ano Mod.: 2026 - Modalidade: INEXIGIBILIDADE - Nº Mod.: 14 - Mod. Formatada: 14 - Locação de imóvel urbano de matrícula n° 9.592, que será"
+   },
+   {
     "data": "2026-12-04",
     "empenho": "982",
     "natureza": "339030",
     "fornecedor": "COOPERATIVA DOS PRODUTORES RURAIS DA REGIAO DO PUL",
     "documento": "07.530.947/0001-53",
     "empenhado": -69720.87,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação: 000012/26 - Ano Mod.: 2026 - Modalidade: INEXIGIBILIDADE Chamamento Público - Nº Mod.: 4 - Mod. Formatada: 4 - Aquisição de alimentos provenientes da"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "980",
+    "natureza": "339030",
+    "fornecedor": "COOPERATIVA DOS PRODUTORES RURAIS DA REGIAO DO PUL",
+    "documento": "07.530.947/0001-53",
+    "empenhado": -24104.94,
     "liquidado": 0.0,
     "pago": 0.0,
     "descricao": "Pedido gerado a partir do resultado da Licitação: 000012/26 - Ano Mod.: 2026 - Modalidade: INEXIGIBILIDADE Chamamento Público - Nº Mod.: 4 - Mod. Formatada: 4 - Aquisição de alimentos provenientes da"
@@ -302,6 +409,28 @@
    },
    {
     "data": "2026-12-04",
+    "empenho": "966",
+    "natureza": "339030",
+    "fornecedor": "MARCELO DA SILVA ROSCHEL",
+    "documento": "136.XXX.XXX-96",
+    "empenhado": -443.84,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação: 000012/26 - Ano Mod.: 2026 - Modalidade: INEXIGIBILIDADE Chamamento Público - Nº Mod.: 4 - Mod. Formatada: 4 - Aquisição de alimentos provenientes da"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "960",
+    "natureza": "339030",
+    "fornecedor": "MARCELO DA SILVA ROSCHEL",
+    "documento": "136.XXX.XXX-96",
+    "empenhado": -1057.04,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação: 000012/26 - Ano Mod.: 2026 - Modalidade: INEXIGIBILIDADE Chamamento Público - Nº Mod.: 4 - Mod. Formatada: 4 - Aquisição de alimentos provenientes da"
+   },
+   {
+    "data": "2026-12-04",
     "empenho": "958",
     "natureza": "339030",
     "fornecedor": "Gustavo de Souza Medina",
@@ -310,6 +439,39 @@
     "liquidado": 0.0,
     "pago": 0.0,
     "descricao": "Pedido gerado a partir do resultado da Licitação: 000012/26 - Ano Mod.: 2026 - Modalidade: INEXIGIBILIDADE Chamamento Público - Nº Mod.: 4 - Mod. Formatada: 4 - Aquisição de alimentos provenientes da"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "955",
+    "natureza": "339030",
+    "fornecedor": "Gustavo de Souza Medina",
+    "documento": "035.XXX.XXX-75",
+    "empenhado": -4920.33,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação: 000012/26 - Ano Mod.: 2026 - Modalidade: INEXIGIBILIDADE Chamamento Público - Nº Mod.: 4 - Mod. Formatada: 4 - Aquisição de alimentos provenientes da"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "95",
+    "natureza": "339091",
+    "fornecedor": "FUNDO ESPECIAL PARA INSTALACAO, DESENVOLV. E APERF",
+    "documento": "05.532.085/0001-72",
+    "empenhado": -620.87,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "REFERENTE AO PAGAMENTOS DE TAXAS PARA O PODER JUDICIÁRIO NO EXERCÍCIO DE 2026."
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "95",
+    "natureza": "339091",
+    "fornecedor": "FUNDO ESPECIAL PARA INSTALACAO, DESENVOLV. E APERF",
+    "documento": "05.532.085/0001-72",
+    "empenhado": -32.42,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "REFERENTE AO PAGAMENTOS DE TAXAS PARA O PODER JUDICIÁRIO NO EXERCÍCIO DE 2026."
    },
    {
     "data": "2026-12-04",
@@ -324,6 +486,72 @@
    },
    {
     "data": "2026-12-04",
+    "empenho": "928",
+    "natureza": "339030",
+    "fornecedor": "THAYLANO DOS SANTOS GOULART",
+    "documento": "043.XXX.XXX-50",
+    "empenhado": -1260.65,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação: 000012/26 - Ano Mod.: 2026 - Modalidade: INEXIGIBILIDADE Chamamento Público - Nº Mod.: 4 - Mod. Formatada: 4 - Aquisição de alimentos provenientes da"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "92",
+    "natureza": "339092",
+    "fornecedor": "CONSELHO REGIONAL DOS TECNICOS INDUSTRIAIS DA PRIM",
+    "documento": "32.489.209/0001-57",
+    "empenhado": -1800.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "PELA DESPESA EMPENHADA REFERENTE AO PAGAMENTO DE GUIAS DE TERMO DE RESPONSABILIDADE TÉCNICA, NO EXERCÍCIO DE 2026."
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "91",
+    "natureza": "339092",
+    "fornecedor": "CONSELHO REGIONAL DE ENGENHARIA E AGRONOMIA DE MAT",
+    "documento": "15.417.520/0001-71",
+    "empenhado": -14000.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "PELA DESPESA EMPENHADA REFERENTE AO PAGAMENTO DE GUIAS DE ART'S, DURANTE O ANO DE 2026."
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "907",
+    "natureza": "339030",
+    "fornecedor": "Gustavo de Souza Medina",
+    "documento": "035.XXX.XXX-75",
+    "empenhado": -4122.05,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação: 000012/26 - Ano Mod.: 2026 - Modalidade: INEXIGIBILIDADE Chamamento Público - Nº Mod.: 4 - Mod. Formatada: 4 - Aquisição de alimentos provenientes da"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "84",
+    "natureza": "339030",
+    "fornecedor": "S.H. INFORMATICA LTDA",
+    "documento": "06.048.539/0001-05",
+    "empenhado": -2075.79,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Contratação de empresa especializada na prestação de serviço de implantação, intermediação e administração de sistema informatizado e integrado, com utilização de cartão magnético ou micro processado"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "83",
+    "natureza": "339030",
+    "fornecedor": "S.H. INFORMATICA LTDA",
+    "documento": "06.048.539/0001-05",
+    "empenhado": -8246.3,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Contratação de empresa especializada na prestação de serviço de implantação, intermediação e administração de sistema informatizado e integrado, com utilização de cartão magnético ou micro processado"
+   },
+   {
+    "data": "2026-12-04",
     "empenho": "820",
     "natureza": "339030",
     "fornecedor": "ANTONIA AMELIA FARIAS CAMARGO",
@@ -332,6 +560,50 @@
     "liquidado": 0.0,
     "pago": 0.0,
     "descricao": "Pedido gerado a partir do resultado da Licitação: 000012/26 - Ano Mod.: 2026 - Modalidade: INEXIGIBILIDADE Chamamento Público - Nº Mod.: 4 - Mod. Formatada: 4 - Aquisição de alimentos provenientes da"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "82",
+    "natureza": "339039",
+    "fornecedor": "S.H. INFORMATICA LTDA",
+    "documento": "06.048.539/0001-05",
+    "empenhado": -1142.89,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Contratação de empresa especializada na prestação de serviço de implantação, intermediação e administração de sistema informatizado e integrado, com utilização de cartão magnético ou micro processado"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "817",
+    "natureza": "339030",
+    "fornecedor": "ANTONIA AMELIA FARIAS CAMARGO",
+    "documento": "012.XXX.XXX-42",
+    "empenhado": -1394.87,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação: 000012/26 - Ano Mod.: 2026 - Modalidade: INEXIGIBILIDADE Chamamento Público - Nº Mod.: 4 - Mod. Formatada: 4 - Aquisição de alimentos provenientes da"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "814",
+    "natureza": "339030",
+    "fornecedor": "ANTONIA AMELIA FARIAS CAMARGO",
+    "documento": "012.XXX.XXX-42",
+    "empenhado": -998.16,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação: 000012/26 - Ano Mod.: 2026 - Modalidade: INEXIGIBILIDADE Chamamento Público - Nº Mod.: 4 - Mod. Formatada: 4 - Aquisição de alimentos provenientes da"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "81",
+    "natureza": "339030",
+    "fornecedor": "S.H. INFORMATICA LTDA",
+    "documento": "06.048.539/0001-05",
+    "empenhado": -6422.76,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Contratação de empresa especializada na prestação de serviço de implantação, intermediação e administração de sistema informatizado e integrado, com utilização de cartão magnético ou micro processado"
    },
    {
     "data": "2026-12-04",
@@ -368,6 +640,17 @@
    },
    {
     "data": "2026-12-04",
+    "empenho": "80",
+    "natureza": "339030",
+    "fornecedor": "S.H. INFORMATICA LTDA",
+    "documento": "06.048.539/0001-05",
+    "empenhado": -7649.48,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Contratação de empresa especializada na prestação de serviço de implantação, intermediação e administração de sistema informatizado e integrado, com utilização de cartão magnético ou micro processado"
+   },
+   {
+    "data": "2026-12-04",
     "empenho": "791",
     "natureza": "339039",
     "fornecedor": "CLAUDINEI ALMEIDA DE ANDRADE",
@@ -376,6 +659,28 @@
     "liquidado": 0.0,
     "pago": 0.0,
     "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000171/24 - Ano Mod.: 2024 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 44 - Mod. Formatada: 44 - Aquisição futura de recarga de g"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "79",
+    "natureza": "339030",
+    "fornecedor": "S.H. INFORMATICA LTDA",
+    "documento": "06.048.539/0001-05",
+    "empenhado": -322.31,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Contratação de empresa especializada na prestação de serviço de implantação, intermediação e administração de sistema informatizado e integrado, com utilização de cartão magnético ou micro processado"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "78",
+    "natureza": "339039",
+    "fornecedor": "S.H. INFORMATICA LTDA",
+    "documento": "06.048.539/0001-05",
+    "empenhado": -1130.08,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Contratação de empresa especializada na prestação de serviço de implantação, intermediação e administração de sistema informatizado e integrado, com utilização de cartão magnético ou micro processado"
    },
    {
     "data": "2026-12-04",
@@ -390,6 +695,28 @@
    },
    {
     "data": "2026-12-04",
+    "empenho": "77",
+    "natureza": "339030",
+    "fornecedor": "S.H. INFORMATICA LTDA",
+    "documento": "06.048.539/0001-05",
+    "empenhado": -3875.18,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Contratação de empresa especializada na prestação de serviço de implantação, intermediação e administração de sistema informatizado e integrado, com utilização de cartão magnético ou micro processado"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "767",
+    "natureza": "339039",
+    "fornecedor": "CLAUDINEI ALMEIDA DE ANDRADE",
+    "documento": "00.462.645/0001-46",
+    "empenhado": -10360.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000171/24 - Ano Mod.: 2024 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 44 - Mod. Formatada: 44 - Aquisição futura de recarga de g"
+   },
+   {
+    "data": "2026-12-04",
     "empenho": "766",
     "natureza": "339035",
     "fornecedor": "RAVANELLO PAES ADVOGADOS",
@@ -401,6 +728,17 @@
    },
    {
     "data": "2026-12-04",
+    "empenho": "76",
+    "natureza": "339030",
+    "fornecedor": "S.H. INFORMATICA LTDA",
+    "documento": "06.048.539/0001-05",
+    "empenhado": -72217.17,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Contratação de empresa especializada na prestação de serviço de implantação, intermediação e administração de sistema informatizado e integrado, com utilização de cartão magnético ou micro processado"
+   },
+   {
+    "data": "2026-12-04",
     "empenho": "751",
     "natureza": "339092",
     "fornecedor": "VANDERSON SCHIAVI LTDA",
@@ -409,6 +747,17 @@
     "liquidado": 0.0,
     "pago": 0.0,
     "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000223/24 - Ano Mod.: 2024 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 61 - Mod. Formatada: 61 - Serviços de dedetização, desrati"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "75",
+    "natureza": "339030",
+    "fornecedor": "S.H. INFORMATICA LTDA",
+    "documento": "06.048.539/0001-05",
+    "empenhado": -4170.36,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Contratação de empresa especializada na prestação de serviço de implantação, intermediação e administração de sistema informatizado e integrado, com utilização de cartão magnético ou micro processado"
    },
    {
     "data": "2026-12-04",
@@ -434,6 +783,39 @@
    },
    {
     "data": "2026-12-04",
+    "empenho": "738",
+    "natureza": "339039",
+    "fornecedor": "CLAUDINEI ALMEIDA DE ANDRADE",
+    "documento": "00.462.645/0001-46",
+    "empenhado": -20720.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000171/24 - Ano Mod.: 2024 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 44 - Mod. Formatada: 44 - Aquisição futura de recarga de g"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "73",
+    "natureza": "339039",
+    "fornecedor": "S.H. INFORMATICA LTDA",
+    "documento": "06.048.539/0001-05",
+    "empenhado": -9039.73,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Contratação de empresa especializada na prestação de serviço de implantação, intermediação e administração de sistema informatizado e integrado, com utilização de cartão magnético ou micro processado"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "729",
+    "natureza": "339039",
+    "fornecedor": "SANTANA E CARVALHO LTDA",
+    "documento": "27.546.314/0001-40",
+    "empenhado": -132680.6,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000204/22 - Ano Mod.: 2022 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 19 - Mod. Formatada: 19 - Aquisição futura de Mudas, Grama"
+   },
+   {
+    "data": "2026-12-04",
     "empenho": "728",
     "natureza": "339039",
     "fornecedor": "RUI BERGAMO ***.342.678-**",
@@ -453,6 +835,17 @@
     "liquidado": 0.0,
     "pago": 0.0,
     "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000212/24 - Ano Mod.: 2024 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 56 - Mod. Formatada: 56 - Registro de Preços referente à P"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "72",
+    "natureza": "339030",
+    "fornecedor": "S.H. INFORMATICA LTDA",
+    "documento": "06.048.539/0001-05",
+    "empenhado": -38914.24,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Contratação de empresa especializada na prestação de serviço de implantação, intermediação e administração de sistema informatizado e integrado, com utilização de cartão magnético ou micro processado"
    },
    {
     "data": "2026-12-04",
@@ -478,6 +871,116 @@
    },
    {
     "data": "2026-12-04",
+    "empenho": "71",
+    "natureza": "339030",
+    "fornecedor": "S.H. INFORMATICA LTDA",
+    "documento": "06.048.539/0001-05",
+    "empenhado": -15667.05,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Contratação de empresa especializada na prestação de serviço de implantação, intermediação e administração de sistema informatizado e integrado, com utilização de cartão magnético ou micro processado"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "70",
+    "natureza": "339030",
+    "fornecedor": "S.H. INFORMATICA LTDA",
+    "documento": "06.048.539/0001-05",
+    "empenhado": -12857.25,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Contratação de empresa especializada na prestação de serviço de implantação, intermediação e administração de sistema informatizado e integrado, com utilização de cartão magnético ou micro processado"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "69",
+    "natureza": "339030",
+    "fornecedor": "S.H. INFORMATICA LTDA",
+    "documento": "06.048.539/0001-05",
+    "empenhado": -2268.59,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Contratação de empresa especializada na prestação de serviço de implantação, intermediação e administração de sistema informatizado e integrado, com utilização de cartão magnético ou micro processado"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "689",
+    "natureza": "339039",
+    "fornecedor": "GRACIANE RODRIGUES DE SANTANA-ME",
+    "documento": "16.692.423/0001-50",
+    "empenhado": -968.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "REFERENTE A PUBLICAÇÃO DO TERMO DE HOMOLOGAÇÃO E ADJUDICAÇÃO, DA PE Nº: 10/2026 - PROCESSO ADMINISTRATIVO Nº: 25/2026 E EXTRATO DE CONTRATO Nº: 21/2026, DA CE Nº: 02/2026 - PROCESSO ADMINISTRATIVO Nº:"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "684",
+    "natureza": "449051",
+    "fornecedor": "MB3 CONSTRUCOES LTDA",
+    "documento": "05.575.960/0001-01",
+    "empenhado": -10000.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação: 000008/26 - Ano Mod.: 2026 - Modalidade: CONCORRÊNCIA ELETRÔNICA - Nº Mod.: 2 - Mod. Formatada: 2 - Contratação de empresa especializada para manutenç"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "68",
+    "natureza": "339039",
+    "fornecedor": "S.H. INFORMATICA LTDA",
+    "documento": "06.048.539/0001-05",
+    "empenhado": -2838.22,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Contratação de empresa especializada na prestação de serviço de implantação, intermediação e administração de sistema informatizado e integrado, com utilização de cartão magnético ou micro processado"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "67",
+    "natureza": "339030",
+    "fornecedor": "S.H. INFORMATICA LTDA",
+    "documento": "06.048.539/0001-05",
+    "empenhado": -5275.2,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Contratação de empresa especializada na prestação de serviço de implantação, intermediação e administração de sistema informatizado e integrado, com utilização de cartão magnético ou micro processado"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "66",
+    "natureza": "339030",
+    "fornecedor": "S.H. INFORMATICA LTDA",
+    "documento": "06.048.539/0001-05",
+    "empenhado": -135.94,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Contratação de empresa especializada na prestação de serviço de implantação, intermediação e administração de sistema informatizado e integrado, com utilização de cartão magnético ou micro processado"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "65",
+    "natureza": "339030",
+    "fornecedor": "S.H. INFORMATICA LTDA",
+    "documento": "06.048.539/0001-05",
+    "empenhado": -3841.82,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Contratação de empresa especializada na prestação de serviço de implantação, intermediação e administração de sistema informatizado e integrado, com utilização de cartão magnético ou micro processado"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "643",
+    "natureza": "449051",
+    "fornecedor": "MB3 CONSTRUCOES LTDA",
+    "documento": "05.575.960/0001-01",
+    "empenhado": -622466.35,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação: 000017/26 - Ano Mod.: 2026 - Modalidade: CONCORRÊNCIA ELETRÔNICA - Nº Mod.: 3 - Mod. Formatada: 3 - Contratação de empresa especializada para execução"
+   },
+   {
+    "data": "2026-12-04",
     "empenho": "634",
     "natureza": "339035",
     "fornecedor": "AGAESSE ASSESSORIA E PLANEJAMENTO LTDA",
@@ -486,6 +989,105 @@
     "liquidado": 0.0,
     "pago": 0.0,
     "descricao": "Pedido gerado a partir do resultado da Licitação: 000010/25 - Ano Mod.: 2025 - Modalidade: INEXIGIBILIDADE - Nº Mod.: 3 - Mod. Formatada: 3 - Contratação de empresa para prestação de serviços técnicos"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "620",
+    "natureza": "339039",
+    "fornecedor": "CABEAMENTO.NET LTDA",
+    "documento": "37.685.978/0001-44",
+    "empenhado": -3368.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação: 000110/22 - Ano Mod.: 2022 - Modalidade: CONVITE - Nº Mod.: 10 - Mod. Formatada: 10 - Contratação de Empresa para Serviços de Manutenção e Suporte Téc"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "62",
+    "natureza": "339030",
+    "fornecedor": "S.H. INFORMATICA LTDA",
+    "documento": "06.048.539/0001-05",
+    "empenhado": -12771.67,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Contratação de empresa especializada na prestação de serviço de implantação, intermediação e administração de sistema informatizado e integrado, com utilização de cartão magnético ou micro processado"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "614",
+    "natureza": "339039",
+    "fornecedor": "MG ALARMES LTDA",
+    "documento": "13.460.310/0001-30",
+    "empenhado": -1460.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação: 000253/22 - Ano Mod.: 2022 - Modalidade: DISPENSA - Nº Mod.: 124 - Mod. Formatada: 124 - Serviços de monitoramento de segurança eletrônico, com fornec"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "61",
+    "natureza": "339030",
+    "fornecedor": "S.H. INFORMATICA LTDA",
+    "documento": "06.048.539/0001-05",
+    "empenhado": -3866.15,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Contratação de empresa especializada na prestação de serviço de implantação, intermediação e administração de sistema informatizado e integrado, com utilização de cartão magnético ou micro processado"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "60",
+    "natureza": "339030",
+    "fornecedor": "S.H. INFORMATICA LTDA",
+    "documento": "06.048.539/0001-05",
+    "empenhado": -3459.87,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Contratação de empresa especializada na prestação de serviço de implantação, intermediação e administração de sistema informatizado e integrado, com utilização de cartão magnético ou micro processado"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "59",
+    "natureza": "339030",
+    "fornecedor": "S.H. INFORMATICA LTDA",
+    "documento": "06.048.539/0001-05",
+    "empenhado": -72.76,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Contratação de empresa especializada na prestação de serviço de implantação, intermediação e administração de sistema informatizado e integrado, com utilização de cartão magnético ou micro processado"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "58",
+    "natureza": "339039",
+    "fornecedor": "S.H. INFORMATICA LTDA",
+    "documento": "06.048.539/0001-05",
+    "empenhado": -100898.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Contratação de empresa especializada na prestação de serviço de implantação, intermediação e administração de sistema informatizado e integrado, com utilização de cartão magnético ou micro processado"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "567",
+    "natureza": "339039",
+    "fornecedor": "CONSORCIO TAQUARI",
+    "documento": "59.331.754/0001-77",
+    "empenhado": -128922.44,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação: 000117/25 - Ano Mod.: 2025 - Modalidade: INEXIGIBILIDADE - Nº Mod.: 32 - Mod. Formatada:  - Adesão a ata de registro de preços  N° 001/2025 - Consórci"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "554",
+    "natureza": "339039",
+    "fornecedor": "S.H. INFORMATICA LTDA",
+    "documento": "06.048.539/0001-05",
+    "empenhado": -19494.52,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Contratação de empresa especializada na prestação de serviço de implantação, intermediação e administração de sistema informatizado e integrado, com utilização de cartão magnético ou micro processado"
    },
    {
     "data": "2026-12-04",
@@ -511,11 +1113,44 @@
    },
    {
     "data": "2026-12-04",
+    "empenho": "479",
+    "natureza": "339030",
+    "fornecedor": "MERCADO SÃO RAFAEL EIRELI-EPP",
+    "documento": "21.320.654/0001-72",
+    "empenhado": -197.84,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "S.F emitida de acordo com a C.I 06/2026-SEMED-do dia 13 do mês de fevereiro de 2026.\r\nPossível Aquisição futura de GÊNEROS ALIMENTÍCIOS destinados a alimentação escolar da Rede Municipal de Ensino de"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "477",
+    "natureza": "339030",
+    "fornecedor": "MERCADO SÃO RAFAEL EIRELI-EPP",
+    "documento": "21.320.654/0001-72",
+    "empenhado": -87.17,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "S.F emitida de acordo com a C.I 06/2026-SEMED-do dia 13 do mês de fevereiro de 2026.\r\nPossível Aquisição futura de GÊNEROS ALIMENTÍCIOS destinados a alimentação escolar da Rede Municipal de Ensino de"
+   },
+   {
+    "data": "2026-12-04",
     "empenho": "476",
     "natureza": "339030",
     "fornecedor": "MS LICITACOES, COMERCIO E SERVICOS LTDA",
     "documento": "54.167.555/0001-51",
     "empenhado": -1823.6,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "S.F emitida de acordo com a C.I 06/2026-SEMED-do dia 13 do mês de fevereiro de 2026.\r\nPossível Aquisição futura de GÊNEROS ALIMENTÍCIOS destinados a alimentação escolar da Rede Municipal de Ensino de"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "473",
+    "natureza": "339030",
+    "fornecedor": "MS LICITACOES, COMERCIO E SERVICOS LTDA",
+    "documento": "54.167.555/0001-51",
+    "empenhado": -7391.25,
     "liquidado": 0.0,
     "pago": 0.0,
     "descricao": "S.F emitida de acordo com a C.I 06/2026-SEMED-do dia 13 do mês de fevereiro de 2026.\r\nPossível Aquisição futura de GÊNEROS ALIMENTÍCIOS destinados a alimentação escolar da Rede Municipal de Ensino de"
@@ -533,6 +1168,39 @@
    },
    {
     "data": "2026-12-04",
+    "empenho": "471",
+    "natureza": "339030",
+    "fornecedor": "COMERCIAL T & C LTDA",
+    "documento": "03.527.705/0001-50",
+    "empenhado": -8408.4,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "S.F emitida de acordo com a C.I 06/2026-SEMED-do dia 13 do mês de fevereiro de 2026.\r\nPossível Aquisição futura de GÊNEROS ALIMENTÍCIOS destinados a alimentação escolar da Rede Municipal de Ensino de"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "442",
+    "natureza": "339039",
+    "fornecedor": "OI S.A.",
+    "documento": "76.535.764/0324-28",
+    "empenhado": -1969.81,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "PELA DESPESA EMPENHADA REFERENTE AO PAGAMENTO DE FATURAS DE SERVIÇOS TELEFÔNICOS NO EXERCÍCIO DE 2026."
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "434",
+    "natureza": "339030",
+    "fornecedor": "CAMPOTEL MATERIAIS DE CONSTRUCAO E EQUIPAMENTOS LT",
+    "documento": "17.889.948/0001-42",
+    "empenhado": -988.21,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Registro de Preço para aquisição futura de materiais de construção, por um período de 12 (doze) meses. saldo remanescente. SEMAD.\r\n=====CONTRATO REEMPENHADO===="
+   },
+   {
+    "data": "2026-12-04",
     "empenho": "425",
     "natureza": "339030",
     "fornecedor": "BJ ALIMENTOS EIRELI",
@@ -541,6 +1209,50 @@
     "liquidado": 0.0,
     "pago": 0.0,
     "descricao": "S.F emitida de acordo com a C.I 04/2026-SEMED-do dia 03 do mês de fevereiro de 2026\r\nPossível Aquisição futura de GÊNEROS ALIMENTÍCIOS destinados a alimentação escolar da Rede Municipal de Ensino de A"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "424",
+    "natureza": "339030",
+    "fornecedor": "BJ ALIMENTOS EIRELI",
+    "documento": "36.495.632/0001-10",
+    "empenhado": -7142.05,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "S.F emitida de acordo com a C.I 04/2026-SEMED-do dia 03 do mês de fevereiro de 2026\r\nPossível Aquisição futura de GÊNEROS ALIMENTÍCIOS destinados a alimentação escolar da Rede Municipal de Ensino de A"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "400",
+    "natureza": "339030",
+    "fornecedor": "MS LICITACOES, COMERCIO E SERVICOS LTDA",
+    "documento": "54.167.555/0001-51",
+    "empenhado": -230.4,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "S.F emitida de acordo com a C.I 04/2026-SEMED-do dia 03 do mês de fevereiro de 2026.... SF 82/2026"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "387",
+    "natureza": "339030",
+    "fornecedor": "CAMPOTEL MATERIAIS DE CONSTRUCAO E EQUIPAMENTOS LT",
+    "documento": "17.889.948/0001-42",
+    "empenhado": -397.45,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Aquisição futura de materiais elétricos, por um período de 12 meses.\r\n=====CONTRATRO REEMPENHADO===="
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "371",
+    "natureza": "339039",
+    "fornecedor": "BRASOL ENERGIA SOLAR LTDA",
+    "documento": "24.143.146/0001-54",
+    "empenhado": -40000.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Contratação de empresa especializada para elaboração de estudo da viabilidade técnica da implantação de Usina Solar Fotovoltaica no município de Aquidauana-MS."
    },
    {
     "data": "2026-12-04",
@@ -555,6 +1267,17 @@
    },
    {
     "data": "2026-12-04",
+    "empenho": "367",
+    "natureza": "449051",
+    "fornecedor": "Titanium Construcoes e Pavimentacao Ltda",
+    "documento": "03.688.640/0001-24",
+    "empenhado": -300000.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Contratação de empresa para conclusão de remanescente de obra dos contratos 215/2022 e 216/2022 referentes a Pavimentação Asfáltica e Drenagem de Águas Pluviais no Bairro/vila Pinheiro e no bairro São"
+   },
+   {
+    "data": "2026-12-04",
     "empenho": "363",
     "natureza": "449051",
     "fornecedor": "Titanium Construcoes e Pavimentacao Ltda",
@@ -563,6 +1286,259 @@
     "liquidado": 0.0,
     "pago": 0.0,
     "descricao": "Contratação de empresa para conclusão de remanescente de obra dos contratos 215/2022 e 216/2022 referentes a Pavimentação Asfáltica e Drenagem de Águas Pluviais no Bairro/vila Pinheiro e no bairro São"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "351",
+    "natureza": "339039",
+    "fornecedor": "ARENIR DE FATIMA ALVES RIBEIRO & CIA LTDA",
+    "documento": "02.568.247/0001-34",
+    "empenhado": -3080.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Registro de Preço conforme prevê o Art 3° do decreto n° 30/GAB/2019, incisos I e IV, para serviços de serralheria, conforme especificações e quantidade no anexo I, por um período de 12 (doze) meses. S"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "348",
+    "natureza": "449051",
+    "fornecedor": "2 R EMPREENDIMENTOS E COMERCIO EIRELI",
+    "documento": "32.164.285/0001-92",
+    "empenhado": -71686.04,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Reforma e manutenção de pontes de madeira em estradas vicinais, no município de Aquidauana-MS"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "347",
+    "natureza": "449051",
+    "fornecedor": "2 R EMPREENDIMENTOS E COMERCIO EIRELI",
+    "documento": "32.164.285/0001-92",
+    "empenhado": -30389.01,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Reforma e manutenção de pontes de madeira em estradas vicinais, no município de Aquidauana-MS."
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "326",
+    "natureza": "339030",
+    "fornecedor": "CASA DO ASFALTO DIST. IND. E COMERCIO DE ASFALTALT",
+    "documento": "06.218.782/0001-16",
+    "empenhado": -43959.1,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Possível aquisição futura de emulsão asfáltica RL-1C para os serviços de manutenção, recuperação e conservação de pavimento viário ''tapa buracos'' em todas as ruas urbanas pavimentadas do município d"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "325",
+    "natureza": "339030",
+    "fornecedor": "CASA DO ASFALTO DIST. IND. E COMERCIO DE ASFALTALT",
+    "documento": "06.218.782/0001-16",
+    "empenhado": -6652.8,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Possível aquisição futura de emulsão asfáltica RL-1C para os serviços de manutenção, recuperação e conservação de pavimento viário ''tapa buracos'' em todas as ruas urbanas pavimentadas do município d"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "324",
+    "natureza": "339030",
+    "fornecedor": "RR NOGUEIRA SOLUCOES EM NEGOCIOS LTDA",
+    "documento": "73.765.877/0001-47",
+    "empenhado": -33700.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "AQUISIÇÃO FUTURA DE MATERIAIS DE PINTURA. SALDO REMANESCENTE SEMAD."
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "323",
+    "natureza": "339035",
+    "fornecedor": "WMX SOLUCOES AMBIENTAIS TECNOLOGICAS LTDA",
+    "documento": "32.767.472/0001-60",
+    "empenhado": -51480.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Contratação empresa especializada em prestação de serviço técnico ambiental de natureza predominantemente intelectual, com foco no planejamento, execução e atendimento das demandas da Prefeitura Munic"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "321",
+    "natureza": "339035",
+    "fornecedor": "PROJETA SOLUCOES EM CONSULTORIA E ASSESSORIA LTDA",
+    "documento": "40.123.993/0001-03",
+    "empenhado": -10000.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Contratação de empresa para prestar assessoria para o município de Aquidauana, para o cadastro de obras, captação de recursos, acompanhamento da execução em plataformas digitais, celebrado com o Gover"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "307",
+    "natureza": "339039",
+    "fornecedor": "SERVICO DE APOIO AS MICRO E PEQU EMPR DE MS SEBRAE",
+    "documento": "15.419.591/0001-03",
+    "empenhado": -52062.64,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Contratação da empresa SEBRAE/MS para execução do Programa Cidade Empreendedora"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "299",
+    "natureza": "339039",
+    "fornecedor": "CENTRO DE INTEGRAÇÃO EMPRESA ESCOLA - CIEE",
+    "documento": "61.600.839/0001-55",
+    "empenhado": -45430.45,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Contratação de instituição para intermediação e administração na contratação de estagiários à luz do que estabelece a Lei Federal nº 11.788 de 25 de setembro de 2008 visando o desenvolvimento de ativi"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "286",
+    "natureza": "339030",
+    "fornecedor": "IRMAOS CARDOSO LTDA",
+    "documento": "37.753.892/0001-01",
+    "empenhado": -205.82,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Registro de Preços para aquisição de Gêneros Alimentícios para suprir as demandas das Secretarias Municipais, SEMAD, SEMED, SESAU, SAS e SEMSUR. S,F nº37/2026, emitida de acordo com a C.I 36-2026-SEMS"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "250",
+    "natureza": "339039",
+    "fornecedor": "RIBEIRO, GOMES & RIBEIRO LTDA",
+    "documento": "08.035.987/0001-91",
+    "empenhado": -2305.63,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Possível locação futura de impressoras, multifuncionais, digitalizadores e plotter para atender as secretarias municipais de : Administração, Obras, Meio Ambiente, Produção, Finanças, Planejamento, Cu"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "25",
+    "natureza": "319113",
+    "fornecedor": "INSTITUTO MUNICIPAL DE PREVIDENCIA DE CAMPO GRANDE",
+    "documento": "03.514.189/0001-29",
+    "empenhado": -17228.65,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "PELA DESPESA EMPENHADA REFERENTE ÀS CONTRIBUIÇÕES PATRONAL DA PREFEITURA, REFERENTE A SERVIDOR VICTOR LELIS - EXERCÍCIO DE 2026. ==IMPCG==="
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "249",
+    "natureza": "339039",
+    "fornecedor": "RIBEIRO, GOMES & RIBEIRO LTDA",
+    "documento": "08.035.987/0001-91",
+    "empenhado": -29543.07,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Possível locação futura de impressoras, multifuncionais, digitalizadores e plotter para atender as secretarias municipais de : Administração, Obras, Meio Ambiente, Produção, Finanças, Planejamento, Cu"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "248",
+    "natureza": "339039",
+    "fornecedor": "RIBEIRO, GOMES & RIBEIRO LTDA",
+    "documento": "08.035.987/0001-91",
+    "empenhado": -6244.8,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Possível locação futura de impressoras, multifuncionais, digitalizadores e plotter para atender as secretarias municipais de : Administração, Obras, Meio Ambiente, Produção, Finanças, Planejamento, Cu"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "245",
+    "natureza": "339039",
+    "fornecedor": "RIBEIRO, GOMES & RIBEIRO LTDA",
+    "documento": "08.035.987/0001-91",
+    "empenhado": -2086.76,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Possível locação futura de impressoras, multifuncionais, digitalizadores e plotter para atender as secretarias municipais de : Administração, Obras, Meio Ambiente, Produção, Finanças, Planejamento, Cu"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "241",
+    "natureza": "339039",
+    "fornecedor": "MAURO BONIERSKI",
+    "documento": "21.481.085/0001-47",
+    "empenhado": -33496.96,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Prestação Futura de Serviços continuados de Manutenção Preventiva e Corretiva, Limpeza, Instalação, Desinstalação, Consertos, Recarga de Gás, entre outros Serviços neste segmento em aparelhos de Ar Co"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "238",
+    "natureza": "339039",
+    "fornecedor": "EMPRESA DE SANEAMENTO DE MATO GROSSO DO SUL S.A.SA",
+    "documento": "03.982.931/0001-20",
+    "empenhado": -19237.97,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "PAGAMENTO DAS FATURAS DA SANESUL REFERENTE AO EXERCÍCIO DE 2026."
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "237",
+    "natureza": "339039",
+    "fornecedor": "CLARO S.A.",
+    "documento": "40.432.544/0001-47",
+    "empenhado": -35887.81,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "REFERENTE A DESPESA EMPENHADA NA CONTRATAÇÃO DE EMPRESA ESPECIALIZADA NA PRESATAÇÃO DE SERVIÇOS EM TELEFONIA MÓVEL NO EXERCÍCIO DE 2026."
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "233",
+    "natureza": "339039",
+    "fornecedor": "M. V COMUNICACAO E PLANEJAMENTO LTDA",
+    "documento": "01.962.760/0001-42",
+    "empenhado": -11052.97,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Contratação de Agência de Publicidade para prestação de serviços de natureza contínua nos setores de publicidade e propaganda, para executar um conjunto de atividades realizadas integradamente, confor"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "232",
+    "natureza": "339039",
+    "fornecedor": "M. V COMUNICACAO E PLANEJAMENTO LTDA",
+    "documento": "01.962.760/0001-42",
+    "empenhado": -726.35,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Contratação de Agência de Publicidade para prestação de serviços de natureza contínua nos setores de publicidade e propaganda, para executar um conjunto de atividades realizadas integradamente, confor"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "226",
+    "natureza": "339039",
+    "fornecedor": "NETWARE TELECOMUNICACOES E INFORMATICA LTDA",
+    "documento": "04.674.092/0001-46",
+    "empenhado": -68124.71,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Contratação de serviço de link para acesso à Internet com sistema de segurança de rede (Firewall), plataforma de comunicação de voz sobre IP (VOIP), Plano de Telefonia fixa comutada ou IP e aluguel de"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "224",
+    "natureza": "449051",
+    "fornecedor": "CONSTRUTORA B & C LTDA",
+    "documento": "04.610.413/0001-49",
+    "empenhado": -23257.97,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Contratação de empresa para prestação de serviços técnicos de manutenção, corretiva e assistência técnica nas instalações elétricas em baixa e média tensão, aérea e subterrânea, da iluminação púb. com"
    },
    {
     "data": "2026-12-04",
@@ -610,6 +1586,204 @@
    },
    {
     "data": "2026-12-04",
+    "empenho": "2150",
+    "natureza": "339039",
+    "fornecedor": "ENERGISA MATO GROSSO DO SUL - DISTRIBUIDORA DE ENE",
+    "documento": "15.413.826/0213-19",
+    "empenhado": -7250.97,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "PELA DESPESA EMPENHADA REFERENTE AO PAGAMENTO DE FATURAS DE ENERGIA ELÉTRICA NO EXERCÍCIO DE 2026."
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "2136",
+    "natureza": "339039",
+    "fornecedor": "ENERGISA MATO GROSSO DO SUL - DISTRIBUIDORA DE ENE",
+    "documento": "15.413.826/0213-19",
+    "empenhado": -1269.5,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "PELA DESPESA EMPENHADA REFERENTE AO PAGAMENTO DE FATURAS DE ENERGIA ELÉTRICA NO EXERCÍCIO DE 2026."
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "2130",
+    "natureza": "339039",
+    "fornecedor": "IRIS A F TRANSPORTES LTDA",
+    "documento": "51.115.880/0001-82",
+    "empenhado": -5111.4,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação: 000063/26 - Ano Mod.: 2026 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 15 - Mod. Formatada: 15 - Contratação de empresa(s) para a realização de transpo"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "2129",
+    "natureza": "339039",
+    "fornecedor": "TUCA TRANSPORTES LTDA",
+    "documento": "08.814.897/0001-07",
+    "empenhado": -14640.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação: 000230/22 - Ano Mod.: 2022 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 23 - Mod. Formatada: 23 - CONTRATAÇÃO FUTURA DE EMPRESA DE TRANSPORTE ESCOLARES"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "2094",
+    "natureza": "339036",
+    "fornecedor": "WILSON LUIS DOS SANTOS",
+    "documento": "865.XXX.XXX-34",
+    "empenhado": -20350.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação: 000026/25 - Ano Mod.: 2025 - Modalidade: INEXIGIBILIDADE - Nº Mod.: 6 - Mod. Formatada: 6 - Credenciamento de árbitros e anotadores para atuação em ev"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "2093",
+    "natureza": "339036",
+    "fornecedor": "VINICIUS SOUZA NASCIMENTO",
+    "documento": "084.XXX.XXX-70",
+    "empenhado": -3600.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação: 000026/25 - Ano Mod.: 2025 - Modalidade: INEXIGIBILIDADE - Nº Mod.: 6 - Mod. Formatada: 6 - Credenciamento de árbitros e anotadores para atuação em ev"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "2091",
+    "natureza": "339036",
+    "fornecedor": "ROGERIO DUARTE SILVEIRA",
+    "documento": "033.XXX.XXX-42",
+    "empenhado": -1650.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação: 000026/25 - Ano Mod.: 2025 - Modalidade: INEXIGIBILIDADE - Nº Mod.: 6 - Mod. Formatada: 6 - Credenciamento de árbitros e anotadores para atuação em ev"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "2090",
+    "natureza": "339036",
+    "fornecedor": "MAILON MIERES MARCAL",
+    "documento": "038.XXX.XXX-22",
+    "empenhado": -7350.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação: 000026/25 - Ano Mod.: 2025 - Modalidade: INEXIGIBILIDADE - Nº Mod.: 6 - Mod. Formatada: 6 - Credenciamento de árbitros e anotadores para atuação em ev"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "2089",
+    "natureza": "339036",
+    "fornecedor": "MAICON SIQUEIRA NUNES",
+    "documento": "041.XXX.XXX-61",
+    "empenhado": -10750.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação: 000026/25 - Ano Mod.: 2025 - Modalidade: INEXIGIBILIDADE - Nº Mod.: 6 - Mod. Formatada: 6 - Credenciamento de árbitros e anotadores para atuação em ev"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "2088",
+    "natureza": "339036",
+    "fornecedor": "LUANA RODA ECHEVERRIA",
+    "documento": "024.XXX.XXX-06",
+    "empenhado": -20500.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação: 000026/25 - Ano Mod.: 2025 - Modalidade: INEXIGIBILIDADE - Nº Mod.: 6 - Mod. Formatada: 6 - Credenciamento de árbitros e anotadores para atuação em ev"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "2087",
+    "natureza": "339036",
+    "fornecedor": "LEONARDO DE JESUS ALVES",
+    "documento": "090.XXX.XXX-86",
+    "empenhado": -3600.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação: 000026/25 - Ano Mod.: 2025 - Modalidade: INEXIGIBILIDADE - Nº Mod.: 6 - Mod. Formatada: 6 - Credenciamento de árbitros e anotadores para atuação em ev"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "2086",
+    "natureza": "339036",
+    "fornecedor": "JOSE CARLOS ALBUQUERQUE",
+    "documento": "542.XXX.XXX-53",
+    "empenhado": -3150.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação: 000026/25 - Ano Mod.: 2025 - Modalidade: INEXIGIBILIDADE - Nº Mod.: 6 - Mod. Formatada: 6 - Credenciamento de árbitros e anotadores para atuação em ev"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "2085",
+    "natureza": "339036",
+    "fornecedor": "CRISTHIAN MIRANDA DA SILVA",
+    "documento": "054.XXX.XXX-96",
+    "empenhado": -3650.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação: 000026/25 - Ano Mod.: 2025 - Modalidade: INEXIGIBILIDADE - Nº Mod.: 6 - Mod. Formatada: 6 - Credenciamento de árbitros e anotadores para atuação em ev"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "2084",
+    "natureza": "339036",
+    "fornecedor": "CARLOS CESAR GAMARRA DO NASCIMENTO",
+    "documento": "580.XXX.XXX-68",
+    "empenhado": -17200.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação: 000026/25 - Ano Mod.: 2025 - Modalidade: INEXIGIBILIDADE - Nº Mod.: 6 - Mod. Formatada: 6 - Credenciamento de árbitros e anotadores para atuação em ev"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "2083",
+    "natureza": "339036",
+    "fornecedor": "ADRIANO DA SILVA RODRIGUES",
+    "documento": "969.XXX.XXX-04",
+    "empenhado": -12750.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação: 000026/25 - Ano Mod.: 2025 - Modalidade: INEXIGIBILIDADE - Nº Mod.: 6 - Mod. Formatada: 6 - Credenciamento de árbitros e anotadores para atuação em ev"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "2082",
+    "natureza": "339036",
+    "fornecedor": "ADENILSON ABALO LEITE",
+    "documento": "045.XXX.XXX-18",
+    "empenhado": -13000.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação: 000026/25 - Ano Mod.: 2025 - Modalidade: INEXIGIBILIDADE - Nº Mod.: 6 - Mod. Formatada: 6 - Credenciamento de árbitros e anotadores para atuação em ev"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "2081",
+    "natureza": "339036",
+    "fornecedor": "ADEMIR ROCHA",
+    "documento": "601.XXX.XXX-00",
+    "empenhado": -5400.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação: 000026/25 - Ano Mod.: 2025 - Modalidade: INEXIGIBILIDADE - Nº Mod.: 6 - Mod. Formatada: 6 - Credenciamento de árbitros e anotadores para atuação em ev"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "2077",
+    "natureza": "339039",
+    "fornecedor": "PAULO ANTÔNIO BASSO- EIRELI",
+    "documento": "07.180.312/0001-73",
+    "empenhado": -45000.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação: 000257/21 - Ano Mod.: 2021 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 45 - Mod. Formatada: 45 - Locação de 01 (um) caminhão equipado com coletor compa"
+   },
+   {
+    "data": "2026-12-04",
     "empenho": "2075",
     "natureza": "339039",
     "fornecedor": "ZELINDO FERNANDES",
@@ -618,6 +1792,83 @@
     "liquidado": 0.0,
     "pago": 0.0,
     "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000212/24 - Ano Mod.: 2024 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 56 - Mod. Formatada: 56 - Registro de Preços referente à P"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "2073",
+    "natureza": "339030",
+    "fornecedor": "SILVA DISTRIBUIDORA LTDA",
+    "documento": "64.267.037/0001-63",
+    "empenhado": -2368.8,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000164/25 - Ano Mod.: 2025 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 41 - Mod. Formatada: 41 - Registro de preços para futura e"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "2072",
+    "natureza": "339030",
+    "fornecedor": "SILVA DISTRIBUIDORA LTDA",
+    "documento": "64.267.037/0001-63",
+    "empenhado": -1522.8,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000164/25 - Ano Mod.: 2025 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 41 - Mod. Formatada: 41 - Registro de preços para futura e"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "2061",
+    "natureza": "339030",
+    "fornecedor": "A P DA SILVA JUNIOR E CIA DISTRIBUIDORA LTDA",
+    "documento": "28.183.297/0001-97",
+    "empenhado": -6091.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000084/25 - Ano Mod.: 2025 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 19 - Mod. Formatada: 19 - Registro de Preços para aquisiçã"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "2058",
+    "natureza": "339039",
+    "fornecedor": "CABEAMENTO.NET LTDA",
+    "documento": "37.685.978/0001-44",
+    "empenhado": -64078.59,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação: 000236/23 - Ano Mod.: 2023 - Modalidade: CONVITE - Nº Mod.: 17 - Mod. Formatada: 17 - Contratação de empresa para realizar manutenção preventiva e cor"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "2056",
+    "natureza": "339030",
+    "fornecedor": "DJE COMERCIAL DE ALIMENTOS E SERVICOS LTDA.",
+    "documento": "16.539.531/0001-97",
+    "empenhado": -2856.38,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000084/25 - Ano Mod.: 2025 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 19 - Mod. Formatada: 19 - Registro de Preços para aquisiçã"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "2055",
+    "natureza": "339030",
+    "fornecedor": "WBI REPRESENTACAO COMERCIAL LTDA",
+    "documento": "08.319.140/0001-39",
+    "empenhado": -1711.6,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000084/25 - Ano Mod.: 2025 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 19 - Mod. Formatada: 19 - Registro de Preços para aquisiçã"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "200",
+    "natureza": "339039",
+    "fornecedor": "CENTRO DE INTEGRAÇÃO EMPRESA ESCOLA - CIEE",
+    "documento": "61.600.839/0001-55",
+    "empenhado": -288.69,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Contratação de instituição para intermediação e administração na contratação de estagiários à luz do que estabelece a Lei Federal nº 11.788 de 25 de setembro de 2008 visando o desenvolvimento de ativi"
    },
    {
     "data": "2026-12-04",
@@ -632,6 +1883,193 @@
    },
    {
     "data": "2026-12-04",
+    "empenho": "1953",
+    "natureza": "339092",
+    "fornecedor": "Ismael Utrago Duarte",
+    "documento": "313.XXX.XXX-15",
+    "empenhado": -2639.13,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "PAGAMENTO DE LICENÇA-PRÊMIO NÃO GOZADA DO SERVIDOR PÚBLICO."
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "1940",
+    "natureza": "339035",
+    "fornecedor": "ZURBAN ENGENHARIA LTDA",
+    "documento": "27.384.743/0001-69",
+    "empenhado": -6666.17,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação: 000143/26 - Ano Mod.: 2026 - Modalidade: DISPENSA - Nº Mod.: 54 - Mod. Formatada: 54 - Contratação de empresa especializada para elaboração dos estudo"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "1928",
+    "natureza": "339030",
+    "fornecedor": "MERCADO SÃO RAFAEL EIRELI-EPP",
+    "documento": "21.320.654/0001-72",
+    "empenhado": -844.31,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000084/25 - Ano Mod.: 2025 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 19 - Mod. Formatada: 19 - Registro de Preços para aquisiçã"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "1927",
+    "natureza": "339030",
+    "fornecedor": "MAIDANA & OBA LTDA - ME",
+    "documento": "04.076.297/0001-20",
+    "empenhado": -750.51,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000084/25 - Ano Mod.: 2025 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 19 - Mod. Formatada: 19 - Registro de Preços para aquisiçã"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "1921",
+    "natureza": "339039",
+    "fornecedor": "TUCA TRANSPORTES LTDA",
+    "documento": "08.814.897/0001-07",
+    "empenhado": -8381.64,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000332/22 - Ano Mod.: 2022 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 43 - Mod. Formatada: 43 - Registro de Preços, para a prest"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "1912",
+    "natureza": "339030",
+    "fornecedor": "Santos Distribuidora de Produtos Secos e Molhados",
+    "documento": "21.774.414/0001-48",
+    "empenhado": -67.46,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000084/25 - Ano Mod.: 2025 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 19 - Mod. Formatada: 19 - Registro de Preços para aquisiçã"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "1910",
+    "natureza": "339030",
+    "fornecedor": "Dg Carnes e Linguicas Ltda",
+    "documento": "31.120.833/0001-10",
+    "empenhado": -338.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000084/25 - Ano Mod.: 2025 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 19 - Mod. Formatada: 19 - Registro de Preços para aquisiçã"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "1909",
+    "natureza": "339030",
+    "fornecedor": "AF ALIMENTOS LTDA",
+    "documento": "46.835.171/0001-31",
+    "empenhado": -1874.56,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000084/25 - Ano Mod.: 2025 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 19 - Mod. Formatada: 19 - Registro de Preços para aquisiçã"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "19",
+    "natureza": "319113",
+    "fornecedor": "SERVICO DE PREVIDENCIA MUNICIPAL DE COSTA RICA MS",
+    "documento": "37.541.885/0001-46",
+    "empenhado": -156.88,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "PELA DESPESA EMPENHADA REFERENTE ÀS CONTRIBUIÇÕES PATRONAL DA PREFEITURA, REFERENTE A SERVIDORA TATIANE CORDOVA - EXERCÍCIO DE 2026."
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "1894",
+    "natureza": "339091",
+    "fornecedor": "TRIBUNAL DE JUSTICA DO ESTADO MATO GROSSO DO SUL",
+    "documento": "03.979.663/0001-98",
+    "empenhado": -13808.64,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "DESPESAS REFERENTES AO BLOQUEIOS JUDICIAIS NO EXERCÍCIO DE 2026."
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "1891",
+    "natureza": "339093",
+    "fornecedor": "Enilda Dias",
+    "documento": "368.XXX.XXX-72",
+    "empenhado": -26380.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pagamento de Licença Prêmio não usufruída de servidor público."
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "1890",
+    "natureza": "339035",
+    "fornecedor": "ZAMPIERI & LUFT ADVOGADOS ASSOCIADOS SS",
+    "documento": "22.963.735/0001-53",
+    "empenhado": -15000.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação: 000145/26 - Ano Mod.: 2026 - Modalidade: INEXIGIBILIDADE - Nº Mod.: 41 - Mod. Formatada: 41 - Contratação de empresa especializada para assessoria, re"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "1888",
+    "natureza": "339030",
+    "fornecedor": "LAIS THOMAS LARANJEIRA",
+    "documento": "011.XXX.XXX-20",
+    "empenhado": -403.24,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação: 000012/26 - Ano Mod.: 2026 - Modalidade: INEXIGIBILIDADE Chamamento Público - Nº Mod.: 4 - Mod. Formatada: 4 - Aquisição de alimentos provenientes da"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "1887",
+    "natureza": "339030",
+    "fornecedor": "LAIS THOMAS LARANJEIRA",
+    "documento": "011.XXX.XXX-20",
+    "empenhado": -2943.65,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação: 000012/26 - Ano Mod.: 2026 - Modalidade: INEXIGIBILIDADE Chamamento Público - Nº Mod.: 4 - Mod. Formatada: 4 - Aquisição de alimentos provenientes da"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "1886",
+    "natureza": "339030",
+    "fornecedor": "LAIS THOMAS LARANJEIRA",
+    "documento": "011.XXX.XXX-20",
+    "empenhado": -1845.42,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação: 000012/26 - Ano Mod.: 2026 - Modalidade: INEXIGIBILIDADE Chamamento Público - Nº Mod.: 4 - Mod. Formatada: 4 - Aquisição de alimentos provenientes da"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "1884",
+    "natureza": "339030",
+    "fornecedor": "MAIDANA & OBA LTDA - ME",
+    "documento": "04.076.297/0001-20",
+    "empenhado": -251.94,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000054/25 - Ano Mod.: 2025 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 15 - Mod. Formatada: 15 - Possível aquisição futura de mat"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "1861",
+    "natureza": "339039",
+    "fornecedor": "DISSIDENTE ESPORTE CLUBE",
+    "documento": "15.554.546/0001-61",
+    "empenhado": -2043.22,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação: 000126/25 - Ano Mod.: 2025 - Modalidade: INEXIGIBILIDADE - Nº Mod.: 35 - Mod. Formatada: 35 - Locação de imóvel urbano (DEC) que será utilizado para a"
+   },
+   {
+    "data": "2026-12-04",
     "empenho": "1847",
     "natureza": "339035",
     "fornecedor": "SEDEP- SERVIÇO DE ENTREGAS DE DESPACHOS E PUBLICAÇ",
@@ -640,6 +2078,149 @@
     "liquidado": 0.0,
     "pago": 0.0,
     "descricao": "Pedido gerado a partir do resultado da Licitação: 000110/25 - Ano Mod.: 2025 - Modalidade: DISPENSA - Nº Mod.: 41 - Mod. Formatada: 41 - Contratação de empresa especializada no fornecimento de soluçõe"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "1813",
+    "natureza": "339039",
+    "fornecedor": "DELKAR TRANSPORTES E TURISMO - EIRELI",
+    "documento": "35.110.061/0001-96",
+    "empenhado": -26811.32,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação: 000230/22 - Ano Mod.: 2022 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 23 - Mod. Formatada: 23 - CONTRATAÇÃO FUTURA DE EMPRESA DE TRANSPORTE ESCOLARES"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "1808",
+    "natureza": "339030",
+    "fornecedor": "MAIDANA & OBA LTDA - ME",
+    "documento": "04.076.297/0001-20",
+    "empenhado": -19969.8,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000084/25 - Ano Mod.: 2025 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 19 - Mod. Formatada: 19 - Registro de Preços para aquisiçã"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "1799",
+    "natureza": "339030",
+    "fornecedor": "A P DA SILVA JUNIOR E CIA DISTRIBUIDORA LTDA",
+    "documento": "28.183.297/0001-97",
+    "empenhado": -56100.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000084/25 - Ano Mod.: 2025 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 19 - Mod. Formatada: 19 - Registro de Preços para aquisiçã"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "1798",
+    "natureza": "339030",
+    "fornecedor": "AF ALIMENTOS LTDA",
+    "documento": "46.835.171/0001-31",
+    "empenhado": -2976.2,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000084/25 - Ano Mod.: 2025 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 19 - Mod. Formatada: 19 - Registro de Preços para aquisiçã"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "1791",
+    "natureza": "339030",
+    "fornecedor": "MERCADO SÃO RAFAEL EIRELI-EPP",
+    "documento": "21.320.654/0001-72",
+    "empenhado": -548.08,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000054/25 - Ano Mod.: 2025 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 15 - Mod. Formatada: 15 - Possível aquisição futura de mat"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "1780",
+    "natureza": "339030",
+    "fornecedor": "SANTO CRUZ ARENA SHOW LTDA",
+    "documento": "30.522.439/0001-45",
+    "empenhado": -1161.98,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000113/24 - Ano Mod.: 2024 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 33 - Mod. Formatada: 33 - Possível aquisição futura de águ"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "1776",
+    "natureza": "339030",
+    "fornecedor": "SANTO CRUZ ARENA SHOW LTDA",
+    "documento": "30.522.439/0001-45",
+    "empenhado": -2374.9,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000113/24 - Ano Mod.: 2024 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 33 - Mod. Formatada: 33 - Possível aquisição futura de águ"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "1775",
+    "natureza": "339030",
+    "fornecedor": "SANTO CRUZ ARENA SHOW LTDA",
+    "documento": "30.522.439/0001-45",
+    "empenhado": -14477.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000113/24 - Ano Mod.: 2024 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 33 - Mod. Formatada: 33 - Possível aquisição futura de águ"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "1749",
+    "natureza": "339030",
+    "fornecedor": "N & N COMERCIO DE PRODUTOS LTDA",
+    "documento": "42.351.193/0001-75",
+    "empenhado": -160.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000054/25 - Ano Mod.: 2025 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 15 - Mod. Formatada: 15 - Possível aquisição futura de mat"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "1747",
+    "natureza": "339030",
+    "fornecedor": "MULTI WORK COMERCIO E SERVICOS LTDA",
+    "documento": "42.456.341/0001-16",
+    "empenhado": -12710.6,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000054/25 - Ano Mod.: 2025 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 15 - Mod. Formatada: 15 - Possível aquisição futura de mat"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "1742",
+    "natureza": "339039",
+    "fornecedor": "SANDER FIGUEIREDO VIEIRA MEDINA ***.399.771-**",
+    "documento": "45.653.305/0001-30",
+    "empenhado": -49042.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação: 000062/25 - Ano Mod.: 2025 - Modalidade: DISPENSA - Nº Mod.: 23 - Mod. Formatada: 23 - Serviços de locação de andaimes e caçambas estacionárias de 4 m"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "1740",
+    "natureza": "339039",
+    "fornecedor": "RIBEIRO, GOMES & RIBEIRO LTDA",
+    "documento": "08.035.987/0001-91",
+    "empenhado": -24456.85,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000184/21 - Ano Mod.: 2021 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 35 - Mod. Formatada: 35 - Possível locação futura de impre"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "1735",
+    "natureza": "335039",
+    "fornecedor": "FUNDAÇÃO DE APOIO A PESQUISA ENS. E CULTURA -FAPEC",
+    "documento": "15.513.690/0001-50",
+    "empenhado": -475125.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "TERMO DE CONVÊNIO 34/2026 PARCERIA PARA A CONJUNÇÃO DE ESFORÇOS ENTRE OS PARTÍCIPES PARA A EXECUÇÃO DO PROJETO DE EXTENSÃO INTITULADO \"PLANO DIRETOR E PLANO DE MOBILIDADE DE AQUIDAUANA''."
    },
    {
     "data": "2026-12-04",
@@ -654,6 +2235,17 @@
    },
    {
     "data": "2026-12-04",
+    "empenho": "169",
+    "natureza": "339039",
+    "fornecedor": "MAURO BONIERSKI",
+    "documento": "21.481.085/0001-47",
+    "empenhado": -38806.88,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Prestação Futura de Serviços continuados de Manutenção Preventiva e Corretiva, Limpeza, Instalação, Desinstalação, Consertos, Recarga de Gás, entre outros Serviços neste segmento em aparelhos de Ar Co"
+   },
+   {
+    "data": "2026-12-04",
     "empenho": "1685",
     "natureza": "339039",
     "fornecedor": "LINEAR PERÍCIA & CONSULTORIA LTDA",
@@ -662,6 +2254,50 @@
     "liquidado": 0.0,
     "pago": 0.0,
     "descricao": "Pedido gerado a partir do resultado da Licitação: 000125/26 - Ano Mod.: 2026 - Modalidade: DISPENSA - Nº Mod.: 45 - Mod. Formatada: 45 - Perícia extrajudicial econômicofinanceira e de engenharia avali"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "1684",
+    "natureza": "339040",
+    "fornecedor": "J BATISTA DA SILVA NETO LTDA",
+    "documento": "57.768.805/0001-05",
+    "empenhado": -28847.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação: 000127/26 - Ano Mod.: 2026 - Modalidade: DISPENSA - Nº Mod.: 46 - Mod. Formatada: 46 - Contratação de Planos Starlink"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "1683",
+    "natureza": "339039",
+    "fornecedor": "MG ALARMES LTDA",
+    "documento": "13.460.310/0001-30",
+    "empenhado": -6570.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação: 000253/22 - Ano Mod.: 2022 - Modalidade: DISPENSA - Nº Mod.: 124 - Mod. Formatada: 124 - Serviços de monitoramento de segurança eletrônico, com fornec"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "1681",
+    "natureza": "339039",
+    "fornecedor": "APARECIDO CEZAR",
+    "documento": "27.126.223/0001-56",
+    "empenhado": -18380.02,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação: 000238/22 - Ano Mod.: 2022 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 25 - Mod. Formatada: 25 - Contratação de empresa para prestação de serviços de a"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "168",
+    "natureza": "339039",
+    "fornecedor": "MAURO BONIERSKI",
+    "documento": "21.481.085/0001-47",
+    "empenhado": -28105.32,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Prestação Futura de Serviços continuados de Manutenção Preventiva e Corretiva, Limpeza, Instalação, Desinstalação, Consertos, Recarga de Gás, entre outros Serviços neste segmento em aparelhos de Ar Co"
    },
    {
     "data": "2026-12-04",
@@ -676,6 +2312,17 @@
    },
    {
     "data": "2026-12-04",
+    "empenho": "1637",
+    "natureza": "339039",
+    "fornecedor": "SANDER FIGUEIREDO VIEIRA MEDINA ***.399.771-**",
+    "documento": "45.653.305/0001-30",
+    "empenhado": -2705.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação: 000062/25 - Ano Mod.: 2025 - Modalidade: DISPENSA - Nº Mod.: 23 - Mod. Formatada: 23 - Serviços de locação de andaimes e caçambas estacionárias de 4 m"
+   },
+   {
+    "data": "2026-12-04",
     "empenho": "1617",
     "natureza": "339035",
     "fornecedor": "CAVALCANTE REIS SOCIEDADE INDIVIDUAL DE ADVOCACIA",
@@ -684,6 +2331,28 @@
     "liquidado": 0.0,
     "pago": 0.0,
     "descricao": "Pedido gerado a partir do resultado da Licitação: 000221/23 - Ano Mod.: 2023 - Modalidade: INEXIGIBILIDADE - Nº Mod.: 26 - Mod. Formatada: 26 - CONTRATAÇÃO DE EMPRESA ESPECIALIZADA PARA DESENVOLVIMENT"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "1615",
+    "natureza": "339030",
+    "fornecedor": "R. P. DO AMARAL NETO EIRELI",
+    "documento": "06.372.586/0001-00",
+    "empenhado": -325015.66,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação: 000021/24 - Ano Mod.: 2024 - Modalidade: DISPENSA - Nº Mod.: 2 - Mod. Formatada: 2 - Adesão a ATA  de Registro de Preços n°001/2024 Madeira Garapeira"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "1614",
+    "natureza": "339039",
+    "fornecedor": "DAYANE FERREIRA CUNHA CRISTALDO LTDA",
+    "documento": "35.834.438/0001-50",
+    "empenhado": -69586.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000041/25 - Ano Mod.: 2025 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 10 - Mod. Formatada: 10 - Possíveis serviços futuros de co"
    },
    {
     "data": "2026-12-04",
@@ -709,6 +2378,402 @@
    },
    {
     "data": "2026-12-04",
+    "empenho": "1552",
+    "natureza": "339030",
+    "fornecedor": "ROSANGELA JORGE DA SILVA",
+    "documento": "03.794.498/0001-08",
+    "empenhado": -4944.38,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000013/26 - Ano Mod.: 2026 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 4 - Mod. Formatada: 4 - Registro de Preço para futura e ev"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "1551",
+    "natureza": "339039",
+    "fornecedor": "DAYANE FERREIRA CUNHA CRISTALDO LTDA",
+    "documento": "35.834.438/0001-50",
+    "empenhado": -2372.3,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000172/25 - Ano Mod.: 2025 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 43 - Mod. Formatada: 43 - Registro de preço para eventual"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "1532",
+    "natureza": "339039",
+    "fornecedor": "BENTO & CARVALHO LTDA",
+    "documento": "13.713.290/0001-62",
+    "empenhado": -19007.68,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação: 000145/23 - Ano Mod.: 2023 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 18 - Mod. Formatada: 18 - Contratação de empresa para prestação de serviços de p"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "1523",
+    "natureza": "339039",
+    "fornecedor": "WEISS & WEISS LTDA",
+    "documento": "32.731.609/0001-27",
+    "empenhado": -30159.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000298/23 - Ano Mod.: 2023 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 46 - Mod. Formatada: 46 - Registro de Preço conforme prevê"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "151",
+    "natureza": "449051",
+    "fornecedor": "COPLAN CONSTRUCOES PLANEJAMENTO IND E COMERCIO LTD",
+    "documento": "03.225.646/0001-65",
+    "empenhado": -23393.75,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Contratação de empresa especializada para execução de Obra de Drenagem e pavimentação asfáltica de vias urbanas no Município de Aquidauana - MS (Contrato de Repasse OGU nº 944641/2023 - Operação 10878"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "150",
+    "natureza": "449051",
+    "fornecedor": "COPLAN CONSTRUCOES PLANEJAMENTO IND E COMERCIO LTD",
+    "documento": "03.225.646/0001-65",
+    "empenhado": -125614.62,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Contratação de empresa especializada para execução de Obra de Drenagem e pavimentação asfáltica de vias urbanas no Município de Aquidauana - MS (Contrato de Repasse OGU nº 944641/2023 - Operação 10878"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "1479",
+    "natureza": "339039",
+    "fornecedor": "WEISS & WEISS LTDA",
+    "documento": "32.731.609/0001-27",
+    "empenhado": -659.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000298/23 - Ano Mod.: 2023 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 46 - Mod. Formatada: 46 - Registro de Preço conforme prevê"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "145",
+    "natureza": "339039",
+    "fornecedor": "BENTO & CARVALHO LTDA",
+    "documento": "13.713.290/0001-62",
+    "empenhado": -2070.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Contratação de empresa para prestação de serviços de perícias médicas nos servidores municipais, quando necessária licença para tratamento de saúde, readaptação, retorno ao trabalho e aposentadoria po"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "143",
+    "natureza": "339039",
+    "fornecedor": "NATACHA BRUM GARCEZ LOCATELLI",
+    "documento": "06.907.243/0001-94",
+    "empenhado": -4611.38,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Contratação de empresa para locação de 01 Caminhão tanque, modelo pipa, trucado e traçado, com capacidade mínima de 15 mil litros, com mangueiras, esguichos, com motor bomba nova, ano de fabricação mí"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "141",
+    "natureza": "339039",
+    "fornecedor": "NATACHA BRUM GARCEZ LOCATELLI",
+    "documento": "06.907.243/0001-94",
+    "empenhado": -860.9,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Contratação de empresa para locação de 01 Caminhão tanque, modelo pipa, trucado e traçado, com capacidade mínima de 15 mil litros, com mangueiras, esguichos, com motor bomba nova, ano de fabricação mí"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "139",
+    "natureza": "339039",
+    "fornecedor": "CABEAMENTO.NET LTDA",
+    "documento": "37.685.978/0001-44",
+    "empenhado": -48211.34,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Contratação de Empresa para Serviços de Manutenção e Suporte Técnico da Rede Metropolitana Cidade Digital, para atender o Município de Aquidauana-MS."
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "138",
+    "natureza": "339039",
+    "fornecedor": "JOSÉ R L SOBRINHO-ME",
+    "documento": "01.511.542/0001-91",
+    "empenhado": -147044.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "CONTRATAÇÃO DE EMPRESA QUE POSSUI CEMITÉRIO LEGALIZADO PARA SEPULTAMENTOS DE CADÁVERES HUMANOS NO MUNICÍPIO DE AQUIDAUANA/MS."
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "1376",
+    "natureza": "339039",
+    "fornecedor": "PAULO ANTÔNIO BASSO- EIRELI",
+    "documento": "07.180.312/0001-73",
+    "empenhado": -2043.91,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação: 000160/23 - Ano Mod.: 2023 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 23 - Mod. Formatada: 23 - Locação de 02 (dois) caminhões equipados com coletor c"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "1373",
+    "natureza": "339039",
+    "fornecedor": "LENICE GOMES ALVES RIBEIRO - ME",
+    "documento": "15.922.214/0001-92",
+    "empenhado": -181079.95,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000044/25 - Ano Mod.: 2025 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 11 - Mod. Formatada: 11 - Possível prestação futura de ser"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "137",
+    "natureza": "339039",
+    "fornecedor": "JOSÉ R L SOBRINHO-ME",
+    "documento": "01.511.542/0001-91",
+    "empenhado": -3546.29,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "CONTRATAÇÃO DE EMPRESA QUE POSSUI CEMITÉRIO LEGALIZADO PARA SEPULTAMENTOS DE CADÁVERES HUMANOS NO MUNICÍPIO DE AQUIDAUANA/MS."
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "1366",
+    "natureza": "339039",
+    "fornecedor": "ATIVA CASA E CONSTRUCOES LTDA",
+    "documento": "23.301.233/0001-20",
+    "empenhado": -326547.9,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000044/25 - Ano Mod.: 2025 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 11 - Mod. Formatada: 11 - Possível prestação futura de ser"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "135",
+    "natureza": "339030",
+    "fornecedor": "CLEBER MELGAREJO CRISTALDO LTDA",
+    "documento": "38.402.998/0001-23",
+    "empenhado": -1195.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Aquisição futura de tubos de concretos, pavers, tampas de bueiros e tampas de fossa, por um período de 12 meses."
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "1336",
+    "natureza": "339039",
+    "fornecedor": "CABEAMENTO.NET LTDA",
+    "documento": "37.685.978/0001-44",
+    "empenhado": -27920.57,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação: 000236/23 - Ano Mod.: 2023 - Modalidade: CONVITE - Nº Mod.: 17 - Mod. Formatada: 17 - Contratação de empresa para realizar manutenção preventiva e cor"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "1331",
+    "natureza": "339093",
+    "fornecedor": "NILDA FÁTIMA MORAES DE OLIVEIRA SILVA",
+    "documento": "453.XXX.XXX-00",
+    "empenhado": -13706.25,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "PAGAMENTO DE LICENÇA-PRÊMIO NÃO GOZADA DE SERVIDORA PÚBLICA."
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "1300",
+    "natureza": "339030",
+    "fornecedor": "CAMPOTEL MATERIAIS DE CONSTRUCAO E EQUIPAMENTOS LT",
+    "documento": "17.889.948/0001-42",
+    "empenhado": -13706.25,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000013/26 - Ano Mod.: 2026 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 4 - Mod. Formatada: 4 - Registro de Preço para futura e ev"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "129",
+    "natureza": "339030",
+    "fornecedor": "R. P. DO AMARAL NETO EIRELI",
+    "documento": "06.372.586/0001-00",
+    "empenhado": -452993.18,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Adesão a ATA  de Registro de Preços n°001/2024 Madeira Garapeira ,Serrada ,para Construção e Reformas de Pontes para atender a Secretaria Municipal de Planejamento, Urbanismo e Obras Públicas da Prefe"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "1283",
+    "natureza": "339039",
+    "fornecedor": "CONSORCIO TAQUARI",
+    "documento": "59.331.754/0001-77",
+    "empenhado": -50394.56,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação: 000117/25 - Ano Mod.: 2025 - Modalidade: INEXIGIBILIDADE - Nº Mod.: 32 - Mod. Formatada: 32 - Adesão a ata de registro de preços  N° 001/2025 - Consór"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "1265",
+    "natureza": "339030",
+    "fornecedor": "ELO DISTRIBUIDORA DE MEDICAMENTOS E PRODUTOS PARA",
+    "documento": "11.128.636/0001-30",
+    "empenhado": -155321.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000049/25 - Ano Mod.: 2025 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 13 - Mod. Formatada: 13 - Possível aquisição futura de sac"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "1264",
+    "natureza": "339030",
+    "fornecedor": "N & N COMERCIO DE PRODUTOS LTDA",
+    "documento": "42.351.193/0001-75",
+    "empenhado": -519.84,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000049/25 - Ano Mod.: 2025 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 13 - Mod. Formatada: 13 - Possível aquisição futura de sac"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "1259",
+    "natureza": "339092",
+    "fornecedor": "N & N COMERCIO DE PRODUTOS LTDA",
+    "documento": "42.351.193/0001-75",
+    "empenhado": -3195.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000049/25 - Ano Mod.: 2025 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 13 - Mod. Formatada: 13 - Possível aquisição futura de sac"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "1258",
+    "natureza": "339030",
+    "fornecedor": "ELO DISTRIBUIDORA DE MEDICAMENTOS E PRODUTOS PARA",
+    "documento": "11.128.636/0001-30",
+    "empenhado": -22999.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000049/25 - Ano Mod.: 2025 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 13 - Mod. Formatada: 13 - Possível aquisição futura de sac"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "1238",
+    "natureza": "339030",
+    "fornecedor": "PLANETA COMERCIO DE ARTIGOS ESPORTIVOS LTDA",
+    "documento": "07.752.517/0001-86",
+    "empenhado": -73063.9,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000079/26 - Ano Mod.: 2026 - Modalidade: ADESÃO A ATA Carona - Nº Mod.: 26 - Mod. Formatada: 26 - Aquisição de materiais esporti"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "1237",
+    "natureza": "339030",
+    "fornecedor": "CASA DO ATLETA LTDA",
+    "documento": "05.999.969/0001-31",
+    "empenhado": -73063.9,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000079/26 - Ano Mod.: 2026 - Modalidade: ADESÃO A ATA Carona - Nº Mod.: 26 - Mod. Formatada: 26 - Aquisição de materiais esporti"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "1236",
+    "natureza": "339030",
+    "fornecedor": "BRESCHIGLIARI & CIA LTDA",
+    "documento": "02.966.083/0001-01",
+    "empenhado": -47389.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000079/26 - Ano Mod.: 2026 - Modalidade: ADESÃO A ATA Carona - Nº Mod.: 26 - Mod. Formatada: 26 - Aquisição de materiais esporti"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "1215",
+    "natureza": "339030",
+    "fornecedor": "R. P. DO AMARAL NETO EIRELI",
+    "documento": "06.372.586/0001-00",
+    "empenhado": -25273.61,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação: 000021/24 - Ano Mod.: 2024 - Modalidade: DISPENSA - Nº Mod.: 2 - Mod. Formatada: 2 - Adesão a ATA  de Registro de Preços n°001/2024 Madeira Garapeira"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "1204",
+    "natureza": "339039",
+    "fornecedor": "MONTEIRO & MONTEIRO LIMPEZA DE PASTAGENS LTDA",
+    "documento": "32.740.460/0001-42",
+    "empenhado": -50025.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000115/22 - Ano Mod.: 2022 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 11 - Mod. Formatada: 11 - Locação futura de trator esteira"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "1191",
+    "natureza": "339039",
+    "fornecedor": "CONSORCIO TAQUARI",
+    "documento": "59.331.754/0001-77",
+    "empenhado": -277009.17,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação: 000117/25 - Ano Mod.: 2025 - Modalidade: INEXIGIBILIDADE - Nº Mod.: 32 - Mod. Formatada: 32 - Adesão a ata de registro de preços  N° 001/2025 - Consór"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "1169",
+    "natureza": "449051",
+    "fornecedor": "TOSIN ARQUITETURA & CONSTRUCOES EIRELI",
+    "documento": "36.314.682/0001-54",
+    "empenhado": -2431.1,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação: 000068/26 - Ano Mod.: 2026 - Modalidade: DISPENSA - Nº Mod.: 23 - Mod. Formatada: 23 - Contratação de empresa para execução de projeto de hidrante no"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "116",
+    "natureza": "339092",
+    "fornecedor": "CONSELHO DE ARQUITETURA E URBANISMO DE MATO GROSSO",
+    "documento": "14.807.913/0001-29",
+    "empenhado": -5216.16,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "REFERENTE AO PAGAMENTO DE GUIAS DE TARIFAS RRT/CAU, DURANTE O ANO DE 2026."
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "1033",
+    "natureza": "339096",
+    "fornecedor": "TRIBUNAL DE JUSTICA DO ESTADO MATO GROSSO DO SUL",
+    "documento": "03.979.663/0001-98",
+    "empenhado": -4818.85,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "PAGAMENTO DE ROPV - GUIA: 5055941."
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "103",
+    "natureza": "339039",
+    "fornecedor": "PAULO ANTÔNIO BASSO- EIRELI",
+    "documento": "07.180.312/0001-73",
+    "empenhado": -1443.26,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Locação de 02 (dois) caminhões equipados com coletor compactador de lixo incluindo motorista."
+   },
+   {
+    "data": "2026-12-04",
     "empenho": "1026",
     "natureza": "449051",
     "fornecedor": "TOSIN ARQUITETURA & CONSTRUCOES EIRELI",
@@ -717,6 +2782,17 @@
     "liquidado": 0.0,
     "pago": 0.0,
     "descricao": "Pedido gerado a partir do resultado da Licitação: 000134/25 - Ano Mod.: 2025 - Modalidade: CONCORRÊNCIA ELETRÔNICA - Nº Mod.: 15 - Mod. Formatada: 15 - Contratação de empresa especializada para execuç"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "102",
+    "natureza": "339030",
+    "fornecedor": "PEREIRA & NUCCI LTDA",
+    "documento": "26.841.981/0001-93",
+    "empenhado": -15000.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Fornecimento de refeições, visando atender os servidores no desempenho de suas atividades nas Secretarias de Saúde e Saneamento, Administração, Educação e Assistência Social, no Município de Campo Gra"
    },
    {
     "data": "2026-12-04",
@@ -739,6 +2815,28 @@
     "liquidado": 0.0,
     "pago": 0.0,
     "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000184/21 - Ano Mod.: 2021 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 35 - Mod. Formatada: 35 - Possível locação futura de impre"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "1000",
+    "natureza": "333041",
+    "fornecedor": "FUNDACAO UNIVERSIDADE ESTADUAL DE MATO GROSSO DO S",
+    "documento": "86.891.363/0001-80",
+    "empenhado": -111029.42,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "CONVÊNIO COM O OBJETIVO DE APOIO NO DESENVOLVIMNETO DE PROJETO DE ENSINO PARA A FORMAÇÃO EM NÍVEL DE GRADUAÇÃO BACHARELADO EM DIREITO- NA MODALIDADE EDUCACIONAL DE ENSINO PRESENCIAL, TENDO COMO RESULT"
+   },
+   {
+    "data": "2026-12-04",
+    "empenho": "100",
+    "natureza": "339035",
+    "fornecedor": "PIRES MALAQUIAS ASSESSORIA E CONSULTORIA MUNICIPAL",
+    "documento": "10.512.348/0001-11",
+    "empenhado": -22300.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Contratação de empresa especializada em prestação de serviços técnicos de natureza predominantemente intelectual, com foco em consultoria, assessoria técnica e treinamento de pessoal na área de Recurs"
    },
    {
     "data": "2026-12-02",
@@ -3090,7 +5188,7 @@
     "fornecedor": "CASA DE CARNE PANTANEIRA LTDA",
     "documento": "10.595.413/0001-10",
     "empenhado": 10103.5,
-    "liquidado": 0.0,
+    "liquidado": 10103.5,
     "pago": 0.0,
     "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000164/25 - Ano Mod.: 2025 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 41 - Mod. Formatada: 41 - Registro de preços para futura e"
    },
@@ -3112,7 +5210,7 @@
     "fornecedor": "CASA DE CARNE PANTANEIRA LTDA",
     "documento": "10.595.413/0001-10",
     "empenhado": 10287.2,
-    "liquidado": 0.0,
+    "liquidado": 10287.2,
     "pago": 0.0,
     "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000164/25 - Ano Mod.: 2025 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 41 - Mod. Formatada: 41 - Registro de preços para futura e"
    },
@@ -3926,7 +6024,7 @@
     "fornecedor": "MAIDANA & OBA LTDA - ME",
     "documento": "04.076.297/0001-20",
     "empenhado": 7459.4,
-    "liquidado": 0.0,
+    "liquidado": 3436.4,
     "pago": 0.0,
     "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000164/25 - Ano Mod.: 2025 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 41 - Mod. Formatada: 41 - Registro de preços para futura e"
    },
@@ -3937,7 +6035,7 @@
     "fornecedor": "MAIDANA & OBA LTDA - ME",
     "documento": "04.076.297/0001-20",
     "empenhado": 20438.26,
-    "liquidado": 0.0,
+    "liquidado": 11641.47,
     "pago": 0.0,
     "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000164/25 - Ano Mod.: 2025 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 41 - Mod. Formatada: 41 - Registro de preços para futura e"
    },
@@ -3948,7 +6046,7 @@
     "fornecedor": "MAIDANA & OBA LTDA - ME",
     "documento": "04.076.297/0001-20",
     "empenhado": 7822.1,
-    "liquidado": 0.0,
+    "liquidado": 5876.3,
     "pago": 0.0,
     "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000164/25 - Ano Mod.: 2025 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 41 - Mod. Formatada: 41 - Registro de preços para futura e"
    },
@@ -3959,7 +6057,7 @@
     "fornecedor": "MAIDANA & OBA LTDA - ME",
     "documento": "04.076.297/0001-20",
     "empenhado": 9409.51,
-    "liquidado": 0.0,
+    "liquidado": 7455.25,
     "pago": 0.0,
     "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000164/25 - Ano Mod.: 2025 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 41 - Mod. Formatada: 41 - Registro de preços para futura e"
    },
@@ -7831,8 +9929,8 @@
     "fornecedor": "EMPRESA DE SANEAMENTO DE MATO GROSSO DO SUL S.A.SA",
     "documento": "03.982.931/0001-20",
     "empenhado": 433932.8,
-    "liquidado": 325449.6,
-    "pago": 325449.6,
+    "liquidado": 433932.8,
+    "pago": 433932.8,
     "descricao": "DESPESA EMPENHADA REFERENTE AO PRECATÓRIO DA EMPRESA SANESUL S/A CORRESPONDENTE A 60 (SESSENTA) PARCELAS DE (85%) CONFORME TERMO DE ACORDO CONTIDO NO AUTO Nº 1605716-63-2022.8.12.0000."
    },
    {
@@ -13561,7 +15659,7 @@
     "natureza": "339039",
     "fornecedor": "ENERGISA MATO GROSSO DO SUL - DISTRIBUIDORA DE ENE",
     "documento": "15.413.826/0213-19",
-    "empenhado": 220000.0,
+    "empenhado": -220000.0,
     "liquidado": 0.0,
     "pago": 0.0,
     "descricao": "PELA DESPESA EMPENHADA REFERENTE AO PAGAMENTO DE FATURAS DE ENERGIA ELÉTRICA NO EXERCÍCIO DE 2026."
@@ -13572,7 +15670,7 @@
     "natureza": "339039",
     "fornecedor": "ENERGISA MATO GROSSO DO SUL - DISTRIBUIDORA DE ENE",
     "documento": "15.413.826/0213-19",
-    "empenhado": -220000.0,
+    "empenhado": 220000.0,
     "liquidado": 0.0,
     "pago": 0.0,
     "descricao": "PELA DESPESA EMPENHADA REFERENTE AO PAGAMENTO DE FATURAS DE ENERGIA ELÉTRICA NO EXERCÍCIO DE 2026."
@@ -16763,7 +18861,7 @@
     "fornecedor": "TRIBUNAL DE JUSTICA DO ESTADO MATO GROSSO DO SUL",
     "documento": "03.979.663/0001-98",
     "empenhado": 4818.85,
-    "liquidado": 4818.85,
+    "liquidado": 0.0,
     "pago": 0.0,
     "descricao": "PAGAMENTO DE ROPV - GUIA: 5055941."
    },
@@ -17192,8 +19290,8 @@
     "fornecedor": "RUI BERGAMO ***.342.678-**",
     "documento": "24.943.308/0001-39",
     "empenhado": 57992.0,
-    "liquidado": 39733.0,
-    "pago": 39733.0,
+    "liquidado": 47997.0,
+    "pago": 40146.2,
     "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000215/24 - Ano Mod.: 2024 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 58 - Mod. Formatada: 58 - Registro de Preços referente ao"
    },
    {
@@ -17225,8 +19323,8 @@
     "fornecedor": "RUI BERGAMO ***.342.678-**",
     "documento": "24.943.308/0001-39",
     "empenhado": 51780.0,
-    "liquidado": 14300.0,
-    "pago": 14300.0,
+    "liquidado": 21550.0,
+    "pago": 14662.5,
     "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000215/24 - Ano Mod.: 2024 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 58 - Mod. Formatada: 58 - Registro de Preços referente ao"
    },
    {
@@ -26531,7 +28629,7 @@
     "fornecedor": "FUNDO ESPECIAL PARA INSTALACAO, DESENVOLV. E APERF",
     "documento": "05.532.085/0001-72",
     "empenhado": 10000.0,
-    "liquidado": 2379.13,
+    "liquidado": 2346.71,
     "pago": 2221.23,
     "descricao": "REFERENTE AO PAGAMENTOS DE TAXAS PARA O PODER JUDICIÁRIO NO EXERCÍCIO DE 2026."
    },
@@ -27565,8 +29663,8 @@
     "fornecedor": "PREVIDENCIA SOCIAL DOS SERVIDORES PUBLICOS MUNICIP",
     "documento": "11.959.090/0001-69",
     "empenhado": 35000.0,
-    "liquidado": 26544.84,
-    "pago": 26544.84,
+    "liquidado": 28972.12,
+    "pago": 28972.12,
     "descricao": "PPELA DESPESA EMPENHADA REFERENTE ÀS CONTRIBUIÇÕES PATRONAL DA PREFEITURA 2026 ===BODOPREV===="
    },
    {
@@ -27994,7 +30092,7 @@
     "fornecedor": "CNM - CONFEDERAÇÃO NACIONAL DE MUNICÍPIOS",
     "documento": "00.703.157/0001-83",
     "empenhado": 30000.0,
-    "liquidado": 26171.0,
+    "liquidado": 24150.0,
     "pago": 22129.0,
     "descricao": "REFERENTE AO PAGAMENTO DE TAXAS A CONFEDERAÇÃO NACIONAL DE MUNICIPIOS, NO EXERCÍCO DE 2026."
    },
@@ -30402,7 +32500,7 @@
  "outrasEntidadesExecutivo": {
   "4": {
    "nome": "FUNDO MUNICIPAL DE SAUDE DE AQUIDAUANA",
-   "empenhos": 2902,
+   "empenhos": 2909,
    "empenhadoPorNaturezaMes": {
     "319011": {
      "01": 29429742.85,
@@ -30415,7 +32513,8 @@
      "08": 309148.5,
      "09": 1819370.71,
      "10": 2826240.51,
-     "11": 2206683.54
+     "11": 2206683.54,
+     "12": -3835433.84
     },
     "319013": {
      "01": 1900000.0,
@@ -30563,7 +32662,7 @@
   },
   "5": {
    "nome": "FUNDO DE ASSISTENCIA SOCIAL DE AQUIDAUANA",
-   "empenhos": 607,
+   "empenhos": 610,
    "empenhadoPorNaturezaMes": {
     "319011": {
      "01": 6597276.55,
@@ -30637,7 +32736,8 @@
      "03": 15000.0,
      "05": 4350.0,
      "07": 1950.0,
-     "10": 1278.0
+     "10": 1278.0,
+     "12": 4350.0
     },
     "339039": {
      "01": 720683.68,

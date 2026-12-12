@@ -1,19 +1,19 @@
 {
  "cidade": "Paranhos",
  "ibge": "5006358",
- "ultimaAtualizacao": "2026-12-11T00:42:42",
+ "ultimaAtualizacao": "2026-12-12T00:42:36",
  "sistema": "Fiorilli SCPI",
- "fonte": "Portal de transparência da prefeitura (Fiorilli, 45.179.174.190:8079) — Dados Abertos (VersaoJson) — 2026-12-11",
+ "fonte": "Portal de transparência da prefeitura (Fiorilli, 45.179.174.190:8079) — Dados Abertos (VersaoJson) — 2026-12-12",
  "portalOficial": "http://www.paranhos.ms.gov.br/",
  "codigoEntidade": "1",
  "entidadeNosRegistros": [
   "PREFEITURA MUNICIPAL DE PARANHOS"
  ],
  "despesas": {
-  "totalEmpenhado": 28708716.56,
-  "totalLiquidado": 25844186.7,
-  "totalPago": 24325786.05,
-  "empenhos": 2435,
+  "totalEmpenhado": 28898359.44,
+  "totalLiquidado": 26053697.27,
+  "totalPago": 25146680.61,
+  "empenhos": 2449,
   "empenhadoPorNaturezaMes": {
    "319004": {
     "01": 3661.02,
@@ -38,7 +38,7 @@
     "08": 572660.53,
     "09": 501748.41,
     "10": 607647.57,
-    "11": 621344.38
+    "11": 644499.33
    },
    "319013": {
     "01": 104639.83,
@@ -51,7 +51,8 @@
     "08": 57004.59,
     "09": 59360.25,
     "10": 61828.92,
-    "11": 61127.37
+    "11": 61127.37,
+    "12": 4250.51
    },
    "319094": {
     "01": 25452.28,
@@ -110,7 +111,7 @@
     "09": 11520.53,
     "10": 12900.87,
     "11": 18581.5,
-    "12": 3450.85
+    "12": 6158.44
    },
    "339030": {
     "01": 319382.66,
@@ -124,7 +125,7 @@
     "09": 866175.18,
     "10": 747188.05,
     "11": 1001508.69,
-    "12": 476201.17
+    "12": 485731.0
    },
    "339032": {
     "07": 990.88,
@@ -180,7 +181,8 @@
     "08": 200000.0,
     "09": 200000.0,
     "10": 112739.31,
-    "11": 87260.69
+    "11": 87260.69,
+    "12": 150000.0
    },
    "339048": {
     "01": 112000.0,
@@ -222,13 +224,167 @@
   },
   "lista": [
    {
+    "data": "2026-12-11",
+    "empenho": "2418",
+    "natureza": "339030",
+    "fornecedor": "SHALOM AUTO POSTO LTDA",
+    "documento": "15.502.263/0001-76",
+    "empenhado": 753.7,
+    "liquidado": 753.7,
+    "pago": 0.0,
+    "descricao": "Valor que se empenha referente Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000028/26 - Ano Mod.: 2026 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 9 - Mod. Formatada: 9 - Reg"
+   },
+   {
+    "data": "2026-12-11",
+    "empenho": "2417",
+    "natureza": "319013",
+    "fornecedor": "INSS PATRONAL",
+    "documento": "299.XXX.XXX-40",
+    "empenhado": 4250.51,
+    "liquidado": 4250.51,
+    "pago": 0.0,
+    "descricao": "VALOR QUE SE EMPENHA REFERENTE OBRIGAÇÃO PATRONAL INSS FOLHA DE PAGAMENTO PMP/SEMGOV COMISSIONADO NOVEMBRO 2026."
+   },
+   {
+    "data": "2026-12-11",
+    "empenho": "2416",
+    "natureza": "339030",
+    "fornecedor": "C. JOSE DOS SANTOS",
+    "documento": "31.119.733/0001-73",
+    "empenhado": 2724.71,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Valor que se empenha referente Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000007/26 - Ano Mod.: 2026 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 5 - Mod. Formatada: 5 - Reg"
+   },
+   {
+    "data": "2026-12-11",
+    "empenho": "2415",
+    "natureza": "339030",
+    "fornecedor": "C. JOSE DOS SANTOS",
+    "documento": "31.119.733/0001-73",
+    "empenhado": 786.6,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Valor que se empenha referente Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000007/26 - Ano Mod.: 2026 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 5 - Mod. Formatada: 5 - Reg"
+   },
+   {
+    "data": "2026-12-11",
+    "empenho": "2414",
+    "natureza": "339030",
+    "fornecedor": "C. JOSE DOS SANTOS",
+    "documento": "31.119.733/0001-73",
+    "empenhado": 1827.97,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Valor que se empenha referente Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000007/26 - Ano Mod.: 2026 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 5 - Mod. Formatada: 5 - Reg"
+   },
+   {
+    "data": "2026-12-11",
+    "empenho": "2413",
+    "natureza": "339030",
+    "fornecedor": "FERREIRA INDUSTRIA E COMERCIO DE LATICINIOS LTDA",
+    "documento": "11.344.059/0001-13",
+    "empenhado": 5088.7,
+    "liquidado": 5088.7,
+    "pago": 0.0,
+    "descricao": "Valor que se empenha referente Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000067/26 - Ano Mod.: 2026 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 22 - Mod. Formatada: 22 - R"
+   },
+   {
+    "data": "2026-12-11",
+    "empenho": "2412",
+    "natureza": "339030",
+    "fornecedor": "FERREIRA INDUSTRIA E COMERCIO DE LATICINIOS LTDA",
+    "documento": "11.344.059/0001-13",
+    "empenhado": 4246.2,
+    "liquidado": 4246.2,
+    "pago": 0.0,
+    "descricao": "Valor que se empenha referente Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000067/26 - Ano Mod.: 2026 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 22 - Mod. Formatada: 22 - R"
+   },
+   {
+    "data": "2026-12-11",
+    "empenho": "2411",
+    "natureza": "339030",
+    "fornecedor": "FERREIRA INDUSTRIA E COMERCIO DE LATICINIOS LTDA",
+    "documento": "11.344.059/0001-13",
+    "empenhado": 1954.6,
+    "liquidado": 1954.6,
+    "pago": 0.0,
+    "descricao": "Valor que se empenha referente Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000067/26 - Ano Mod.: 2026 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 22 - Mod. Formatada: 22 - R"
+   },
+   {
+    "data": "2026-12-11",
+    "empenho": "2410",
+    "natureza": "339047",
+    "fornecedor": "PASEP.",
+    "documento": "01.998.335/0001-03",
+    "empenhado": 150000.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "VALOR QUE SE EMPENHA REFERENTE RETENÇÃO PASEP 2026."
+   },
+   {
+    "data": "2026-12-11",
+    "empenho": "2409",
+    "natureza": "339014",
+    "fornecedor": "JOIL NECKEL",
+    "documento": "035.XXX.XXX-80",
+    "empenhado": 637.08,
+    "liquidado": 637.08,
+    "pago": 0.0,
+    "descricao": "VALOR QUE SE EMPENHA REFERENTE DIARIA AO SERVIDOR VIAGEM DE INTERESSE DO MUNICIPIO.."
+   },
+   {
+    "data": "2026-12-11",
+    "empenho": "2408",
+    "natureza": "339014",
+    "fornecedor": "GUILHERME AUGUSTO LEANDRO PISELLI",
+    "documento": "426.XXX.XXX-69",
+    "empenhado": 2070.51,
+    "liquidado": 2070.51,
+    "pago": 0.0,
+    "descricao": "VALOR QUE SE EMPENHA REFERENTE DIARIA AO SERVIDOR VIAGEM DE INTERESSE DO MUNICIPIO."
+   },
+   {
+    "data": "2026-12-11",
+    "empenho": "2407",
+    "natureza": "339030",
+    "fornecedor": "F M MORAGA",
+    "documento": "18.468.358/0001-09",
+    "empenhado": 817.8,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Valor que se empenha referente Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000123/26 - Ano Mod.: 2026 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 36 - Mod. Formatada: 36 - R"
+   },
+   {
+    "data": "2026-12-11",
+    "empenho": "2406",
+    "natureza": "339030",
+    "fornecedor": "AUTO PECAS NICOLA LTDA",
+    "documento": "07.169.797/0001-02",
+    "empenhado": 441.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Valor que se empenha referente Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000160/26 - Ano Mod.: 2026 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 48 - Mod. Formatada: 48 - R"
+   },
+   {
+    "data": "2026-12-10",
+    "empenho": "2405",
+    "natureza": "339030",
+    "fornecedor": "AUTO PECAS NICOLA LTDA",
+    "documento": "07.169.797/0001-02",
+    "empenhado": 2323.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000172/26 - Ano Mod.: 2026 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 51 - Mod. Formatada: 51 - Registro de Preços para futura e"
+   },
+   {
     "data": "2026-12-10",
     "empenho": "2404",
     "natureza": "339030",
     "fornecedor": "CACCIA MATERIAIS DE CONSTRUCAO LTDA",
     "documento": "11.197.499/0002-76",
     "empenhado": 3735.86,
-    "liquidado": 0.0,
+    "liquidado": 3735.86,
     "pago": 0.0,
     "descricao": "Valor que se empenha referente Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000121/26 - Ano Mod.: 2026 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 35 - Mod. Formatada: 35 - R"
    },
@@ -239,7 +395,7 @@
     "fornecedor": "CACCIA MATERIAIS DE CONSTRUCAO LTDA",
     "documento": "11.197.499/0002-76",
     "empenhado": 7918.95,
-    "liquidado": 0.0,
+    "liquidado": 7918.95,
     "pago": 0.0,
     "descricao": "Valor que se empenha referente Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000121/26 - Ano Mod.: 2026 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 35 - Mod. Formatada: 35 - R"
    },
@@ -261,7 +417,7 @@
     "fornecedor": "AMADA BENITEZ VALLEJOS",
     "documento": "33.692.738/0001-16",
     "empenhado": 610.8,
-    "liquidado": 0.0,
+    "liquidado": 610.8,
     "pago": 0.0,
     "descricao": "Valor que se empenha referente Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000123/26 - Ano Mod.: 2026 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 36 - Mod. Formatada: 36 - R"
    },
@@ -272,7 +428,7 @@
     "fornecedor": "AMADA BENITEZ VALLEJOS",
     "documento": "33.692.738/0001-16",
     "empenhado": 537.1,
-    "liquidado": 0.0,
+    "liquidado": 537.1,
     "pago": 0.0,
     "descricao": "Valor que se empenha referente Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000081/26 - Ano Mod.: 2026 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 24 - Mod. Formatada: 24 - R"
    },
@@ -294,7 +450,7 @@
     "fornecedor": "COMERCIAL DUAS NACOES LTDA",
     "documento": "39.596.428/0001-84",
     "empenhado": 5362.0,
-    "liquidado": 0.0,
+    "liquidado": 5362.0,
     "pago": 0.0,
     "descricao": "Valor que se empenha referente Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000010/26 - Ano Mod.: 2026 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 6 - Mod. Formatada: 6 - Reg"
    },
@@ -305,7 +461,7 @@
     "fornecedor": "COMERCIAL DUAS NACOES LTDA",
     "documento": "39.596.428/0001-84",
     "empenhado": 8835.0,
-    "liquidado": 0.0,
+    "liquidado": 8835.0,
     "pago": 0.0,
     "descricao": "Valor que se empenha referente Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000010/26 - Ano Mod.: 2026 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 6 - Mod. Formatada: 6 - Reg"
    },
@@ -316,7 +472,7 @@
     "fornecedor": "COMERCIAL DUAS NACOES LTDA",
     "documento": "39.596.428/0001-84",
     "empenhado": 10931.0,
-    "liquidado": 0.0,
+    "liquidado": 10931.0,
     "pago": 0.0,
     "descricao": "Valor que se empenha referente Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000010/26 - Ano Mod.: 2026 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 6 - Mod. Formatada: 6 - Reg"
    },
@@ -327,7 +483,7 @@
     "fornecedor": "COMERCIAL DUAS NACOES LTDA",
     "documento": "39.596.428/0001-84",
     "empenhado": 4363.75,
-    "liquidado": 0.0,
+    "liquidado": 4363.75,
     "pago": 0.0,
     "descricao": "Valor que se empenha referente Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000010/26 - Ano Mod.: 2026 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 6 - Mod. Formatada: 6 - Reg"
    },
@@ -338,7 +494,7 @@
     "fornecedor": "COMERCIAL DUAS NACOES LTDA",
     "documento": "39.596.428/0001-84",
     "empenhado": 7561.84,
-    "liquidado": 0.0,
+    "liquidado": 7561.84,
     "pago": 0.0,
     "descricao": "Valor que se empenha referente Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000050/26 - Ano Mod.: 2026 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 14 - Mod. Formatada: 14 - R"
    },
@@ -393,7 +549,7 @@
     "fornecedor": "A DE OLIVEIRA PANIFICADORA LTDA",
     "documento": "29.027.741/0001-48",
     "empenhado": 3444.48,
-    "liquidado": 0.0,
+    "liquidado": 3444.48,
     "pago": 0.0,
     "descricao": "Valor que se empenha referente Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000067/26 - Ano Mod.: 2026 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 22 - Mod. Formatada: 22 - R"
    },
@@ -404,7 +560,7 @@
     "fornecedor": "GUATAMBU MADEIRAS LTDA",
     "documento": "14.710.393/0001-31",
     "empenhado": 9578.65,
-    "liquidado": 0.0,
+    "liquidado": 9578.65,
     "pago": 0.0,
     "descricao": "Valor que se empenha referente Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000092/26 - Ano Mod.: 2026 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 27 - Mod. Formatada: 27 - R"
    },
@@ -415,7 +571,7 @@
     "fornecedor": "GUATAMBU MADEIRAS LTDA",
     "documento": "14.710.393/0001-31",
     "empenhado": 1470.33,
-    "liquidado": 0.0,
+    "liquidado": 1470.32,
     "pago": 0.0,
     "descricao": "Valaor que se empenha referente Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000092/26 - Ano Mod.: 2026 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 27 - Mod. Formatada: 27 -"
    },
@@ -426,7 +582,7 @@
     "fornecedor": "AMADA BENITEZ VALLEJOS",
     "documento": "33.692.738/0001-16",
     "empenhado": 5923.24,
-    "liquidado": 0.0,
+    "liquidado": 5923.24,
     "pago": 0.0,
     "descricao": "Valor que se empenha referente Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000010/26 - Ano Mod.: 2026 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 6 - Mod. Formatada: 6 - Reg"
    },
@@ -437,7 +593,7 @@
     "fornecedor": "AMADA BENITEZ VALLEJOS",
     "documento": "33.692.738/0001-16",
     "empenhado": 2311.32,
-    "liquidado": 0.0,
+    "liquidado": 2311.32,
     "pago": 0.0,
     "descricao": "Valor que se empenha referente Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000050/26 - Ano Mod.: 2026 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 14 - Mod. Formatada: 14 - R"
    },
@@ -448,7 +604,7 @@
     "fornecedor": "AMADA BENITEZ VALLEJOS",
     "documento": "33.692.738/0001-16",
     "empenhado": 4102.0,
-    "liquidado": 0.0,
+    "liquidado": 4102.0,
     "pago": 0.0,
     "descricao": "Valor que se empenha referente Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000081/26 - Ano Mod.: 2026 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 24 - Mod. Formatada: 24 - R"
    },
@@ -459,7 +615,7 @@
     "fornecedor": "GLOBAL SOLUCOES COMERCIO E SERVICOS LTDA",
     "documento": "59.618.874/0001-50",
     "empenhado": 2028.0,
-    "liquidado": 0.0,
+    "liquidado": 2028.0,
     "pago": 0.0,
     "descricao": "Valor que se empenha referente Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000015/26 - Ano Mod.: 2026 - Modalidade: DISPENSA - Nº Mod.: 7 - Mod. Formatada: 7 - Registro de"
    },
@@ -469,10 +625,10 @@
     "natureza": "339030",
     "fornecedor": "SANAREPRO GESTAO E SERVICOS MEDICOS LTDA",
     "documento": "59.556.520/0001-28",
-    "empenhado": 11265.1,
+    "empenhado": 3338.7,
     "liquidado": 0.0,
     "pago": 0.0,
-    "descricao": "Valor que se empenha referente Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000102/26 - Ano Mod.: 2026 - Modalidade: DISPENSA - Nº Mod.: 47 - Mod. Formatada: 47 - Registro d"
+    "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000102/26 - Ano Mod.: 2026 - Modalidade: DISPENSA - Nº Mod.: 47 - Mod. Formatada: 47 - Registro de Preços para futura e eventual"
    },
    {
     "data": "2026-12-09",
@@ -492,7 +648,7 @@
     "fornecedor": "CARLOS RAMAO ARAUJO GONCALVES LTDA",
     "documento": "45.870.944/0001-58",
     "empenhado": 360.0,
-    "liquidado": 0.0,
+    "liquidado": 360.0,
     "pago": 0.0,
     "descricao": "Valor que se empenha referente Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000140/26 - Ano Mod.: 2026 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 41 - Mod. Formatada: 41 - R"
    },
@@ -514,7 +670,7 @@
     "fornecedor": "AMADA BENITEZ VALLEJOS",
     "documento": "33.692.738/0001-16",
     "empenhado": 579.9,
-    "liquidado": 0.0,
+    "liquidado": 579.9,
     "pago": 0.0,
     "descricao": "Valor que se empenha referente Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000081/26 - Ano Mod.: 2026 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 24 - Mod. Formatada: 24 - R"
    },
@@ -525,7 +681,7 @@
     "fornecedor": "AMADA BENITEZ VALLEJOS",
     "documento": "33.692.738/0001-16",
     "empenhado": 581.0,
-    "liquidado": 0.0,
+    "liquidado": 581.0,
     "pago": 0.0,
     "descricao": "Valor que se empenha referente Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000182/26 - Ano Mod.: 2026 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 53 - Mod. Formatada: 53 - R"
    },
@@ -536,7 +692,7 @@
     "fornecedor": "AMADA BENITEZ VALLEJOS",
     "documento": "33.692.738/0001-16",
     "empenhado": 1310.2,
-    "liquidado": 0.0,
+    "liquidado": 1310.2,
     "pago": 0.0,
     "descricao": "Valor que se empenha referente Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000140/26 - Ano Mod.: 2026 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 41 - Mod. Formatada: 41 - R"
    },
@@ -547,7 +703,7 @@
     "fornecedor": "AMADA BENITEZ VALLEJOS",
     "documento": "33.692.738/0001-16",
     "empenhado": 483.26,
-    "liquidado": 0.0,
+    "liquidado": 483.26,
     "pago": 0.0,
     "descricao": "Valor que se empenha referente Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000123/26 - Ano Mod.: 2026 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 36 - Mod. Formatada: 36 - R"
    },
@@ -558,7 +714,7 @@
     "fornecedor": "AMADA BENITEZ VALLEJOS",
     "documento": "33.692.738/0001-16",
     "empenhado": 1787.3,
-    "liquidado": 0.0,
+    "liquidado": 1787.3,
     "pago": 0.0,
     "descricao": "Valor que se empenha referente Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000081/26 - Ano Mod.: 2026 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 24 - Mod. Formatada: 24 - R"
    },
@@ -579,10 +735,10 @@
     "natureza": "339030",
     "fornecedor": "CACCIA MATERIAIS DE CONSTRUCAO LTDA",
     "documento": "11.197.499/0002-76",
-    "empenhado": 5198.95,
-    "liquidado": 0.0,
+    "empenhado": 1690.9,
+    "liquidado": 1690.9,
     "pago": 0.0,
-    "descricao": "Valor que se empenha referente Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000121/26 - Ano Mod.: 2026 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 35 - Mod. Formatada: 35 - R"
+    "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000121/26 - Ano Mod.: 2026 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 35 - Mod. Formatada: 35 - Registro de Preços para futura e"
    },
    {
     "data": "2026-12-09",
@@ -591,7 +747,7 @@
     "fornecedor": "AUTO PECAS NICOLA LTDA",
     "documento": "07.169.797/0001-02",
     "empenhado": 3535.0,
-    "liquidado": 0.0,
+    "liquidado": 3535.0,
     "pago": 0.0,
     "descricao": "Valor que se empenha referente Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000172/26 - Ano Mod.: 2026 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 51 - Mod. Formatada: 51 - R"
    },
@@ -635,7 +791,7 @@
     "fornecedor": "COMERCIAL PANTANAL LTDA",
     "documento": "38.448.235/0001-13",
     "empenhado": 4538.6,
-    "liquidado": 0.0,
+    "liquidado": 4538.6,
     "pago": 0.0,
     "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000050/26 - Ano Mod.: 2026 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 14 - Mod. Formatada: 14 - Registro de Preços para futura e"
    },
@@ -646,7 +802,7 @@
     "fornecedor": "COMERCIAL PANTANAL LTDA",
     "documento": "38.448.235/0001-13",
     "empenhado": 9660.0,
-    "liquidado": 0.0,
+    "liquidado": 9660.0,
     "pago": 0.0,
     "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000010/26 - Ano Mod.: 2026 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 6 - Mod. Formatada: 6 - Registro de Preços para futura e e"
    },
@@ -657,7 +813,7 @@
     "fornecedor": "COMERCIAL PANTANAL LTDA",
     "documento": "38.448.235/0001-13",
     "empenhado": 4225.0,
-    "liquidado": 0.0,
+    "liquidado": 4225.0,
     "pago": 0.0,
     "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000010/26 - Ano Mod.: 2026 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 6 - Mod. Formatada: 6 - Registro de Preços para futura e e"
    },
@@ -668,7 +824,7 @@
     "fornecedor": "COMERCIAL PANTANAL LTDA",
     "documento": "38.448.235/0001-13",
     "empenhado": 2778.5,
-    "liquidado": 0.0,
+    "liquidado": 2778.5,
     "pago": 0.0,
     "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000010/26 - Ano Mod.: 2026 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 6 - Mod. Formatada: 6 - Registro de Preços para futura e e"
    },
@@ -679,7 +835,7 @@
     "fornecedor": "F M MORAGA",
     "documento": "18.468.358/0001-09",
     "empenhado": 18049.2,
-    "liquidado": 0.0,
+    "liquidado": 18049.2,
     "pago": 0.0,
     "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000010/26 - Ano Mod.: 2026 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 6 - Mod. Formatada: 6 - Registro de Preços para futura e e"
    },
@@ -690,7 +846,7 @@
     "fornecedor": "F M MORAGA",
     "documento": "18.468.358/0001-09",
     "empenhado": 10309.64,
-    "liquidado": 0.0,
+    "liquidado": 10309.64,
     "pago": 0.0,
     "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000010/26 - Ano Mod.: 2026 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 6 - Mod. Formatada: 6 - Registro de Preços para futura e e"
    },
@@ -701,7 +857,7 @@
     "fornecedor": "F M MORAGA",
     "documento": "18.468.358/0001-09",
     "empenhado": 5573.0,
-    "liquidado": 0.0,
+    "liquidado": 5573.0,
     "pago": 0.0,
     "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000010/26 - Ano Mod.: 2026 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 6 - Mod. Formatada: 6 - Registro de Preços para futura e e"
    },
@@ -712,7 +868,7 @@
     "fornecedor": "CACCIA MATERIAIS DE CONSTRUCAO LTDA",
     "documento": "11.197.499/0002-76",
     "empenhado": 2585.54,
-    "liquidado": 0.0,
+    "liquidado": 2585.54,
     "pago": 0.0,
     "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000121/26 - Ano Mod.: 2026 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 35 - Mod. Formatada: 35 - Registro de Preços para futura e"
    },
@@ -1219,7 +1375,7 @@
     "documento": "01.998.335/0001-03",
     "empenhado": 9948.57,
     "liquidado": 9948.57,
-    "pago": 0.0,
+    "pago": 9948.57,
     "descricao": "VALOR QUE SE EMPENHA REFERENTE FOLHA DE PAGAMENTO PMP/SEMPLAN CONCURSADO NOVEMBRO 2026."
    },
    {
@@ -1263,7 +1419,7 @@
     "documento": "01.998.335/0001-03",
     "empenhado": 46516.52,
     "liquidado": 46516.52,
-    "pago": 0.0,
+    "pago": 46516.52,
     "descricao": "VALOR QUE SE EMPENHA REFERENTE FOLHA DE PAGAMENTO PMP/SEMOST CONTRATADO NOVEMBRO 2026."
    },
    {
@@ -1274,7 +1430,7 @@
     "documento": "01.998.335/0001-03",
     "empenhado": 22326.46,
     "liquidado": 22326.46,
-    "pago": 0.0,
+    "pago": 22326.46,
     "descricao": "VALOR QUE SE EMPENHA REFERENTE FOLHA DE PAGAMENTO PMP/SEMOST CONTRATADO NOVEMBRO 2026."
    },
    {
@@ -1296,7 +1452,7 @@
     "documento": "01.998.335/0001-03",
     "empenhado": 30661.09,
     "liquidado": 30661.09,
-    "pago": 0.0,
+    "pago": 30661.09,
     "descricao": "VALOR QUE SE EMPENHA REFERENTE FOLHA DE PAGAMENTO PMP/SEMOST COMISSIONADO NOVEMBRO 2026."
    },
    {
@@ -1329,7 +1485,7 @@
     "documento": "01.998.335/0001-03",
     "empenhado": 6731.67,
     "liquidado": 6731.67,
-    "pago": 0.0,
+    "pago": 6731.67,
     "descricao": "VALOR QUE SE EMPENHA REFERENTE FOLHA DE PAGAMENTO PMP/SEMOST EFETIVO EM COMISSÃO NOVEMBRO 2026."
    },
    {
@@ -1362,7 +1518,7 @@
     "documento": "01.998.335/0001-03",
     "empenhado": 82440.14,
     "liquidado": 82440.14,
-    "pago": 0.0,
+    "pago": 82440.14,
     "descricao": "VALOR QUE SE EMPENHA REFERENTE FOLHA DE PAGAMENTO PMP/SEMOST CONCURSADO NOVEMBRO 2026."
    },
    {
@@ -1384,7 +1540,7 @@
     "documento": "01.998.335/0001-03",
     "empenhado": 4573.21,
     "liquidado": 4573.21,
-    "pago": 0.0,
+    "pago": 4573.21,
     "descricao": "VALOR QUE SE EMPENHA REFERENTE FOLHA DE PAGAMENTO PMP/SEMGOV CONTRATADO NOVEMBRO 2026."
    },
    {
@@ -1406,7 +1562,7 @@
     "documento": "01.998.335/0001-03",
     "empenhado": 15089.82,
     "liquidado": 15089.82,
-    "pago": 0.0,
+    "pago": 15089.82,
     "descricao": "VALOR QUE SE EMPENHA REFERENTE FOLHA DE PAGAMENTO PMP/SEMGOV EFETIVO EM COMISSÃO NOVEMBRO 2026."
    },
    {
@@ -1461,7 +1617,7 @@
     "documento": "01.998.335/0001-03",
     "empenhado": 35148.0,
     "liquidado": 35148.0,
-    "pago": 0.0,
+    "pago": 35148.0,
     "descricao": "VALOR QUE SE EMPENHA REFERENTE FOLHA DE PAGAMENTO PMP/SEMGOV AGENTE POLITICO NOVEMBRO 2026."
    },
    {
@@ -1494,7 +1650,7 @@
     "documento": "01.998.335/0001-03",
     "empenhado": 14256.86,
     "liquidado": 14256.86,
-    "pago": 0.0,
+    "pago": 14256.86,
     "descricao": "VALOR QUE SE EMPENHA REFERENTE FOLHA DE PAGAMENTO PMP/SEMFIN COMISSIONADO NOVEMBRO 2026."
    },
    {
@@ -1516,7 +1672,7 @@
     "documento": "01.998.335/0001-03",
     "empenhado": 17065.71,
     "liquidado": 17065.71,
-    "pago": 0.0,
+    "pago": 17065.71,
     "descricao": "VALOR QUE SE EMPENHA REFERENTE FOLHA DE PAGAMENTO PMP/SEMFIN EFETIVO EM COMISSÃO NOVEMBRO 2026."
    },
    {
@@ -1538,7 +1694,7 @@
     "documento": "01.998.335/0001-03",
     "empenhado": 21561.26,
     "liquidado": 21561.26,
-    "pago": 0.0,
+    "pago": 21561.26,
     "descricao": "VALOR QUE SE EMPENHA REFERENTE FOLHA DE PAGAMENTO PMP/SEMFIN CONCURSADO NOVEMBRO 2026."
    },
    {
@@ -1668,9 +1824,9 @@
     "natureza": "319011",
     "fornecedor": "SALARIOS AGRICULTURA CONTRATADO",
     "documento": "01.998.335/0001-03",
-    "empenhado": 20435.58,
-    "liquidado": 20435.58,
-    "pago": 0.0,
+    "empenhado": 43590.53,
+    "liquidado": 43590.53,
+    "pago": 43590.53,
     "descricao": "VALOR QUE SE EMPENHA REFERENTE FOLHA DE PAGAMENTO PMP/SEMDECOS CONTRATADO NOVEMBRO 2026."
    },
    {
@@ -1692,7 +1848,7 @@
     "documento": "01.998.335/0001-03",
     "empenhado": 15864.75,
     "liquidado": 15864.75,
-    "pago": 0.0,
+    "pago": 15864.75,
     "descricao": "VALOR QUE SE EMPENHA REFERENTE FOLHA DE PAGAMENTO PMP/SEMDECOS COMISSIONADO NOVEMBRO 2026."
    },
    {
@@ -1714,7 +1870,7 @@
     "documento": "01.998.335/0001-03",
     "empenhado": 5657.57,
     "liquidado": 5657.57,
-    "pago": 0.0,
+    "pago": 5657.57,
     "descricao": "VALOR QUE SE EMPENHA REFERENTE FOLHA DE PAGAMENTO PMP/SEMDECOS EFETIVO EM COMISSAO NOVEMBRO 2026."
    },
    {
@@ -1736,7 +1892,7 @@
     "documento": "01.998.335/0001-03",
     "empenhado": 11246.8,
     "liquidado": 11246.8,
-    "pago": 0.0,
+    "pago": 11246.8,
     "descricao": "VALOR QUE SE EMPENHA REFERENTE FOLHA DE PAGAMENTO PMP/SEMDECOS CONCURSADO NOVEMBRO 2026."
    },
    {
@@ -1747,7 +1903,7 @@
     "documento": "01.998.335/0001-03",
     "empenhado": 5187.27,
     "liquidado": 5187.27,
-    "pago": 0.0,
+    "pago": 5187.27,
     "descricao": "VALOR QUE SE EMPENHA REFERENTE FOLHA DE PAGAMENTO PMP/SEMAD CEDIDO DE OUTRO MUNICIPIO NOVEMBRO 2026."
    },
    {
@@ -1769,7 +1925,7 @@
     "documento": "01.998.335/0001-03",
     "empenhado": 3670.25,
     "liquidado": 3670.25,
-    "pago": 0.0,
+    "pago": 3670.25,
     "descricao": "VALOR QUE SE EMPENHA REFERENTE FOLHA DE PAGAMENTO PMP/CONSELHEIRO TUTELAR RPPS NOVEMBRO 2026."
    },
    {
@@ -1791,7 +1947,7 @@
     "documento": "01.998.335/0001-03",
     "empenhado": 14436.31,
     "liquidado": 14436.31,
-    "pago": 0.0,
+    "pago": 14436.31,
     "descricao": "VALOR QUE SE EMPENHA REFERENTE FOLHA DE PAGAMENTO PMP/CONSELHEIRO TUTELAR INSS NOVEMBRO 2026."
    },
    {
@@ -1824,7 +1980,7 @@
     "documento": "797.XXX.XXX-25",
     "empenhado": 637.08,
     "liquidado": 637.08,
-    "pago": 0.0,
+    "pago": 637.08,
     "descricao": "VALOR QUE SE EMPENHA REFERENTE DIARIA A SERVIDORA PARTICIPAR DO I SEMINARIO ESTADUAL DE BOAS PRATICAS DO PROGRAMA MS ALFABETIZA COMO COMPROMISSO COLETIVO,FORTALECENDO REDES E PROMOVENDO APREDIZAGENS."
    },
    {
@@ -1846,7 +2002,7 @@
     "documento": "01.998.335/0001-03",
     "empenhado": 4573.21,
     "liquidado": 4573.21,
-    "pago": 0.0,
+    "pago": 4573.21,
     "descricao": "VALOR QUE SE EMPENHA REFERENTE FOLHA DE PAGAMENTO PMP/SEMAD CONTRATADO NOVEMBRO 2026."
    },
    {
@@ -1868,7 +2024,7 @@
     "documento": "01.998.335/0001-03",
     "empenhado": 57897.06,
     "liquidado": 57897.06,
-    "pago": 0.0,
+    "pago": 57897.06,
     "descricao": "VALOR QUE SE EMPENHA REFERENTE FOLHA DE PAGAMENTO PMP/SEMAD COMISSIONADO NOVEMBRO 2026."
    },
    {
@@ -1890,7 +2046,7 @@
     "documento": "01.998.335/0001-03",
     "empenhado": 35344.14,
     "liquidado": 35344.14,
-    "pago": 0.0,
+    "pago": 35344.14,
     "descricao": "VALOR QUE SE EMPENHA REFERENTE FOLHA DE PAGAMENTO PMP/SEMEC CONCURSADO NOVEMBRO 2026."
    },
    {
@@ -1912,7 +2068,7 @@
     "documento": "01.998.335/0001-03",
     "empenhado": 4478.43,
     "liquidado": 4478.43,
-    "pago": 0.0,
+    "pago": 4478.43,
     "descricao": "VALOR QUE SE EMPENHA REFERENTE FOLHA DE PAGAMENTO PMP/SEMEC CONCURSADO NOVEMBRO 2026."
    },
    {
@@ -1934,7 +2090,7 @@
     "documento": "01.998.335/0001-03",
     "empenhado": 19019.87,
     "liquidado": 19019.87,
-    "pago": 0.0,
+    "pago": 19019.87,
     "descricao": "VALOR QUE SE EMPENHA REFERENTE FOLHA DE PAGAMENTO PMP/SEMEC CONTRATADO NOVEMBRO 2026."
    },
    {
@@ -1956,7 +2112,7 @@
     "documento": "01.998.335/0001-03",
     "empenhado": 15844.79,
     "liquidado": 15844.79,
-    "pago": 0.0,
+    "pago": 15844.79,
     "descricao": "VALOR QUE SE EMPENHA REFERENTE FOLHA DE PAGAMENTO PMP/SEMEC COMISSIONADO NOVEMBRO 2026."
    },
    {
@@ -1978,7 +2134,7 @@
     "documento": "01.998.335/0001-03",
     "empenhado": 10023.73,
     "liquidado": 10023.73,
-    "pago": 0.0,
+    "pago": 10023.73,
     "descricao": "VALOR QUE SE EMPENHA REFERENTE FOLHA DE PAGAMENTO PMP/SEMEC COMISSIONADO NOVEMBRO 2026."
    },
    {
@@ -2000,7 +2156,7 @@
     "documento": "01.998.335/0001-03",
     "empenhado": 49868.36,
     "liquidado": 49868.36,
-    "pago": 0.0,
+    "pago": 49868.36,
     "descricao": "VALOR QUE SE EMPENHA REFERENTE FOLHA DE PAGAMENTO PMP/SEMEC CONCURSADO NOVEMBRO 2026."
    },
    {
@@ -2022,7 +2178,7 @@
     "documento": "00.881.753/0001-53",
     "empenhado": 17445.04,
     "liquidado": 17445.04,
-    "pago": 0.0,
+    "pago": 17445.04,
     "descricao": "VALOR QUE SE EMPENHA REFERENTE FOLHA DE PAGAMENTO PMP/SEJEL CONTRATADO NOVEMBRO 2026."
    },
    {
@@ -2044,7 +2200,7 @@
     "documento": "00.881.753/0001-53",
     "empenhado": 11400.59,
     "liquidado": 11400.59,
-    "pago": 0.0,
+    "pago": 11400.59,
     "descricao": "VALOR QUE SE EMPENHA REFERENTE FOLHA DE PAGAMENTO PMP/SEJEL COMISSIONADO NOVEMBRO 2026."
    },
    {
@@ -2066,7 +2222,7 @@
     "documento": "01.998.335/0001-03",
     "empenhado": 9744.94,
     "liquidado": 9744.94,
-    "pago": 0.0,
+    "pago": 9744.94,
     "descricao": "VALOR QUE SE EMPENHA REFERENTE FOLHA DE PAGAMENTO PMP/SEJEL EFETIVO EM COMISSÃO NOVEMBRO 2026."
    },
    {
@@ -2088,7 +2244,7 @@
     "documento": "01.998.335/0001-03",
     "empenhado": 2886.38,
     "liquidado": 2886.38,
-    "pago": 0.0,
+    "pago": 2886.38,
     "descricao": "VALOR QUE SE EMPENHA REFERENTE FOLHA DE PAGAMENTO PMP/SEJEL CONCURSADO NOVEMBRO 2026."
    },
    {
@@ -2099,7 +2255,7 @@
     "documento": "15.224.747/0001-09",
     "empenhado": 76250.0,
     "liquidado": 76250.0,
-    "pago": 0.0,
+    "pago": 76250.0,
     "descricao": "VALOR QUE SE EMPENHA REFERENTE TERMO DE CONVÊNIO QUE ENTRE SI CELEBRAM O MUNICIPIO DE PARANHOS E O SINDICATO DOS SERVIDORES E FUNCIONARIOS PUBLICOS DO MUNICIPIO,DECRETO Nº83/2025"
    },
    {
@@ -2165,7 +2321,7 @@
     "documento": "25.003.706/0001-38",
     "empenhado": 932.0,
     "liquidado": 932.0,
-    "pago": 0.0,
+    "pago": 932.0,
     "descricao": "Valor que se empenha referente Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000151/26 - Ano Mod.: 2026 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 45 - Mod. Formatada: 45 - R"
    },
    {
@@ -2494,8 +2650,8 @@
     "fornecedor": "PASEP.",
     "documento": "01.998.335/0001-03",
     "empenhado": 87260.69,
-    "liquidado": 71977.8,
-    "pago": 71977.8,
+    "liquidado": 80295.21,
+    "pago": 80295.21,
     "descricao": "VALOR QUE SE EMPENHA REFERENTE RETENÇÃO PASEP 2026."
    },
    {
@@ -2517,7 +2673,7 @@
     "documento": "07.169.797/0001-02",
     "empenhado": 560.0,
     "liquidado": 560.0,
-    "pago": 0.0,
+    "pago": 560.0,
     "descricao": "Valor que se empenha referente Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000160/26 - Ano Mod.: 2026 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 48 - Mod. Formatada: 48 - R"
    },
    {
@@ -2550,7 +2706,7 @@
     "documento": "31.119.733/0001-73",
     "empenhado": 3862.88,
     "liquidado": 3862.88,
-    "pago": 0.0,
+    "pago": 3862.88,
     "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000007/26 - Ano Mod.: 2026 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 5 - Mod. Formatada: 5 - Registro de Preços para futura e e"
    },
    {
@@ -2638,7 +2794,7 @@
     "documento": "02.642.132/0001-42",
     "empenhado": 25649.04,
     "liquidado": 25649.04,
-    "pago": 0.0,
+    "pago": 25649.04,
     "descricao": "Valor que se empenha referente Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000121/26 - Ano Mod.: 2026 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 35 - Mod. Formatada: 35 - R"
    },
    {
@@ -2660,7 +2816,7 @@
     "documento": "25.003.706/0001-38",
     "empenhado": 600.0,
     "liquidado": 600.0,
-    "pago": 0.0,
+    "pago": 600.0,
     "descricao": "Valor que se empenha referente Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000151/26 - Ano Mod.: 2026 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 45 - Mod. Formatada: 45 - R"
    },
    {
@@ -3594,8 +3750,8 @@
     "fornecedor": "BANCO DO BRASIL.",
     "documento": "00.000.000/3336-70",
     "empenhado": 1000.0,
-    "liquidado": 612.24,
-    "pago": 612.24,
+    "liquidado": 658.01,
+    "pago": 658.01,
     "descricao": "VALOR QUE SE EMPENHA REFERENTE SERVIÇOS ESTIMATIVA TARIFA BANCARIA,2026."
    },
    {
@@ -3694,7 +3850,7 @@
     "documento": "34.601.051/0001-90",
     "empenhado": 450.0,
     "liquidado": 450.0,
-    "pago": 0.0,
+    "pago": 450.0,
     "descricao": "Valor que se empenha referente Pedido gerado a partir do resultado da Licitação: 000163/26 - Ano Mod.: 2026 - Modalidade: DISPENSA - Nº Mod.: 74 - Mod. Formatada: 74 - Aquisição de materiais metálicos"
    },
    {
@@ -3936,7 +4092,7 @@
     "documento": "57.876.382/0001-39",
     "empenhado": 5647.08,
     "liquidado": 470.59,
-    "pago": 0.0,
+    "pago": 470.59,
     "descricao": "Valor que se empenha referente Pedido gerado a partir do resultado da Licitação: 000165/25 - Ano Mod.: 2025 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 54 - Mod. Formatada: 54 - Contratação de empresa"
    },
    {
@@ -4123,7 +4279,7 @@
     "documento": "05.035.137/0001-03",
     "empenhado": 339.63,
     "liquidado": 339.63,
-    "pago": 0.0,
+    "pago": 339.63,
     "descricao": "VALOR QUE SE EMPENHA REFERENTE OBRIGAÇÃO PATRONAL PREVIPAR RESCISÃO FOLHA DE PAGAMENTO PMP/SEMDECOS CONCURSADO OUTUBRO 2026."
    },
    {
@@ -4145,7 +4301,7 @@
     "documento": "05.035.137/0001-03",
     "empenhado": 735.0,
     "liquidado": 735.0,
-    "pago": 0.0,
+    "pago": 735.0,
     "descricao": "VALOR QUE SE EMPENHA REFERENTE OBRIGAÇÃO PATRONAL PREVIPAR RESCISÃO FOLHA DE PAGAMENTO PMP/SEMOST CONCURSADO OUTUBRO 2026."
    },
    {
@@ -4167,7 +4323,7 @@
     "documento": "05.035.137/0001-03",
     "empenhado": 2278.38,
     "liquidado": 2278.38,
-    "pago": 0.0,
+    "pago": 2278.38,
     "descricao": "VALOR QUE SE EMPENHA REFERENTE OBRIGAÇÃO PATRONAL PREVIPAR FOLHA DE PAGAMENTO PMP/SEMPLAN CONCURSADO OUTUBRO 2026."
    },
    {
@@ -4233,7 +4389,7 @@
     "documento": "05.035.137/0001-03",
     "empenhado": 413.21,
     "liquidado": 413.21,
-    "pago": 0.0,
+    "pago": 413.21,
     "descricao": "VALOR QUE SE EMPENHA REFERENTE OBRIGAÇÃO PATRONAL PREVIPAR FOLHA DE PAGAMENTO PMP/SEMOST EFETIVO EM COMISSÃO OUTUBRO 2026."
    },
    {
@@ -4255,7 +4411,7 @@
     "documento": "05.035.137/0001-03",
     "empenhado": 12806.99,
     "liquidado": 12806.99,
-    "pago": 0.0,
+    "pago": 12806.99,
     "descricao": "VALOR QUE SE EMPENHA REFERENTE OBRIGAÇÃO PATRONAL PREVIPAR FOLHA DE PAGAMENTO PMP/SEMOST CONCURSADO OUTUBRO 2026."
    },
    {
@@ -4332,7 +4488,7 @@
     "documento": "05.035.137/0001-03",
     "empenhado": 2117.78,
     "liquidado": 2117.78,
-    "pago": 0.0,
+    "pago": 2117.78,
     "descricao": "VALOR QUE SE EMPENHA REFERENTE OBRIGAÇÃO PATRONAL PREVIPAR FOLHA DE PAGAMENTO PMP/SEMGOV EFETIVO EM COMISSIONADO OUTUBRO 2026."
    },
    {
@@ -4420,7 +4576,7 @@
     "documento": "05.035.137/0001-03",
     "empenhado": 1585.28,
     "liquidado": 1585.28,
-    "pago": 0.0,
+    "pago": 1585.28,
     "descricao": "VALOR QUE SE EMPENHA REFERENTE OBRIGAÇÃO PATRONAL PREVIPAR FOLHA DE PAGAMENTO PMP/SEMFIN EFETIVO EM COMISSÃO MUNICIPIO OUTUBRO 2026."
    },
    {
@@ -4475,7 +4631,7 @@
     "documento": "05.035.137/0001-03",
     "empenhado": 4235.9,
     "liquidado": 4235.9,
-    "pago": 0.0,
+    "pago": 4235.9,
     "descricao": "VALOR QUE SE EMPENHA REFERENTE OBRIGAÇÃO PATRONAL PREVIPAR FOLHA DE PAGAMENTO PMP/SEMFIN CONCURSADO MUNICIPIO OUTUBRO 2026."
    },
    {
@@ -4497,7 +4653,7 @@
     "documento": "05.035.137/0001-03",
     "empenhado": 1066.02,
     "liquidado": 1066.02,
-    "pago": 0.0,
+    "pago": 1066.02,
     "descricao": "VALOR QUE SE EMPENHA REFERENTE OBRIGAÇÃO PATRONAL PREVIPAR FOLHA DE PAGAMENTO PMP/SEMEC CEDIDO PARA OUTRO MUNICIPIO OUTUBRO 2026."
    },
    {
@@ -4563,7 +4719,7 @@
     "documento": "05.035.137/0001-03",
     "empenhado": 1363.56,
     "liquidado": 1363.56,
-    "pago": 0.0,
+    "pago": 1363.56,
     "descricao": "VALOR QUE SE EMPENHA REFERENTE OBRIGAÇÃO PATRONAL PREVIPAR FOLHA DE PAGAMENTO PMP/SEMEC EFETIVO EM COMISSÃO OUTUBRO 2026."
    },
    {
@@ -4585,7 +4741,7 @@
     "documento": "05.035.137/0001-03",
     "empenhado": 11128.94,
     "liquidado": 11128.94,
-    "pago": 0.0,
+    "pago": 11128.94,
     "descricao": "VALOR QUE SE EMPENHA REFERENTE OBRIGAÇÃO PATRONAL PREVIPAR FOLHA DE PAGAMENTO PMP/SEMEC CONCURSADO OUTUBRO 2026."
    },
    {
@@ -4673,7 +4829,7 @@
     "documento": "05.035.137/0001-03",
     "empenhado": 784.92,
     "liquidado": 784.92,
-    "pago": 0.0,
+    "pago": 784.92,
     "descricao": "VALOR QUE SE EMPENHA REFERENTE OBRIGAÇÃO PATRONAL PREVIPAR FOLHA DE PAGAMENTO PMP/SEMDECOS EFETIVO EM COMISSÃO OUTUBRO 2026."
    },
    {
@@ -4706,7 +4862,7 @@
     "documento": "05.035.137/0001-03",
     "empenhado": 1748.52,
     "liquidado": 1748.52,
-    "pago": 0.0,
+    "pago": 1748.52,
     "descricao": "VALOR QUE SE EMPENHA REFERENTE OBRIGAÇÃO PATRONAL PREVIPAR FOLHA DE PAGAMENTO PMP/SEMDECOS CONCURSADO OUTUBRO 2026."
    },
    {
@@ -4750,7 +4906,7 @@
     "documento": "05.035.137/0001-03",
     "empenhado": 443.61,
     "liquidado": 443.61,
-    "pago": 0.0,
+    "pago": 443.61,
     "descricao": "VALOR QUE SE EMPENHA REFERENTE OBRIGAÇÃO PATRONAL PREVIPAR FOLHA DE PAGAMENTO PMP/CONSELHEIRO TUTELAR RPPS OUTUBRO 2026."
    },
    {
@@ -4838,7 +4994,7 @@
     "documento": "05.035.137/0001-03",
     "empenhado": 5885.51,
     "liquidado": 5885.51,
-    "pago": 0.0,
+    "pago": 5885.51,
     "descricao": "VALOR QUE SE EMPENHA REFERENTE OBRIGAÇÃO PATRONAL PREVIPAR FOLHA DE PAGAMENTO PMP/SEMAD CONCURSADO OUTUBRO 2026."
    },
    {
@@ -4904,7 +5060,7 @@
     "documento": "05.035.137/0001-03",
     "empenhado": 1237.13,
     "liquidado": 1237.13,
-    "pago": 0.0,
+    "pago": 1237.13,
     "descricao": "VALOR QUE SE EMPENHA REFERENTE OBRIGAÇÃO PATRONAL PREVIPAR FOLHA DE PAGAMENTO PMP/SEJEL EFETIVO EM COMISSÃO OUTUBRO 2026."
    },
    {
@@ -4926,7 +5082,7 @@
     "documento": "05.035.137/0001-03",
     "empenhado": 442.54,
     "liquidado": 442.54,
-    "pago": 0.0,
+    "pago": 442.54,
     "descricao": "VALOR QUE SE EMPENHA REFERENTE OBRIGAÇÃO PATRONAL PREVIPAR FOLHA DE PAGAMENTO PMP/SEJEL CONCURSADO OUTUBRO 2026."
    },
    {
@@ -15298,7 +15454,7 @@
     "fornecedor": "MARLENE RIBEIRO SALLES",
     "documento": "035.XXX.XXX-94",
     "empenhado": 11497.54,
-    "liquidado": 5568.13,
+    "liquidado": 8478.25,
     "pago": 5568.13,
     "descricao": "Valor que se empenha referente Pedido gerado a partir do resultado da Licitação: 000043/26 - Ano Mod.: 2026 - Modalidade: CREDENCIAMENTO Chamamento Público - Nº Mod.: 1 - Mod. Formatada: 1 - Aquisição"
    },
@@ -17707,7 +17863,7 @@
     "fornecedor": "DORA GONSALES",
     "documento": "013.XXX.XXX-47",
     "empenhado": 10449.8,
-    "liquidado": 2309.07,
+    "liquidado": 4035.79,
     "pago": 2309.07,
     "descricao": "Valor que se empenha referente Pedido gerado a partir do resultado da Licitação: 000043/26 - Ano Mod.: 2026 - Modalidade: CREDENCIAMENTO Chamamento Público - Nº Mod.: 1 - Mod. Formatada: 1 - Aquisição"
    },
@@ -17818,7 +17974,7 @@
     "documento": "21.468.144/0001-47",
     "empenhado": 120000.0,
     "liquidado": 60000.0,
-    "pago": 50000.0,
+    "pago": 60000.0,
     "descricao": "Valor que se empenha referente Pedido gerado a partir do resultado da Licitação: 000091/26 - Ano Mod.: 2026 - Modalidade: INEXIGIBILIDADE - Nº Mod.: 19 - Mod. Formatada: 19 - Contratação de empresa es"
    },
    {
@@ -17883,7 +18039,7 @@
     "fornecedor": "MARLENE RIBEIRO SALLES",
     "documento": "035.XXX.XXX-94",
     "empenhado": 14874.32,
-    "liquidado": 13407.79,
+    "liquidado": 14113.19,
     "pago": 13407.79,
     "descricao": "Valor que se empenha referente Pedido gerado a partir do resultado da Licitação: 000043/26 - Ano Mod.: 2026 - Modalidade: CREDENCIAMENTO Chamamento Público - Nº Mod.: 1 - Mod. Formatada: 1 - Aquisição"
    },
@@ -17949,7 +18105,7 @@
     "fornecedor": "TEREZINHA DE JESUS SANTOS SPAK",
     "documento": "004.XXX.XXX-18",
     "empenhado": 19178.86,
-    "liquidado": 1515.38,
+    "liquidado": 2139.38,
     "pago": 1515.38,
     "descricao": "Valor que se empenha referente Pedido gerado a partir do resultado da Licitação: 000043/26 - Ano Mod.: 2026 - Modalidade: CREDENCIAMENTO Chamamento Público - Nº Mod.: 1 - Mod. Formatada: 1 - Aquisição"
    },
@@ -25737,7 +25893,7 @@
     "fornecedor": "PPM SERVICOS DE COMUNICACAO MOTTA LTDA",
     "documento": "31.738.591/0001-22",
     "empenhado": 14265.6,
-    "liquidado": 5524.05,
+    "liquidado": 6589.1,
     "pago": 5524.05,
     "descricao": "Valor que se empenha referente Pedido gerado a partir do resultado da Licitação: 000001/26 - Ano Mod.: 2026 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 1 - Mod. Formatada: 1 - Contratação de empresa pa"
    },
@@ -25748,7 +25904,7 @@
     "fornecedor": "PPM SERVICOS DE COMUNICACAO MOTTA LTDA",
     "documento": "31.738.591/0001-22",
     "empenhado": 53472.0,
-    "liquidado": 47035.0,
+    "liquidado": 51738.5,
     "pago": 47035.0,
     "descricao": "Valor que se empenha referente Pedido gerado a partir do resultado da Licitação: 000001/26 - Ano Mod.: 2026 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 1 - Mod. Formatada: 1 - Contratação de empresa pa"
    },
@@ -25759,7 +25915,7 @@
     "fornecedor": "PPM SERVICOS DE COMUNICACAO MOTTA LTDA",
     "documento": "31.738.591/0001-22",
     "empenhado": 5940.0,
-    "liquidado": 4950.0,
+    "liquidado": 5445.0,
     "pago": 4950.0,
     "descricao": "Valor que se empenha referente Pedido gerado a partir do resultado da Licitação: 000001/26 - Ano Mod.: 2026 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 1 - Mod. Formatada: 1 - Contratação de empresa pa"
    },
@@ -26794,7 +26950,7 @@
     "documento": "00.360.305/0001-04",
     "empenhado": 10000.0,
     "liquidado": 8018.34,
-    "pago": 7969.33,
+    "pago": 7976.87,
     "descricao": "VALOR QUE SE EMPENHA REFERENTE SERVIÇOS ESTIMATIVA TARIFA BANCARIA,2026."
    },
    {
@@ -27009,8 +27165,8 @@
   ]
  },
  "diarias": {
-  "total": 153745.0,
-  "quantidade": 245,
+  "total": 156452.59,
+  "quantidade": 247,
   "lista": [
    {
     "data": "2026-01-02",
@@ -28481,6 +28637,18 @@
     "favorecido": null,
     "cargo": null,
     "valor": 477.81
+   },
+   {
+    "data": "2026-12-11",
+    "favorecido": null,
+    "cargo": "OPERADOR DE MAQUINAS",
+    "valor": 2070.51
+   },
+   {
+    "data": "2026-12-11",
+    "favorecido": null,
+    "cargo": "OPERADOR DE MAQUINAS",
+    "valor": 637.08
    }
   ]
  },
@@ -29012,7 +29180,7 @@
  "outrasEntidadesExecutivo": {
   "4": {
    "nome": "FUNDO MUN.ASSISTÊNCIA SOCIAL DE PARANHOS",
-   "empenhos": 1109,
+   "empenhos": 1121,
    "empenhadoPorNaturezaMes": {
     "319004": {
      "01": 73753.35,
@@ -29092,7 +29260,7 @@
      "09": 28872.53,
      "10": 146923.69,
      "11": 122395.65,
-     "12": 28066.84
+     "12": 34263.53
     },
     "339032": {
      "01": 27820.0,
@@ -29104,7 +29272,7 @@
      "09": 47620.14,
      "10": 42274.86,
      "11": 34701.0,
-     "12": 27730.43
+     "12": 33635.87
     },
     "339036": {
      "02": 1200.0,
@@ -29137,7 +29305,7 @@
   },
   "5": {
    "nome": "FUNDO MUNICIPAL DE SAÚDE PARANHOS",
-   "empenhos": 2341,
+   "empenhos": 2355,
    "empenhadoPorNaturezaMes": {
     "319004": {
      "01": 74149.47,
@@ -29214,7 +29382,7 @@
      "09": 44914.14,
      "10": 32915.8,
      "11": 20280.38,
-     "12": 22669.43
+     "12": 24793.03
     },
     "339030": {
      "01": 114585.13,
@@ -29228,7 +29396,7 @@
      "09": 275654.82,
      "10": 264397.17,
      "11": 295241.06,
-     "12": 223903.54
+     "12": 246252.86
     },
     "339032": {
      "01": 497.4,
@@ -29241,7 +29409,8 @@
      "08": 9226.0,
      "09": 39713.28,
      "10": 131580.83,
-     "11": 97731.85
+     "11": 97731.85,
+     "12": 1023.17
     },
     "339035": {
      "02": 100000.0,
@@ -29272,7 +29441,7 @@
      "09": 1132654.93,
      "10": 85239.85,
      "11": 258089.49,
-     "12": 549087.95
+     "12": 562934.59
     },
     "339040": {
      "01": 15741.0
@@ -29291,7 +29460,7 @@
      "08": 7399.74,
      "10": 19075.21,
      "11": 5715.0,
-     "12": 12425.6
+     "12": 13425.6
     }
    }
   },
@@ -29388,7 +29557,7 @@
   },
   "8": {
    "nome": "FUNDO MUN.APOIO A CULTURA - PARANHOS",
-   "empenhos": 21,
+   "empenhos": 22,
    "empenhadoPorNaturezaMes": {
     "339030": {
      "04": 48894.0,
@@ -29398,7 +29567,7 @@
      "04": 38950.0,
      "10": 538.0,
      "11": 160713.0,
-     "12": 16375.51
+     "12": 265117.89
     },
     "449051": {
      "11": 434747.0
@@ -29491,7 +29660,7 @@
   },
   "10": {
    "nome": "FUNDEB DE PARANHOS",
-   "empenhos": 1155,
+   "empenhos": 1157,
    "empenhadoPorNaturezaMes": {
     "319004": {
      "01": 58391.85,
@@ -29604,7 +29773,7 @@
      "09": 91278.8,
      "10": 112209.14,
      "11": 159486.73,
-     "12": 58321.45
+     "12": 58464.2
     },
     "449039": {
      "10": 2685.45

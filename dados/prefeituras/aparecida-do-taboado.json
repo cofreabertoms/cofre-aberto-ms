@@ -1,19 +1,19 @@
 {
  "cidade": "Aparecida do Taboado",
  "ibge": "5001003",
- "ultimaAtualizacao": "2026-12-11T00:37:28",
+ "ultimaAtualizacao": "2026-12-12T00:37:29",
  "sistema": "Fiorilli SCPI",
- "fonte": "Portal de transparência da prefeitura (Fiorilli, 143.0.127.202:8079) — Dados Abertos (VersaoJson) — 2026-12-11",
+ "fonte": "Portal de transparência da prefeitura (Fiorilli, 143.0.127.202:8079) — Dados Abertos (VersaoJson) — 2026-12-12",
  "portalOficial": "https://www.aparecidadotaboado.ms.gov.br/",
  "codigoEntidade": "1",
  "entidadeNosRegistros": [
   "MUNICIPIO DE APARECIDA DO TABOADO"
  ],
  "despesas": {
-  "totalEmpenhado": 130171315.43,
-  "totalLiquidado": 104001484.7,
-  "totalPago": 100469317.18,
-  "empenhos": 3467,
+  "totalEmpenhado": 129895666.32,
+  "totalLiquidado": 104425169.01,
+  "totalPago": 102971553.6,
+  "empenhos": 3478,
   "empenhadoPorNaturezaMes": {
    "319004": {
     "10": 844925.75,
@@ -77,11 +77,13 @@
     "06": -10000.0,
     "07": 328184.51,
     "10": -1481.08,
-    "11": 240000.0
+    "11": 240000.0,
+    "12": -176448.7
    },
    "329022": {
     "01": 429000.0,
-    "10": -1667.25
+    "10": -1667.25,
+    "12": -30000.0
    },
    "335041": {
     "01": 335928.04,
@@ -161,7 +163,7 @@
     "09": 385316.78,
     "10": 384065.77,
     "11": 540524.53,
-    "12": -95668.97
+    "12": -164869.38
    },
    "339040": {
     "01": 626928.46,
@@ -294,6 +296,127 @@
    }
   },
   "lista": [
+   {
+    "data": "2026-12-11",
+    "empenho": "343",
+    "natureza": "329022",
+    "fornecedor": "CAIXA ECONOMICA FEDERAL",
+    "documento": "00.360.305/0001-04",
+    "empenhado": -30000.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Anulação que se faz para ajuste orçamentário"
+   },
+   {
+    "data": "2026-12-11",
+    "empenho": "342",
+    "natureza": "329021",
+    "fornecedor": "BRB BANCO DE BRASILIA SA",
+    "documento": "00.000.208/0001-00",
+    "empenhado": -21383.12,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Anulação para ajuste orçamentário"
+   },
+   {
+    "data": "2026-12-11",
+    "empenho": "2825",
+    "natureza": "339039",
+    "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
+    "documento": "09.179.444/0001-00",
+    "empenhado": 3258.72,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Valor que se empenha referente - Licitação de Registro de Preços: 000044/25 - Ano Mod.: 2025 - Modalidade: ADESÃO A ATA Carona - Nº Mod.: 3 - Mod. Formatada: 3 - CONTRATAÇÃO DE EMPRESA PARA A PRESTAÇÃ"
+   },
+   {
+    "data": "2026-12-11",
+    "empenho": "2824",
+    "natureza": "339039",
+    "fornecedor": "CAIXA ECONOMICA FEDERAL",
+    "documento": "00.360.305/4730-02",
+    "empenhado": 9000.0,
+    "liquidado": 1306.05,
+    "pago": 1306.05,
+    "descricao": "complemento ao empenho 118 -VALOR QUE SE EMPENHA, POR ESTIMATIVA, VISANDO GARANTIR A RESERVA ORÇAMENTÁRIA DE DESPESAS DE CARATER CONTINUO DA ADMINISTRAÇÃO PÚBLICA, CONFORME PREVISTO NO § 2º DO ART. 60"
+   },
+   {
+    "data": "2026-12-11",
+    "empenho": "2823",
+    "natureza": "339039",
+    "fornecedor": "GENTE SEGURADORA SA",
+    "documento": "90.180.605/0001-02",
+    "empenhado": 2675.9,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Valor que se empenha referente - Licitação de Registro de Preços: 000072/25 - Ano Mod.: 2025 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 27 - Mod. Formatada: 27 - CONTRATAÇÃO DE EMPRESA ESPECIALIZADA N"
+   },
+   {
+    "data": "2026-12-11",
+    "empenho": "2663",
+    "natureza": "339039",
+    "fornecedor": "BANCO DO BRASIL S/A",
+    "documento": "00.000.000/0706-45",
+    "empenhado": -4000.0,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "anulação para ajuste orçamentário"
+   },
+   {
+    "data": "2026-12-11",
+    "empenho": "2578",
+    "natureza": "329021",
+    "fornecedor": "BRB BANCO DE BRASILIA SA",
+    "documento": "00.000.208/0001-00",
+    "empenhado": -24326.18,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Anulação para ajuste orçamentário"
+   },
+   {
+    "data": "2026-12-11",
+    "empenho": "1804",
+    "natureza": "329021",
+    "fornecedor": "BRB BANCO DE BRASILIA SA",
+    "documento": "00.000.208/0001-00",
+    "empenhado": -130739.4,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Anulação para ajuste orçamentário"
+   },
+   {
+    "data": "2026-12-11",
+    "empenho": "165",
+    "natureza": "339039",
+    "fornecedor": "DARCIMARA CRISTINA DE QUEIROZ - ME",
+    "documento": "17.706.726/0001-47",
+    "empenhado": -31486.43,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Anulação que se faz em atenção ao memorando nº 5.773/2026, para alteração de fonte orçamentária."
+   },
+   {
+    "data": "2026-12-11",
+    "empenho": "161",
+    "natureza": "339039",
+    "fornecedor": "ELISANGELA FERNANDES DE FREITAS - ME",
+    "documento": "10.886.746/0001-06",
+    "empenhado": -9888.45,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Anulação que se faz em atenção ao memorando nº 5.773/2026, para alteração de fonte orçamentária."
+   },
+   {
+    "data": "2026-12-11",
+    "empenho": "157",
+    "natureza": "339039",
+    "fornecedor": "LOGOS OBRAS E TRANSPORTES - EIRELI",
+    "documento": "40.309.768/0001-66",
+    "empenhado": -38760.15,
+    "liquidado": 0.0,
+    "pago": 0.0,
+    "descricao": "Anulação que se faz em atenção ao memorando nº 5.773/2026, para alteração de fonte orçamentária."
+   },
    {
     "data": "2026-12-10",
     "empenho": "95",
@@ -687,7 +810,7 @@
     "documento": "288.XXX.XXX-90",
     "empenhado": 105.84,
     "liquidado": 105.84,
-    "pago": 0.0,
+    "pago": 105.84,
     "descricao": "Valor que se empenha referente a concessão de 01(UM)Auxilio Alimentação ao motorista que  irá até o município de Paranaíba/MS, no dia 13 de dezembro de 2026, para realizar o transporte de estudantes q"
    },
    {
@@ -698,7 +821,7 @@
     "documento": "465.XXX.XXX-20",
     "empenhado": 105.84,
     "liquidado": 105.84,
-    "pago": 0.0,
+    "pago": 105.84,
     "descricao": "Valor que se empenha referente a concessão de 01(UM)Auxilio Alimentação ao motorista que  irá até o município de Paranaíba/MS, no dia 13 de dezembro de 2026, para realizar o transporte de estudantes q"
    },
    {
@@ -709,7 +832,7 @@
     "documento": "695.XXX.XXX-20",
     "empenhado": 105.84,
     "liquidado": 105.84,
-    "pago": 0.0,
+    "pago": 105.84,
     "descricao": "Valor que se empenha referente a concessão de 01(UM)Auxilio Alimentação ao motorista que  irá até o município de Paranaíba/MS, no dia 13 de dezembro de 2026, para realizar o transporte de estudantes q"
    },
    {
@@ -753,7 +876,7 @@
     "documento": "014.XXX.XXX-26",
     "empenhado": 423.36,
     "liquidado": 423.36,
-    "pago": 0.0,
+    "pago": 423.36,
     "descricao": "Valor que se empenha referente a concessão de 02(DOIS)Auxilios Alimentação ao Servidor Municipal que irá a cidade de ARAÇATUBA/SP, para levar os atletas do \"HANDEBOL MIRIM MASCULINO\", que estarão part"
    },
    {
@@ -962,7 +1085,7 @@
     "documento": "03.563.335/0001-06",
     "empenhado": 266000.0,
     "liquidado": 257813.29,
-    "pago": 0.0,
+    "pago": 257813.29,
     "descricao": "EMPENHO ESTIMATIVO QUE SE FAZ VISANDO A GARANTIA DE RESERVA ORÇAMENTÁRIA PARA DESPESAS DE CARÁTER CONTINUADO, EM ATENÇÃO AO ARTIGO 60º, § 2º DA LEI Nº 4.320/64 - FOPAG 2026 - FUNDEB - GESTÃO DO ENSINO"
    },
    {
@@ -973,7 +1096,7 @@
     "documento": "03.563.335/0001-06",
     "empenhado": 592000.0,
     "liquidado": 546535.42,
-    "pago": 0.0,
+    "pago": 546535.42,
     "descricao": "EMPENHO ESTIMATIVO QUE SE FAZ VISANDO A GARANTIA DE RESERVA ORÇAMENTÁRIA PARA DESPESAS DE CARÁTER CONTINUADO, EM ATENÇÃO AO ARTIGO 60º, § 2º DA LEI Nº 4.320/64 - FOPAG 2026 - FUNDEB - GESTÃO DO ENSINO"
    },
    {
@@ -984,7 +1107,7 @@
     "documento": "464.XXX.XXX-25",
     "empenhado": 635.04,
     "liquidado": 635.04,
-    "pago": 0.0,
+    "pago": 635.04,
     "descricao": "Valor que se empenha referente a concessão de 03(TRES)Auxilios Alimentação ao Servidor Municipal que irá a cidade de RIBAS DO RIO PARDO/MS, para levar os atletas do \"FUTEBOL ADULTO MASCULINO\", que est"
    },
    {
@@ -995,7 +1118,7 @@
     "documento": "338.XXX.XXX-20",
     "empenhado": 1587.6,
     "liquidado": 1587.6,
-    "pago": 0.0,
+    "pago": 1587.6,
     "descricao": "Valor que se empenha referente a concessão de 03(TRES)Diárias ao Secretário Municipal que irá a cidade de Ribas do Rio Pardo/MS, para acompanhar a delegação dos atletas do \"FUTEBOL ADULTO MASCULINO\","
    },
    {
@@ -1149,7 +1272,7 @@
     "documento": "03.563.335/0001-06",
     "empenhado": 70620.17,
     "liquidado": 70620.17,
-    "pago": 0.0,
+    "pago": 70620.17,
     "descricao": "EMPENHO ESTIMATIVO QUE SE FAZ VISANDO A GARANTIA DE RESERVA ORÇAMENTÁRIA PARA DESPESAS DE CARÁTER CONTINUADO, EM ATENÇÃO AO ARTIGO 60º, § 2º DA LEI Nº 4.320/64 - FOPAG 2026 - EVENTO 808 - DIFERENÇA DE"
    },
    {
@@ -1160,7 +1283,7 @@
     "documento": "03.563.335/0001-06",
     "empenhado": 7992.64,
     "liquidado": 7992.64,
-    "pago": 0.0,
+    "pago": 7992.64,
     "descricao": "EMPENHO ESTIMATIVO QUE SE FAZ VISANDO A GARANTIA DE RESERVA ORÇAMENTÁRIA PARA DESPESAS DE CARÁTER CONTINUADO, EM ATENÇÃO AO ARTIGO 60º, § 2º DA LEI Nº 4.320/64 - FOPAG 2026 - EVENTO 001 - SALÁRIO BASE"
    },
    {
@@ -1182,7 +1305,7 @@
     "documento": "03.979.663/0001-98",
     "empenhado": 907.03,
     "liquidado": 907.03,
-    "pago": 0.0,
+    "pago": 907.03,
     "descricao": "VALOR QUE SE EMPENHA REFERENTE OFÍCIO ROPV Nº 2737.10/2026 - REQUISIÇÃO DE OBRIGAÇÃO DE PEQUENO VALOR (ROPV) Nº 0800202-56.2023.8.12.0024, REQUERENTE:  JOSE RICARDO GALANTIER - REQUERIDO: MUNICIPIO DE"
    },
    {
@@ -1193,7 +1316,7 @@
     "documento": "03.979.663/0001-98",
     "empenhado": 13670.86,
     "liquidado": 13670.86,
-    "pago": 0.0,
+    "pago": 13670.86,
     "descricao": "VALOR QUE SE EMPENHA REFERENTE OFÍCIO ROPV Nº 8125.10/2026 - REQUISIÇÃO DE OBRIGAÇÃO DE PEQUENO VALOR (ROPV) Nº 0800943-67.2021.8.12.0024, REQUERENTE:  MARIA CLARA CALENTE - REQUERIDO: MUNICIPIO DE AP"
    },
    {
@@ -1204,7 +1327,7 @@
     "documento": "03.979.663/0001-98",
     "empenhado": 949.25,
     "liquidado": 949.25,
-    "pago": 0.0,
+    "pago": 949.25,
     "descricao": "VALOR QUE SE EMPENHA REFERENTE OFÍCIO ROPV Nº 2785.10/2026 - REQUISIÇÃO DE OBRIGAÇÃO DE PEQUENO VALOR (ROPV) Nº 0802330-83.2022.8.12.0024, REQUERENTE:  JOSE RICARDO GALANTIER - REQUERIDO: MUNICIPIO DE"
    },
    {
@@ -1215,7 +1338,7 @@
     "documento": "03.979.663/0001-98",
     "empenhado": 946.75,
     "liquidado": 946.75,
-    "pago": 0.0,
+    "pago": 946.75,
     "descricao": "VALOR QUE SE EMPENHA REFERENTE OFÍCIO ROPV Nº 2777.10/2026 - REQUISIÇÃO DE OBRIGAÇÃO DE PEQUENO VALOR (ROPV) Nº 0800570-65.2023.8.12.0024, REQUERENTE:  JOSE RICARDO GALANTIER - REQUERIDO: MUNICIPIO DE"
    },
    {
@@ -1226,7 +1349,7 @@
     "documento": "03.979.663/0001-98",
     "empenhado": 358.06,
     "liquidado": 358.06,
-    "pago": 0.0,
+    "pago": 358.06,
     "descricao": "VALOR QUE SE EMPENHA REFERENTE OFÍCIO ROPV Nº 2735.10/2026 - REQUISIÇÃO DE OBRIGAÇÃO DE PEQUENO VALOR (ROPV) Nº 0800479-72.2023.8.12.0024, REQUERENTE:  JOSE RICARDO GALANTIER - REQUERIDO: MUNICIPIO DE"
    },
    {
@@ -1237,7 +1360,7 @@
     "documento": "03.979.663/0001-98",
     "empenhado": 6455.76,
     "liquidado": 6455.76,
-    "pago": 0.0,
+    "pago": 6455.76,
     "descricao": "VALOR QUE SE EMPENHA REFERENTE OFÍCIO ROPV Nº 10826.10/2026 - REQUISIÇÃO DE OBRIGAÇÃO DE PEQUENO VALOR (ROPV) Nº 0802412-46.2024.8.12.0024, REQUERENTE:  JAIRO GUEDES SOARES - REQUERIDO: MUNICIPIO DE A"
    },
    {
@@ -1259,7 +1382,7 @@
     "documento": "562.XXX.XXX-44",
     "empenhado": 3840.0,
     "liquidado": 3840.0,
-    "pago": 0.0,
+    "pago": 3840.0,
     "descricao": "Empenho referente a concessão de auxilio atleta na modalidade coletiva, em favor do servidor Luis Gustavo Gonçalves Neira, que tem como finalidade suprir gastos com alimentação e hospedagem da equipe"
    },
    {
@@ -1270,7 +1393,7 @@
     "documento": "562.XXX.XXX-44",
     "empenhado": 3840.0,
     "liquidado": 3840.0,
-    "pago": 0.0,
+    "pago": 3840.0,
     "descricao": "Empenho referente a concessão de auxilio atleta na modalidade coletiva, em favor do servidor Luis Gustavo Gonçalves Neira, que tem como finalidade suprir gastos com alimentação e hospedagem da equipe"
    },
    {
@@ -1666,7 +1789,7 @@
     "documento": "03.563.335/0001-06",
     "empenhado": 44425.83,
     "liquidado": 44425.83,
-    "pago": 0.0,
+    "pago": 44425.83,
     "descricao": "EMPENHO ESTIMATIVO QUE SE FAZ VISANDO A GARANTIA DE RESERVA ORÇAMENTÁRIA PARA DESPESAS DE CARÁTER CONTINUADO, EM ATENÇÃO AO ARTIGO 60º, § 2º DA LEI Nº 4.320/64 - FOPAG 2026 - EVENTO 003 - SUBSIDIO."
    },
    {
@@ -1677,7 +1800,7 @@
     "documento": "03.563.335/0001-06",
     "empenhado": 263290.59,
     "liquidado": 263290.59,
-    "pago": 0.0,
+    "pago": 263290.59,
     "descricao": "EMPENHO ESTIMATIVO QUE SE FAZ VISANDO A GARANTIA DE RESERVA ORÇAMENTÁRIA PARA DESPESAS DE CARÁTER CONTINUADO, EM ATENÇÃO AO ARTIGO 60º, § 2º DA LEI Nº 4.320/64 - FOPAG 2026 - EVENTO 001 - SALÁRIO BASE"
    },
    {
@@ -2051,7 +2174,7 @@
     "documento": "15.040.999/0001-70",
     "empenhado": 280.16,
     "liquidado": 280.16,
-    "pago": 0.0,
+    "pago": 280.16,
     "descricao": "Valor que se empenha conforme pedido gerado a partir do resultado Solicitação: 02118/26\r\nSolicitação gerada a partir do resultado da Licitação de Registro de Preços: 000031/26 - Ano Mod.: 2026 - Modal"
    },
    {
@@ -2304,7 +2427,7 @@
     "documento": "03.826.997/0009-89",
     "empenhado": 6438.42,
     "liquidado": 6438.42,
-    "pago": 0.0,
+    "pago": 6438.42,
     "descricao": "Valor que se empenha referente - resultado da Licitação: 000001/23 - Ano Mod.: 2023 - Modalidade: DISPENSA - Nº Mod.: 1 - Mod. Formatada: 1 - LOCAÇÃO DE UM IMÓVEL PARA USO COMO SALAS DE AULA PARA ABRI"
    },
    {
@@ -3129,7 +3252,7 @@
     "documento": "03.563.335/0001-06",
     "empenhado": 200000.0,
     "liquidado": 138955.05,
-    "pago": 56340.57,
+    "pago": 138955.05,
     "descricao": "EMPENHO ESTIMATIVO QUE SE FAZ VISANDO A GARANTIA DE RESERVA ORÇAMENTÁRIA PARA DESPESAS DE CARÁTER CONTINUADO, EM ATENÇÃO AO ARTIGO 60º, § 2º DA LEI Nº 4.320/64 - FOPAG 2026 - EVENTO 052 - FUNÇÃO GRATI"
    },
    {
@@ -3140,7 +3263,7 @@
     "documento": "03.563.335/0001-06",
     "empenhado": 46000.0,
     "liquidado": 26805.15,
-    "pago": 14404.56,
+    "pago": 26805.15,
     "descricao": "EMPENHO ESTIMATIVO QUE SE FAZ VISANDO A GARANTIA DE RESERVA ORÇAMENTÁRIA PARA DESPESAS DE CARÁTER CONTINUADO, EM ATENÇÃO AO ARTIGO 60º, § 2º DA LEI Nº 4.320/64 - FOPAG 2026 - GESTÃO CONSELHO TUTELAR -"
    },
    {
@@ -3205,7 +3328,7 @@
     "fornecedor": "BRUNO RODRIGUES DE ALMEIDA - LTDA",
     "documento": "30.706.347/0001-15",
     "empenhado": 1751.0,
-    "liquidado": 53.93,
+    "liquidado": 1751.0,
     "pago": 0.0,
     "descricao": "Valor que se empenha conforme pedido gerado a partir do resultado Solicitação: 02050/26 - Solicitação gerada a partir do resultado da Licitação de Registro de Preços: 000023/25 - Ano Mod.: 2025 - Moda"
    },
@@ -3250,7 +3373,7 @@
     "documento": "03.563.335/0001-06",
     "empenhado": 184000.0,
     "liquidado": 117514.28,
-    "pago": 98449.11,
+    "pago": 117514.28,
     "descricao": "EMPENHO ESTIMATIVO QUE SE FAZ VISANDO A GARANTIA DE RESERVA ORÇAMENTÁRIA PARA DESPESAS DE CARÁTER CONTINUADO, EM ATENÇÃO AO ARTIGO 60º, § 2º DA LEI Nº 4.320/64 - FOPAG 2026 - EVENTO 200 - ADIC. TEMPO"
    },
    {
@@ -3294,7 +3417,7 @@
     "documento": "03.563.335/0001-06",
     "empenhado": 10000.0,
     "liquidado": 9893.31,
-    "pago": 2922.19,
+    "pago": 9893.31,
     "descricao": "EMPENHO ESTIMATIVO QUE SE FAZ VISANDO A GARANTIA DE RESERVA ORÇAMENTÁRIA PARA DESPESAS DE CARÁTER CONTINUADO, EM ATENÇÃO AO ARTIGO 60º, § 2º DA LEI Nº 4.320/64 - FOPAG 2026 - EVENTO 075 - INCORPORAÇÃO"
    },
    {
@@ -3348,8 +3471,8 @@
     "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
     "documento": "09.179.444/0001-00",
     "empenhado": 270000.0,
-    "liquidado": 91479.57,
-    "pago": 91479.57,
+    "liquidado": 121417.05,
+    "pago": 121417.05,
     "descricao": "Valor que se empenha ref - Lic. de Registro de Preços: 000044/25 - Ano Mod.: 2025 - Modalidade: ADESÃO A ATA Carona - Nº Mod.: 3 - Mod. Formatada: 3 - CONT. DE EMPRESA P/ A PREST. DE SERV. DE ADM E GE"
    },
    {
@@ -4856,7 +4979,7 @@
     "documento": "03.563.335/0001-06",
     "empenhado": 127389.0,
     "liquidado": 125149.18,
-    "pago": 113731.07,
+    "pago": 125149.18,
     "descricao": "EMPENHO ESTIMATIVO QUE SE FAZ VISANDO A GARANTIA DE RESERVA ORÇAMENTÁRIA PARA DESPESAS DE CARÁTER CONTINUADO, EM ATENÇÃO AO ARTIGO 60º, § 2º DA LEI Nº 4.320/64 - FOPAG 2026 - FUNDEB - GESTÃO DA EDUCAÇ"
    },
    {
@@ -4878,7 +5001,7 @@
     "documento": "03.563.335/0001-06",
     "empenhado": 1862286.0,
     "liquidado": 1538693.06,
-    "pago": 1237547.12,
+    "pago": 1538693.06,
     "descricao": "EMPENHO ESTIMATIVO QUE SE FAZ VISANDO A GARANTIA DE RESERVA ORÇAMENTÁRIA PARA DESPESAS DE CARÁTER CONTINUADO, EM ATENÇÃO AO ARTIGO 60º, § 2º DA LEI Nº 4.320/64 - FOPAG 2026 - EVENTO 001 - SALÁRIO BASE"
    },
    {
@@ -5306,7 +5429,7 @@
     "fornecedor": "BRB BANCO DE BRASILIA SA",
     "documento": "00.000.208/0001-00",
     "empenhado": 240000.0,
-    "liquidado": 0.0,
+    "liquidado": 215673.82,
     "pago": 0.0,
     "descricao": "complemento ao empenho 342 - VALOR QUE SE EMPENHA POR ESTIMATIVA, VISANDO A GARANTIA DE RESERVA ORÇAMENTÁRIA DE DESPESAS DE CARATER CONTINUADO, CONF. ART. 60º § 2º, LEI Nº 4320/64, REFERENTE AOS JUROS"
    },
@@ -5824,7 +5947,7 @@
     "documento": "011.XXX.XXX-06",
     "empenhado": 4868.22,
     "liquidado": 4868.22,
-    "pago": 1089.9,
+    "pago": 4868.22,
     "descricao": "Valor que se empenha conforme pedido gerado a partir do resultado da Licitação: 000054/25 - Ano Mod.: 2025 - Modalidade: Inexigibilidade Chamamento Público - Nº Mod.: 10 - Mod. Formatada: 10 - Credenc"
    },
    {
@@ -5933,7 +6056,7 @@
     "fornecedor": "SOUZA, FERREIRA, MATTOS & NOVAES SOCIEDADE DE ADVO",
     "documento": "13.333.277/0001-88",
     "empenhado": 25100.8,
-    "liquidado": 12550.4,
+    "liquidado": 25100.8,
     "pago": 12550.4,
     "descricao": "Valor que se empenha referente - Licitação: 000202/22 - Ano Mod.: 2022 - Modalidade: INEXIGIBILIDADE - Nº Mod.: 39 - Mod. Formatada: 39 - Contratação de empresa especializada para prestação de serviço"
    },
@@ -6209,7 +6332,7 @@
     "documento": "36.564.608/0001-96",
     "empenhado": 10457.62,
     "liquidado": 10457.62,
-    "pago": 0.0,
+    "pago": 10457.62,
     "descricao": "Valor que se empenha referente - Licitação: 000157/25 - Ano Mod.: 2025 - Modalidade: INEXIGIBILIDADE - Nº Mod.: 42 - Mod. Formatada: 42 - CONTRATAÇÃO DE EMPRESA ESPECIALIZADA EM CONSULTORIA E ASSESSOR"
    },
    {
@@ -6902,7 +7025,7 @@
     "documento": "03.563.335/0001-06",
     "empenhado": 720500.0,
     "liquidado": 445592.81,
-    "pago": 229003.59,
+    "pago": 445592.81,
     "descricao": "EMPENHO ESTIMATIVO QUE SE FAZ VISANDO A GARANTIA DE RESERVA ORÇAMENTÁRIA PARA DESPESAS DE CARÁTER CONTINUADO, EM ATENÇÃO AO ARTIGO 60º, § 2º DA LEI Nº 4.320/64 - FOPAG 2026 - EVENTO 001 - SALÁRIO BASE"
    },
    {
@@ -7188,7 +7311,7 @@
     "documento": "40.686.937/0001-87",
     "empenhado": 9325.3,
     "liquidado": 9325.3,
-    "pago": 0.0,
+    "pago": 9325.3,
     "descricao": "Valor que se empenha conforme pedido gerado a partir do resultado Solicitação: 01831/26 - Solicitação gerada a partir do resultado da Licitação de Registro de Preços: 000173/25 - Ano Mod.: 2025 - Moda"
    },
    {
@@ -8255,7 +8378,7 @@
     "documento": "55.456.920/0001-00",
     "empenhado": 9405.0,
     "liquidado": 5686.99,
-    "pago": 2113.09,
+    "pago": 5686.99,
     "descricao": "Pedido gerado a partir do resultado da Licitação: 000091/26 - Ano Mod.: 2026 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 38 - Mod. Formatada: 38 - AQUISIÇÃO DE PÃO FRANCÊS, DESTINADA AO ATENDIMENTO DAS"
    },
    {
@@ -8266,7 +8389,7 @@
     "documento": "55.456.920/0001-00",
     "empenhado": 48070.0,
     "liquidado": 23318.34,
-    "pago": 16212.34,
+    "pago": 23318.34,
     "descricao": "Valor que se empenho referente - Licitação: 000091/26 - Ano Mod.: 2026 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 38 - Mod. Formatada: 38 - AQUISIÇÃO DE PÃO FRANCÊS, DESTINADA AO ATENDIMENTO DAS NECES"
    },
    {
@@ -8277,7 +8400,7 @@
     "documento": "55.456.920/0001-00",
     "empenhado": 15884.0,
     "liquidado": 14671.59,
-    "pago": 8635.67,
+    "pago": 14671.59,
     "descricao": "Valor que se empenha referente - Licitação: 000091/26 - Ano Mod.: 2026 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 38 - Mod. Formatada: 38 - AQUISIÇÃO DE PÃO FRANCÊS, DESTINADA AO ATENDIMENTO DAS NECES"
    },
    {
@@ -9124,7 +9247,7 @@
     "documento": "03.563.335/0001-06",
     "empenhado": 200000.0,
     "liquidado": 177038.55,
-    "pago": 169329.62,
+    "pago": 177038.55,
     "descricao": "EMPENHO ESTIMATIVO QUE SE FAZ VISANDO A GARANTIA DE RESERVA ORÇAMENTÁRIA PARA DESPESAS DE CARÁTER CONTINUADO, EM ATENÇÃO AO ARTIGO 60º, § 2º DA LEI Nº 4.320/64 - FOPAG 2026 - EVENTO 018 E 020 - HORAS"
    },
    {
@@ -9145,8 +9268,8 @@
     "fornecedor": "MAGNATOOLS COMERCIO E SERVICOS LTDA",
     "documento": "54.579.563/0001-05",
     "empenhado": 8108.0,
-    "liquidado": 0.0,
-    "pago": 0.0,
+    "liquidado": 8108.0,
+    "pago": 8108.0,
     "descricao": "Valor que se empenha conforme pedido gerado a partir do resultado Solicitação: 01734/26 - Solicitação gerada a partir do resultado da Licitação de Registro de Preços: 000086/26 - Ano Mod.: 2026 - Moda"
    },
    {
@@ -9157,7 +9280,7 @@
     "documento": "03.563.335/0001-06",
     "empenhado": 16000.0,
     "liquidado": 16000.0,
-    "pago": 7059.92,
+    "pago": 16000.0,
     "descricao": "EMPENHO ESTIMATIVO QUE SE FAZ VISANDO A GARANTIA DE RESERVA ORÇAMENTÁRIA PARA DESPESAS DE CARÁTER CONTINUADO, EM ATENÇÃO AO ARTIGO 60º, § 2º DA LEI Nº 4.320/64 - FOPAG 2026 - EVENTO 215 - ABONO DE PER"
    },
    {
@@ -9190,7 +9313,7 @@
     "documento": "03.563.335/0001-06",
     "empenhado": 100000.0,
     "liquidado": 18568.99,
-    "pago": 9809.61,
+    "pago": 18568.99,
     "descricao": "EMPENHO ESTIMATIVO QUE SE FAZ VISANDO A GARANTIA DE RESERVA ORÇAMENTÁRIA PARA DESPESAS DE CARÁTER CONTINUADO, EM ATENÇÃO AO ARTIGO 60º, § 2º DA LEI Nº 4.320/64 - FOPAG 2026 - EVENTO - 198 - ADICIONAL"
    },
    {
@@ -9201,7 +9324,7 @@
     "documento": "03.563.335/0001-06",
     "empenhado": 80000.0,
     "liquidado": 67306.41,
-    "pago": 39663.36,
+    "pago": 67306.41,
     "descricao": "EMPENHO ESTIMATIVO QUE SE FAZ VISANDO A GARANTIA DE RESERVA ORÇAMENTÁRIA PARA DESPESAS DE CARÁTER CONTINUADO, EM ATENÇÃO AO ARTIGO 60º, § 2º DA LEI Nº 4.320/64 - FOPAG 2026 - EVENTO 021 - GRATIF. LEI"
    },
    {
@@ -9212,7 +9335,7 @@
     "documento": "03.563.335/0001-06",
     "empenhado": 276000.0,
     "liquidado": 257573.17,
-    "pago": 257485.89,
+    "pago": 257573.17,
     "descricao": "EMPENHO ESTIMATIVO QUE SE FAZ VISANDO A GARANTIA DE RESERVA ORÇAMENTÁRIA PARA DESPESAS DE CARÁTER CONTINUADO, EM ATENÇÃO AO ARTIGO 60º, § 2º DA LEI Nº 4.320/64 - FOPAG 2026 - EVENTO 003 - SUBSIDIO."
    },
    {
@@ -10103,7 +10226,7 @@
     "documento": "03.563.335/0001-06",
     "empenhado": 20000.0,
     "liquidado": 15576.3,
-    "pago": 7197.46,
+    "pago": 15576.3,
     "descricao": "EMPENHO ESTIMATIVO QUE SE FAZ VISANDO A GARANTIA DE RESERVA ORÇAMENTÁRIA PARA DESPESAS DE CARÁTER CONTINUADO, EM ATENÇÃO AO ARTIGO 60º, § 2º DA LEI Nº 4.320/64 - FOPAG 2026 - ATIVIDADES CULTURAIS - EV"
    },
    {
@@ -11092,7 +11215,7 @@
     "fornecedor": "ECOATLAS CONSULTORIA AMBIENTAL, GEO E SOLUÇÕES EM",
     "documento": "23.429.785/0001-18",
     "empenhado": 93757.5,
-    "liquidado": 37503.0,
+    "liquidado": 56254.5,
     "pago": 37503.0,
     "descricao": "Empenho referente - Licitação: 000055/25 - Ano Mod.: 2025 - Modalidade: INEXIGIBILIDADE - Nº Mod.: 12 - Mod. Formatada: 12 - CONTRATAÇÃO DE EMPRESA ESPECIALIZADA PARA PRESTAÇÃO DE SERVIÇOS DE CONSULTO"
    },
@@ -12093,7 +12216,7 @@
     "fornecedor": "ELEMENTO ENGENHARIA E ARQUITETURA LTDA",
     "documento": "33.545.436/0001-15",
     "empenhado": 97200.0,
-    "liquidado": 48600.0,
+    "liquidado": 72900.0,
     "pago": 48600.0,
     "descricao": "Valor que se empenha conforme pedido gerado a partir do resultado da Licitação: 000262/22 - Ano Mod.: 2022 - Modalidade: INEXIGIBILIDADE - Nº Mod.: 48 - Mod. Formatada: 48 - CONTRATAÇÃO DE EMPRESA ESP"
    },
@@ -13106,7 +13229,7 @@
     "documento": "03.563.335/0001-06",
     "empenhado": 50000.0,
     "liquidado": 15065.48,
-    "pago": 12724.19,
+    "pago": 15065.48,
     "descricao": "EMPENHO ESTIMATIVO QUE SE FAZ VISANDO A GARANTIA DE RESERVA ORÇAMENTÁRIA PARA DESPESAS DE CARÁTER CONTINUADO, EM ATENÇÃO AO ARTIGO 60º, § 2º DA LEI Nº 4.320/64 - FOPAG 2026 - EVENTO 903 - SALÁRIO MATE"
    },
    {
@@ -13579,7 +13702,7 @@
     "documento": "13.568.002/0001-23",
     "empenhado": 88000.0,
     "liquidado": 88000.0,
-    "pago": 52800.0,
+    "pago": 88000.0,
     "descricao": "Valor que se empenha referente - Licitação: 000264/22 - Ano Mod.: 2022 - Modalidade: INEXIGIBILIDADE - Nº Mod.: 44 - Mod. Formatada: 44 - Contratação de empresa especializada para acompanhamento da el"
    },
    {
@@ -14414,7 +14537,7 @@
     "fornecedor": "INSTAR TECNOLOGIA LTDA",
     "documento": "08.225.893/0001-85",
     "empenhado": 6845.8,
-    "liquidado": 4107.48,
+    "liquidado": 5476.64,
     "pago": 4107.48,
     "descricao": "Valor que se empenha referente - Licitação: 000047/24 - Ano Mod.: 2024 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 1 - Mod. Formatada: 1 - PRESTAÇÃO DE SERVIÇOS DE HOSPEDAGEM CLOUD DEDICADA DO SITE OFI"
    },
@@ -14580,7 +14703,7 @@
     "documento": "19.318.790/0001-86",
     "empenhado": 20000.0,
     "liquidado": 16000.0,
-    "pago": 12000.0,
+    "pago": 16000.0,
     "descricao": "Valor que se empenha referente - Licitação: 000051/26 - Ano Mod.: 2026 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 13 - Mod. Formatada: 13 - CONTRATAÇÃO DE EMPRESA ESPECIALIZADA EM LOCAÇÃO DE CONTRATAÇ"
    },
    {
@@ -17913,7 +18036,7 @@
     "documento": "438.XXX.XXX-72",
     "empenhado": 39845.4,
     "liquidado": 39845.4,
-    "pago": 33204.5,
+    "pago": 39845.4,
     "descricao": "Valor que se empenha referente - Licitação: 000087/25 - Ano Mod.: 2025 - Modalidade: INEXIGIBILIDADE - Nº Mod.: 23 - Mod. Formatada: 23 - LOCAÇÃO DE IMÓVEL PARA SECRETARIA MUNICIPAL DE MEIO AMBIENTE,"
    },
    {
@@ -20718,7 +20841,7 @@
     "documento": "032.XXX.XXX-58",
     "empenhado": 24413.76,
     "liquidado": 24413.76,
-    "pago": 22161.3,
+    "pago": 24413.76,
     "descricao": "Valor que se empenha referente - Licitação: 000054/25 - Ano Mod.: 2025 - Modalidade: Inexigibilidade Chamamento Público - Nº Mod.: 10 - Mod. Formatada: 10 - Credenciamento de pessoa física para presta"
    },
    {
@@ -20751,7 +20874,7 @@
     "documento": "724.XXX.XXX-15",
     "empenhado": 24413.76,
     "liquidado": 24413.76,
-    "pago": 20926.08,
+    "pago": 24413.76,
     "descricao": "Valor que se empenha conforme pedido gerado a partir do resultado da Licitação: 000054/25 - Ano Mod.: 2025 - Modalidade: Inexigibilidade Chamamento Público - Nº Mod.: 10 - Mod. Formatada: 10 - Credenc"
    },
    {
@@ -20773,7 +20896,7 @@
     "documento": "342.XXX.XXX-98",
     "empenhado": 24413.76,
     "liquidado": 24413.76,
-    "pago": 20926.08,
+    "pago": 24413.76,
     "descricao": "Valor que se empenha conforme pedido gerado a partir do resultado da Licitação: 000054/25 - Ano Mod.: 2025 - Modalidade: Inexigibilidade Chamamento Público - Nº Mod.: 10 - Mod. Formatada: 10 - Credenc"
    },
    {
@@ -20783,8 +20906,8 @@
     "fornecedor": "WILSON FERREIRA LIMA JUNIOR",
     "documento": "475.XXX.XXX-04",
     "empenhado": 24500.0,
-    "liquidado": 17500.0,
-    "pago": 17500.0,
+    "liquidado": 21000.0,
+    "pago": 21000.0,
     "descricao": "Valor que se empenha conforme pedido gerado a partir do resultado da Licitação: 000065/25 - Ano Mod.: 2025 - Modalidade: INEXIGIBILIDADE - Nº Mod.: 19 - Mod. Formatada: 19 - LOCAÇÃO DE IMÓVEL PARA SEC"
    },
    {
@@ -21356,7 +21479,7 @@
     "documento": "05.535.799/0001-34",
     "empenhado": 15901.75,
     "liquidado": 15901.75,
-    "pago": 0.0,
+    "pago": 15901.75,
     "descricao": "Valor que se empenha referente - Licitação: 000048/23 - Ano Mod.: 2023 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 6 - Mod. Formatada: 6 - contratação de empresa para a prestação de serviços de manuten"
    },
    {
@@ -22488,7 +22611,7 @@
     "fornecedor": "R.B.S.R. SPORTS LTDA",
     "documento": "54.022.485/0001-43",
     "empenhado": 35621.65,
-    "liquidado": 22165.89,
+    "liquidado": 32867.33,
     "pago": 22165.89,
     "descricao": "Valor que se empenha referente - Licitação: 000040/25 - Ano Mod.: 2025 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 18 - Mod. Formatada: 18 - CONTRATAÇÃO DE EMPRESA ORGANIZADORA DE EVENTOS ESPORTIVOS, P"
    },
@@ -24271,7 +24394,7 @@
     "documento": "28.121.083/0001-96",
     "empenhado": 7882.56,
     "liquidado": 7854.0,
-    "pago": 6687.12,
+    "pago": 7854.0,
     "descricao": "Valor que se empenha referente - Licitação: 000093/22 - Ano Mod.: 2022 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 40 - Mod. Formatada: 40 - Prestação de serviços de transporte de alunos universitários"
    },
    {
@@ -25415,7 +25538,7 @@
     "documento": "09.179.444/0001-00",
     "empenhado": 37428.55,
     "liquidado": 15900.0,
-    "pago": 7972.0,
+    "pago": 15900.0,
     "descricao": "Valor que se empenha conforme pedido gerado a partir do resultado da Licitação de Registro de Preços: 000044/25 - Ano Mod.: 2025 - Modalidade: ADESÃO A ATA Carona - Nº Mod.: 3 - Mod. Formatada: 3 - CO"
    },
    {
@@ -25426,7 +25549,7 @@
     "documento": "09.179.444/0001-00",
     "empenhado": 48655.99,
     "liquidado": 24326.26,
-    "pago": 24013.26,
+    "pago": 24326.26,
     "descricao": "Valor que se empenha conforme pedido gerado a partir do resultado da Licitação de Registro de Preços: 000044/25 - Ano Mod.: 2025 - Modalidade: ADESÃO A ATA Carona - Nº Mod.: 3 - Mod. Formatada: 3 - CO"
    },
    {
@@ -25470,7 +25593,7 @@
     "documento": "09.179.444/0001-00",
     "empenhado": 19694.57,
     "liquidado": 8257.33,
-    "pago": 8190.18,
+    "pago": 8257.33,
     "descricao": "Valor que se empenha conforme pedido gerado a partir do resultado da Licitação de Registro de Preços: 000044/25 - Ano Mod.: 2025 - Modalidade: ADESÃO A ATA Carona - Nº Mod.: 3 - Mod. Formatada: 3 - CO"
    },
    {
@@ -25557,8 +25680,8 @@
     "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
     "documento": "09.179.444/0001-00",
     "empenhado": 200117.69,
-    "liquidado": 168053.72,
-    "pago": 168053.72,
+    "liquidado": 172369.43,
+    "pago": 172369.43,
     "descricao": "Valor que se empenha conforme pedido gerado a partir do resultado da Licitação de Registro de Preços: 000044/25 - Ano Mod.: 2025 - Modalidade: ADESÃO A ATA Carona - Nº Mod.: 3 - Mod. Formatada: 3 - CO"
    },
    {
@@ -25590,8 +25713,8 @@
     "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
     "documento": "09.179.444/0001-00",
     "empenhado": 562232.02,
-    "liquidado": 408668.29,
-    "pago": 408668.29,
+    "liquidado": 422281.37,
+    "pago": 422281.37,
     "descricao": "Valor que se empenha conforme pedido gerado a partir do resultado da Licitação de Registro de Preços: 000044/25 - Ano Mod.: 2025 - Modalidade: ADESÃO A ATA Carona - Nº Mod.: 3 - Mod. Formatada: 3 - CO"
    },
    {
@@ -25624,7 +25747,7 @@
     "documento": "09.179.444/0001-00",
     "empenhado": 53973.87,
     "liquidado": 27047.68,
-    "pago": 25659.61,
+    "pago": 27047.68,
     "descricao": "Valor que se empenha conforme pedido gerado a partir do resultado da Licitação de Registro de Preços: 000044/25 - Ano Mod.: 2025 - Modalidade: ADESÃO A ATA Carona - Nº Mod.: 3 - Mod. Formatada: 3 - CO"
    },
    {
@@ -25657,7 +25780,7 @@
     "documento": "09.179.444/0001-00",
     "empenhado": 25798.03,
     "liquidado": 1823.12,
-    "pago": 1718.35,
+    "pago": 1823.12,
     "descricao": "Valor que se empenha conforme pedido gerado a partir do resultado da Licitação de Registro de Preços: 000044/25 - Ano Mod.: 2025 - Modalidade: ADESÃO A ATA Carona - Nº Mod.: 3 - Mod. Formatada: 3 - CO"
    },
    {
@@ -25723,7 +25846,7 @@
     "documento": "09.179.444/0001-00",
     "empenhado": 69310.43,
     "liquidado": 54070.96,
-    "pago": 52231.98,
+    "pago": 54070.96,
     "descricao": "Valor que se empenha conforme  pedido gerado a partir do resultado da Licitação de Registro de Preços: 000044/25 - Ano Mod.: 2025 - Modalidade: ADESÃO A ATA Carona - Nº Mod.: 3 - Mod. Formatada: 3 - C"
    },
    {
@@ -28077,7 +28200,7 @@
     "documento": "15.254.654/0001-19",
     "empenhado": 26377.78,
     "liquidado": 11836.32,
-    "pago": 0.0,
+    "pago": 11836.32,
     "descricao": "Valor que se empenha conforme Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000031/25 - Ano Mod.: 2025 - Modalidade: ADESÃO A ATA Carona - Nº Mod.: 6 - Mod. Formatada: 6 - CO"
    },
    {
@@ -28616,7 +28739,7 @@
     "documento": "715.XXX.XXX-72",
     "empenhado": 8169.84,
     "liquidado": 8169.84,
-    "pago": 6831.92,
+    "pago": 8169.84,
     "descricao": "Valor que se empenha referente pedido gerado a partir do resultado da Licitação: 000042/22 - Ano Mod.: 2022 - Modalidade: DISPENSA - Nº Mod.: 11 - Mod. Formatada: 11 - locação de um imóvel para a inst"
    },
    {
@@ -29935,8 +30058,8 @@
     "fornecedor": "LOJA STAR PLUS LTDA",
     "documento": "09.594.810/0001-98",
     "empenhado": 19064.07,
-    "liquidado": 17305.67,
-    "pago": 17305.67,
+    "liquidado": 18934.07,
+    "pago": 18934.07,
     "descricao": "Valor que se empenha referente - Licitação: 000192/25 - Ano Mod.: 2025 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 78 - Mod. Formatada: 78 - CONTRATAÇÃO DE EMPRESA ESPECIALIZADA EM LOCAÇÃO DE IMPRESSOR"
    },
    {
@@ -30034,8 +30157,8 @@
     "fornecedor": "LOJA STAR PLUS LTDA",
     "documento": "09.594.810/0001-98",
     "empenhado": 6538.6,
-    "liquidado": 5210.88,
-    "pago": 5210.88,
+    "liquidado": 5862.24,
+    "pago": 5862.24,
     "descricao": "Valor que se empenha referente - Licitação: 000192/25 - Ano Mod.: 2025 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 78 - Mod. Formatada: 78 - CONTRATAÇÃO DE EMPRESA ESPECIALIZADA EM LOCAÇÃO DE IMPRESSOR"
    },
    {
@@ -30045,8 +30168,8 @@
     "fornecedor": "LOJA STAR PLUS LTDA",
     "documento": "09.594.810/0001-98",
     "empenhado": 6613.6,
-    "liquidado": 5862.24,
-    "pago": 5862.24,
+    "liquidado": 6513.6,
+    "pago": 6513.6,
     "descricao": "Valor que se empenha referente - Licitação: 000192/25 - Ano Mod.: 2025 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 78 - Mod. Formatada: 78 - CONTRATAÇÃO DE EMPRESA ESPECIALIZADA EM LOCAÇÃO DE IMPRESSOR"
    },
    {
@@ -30056,8 +30179,8 @@
     "fornecedor": "LOJA STAR PLUS LTDA",
     "documento": "09.594.810/0001-98",
     "empenhado": 3281.8,
-    "liquidado": 2931.12,
-    "pago": 2931.12,
+    "liquidado": 3256.8,
+    "pago": 3256.8,
     "descricao": "Valor que se empenha referente - Licitação: 000192/25 - Ano Mod.: 2025 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 78 - Mod. Formatada: 78 - CONTRATAÇÃO DE EMPRESA ESPECIALIZADA EM LOCAÇÃO DE IMPRESSOR"
    },
    {
@@ -30067,8 +30190,8 @@
     "fornecedor": "LOJA STAR PLUS LTDA",
     "documento": "09.594.810/0001-98",
     "empenhado": 9770.4,
-    "liquidado": 8793.36,
-    "pago": 8793.36,
+    "liquidado": 9770.4,
+    "pago": 9770.4,
     "descricao": "Valor que se empenha referente - Licitação: 000192/25 - Ano Mod.: 2025 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 78 - Mod. Formatada: 78 - CONTRATAÇÃO DE EMPRESA ESPECIALIZADA EM LOCAÇÃO DE IMPRESSOR"
    },
    {
@@ -30078,8 +30201,8 @@
     "fornecedor": "LOJA STAR PLUS LTDA",
     "documento": "09.594.810/0001-98",
     "empenhado": 13027.2,
-    "liquidado": 11724.48,
-    "pago": 11724.48,
+    "liquidado": 13027.2,
+    "pago": 13027.2,
     "descricao": "Valor que se empenha referente - Licitação: 000192/25 - Ano Mod.: 2025 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 78 - Mod. Formatada: 78 - CONTRATAÇÃO DE EMPRESA ESPECIALIZADA EM LOCAÇÃO DE IMPRESSOR"
    },
    {
@@ -30089,8 +30212,8 @@
     "fornecedor": "LOJA STAR PLUS LTDA",
     "documento": "09.594.810/0001-98",
     "empenhado": 38324.4,
-    "liquidado": 34491.96,
-    "pago": 34491.96,
+    "liquidado": 38324.4,
+    "pago": 38324.4,
     "descricao": "Valor que se empenha referente - Licitação: 000192/25 - Ano Mod.: 2025 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 78 - Mod. Formatada: 78 - CONTRATAÇÃO DE EMPRESA ESPECIALIZADA EM LOCAÇÃO DE IMPRESSOR"
    },
    {
@@ -31519,8 +31642,8 @@
     "fornecedor": "FIBRA ON SOLUCOES LTDA",
     "documento": "09.276.787/0001-93",
     "empenhado": 47920.4,
-    "liquidado": 31815.52,
-    "pago": 31815.52,
+    "liquidado": 35957.38,
+    "pago": 35957.38,
     "descricao": "Valor que se empenha conforme Pedido gerado a partir do resultado da Licitação: 000074/24 - Ano Mod.: 2024 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 24 - Mod. Formatada: 24 - PRESTAÇÃO DOS SERVIÇOS D"
    },
    {
@@ -32147,7 +32270,7 @@
     "documento": "23.941.336/0001-54",
     "empenhado": 6875.0,
     "liquidado": 4375.0,
-    "pago": 3875.0,
+    "pago": 4375.0,
     "descricao": "Valor que se empenha conforme Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000006/26 - Ano Mod.: 2026 - Modalidade: ADESÃO A ATA Carona - Nº Mod.: 26 - Mod. Formatada: 26 -"
    },
    {
@@ -33687,7 +33810,7 @@
     "documento": "04.315.888/0001-02",
     "empenhado": 900000.0,
     "liquidado": 617038.24,
-    "pago": 555322.09,
+    "pago": 617038.24,
     "descricao": "Valor que se empenha conforme Pedido gerado a partir do resultado da Licitação: 000070/21 - Ano Mod.: 2021 - Modalidade: CONCORRÊNCIA - Nº Mod.: 1 - Mod. Formatada: 1 - Contratação de serviços de publ"
    },
    {
@@ -34787,7 +34910,7 @@
     "documento": "03.563.335/0001-06",
     "empenhado": 960000.0,
     "liquidado": 845851.43,
-    "pago": 801341.65,
+    "pago": 845851.43,
     "descricao": "EMPENHO ESTIMATIVO QUE SE FAZ VISANDO A GARANTIA DE RESERVA ORÇAMENTÁRIA PARA DESPESAS DE CARÁTER CONTINUADO, EM ATENÇÃO AO ARTIGO 60º, § 2º DA LEI Nº 4.320/64 - FOPAG 2026 -  GESTÃO DA EDUCAÇÃO ESPEC"
    },
    {
@@ -35084,7 +35207,7 @@
     "documento": "03.563.335/0001-06",
     "empenhado": 77848.0,
     "liquidado": 77848.0,
-    "pago": 66330.66,
+    "pago": 77848.0,
     "descricao": "EMPENHO ESTIMATIVO QUE SE FAZ VISANDO A GARANTIA DE RESERVA ORÇAMENTÁRIA PARA DESPESAS DE CARÁTER CONTINUADO, EM ATENÇÃO AO ARTIGO 60º, § 2º DA LEI Nº 4.320/64 - FOPAG 2026 - ATIVIDADES CULTURAIS - EV"
    },
    {
@@ -35161,7 +35284,7 @@
     "documento": "03.563.335/0001-06",
     "empenhado": 61283.0,
     "liquidado": 15891.02,
-    "pago": 8727.51,
+    "pago": 15891.02,
     "descricao": "EMPENHO ESTIMATIVO QUE SE FAZ VISANDO A GARANTIA DE RESERVA ORÇAMENTÁRIA PARA DESPESAS DE CARÁTER CONTINUADO, EM ATENÇÃO AO ARTIGO 60º, § 2º DA LEI Nº 4.320/64 - FOPAG 2026 - ATIVIDADES CULTURAIS - EV"
    },
    {
@@ -35788,7 +35911,7 @@
     "documento": "03.563.335/0001-06",
     "empenhado": 70000.0,
     "liquidado": 58438.14,
-    "pago": 54741.85,
+    "pago": 58438.14,
     "descricao": "EMPENHO ESTIMATIVO QUE SE FAZ VISANDO A GARANTIA DE RESERVA ORÇAMENTÁRIA PARA DESPESAS DE CARÁTER CONTINUADO, EM ATENÇÃO AO ARTIGO 60º, § 2º DA LEI Nº 4.320/64 - FOPAG 2026 - EVENTO 305 - PENSÃO VITAL"
    },
    {
@@ -35886,7 +36009,7 @@
     "fornecedor": "FABIANO CARLOS DA SILVA - ME",
     "documento": "15.192.220/0001-31",
     "empenhado": 134679.6,
-    "liquidado": 40710.06,
+    "liquidado": 104107.03,
     "pago": 40710.06,
     "descricao": "Valor que se empenha conforme Pedido gerado a partir do resultado da Licitação: 000032/24 - Ano Mod.: 2024 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 9 - Mod. Formatada: 9 - CONTRATAÇÃO DE EMPRESA PAR"
    },
@@ -35964,7 +36087,7 @@
     "documento": "03.563.335/0001-06",
     "empenhado": 169521.0,
     "liquidado": 117412.39,
-    "pago": 88011.7,
+    "pago": 117412.39,
     "descricao": "EMPENHO ESTIMATIVO QUE SE FAZ VISANDO A GARANTIA DE RESERVA ORÇAMENTÁRIA PARA DESPESAS DE CARÁTER CONTINUADO, EM ATENÇÃO AO ARTIGO 60º, § 2º DA LEI Nº 4.320/64 - FOPAG 2026 - EVENTO 929 - VARIAVEL PAR"
    },
    {
@@ -35975,7 +36098,7 @@
     "documento": "03.563.335/0001-06",
     "empenhado": 598195.0,
     "liquidado": 263420.62,
-    "pago": 230048.1,
+    "pago": 263420.62,
     "descricao": "EMPENHO ESTIMATIVO QUE SE FAZ VISANDO A GARANTIA DE RESERVA ORÇAMENTÁRIA PARA DESPESAS DE CARÁTER CONTINUADO, EM ATENÇÃO AO ARTIGO 60º, § 2º DA LEI Nº 4.320/64 - FOPAG 2026 - EVENTO 918 - ESTOURO DO M"
    },
    {
@@ -36074,7 +36197,7 @@
     "documento": "03.563.335/0001-06",
     "empenhado": 346916.0,
     "liquidado": 327285.75,
-    "pago": 299307.97,
+    "pago": 327285.75,
     "descricao": "EMPENHO ESTIMATIVO QUE SE FAZ VISANDO A GARANTIA DE RESERVA ORÇAMENTÁRIA PARA DESPESAS DE CARÁTER CONTINUADO, EM ATENÇÃO AO ARTIGO 60º, § 2º DA LEI Nº 4.320/64 - FOPAG 2026 - EVENTO - 199 - ADICIONAL"
    },
    {
@@ -36129,7 +36252,7 @@
     "documento": "03.563.335/0001-06",
     "empenhado": 51452.0,
     "liquidado": 45461.23,
-    "pago": 36196.88,
+    "pago": 45461.23,
     "descricao": "EMPENHO ESTIMATIVO QUE SE FAZ VISANDO A GARANTIA DE RESERVA ORÇAMENTÁRIA PARA DESPESAS DE CARÁTER CONTINUADO, EM ATENÇÃO AO ARTIGO 60º, § 2º DA LEI Nº 4.320/64 - FOPAG 2026 - EVENTO 078 - ADICIONAL PO"
    },
    {
@@ -36228,7 +36351,7 @@
     "documento": "03.563.335/0001-06",
     "empenhado": 9939.0,
     "liquidado": 2939.0,
-    "pago": 1509.7,
+    "pago": 2939.0,
     "descricao": "EMPENHO ESTIMATIVO QUE SE FAZ VISANDO A GARANTIA DE RESERVA ORÇAMENTÁRIA PARA DESPESAS DE CARÁTER CONTINUADO, EM ATENÇÃO AO ARTIGO 60º, § 2º DA LEI Nº 4.320/64 - FOPAG 2026 - EVENTO 020 - HORAS EXTRAS"
    },
    {
@@ -36250,7 +36373,7 @@
     "documento": "03.563.335/0001-06",
     "empenhado": 157783.0,
     "liquidado": 147920.76,
-    "pago": 130978.66,
+    "pago": 147920.76,
     "descricao": "EMPENHO ESTIMATIVO QUE SE FAZ VISANDO A GARANTIA DE RESERVA ORÇAMENTÁRIA PARA DESPESAS DE CARÁTER CONTINUADO, EM ATENÇÃO AO ARTIGO 60º, § 2º DA LEI Nº 4.320/64 - FOPAG 2026 - EVENTO 017 - INCORPORÇÃO"
    },
    {
@@ -36272,7 +36395,7 @@
     "documento": "03.563.335/0001-06",
     "empenhado": 13033.0,
     "liquidado": 9032.91,
-    "pago": 7856.24,
+    "pago": 9032.91,
     "descricao": "EMPENHO ESTIMATIVO QUE SE FAZ VISANDO A GARANTIA DE RESERVA ORÇAMENTÁRIA PARA DESPESAS DE CARÁTER CONTINUADO, EM ATENÇÃO AO ARTIGO 60º, § 2º DA LEI Nº 4.320/64 - FOPAG 2026 - EVENTO 015 - INCORPORÇÃO"
    },
    {
@@ -36283,7 +36406,7 @@
     "documento": "03.563.335/0001-06",
     "empenhado": 8689.0,
     "liquidado": 7799.88,
-    "pago": 7149.89,
+    "pago": 7799.88,
     "descricao": "EMPENHO ESTIMATIVO QUE SE FAZ VISANDO A GARANTIA DE RESERVA ORÇAMENTÁRIA PARA DESPESAS DE CARÁTER CONTINUADO, EM ATENÇÃO AO ARTIGO 60º, § 2º DA LEI Nº 4.320/64 - FOPAG 2026 - EVENTO 014 - INCORPORÇÃO"
    },
    {
@@ -36294,7 +36417,7 @@
     "documento": "03.563.335/0001-06",
     "empenhado": 19590.0,
     "liquidado": 16421.19,
-    "pago": 14630.68,
+    "pago": 16421.19,
     "descricao": "EMPENHO ESTIMATIVO QUE SE FAZ VISANDO A GARANTIA DE RESERVA ORÇAMENTÁRIA PARA DESPESAS DE CARÁTER CONTINUADO, EM ATENÇÃO AO ARTIGO 60º, § 2º DA LEI Nº 4.320/64 - FOPAG 2026 - EVENTO 013 - INCORPORÇÃO"
    },
    {
@@ -36305,7 +36428,7 @@
     "documento": "03.563.335/0001-06",
     "empenhado": 341913.0,
     "liquidado": 302754.52,
-    "pago": 263297.0,
+    "pago": 302754.52,
     "descricao": "EMPENHO ESTIMATIVO QUE SE FAZ VISANDO A GARANTIA DE RESERVA ORÇAMENTÁRIA PARA DESPESAS DE CARÁTER CONTINUADO, EM ATENÇÃO AO ARTIGO 60º, § 2º DA LEI Nº 4.320/64 - FOPAG 2026 - EVENTO 012 - ADICIONAL DE"
    },
    {
@@ -36316,7 +36439,7 @@
     "documento": "03.563.335/0001-06",
     "empenhado": 149476.0,
     "liquidado": 104872.79,
-    "pago": 95172.25,
+    "pago": 104872.79,
     "descricao": "EMPENHO ESTIMATIVO QUE SE FAZ VISANDO A GARANTIA DE RESERVA ORÇAMENTÁRIA PARA DESPESAS DE CARÁTER CONTINUADO, EM ATENÇÃO AO ARTIGO 60º, § 2º DA LEI Nº 4.320/64 - FOPAG 2026 - EVENTO 011 - ADICIONAL DE"
    },
    {
@@ -36327,7 +36450,7 @@
     "documento": "03.563.335/0001-06",
     "empenhado": 229319.0,
     "liquidado": 182036.61,
-    "pago": 160779.89,
+    "pago": 182036.61,
     "descricao": "EMPENHO ESTIMATIVO QUE SE FAZ VISANDO A GARANTIA DE RESERVA ORÇAMENTÁRIA PARA DESPESAS DE CARÁTER CONTINUADO, EM ATENÇÃO AO ARTIGO 60º, § 2º DA LEI Nº 4.320/64 - FOPAG 2026 - EVENTO 010 - ADICIONAL DE"
    },
    {
@@ -36800,7 +36923,7 @@
     "documento": "28.121.083/0001-96",
     "empenhado": 343536.0,
     "liquidado": 294127.2,
-    "pago": 271646.4,
+    "pago": 294127.2,
     "descricao": "Valor que se empenha conforme Pedido gerado a partir do resultado da Licitação: 000093/22 - Ano Mod.: 2022 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 40 - Mod. Formatada: 40 - Prestação de serviços de"
    },
    {
@@ -36943,7 +37066,7 @@
     "documento": "715.XXX.XXX-72",
     "empenhado": 2078.04,
     "liquidado": 2078.04,
-    "pago": 1707.98,
+    "pago": 2078.04,
     "descricao": "Valor que se empenha conforme Pedido gerado a partir do resultado da Licitação: 000042/22 - Ano Mod.: 2022 - Modalidade: DISPENSA - Nº Mod.: 11 - Mod. Formatada: 11 - Locação de um imóvel para a insta"
    },
    {
@@ -38196,8 +38319,8 @@
     "fornecedor": "CAIXA ECONOMICA FEDERAL",
     "documento": "00.360.305/4730-02",
     "empenhado": 88000.0,
-    "liquidado": 86047.23,
-    "pago": 86047.23,
+    "liquidado": 87000.0,
+    "pago": 87000.0,
     "descricao": "VALOR QUE SE EMPENHA, POR ESTIMATIVA, VISANDO GARANTIR A RESERVA ORÇAMENTÁRIA DE DESPESAS DE CARATER CONTINUO DA ADMINISTRAÇÃO PÚBLICA, CONFORME PREVISTO NO § 2º DO ART. 60º DA LEI Nº 4.320/64 - TARIF"
    },
    {
@@ -40306,11 +40429,11 @@
  "outrasEntidadesExecutivo": {
   "2": {
    "nome": "FUNDO MUNICIPAL DE ASSISTENCIA SOCIAL DE APARECIDA",
-   "empenhos": 1054,
+   "empenhos": 1074,
    "empenhadoPorNaturezaMes": {
     "319004": {
      "09": 45000.0,
-     "12": 16000.0
+     "12": 15670.9
     },
     "319011": {
      "01": 4757769.87,
@@ -40324,7 +40447,7 @@
      "09": -509572.81,
      "10": 0.0,
      "11": -900.0,
-     "12": -45465.07
+     "12": -49367.75
     },
     "319013": {
      "01": 229500.0,
@@ -40341,7 +40464,7 @@
     "319113": {
      "01": 442000.0,
      "09": 188300.0,
-     "12": -16000.0
+     "12": -91000.0
     },
     "335043": {
      "01": 1306070.02,
@@ -40413,7 +40536,7 @@
      "09": 8990.02,
      "10": 4888.2,
      "11": -27094.25,
-     "12": -23977.21
+     "12": -38843.05
     },
     "339046": {
      "01": 635.04,
@@ -40439,7 +40562,7 @@
      "09": 2400.0,
      "10": 3600.0,
      "11": 3950.0,
-     "12": 1650.0
+     "12": 1755.21
     },
     "339092": {
      "01": 10035.8
@@ -40463,7 +40586,7 @@
   },
   "5": {
    "nome": "FUNDO MUNICIPAL DE SAUDE",
-   "empenhos": 2314,
+   "empenhos": 2321,
    "empenhadoPorNaturezaMes": {
     "319011": {
      "01": 9481867.5,
@@ -40499,7 +40622,7 @@
      "01": 1700000.0,
      "09": 304400.0,
      "11": -7937.31,
-     "12": -14146.1
+     "12": -19283.66
     },
     "335043": {
      "01": 540682.44,
