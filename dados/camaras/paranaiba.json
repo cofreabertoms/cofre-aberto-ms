@@ -1,7 +1,7 @@
 {
   "cidade": "Paranaíba",
-  "ultimaAtualizacao": "2026-12-11T00:37:30",
-  "fonte": "Portal Transparência Fiorilli (45.184.83.32:8079) — Dados Abertos — 2026-12-11T00:37:30",
+  "ultimaAtualizacao": "2026-12-12T00:37:34",
+  "fonte": "Portal Transparência Fiorilli (45.184.83.32:8079) — Dados Abertos — 2026-12-12T00:37:34",
   "sistema": "Fiorilli SCPI 9.0",
   "portalOficial": "https://cmparanaiba.ms.gov.br/",
   "temDadosFinanceiros": true,
@@ -1046,8 +1046,8 @@
     }
   ],
   "despesasInstitucionais": {
-    "totalGeral": 11549262.73,
-    "totalNotas": 397,
+    "totalGeral": 11549442.98,
+    "totalNotas": 401,
     "entidadeNosRegistros": [
       "CÂMARA MUNICIPAL DE PARANAÍBA - MS"
     ],
@@ -1055,7 +1055,7 @@
       "Vencimentos e Vantagens Fixas — Pessoal Civil": 7263735.8,
       "Obrigações Patronais": 1374706.03,
       "Diárias — Civil": 973011.62,
-      "Outros Serviços de Terceiros — Pessoa Jurídica": 939029.37,
+      "Outros Serviços de Terceiros — Pessoa Jurídica": 939209.62,
       "Serviços de Consultoria": 756510.27,
       "Despesas de Exercícios Anteriores": 110881.35,
       "Material de Consumo": 68670.38,
@@ -2657,12 +2657,12 @@
         "fornecedor": "BANCO DO BRASIL SA",
         "cnpj": "00.000.000/0484-70",
         "categoria": "Outros Serviços de Terceiros — Pessoa Jurídica",
-        "valor": 5157.56,
+        "valor": 5337.81,
         "descricao": "REFERE-SE À EMPENHO ESTIMATIVO PARA SERVIÇOS BANCÁRIOS - TARIFAS.",
         "empenho": "12",
         "elemento": "39",
         "natureza": "339039",
-        "pago": 5157.56,
+        "pago": 5337.81,
         "empenhado": 7000.0
       },
       {
@@ -5838,6 +5838,19 @@
         "empenhado": -75.87
       },
       {
+        "data": "2026-12-11",
+        "fornecedor": "INSTITUTO DE PREV. SERV. DO MUNIC. PBA-PREVIM",
+        "cnpj": "04.925.862/0001-86",
+        "categoria": "Obrigações Patronais",
+        "valor": 0.0,
+        "descricao": "ANULAÇÃO DE SALDO EMPENHO ESTIMATIVO.(EMPENHO ESTIMATIVO DE CONTRIBUIÇÃO PREVIDENCIÁRIA PATRONAL DOS SERVIDORES EFETIVOS PARA O RPPS EXERCICIO DE 2026).",
+        "empenho": "4",
+        "elemento": "13",
+        "natureza": "319113",
+        "pago": 0.0,
+        "empenhado": -21532.03
+      },
+      {
         "data": "2026-06-17",
         "fornecedor": "CAMARA MUNICIPAL DE PARANAIBA",
         "cnpj": "03.629.284/0001-78",
@@ -6226,12 +6239,51 @@
         "natureza": "339040",
         "pago": 0.0,
         "empenhado": 398.0
+      },
+      {
+        "data": "2026-12-11",
+        "fornecedor": "TRIART COMUNICACAO E MARKETING LTDA",
+        "cnpj": "31.909.684/0001-72",
+        "categoria": "Outros Serviços de Terceiros — Pessoa Jurídica",
+        "valor": 0.0,
+        "descricao": "REFERE-SE À EMPENHO PARA CONTRATAÇÃO DE EMPRESA ESPECIALIZADA EM SERVIÇOS DE PUBLICIDADE POR INTERMÉDIO DE AGÊNCIA DE PROPAGANDA, COMPREENDENDO PLANEJAMENTO, CRIAÇÃO, PRODUÇÃO E INTERMEDIAÇÃO NA VEICU",
+        "empenho": "383",
+        "elemento": "39",
+        "natureza": "339039",
+        "pago": 0.0,
+        "empenhado": 96561.29
+      },
+      {
+        "data": "2026-12-11",
+        "fornecedor": "INSTITUTO DE PREV. SERV. DO MUNIC. PBA-PREVIM",
+        "cnpj": "04.925.862/0001-86",
+        "categoria": "Obrigações Patronais",
+        "valor": 0.0,
+        "descricao": "REFERE-SE À EMPENHO PARA PAGAMENTO DE CONTRIBUIÇÃO PREVIDENCIÁRIA PATRONAL DOS SERVIDORES EFETIVOS DO LEGISLATIVO MUNICIPAL, REFERENTE AO 13º SÁLARIO DE 2026.",
+        "empenho": "384",
+        "elemento": "13",
+        "natureza": "319113",
+        "pago": 0.0,
+        "empenhado": 40372.22
+      },
+      {
+        "data": "2026-12-11",
+        "fornecedor": "INSTITUTO NACIONAL DO SEGURO SOCIAL-INSS",
+        "cnpj": "29.979.036/0457-56",
+        "categoria": "Obrigações Patronais",
+        "valor": 0.0,
+        "descricao": "REFERE-SE À EMPENHO PARA PAGAMENTO DE CONTRIBUIÇÃO PREVIDENCIARIA PATRONAL DOS SERVIDORES COMISSIONADOS E ELETIVOS (VEREADORES) DO LEGISLATIVO MUNICIPAL, REFERENTE AO 13º SÁLARIO DE 2026.",
+        "empenho": "385",
+        "elemento": "13",
+        "natureza": "319013",
+        "pago": 0.0,
+        "empenhado": 80207.72
       }
     ]
   },
   "notaFinanceiro": "O endpoint de folha de pagamento (subsídio) está indisponível nesta câmara no momento (erro do lado deles). Os valores mostrados são apenas diárias pagas.",
   "naoVerificado": {
     "verbaIndenizatoria": "não verificado: no portal desta câmara não há empenho de indenização (elemento 3.3.90.93) pago a vereador; se a câmara paga verba indenizatória, ela não aparece separada por vereador",
-    "subsidio": "não verificado: a folha de pagamento (subsídio) não respondeu no portal de transparência da câmara (tentativa em 2026-12-11)"
+    "subsidio": "não verificado: a folha de pagamento (subsídio) não respondeu no portal de transparência da câmara (tentativa em 2026-12-12)"
   }
 }
