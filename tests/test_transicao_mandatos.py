@@ -9,7 +9,7 @@ Regra: as notas e os gastos de TODOS que exerceram mandato no ano ficam no site,
   - gerar_historico.py: o histórico do ano tem todos que exerceram (federais pelo arquivo anual; senadores pela lista
     das legislaturas do ano).
 """
-import json, sys, tempfile
+import json, re, sys, tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -153,6 +153,40 @@ lista = gh.senadores_lista_ms(2026, get=lambda url: {"ListaParlamentarLegislatur
 hs = gh.senadores_ms(notas=NS, atuais=[{"id": 200, "nome": "Novo B"}], lista=lista)
 check(set(hs) == {"100", "200"} and hs["100"].get("exerceuNoAno") and hs["100"]["mensal"][0] == 70.0,
       "histórico: senador de MS que saiu entra pela lista da legislatura (o de SP não)")
+
+# ---------- item 2 (12/12/2026): mandatos por legislatura, quem sai, quem entra ----------
+from datetime import date as _date  # noqa: E402
+import transicao_mandatos as tm  # noqa: E402
+check(tm.legislatura("federal", "2027-01-15").startswith("57ª") and tm.legislatura("federal", "2027-02-01").startswith("58ª")
+      and tm.legislatura("estadual", "2026-06-01") == "12ª (2023–2027)" and tm.legislatura("estadual", "2027-03-01") == "13ª (2027–2031)",
+      "item 2: legislatura pela data (janeiro ainda é da anterior)")
+lg = tm.gastos_por_legislatura("federal", {2027: [100] + [10] * 11})
+check(lg == [(2027, "57ª (2023–2027)", 100), (2027, "58ª (2027–2031)", 110)], f"item 2: gastos de 2027 separados por legislatura ({lg})")
+atuais = [{"grupo": "estadual", "nome": "Cel. David", "ms": True}, {"grupo": "federal", "nome": "Fulano Saindo", "ms": True},
+          {"grupo": "senador", "nome": "Senador De SP", "ms": False}]
+el = [{"nome": "Coronel David", "cargo": "Deputado Estadual"}, {"nome": "Beltrana Nova", "cargo": "Deputado Federal"},
+      {"nome": "Senador De SP", "cargo": "Senador"}, {"nome": "Governador X", "cargo": "Governador"}]
+re_, nv = tm.casar(atuais, el)
+check(("estadual", "Cel. David") in re_ and [x["nome"] for x in nv] == ["Beltrana Nova", "Senador De SP"],
+      "item 2: reeleito casado pelo apelido; novo sem página vira página de eleito; governador fora; senador de outro UF não casa")
+ms = [{"legislatura": "57ª", "inicio": "2023-02-01", "fim": "2027-01-31", "fimPrevisto": "2027-01-31", "situacao": "em exercício"}]
+saindo = {"grupo": "federal", "nome": "Fulano Saindo", "ms": True}
+check("Mandato até 31/01/2027" in tm.aviso(saindo, ms, None, _date(2026, 12, 12)), "item 2: antes da posse, quem sai vê 'mandato até 31/01/2027'")
+check("Mandato encerrado em 31/01/2027" in tm.aviso(saindo, ms, None, _date(2027, 2, 1)), "item 2: a partir de 01/02/2027, 'mandato encerrado em 31/01/2027'")
+check("Reeleito" in tm.aviso(saindo, ms, {"nome": "x"}, _date(2026, 12, 12)), "item 2: reeleito vê o novo mandato")
+check(tm.aviso(saindo, [{**ms[0], "fim": "2031-01-31", "fimPrevisto": "2031-01-31"}], None, _date(2026, 12, 12)) == "",
+      "item 2: mandato que vai até 2031 não ganha aviso")
+_esc = lambda t: str(t).replace("&", "&amp;").replace("<", "&lt;")
+_brl = lambda v: f"R$ {v:,.2f}"
+nova = {"nome": "Beltrana Nova", "cargo": "Deputado Federal", "partido": "XX", "situacao": "Eleito", "receitas": 1000.0, "despesas": 900.0,
+        "patrimonio": [{"ano": 2026, "cargo": "Deputado Federal", "patrimonio": 5000.0}],
+        "doadores": [{"nome": "PESSOA COMUM DOADORA", "valor": 300.0}],
+        "fornecedores": [{"cnpj": "11222333000181", "nome": "GRAFICA X LTDA", "valor": 200.0, "descricao": "Publicidade"},
+                         {"cnpj": "12345678909", "nome": "PESSOA FISICA FORNECEDORA", "valor": 50.0}]}
+h = tm.pagina_eleito(nova, {"pasta": "deputado-federal", "plural": "Deputados federais"}, "/deputado-federal/beltrana-nova/", _esc, _brl, str)
+check("Toma posse em 01/02/2027" in h and "PESSOA COMUM DOADORA" not in h and "PESSOA FISICA FORNECEDORA" not in h and "GRAFICA X LTDA" in h,
+      "item 2: página de quem entra — posse, sem nome de doador nem de fornecedor pessoa física")
+check(not re.search(r"ranking|posição|gastou|comparad|média dos", h, re.I), "item 2: página de quem entra sem ranking, comparação ou gasto")
 
 for m in oks:
     print("✓", m)
