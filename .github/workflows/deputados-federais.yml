@@ -81,7 +81,13 @@ jobs:
         if: steps.reserva.outputs.coletar != 'false'
         env:
           COLETA_SO: deputados-federais
-        run: python3 scripts/coletar_dados.py
+        # 12/12/2026: a saída vai também para um log local com horário — o registro do ICP roda dentro deste mesmo job
+        # (ainda em andamento, sem log na API) e lê este arquivo (REGISTRO_LOG_LOCAL)
+        run: |
+          set -o pipefail
+          L="$RUNNER_TEMP/coleta-deputados.log"
+          echo "$(date -u +%Y-%m-%dT%H:%M:%S.0000000Z) ##[group]Run python3 scripts/coletar_dados.py" > "$L"
+          python3 -u scripts/coletar_dados.py 2>&1 | while IFS= read -r l; do printf '%s\n' "$l"; printf '%s %s\n' "$(date -u +%Y-%m-%dT%H:%M:%S.0000000Z)" "$l" >> "$L"; done
 
       - name: Abrir o cofre dos dígitos de CPF (a auditoria cruza sócios e doadores; só em memória)
         if: steps.reserva.outputs.coletar != 'false'
@@ -118,6 +124,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REGISTRO_SO: deputados
+          REGISTRO_LOG_LOCAL: ${{ runner.temp }}/coleta-deputados.log
         run: |
           python3 scripts/registrar_execucao.py || echo "⚠️ registrar_execucao.py falhou — execução registrada como não verificada"
           python3 scripts/gerar_icp.py || echo "⚠️ gerar_icp.py falhou — índice anterior mantido"
