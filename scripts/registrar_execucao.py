@@ -311,7 +311,16 @@ def montar_registro(repo, run, get=http_get):
         nome = j.get("name")
         if nome not in JOB_BASES:
             continue
-        if j.get("conclusion") == "skipped":
+        local = os.environ.get("REGISTRO_LOG_LOCAL")
+        if j.get("status") != "completed" and str(run) == os.environ.get("GITHUB_RUN_ID") and local and os.path.exists(local):
+            # 12/12/2026: a coleta própria (deputados-federais.yml) registra a execução dentro do próprio job, que ainda está
+            # rodando — o GitHub não tem conclusão nem log dele. Vale o log local da coleta (com horário, gravado pelo
+            # workflow) e as etapas já concluídas: etapa que falhou = falha; nenhuma = job concluído até aqui.
+            with open(local, encoding="utf-8", errors="replace") as f:
+                texto, leitura, detalhe = f.read(), "ok", None
+            j = {**j, "status": "completed", "conclusion": "failure" if etapas(j)["falharam"] else "success",
+                 "completed_at": j.get("completed_at") or datetime.now(__import__("zoneinfo").ZoneInfo("UTC")).strftime("%Y-%m-%dT%H:%M:%SZ")}
+        elif j.get("conclusion") == "skipped":
             texto, leitura, detalhe = None, "sem_log", "job pulado"
         else:
             texto, leitura, detalhe = ler_log(repo, j["id"], get)
@@ -381,6 +390,10 @@ def main():
                 reg["basesDeOutraExecucao"][b] = origem.get(b) or str(ant.get("runId"))
     (DADOS / "icp_execucoes.json").write_text(json.dumps(reg, ensure_ascii=False, indent=1), encoding="utf-8")
     if so:
+        for linha_ant in reler_pendentes(repo, run, so):  # registros antigos feitos com o job ainda rodando (antes de 12/12)
+            with open(DADOS / "icp_execucoes_historico.jsonl", "a", encoding="utf-8") as h:
+                h.write(json.dumps(linha_ant, ensure_ascii=False) + "\n")
+            print(f"↻ execução {linha_ant['runId']} relida: " + ", ".join(f"{b} {e}" for b, e in linha_ant["bases"].items()))
         linha = {"runId": str(run), **lida, "bases": linha_bases, "coletaPropria": sorted(so)}
         with open(DADOS / "icp_execucoes_historico.jsonl", "a", encoding="utf-8") as h:
             h.write(json.dumps(linha, ensure_ascii=False) + "\n")
@@ -396,6 +409,34 @@ def main():
     icone = "✅" if reg["leitura"] == "ok" else "⚠️"
     print(f"{icone} execução {run} — leitura dos logs: {reg['leitura']}" + (f" ({reg.get('erroLeitura')})" if reg.get("erroLeitura") else "") + f" · {resumo}")
     return 0
+
+
+def reler_pendentes(repo, run, so, get=http_get, limite=10):
+    """Coletas próprias registradas com o job ainda rodando (sem fim, leitura indisponível, base em falha_execucao):
+    relê pela API agora que terminaram. O histórico só recebe acréscimo; o ICP usa o registro mais recente de cada execução."""
+    linhas = []
+    try:
+        with open(DADOS / "icp_execucoes_historico.jsonl", encoding="utf-8") as f:
+            for l in f:
+                try:
+                    linhas.append(json.loads(l))
+                except ValueError:
+                    pass
+    except OSError:
+        return []
+    ultimo = {}
+    for h in linhas:
+        ultimo[str(h.get("runId"))] = h
+    pend = [h for r, h in ultimo.items() if r != str(run) and set(h.get("coletaPropria") or []) == set(so) and h.get("fim") is None
+            and h.get("leitura") == "indisponivel" and set((h.get("bases") or {}).values()) <= {"falha_execucao", "leitura_indisponivel"}]
+    out = []
+    for h in pend[-limite:]:
+        reg = montar_registro(repo, h["runId"], get)
+        if reg.get("leitura") == "indisponivel" or not reg.get("fim"):
+            continue
+        out.append({"runId": str(h["runId"]), "inicio": reg.get("inicio"), "fim": reg.get("fim"), "leitura": reg.get("leitura"),
+                    "bases": {b: e for b, e in reg["bases"].items() if b in so}, "coletaPropria": sorted(so), "relido": True})
+    return out
 
 
 def comparar(repo, reg):

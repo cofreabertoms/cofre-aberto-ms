@@ -83,6 +83,43 @@ with tempfile.TemporaryDirectory() as tmp:
           and atual["basesDeOutraExecucao"]["deputados"] == "300", "meio do dia: só deputados muda no estado atual")
     check(hist[-1]["bases"] == {"deputados": "falha_execucao"} and hist[-1]["runId"] == "300", "meio do dia: linha do histórico só com deputados")
 
+# 12/12/2026: o registro roda dentro do próprio job (ainda em andamento): vale o log local, não "falha_execucao";
+# registros antigos feitos assim são relidos pela API depois que o job terminou (o histórico só recebe acréscimo)
+import importlib  # noqa: E402
+rx = importlib.reload(rx)
+with tempfile.TemporaryDirectory() as tmp:
+    rx.DADOS = Path(tmp)
+    ts = "2026-12-12T17:08:00.0000000Z"
+    log = "\n".join(f"{ts} {l}" for l in ["##[group]Run python3 scripts/coletar_dados.py", "Câmara dos Deputados: 8 deputados de MS",
+                                            "  notas: 1.234 lidas", "✅ deputados federais gravados", "fim"])
+    loc = Path(tmp) / "coleta.log"
+    loc.write_text(log, encoding="utf-8")
+    job = {"id": 1, "name": "coletar_deputados_federais", "status": "in_progress", "conclusion": None, "started_at": "2026-12-12T17:08:00Z",
+           "steps": [{"name": "Coletar os deputados federais", "conclusion": "success"}]}
+
+    def falso_get(url, *a, **k):
+        if url.endswith("/logs"):
+            return 200, log.encode(), None
+        if "/runs/400/" in url:
+            return 200, json.dumps({"total_count": 1, "jobs": [{**job, "status": "completed", "conclusion": "success",
+                                                                 "completed_at": "2026-12-11T17:20:00Z"}]}).encode(), None
+        return 200, json.dumps({"total_count": 1, "jobs": [job]}).encode(), None
+    os.environ.update({"GITHUB_RUN_ID": "500", "REGISTRO_LOG_LOCAL": str(loc)})
+    r = rx.montar_registro("x/y", "500", falso_get)
+    check(r["bases"].get("deputados") in ("sem_avisos", "com_avisos") and r["leitura"] == "ok",
+          f"registro com o job ainda rodando usa o log local (veio {r['bases'].get('deputados')}, leitura {r['leitura']})")
+    job["steps"].append({"name": "Proteger a publicação", "conclusion": "failure"})
+    r = rx.montar_registro("x/y", "500", falso_get)
+    check(r["bases"].get("deputados") == "falha_execucao", "etapa que falhou antes do registro continua sendo falha")
+    job["steps"].pop()
+    (rx.DADOS / "icp_execucoes_historico.jsonl").write_text(json.dumps({"runId": "400", "inicio": "x", "fim": None, "leitura": "indisponivel",
+                                                                         "bases": {"deputados": "falha_execucao"}, "coletaPropria": ["deputados"]}) + "\n")
+    os.environ.pop("REGISTRO_LOG_LOCAL")
+    rel = rx.reler_pendentes("x/y", "500", {"deputados"}, falso_get)
+    check(len(rel) == 1 and rel[0]["runId"] == "400" and rel[0]["bases"]["deputados"] in ("sem_avisos", "com_avisos") and rel[0].get("relido"),
+          f"registro antigo feito com o job rodando é relido pela API ({rel})")
+    os.environ.pop("GITHUB_RUN_ID", None)
+
 # Worker
 js = (ROOT / "infra/cloudflare-worker/disparo-coleta.js").read_text(encoding="utf-8")
 check('"7 17 * * *": { workflow: "deputados-federais.yml"' in js, "Worker: cron 7 17 * * * dispara deputados-federais.yml")
