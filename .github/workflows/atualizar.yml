@@ -115,6 +115,9 @@ jobs:
           COLETA_PULAR: deputados-federais   # coleta própria do meio do dia (deputados-federais.yml, 09/12/2026)
         run: python3 scripts/coletar_dados.py
 
+      - name: Mandatos por legislatura (Câmara, Senado e ALEMS) — transição de mandatos 2027
+        run: python3 scripts/coletar_mandatos.py || echo "⚠️ coletar_mandatos.py falhou — mandatos anteriores mantidos"
+
       - name: Histórico do ano que fechou (só na primeira coleta após a virada)
         run: python3 scripts/gerar_historico.py --se-faltar || echo "⚠️ histórico do ano anterior não gerado — tenta de novo amanhã"
 
