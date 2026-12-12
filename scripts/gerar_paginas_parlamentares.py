@@ -54,6 +54,10 @@ GRUPOS = {
 }
 
 
+import transicao_mandatos as tm  # noqa: E402  (transição de mandatos 2027, item 2)
+_TRANS = {"mandatos": None, "reeleitos": {}, "hist": None}
+
+
 def carregar(nome):
     try:
         return json.load(open(DADOS / nome, encoding="utf-8"))
@@ -565,6 +569,34 @@ def bloco_patrimonio(p):
             f"<a href='/cofre-aberto-ms.html#aba=eleicoes'>Ver todos no painel →</a></p>")
 
 
+def _mandatos_de(p):
+    if _TRANS["mandatos"] is None:
+        _TRANS["mandatos"] = (carregar("mandatos.json") or {}).get("pessoas") or {}
+    if not p.get("ms") or p["grupo"] not in ("federal", "senador", "estadual"):
+        return None
+    k = f"{p['grupo']}|{p['nome'] if p['grupo'] == 'estadual' else p.get('id')}"
+    return (_TRANS["mandatos"].get(k) or {}).get("mandatos")
+
+
+def _gastos_por_ano(p):
+    """{ano: 12 valores mensais}: ano anterior do histórico (historico_<ano>.json) e o ano atual (evolucao_mensal)."""
+    if _TRANS["hist"] is None:
+        _TRANS["hist"] = {}
+        for f in sorted(DADOS.glob("historico_*.json")):
+            h = carregar(f.name) or {}
+            if h.get("ano"):
+                _TRANS["hist"][h["ano"]] = h
+    chave = {"federal": "federaisMS", "senador": "senadoresMS", "estadual": "estaduais"}.get(p["grupo"])
+    out = {}
+    for ano, h in _TRANS["hist"].items():
+        x = (h.get(chave) or {}).get(str(p["nome"] if p["grupo"] == "estadual" else p.get("id")))
+        if x and any(x.get("mensal") or []):
+            out[ano] = x["mensal"]
+    if (p.get("evol") or {}).get("m") and any(p["evol"]["m"]):
+        out[ANO] = p["evol"]["m"]
+    return out
+
+
 CORRECOES = ROOT / "config" / "correcoes_paginas.json"
 
 
@@ -693,7 +725,7 @@ def pagina(p, irmaos):
     corpo = f"""<p class="breadcrumb"><a href="/">Início</a> / <a href="/{g['pasta']}/">{e(g['plural'])}</a> / {e(p['nome'])}</p>
 <article>
 <div class="perfil">{img_html}<div><h1>{e(p['nome'])}</h1>
-<div class="cargo">{e(cargo)} · {e(p['partido'] or 'sem partido')}{f" · {e(p['nomeCompleto'])}" if p.get('nomeCompleto') else ''}</div>{f"<div class='cargo'><b>Fora de exercício: {e(p['situacaoExercicio'])}</b></div>" if p.get('situacaoExercicio') else ''}{f"<div class='cargo'>⏳ Aguardando a fonte: {e(p['aguardandoFonte'])}. O total é a soma das notas publicadas.</div>" if p.get('aguardandoFonte') else ''}</div></div>
+<div class="cargo">{e(cargo)} · {e(p['partido'] or 'sem partido')}{f" · {e(p['nomeCompleto'])}" if p.get('nomeCompleto') else ''}</div>{f"<div class='cargo'><b>Fora de exercício: {e(p['situacaoExercicio'])}</b></div>" if p.get('situacaoExercicio') else ''}{f"<div class='cargo'>⏳ Aguardando a fonte: {e(p['aguardandoFonte'])}. O total é a soma das notas publicadas.</div>" if p.get('aguardandoFonte') else ''}{tm.aviso(p, _mandatos_de(p), _TRANS["reeleitos"].get((p["grupo"], p["nome"])), HOJE) if p.get("ms") and p["grupo"] in ("federal", "senador", "estadual") else ""}</div></div>
 <p><strong>{e(p['nome'])}</strong> gastou <strong>{brl(total)}</strong> de {e(g['cota'])} em {ANO}{f", registrados em <strong>{milhar(n)}</strong> notas fiscais" if n else ""}.{var_txt}</p>
 {nota_correcao(p)}<div class="resumo-grid">{resumo}</div>
 <div class="acoes">
@@ -708,6 +740,8 @@ def pagina(p, irmaos):
 {bloco_equipe(p)}
 {bloco_producao(p)}
 {bloco_emendas(p)}
+{tm.bloco_mandatos(_mandatos_de(p), _TRANS["reeleitos"].get((p["grupo"], p["nome"])), e) if p.get("ms") and p["grupo"] in ("federal", "senador", "estadual") else ""}
+{tm.bloco_gastos(p["grupo"], _gastos_por_ano(p), g["cota"], brl, e) if p.get("ms") and p["grupo"] in ("federal", "senador", "estadual") else ""}
 {bloco_patrimonio(p)}
 {bloco_votacoes(p)}
 {bloco_notas}
@@ -850,8 +884,25 @@ main{{max-width:640px;margin:0 auto;padding:48px 16px}}a{{color:#e0b84c}}h1{{fon
 """
 
 
+def pagina_eleito(el, slug_):
+    g = GRUPOS[el["grupo"]]
+    url = f"/{g['pasta']}/{slug_}/"
+    titulo = f"{el['nome']} ({el.get('partido') or 'sem partido'}), {el['cargo'].lower()} eleito(a) em 2026 por MS | Cofre Aberto MS"
+    desc = (f"{el['nome']} foi eleito(a) {el['cargo'].lower()} por MS em 2026 e toma posse em 01/02/2027. Partido, patrimônio declarado "
+            "e prestação de contas da campanha, segundo o TSE.")
+    jsonld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "Person", "name": el["nome"], "jobTitle": f"{el['cargo']} eleito(a) em 2026 (posse em 01/02/2027)", "url": SITE + url},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Início", "item": SITE + "/"},
+            {"@type": "ListItem", "position": 2, "name": g["plural"], "item": f"{SITE}/{g['pasta']}/"},
+            {"@type": "ListItem", "position": 3, "name": el["nome"], "item": SITE + url}]}]}
+    return url, cabecalho(titulo, desc, url, None, jsonld) + tm.pagina_eleito(el, g, url, e, brl, compacto) + RODAPE
+
+
 def main():
     lista = coleta()
+    eleitos = (carregar("eleicoes.json") or {}).get("eleitos2026") or []
+    _TRANS["reeleitos"], novos = tm.casar(lista, eleitos)
     por_grupo = {}
     for p in lista:
         chave = (p["grupo"], p["uf"] if p["grupo"] in ("federal", "senador") else "MS")
@@ -873,8 +924,27 @@ def main():
             continue  # o nome passou a ser de um deputado de MS
         validos.add(caminho.parent)
         escreve_se_mudou(caminho, pagina_outro_estado(d))
+    # quem toma posse em 01/02/2027 e ainda não tem página na casa: página só com dados do TSE (item 2 da transição)
+    novos_por_grupo, idx_novos = {}, {}
+    for el in novos:
+        sl = slug(el["nome"]) or "eleito"
+        caminho = ROOT / GRUPOS[el["grupo"]]["pasta"] / sl / "index.html"
+        if caminho.parent in validos:
+            sl = f"{sl}-eleito-2026"
+            caminho = ROOT / GRUPOS[el["grupo"]]["pasta"] / sl / "index.html"
+        validos.add(caminho.parent)
+        url, html = pagina_eleito(el, sl)
+        mudou += escreve_se_mudou(caminho, html)
+        novos_por_grupo.setdefault(el["grupo"], []).append((el, url))
+        idx_novos[f"eleito|{el['nome']}"] = url
     for grupo, g in GRUPOS.items():
-        escreve_se_mudou(ROOT / g["pasta"] / "index.html", indice(grupo, [p for p in lista if p["grupo"] == grupo]))
+        html_idx = indice(grupo, [p for p in lista if p["grupo"] == grupo])
+        if novos_por_grupo.get(grupo):
+            sec = ("<h2>Eleitos em 2026 que tomam posse em 01/02/2027</h2><ul>" + "".join(
+                f"<li><a href='{u}'>{e(el['nome'])}</a> ({e(el.get('partido') or 'sem partido')})</li>"
+                for el, u in sorted(novos_por_grupo[grupo], key=lambda t: t[0]["nome"])) + "</ul>")
+            html_idx = html_idx.replace("</article>", sec + "</article>", 1)
+        escreve_se_mudou(ROOT / g["pasta"] / "index.html", html_idx)
         # remove páginas de quem saiu (ex.: suplente que deixou o cargo)
         for d in (ROOT / g["pasta"]).iterdir():
             if d.is_dir() and d not in validos:
@@ -884,6 +954,7 @@ def main():
                 print(f"  removida página antiga: {d.relative_to(ROOT)}")
     # sitemap.xml: montado só por scripts/gerar_sitemap.py (passo final do robô), a partir de todas as páginas publicadas
     idx = {f"{p['grupo']}|{p['nome']}": p["url"] for p in lista}
+    idx.update(idx_novos)
     escreve_se_mudou(DADOS / "paginas_index.json", json.dumps(idx, ensure_ascii=False, separators=(",", ":")))
     print(f"✅ {len(lista)} páginas de parlamentares ({mudou} alteradas) + {len(GRUPOS)} índices")
 
