@@ -1,0 +1,41 @@
+name: TCE-MS — piloto de 30 dias (sem publicar)
+
+# Item 12 aprovado pelo dono em 13/12/2026: coleta o Diário Oficial Eletrônico do TCE-MS de 14/12/2026 a
+# 12/01/2027 e grava só metadados filtrados em piloto-tce-ms/ (fora de dados/ e do .github/site.txt — não vai
+# para o site). Sem ementa, sem nome de pessoa, sem CPF. Critério de avaliação em piloto-tce-ms/README.md.
+# Depois de 12/01/2027 o script para sozinho.
+on:
+  schedule:
+    - cron: '37 12 * * 1-5'   # 08h37 de Campo Grande, segunda a sexta
+  workflow_dispatch:
+
+concurrency:
+  group: tce-ms-piloto
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  piloto:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -q requests pypdf
+      - name: Coletar o DOE do TCE-MS (piloto, sem publicar)
+        run: python3 -u scripts/coletar_tce_ms_piloto.py
+      - name: Filtro do piloto (sem CPF, sem nome)
+        run: python3 tests/test_tce_ms_piloto.py
+      - name: Gravar só a área do piloto
+        run: |
+          git config user.name "Cofre Aberto Bot"
+          git config user.email "bot@cofreabertoms.com.br"
+          git add piloto-tce-ms/
+          git diff --staged --quiet && { echo "Sem mudanças"; exit 0; }
+          git commit -q -m "🤖 TCE-MS piloto (sem publicar): DOE de $(TZ=America/Campo_Grande date +'%d/%m/%Y')"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin main && exit 0; sleep $((i*15)); done
+          exit 1
