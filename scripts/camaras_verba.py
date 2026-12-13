@@ -11,7 +11,14 @@ da verba indenizatória.
 import re
 import unicodedata
 
-TEXTO_NOTAS = "o portal mostra o valor pago a cada vereador, mas não publica as notas fiscais"
+TEXTO_NOTAS = ("o portal mostra o valor pago a cada vereador, mas não publica as notas fiscais nem a prestação de contas "
+               "de cada um; quem quiser as notas pode pedir à câmara pela Lei de Acesso à Informação (e-SIC)")
+# 13/12/2026 (Aral Moreira, pergunta do dono): sem verba indenizatória separada por vereador, também não há nota
+# fiscal de vereador para mostrar — em Campo Grande as notas vêm dos PDFs de prestação de contas de cada vereador
+# (menu "Outros Documentos" do portal); onde esse documento não existe, fica "não verificado", com o caminho da LAI.
+TEXTO_NOTAS_SEM_VERBA = ("o portal da câmara não publica verba indenizatória nem notas fiscais separadas por vereador, "
+                         "e não há prestação de contas de cada vereador no portal; quem quiser as notas pode pedir à "
+                         "câmara pela Lei de Acesso à Informação (e-SIC)")
 TEXTO_SEM = ("não verificado: no portal desta câmara não há empenho de indenização (elemento 3.3.90.93) pago a vereador; "
              "se a câmara paga verba indenizatória, ela não aparece separada por vereador")
 
