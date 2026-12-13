@@ -172,8 +172,24 @@ def bloco_basico_pref(sl):
         h.append(f"<h3>Contratos no PNCP</h3><p class='aviso'><b>Não verificado:</b> {e(pf['erro'])}.</p>")
     else:
         ct = pf.get("contratos") or []
-        h.append(f"<h3>Contratos no PNCP</h3><p>{milhar(pf.get('totalContratos') or 0)} contratos publicados pela prefeitura no Portal Nacional de "
-                 f"Contratações Públicas desde 01/01/2025. Os mais recentes:</p>" + (tabela(["Assinatura", "Fornecedor", "Objeto", "#Valor", "Documento"], [
+        # 13/12/2026 (correção de erro nosso, só o texto — a coleta não muda nesta rodada): a página dizia
+        # "Os mais recentes", mas a coleta guarda até 30 contratos por prefeitura, lidos da primeira página da
+        # consulta ao PNCP de cada ano (2025 e 2026), que vem dos mais antigos para os mais novos
+        # (scripts/coletar_pncp_entes.py: limite=50 por janela, corte em 30). Contrato mais novo que não
+        # entrou nessa primeira página fica fora da lista; o texto declara o corte em vez de prometer o que
+        # a coleta não faz. Com total até o guardado, a lista é completa e "os mais recentes" é verdade.
+        total_pncp = pf.get("totalContratos") or 0
+        if ct and total_pncp > len(ct):
+            corte = (f"A lista abaixo não é a dos mais recentes: a coleta guarda até 30 contratos por prefeitura, lidos da "
+                     f"primeira página da consulta ao PNCP de cada ano (2025 e 2026), que vem dos mais antigos para os mais "
+                     f"novos; a página mostra {min(15, len(ct))} dos guardados, dos mais novos para os mais antigos. Contrato "
+                     f"mais novo que não entrou nessa primeira página fica fora da lista — todos estão no PNCP, no link abaixo:")
+        elif ct:
+            corte = "Os mais recentes:"
+        else:
+            corte = ""
+        h.append(f"<h3>Contratos no PNCP</h3><p>{milhar(total_pncp)} contratos publicados pela prefeitura no Portal Nacional de "
+                 f"Contratações Públicas desde 01/01/2025.{' ' + corte if corte else ''}</p>" + (tabela(["Assinatura", "Fornecedor", "Objeto", "#Valor", "Documento"], [
                      f"<tr><td>{data_br(x.get('assinatura'))}</td><td class='f'>{e(x.get('fornecedor') or '')}</td><td class='f'>{e((x.get('objeto') or '')[:160])}</td>"
                      f"<td class='num'>{brl(x.get('valor'))}</td><td>{('<a href=' + chr(39) + e(x['link']) + chr(39) + ' target=_blank rel=noopener>PNCP ↗</a>') if x.get('link') else '—'}</td></tr>"
                      for x in ct[:15]]) if ct else "")
