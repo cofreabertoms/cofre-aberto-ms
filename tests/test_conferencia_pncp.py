@@ -74,5 +74,13 @@ _gl = [m for m in _pn.values() if m["cidade"] == "Glória de Dourados"][0]
 check(not _gl["camara"].get("cnpj") and "problema na fonte" in _gl["camara"].get("motivo", ""),
       "Glória de Dourados: não verificado com o motivo (Poder Executivo na fonte)")
 
+# item 5: denominador de camaras-ms = despesas institucionais (empenhos), não diárias
+import gerar_monitoramento as _gm  # noqa: E402
+import gerar_icp as _gicp  # noqa: E402
+_reg = _gm.FONTES["camaras-ms"][7]()
+_rast = _gicp.EXTRA["camaras-ms"][2]()
+check(_reg == _rast[1] and _reg > 10000, f"camaras-ms: denominador = despesas institucionais ({_reg} empenhos)")
+check(_rast[0] <= _rast[1], f"camaras-ms: rastreabilidade pelo nº do empenho institucional ({_rast[0]} de {_rast[1]})")
+
 print(f"\n{'✅' if not erros else '❌'} conferência PNCP: {len(erros)} erro(s)")
 sys.exit(1 if erros else 0)
