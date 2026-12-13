@@ -35,7 +35,7 @@ def main():
         cts = sorted(cts, key=lambda c: c.get("assinatura") or "", reverse=True)
         # 0 contrato pode ser "não publica no PNCP" ou "o PNCP não respondeu": o cadastro do órgão e as licitações desempatam
         cad = pe.get(f"https://pncp.gov.br/api/pncp/v1/orgaos/{e['cnpj']}", {}, tent=3)
-        lic = pe.contratacoes(e["cnpj"], ate) if not cts else []
+        lic, _err_lic = pe.contratacoes(e["cnpj"], ate) if not cts else ([], None)
         out[e["slug"]] = {**e, "desde": pe.DESDE, "totalContratos": total, "lidos": len(cts), "contratos": cts[:60],
                           "cadastradaNoPncp": bool(cad and (cad.get("cnpj") or cad.get("razaoSocial"))), "licitacoes": len(lic),
                           "erro": err, "consultadoEm": agora_local().isoformat(timespec="seconds")}
