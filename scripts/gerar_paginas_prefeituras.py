@@ -199,6 +199,14 @@ def bloco_basico_pref(sl):
         _emp, _atu = cpncp.empenhos_do_portal("prefeitura", r.get("cidade"))
         _ind = cpncp.indicador_cidade("prefeitura", pn, _emp, _atu, HOJE)
         h.append(f"<p class='aviso'><b>Conferência com o PNCP (indicador à parte):</b> {e(cpncp.texto_indicador(_ind, milhar))}</p>")
+        if _ind.get("divergenciasProvadas"):
+            # 13/12/2026 (item 3 aprovado pelo dono): divergência provada = problema na fonte, visível, sem teto
+            h.append("<p class='aviso'><b>Problema na fonte — divergência provada entre o portal e o PNCP.</b> "
+                     "É o mesmo empenho nas duas publicações da própria prefeitura, com valores diferentes; o site "
+                     "mostra os dois números, sem dizer qual está certo (sinal de atenção). Não conta como registro "
+                     "conferido no ICP e não dispara o teto de divergência.</p>"
+                     + tabela(["Empenho", "Fornecedor", "#Valor no PNCP", "#Valor no portal", "Documento"],
+                              cpncp.linhas_divergencias(_ind, e, brl)))
     return "".join(h)
 
 

@@ -229,6 +229,13 @@ def bloco_pncp_camara(pn):
     _emp, _atu = cpncp.empenhos_do_portal("camara", pn.get("cidade"))
     _ind = cpncp.indicador_cidade("camara", pn, _emp, _atu, HOJE)
     h += f"<p class='aviso'><b>Conferência com o PNCP (indicador à parte):</b> {e(cpncp.texto_indicador(_ind, milhar))}</p>"
+    if _ind.get("divergenciasProvadas"):
+        h += ("<p class='aviso'><b>Problema na fonte — divergência provada entre o portal e o PNCP.</b> "
+              "É o mesmo empenho nas duas publicações da própria câmara, com valores diferentes; o site mostra os "
+              "dois números, sem dizer qual está certo (sinal de atenção). Não conta como registro conferido no ICP "
+              "e não dispara o teto de divergência.</p>"
+              + tabela(["Empenho", "Fornecedor", "#Valor no PNCP", "#Valor no portal", "Documento"],
+                       cpncp.linhas_divergencias(_ind, e, brl)))
     if lic:
         h += tabela(["Publicação", "Modalidade", "Objeto", "#Valor estimado", "Documento"], [
             f"<tr><td>{data_br(x.get('publicacao'))}</td><td>{e(x.get('modalidade') or '')}</td><td class='f'>{e((x.get('objeto') or '')[:160])}</td>"
