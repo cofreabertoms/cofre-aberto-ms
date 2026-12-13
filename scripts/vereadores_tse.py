@@ -118,7 +118,10 @@ def _exercicio(v):
 def e_vereador(v, cidade):
     if v.get("exVereador"):
         return _encerrado(v.get("nome"), cidade) is not None
-    return situacao_tse(v.get("nome"), cidade) is not None and _exercicio(v)
+    # nome parlamentar ou nome civil (SAPL traz os dois; ex.: "Professor Luciano Leal" ×
+    # nome civil LUCIANO LEAL DE SOUSA no TSE) — qualquer um confirmado vale
+    return (situacao_tse(v.get("nome"), cidade) is not None
+            or situacao_tse(v.get("nomeCompleto"), cidade) is not None) and _exercicio(v)
 
 
 def _juntar(a, b, ano):
