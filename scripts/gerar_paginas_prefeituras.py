@@ -181,6 +181,61 @@ def bloco_basico_pref(sl):
     return "".join(h)
 
 
+def bloco_notas(d):
+    """13/12/2026 (pedido do dono, a partir de Aral Moreira): notas fiscais das liquidações por fornecedor, itemizadas,
+    com a conferência notas × liquidações e as divergências à vista (scripts/prefeituras_notas.py)."""
+    nf = d.get("notasFiscais") or {}
+    lista = nf.get("lista") or []
+    if not lista:
+        return ""
+    import prefeituras_notas as pnotas
+    cob, divs = nf.get("cobertura") or {}, nf.get("divergencias") or []
+    pct = lambda v: (f"{v * 100:.1f}%".replace(".", ",") if isinstance(v, (int, float)) else "—")  # noqa: E731
+    h = [f"<h2>Notas fiscais por fornecedor em {ANO}</h2><p>O portal da prefeitura vincula notas fiscais às liquidações dos empenhos. "
+         f"Foram coletadas <b>{milhar(nf.get('quantidade') or 0)} notas</b>, somando <b>{brl(nf.get('total'))}</b>, de todas as entidades do "
+         f"Executivo no portal (prefeitura e fundos). É {pct(cob.get('notasSobreLiquidado'))} do liquidado ({brl(cob.get('liquidadoEntidades'))}) "
+         f"e {pct(cob.get('notasSobrePago'))} do pago ({brl(cob.get('pagoEntidades'))}) dessas entidades: folha, encargos, diárias, sentenças e "
+         "transferências normalmente não têm nota fiscal vinculada, então a soma das notas não é o gasto inteiro. "
+         f"Dos {milhar(cob.get('empenhosLiquidadosConsultados') or 0)} empenhos liquidados consultados, "
+         f"{milhar(cob.get('empenhosComNota') or 0)} têm nota vinculada.</p>"]
+    ents = nf.get("entidades") or []
+    if len(ents) > 1:
+        h.append(tabela(["Entidade", "#Empenhos liquidados", "#Com nota", "#Notas", "#Total das notas", "#Liquidado"], [
+            f"<tr><td>{e(x.get('nome') or '')}</td><td class='num'>{milhar(x.get('empenhosLiquidados') or 0)}</td>"
+            f"<td class='num'>{milhar(x.get('empenhosComNota') or 0)}</td><td class='num'>{milhar(x.get('notas') or 0)}</td>"
+            f"<td class='num'>{brl(x.get('totalNotas'))}</td><td class='num'>{brl(x.get('liquidado'))}</td></tr>" for x in ents]))
+    forn = pnotas.por_fornecedor(lista)
+    h.append("<h3>Maiores fornecedores em notas fiscais</h3>" + barras([(f, tot) for f, _doc, _q, tot, _ns in forn[:10]]))
+    if divs:
+        h.append(f"<p class='aviso'><b>Sinal de atenção — divergência entre notas e liquidações.</b> Em {milhar(len(divs))} empenho(s), a soma das "
+                 "notas vinculadas difere da soma das liquidações (ou a consulta não respondeu). O site mostra os dois números, sem dizer qual "
+                 "está certo; pode ser nota lançada a mais ou a menos no portal, liquidação sem a nota vinculada ou erro nosso de leitura.</p>"
+                 + tabela(["Entidade", "Empenho", "Fornecedor", "#Soma das notas", "#Soma das liquidações", "#Liquidado (listagem)", "Motivo"], [
+                     f"<tr><td>{e(x.get('entidade') or '')}</td><td>{e(x.get('empenho') or '')}/{e(x.get('tipo') or '')}</td>"
+                     f"<td class='f'>{e(sem_cpf(x.get('fornecedor')))}</td><td class='num'>{brl(x.get('somaNotas'))}</td>"
+                     f"<td class='num'>{brl(x.get('somaLiquidacoes'))}</td><td class='num'>{brl(x.get('liquidadoListagem'))}</td>"
+                     f"<td>{e(x.get('motivo') or '')}</td></tr>" for x in divs[:20]])
+                 + (f"<p class='nota-p'>Mostrando as 20 maiores de {milhar(len(divs))} divergências; todas estão no arquivo de dados da prefeitura.</p>"
+                    if len(divs) > 20 else ""))
+    base = nf.get("portalBase") or ""
+    def link_fonte(n):
+        if not base:
+            return "—"
+        u = pnotas.url_notas(base, nf.get("ano") or ANO, n.get("entidadeCodigo"), n.get("empenho"),
+                             n.get("tipoEmpenho") or "OR", n.get("liquidacao"))
+        return f"<a href='{e(u)}' target='_blank' rel='noopener'>portal ↗</a>"
+    h.append("<h3>Notas uma a uma, por fornecedor</h3><p>Clique no fornecedor para abrir as notas dele. A coluna \"Fonte\" abre a consulta "
+             "oficial do portal da prefeitura com as notas daquela liquidação.</p>")
+    for f, doc, q, tot, ns in forn:
+        linhas = [f"<tr><td>{data_br(n.get('data'))}</td><td>{e(n.get('nota') or '—')}</td><td class='num'>{brl(n.get('valor'))}</td>"
+                  f"<td>{e(n.get('entidade') or '')}</td><td>{e(n.get('empenho') or '')}/{e(n.get('tipoEmpenho') or '')} · liq. {e(n.get('liquidacao') or '')}</td>"
+                  f"<td>{link_fonte(n)}</td></tr>" for n in ns]
+        h.append(f"<details><summary>{e(sem_cpf(f))}" + (f" ({e(doc)})" if doc else "")
+                 + f" — {milhar(q)} nota(s), {brl(tot)}</summary>"
+                 + tabela(["Data", "Nota", "#Valor", "Entidade", "Empenho", "Fonte"], linhas) + "</details>")
+    return "".join(h)
+
+
 def _faq(sl, nome):
     cb = next((v for v in (jload(DADOS_P / "camada_basica.json").get("municipios") or {}).values() if _slug_fq(v.get("cidade") or "") == sl), None)
     pn = (jload(DADOS_P / "pncp_entes.json").get("municipios") or {}).get((cb or {}).get("ibge")) if cb else None
@@ -245,7 +300,7 @@ def pagina(sl, d, conf, rpps, st, analises):
                       "assim por 7 dias seguidos, passa a constar como fonte fora do ar. Os números abaixo são da última coleta que funcionou.</p>")
     nv = d.get("naoVerificado") or {}
     if nv:
-        rot = {"folha": "Folha de pagamento", "diarias": "Diárias", "despesas": "Despesas"}
+        rot = {"folha": "Folha de pagamento", "diarias": "Diárias", "despesas": "Despesas", "notasFiscais": "Notas fiscais"}
         blocos.append("<p class='aviso'><b>Não verificado</b><br>" + "<br>".join(
             f"{e(rot.get(k, k))}: {e(str(v).removeprefix('não verificado: '))}." for k, v in nv.items()) + "</p>")
     basico = bloco_basico_pref(sl)
@@ -286,6 +341,7 @@ def pagina(sl, d, conf, rpps, st, analises):
                 f"<tr><td>{data_br(x.get('data'))}</td><td class='f'>{e(sem_cpf(x.get('fornecedor')))}<small>{e(sem_cpf(x.get('descricao') or ''))[:140]}</small></td>"
                 f"<td>{e(ELEMENTO.get(str(x.get('natureza') or '')[4:6], ''))}</td><td class='num'>{brl(x.get('empenhado'))}</td><td class='num'>{brl(x.get('pago'))}</td></tr>"
                 for x in sorted(lst, key=lambda x: -(x.get("empenhado") or 0))[:20]]))
+    blocos.append(bloco_notas(d))
     dl = di.get("lista") or []
     if dl:  # 03/12/2026: somadas por cargo; nome só de prefeito e vice (o coletor não grava nome de servidor)
         por_cargo = {}

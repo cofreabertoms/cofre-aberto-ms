@@ -19,7 +19,10 @@ O que é gravado em dados/prefeituras/<cidade>.json:
   - diárias do ano: data, cargo e valor (nome do favorecido só de prefeito e vice; sem descrição, que traz nomes);
   - folha: SÓ TOTAIS por mês e por órgão (servidores, proventos, descontos), sem nome nem CPF de servidor. Exceção:
     prefeito e vice-prefeito (agentes políticos), com nome, cargo e valores do mês;
-  - "naoVerificado": o que a fonte não informa, com o motivo (folha vazia ou incompleta, diárias vazias).
+  - "naoVerificado": o que a fonte não informa, com o motivo (folha vazia ou incompleta, diárias vazias);
+  - "notasFiscais" (13/12/2026, só prefeituras com "notasFiscais": true na config; scripts/prefeituras_notas.py): notas
+    fiscais vinculadas às liquidações de todas as entidades do Executivo coletadas, por fornecedor, com a conferência
+    notas × liquidações empenho a empenho e as divergências registradas.
 Também grava dados/prefeituras_status.json (situação de cada prefeitura, regra de fonte fora do ar de 7 dias igual à das
 câmaras) e, para a conferência com o SICONFI, os totais por natureza das OUTRAS entidades do Executivo do mesmo portal
 (fundos etc.), só somas, sem registros.
@@ -127,7 +130,7 @@ def sem_cpf(t):
     return CPF_TXT.sub("[CPF omitido]", t or "")
 
 
-def gravar(cfg, cidade, cod, base, hoje, nomes, despesas, por_nat_mes, tot, diarias, folha, meses_vazios, agentes, outras, nv, avisos):
+def gravar(cfg, cidade, cod, base, hoje, nomes, despesas, por_nat_mes, tot, diarias, folha, meses_vazios, agentes, outras, nv, avisos, notas=None):
     host = base.split("//")[1].split("/")[0]
     data = {
         "cidade": cidade, "ibge": cfg["ibge"], "ultimaAtualizacao": hoje, "sistema": "Fiorilli SCPI",
@@ -141,6 +144,7 @@ def gravar(cfg, cidade, cod, base, hoje, nomes, despesas, por_nat_mes, tot, diar
         "diarias": {"total": round(sum(x["valor"] for x in diarias), 2), "quantidade": len(diarias), "lista": diarias},
         "folha": {"porMes": folha, "mesesSemPublicacao": meses_vazios, "prefeitoVice": agentes},
         "outrasEntidadesExecutivo": outras,
+        **({"notasFiscais": notas} if notas is not None else {}),
         "naoVerificado": nv,
         "avisos": avisos,
     }
@@ -238,7 +242,7 @@ def coletar_prefeitura(cfg):
 
     # 4) outras entidades do Executivo no mesmo portal: só totais por natureza (para a conferência com o SICONFI). Só com
     # tempo de sobra: o arquivo da prefeitura já está gravado antes (abaixo, gravar()).
-    outras = {}
+    outras, raw_outras = {}, {}
     gravar(cfg, cidade, cod, base, hoje, nomes, despesas, por_nat_mes, tot, diarias, folha, meses_vazios, agentes, outras, nv, avisos)
     vazios, falhas = 0, []
     # 03/12/2026: códigos até ENTIDADES_MAX (40); para depois de 10 códigos seguidos sem nada (a partir do 16)
@@ -276,6 +280,7 @@ def coletar_prefeitura(cfg):
                 pn[nat][d[5:7]] += valor(r.get("EMPENHADO"))
         outras[str(c)] = {"nome": nome[0] if nome else None, "empenhos": len(rr),
                           "empenhadoPorNaturezaMes": {k: {m: round(v, 2) for m, v in sorted(ms.items())} for k, ms in sorted(pn.items())}}
+        raw_outras[str(c)] = rr
 
     if falhas:
         avisos.append(f"outras entidades do Executivo não lidas: código(s) {', '.join(falhas)}")
@@ -292,8 +297,31 @@ def coletar_prefeitura(cfg):
             print(f"  ⚠️ {cidade}: entidade(s) com empenho na consolidada e não lidas: {'; '.join(faltam)}", flush=True)
     else:
         print(f"  ℹ️ {cidade}: sem tempo para a consulta consolidada; vale a leitura por código", flush=True)
-    gravar(cfg, cidade, cod, base, hoje, nomes, despesas, por_nat_mes, tot, diarias, folha, meses_vazios, agentes, outras, nv, avisos)
+    # 5) notas fiscais das liquidações, por fornecedor (13/12/2026, pedido do dono a partir de Aral Moreira): só nas
+    # prefeituras ligadas na config ("notasFiscais": true) — é empenho a empenho no portal e leva minutos; as demais
+    # entram quando o tempo de cada portal for medido. Entidade lida só pela consolidada (sem registros por código)
+    # fica de fora das notas, com aviso — nunca em silêncio.
+    notas = None
+    if cfg.get("notasFiscais"):
+        import prefeituras_notas as pnotas
+        entidades = [{"codigo": str(cod), "nome": nomes[0] if nomes else cidade, "registros": bons}]
+        for c, o in outras.items():
+            if c in raw_outras:
+                entidades.append({"codigo": c, "nome": o.get("nome") or f"entidade {c}", "registros": raw_outras[c]})
+            else:
+                avisos.append(f"notas fiscais: entidade {o.get('nome') or c} fora da coleta de notas (lida só pela consulta consolidada)")
+        try:
+            notas = pnotas.coletar_notas(base, ANO, entidades, get_json, valor, data_iso, natureza,
+                                         paralelo=int(os.environ.get("PREFEITURA_NOTAS_PARALELO", "12")),
+                                         log=lambda m: print(f"  {cidade}: {m}", flush=True))
+            notas["coletadoEm"] = hoje
+            if notas["divergencias"]:
+                avisos.append(f"notas fiscais: {len(notas['divergencias'])} empenho(s) com divergência entre notas e liquidações (visível na página)")
+        except Exception as e:
+            nv["notasFiscais"] = f"não verificado: a coleta das notas fiscais não terminou ({type(e).__name__}; tentativa em {hoje[:10]})"
+    gravar(cfg, cidade, cod, base, hoje, nomes, despesas, por_nat_mes, tot, diarias, folha, meses_vazios, agentes, outras, nv, avisos, notas)
     return {"status": "ok", "empenhos": len(despesas), "diarias": len(diarias), "mesesFolha": len(folha),
+            **({"notasFiscais": notas["quantidade"]} if notas else {}),
             "naoVerificado": sorted(nv), "avisos": avisos}
 
 
