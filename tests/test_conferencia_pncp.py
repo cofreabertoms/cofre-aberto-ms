@@ -62,5 +62,17 @@ check("Problema na fonte" in pag and "R$ 414,00" in pag and "R$ 41.400,00" in pa
       and "R$ 3.395,00" in pag and "R$ 1.099,90" in pag,
       "página de São Gabriel do Oeste mostra os 2 casos como problema na fonte, com os dois valores")
 
+# item 4: CNPJ das câmaras confirmado um a um (config) — 44 das 45 que faltavam; Glória de Dourados fora
+import json as _json
+_cfg = _json.load(open(ROOT / "config" / "camaras_cnpj_pncp.json", encoding="utf-8"))["camaras"]
+check(len(_cfg) == 44 and "Glória de Dourados" not in _cfg and _cfg["Aral Moreira"]["cnpj"] == "03973104000170",
+      f"config de CNPJ confirmado: {len(_cfg)} câmaras, sem Glória de Dourados (problema na fonte)")
+_pn = _json.load(open(ROOT / "dados" / "pncp_entes.json", encoding="utf-8"))["municipios"]
+_com = [m for m in _pn.values() if (m.get("camara") or {}).get("cnpj")]
+check(len(_com) == 77, f"câmaras com CNPJ no PNCP: {len(_com)} de 78 (antes 33)")
+_gl = [m for m in _pn.values() if m["cidade"] == "Glória de Dourados"][0]
+check(not _gl["camara"].get("cnpj") and "problema na fonte" in _gl["camara"].get("motivo", ""),
+      "Glória de Dourados: não verificado com o motivo (Poder Executivo na fonte)")
+
 print(f"\n{'✅' if not erros else '❌'} conferência PNCP: {len(erros)} erro(s)")
 sys.exit(1 if erros else 0)

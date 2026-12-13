@@ -1,0 +1,402 @@
+{
+ "_doc": "CNPJs das câmaras municipais de MS confirmados um a um em 13/12/2026 (item 4 aprovado pelo dono): cadastro de órgãos do PNCP + Receita Federal (município, UF, situação ativa, natureza de Poder Legislativo Municipal); Ponta Porã também pelo site oficial, porque a razão social é só \"CAMARA MUNICIPAL\". A coleta (scripts/coletar_pncp_entes.py) lê daqui antes de buscar; câmara fora da lista continua \"não verificado\" até confirmar. Glória de Dourados ficou fora: PNCP e Receita classificam o órgão como Poder Executivo (problema na fonte).",
+ "camaras": {
+  "Anastácio": {
+   "cnpj": "15465149000113",
+   "nomeNoPncp": "ANASTACIO CAMARA MUNICIPAL",
+   "confirmadoEm": "2026-12-13",
+   "fontes": [
+    "cadastro de órgãos do PNCP (busca ampliada por nome)",
+    "Receita Federal (município, UF, ativa, Poder Legislativo Municipal)"
+   ]
+  },
+  "Anaurilândia": {
+   "cnpj": "15487960000103",
+   "nomeNoPncp": "CAMARA MUNICIPAL DE ANAURILANDIA",
+   "confirmadoEm": "2026-12-13",
+   "fontes": [
+    "cadastro de órgãos do PNCP (busca ampliada por nome)",
+    "Receita Federal (município, UF, ativa, Poder Legislativo Municipal)"
+   ]
+  },
+  "Aparecida do Taboado": {
+   "cnpj": "15386444000184",
+   "nomeNoPncp": "CAMARA MUNICIPAL DE APARECIDA DO TABOADO/MS",
+   "confirmadoEm": "2026-12-13",
+   "fontes": [
+    "cadastro de órgãos do PNCP (busca ampliada por nome)",
+    "Receita Federal (município, UF, ativa, Poder Legislativo Municipal)"
+   ]
+  },
+  "Aquidauana": {
+   "cnpj": "15388606000113",
+   "nomeNoPncp": "AQUIDAUANA CAMARA MUNICIPAL",
+   "confirmadoEm": "2026-12-13",
+   "fontes": [
+    "cadastro de órgãos do PNCP (busca ampliada por nome)",
+    "Receita Federal (município, UF, ativa, Poder Legislativo Municipal)"
+   ]
+  },
+  "Aral Moreira": {
+   "cnpj": "03973104000170",
+   "nomeNoPncp": "CAMARA MUNICIPAL DE ARAL MOREIRA",
+   "confirmadoEm": "2026-12-13",
+   "fontes": [
+    "cadastro de órgãos do PNCP (busca ampliada por nome)",
+    "Receita Federal (município, UF, ativa, Poder Legislativo Municipal)"
+   ]
+  },
+  "Batayporã": {
+   "cnpj": "01676115000163",
+   "nomeNoPncp": "CAMARA MUNICIPAL DE BATAYPORA",
+   "confirmadoEm": "2026-12-13",
+   "fontes": [
+    "cadastro de órgãos do PNCP (busca ampliada por nome)",
+    "Receita Federal (município, UF, ativa, Poder Legislativo Municipal)"
+   ]
+  },
+  "Bodoquena": {
+   "cnpj": "15465164000161",
+   "nomeNoPncp": "CAMARA MUNICIPAL DE BODOQUENA",
+   "confirmadoEm": "2026-12-13",
+   "fontes": [
+    "cadastro de órgãos do PNCP (busca ampliada por nome)",
+    "Receita Federal (município, UF, ativa, Poder Legislativo Municipal)"
+   ]
+  },
+  "Brasilândia": {
+   "cnpj": "15410152000130",
+   "nomeNoPncp": "BRASILANDIA CAMARA MUNICIPAL",
+   "confirmadoEm": "2026-12-13",
+   "fontes": [
+    "cadastro de órgãos do PNCP (busca ampliada por nome)",
+    "Receita Federal (município, UF, ativa, Poder Legislativo Municipal)"
+   ]
+  },
+  "Camapuã": {
+   "cnpj": "03969995000191",
+   "nomeNoPncp": "CAMARA MUNICIPAL DE VEREADORES DE CAMAPUA",
+   "confirmadoEm": "2026-12-13",
+   "fontes": [
+    "cadastro de órgãos do PNCP (busca ampliada por nome)",
+    "Receita Federal (município, UF, ativa, Poder Legislativo Municipal)"
+   ]
+  },
+  "Cassilândia": {
+   "cnpj": "03334191000116",
+   "nomeNoPncp": "CAMARA MUNICIPAL DE CASSILANDIA - MS.",
+   "confirmadoEm": "2026-12-13",
+   "fontes": [
+    "cadastro de órgãos do PNCP (busca ampliada por nome)",
+    "Receita Federal (município, UF, ativa, Poder Legislativo Municipal)"
+   ]
+  },
+  "Chapadão do Sul": {
+   "cnpj": "05443531000172",
+   "nomeNoPncp": "CAMARA MUNICIPAL DE CHAPADAO DO SUL - MS",
+   "confirmadoEm": "2026-12-13",
+   "fontes": [
+    "cadastro de órgãos do PNCP (busca ampliada por nome)",
+    "Receita Federal (município, UF, ativa, Poder Legislativo Municipal)"
+   ]
+  },
+  "Corguinho": {
+   "cnpj": "37226594000163",
+   "nomeNoPncp": "CAMARA MUNICIPAL DE CORGUINHO",
+   "confirmadoEm": "2026-12-13",
+   "fontes": [
+    "cadastro de órgãos do PNCP (busca ampliada por nome)",
+    "Receita Federal (município, UF, ativa, Poder Legislativo Municipal)"
+   ]
+  },
+  "Coronel Sapucaia": {
+   "cnpj": "01989060000141",
+   "nomeNoPncp": "CAMARA DE VEREADORES DE CEL SAPUCAIA",
+   "confirmadoEm": "2026-12-13",
+   "fontes": [
+    "cadastro de órgãos do PNCP (busca ampliada por nome)",
+    "Receita Federal (município, UF, ativa, Poder Legislativo Municipal)"
+   ]
+  },
+  "Corumbá": {
+   "cnpj": "03561974000132",
+   "nomeNoPncp": "CORUMBA CAMARA MUNICIPAL",
+   "confirmadoEm": "2026-12-13",
+   "fontes": [
+    "cadastro de órgãos do PNCP (busca ampliada por nome)",
+    "Receita Federal (município, UF, ativa, Poder Legislativo Municipal)"
+   ]
+  },
+  "Costa Rica": {
+   "cnpj": "00991547000104",
+   "nomeNoPncp": "CAMARA MUNICIPAL DE VEREADORES DE COSTA RICA",
+   "confirmadoEm": "2026-12-13",
+   "fontes": [
+    "cadastro de órgãos do PNCP (busca ampliada por nome)",
+    "Receita Federal (município, UF, ativa, Poder Legislativo Municipal)"
+   ]
+  },
+  "Douradina": {
+   "cnpj": "00933705000161",
+   "nomeNoPncp": "CAMARA MUNICIPAL DE DOURADINA",
+   "confirmadoEm": "2026-12-13",
+   "fontes": [
+    "cadastro de órgãos do PNCP (busca ampliada por nome)",
+    "Receita Federal (município, UF, ativa, Poder Legislativo Municipal)"
+   ]
+  },
+  "Eldorado": {
+   "cnpj": "70524376000180",
+   "nomeNoPncp": "CAMARA MUNICIPAL ELDORADO",
+   "confirmadoEm": "2026-12-13",
+   "fontes": [
+    "cadastro de órgãos do PNCP (busca ampliada por nome)",
+    "Receita Federal (município, UF, ativa, Poder Legislativo Municipal)"
+   ]
+  },
+  "Figueirão": {
+   "cnpj": "07195961000148",
+   "nomeNoPncp": "CAMARA MUNICIPAL DE FIGUEIRAO - MS",
+   "confirmadoEm": "2026-12-13",
+   "fontes": [
+    "cadastro de órgãos do PNCP (busca ampliada por nome)",
+    "Receita Federal (município, UF, ativa, Poder Legislativo Municipal)"
+   ]
+  },
+  "Fátima do Sul": {
+   "cnpj": "03905072000176",
+   "nomeNoPncp": "FATIMA DO SUL CAMARA MUNICIPAL",
+   "confirmadoEm": "2026-12-13",
+   "fontes": [
+    "cadastro de órgãos do PNCP (busca ampliada por nome)",
+    "Receita Federal (município, UF, ativa, Poder Legislativo Municipal)"
+   ]
+  },
+  "Iguatemi": {
+   "cnpj": "15403017000167",
+   "nomeNoPncp": "IGUATEMI CAMARA MUNICIPAL",
+   "confirmadoEm": "2026-12-13",
+   "fontes": [
+    "cadastro de órgãos do PNCP (busca ampliada por nome)",
+    "Receita Federal (município, UF, ativa, Poder Legislativo Municipal)"
+   ]
+  },
+  "Japorã": {
+   "cnpj": "03674756000104",
+   "nomeNoPncp": "CAMARA MUNICIPAL DE JAPORA",
+   "confirmadoEm": "2026-12-13",
+   "fontes": [
+    "cadastro de órgãos do PNCP (busca ampliada por nome)",
+    "Receita Federal (município, UF, ativa, Poder Legislativo Municipal)"
+   ]
+  },
+  "Jaraguari": {
+   "cnpj": "02210819000109",
+   "nomeNoPncp": "CAMARA MUNICIPAL DE JARAGUARI - MS",
+   "confirmadoEm": "2026-12-13",
+   "fontes": [
+    "cadastro de órgãos do PNCP (busca ampliada por nome)",
+    "Receita Federal (município, UF, ativa, Poder Legislativo Municipal)"
+   ]
+  },
+  "Jardim": {
+   "cnpj": "01952654000188",
+   "nomeNoPncp": "CAMARA MUNICIPAL DE VEREADORES DE JARDIM-MS",
+   "confirmadoEm": "2026-12-13",
+   "fontes": [
+    "cadastro de órgãos do PNCP (busca ampliada por nome)",
+    "Receita Federal (município, UF, ativa, Poder Legislativo Municipal)"
+   ]
+  },
+  "Jateí": {
+   "cnpj": "03907789000157",
+   "nomeNoPncp": "JATEI CAMARA MUNICIPAL",
+   "confirmadoEm": "2026-12-13",
+   "fontes": [
+    "cadastro de órgãos do PNCP (busca ampliada por nome)",
+    "Receita Federal (município, UF, ativa, Poder Legislativo Municipal)"
+   ]
+  },
+  "Laguna Carapã": {
+   "cnpj": "01989839000167",
+   "nomeNoPncp": "CAMARA MUNICIPAL DE LAGUNA CARAPA MS",
+   "confirmadoEm": "2026-12-13",
+   "fontes": [
+    "cadastro de órgãos do PNCP (busca ampliada por nome)",
+    "Receita Federal (município, UF, ativa, Poder Legislativo Municipal)"
+   ]
+  },
+  "Miranda": {
+   "cnpj": "15465008000109",
+   "nomeNoPncp": "CAMARA MUNICIPAL DE MIRANDA",
+   "confirmadoEm": "2026-12-13",
+   "fontes": [
+    "cadastro de órgãos do PNCP (busca ampliada por nome)",
+    "Receita Federal (município, UF, ativa, Poder Legislativo Municipal)"
+   ]
+  },
+  "Mundo Novo": {
+   "cnpj": "02790838000151",
+   "nomeNoPncp": "CAMARA MUNICIPAL DE MUNDO NOVO - MS",
+   "confirmadoEm": "2026-12-13",
+   "fontes": [
+    "cadastro de órgãos do PNCP (busca ampliada por nome)",
+    "Receita Federal (município, UF, ativa, Poder Legislativo Municipal)"
+   ]
+  },
+  "Nioaque": {
+   "cnpj": "24665408000140",
+   "nomeNoPncp": "CAMARA MUNICIPAL DE NIOAQUE",
+   "confirmadoEm": "2026-12-13",
+   "fontes": [
+    "cadastro de órgãos do PNCP (busca ampliada por nome)",
+    "Receita Federal (município, UF, ativa, Poder Legislativo Municipal)"
+   ]
+  },
+  "Novo Horizonte do Sul": {
+   "cnpj": "36817559000156",
+   "nomeNoPncp": "CAMARA MUNICIPAL DE NOVO HORIZONTE DO SUL",
+   "confirmadoEm": "2026-12-13",
+   "fontes": [
+    "cadastro de órgãos do PNCP (busca ampliada por nome)",
+    "Receita Federal (município, UF, ativa, Poder Legislativo Municipal)"
+   ]
+  },
+  "Paranhos": {
+   "cnpj": "01998368000153",
+   "nomeNoPncp": "CAMARA MUNICIPAL DE PARANHOS",
+   "confirmadoEm": "2026-12-13",
+   "fontes": [
+    "cadastro de órgãos do PNCP (busca ampliada por nome)",
+    "Receita Federal (município, UF, ativa, Poder Legislativo Municipal)"
+   ]
+  },
+  "Paraíso das Águas": {
+   "cnpj": "17418878000144",
+   "nomeNoPncp": "CAMARA MUNICIPAL DE PARAISO DAS AGUAS",
+   "confirmadoEm": "2026-12-13",
+   "fontes": [
+    "cadastro de órgãos do PNCP (busca ampliada por nome)",
+    "Receita Federal (município, UF, ativa, Poder Legislativo Municipal)"
+   ]
+  },
+  "Pedro Gomes": {
+   "cnpj": "15570435000149",
+   "nomeNoPncp": "CAMARA MUNICIPAL DE PEDRO GOMES MS",
+   "confirmadoEm": "2026-12-13",
+   "fontes": [
+    "cadastro de órgãos do PNCP (busca ampliada por nome)",
+    "Receita Federal (município, UF, ativa, Poder Legislativo Municipal)"
+   ]
+  },
+  "Ponta Porã": {
+   "cnpj": "03569878000130",
+   "nomeNoPncp": "CAMARA MUNICIPAL",
+   "confirmadoEm": "2026-12-13",
+   "fontes": [
+    "site oficial da câmara (CNPJ no rodapé dos documentos oficiais)",
+    "Receita Federal (município, UF, ativa, Poder Legislativo Municipal)",
+    "cadastro de órgãos do PNCP pelo CNPJ (poder L, esfera M)"
+   ]
+  },
+  "Porto Murtinho": {
+   "cnpj": "03667466000133",
+   "nomeNoPncp": "PORTO MURTINHO CAMARA MUNICIPAL",
+   "confirmadoEm": "2026-12-13",
+   "fontes": [
+    "cadastro de órgãos do PNCP (busca ampliada por nome)",
+    "Receita Federal (município, UF, ativa, Poder Legislativo Municipal)"
+   ]
+  },
+  "Rio Negro": {
+   "cnpj": "33788423000177",
+   "nomeNoPncp": "CAMARA MUNICIPAL DE RIO NEGRO",
+   "confirmadoEm": "2026-12-13",
+   "fontes": [
+    "cadastro de órgãos do PNCP (busca ampliada por nome)",
+    "Receita Federal (município, UF, ativa, Poder Legislativo Municipal)"
+   ]
+  },
+  "Rio Verde de Mato Grosso": {
+   "cnpj": "03169774000139",
+   "nomeNoPncp": "CAMARA MUNICIPAL DE RIO VERDE DE MATO GROSSO - MS",
+   "confirmadoEm": "2026-12-13",
+   "fontes": [
+    "cadastro de órgãos do PNCP (busca ampliada por nome)",
+    "Receita Federal (município, UF, ativa, Poder Legislativo Municipal)"
+   ]
+  },
+  "Rochedo": {
+   "cnpj": "01105428000161",
+   "nomeNoPncp": "ROCHEDO CAMARA MUNICIPAL",
+   "confirmadoEm": "2026-12-13",
+   "fontes": [
+    "cadastro de órgãos do PNCP (busca ampliada por nome)",
+    "Receita Federal (município, UF, ativa, Poder Legislativo Municipal)"
+   ]
+  },
+  "Santa Rita do Pardo": {
+   "cnpj": "02293526000132",
+   "nomeNoPncp": "CAMARA MUNICIPAL DE SANTA RITA DO PARDO",
+   "confirmadoEm": "2026-12-13",
+   "fontes": [
+    "cadastro de órgãos do PNCP (busca ampliada por nome)",
+    "Receita Federal (município, UF, ativa, Poder Legislativo Municipal)"
+   ]
+  },
+  "Selvíria": {
+   "cnpj": "02039683000116",
+   "nomeNoPncp": "CAMARA MUNICIPAL DE SELVIRIA",
+   "confirmadoEm": "2026-12-13",
+   "fontes": [
+    "cadastro de órgãos do PNCP (busca ampliada por nome)",
+    "Receita Federal (município, UF, ativa, Poder Legislativo Municipal)"
+   ]
+  },
+  "Sete Quedas": {
+   "cnpj": "03699188000104",
+   "nomeNoPncp": "CAMARA MUNICIPAL DE SETE QUEDAS",
+   "confirmadoEm": "2026-12-13",
+   "fontes": [
+    "cadastro de órgãos do PNCP (busca ampliada por nome)",
+    "Receita Federal (município, UF, ativa, Poder Legislativo Municipal)"
+   ]
+  },
+  "Taquarussu": {
+   "cnpj": "15488133000126",
+   "nomeNoPncp": "CAMARA MUNICIPAL DE TAQUARUSSU",
+   "confirmadoEm": "2026-12-13",
+   "fontes": [
+    "cadastro de órgãos do PNCP (busca ampliada por nome)",
+    "Receita Federal (município, UF, ativa, Poder Legislativo Municipal)"
+   ]
+  },
+  "Três Lagoas": {
+   "cnpj": "15410145000138",
+   "nomeNoPncp": "TRES LAGOAS CAMARA MUNICIPAL",
+   "confirmadoEm": "2026-12-13",
+   "fontes": [
+    "cadastro de órgãos do PNCP (busca ampliada por nome)",
+    "Receita Federal (município, UF, ativa, Poder Legislativo Municipal)"
+   ]
+  },
+  "Vicentina": {
+   "cnpj": "24644544000154",
+   "nomeNoPncp": "CAMARA MUNICIPAL DE VICENTINA",
+   "confirmadoEm": "2026-12-13",
+   "fontes": [
+    "cadastro de órgãos do PNCP (busca ampliada por nome)",
+    "Receita Federal (município, UF, ativa, Poder Legislativo Municipal)"
+   ]
+  },
+  "Água Clara": {
+   "cnpj": "15410160000186",
+   "nomeNoPncp": "AGUA CLARA CAMARA MUNICIPAL",
+   "confirmadoEm": "2026-12-13",
+   "fontes": [
+    "cadastro de órgãos do PNCP (busca ampliada por nome)",
+    "Receita Federal (município, UF, ativa, Poder Legislativo Municipal)"
+   ]
+  }
+ }
+}
