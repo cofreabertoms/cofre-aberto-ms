@@ -725,6 +725,76 @@ def tema_advocacia_consultoria():
             "Advocacia, consultoria e assessoria no interior de MS", "".join(corpo))
 
 
+def tema_ranking_cidades():
+    """13/12/2026 (item 13 aprovado pelo dono): ranking entre cidades por critério separado."""
+    d = carregar("ranking_cidades.json")
+    if not d.get("prefeituraPorHabitante"):
+        return None
+    pref, cam = d["prefeituraPorHabitante"], d["camaraPorHabitante"]
+    lim, dia = d["limitesCamaras"], d["diariasPorVereador"]
+    ano_d = d.get("anoDiarias", ANO)
+
+    def tab_hab(lista, pasta, rotulo):
+        return tabela(["#", "Cidade", "#População (IBGE 2024)", "#Despesa 2025 (SICONFI)", "#Por habitante"],
+                      [f"<tr><td>{i + 1}</td><td><a href='/{pasta}/{x['slug']}/'>{e(x['cidade'])}</a></td>"
+                       f"<td class='num'>{milhar(x['populacao']) if x['populacao'] else 'não verificado'}</td>"
+                       f"<td class='num'>{brl(x['despesa2025']) if x['despesa2025'] else 'não verificado'}</td>"
+                       f"<td class='num'>{brl(x['porHabitante']) if x['porHabitante'] else 'não verificado'}</td></tr>"
+                       for i, x in enumerate(lista)])
+
+    rot_res = {"confere": "confere", "sinal": "sinal de atenção", "nao_verificado": "não verificado"}
+    corpo = [
+        "<p>Ranking entre as cidades de MS <b>por critério separado, sem nota única</b> somando tudo: cada "
+        "lista tem universo, ano e fonte escritos, e cidade sem dado aparece como <b>não verificado</b> no fim, "
+        "nunca zerada. Ranking é sinal de atenção para olhar, não nota de qualidade da gestão — cidade "
+        "pequena com receita própria alta, por exemplo, distorce o gasto por habitante, por isso a população "
+        "fica ao lado do valor.</p>",
+        kpis([(f"{brl(pref[0]['porHabitante'])}/hab", f"maior despesa de prefeitura: {pref[0]['cidade']} (2025)"),
+              (f"{brl(cam[0]['porHabitante'])}/hab", f"maior despesa de câmara: {cam[0]['cidade']} (2025)"),
+              (milhar(sum(1 for x in lim if x["resultado29A"] == "sinal")),
+               "câmaras acima do limite do art. 29-A (sinal)"),
+              (brl(dia[0]["porVereador"]), f"diárias por vereador: {dia[0]['cidade']} ({ano_d})")]),
+        f"<h2>Nível 1 — Despesa da prefeitura por habitante (2025)</h2><p>Despesa liquidada do Executivo "
+        f"(com os fundos) declarada ao Tesouro Nacional (SICONFI 2025) dividida pela população estimada do "
+        f"IBGE para 2024. Universo: {milhar(len(pref))} cidades.</p>" + tab_hab(pref, "prefeitura-municipal", "Prefeitura"),
+        f"<h2>Nível 1 — Despesa da câmara por habitante (2025)</h2><p>Mesma conta para o Legislativo "
+        f"(SICONFI 2025 ÷ IBGE 2024). Universo: {milhar(len(cam))} câmaras — Campo Grande fica fora, com "
+        "bases próprias.</p>" + tab_hab(cam, "camara-municipal", "Câmara"),
+        "<h2>Nível 1 — Limites constitucionais da câmara (2025)</h2><p>Uso do limite do art. 29-A da "
+        "Constituição (despesa total da câmara) e do art. 29-A, §1º (folha sobre o repasse), calculados do "
+        f"SICONFI 2025 e da população. Universo: {milhar(len(lim))} câmaras. Acima de 100% é sinal de "
+        "atenção, com a conta na página de cada câmara.</p>" + tabela(
+            ["#", "Câmara", "#Uso do limite 29-A", "Resultado", "#Folha/repasse (§1º)", "Resultado"],
+            [f"<tr><td>{i + 1}</td><td><a href='/camara-municipal/{x['slug']}/'>{e(x['cidade'])}</a></td>"
+             f"<td class='num'>{str(x['usoLimite29A']).replace('.', ',') + '%' if x['usoLimite29A'] is not None else 'não verificado'}</td>"
+             f"<td>{e(rot_res.get(x['resultado29A'], x['resultado29A'] or 'não verificado'))}</td>"
+             f"<td class='num'>{str(x['usoFolhaRepasse']).replace('.', ',') + '%' if x['usoFolhaRepasse'] is not None else 'não verificado'}</td>"
+             f"<td>{e(rot_res.get(x['resultadoFolha'], x['resultadoFolha'] or 'não verificado'))}</td></tr>"
+             for i, x in enumerate(lim)]),
+        f"<h2>Nível 2 — Diárias por vereador ({ano_d}, parcial)</h2><p>Só as {milhar(len(dia))} câmaras com "
+        "portal coletado — é ranking parcial e rotulado, não das 78. Câmara sem diária separada por vereador "
+        "na coleta entra como não verificado, nunca como \"gasta pouco\". A data da coleta fica ao lado "
+        "(câmara fora do ar congela na última coleta que funcionou).</p>" + tabela(
+            ["#", "Câmara", "#Vereadores", f"#Diárias {ano_d}", "#Por vereador", "Coletado em"],
+            [f"<tr><td>{i + 1}</td><td><a href='/camara-municipal/{x['slug']}/'>{e(x['cidade'])}</a></td>"
+             f"<td class='num'>{milhar(x['vereadores'])}</td>"
+             f"<td class='num'>{brl(x['totalDiarias']) if x['totalDiarias'] is not None else 'não verificado'}</td>"
+             f"<td class='num'>{brl(x['porVereador']) if x['porVereador'] is not None else 'não verificado'}</td>"
+             f"<td>{data_br(x.get('coletadoEm'))}</td></tr>" for i, x in enumerate(dia)]),
+        "<h2>O que não entra no ranking</h2><p>Subsídio de vereador: 64 das 78 câmaras estão não verificadas "
+        "neste critério, então rankear seria comparar o incomparável. Pago da prefeitura por habitante pelo "
+        "portal: a coleta detalhada é só da entidade principal, sem os fundos, e o recorte muda por cidade — "
+        "para gasto por habitante vale o SICONFI (nível 1), que cobre todas.</p>",
+        "<p class='nota'>Fontes: SICONFI/Tesouro Nacional (despesa 2025), IBGE (população estimada 2024), "
+        "limites calculados pelo site a partir dessas fontes e portais das câmaras coletadas (diárias). "
+        "Valores de 2025 fechados não se misturam com o ano parcial das diárias.</p>"]
+    titulo = f"Ranking das cidades de MS: despesa por habitante em 2025 ({pref[0]['cidade']} lidera) | Cofre Aberto MS"
+    desc = ("Despesa de prefeitura e de câmara por habitante (SICONFI 2025 ÷ IBGE 2024), limites "
+            "constitucionais das câmaras e diárias por vereador, por critério separado e sem nota única.")
+    return ("/ranking-das-cidades-ms/", titulo, desc,
+            "Ranking das cidades de MS por critério", "".join(corpo))
+
+
 def tema_shows():
     d = carregar("shows.json")
     if not d.get("shows"):
@@ -1269,7 +1339,7 @@ def perguntas_cidades():
 
 
 def main():
-    temas = [t for t in (tema_apoie(), tema_termometro(), tema_votacoes(), tema_governo(), tema_prefeitura(), tema_supersalarios(), tema_teto_stf(), tema_presidencia(), tema_auditoria(), tema_emendas(), tema_alertas_interior(), tema_advocacia_consultoria(), tema_shows(), tema_obras(), tema_publicidade(), tema_entidades(), tema_arrecadacao()) if t]
+    temas = [t for t in (tema_apoie(), tema_termometro(), tema_votacoes(), tema_governo(), tema_prefeitura(), tema_supersalarios(), tema_teto_stf(), tema_presidencia(), tema_auditoria(), tema_emendas(), tema_alertas_interior(), tema_advocacia_consultoria(), tema_ranking_cidades(), tema_shows(), tema_obras(), tema_publicidade(), tema_entidades(), tema_arrecadacao()) if t]
     pergs = perguntas()
     cidades = perguntas_cidades()  # 04/12/2026: vereador de cada cidade (só subsídio confirmado na folha)
     prefeitos = perguntas_prefeitos()  # 10/12/2026: prefeito de cada cidade do interior (folha da prefeitura)
