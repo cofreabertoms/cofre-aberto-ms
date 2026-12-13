@@ -357,23 +357,73 @@ def pagina(nome, sl, c, d, st=None):
             blocos.append("<h2>Vereadores</h2><p>O sistema desta câmara publica a lista de vereadores, mas não os valores pagos a cada um.</p>"
                           + tabela(["Vereador(a)", "Partido"], [f"<tr><td class='f'>{e(v['nome'])}</td><td>{e(v.get('partido') or '—')}</td></tr>"
                                                                  for v in sorted(ver, key=lambda v: v["nome"])]))
-        if vb:
-            # relatório oficial do próprio portal Fiorilli: "Despesas com Verbas Indenizatórias" (atalho público, sem login)
+        # 13/12/2026 (dono): despesas de cada vereador, como na Câmara de CG — ranking com o que o portal
+        # atribui à pessoa (favorecido = vereador), por categoria, com os empenhos um a um. O que o portal
+        # não separa por vereador (folha agregada, servidores, fornecedores) fica institucional, sem atribuição.
+        desp_v = cvb.despesas_por_vereador(d) if d else {}
+        if desp_v:
             portal_f = (((c or {}).get("portalTransparencia") or "") + "?AcessoIndividual=lnkDespesasVerbasIndenizatorias") if (c or {}).get("portalTransparencia") \
                 else (d or {}).get("portalOficial")
-            linhas_vb = []
-            for nome_v, x in sorted(vb.items(), key=lambda kv: -kv[1]["total"]):
-                emps = "".join(f"<li>{data_br(em.get('data'))} · {brl(em.get('valor'))}"
+            cats = [rot for rot in ("Diárias", "Verba indenizatória", "Passagens e locomoção")
+                    if rot == "Verba indenizatória" or any(rot in x["porCategoria"] for x in desp_v.values())]
+            outras = sorted({rot for x in desp_v.values() for rot in x["porCategoria"]} - set(cats))
+            sub_por_nome = {v["nome"]: v.get("subsidioMensal") for v in ver}
+            linhas_dv = []
+            for nome_v, x in sorted(desp_v.items(), key=lambda kv: (-kv[1]["total"], kv[0])):
+                emps = "".join(f"<li>{data_br(em.get('data'))} · {e(cvb.rotulo_categoria(em))} · {brl(em.get('valor'))}"
                                + (f" · empenho {e(em['empenho'])}" if em.get("empenho") else "")
-                               + f" — {e(sem_cpf((em.get('descricao') or '')[:160]))}</li>" for em in x["empenhos"][:24])
-                linhas_vb.append(f"<tr><td class='f'>{e(nome_v)}<details><summary>{len(x['empenhos'])} empenho(s)</summary><ul style='margin:6px 0 0 18px'>{emps}</ul></details></td>"
-                                 f"<td class='num'>{milhar(len(x['empenhos']))}</td><td class='num'>{brl(x['total'])}</td></tr>")
-            blocos.append(f"<h2>Verba indenizatória (ressarcimento) por vereador em {ano}</h2>"
-                          f"<p>Empenhos de indenização (elemento de despesa 3.3.90.93) pagos a cada vereador. <b>O portal mostra o valor pago a cada "
-                          f"vereador, mas não publica as notas fiscais.</b> O valor é o pago informado pelo portal ou, quando ele não traz o pago, o "
-                          f"empenhado; empenho anual \"por estimativa\" (de janeiro a dezembro) pode mostrar o valor reservado para o ano."
-                          + (f" <a href='{e(portal_f)}' target='_blank' rel='noopener'>Ver as verbas indenizatórias no portal de transparência da câmara ↗</a>" if portal_f else "")
-                          + "</p>" + tabela(["Vereador(a)", "#Empenhos", "#Total"], linhas_vb))
+                               + f" — {e(sem_cpf((em.get('descricao') or '')[:160]))}</li>" for em in x["empenhos"][:120])
+                meses = " · ".join(f"{m[5:]}/{m[:4]} {brl(v_)}" for m, v_ in x["porMes"].items())
+                det = (f"<details><summary>{len(x['empenhos'])} empenho(s) em {ano}</summary>"
+                       + (f"<p style='font-size:.82rem;margin:6px 0 0'>Por mês: {e(meses)}</p>" if meses else "")
+                       + f"<ul style='margin:6px 0 0 18px'>{emps}</ul>"
+                       + (f"<p style='font-size:.82rem'>Mostrando os 120 empenhos mais recentes de {len(x['empenhos'])}.</p>" if len(x["empenhos"]) > 120 else "")
+                       + "</details>")
+                cel = lambda rot: f"<td class='num'>{brl(x['porCategoria'][rot]) if x['porCategoria'].get(rot) else '—'}</td>"
+                sub_v = sub_por_nome.get(nome_v)
+                linhas_dv.append(f"<tr><td class='f'>{e(nome_v)}{det}</td>"
+                                 f"<td class='num'>{brl(sub_v) if sub_v else ('não verificado' if 'subsidio' in nv else '—')}</td>"
+                                 + "".join(cel(rot) for rot in cats)
+                                 + (f"<td class='num'>{brl(sum(x['porCategoria'].get(r) or 0 for r in outras)) if any(x['porCategoria'].get(r) for r in outras) else '—'}</td>" if outras else "")
+                                 + f"<td class='num'><b>{brl(x['total'])}</b></td></tr>")
+            cab_dv = (["Vereador(a)", "#Subsídio mensal"] + [f"#{r} {ano}" for r in cats]
+                      + ([f"#Outras despesas {ano}"] if outras else []) + [f"#Total {ano}"])
+            blocos.append(f"<h2>Despesas de cada vereador em {ano}</h2>"
+                          f"<p>Como na Câmara de Campo Grande: o que o portal de transparência atribui a cada vereador — empenhos em que o "
+                          f"favorecido é o próprio vereador, separados por tipo de despesa (diárias; verba indenizatória, elemento 3.3.90.93; "
+                          f"passagens), com os empenhos um a um. O valor é o pago informado pelo portal ou, quando ele não traz o pago, o empenhado; "
+                          f"empenho anual \"por estimativa\" (de janeiro a dezembro) pode mostrar o valor reservado para o ano. "
+                          f"<b>Não entra aqui</b> o que o portal não separa por vereador: a folha de pagamento agregada, os servidores e os gastos da "
+                          f"câmara como instituição, que ficam nos blocos abaixo, sem atribuição a ninguém."
+                          + (" <b>Verba indenizatória: o portal mostra o valor pago a cada vereador, mas não publica as notas fiscais.</b>" if vb else
+                             " <b>Verba indenizatória: não verificado</b> — não há empenho de indenização (elemento 3.3.90.93) pago a vereador neste portal; se a câmara paga verba indenizatória, ela não aparece separada por vereador.")
+                          + (f" Outras despesas: {e(', '.join(outras))}." if outras else "")
+                          + (f" <a href='{e(portal_f)}' target='_blank' rel='noopener'>Ver as verbas indenizatórias no portal de transparência da câmara ↗</a>" if vb and portal_f else "")
+                          + "</p>" + tabela(cab_dv, linhas_dv))
+            # divergência visível: a listagem de diárias do portal × os empenhos de diárias pagos
+            div_dia = []
+            for v in ver:
+                lst = v.get(f"totalDiarias{ano}") or 0
+                emp = (desp_v.get(v["nome"]) or {}).get("porCategoria", {}).get("Diárias") or 0
+                if lst and abs(lst - emp) > 0.01:
+                    div_dia.append(f"{v['nome']}: listagem de diárias {brl(lst)} × empenhos pagos {brl(emp)} (diferença de {brl(abs(lst - emp))})")
+            if div_dia:
+                blocos.append("<p class='aviso'><b>Sinal de atenção — divergência na fonte:</b> a listagem de diárias do portal e os empenhos "
+                              "de diárias pagos não somam o mesmo valor para " + e("; ".join(div_dia)) + ". Os dois números são do próprio portal "
+                              "e ficam visíveis: a tabela de vereadores usa a listagem de diárias; a de despesas de cada vereador usa os empenhos pagos.</p>")
+        folha_ag = cvb.folha_agregada(d) if d else {}
+        if folha_ag and not sub:
+            linhas_fa = []
+            for nome_f, x in sorted(folha_ag.items()):
+                ult = x.get("ultimoPago") or {}
+                linhas_fa.append(f"<tr><td class='f'>{e(nome_f.title())}</td><td class='num'>{brl(x['totalPago'])}</td>"
+                                 f"<td class='num'>{brl(ult.get('pago')) if ult.get('pago') else '—'}</td>"
+                                 f"<td>{e(ult['competencia'][5:] + '/' + ult['competencia'][:4]) if ult.get('competencia') else '—'}</td></tr>")
+            blocos.append(f"<h2>Folha de pagamento dos vereadores (agregada) em {ano}</h2>"
+                          f"<p>O portal empenha a folha em nome do conjunto, sem separar por vereador; por isso o subsídio de cada um fica "
+                          f"\"<b>não verificado</b>\" e nenhum valor da folha é atribuído a um vereador. Abaixo, o que o portal mostra: o total pago "
+                          f"no ano e o último mês pago de cada folha.</p>"
+                          + tabela(["Folha (como vem no portal)", f"#Pago em {ano}", "#Último mês pago", "Competência"], linhas_fa))
         dias = sorted(((x, v["nome"]) for v in ver for x in v.get("diarias") or [] if str(x.get("data", "")).startswith(str(ano))),
                       key=lambda t: t[0].get("data") or "", reverse=True)
         if dias:
