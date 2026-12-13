@@ -6,6 +6,12 @@ Camada básica (pedido do dono em 10/12/2026). Para cada município:
   <cidade>") e pela UF MS que o próprio PNCP devolve;
 - contratos publicados desde 01/01/2025 (consulta/v1/contratos) e, para as câmaras, as contratações publicadas
   (consulta/v1/contratacoes/publicacao), com o link do documento no PNCP.
+13/12/2026 (decisão do dono, item 1): sem corte de 30 contratos por prefeitura — grava TODOS os contratos que o
+PNCP declara desde 01/01/2025 (11.470 nas 79 prefeituras na leitura de 13/12), paginando de 500 em 500 (a API aceita
+e responde uma página dessas em ~20 s; com 50 por página seriam ~230 páginas só das prefeituras). O rodízio com
+limite de tempo continua: cidade que não couber fica para a próxima execução, com o dado anterior preservado e a
+coleta marcada como incompleta (coletaCompleta=false) — nunca como lista completa. Se a consulta de uma cidade
+falhar no meio, o bloco anterior daquela cidade é mantido e o erro fica registrado.
 Fornecedor pessoa física: só "pessoa física", sem nome e sem CPF. O PNCP oscila (504): novas tentativas com espera.
 Uso: python3 scripts/coletar_pncp_entes.py [--so cidade1,cidade2]
 """
@@ -71,8 +77,13 @@ def sem_cpf(t):
     return re.sub(r"\s{2,}", " ", re.sub(r"(?<!\d)\d{3}\.?\d{3}\.?\d{3}-?\d{2}(?!\d)", "", t or "")).strip(" -")
 
 
+PAGINA = 500  # 13/12/2026: maior página que a API de consulta aceita (testado ao vivo); menos pedidos, mesmo dado
+
+
 def contratos(cnpj, ate, limite=None):
-    """Contratos desde DESDE, em janelas de um ano (a API recusa período maior que 365 dias)."""
+    """Contratos desde DESDE, em janelas de um ano (a API recusa período maior que 365 dias). Sem limite (o padrão,
+    usado nas prefeituras e câmaras desde 13/12/2026) lê TODOS; o limite só continua para as estatais
+    (coletar_pncp_estatais.py), que é outra base e declara quantos leu."""
     out, total = [], 0
     for ini, fim in ((DESDE, "20251231"), ("20260101", ate)):
         o, t, err = _contratos(cnpj, ini, fim, limite)
@@ -86,7 +97,7 @@ def contratos(cnpj, ate, limite=None):
 def _contratos(cnpj, ini, fim, limite=None):
     out, pag, total = [], 1, None
     while True:
-        j = get(f"{API}/contratos", {"dataInicial": ini, "dataFinal": fim, "cnpjOrgao": cnpj, "pagina": pag, "tamanhoPagina": 50})
+        j = get(f"{API}/contratos", {"dataInicial": ini, "dataFinal": fim, "cnpjOrgao": cnpj, "pagina": pag, "tamanhoPagina": PAGINA})
         if j is None:
             return out, total, "o PNCP não respondeu"
         total = j.get("totalRegistros", total or 0)
@@ -113,7 +124,7 @@ def contratacoes(cnpj, ate):
         pag = 1
         while True:
             j = get(f"{API}/contratacoes/publicacao", {"dataInicial": ini, "dataFinal": fim, "codigoModalidadeContratacao": mod,
-                                                         "cnpj": cnpj, "pagina": pag, "tamanhoPagina": 50}, tent=3)
+                                                         "cnpj": cnpj, "pagina": pag, "tamanhoPagina": PAGINA}, tent=3)
             if not j:
                 break
             for c in j.get("data") or []:
@@ -127,6 +138,19 @@ def contratacoes(cnpj, ate):
                 break
             pag += 1
     return out
+
+
+def bloco_contratos(cnpj, lista, total, err, anterior=None):
+    """Bloco gravado de contratos de um ente. Coleta completa só sem erro e com todos os contratos que o PNCP
+    declarou (gravados >= total); com erro, mantém a lista anterior (dado válido preservado) e registra o erro —
+    a lista parcial da tentativa não substitui a anterior nem passa por completa."""
+    if err and anterior and anterior.get("contratos") is not None:
+        return {**anterior, "cnpj": cnpj, "erro": err, "coletaCompleta": False,
+                "contratosGravados": len(anterior.get("contratos") or [])}
+    ordenada = sorted(lista, key=lambda c: c.get("assinatura") or "", reverse=True)
+    return {"cnpj": cnpj, "totalContratos": total, "contratos": ordenada, "erro": err,
+            "contratosGravados": len(ordenada),
+            "coletaCompleta": bool(not err and total is not None and len(ordenada) >= total)}
 
 
 def main(args):
@@ -148,15 +172,15 @@ def main(args):
             print(f"⏸ tempo esgotado ({minutos:g} min): as próximas cidades ficam para a próxima execução", flush=True)
             break
         r = {"cidade": cidade, "ibge": e["ibge"], "consultadoEm": hoje().isoformat()}
-        pc, tot, err = contratos(e["cnpj"], ate, limite=50)
-        r["prefeitura"] = {"cnpj": e["cnpj"], "totalContratos": tot, "contratos": sorted(pc, key=lambda c: c.get("assinatura") or "", reverse=True)[:30],
-                           "erro": err}
+        anterior = ant.get(e["ibge"]) or {}
+        pc, tot, err = contratos(e["cnpj"], ate)
+        r["prefeitura"] = bloco_contratos(e["cnpj"], pc, tot, err, anterior.get("prefeitura"))
         if sa(cidade) != "CAMPO GRANDE":
             cc, nome = cnpj_camara(cidade, e["ibge"])
             if cc:
                 ct, totc, errc = contratos(cc, ate)
-                r["camara"] = {"cnpj": cc, "nomeNoPncp": nome, "totalContratos": totc, "contratos": ct, "erro": errc,
-                               "contratacoes": contratacoes(cc, ate)}
+                r["camara"] = {**bloco_contratos(cc, ct, totc, errc, anterior.get("camara")), "nomeNoPncp": nome,
+                               "contratacoes": contratacoes(cc, ate) if not errc else ((anterior.get("camara") or {}).get("contratacoes") or [])}
             else:
                 r["camara"] = {"cnpj": None, "motivo": "a câmara não foi encontrada no PNCP com o nome confirmado (sem publicação ou outro nome de órgão)"}
         out[e["ibge"]] = r
