@@ -24,6 +24,7 @@ from pathlib import Path
 
 from gerar_paginas_municipios import CSS_EXTRA, CSS_VOLTAR, barras, chave, tabela, voltar  # noqa: E402
 import faq_municipal  # noqa: E402  perguntas frequentes (11/12/2026)
+import conferencia_pncp as cpncp  # noqa: E402  indicador PNCP × portal, à parte (13/12/2026, item 2)
 from gerar_paginas_municipios import slug as _slug_fq  # noqa: E402
 from gerar_paginas_parlamentares import (ANO, DADOS, HOJE, ROOT, RODAPE, SITE, brl, cabecalho, compacto, data_br, e,  # noqa: E402
                                          escreve_se_mudou, milhar)
@@ -194,6 +195,10 @@ def bloco_basico_pref(sl):
                      f"<td class='num'>{brl(x.get('valor'))}</td><td>{('<a href=' + chr(39) + e(x['link']) + chr(39) + ' target=_blank rel=noopener>PNCP ↗</a>') if x.get('link') else '—'}</td></tr>"
                      for x in ct[:15]]) if ct else "")
                  + f"<p><a href='https://pncp.gov.br/app/contratos?q=&cnpjOrgao={e(pf.get('cnpj') or '')}' target='_blank' rel='noopener'>Todos os contratos no PNCP ↗</a></p>")
+        # 13/12/2026 (item 2 aprovado pelo dono): indicador à parte, visível por cidade, sem mudar a nota do ICP
+        _emp, _atu = cpncp.empenhos_do_portal("prefeitura", r.get("cidade"))
+        _ind = cpncp.indicador_cidade("prefeitura", pn, _emp, _atu, HOJE)
+        h.append(f"<p class='aviso'><b>Conferência com o PNCP (indicador à parte):</b> {e(cpncp.texto_indicador(_ind, milhar))}</p>")
     return "".join(h)
 
 

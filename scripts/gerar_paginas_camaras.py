@@ -15,6 +15,7 @@ CPF: nomes de fornecedor com sequência longa de dígitos (MEI traz o CPF na raz
 
 import json, re
 import camaras_verba as cvb
+import conferencia_pncp as cpncp  # noqa: E402  indicador PNCP × portal, à parte (13/12/2026, item 2)
 
 from gerar_paginas_municipios import (CSS_EXTRA, CSS_VOLTAR, barras, carregar, chave, slug, tabela,  # noqa: E402
                                       voltar)
@@ -224,6 +225,10 @@ def bloco_pncp_camara(pn):
             f"<tr><td>{data_br(x.get('assinatura'))}</td><td class='f'>{e(x.get('fornecedor') or '')}</td><td class='f'>{e((x.get('objeto') or '')[:160])}</td>"
             f"<td class='num'>{brl(x.get('valor'))}</td><td>{('<a href=' + chr(39) + e(x['link']) + chr(39) + ' target=_blank rel=noopener>PNCP ↗</a>') if x.get('link') else '—'}</td></tr>"
             for x in sorted(ct, key=lambda x: x.get("assinatura") or "", reverse=True)[:15]])
+    # 13/12/2026 (item 2 aprovado pelo dono): indicador à parte, visível por cidade, sem mudar a nota do ICP
+    _emp, _atu = cpncp.empenhos_do_portal("camara", pn.get("cidade"))
+    _ind = cpncp.indicador_cidade("camara", pn, _emp, _atu, HOJE)
+    h += f"<p class='aviso'><b>Conferência com o PNCP (indicador à parte):</b> {e(cpncp.texto_indicador(_ind, milhar))}</p>"
     if lic:
         h += tabela(["Publicação", "Modalidade", "Objeto", "#Valor estimado", "Documento"], [
             f"<tr><td>{data_br(x.get('publicacao'))}</td><td>{e(x.get('modalidade') or '')}</td><td class='f'>{e((x.get('objeto') or '')[:160])}</td>"
