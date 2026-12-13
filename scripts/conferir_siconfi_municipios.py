@@ -88,12 +88,18 @@ def ultimo_mes(ibge, ano, ate):
     return None, []
 
 
-def site_ate_mes(tipo, d, mes):
-    """Empenhado do portal por natureza, emitido até o mês (inclusive)."""
+def site_ate_mes(tipo, d, ano, mes):
+    """Empenhado do portal por natureza, emitido no ano conferido até o mês (inclusive).
+
+    13/12/2026 (correção de erro nosso): o filtro da câmara olhava só o mês, sem o ano — um empenho de
+    outro ano que ficasse no arquivo (ex.: na virada do ano) entraria na soma do ano conferido. Hoje não
+    muda número nenhum (todas as despesas coletadas são de 2026). Nas prefeituras a soma guardada já é
+    por mês do ano corrente (empenhadoPorNaturezaMes), sem data por empenho para filtrar.
+    """
     s = defaultdict(float)
     if tipo == "camara":
         for x in ((d.get("despesasInstitucionais") or {}).get("despesas") or []):
-            if x.get("natureza") and x.get("data") and int(x["data"][5:7]) <= mes and x.get("empenhado") is not None:
+            if x.get("natureza") and x.get("data") and int(x["data"][:4]) == ano and int(x["data"][5:7]) <= mes and x.get("empenhado") is not None:
                 s[x["natureza"]] += x["empenhado"]
     else:
         fontes = [] if tipo == "rpps" else [(d.get("despesas") or {}).get("empenhadoPorNaturezaMes") or {}]
@@ -128,7 +134,7 @@ def conferir(tipo, cidade, d, ibge, ano, mes_max, cache):
     if not fonte:
         return {"resultado": "nao_verificado", "mesReferencia": f"{mes:02d}/{ano}",
                 "motivo": "a MSC entregue ao Tesouro não traz empenho deste poder (a entidade não declarou separadamente)"}
-    site = site_ate_mes(tipo, d, mes)
+    site = site_ate_mes(tipo, d, ano, mes)
     nats = []
     for k in sorted(set(site) | set(fonte)):
         a, b = round(site.get(k, 0), 2), round(fonte.get(k, 0), 2)

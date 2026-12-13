@@ -52,6 +52,17 @@ check(cs.conferir("camara", "X", d3, "X", 2026, 10, cache)["resultado"] == "conf
 check(cs.conferir("camara", "X", {"despesasInstitucionais": {"despesas": [{"data": "2026-01-01", "empenhado": 1}]}}, "X", 2026, 10, cache)["resultado"]
       == "nao_verificado", "sem natureza = não verificado")
 
+# 13/12/2026 (correção de erro nosso): o filtro do lado do site olha ano e mês — empenho de outro ano não entra
+d4 = {"despesasInstitucionais": {"despesas": [
+    {"natureza": "319013", "data": "2026-03-01", "empenhado": 731600.04},
+    {"natureza": "319011", "data": "2026-03-01", "empenhado": 100.0},
+    {"natureza": "319011", "data": "2025-03-01", "empenhado": 999.0},
+    {"natureza": "319011", "data": "2027-01-15", "empenhado": 888.0}]}}
+check(dict(cs.site_ate_mes("camara", d4, 2026, 10)) == {"319013": 731600.04, "319011": 100.0},
+      "empenho de outro ano fora da soma do ano conferido")
+check(cs.conferir("camara", "X", d4, "X", 2026, 10, cache)["resultado"] == "confere",
+      "conferência de 2026 não soma empenho de 2025 nem de 2027")
+
 # ── casos registrados e texto da página ──
 esc = json.load(open(RAIZ / "config" / "esclarecimentos_fonte.json", encoding="utf-8"))["pedidos"]
 cam = {x["orgaoId"]: x for x in esc if x.get("base") == "camaras-ms"}
