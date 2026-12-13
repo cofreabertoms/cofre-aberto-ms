@@ -50,5 +50,13 @@ if inteira:
     html = gpp.bloco_basico_pref(_slug(inteira["cidade"]))
     check("Os mais recentes:" in html, f"{inteira['cidade']}: lista completa do PNCP continua 'os mais recentes'")
 
+# 13/12/2026 (correção de erro nosso): o texto da base no ICP não diz mais que o PNCP está sem resposta
+# (a consulta responde desde 11/12/2026, em rodízio); "não verificado" é só onde falta a leitura
+import gerar_icp as gicp  # noqa: E402
+avisos_cb = " ".join(gicp.EXTRA["camada-basica"][3])
+check("enquanto a consulta dos robôs não responde" not in avisos_cb
+      and "consultados em rodízio" in avisos_cb and "não verificado" in avisos_cb,
+      "texto da camada-basica no ICP reflete a consulta ao PNCP em rodízio")
+
 print(f"\n{'✅' if not erros else '❌'} camada básica: {len(erros)} erro(s)")
 sys.exit(1 if erros else 0)

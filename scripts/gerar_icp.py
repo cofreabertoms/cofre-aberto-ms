@@ -120,7 +120,9 @@ EXTRA = {
                           list((gm.J("camada_basica.json").get("municipios") or {}).values())),
                       ["Só totais de fontes nacionais (TSE, SICONFI e PNCP), para todas as câmaras e prefeituras, inclusive as sem portal coletado.",
                        "O SICONFI é o que o próprio município declara ao Tesouro; não é conferido registro a registro.",
-                       "O PNCP fica \"não verificado\" enquanto a consulta dos robôs não responde.",
+                       # 13/12/2026 (correção de erro nosso, só o texto): a consulta ao PNCP responde desde 11/12/2026
+                       # (rodízio em scripts/coletar_pncp_entes.py); "não verificado" é só onde falta a leitura
+                       "Os contratos do PNCP são os publicados pela prefeitura e pela câmara desde 01/01/2025, consultados em rodízio; onde a câmara não é encontrada no PNCP com o nome confirmado, ou a consulta falha, a página mostra \"não verificado\" com o motivo.",
                        "Não muda as bases camaras-ms e prefeituras-ms, que continuam medindo os portais coletados."]),
     "judiciario": ("TJMS, TRT24, TRE-MS", 2, None, []),
     "presidencia": ("Presidência da República (CGU)", 1, None, []),
