@@ -449,6 +449,8 @@ def main():
             avisos.append(sic)
         if fid == "prefeituras-ms" and (sic := siconfi_prefeituras()):
             avisos.append(sic)
+        if fid in ("camaras-ms", "prefeituras-ms") and (pn_ := pncp_indicador("camara" if fid == "camaras-ms" else "prefeitura")):
+            avisos.append(pn_)
         if cobc:
             avisos.insert(0, f"{cobc['noAr']} de {cobc['total']} câmaras no ar. A nota da base é proporcional a isso: {cobc['conta']}."
                              + (f" Fora do ar ou sem resposta: {', '.join(cobc['fora'])}." if cobc["fora"] else ""))
@@ -615,6 +617,41 @@ def siconfi_prefeituras():
             + (f" ({len(so_cl)} só na classificação, com o total igual)" if so_cl else "") + f", {n['nao_verificado']} não verificadas."
             + (f" Previdência própria: {rp['confere']} batem, {rp['diverge']} divergem, {rp['nao_verificado']} não verificadas." if any(rp.values()) else "")
             + (" Nas que divergem, o site reproduz o portal." if n["diverge"] else ""))
+
+
+def pncp_indicador(ente):
+    """Indicador à parte (13/12/2026, item 2 aprovado pelo dono): conferência registro por registro dos contratos
+    do PNCP com os empenhos do portal, visível por cidade nas páginas. NÃO entra na nota, no peso nem no nível
+    nesta fase; o nível 2 parcial só depois da coleta completa de todos os contratos das prefeituras (seção 3.0).
+    Divergência provada (mesmo empenho nas duas fontes do município, valores diferentes) é "problema na fonte"
+    (item 3): fica visível, não conta como conferido e não dispara o teto de 40 da divergência."""
+    try:
+        import conferencia_pncp as cpncp
+        v = cpncp.indicadores()[ente]
+    except Exception:
+        return None
+    if not v["universo"]:
+        return None
+    cats = v["categorias"]
+    txt = (f"Indicador à parte, que não entra na nota: conferência registro por registro dos contratos do PNCP com os "
+           f"empenhos do portal (sem tolerância; contrato é valor global e empenho é execução do ano, por isso "
+           f"empenhado parcial ou acima não é divergência provada). {fmt_n(v['confere'])} de {fmt_n(v['universo'])} "
+           f"contratos conferíveis conferem; {fmt_n(cats.get('empenhado_parcial') or 0)} empenhado parcial, "
+           f"{fmt_n(cats.get('empenhado_acima') or 0)} empenhado acima do contrato (sinal de atenção), "
+           f"{fmt_n(cats.get('contrato_sem_empenho') or 0)} sem empenho no portal, "
+           f"{fmt_n(cats.get('ambiguo') or 0)} com soma igual ambígua. O detalhe por cidade está na página de cada "
+           f"{'prefeitura' if ente == 'prefeitura' else 'câmara'}.")
+    divs = v["divergenciasProvadas"]
+    if divs:
+        casos = "; ".join(f"{d['cidade']}, empenho {d['empenho']}: PNCP R$ {d['valorPncp']:,.2f} × portal "
+                          f"R$ {d['valorPortal']:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
+                          for d in divs[:6])
+        txt += (f" Divergência provada entre as duas publicações do próprio município (problema na fonte, sinal de "
+                f"atenção, sem dizer qual número está certo; não conta como conferido e não dispara o teto de "
+                f"divergência): {len(divs)} caso(s) — {casos}.")
+    else:
+        txt += " Nenhuma divergência provada (mesmo empenho nas duas fontes com valores diferentes)."
+    return txt
 
 
 def cobertura_camaras():

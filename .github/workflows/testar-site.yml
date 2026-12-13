@@ -148,6 +148,8 @@ jobs:
 
       - name: Camada básica de câmaras e prefeituras (TSE, SICONFI, uma página por entidade, sem CPF)
         run: python3 tests/test_camada_basica.py
+      - name: Conferência PNCP × portal (indicador à parte, problema na fonte)
+        run: python3 tests/test_conferencia_pncp.py
       - name: Agências e estatais de MS — páginas, conferência de totais, sem dado pessoal e item no menu
         run: python3 tests/test_agencias_estatais.py
 
