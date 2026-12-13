@@ -57,5 +57,10 @@ aviso = gicp.pncp_indicador("prefeitura")
 check(aviso and "não entra na nota" in aviso and "problema na fonte" in aviso and "teto" in aviso,
       "aviso do ICP: indicador à parte, problema na fonte sem teto de divergência")
 
+pag = (ROOT / "prefeitura-municipal" / "sao-gabriel-do-oeste" / "index.html").read_text(encoding="utf-8")
+check("Problema na fonte" in pag and "R$ 414,00" in pag and "R$ 41.400,00" in pag
+      and "R$ 3.395,00" in pag and "R$ 1.099,90" in pag,
+      "página de São Gabriel do Oeste mostra os 2 casos como problema na fonte, com os dois valores")
+
 print(f"\n{'✅' if not erros else '❌'} conferência PNCP: {len(erros)} erro(s)")
 sys.exit(1 if erros else 0)

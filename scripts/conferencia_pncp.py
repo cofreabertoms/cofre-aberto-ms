@@ -249,3 +249,15 @@ def texto_indicador(ind, milhar):
     txt += (" Contrato é o valor global e empenho é a execução do ano: empenhado parcial ou acima não é "
             "divergência provada.")
     return txt
+
+
+def linhas_divergencias(ind, e, brl):
+    """Linhas da tabela de divergências provadas (problema na fonte) para a página da cidade."""
+    out = []
+    for d in ind.get("divergenciasProvadas") or []:
+        link = (f"<a href='{e(d['linkPncp'])}' target='_blank' rel='noopener'>PNCP ↗</a>"
+                if d.get("linkPncp") else "—")
+        out.append(f"<tr><td>{e(str(d.get('empenho') or ''))}</td><td class='f'>{e(d.get('fornecedor') or '')}</td>"
+                   f"<td class='num'>{brl(d.get('valorPncp'))}</td><td class='num'>{brl(d.get('valorPortal'))}</td>"
+                   f"<td>{link}</td></tr>")
+    return out
