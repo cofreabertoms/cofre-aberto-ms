@@ -156,6 +156,8 @@ jobs:
         run: python3 tests/test_alertas_interior.py
       - name: Advocacia, consultoria e assessoria no interior
         run: python3 tests/test_advocacia_consultoria.py
+      - name: Piloto TCE-MS (30 dias, sem publicar, filtro CPF/nome)
+        run: python3 tests/test_tce_ms_piloto.py
       - name: Agências e estatais de MS — páginas, conferência de totais, sem dado pessoal e item no menu
         run: python3 tests/test_agencias_estatais.py
 
