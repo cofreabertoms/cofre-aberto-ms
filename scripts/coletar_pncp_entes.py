@@ -51,20 +51,107 @@ def get(url, params, tent=5):
     return None
 
 
-def cnpj_camara(cidade, ibge):
-    """CNPJ da câmara pelo cadastro de órgãos do PNCP (busca pelo nome), aceito só com: razão social igual a "CÂMARA
-    MUNICIPAL DE <cidade>", Poder Legislativo municipal e uma unidade do órgão com o código IBGE do município."""
-    alvo = sa(f"CAMARA MUNICIPAL DE {cidade}")
-    for nome in (f"camara municipal de {cidade}", f"camara municipal de {sa(cidade).lower()}"):
-        lst = get("https://pncp.gov.br/api/pncp/v1/orgaos/", {"razaoSocial": nome}) or []
-        for o in lst if isinstance(lst, list) else []:
-            if sa(o.get("razaoSocial")) != alvo or o.get("poderId") != "L" or o.get("esferaId") != "M":
+def _candidato_camara(orgao, cidade):
+    """Candidato a câmara da cidade no cadastro de órgãos do PNCP: nome com CAMARA e os termos da cidade
+    (vale "CAMARA MUNICIPAL DE X - MS", "X CAMARA MUNICIPAL", "CAMARA MUNICIPAL DE VEREADORES DE X",
+    "CAMARA DE VEREADORES DE CEL SAPUCAIA" etc.), esfera municipal. Poder L é o esperado; poder diferente
+    não descarta sozinho (Santa Rita do Pardo vem poder E no PNCP e Legislativo na Receita) — quem confirma
+    é a Receita, um a um. Associação de servidores e afins ficam fora."""
+    nome = sa(orgao.get("razaoSocial"))
+    if orgao.get("esferaId") != "M" or "CAMARA" not in nome or "ASSOCIACAO" in nome or "SINDICATO" in nome:
+        return False
+    termos = [t for t in re.findall(r"[A-Z0-9]+", sa(cidade)) if t not in ("DE", "DO", "DA", "DAS", "DOS")]
+    if all(t in nome for t in termos):
+        return True
+    # abreviação conhecida: Coronel Sapucaia aparece como "CEL SAPUCAIA"
+    return sa(cidade) == "CORONEL SAPUCAIA" and "SAPUCAIA" in nome
+
+
+def confirmar_receita(cnpj, cidade):
+    """Confirmação um a um no cadastro de CNPJ da Receita Federal (espelho público BrasilAPI/minhareceita,
+    o mesmo usado em coletar_cnpj.py): razão social de câmara, município e UF certos, situação ativa e
+    natureza jurídica de órgão do Poder Legislativo Municipal. Devolve (ok, motivo)."""
+    for url in (f"https://brasilapi.com.br/api/cnpj/v1/{cnpj}", f"https://minhareceita.org/{cnpj}"):
+        try:
+            r = S.get(url, timeout=(10, 30))
+            if r.status_code != 200:
                 continue
+            j = r.json()
+        except Exception:
+            continue
+        if sa(j.get("municipio")) != sa(cidade) or (j.get("uf") or "") != "MS":
+            return False, f"a Receita situa o CNPJ em {j.get('municipio')}/{j.get('uf')}, não em {cidade}/MS"
+        if "CAMARA" not in sa(j.get("razao_social")):
+            return False, "a razão social na Receita não é de câmara municipal"
+        if sa(j.get("descricao_situacao_cadastral") or j.get("situacao_cadastral")) != "ATIVA":
+            return False, f"situação cadastral na Receita: {j.get('descricao_situacao_cadastral') or j.get('situacao_cadastral')}"
+        if "LEGISLATIVO MUNICIPAL" not in sa(j.get("natureza_juridica")):
+            return False, f"a natureza jurídica na Receita é '{j.get('natureza_juridica')}', não órgão do Poder Legislativo Municipal (problema na fonte)"
+        return True, "confirmado na Receita (município, UF, situação ativa e natureza de Poder Legislativo Municipal)"
+    return False, "a consulta ao cadastro da Receita não respondeu"
+
+
+_CACHE_CNPJ = None
+
+
+def cnpj_camara_confirmado(cidade):
+    """CNPJ já confirmado um a um e guardado em config/camaras_cnpj_pncp.json (com fonte e data), ou None."""
+    global _CACHE_CNPJ
+    if _CACHE_CNPJ is None:
+        try:
+            _CACHE_CNPJ = json.load(open(ROOT / "config" / "camaras_cnpj_pncp.json", encoding="utf-8")).get("camaras") or {}
+        except Exception:
+            _CACHE_CNPJ = {}
+    reg = _CACHE_CNPJ.get(cidade) or {}
+    return (reg.get("cnpj"), reg.get("nomeNoPncp")) if reg.get("cnpj") else None
+
+
+def cnpj_camara(cidade, ibge):
+    """CNPJ da câmara, confirmado um a um (13/12/2026, item 4 aprovado pelo dono — busca ampliada).
+    Antes só aceitava razão social exata "CÂMARA MUNICIPAL DE <cidade>", poder L e unidade com o IBGE do
+    município: 45 câmaras ficavam sem PNCP, a maioria porque o órgão não tem unidade cadastrada no PNCP ou
+    publica com outro nome. Agora: (1) CNPJ já confirmado guardado na config; (2) busca no cadastro de
+    órgãos do PNCP por vários termos (com e sem acento — a busca com acento não devolve várias câmaras);
+    (3) cada candidato é confirmado na Receita (confirmar_receita) ou por unidade do órgão com o IBGE do
+    município. Só grava CNPJ confirmado; o resto continua "não verificado", com o motivo."""
+    conf = cnpj_camara_confirmado(cidade)
+    if conf:
+        return conf[0], conf[1], None
+    sem_acento = sa(cidade).lower()
+    termos = [f"camara municipal de {cidade}", f"camara municipal de {sem_acento}", sem_acento,
+              f"{sem_acento} camara", f"vereadores de {sem_acento}", f"camara de vereadores de {sem_acento}",
+              sem_acento.split()[-1]]  # Coronel Sapucaia publica como "CAMARA DE VEREADORES DE CEL SAPUCAIA"
+    candidatos, vistos = [], set()
+    for termo in termos:
+        lst = get("https://pncp.gov.br/api/pncp/v1/orgaos/", {"razaoSocial": termo}, tent=3) or []
+        for o in lst if isinstance(lst, list) else []:
             cnpj = re.sub(r"\D", "", o.get("cnpj") or "")
-            un = get(f"https://pncp.gov.br/api/pncp/v1/orgaos/{cnpj}/unidades", {}) or []
-            if any(str((u.get("municipio") or {}).get("codigoIbge") or u.get("codigoIbge") or "") == str(ibge) for u in (un if isinstance(un, list) else [])):
-                return cnpj, o.get("razaoSocial")
-    return None, None
+            if cnpj and cnpj not in vistos and _candidato_camara(o, cidade):
+                vistos.add(cnpj)
+                candidatos.append(o)
+    # não para no primeiro termo com candidato: "camara municipal de brasilandia" devolve Brasilândia de
+    # Minas/Sul/Tocantins e a de MS só aparece buscando só a cidade ("BRASILANDIA CAMARA MUNICIPAL")
+    motivos = []
+    confirmados = []
+    for o in candidatos:
+        cnpj = re.sub(r"\D", "", o.get("cnpj") or "")
+        un = get(f"https://pncp.gov.br/api/pncp/v1/orgaos/{cnpj}/unidades", {}, tent=2) or []
+        if any(str((u.get("municipio") or {}).get("codigoIbge") or u.get("codigoIbge") or "") == str(ibge)
+               for u in (un if isinstance(un, list) else [])):
+            confirmados.append((cnpj, o.get("razaoSocial")))
+            continue
+        ok, motivo = confirmar_receita(cnpj, cidade)
+        if ok:
+            confirmados.append((cnpj, o.get("razaoSocial")))
+        else:
+            motivos.append(f"{o.get('razaoSocial')}: {motivo}")
+    if len(confirmados) == 1:
+        return confirmados[0][0], confirmados[0][1], None
+    if len(confirmados) > 1:
+        return None, None, ("mais de um CNPJ confirmado para a câmara no PNCP/Receita "
+                            f"({', '.join(c for c, _ in confirmados)}) — não verificado até esclarecer qual é o vigente")
+    return None, None, ("a câmara não foi confirmada no PNCP/Receita com a busca ampliada"
+                        + (f" ({'; '.join(motivos[:2])})" if motivos else " (sem candidato no cadastro de órgãos do PNCP)"))
 
 
 def eh_pj(ni, nome=None):
@@ -183,7 +270,7 @@ def main(args):
         pc, tot, err = contratos(e["cnpj"], ate)
         r["prefeitura"] = bloco_contratos(e["cnpj"], pc, tot, err, anterior.get("prefeitura"))
         if sa(cidade) != "CAMPO GRANDE":
-            cc, nome = cnpj_camara(cidade, e["ibge"])
+            cc, nome, motivo_cc = cnpj_camara(cidade, e["ibge"])
             if cc:
                 ct, totc, errc = contratos(cc, ate)
                 lic, err_lic = contratacoes(cc, ate) if not errc else ([], errc)
@@ -192,7 +279,7 @@ def main(args):
                 r["camara"] = {**bloco_contratos(cc, ct, totc, errc, anterior.get("camara")), "nomeNoPncp": nome,
                                "contratacoes": lic, "erroContratacoes": err_lic}
             else:
-                r["camara"] = {"cnpj": None, "motivo": "a câmara não foi encontrada no PNCP com o nome confirmado (sem publicação ou outro nome de órgão)"}
+                r["camara"] = {"cnpj": None, "motivo": motivo_cc or "a câmara não foi encontrada no PNCP com o nome confirmado"}
         out[e["ibge"]] = r
         json.dump({"geradoEm": hoje().isoformat(), "fonte": "Portal Nacional de Contratações Públicas (PNCP), API de consulta", "desde": DESDE,
                    "municipios": dict(sorted(out.items()))}, open(SAIDA, "w", encoding="utf-8"), ensure_ascii=False, indent=1)  # salva a cada cidade
