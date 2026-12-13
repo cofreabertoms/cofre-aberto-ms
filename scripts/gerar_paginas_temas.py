@@ -671,6 +671,60 @@ def tema_alertas_interior():
             "Alertas de contratos do interior de MS", "".join(corpo))
 
 
+def tema_advocacia_consultoria():
+    """13/12/2026 (item 11 aprovado pelo dono): advocacia, consultoria e assessoria no interior."""
+    d = carregar("advocacia_consultoria_interior.json")
+    if not d.get("grupos"):
+        return None
+    ano, org = d.get("ano", ANO), d.get("orgaosDetalhados") or {}
+    g = d["grupos"]
+    corpo = [f"<p>Quanto as {milhar(org.get('prefeitura') or 0)} prefeituras e {milhar(org.get('camara') or 0)} "
+             f"câmaras do interior com portal coletado pagaram em {ano} a escritórios e empresas de "
+             f"<b>advocacia, consultoria e assessoria</b>: <b>{brl(d['totalPago'])}</b> no total, pelo nome do "
+             "fornecedor. Campo Grande e o Governo do Estado ficam fora deste recorte. Sinal de atenção não "
+             "indica irregularidade: é o tema reunido, com o critério à vista, para conferir na fonte.</p>",
+             kpis([(brl(d["totalPago"]), "pago aos três grupos no interior"),
+                   (brl(g["advocacia"]["pago"]), f"advocacia/jurídico · {milhar(g['advocacia']['cnpjs'])} CNPJs · {milhar(g['advocacia']['cidades'])} cidades"),
+                   (brl(g["consultoria"]["pagoNomeServico"]), "consultoria nome+serviço"),
+                   (brl(g["assessoria"]["pagoNomeServico"]), "assessoria nome+serviço")]),
+             f"<p><b>Critério de classificação:</b> {e(d.get('criterio') or '')} A coluna \"só pelo nome\" inclui, "
+             "por exemplo, empresa de engenharia e consultoria paga por obra; a coluna \"nome+serviço\" exige "
+             "também a natureza de serviço. Os dois totais ficam lado a lado para a diferença não sumir.</p>",
+             tabela(["Grupo", "#Pago (só pelo nome)", "#Pago (nome+serviço)", "#Empenhado", "#CNPJs", "#Cidades",
+                     "#Prefeituras", "#Câmaras"],
+                    [f"<tr><td>{e(v['rotulo'])}</td><td class='num'>{brl(v['pago'])}</td>"
+                     f"<td class='num'>{brl(v['pagoNomeServico'])}</td><td class='num'>{brl(v['empenhado'])}</td>"
+                     f"<td class='num'>{milhar(v['cnpjs'])}</td><td class='num'>{milhar(v['cidades'])}</td>"
+                     f"<td class='num'>{brl(v['prefeitura'])}</td><td class='num'>{brl(v['camara'])}</td></tr>"
+                     for v in g.values()])]
+    for chave, titulo in (("advocacia", "Maiores escritórios de advocacia"),
+                          ("consultoria", "Maiores consultorias"),
+                          ("assessoria", "Maiores assessorias")):
+        corpo.append(f"<h2>{titulo}</h2><p>Soma do pago em todas as cidades e órgãos do recorte, por CNPJ. "
+                     "Os 20 maiores:</p>" + tabela(
+            ["Fornecedor", "#Pago", "#Empenhado", "#Cidades", "#Órgãos", "#Empenhos"],
+            [f"<tr><td class='f'>{_cnpj_link(x['nome'], x.get('cnpj'))}</td>"
+             f"<td class='num'>{brl(x['pago'])}</td><td class='num'>{brl(x['empenhado'])}</td>"
+             f"<td class='num'>{milhar(x['nCidades'])}</td><td class='num'>{milhar(x['nOrgaos'])}</td>"
+             f"<td class='num'>{milhar(x['empenhos'])}</td></tr>" for x in d["porGrupo"][chave]]))
+    corpo.append("<h2>Peso no órgão</h2><p>Advocacia + consultoria + assessoria como parte de tudo o que o órgão "
+                 "pagou no recorte coletado. Os 20 órgãos com maior peso:</p>" + tabela(
+        ["Órgão", "#Pago aos três grupos", "#Pago pelo órgão", "#Peso"],
+        [f"<tr><td><a href='/{'prefeitura-municipal' if x['ente'] == 'prefeitura' else 'camara-municipal'}/{x['slug']}/'>"
+         f"{'Prefeitura' if x['ente'] == 'prefeitura' else 'Câmara'} de {e(x['cidade'])}</a></td>"
+         f"<td class='num'>{brl(x['pagoGrupos'])}</td><td class='num'>{brl(x['pagoOrgao'])}</td>"
+         f"<td class='num'>{str(x['percentual']).replace('.', ',')}%</td></tr>" for x in d["pesoOrgao"]]))
+    corpo.append("<p class='nota'>Fonte: portais de transparência das prefeituras (entidade principal, sem os "
+                 "fundos) e câmaras coletadas. A classificação é pelo nome do fornecedor, não pelo objeto do "
+                 "contrato: empresa com \"consultoria\" no nome paga por obra entra no total \"só pelo nome\" e "
+                 "sai do \"nome+serviço\". Fornecedor só pessoa jurídica; sem CPF.</p>")
+    titulo = f"Advocacia e consultoria no interior de MS em {ano}: {compacto(d['totalPago'])} pagos | Cofre Aberto MS"
+    desc = (f"Escritórios de advocacia, consultorias e assessorias pagos por prefeituras e câmaras do interior "
+            f"de MS em {ano}: {brl(d['totalPago'])}, com critério de classificação e ranking por CNPJ.")
+    return ("/advocacia-e-consultoria-ms/", titulo, desc,
+            "Advocacia, consultoria e assessoria no interior de MS", "".join(corpo))
+
+
 def tema_shows():
     d = carregar("shows.json")
     if not d.get("shows"):
@@ -1215,7 +1269,7 @@ def perguntas_cidades():
 
 
 def main():
-    temas = [t for t in (tema_apoie(), tema_termometro(), tema_votacoes(), tema_governo(), tema_prefeitura(), tema_supersalarios(), tema_teto_stf(), tema_presidencia(), tema_auditoria(), tema_emendas(), tema_alertas_interior(), tema_shows(), tema_obras(), tema_publicidade(), tema_entidades(), tema_arrecadacao()) if t]
+    temas = [t for t in (tema_apoie(), tema_termometro(), tema_votacoes(), tema_governo(), tema_prefeitura(), tema_supersalarios(), tema_teto_stf(), tema_presidencia(), tema_auditoria(), tema_emendas(), tema_alertas_interior(), tema_advocacia_consultoria(), tema_shows(), tema_obras(), tema_publicidade(), tema_entidades(), tema_arrecadacao()) if t]
     pergs = perguntas()
     cidades = perguntas_cidades()  # 04/12/2026: vereador de cada cidade (só subsídio confirmado na folha)
     prefeitos = perguntas_prefeitos()  # 10/12/2026: prefeito de cada cidade do interior (folha da prefeitura)
