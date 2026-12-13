@@ -371,6 +371,24 @@ def pagina(nome, sl, c, d, st=None):
             blocos.append("<h2>Vereadores</h2><p>O sistema desta câmara publica a lista de vereadores, mas não os valores pagos a cada um.</p>"
                           + tabela(["Vereador(a)", "Partido"], [f"<tr><td class='f'>{e(v['nome'])}</td><td>{e(v.get('partido') or '—')}</td></tr>"
                                                                  for v in sorted(ver, key=lambda v: v["nome"])]))
+        leg = (d or {}).get("legislativo") or {}
+        if leg:
+            ano_leg = leg.get("ano") or ano
+            blocos.append(
+                f"<h2>Legislativo (SAPL)</h2><p>Dados legislativos do sistema da própria câmara "
+                f"(SAPL/Interlegis), conferidos um a um: os {milhar(len(ver))} vereadores acima têm "
+                f"mandato na {e(leg.get('legislatura'))}ª legislatura "
+                f"({data_br(leg.get('legislaturaInicio'))} a {data_br(leg.get('legislaturaFim'))}) e "
+                f"confirmação no TSE de 2024. São {milhar(leg.get('materiasTotal') or 0)} matérias "
+                f"legislativas no total ({milhar(leg.get('materiasAno') or 0)} em {ano_leg} e "
+                f"{milhar(leg.get('materiasAnoAnterior') or 0)} em {ano_leg - 1}) e "
+                f"{milhar(leg.get('sessoesTotal') or 0)} sessões plenárias "
+                f"({milhar(leg.get('sessoesAno') or 0)} com início em {ano_leg}). "
+                f"O SAPL não traz financeiro (subsídio, diária, empenho): financeiro "
+                f"<b>não verificado</b> até a coleta do portal Betha da câmara ser confirmada na fonte.</p>"
+                + "".join(f"<p class='aviso'><b>Divergência visível:</b> {e(x)}</p>"
+                          for x in leg.get("divergencias") or [])
+                + "".join(f"<p class='aviso'>{e(x)}</p>" for x in leg.get("problemaNaFonte") or []))
         # 13/12/2026 (dono): despesas de cada vereador, como na Câmara de CG — ranking com o que o portal
         # atribui à pessoa (favorecido = vereador), por categoria, com os empenhos um a um. O que o portal
         # não separa por vereador (folha agregada, servidores, fornecedores) fica institucional, sem atribuição.

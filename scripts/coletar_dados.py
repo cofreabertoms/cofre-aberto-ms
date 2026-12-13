@@ -1847,6 +1847,111 @@ def coletar_camara_dourados():
     return data
 
 
+def coletar_camara_nova_andradina():
+    """SAPL Nova Andradina (item 8 aprovado pelo dono em 13/12/2026): só legislativo,
+    sem financeiro e sem mudar nota. Vereador só com mandato na legislatura atual E
+    confirmação no TSE 2024 (eleito ou suplente); divergência de nome e duplicidade
+    de cadastro ficam visíveis ("problema na fonte"), nunca corrigidas em silêncio."""
+    log("Coletando Câmara Municipal de Nova Andradina (SAPL)...")
+    import vereadores_tse as vtse
+
+    BASE = "https://sapl.novaandradina.ms.leg.br/api"
+    try:
+        parlamentares = get_com_retry(f"{BASE}/parlamentares/parlamentar/?page_size=100").json()["results"]
+        mandatos = get_com_retry(f"{BASE}/parlamentares/mandato/?page_size=100").json()["results"]
+        legislaturas = get_com_retry(f"{BASE}/parlamentares/legislatura/?page_size=100").json()["results"]
+        filiacoes = get_com_retry(f"{BASE}/parlamentares/filiacao/?page_size=100").json()["results"]
+        def total(path):
+            return get_com_retry(f"{BASE}{path}").json()["pagination"]["total_entries"]
+        materias_total = total("/materia/materialegislativa/?page_size=1")
+        materias_ano = total(f"/materia/materialegislativa/?page_size=1&ano={ANO}")
+        materias_ano_ant = total(f"/materia/materialegislativa/?page_size=1&ano={ANO - 1}")
+        sessoes_total = total("/sessao/sessaoplenaria/?page_size=1")
+        sessoes_ano = total(f"/sessao/sessaoplenaria/?page_size=1&data_inicio__year={ANO}")
+    except Exception as e:
+        log(f"  ⚠️ SAPL Nova Andradina indisponível: {e} — mantendo dados anteriores")
+        return None
+
+    hoje_d = hoje[:10]
+    atual = next((l for l in legislaturas
+                  if (l.get("data_inicio") or "") <= hoje_d <= (l.get("data_fim") or "")), None)
+    if not atual:
+        log("  ⚠️ SAPL Nova Andradina sem legislatura atual — mantendo dados anteriores")
+        return None
+    por_id = {p["id"]: p for p in parlamentares}
+    # filiação vigente: sem desfiliacão, a mais recente por parlamentar
+    partido = {}
+    for f in sorted(filiacoes, key=lambda x: x.get("data") or ""):
+        if not f.get("data_desfiliacao"):
+            txt = f.get("__str__", "")
+            partido[f["parlamentar"]] = txt.split(" - ")[1] if " - " in txt else None
+
+    vereadores, divergencias = [], []
+    for m in mandatos:
+        if m.get("legislatura") != atual["id"] or m.get("tipo_afastamento"):
+            continue
+        if not ((m.get("data_inicio_mandato") or "") <= hoje_d <= (m.get("data_fim_mandato") or "9999")):
+            continue
+        p = por_id.get(m["parlamentar"]) or {}
+        situacao, cand = vtse.candidato_tse(p.get("nome_completo") or p.get("nome_parlamentar"),
+                                            "Nova Andradina")
+        if not situacao:  # trava: sem TSE 2024 não entra como vereador
+            divergencias.append(f"Mandato atual no SAPL sem confirmação no TSE 2024: "
+                                f"{p.get('nome_parlamentar')} — fora da lista de vereadores.")
+            continue
+        def titulo(t):
+            return " ".join(w if w in ("de", "da", "do", "das", "dos", "e") else w.capitalize()
+                            for w in (t or "").lower().split())
+        v = {"id": p["id"], "nome": titulo(p.get("nome_parlamentar")),
+             "nomeCompleto": titulo(p.get("nome_completo")),
+             "partido": partido.get(p["id"]) or (cand or {}).get("partido"),
+             "tse2024": situacao, "mandatoInicio": m.get("data_inicio_mandato"),
+             "mandatoFim": m.get("data_fim_mandato")}
+        if cand and vtse.norm(cand["nome"]) != vtse.norm(p.get("nome_completo")):
+            v["divergenciaNome"] = (f"nome civil no SAPL: {p.get('nome_completo')}; no TSE 2024: "
+                                    f"{cand['nome']} (nome de urna igual: {cand.get('urna')})")
+            divergencias.append(f"Divergência de nome — {v['nome']}: {v['divergenciaNome']}.")
+        vereadores.append(v)
+    vereadores.sort(key=lambda v: v["nome"])
+
+    # duplicidade de cadastro na fonte (mesmo nome sem preposições, ids diferentes)
+    grupos = {}
+    for p in parlamentares:
+        chave = " ".join(w for w in vtse.norm(p.get("nome_completo")).split()
+                         if w not in ("DE", "DA", "DO", "DAS", "DOS"))
+        grupos.setdefault(chave, []).append(p)
+    problema_fonte = [f"Problema na fonte: {ps[0].get('nome_completo')} aparece {len(ps)} vezes no "
+                      f"cadastro do SAPL (ids {', '.join(str(x['id']) for x in ps)}); vale só o do mandato atual."
+                      for ps in grupos.values() if len(ps) > 1]
+
+    data = {
+        "cidade": "Nova Andradina",
+        "ultimaAtualizacao": hoje,
+        "fonte": f"SAPL Nova Andradina (sapl.novaandradina.ms.leg.br/api/) — {hoje}",
+        "sistema": "SAPL/Interlegis + Betha Cloud",
+        "portalOficial": "https://www.novaandradina.ms.leg.br/",
+        "temDadosFinanceiros": False,
+        "notaFinanceiro": ("Financeiro não verificado: o SAPL cobre só o legislativo (vereadores, "
+                           "matérias e sessões), sem subsídio, diária ou empenho. O financeiro fica "
+                           "no portal Betha da câmara, ainda sem coleta confirmada — nenhum valor "
+                           "financeiro é publicado aqui até a conferência na fonte."),
+        "totalVereadores": len(vereadores),
+        "vereadores": vereadores,
+        "legislativo": {
+            "legislatura": atual.get("numero"), "legislaturaInicio": atual.get("data_inicio"),
+            "legislaturaFim": atual.get("data_fim"),
+            "materiasTotal": materias_total, "materiasAno": materias_ano,
+            "materiasAnoAnterior": materias_ano_ant, "ano": ANO,
+            "sessoesTotal": sessoes_total, "sessoesAno": sessoes_ano,
+            "divergencias": divergencias, "problemaNaFonte": problema_fonte,
+        },
+    }
+    salvar("camaras/nova-andradina.json", data)
+    log(f"  {len(vereadores)} vereadores de Nova Andradina salvos "
+        f"({materias_total} matérias, {sessoes_total} sessões)")
+    return data
+
+
 def _fiorilli_parse_valor(txt):
     txt = (txt or "0").strip().replace(".", "").replace(",", ".")
     try:
@@ -2423,6 +2528,12 @@ if __name__ == "__main__":
         coletar_camara_dourados()
     except Exception as e:
         erros.append(f"Câmara Dourados: {e}")
+        log(f"❌ {e}")
+
+    try:
+        coletar_camara_nova_andradina()
+    except Exception as e:
+        erros.append(f"Câmara Nova Andradina: {e}")
         log(f"❌ {e}")
 
     # Câmaras Fiorilli: job próprio no robô (coletar_camaras_ms → scripts/coletar_camaras_ms.py), com tempo máximo por câmara

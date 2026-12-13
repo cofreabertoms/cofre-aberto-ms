@@ -1,0 +1,147 @@
+{
+  "cidade": "Nova Andradina",
+  "ultimaAtualizacao": "2026-12-13T18:32:20",
+  "fonte": "SAPL Nova Andradina (sapl.novaandradina.ms.leg.br/api/) — 2026-12-13T18:32:20",
+  "sistema": "SAPL/Interlegis + Betha Cloud",
+  "portalOficial": "https://www.novaandradina.ms.leg.br/",
+  "temDadosFinanceiros": false,
+  "notaFinanceiro": "Financeiro não verificado: o SAPL cobre só o legislativo (vereadores, matérias e sessões), sem subsídio, diária ou empenho. O financeiro fica no portal Betha da câmara, ainda sem coleta confirmada — nenhum valor financeiro é publicado aqui até a conferência na fonte.",
+  "totalVereadores": 13,
+  "vereadores": [
+    {
+      "id": 29,
+      "nome": "Adelar Belo",
+      "nomeCompleto": "Adelar Belo",
+      "partido": "PT",
+      "tse2024": "eleito",
+      "mandatoInicio": "2025-01-01",
+      "mandatoFim": "2028-12-31"
+    },
+    {
+      "id": 17,
+      "nome": "Alemão da Semente",
+      "nomeCompleto": "Alessandro Moreira Chaves",
+      "partido": "PSDB",
+      "tse2024": "eleito",
+      "mandatoInicio": "2025-01-01",
+      "mandatoFim": "2028-12-31"
+    },
+    {
+      "id": 25,
+      "nome": "Deildo Piscineiro",
+      "nomeCompleto": "Edeildo Gonçalves dos Santos",
+      "partido": "PSDB",
+      "tse2024": "eleito",
+      "mandatoInicio": "2025-01-01",
+      "mandatoFim": "2028-12-31"
+    },
+    {
+      "id": 30,
+      "nome": "Dito Machado",
+      "nomeCompleto": "Jose Benedito de Oliveira Machado",
+      "partido": "UNIÃO",
+      "tse2024": "eleito",
+      "mandatoInicio": "2025-01-01",
+      "mandatoFim": "2028-12-31"
+    },
+    {
+      "id": 24,
+      "nome": "Fabio Zanata",
+      "nomeCompleto": "Fabio Zanata",
+      "partido": "MDB",
+      "tse2024": "eleito",
+      "mandatoInicio": "2025-01-01",
+      "mandatoFim": "2028-12-31"
+    },
+    {
+      "id": 19,
+      "nome": "Gabriela Delgado",
+      "nomeCompleto": "Gabriela Carneiro Delgado",
+      "partido": "MDB",
+      "tse2024": "eleito",
+      "mandatoInicio": "2025-01-01",
+      "mandatoFim": "2028-12-31"
+    },
+    {
+      "id": 16,
+      "nome": "Josenildo Ceará",
+      "nomeCompleto": "Josenildo do Nascimento",
+      "partido": "PT",
+      "tse2024": "eleito",
+      "mandatoInicio": "2025-01-01",
+      "mandatoFim": "2028-12-31"
+    },
+    {
+      "id": 20,
+      "nome": "Márcia Lobo",
+      "nomeCompleto": "Marcia Batista Lobo Grigolo",
+      "partido": "PODE",
+      "tse2024": "eleito",
+      "mandatoInicio": "2025-01-01",
+      "mandatoFim": "2028-12-31"
+    },
+    {
+      "id": 33,
+      "nome": "Naleu da Casa Verde",
+      "nomeCompleto": "Naleu Cavalcante",
+      "partido": "PSDB",
+      "tse2024": "eleito",
+      "mandatoInicio": "2025-01-01",
+      "mandatoFim": "2028-12-31"
+    },
+    {
+      "id": 28,
+      "nome": "Professor Luciano Leal",
+      "nomeCompleto": "Luciano Leal de Sousa",
+      "partido": "PODE",
+      "tse2024": "eleito",
+      "mandatoInicio": "2025-01-01",
+      "mandatoFim": "2028-12-31"
+    },
+    {
+      "id": 31,
+      "nome": "Quemuel de Alencar",
+      "nomeCompleto": "Quemuel de Alencar Florentino",
+      "partido": "UNIÃO",
+      "tse2024": "eleito",
+      "mandatoInicio": "2025-01-01",
+      "mandatoFim": "2028-12-31"
+    },
+    {
+      "id": 32,
+      "nome": "Willian Moraes",
+      "nomeCompleto": "Willian da Silva Moraes",
+      "partido": "REPUBLICANOS",
+      "tse2024": "eleito",
+      "mandatoInicio": "2025-01-01",
+      "mandatoFim": "2028-12-31",
+      "divergenciaNome": "nome civil no SAPL: WILLIAN DA SILVA MORAES; no TSE 2024: WILLIAN MORAES (nome de urna igual: WILLIAN MORAES)"
+    },
+    {
+      "id": 22,
+      "nome": "Wilson Almeida",
+      "nomeCompleto": "Wilson Almeida da Silva",
+      "partido": "UNIÃO",
+      "tse2024": "eleito",
+      "mandatoInicio": "2025-01-01",
+      "mandatoFim": "2028-12-31"
+    }
+  ],
+  "legislativo": {
+    "legislatura": 16,
+    "legislaturaInicio": "2025-01-01",
+    "legislaturaFim": "2028-12-31",
+    "materiasTotal": 5428,
+    "materiasAno": 817,
+    "materiasAnoAnterior": 1133,
+    "ano": 2026,
+    "sessoesTotal": 250,
+    "sessoesAno": 42,
+    "divergencias": [
+      "Divergência de nome — Willian Moraes: nome civil no SAPL: WILLIAN DA SILVA MORAES; no TSE 2024: WILLIAN MORAES (nome de urna igual: WILLIAN MORAES)."
+    ],
+    "problemaNaFonte": [
+      "Problema na fonte: QUEMUEL ALENCAR FLORENTINO aparece 2 vezes no cadastro do SAPL (ids 9, 31); vale só o do mandato atual."
+    ]
+  }
+}
