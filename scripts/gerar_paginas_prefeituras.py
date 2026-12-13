@@ -168,26 +168,26 @@ def bloco_basico_pref(sl):
     pf = (pn or {}).get("prefeitura") or {}
     if not pn:
         h.append("<h3>Contratos no PNCP</h3><p class='aviso'><b>Não verificado:</b> o PNCP ainda não foi consultado para esta prefeitura.</p>")
-    elif pf.get("erro"):
+    elif pf.get("erro") and not pf.get("contratos"):
         h.append(f"<h3>Contratos no PNCP</h3><p class='aviso'><b>Não verificado:</b> {e(pf['erro'])}.</p>")
     else:
         ct = pf.get("contratos") or []
-        # 13/12/2026 (correção de erro nosso, só o texto — a coleta não muda nesta rodada): a página dizia
-        # "Os mais recentes", mas a coleta guarda até 30 contratos por prefeitura, lidos da primeira página da
-        # consulta ao PNCP de cada ano (2025 e 2026), que vem dos mais antigos para os mais novos
-        # (scripts/coletar_pncp_entes.py: limite=50 por janela, corte em 30). Contrato mais novo que não
-        # entrou nessa primeira página fica fora da lista; o texto declara o corte em vez de prometer o que
-        # a coleta não faz. Com total até o guardado, a lista é completa e "os mais recentes" é verdade.
+        # 13/12/2026 (decisão do dono, item 1): a coleta passou a guardar TODOS os contratos da prefeitura no PNCP
+        # desde 01/01/2025, sem o corte de 30 (scripts/coletar_pncp_entes.py). Enquanto o rodízio não relê esta
+        # prefeitura, a lista guardada pode estar incompleta — a página declara isso, sem prometer "mais recentes".
+        # Com erro na última consulta, a lista anterior preservada continua à vista, com o aviso.
         total_pncp = pf.get("totalContratos") or 0
         if ct and total_pncp > len(ct):
-            corte = (f"A lista abaixo não é a dos mais recentes: a coleta guarda até 30 contratos por prefeitura, lidos da "
-                     f"primeira página da consulta ao PNCP de cada ano (2025 e 2026), que vem dos mais antigos para os mais "
-                     f"novos; a página mostra {min(15, len(ct))} dos guardados, dos mais novos para os mais antigos. Contrato "
-                     f"mais novo que não entrou nessa primeira página fica fora da lista — todos estão no PNCP, no link abaixo:")
+            corte = (f"A coleta completa de todos os contratos ainda não passou por esta prefeitura no rodízio: estão "
+                     f"guardados {milhar(len(ct))} dos {milhar(total_pncp)} contratos, e a lista abaixo mostra "
+                     f"{min(15, len(ct))} dos guardados, dos mais novos para os mais antigos — não é a lista completa "
+                     f"nem a dos mais recentes. Todos estão no PNCP, no link abaixo:")
         elif ct:
-            corte = "Os mais recentes:"
+            corte = f"Todos estão guardados pelo site; os {min(15, len(ct))} mais recentes:"
         else:
             corte = ""
+        if pf.get("erro"):
+            corte = f"<b>Sinal de atenção:</b> a última consulta ao PNCP falhou ({e(pf['erro'])}); vale a lista guardada antes. " + corte
         h.append(f"<h3>Contratos no PNCP</h3><p>{milhar(total_pncp)} contratos publicados pela prefeitura no Portal Nacional de "
                  f"Contratações Públicas desde 01/01/2025.{' ' + corte if corte else ''}</p>" + (tabela(["Assinatura", "Fornecedor", "Objeto", "#Valor", "Documento"], [
                      f"<tr><td>{data_br(x.get('assinatura'))}</td><td class='f'>{e(x.get('fornecedor') or '')}</td><td class='f'>{e((x.get('objeto') or '')[:160])}</td>"

@@ -32,8 +32,8 @@ for d in prefs:
         check(False, f"{d.name}: sem a camada básica")
     if "fraude" in h.lower():
         check(False, f"{d.name}: palavra proibida")
-# 13/12/2026 (correção de erro nosso): a lista de contratos do PNCP da prefeitura não é a dos mais recentes
-# quando o total passa do guardado (até 30, da primeira página de cada ano) — o texto declara o corte
+# 13/12/2026 (decisão do dono, item 1): a coleta guarda TODOS os contratos da prefeitura no PNCP, sem corte de 30;
+# enquanto o rodízio não relê a prefeitura, a página declara a lista incompleta em vez de prometer "mais recentes"
 sys.path.insert(0, str(ROOT / "scripts"))
 import gerar_paginas_prefeituras as gpp  # noqa: E402
 from gerar_paginas_municipios import slug as _slug  # noqa: E402
@@ -42,13 +42,14 @@ cortada = next((m for m in pn.values() if ((m.get("prefeitura") or {}).get("tota
                 > len((m.get("prefeitura") or {}).get("contratos") or []) > 0), None)
 if cortada:
     html = gpp.bloco_basico_pref(_slug(cortada["cidade"]))
-    check("não é a dos mais recentes" in html and "primeira página da consulta ao PNCP" in html
-          and "Os mais recentes:" not in html, f"{cortada['cidade']}: texto do PNCP declara o corte da coleta")
+    check("ainda não passou por esta prefeitura" in html and "não é a lista completa" in html
+          and "mais recentes:" not in html, f"{cortada['cidade']}: texto do PNCP declara a coleta incompleta")
 inteira = next((m for m in pn.values() if 0 < ((m.get("prefeitura") or {}).get("totalContratos") or 0)
                 <= len((m.get("prefeitura") or {}).get("contratos") or [])), None)
 if inteira:
     html = gpp.bloco_basico_pref(_slug(inteira["cidade"]))
-    check("Os mais recentes:" in html, f"{inteira['cidade']}: lista completa do PNCP continua 'os mais recentes'")
+    check("Todos estão guardados pelo site" in html and "mais recentes:" in html,
+          f"{inteira['cidade']}: lista completa do PNCP declarada como completa")
 
 # 13/12/2026 (correção de erro nosso): o texto da base no ICP não diz mais que o PNCP está sem resposta
 # (a consulta responde desde 11/12/2026, em rodízio); "não verificado" é só onde falta a leitura
@@ -57,6 +58,16 @@ avisos_cb = " ".join(gicp.EXTRA["camada-basica"][3])
 check("enquanto a consulta dos robôs não responde" not in avisos_cb
       and "consultados em rodízio" in avisos_cb and "não verificado" in avisos_cb,
       "texto da camada-basica no ICP reflete a consulta ao PNCP em rodízio")
+
+# coleta sem corte: bloco_contratos marca completa só com todos os declarados; com erro, preserva a lista anterior
+import coletar_pncp_entes as _pe  # noqa: E402
+_b = _pe.bloco_contratos("1", [{"assinatura": "2026-01-02"}, {"assinatura": "2026-01-03"}], 2, None)
+check(_b["coletaCompleta"] and _b["contratosGravados"] == 2 and _b["contratos"][0]["assinatura"] == "2026-01-03",
+      "PNCP: bloco com todos os contratos declarados é coleta completa, dos mais novos para os mais antigos")
+_b = _pe.bloco_contratos("1", [], None, "o PNCP não respondeu", {"contratos": [{"assinatura": "2025-01-01"}], "totalContratos": 5})
+check(not _b["coletaCompleta"] and len(_b["contratos"]) == 1 and _b["erro"],
+      "PNCP: erro na consulta preserva a lista anterior e não passa por completa")
+check(_pe.PAGINA == 500, "PNCP: paginação de 500 em 500 (menos pedidos para gravar todos os contratos)")
 
 print(f"\n{'✅' if not erros else '❌'} camada básica: {len(erros)} erro(s)")
 sys.exit(1 if erros else 0)
