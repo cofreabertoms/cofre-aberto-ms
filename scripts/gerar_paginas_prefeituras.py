@@ -25,6 +25,7 @@ from pathlib import Path
 from gerar_paginas_municipios import CSS_EXTRA, CSS_VOLTAR, barras, chave, tabela, voltar  # noqa: E402
 import faq_municipal  # noqa: E402  perguntas frequentes (11/12/2026)
 import conferencia_pncp as cpncp  # noqa: E402  indicador PNCP × portal, à parte (13/12/2026, item 2)
+import caminho_dinheiro  # noqa: E402  protótipo Paranaíba + Aral Moreira (13/12/2026, item 9)
 from gerar_paginas_municipios import slug as _slug_fq  # noqa: E402
 from gerar_paginas_parlamentares import (ANO, DADOS, HOJE, ROOT, RODAPE, SITE, brl, cabecalho, compacto, data_br, e,  # noqa: E402
                                          escreve_se_mudou, milhar)
@@ -374,6 +375,7 @@ def pagina(sl, d, conf, rpps, st, analises):
                 f"<td>{e(ELEMENTO.get(str(x.get('natureza') or '')[4:6], ''))}</td><td class='num'>{brl(x.get('empenhado'))}</td><td class='num'>{brl(x.get('pago'))}</td></tr>"
                 for x in sorted(lst, key=lambda x: -(x.get("empenhado") or 0))[:20]]))
     blocos.append(bloco_notas(d))
+    blocos.append(caminho_dinheiro.bloco_html("prefeitura", sl, d, e, brl, milhar, tabela, data_br))
     dl = di.get("lista") or []
     if dl:  # 03/12/2026: somadas por cargo; nome só de prefeito e vice (o coletor não grava nome de servidor)
         por_cargo = {}

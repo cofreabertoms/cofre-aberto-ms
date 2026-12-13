@@ -16,6 +16,7 @@ CPF: nomes de fornecedor com sequência longa de dígitos (MEI traz o CPF na raz
 import json, re
 import camaras_verba as cvb
 import conferencia_pncp as cpncp  # noqa: E402  indicador PNCP × portal, à parte (13/12/2026, item 2)
+import caminho_dinheiro  # noqa: E402  protótipo Paranaíba + Aral Moreira (13/12/2026, item 9)
 
 from gerar_paginas_municipios import (CSS_EXTRA, CSS_VOLTAR, barras, carregar, chave, slug, tabela,  # noqa: E402
                                       voltar)
@@ -470,6 +471,8 @@ def pagina(nome, sl, c, d, st=None):
                                               "identificar o portal de transparência da câmara.") + "</p>"
                         + (f"<p class='aviso'>{e(c['notaSemDados'])}</p>" if (c or {}).get("notaSemDados") else ""))
         blocos = [basico, cab_det] + blocos
+    if d:
+        blocos.append(caminho_dinheiro.bloco_html("camara", sl, d, e, brl, milhar, tabela, data_br))
     blocos.append("<h2>Fonte</h2><p>" + " ".join(fonte or ["Portal de transparência ainda não identificado."]) + "</p>")
 
     if dia_n or inst.get("totalGeral"):
