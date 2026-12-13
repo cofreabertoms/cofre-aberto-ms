@@ -32,5 +32,23 @@ for d in prefs:
         check(False, f"{d.name}: sem a camada básica")
     if "fraude" in h.lower():
         check(False, f"{d.name}: palavra proibida")
+# 13/12/2026 (correção de erro nosso): a lista de contratos do PNCP da prefeitura não é a dos mais recentes
+# quando o total passa do guardado (até 30, da primeira página de cada ano) — o texto declara o corte
+sys.path.insert(0, str(ROOT / "scripts"))
+import gerar_paginas_prefeituras as gpp  # noqa: E402
+from gerar_paginas_municipios import slug as _slug  # noqa: E402
+pn = json.load(open(ROOT / "dados" / "pncp_entes.json", encoding="utf-8"))["municipios"]
+cortada = next((m for m in pn.values() if ((m.get("prefeitura") or {}).get("totalContratos") or 0)
+                > len((m.get("prefeitura") or {}).get("contratos") or []) > 0), None)
+if cortada:
+    html = gpp.bloco_basico_pref(_slug(cortada["cidade"]))
+    check("não é a dos mais recentes" in html and "primeira página da consulta ao PNCP" in html
+          and "Os mais recentes:" not in html, f"{cortada['cidade']}: texto do PNCP declara o corte da coleta")
+inteira = next((m for m in pn.values() if 0 < ((m.get("prefeitura") or {}).get("totalContratos") or 0)
+                <= len((m.get("prefeitura") or {}).get("contratos") or [])), None)
+if inteira:
+    html = gpp.bloco_basico_pref(_slug(inteira["cidade"]))
+    check("Os mais recentes:" in html, f"{inteira['cidade']}: lista completa do PNCP continua 'os mais recentes'")
+
 print(f"\n{'✅' if not erros else '❌'} camada básica: {len(erros)} erro(s)")
 sys.exit(1 if erros else 0)
