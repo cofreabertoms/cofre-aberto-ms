@@ -116,15 +116,22 @@ def _contratos(cnpj, ini, fim, limite=None):
 
 
 def contratacoes(cnpj, ate):
-    """Licitações e contratações diretas publicadas (todas as modalidades), desde DESDE."""
-    out = []
+    """Licitações e contratações diretas publicadas (todas as modalidades), desde DESDE. Devolve (lista, erro):
+    erro quando alguma consulta não respondeu — nesse caso quem chama preserva a lista anterior, porque lista
+    vazia por falha de leitura não é "a câmara não publicou nada" (13/12/2026: Dourados perdeu 84 contratações
+    assim na primeira leitura completa; restauradas do arquivo anterior). Página de 50: é o tamanho comprovado
+    neste endpoint; o de 500 vale para /contratos."""
+    out, erro = [], None
     # modalidades usadas por câmaras: concorrência eletrônica (4) e presencial (5), pregão eletrônico (6) e presencial (7),
     # dispensa (8), inexigibilidade (9) e credenciamento (12)
     for mod, (ini, fim) in [(m_, w_) for m_ in (4, 5, 6, 7, 8, 9, 12) for w_ in ((DESDE, "20251231"), ("20260101", ate))]:
         pag = 1
         while True:
             j = get(f"{API}/contratacoes/publicacao", {"dataInicial": ini, "dataFinal": fim, "codigoModalidadeContratacao": mod,
-                                                         "cnpj": cnpj, "pagina": pag, "tamanhoPagina": PAGINA}, tent=3)
+                                                         "cnpj": cnpj, "pagina": pag, "tamanhoPagina": 50}, tent=3)
+            if j is None:
+                erro = "o PNCP não respondeu na consulta de contratações"
+                break
             if not j:
                 break
             for c in j.get("data") or []:
@@ -137,7 +144,7 @@ def contratacoes(cnpj, ate):
             if pag >= (j.get("totalPaginas") or 1):
                 break
             pag += 1
-    return out
+    return out, erro
 
 
 def bloco_contratos(cnpj, lista, total, err, anterior=None):
@@ -179,8 +186,11 @@ def main(args):
             cc, nome = cnpj_camara(cidade, e["ibge"])
             if cc:
                 ct, totc, errc = contratos(cc, ate)
+                lic, err_lic = contratacoes(cc, ate) if not errc else ([], errc)
+                if err_lic:  # falha de leitura não apaga a lista anterior
+                    lic = (anterior.get("camara") or {}).get("contratacoes") or []
                 r["camara"] = {**bloco_contratos(cc, ct, totc, errc, anterior.get("camara")), "nomeNoPncp": nome,
-                               "contratacoes": contratacoes(cc, ate) if not errc else ((anterior.get("camara") or {}).get("contratacoes") or [])}
+                               "contratacoes": lic, "erroContratacoes": err_lic}
             else:
                 r["camara"] = {"cnpj": None, "motivo": "a câmara não foi encontrada no PNCP com o nome confirmado (sem publicação ou outro nome de órgão)"}
         out[e["ibge"]] = r
