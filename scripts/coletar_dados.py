@@ -2087,6 +2087,15 @@ FIORILLI_CAMARAS = [
      "semVereadoresOk": True,
      "motivoSemFolha": "a folha de pagamento da câmara não responde no portal de transparência (erro do sistema da câmara)",
      "motivoVereadores": "a folha de pagamento da câmara não responde, então a lista de vereadores não pôde ser conferida com o TSE de 2024"},
+    # 13/12/2026 — portal achado no site oficial da câmara (cmaralmoreira.ms.gov.br linka transparenciacm no mesmo
+    # servidor da prefeitura); código CONFIRMADO pelo nome da entidade nos registros (CAMARA MUNICIPAL DE ARAL MOREIRA,
+    # Empresa=2) e pelos 9 vereadores nas diárias, cruzados com o TSE de 2024 na coleta. A folha (Pessoal/Servidores)
+    # responde erro 500 para qualquer código: subsídio fica "não verificado" e a lista de vereadores vem das diárias.
+    {"cidade": "Aral Moreira", "urlBase": "http://177.73.104.13:8079/transparenciacm", "empresa": "2", "paramAno": "Ano",
+     "temServidores": True, "portalOficial": "http://cmaralmoreira.ms.gov.br/",
+     "confirmado": "Câmara Municipal de Aral Moreira (nome da entidade nos registros); 9 vereadores nas diárias de 2026",
+     "semVereadoresOk": True,
+     "motivoSemFolha": "a folha de pagamento da câmara não responde no portal de transparência (erro do sistema da câmara)"},
 ]
 
 # Câmaras Fiorilli encontradas mas FORA DO AR no diagnóstico de 02/12/2026: o robô só testa se o portal voltou
@@ -2268,7 +2277,9 @@ def coletar_camara_fiorilli(cfg):
             categoria = r.get("NOME_ELEMENTO") or _fiorilli_categoria_nome(r.get("ELEMENTO"))
             despesas.append({
                 "data": _fiorilli_data_iso(r.get("DATAE")),
-                "fornecedor": (r.get("NOMEFOR") or "").strip() or None,
+                # 13/12/2026 (Aral Moreira): nome de fornecedor MEI vem com o CPF colado no fim — CPF nunca vai
+                # para arquivo público (regra do projeto); tira a sequência de 11 dígitos do nome.
+                "fornecedor": _re.sub(r"\s*\b\d{11}\b\s*$", "", (r.get("NOMEFOR") or "").strip()).strip() or None,
                 "cnpj": (r.get("CPFFORMATADO") or "").strip() or None,
                 "categoria": categoria,
                 "valor": valor,
