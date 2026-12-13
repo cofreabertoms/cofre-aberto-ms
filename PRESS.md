@@ -1,6 +1,6 @@
 # Kit de Imprensa — Cofre Aberto MS
 
-*Última atualização: 12 de dezembro de 2026 — gerado automaticamente a partir de press.html*
+*Última atualização: 13 de dezembro de 2026 — gerado automaticamente a partir de press.html*
 
 Este documento reúne informações para jornalistas que queiram cobrir o **Cofre Aberto MS**, uma plataforma independente de transparência pública sobre gastos de parlamentares e da Prefeitura de Campo Grande.
 
@@ -27,10 +27,10 @@ O projeto nasceu da constatação de que, embora esses dados sejam legalmente p�
 
 | Número | O que é |
 |---|---|
-| **27.843** | Notas fiscais e empenhos individuais catalogados (fornecedor, CNPJ e valor) |
+| **27.852** | Notas fiscais e empenhos individuais catalogados (fornecedor, CNPJ e valor) |
 | **R$ 30,0 bi+** | Total de gastos públicos catalogados em 2026 (Governo do Estado, Prefeitura de CG, verba indenizatória, CEAP estadual e federal, CEAPS, emendas parlamentares pagas em MS) |
 | **R$ 24,0 bi** | Pagos pelo Governo do Estado de MS em 2026 |
-| **R$ 5,4 bi** | Pagos pela Prefeitura de Campo Grande em 2026, em 15.823 empenhos |
+| **R$ 5,4 bi** | Pagos pela Prefeitura de Campo Grande em 2026, em 15.822 empenhos |
 | **R$ 5,8 mi** | Verba indenizatória paga aos 29 vereadores de Campo Grande em 2026 |
 | **R$ 14,5 mi** | CEAP paga aos 25 deputados estaduais de MS em 2026 |
 | **R$ 3,9 mi** | CEAP dos 8 deputados federais de MS em 2026 |

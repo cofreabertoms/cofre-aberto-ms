@@ -1,9 +1,9 @@
 {
- "geradoEm": "2026-12-12T13:11:22",
+ "geradoEm": "2026-12-13T01:06:55",
  "fontes": {
   "governo-ms": {
    "resultado": "confere",
-   "em": "2026-12-12T01:10:02",
+   "em": "2026-12-13T01:06:55",
    "metodo": "consulta nova ao portal do Estado (mesmo período da coleta): valor pago de cada órgão e totais do ano",
    "fonteUrl": "https://www.transparencia.ms.gov.br/",
    "conferidos": 68,
@@ -35,8 +35,8 @@
     },
     {
      "item": "310101 SECRETARIA DE ESTADO DE JUST.SEGUR.PUBLICA",
-     "site": 2084267968.75,
-     "fonte": 2084267968.75,
+     "site": 2084274125.19,
+     "fonte": 2084274125.19,
      "diferenca": 0.0
     },
     {
@@ -149,8 +149,8 @@
     },
     {
      "item": "310901 FUNDO ESPECIAL DE REEQUIPAMENTO DA SSP DE MS",
-     "site": 98736722.32,
-     "fonte": 98736722.32,
+     "site": 98737310.76,
+     "fonte": 98737310.76,
      "diferenca": 0.0
     },
     {
@@ -407,8 +407,8 @@
     },
     {
      "item": "TOTAL pago",
-     "site": 23984170989.7,
-     "fonte": 23984170989.7,
+     "site": 23984177734.58,
+     "fonte": 23984177734.58,
      "diferenca": 0.0
     },
     {
@@ -499,12 +499,12 @@
     "TOTAL pago"
    ],
    "registrosAbrangidos": 25144,
-   "coletaRunId": "48931708916",
-   "duracaoSeg": 6
+   "coletaRunId": "49067496329",
+   "duracaoSeg": 4
   },
   "deputados-estaduais": {
    "resultado": "confere",
-   "em": "2026-12-12T01:10:02",
+   "em": "2026-12-13T01:06:55",
    "metodo": "portal da ALEMS (/ceap/data): total do ano de cada deputado",
    "fonteUrl": "https://transparencia2.al.ms.gov.br/ceap",
    "conferidos": 25,
@@ -699,12 +699,12 @@
     "Zé Teixeira"
    ],
    "registrosAbrangidos": 6163,
-   "coletaRunId": "48931708916",
+   "coletaRunId": "49067496329",
    "duracaoSeg": 2
   },
   "senadores": {
    "resultado": "confere",
-   "em": "2026-12-12T01:10:02",
+   "em": "2026-12-13T01:06:55",
    "metodo": "dados abertos do Senado (despesas_ceaps): soma do ano de cada senador de MS e cada reembolso",
    "fonteUrl": "https://adm.senado.gov.br/adm-dadosabertos/",
    "conferidos": 3,
@@ -712,20 +712,20 @@
    "comparados": [
     {
      "item": "Nelsinho Trad",
-     "site": 543655.61,
-     "fonte": 543655.61,
+     "site": 548655.61,
+     "fonte": 548655.61,
      "diferenca": 0.0
     },
     {
      "item": "Soraya Thronicke",
-     "site": 507618.34,
-     "fonte": 507618.34,
+     "site": 529806.58,
+     "fonte": 529806.58,
      "diferenca": 0.0
     },
     {
      "item": "Tereza Cristina",
-     "site": 314789.49,
-     "fonte": 314789.49,
+     "site": 327289.49,
+     "fonte": 327289.49,
      "diferenca": 0.0
     }
    ],
@@ -734,7 +734,7 @@
    "granularidade": "unidade",
    "unidade": "senador (total da CEAPS no ano)",
    "unidadesBase": 3,
-   "registrosBase": 528,
+   "registrosBase": 538,
    "selecao": "todas as unidades publicadas",
    "responsavel": "validar_fontes.py — conferência automática do robô diário (consulta própria à fonte, independente da coleta)",
    "metodologia": "ICP 2.0",
@@ -744,26 +744,26 @@
     "Soraya Thronicke",
     "Tereza Cristina"
    ],
-   "registrosAbrangidos": 528,
-   "registrosPorTotais": 528,
-   "registrosConferidosUmAUm": 528,
+   "registrosAbrangidos": 538,
+   "registrosPorTotais": 538,
+   "registrosConferidosUmAUm": 538,
    "digestsUmAUm": {
     "Nelsinho Trad": {
-     "n": 113,
-     "hash": "78e492b771a9f905"
+     "n": 114,
+     "hash": "53e323bcdf4c630d"
     },
     "Soraya Thronicke": {
-     "n": 242,
-     "hash": "118c472db14adcea"
+     "n": 249,
+     "hash": "a3b7f9a01bbb2080"
     },
     "Tereza Cristina": {
-     "n": 173,
-     "hash": "f79c0612e8fa8066"
+     "n": 175,
+     "hash": "6a3bbc975eb1e6dc"
     }
    },
    "naoAchadosNaFonte": 0,
-   "casadosHoje": 528,
-   "coletaRunId": "48931708916",
+   "casadosHoje": 538,
+   "coletaRunId": "49067496329",
    "duracaoSeg": 5
   },
   "deputados": {
@@ -967,7 +967,7 @@
   },
   "arrecadacao": {
    "resultado": "confere",
-   "em": "2026-12-12T01:10:02",
+   "em": "2026-12-13T01:06:55",
    "metodo": "Siconfi RREO Anexo 3 (2026/5º bim, 2025/6º bim): ICMS mês a mês",
    "fonteUrl": "https://siconfi.tesouro.gov.br/",
    "conferidos": 22,
@@ -1143,8 +1143,8 @@
    "registrosAbrangidos": 22,
    "registrosConferidosUmAUm": 22,
    "registrosPorTotais": 0,
-   "coletaRunId": "48931708916",
-   "duracaoSeg": 3
+   "coletaRunId": "49067496329",
+   "duracaoSeg": 2
   },
   "supersalarios": {
    "resultado": "confere",
@@ -2230,7 +2230,11 @@
     "nota": "fonte independente, só no agregado do Poder Executivo; não conta contracheque conferido"
    },
    "coletaRunId": "48931708916",
-   "duracaoSeg": 106
+   "duracaoSeg": 106,
+   "ultimaTentativa": "2026-12-13T01:06:55",
+   "ultimaTentativaResultado": "não conferida nesta coleta (tempo esgotado: teto da base, 180 s)",
+   "coletasSemConferencia": 1,
+   "duracaoUltimaTentativaSeg": 209
   },
   "shows": {
    "resultado": "confere",
@@ -3672,7 +3676,7 @@
   },
   "votacoes": {
    "resultado": "confere",
-   "em": "2026-12-12T01:10:02",
+   "em": "2026-12-13T01:06:55",
    "metodo": "API da Câmara (/votacoes/{id}/votos): todas as votações nominais do ano; item = voto de um deputado de MS (100 = igual ao site, 0 = diferente)",
    "fonteUrl": "https://dadosabertos.camara.leg.br/",
    "conferidos": 1288,
@@ -4575,12 +4579,12 @@
    "registrosAbrangidos": 161,
    "registrosConferidosUmAUm": 161,
    "registrosPorTotais": 0,
-   "coletaRunId": "48931708916",
-   "duracaoSeg": 59
+   "coletaRunId": "49067496329",
+   "duracaoSeg": 50
   },
   "producao": {
    "resultado": "confere",
-   "em": "2026-12-12T01:10:02",
+   "em": "2026-12-13T01:06:55",
    "metodo": "Câmara (/proposicoes, filtro de tipo na API) e Senado (/processo do autor): nº de projetos de cada parlamentar de MS desde 01/02/2023",
    "fonteUrl": "https://dadosabertos.camara.leg.br/",
    "conferidos": 11,
@@ -4727,12 +4731,12 @@
    },
    "naoAchadosNaFonte": 0,
    "casadosHoje": 1124,
-   "coletaRunId": "48931708916",
-   "duracaoSeg": 17
+   "coletaRunId": "49067496329",
+   "duracaoSeg": 14
   },
   "judiciario": {
    "resultado": "confere",
-   "em": "2026-12-12T01:10:02",
+   "em": "2026-12-13T01:06:55",
    "metodo": "DadosJusBr (contracheques do TJMS enviados ao CNJ, 09/2026): nº de magistrados ativos e soma do subsídio",
    "fonteUrl": "https://dadosjusbr.org/",
    "conferidos": 2,
@@ -4766,12 +4770,12 @@
     "soma do subsídio"
    ],
    "registrosAbrangidos": 227,
-   "coletaRunId": "48931708916",
+   "coletaRunId": "49067496329",
    "duracaoSeg": 0
   },
   "entidades": {
    "resultado": "confere",
-   "em": "2026-12-12T01:10:02",
+   "em": "2026-12-13T01:06:55",
    "metodo": "cadastro CNPJ (minhareceita.org): todas as entidades; item = abertura, município ou situação cadastral (100 = igual ao site, 0 = diferente)",
    "fonteUrl": "https://minhareceita.org/",
    "conferidos": 2940,
@@ -7483,12 +7487,12 @@
     "44056192000123",
     "70366828000143"
    ],
-   "coletaRunId": "48931708916",
-   "duracaoSeg": 89
+   "coletaRunId": "49067496329",
+   "duracaoSeg": 53
   },
   "obras": {
    "resultado": "confere",
-   "em": "2026-12-12T01:10:02",
+   "em": "2026-12-13T01:06:55",
    "metodo": "portal do Estado (contratos de obras, ContratosEkronos): reconsulta de todas as obras do site; item = valor, situação, empresa, datas, % executado e dias aditados/paralisados (100 = igual, 0 = diferente)",
    "fonteUrl": "https://www.transparencia.ms.gov.br/",
    "conferidos": 2259,
@@ -8718,7 +8722,7 @@
     "166/2022|57/001.235/2022|49670524000189": "74688b5ab105",
     "174/2022|57/001.409/2022|55996615000101": "a2d48c7d059f",
     "190/2022|57/002.086/2022|26472911000105": "a274e024d4fb",
-    "234/2020|57/100.461/2020|07238773000150": "6d6778b4db77",
+    "234/2020|57/100.461/2020|07238773000150": "031d9b928bb7",
     "236/2020|57/100.462/2020|36798718000112": "fab0a091fe8d",
     "237/2020|57/100.528/2020|07649405000102": "dd928a972256",
     "238/2020|57/101.295/2020|00568986000109": "f59877ac0192",
@@ -8735,12 +8739,12 @@
    "registrosConferidosUmAUm": 251,
    "registrosPorTotais": 0,
    "independencia": "reconsulta na mesma fonte (portal do Estado) — confirma a leitura, não é fonte independente",
-   "coletaRunId": "48931708916",
-   "duracaoSeg": 74
+   "coletaRunId": "49067496329",
+   "duracaoSeg": 77
   },
   "publicidade": {
    "resultado": "confere",
-   "em": "2026-12-12T01:10:02",
+   "em": "2026-12-13T01:06:55",
    "metodo": "portal do Estado (pagamentos do ano por credor) e SIG-Transparência da Prefeitura (empenhos de publicidade): pago e empenhado de cada agência no Estado; empenhado de cada empenho na Prefeitura",
    "fonteUrl": "https://www.transparencia.ms.gov.br/",
    "conferidos": 40,
@@ -9026,12 +9030,12 @@
     "SIG-Transparência da Prefeitura de Campo Grande"
    ],
    "independencia": "reconsulta na mesma fonte (portal do Estado e SIG da Prefeitura) — confirma a leitura, não é fonte independente",
-   "coletaRunId": "48931708916",
-   "duracaoSeg": 10
+   "coletaRunId": "49067496329",
+   "duracaoSeg": 9
   },
   "eleicoes": {
    "resultado": "confere",
-   "em": "2026-12-12T01:10:02",
+   "em": "2026-12-13T01:06:55",
    "metodo": "DivulgaCand do TSE: cada eleito de MS em 2026 — nome completo, partido, cargo, situação e total de bens (100 = igual, 0 = diferente)",
    "fonteUrl": "https://divulgacandcontas.tse.jus.br/",
    "conferidos": 175,
@@ -9853,8 +9857,8 @@
     }
    },
    "independencia": "DivulgaCand do TSE: outro serviço do mesmo órgão (a coleta usa os arquivos de dados abertos do TSE) — confirma os dados da candidatura, não é fonte independente do TSE",
-   "coletaRunId": "48931708916",
-   "duracaoSeg": 15
+   "coletaRunId": "49067496329",
+   "duracaoSeg": 12
   },
   "emendas": {
    "resultado": "confere",
@@ -10348,7 +10352,7 @@
   },
   "contratos-cg": {
    "resultado": "confere",
-   "em": "2026-12-12T01:10:02",
+   "em": "2026-12-13T01:06:55",
    "metodo": "SIG-Transparência da Prefeitura (consulta de contratos do ano): contrato a contrato — valor, situação, fornecedor e objeto (100 = igual, 0 = diferente)",
    "fonteUrl": "https://sig-transparencia.campogrande.ms.gov.br/contratos/consulta",
    "conferidos": 1536,
@@ -11861,8 +11865,8 @@
    "registrosConferidosUmAUm": 384,
    "registrosPorTotais": 0,
    "independencia": "reconsulta na mesma fonte (SIG-Transparência da Prefeitura) — confirma a leitura, não é fonte independente",
-   "coletaRunId": "48931708916",
-   "duracaoSeg": 3
+   "coletaRunId": "49067496329",
+   "duracaoSeg": 38
   }
  }
 }
