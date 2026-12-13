@@ -2,7 +2,9 @@ name: PNCP — câmaras e prefeituras (camada básica)
 
 # Lê no PNCP os contratos das prefeituras e os contratos e licitações das câmaras de MS (câmara só com o CNPJ confirmado
 # pelo nome e pela UF) e grava dados/pncp_entes.json. Rodízio com limite de tempo (o PNCP é lento): cada execução lê as
-# cidades consultadas há mais tempo e grava o que conseguiu (11/12/2026, item 2 do pedido do dono). Dados públicos de
+# cidades consultadas há mais tempo e grava o que conseguiu (11/12/2026, item 2 do pedido do dono). Desde 13/12/2026
+# grava TODOS os contratos das prefeituras, sem o corte de 30, paginando de 500 em 500 (item 1 aprovado pelo dono).
+# Dados públicos de
 # contratos; fornecedor pessoa física sai só como "pessoa física". Ver scripts/coletar_pncp_entes.py.
 on:
   schedule:
