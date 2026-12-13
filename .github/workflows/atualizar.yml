@@ -868,6 +868,9 @@ jobs:
       - name: Pontos de atenção nos contratos da Prefeitura (+ feed RSS)
         run: python3 scripts/gerar_alertas_contratos.py || echo "⚠️ gerar_alertas_contratos.py falhou — alertas anteriores mantidos"
 
+      - name: Alertas de contrato do interior (critério objetivo, sinal de atenção)
+        run: python3 scripts/gerar_alertas_interior.py || echo "⚠️ gerar_alertas_interior.py falhou — alertas anteriores mantidos"
+
       - name: Obras atrasadas e paradas do Governo do Estado
         run: python3 scripts/gerar_obras.py || echo "⚠️ gerar_obras.py falhou — dados anteriores mantidos"
 
