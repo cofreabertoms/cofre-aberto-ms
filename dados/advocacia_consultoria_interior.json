@@ -1,0 +1,1417 @@
+{
+ "geradoEm": "2026-12-13",
+ "ano": 2026,
+ "orgaosDetalhados": {
+  "prefeitura": 36,
+  "camara": 26
+ },
+ "criterio": "classificação pelo nome do fornecedor, nesta ordem: advocacia/jurídico (ADVOCACIA, ADVOGADOS, JURÍDICO, JURÍDICA), consultoria (CONSULTORIA), assessoria (ASSESSORIA); pseudo-fornecedores internos de folha fora; só CNPJ. Total nome+serviço exige também a natureza 339035 ou 339039.",
+ "grupos": {
+  "advocacia": {
+   "rotulo": "Advocacia/jurídico",
+   "pago": 16566623.92,
+   "empenhado": 21153056.43,
+   "pagoNomeServico": 16467374.35,
+   "empenhos": 275,
+   "cnpjs": 60,
+   "cidades": 37,
+   "prefeitura": 11118590.1,
+   "camara": 5448033.82
+  },
+  "consultoria": {
+   "rotulo": "Consultoria",
+   "pago": 34310168.75,
+   "empenhado": 44346147.59,
+   "pagoNomeServico": 26515534.22,
+   "empenhos": 603,
+   "cnpjs": 105,
+   "cidades": 40,
+   "prefeitura": 31446770.18,
+   "camara": 2863398.57
+  },
+  "assessoria": {
+   "rotulo": "Assessoria",
+   "pago": 19840889.65,
+   "empenhado": 24790417.14,
+   "pagoNomeServico": 16475751.28,
+   "empenhos": 546,
+   "cnpjs": 53,
+   "cidades": 38,
+   "prefeitura": 13696509.14,
+   "camara": 6144380.51
+  }
+ },
+ "totalPago": 70717682.32,
+ "ranking": [
+  {
+   "cnpj": "24011741000136",
+   "nome": "HDO ENGENHARIA E CONSULTORIA EIRELI",
+   "grupo": "consultoria",
+   "pago": 5619050.73,
+   "empenhado": 5870275.14,
+   "empenhos": 42,
+   "nCidades": 4,
+   "nOrgaos": 4
+  },
+  {
+   "cnpj": "15427958000130",
+   "nome": "A & T PUBLICIDADE E ASSESSORIA LTDA",
+   "grupo": "assessoria",
+   "pago": 4171755.08,
+   "empenhado": 4621469.04,
+   "empenhos": 90,
+   "nCidades": 5,
+   "nOrgaos": 5
+  },
+  {
+   "cnpj": "05443806000178",
+   "nome": "AEG-ASSESSORAMENTO E CONSULTORIA EMPRESARIAL LTDA",
+   "grupo": "consultoria",
+   "pago": 4152022.38,
+   "empenhado": 4762434.23,
+   "empenhos": 37,
+   "nCidades": 15,
+   "nOrgaos": 15
+  },
+  {
+   "cnpj": "18180813000176",
+   "nome": "MKJ ASSESSORIA CONTABIL SOCIEDADE SIMPLES LTDA",
+   "grupo": "assessoria",
+   "pago": 4103336.57,
+   "empenhado": 5000223.37,
+   "empenhos": 48,
+   "nCidades": 14,
+   "nOrgaos": 15
+  },
+  {
+   "cnpj": "05340639000130",
+   "nome": "PRIME CONSULTORIA E ASSESSORIA EMPRESARIAL LTDA",
+   "grupo": "consultoria",
+   "pago": 3479174.63,
+   "empenhado": 3967717.17,
+   "empenhos": 15,
+   "nCidades": 2,
+   "nOrgaos": 2
+  },
+  {
+   "cnpj": "10602921000188",
+   "nome": "MI CONSULTORIA E ASSESSORIA LTDA",
+   "grupo": "consultoria",
+   "pago": 2487218.67,
+   "empenhado": 3121526.36,
+   "empenhos": 39,
+   "nCidades": 10,
+   "nOrgaos": 10
+  },
+  {
+   "cnpj": "48161151000158",
+   "nome": "ADVICE ASSESSORIA EMPRESARIAL LTDA",
+   "grupo": "assessoria",
+   "pago": 1987595.53,
+   "empenhado": 2596823.69,
+   "empenhos": 20,
+   "nCidades": 4,
+   "nOrgaos": 4
+  },
+  {
+   "cnpj": "27702278000167",
+   "nome": "MARIA DO CARMO A. S. AZEVEDO CONSULTORIA",
+   "grupo": "consultoria",
+   "pago": 1516583.53,
+   "empenhado": 1576829.4,
+   "empenhos": 5,
+   "nCidades": 2,
+   "nOrgaos": 2
+  },
+  {
+   "cnpj": "19320060000110",
+   "nome": "NUNES GOLGO & ALVES SOCIEDADE DE ADVOGADOS",
+   "grupo": "advocacia",
+   "pago": 1459286.86,
+   "empenhado": 1875313.23,
+   "empenhos": 15,
+   "nCidades": 3,
+   "nOrgaos": 3
+  },
+  {
+   "cnpj": "40123993000103",
+   "nome": "PROJETA SOLUCOES EM CONSULTORIA E ASSESSORIA LTDA",
+   "grupo": "consultoria",
+   "pago": 1340654.1,
+   "empenhado": 1545937.44,
+   "empenhos": 22,
+   "nCidades": 6,
+   "nOrgaos": 6
+  },
+  {
+   "cnpj": "01667155000300",
+   "nome": "NP3 CONSULTORIA E ASSESSORIA EMPRESARIAL LTDA",
+   "grupo": "consultoria",
+   "pago": 1286065.4,
+   "empenhado": 2554953.63,
+   "empenhos": 34,
+   "nCidades": 2,
+   "nOrgaos": 2
+  },
+  {
+   "cnpj": "04117097000178",
+   "nome": "AGAESSE ASSESSORIA E PLANEJAMENTO LTDA",
+   "grupo": "assessoria",
+   "pago": 1261101.38,
+   "empenhado": 1689217.53,
+   "empenhos": 18,
+   "nCidades": 7,
+   "nOrgaos": 7
+  },
+  {
+   "cnpj": "07310267000124",
+   "nome": "J P M CONSULTORIA CONTABIL LTDA",
+   "grupo": "consultoria",
+   "pago": 1259613.6,
+   "empenhado": 1408617.63,
+   "empenhos": 21,
+   "nCidades": 5,
+   "nOrgaos": 6
+  },
+  {
+   "cnpj": "22430924000160",
+   "nome": "BATISTA & PATTINI ADVOGADOS ASSOCIADOS",
+   "grupo": "advocacia",
+   "pago": 1159522.12,
+   "empenhado": 1599855.45,
+   "empenhos": 12,
+   "nCidades": 5,
+   "nOrgaos": 5
+  },
+  {
+   "cnpj": "30615309000157",
+   "nome": "LOLLI GHETTI ADVOCACIA",
+   "grupo": "advocacia",
+   "pago": 1102457.18,
+   "empenhado": 1157818.71,
+   "empenhos": 13,
+   "nCidades": 6,
+   "nOrgaos": 6
+  },
+  {
+   "cnpj": "12503235000185",
+   "nome": "COIMBRA & PALHANO - ADVOGADOS ASSOCIADOS S/S",
+   "grupo": "advocacia",
+   "pago": 1091469.29,
+   "empenhado": 1227965.02,
+   "empenhos": 16,
+   "nCidades": 4,
+   "nOrgaos": 4
+  },
+  {
+   "cnpj": "30860187000164",
+   "nome": "SETTA CONSULTORIA E CONSTRUCAO LTDA",
+   "grupo": "consultoria",
+   "pago": 1049409.65,
+   "empenhado": 1573642.39,
+   "empenhos": 9,
+   "nCidades": 2,
+   "nOrgaos": 2
+  },
+  {
+   "cnpj": "23429785000118",
+   "nome": "ECOATLAS CONSULTORIA AMBIENTAL, GEO E SOLUCOES EM",
+   "grupo": "consultoria",
+   "pago": 1044292.2,
+   "empenhado": 1513698.09,
+   "empenhos": 30,
+   "nCidades": 9,
+   "nOrgaos": 9
+  },
+  {
+   "cnpj": "97408090000196",
+   "nome": "SIMPA ASSESSORIA & PLANEJAMENTO LTDA",
+   "grupo": "assessoria",
+   "pago": 1011469.6,
+   "empenhado": 1158142.79,
+   "empenhos": 8,
+   "nCidades": 4,
+   "nOrgaos": 4
+  },
+  {
+   "cnpj": "08761038000199",
+   "nome": "BASTOS, CLARO & DUAILIBI ADVOGADOS ASSOCIADOS",
+   "grupo": "advocacia",
+   "pago": 994336.57,
+   "empenhado": 1271222.35,
+   "empenhos": 17,
+   "nCidades": 7,
+   "nOrgaos": 8
+  },
+  {
+   "cnpj": "06916581000192",
+   "nome": "LF ASSESSORIA E CONSTRUCOES LTDA",
+   "grupo": "assessoria",
+   "pago": 953449.9,
+   "empenhado": 1768295.55,
+   "empenhos": 2,
+   "nCidades": 1,
+   "nOrgaos": 1
+  },
+  {
+   "cnpj": "41837935000104",
+   "nome": "MK ASSESSORIA E CONSULTORIA EM GESTAO PUBLICA E TR",
+   "grupo": "consultoria",
+   "pago": 912500.0,
+   "empenhado": 1068000.0,
+   "empenhos": 14,
+   "nCidades": 7,
+   "nOrgaos": 7
+  },
+  {
+   "cnpj": "09307578000160",
+   "nome": "SIGMA ASSESSORIA EM GESTÃO PUBLICA LTDA",
+   "grupo": "assessoria",
+   "pago": 896829.03,
+   "empenhado": 1112851.84,
+   "empenhos": 31,
+   "nCidades": 8,
+   "nOrgaos": 8
+  },
+  {
+   "cnpj": "54108236000175",
+   "nome": "LIDERGOV INSTITUTO DE FORMACAO E ASSESSORIA EM GES",
+   "grupo": "assessoria",
+   "pago": 873300.0,
+   "empenhado": 932750.0,
+   "empenhos": 77,
+   "nCidades": 5,
+   "nOrgaos": 5
+  },
+  {
+   "cnpj": "10512348000111",
+   "nome": "PIRES MALAQUIAS ASSESSORIA E CONSULTORIA MUNICIPAL",
+   "grupo": "consultoria",
+   "pago": 843863.42,
+   "empenhado": 1016825.9,
+   "empenhos": 20,
+   "nCidades": 8,
+   "nOrgaos": 8
+  },
+  {
+   "cnpj": "16798077000199",
+   "nome": "FOCCUS CONSULTORIA LTDA",
+   "grupo": "consultoria",
+   "pago": 814447.48,
+   "empenhado": 1119937.16,
+   "empenhos": 22,
+   "nCidades": 10,
+   "nOrgaos": 10
+  },
+  {
+   "cnpj": "13814929000104",
+   "nome": "IMDICO - INSTITUTO MULTIDISCIPLINAR DE CONSULTORIA",
+   "grupo": "consultoria",
+   "pago": 785914.29,
+   "empenhado": 913626.89,
+   "empenhos": 18,
+   "nCidades": 3,
+   "nOrgaos": 3
+  },
+  {
+   "cnpj": "04315888000102",
+   "nome": "SINFOR - ASSESSORIA, COMUNICACAO E MARKETING ITURA",
+   "grupo": "assessoria",
+   "pago": 692206.14,
+   "empenhado": 975167.9,
+   "empenhos": 3,
+   "nCidades": 1,
+   "nOrgaos": 1
+  },
+  {
+   "cnpj": "08680859000109",
+   "nome": "PLENUS CONSULTORIA E PLANEJAMENTO LTDA",
+   "grupo": "consultoria",
+   "pago": 625370.65,
+   "empenhado": 819520.14,
+   "empenhos": 11,
+   "nCidades": 4,
+   "nOrgaos": 4
+  },
+  {
+   "cnpj": "10850226000135",
+   "nome": "MENDONCA E BESSA ADVOCACIA",
+   "grupo": "advocacia",
+   "pago": 616307.24,
+   "empenhado": 782853.16,
+   "empenhos": 17,
+   "nCidades": 5,
+   "nOrgaos": 5
+  },
+  {
+   "cnpj": "15348415000128",
+   "nome": "CRIVELLI E INFRAN ASSESSORIA CONTABIL LTDA",
+   "grupo": "assessoria",
+   "pago": 612143.78,
+   "empenhado": 1057628.87,
+   "empenhos": 8,
+   "nCidades": 6,
+   "nOrgaos": 6
+  },
+  {
+   "cnpj": "22675785000135",
+   "nome": "VINICIUS MONTEIRO PAIVA ADVOGADOS ASSOCIADOS S/S",
+   "grupo": "advocacia",
+   "pago": 605615.92,
+   "empenhado": 776403.74,
+   "empenhos": 6,
+   "nCidades": 3,
+   "nOrgaos": 3
+  },
+  {
+   "cnpj": "09403573000130",
+   "nome": "CLASSE A ASSESSORIA E CONSULTORIA CONTABIL LTDA",
+   "grupo": "consultoria",
+   "pago": 600000.0,
+   "empenhado": 600000.0,
+   "empenhos": 1,
+   "nCidades": 1,
+   "nOrgaos": 1
+  },
+  {
+   "cnpj": "10714023000111",
+   "nome": "SETTE ASSESSORIAS TECNICAS E AUDITORIAS ADMINISTRA",
+   "grupo": "assessoria",
+   "pago": 580692.64,
+   "empenhado": 657690.8,
+   "empenhos": 18,
+   "nCidades": 5,
+   "nOrgaos": 5
+  },
+  {
+   "cnpj": "35000521000123",
+   "nome": "CELSO REIC SOCIEDADE INDIVIDUAL DE ADVOCACIA",
+   "grupo": "advocacia",
+   "pago": 567515.38,
+   "empenhado": 567515.39,
+   "empenhos": 4,
+   "nCidades": 2,
+   "nOrgaos": 2
+  },
+  {
+   "cnpj": "26616499000150",
+   "nome": "J. REMONATTO SOCIEDADE INDIVIDUAL DE ADVOCACIA",
+   "grupo": "advocacia",
+   "pago": 539984.0,
+   "empenhado": 741484.0,
+   "empenhos": 8,
+   "nCidades": 5,
+   "nOrgaos": 5
+  },
+  {
+   "cnpj": "25228130000107",
+   "nome": "M.C.A CONSULTORIA E SERVICOS EIRELI",
+   "grupo": "consultoria",
+   "pago": 480940.89,
+   "empenhado": 2238677.61,
+   "empenhos": 17,
+   "nCidades": 3,
+   "nOrgaos": 3
+  },
+  {
+   "cnpj": "13243710000194",
+   "nome": "LACERDA SILVA SOCIEDADE INDIVIDUAL DE ADVOCACIA",
+   "grupo": "advocacia",
+   "pago": 452936.8,
+   "empenhado": 538822.0,
+   "empenhos": 6,
+   "nCidades": 3,
+   "nOrgaos": 3
+  },
+  {
+   "cnpj": "11403892000198",
+   "nome": "BDS SISTEMAS, INFORMATICA E CONSULTORIA LTDA",
+   "grupo": "consultoria",
+   "pago": 447108.64,
+   "empenhado": 629549.64,
+   "empenhos": 18,
+   "nCidades": 13,
+   "nOrgaos": 13
+  },
+  {
+   "cnpj": "59831187000118",
+   "nome": "JWP ASSESSORIA E CONSULTORIA LTDA",
+   "grupo": "consultoria",
+   "pago": 423704.25,
+   "empenhado": 522139.0,
+   "empenhos": 5,
+   "nCidades": 2,
+   "nOrgaos": 2
+  },
+  {
+   "cnpj": "00386487000192",
+   "nome": "ESCRITORIO SOLUCAO-ASSESSORIA E CONSULTORIA CONTAB",
+   "grupo": "consultoria",
+   "pago": 413887.5,
+   "empenhado": 451806.24,
+   "empenhos": 8,
+   "nCidades": 1,
+   "nOrgaos": 2
+  },
+  {
+   "cnpj": "42686594000186",
+   "nome": "FEITOSA & COIMBRA SOCIEDADE DE ADVOGADOS",
+   "grupo": "advocacia",
+   "pago": 403524.26,
+   "empenhado": 442203.97,
+   "empenhos": 4,
+   "nCidades": 2,
+   "nOrgaos": 2
+  },
+  {
+   "cnpj": "36100819000178",
+   "nome": "ASEST ASSESSORIA DOC.E VISTORIA VEICULAR",
+   "grupo": "assessoria",
+   "pago": 393688.26,
+   "empenhado": 508639.56,
+   "empenhos": 11,
+   "nCidades": 2,
+   "nOrgaos": 2
+  },
+  {
+   "cnpj": "39540502000140",
+   "nome": "BERTOTTO E RUZA ADVOGADOS ASSOCIADOS",
+   "grupo": "advocacia",
+   "pago": 370037.07,
+   "empenhado": 731582.76,
+   "empenhos": 11,
+   "nCidades": 4,
+   "nOrgaos": 4
+  },
+  {
+   "cnpj": "19306211000185",
+   "nome": "VARGAS SOCIEDADE INDIVIDUAL DE ADVOCACIA",
+   "grupo": "advocacia",
+   "pago": 363100.0,
+   "empenhado": 641580.0,
+   "empenhos": 2,
+   "nCidades": 2,
+   "nOrgaos": 2
+  },
+  {
+   "cnpj": "22706943000177",
+   "nome": "KOHL SOCIEDADE INDIVIDUAL DE ADVOCACIA",
+   "grupo": "advocacia",
+   "pago": 362718.18,
+   "empenhado": 445918.48,
+   "empenhos": 9,
+   "nCidades": 5,
+   "nOrgaos": 5
+  },
+  {
+   "cnpj": "11463351000155",
+   "nome": "CHAGAS ADVOGADOS S/S",
+   "grupo": "advocacia",
+   "pago": 362121.32,
+   "empenhado": 438241.44,
+   "empenhos": 3,
+   "nCidades": 1,
+   "nOrgaos": 2
+  },
+  {
+   "cnpj": "26915230000174",
+   "nome": "CAMARA E TREVISAN ADVOGADOS ASSOCIADOS SS.",
+   "grupo": "advocacia",
+   "pago": 358498.24,
+   "empenhado": 439014.06,
+   "empenhos": 7,
+   "nCidades": 2,
+   "nOrgaos": 2
+  },
+  {
+   "cnpj": "13545636000160",
+   "nome": "RAVANELLO PAES ADVOGADOS",
+   "grupo": "advocacia",
+   "pago": 353600.0,
+   "empenhado": 385600.0,
+   "empenhos": 4,
+   "nCidades": 1,
+   "nOrgaos": 1
+  },
+  {
+   "cnpj": "17784340000153",
+   "nome": "ALVORADA ASSESSORIA E TRANSPORTES LTDA",
+   "grupo": "assessoria",
+   "pago": 346504.94,
+   "empenhado": 394441.81,
+   "empenhos": 8,
+   "nCidades": 2,
+   "nOrgaos": 2
+  },
+  {
+   "cnpj": "11407841000134",
+   "nome": "MARCELO BALDUINO - ADVOCACIA S.S",
+   "grupo": "advocacia",
+   "pago": 322000.0,
+   "empenhado": 364000.0,
+   "empenhos": 5,
+   "nCidades": 1,
+   "nOrgaos": 1
+  },
+  {
+   "cnpj": "13343765000176",
+   "nome": "KSP CONSTRUTORA CONSULTORIA LTDA",
+   "grupo": "consultoria",
+   "pago": 312076.78,
+   "empenhado": 1470564.3,
+   "empenhos": 8,
+   "nCidades": 1,
+   "nOrgaos": 1
+  },
+  {
+   "cnpj": "00020502000184",
+   "nome": "CONECTA CONSULTORIA E SOLUÇÕES TECNOLOGiCAS LTDA M",
+   "grupo": "consultoria",
+   "pago": 305570.21,
+   "empenhado": 305570.21,
+   "empenhos": 1,
+   "nCidades": 1,
+   "nOrgaos": 1
+  },
+  {
+   "cnpj": "58502324000108",
+   "nome": "DANILO LIMA SOCIEDADE INDIVIDUAL DE ADVOCACIA",
+   "grupo": "advocacia",
+   "pago": 294340.8,
+   "empenhado": 294340.8,
+   "empenhos": 4,
+   "nCidades": 2,
+   "nOrgaos": 2
+  },
+  {
+   "cnpj": "36367034000166",
+   "nome": "RAMOS GOMES SOCIEDADE INDIVIDUAL DE ADVOCACIA",
+   "grupo": "advocacia",
+   "pago": 292218.56,
+   "empenhado": 414729.05,
+   "empenhos": 7,
+   "nCidades": 3,
+   "nOrgaos": 3
+  },
+  {
+   "cnpj": "27209484000130",
+   "nome": "SIBUT DE ARAUJO SOCIEDADE INDIVIDUAL DE ADVOCACIA",
+   "grupo": "advocacia",
+   "pago": 277114.41,
+   "empenhado": 448428.7,
+   "empenhos": 3,
+   "nCidades": 3,
+   "nOrgaos": 3
+  },
+  {
+   "cnpj": "18007000000189",
+   "nome": "BASILIO ADVOGADOS ASSOCIADOS",
+   "grupo": "advocacia",
+   "pago": 270962.14,
+   "empenhado": 270962.14,
+   "empenhos": 3,
+   "nCidades": 1,
+   "nOrgaos": 1
+  },
+  {
+   "cnpj": "33789466000177",
+   "nome": "MALHEIROS  CAPACITACOES E CONSULTORIA LTDA",
+   "grupo": "consultoria",
+   "pago": 260827.23,
+   "empenhado": 298314.72,
+   "empenhos": 5,
+   "nCidades": 2,
+   "nOrgaos": 2
+  },
+  {
+   "cnpj": "47668567000102",
+   "nome": "ANDERSON MARQUES SOCIEDADE INDIVIDUAL DE ADVOCACIA",
+   "grupo": "advocacia",
+   "pago": 260500.0,
+   "empenhado": 324000.0,
+   "empenhos": 3,
+   "nCidades": 3,
+   "nOrgaos": 3
+  },
+  {
+   "cnpj": "12071126000136",
+   "nome": "BELIZARIO ADVOCACIA S.S.",
+   "grupo": "advocacia",
+   "pago": 255409.04,
+   "empenhado": 306954.48,
+   "empenhos": 2,
+   "nCidades": 1,
+   "nOrgaos": 1
+  }
+ ],
+ "porGrupo": {
+  "advocacia": [
+   {
+    "cnpj": "19320060000110",
+    "nome": "NUNES GOLGO & ALVES SOCIEDADE DE ADVOGADOS",
+    "grupo": "advocacia",
+    "pago": 1459286.86,
+    "empenhado": 1875313.23,
+    "empenhos": 15,
+    "nCidades": 3,
+    "nOrgaos": 3
+   },
+   {
+    "cnpj": "22430924000160",
+    "nome": "BATISTA & PATTINI ADVOGADOS ASSOCIADOS",
+    "grupo": "advocacia",
+    "pago": 1159522.12,
+    "empenhado": 1599855.45,
+    "empenhos": 12,
+    "nCidades": 5,
+    "nOrgaos": 5
+   },
+   {
+    "cnpj": "30615309000157",
+    "nome": "LOLLI GHETTI ADVOCACIA",
+    "grupo": "advocacia",
+    "pago": 1102457.18,
+    "empenhado": 1157818.71,
+    "empenhos": 13,
+    "nCidades": 6,
+    "nOrgaos": 6
+   },
+   {
+    "cnpj": "12503235000185",
+    "nome": "COIMBRA & PALHANO - ADVOGADOS ASSOCIADOS S/S",
+    "grupo": "advocacia",
+    "pago": 1091469.29,
+    "empenhado": 1227965.02,
+    "empenhos": 16,
+    "nCidades": 4,
+    "nOrgaos": 4
+   },
+   {
+    "cnpj": "08761038000199",
+    "nome": "BASTOS, CLARO & DUAILIBI ADVOGADOS ASSOCIADOS",
+    "grupo": "advocacia",
+    "pago": 994336.57,
+    "empenhado": 1271222.35,
+    "empenhos": 17,
+    "nCidades": 7,
+    "nOrgaos": 8
+   },
+   {
+    "cnpj": "10850226000135",
+    "nome": "MENDONCA E BESSA ADVOCACIA",
+    "grupo": "advocacia",
+    "pago": 616307.24,
+    "empenhado": 782853.16,
+    "empenhos": 17,
+    "nCidades": 5,
+    "nOrgaos": 5
+   },
+   {
+    "cnpj": "22675785000135",
+    "nome": "VINICIUS MONTEIRO PAIVA ADVOGADOS ASSOCIADOS S/S",
+    "grupo": "advocacia",
+    "pago": 605615.92,
+    "empenhado": 776403.74,
+    "empenhos": 6,
+    "nCidades": 3,
+    "nOrgaos": 3
+   },
+   {
+    "cnpj": "35000521000123",
+    "nome": "CELSO REIC SOCIEDADE INDIVIDUAL DE ADVOCACIA",
+    "grupo": "advocacia",
+    "pago": 567515.38,
+    "empenhado": 567515.39,
+    "empenhos": 4,
+    "nCidades": 2,
+    "nOrgaos": 2
+   },
+   {
+    "cnpj": "26616499000150",
+    "nome": "J. REMONATTO SOCIEDADE INDIVIDUAL DE ADVOCACIA",
+    "grupo": "advocacia",
+    "pago": 539984.0,
+    "empenhado": 741484.0,
+    "empenhos": 8,
+    "nCidades": 5,
+    "nOrgaos": 5
+   },
+   {
+    "cnpj": "13243710000194",
+    "nome": "LACERDA SILVA SOCIEDADE INDIVIDUAL DE ADVOCACIA",
+    "grupo": "advocacia",
+    "pago": 452936.8,
+    "empenhado": 538822.0,
+    "empenhos": 6,
+    "nCidades": 3,
+    "nOrgaos": 3
+   },
+   {
+    "cnpj": "42686594000186",
+    "nome": "FEITOSA & COIMBRA SOCIEDADE DE ADVOGADOS",
+    "grupo": "advocacia",
+    "pago": 403524.26,
+    "empenhado": 442203.97,
+    "empenhos": 4,
+    "nCidades": 2,
+    "nOrgaos": 2
+   },
+   {
+    "cnpj": "39540502000140",
+    "nome": "BERTOTTO E RUZA ADVOGADOS ASSOCIADOS",
+    "grupo": "advocacia",
+    "pago": 370037.07,
+    "empenhado": 731582.76,
+    "empenhos": 11,
+    "nCidades": 4,
+    "nOrgaos": 4
+   },
+   {
+    "cnpj": "19306211000185",
+    "nome": "VARGAS SOCIEDADE INDIVIDUAL DE ADVOCACIA",
+    "grupo": "advocacia",
+    "pago": 363100.0,
+    "empenhado": 641580.0,
+    "empenhos": 2,
+    "nCidades": 2,
+    "nOrgaos": 2
+   },
+   {
+    "cnpj": "22706943000177",
+    "nome": "KOHL SOCIEDADE INDIVIDUAL DE ADVOCACIA",
+    "grupo": "advocacia",
+    "pago": 362718.18,
+    "empenhado": 445918.48,
+    "empenhos": 9,
+    "nCidades": 5,
+    "nOrgaos": 5
+   },
+   {
+    "cnpj": "11463351000155",
+    "nome": "CHAGAS ADVOGADOS S/S",
+    "grupo": "advocacia",
+    "pago": 362121.32,
+    "empenhado": 438241.44,
+    "empenhos": 3,
+    "nCidades": 1,
+    "nOrgaos": 2
+   },
+   {
+    "cnpj": "26915230000174",
+    "nome": "CAMARA E TREVISAN ADVOGADOS ASSOCIADOS SS.",
+    "grupo": "advocacia",
+    "pago": 358498.24,
+    "empenhado": 439014.06,
+    "empenhos": 7,
+    "nCidades": 2,
+    "nOrgaos": 2
+   },
+   {
+    "cnpj": "13545636000160",
+    "nome": "RAVANELLO PAES ADVOGADOS",
+    "grupo": "advocacia",
+    "pago": 353600.0,
+    "empenhado": 385600.0,
+    "empenhos": 4,
+    "nCidades": 1,
+    "nOrgaos": 1
+   },
+   {
+    "cnpj": "11407841000134",
+    "nome": "MARCELO BALDUINO - ADVOCACIA S.S",
+    "grupo": "advocacia",
+    "pago": 322000.0,
+    "empenhado": 364000.0,
+    "empenhos": 5,
+    "nCidades": 1,
+    "nOrgaos": 1
+   },
+   {
+    "cnpj": "58502324000108",
+    "nome": "DANILO LIMA SOCIEDADE INDIVIDUAL DE ADVOCACIA",
+    "grupo": "advocacia",
+    "pago": 294340.8,
+    "empenhado": 294340.8,
+    "empenhos": 4,
+    "nCidades": 2,
+    "nOrgaos": 2
+   },
+   {
+    "cnpj": "36367034000166",
+    "nome": "RAMOS GOMES SOCIEDADE INDIVIDUAL DE ADVOCACIA",
+    "grupo": "advocacia",
+    "pago": 292218.56,
+    "empenhado": 414729.05,
+    "empenhos": 7,
+    "nCidades": 3,
+    "nOrgaos": 3
+   }
+  ],
+  "consultoria": [
+   {
+    "cnpj": "24011741000136",
+    "nome": "HDO ENGENHARIA E CONSULTORIA EIRELI",
+    "grupo": "consultoria",
+    "pago": 5619050.73,
+    "empenhado": 5870275.14,
+    "empenhos": 42,
+    "nCidades": 4,
+    "nOrgaos": 4
+   },
+   {
+    "cnpj": "05443806000178",
+    "nome": "AEG-ASSESSORAMENTO E CONSULTORIA EMPRESARIAL LTDA",
+    "grupo": "consultoria",
+    "pago": 4152022.38,
+    "empenhado": 4762434.23,
+    "empenhos": 37,
+    "nCidades": 15,
+    "nOrgaos": 15
+   },
+   {
+    "cnpj": "05340639000130",
+    "nome": "PRIME CONSULTORIA E ASSESSORIA EMPRESARIAL LTDA",
+    "grupo": "consultoria",
+    "pago": 3479174.63,
+    "empenhado": 3967717.17,
+    "empenhos": 15,
+    "nCidades": 2,
+    "nOrgaos": 2
+   },
+   {
+    "cnpj": "10602921000188",
+    "nome": "MI CONSULTORIA E ASSESSORIA LTDA",
+    "grupo": "consultoria",
+    "pago": 2487218.67,
+    "empenhado": 3121526.36,
+    "empenhos": 39,
+    "nCidades": 10,
+    "nOrgaos": 10
+   },
+   {
+    "cnpj": "27702278000167",
+    "nome": "MARIA DO CARMO A. S. AZEVEDO CONSULTORIA",
+    "grupo": "consultoria",
+    "pago": 1516583.53,
+    "empenhado": 1576829.4,
+    "empenhos": 5,
+    "nCidades": 2,
+    "nOrgaos": 2
+   },
+   {
+    "cnpj": "40123993000103",
+    "nome": "PROJETA SOLUCOES EM CONSULTORIA E ASSESSORIA LTDA",
+    "grupo": "consultoria",
+    "pago": 1340654.1,
+    "empenhado": 1545937.44,
+    "empenhos": 22,
+    "nCidades": 6,
+    "nOrgaos": 6
+   },
+   {
+    "cnpj": "01667155000300",
+    "nome": "NP3 CONSULTORIA E ASSESSORIA EMPRESARIAL LTDA",
+    "grupo": "consultoria",
+    "pago": 1286065.4,
+    "empenhado": 2554953.63,
+    "empenhos": 34,
+    "nCidades": 2,
+    "nOrgaos": 2
+   },
+   {
+    "cnpj": "07310267000124",
+    "nome": "J P M CONSULTORIA CONTABIL LTDA",
+    "grupo": "consultoria",
+    "pago": 1259613.6,
+    "empenhado": 1408617.63,
+    "empenhos": 21,
+    "nCidades": 5,
+    "nOrgaos": 6
+   },
+   {
+    "cnpj": "30860187000164",
+    "nome": "SETTA CONSULTORIA E CONSTRUCAO LTDA",
+    "grupo": "consultoria",
+    "pago": 1049409.65,
+    "empenhado": 1573642.39,
+    "empenhos": 9,
+    "nCidades": 2,
+    "nOrgaos": 2
+   },
+   {
+    "cnpj": "23429785000118",
+    "nome": "ECOATLAS CONSULTORIA AMBIENTAL, GEO E SOLUCOES EM",
+    "grupo": "consultoria",
+    "pago": 1044292.2,
+    "empenhado": 1513698.09,
+    "empenhos": 30,
+    "nCidades": 9,
+    "nOrgaos": 9
+   },
+   {
+    "cnpj": "41837935000104",
+    "nome": "MK ASSESSORIA E CONSULTORIA EM GESTAO PUBLICA E TR",
+    "grupo": "consultoria",
+    "pago": 912500.0,
+    "empenhado": 1068000.0,
+    "empenhos": 14,
+    "nCidades": 7,
+    "nOrgaos": 7
+   },
+   {
+    "cnpj": "10512348000111",
+    "nome": "PIRES MALAQUIAS ASSESSORIA E CONSULTORIA MUNICIPAL",
+    "grupo": "consultoria",
+    "pago": 843863.42,
+    "empenhado": 1016825.9,
+    "empenhos": 20,
+    "nCidades": 8,
+    "nOrgaos": 8
+   },
+   {
+    "cnpj": "16798077000199",
+    "nome": "FOCCUS CONSULTORIA LTDA",
+    "grupo": "consultoria",
+    "pago": 814447.48,
+    "empenhado": 1119937.16,
+    "empenhos": 22,
+    "nCidades": 10,
+    "nOrgaos": 10
+   },
+   {
+    "cnpj": "13814929000104",
+    "nome": "IMDICO - INSTITUTO MULTIDISCIPLINAR DE CONSULTORIA",
+    "grupo": "consultoria",
+    "pago": 785914.29,
+    "empenhado": 913626.89,
+    "empenhos": 18,
+    "nCidades": 3,
+    "nOrgaos": 3
+   },
+   {
+    "cnpj": "08680859000109",
+    "nome": "PLENUS CONSULTORIA E PLANEJAMENTO LTDA",
+    "grupo": "consultoria",
+    "pago": 625370.65,
+    "empenhado": 819520.14,
+    "empenhos": 11,
+    "nCidades": 4,
+    "nOrgaos": 4
+   },
+   {
+    "cnpj": "09403573000130",
+    "nome": "CLASSE A ASSESSORIA E CONSULTORIA CONTABIL LTDA",
+    "grupo": "consultoria",
+    "pago": 600000.0,
+    "empenhado": 600000.0,
+    "empenhos": 1,
+    "nCidades": 1,
+    "nOrgaos": 1
+   },
+   {
+    "cnpj": "25228130000107",
+    "nome": "M.C.A CONSULTORIA E SERVICOS EIRELI",
+    "grupo": "consultoria",
+    "pago": 480940.89,
+    "empenhado": 2238677.61,
+    "empenhos": 17,
+    "nCidades": 3,
+    "nOrgaos": 3
+   },
+   {
+    "cnpj": "11403892000198",
+    "nome": "BDS SISTEMAS, INFORMATICA E CONSULTORIA LTDA",
+    "grupo": "consultoria",
+    "pago": 447108.64,
+    "empenhado": 629549.64,
+    "empenhos": 18,
+    "nCidades": 13,
+    "nOrgaos": 13
+   },
+   {
+    "cnpj": "59831187000118",
+    "nome": "JWP ASSESSORIA E CONSULTORIA LTDA",
+    "grupo": "consultoria",
+    "pago": 423704.25,
+    "empenhado": 522139.0,
+    "empenhos": 5,
+    "nCidades": 2,
+    "nOrgaos": 2
+   },
+   {
+    "cnpj": "00386487000192",
+    "nome": "ESCRITORIO SOLUCAO-ASSESSORIA E CONSULTORIA CONTAB",
+    "grupo": "consultoria",
+    "pago": 413887.5,
+    "empenhado": 451806.24,
+    "empenhos": 8,
+    "nCidades": 1,
+    "nOrgaos": 2
+   }
+  ],
+  "assessoria": [
+   {
+    "cnpj": "15427958000130",
+    "nome": "A & T PUBLICIDADE E ASSESSORIA LTDA",
+    "grupo": "assessoria",
+    "pago": 4171755.08,
+    "empenhado": 4621469.04,
+    "empenhos": 90,
+    "nCidades": 5,
+    "nOrgaos": 5
+   },
+   {
+    "cnpj": "18180813000176",
+    "nome": "MKJ ASSESSORIA CONTABIL SOCIEDADE SIMPLES LTDA",
+    "grupo": "assessoria",
+    "pago": 4103336.57,
+    "empenhado": 5000223.37,
+    "empenhos": 48,
+    "nCidades": 14,
+    "nOrgaos": 15
+   },
+   {
+    "cnpj": "48161151000158",
+    "nome": "ADVICE ASSESSORIA EMPRESARIAL LTDA",
+    "grupo": "assessoria",
+    "pago": 1987595.53,
+    "empenhado": 2596823.69,
+    "empenhos": 20,
+    "nCidades": 4,
+    "nOrgaos": 4
+   },
+   {
+    "cnpj": "04117097000178",
+    "nome": "AGAESSE ASSESSORIA E PLANEJAMENTO LTDA",
+    "grupo": "assessoria",
+    "pago": 1261101.38,
+    "empenhado": 1689217.53,
+    "empenhos": 18,
+    "nCidades": 7,
+    "nOrgaos": 7
+   },
+   {
+    "cnpj": "97408090000196",
+    "nome": "SIMPA ASSESSORIA & PLANEJAMENTO LTDA",
+    "grupo": "assessoria",
+    "pago": 1011469.6,
+    "empenhado": 1158142.79,
+    "empenhos": 8,
+    "nCidades": 4,
+    "nOrgaos": 4
+   },
+   {
+    "cnpj": "06916581000192",
+    "nome": "LF ASSESSORIA E CONSTRUCOES LTDA",
+    "grupo": "assessoria",
+    "pago": 953449.9,
+    "empenhado": 1768295.55,
+    "empenhos": 2,
+    "nCidades": 1,
+    "nOrgaos": 1
+   },
+   {
+    "cnpj": "09307578000160",
+    "nome": "SIGMA ASSESSORIA EM GESTÃO PUBLICA LTDA",
+    "grupo": "assessoria",
+    "pago": 896829.03,
+    "empenhado": 1112851.84,
+    "empenhos": 31,
+    "nCidades": 8,
+    "nOrgaos": 8
+   },
+   {
+    "cnpj": "54108236000175",
+    "nome": "LIDERGOV INSTITUTO DE FORMACAO E ASSESSORIA EM GES",
+    "grupo": "assessoria",
+    "pago": 873300.0,
+    "empenhado": 932750.0,
+    "empenhos": 77,
+    "nCidades": 5,
+    "nOrgaos": 5
+   },
+   {
+    "cnpj": "04315888000102",
+    "nome": "SINFOR - ASSESSORIA, COMUNICACAO E MARKETING ITURA",
+    "grupo": "assessoria",
+    "pago": 692206.14,
+    "empenhado": 975167.9,
+    "empenhos": 3,
+    "nCidades": 1,
+    "nOrgaos": 1
+   },
+   {
+    "cnpj": "15348415000128",
+    "nome": "CRIVELLI E INFRAN ASSESSORIA CONTABIL LTDA",
+    "grupo": "assessoria",
+    "pago": 612143.78,
+    "empenhado": 1057628.87,
+    "empenhos": 8,
+    "nCidades": 6,
+    "nOrgaos": 6
+   },
+   {
+    "cnpj": "10714023000111",
+    "nome": "SETTE ASSESSORIAS TECNICAS E AUDITORIAS ADMINISTRA",
+    "grupo": "assessoria",
+    "pago": 580692.64,
+    "empenhado": 657690.8,
+    "empenhos": 18,
+    "nCidades": 5,
+    "nOrgaos": 5
+   },
+   {
+    "cnpj": "36100819000178",
+    "nome": "ASEST ASSESSORIA DOC.E VISTORIA VEICULAR",
+    "grupo": "assessoria",
+    "pago": 393688.26,
+    "empenhado": 508639.56,
+    "empenhos": 11,
+    "nCidades": 2,
+    "nOrgaos": 2
+   },
+   {
+    "cnpj": "17784340000153",
+    "nome": "ALVORADA ASSESSORIA E TRANSPORTES LTDA",
+    "grupo": "assessoria",
+    "pago": 346504.94,
+    "empenhado": 394441.81,
+    "empenhos": 8,
+    "nCidades": 2,
+    "nOrgaos": 2
+   },
+   {
+    "cnpj": "28610644000110",
+    "nome": "WPB COMERCIO, SERVICOS E ASSESSORIA LTDA",
+    "grupo": "assessoria",
+    "pago": 253300.0,
+    "empenhado": 253300.0,
+    "empenhos": 3,
+    "nCidades": 2,
+    "nOrgaos": 2
+   },
+   {
+    "cnpj": "58772397000110",
+    "nome": "KCM ASSESSORIA, CAPACITACOES, TREINAMENTOS, CURSOS",
+    "grupo": "assessoria",
+    "pago": 245260.0,
+    "empenhado": 249430.0,
+    "empenhos": 59,
+    "nCidades": 9,
+    "nOrgaos": 10
+   },
+   {
+    "cnpj": "33236641000107",
+    "nome": "BRIZOLA ASSESSORIA CONTABIL & GESTAO ESTRATEGICA L",
+    "grupo": "assessoria",
+    "pago": 241660.0,
+    "empenhado": 271242.5,
+    "empenhos": 4,
+    "nCidades": 2,
+    "nOrgaos": 2
+   },
+   {
+    "cnpj": "58194528000129",
+    "nome": "COMPLIANCE ASSESSORIA E PLANEJAMENTO CONTABIL LTDA",
+    "grupo": "assessoria",
+    "pago": 174690.73,
+    "empenhado": 247675.92,
+    "empenhos": 2,
+    "nCidades": 1,
+    "nOrgaos": 1
+   },
+   {
+    "cnpj": "03942894000127",
+    "nome": "ASMET ASSESSORIA, ASSISTENCIA A SAUDE E MEDICINA D",
+    "grupo": "assessoria",
+    "pago": 120872.0,
+    "empenhado": 125366.62,
+    "empenhos": 2,
+    "nCidades": 1,
+    "nOrgaos": 1
+   },
+   {
+    "cnpj": "04276277000100",
+    "nome": "TERCIO VITOR BELTRAME ROCHA ASSESSORIA",
+    "grupo": "assessoria",
+    "pago": 110474.71,
+    "empenhado": 111474.71,
+    "empenhos": 4,
+    "nCidades": 1,
+    "nOrgaos": 1
+   },
+   {
+    "cnpj": "47334778000109",
+    "nome": "GLOBAL ASSESSORIA LTDA",
+    "grupo": "assessoria",
+    "pago": 110000.0,
+    "empenhado": 121000.0,
+    "empenhos": 1,
+    "nCidades": 1,
+    "nOrgaos": 1
+   }
+  ]
+ },
+ "pesoOrgao": [
+  {
+   "ente": "camara",
+   "cidade": "Glória de Dourados",
+   "slug": "gloria-de-dourados",
+   "pagoGrupos": 543441.97,
+   "pagoOrgao": 3671104.53,
+   "percentual": 14.8
+  },
+  {
+   "ente": "camara",
+   "cidade": "Bonito",
+   "slug": "bonito",
+   "pagoGrupos": 1302521.86,
+   "pagoOrgao": 8897811.65,
+   "percentual": 14.6
+  },
+  {
+   "ente": "camara",
+   "cidade": "Chapadão do Sul",
+   "slug": "chapadao-do-sul",
+   "pagoGrupos": 1309339.42,
+   "pagoOrgao": 14067135.05,
+   "percentual": 9.3
+  },
+  {
+   "ente": "camara",
+   "cidade": "Iguatemi",
+   "slug": "iguatemi",
+   "pagoGrupos": 437714.0,
+   "pagoOrgao": 4804944.58,
+   "percentual": 9.1
+  },
+  {
+   "ente": "camara",
+   "cidade": "Corumbá",
+   "slug": "corumba",
+   "pagoGrupos": 2559421.13,
+   "pagoOrgao": 31461939.99,
+   "percentual": 8.1
+  },
+  {
+   "ente": "camara",
+   "cidade": "Brasilândia",
+   "slug": "brasilandia",
+   "pagoGrupos": 493947.97,
+   "pagoOrgao": 6269859.14,
+   "percentual": 7.9
+  },
+  {
+   "ente": "camara",
+   "cidade": "Água Clara",
+   "slug": "agua-clara",
+   "pagoGrupos": 777937.48,
+   "pagoOrgao": 10670329.73,
+   "percentual": 7.3
+  },
+  {
+   "ente": "prefeitura",
+   "cidade": "Paranhos",
+   "slug": "paranhos",
+   "pagoGrupos": 1594373.98,
+   "pagoOrgao": 25146680.61,
+   "percentual": 6.3
+  },
+  {
+   "ente": "camara",
+   "cidade": "Ribas do Rio Pardo",
+   "slug": "ribas-do-rio-pardo",
+   "pagoGrupos": 669007.02,
+   "pagoOrgao": 11271894.13,
+   "percentual": 5.9
+  },
+  {
+   "ente": "camara",
+   "cidade": "Sidrolândia",
+   "slug": "sidrolandia",
+   "pagoGrupos": 928424.06,
+   "pagoOrgao": 17284723.14,
+   "percentual": 5.4
+  },
+  {
+   "ente": "camara",
+   "cidade": "Pedro Gomes",
+   "slug": "pedro-gomes",
+   "pagoGrupos": 177100.0,
+   "pagoOrgao": 3360802.26,
+   "percentual": 5.3
+  },
+  {
+   "ente": "camara",
+   "cidade": "Ponta Porã",
+   "slug": "ponta-pora",
+   "pagoGrupos": 969880.71,
+   "pagoOrgao": 18485775.29,
+   "percentual": 5.2
+  },
+  {
+   "ente": "camara",
+   "cidade": "Aral Moreira",
+   "slug": "aral-moreira",
+   "pagoGrupos": 225885.49,
+   "pagoOrgao": 4415101.61,
+   "percentual": 5.1
+  },
+  {
+   "ente": "camara",
+   "cidade": "Paranaíba",
+   "slug": "paranaiba",
+   "pagoGrupos": 588010.29,
+   "pagoOrgao": 11549442.98,
+   "percentual": 5.1
+  },
+  {
+   "ente": "camara",
+   "cidade": "Jardim",
+   "slug": "jardim",
+   "pagoGrupos": 342412.08,
+   "pagoOrgao": 6782820.16,
+   "percentual": 5.0
+  },
+  {
+   "ente": "camara",
+   "cidade": "Aquidauana",
+   "slug": "aquidauana",
+   "pagoGrupos": 504407.76,
+   "pagoOrgao": 10957797.45,
+   "percentual": 4.6
+  },
+  {
+   "ente": "camara",
+   "cidade": "Coxim",
+   "slug": "coxim",
+   "pagoGrupos": 377469.29,
+   "pagoOrgao": 8687527.89,
+   "percentual": 4.3
+  },
+  {
+   "ente": "camara",
+   "cidade": "Eldorado",
+   "slug": "eldorado",
+   "pagoGrupos": 151201.2,
+   "pagoOrgao": 3548165.75,
+   "percentual": 4.3
+  },
+  {
+   "ente": "camara",
+   "cidade": "Paranhos",
+   "slug": "paranhos",
+   "pagoGrupos": 120368.64,
+   "pagoOrgao": 2847125.0,
+   "percentual": 4.2
+  },
+  {
+   "ente": "camara",
+   "cidade": "Cassilândia",
+   "slug": "cassilandia",
+   "pagoGrupos": 288909.66,
+   "pagoOrgao": 6973203.55,
+   "percentual": 4.1
+  }
+ ]
+}
