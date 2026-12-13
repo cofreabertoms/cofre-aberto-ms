@@ -552,6 +552,125 @@ def _cnpj_link(nome, cnpj):
     return link_empresa(nome, f"/empresa/{cnpj[:8]}/" if cnpj and cnpj[:8] in pag else None)
 
 
+def tema_alertas_interior():
+    """13/12/2026 (item 10 aprovado pelo dono): alertas de contrato do interior, critério seguro."""
+    d = carregar("alertas_contratos_interior.json")
+    if not d.get("a1"):
+        return None
+    ano, cr = d.get("ano", ANO), d.get("criterios") or {}
+    org = d.get("orgaosDetalhados") or {}
+
+    def link_cidade(ente, slug, cidade):
+        pasta = "prefeitura-municipal" if ente == "prefeitura" else "camara-municipal"
+        rot = "Prefeitura" if ente == "prefeitura" else "Câmara"
+        return f"<a href='/{pasta}/{slug}/'>{rot} de {e(cidade)}</a>"
+
+    def secao(titulo, criterio, intro, cab, linhas):
+        return (f"<h2>{e(titulo)}</h2><p><b>Critério:</b> {e(criterio)}.</p><p>{intro}</p>"
+                + (tabela(cab, linhas) if linhas else "<p>Nenhum caso no critério nesta coleta.</p>"))
+
+    corpo = [f"<p>Sinais de atenção nos contratos e empenhos das {milhar(org.get('prefeitura') or 0)} prefeituras e "
+             f"{milhar(org.get('camara') or 0)} câmaras do interior com portal coletado, em {ano}, por critérios "
+             "objetivos escritos em cada bloco. <b>Nenhum deles indica irregularidade</b>: são pontos para olhar "
+             "a fonte oficial, que está linkada em cada linha. Fornecedor só pessoa jurídica; sem CPF e sem "
+             "nome de servidor.</p>",
+             kpis([(milhar(d["a1"]["total"]), "contratos sem empenho do fornecedor (A1)"),
+                   (milhar(d["a3camara"]["total"]), "dispensa/inexigibilidade em câmara ≥ R$ 50 mil (A3)"),
+                   (milhar(d["a6"]["total"]), "empenhos antigos sem pagamento (A6)"),
+                   (milhar(len(d["a9"]["prefeituraZero"])), "prefeituras com zero contrato no PNCP (A9)")])]
+    corpo.append(secao(
+        "Contrato sem empenho do fornecedor", cr.get("a1", ""),
+        f"{milhar(d['a1']['total'])} contratos somando {brl(d['a1']['valor'])}. Nas prefeituras, só entram os "
+        "contratos já guardados pelo site — a coleta completa ainda está em rodízio, então a lista pode crescer. "
+        "Os 30 maiores:",
+        ["Órgão", "Fornecedor", "Assinatura", "#Valor", "Documento"],
+        [f"<tr><td>{link_cidade(x['ente'], x['slug'], x['cidade'])}</td><td class='f'>{e(x['fornecedor'])}</td>"
+         f"<td>{data_br(x.get('assinatura'))}</td><td class='num'>{brl(x['valor'])}</td>"
+         f"<td>{('<a href=' + chr(39) + e(x['link']) + chr(39) + ' target=_blank rel=noopener>PNCP ↗</a>') if x.get('link') else '—'}</td></tr>"
+         for x in d["a1"]["itens"][:30]]))
+    corpo.append(secao(
+        "Dispensa e inexigibilidade nas câmaras", cr.get("a3camara", ""),
+        f"{milhar(d['a3camara']['total'])} contratações somando {brl(d['a3camara']['valor'])} "
+        "(valor homologado quando publicado; senão, o estimado, marcado na tabela). Os 30 maiores:",
+        ["Câmara", "Modalidade", "Objeto", "#Valor", "Documento"],
+        [f"<tr><td>{link_cidade('camara', x['slug'], x['cidade'])}</td><td>{e(x['modalidade'])}</td>"
+         f"<td class='f'>{e(x['objeto'])}</td><td class='num'>{brl(x['valor'])}<small>{e(x['valorTipo'])}</small></td>"
+         f"<td>{('<a href=' + chr(39) + e(x['link']) + chr(39) + ' target=_blank rel=noopener>PNCP ↗</a>') if x.get('link') else '—'}</td></tr>"
+         for x in d["a3camara"]["itens"][:30]]))
+    corpo.append(secao(
+        "Dispensa e inexigibilidade citadas na descrição (prefeituras)", cr.get("a3prefeitura", ""),
+        f"{milhar(d['a3prefeitura']['empenhos'])} empenhos somando {brl(d['a3prefeitura']['pago'])} pagos em "
+        f"{milhar(d['a3prefeitura']['orgaos'])} prefeituras. <b>Citado na descrição do empenho</b> — texto livre "
+        "do portal, não é a modalidade oficial da contratação:",
+        ["Prefeitura", "#Empenhos que citam", "#Pago"],
+        [f"<tr><td>{link_cidade('prefeitura', x['slug'], x['cidade'])}</td>"
+         f"<td class='num'>{milhar(x['empenhos'])}</td><td class='num'>{brl(x['pago'])}</td></tr>"
+         for x in d["a3prefeitura"]["itens"][:30]]))
+    corpo.append(secao(
+        "Aditivo citado no empenho", cr.get("a4", ""),
+        f"{milhar(d['a4']['empenhos'])} empenhos somando {brl(d['a4']['pago'])} pagos em "
+        f"{milhar(d['a4']['orgaos'])} órgãos. Aditivo é a alteração de um contrato já assinado; o alerta é "
+        "a citação na descrição, para conferir o contrato original na fonte:",
+        ["Órgão", "#Empenhos que citam", "#Pago"],
+        [f"<tr><td>{link_cidade(x['ente'], x['slug'], x['cidade'])}</td>"
+         f"<td class='num'>{milhar(x['empenhos'])}</td><td class='num'>{brl(x['pago'])}</td></tr>"
+         for x in d["a4"]["itens"][:30]]))
+    corpo.append(secao(
+        "Fornecedor concentrado no órgão", cr.get("a5", ""),
+        f"{milhar(d['a5']['orgaos'])} órgãos têm um fornecedor com 15% ou mais do pago em compras, serviços "
+        "e obras. Concentração pode ter explicação simples (combustível, energia, publicidade); é sinal para olhar:",
+        ["Órgão", "Maior fornecedor", "#Pago ao fornecedor", "#% do recorte"],
+        [f"<tr><td>{link_cidade(x['ente'], x['slug'], x['cidade'])}</td>"
+         f"<td class='f'>{_cnpj_link(x['fornecedor'], x.get('cnpj'))}</td>"
+         f"<td class='num'>{brl(x['pago'])}</td><td class='num'>{str(x['percentual']).replace('.', ',')}%</td></tr>"
+         for x in d["a5"]["itens"][:30]]))
+    corpo.append(secao(
+        "Mesmo fornecedor em muitas cidades", "mesmo CNPJ pago em 4 ou mais cidades do interior coletado",
+        f"{milhar(d['a5']['totalRecorrentes'])} fornecedores recebem de 4 ou mais cidades. Os que atendem mais cidades:",
+        ["Fornecedor", "#Cidades"],
+        [f"<tr><td class='f'>{_cnpj_link(x['fornecedor'], x.get('cnpj'))}</td>"
+         f"<td class='num'>{milhar(x['cidades'])}</td></tr>" for x in d["a5"]["recorrentes"][:20]]))
+    corpo.append(secao(
+        "Empenho antigo sem pagamento", cr.get("a6", ""),
+        f"{milhar(d['a6']['total'])} empenhos somando {brl(d['a6']['empenhado'])} empenhados e nada pago na "
+        "coleta. Inclui obra em andamento e contrato em execução — sinal de atenção, não erro. Os 30 maiores:",
+        ["Órgão", "Data", "Fornecedor", "#Empenhado"],
+        [f"<tr><td>{link_cidade(x['ente'], x['slug'], x['cidade'])}</td><td>{data_br(x.get('data'))}</td>"
+         f"<td class='f'>{e(x['fornecedor'])}<small>{e(x['descricao'])}</small></td>"
+         f"<td class='num'>{brl(x['empenhado'])}</td></tr>" for x in d["a6"]["itens"][:30]]))
+    a9 = d["a9"]
+    corpo.append(
+        f"<h2>Órgão sem contrato no PNCP</h2><p><b>Critério:</b> {e(cr.get('a9', ''))}.</p>"
+        f"<p><b>{milhar(len(a9['prefeituraZero']))} prefeituras com zero contrato</b> publicado no Portal Nacional "
+        f"de Contratações Públicas: {e(', '.join(a9['prefeituraZero']))}.</p>"
+        f"<p><b>{milhar(len(a9['camaraZero']))} câmaras com zero contrato</b> no PNCP"
+        + (f" e <b>{milhar(len(a9['camaraNaoEncontrada']))} não encontrada(s)</b>: "
+           + "; ".join(f"{e(x['cidade'])} ({e(x.get('motivo') or 'não verificado')})"
+                       for x in a9["camaraNaoEncontrada"]) if a9["camaraNaoEncontrada"] else "")
+        + ". Contrato que não está no PNCP não entra na conferência registro por registro do site "
+          "(não verificado) — a ausência é da publicação, não prova de que não exista contrato.</p>")
+    corpo.append(
+        f"<h2>Pago ao fornecedor acima dos contratos guardados</h2><p><b>Critério:</b> {e(cr.get('a2', ''))}.</p>"
+        f"<p class='aviso'><b>Ressalva, antes de qualquer leitura:</b> {e(d['a2']['ressalva'])}</p>"
+        f"<p>{milhar(d['a2']['total'])} fornecedores neste critério, só em órgãos com a coleta de contratos "
+        "completa. Os 30 maiores pela diferença:</p>"
+        + tabela(["Órgão", "Fornecedor", "#Contratos guardados", "#Soma dos contratos", "#Pago no ano"],
+                 [f"<tr><td>{link_cidade(x['ente'], x['slug'], x['cidade'])}</td>"
+                  f"<td class='f'>{_cnpj_link(x['fornecedor'], x.get('cnpj'))}</td>"
+                  f"<td class='num'>{milhar(x['contratos'])}</td>"
+                  f"<td class='num'>{brl(x['totalContratos'])}</td>"
+                  f"<td class='num'>{brl(x['pago'])}</td></tr>" for x in d["a2"]["itens"][:30]]))
+    corpo.append("<p class='nota'>Fontes: PNCP (contratos e contratações) e portais de transparência das "
+                 "prefeituras e câmaras coletadas. Os critérios são objetivos e estão escritos em cada bloco; "
+                 "sinal de atenção não indica irregularidade. Campo Grande tem os alertas próprios na página "
+                 "da prefeitura.</p>")
+    titulo = f"Alertas de contratos do interior de MS em {ano}: {milhar(d['a1']['total'])} contratos sem empenho | Cofre Aberto MS"
+    desc = (f"Sinais de atenção por critério objetivo em {ano}: contrato sem empenho, dispensa e inexigibilidade, "
+            "aditivo citado, fornecedor concentrado, empenho antigo sem pagamento e órgão sem contrato no PNCP.")
+    return ("/alertas-de-contratos-ms/", titulo, desc,
+            "Alertas de contratos do interior de MS", "".join(corpo))
+
+
 def tema_shows():
     d = carregar("shows.json")
     if not d.get("shows"):
@@ -1096,7 +1215,7 @@ def perguntas_cidades():
 
 
 def main():
-    temas = [t for t in (tema_apoie(), tema_termometro(), tema_votacoes(), tema_governo(), tema_prefeitura(), tema_supersalarios(), tema_teto_stf(), tema_presidencia(), tema_auditoria(), tema_emendas(), tema_shows(), tema_obras(), tema_publicidade(), tema_entidades(), tema_arrecadacao()) if t]
+    temas = [t for t in (tema_apoie(), tema_termometro(), tema_votacoes(), tema_governo(), tema_prefeitura(), tema_supersalarios(), tema_teto_stf(), tema_presidencia(), tema_auditoria(), tema_emendas(), tema_alertas_interior(), tema_shows(), tema_obras(), tema_publicidade(), tema_entidades(), tema_arrecadacao()) if t]
     pergs = perguntas()
     cidades = perguntas_cidades()  # 04/12/2026: vereador de cada cidade (só subsídio confirmado na folha)
     prefeitos = perguntas_prefeitos()  # 10/12/2026: prefeito de cada cidade do interior (folha da prefeitura)
