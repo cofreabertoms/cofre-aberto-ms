@@ -47,7 +47,7 @@ Decisões que mudam **metodologia, dados publicados, dados pessoais ou custo** (
 Quando um valor já publicado muda por correção, a página mostra uma **nota de correção datada por 90 dias** (de quanto para quanto e por quê). Registre também no "Registro de correções" da Metodologia.
 
 ## Coleta e disparos
-- Coleta principal disparada de fora do GitHub pelo **Cloudflare Worker `cofre-disparo-coleta`** (`infra/cloudflare-worker/disparo-coleta.js`): `37 4 * * *` → coleta (00h37 de Campo Grande); `47 15 * * *` → Instagram 11h47; `0 23 * * *` → Instagram 19h00.
+- Coleta principal disparada de fora do GitHub pelo **Cloudflare Worker `cofre-disparo-coleta`** (`infra/cloudflare-worker/disparo-coleta.js`): `37 4 * * *` → coleta (00h37 de Campo Grande); `47 15 * * *` → Instagram 11h47 (o post das 19h00 foi cancelado em 06/12/2026).
 - Os agendamentos do GitHub são **reserva**: encerram sozinhos se já houve coleta com sucesso no dia de Campo Grande (ou se o post do horário já saiu). No máximo 2 coletas manuais por dia.
 
 ## Instagram
