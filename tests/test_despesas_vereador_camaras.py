@@ -55,6 +55,12 @@ def test_aral_moreira_dados_reais():
     folha = cvb.folha_agregada(d)
     assert folha["FOLHA DE PAGAMENTO DOS VEREADORES"]["ultimoPago"]["pago"] == 68489.6
     assert folha["FOLHA DE PAGAMENTO DO PRESIDENTE"]["ultimoPago"]["pago"] == 8561.2
+    # notas fiscais de cada vereador (13/12/2026): o portal de Aral Moreira não publica verba nem notas
+    # separadas por vereador ("Outros Documentos" vazio; 209 empenhos de vereador, todos diárias, sem nota
+    # vinculada às 211 liquidações) — fica "não verificado", com o caminho da LAI, sem inventar nota
+    assert "não verificado" in d["naoVerificado"]["notasFiscais"]
+    assert "Lei de Acesso à Informação" in cvb.TEXTO_NOTAS_SEM_VERBA
+    assert "Lei de Acesso à Informação" in cvb.TEXTO_NOTAS
 
 
 if __name__ == "__main__":

@@ -2340,7 +2340,8 @@ def coletar_camara_fiorilli(cfg):
     # verba indenizatória por vereador: pelo CÓDIGO do elemento 3.3.90.93 com o vereador como favorecido (scripts/camaras_verba.py)
     import camaras_verba as cvb
     data["naoVerificado"] = ({"notasFiscais": "não verificado: " + cvb.TEXTO_NOTAS} if cvb.verba_por_vereador(data)
-                             else {"verbaIndenizatoria": cvb.TEXTO_SEM})
+                             else {"verbaIndenizatoria": cvb.TEXTO_SEM,
+                                   "notasFiscais": "não verificado: " + cvb.TEXTO_NOTAS_SEM_VERBA})
     if not tem_subsidio:
         data["naoVerificado"]["subsidio"] = ("não verificado: " + (cfg.get("motivoSemFolha") or
                                              "a folha de pagamento (subsídio) não respondeu no portal de transparência da câmara")
