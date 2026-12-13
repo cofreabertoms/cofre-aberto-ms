@@ -100,10 +100,12 @@ EXTRA = {
     "obras": ("Governo do Estado de MS", 2, _rast("obras.json", "obras", None, lambda r: bool(r.get("numero"))), ["% executado e datas são os que o Estado publica."]),
     "publicidade": ("Governo de MS e Prefeitura de CG", 2, None, ["Derivada de outras bases; herda o atraso da Prefeitura."]),
     "entidades": ("Governo de MS, Prefeitura de CG e CGU", 2, None, ["Derivada de outras bases e do cadastro da Receita."]),
+    # 13/12/2026 (item 5): denominador = despesas institucionais (empenhos), não diárias (seção 3.0 do ICP)
     "camaras-ms": ("Câmaras municipais do interior", 1,
-                   lambda: (lambda ds: (sum(1 for d in ds if d.get("data") and isinstance(d.get("valor"), (int, float))), len(ds)) if ds else None)(
-                       [d for a in gm.CAMARAS_INTERIOR for v in gm.J(a).get("vereadores") or [] for d in v.get("diarias") or []]),
-                   ["Cada câmara tem portal próprio; quando um portal sai do ar, o robô mantém o último dado daquela câmara.",
+                   lambda: (lambda ds: (sum(1 for d in ds if d.get("empenho")), len(ds)) if ds else None)(
+                       [d for a in gm.CAMARAS_INTERIOR for d in (gm.J(a).get("despesasInstitucionais") or {}).get("despesas") or []]),
+                   ["O denominador da base são as despesas institucionais (empenhos da câmara como instituição), não as diárias de vereadores: é o empenho institucional que um contrato do PNCP pode conferir.",
+                    "Cada câmara tem portal próprio; quando um portal sai do ar, o robô mantém o último dado daquela câmara.",
                     "Valores negativos são estornos (empenho anulado) publicados pela própria câmara e já descontados do total.",
                     "Dourados (SAPL/Interlegis) não publica dados financeiros no mesmo formato das demais."]),
     # 03/12/2026 (dono): peso 2 = recorte relevante — gasto principal do Executivo municipal, mas só parte das cidades do
