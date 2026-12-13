@@ -304,6 +304,7 @@ def pagina(nome, sl, c, d, st=None):
             nv["notasFiscais"] = "não verificado: " + cvb.TEXTO_NOTAS
         else:
             nv["verbaIndenizatoria"] = cvb.TEXTO_SEM
+            nv["notasFiscais"] = "não verificado: " + cvb.TEXTO_NOTAS_SEM_VERBA
     st = st or {}
     sit, desde = st.get("situacao"), data_br((st.get("semRespostaDesde") or "")[:10])
     nota_fonte = f" {e(st['notaFonte'])}" if st.get("notaFonte") else ""
@@ -327,7 +328,7 @@ def pagina(nome, sl, c, d, st=None):
         blocos.append(f"<p class='aviso'>{e(nota)}</p>")
     if nv:
         rot = {"subsidio": "Subsídio dos vereadores", "verbaIndenizatoria": "Verba indenizatória por vereador",
-               "notasFiscais": "Notas fiscais da verba indenizatória", "vereadores": "Lista de vereadores"}
+               "notasFiscais": "Notas fiscais de cada vereador", "vereadores": "Lista de vereadores"}
         blocos.append("<p class='aviso'><b>Não verificado</b><br>" + "<br>".join(
             f"{e(rot.get(k, k))}: {e(str(v).removeprefix('não verificado: '))}." for k, v in nv.items()) + "</p>")
     if tem:
@@ -395,8 +396,8 @@ def pagina(nome, sl, c, d, st=None):
                           f"empenho anual \"por estimativa\" (de janeiro a dezembro) pode mostrar o valor reservado para o ano. "
                           f"<b>Não entra aqui</b> o que o portal não separa por vereador: a folha de pagamento agregada, os servidores e os gastos da "
                           f"câmara como instituição, que ficam nos blocos abaixo, sem atribuição a ninguém."
-                          + (" <b>Verba indenizatória: o portal mostra o valor pago a cada vereador, mas não publica as notas fiscais.</b>" if vb else
-                             " <b>Verba indenizatória: não verificado</b> — não há empenho de indenização (elemento 3.3.90.93) pago a vereador neste portal; se a câmara paga verba indenizatória, ela não aparece separada por vereador.")
+                          + (" <b>Notas fiscais de cada vereador: não verificado</b> — o portal mostra o valor da verba pago a cada vereador, mas não publica as notas fiscais nem a prestação de contas de cada um (em Campo Grande, as notas vêm dos PDFs de prestação de contas publicados pela câmara). Quem quiser as notas pode pedir à câmara pela Lei de Acesso à Informação (e-SIC)." if vb else
+                             " <b>Verba indenizatória: não verificado</b> — não há empenho de indenização (elemento 3.3.90.93) pago a vereador neste portal; se a câmara paga verba indenizatória, ela não aparece separada por vereador. <b>Notas fiscais de cada vereador: não verificado</b> — o portal não publica notas fiscais separadas por vereador nem prestação de contas de cada um (em Campo Grande, as notas vêm dos PDFs de prestação de contas publicados pela câmara). Quem quiser as notas de cada vereador pode pedir à câmara pela Lei de Acesso à Informação (e-SIC).")
                           + (f" Outras despesas: {e(', '.join(outras))}." if outras else "")
                           + (f" <a href='{e(portal_f)}' target='_blank' rel='noopener'>Ver as verbas indenizatórias no portal de transparência da câmara ↗</a>" if vb and portal_f else "")
                           + "</p>" + tabela(cab_dv, linhas_dv))
