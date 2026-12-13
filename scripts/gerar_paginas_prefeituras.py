@@ -224,8 +224,11 @@ def bloco_notas(d):
         u = pnotas.url_notas(base, nf.get("ano") or ANO, n.get("entidadeCodigo"), n.get("empenho"),
                              n.get("tipoEmpenho") or "OR", n.get("liquidacao"))
         return f"<a href='{e(u)}' target='_blank' rel='noopener'>portal ↗</a>"
+    neg = [n for n in lista if (n.get("valor") or 0) < 0]
     h.append("<h3>Notas uma a uma, por fornecedor</h3><p>Clique no fornecedor para abrir as notas dele. A coluna \"Fonte\" abre a consulta "
-             "oficial do portal da prefeitura com as notas daquela liquidação.</p>")
+             "oficial do portal da prefeitura com as notas daquela liquidação."
+             + (f" {milhar(len(neg))} nota(s) têm valor negativo no portal (estorno/cancelamento da nota, como a fonte publica) e entram na soma assim."
+                if neg else "") + "</p>")
     for f, doc, q, tot, ns in forn:
         linhas = [f"<tr><td>{data_br(n.get('data'))}</td><td>{e(n.get('nota') or '—')}</td><td class='num'>{brl(n.get('valor'))}</td>"
                   f"<td>{e(n.get('entidade') or '')}</td><td>{e(n.get('empenho') or '')}/{e(n.get('tipoEmpenho') or '')} · liq. {e(n.get('liquidacao') or '')}</td>"
