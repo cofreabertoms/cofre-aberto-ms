@@ -162,6 +162,8 @@ jobs:
         run: python3 tests/test_ranking_cidades.py
       - name: SAPL Nova Andradina — legislativo, trava TSE e divergências
         run: python3 tests/test_sapl_nova_andradina.py
+      - name: Betha — hashes registrados sem entidade confirmada nem coleta
+        run: python3 tests/test_betha_registro.py
       - name: Agências e estatais de MS — páginas, conferência de totais, sem dado pessoal e item no menu
         run: python3 tests/test_agencias_estatais.py
 
