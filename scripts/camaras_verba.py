@@ -1,8 +1,12 @@
-"""Cofre Aberto MS — verba indenizatória / ressarcimento por vereador nas câmaras do interior (02/12/2026).
+"""Cofre Aberto MS — despesas de cada vereador nas câmaras do interior (02/12/2026; ampliado em 13/12/2026).
 
-Critério (o mesmo para todas as câmaras): empenho do elemento de despesa 3.3.90.93 ("Indenizações e Restituições",
-pelo CÓDIGO do elemento, não pelo nome, que muitas vezes vem vazio) cujo favorecido é um dos vereadores da câmara.
-Os portais mostram o valor pago a cada vereador, mas não publicam as notas fiscais.
+Critério (o mesmo para todas as câmaras, no padrão da Câmara de Campo Grande): só é despesa "de um vereador"
+o empenho cujo FAVORECIDO é o próprio vereador, agrupado pelo CÓDIGO do elemento de despesa (não pelo nome,
+que muitas vezes vem vazio): 14 = diárias, 93 = verba indenizatória/ressarcimento (3.3.90.93), 33 = passagens
+e locomoção; qualquer outro elemento entra com o nome da categoria que o portal publica. Empenho em nome de
+fornecedor, de folha agregada ou da instituição NÃO é atribuído a vereador nenhum: continua no gasto
+institucional da câmara. Os portais mostram o valor pago a cada vereador, mas não publicam as notas fiscais
+da verba indenizatória.
 """
 import re
 import unicodedata
@@ -45,4 +49,64 @@ def verba_por_vereador(dados):
             d["empenhos"].append(x)
     for d in out.values():
         d["empenhos"].sort(key=lambda x: x.get("data") or "", reverse=True)
+    return out
+
+
+ROTULOS = {"14": "Diárias", "93": "Verba indenizatória", "33": "Passagens e locomoção"}
+
+
+def rotulo_categoria(x):
+    el = re.sub(r"\D", "", str(x.get("elemento") or ""))
+    if el in ROTULOS:
+        return ROTULOS[el]
+    if e_indenizacao(x):
+        return ROTULOS["93"]
+    if (x.get("categoria") or "").startswith("Diárias"):
+        return ROTULOS["14"]
+    return x.get("categoria") or "Outras despesas"
+
+
+def despesas_por_vereador(dados):
+    """{vereador: {"total", "porCategoria": {rótulo: R$}, "porMes": {"AAAA-MM": R$}, "empenhos": [...]}}
+    com TODOS os empenhos do ano cujo favorecido é o vereador (só o ano da coleta)."""
+    ver = [v["nome"] for v in dados.get("vereadores") or []]
+    out = {}
+    for x in (dados.get("despesasInstitucionais") or {}).get("despesas") or []:
+        v = vereador_do_favorecido(x.get("fornecedor"), ver)
+        if not v:
+            continue
+        d = out.setdefault(v, {"total": 0.0, "porCategoria": {}, "porMes": {}, "empenhos": []})
+        valor = x.get("valor") or 0
+        d["total"] = round(d["total"] + valor, 2)
+        rot = rotulo_categoria(x)
+        d["porCategoria"][rot] = round(d["porCategoria"].get(rot, 0.0) + valor, 2)
+        mes = str(x.get("data") or "")[:7]
+        if re.fullmatch(r"\d{4}-\d{2}", mes):
+            d["porMes"][mes] = round(d["porMes"].get(mes, 0.0) + valor, 2)
+        d["empenhos"].append(x)
+    for d in out.values():
+        d["empenhos"].sort(key=lambda x: x.get("data") or "", reverse=True)
+        d["porCategoria"] = dict(sorted(d["porCategoria"].items(), key=lambda kv: -kv[1]))
+        d["porMes"] = dict(sorted(d["porMes"].items()))
+    return out
+
+
+def folha_agregada(dados):
+    """Empenhos de folha em nome do conjunto (ex.: "FOLHA DE PAGAMENTO DOS VEREADORES", "…DO PRESIDENTE"):
+    o portal não separa por vereador, então o valor fica agregado, sem atribuição individual.
+    {favorecido: {"totalPago", "meses": [{"competencia", "pago", "empenhado"}], "ultimoPago"}}"""
+    out = {}
+    for x in (dados.get("despesasInstitucionais") or {}).get("despesas") or []:
+        nome = (x.get("fornecedor") or "").upper()
+        if "FOLHA" not in nome or not re.search(r"VEREADOR|PRESIDENTE", nome):
+            continue
+        m = re.search(r"(\d{2})/(\d{4})", x.get("descricao") or "")
+        comp = f"{m.group(2)}-{m.group(1)}" if m else str(x.get("data") or "")[:7]
+        d = out.setdefault(x["fornecedor"], {"totalPago": 0.0, "meses": []})
+        d["meses"].append({"competencia": comp, "pago": x.get("pago"), "empenhado": x.get("empenhado")})
+        d["totalPago"] = round(d["totalPago"] + (x.get("pago") or 0), 2)
+    for d in out.values():
+        d["meses"].sort(key=lambda m: m["competencia"])
+        pagos = [m for m in d["meses"] if m["pago"]]
+        d["ultimoPago"] = pagos[-1] if pagos else None
     return out

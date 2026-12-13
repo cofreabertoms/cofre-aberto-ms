@@ -1,0 +1,64 @@
+"""Despesas de cada vereador nas câmaras do interior (13/12/2026, pedido do dono: igual à Câmara de CG).
+
+Só é despesa de um vereador o empenho cujo favorecido é o próprio vereador; folha agregada e gasto
+institucional não são atribuídos a ninguém. Sem CPF, sem nome de servidor.
+"""
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+import camaras_verba as cvb  # noqa: E402
+
+DADOS = {
+    "vereadores": [{"nome": "MARIA EXEMPLO SILVA"}, {"nome": "JOAO EXEMPLO SOUZA"}],
+    "despesasInstitucionais": {"despesas": [
+        {"data": "2026-02-02", "fornecedor": "MARIA EXEMPLO SILVA", "elemento": "14",
+         "categoria": "Diárias — Civil", "valor": 1000.0, "empenho": "10", "descricao": "diária"},
+        {"data": "2026-03-02", "fornecedor": "MARIA EXEMPLO SILVA", "elemento": "93",
+         "categoria": "Indenizações e Restituições", "valor": 500.0, "empenho": "20", "descricao": "verba"},
+        {"data": "2026-03-05", "fornecedor": "JOAO EXEMPLO SOUZA", "elemento": "33",
+         "categoria": "Passagens e Despesas com Locomoção", "valor": 300.0, "empenho": "21", "descricao": "passagem"},
+        {"data": "2026-03-23", "fornecedor": "FOLHA DE PAGAMENTO DOS VEREADORES", "elemento": "11",
+         "categoria": "Vencimentos e Vantagens Fixas — Pessoal Civil", "valor": 9000.0,
+         "pago": 9000.0, "empenhado": 9000.0, "descricao": "FOLHA - COMPETÊNCIA 03/2026."},
+        {"data": "2026-03-23", "fornecedor": "EMPRESA EXEMPLO LTDA", "elemento": "39",
+         "categoria": "Outros Serviços de Terceiros — Pessoa Jurídica", "valor": 7000.0, "descricao": "contrato"},
+    ]},
+}
+
+
+def test_atribui_so_favorecido_vereador():
+    d = cvb.despesas_por_vereador(DADOS)
+    assert set(d) == {"MARIA EXEMPLO SILVA", "JOAO EXEMPLO SOUZA"}
+    assert d["MARIA EXEMPLO SILVA"]["total"] == 1500.0
+    assert d["MARIA EXEMPLO SILVA"]["porCategoria"] == {"Diárias": 1000.0, "Verba indenizatória": 500.0}
+    assert d["MARIA EXEMPLO SILVA"]["porMes"] == {"2026-02": 1000.0, "2026-03": 500.0}
+    assert d["JOAO EXEMPLO SOUZA"]["porCategoria"] == {"Passagens e locomoção": 300.0}
+
+
+def test_folha_agregada_sem_atribuicao():
+    f = cvb.folha_agregada(DADOS)
+    assert list(f) == ["FOLHA DE PAGAMENTO DOS VEREADORES"]
+    assert f["FOLHA DE PAGAMENTO DOS VEREADORES"]["totalPago"] == 9000.0
+    assert f["FOLHA DE PAGAMENTO DOS VEREADORES"]["ultimoPago"]["competencia"] == "2026-03"
+
+
+def test_aral_moreira_dados_reais():
+    d = json.load(open(ROOT / "dados" / "camaras" / "aral-moreira.json", encoding="utf-8"))
+    desp = cvb.despesas_por_vereador(d)
+    assert len(desp) == 9
+    # só diárias são atribuíveis; verba indenizatória não aparece separada por vereador
+    assert all(set(x["porCategoria"]) == {"Diárias"} for x in desp.values())
+    assert round(sum(x["total"] for x in desp.values()), 2) == 678661.74
+    folha = cvb.folha_agregada(d)
+    assert folha["FOLHA DE PAGAMENTO DOS VEREADORES"]["ultimoPago"]["pago"] == 68489.6
+    assert folha["FOLHA DE PAGAMENTO DO PRESIDENTE"]["ultimoPago"]["pago"] == 8561.2
+
+
+if __name__ == "__main__":
+    test_atribui_so_favorecido_vereador()
+    test_folha_agregada_sem_atribuicao()
+    test_aral_moreira_dados_reais()
+    print("✅ despesas por vereador (câmaras do interior): 3 testes OK")
