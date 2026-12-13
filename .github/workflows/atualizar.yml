@@ -874,6 +874,9 @@ jobs:
       - name: Advocacia, consultoria e assessoria no interior
         run: python3 scripts/gerar_advocacia_consultoria.py || echo "⚠️ gerar_advocacia_consultoria.py falhou — dados anteriores mantidos"
 
+      - name: Ranking entre cidades por critério separado
+        run: python3 scripts/gerar_ranking_cidades.py || echo "⚠️ gerar_ranking_cidades.py falhou — dados anteriores mantidos"
+
       - name: Obras atrasadas e paradas do Governo do Estado
         run: python3 scripts/gerar_obras.py || echo "⚠️ gerar_obras.py falhou — dados anteriores mantidos"
 
