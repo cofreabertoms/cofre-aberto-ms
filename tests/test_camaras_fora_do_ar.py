@@ -95,8 +95,9 @@ finally:
 buf = io.StringIO()
 with contextlib.redirect_stdout(buf):
     rodar("2026-12-12T00:40:00", {m.cd._slug(c["cidade"]) for c in m.cd.FIORILLI_CAMARAS} |
-      {m.cd._slug(c["cidade"]) for c in json.load(open(m.cd.ROOT / "config" / "betha_portais.json"))["portais"]
-       if c["tipo"] == "camara" and c.get("coletar")})  # Betha ligadas também precisam falhar para "nenhuma respondeu"
+      {m.cd._slug(c["cidade"]) for arq in ("betha_portais.json", "quality_portais.json")
+       for c in json.load(open(m.cd.ROOT / "config" / arq))["portais"]
+       if c["tipo"] == "camara" and c.get("coletar")})  # Betha/Quality ligadas também precisam falhar
 e = estado_do_log(buf.getvalue())
 check(e in rx.RUIM, f"nenhuma câmara respondeu: continua falha da base (estado: {e})")
 print(f"{'✅' if not erros else '❌'} {ok} checagens OK · {len(erros)} erros")
