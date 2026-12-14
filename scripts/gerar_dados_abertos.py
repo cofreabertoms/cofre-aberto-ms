@@ -347,7 +347,7 @@ def gerar_csvs():
 
     al = carregar("alertas_contratos_interior.json")
     linhas = []
-    for criterio in ("a1", "a2", "a3camara", "a3prefeitura", "a4", "a5", "a6"):
+    for criterio in ("a1", "a2", "a3camara", "a3prefeitura", "a4", "a5", "a6", "a7", "a8", "a10", "a12"):
         for x in ((al.get(criterio) or {}).get("itens") or []):
             if isinstance(x, dict):
                 linhas.append([criterio, x.get("ente"), x.get("cidade"), x.get("fornecedor"),

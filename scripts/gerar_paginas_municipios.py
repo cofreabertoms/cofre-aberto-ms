@@ -195,6 +195,7 @@ def main():
     for a, d in pix.items():
         for m in d.get("municipios", []):
             pix_mun.setdefault(chave(m["municipio"]), {})[a] = m
+    cb = {chave(m.get("cidade")): m for m in (carregar("camada_basica.json").get("municipios") or {}).values()}
     tu = carregar("transferencias_uniao_ms.json")
     uniao = {chave(m["nome"]): m["valor"] for m in (tu.get("municipio") or [])}
     uniao_ano = tu.get("ate")
@@ -251,6 +252,24 @@ def main():
                           f"<a href='/cache/'>Cachê de cada artista em MS →</a></p>" + tabela(["Artista", "Evento", "Contratante", "#Valor"], [
                 f"<tr><td class='f'>{nome_art(x)}</td><td>{e(x.get('evento') or '—')}</td><td>{e(x.get('orgao') or '')}</td><td class='num'>{brl(x['valor'])}</td></tr>"
                 for x in sh[:20]]))
+        hist = ((cb.get(chave(nome)) or {}).get("siconfi") or {}).get("historico") or {}
+        if hist:
+            linhas_hist = []
+            for ano_h in sorted(hist):
+                b = hist[ano_h] or {}
+                if b.get("naoVerificado"):
+                    linhas_hist.append(f"<tr><td>{e(ano_h)}</td><td colspan='4'><small>não verificado — {e(b['naoVerificado'])}</small></td></tr>")
+                else:
+                    linhas_hist.append(
+                        f"<tr><td>{e(ano_h)}</td><td class='num'>{brl((b.get('prefeitura') or {}).get('total'))}</td>"
+                        f"<td class='num'>{brl((b.get('prefeitura') or {}).get('pessoal'))}</td>"
+                        f"<td class='num'>{brl((b.get('camara') or {}).get('total'))}</td>"
+                        f"<td class='num'>{brl(b.get('repasseCamara'))}</td></tr>")
+            blocos.append("<h2>Histórico do município (Tesouro Nacional)</h2>"
+                          "<p>Despesa liquidada declarada pelo próprio município ao SICONFI (MSC de dezembro de cada ano): "
+                          "prefeitura, pessoal da prefeitura, câmara e repasse à câmara. É total declarado, não conferência "
+                          "registro a registro; ano sem entrega fica não verificado, com o motivo.</p>"
+                          + tabela(["Ano", "#Prefeitura", "#Pessoal da prefeitura", "#Câmara", "#Repasse à câmara"], linhas_hist))
         resumo = (f"{nome} recebeu {compacto(m['total'])} em emendas parlamentares pagas em {ano_em}, de {len(m['autores'])} autores"
                   + (f", dos quais {compacto(pix_total)} em Emendas Pix" if pix_total else "") + ".")
         titulo = f"{nome} (MS): emendas parlamentares e Emendas Pix em {ano_em} | Cofre Aberto MS"

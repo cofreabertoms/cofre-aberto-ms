@@ -660,6 +660,48 @@ def tema_alertas_interior():
                   f"<td class='num'>{milhar(x['contratos'])}</td>"
                   f"<td class='num'>{brl(x['totalContratos'])}</td>"
                   f"<td class='num'>{brl(x['pago'])}</td></tr>" for x in d["a2"]["itens"][:30]]))
+    if d.get("a7"):
+        corpo.append(secao(
+            "Dispensa repetida para o mesmo fornecedor", cr.get("a7", ""),
+            f"{milhar(d['a7']['total'])} casos somando {brl(d['a7']['valor'])} pagos. "
+            "<b>Citado na descrição do empenho</b> — texto livre do portal, não é a modalidade oficial. Os 30 maiores:",
+            ["Órgão", "Fornecedor", "#Empenhos", "#Pago"],
+            [f"<tr><td>{link_cidade(x['ente'], x['slug'], x['cidade'])}</td>"
+             f"<td class='f'>{_cnpj_link(x['fornecedor'], x.get('cnpj'))}</td>"
+             f"<td class='num'>{milhar(x['empenhos'])}</td><td class='num'>{brl(x['pago'])}</td></tr>"
+             for x in d["a7"]["itens"][:30]]))
+    if d.get("a8"):
+        corpo.append(secao(
+            "Empenhos fatiados em 30 dias", cr.get("a8", ""),
+            f"{milhar(d['a8']['total'])} casos somando {brl(d['a8']['valor'])} empenhados na janela. "
+            "Compra recorrente (combustível, merenda, material) pode explicar — é sinal para olhar o objeto. Os 30 maiores:",
+            ["Órgão", "Fornecedor", "#Empenhos em 30 dias", "#Empenhado na janela"],
+            [f"<tr><td>{link_cidade(x['ente'], x['slug'], x['cidade'])}</td>"
+             f"<td class='f'>{_cnpj_link(x['fornecedor'], x.get('cnpj'))}</td>"
+             f"<td class='num'>{milhar(x['empenhos'])}</td><td class='num'>{brl(x['empenhado'])}</td></tr>"
+             for x in d["a8"]["itens"][:30]]))
+    if d.get("a10"):
+        corpo.append(secao(
+            "Empresa recém-criada recebendo do órgão", cr.get("a10", ""),
+            f"{milhar(d['a10']['total'])} casos somando {brl(d['a10']['valor'])} pagos, entre os "
+            f"{milhar(d['a10'].get('cnpjsConsultados') or 0)} CNPJs já consultados na Receita Federal — "
+            "fornecedor fora dessa consulta fica <b>não verificado</b> neste critério. Os 30 maiores:",
+            ["Órgão", "Fornecedor", "Abertura do CNPJ", "#Pago no ano"],
+            [f"<tr><td>{link_cidade(x['ente'], x['slug'], x['cidade'])}</td>"
+             f"<td class='f'>{_cnpj_link(x['fornecedor'], x.get('cnpj'))}</td>"
+             f"<td>{data_br(x.get('abertura'))}</td><td class='num'>{brl(x['pago'])}</td></tr>"
+             for x in d["a10"]["itens"][:30]]))
+    if d.get("a12"):
+        corpo.append(secao(
+            "Aditivo com percentual alto citado", cr.get("a12", ""),
+            f"{milhar(d['a12']['total'])} empenhos citam aditivo de 25% ou mais na descrição. "
+            "O percentual é o citado no texto do portal, não conferido no contrato original. Os 30 maiores percentuais:",
+            ["Órgão", "Fornecedor", "#% citado", "#Empenhado"],
+            [f"<tr><td>{link_cidade(x['ente'], x['slug'], x['cidade'])}</td>"
+             f"<td class='f'>{_cnpj_link(x['fornecedor'], x.get('cnpj'))}<small>{e(x['descricao'])}</small></td>"
+             f"<td class='num'>{str(x['percentual']).replace('.', ',')}%</td>"
+             f"<td class='num'>{brl(x['empenhado'])}</td></tr>"
+             for x in d["a12"]["itens"][:30]]))
     corpo.append("<p class='nota'>Fontes: PNCP (contratos e contratações) e portais de transparência das "
                  "prefeituras e câmaras coletadas. Os critérios são objetivos e estão escritos em cada bloco; "
                  "sinal de atenção não indica irregularidade. Campo Grande tem os alertas próprios na página "
