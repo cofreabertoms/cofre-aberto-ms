@@ -63,7 +63,7 @@ Quem implementa é o Muse, não o Claude Code.
 
 ## Estado ao fim de 14/12/2026 (sessão de expansão)
 
-- **72 prefeituras e 62 câmaras do interior com dados detalhados** (de 78+78; Campo Grande à parte).
+- **72 prefeituras e 63 câmaras do interior com dados detalhados** (de 78+78; Campo Grande à parte).
   Sistemas coletando todo dia: Fiorilli, Betha (30 portais ligados), Quality, Megasoft
   (Anastácio, Tacuru), Elotech (Naviraí) e Ágili (Anaurilândia, Douradina, Jateí, Vicentina).
   ICP geral simulado 80 em todas as levas; nota oficial só na geração da coleta diária.
@@ -75,9 +75,9 @@ Quem implementa é o Muse, não o Claude Code.
 - Bloco 1 (14/12 à noite): Angélica, Aparecida do Taboado, Dois Irmãos do Buriti, Miranda e
   Porto Murtinho publicadas com folha/contratos Quality e despesas "não verificado" (0 empenhos
   na fonte).
-- Faltam câmaras (16): Alcinópolis (NúcleoGov 403), Bataguassu/Juti (host fora do ar),
-  Batayporã/Caarapó/Maracaju/Novo Horizonte (Betha ligado, aguardando coleta), Inocência/
-  Jaraguari/Santa Rita do Pardo (Fiorilli erro 500), Itaquiraí/Japorã/Nova Alvorada do Sul/
+- Inocência (14/12 à noite, correção do dono): a câmara está no ar e a transparência é Quality, não Fiorilli; entidade confirmada na API (nome/cidade/UF=MS), folha 12/2026 com 9 vereadores e subsídio, 30 contratos, despesas 0 empenhos na fonte ("não verificado" + LAI).
+- Faltam câmaras (15): Alcinópolis (NúcleoGov 403), Bataguassu/Juti (host fora do ar),
+  Batayporã/Caarapó/Maracaju/Novo Horizonte (Betha ligado, aguardando coleta), Jaraguari/Santa Rita do Pardo (Fiorilli erro 500), Itaquiraí/Japorã/Nova Alvorada do Sul/
   Sete Quedas (sem portal localizado), Rio Verde (portal sem dados), Taquarussu (Betha ligado).
 - Textos de LAI prontos para os restantes em workspace/proactivity/lai-expansao-interior-restantes-1412.md.
 - Escopo estrito MS (ordem do dono em 14/12): nenhum ente de outro estado coletado ou publicado.
