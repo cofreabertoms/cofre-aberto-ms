@@ -29,6 +29,14 @@ check(all(x["empenhado"] >= 100_000 and (x["data"] or "") <= f"{d['ano']}-08-31"
 check("outros contratos" in d["a2"]["ressalva"] and "não é o pago deste contrato" in d["a2"]["ressalva"],
       "A2 com a ressalva obrigatória")
 check(all(x["pago"] > x["totalContratos"] for x in d["a2"]["itens"]), "A2 pago acima dos contratos guardados")
+check(all(x["empenhos"] >= 3 and x["pago"] >= 50_000 for x in d.get("a7", {}).get("itens", [])),
+      "A7 só dispensa repetida 3+ somando R$ 50 mil ou mais")
+check(all(x["empenhos"] >= 3 and x["empenhado"] >= 100_000 for x in d.get("a8", {}).get("itens", [])),
+      "A8 só janela de 30 dias com 3+ empenhos somando R$ 100 mil ou mais")
+check(all(x["idadeDias"] <= 365 and x["pago"] >= 100_000 for x in d.get("a10", {}).get("itens", [])),
+      "A10 só empresa aberta há 12 meses ou menos com R$ 100 mil ou mais pagos")
+check(all(x["percentual"] >= 25 for x in d.get("a12", {}).get("itens", [])),
+      "A12 só aditivo com percentual citado de 25% ou mais")
 txt = json.dumps(d, ensure_ascii=False)
 check(not re.search(r"\d{3}\.\d{3}\.\d{3}-\d{2}", txt), "sem CPF formatado no arquivo de alertas")
 check("fraude" not in txt.lower(), "nunca a palavra fraude")

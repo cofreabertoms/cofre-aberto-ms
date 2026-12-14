@@ -3,8 +3,8 @@
  "ano": 2026,
  "nota": "Sinais de atenção por critérios objetivos. Nenhum deles indica irregularidade.",
  "orgaosDetalhados": {
-  "prefeitura": 36,
-  "camara": 26
+  "prefeitura": 74,
+  "camara": 62
  },
  "criterios": {
   "a1": "contrato PNCP de R$ 50 mil ou mais, assinado há 90 dias ou mais, sem empenho/despesa do mesmo CNPJ no portal coletado no ano (prefeitura: só contratos já guardados)",
@@ -14,12 +14,38 @@
   "a5": "maior fornecedor com 15% ou mais do pago em compras, serviços e obras do órgão; ou mesmo CNPJ pago em 4 ou mais cidades",
   "a6": "empenho de R$ 100 mil ou mais emitido até 31/08 do ano e pago igual a zero na coleta (pode ser obra em andamento)",
   "a9": "prefeitura com zero contrato no PNCP; câmara não encontrada no PNCP ou com zero contrato, na consulta registrada",
-  "a2": "pago ao fornecedor no ano acima da soma dos contratos guardados no PNCP, só onde a coleta de contratos está completa — com a ressalva de que o pago pode incluir outros contratos e anos"
+  "a2": "pago ao fornecedor no ano acima da soma dos contratos guardados no PNCP, só onde a coleta de contratos está completa — com a ressalva de que o pago pode incluir outros contratos e anos",
+  "a7": "3 ou mais empenhos do mesmo órgão ao mesmo fornecedor com dispensa ou inexigibilidade citada na descrição, somando R$ 50 mil ou mais pagos — citado na descrição, não é a modalidade oficial",
+  "a8": "3 ou mais empenhos do mesmo órgão ao mesmo fornecedor em 30 dias, cada um entre R$ 5 mil e R$ 60 mil, somando R$ 100 mil ou mais empenhados — compra recorrente pode explicar",
+  "a10": "empresa aberta há 12 meses ou menos na data do primeiro empenho do órgão, com R$ 100 mil ou mais pagos no ano — só entre os CNPJs já consultados na Receita Federal",
+  "a12": "descrição do empenho cita aditivo e percentual de 25% ou mais — percentual citado no texto, não conferido no contrato original"
  },
  "a1": {
-  "total": 417,
-  "valor": 228804503.24,
+  "total": 2007,
+  "valor": 1699444823.6,
   "itens": [
+   {
+    "ente": "prefeitura",
+    "cidade": "Dourados",
+    "slug": "dourados",
+    "numero": "214",
+    "fornecedor": "EMPRESA BRASILEIRA DE SERVICOS HOSPITALARES - EBSERH",
+    "valor": 257561745.0,
+    "assinatura": "2025-10-23",
+    "link": "https://pncp.gov.br/app/contratos/03155926000144/2025/460",
+    "coletaCompleta": true
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Dourados",
+    "slug": "dourados",
+    "numero": "111",
+    "fornecedor": "SMART CITY I EFICIENTIZAÇÃO ENERGÉTICA E VIDEOMONITORAMENTO SPE LTDA",
+    "valor": 47666586.73,
+    "assinatura": "2026-02-19",
+    "link": "https://pncp.gov.br/app/contratos/03155926000144/2026/81",
+    "coletaCompleta": true
+   },
    {
     "ente": "prefeitura",
     "cidade": "Três Lagoas",
@@ -29,7 +55,51 @@
     "valor": 38999111.8,
     "assinatura": "2026-01-22",
     "link": "https://pncp.gov.br/app/contratos/03184041000173/2026/15",
-    "coletaCompleta": false
+    "coletaCompleta": true
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Maracaju",
+    "slug": "maracaju",
+    "numero": "32",
+    "fornecedor": "ASSOCIAÇÃO BENEFICENTE DE MARACAJU",
+    "valor": 32302448.4,
+    "assinatura": "2026-05-25",
+    "link": "https://pncp.gov.br/app/contratos/03442597000112/2026/88",
+    "coletaCompleta": true
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Dourados",
+    "slug": "dourados",
+    "numero": "329",
+    "fornecedor": "FINANCIAL CONSTRUTORA INDUSTRIAL LTDA.",
+    "valor": 30446266.15,
+    "assinatura": "2026-06-26",
+    "link": "https://pncp.gov.br/app/contratos/03155926000144/2026/323",
+    "coletaCompleta": true
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Dourados",
+    "slug": "dourados",
+    "numero": "1",
+    "fornecedor": "GWA TRANSPORTES ESCOLARES LTDA",
+    "valor": 28191150.0,
+    "assinatura": "2026-01-23",
+    "link": "https://pncp.gov.br/app/contratos/03155926000144/2026/24",
+    "coletaCompleta": true
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Nova Andradina",
+    "slug": "nova-andradina",
+    "numero": "80",
+    "fornecedor": "TRANSRESIDUOS AMBIENTAL S/A",
+    "valor": 21933699.6,
+    "assinatura": "2025-06-04",
+    "link": "https://pncp.gov.br/app/contratos/03173317000118/2025/47",
+    "coletaCompleta": true
    },
    {
     "ente": "prefeitura",
@@ -40,6 +110,61 @@
     "valor": 21497392.51,
     "assinatura": "2025-10-16",
     "link": "https://pncp.gov.br/app/contratos/15389596000130/2025/61",
+    "coletaCompleta": true
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Dourados",
+    "slug": "dourados",
+    "numero": "74",
+    "fornecedor": "TRENTO SOLUCOES EM CONTRUCOES LTDA",
+    "valor": 21472347.61,
+    "assinatura": "2026-01-29",
+    "link": "https://pncp.gov.br/app/contratos/03155926000144/2026/44",
+    "coletaCompleta": true
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Nova Alvorada do Sul",
+    "slug": "nova-alvorada-do-sul",
+    "numero": "000086",
+    "fornecedor": "JACQUELINE DE PAULA BARBOSA SOCIEDADE DE ADVOGADOS",
+    "valor": 19688756.32,
+    "assinatura": "2025-06-11",
+    "link": "https://pncp.gov.br/app/contratos/37212719000104/2025/39",
+    "coletaCompleta": true
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Porto Murtinho",
+    "slug": "porto-murtinho",
+    "numero": "1",
+    "fornecedor": "GOMES & AZEVEDO LTDA",
+    "valor": 15609999.97,
+    "assinatura": "2026-01-07",
+    "link": "https://pncp.gov.br/app/contratos/03107539000132/2026/1",
+    "coletaCompleta": true
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Porto Murtinho",
+    "slug": "porto-murtinho",
+    "numero": "2",
+    "fornecedor": "FUNCHAL CONSTRUCAO E SERVICOS LTDA",
+    "valor": 14857000.0,
+    "assinatura": "2026-01-07",
+    "link": "https://pncp.gov.br/app/contratos/03107539000132/2026/2",
+    "coletaCompleta": true
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Dourados",
+    "slug": "dourados",
+    "numero": "272",
+    "fornecedor": "FVB CONSTRUCAO E SINALIZACAO DE TRANSITO LTDA",
+    "valor": 14343633.38,
+    "assinatura": "2026-06-10",
+    "link": "https://pncp.gov.br/app/contratos/03155926000144/2026/297",
     "coletaCompleta": true
    },
    {
@@ -55,6 +180,28 @@
    },
    {
     "ente": "prefeitura",
+    "cidade": "Porto Murtinho",
+    "slug": "porto-murtinho",
+    "numero": "48",
+    "fornecedor": "GOMES & AZEVEDO LTDA",
+    "valor": 10954162.87,
+    "assinatura": "2025-05-26",
+    "link": "https://pncp.gov.br/app/contratos/03107539000132/2025/17",
+    "coletaCompleta": true
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Rio Brilhante",
+    "slug": "rio-brilhante",
+    "numero": "86",
+    "fornecedor": "VIZZOTTO & CIA LTDA",
+    "valor": 10289000.0,
+    "assinatura": "2025-06-27",
+    "link": "https://pncp.gov.br/app/contratos/03681582000107/2025/93",
+    "coletaCompleta": true
+   },
+   {
+    "ente": "prefeitura",
     "cidade": "Aquidauana",
     "slug": "aquidauana",
     "numero": "212",
@@ -66,6 +213,204 @@
    },
    {
     "ente": "prefeitura",
+    "cidade": "Mundo Novo",
+    "slug": "mundo-novo",
+    "numero": "177",
+    "fornecedor": "JACQUELINE DE PAULA BARBOSA SOCIEDADE DE ADVOGADOS",
+    "valor": 9746138.41,
+    "assinatura": "2025-09-30",
+    "link": "https://pncp.gov.br/app/contratos/03741683000126/2025/131",
+    "coletaCompleta": true
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Dourados",
+    "slug": "dourados",
+    "numero": "39",
+    "fornecedor": "PLANACON CONSTRUTORA LTDA",
+    "valor": 9400000.0,
+    "assinatura": "2025-03-10",
+    "link": "https://pncp.gov.br/app/contratos/03155926000144/2025/114",
+    "coletaCompleta": true
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Dourados",
+    "slug": "dourados",
+    "numero": "514",
+    "fornecedor": "MALBEC ENGENHARIA DE OBRAS LTDA",
+    "valor": 9297000.0,
+    "assinatura": "2025-12-30",
+    "link": "https://pncp.gov.br/app/contratos/03155926000144/2025/514",
+    "coletaCompleta": true
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Nova Andradina",
+    "slug": "nova-andradina",
+    "numero": "86",
+    "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGICA LTDA",
+    "valor": 8558000.0,
+    "assinatura": "2025-06-16",
+    "link": "https://pncp.gov.br/app/contratos/03173317000118/2025/60",
+    "coletaCompleta": true
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Nova Andradina",
+    "slug": "nova-andradina",
+    "numero": "77",
+    "fornecedor": "PANTANAL GESTAO E TECNOLOGIA LTDA",
+    "valor": 8500000.0,
+    "assinatura": "2025-05-23",
+    "link": "https://pncp.gov.br/app/contratos/03173317000118/2025/59",
+    "coletaCompleta": true
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Dourados",
+    "slug": "dourados",
+    "numero": "112",
+    "fornecedor": "CONCRENAVI CONCRETO USINADO NAVIRAI LTDA",
+    "valor": 8135000.0,
+    "assinatura": "2025-03-24",
+    "link": "https://pncp.gov.br/app/contratos/03155926000144/2025/100",
+    "coletaCompleta": true
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Maracaju",
+    "slug": "maracaju",
+    "numero": "104",
+    "fornecedor": "MORAES & FERREIRA INCORPORACAO IMOBILIARIA LTDA",
+    "valor": 8005489.9,
+    "assinatura": "2025-05-27",
+    "link": "https://pncp.gov.br/app/contratos/03442597000112/2025/55",
+    "coletaCompleta": true
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Ribas do Rio Pardo",
+    "slug": "ribas-do-rio-pardo",
+    "numero": "141",
+    "fornecedor": "TRENTO SOLUÇÕES EM CONSTRUÇÕES LTDA",
+    "valor": 7949721.71,
+    "assinatura": "2025-07-29",
+    "link": "https://pncp.gov.br/app/contratos/03501541000191/2025/62",
+    "coletaCompleta": true
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Três Lagoas",
+    "slug": "tres-lagoas",
+    "numero": "637",
+    "fornecedor": "DOMINE ENGENHARIA E SERVICOS LTDA",
+    "valor": 7737316.05,
+    "assinatura": "2024-11-11",
+    "link": "https://pncp.gov.br/app/contratos/03184041000173/2024/582",
+    "coletaCompleta": true
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Maracaju",
+    "slug": "maracaju",
+    "numero": "4",
+    "fornecedor": "CENTRO DE REFERENCIA EM SAUDE - CLINICA SAO CAMILO LTDA",
+    "valor": 7659144.0,
+    "assinatura": "2025-10-01",
+    "link": "https://pncp.gov.br/app/contratos/03442597000112/2025/129",
+    "coletaCompleta": true
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Maracaju",
+    "slug": "maracaju",
+    "numero": "7",
+    "fornecedor": "CLINICA DE FISIOTERAPIA ANSCHAU LTDA - ME",
+    "valor": 7659144.0,
+    "assinatura": "2025-10-01",
+    "link": "https://pncp.gov.br/app/contratos/03442597000112/2025/132",
+    "coletaCompleta": true
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Dourados",
+    "slug": "dourados",
+    "numero": "318",
+    "fornecedor": "CBB INDUSTRIA E COMERCIO DE ASFALTOS E ENGENHARIA LTDA",
+    "valor": 7590000.0,
+    "assinatura": "2024-07-16",
+    "link": "https://pncp.gov.br/app/contratos/03155926000144/2024/201",
+    "coletaCompleta": true
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Rio Brilhante",
+    "slug": "rio-brilhante",
+    "numero": "61",
+    "fornecedor": "MORHENA COLETA E ENGENHARIA AMBIENTAL LTDA.",
+    "valor": 7332957.44,
+    "assinatura": "2026-04-10",
+    "link": "https://pncp.gov.br/app/contratos/03681582000107/2026/40",
+    "coletaCompleta": true
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Maracaju",
+    "slug": "maracaju",
+    "numero": "9",
+    "fornecedor": "CARLA MANTOVANI SANTA CRUZ",
+    "valor": 7062930.0,
+    "assinatura": "2025-10-01",
+    "link": "https://pncp.gov.br/app/contratos/03442597000112/2025/126",
+    "coletaCompleta": true
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Maracaju",
+    "slug": "maracaju",
+    "numero": "5",
+    "fornecedor": "SABRINA BARBOSA GARCIA",
+    "valor": 7062930.0,
+    "assinatura": "2025-10-01",
+    "link": "https://pncp.gov.br/app/contratos/03442597000112/2025/130",
+    "coletaCompleta": true
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Maracaju",
+    "slug": "maracaju",
+    "numero": "8",
+    "fornecedor": "DOUGLAS FREITAS MATOS LTDA",
+    "valor": 7062930.0,
+    "assinatura": "2025-10-01",
+    "link": "https://pncp.gov.br/app/contratos/03442597000112/2025/133",
+    "coletaCompleta": true
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Maracaju",
+    "slug": "maracaju",
+    "numero": "72",
+    "fornecedor": "BRUNO MELGACO SOARES",
+    "valor": 6537672.0,
+    "assinatura": "2026-07-14",
+    "link": "https://pncp.gov.br/app/contratos/03442597000112/2026/117",
+    "coletaCompleta": true
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Dourados",
+    "slug": "dourados",
+    "numero": "271",
+    "fornecedor": "BANCO DO BRASIL SA",
+    "valor": 6500000.0,
+    "assinatura": "2026-05-15",
+    "link": "https://pncp.gov.br/app/contratos/03155926000144/2026/262",
+    "coletaCompleta": true
+   },
+   {
+    "ente": "prefeitura",
     "cidade": "Ponta Porã",
     "slug": "ponta-pora",
     "numero": "000089",
@@ -73,7 +418,18 @@
     "valor": 6419663.91,
     "assinatura": "2026-08-27",
     "link": "https://pncp.gov.br/app/contratos/03434792000109/2026/46",
-    "coletaCompleta": false
+    "coletaCompleta": true
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Ponta Porã",
+    "slug": "ponta-pora",
+    "numero": "000202",
+    "fornecedor": "ENGPAV ENGENHARIA E CONSTRUÇÕES LTDA",
+    "valor": 6272000.0,
+    "assinatura": "2025-05-16",
+    "link": "https://pncp.gov.br/app/contratos/03434792000109/2025/88",
+    "coletaCompleta": true
    },
    {
     "ente": "prefeitura",
@@ -88,603 +444,251 @@
    },
    {
     "ente": "prefeitura",
-    "cidade": "São Gabriel do Oeste",
-    "slug": "sao-gabriel-do-oeste",
-    "numero": "0152/24",
-    "fornecedor": "M.C.A CONSULTORIA E SERVICOS LTDA",
-    "valor": 3734000.0,
-    "assinatura": "2024-07-08",
-    "link": "https://pncp.gov.br/app/contratos/15389588000194/2024/236",
+    "cidade": "Dourados",
+    "slug": "dourados",
+    "numero": "90",
+    "fornecedor": "FUNCHAL CONSTRUCAO E SERVICOS LTDA",
+    "valor": 5989000.0,
+    "assinatura": "2025-02-27",
+    "link": "https://pncp.gov.br/app/contratos/03155926000144/2025/84",
+    "coletaCompleta": true
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Caarapó",
+    "slug": "caarapo",
+    "numero": "127",
+    "fornecedor": "CONSORCIO TAQUARI",
+    "valor": 5793380.04,
+    "assinatura": "2025-08-01",
+    "link": "https://pncp.gov.br/app/contratos/03155900000104/2025/81",
+    "coletaCompleta": true
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Dourados",
+    "slug": "dourados",
+    "numero": "493",
+    "fornecedor": "GCS COMERCIO E SERVICOS EM GERAL LTDA",
+    "valor": 5491158.79,
+    "assinatura": "2025-12-05",
+    "link": "https://pncp.gov.br/app/contratos/03155926000144/2025/499",
+    "coletaCompleta": true
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Caarapó",
+    "slug": "caarapo",
+    "numero": "159",
+    "fornecedor": "AMBROZIM & CANDIDO CONSTRUTORA E ENGENHARIA LTDA",
+    "valor": 5380000.0,
+    "assinatura": "2025-10-17",
+    "link": "https://pncp.gov.br/app/contratos/03155900000104/2025/111",
+    "coletaCompleta": true
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Maracaju",
+    "slug": "maracaju",
+    "numero": "11",
+    "fornecedor": "FISIO L. P. LTDA",
+    "valor": 5288112.0,
+    "assinatura": "2025-10-01",
+    "link": "https://pncp.gov.br/app/contratos/03442597000112/2025/135",
+    "coletaCompleta": true
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Maracaju",
+    "slug": "maracaju",
+    "numero": "12",
+    "fornecedor": "GILCIMARA COUTINHO FREITAS",
+    "valor": 5199984.0,
+    "assinatura": "2025-10-01",
+    "link": "https://pncp.gov.br/app/contratos/03442597000112/2025/136",
+    "coletaCompleta": true
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Porto Murtinho",
+    "slug": "porto-murtinho",
+    "numero": "35",
+    "fornecedor": "S & S ENGENHARIA LTDA",
+    "valor": 5060000.0,
+    "assinatura": "2025-04-04",
+    "link": "https://pncp.gov.br/app/contratos/03107539000132/2025/1",
+    "coletaCompleta": true
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Dourados",
+    "slug": "dourados",
+    "numero": "11",
+    "fornecedor": "AJOTA ENGENHARIA E CONSTRUCAO LTDA•••",
+    "valor": 4825527.58,
+    "assinatura": "2026-01-09",
+    "link": "https://pncp.gov.br/app/contratos/03155926000144/2026/2",
     "coletaCompleta": true
    },
    {
     "ente": "prefeitura",
     "cidade": "Ribas do Rio Pardo",
     "slug": "ribas-do-rio-pardo",
-    "numero": "74",
-    "fornecedor": "ENDOSURGICAL IMPORTAÇÃO E COMÉRCIO DE PRODUTOS MÉDICOS",
-    "valor": 3437774.67,
-    "assinatura": "2026-06-19",
-    "link": "https://pncp.gov.br/app/contratos/03501541000191/2026/55",
-    "coletaCompleta": false
-   },
-   {
-    "ente": "prefeitura",
-    "cidade": "Paranhos",
-    "slug": "paranhos",
-    "numero": "132/2025",
-    "fornecedor": "MALPEKE CONSTRUTORA LTDA",
-    "valor": 3366831.54,
-    "assinatura": "2025-08-21",
-    "link": "https://pncp.gov.br/app/contratos/01998335000103/2025/1",
+    "numero": "000173",
+    "fornecedor": "CAVALCANTE REIS SOCIEDADE DE ADVOGADOS",
+    "valor": 4790444.93,
+    "assinatura": "2025-10-16",
+    "link": "https://pncp.gov.br/app/contratos/03501541000191/2025/102",
     "coletaCompleta": true
    },
    {
     "ente": "prefeitura",
-    "cidade": "Chapadão do Sul",
-    "slug": "chapadao-do-sul",
-    "numero": "000332",
-    "fornecedor": "FEELING COMERCIO E SERVICOS LTDA",
-    "valor": 3294900.0,
-    "assinatura": "2025-08-25",
-    "link": "https://pncp.gov.br/app/contratos/24651200000172/2025/156",
+    "cidade": "Dourados",
+    "slug": "dourados",
+    "numero": "488",
+    "fornecedor": "TRENTO SOLUCOES EM CONTRUCOES LTDA",
+    "valor": 4779367.55,
+    "assinatura": "2025-12-01",
+    "link": "https://pncp.gov.br/app/contratos/03155926000144/2025/491",
     "coletaCompleta": true
    },
    {
     "ente": "prefeitura",
-    "cidade": "Chapadão do Sul",
-    "slug": "chapadao-do-sul",
-    "numero": "000258",
-    "fornecedor": "VOLKSWAGEN TRUCK & BUS INDUSTRIA E COMERCIO DE VEI",
-    "valor": 3053867.6,
-    "assinatura": "2025-07-23",
-    "link": "https://pncp.gov.br/app/contratos/24651200000172/2025/152",
+    "cidade": "Dourados",
+    "slug": "dourados",
+    "numero": "124",
+    "fornecedor": "CR ARQUITETURA E CONSTRUCAO LTDA",
+    "valor": 4759118.64,
+    "assinatura": "2026-03-10",
+    "link": "https://pncp.gov.br/app/contratos/03155926000144/2026/136",
     "coletaCompleta": true
    },
    {
     "ente": "prefeitura",
-    "cidade": "Aquidauana",
-    "slug": "aquidauana",
-    "numero": "184",
-    "fornecedor": "SUZINI DE PAULA, SOCIEDADE INDIVIDUAL DE ADVOCACIA",
-    "valor": 2858947.78,
-    "assinatura": "2025-09-23",
-    "link": "https://pncp.gov.br/app/contratos/03452299000103/2025/157",
+    "cidade": "Maracaju",
+    "slug": "maracaju",
+    "numero": "8",
+    "fornecedor": "DOMINE ENGENHARIA E SERVICOS LTDA",
+    "valor": 4720000.0,
+    "assinatura": "2026-02-04",
+    "link": "https://pncp.gov.br/app/contratos/03442597000112/2026/47",
     "coletaCompleta": true
    },
    {
     "ente": "prefeitura",
-    "cidade": "Aquidauana",
-    "slug": "aquidauana",
-    "numero": "14",
-    "fornecedor": "AMPLIAR CONSTRUÇÕES & EMPREENDIMENTOS L",
-    "valor": 2820137.68,
-    "assinatura": "2026-02-24",
-    "link": "https://pncp.gov.br/app/contratos/03452299000103/2026/18",
+    "cidade": "Nova Andradina",
+    "slug": "nova-andradina",
+    "numero": "141",
+    "fornecedor": "AR PAVIMENTACAO E SINALIZACAO LTDA",
+    "valor": 4688000.0,
+    "assinatura": "2025-10-15",
+    "link": "https://pncp.gov.br/app/contratos/03173317000118/2025/101",
     "coletaCompleta": true
    },
    {
     "ente": "prefeitura",
-    "cidade": "Aparecida do Taboado",
-    "slug": "aparecida-do-taboado",
-    "numero": "000103",
-    "fornecedor": "LIPPEL ENGENHARIA E EQUIPAMENTOS LTDA",
-    "valor": 2510000.0,
-    "assinatura": "2025-09-17",
-    "link": "https://pncp.gov.br/app/contratos/03563335000106/2025/79",
+    "cidade": "Maracaju",
+    "slug": "maracaju",
+    "numero": "43",
+    "fornecedor": "AUTO POSTO MARACAJU LTDA",
+    "valor": 4669760.0,
+    "assinatura": "2026-06-25",
+    "link": "https://pncp.gov.br/app/contratos/03442597000112/2026/171",
     "coletaCompleta": true
    },
    {
     "ente": "prefeitura",
-    "cidade": "Jaraguari",
-    "slug": "jaraguari",
-    "numero": "61",
-    "fornecedor": "G5 CONSTRUTORA LTDA",
-    "valor": 2494850.28,
-    "assinatura": "2026-03-26",
-    "link": "https://pncp.gov.br/app/contratos/03501533000145/2026/36",
-    "coletaCompleta": false
-   },
-   {
-    "ente": "prefeitura",
-    "cidade": "Brasilândia",
-    "slug": "brasilandia",
-    "numero": "107/2024",
-    "fornecedor": "FAMPAV CONCRETEIRA LTDA",
-    "valor": 2465287.41,
-    "assinatura": "2024-11-19",
-    "link": "https://pncp.gov.br/app/contratos/03184058000120/2024/67",
+    "cidade": "Caarapó",
+    "slug": "caarapo",
+    "numero": "126",
+    "fornecedor": "PAV FORTE CONSTRUCAO SERVICOS LTDA",
+    "valor": 4442452.53,
+    "assinatura": "2026-08-10",
+    "link": "https://pncp.gov.br/app/contratos/03155900000104/2026/43",
     "coletaCompleta": true
    },
    {
     "ente": "prefeitura",
-    "cidade": "Aquidauana",
-    "slug": "aquidauana",
-    "numero": "39",
-    "fornecedor": "RAFAEL TOGNINI PEREIRA EIRELI - ME",
-    "valor": 2249999.99,
-    "assinatura": "2025-03-19",
-    "link": "https://pncp.gov.br/app/contratos/03452299000103/2025/28",
-    "coletaCompleta": true
-   },
-   {
-    "ente": "prefeitura",
-    "cidade": "Aquidauana",
-    "slug": "aquidauana",
-    "numero": "39/2025C",
-    "fornecedor": "RAFAEL TOGNINI PEREIRA EIRELI - ME",
-    "valor": 2249999.99,
-    "assinatura": "2025-03-19",
-    "link": "https://pncp.gov.br/app/contratos/03452299000103/2025/208",
-    "coletaCompleta": true
-   },
-   {
-    "ente": "prefeitura",
-    "cidade": "Aquidauana",
-    "slug": "aquidauana",
-    "numero": "16",
-    "fornecedor": "EMENALLI MEDICAL LTDA",
-    "valor": 2033346.72,
-    "assinatura": "2026-02-25",
-    "link": "https://pncp.gov.br/app/contratos/03452299000103/2026/20",
-    "coletaCompleta": true
-   },
-   {
-    "ente": "prefeitura",
-    "cidade": "São Gabriel do Oeste",
-    "slug": "sao-gabriel-do-oeste",
-    "numero": "3082/24",
-    "fornecedor": "ORTOP MS SERVICOS DE ORTOPEDIA E TRAUMATOLOGIA LTD",
-    "valor": 1913900.0,
-    "assinatura": "2024-09-05",
-    "link": "https://pncp.gov.br/app/contratos/15389588000194/2024/281",
-    "coletaCompleta": true
-   },
-   {
-    "ente": "prefeitura",
-    "cidade": "Aquidauana",
-    "slug": "aquidauana",
-    "numero": "3",
-    "fornecedor": "FENIX COMÉRCIO E CONSTRUÇÕES LTDA",
-    "valor": 1736431.22,
-    "assinatura": "2026-01-21",
-    "link": "https://pncp.gov.br/app/contratos/03452299000103/2026/2",
-    "coletaCompleta": true
-   },
-   {
-    "ente": "prefeitura",
-    "cidade": "Bonito",
-    "slug": "bonito",
-    "numero": "000091",
-    "fornecedor": "Caixa Economica Federal",
-    "valor": 1600000.0,
-    "assinatura": "2026-06-26",
-    "link": "https://pncp.gov.br/app/contratos/03073673000160/2026/51",
-    "coletaCompleta": true
-   },
-   {
-    "ente": "prefeitura",
-    "cidade": "Bonito",
-    "slug": "bonito",
-    "numero": "154",
-    "fornecedor": "TREVI CONSTRUTORA E SERVIÇOS LTDA",
-    "valor": 1569848.26,
-    "assinatura": "2025-12-09",
-    "link": "https://pncp.gov.br/app/contratos/03073673000160/2025/124",
-    "coletaCompleta": true
-   },
-   {
-    "ente": "prefeitura",
-    "cidade": "Chapadão do Sul",
-    "slug": "chapadao-do-sul",
-    "numero": "000016",
-    "fornecedor": "AUTO POSTO ITAMBÉ LTDA",
-    "valor": 1522640.8,
-    "assinatura": "2025-02-25",
-    "link": "https://pncp.gov.br/app/contratos/24651200000172/2025/9",
-    "coletaCompleta": true
-   },
-   {
-    "ente": "prefeitura",
-    "cidade": "Aparecida do Taboado",
-    "slug": "aparecida-do-taboado",
-    "numero": "000138",
-    "fornecedor": "C&F EDUCACIONAL E COMERCIO DE PAPELARIA LTDA",
-    "valor": 1503485.8,
-    "assinatura": "2025-12-12",
-    "link": "https://pncp.gov.br/app/contratos/03563335000106/2025/101",
-    "coletaCompleta": true
-   },
-   {
-    "ente": "prefeitura",
-    "cidade": "Bataguassu",
-    "slug": "bataguassu",
-    "numero": "0207/25",
-    "fornecedor": "RIBEIRO VEICULOS S/A",
-    "valor": 1370000.0,
-    "assinatura": "2025-10-06",
-    "link": "https://pncp.gov.br/app/contratos/03576220000156/2025/80",
-    "coletaCompleta": true
-   },
-   {
-    "ente": "prefeitura",
-    "cidade": "Chapadão do Sul",
-    "slug": "chapadao-do-sul",
-    "numero": "000357",
-    "fornecedor": "ESTAÇÃO DAS LETRAS LTDA",
-    "valor": 1310261.2,
-    "assinatura": "2025-09-04",
-    "link": "https://pncp.gov.br/app/contratos/24651200000172/2025/167",
-    "coletaCompleta": true
-   },
-   {
-    "ente": "prefeitura",
-    "cidade": "Bataguassu",
-    "slug": "bataguassu",
-    "numero": "000166",
-    "fornecedor": "BANCO BRADESCO S.A.",
-    "valor": 1256700.0,
-    "assinatura": "2026-09-02",
-    "link": "https://pncp.gov.br/app/contratos/03576220000156/2026/95",
-    "coletaCompleta": true
-   },
-   {
-    "ente": "prefeitura",
-    "cidade": "Bonito",
-    "slug": "bonito",
-    "numero": "67",
-    "fornecedor": "J.C.B MIRANDA LTDA",
-    "valor": 1080225.0,
-    "assinatura": "2025-06-03",
-    "link": "https://pncp.gov.br/app/contratos/03073673000160/2025/49",
-    "coletaCompleta": true
-   },
-   {
-    "ente": "prefeitura",
-    "cidade": "Aquidauana",
-    "slug": "aquidauana",
-    "numero": "211",
-    "fornecedor": "ID FARMA LTDA",
-    "valor": 1075955.0,
-    "assinatura": "2025-11-27",
-    "link": "https://pncp.gov.br/app/contratos/03452299000103/2025/187",
-    "coletaCompleta": true
-   },
-   {
-    "ente": "prefeitura",
-    "cidade": "Cassilândia",
-    "slug": "cassilandia",
-    "numero": "000034",
-    "fornecedor": "D. LUIZZI OLIVEIRA RAMOS",
-    "valor": 1074164.88,
-    "assinatura": "2026-03-13",
-    "link": "https://pncp.gov.br/app/contratos/03342920000186/2026/34",
-    "coletaCompleta": true
-   },
-   {
-    "ente": "prefeitura",
-    "cidade": "Bonito",
-    "slug": "bonito",
-    "numero": "000094",
-    "fornecedor": "M8 DISTRIBUIDORA DE PRODUTOS LTDA",
-    "valor": 1020763.1,
-    "assinatura": "2025-07-31",
-    "link": "https://pncp.gov.br/app/contratos/03073673000160/2025/71",
-    "coletaCompleta": true
-   },
-   {
-    "ente": "prefeitura",
-    "cidade": "Bonito",
-    "slug": "bonito",
-    "numero": "25",
-    "fornecedor": "MEDIAG SAUDE LTDA",
-    "valor": 1019800.0,
-    "assinatura": "2026-03-17",
-    "link": "https://pncp.gov.br/app/contratos/03073673000160/2026/18",
-    "coletaCompleta": true
-   },
-   {
-    "ente": "prefeitura",
-    "cidade": "Aparecida do Taboado",
-    "slug": "aparecida-do-taboado",
-    "numero": "000087",
-    "fornecedor": "CONPAV SANTA FE CONSTRUCOES E PAVIMENTACAO LTDA",
-    "valor": 1004644.66,
-    "assinatura": "2025-08-22",
-    "link": "https://pncp.gov.br/app/contratos/03563335000106/2025/67",
-    "coletaCompleta": true
-   },
-   {
-    "ente": "camara",
-    "cidade": "São Gabriel do Oeste",
-    "slug": "sao-gabriel-do-oeste",
-    "numero": "05/2024",
-    "fornecedor": "M.C.A CONSULTORIA E SERVICOS LTDA",
-    "valor": 868185.93,
-    "assinatura": "2024-12-24",
-    "link": "https://pncp.gov.br/app/contratos/33730490000130/2024/3",
-    "coletaCompleta": true
-   },
-   {
-    "ente": "prefeitura",
-    "cidade": "Bela Vista",
-    "slug": "bela-vista",
-    "numero": "000094",
-    "fornecedor": "FERNANDA DE PAULA SOCIEDADE INDIVIDUAL DE ADVOCACI",
-    "valor": 800000.0,
-    "assinatura": "2026-08-24",
-    "link": "https://pncp.gov.br/app/contratos/03217916000196/2026/67",
-    "coletaCompleta": true
-   },
-   {
-    "ente": "prefeitura",
-    "cidade": "Aquidauana",
-    "slug": "aquidauana",
-    "numero": "217",
-    "fornecedor": "MK MATERIAIS ELETRICOS E CONSTRUCAO LTDA",
-    "valor": 766429.2,
-    "assinatura": "2024-12-20",
-    "link": "https://pncp.gov.br/app/contratos/03452299000103/2024/146",
-    "coletaCompleta": true
-   },
-   {
-    "ente": "prefeitura",
-    "cidade": "Bela Vista",
-    "slug": "bela-vista",
-    "numero": "000092",
-    "fornecedor": "CASACENTER MATERIAIS PARA CONSTRUCAO E CONSTRUTORA",
-    "valor": 754000.0,
-    "assinatura": "2026-08-21",
-    "link": "https://pncp.gov.br/app/contratos/03217916000196/2026/68",
-    "coletaCompleta": true
-   },
-   {
-    "ente": "prefeitura",
-    "cidade": "Alcinópolis",
-    "slug": "alcinopolis",
-    "numero": "109",
-    "fornecedor": "NOVAFROTA EQUIPAMENTOS S.A",
-    "valor": 711900.0,
-    "assinatura": "2024-06-27",
-    "link": "https://pncp.gov.br/app/contratos/37226651000104/2024/52",
-    "coletaCompleta": true
-   },
-   {
-    "ente": "prefeitura",
-    "cidade": "Chapadão do Sul",
-    "slug": "chapadao-do-sul",
-    "numero": "000368",
-    "fornecedor": "SALVADOR PRODUCOES ARTISTICAS E ENTRETENIMENTOS LT",
-    "valor": 689000.0,
-    "assinatura": "2025-09-24",
-    "link": "https://pncp.gov.br/app/contratos/24651200000172/2025/173",
-    "coletaCompleta": true
-   },
-   {
-    "ente": "prefeitura",
-    "cidade": "Bataguassu",
-    "slug": "bataguassu",
-    "numero": "0245/25",
-    "fornecedor": "GEMINIS PRODUÇÕES ARTISTAS LTDA",
-    "valor": 673000.0,
-    "assinatura": "2025-11-12",
-    "link": "https://pncp.gov.br/app/contratos/03576220000156/2025/107",
-    "coletaCompleta": true
-   },
-   {
-    "ente": "prefeitura",
-    "cidade": "Bataguassu",
-    "slug": "bataguassu",
-    "numero": "0209/25",
-    "fornecedor": "KCINCO CAMINHOES E ONIBUS LTDA",
-    "valor": 646000.0,
-    "assinatura": "2025-10-07",
-    "link": "https://pncp.gov.br/app/contratos/03576220000156/2025/83",
-    "coletaCompleta": true
-   },
-   {
-    "ente": "prefeitura",
-    "cidade": "Itaporã",
-    "slug": "itapora",
-    "numero": "108",
-    "fornecedor": "DRV CONSTRUTORA LTDA",
-    "valor": 639999.99,
-    "assinatura": "2026-08-20",
-    "link": "https://pncp.gov.br/app/contratos/03156999000150/2026/72",
-    "coletaCompleta": true
-   },
-   {
-    "ente": "prefeitura",
-    "cidade": "Aparecida do Taboado",
-    "slug": "aparecida-do-taboado",
-    "numero": "0017/25",
-    "fornecedor": "TATIANE SILVA ROCHA DE MELLO",
-    "valor": 636770.0,
-    "assinatura": "2025-02-27",
-    "link": "https://pncp.gov.br/app/contratos/03563335000106/2025/11",
-    "coletaCompleta": true
-   },
-   {
-    "ente": "prefeitura",
-    "cidade": "Dois Irmãos do Buriti",
-    "slug": "dois-irmaos-do-buriti",
-    "numero": "043/2025",
-    "fornecedor": "COMERCIAL PRZ DE MAQUINAS EIRELI EPP",
-    "valor": 629059.5,
-    "assinatura": "2025-08-15",
-    "link": "https://pncp.gov.br/app/contratos/24616187000110/2025/2",
-    "coletaCompleta": true
-   },
-   {
-    "ente": "prefeitura",
-    "cidade": "Bataguassu",
-    "slug": "bataguassu",
-    "numero": "0208/25",
-    "fornecedor": "SOCIETE COMERCIO DE VEICULOS LTDA",
-    "valor": 628000.0,
-    "assinatura": "2025-10-06",
-    "link": "https://pncp.gov.br/app/contratos/03576220000156/2025/81",
-    "coletaCompleta": true
-   },
-   {
-    "ente": "prefeitura",
-    "cidade": "São Gabriel do Oeste",
-    "slug": "sao-gabriel-do-oeste",
-    "numero": "000021",
-    "fornecedor": "UJACOV & UJACOV LTDA",
-    "valor": 618572.0,
-    "assinatura": "2025-02-10",
-    "link": "https://pncp.gov.br/app/contratos/15389588000194/2025/6",
-    "coletaCompleta": true
-   },
-   {
-    "ente": "prefeitura",
-    "cidade": "Costa Rica",
-    "slug": "costa-rica",
-    "numero": "5441/2024",
-    "fornecedor": "3HF CONTRUÇÃO EMPREENDIMENTOS LTDA",
-    "valor": 616739.46,
-    "assinatura": "2024-06-24",
-    "link": "https://pncp.gov.br/app/contratos/15389596000130/2024/112",
-    "coletaCompleta": true
-   },
-   {
-    "ente": "prefeitura",
-    "cidade": "Amambai",
-    "slug": "amambai",
-    "numero": "4375/25",
-    "fornecedor": "WATER WORLD SISTEMAS ARTESIANO LTDA",
-    "valor": 601998.81,
-    "assinatura": "2025-03-13",
-    "link": "https://pncp.gov.br/app/contratos/03568433000136/2025/33",
-    "coletaCompleta": true
-   },
-   {
-    "ente": "prefeitura",
-    "cidade": "Aquidauana",
-    "slug": "aquidauana",
-    "numero": "185",
-    "fornecedor": "SOLUCAO INDUSTRIA E COMERCIO DE MOVEIS EIRELI",
-    "valor": 601850.0,
-    "assinatura": "2025-09-25",
-    "link": "https://pncp.gov.br/app/contratos/03452299000103/2025/158",
-    "coletaCompleta": true
-   },
-   {
-    "ente": "prefeitura",
-    "cidade": "Inocência",
-    "slug": "inocencia",
-    "numero": "000035",
-    "fornecedor": "NOVO HORIZONTE COMERCIO E SERVICOS LTDA",
-    "valor": 600000.0,
-    "assinatura": "2025-03-19",
-    "link": "https://pncp.gov.br/app/contratos/03342938000188/2025/1",
-    "coletaCompleta": true
-   },
-   {
-    "ente": "prefeitura",
-    "cidade": "Costa Rica",
-    "slug": "costa-rica",
-    "numero": "5455/2024",
-    "fornecedor": "FORZA IMPLEMENTOS E CAMINHOES LTDA",
-    "valor": 590000.0,
-    "assinatura": "2024-07-08",
-    "link": "https://pncp.gov.br/app/contratos/15389596000130/2024/115",
-    "coletaCompleta": true
-   },
-   {
-    "ente": "prefeitura",
-    "cidade": "Aquidauana",
-    "slug": "aquidauana",
-    "numero": "121",
-    "fornecedor": "IMPERIO COMERCIO DE PRODUTOS HOSPITALARES LTDA",
-    "valor": 582579.75,
-    "assinatura": "2025-06-16",
-    "link": "https://pncp.gov.br/app/contratos/03452299000103/2025/84",
-    "coletaCompleta": true
-   },
-   {
-    "ente": "prefeitura",
-    "cidade": "Bataguassu",
-    "slug": "bataguassu",
-    "numero": "0213/25",
-    "fornecedor": "NAVESA MERCANTIL DE VEICULOS LTDA",
-    "valor": 567800.0,
-    "assinatura": "2025-10-14",
-    "link": "https://pncp.gov.br/app/contratos/03576220000156/2025/85",
-    "coletaCompleta": true
-   },
-   {
-    "ente": "prefeitura",
-    "cidade": "Aparecida do Taboado",
-    "slug": "aparecida-do-taboado",
-    "numero": "000127",
-    "fornecedor": "ZEUS ELETRICA LTDA",
-    "valor": 550051.73,
+    "cidade": "Novo Horizonte do Sul",
+    "slug": "novo-horizonte-do-sul",
+    "numero": "94",
+    "fornecedor": "S.H. INFORMATICA LTDA",
+    "valor": 4425000.0,
     "assinatura": "2025-11-13",
-    "link": "https://pncp.gov.br/app/contratos/03563335000106/2025/93",
+    "link": "https://pncp.gov.br/app/contratos/37226644000102/2025/74",
     "coletaCompleta": true
    },
    {
     "ente": "prefeitura",
-    "cidade": "Aquidauana",
-    "slug": "aquidauana",
-    "numero": "182",
-    "fornecedor": "EMPORIUM COMERCIO E SERVICOS LTDA",
-    "valor": 541500.0,
-    "assinatura": "2025-09-19",
-    "link": "https://pncp.gov.br/app/contratos/03452299000103/2025/155",
+    "cidade": "Rio Brilhante",
+    "slug": "rio-brilhante",
+    "numero": "62",
+    "fornecedor": "PIRAMIDE CONSTRUCOES E SERVICOS LTDA",
+    "valor": 4400000.0,
+    "assinatura": "2025-05-30",
+    "link": "https://pncp.gov.br/app/contratos/03681582000107/2025/67",
     "coletaCompleta": true
    },
    {
     "ente": "prefeitura",
-    "cidade": "Costa Rica",
-    "slug": "costa-rica",
-    "numero": "005802",
-    "fornecedor": "CONSTRUCAO MR LTDA",
-    "valor": 534395.17,
-    "assinatura": "2026-02-10",
-    "link": "https://pncp.gov.br/app/contratos/15389596000130/2026/16",
+    "cidade": "Maracaju",
+    "slug": "maracaju",
+    "numero": "52",
+    "fornecedor": "C3 ENGENHARIA LTDA",
+    "valor": 4111000.0,
+    "assinatura": "2026-07-27",
+    "link": "https://pncp.gov.br/app/contratos/03442597000112/2026/136",
     "coletaCompleta": true
    },
    {
     "ente": "prefeitura",
-    "cidade": "Aquidauana",
-    "slug": "aquidauana",
-    "numero": "117",
-    "fornecedor": "IMPERIO COMERCIO DE PRODUTOS HOSPITALARES LTDA",
-    "valor": 511955.55,
-    "assinatura": "2025-06-10",
-    "link": "https://pncp.gov.br/app/contratos/03452299000103/2025/79",
+    "cidade": "Dourados",
+    "slug": "dourados",
+    "numero": "371",
+    "fornecedor": "JP ENGENHARIA LTDA",
+    "valor": 4035800.0,
+    "assinatura": "2025-09-30",
+    "link": "https://pncp.gov.br/app/contratos/03155926000144/2025/379",
     "coletaCompleta": true
    },
    {
     "ente": "prefeitura",
-    "cidade": "Chapadão do Sul",
-    "slug": "chapadao-do-sul",
-    "numero": "331/2024",
-    "fornecedor": "MARI FERNANDEZ EVENTOS E PRODUCOES LTDA",
-    "valor": 508000.0,
-    "assinatura": "2024-11-11",
-    "link": "https://pncp.gov.br/app/contratos/24651200000172/2024/119",
+    "cidade": "Maracaju",
+    "slug": "maracaju",
+    "numero": "54",
+    "fornecedor": "PRO - SAUDE SERVICOS FISIOTERAPEUTICOS S/C LTDA",
+    "valor": 3989520.0,
+    "assinatura": "2026-03-12",
+    "link": "https://pncp.gov.br/app/contratos/03442597000112/2026/68",
     "coletaCompleta": true
    },
    {
     "ente": "prefeitura",
-    "cidade": "São Gabriel do Oeste",
-    "slug": "sao-gabriel-do-oeste",
-    "numero": "0151/24",
-    "fornecedor": "FONOTEST SERVICOS EM FONOAUDIOLOGIA EIRELI",
-    "valor": 506880.0,
-    "assinatura": "2024-07-08",
-    "link": "https://pncp.gov.br/app/contratos/15389588000194/2024/267",
+    "cidade": "Três Lagoas",
+    "slug": "tres-lagoas",
+    "numero": "000174",
+    "fornecedor": "ENGEOHAB ENGENHARIA E CONSTRUCAO LTDA",
+    "valor": 3939269.98,
+    "assinatura": "2025-06-03",
+    "link": "https://pncp.gov.br/app/contratos/03184041000173/2025/153",
+    "coletaCompleta": true
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Porto Murtinho",
+    "slug": "porto-murtinho",
+    "numero": "25",
+    "fornecedor": "M.R.L. SERVICOS LTDA",
+    "valor": 3854923.05,
+    "assinatura": "2026-03-12",
+    "link": "https://pncp.gov.br/app/contratos/03107539000132/2026/6",
     "coletaCompleta": true
    }
   ]
  },
  "a3camara": {
-  "total": 100,
-  "valor": 14538782.81,
+  "total": 189,
+  "valor": 25637518.03,
   "itens": [
    {
     "cidade": "Cassilândia",
@@ -727,6 +731,26 @@
     "link": "https://pncp.gov.br/app/editais/01952787000154/2025/10"
    },
    {
+    "cidade": "Naviraí",
+    "slug": "navirai",
+    "modalidade": "Dispensa",
+    "objeto": "CONTRATAÇÃO EMERGENCIAL, POR DISPENSA DE LICITAÇÃO, DE EMPRESA ESPECIALIZADA EM SERVIÇOS DE ENGENHARIA PARA EXECUÇÃO DE OBRA DE REFORMA PARCIAL (SUBSTITUIÇÃO DE COBERTURA) DA CÂMARA MUNICIPAL DE NAVIRAÍ- MS",
+    "valor": 366887.01,
+    "valorTipo": "homologado",
+    "publicacao": "2026-05-27",
+    "link": "https://pncp.gov.br/app/editais/01951250000170/2026/5"
+   },
+   {
+    "cidade": "Naviraí",
+    "slug": "navirai",
+    "modalidade": "Dispensa",
+    "objeto": "CONTRATAÇÃO DE EMPRESA ESPECIALIZADA EM ENGENHARIA PARA EXECUÇÃO DE OBRA DE REFORMA PARCIAL (SUBSTITUIÇÃO DE COBERTURA) DA CÂMARA MUNICIPAL DE NAVIRAÍ - MS, EM CARÁTER DE URGÊNCIA.",
+    "valor": 366887.01,
+    "valorTipo": "homologado",
+    "publicacao": "2026-10-27",
+    "link": "https://pncp.gov.br/app/editais/01951250000170/2026/37"
+   },
+   {
     "cidade": "Chapadão do Sul",
     "slug": "chapadao-do-sul",
     "modalidade": "Inexigibilidade",
@@ -757,6 +781,26 @@
     "link": "https://pncp.gov.br/app/editais/05443531000172/2026/1"
    },
    {
+    "cidade": "Maracaju",
+    "slug": "maracaju",
+    "modalidade": "Inexigibilidade",
+    "objeto": "Contratação de empresa especializada em assessoria e consultoria jurídica especializada em direito público para a prestação de serviços técnicos no patrocínio de causas administrativas, judiciais de segunda instância nas",
+    "valor": 300792.0,
+    "valorTipo": "estimado",
+    "publicacao": "2025-07-08",
+    "link": "https://pncp.gov.br/app/editais/15469117000196/2025/5"
+   },
+   {
+    "cidade": "Bela Vista",
+    "slug": "bela-vista",
+    "modalidade": "Inexigibilidade",
+    "objeto": "Contratação de escritório de advocacia de notória especialização na área de direito público para promover o Assessoramento e a Consultoria Jurídica ao Poder Legislativo, com atuação específica, singular e que diverge das",
+    "valor": 288000.0,
+    "valorTipo": "estimado",
+    "publicacao": "2025-10-16",
+    "link": "https://pncp.gov.br/app/editais/15380447000100/2025/12"
+   },
+   {
     "cidade": "Chapadão do Sul",
     "slug": "chapadao-do-sul",
     "modalidade": "Inexigibilidade",
@@ -777,6 +821,16 @@
     "link": "https://pncp.gov.br/app/editais/05443531000172/2026/29"
    },
    {
+    "cidade": "Dourados",
+    "slug": "dourados",
+    "modalidade": "Inexigibilidade",
+    "objeto": "Contratação de empresa especializada em assessoria e consultoria técnica para e adequar as boas práticas e governança em conformidade com a LGPD e cibersegurança, a fim de atender as demandas da Câmara Municipal de Doura",
+    "valor": 279000.0,
+    "valorTipo": "homologado",
+    "publicacao": "2025-07-31",
+    "link": "https://pncp.gov.br/app/editais/15469091000186/2025/35"
+   },
+   {
     "cidade": "Sonora",
     "slug": "sonora",
     "modalidade": "Inexigibilidade",
@@ -795,6 +849,26 @@
     "valorTipo": "estimado",
     "publicacao": "2026-02-25",
     "link": "https://pncp.gov.br/app/editais/03969623000165/2025/11"
+   },
+   {
+    "cidade": "Ivinhema",
+    "slug": "ivinhema",
+    "modalidade": "Inexigibilidade",
+    "objeto": "Contratação de empresa especializada em consultoria para adequação e implementação de boas práticas e governança em conformidade com a LGPD, incluindo mapeamento de dados, análise de riscos, diagnóstico, adequação docume",
+    "valor": 259192.8,
+    "valorTipo": "estimado",
+    "publicacao": "2025-03-17",
+    "link": "https://pncp.gov.br/app/editais/03921822000101/2025/5"
+   },
+   {
+    "cidade": "Ivinhema",
+    "slug": "ivinhema",
+    "modalidade": "Inexigibilidade",
+    "objeto": "Contratação assessoria técnico-jurídica especializada e capacitação, visando atender aos servidores públicos da Câmara Municipal de Ivinhema/MS",
+    "valor": 252000.0,
+    "valorTipo": "estimado",
+    "publicacao": "2025-01-24",
+    "link": "https://pncp.gov.br/app/editais/03921822000101/2025/1"
    },
    {
     "cidade": "Chapadão do Sul",
@@ -837,6 +911,56 @@
     "link": "https://pncp.gov.br/app/editais/03969623000165/2025/3"
    },
    {
+    "cidade": "Dourados",
+    "slug": "dourados",
+    "modalidade": "Inexigibilidade",
+    "objeto": "Contratação de prestação de serviços técnicos especializados de assessoria e consultoria jurídica estratégica, contínua e suplementar, com o objetivo de oferecer suporte jurídico às Comissões Parlamentares, Comissões Esp",
+    "valor": 240000.0,
+    "valorTipo": "homologado",
+    "publicacao": "2025-07-17",
+    "link": "https://pncp.gov.br/app/editais/15469091000186/2025/30"
+   },
+   {
+    "cidade": "Dourados",
+    "slug": "dourados",
+    "modalidade": "Inexigibilidade",
+    "objeto": "CONTRATAÇÃO DE EMPRESA ESPECIALIZADA PARA PRESTAÇÃO DE SERVIÇOS TÉCNICOS DE ASSESSORIA PARA ESTRUTURAÇÃO E FORTALECIMENTO DA GOVERNANÇA DAS CONTRATAÇÕES PÚBLICAS E DO SISTEMA DE CONTROLE INTERNO COM OBSERVÂNCIA E IMPLEME",
+    "valor": 240000.0,
+    "valorTipo": "homologado",
+    "publicacao": "2026-05-20",
+    "link": "https://pncp.gov.br/app/editais/15469091000186/2026/28"
+   },
+   {
+    "cidade": "Ivinhema",
+    "slug": "ivinhema",
+    "modalidade": "Inexigibilidade",
+    "objeto": "Contratação de Empresa Especializada na Prestação de Serviços Técnicos de Assessoria e Consultoria Contábil ao Setor Público, incluindo a Capacitação continuada de Servidores no Sistema de Fiscalização Integrada de Gestã",
+    "valor": 234000.0,
+    "valorTipo": "homologado",
+    "publicacao": "2026-05-05",
+    "link": "https://pncp.gov.br/app/editais/03921822000101/2026/8"
+   },
+   {
+    "cidade": "Ivinhema",
+    "slug": "ivinhema",
+    "modalidade": "Inexigibilidade",
+    "objeto": "Contratação de Escritório de Advocacia com Notória Especialização em Direito Público para a Prestação de Serviços de Assessoria Jurídica junto ao Tribunal de Contas do Estado de Mato Grosso do Sul – TCE/MS e Tribunal de ",
+    "valor": 230400.0,
+    "valorTipo": "homologado",
+    "publicacao": "2025-04-30",
+    "link": "https://pncp.gov.br/app/editais/03921822000101/2025/10"
+   },
+   {
+    "cidade": "Maracaju",
+    "slug": "maracaju",
+    "modalidade": "Inexigibilidade",
+    "objeto": "CONTRATAÇÃO DE EMPRESA ESPECIALIZADA EM ASSESSORIA E CONSULTORIA JURÍDICA COM NOTÓRIA ESPECIALIZAÇÃO EM DIREITO PÚBLICO PARA A PRESTAÇÃO DE SERVIÇOS DE ACOMPANHAMENTO DOS PROCESSOS LICITATÓRIOS E COMPRAS GOVERNAMENTAIS C",
+    "valor": 218760.0,
+    "valorTipo": "estimado",
+    "publicacao": "2025-07-10",
+    "link": "https://pncp.gov.br/app/editais/15469117000196/2025/14"
+   },
+   {
     "cidade": "Aquidauana",
     "slug": "aquidauana",
     "modalidade": "Inexigibilidade",
@@ -845,6 +969,16 @@
     "valorTipo": "homologado",
     "publicacao": "2026-03-31",
     "link": "https://pncp.gov.br/app/editais/15388606000113/2026/5"
+   },
+   {
+    "cidade": "Dourados",
+    "slug": "dourados",
+    "modalidade": "Inexigibilidade",
+    "objeto": "Contratação de empresa especializada em assessoria e consultoria contábil, a fim de atender as demandas da Câmara Municipal de Dourados.",
+    "valor": 216000.0,
+    "valorTipo": "homologado",
+    "publicacao": "2025-07-30",
+    "link": "https://pncp.gov.br/app/editais/15469091000186/2025/34"
    },
    {
     "cidade": "Ribas do Rio Pardo",
@@ -867,6 +1001,16 @@
     "link": "https://pncp.gov.br/app/editais/01951086000109/2026/6"
    },
    {
+    "cidade": "Antônio João",
+    "slug": "antonio-joao",
+    "modalidade": "Inexigibilidade",
+    "objeto": "Contratação de pessoa jurídica para prestação de serviços em Assessoramento e a Consultoria Jurídica à Câmara Municipal de Antônio João/MS, com atuação específica, singular e que diverge das atribuições comuns da Procura",
+    "valor": 208182.24,
+    "valorTipo": "homologado",
+    "publicacao": "2026-04-09",
+    "link": "https://pncp.gov.br/app/editais/05548101000115/2026/6"
+   },
+   {
     "cidade": "Aquidauana",
     "slug": "aquidauana",
     "modalidade": "Inexigibilidade",
@@ -885,6 +1029,16 @@
     "valorTipo": "homologado",
     "publicacao": "2026-03-19",
     "link": "https://pncp.gov.br/app/editais/05443531000172/2026/6"
+   },
+   {
+    "cidade": "Ladário",
+    "slug": "ladario",
+    "modalidade": "Inexigibilidade",
+    "objeto": "Contratação para prestação de serviços técnicos especializados de assessoria e consultoria em licitações e contratos administrativos, compreendendo orientação técnica quanto à aplicação da Lei Federal nº •••, apo",
+    "valor": 204000.0,
+    "valorTipo": "estimado",
+    "publicacao": "2026-08-03",
+    "link": "https://pncp.gov.br/app/editais/02017960000190/2026/5"
    },
    {
     "cidade": "Coxim",
@@ -907,6 +1061,26 @@
     "link": "https://pncp.gov.br/app/editais/15388606000113/2025/21"
    },
    {
+    "cidade": "Bela Vista",
+    "slug": "bela-vista",
+    "modalidade": "Inexigibilidade",
+    "objeto": "CONTRATAÇÃO DE EMPRESA PARA PRESTAÇÃO DE SERVIÇOS TÉCNICOS ESPECIALIZADOS EM CONSULTORIA E ASSESSORIA DE CONTABILIDADE E FINANÇAS PÚBLICAS, VISANDO ATENDER ÀS NECESSIDADES DA CÂMARA MUNICIPAL DE BELA VISTA – MS",
+    "valor": 192000.0,
+    "valorTipo": "estimado",
+    "publicacao": "2025-04-10",
+    "link": "https://pncp.gov.br/app/editais/15380447000100/2025/6"
+   },
+   {
+    "cidade": "Bela Vista",
+    "slug": "bela-vista",
+    "modalidade": "Inexigibilidade",
+    "objeto": "Serviços de Consultoria técnica especializada em contabilidade pública com transmissão de conhecimentos via treinamentos aos servidores envolvidos em cada setor ligado ao objeto da presente contratação. Os serviços serão",
+    "valor": 192000.0,
+    "valorTipo": "estimado",
+    "publicacao": "2025-06-27",
+    "link": "https://pncp.gov.br/app/editais/15380447000100/2025/9"
+   },
+   {
     "cidade": "Bonito",
     "slug": "bonito",
     "modalidade": "Inexigibilidade",
@@ -917,6 +1091,16 @@
     "link": "https://pncp.gov.br/app/editais/01952787000154/2026/4"
    },
    {
+    "cidade": "Ladário",
+    "slug": "ladario",
+    "modalidade": "Inexigibilidade",
+    "objeto": "Contratação de empresa especializada em assessoria e consultoria jurídica especializada em direito público para a prestação de serviços técnicos no patrocínio de causas administrativas, judiciais de segunda instância nas",
+    "valor": 184680.0,
+    "valorTipo": "estimado",
+    "publicacao": "2025-05-14",
+    "link": "https://pncp.gov.br/app/editais/02017960000190/2025/2"
+   },
+   {
     "cidade": "Ribas do Rio Pardo",
     "slug": "ribas-do-rio-pardo",
     "modalidade": "Inexigibilidade",
@@ -925,6 +1109,16 @@
     "valorTipo": "homologado",
     "publicacao": "2025-05-23",
     "link": "https://pncp.gov.br/app/editais/01696482000129/2025/17"
+   },
+   {
+    "cidade": "Rio Brilhante",
+    "slug": "rio-brilhante",
+    "modalidade": "Inexigibilidade",
+    "objeto": "Contratação para prestação de serviços em assessoria e consultoria jurídica em acompanhamento dos processos licitatórios e compras governamentais, conforme condições e exigências estabelecidas no termo de referência nº 1",
+    "valor": 184680.0,
+    "valorTipo": "estimado",
+    "publicacao": "2025-04-14",
+    "link": "https://pncp.gov.br/app/editais/15469471000110/2025/4"
    },
    {
     "cidade": "Itaporã",
@@ -947,6 +1141,16 @@
     "link": "https://pncp.gov.br/app/editais/03969623000165/2026/8"
    },
    {
+    "cidade": "Bela Vista",
+    "slug": "bela-vista",
+    "modalidade": "Inexigibilidade",
+    "objeto": "Contratação de serviços técnicos especializados de assessoria e consultoria jurídica na área de Proteção de Dados e Integridade Pública, para a adequação da Câmara Municipal de Bela Vista/MS à Lei Federal nº ••• ",
+    "valor": 180000.0,
+    "valorTipo": "estimado",
+    "publicacao": "2026-02-26",
+    "link": "https://pncp.gov.br/app/editais/15380447000100/2026/2"
+   },
+   {
     "cidade": "Coxim",
     "slug": "coxim",
     "modalidade": "Inexigibilidade",
@@ -955,6 +1159,46 @@
     "valorTipo": "homologado",
     "publicacao": "2025-07-24",
     "link": "https://pncp.gov.br/app/editais/03969623000165/2025/8"
+   },
+   {
+    "cidade": "Dourados",
+    "slug": "dourados",
+    "modalidade": "Inexigibilidade",
+    "objeto": "Contratação de empresa especializada em assessoria e consultoria jurídica, em licitações e contratos administrativos, para a prestação de serviços de apoio e implementação dos procedimentos previstos na Lei nº 14.133/202",
+    "valor": 180000.0,
+    "valorTipo": "homologado",
+    "publicacao": "2025-10-01",
+    "link": "https://pncp.gov.br/app/editais/15469091000186/2025/49"
+   },
+   {
+    "cidade": "Ivinhema",
+    "slug": "ivinhema",
+    "modalidade": "Inexigibilidade",
+    "objeto": "Contratação de Escritório de Advocacia para Prestação de Serviços de Assessoria e Consultoria Técnica Especializado na Área de Licitações e Contratos Públicos, visando atender as demandas da Câmara Municipal de Ivinhema/",
+    "valor": 180000.0,
+    "valorTipo": "homologado",
+    "publicacao": "2025-04-30",
+    "link": "https://pncp.gov.br/app/editais/03921822000101/2025/9"
+   },
+   {
+    "cidade": "Rio Brilhante",
+    "slug": "rio-brilhante",
+    "modalidade": "Inexigibilidade",
+    "objeto": "Contratação de empresa especializada para prestação de serviços técnicos especializados de consultoria e assessoria à lei geral de proteção de dados pessoais (LGPD) - lei federal nº •••, conforme condições e exig",
+    "valor": 180000.0,
+    "valorTipo": "estimado",
+    "publicacao": "2025-04-14",
+    "link": "https://pncp.gov.br/app/editais/15469471000110/2025/5"
+   },
+   {
+    "cidade": "Ivinhema",
+    "slug": "ivinhema",
+    "modalidade": "Inexigibilidade",
+    "objeto": "Contratação de Empresa Especializada na Prestação de Serviços de Capacitação e Treinamento Presencial para Agentes Públicos, Vereadores e Servidores da Câmara Municipal de Ivinhema/MS",
+    "valor": 178200.0,
+    "valorTipo": "homologado",
+    "publicacao": "2026-10-30",
+    "link": "https://pncp.gov.br/app/editais/03921822000101/2026/15"
    },
    {
     "cidade": "Paranaíba",
@@ -967,6 +1211,26 @@
     "link": "https://pncp.gov.br/app/editais/03629284000178/2025/41"
    },
    {
+    "cidade": "Maracaju",
+    "slug": "maracaju",
+    "modalidade": "Inexigibilidade",
+    "objeto": "Contratação de empresa especializada em consultoria e assessoria em Controle Interno do Legislativo Municipal, abrangendo o assessoramento e elaboração de instruções técnicas para realização das ações da Controladoria da",
+    "valor": 171000.0,
+    "valorTipo": "homologado",
+    "publicacao": "2025-07-10",
+    "link": "https://pncp.gov.br/app/editais/15469117000196/2025/11"
+   },
+   {
+    "cidade": "Rio Brilhante",
+    "slug": "rio-brilhante",
+    "modalidade": "Inexigibilidade",
+    "objeto": "Contratação de pessoa jurídica, na forma de Sociedade Individual de Advocacia, para prestação de serviços em assessoria e consultoria jurídica especializada em direito público para atuação junto aos procedimentos em tram",
+    "valor": 171000.0,
+    "valorTipo": "estimado",
+    "publicacao": "2025-04-14",
+    "link": "https://pncp.gov.br/app/editais/15469471000110/2025/2"
+   },
+   {
     "cidade": "Aquidauana",
     "slug": "aquidauana",
     "modalidade": "Inexigibilidade",
@@ -975,6 +1239,36 @@
     "valorTipo": "estimado",
     "publicacao": "2026-05-06",
     "link": "https://pncp.gov.br/app/editais/15388606000113/2026/8"
+   },
+   {
+    "cidade": "Coronel Sapucaia",
+    "slug": "coronel-sapucaia",
+    "modalidade": "Inexigibilidade",
+    "objeto": "Contratação de escritório de advocacia para a prestação de serviços técnicos jurídicos especializados, de natureza predominantemente intelectual, em matérias específicas de direito público, de forma complementar e não ro",
+    "valor": 168000.0,
+    "valorTipo": "homologado",
+    "publicacao": "2026-02-12",
+    "link": "https://pncp.gov.br/app/editais/01989060000141/2026/2"
+   },
+   {
+    "cidade": "Coronel Sapucaia",
+    "slug": "coronel-sapucaia",
+    "modalidade": "Inexigibilidade",
+    "objeto": "Contratação de escritório de advocacia de notória especialização na área de direito público para promover o Assessoramento e a Consultoria Jurídica à Câmara Municipal de Coronel Sapucaia (MS), com atuação específica, sin",
+    "valor": 162000.0,
+    "valorTipo": "homologado",
+    "publicacao": "2025-04-07",
+    "link": "https://pncp.gov.br/app/editais/01989060000141/2025/6"
+   },
+   {
+    "cidade": "Ivinhema",
+    "slug": "ivinhema",
+    "modalidade": "Inexigibilidade",
+    "objeto": "Contratação de um escritório de advocacia para prestação de serviços especializados em assessoria técnica em compliance, anticorrupção e integridade para atender a Câmara Municipal de Ivinhema/MS,",
+    "valor": 162000.0,
+    "valorTipo": "homologado",
+    "publicacao": "2025-03-24",
+    "link": "https://pncp.gov.br/app/editais/03921822000101/2025/6"
    },
    {
     "cidade": "Paranaíba",
@@ -987,311 +1281,21 @@
     "link": "https://pncp.gov.br/app/editais/03629284000178/2025/34"
    },
    {
-    "cidade": "Sonora",
-    "slug": "sonora",
+    "cidade": "Ivinhema",
+    "slug": "ivinhema",
     "modalidade": "Inexigibilidade",
-    "objeto": "CONTRATAÇÃO DE ESCRITÓRIO DE ADVOCACIA PARA A PRESTAÇÃO DE SERVIÇOS TÉCNICOS E PROFISSIONAIS PARA ASSESSORIA E CONSULTORIA TÉCNICA-JURÍDICA EM MATÉRIA MUNICIPAL, LEGISLATIVA E ADMINISTRATIVA.",
-    "valor": 156246.0,
+    "objeto": "Contratação de Empresa Especializada na Prestação de Serviços de Capacitação e Treinamento Presencial para Agentes Públicos, Vereadores e Servidores da Câmara Municipal de Ivinhema/MS",
+    "valor": 160200.0,
     "valorTipo": "homologado",
-    "publicacao": "2025-11-03",
-    "link": "https://pncp.gov.br/app/editais/24659161000150/2023/4"
-   },
-   {
-    "cidade": "Sonora",
-    "slug": "sonora",
-    "modalidade": "Inexigibilidade",
-    "objeto": "Contratação de empresa especializada em prestação de Serviços Técnicos de Consultoria em Recursos Humanos e Setor de Controle Interno",
-    "valor": 153600.0,
-    "valorTipo": "homologado",
-    "publicacao": "2025-05-20",
-    "link": "https://pncp.gov.br/app/editais/24659161000150/2025/4"
-   },
-   {
-    "cidade": "Sonora",
-    "slug": "sonora",
-    "modalidade": "Inexigibilidade",
-    "objeto": "Contratação de Escritório de Advocacia especializada para prestação de Assessoria e Consultoria Jurídica em Compras e Licitações Governamentais.",
-    "valor": 151200.0,
-    "valorTipo": "homologado",
-    "publicacao": "2025-05-20",
-    "link": "https://pncp.gov.br/app/editais/24659161000150/2025/5"
-   },
-   {
-    "cidade": "Coxim",
-    "slug": "coxim",
-    "modalidade": "Inexigibilidade",
-    "objeto": "contratação de profissional ou empresa especializada, devidamente habilitada, para a elaboração de Projeto Arquitetônico de Mobiliário destinado à nova sede da Câmara Municipal de Coxim/MS",
-    "valor": 150000.0,
-    "valorTipo": "estimado",
-    "publicacao": "2026-11-19",
-    "link": "https://pncp.gov.br/app/editais/03969623000165/2026/18"
-   },
-   {
-    "cidade": "Paranaíba",
-    "slug": "paranaiba",
-    "modalidade": "Inexigibilidade",
-    "objeto": "Contratação da empresa SETTE ASSESSORIAS TECNICAS E AUDITORIAS ADMINSITRATIVAS LTDA, CNPJ: ••• para prestações de consultoria para adequação e implementação de boas práticas e governança em conformidade co",
-    "valor": 150000.0,
-    "valorTipo": "homologado",
-    "publicacao": "2025-09-22",
-    "link": "https://pncp.gov.br/app/editais/03629284000178/2025/45"
-   },
-   {
-    "cidade": "Ribas do Rio Pardo",
-    "slug": "ribas-do-rio-pardo",
-    "modalidade": "Inexigibilidade",
-    "objeto": "a contratação de empresa para prestação de serviços técnicos especializados, com fundamento no artigo 74, inciso III, alínea “d”, da Lei ••• e suas alterações posteriores.",
-    "valor": 150000.0,
-    "valorTipo": "homologado",
-    "publicacao": "2025-01-30",
-    "link": "https://pncp.gov.br/app/editais/01696482000129/2025/4"
-   },
-   {
-    "cidade": "Brasilândia",
-    "slug": "brasilandia",
-    "modalidade": "Inexigibilidade",
-    "objeto": "Contratação da empresa CRIVELLI E INFRAN ASSESSORIA CONTABIL LTDA CNPJ: •••, para serviços de consultoria técnica especializada em contabilidade pública, com foco no aperfeiçoamento da gestão contábil, fin",
-    "valor": 144000.0,
-    "valorTipo": "homologado",
-    "publicacao": "2025-07-18",
-    "link": "https://pncp.gov.br/app/editais/15410152000130/2025/25"
-   },
-   {
-    "cidade": "Paranaíba",
-    "slug": "paranaiba",
-    "modalidade": "Inexigibilidade",
-    "objeto": "Serviços técnicos especializados de consultoria e assessoria jurídica parlamentar, de natureza predominantemente intelectual, executados de forma continuada, mediante atuação consultiva, emissão de pareceres, elaboração ",
-    "valor": 144000.0,
-    "valorTipo": "homologado",
-    "publicacao": "2026-05-19",
-    "link": "https://pncp.gov.br/app/editais/03629284000178/2026/20"
-   },
-   {
-    "cidade": "Paranaíba",
-    "slug": "paranaiba",
-    "modalidade": "Inexigibilidade",
-    "objeto": "Contratação da empresa AGAESSE ASSESSORIA E PLANEJAMENTO LTDA, para a prestação de serviços técnicos especializados de assessoria e consultoria contábil para orientar e auxiliar os vereadores e técnicos da Câmara Municip",
-    "valor": 144000.0,
-    "valorTipo": "homologado",
-    "publicacao": "2026-06-02",
-    "link": "https://pncp.gov.br/app/editais/03629284000178/2025/59"
-   },
-   {
-    "cidade": "Ribas do Rio Pardo",
-    "slug": "ribas-do-rio-pardo",
-    "modalidade": "Inexigibilidade",
-    "objeto": "serviços técnico de assessoria e consultoria em áreas de competência da administração pública municipal, específica para Prestação de Serviços de Gestão de Recursos Humanos da Câmara Municipal",
-    "valor": 144000.0,
-    "valorTipo": "homologado",
-    "publicacao": "2026-12-01",
-    "link": "https://pncp.gov.br/app/editais/01696482000129/2026/26"
-   },
-   {
-    "cidade": "Brasilândia",
-    "slug": "brasilandia",
-    "modalidade": "Inexigibilidade",
-    "objeto": "Contratação da prestação de serviços de assessoria e consultoria para o setor de Compras, licitações, contratos, Controle Interno e Recursos Humanos da Câmara Municipal de Brasilândia -MS",
-    "valor": 142560.0,
-    "valorTipo": "homologado",
-    "publicacao": "2025-03-10",
-    "link": "https://pncp.gov.br/app/editais/15410152000130/2025/8"
-   },
-   {
-    "cidade": "Paranaíba",
-    "slug": "paranaiba",
-    "modalidade": "Inexigibilidade",
-    "objeto": "Contratação da empresa JM PROJETOS E SERVIÇOS LTDA para a prestação de serviços técnicos especializados de arquitetura e engenharia, visando à elaboração de estudos técnicos, levantamentos topográficos e geotécnicos, pro",
-    "valor": 135000.0,
-    "valorTipo": "homologado",
-    "publicacao": "2026-09-03",
-    "link": "https://pncp.gov.br/app/editais/03629284000178/2026/33"
-   },
-   {
-    "cidade": "Itaporã",
-    "slug": "itapora",
-    "modalidade": "Inexigibilidade",
-    "objeto": "CONTRATAÇÃO DE ESCRITÓRIO DE ADVOCACIA ESPECIALIZADA PARA PRESTAÇÃO DE SERVIÇOS DE ASSESSORIA E CONSULTORIA PARA OS SEGUINTES SETORES: ASSESSORIA E CONSULTORIA JURÍDICAS, COMPREENDENDO EMISSÃO DE PARECERES DE ALTA COMPLE",
-    "valor": 131760.0,
-    "valorTipo": "estimado",
-    "publicacao": "2025-05-12",
-    "link": "https://pncp.gov.br/app/editais/01951086000109/2025/4"
-   },
-   {
-    "cidade": "Coxim",
-    "slug": "coxim",
-    "modalidade": "Inexigibilidade",
-    "objeto": "Contratação de empresa especializada no serviço de confecção de cartilhas educativas exclusivas, material didático denominado “Conheça a Câmara Municipal: Coxim - Mato Grosso do Sul”. ESPECIFICAÇÃO: contem informativos p",
-    "valor": 127600.0,
-    "valorTipo": "homologado",
-    "publicacao": "2025-12-12",
-    "link": "https://pncp.gov.br/app/editais/03969623000165/2025/9"
-   },
-   {
-    "cidade": "Bonito",
-    "slug": "bonito",
-    "modalidade": "Inexigibilidade",
-    "objeto": "Contratação de serviços técnicos especializados, de natureza predominantemente intelectual, destinados à elaboração de proposta de Emenda à Lei Orgânica Municipal, bem como à atualização, revisão, modernização e consolid",
-    "valor": 120000.0,
-    "valorTipo": "homologado",
-    "publicacao": "2026-06-01",
-    "link": "https://pncp.gov.br/app/editais/01952787000154/2026/7"
-   },
-   {
-    "cidade": "Cassilândia",
-    "slug": "cassilandia",
-    "modalidade": "Inexigibilidade",
-    "objeto": "CONTRATAÇÃO DE EMPRESA ESPECIALIZADA PARA A PRESTAÇÃO DE SERVIÇOS TÉCNICOS ESPECIALIZADOS DE ASSESSORIA E CONSULTORIA JURÍDICA, COM REPRESENTAÇÃO JUDICIAL E EXTRAJUDICIAL, RELATIVAMENTE ÀS QUESTÕES AFETAS AO DIREITO PÚBL",
-    "valor": 120000.0,
-    "valorTipo": "homologado",
-    "publicacao": "2025-02-28",
-    "link": "https://pncp.gov.br/app/editais/03334191000116/2025/13"
-   },
-   {
-    "cidade": "Ribas do Rio Pardo",
-    "slug": "ribas-do-rio-pardo",
-    "modalidade": "Inexigibilidade",
-    "objeto": "contratação de empresa especializada em prestação de serviços técnico de assessoria e consultoria em áreas de competência da administração pública municipal, específica para Prestação de Serviços de Gestão de Recursos Hu",
-    "valor": 120000.0,
-    "valorTipo": "homologado",
-    "publicacao": "2025-04-22",
-    "link": "https://pncp.gov.br/app/editais/01696482000129/2025/13"
-   },
-   {
-    "cidade": "Paranaíba",
-    "slug": "paranaiba",
-    "modalidade": "Inexigibilidade",
-    "objeto": "Contratação de escritório jurídico FREDERICO LUIZ GONÇALVES SOCIEDADE INDIVIDUAL DE ADVOCACIA para prestação de serviços técnicos especializados de consultoria e assessoria jurídica para o acompanhamento e suporte às ati",
-    "valor": 108000.0,
-    "valorTipo": "homologado",
-    "publicacao": "2025-05-14",
-    "link": "https://pncp.gov.br/app/editais/03629284000178/2025/14"
-   },
-   {
-    "cidade": "Paranaíba",
-    "slug": "paranaiba",
-    "modalidade": "Inexigibilidade",
-    "objeto": "Contratação da empresa AYRON DOUEIDAR SANDIM SOCIEDADE INDIVIDUAL DE ADVOCACIA, CNPJ: ••• prestações de assessoria e consultoria técnica especializada em gestão pública da Câmara Municipal de Paranaíba/MS,",
-    "valor": 108000.0,
-    "valorTipo": "homologado",
-    "publicacao": "2025-08-28",
-    "link": "https://pncp.gov.br/app/editais/03629284000178/2025/40"
-   },
-   {
-    "cidade": "Paranaíba",
-    "slug": "paranaiba",
-    "modalidade": "Inexigibilidade",
-    "objeto": "Contratação de sociedade de advocacia especializada para a prestação continuada de serviços técnicos de assessoria e consultoria jurídica especializada, consultoria ao Departamento de Recursos Humanos, gerenciamento e pa",
-    "valor": 108000.0,
-    "valorTipo": "homologado",
-    "publicacao": "2026-08-25",
-    "link": "https://pncp.gov.br/app/editais/03629284000178/2026/30"
-   },
-   {
-    "cidade": "Brasilândia",
-    "slug": "brasilandia",
-    "modalidade": "Inexigibilidade",
-    "objeto": "Contratação, da empresa Aprimore Capacitações para prestação de serviços de capacitações, formação e aprimoramento de servidores públicos ( curso tipo I, curso tipo II, curso tipo III), mediante inexigibilidade, fundamen",
-    "valor": 103500.0,
-    "valorTipo": "homologado",
-    "publicacao": "2025-05-05",
-    "link": "https://pncp.gov.br/app/editais/15410152000130/2025/15"
-   },
-   {
-    "cidade": "Cassilândia",
-    "slug": "cassilandia",
-    "modalidade": "Inexigibilidade",
-    "objeto": "CONTRATAÇÃO DE EMPRESA ESPECIALIZADA EM ENGENHARIA E/OU ARQUITETURA PARA ELABORAÇÃO DE PROJETO BÁSICO, PROJETO EXECUTIVO E PROJETOS COMPLEMENTARES, DE FORMA COMPLETA, INTEGRADA E COMPATIBILIZADA, DESTINADOS À FUTURA CONS",
-    "valor": 95229.88,
-    "valorTipo": "homologado",
-    "publicacao": "2026-10-20",
-    "link": "https://pncp.gov.br/app/editais/03334191000116/2026/41"
-   },
-   {
-    "cidade": "Chapadão do Sul",
-    "slug": "chapadao-do-sul",
-    "modalidade": "Dispensa",
-    "objeto": "Serviços de gerenciamento de frota, incluindo o fornecimento de combustível para os veículos automotores da Câmara Municipal de Chapadão do Sul-MS, mediante adesão (carona) a Ata de Registro de Preços nº 010/2024.",
-    "valor": 94350.0,
-    "valorTipo": "estimado",
-    "publicacao": "2025-05-09",
-    "link": "https://pncp.gov.br/app/editais/05443531000172/2025/18"
-   },
-   {
-    "cidade": "Bonito",
-    "slug": "bonito",
-    "modalidade": "Inexigibilidade",
-    "objeto": "Elaborar o Projeto de Lei do Plano de Cargos, Carreiras e Remuneração (PCCR)",
-    "valor": 90000.0,
-    "valorTipo": "homologado",
-    "publicacao": "2025-10-21",
-    "link": "https://pncp.gov.br/app/editais/01952787000154/2025/8"
-   },
-   {
-    "cidade": "Itaporã",
-    "slug": "itapora",
-    "modalidade": "Dispensa",
-    "objeto": "AQUISIÇÃO MATERIAL DE EXPEDIENTE",
-    "valor": 88164.8,
-    "valorTipo": "homologado",
-    "publicacao": "2025-05-22",
-    "link": "https://pncp.gov.br/app/editais/01951086000109/2023/3"
-   },
-   {
-    "cidade": "Cassilândia",
-    "slug": "cassilandia",
-    "modalidade": "Dispensa",
-    "objeto": "CONTRATAÇÃO DE EMPRESA ESPECIALIZADA PARA A EXECUÇÃO DE SERVIÇOS DE REFORMA NA CÂMARA MUNICIPAL DE CASSILÂNDIA/MS.",
-    "valor": 85991.39,
-    "valorTipo": "homologado",
-    "publicacao": "2025-07-23",
-    "link": "https://pncp.gov.br/app/editais/03334191000116/2025/49"
-   },
-   {
-    "cidade": "Chapadão do Sul",
-    "slug": "chapadao-do-sul",
-    "modalidade": "Dispensa",
-    "objeto": "Prestação de serviços de administração e gerenciamento informatizado de frotas, via sistema web e tecnologia de pagamento por meio de cartão magnético (tarja ou chip), em rede credenciada para a frota da Câmara Municipal",
-    "valor": 85913.16,
-    "valorTipo": "homologado",
-    "publicacao": "2025-12-08",
-    "link": "https://pncp.gov.br/app/editais/05443531000172/2025/53"
-   },
-   {
-    "cidade": "Sonora",
-    "slug": "sonora",
-    "modalidade": "Inexigibilidade",
-    "objeto": "contratação de empresa prestadora de serviços de Consultoria Técnica Especializada para a prestação de serviços administrativos com ênfase na Revisão da Lei Orgânica do Município, do Regimento Interno da Câmara Municipal",
-    "valor": 85000.0,
-    "valorTipo": "homologado",
-    "publicacao": "2025-10-21",
-    "link": "https://pncp.gov.br/app/editais/24659161000150/2025/24"
-   },
-   {
-    "cidade": "Brasilândia",
-    "slug": "brasilandia",
-    "modalidade": "Inexigibilidade",
-    "objeto": "Contratação da empresa CLESIO MUCIO DRUMOND FILHO, CNPJ: •••, para capacitação e treinamentos atualizados para os agentes políticos e servidores públicos da Câmara Municipal de Brasilândia/MS. (curso tipo ",
-    "valor": 79500.0,
-    "valorTipo": "homologado",
-    "publicacao": "2026-07-31",
-    "link": "https://pncp.gov.br/app/editais/15410152000130/2026/20"
-   },
-   {
-    "cidade": "Amambai",
-    "slug": "amambai",
-    "modalidade": "Inexigibilidade",
-    "objeto": "Contratação de empresa especializada para a prestação de serviços em “Consultoria em Gestão Administrativa – Aplicação da Nova Lei de Licitações e Contratos – Lei •••”, para atuar junto ao Setor de Licitações, Se",
-    "valor": 78000.0,
-    "valorTipo": "homologado",
-    "publicacao": "2025-06-13",
-    "link": "https://pncp.gov.br/app/editais/03888674000162/2025/24"
+    "publicacao": "2025-05-07",
+    "link": "https://pncp.gov.br/app/editais/03921822000101/2025/11"
    }
   ]
  },
  "a3prefeitura": {
-  "orgaos": 36,
-  "empenhos": 5754,
-  "pago": 201806708.8,
+  "orgaos": 62,
+  "empenhos": 6939,
+  "pago": 245830532.23,
   "itens": [
    {
     "cidade": "Três Lagoas",
@@ -1330,10 +1334,22 @@
     "pago": 10218152.82
    },
    {
+    "cidade": "Jardim",
+    "slug": "jardim",
+    "empenhos": 238,
+    "pago": 9711730.85
+   },
+   {
     "cidade": "Bataguassu",
     "slug": "bataguassu",
     "empenhos": 298,
     "pago": 9196537.94
+   },
+   {
+    "cidade": "Sidrolândia",
+    "slug": "sidrolandia",
+    "empenhos": 303,
+    "pago": 8890107.63
    },
    {
     "cidade": "Água Clara",
@@ -1346,6 +1362,12 @@
     "slug": "paranaiba",
     "empenhos": 168,
     "pago": 8062281.46
+   },
+   {
+    "cidade": "Anastácio",
+    "slug": "anastacio",
+    "empenhos": 108,
+    "pago": 7330641.59
    },
    {
     "cidade": "Ivinhema",
@@ -1408,6 +1430,18 @@
     "pago": 4130333.97
    },
    {
+    "cidade": "Tacuru",
+    "slug": "tacuru",
+    "empenhos": 116,
+    "pago": 4078695.25
+   },
+   {
+    "cidade": "Rio Verde de Mato Grosso",
+    "slug": "rio-verde-de-mato-grosso",
+    "empenhos": 105,
+    "pago": 3660523.53
+   },
+   {
     "cidade": "Itaporã",
     "slug": "itapora",
     "empenhos": 189,
@@ -1444,16 +1478,46 @@
     "pago": 2755207.55
    },
    {
+    "cidade": "Novo Horizonte do Sul",
+    "slug": "novo-horizonte-do-sul",
+    "empenhos": 113,
+    "pago": 2330854.34
+   },
+   {
     "cidade": "Iguatemi",
     "slug": "iguatemi",
     "empenhos": 38,
     "pago": 2080525.23
    },
    {
+    "cidade": "Caarapó",
+    "slug": "caarapo",
+    "empenhos": 27,
+    "pago": 1746289.0
+   },
+   {
     "cidade": "Guia Lopes da Laguna",
     "slug": "guia-lopes-da-laguna",
     "empenhos": 62,
     "pago": 1740171.36
+   },
+   {
+    "cidade": "Laguna Carapã",
+    "slug": "laguna-carapa",
+    "empenhos": 32,
+    "pago": 1366851.24
+   },
+   {
+    "cidade": "Itaquiraí",
+    "slug": "itaquirai",
+    "empenhos": 31,
+    "pago": 1285308.47
+   },
+   {
+    "cidade": "Deodápolis",
+    "slug": "deodapolis",
+    "empenhos": 15,
+    "pago": 1175100.0
    },
    {
     "cidade": "Aral Moreira",
@@ -1468,6 +1532,12 @@
     "pago": 1152962.68
    },
    {
+    "cidade": "Terenos",
+    "slug": "terenos",
+    "empenhos": 3,
+    "pago": 657609.35
+   },
+   {
     "cidade": "Miranda",
     "slug": "miranda",
     "empenhos": 34,
@@ -1480,16 +1550,88 @@
     "pago": 542813.22
    },
    {
+    "cidade": "Mundo Novo",
+    "slug": "mundo-novo",
+    "empenhos": 21,
+    "pago": 448928.84
+   },
+   {
+    "cidade": "Porto Murtinho",
+    "slug": "porto-murtinho",
+    "empenhos": 21,
+    "pago": 377552.78
+   },
+   {
     "cidade": "Chapadão do Sul",
     "slug": "chapadao-do-sul",
     "empenhos": 13,
     "pago": 196540.75
    },
    {
+    "cidade": "Japorã",
+    "slug": "japora",
+    "empenhos": 3,
+    "pago": 176495.36
+   },
+   {
+    "cidade": "Camapuã",
+    "slug": "camapua",
+    "empenhos": 2,
+    "pago": 159600.0
+   },
+   {
+    "cidade": "Rio Negro",
+    "slug": "rio-negro",
+    "empenhos": 1,
+    "pago": 114500.0
+   },
+   {
+    "cidade": "Ladário",
+    "slug": "ladario",
+    "empenhos": 2,
+    "pago": 112998.88
+   },
+   {
+    "cidade": "Bodoquena",
+    "slug": "bodoquena",
+    "empenhos": 13,
+    "pago": 94354.7
+   },
+   {
+    "cidade": "Rochedo",
+    "slug": "rochedo",
+    "empenhos": 1,
+    "pago": 90000.0
+   },
+   {
     "cidade": "Santa Rita do Pardo",
     "slug": "santa-rita-do-pardo",
     "empenhos": 2,
     "pago": 82196.2
+   },
+   {
+    "cidade": "Nova Alvorada do Sul",
+    "slug": "nova-alvorada-do-sul",
+    "empenhos": 6,
+    "pago": 71169.06
+   },
+   {
+    "cidade": "Fátima do Sul",
+    "slug": "fatima-do-sul",
+    "empenhos": 2,
+    "pago": 68700.0
+   },
+   {
+    "cidade": "Angélica",
+    "slug": "angelica",
+    "empenhos": 11,
+    "pago": 43701.88
+   },
+   {
+    "cidade": "Rio Brilhante",
+    "slug": "rio-brilhante",
+    "empenhos": 4,
+    "pago": 29053.9
    },
    {
     "cidade": "Amambai",
@@ -1504,6 +1646,24 @@
     "pago": 6804.43
    },
    {
+    "cidade": "Naviraí",
+    "slug": "navirai",
+    "empenhos": 3,
+    "pago": 1778.94
+   },
+   {
+    "cidade": "Taquarussu",
+    "slug": "taquarussu",
+    "empenhos": 2,
+    "pago": 807.84
+   },
+   {
+    "cidade": "Maracaju",
+    "slug": "maracaju",
+    "empenhos": 2,
+    "pago": 470.0
+   },
+   {
     "cidade": "Pedro Gomes",
     "slug": "pedro-gomes",
     "empenhos": 1,
@@ -1512,16 +1672,30 @@
   ]
  },
  "a4": {
-  "orgaos": 53,
-  "empenhos": 1977,
-  "pago": 91164646.34,
+  "orgaos": 98,
+  "empenhos": 3217,
+  "pago": 169528199.99,
   "itens": [
+   {
+    "ente": "prefeitura",
+    "cidade": "Dourados",
+    "slug": "dourados",
+    "empenhos": 63,
+    "pago": 33721565.8
+   },
    {
     "ente": "prefeitura",
     "cidade": "Amambai",
     "slug": "amambai",
     "empenhos": 308,
     "pago": 18201438.22
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Rio Brilhante",
+    "slug": "rio-brilhante",
+    "empenhos": 230,
+    "pago": 14062727.01
    },
    {
     "ente": "prefeitura",
@@ -1553,10 +1727,31 @@
    },
    {
     "ente": "prefeitura",
+    "cidade": "Anastácio",
+    "slug": "anastacio",
+    "empenhos": 59,
+    "pago": 5311737.37
+   },
+   {
+    "ente": "prefeitura",
     "cidade": "São Gabriel do Oeste",
     "slug": "sao-gabriel-do-oeste",
     "empenhos": 88,
     "pago": 5286266.68
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Tacuru",
+    "slug": "tacuru",
+    "empenhos": 358,
+    "pago": 4626135.11
+   },
+   {
+    "ente": "camara",
+    "cidade": "Dourados",
+    "slug": "dourados",
+    "empenhos": 18,
+    "pago": 4072486.09
    },
    {
     "ente": "camara",
@@ -1574,10 +1769,24 @@
    },
    {
     "ente": "prefeitura",
+    "cidade": "Maracaju",
+    "slug": "maracaju",
+    "empenhos": 111,
+    "pago": 2794402.73
+   },
+   {
+    "ente": "prefeitura",
     "cidade": "Iguatemi",
     "slug": "iguatemi",
     "empenhos": 88,
     "pago": 2709090.41
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Porto Murtinho",
+    "slug": "porto-murtinho",
+    "empenhos": 20,
+    "pago": 1821725.0
    },
    {
     "ente": "prefeitura",
@@ -1599,6 +1808,27 @@
     "slug": "chapadao-do-sul",
     "empenhos": 37,
     "pago": 1336812.35
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Naviraí",
+    "slug": "navirai",
+    "empenhos": 12,
+    "pago": 1168635.16
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Laguna Carapã",
+    "slug": "laguna-carapa",
+    "empenhos": 53,
+    "pago": 1126493.56
+   },
+   {
+    "ente": "camara",
+    "cidade": "Anastácio",
+    "slug": "anastacio",
+    "empenhos": 28,
+    "pago": 1105844.49
    },
    {
     "ente": "camara",
@@ -1623,6 +1853,27 @@
    },
    {
     "ente": "prefeitura",
+    "cidade": "Novo Horizonte do Sul",
+    "slug": "novo-horizonte-do-sul",
+    "empenhos": 70,
+    "pago": 893644.45
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Antônio João",
+    "slug": "antonio-joao",
+    "empenhos": 1,
+    "pago": 851104.5
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Terenos",
+    "slug": "terenos",
+    "empenhos": 2,
+    "pago": 752188.75
+   },
+   {
+    "ente": "prefeitura",
     "cidade": "Coxim",
     "slug": "coxim",
     "empenhos": 3,
@@ -1644,10 +1895,24 @@
    },
    {
     "ente": "prefeitura",
+    "cidade": "Nova Andradina",
+    "slug": "nova-andradina",
+    "empenhos": 11,
+    "pago": 620535.5
+   },
+   {
+    "ente": "prefeitura",
     "cidade": "Bataguassu",
     "slug": "bataguassu",
     "empenhos": 10,
     "pago": 571920.44
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Camapuã",
+    "slug": "camapua",
+    "empenhos": 2,
+    "pago": 557582.15
    },
    {
     "ente": "camara",
@@ -1655,6 +1920,13 @@
     "slug": "agua-clara",
     "empenhos": 8,
     "pago": 551025.0
+   },
+   {
+    "ente": "camara",
+    "cidade": "Caracol",
+    "slug": "caracol",
+    "empenhos": 7,
+    "pago": 549335.0
    },
    {
     "ente": "prefeitura",
@@ -1672,6 +1944,13 @@
    },
    {
     "ente": "prefeitura",
+    "cidade": "Angélica",
+    "slug": "angelica",
+    "empenhos": 7,
+    "pago": 440543.4
+   },
+   {
+    "ente": "prefeitura",
     "cidade": "Paranhos",
     "slug": "paranhos",
     "empenhos": 1,
@@ -1686,10 +1965,52 @@
    },
    {
     "ente": "camara",
+    "cidade": "Deodápolis",
+    "slug": "deodapolis",
+    "empenhos": 9,
+    "pago": 390077.55
+   },
+   {
+    "ente": "camara",
+    "cidade": "Bodoquena",
+    "slug": "bodoquena",
+    "empenhos": 10,
+    "pago": 380131.02
+   },
+   {
+    "ente": "camara",
     "cidade": "Amambai",
     "slug": "amambai",
     "empenhos": 9,
     "pago": 372947.06
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Bodoquena",
+    "slug": "bodoquena",
+    "empenhos": 29,
+    "pago": 316694.25
+   },
+   {
+    "ente": "camara",
+    "cidade": "Terenos",
+    "slug": "terenos",
+    "empenhos": 10,
+    "pago": 304791.74
+   },
+   {
+    "ente": "camara",
+    "cidade": "Antônio João",
+    "slug": "antonio-joao",
+    "empenhos": 7,
+    "pago": 304547.77
+   },
+   {
+    "ente": "camara",
+    "cidade": "Maracaju",
+    "slug": "maracaju",
+    "empenhos": 1,
+    "pago": 300615.51
    },
    {
     "ente": "prefeitura",
@@ -1721,6 +2042,13 @@
    },
    {
     "ente": "prefeitura",
+    "cidade": "Sidrolândia",
+    "slug": "sidrolandia",
+    "empenhos": 8,
+    "pago": 246686.11
+   },
+   {
+    "ente": "prefeitura",
     "cidade": "Aquidauana",
     "slug": "aquidauana",
     "empenhos": 5,
@@ -1732,6 +2060,55 @@
     "slug": "costa-rica",
     "empenhos": 3,
     "pago": 234000.0
+   },
+   {
+    "ente": "camara",
+    "cidade": "Rio Brilhante",
+    "slug": "rio-brilhante",
+    "empenhos": 3,
+    "pago": 225118.84
+   },
+   {
+    "ente": "camara",
+    "cidade": "Laguna Carapã",
+    "slug": "laguna-carapa",
+    "empenhos": 6,
+    "pago": 222355.28
+   },
+   {
+    "ente": "camara",
+    "cidade": "Ivinhema",
+    "slug": "ivinhema",
+    "empenhos": 17,
+    "pago": 193754.76
+   },
+   {
+    "ente": "camara",
+    "cidade": "Guia Lopes da Laguna",
+    "slug": "guia-lopes-da-laguna",
+    "empenhos": 6,
+    "pago": 164188.42
+   },
+   {
+    "ente": "camara",
+    "cidade": "Mundo Novo",
+    "slug": "mundo-novo",
+    "empenhos": 1,
+    "pago": 162500.0
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Fátima do Sul",
+    "slug": "fatima-do-sul",
+    "empenhos": 2,
+    "pago": 149214.0
+   },
+   {
+    "ente": "camara",
+    "cidade": "Tacuru",
+    "slug": "tacuru",
+    "empenhos": 5,
+    "pago": 122879.15
    },
    {
     "ente": "prefeitura",
@@ -1748,6 +2125,13 @@
     "pago": 100453.55
    },
    {
+    "ente": "camara",
+    "cidade": "Bandeirantes",
+    "slug": "bandeirantes",
+    "empenhos": 4,
+    "pago": 95987.69
+   },
+   {
     "ente": "prefeitura",
     "cidade": "Glória de Dourados",
     "slug": "gloria-de-dourados",
@@ -1760,6 +2144,20 @@
     "slug": "pedro-gomes",
     "empenhos": 5,
     "pago": 76098.28
+   },
+   {
+    "ente": "camara",
+    "cidade": "Naviraí",
+    "slug": "navirai",
+    "empenhos": 1,
+    "pago": 75497.08
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Rio Verde de Mato Grosso",
+    "slug": "rio-verde-de-mato-grosso",
+    "empenhos": 30,
+    "pago": 74083.61
    },
    {
     "ente": "prefeitura",
@@ -1776,11 +2174,25 @@
     "pago": 47436.57
    },
    {
+    "ente": "camara",
+    "cidade": "Nioaque",
+    "slug": "nioaque",
+    "empenhos": 1,
+    "pago": 44170.95
+   },
+   {
     "ente": "prefeitura",
     "cidade": "Aparecida do Taboado",
     "slug": "aparecida-do-taboado",
     "empenhos": 14,
     "pago": 34277.64
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Deodápolis",
+    "slug": "deodapolis",
+    "empenhos": 3,
+    "pago": 32100.0
    },
    {
     "ente": "camara",
@@ -1795,6 +2207,20 @@
     "slug": "paraiso-das-aguas",
     "empenhos": 9,
     "pago": 28638.51
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Caarapó",
+    "slug": "caarapo",
+    "empenhos": 5,
+    "pago": 26661.28
+   },
+   {
+    "ente": "camara",
+    "cidade": "Nova Andradina",
+    "slug": "nova-andradina",
+    "empenhos": 3,
+    "pago": 21837.76
    },
    {
     "ente": "prefeitura",
@@ -1818,6 +2244,13 @@
     "pago": 17454.34
    },
    {
+    "ente": "camara",
+    "cidade": "Caarapó",
+    "slug": "caarapo",
+    "empenhos": 1,
+    "pago": 15587.36
+   },
+   {
     "ente": "prefeitura",
     "cidade": "Dois Irmãos do Buriti",
     "slug": "dois-irmaos-do-buriti",
@@ -1830,6 +2263,13 @@
     "slug": "ponta-pora",
     "empenhos": 1,
     "pago": 10478.44
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Jardim",
+    "slug": "jardim",
+    "empenhos": 11,
+    "pago": 10380.1
    },
    {
     "ente": "camara",
@@ -1846,6 +2286,13 @@
     "pago": 5341.52
    },
    {
+    "ente": "camara",
+    "cidade": "Santa Rita do Pardo",
+    "slug": "santa-rita-do-pardo",
+    "empenhos": 1,
+    "pago": 4907.35
+   },
+   {
     "ente": "prefeitura",
     "cidade": "Três Lagoas",
     "slug": "tres-lagoas",
@@ -1858,6 +2305,13 @@
     "slug": "ribas-do-rio-pardo",
     "empenhos": 1,
     "pago": 2400.0
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Mundo Novo",
+    "slug": "mundo-novo",
+    "empenhos": 1,
+    "pago": 2100.0
    },
    {
     "ente": "prefeitura",
@@ -1882,16 +2336,47 @@
    },
    {
     "ente": "prefeitura",
+    "cidade": "Corguinho",
+    "slug": "corguinho",
+    "empenhos": 1,
+    "pago": 0.0
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Japorã",
+    "slug": "japora",
+    "empenhos": 11,
+    "pago": 0.0
+   },
+   {
+    "ente": "prefeitura",
     "cidade": "Miranda",
     "slug": "miranda",
     "empenhos": 11,
+    "pago": 0.0
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Taquarussu",
+    "slug": "taquarussu",
+    "empenhos": 1,
     "pago": 0.0
    }
   ]
  },
  "a5": {
-  "orgaos": 29,
+  "orgaos": 57,
   "itens": [
+   {
+    "ente": "camara",
+    "cidade": "Naviraí",
+    "slug": "navirai",
+    "fornecedor": "DEMAYER ENGENHARIA LTDA",
+    "cnpj": "34992862000160",
+    "pago": 442384.08,
+    "totalRecorte": 928939.75,
+    "percentual": 47.6
+   },
    {
     "ente": "camara",
     "cidade": "Três Lagoas",
@@ -1934,6 +2419,26 @@
    },
    {
     "ente": "camara",
+    "cidade": "Ivinhema",
+    "slug": "ivinhema",
+    "fornecedor": "THINK SERVICE DESIGN LTDA",
+    "cnpj": "12730961000130",
+    "pago": 674884.33,
+    "totalRecorte": 2127905.74,
+    "percentual": 31.7
+   },
+   {
+    "ente": "camara",
+    "cidade": "Douradina",
+    "slug": "douradina",
+    "fornecedor": "OCM SOFTWARE PARA AREA PUBLICA LTDA",
+    "cnpj": "21848574000194",
+    "pago": 166417.68,
+    "totalRecorte": 534459.24,
+    "percentual": 31.1
+   },
+   {
+    "ente": "camara",
     "cidade": "Corumbá",
     "slug": "corumba",
     "fornecedor": "A & T PUBLICIDADE E ASSESSORIA LTDA",
@@ -1941,6 +2446,16 @@
     "pago": 1540299.63,
     "totalRecorte": 5025236.97,
     "percentual": 30.7
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Anaurilândia",
+    "slug": "anaurilandia",
+    "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
+    "cnpj": "09179444000100",
+    "pago": 9527059.6,
+    "totalRecorte": 31164063.22,
+    "percentual": 30.6
    },
    {
     "ente": "camara",
@@ -1953,6 +2468,16 @@
     "percentual": 30.3
    },
    {
+    "ente": "prefeitura",
+    "cidade": "Camapuã",
+    "slug": "camapua",
+    "fornecedor": "S.H. INFORMATICA LTDA",
+    "cnpj": "06048539000105",
+    "pago": 8420770.19,
+    "totalRecorte": 28279140.11,
+    "percentual": 29.8
+   },
+   {
     "ente": "camara",
     "cidade": "Coxim",
     "slug": "coxim",
@@ -1963,10 +2488,20 @@
     "percentual": 29.5
    },
    {
+    "ente": "prefeitura",
+    "cidade": "Terenos",
+    "slug": "terenos",
+    "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
+    "cnpj": "09179444000100",
+    "pago": 8215835.53,
+    "totalRecorte": 27981755.71,
+    "percentual": 29.4
+   },
+   {
     "ente": "camara",
     "cidade": "Cassilândia",
     "slug": "cassilandia",
-    "fornecedor": "FIXA COMUNICACAO E EVENTOS LTDA.",
+    "fornecedor": "FIXA COMUNICAÇÃO E EVENTOS LTDA - ME",
     "cnpj": "09498724000181",
     "pago": 297583.06,
     "totalRecorte": 1015726.26,
@@ -1981,6 +2516,16 @@
     "pago": 207000.0,
     "totalRecorte": 726264.68,
     "percentual": 28.5
+   },
+   {
+    "ente": "camara",
+    "cidade": "Vicentina",
+    "slug": "vicentina",
+    "fornecedor": "7ª ARTE PRODUTORA, PUBLICIDADE E PROPAGANDA LTDA M",
+    "cnpj": "04723537000130",
+    "pago": 205652.0,
+    "totalRecorte": 724724.39,
+    "percentual": 28.4
    },
    {
     "ente": "camara",
@@ -2014,6 +2559,26 @@
    },
    {
     "ente": "camara",
+    "cidade": "Coronel Sapucaia",
+    "slug": "coronel-sapucaia",
+    "fornecedor": "APPOINTMENT ASSESSORIA CONSULTORIA E DIGITALIZACAO",
+    "cnpj": "46083004000181",
+    "pago": 149000.0,
+    "totalRecorte": 555496.45,
+    "percentual": 26.8
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Nioaque",
+    "slug": "nioaque",
+    "fornecedor": "CAFURE & GONÇALVES LTDA.",
+    "cnpj": "10983785000113",
+    "pago": 7442684.54,
+    "totalRecorte": 30470492.63,
+    "percentual": 24.4
+   },
+   {
+    "ente": "camara",
     "cidade": "Iguatemi",
     "slug": "iguatemi",
     "fornecedor": "R3GED GESTAO DE DOCUMENTOS LTDA",
@@ -2021,6 +2586,36 @@
     "pago": 319503.58,
     "totalRecorte": 1320171.48,
     "percentual": 24.2
+   },
+   {
+    "ente": "camara",
+    "cidade": "Paraíso das Águas",
+    "slug": "paraiso-das-aguas",
+    "fornecedor": "Jra Comunicacoes Ltda",
+    "cnpj": "03975604000141",
+    "pago": 219437.5,
+    "totalRecorte": 938111.24,
+    "percentual": 23.4
+   },
+   {
+    "ente": "camara",
+    "cidade": "Terenos",
+    "slug": "terenos",
+    "fornecedor": "Jra Comunicacoes Ltda",
+    "cnpj": "03975604000141",
+    "pago": 699650.0,
+    "totalRecorte": 3109890.26,
+    "percentual": 22.5
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Douradina",
+    "slug": "douradina",
+    "fornecedor": "S.H. INFORMATICA LTDA",
+    "cnpj": "06048539000105",
+    "pago": 3218396.68,
+    "totalRecorte": 14401584.38,
+    "percentual": 22.3
    },
    {
     "ente": "camara",
@@ -2044,6 +2639,26 @@
    },
    {
     "ente": "camara",
+    "cidade": "Caracol",
+    "slug": "caracol",
+    "fornecedor": "AQUIS JUNIOR SOARES - SOC. INDIVIDUAL DE ADVOGADOS",
+    "cnpj": "19189883000158",
+    "pago": 266000.0,
+    "totalRecorte": 1267365.27,
+    "percentual": 21.0
+   },
+   {
+    "ente": "camara",
+    "cidade": "Santa Rita do Pardo",
+    "slug": "santa-rita-do-pardo",
+    "fornecedor": "LAMPER DIGITALIZACAO E SISTEMAS LTDA",
+    "cnpj": "97408074000101",
+    "pago": 267973.82,
+    "totalRecorte": 1278537.66,
+    "percentual": 21.0
+   },
+   {
+    "ente": "camara",
     "cidade": "Costa Rica",
     "slug": "costa-rica",
     "fornecedor": "VERTICE PUBLICIDADE LTDA",
@@ -2051,6 +2666,16 @@
     "pago": 605035.0,
     "totalRecorte": 2977399.06,
     "percentual": 20.3
+   },
+   {
+    "ente": "camara",
+    "cidade": "Bela Vista",
+    "slug": "bela-vista",
+    "fornecedor": "Jra Comunicacoes Ltda",
+    "cnpj": "03975604000141",
+    "pago": 453994.0,
+    "totalRecorte": 2253177.43,
+    "percentual": 20.1
    },
    {
     "ente": "prefeitura",
@@ -2086,7 +2711,7 @@
     "ente": "camara",
     "cidade": "Itaporã",
     "slug": "itapora",
-    "fornecedor": "FIXA COMUNICACAO E EVENTOS LTDA.",
+    "fornecedor": "FIXA COMUNICAÇÃO E EVENTOS LTDA - ME",
     "cnpj": "09498724000181",
     "pago": 300422.05,
     "totalRecorte": 1566651.75,
@@ -2096,7 +2721,7 @@
     "ente": "camara",
     "cidade": "Jardim",
     "slug": "jardim",
-    "fornecedor": "FIXA COMUNICACAO E EVENTOS LTDA.",
+    "fornecedor": "FIXA COMUNICAÇÃO E EVENTOS LTDA - ME",
     "cnpj": "09498724000181",
     "pago": 284978.46,
     "totalRecorte": 1533625.06,
@@ -2111,6 +2736,26 @@
     "pago": 336200.0,
     "totalRecorte": 1818607.36,
     "percentual": 18.5
+   },
+   {
+    "ente": "camara",
+    "cidade": "Figueirão",
+    "slug": "figueirao",
+    "fornecedor": "Jra Comunicacoes Ltda",
+    "cnpj": "03975604000141",
+    "pago": 136500.0,
+    "totalRecorte": 740600.11,
+    "percentual": 18.4
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Corguinho",
+    "slug": "corguinho",
+    "fornecedor": "AUTO POSTO PORTAL DO PANTANAL LTDA- EPP",
+    "cnpj": "01534870000103",
+    "pago": 1616517.97,
+    "totalRecorte": 8921200.32,
+    "percentual": 18.1
    },
    {
     "ente": "prefeitura",
@@ -2133,6 +2778,26 @@
     "percentual": 17.8
    },
    {
+    "ente": "prefeitura",
+    "cidade": "Bandeirantes",
+    "slug": "bandeirantes",
+    "fornecedor": "S.H. INFORMATICA LTDA",
+    "cnpj": "06048539000105",
+    "pago": 3330164.06,
+    "totalRecorte": 18996468.54,
+    "percentual": 17.5
+   },
+   {
+    "ente": "camara",
+    "cidade": "Antônio João",
+    "slug": "antonio-joao",
+    "fornecedor": "RODRIGO CAMPOS SOCIEDADE INDIVIDUAL DE ADVOCACIA - EGP",
+    "cnpj": "44429061000144",
+    "pago": 172739.64,
+    "totalRecorte": 995114.89,
+    "percentual": 17.4
+   },
+   {
     "ente": "camara",
     "cidade": "Paranaíba",
     "slug": "paranaiba",
@@ -2141,6 +2806,26 @@
     "pago": 314380.0,
     "totalRecorte": 1807347.57,
     "percentual": 17.4
+   },
+   {
+    "ente": "camara",
+    "cidade": "Camapuã",
+    "slug": "camapua",
+    "fornecedor": "DRV CONSTRUTORA LTDA",
+    "cnpj": "41706645000121",
+    "pago": 413372.9,
+    "totalRecorte": 2408859.29,
+    "percentual": 17.2
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Rio Negro",
+    "slug": "rio-negro",
+    "fornecedor": "S.H. INFORMATICA LTDA",
+    "cnpj": "06048539000105",
+    "pago": 2449122.25,
+    "totalRecorte": 14525944.45,
+    "percentual": 16.9
    },
    {
     "ente": "camara",
@@ -2154,6 +2839,26 @@
    },
    {
     "ente": "camara",
+    "cidade": "Corguinho",
+    "slug": "corguinho",
+    "fornecedor": "IEGP - INSTITUTO EXCELÊNCIA EM GESTÃO PÚBLICA LTDA",
+    "cnpj": "60860479000168",
+    "pago": 151537.5,
+    "totalRecorte": 902848.52,
+    "percentual": 16.8
+   },
+   {
+    "ente": "camara",
+    "cidade": "Nioaque",
+    "slug": "nioaque",
+    "fornecedor": "QUALITY SISTEMAS",
+    "cnpj": "05373364000130",
+    "pago": 216350.79,
+    "totalRecorte": 1294251.27,
+    "percentual": 16.7
+   },
+   {
+    "ente": "camara",
     "cidade": "Bonito",
     "slug": "bonito",
     "fornecedor": "LIDERGOV INSTITUTO DE FORMACAO E ASSESSORIA EM GES",
@@ -2161,6 +2866,26 @@
     "pago": 401800.0,
     "totalRecorte": 2421636.14,
     "percentual": 16.6
+   },
+   {
+    "ente": "camara",
+    "cidade": "Guia Lopes da Laguna",
+    "slug": "guia-lopes-da-laguna",
+    "fornecedor": "JEANNE SALDANHA SOCIEDADE UNIPESSOAL ADVOCACIA",
+    "cnpj": "43097842000116",
+    "pago": 120000.0,
+    "totalRecorte": 725833.27,
+    "percentual": 16.5
+   },
+   {
+    "ente": "camara",
+    "cidade": "Jaraguari",
+    "slug": "jaraguari",
+    "fornecedor": "LIDERGOV INSTITUTO DE FORMACAO E ASSESSORIA EM GES",
+    "cnpj": "54108236000175",
+    "pago": 235750.0,
+    "totalRecorte": 1440550.82,
+    "percentual": 16.4
    },
    {
     "ente": "prefeitura",
@@ -2171,6 +2896,36 @@
     "pago": 6983662.94,
     "totalRecorte": 42924520.24,
     "percentual": 16.3
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Nova Alvorada do Sul",
+    "slug": "nova-alvorada-do-sul",
+    "fornecedor": "TRANSPICCOLI TRANSPORTES LTDA",
+    "cnpj": "08394430000147",
+    "pago": 5807228.45,
+    "totalRecorte": 36777191.13,
+    "percentual": 15.8
+   },
+   {
+    "ente": "camara",
+    "cidade": "Anaurilândia",
+    "slug": "anaurilandia",
+    "fornecedor": "OCM SOFTWARE PARA AREA PUBLICA LTDA",
+    "cnpj": "21848574000194",
+    "pago": 194481.42,
+    "totalRecorte": 1249069.02,
+    "percentual": 15.6
+   },
+   {
+    "ente": "camara",
+    "cidade": "Jateí",
+    "slug": "jatei",
+    "fornecedor": "LOLLI GHETTI ADVOCACIA",
+    "cnpj": "30615309000157",
+    "pago": 174282.9,
+    "totalRecorte": 1127350.29,
+    "percentual": 15.5
    },
    {
     "ente": "prefeitura",
@@ -2187,97 +2942,137 @@
    {
     "fornecedor": "ENERGISA MATO GROSSO DO SUL - DISTRIBUIDORA S/A",
     "cnpj": "15413826000150",
-    "cidades": 37,
+    "cidades": 55,
     "listaCidades": [
      "Alcinópolis",
      "Amambai",
+     "Anaurilândia",
+     "Antônio João",
      "Aparecida do Taboado",
      "Aquidauana",
      "Aral Moreira",
+     "Bandeirantes",
      "Bataguassu",
      "Bela Vista",
      "Bonito",
      "Brasilândia",
+     "Camapuã",
+     "Caracol",
      "Cassilândia",
      "Chapadão do Sul",
+     "Corguinho",
      "Coronel Sapucaia",
      "Corumbá",
      "Costa Rica",
      "Coxim",
      "Dois Irmãos do Buriti",
+     "Douradina",
      "Eldorado",
+     "Figueirão",
      "Glória de Dourados",
      "Guia Lopes da Laguna",
      "Iguatemi",
      "Inocência",
      "Itaporã",
      "Ivinhema",
+     "Japorã",
      "Jaraguari",
      "Jardim",
+     "Jateí",
+     "Ladário",
      "Miranda",
+     "Naviraí",
+     "Nioaque",
+     "Nova Alvorada do Sul",
      "Paranaíba",
      "Paranhos",
      "Paraíso das Águas",
      "Pedro Gomes",
      "Ponta Porã",
      "Ribas do Rio Pardo",
+     "Rio Negro",
+     "Rochedo",
      "Santa Rita do Pardo",
      "Sete Quedas",
      "Sidrolândia",
      "São Gabriel do Oeste",
+     "Terenos",
+     "Vicentina",
      "Água Clara"
     ]
    },
    {
     "fornecedor": "CONSELHO REGIONAL DE ENGENHARIA E AGRONOMIA DE MAT",
     "cnpj": "15417520000171",
-    "cidades": 34,
+    "cidades": 53,
     "listaCidades": [
      "Alcinópolis",
      "Amambai",
+     "Anaurilândia",
+     "Antônio João",
      "Aparecida do Taboado",
      "Aral Moreira",
+     "Bandeirantes",
      "Bataguassu",
      "Bela Vista",
      "Bonito",
      "Brasilândia",
+     "Camapuã",
+     "Caracol",
      "Cassilândia",
      "Chapadão do Sul",
+     "Corguinho",
      "Coronel Sapucaia",
      "Costa Rica",
      "Coxim",
      "Dois Irmãos do Buriti",
+     "Douradina",
      "Eldorado",
+     "Figueirão",
      "Glória de Dourados",
      "Guia Lopes da Laguna",
      "Iguatemi",
      "Inocência",
      "Itaporã",
      "Ivinhema",
+     "Japorã",
      "Jaraguari",
+     "Jateí",
+     "Ladário",
      "Miranda",
+     "Naviraí",
+     "Nioaque",
+     "Nova Alvorada do Sul",
      "Paranaíba",
      "Paranhos",
      "Paraíso das Águas",
      "Pedro Gomes",
      "Ponta Porã",
      "Ribas do Rio Pardo",
+     "Rio Negro",
+     "Rochedo",
      "Santa Rita do Pardo",
      "Sete Quedas",
+     "Sidrolândia",
      "São Gabriel do Oeste",
+     "Terenos",
      "Três Lagoas",
+     "Vicentina",
      "Água Clara"
     ]
    },
    {
     "fornecedor": "UNIAO DOS DIRIGENTES MUNICIPAIS DE EDUCACAO DE MS",
     "cnpj": "33793092000163",
-    "cidades": 32,
+    "cidades": 48,
     "listaCidades": [
      "Alcinópolis",
+     "Anaurilândia",
+     "Antônio João",
      "Aparecida do Taboado",
      "Aquidauana",
      "Aral Moreira",
+     "Bandeirantes",
      "Bataguassu",
      "Bela Vista",
      "Bonito",
@@ -2287,149 +3082,157 @@
      "Coronel Sapucaia",
      "Costa Rica",
      "Coxim",
+     "Douradina",
      "Eldorado",
+     "Figueirão",
      "Glória de Dourados",
      "Guia Lopes da Laguna",
      "Iguatemi",
      "Inocência",
      "Itaporã",
      "Ivinhema",
+     "Japorã",
      "Jaraguari",
+     "Jateí",
+     "Ladário",
+     "Naviraí",
+     "Nioaque",
+     "Nova Alvorada do Sul",
      "Paranaíba",
      "Paranhos",
      "Paraíso das Águas",
      "Pedro Gomes",
      "Ponta Porã",
      "Ribas do Rio Pardo",
-     "Santa Rita do Pardo",
-     "Selvíria",
-     "Sete Quedas",
-     "Três Lagoas",
-     "Água Clara"
-    ]
-   },
-   {
-    "fornecedor": "EMPRESA DE SANEAMENTO DE MATO GROSSO DO SUL S.A",
-    "cnpj": "03982931000120",
-    "cidades": 31,
-    "listaCidades": [
-     "Alcinópolis",
-     "Amambai",
-     "Aparecida do Taboado",
-     "Aquidauana",
-     "Aral Moreira",
-     "Bataguassu",
-     "Bonito",
-     "Brasilândia",
-     "Chapadão do Sul",
-     "Coronel Sapucaia",
-     "Corumbá",
-     "Coxim",
-     "Dois Irmãos do Buriti",
-     "Eldorado",
-     "Guia Lopes da Laguna",
-     "Iguatemi",
-     "Inocência",
-     "Itaporã",
-     "Ivinhema",
-     "Miranda",
-     "Paranaíba",
-     "Paranhos",
-     "Pedro Gomes",
-     "Ponta Porã",
-     "Ribas do Rio Pardo",
+     "Rio Negro",
+     "Rochedo",
      "Santa Rita do Pardo",
      "Selvíria",
      "Sete Quedas",
      "Sidrolândia",
+     "Terenos",
      "Três Lagoas",
-     "Água Clara"
-    ]
-   },
-   {
-    "fornecedor": "R3GED GESTAO DE DOCUMENTOS LTDA",
-    "cnpj": "21268622000175",
-    "cidades": 31,
-    "listaCidades": [
-     "Amambai",
-     "Aparecida do Taboado",
-     "Aquidauana",
-     "Aral Moreira",
-     "Bataguassu",
-     "Bela Vista",
-     "Bonito",
-     "Brasilândia",
-     "Coronel Sapucaia",
-     "Costa Rica",
-     "Dois Irmãos do Buriti",
-     "Eldorado",
-     "Glória de Dourados",
-     "Guia Lopes da Laguna",
-     "Iguatemi",
-     "Inocência",
-     "Itaporã",
-     "Ivinhema",
-     "Miranda",
-     "Paranaíba",
-     "Paranhos",
-     "Paraíso das Águas",
-     "Pedro Gomes",
-     "Ribas do Rio Pardo",
-     "Santa Rita do Pardo",
-     "Selvíria",
-     "Sete Quedas",
-     "Sidrolândia",
-     "São Gabriel do Oeste",
-     "Três Lagoas",
+     "Vicentina",
      "Água Clara"
     ]
    },
    {
     "fornecedor": "EMPRESA BRASILEIRA DE CORREIOS E TELEGRAFOS",
     "cnpj": "34028316000960",
-    "cidades": 31,
+    "cidades": 47,
     "listaCidades": [
      "Alcinópolis",
      "Amambai",
+     "Anaurilândia",
+     "Antônio João",
      "Aparecida do Taboado",
      "Aquidauana",
+     "Bandeirantes",
      "Bataguassu",
      "Bonito",
+     "Caracol",
      "Cassilândia",
      "Chapadão do Sul",
+     "Corguinho",
      "Coronel Sapucaia",
      "Corumbá",
      "Costa Rica",
      "Coxim",
      "Dois Irmãos do Buriti",
+     "Douradina",
      "Eldorado",
+     "Figueirão",
      "Glória de Dourados",
      "Iguatemi",
      "Ivinhema",
+     "Japorã",
      "Jaraguari",
+     "Jardim",
+     "Jateí",
      "Miranda",
+     "Naviraí",
+     "Nioaque",
+     "Nova Alvorada do Sul",
      "Paranaíba",
      "Paranhos",
      "Paraíso das Águas",
      "Pedro Gomes",
      "Ponta Porã",
      "Ribas do Rio Pardo",
+     "Rochedo",
      "Santa Rita do Pardo",
      "Selvíria",
      "Sete Quedas",
      "Sidrolândia",
+     "Terenos",
      "Três Lagoas",
+     "Vicentina",
+     "Água Clara"
+    ]
+   },
+   {
+    "fornecedor": "EMPRESA DE SANEAMENTO DE MATO GROSSO DO SUL S.A",
+    "cnpj": "03982931000120",
+    "cidades": 46,
+    "listaCidades": [
+     "Alcinópolis",
+     "Amambai",
+     "Anaurilândia",
+     "Antônio João",
+     "Aparecida do Taboado",
+     "Aquidauana",
+     "Aral Moreira",
+     "Bataguassu",
+     "Bonito",
+     "Brasilândia",
+     "Camapuã",
+     "Caracol",
+     "Chapadão do Sul",
+     "Coronel Sapucaia",
+     "Corumbá",
+     "Coxim",
+     "Dois Irmãos do Buriti",
+     "Douradina",
+     "Eldorado",
+     "Figueirão",
+     "Guia Lopes da Laguna",
+     "Iguatemi",
+     "Inocência",
+     "Itaporã",
+     "Ivinhema",
+     "Japorã",
+     "Jardim",
+     "Jateí",
+     "Ladário",
+     "Miranda",
+     "Naviraí",
+     "Nioaque",
+     "Paranaíba",
+     "Paranhos",
+     "Pedro Gomes",
+     "Ponta Porã",
+     "Ribas do Rio Pardo",
+     "Rio Negro",
+     "Santa Rita do Pardo",
+     "Selvíria",
+     "Sete Quedas",
+     "Sidrolândia",
+     "Terenos",
+     "Três Lagoas",
+     "Vicentina",
      "Água Clara"
     ]
    },
    {
     "fornecedor": "CONFAZ - M/MS",
     "cnpj": "10464578000152",
-    "cidades": 28,
+    "cidades": 39,
     "listaCidades": [
      "Alcinópolis",
      "Amambai",
+     "Anaurilândia",
      "Aral Moreira",
+     "Bandeirantes",
      "Bataguassu",
      "Bela Vista",
      "Bonito",
@@ -2439,111 +3242,63 @@
      "Coronel Sapucaia",
      "Costa Rica",
      "Dois Irmãos do Buriti",
+     "Douradina",
      "Eldorado",
      "Iguatemi",
      "Inocência",
      "Itaporã",
      "Ivinhema",
+     "Japorã",
      "Jaraguari",
+     "Jardim",
+     "Ladário",
      "Miranda",
+     "Nioaque",
+     "Nova Alvorada do Sul",
      "Paranaíba",
      "Paranhos",
      "Ponta Porã",
      "Ribas do Rio Pardo",
+     "Rochedo",
      "Santa Rita do Pardo",
      "Selvíria",
      "Sete Quedas",
+     "Sidrolândia",
      "São Gabriel do Oeste",
+     "Terenos",
      "Três Lagoas"
-    ]
-   },
-   {
-    "fornecedor": "FDO ESPECIAL PARA INST DESENVOLVIMENTO FUNJECC",
-    "cnpj": "05532085000172",
-    "cidades": 27,
-    "listaCidades": [
-     "Amambai",
-     "Aparecida do Taboado",
-     "Aral Moreira",
-     "Bela Vista",
-     "Bonito",
-     "Brasilândia",
-     "Cassilândia",
-     "Chapadão do Sul",
-     "Coronel Sapucaia",
-     "Costa Rica",
-     "Dois Irmãos do Buriti",
-     "Eldorado",
-     "Glória de Dourados",
-     "Guia Lopes da Laguna",
-     "Inocência",
-     "Itaporã",
-     "Ivinhema",
-     "Jaraguari",
-     "Miranda",
-     "Paranaíba",
-     "Pedro Gomes",
-     "Ponta Porã",
-     "Ribas do Rio Pardo",
-     "Santa Rita do Pardo",
-     "Selvíria",
-     "São Gabriel do Oeste",
-     "Três Lagoas"
-    ]
-   },
-   {
-    "fornecedor": "GENTE SEGURADORA SA",
-    "cnpj": "90180605000102",
-    "cidades": 26,
-    "listaCidades": [
-     "Alcinópolis",
-     "Amambai",
-     "Aparecida do Taboado",
-     "Aquidauana",
-     "Bataguassu",
-     "Bonito",
-     "Brasilândia",
-     "Cassilândia",
-     "Chapadão do Sul",
-     "Coronel Sapucaia",
-     "Costa Rica",
-     "Coxim",
-     "Dois Irmãos do Buriti",
-     "Eldorado",
-     "Iguatemi",
-     "Inocência",
-     "Ivinhema",
-     "Jardim",
-     "Paranaíba",
-     "Paraíso das Águas",
-     "Pedro Gomes",
-     "Ponta Porã",
-     "Selvíria",
-     "Sete Quedas",
-     "São Gabriel do Oeste",
-     "Água Clara"
     ]
    },
    {
     "fornecedor": "ASSOCIACAO DOS MUNICIPIOS DE MATO GROSSO DO SUL",
     "cnpj": "15497217000126",
-    "cidades": 25,
+    "cidades": 37,
     "listaCidades": [
      "Amambai",
+     "Anaurilândia",
+     "Antônio João",
      "Aparecida do Taboado",
      "Aral Moreira",
+     "Bandeirantes",
      "Bela Vista",
      "Brasilândia",
+     "Caracol",
      "Cassilândia",
      "Costa Rica",
      "Dois Irmãos do Buriti",
+     "Douradina",
      "Eldorado",
+     "Figueirão",
      "Guia Lopes da Laguna",
      "Iguatemi",
      "Inocência",
      "Itaporã",
      "Ivinhema",
+     "Japorã",
      "Jaraguari",
+     "Jardim",
+     "Jateí",
+     "Nova Alvorada do Sul",
      "Paranaíba",
      "Paranhos",
      "Ponta Porã",
@@ -2551,7 +3306,9 @@
      "Santa Rita do Pardo",
      "Selvíria",
      "Sete Quedas",
+     "Sidrolândia",
      "São Gabriel do Oeste",
+     "Terenos",
      "Três Lagoas",
      "Água Clara"
     ]
@@ -2559,17 +3316,22 @@
    {
     "fornecedor": "CAIXA ECONÔMICA FEDERAL",
     "cnpj": "00360305000104",
-    "cidades": 25,
+    "cidades": 37,
     "listaCidades": [
      "Alcinópolis",
+     "Anaurilândia",
+     "Antônio João",
      "Aquidauana",
      "Aral Moreira",
      "Brasilândia",
+     "Camapuã",
      "Cassilândia",
      "Chapadão do Sul",
      "Coronel Sapucaia",
      "Costa Rica",
+     "Douradina",
      "Eldorado",
+     "Figueirão",
      "Glória de Dourados",
      "Guia Lopes da Laguna",
      "Iguatemi",
@@ -2577,43 +3339,106 @@
      "Itaporã",
      "Ivinhema",
      "Jaraguari",
+     "Jardim",
+     "Jateí",
+     "Ladário",
      "Miranda",
+     "Naviraí",
      "Paranaíba",
      "Paranhos",
      "Paraíso das Águas",
      "Ribas do Rio Pardo",
+     "Rio Negro",
+     "Rochedo",
      "Santa Rita do Pardo",
      "Sete Quedas",
      "Sidrolândia",
+     "Terenos",
      "Três Lagoas"
+    ]
+   },
+   {
+    "fornecedor": "GENTE SEGURADORA SA",
+    "cnpj": "90180605000102",
+    "cidades": 36,
+    "listaCidades": [
+     "Alcinópolis",
+     "Amambai",
+     "Anaurilândia",
+     "Aparecida do Taboado",
+     "Aquidauana",
+     "Bataguassu",
+     "Bonito",
+     "Brasilândia",
+     "Caracol",
+     "Cassilândia",
+     "Chapadão do Sul",
+     "Coronel Sapucaia",
+     "Costa Rica",
+     "Coxim",
+     "Dois Irmãos do Buriti",
+     "Eldorado",
+     "Figueirão",
+     "Iguatemi",
+     "Inocência",
+     "Ivinhema",
+     "Japorã",
+     "Jardim",
+     "Jateí",
+     "Ladário",
+     "Naviraí",
+     "Nioaque",
+     "Paranaíba",
+     "Paraíso das Águas",
+     "Pedro Gomes",
+     "Ponta Porã",
+     "Selvíria",
+     "Sete Quedas",
+     "Sidrolândia",
+     "São Gabriel do Oeste",
+     "Vicentina",
+     "Água Clara"
     ]
    },
    {
     "fornecedor": "CONFEDERACAO NACIONAL DE MUNICIPIOS",
     "cnpj": "00703157000183",
-    "cidades": 23,
+    "cidades": 36,
     "listaCidades": [
+     "Anaurilândia",
+     "Antônio João",
      "Aparecida do Taboado",
      "Aral Moreira",
+     "Bandeirantes",
      "Bela Vista",
      "Bonito",
      "Brasilândia",
+     "Caracol",
      "Cassilândia",
      "Costa Rica",
      "Dois Irmãos do Buriti",
+     "Douradina",
      "Eldorado",
+     "Figueirão",
      "Guia Lopes da Laguna",
      "Iguatemi",
      "Inocência",
      "Ivinhema",
+     "Japorã",
      "Jaraguari",
+     "Jardim",
+     "Jateí",
+     "Nova Alvorada do Sul",
      "Paranaíba",
      "Paranhos",
      "Paraíso das Águas",
      "Ribas do Rio Pardo",
+     "Rochedo",
      "Santa Rita do Pardo",
      "Sete Quedas",
+     "Sidrolândia",
      "São Gabriel do Oeste",
+     "Terenos",
      "Três Lagoas",
      "Água Clara"
     ]
@@ -2621,237 +3446,126 @@
    {
     "fornecedor": "DEPARTAMENTO ESTADUAL DE TRANSITO DE MS",
     "cnpj": "01560929000138",
-    "cidades": 21,
+    "cidades": 36,
     "listaCidades": [
+     "Anaurilândia",
+     "Antônio João",
      "Aral Moreira",
+     "Bandeirantes",
      "Bataguassu",
      "Bela Vista",
      "Bonito",
+     "Camapuã",
+     "Caracol",
      "Cassilândia",
      "Chapadão do Sul",
+     "Corguinho",
      "Coronel Sapucaia",
      "Costa Rica",
      "Dois Irmãos do Buriti",
+     "Douradina",
      "Eldorado",
      "Glória de Dourados",
      "Guia Lopes da Laguna",
      "Iguatemi",
      "Jaraguari",
+     "Jardim",
+     "Jateí",
+     "Ladário",
      "Miranda",
+     "Nioaque",
+     "Nova Alvorada do Sul",
      "Paraíso das Águas",
      "Ponta Porã",
+     "Rio Negro",
      "Santa Rita do Pardo",
      "Selvíria",
-     "Sete Quedas",
-     "Água Clara"
-    ]
-   },
-   {
-    "fornecedor": "PORTO SEGURO COMPANHIA DE SEGUROS GERAIS",
-    "cnpj": "61198164000160",
-    "cidades": 19,
-    "listaCidades": [
-     "Alcinópolis",
-     "Amambai",
-     "Aquidauana",
-     "Bonito",
-     "Brasilândia",
-     "Cassilândia",
-     "Chapadão do Sul",
-     "Coronel Sapucaia",
-     "Eldorado",
-     "Iguatemi",
-     "Itaporã",
-     "Paranhos",
-     "Paraíso das Águas",
-     "Ponta Porã",
-     "Ribas do Rio Pardo",
-     "Santa Rita do Pardo",
-     "Selvíria",
-     "Três Lagoas",
-     "Água Clara"
-    ]
-   },
-   {
-    "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
-    "cnpj": "09179444000100",
-    "cidades": 18,
-    "listaCidades": [
-     "Amambai",
-     "Aparecida do Taboado",
-     "Aral Moreira",
-     "Bataguassu",
-     "Bela Vista",
-     "Brasilândia",
-     "Cassilândia",
-     "Chapadão do Sul",
-     "Costa Rica",
-     "Inocência",
-     "Ivinhema",
-     "Miranda",
-     "Paranaíba",
-     "Pedro Gomes",
-     "Santa Rita do Pardo",
      "Sete Quedas",
      "Sidrolândia",
+     "Terenos",
      "Água Clara"
     ]
    },
    {
-    "fornecedor": "SERVICO DE APOIO AS MICRO E PEQU EMPR DE MS SEBRAE",
-    "cnpj": "15419591000103",
-    "cidades": 18,
+    "fornecedor": "FDO ESPECIAL PARA INST DESENVOLVIMENTO FUNJECC",
+    "cnpj": "05532085000172",
+    "cidades": 36,
     "listaCidades": [
      "Amambai",
-     "Aquidauana",
-     "Bataguassu",
+     "Aparecida do Taboado",
+     "Aral Moreira",
      "Bela Vista",
+     "Bonito",
      "Brasilândia",
+     "Camapuã",
+     "Caracol",
      "Cassilândia",
      "Chapadão do Sul",
      "Coronel Sapucaia",
      "Costa Rica",
-     "Eldorado",
-     "Inocência",
-     "Jaraguari",
-     "Paraíso das Águas",
-     "Ribas do Rio Pardo",
-     "Sete Quedas",
-     "São Gabriel do Oeste",
-     "Três Lagoas",
-     "Água Clara"
-    ]
-   },
-   {
-    "fornecedor": "CAIXA DE ASSISTENCIA DOS SERVIDORES DO ESTADO MS",
-    "cnpj": "04311093000126",
-    "cidades": 16,
-    "listaCidades": [
-     "Alcinópolis",
-     "Amambai",
-     "Bonito",
-     "Brasilândia",
-     "Chapadão do Sul",
-     "Costa Rica",
-     "Eldorado",
-     "Glória de Dourados",
-     "Iguatemi",
-     "Jaraguari",
-     "Paraíso das Águas",
-     "Pedro Gomes",
-     "Ribas do Rio Pardo",
-     "Sete Quedas",
-     "Três Lagoas",
-     "Água Clara"
-    ]
-   },
-   {
-    "fornecedor": "CASA DO ATLETA LTDA",
-    "cnpj": "05999969000131",
-    "cidades": 16,
-    "listaCidades": [
-     "Alcinópolis",
-     "Aquidauana",
-     "Bataguassu",
-     "Brasilândia",
-     "Cassilândia",
-     "Coxim",
      "Dois Irmãos do Buriti",
+     "Eldorado",
+     "Figueirão",
+     "Glória de Dourados",
      "Guia Lopes da Laguna",
+     "Inocência",
      "Itaporã",
+     "Ivinhema",
+     "Japorã",
      "Jaraguari",
-     "Paraíso das Águas",
+     "Jardim",
+     "Miranda",
+     "Nova Alvorada do Sul",
+     "Paranaíba",
+     "Pedro Gomes",
      "Ponta Porã",
      "Ribas do Rio Pardo",
+     "Rio Negro",
+     "Rochedo",
+     "Santa Rita do Pardo",
+     "Selvíria",
      "São Gabriel do Oeste",
-     "Três Lagoas",
-     "Água Clara"
+     "Terenos",
+     "Três Lagoas"
     ]
    },
    {
-    "fornecedor": "EFFICIENCE EVENTOS CORPORATIVOS LTDA",
-    "cnpj": "57725821000102",
-    "cidades": 16,
-    "listaCidades": [
-     "Aquidauana",
-     "Bonito",
-     "Brasilândia",
-     "Corumbá",
-     "Costa Rica",
-     "Coxim",
-     "Eldorado",
-     "Guia Lopes da Laguna",
-     "Inocência",
-     "Itaporã",
-     "Paranaíba",
-     "Paraíso das Águas",
-     "Pedro Gomes",
-     "Ribas do Rio Pardo",
-     "Sete Quedas",
-     "São Gabriel do Oeste"
-    ]
-   },
-   {
-    "fornecedor": "N & N COMERCIO DE PRODUTOS LTDA",
-    "cnpj": "42351193000175",
-    "cidades": 15,
+    "fornecedor": "R3GED GESTAO DE DOCUMENTOS LTDA",
+    "cnpj": "21268622000175",
+    "cidades": 35,
     "listaCidades": [
      "Amambai",
+     "Aparecida do Taboado",
      "Aquidauana",
+     "Aral Moreira",
+     "Bataguassu",
      "Bela Vista",
      "Bonito",
-     "Chapadão do Sul",
+     "Brasilândia",
+     "Camapuã",
+     "Caracol",
+     "Coronel Sapucaia",
      "Costa Rica",
-     "Coxim",
-     "Ivinhema",
-     "Jaraguari",
-     "Paraíso das Águas",
-     "Pedro Gomes",
-     "Ponta Porã",
-     "Ribas do Rio Pardo",
-     "Santa Rita do Pardo",
-     "Água Clara"
-    ]
-   },
-   {
-    "fornecedor": "ESCRITORIO CENTRAL DE ARRECADACAO E DISTRIBUICAO E",
-    "cnpj": "00474973000162",
-    "cidades": 15,
-    "listaCidades": [
-     "Aparecida do Taboado",
-     "Aral Moreira",
-     "Cassilândia",
-     "Chapadão do Sul",
+     "Dois Irmãos do Buriti",
      "Eldorado",
+     "Glória de Dourados",
+     "Guia Lopes da Laguna",
      "Iguatemi",
      "Inocência",
      "Itaporã",
      "Ivinhema",
-     "Paranaíba",
-     "Paraíso das Águas",
-     "Ponta Porã",
-     "Sete Quedas",
-     "Três Lagoas",
-     "Água Clara"
-    ]
-   },
-   {
-    "fornecedor": "AEG-ASSESSORAMENTO E CONSULTORIA EMPRESARIAL LTDA",
-    "cnpj": "05443806000178",
-    "cidades": 15,
-    "listaCidades": [
-     "Aquidauana",
-     "Bonito",
-     "Brasilândia",
-     "Costa Rica",
-     "Eldorado",
-     "Iguatemi",
-     "Inocência",
-     "Jaraguari",
+     "Jardim",
      "Miranda",
-     "Ponta Porã",
+     "Nova Alvorada do Sul",
+     "Paranaíba",
+     "Paranhos",
+     "Paraíso das Águas",
+     "Pedro Gomes",
      "Ribas do Rio Pardo",
+     "Santa Rita do Pardo",
      "Selvíria",
+     "Sete Quedas",
+     "Sidrolândia",
      "São Gabriel do Oeste",
      "Três Lagoas",
      "Água Clara"
@@ -2860,177 +3574,534 @@
    {
     "fornecedor": "CONSELHO DE ARQUITETURA E URBANISMO DE MATO GROSSO",
     "cnpj": "14807913000129",
-    "cidades": 14,
+    "cidades": 27,
     "listaCidades": [
      "Alcinópolis",
      "Amambai",
+     "Anaurilândia",
+     "Bandeirantes",
      "Bataguassu",
      "Bela Vista",
+     "Camapuã",
      "Chapadão do Sul",
+     "Corguinho",
      "Coxim",
+     "Figueirão",
      "Inocência",
      "Itaporã",
+     "Jardim",
+     "Ladário",
+     "Naviraí",
      "Paranaíba",
      "Paraíso das Águas",
      "Ribas do Rio Pardo",
+     "Rio Negro",
+     "Rochedo",
+     "Sidrolândia",
      "São Gabriel do Oeste",
+     "Terenos",
      "Três Lagoas",
+     "Vicentina",
      "Água Clara"
     ]
    },
    {
-    "fornecedor": "CAZ COMERCIO DE ARTIGOS PARA ESCRITORIO LTDA",
-    "cnpj": "47944342000123",
-    "cidades": 14,
+    "fornecedor": "SEFAZ - SECRETARIA DE ESTADO DE FAZENDA",
+    "cnpj": "02935843000105",
+    "cidades": 26,
     "listaCidades": [
      "Alcinópolis",
      "Amambai",
+     "Antônio João",
+     "Bandeirantes",
+     "Bela Vista",
+     "Corguinho",
+     "Costa Rica",
+     "Eldorado",
+     "Figueirão",
+     "Glória de Dourados",
+     "Itaporã",
+     "Ivinhema",
+     "Jaraguari",
+     "Jardim",
+     "Jateí",
+     "Ladário",
+     "Miranda",
+     "Naviraí",
+     "Nova Alvorada do Sul",
+     "Paranhos",
+     "Paraíso das Águas",
+     "Ponta Porã",
+     "Rio Negro",
+     "Selvíria",
+     "Sidrolândia",
+     "Vicentina"
+    ]
+   },
+   {
+    "fornecedor": "CAIXA DE ASSISTENCIA DOS SERVIDORES DO ESTADO MS",
+    "cnpj": "04311093000126",
+    "cidades": 25,
+    "listaCidades": [
+     "Alcinópolis",
+     "Amambai",
+     "Bandeirantes",
+     "Bonito",
+     "Brasilândia",
+     "Camapuã",
+     "Chapadão do Sul",
+     "Costa Rica",
+     "Eldorado",
+     "Figueirão",
+     "Glória de Dourados",
+     "Iguatemi",
+     "Jaraguari",
+     "Jardim",
+     "Jateí",
+     "Ladário",
+     "Paraíso das Águas",
+     "Pedro Gomes",
+     "Ribas do Rio Pardo",
+     "Sete Quedas",
+     "Sidrolândia",
+     "Terenos",
+     "Três Lagoas",
+     "Vicentina",
+     "Água Clara"
+    ]
+   },
+   {
+    "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
+    "cnpj": "09179444000100",
+    "cidades": 25,
+    "listaCidades": [
+     "Amambai",
+     "Anaurilândia",
+     "Antônio João",
      "Aparecida do Taboado",
+     "Aral Moreira",
+     "Bataguassu",
+     "Bela Vista",
+     "Brasilândia",
      "Cassilândia",
      "Chapadão do Sul",
-     "Guia Lopes da Laguna",
+     "Costa Rica",
      "Inocência",
      "Ivinhema",
      "Jaraguari",
-     "Paraíso das Águas",
-     "Ponta Porã",
-     "São Gabriel do Oeste",
-     "Três Lagoas",
+     "Jardim",
+     "Ladário",
+     "Miranda",
+     "Paranaíba",
+     "Pedro Gomes",
+     "Santa Rita do Pardo",
+     "Sete Quedas",
+     "Sidrolândia",
+     "Terenos",
+     "Vicentina",
      "Água Clara"
     ]
    },
    {
     "fornecedor": "S.H. INFORMATICA LTDA",
     "cnpj": "06048539000105",
-    "cidades": 14,
+    "cidades": 25,
     "listaCidades": [
      "Alcinópolis",
      "Aquidauana",
+     "Bandeirantes",
+     "Camapuã",
      "Cassilândia",
      "Costa Rica",
      "Coxim",
+     "Douradina",
+     "Figueirão",
      "Glória de Dourados",
      "Guia Lopes da Laguna",
      "Inocência",
      "Itaporã",
      "Ivinhema",
+     "Japorã",
+     "Jateí",
+     "Ladário",
+     "Naviraí",
+     "Nioaque",
+     "Nova Alvorada do Sul",
      "Pedro Gomes",
      "Ponta Porã",
      "Ribas do Rio Pardo",
+     "Rio Negro",
      "Três Lagoas"
     ]
    },
    {
-    "fornecedor": "SEFAZ - SECRETARIA DE ESTADO DE FAZENDA",
-    "cnpj": "02935843000105",
-    "cidades": 14,
+    "fornecedor": "PORTO SEGURO COMPANHIA DE SEGUROS GERAIS",
+    "cnpj": "61198164000160",
+    "cidades": 24,
     "listaCidades": [
      "Alcinópolis",
      "Amambai",
-     "Bela Vista",
-     "Costa Rica",
+     "Aquidauana",
+     "Bonito",
+     "Brasilândia",
+     "Caracol",
+     "Cassilândia",
+     "Chapadão do Sul",
+     "Coronel Sapucaia",
      "Eldorado",
-     "Glória de Dourados",
+     "Iguatemi",
      "Itaporã",
-     "Ivinhema",
+     "Japorã",
      "Jaraguari",
-     "Miranda",
+     "Naviraí",
      "Paranhos",
      "Paraíso das Águas",
      "Ponta Porã",
-     "Selvíria"
+     "Ribas do Rio Pardo",
+     "Santa Rita do Pardo",
+     "Selvíria",
+     "Sidrolândia",
+     "Três Lagoas",
+     "Água Clara"
     ]
    },
    {
-    "fornecedor": "TRIBUNAL DE JUSTIÇA DO ESTADO DE MATO GROSSO DO SU",
-    "cnpj": "03979663000198",
-    "cidades": 14,
+    "fornecedor": "N & N COMERCIO DE PRODUTOS LTDA",
+    "cnpj": "42351193000175",
+    "cidades": 24,
     "listaCidades": [
      "Amambai",
+     "Aquidauana",
+     "Bandeirantes",
+     "Bela Vista",
+     "Bonito",
+     "Camapuã",
+     "Chapadão do Sul",
+     "Costa Rica",
+     "Coxim",
+     "Douradina",
+     "Figueirão",
+     "Ivinhema",
+     "Jaraguari",
+     "Ladário",
+     "Nioaque",
+     "Paraíso das Águas",
+     "Pedro Gomes",
+     "Ponta Porã",
+     "Ribas do Rio Pardo",
+     "Rio Negro",
+     "Santa Rita do Pardo",
+     "Sidrolândia",
+     "Terenos",
+     "Água Clara"
+    ]
+   },
+   {
+    "fornecedor": "CASA DO ATLETA LTDA",
+    "cnpj": "05999969000131",
+    "cidades": 24,
+    "listaCidades": [
+     "Alcinópolis",
+     "Aquidauana",
+     "Bataguassu",
+     "Brasilândia",
+     "Caracol",
+     "Cassilândia",
+     "Coxim",
+     "Dois Irmãos do Buriti",
+     "Douradina",
+     "Figueirão",
+     "Guia Lopes da Laguna",
+     "Itaporã",
+     "Jaraguari",
+     "Jardim",
+     "Jateí",
+     "Nioaque",
+     "Nova Alvorada do Sul",
+     "Paraíso das Águas",
+     "Ponta Porã",
+     "Ribas do Rio Pardo",
+     "Rio Negro",
+     "São Gabriel do Oeste",
+     "Três Lagoas",
+     "Água Clara"
+    ]
+   },
+   {
+    "fornecedor": "SERVICO DE APOIO AS MICRO E PEQU EMPR DE MS SEBRAE",
+    "cnpj": "15419591000103",
+    "cidades": 24,
+    "listaCidades": [
+     "Amambai",
+     "Antônio João",
+     "Aquidauana",
+     "Bataguassu",
+     "Bela Vista",
+     "Brasilândia",
+     "Camapuã",
+     "Cassilândia",
+     "Chapadão do Sul",
+     "Coronel Sapucaia",
+     "Costa Rica",
+     "Eldorado",
+     "Inocência",
+     "Jaraguari",
+     "Jardim",
+     "Ladário",
+     "Naviraí",
+     "Nioaque",
+     "Paraíso das Águas",
+     "Ribas do Rio Pardo",
+     "Sete Quedas",
+     "São Gabriel do Oeste",
+     "Três Lagoas",
+     "Água Clara"
+    ]
+   },
+   {
+    "fornecedor": "G & L INDUSTRIA E COMERCIO LTDA",
+    "cnpj": "01236234000103",
+    "cidades": 24,
+    "listaCidades": [
+     "Alcinópolis",
+     "Anaurilândia",
+     "Antônio João",
+     "Aparecida do Taboado",
+     "Aral Moreira",
+     "Bandeirantes",
+     "Bataguassu",
+     "Caracol",
+     "Cassilândia",
+     "Coxim",
+     "Figueirão",
+     "Japorã",
+     "Jardim",
+     "Jateí",
+     "Ladário",
+     "Nioaque",
+     "Nova Alvorada do Sul",
+     "Paraíso das Águas",
+     "Ponta Porã",
+     "Ribas do Rio Pardo",
+     "Sete Quedas",
+     "Sidrolândia",
+     "Terenos",
+     "Vicentina"
+    ]
+   },
+   {
+    "fornecedor": "EFFICIENCE EVENTOS CORPORATIVOS LTDA",
+    "cnpj": "57725821000102",
+    "cidades": 24,
+    "listaCidades": [
+     "Anaurilândia",
+     "Antônio João",
+     "Aquidauana",
+     "Bandeirantes",
+     "Bonito",
+     "Brasilândia",
+     "Caracol",
+     "Corumbá",
+     "Costa Rica",
+     "Coxim",
+     "Eldorado",
+     "Figueirão",
+     "Guia Lopes da Laguna",
+     "Inocência",
+     "Itaporã",
+     "Naviraí",
+     "Nioaque",
+     "Paranaíba",
+     "Paraíso das Águas",
+     "Pedro Gomes",
+     "Ribas do Rio Pardo",
+     "Rio Negro",
+     "Sete Quedas",
+     "São Gabriel do Oeste"
+    ]
+   },
+   {
+    "fornecedor": "UNIÃO DAS CAM. DE VER. DO ESTADO MS",
+    "cnpj": "01941195000137",
+    "cidades": 24,
+    "listaCidades": [
+     "Anaurilândia",
+     "Aquidauana",
+     "Aral Moreira",
+     "Chapadão do Sul",
+     "Corguinho",
+     "Corumbá",
+     "Costa Rica",
+     "Coxim",
+     "Douradina",
+     "Figueirão",
+     "Itaporã",
+     "Ivinhema",
+     "Jaraguari",
+     "Jateí",
+     "Naviraí",
+     "Paranaíba",
+     "Paranhos",
+     "Paraíso das Águas",
+     "Ribas do Rio Pardo",
+     "Rochedo",
+     "São Gabriel do Oeste",
+     "Três Lagoas",
+     "Vicentina",
+     "Água Clara"
+    ]
+   },
+   {
+    "fornecedor": "3F LTDA",
+    "cnpj": "23484444000145",
+    "cidades": 23,
+    "listaCidades": [
+     "Amambai",
+     "Anaurilândia",
+     "Antônio João",
+     "Aquidauana",
+     "Bela Vista",
+     "Brasilândia",
+     "Caracol",
+     "Cassilândia",
+     "Figueirão",
+     "Iguatemi",
+     "Inocência",
+     "Jaraguari",
+     "Jardim",
+     "Jateí",
+     "Ladário",
+     "Naviraí",
+     "Nova Alvorada do Sul",
+     "Pedro Gomes",
+     "Ponta Porã",
+     "Ribas do Rio Pardo",
+     "Sidrolândia",
+     "São Gabriel do Oeste",
+     "Terenos"
+    ]
+   },
+   {
+    "fornecedor": "ESCRITORIO CENTRAL DE ARRECADACAO E DISTRIBUICAO E",
+    "cnpj": "00474973000162",
+    "cidades": 22,
+    "listaCidades": [
+     "Anaurilândia",
+     "Aparecida do Taboado",
+     "Aral Moreira",
+     "Bandeirantes",
+     "Caracol",
+     "Cassilândia",
+     "Chapadão do Sul",
+     "Eldorado",
+     "Figueirão",
+     "Iguatemi",
+     "Inocência",
+     "Itaporã",
+     "Ivinhema",
+     "Jardim",
+     "Jateí",
+     "Nova Alvorada do Sul",
+     "Paranaíba",
+     "Paraíso das Águas",
+     "Ponta Porã",
+     "Sete Quedas",
+     "Três Lagoas",
+     "Água Clara"
+    ]
+   },
+   {
+    "fornecedor": "POTENCIAL COMÉRCIO E SERVIÇOS LTDA - EPP",
+    "cnpj": "18729614000174",
+    "cidades": 22,
+    "listaCidades": [
+     "Amambai",
+     "Anaurilândia",
+     "Aquidauana",
+     "Bandeirantes",
      "Bataguassu",
      "Bela Vista",
      "Bonito",
-     "Costa Rica",
-     "Dois Irmãos do Buriti",
-     "Eldorado",
+     "Douradina",
      "Glória de Dourados",
-     "Inocência",
+     "Guia Lopes da Laguna",
+     "Itaporã",
      "Ivinhema",
      "Jaraguari",
-     "Paranaíba",
-     "Ribas do Rio Pardo",
-     "Selvíria"
-    ]
-   },
-   {
-    "fornecedor": "BDS SISTEMAS, INFORMATICA E CONSULTORIA LTDA",
-    "cnpj": "11403892000198",
-    "cidades": 14,
-    "listaCidades": [
-     "Amambai",
-     "Aral Moreira",
-     "Bataguassu",
-     "Bela Vista",
-     "Cassilândia",
-     "Coronel Sapucaia",
-     "Eldorado",
-     "Iguatemi",
-     "Itaporã",
-     "Paranhos",
-     "Pedro Gomes",
-     "Ponta Porã",
-     "Selvíria",
-     "Sete Quedas"
-    ]
-   },
-   {
-    "fornecedor": "MKJ ASSESSORIA CONTABIL SOCIEDADE SIMPLES LTDA",
-    "cnpj": "18180813000176",
-    "cidades": 14,
-    "listaCidades": [
-     "Amambai",
-     "Coronel Sapucaia",
-     "Glória de Dourados",
-     "Iguatemi",
-     "Itaporã",
-     "Ivinhema",
-     "Miranda",
-     "Paranaíba",
-     "Pedro Gomes",
+     "Jateí",
+     "Naviraí",
+     "Nioaque",
+     "Nova Alvorada do Sul",
      "Ponta Porã",
      "Ribas do Rio Pardo",
-     "Selvíria",
-     "Sete Quedas",
-     "Três Lagoas"
+     "Santa Rita do Pardo",
+     "Sidrolândia",
+     "Terenos"
     ]
    },
    {
-    "fornecedor": "CONSELHO REGIONAL DE MEDICINA VETERINÁRIA DO MS",
+    "fornecedor": "CONSELHO REGIONAL DE MEDICINA VETERINARIA- CRMV-MS",
     "cnpj": "03981172000181",
-    "cidades": 14,
+    "cidades": 22,
     "listaCidades": [
+     "Anaurilândia",
      "Aral Moreira",
+     "Bandeirantes",
      "Bataguassu",
      "Chapadão do Sul",
      "Dois Irmãos do Buriti",
+     "Douradina",
      "Guia Lopes da Laguna",
      "Iguatemi",
      "Itaporã",
      "Ivinhema",
+     "Japorã",
      "Jaraguari",
+     "Jateí",
+     "Naviraí",
      "Paranaíba",
      "Ponta Porã",
      "Ribas do Rio Pardo",
      "Sete Quedas",
-     "Três Lagoas"
+     "Terenos",
+     "Três Lagoas",
+     "Vicentina"
+    ]
+   },
+   {
+    "fornecedor": "MS LICITACOES, COMERCIO E SERVICOS LTDA",
+    "cnpj": "54167555000151",
+    "cidades": 21,
+    "listaCidades": [
+     "Aquidauana",
+     "Bandeirantes",
+     "Bataguassu",
+     "Bela Vista",
+     "Bonito",
+     "Camapuã",
+     "Corguinho",
+     "Costa Rica",
+     "Coxim",
+     "Figueirão",
+     "Guia Lopes da Laguna",
+     "Itaporã",
+     "Jardim",
+     "Nioaque",
+     "Paraíso das Águas",
+     "Ribas do Rio Pardo",
+     "Rio Negro",
+     "Sidrolândia",
+     "Terenos",
+     "Vicentina",
+     "Água Clara"
     ]
    }
   ],
-  "totalRecorrentes": 343
+  "totalRecorrentes": 527
  },
  "a6": {
-  "total": 473,
-  "empenhado": 261098131.02,
+  "total": 616,
+  "empenhado": 326473824.57,
   "itens": [
    {
     "ente": "prefeitura",
@@ -3114,6 +4185,16 @@
    },
    {
     "ente": "prefeitura",
+    "cidade": "Jardim",
+    "slug": "jardim",
+    "data": "2026-08-07",
+    "empenho": "1561",
+    "fornecedor": "RBN CONSTRUCAO CIVIL LTDA",
+    "empenhado": 3980000.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação: 000058/26 - Ano Mod.: 2026 - Modalidade: CONCORRÊNCIA ELETRÔNICA - Nº Mod.: 3 - Mod. Formatada: 3 - Contratação de Empresa Especia"
+   },
+   {
+    "ente": "prefeitura",
     "cidade": "Ponta Porã",
     "slug": "ponta-pora",
     "data": "2026-06-17",
@@ -3141,6 +4222,16 @@
     "fornecedor": "GIMENEZ ENGENHARIA LTDA",
     "empenhado": 3024319.01,
     "descricao": "Pedido gerado a partir do resultado da Licitação: 000005/26 - Ano Mod.: 2026 - Modalidade: CONCORRÊNCIA ELETRÔNICA - Nº Mod.: 3 - Mod. Formatada: 3 - Contratação de Empresa Especia"
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Jardim",
+    "slug": "jardim",
+    "data": "2026-01-21",
+    "empenho": "247",
+    "fornecedor": "I.P.J. - INST.SERV.MUN.DE JARDIM",
+    "empenhado": 3000000.0,
+    "descricao": "EMPENHO PARA COBRIR DESPESAS COM PARCELAMENTO DO NÚMERO DE ACORDO Nº 0302/2025 - CONTRIBUIÇÃO PREVIDENCIÁRIA - PARCELA DURANTE O EXERCICIO CORRENTE."
    },
    {
     "ente": "prefeitura",
@@ -3194,6 +4285,16 @@
    },
    {
     "ente": "prefeitura",
+    "cidade": "Anaurilândia",
+    "slug": "anaurilandia",
+    "data": "2026-01-22",
+    "empenho": "77",
+    "fornecedor": "TECNIKA CONSTRUCAO E LOCACAO DE EQUIPAMENTOS LTDA",
+    "empenhado": 2741752.69,
+    "descricao": ""
+   },
+   {
+    "ente": "prefeitura",
     "cidade": "Bataguassu",
     "slug": "bataguassu",
     "data": "2026-01-13",
@@ -3214,6 +4315,16 @@
    },
    {
     "ente": "prefeitura",
+    "cidade": "Sidrolândia",
+    "slug": "sidrolandia",
+    "data": "2026-02-10",
+    "empenho": "719",
+    "fornecedor": "DECIMAL ENGENHARIA EIRELI",
+    "empenhado": 2646904.64,
+    "descricao": "Pedido gerado a partir do resultado da Licitação: 000485/25 - Ano Mod.: 2025 - Modalidade: CONCORRÊNCIA ELETRÔNICA - Nº Mod.: 9 - Mod. Formatada: 9 - Conclusão da Obra de Infraestr"
+   },
+   {
+    "ente": "prefeitura",
     "cidade": "Bonito",
     "slug": "bonito",
     "data": "2026-04-23",
@@ -3231,6 +4342,16 @@
     "fornecedor": "FOLHA DE PAGAMENTO",
     "empenhado": 2500000.0,
     "descricao": "VALOR QUE SE EMPENHA A FOLHA DE PAGAMENTO DOS SERVIDORES COMISSIONADOS E EFETIVOS DA CÂMARA DESTA MUNICIPALIDADE. REF. AOS MESES DE JULHO A DEZEMBRO DE 2026"
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Anaurilândia",
+    "slug": "anaurilandia",
+    "data": "2026-04-14",
+    "empenho": "602",
+    "fornecedor": "MORAES & FERREIRA INCORPORACAO IMOBILIARIA LTDA",
+    "empenhado": 2425000.0,
+    "descricao": ""
    },
    {
     "ente": "prefeitura",
@@ -3314,6 +4435,16 @@
    },
    {
     "ente": "prefeitura",
+    "cidade": "Sidrolândia",
+    "slug": "sidrolandia",
+    "data": "2026-03-10",
+    "empenho": "1031",
+    "fornecedor": "IVG BRASIL LTDA",
+    "empenhado": 1988609.96,
+    "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000601/25 - Ano Mod.: 2025 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 103 - Mod. Formatada: 103 - ADESÃO A A"
+   },
+   {
+    "ente": "prefeitura",
     "cidade": "Três Lagoas",
     "slug": "tres-lagoas",
     "data": "2026-01-12",
@@ -3354,6 +4485,16 @@
    },
    {
     "ente": "prefeitura",
+    "cidade": "Sidrolândia",
+    "slug": "sidrolandia",
+    "data": "2026-01-15",
+    "empenho": "77",
+    "fornecedor": "PROGRAMA DE INCLUSÃO PROFISSIONAL -  RECOMEÇAR",
+    "empenhado": 1800000.0,
+    "descricao": "Valor que se empenha em confomidade com a Lei Municipal nº2.262 de 02 de junho de 2025, refere-se a Auxilio Financeiro a Pessoa Física, visando proporcionar ocupação, qualificação "
+   },
+   {
+    "ente": "prefeitura",
     "cidade": "Aparecida do Taboado",
     "slug": "aparecida-do-taboado",
     "data": "2026-01-09",
@@ -3361,6 +4502,26 @@
     "fornecedor": "PROPOSTA ENGENHARIA AMBIENTAL LTDA.",
     "empenhado": 1681446.69,
     "descricao": "Valor que se empenha referente - Licitação: 000064/25 - Ano Mod.: 2025 - Modalidade: CONCORRÊNCIA ELETRÔNICA - Nº Mod.: 3 - Mod. Formatada: 3 - CONTRATAÇÃO DE EMPRESA ESPECIALIZADA"
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Sidrolândia",
+    "slug": "sidrolandia",
+    "data": "2026-05-12",
+    "empenho": "1940",
+    "fornecedor": "MANUPA COMERCIO EXPORTACAO IMPORTACAO DE EQUIPAMEN",
+    "empenhado": 1649490.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000047/26 - Ano Mod.: 2026 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 10 - Mod. Formatada: 10 - Registro de "
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Jateí",
+    "slug": "jatei",
+    "data": "2026-03-05",
+    "empenho": "53",
+    "fornecedor": "JFL CONSTRUTORA LTDA",
+    "empenhado": 1613683.01,
+    "descricao": ""
    },
    {
     "ente": "prefeitura",
@@ -3444,6 +4605,16 @@
    },
    {
     "ente": "prefeitura",
+    "cidade": "Naviraí",
+    "slug": "navirai",
+    "data": "2026-06-18",
+    "empenho": "2378",
+    "fornecedor": "ELETRICA RADIANTE MATERIAIS ELETRICOS LTDA - EPP",
+    "empenhado": 1369796.23,
+    "descricao": "Empenho Orcamentário - VALOR QUE SE EMPENHA REFERENTE A CONTRATAÇÃO DE EMPRESA ESPECIALIZADA PARA EXECUÇÃO DA OBRA DE INFRAESTRUTURA URBANA, VISANDO A REVITALIZAÇÃO E AMPLIAÇÃO DE "
+   },
+   {
+    "ente": "prefeitura",
     "cidade": "Ponta Porã",
     "slug": "ponta-pora",
     "data": "2026-01-26",
@@ -3454,6 +4625,16 @@
    },
    {
     "ente": "prefeitura",
+    "cidade": "Sidrolândia",
+    "slug": "sidrolandia",
+    "data": "2026-01-22",
+    "empenho": "271",
+    "fornecedor": "VOLKSWAGEN TRUCK & BUS INDUSTRIA E COMERCIO DE VEI",
+    "empenhado": 1308800.4,
+    "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000564/25 - Ano Mod.: 2025 - Modalidade: Pregão Eletrônico Carona - Nº Mod.: 85 - Mod. Formatada: 85 - aquis"
+   },
+   {
+    "ente": "prefeitura",
     "cidade": "Coxim",
     "slug": "coxim",
     "data": "2026-01-06",
@@ -3461,6 +4642,16 @@
     "fornecedor": "FOLHA DE PAGAMENTO",
     "empenhado": 1300000.0,
     "descricao": "Estimativa da folha do ano de 2026 temporario"
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Anaurilândia",
+    "slug": "anaurilandia",
+    "data": "2026-02-10",
+    "empenho": "204",
+    "fornecedor": "TRIBUNAL DE JUSTICA- PRECATORIOS",
+    "empenhado": 1291529.93,
+    "descricao": ""
    },
    {
     "ente": "prefeitura",
@@ -3494,6 +4685,16 @@
    },
    {
     "ente": "prefeitura",
+    "cidade": "Vicentina",
+    "slug": "vicentina",
+    "data": "2026-07-03",
+    "empenho": "1011",
+    "fornecedor": "AR PAVIMENTACAO E SINALIZACAO LTDA",
+    "empenhado": 1212000.0,
+    "descricao": ""
+   },
+   {
+    "ente": "prefeitura",
     "cidade": "Ponta Porã",
     "slug": "ponta-pora",
     "data": "2026-01-16",
@@ -3501,136 +4702,6 @@
     "fornecedor": "INSTITUTO DE PREVIDENCIA DOS SERVIDORES MUNICIPAIS",
     "empenhado": 1200000.0,
     "descricao": "DESPESA REF. A ESTIMATIVA DE EMPENHO DO PARCELAMENTO DA DÍVIDA DE CONFISSÃO DE DÉBITOS PREVIDENCIARIOS, CONFORME TERMO DE ACORDO - TERMO DE PARCELAMENTO - CADPREV - 0287/2023 - EST"
-   },
-   {
-    "ente": "prefeitura",
-    "cidade": "Água Clara",
-    "slug": "agua-clara",
-    "data": "2026-07-07",
-    "empenho": "1562",
-    "fornecedor": "ECOBROOKS SOLUCOES SUSTENTAVEIS LTDA",
-    "empenhado": 1169337.9,
-    "descricao": "Pedido gerado a partir do resultado da Licitação: 000092/26 - Ano Mod.: 2026 - Modalidade: DISPENSA - Nº Mod.: 13 - Mod. Formatada: 13 - CONTRATAÇÃO EMERGENCIAL DE EMPRESA ESPECIAL"
-   },
-   {
-    "ente": "prefeitura",
-    "cidade": "Bataguassu",
-    "slug": "bataguassu",
-    "data": "2026-01-12",
-    "empenho": "104",
-    "fornecedor": "MORHENA COLETA E ENG. AMBIENTAL LTDA",
-    "empenhado": 1121972.64,
-    "descricao": "Pedido gerado a partir do resultado da Licitação: 000066/25 - Ano Mod.: 2025 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 13 - Mod. Formatada: 13 - Contratação de Empresa Especializa"
-   },
-   {
-    "ente": "prefeitura",
-    "cidade": "Bataguassu",
-    "slug": "bataguassu",
-    "data": "2026-01-12",
-    "empenho": "103",
-    "fornecedor": "MORHENA COLETA E ENG. AMBIENTAL LTDA",
-    "empenhado": 1121972.64,
-    "descricao": "Pedido gerado a partir do resultado da Licitação: 000066/25 - Ano Mod.: 2025 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 13 - Mod. Formatada: 13 - Contratação de Empresa Especializa"
-   },
-   {
-    "ente": "prefeitura",
-    "cidade": "Ponta Porã",
-    "slug": "ponta-pora",
-    "data": "2026-01-16",
-    "empenho": "115",
-    "fornecedor": "INSTITUTO DE PREVIDENCIA DOS SERVIDORES MUNICIPAIS",
-    "empenhado": 1100000.0,
-    "descricao": "DESPESA REF. A ESTIMATIVA DE EMPENHO DO PARCELAMENTO DA DÍVIDA DE CONFISSÃO DE DÉBITOS PREVIDENCIARIOS, CONFORME TERMO DE ACORDO - TERMO DE PARCELAMENTO - CADPREV - 0489/2024 - EST"
-   },
-   {
-    "ente": "prefeitura",
-    "cidade": "Itaporã",
-    "slug": "itapora",
-    "data": "2026-05-22",
-    "empenho": "1200",
-    "fornecedor": "CONSERVIAS OBRAS DE URBANIZACAO LTDA",
-    "empenhado": 1036962.0,
-    "descricao": "RESERVA 127 Pedido gerado a partir do resultado da Licitação: 000043/26 - Ano Mod.: 2026 - Modalidade: CONCORRÊNCIA ELETRÔNICA - Nº Mod.: 2 - Mod. Formatada: 2 - CONTRATAÇÃO DE EMP"
-   },
-   {
-    "ente": "prefeitura",
-    "cidade": "Ponta Porã",
-    "slug": "ponta-pora",
-    "data": "2026-01-16",
-    "empenho": "113",
-    "fornecedor": "INSTITUTO DE PREVIDENCIA DOS SERVIDORES MUNICIPAIS",
-    "empenhado": 1020000.0,
-    "descricao": "DESPESA REF. A ESTIMATIVA DE EMPENHO DO PARCELAMENTO DA DÍVIDA DE CONFISSÃO DE DÉBITOS PREVIDENCIARIOS, CONFORME TERMO DE ACORDO - TERMO DE PARCELAMENTO - CADPREV - 0041/2023 - EST"
-   },
-   {
-    "ente": "prefeitura",
-    "cidade": "Aparecida do Taboado",
-    "slug": "aparecida-do-taboado",
-    "data": "2026-01-30",
-    "empenho": "526",
-    "fornecedor": "SOLO CONSTRUCOES E INCORPORACOES LTDA",
-    "empenhado": 1000000.0,
-    "descricao": "Valor que se empenha conforme pedido gerado a partir do resultado da Licitação de Registro de Preços: 000143/24 - Ano Mod.: 2024 - Modalidade: ADESÃO A ATA Carona - Nº Mod.: 7 - Mo"
-   },
-   {
-    "ente": "prefeitura",
-    "cidade": "Ponta Porã",
-    "slug": "ponta-pora",
-    "data": "2026-01-13",
-    "empenho": "52",
-    "fornecedor": "MARACAJU ENGENHARIA E EMPREENDIMENTOS LTDA",
-    "empenhado": 1000000.0,
-    "descricao": "Pedido gerado a partir do resultado da Licitação: 001356/25 - Ano Mod.: 2025 - Modalidade: CONCORRÊNCIA ELETRÔNICA - Nº Mod.: 7 - Mod. Formatada: 7 - Contratação de empresa especia"
-   },
-   {
-    "ente": "prefeitura",
-    "cidade": "Aparecida do Taboado",
-    "slug": "aparecida-do-taboado",
-    "data": "2026-01-08",
-    "empenho": "322",
-    "fornecedor": "DUCZ TECHNOLOGIES LTDA",
-    "empenhado": 999600.0,
-    "descricao": "Valor que se empenha conforme Pedido gerado a partir do resultado da Licitação: 000192/23 - Ano Mod.: 2023 - Modalidade: INEXIGIBILIDADE Chamamento Público - Nº Mod.: 9 - Mod. Form"
-   },
-   {
-    "ente": "prefeitura",
-    "cidade": "Aparecida do Taboado",
-    "slug": "aparecida-do-taboado",
-    "data": "2026-01-08",
-    "empenho": "321",
-    "fornecedor": "DUCZ TECHNOLOGIES LTDA",
-    "empenhado": 999600.0,
-    "descricao": "Valor que se empenha conforme Pedido gerado a partir do resultado da Licitação: 000192/23 - Ano Mod.: 2023 - Modalidade: INEXIGIBILIDADE Chamamento Público - Nº Mod.: 9 - Mod. Form"
-   },
-   {
-    "ente": "prefeitura",
-    "cidade": "Ribas do Rio Pardo",
-    "slug": "ribas-do-rio-pardo",
-    "data": "2026-07-14",
-    "empenho": "1784",
-    "fornecedor": "VERTICE-ENGENHARIA INDUSTRIA E COMERCIO LTDA",
-    "empenhado": 990000.0,
-    "descricao": "Pedido gerado a partir do resultado da Licitação: 000105/25 - Ano Mod.: 2025 - Modalidade: CONCORRÊNCIA ELETRÔNICA - Nº Mod.: 9 - Mod. Formatada: 9 - Contratação de Empresa Especia"
-   },
-   {
-    "ente": "prefeitura",
-    "cidade": "Paranaíba",
-    "slug": "paranaiba",
-    "data": "2026-01-05",
-    "empenho": "132",
-    "fornecedor": "MSFATOR OBRAS E SERVICOS SA",
-    "empenhado": 960019.27,
-    "descricao": "Pedido gerado a partir do resultado da Licitação: 000093/25 - Ano Mod.: 2025 - Modalidade: CONCORRÊNCIA ELETRÔNICA - Nº Mod.: 3 - Mod. Formatada: 3 - Contratação de empresa especia"
-   },
-   {
-    "ente": "prefeitura",
-    "cidade": "Eldorado",
-    "slug": "eldorado",
-    "data": "2026-06-15",
-    "empenho": "1383",
-    "fornecedor": "TS CONSTRUTORA LTDA. EPP",
-    "empenhado": 958419.4,
-    "descricao": "Pedido gerado a partir do resultado da Licitação: 000026/26 - Ano Mod.: 2026 - Modalidade: CONCORRÊNCIA ELETRÔNICA - Nº Mod.: 1 - Mod. Formatada: 1 - Contratação de empresa especia"
    }
   ]
  },
@@ -3684,15 +4755,11 @@
    "Jardim",
    "Jateí",
    "Juti",
-   "Laguna Carapã",
    "Miranda",
-   "Mundo Novo",
    "Nioaque",
    "Novo Horizonte do Sul",
    "Paraíso das Águas",
    "Paranhos",
-   "Pedro Gomes",
-   "Porto Murtinho",
    "Rio Negro",
    "Rio Verde de Mato Grosso",
    "Rochedo",
@@ -3707,7 +4774,7 @@
   ]
  },
  "a2": {
-  "total": 177,
+  "total": 305,
   "itens": [
    {
     "ente": "prefeitura",
@@ -3728,6 +4795,36 @@
     "contratos": 1,
     "totalContratos": 1104830.0,
     "pago": 5184537.88
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Ponta Porã",
+    "slug": "ponta-pora",
+    "fornecedor": "HDO ENGENHARIA E CONSUL. EIRELII",
+    "cnpj": "24011741000136",
+    "contratos": 1,
+    "totalContratos": 943596.17,
+    "pago": 4486867.48
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Ponta Porã",
+    "slug": "ponta-pora",
+    "fornecedor": "CORBRUM TRANSPORTE ESCOLAR E TURISMO EIR",
+    "cnpj": "08439490000139",
+    "contratos": 1,
+    "totalContratos": 603200.0,
+    "pago": 4129013.65
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Ponta Porã",
+    "slug": "ponta-pora",
+    "fornecedor": "S.H. INFORMATICA LTDA",
+    "cnpj": "06048539000105",
+    "contratos": 1,
+    "totalContratos": 3216965.25,
+    "pago": 6328701.1
    },
    {
     "ente": "prefeitura",
@@ -3781,6 +4878,16 @@
    },
    {
     "ente": "prefeitura",
+    "cidade": "Ribas do Rio Pardo",
+    "slug": "ribas-do-rio-pardo",
+    "fornecedor": "VIATUR TRANSPORTES E TURISMO LTDA",
+    "cnpj": "03409286000151",
+    "contratos": 2,
+    "totalContratos": 1199382.0,
+    "pago": 3138015.66
+   },
+   {
+    "ente": "prefeitura",
     "cidade": "Bela Vista",
     "slug": "bela-vista",
     "fornecedor": "ECOBROOKS SOLUCOES SUSTENTAVEIS LTDA",
@@ -3791,6 +4898,36 @@
    },
    {
     "ente": "prefeitura",
+    "cidade": "Ponta Porã",
+    "slug": "ponta-pora",
+    "fornecedor": "L R S DISTRIBUIDORA DE ALIMENTOS LTDA",
+    "cnpj": "18933268000141",
+    "contratos": 2,
+    "totalContratos": 1246214.74,
+    "pago": 2812939.47
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Nioaque",
+    "slug": "nioaque",
+    "fornecedor": "MEEL MARACAJU ENGENHARIA E EMPREENDIMENTOS LTDA",
+    "cnpj": "05269841000112",
+    "contratos": 1,
+    "totalContratos": 535994.58,
+    "pago": 1765953.21
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Ponta Porã",
+    "slug": "ponta-pora",
+    "fornecedor": "LASER ILUMINAÇÃO EIRELI EPP",
+    "cnpj": "26915209000179",
+    "contratos": 1,
+    "totalContratos": 446859.69,
+    "pago": 1644057.69
+   },
+   {
+    "ente": "prefeitura",
     "cidade": "Aquidauana",
     "slug": "aquidauana",
     "fornecedor": "ARENIR DE FATIMA ALVES RIBEIRO & CIA LTDA",
@@ -3798,6 +4935,16 @@
     "contratos": 2,
     "totalContratos": 115400.0,
     "pago": 1236714.12
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Ponta Porã",
+    "slug": "ponta-pora",
+    "fornecedor": "PANIFICADORA PAO DE OURO EIRELI ME",
+    "cnpj": "22313301000108",
+    "contratos": 2,
+    "totalContratos": 191578.83,
+    "pago": 1259882.9
    },
    {
     "ente": "prefeitura",
@@ -3851,6 +4998,26 @@
    },
    {
     "ente": "prefeitura",
+    "cidade": "Jardim",
+    "slug": "jardim",
+    "fornecedor": "LEO PALCOS TENDAS E EVENTOS LTDA",
+    "cnpj": "36309333000144",
+    "contratos": 2,
+    "totalContratos": 110656.0,
+    "pago": 947570.0
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Naviraí",
+    "slug": "navirai",
+    "fornecedor": "LDA SERVIÇOS DE ENGENHARIA LTDA",
+    "cnpj": "36518478000155",
+    "contratos": 2,
+    "totalContratos": 1283200.0,
+    "pago": 2116051.82
+   },
+   {
+    "ente": "prefeitura",
     "cidade": "Costa Rica",
     "slug": "costa-rica",
     "fornecedor": "Serralheria Joffer Ltda - ME",
@@ -3858,6 +5025,36 @@
     "contratos": 1,
     "totalContratos": 4329.03,
     "pago": 826534.11
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Jardim",
+    "slug": "jardim",
+    "fornecedor": "RBN CONSTRUÇÃO CIVIL LTDA",
+    "cnpj": "03090909000176",
+    "contratos": 1,
+    "totalContratos": 0,
+    "pago": 813534.36
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Três Lagoas",
+    "slug": "tres-lagoas",
+    "fornecedor": "BRINK MOBIL EQUIPAMENTOS EDUCACIONAIS LTDA",
+    "cnpj": "79788766002771",
+    "contratos": 2,
+    "totalContratos": 794116.28,
+    "pago": 1588333.0
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Ivinhema",
+    "slug": "ivinhema",
+    "fornecedor": "As rodrigues Engenharia e Construções LTDA",
+    "cnpj": "52427896000193",
+    "contratos": 1,
+    "totalContratos": 517500.0,
+    "pago": 1309708.0
    },
    {
     "ente": "prefeitura",
@@ -3881,6 +5078,16 @@
    },
    {
     "ente": "prefeitura",
+    "cidade": "Miranda",
+    "slug": "miranda",
+    "fornecedor": "J.C.B MIRANDA LTDA",
+    "cnpj": "00271624000143",
+    "contratos": 1,
+    "totalContratos": 78.0,
+    "pago": 765730.85
+   },
+   {
+    "ente": "prefeitura",
     "cidade": "Alcinópolis",
     "slug": "alcinopolis",
     "fornecedor": "AGRITEC BUSINESS MAQ RODOVIARIAS LTDA",
@@ -3888,6 +5095,26 @@
     "contratos": 2,
     "totalContratos": 113696.55,
     "pago": 836000.0
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Ponta Porã",
+    "slug": "ponta-pora",
+    "fornecedor": "MENDES, VASCONCELOS & NASCIMENTO LTDA",
+    "cnpj": "11518493000172",
+    "contratos": 2,
+    "totalContratos": 477378.0,
+    "pago": 1184412.6
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Paranaíba",
+    "slug": "paranaiba",
+    "fornecedor": "JOSE CARLOS TIAGO DA MAIA ME",
+    "cnpj": "19485675000104",
+    "contratos": 1,
+    "totalContratos": 138793.5,
+    "pago": 845300.7
    },
    {
     "ente": "prefeitura",
@@ -3901,6 +5128,16 @@
    },
    {
     "ente": "prefeitura",
+    "cidade": "Ivinhema",
+    "slug": "ivinhema",
+    "fornecedor": "FEEL MATERIAIS ELETRICOS E CONSTRUCOES LTDA",
+    "cnpj": "53640621000104",
+    "contratos": 3,
+    "totalContratos": 1965351.0,
+    "pago": 2647098.4
+   },
+   {
+    "ente": "prefeitura",
     "cidade": "São Gabriel do Oeste",
     "slug": "sao-gabriel-do-oeste",
     "fornecedor": "BRUM SERVICOS EIRELI",
@@ -3908,6 +5145,46 @@
     "contratos": 1,
     "totalContratos": 74987.5,
     "pago": 749875.0
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Três Lagoas",
+    "slug": "tres-lagoas",
+    "fornecedor": "SANCHES & AQUINO CONSTRUTORA EIRELI",
+    "cnpj": "10909325000145",
+    "contratos": 1,
+    "totalContratos": 2272771.16,
+    "pago": 2928333.1
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Paranaíba",
+    "slug": "paranaiba",
+    "fornecedor": "KARITEH SERVICOS ENGENHARIA E EVENTOS LTDA",
+    "cnpj": "09624225000193",
+    "contratos": 1,
+    "totalContratos": 12000.0,
+    "pago": 655745.5
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Jardim",
+    "slug": "jardim",
+    "fornecedor": "RUBENS ANTONIO GAINO LTDA",
+    "cnpj": "11326507000156",
+    "contratos": 2,
+    "totalContratos": 145470.36,
+    "pago": 780079.23
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Ponta Porã",
+    "slug": "ponta-pora",
+    "fornecedor": "H.E.SILVERO FERREIRA ME",
+    "cnpj": "23724152000132",
+    "contratos": 1,
+    "totalContratos": 44887.5,
+    "pago": 673622.9
    },
    {
     "ente": "prefeitura",
@@ -3931,6 +5208,26 @@
    },
    {
     "ente": "prefeitura",
+    "cidade": "Sidrolândia",
+    "slug": "sidrolandia",
+    "fornecedor": "B & N COMERCIO DE COMBUSTIVEIS LTDA",
+    "cnpj": "13133504000121",
+    "contratos": 6,
+    "totalContratos": 4072606.55,
+    "pago": 4646896.51
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Paranaíba",
+    "slug": "paranaiba",
+    "fornecedor": "LEMA COMERCIO DE PRODUTOS DE LIMPEZA EIRELI",
+    "cnpj": "40686937000187",
+    "contratos": 1,
+    "totalContratos": 13269.6,
+    "pago": 571027.06
+   },
+   {
+    "ente": "prefeitura",
     "cidade": "Chapadão do Sul",
     "slug": "chapadao-do-sul",
     "fornecedor": "DEPOSITO DE GAS CENTRAL LTDA EPP",
@@ -3938,6 +5235,16 @@
     "contratos": 5,
     "totalContratos": 134178.9,
     "pago": 682002.53
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Ladário",
+    "slug": "ladario",
+    "fornecedor": "SIMEIA A. H. M. MUSTAFA - EPP",
+    "cnpj": "24602765000160",
+    "contratos": 2,
+    "totalContratos": 34734.97,
+    "pago": 551177.05
    },
    {
     "ente": "prefeitura",
@@ -3971,6 +5278,16 @@
    },
    {
     "ente": "prefeitura",
+    "cidade": "Naviraí",
+    "slug": "navirai",
+    "fornecedor": "C. A. PADILHA VEICULOS LTDA",
+    "cnpj": "03878464000193",
+    "contratos": 1,
+    "totalContratos": 17980.0,
+    "pago": 477330.2
+   },
+   {
+    "ente": "prefeitura",
     "cidade": "Itaporã",
     "slug": "itapora",
     "fornecedor": "PLANACON CONSTRUTORA LTDA",
@@ -3991,6 +5308,36 @@
    },
    {
     "ente": "prefeitura",
+    "cidade": "Três Lagoas",
+    "slug": "tres-lagoas",
+    "fornecedor": "M. A. DE MOURA LTDA",
+    "cnpj": "54206088000121",
+    "contratos": 7,
+    "totalContratos": 334294.85,
+    "pago": 782834.82
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Miranda",
+    "slug": "miranda",
+    "fornecedor": "R3GED GESTÃO DE DOCUMENTOS LTDA",
+    "cnpj": "21268622000175",
+    "contratos": 1,
+    "totalContratos": 0,
+    "pago": 434931.48
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Três Lagoas",
+    "slug": "tres-lagoas",
+    "fornecedor": "INSTITUTO AVALIA DE INOVACAO EM AVALIACAO E SELECA",
+    "cnpj": "40417695000126",
+    "contratos": 1,
+    "totalContratos": 280000.0,
+    "pago": 711900.0
+   },
+   {
+    "ente": "prefeitura",
     "cidade": "Alcinópolis",
     "slug": "alcinopolis",
     "fornecedor": "JANAINA MALAQUIAS DA SILVA LTDA",
@@ -4001,315 +5348,1320 @@
    },
    {
     "ente": "prefeitura",
+    "cidade": "Ivinhema",
+    "slug": "ivinhema",
+    "fornecedor": "B A MARQUES LTDA ME",
+    "cnpj": "15310799000190",
+    "contratos": 1,
+    "totalContratos": 880.0,
+    "pago": 422403.56
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Ponta Porã",
+    "slug": "ponta-pora",
+    "fornecedor": "WR EVENTOS ESPORTIVOS LTDA",
+    "cnpj": "05977656000182",
+    "contratos": 1,
+    "totalContratos": 501626.6,
+    "pago": 920852.59
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Jardim",
+    "slug": "jardim",
+    "fornecedor": "COMERCIAL NORDESTE LTDA - ME",
+    "cnpj": "14811425000195",
+    "contratos": 1,
+    "totalContratos": 8425.58,
+    "pago": 427346.01
+   }
+  ],
+  "ressalva": "O pago ao fornecedor pode incluir outros contratos e outros anos — não é o pago deste contrato. Este alerta só aparece onde a coleta de contratos do PNCP está completa e nunca deve ser lido sem esta ressalva."
+ },
+ "a7": {
+  "total": 300,
+  "valor": 120857588.46,
+  "itens": [
+   {
+    "ente": "prefeitura",
+    "cidade": "Três Lagoas",
+    "slug": "tres-lagoas",
+    "fornecedor": "INSTITUTO EUVALDO LODI - NÚCLEO REG MS",
+    "cnpj": "15411218000106",
+    "empenhos": 13,
+    "pago": 8122169.03
+   },
+   {
+    "ente": "prefeitura",
     "cidade": "Inocência",
     "slug": "inocencia",
-    "fornecedor": "MARIA JOSE MACHADO DE PAULA",
-    "cnpj": "19630158000173",
-    "contratos": 3,
-    "totalContratos": 659120.39,
-    "pago": 1072098.61
+    "fornecedor": "S H INFORMATICA LTDA",
+    "cnpj": "06048539000105",
+    "empenhos": 157,
+    "pago": 7097997.33
    },
    {
     "ente": "prefeitura",
     "cidade": "Aparecida do Taboado",
     "slug": "aparecida-do-taboado",
-    "fornecedor": "RODRIGUES COMERCIO DE ALIMENTOS LTDA",
-    "cnpj": "22949248000136",
-    "contratos": 1,
-    "totalContratos": 99468.0,
-    "pago": 504629.02
+    "fornecedor": "DUCZ TECHNOLOGIES LTDA",
+    "cnpj": "41115178000165",
+    "empenhos": 9,
+    "pago": 5199361.0
    },
    {
     "ente": "prefeitura",
-    "cidade": "Inocência",
-    "slug": "inocencia",
-    "fornecedor": "KURICA AMBIENTAL S/A",
-    "cnpj": "07706588000223",
-    "contratos": 1,
-    "totalContratos": 150998.4,
-    "pago": 536440.18
+    "cidade": "Ribas do Rio Pardo",
+    "slug": "ribas-do-rio-pardo",
+    "fornecedor": "ENGEVIL ENGENHARIA LTDA",
+    "cnpj": "05764427000180",
+    "empenhos": 9,
+    "pago": 3534955.34
    },
    {
     "ente": "prefeitura",
-    "cidade": "São Gabriel do Oeste",
-    "slug": "sao-gabriel-do-oeste",
-    "fornecedor": "ARKANJO SEGURANCA INTELIGENTE LTDA",
-    "cnpj": "37884447000180",
-    "contratos": 1,
-    "totalContratos": 6958.8,
-    "pago": 392232.47
-   },
-   {
-    "ente": "prefeitura",
-    "cidade": "Inocência",
-    "slug": "inocencia",
-    "fornecedor": "PRINT & COPY EQUIPAMENTOS E SERVIÇOS LTDA - EPP",
-    "cnpj": "01798250000181",
-    "contratos": 1,
-    "totalContratos": 135174.58,
-    "pago": 511534.53
-   },
-   {
-    "ente": "prefeitura",
-    "cidade": "Aquidauana",
-    "slug": "aquidauana",
-    "fornecedor": "RIBEIRO, GOMES & RIBEIRO LTDA",
-    "cnpj": "08035987000191",
-    "contratos": 4,
-    "totalContratos": 100833.55,
-    "pago": 466888.36
-   },
-   {
-    "ente": "prefeitura",
-    "cidade": "Bela Vista",
-    "slug": "bela-vista",
-    "fornecedor": "MARCOS TADAHISA TODAKA",
-    "cnpj": "19265459000145",
-    "contratos": 1,
-    "totalContratos": 115157.0,
-    "pago": 476898.63
-   },
-   {
-    "ente": "prefeitura",
-    "cidade": "Chapadão do Sul",
-    "slug": "chapadao-do-sul",
-    "fornecedor": "NEIVANI DE CARLI ME",
-    "cnpj": "02839592000165",
-    "contratos": 2,
-    "totalContratos": 81475.0,
-    "pago": 436751.73
-   },
-   {
-    "ente": "prefeitura",
-    "cidade": "Bonito",
-    "slug": "bonito",
-    "fornecedor": "TAVARES TRANSPORTE LTDA",
-    "cnpj": "40203682000154",
-    "contratos": 2,
-    "totalContratos": 409812.0,
-    "pago": 752329.19
-   },
-   {
-    "ente": "prefeitura",
-    "cidade": "Aquidauana",
-    "slug": "aquidauana",
-    "fornecedor": "CABEAMENTO.NET LTDA",
-    "cnpj": "37685978000144",
-    "contratos": 1,
-    "totalContratos": 15490.89,
-    "pago": 354016.97
-   },
-   {
-    "ente": "prefeitura",
-    "cidade": "Chapadão do Sul",
-    "slug": "chapadao-do-sul",
-    "fornecedor": "KAMPAI MOTORS LTDA",
-    "cnpj": "03583836000154",
-    "contratos": 1,
-    "totalContratos": 0,
-    "pago": 326400.0
-   },
-   {
-    "ente": "prefeitura",
-    "cidade": "Aparecida do Taboado",
-    "slug": "aparecida-do-taboado",
-    "fornecedor": "BRUNO RODRIGUES DE ALMEIDA - LTDA",
-    "cnpj": "30706347000115",
-    "contratos": 2,
-    "totalContratos": 30791.12,
-    "pago": 347696.52
+    "cidade": "Três Lagoas",
+    "slug": "tres-lagoas",
+    "fornecedor": "AURA CONNECT COMERCIO E REPRESENTACOES LTDA",
+    "cnpj": "42507259000173",
+    "empenhos": 3,
+    "pago": 3277283.4
    },
    {
     "ente": "prefeitura",
     "cidade": "Bataguassu",
     "slug": "bataguassu",
-    "fornecedor": "MS LICITACOES, COMERCIO E SERVICOS LTDA",
-    "cnpj": "54167555000151",
-    "contratos": 1,
-    "totalContratos": 44949.7,
-    "pago": 346910.97
+    "fornecedor": "HORIZON EDITORIAL LTDA",
+    "cnpj": "19357288000184",
+    "empenhos": 4,
+    "pago": 2689054.5
    },
    {
     "ente": "prefeitura",
-    "cidade": "Bela Vista",
-    "slug": "bela-vista",
-    "fornecedor": "PANIFICADORA E CONV. VITÓRIA LTDA",
-    "cnpj": "04950520000116",
-    "contratos": 1,
-    "totalContratos": 58800.0,
-    "pago": 352987.04
-   },
-   {
-    "ente": "prefeitura",
-    "cidade": "Chapadão do Sul",
-    "slug": "chapadao-do-sul",
-    "fornecedor": "KAIQUE SANCHEZ PEIXOTO LTDA",
-    "cnpj": "31965991000170",
-    "contratos": 2,
-    "totalContratos": 0,
-    "pago": 287906.57
-   },
-   {
-    "ente": "prefeitura",
-    "cidade": "Amambai",
-    "slug": "amambai",
-    "fornecedor": "SÃO LUIZ MATERIAIS PARA CONSTRUÇÃO LTDA",
-    "cnpj": "02642132000142",
-    "contratos": 1,
-    "totalContratos": 96857.47,
-    "pago": 375645.11
-   },
-   {
-    "ente": "prefeitura",
-    "cidade": "Bela Vista",
-    "slug": "bela-vista",
-    "fornecedor": "TANIA DE FATIMA NOGUEIRA ME",
-    "cnpj": "20027490000127",
-    "contratos": 2,
-    "totalContratos": 106800.0,
-    "pago": 367711.36
-   },
-   {
-    "ente": "prefeitura",
-    "cidade": "Chapadão do Sul",
-    "slug": "chapadao-do-sul",
-    "fornecedor": "MONTSERV METALURGICA E CONSTRUCOES LTDA",
-    "cnpj": "17265214000192",
-    "contratos": 1,
-    "totalContratos": 0,
-    "pago": 259576.67
-   },
-   {
-    "ente": "prefeitura",
-    "cidade": "Inocência",
-    "slug": "inocencia",
-    "fornecedor": "TIETE COMERCIO E SERVICOS LTDA",
-    "cnpj": "23847745000196",
-    "contratos": 1,
-    "totalContratos": 409975.58,
-    "pago": 669052.35
+    "cidade": "Alcinópolis",
+    "slug": "alcinopolis",
+    "fornecedor": "Urban Tecnologia e Inovacao Ltda",
+    "cnpj": "21743490000196",
+    "empenhos": 8,
+    "pago": 2497368.39
    },
    {
     "ente": "prefeitura",
     "cidade": "Costa Rica",
     "slug": "costa-rica",
-    "fornecedor": "Paniago & Martins Ltda",
-    "cnpj": "10141297000169",
-    "contratos": 3,
-    "totalContratos": 4315.78,
-    "pago": 256855.8
+    "fornecedor": "ENERGISA MATO GROSSO DO SUL - DISTRIBUIDORA DE ENE",
+    "cnpj": "15413826000150",
+    "empenhos": 35,
+    "pago": 2015075.65
    },
    {
     "ente": "prefeitura",
-    "cidade": "Aparecida do Taboado",
-    "slug": "aparecida-do-taboado",
-    "fornecedor": "TANA TUR TRANSPORTE E TURISMO EIRELI - ME",
-    "cnpj": "28121083000196",
-    "contratos": 1,
-    "totalContratos": 49948.78,
-    "pago": 301981.2
+    "cidade": "Sidrolândia",
+    "slug": "sidrolandia",
+    "fornecedor": "B & N COMERCIO DE COMBUSTIVEIS LTDA",
+    "cnpj": "13133504000121",
+    "empenhos": 61,
+    "pago": 1904402.4
    },
    {
     "ente": "prefeitura",
-    "cidade": "Aparecida do Taboado",
-    "slug": "aparecida-do-taboado",
-    "fornecedor": "LEMA COMERCIO DE PRODUTOS DE LIMPEZA EIRELI",
-    "cnpj": "40686937000187",
-    "contratos": 1,
-    "totalContratos": 22639.68,
-    "pago": 271551.75
-   },
-   {
-    "ente": "prefeitura",
-    "cidade": "Chapadão do Sul",
-    "slug": "chapadao-do-sul",
-    "fornecedor": "JM COMÉRCIO, CONSTRUÇÃO E SERVIÇOS LTDA",
-    "cnpj": "18727597000136",
-    "contratos": 1,
-    "totalContratos": 0,
-    "pago": 231131.41
-   },
-   {
-    "ente": "prefeitura",
-    "cidade": "Inocência",
-    "slug": "inocencia",
+    "cidade": "Jardim",
+    "slug": "jardim",
     "fornecedor": "HORIZON EDITORIAL LTDA",
     "cnpj": "19357288000184",
-    "contratos": 1,
-    "totalContratos": 26394.0,
-    "pago": 255235.0
+    "empenhos": 11,
+    "pago": 1884000.75
    },
    {
     "ente": "prefeitura",
-    "cidade": "Bonito",
-    "slug": "bonito",
-    "fornecedor": "Marcus Vinicius Goncalves Cavalheiro",
-    "cnpj": "12409526000109",
-    "contratos": 3,
-    "totalContratos": 27692.8,
-    "pago": 248457.3
+    "cidade": "Aquidauana",
+    "slug": "aquidauana",
+    "fornecedor": "CONSTRUTORA ESQUADRO LTDA",
+    "cnpj": "41346262000190",
+    "empenhos": 6,
+    "pago": 1766680.59
    },
    {
     "ente": "prefeitura",
-    "cidade": "Cassilândia",
-    "slug": "cassilandia",
-    "fornecedor": "J T FERREIRA TRANSPORTES",
-    "cnpj": "19519778000130",
-    "contratos": 1,
-    "totalContratos": 203850.0,
-    "pago": 415430.74
+    "cidade": "Ribas do Rio Pardo",
+    "slug": "ribas-do-rio-pardo",
+    "fornecedor": "TRACK LAND LTDA",
+    "cnpj": "05738058000150",
+    "empenhos": 9,
+    "pago": 1662392.66
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Ivinhema",
+    "slug": "ivinhema",
+    "fornecedor": "HORIZON EDITORIAL LTDA",
+    "cnpj": "19357288000184",
+    "empenhos": 10,
+    "pago": 1651654.5
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Paranhos",
+    "slug": "paranhos",
+    "fornecedor": "CONISUL - CONSÓRCIO INTERMUNICIPAL DE DE",
+    "cnpj": "06189978000120",
+    "empenhos": 7,
+    "pago": 1590153.64
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Ribas do Rio Pardo",
+    "slug": "ribas-do-rio-pardo",
+    "fornecedor": "MORHENA COLETA E LOGISTICA AMBIENTAL LTDA",
+    "cnpj": "14335393000107",
+    "empenhos": 3,
+    "pago": 1476211.62
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Ribas do Rio Pardo",
+    "slug": "ribas-do-rio-pardo",
+    "fornecedor": "SENAI-SERVICO NACIONAL DE APRENDIZAGEM INDUSTRIAL",
+    "cnpj": "03772576000165",
+    "empenhos": 7,
+    "pago": 1441988.56
    },
    {
     "ente": "prefeitura",
     "cidade": "Brasilândia",
     "slug": "brasilandia",
-    "fornecedor": "ARNALDO SANTIAGO ME",
-    "cnpj": "20228291000187",
-    "contratos": 2,
-    "totalContratos": 216979.82,
-    "pago": 427141.91
+    "fornecedor": "ELEKTRO REDES S.A.",
+    "cnpj": "02328280000278",
+    "empenhos": 14,
+    "pago": 1393635.18
    },
    {
     "ente": "prefeitura",
-    "cidade": "Chapadão do Sul",
-    "slug": "chapadao-do-sul",
-    "fornecedor": "REGIA DE MORAIS PEREIRA - ME",
-    "cnpj": "26659250000121",
-    "contratos": 1,
-    "totalContratos": 23100.0,
-    "pago": 230633.77
+    "cidade": "Paraíso das Águas",
+    "slug": "paraiso-das-aguas",
+    "fornecedor": "BM COMERCIO E SERVICOS LTDA",
+    "cnpj": "34044898000111",
+    "empenhos": 4,
+    "pago": 1318031.73
    },
    {
     "ente": "prefeitura",
-    "cidade": "Alcinópolis",
-    "slug": "alcinopolis",
-    "fornecedor": "NELSON ARGENTINO JUNIOR LTDA",
-    "cnpj": "49540108000166",
-    "contratos": 3,
-    "totalContratos": 32689.1,
-    "pago": 239754.82
+    "cidade": "Ponta Porã",
+    "slug": "ponta-pora",
+    "fornecedor": "MARIA DO CARMO A. S AZEVEDO CONSULTORIA",
+    "cnpj": "27702278000167",
+    "empenhos": 4,
+    "pago": 1316583.53
    },
    {
     "ente": "prefeitura",
-    "cidade": "Chapadão do Sul",
-    "slug": "chapadao-do-sul",
-    "fornecedor": "TREND ENERGY SOLUCOES INDUSTRIAIS LTDA",
-    "cnpj": "31898500000116",
-    "contratos": 1,
-    "totalContratos": 0,
-    "pago": 199405.15
+    "cidade": "Ribas do Rio Pardo",
+    "slug": "ribas-do-rio-pardo",
+    "fornecedor": "PUBLICACOES BRASIL CULTURAL LTDA",
+    "cnpj": "05641768000168",
+    "empenhos": 5,
+    "pago": 1280370.0
    },
    {
     "ente": "prefeitura",
-    "cidade": "Alcinópolis",
-    "slug": "alcinopolis",
-    "fornecedor": "SUPERMERCADO SKINAO LTDA",
-    "cnpj": "53771817000120",
-    "contratos": 1,
-    "totalContratos": 19719.15,
-    "pago": 205978.52
+    "cidade": "Três Lagoas",
+    "slug": "tres-lagoas",
+    "fornecedor": "CONSELHO DA COMUNIDADE DE TRES LAGOAS- M",
+    "cnpj": "05871590000141",
+    "empenhos": 5,
+    "pago": 1207060.77
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Ponta Porã",
+    "slug": "ponta-pora",
+    "fornecedor": "CLIMOBILE – SAUDE E SEGURANCA DO TRABALHO LTDA",
+    "cnpj": "11518493000172",
+    "empenhos": 13,
+    "pago": 1184412.6
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Bonito",
+    "slug": "bonito",
+    "fornecedor": "HORIZON EDITORIAL LTDA",
+    "cnpj": "19357288000184",
+    "empenhos": 15,
+    "pago": 1169341.0
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Ponta Porã",
+    "slug": "ponta-pora",
+    "fornecedor": "FUND CENTROS DE REFERENCIA EM TECNOLOGIAS INOVADOR",
+    "cnpj": "78626363000124",
+    "empenhos": 3,
+    "pago": 1153676.93
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Ponta Porã",
+    "slug": "ponta-pora",
+    "fornecedor": "COOPERAI - COOP.DOS PRODUTORES DO ASSENT",
+    "cnpj": "10886788000139",
+    "empenhos": 32,
+    "pago": 1150478.98
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Inocência",
+    "slug": "inocencia",
+    "fornecedor": "ELEMENTO ENGENHARIA E ARQUITETURA LTDA",
+    "cnpj": "33545436000115",
+    "empenhos": 6,
+    "pago": 1093720.23
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Ivinhema",
+    "slug": "ivinhema",
+    "fornecedor": "ENGELUGA ENGENHARIA EIRELI",
+    "cnpj": "22034572000124",
+    "empenhos": 5,
+    "pago": 1035323.17
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Ribas do Rio Pardo",
+    "slug": "ribas-do-rio-pardo",
+    "fornecedor": "ENGELUGA ENGENHARIA LTDA",
+    "cnpj": "22034572000124",
+    "empenhos": 10,
+    "pago": 1025438.65
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Água Clara",
+    "slug": "agua-clara",
+    "fornecedor": "ENGELUGA ENGENHARIA EIRELI",
+    "cnpj": "22034572000124",
+    "empenhos": 3,
+    "pago": 1001683.17
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Brasilândia",
+    "slug": "brasilandia",
+    "fornecedor": "DEMÉTER ENGENHARIA LTDA EPP",
+    "cnpj": "10695543000396",
+    "empenhos": 5,
+    "pago": 985082.28
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Coronel Sapucaia",
+    "slug": "coronel-sapucaia",
+    "fornecedor": "CONSORCIO INTERMUNICIPAL DE DESENVOLVIMENTO DA REG",
+    "cnpj": "06189978000120",
+    "empenhos": 5,
+    "pago": 930417.16
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Ribas do Rio Pardo",
+    "slug": "ribas-do-rio-pardo",
+    "fornecedor": "INSTITUTO EUVALDO LODI",
+    "cnpj": "15411218000106",
+    "empenhos": 48,
+    "pago": 919688.02
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Aquidauana",
+    "slug": "aquidauana",
+    "fornecedor": "R. P. DO AMARAL NETO EIRELI",
+    "cnpj": "06372586000100",
+    "empenhos": 11,
+    "pago": 906434.69
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Costa Rica",
+    "slug": "costa-rica",
+    "fornecedor": "CENTRO DE INTEGRACAO EMPRESA ESCOLA CIEE",
+    "cnpj": "61600839000155",
+    "empenhos": 23,
+    "pago": 845354.69
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Sidrolândia",
+    "slug": "sidrolandia",
+    "fornecedor": "LBM ENGENHARIA EIRELI",
+    "cnpj": "14172539000132",
+    "empenhos": 3,
+    "pago": 802402.02
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Jardim",
+    "slug": "jardim",
+    "fornecedor": "RUBENS ANTONIO GAINO LTDA",
+    "cnpj": "11326507000156",
+    "empenhos": 16,
+    "pago": 780079.23
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Coxim",
+    "slug": "coxim",
+    "fornecedor": "TRAÇADO CONSTRUÇÕES E SERVIÇOS LTDA",
+    "cnpj": "00472805002505",
+    "empenhos": 10,
+    "pago": 739625.57
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Três Lagoas",
+    "slug": "tres-lagoas",
+    "fornecedor": "INSTITUTO AVALIA DE INOVACAO EM AVALIACAO E SELECA",
+    "cnpj": "40417695000126",
+    "empenhos": 4,
+    "pago": 711900.0
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Coxim",
+    "slug": "coxim",
+    "fornecedor": "D. DE OLIVEIRA LOCA.  E SERVIÇOS EIRELI",
+    "cnpj": "16637927000177",
+    "empenhos": 4,
+    "pago": 709434.22
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Ponta Porã",
+    "slug": "ponta-pora",
+    "fornecedor": "AEG ASSESSORAMENTO E CONSUL EMPRESARIAL EIRELI",
+    "cnpj": "05443806000178",
+    "empenhos": 5,
+    "pago": 705227.61
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Iguatemi",
+    "slug": "iguatemi",
+    "fornecedor": "ECOPLEX INDUSTRIA E COMERCIO LTDA",
+    "cnpj": "19867870000190",
+    "empenhos": 3,
+    "pago": 680767.55
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Água Clara",
+    "slug": "agua-clara",
+    "fornecedor": "ECOBROOKS SOLUCOES SUSTENTAVEIS LTDA",
+    "cnpj": "71777700000135",
+    "empenhos": 3,
+    "pago": 650740.88
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Costa Rica",
+    "slug": "costa-rica",
+    "fornecedor": "Cointa-Consórcio Intermunicipal",
+    "cnpj": "02104328000183",
+    "empenhos": 8,
+    "pago": 630659.65
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Ivinhema",
+    "slug": "ivinhema",
+    "fornecedor": "MENDES, VASCONCELOS & NASCIMENTO LTDA",
+    "cnpj": "11518493000172",
+    "empenhos": 5,
+    "pago": 618735.91
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Ivinhema",
+    "slug": "ivinhema",
+    "fornecedor": "INSTITUTO DO CREDITO E CIDADANIA",
+    "cnpj": "07613415000180",
+    "empenhos": 11,
+    "pago": 611233.56
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Eldorado",
+    "slug": "eldorado",
+    "fornecedor": "CONSORCIO INTERMUNICIPAL DE DESENVOLVIMENTO DA REG",
+    "cnpj": "06189978000120",
+    "empenhos": 8,
+    "pago": 592838.73
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Ribas do Rio Pardo",
+    "slug": "ribas-do-rio-pardo",
+    "fornecedor": "CERRADO SUL TRANSPORTE E TURISMO LTDA",
+    "cnpj": "12530068000161",
+    "empenhos": 4,
+    "pago": 542417.19
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Paranaíba",
+    "slug": "paranaiba",
+    "fornecedor": "LBM ENGENHARIA EIRELI",
+    "cnpj": "14172539000132",
+    "empenhos": 12,
+    "pago": 542410.88
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Selvíria",
+    "slug": "selviria",
+    "fornecedor": "NUNES GOLGO SOCIEDADE DE ADVOGADOS",
+    "cnpj": "19320060000110",
+    "empenhos": 5,
+    "pago": 502366.26
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Bonito",
+    "slug": "bonito",
+    "fornecedor": "AEG ASSESSORAMENTO E CONSULTORIA EMPRESA",
+    "cnpj": "05443806000178",
+    "empenhos": 3,
+    "pago": 491838.5
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Costa Rica",
+    "slug": "costa-rica",
+    "fornecedor": "ESTACAO DAS LETRAS LTDA",
+    "cnpj": "58899574000123",
+    "empenhos": 3,
+    "pago": 483793.8
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Água Clara",
+    "slug": "agua-clara",
+    "fornecedor": "IG PRODUCOES ARTISTICAS LTDA",
+    "cnpj": "32709736000120",
+    "empenhos": 6,
+    "pago": 480000.0
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Jardim",
+    "slug": "jardim",
+    "fornecedor": "CONSORCIO INTERMUNICIPAL PARA O DESENVOL",
+    "cnpj": "02715410000144",
+    "empenhos": 6,
+    "pago": 478436.0
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Eldorado",
+    "slug": "eldorado",
+    "fornecedor": "C & R PRODUCOES E EVENTOS LTDA",
+    "cnpj": "13712200000119",
+    "empenhos": 4,
+    "pago": 470000.0
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Coxim",
+    "slug": "coxim",
+    "fornecedor": "PETROMASTTER COM. DE COMBUST.LUB.LTDA",
+    "cnpj": "01485423000101",
+    "empenhos": 34,
+    "pago": 466797.03
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Aquidauana",
+    "slug": "aquidauana",
+    "fornecedor": "COOPERATIVA DOS PRODUTORES RURAIS DA REGIAO DO PUL",
+    "cnpj": "07530947000153",
+    "empenhos": 15,
+    "pago": 456365.96
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Três Lagoas",
+    "slug": "tres-lagoas",
+    "fornecedor": "MKJ - ASSESSORIA CONTÁBIL LTDA",
+    "cnpj": "18180813000176",
+    "empenhos": 3,
+    "pago": 452500.0
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Jardim",
+    "slug": "jardim",
+    "fornecedor": "LUIZ CLAUDIO NETO PALERMO SOCIEDADE INDIVIDUAL DE",
+    "cnpj": "32421031000102",
+    "empenhos": 5,
+    "pago": 449806.08
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Dois Irmãos do Buriti",
+    "slug": "dois-irmaos-do-buriti",
+    "fornecedor": "LUCIANE LOPES DA SILVA",
+    "cnpj": "09440855000108",
+    "empenhos": 80,
+    "pago": 431653.98
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Ponta Porã",
+    "slug": "ponta-pora",
+    "fornecedor": "HORIZON EDITORIAL LTDA",
+    "cnpj": "19357288000184",
+    "empenhos": 3,
+    "pago": 427997.5
    }
-  ],
-  "ressalva": "O pago ao fornecedor pode incluir outros contratos e outros anos — não é o pago deste contrato. Este alerta só aparece onde a coleta de contratos do PNCP está completa e nunca deve ser lido sem esta ressalva."
+  ]
+ },
+ "a8": {
+  "total": 651,
+  "valor": 152084231.27,
+  "itens": [
+   {
+    "ente": "prefeitura",
+    "cidade": "Paranaíba",
+    "slug": "paranaiba",
+    "fornecedor": "TRIBUNAL JUSTIÇA  DE MS - FUNJECC",
+    "cnpj": "03979663000198",
+    "empenhos": 89,
+    "empenhado": 1955071.78,
+    "janelaInicio": "2026-09-18"
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Paraíso das Águas",
+    "slug": "paraiso-das-aguas",
+    "fornecedor": "PESSOAL SECRETARIA MUNICIPAL DE INFRAESTRUTURA RUR",
+    "cnpj": "17361639000103",
+    "empenhos": 87,
+    "empenhado": 1590369.84,
+    "janelaInicio": "2026-08-31"
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Caracol",
+    "slug": "caracol",
+    "fornecedor": "PASEP",
+    "cnpj": "03217924000132",
+    "empenhos": 82,
+    "empenhado": 1537541.05,
+    "janelaInicio": "2026-05-26"
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Nioaque",
+    "slug": "nioaque",
+    "fornecedor": "FOLHA DE PAGAMENTO",
+    "cnpj": "03073699000108",
+    "empenhos": 75,
+    "empenhado": 1533527.05,
+    "janelaInicio": "2026-09-28"
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Rio Negro",
+    "slug": "rio-negro",
+    "fornecedor": "Folha de Pagamento",
+    "cnpj": "03501558000149",
+    "empenhos": 71,
+    "empenhado": 1364080.21,
+    "janelaInicio": "2026-07-27"
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Selvíria",
+    "slug": "selviria",
+    "fornecedor": "FOLHA DE PAGAMENTO GERAL",
+    "cnpj": "99999999999962",
+    "empenhos": 71,
+    "empenhado": 1303366.44,
+    "janelaInicio": "2026-09-30"
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Chapadão do Sul",
+    "slug": "chapadao-do-sul",
+    "fornecedor": "TRIBUNAL DE JUSTIÇA DO ESTADO DE MS",
+    "cnpj": "03979663000198",
+    "empenhos": 62,
+    "empenhado": 1300264.76,
+    "janelaInicio": "2026-11-17"
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Amambai",
+    "slug": "amambai",
+    "fornecedor": "FOLHA DE PAGAMENTO",
+    "cnpj": "03568433000136",
+    "empenhos": 70,
+    "empenhado": 1297963.55,
+    "janelaInicio": "2026-07-27"
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Bonito",
+    "slug": "bonito",
+    "fornecedor": "PREFEITURA MUNICIPAL DE BONITO",
+    "cnpj": "03073673000160",
+    "empenhos": 44,
+    "empenhado": 1212414.62,
+    "janelaInicio": "2026-11-11"
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Paranhos",
+    "slug": "paranhos",
+    "fornecedor": "PASEP.",
+    "cnpj": "01998335000103",
+    "empenhos": 65,
+    "empenhado": 1198957.95,
+    "janelaInicio": "2026-06-29"
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Sete Quedas",
+    "slug": "sete-quedas",
+    "fornecedor": "FOLHA PGTO DE DVS SERVIDORES",
+    "cnpj": "03889011000162",
+    "empenhos": 65,
+    "empenhado": 1172543.16,
+    "janelaInicio": "2026-02-27"
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Ladário",
+    "slug": "ladario",
+    "fornecedor": "CONTROLADORIA GERAL DO MUNICIPIO - FOLHA",
+    "cnpj": "03330453000174",
+    "empenhos": 58,
+    "empenhado": 1113254.95,
+    "janelaInicio": "2026-07-31"
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Camapuã",
+    "slug": "camapua",
+    "fornecedor": "FOLHA DE PAGAMENTO",
+    "cnpj": "03501517000152",
+    "empenhos": 73,
+    "empenhado": 1104095.99,
+    "janelaInicio": "2026-02-26"
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Três Lagoas",
+    "slug": "tres-lagoas",
+    "fornecedor": "MUNICIPIO DE TRES LAGOAS",
+    "cnpj": "03184041000173",
+    "empenhos": 49,
+    "empenhado": 1084551.25,
+    "janelaInicio": "2026-09-28"
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Inocência",
+    "slug": "inocencia",
+    "fornecedor": "MUNICIPIO DE INOCÊNCIA - MS",
+    "cnpj": "03342938000188",
+    "empenhos": 43,
+    "empenhado": 1056680.31,
+    "janelaInicio": "2026-10-27"
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Antônio João",
+    "slug": "antonio-joao",
+    "fornecedor": "DIVERSOS - CONSELHO TUTELAR",
+    "cnpj": "03567930000110",
+    "empenhos": 52,
+    "empenhado": 937047.61,
+    "janelaInicio": "2026-09-28"
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Bela Vista",
+    "slug": "bela-vista",
+    "fornecedor": "F O L H A   D E   P A G A M E N T O",
+    "cnpj": "99999999999962",
+    "empenhos": 52,
+    "empenhado": 920664.88,
+    "janelaInicio": "2026-08-31"
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Bela Vista",
+    "slug": "bela-vista",
+    "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
+    "cnpj": "09179444000100",
+    "empenhos": 50,
+    "empenhado": 905234.67,
+    "janelaInicio": "2026-04-14"
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Paranaíba",
+    "slug": "paranaiba",
+    "fornecedor": "MUNICIPIO DE PARANAIBA",
+    "cnpj": "03343118000100",
+    "empenhos": 41,
+    "empenhado": 862458.95,
+    "janelaInicio": "2026-01-28"
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Sidrolândia",
+    "slug": "sidrolandia",
+    "fornecedor": "PESSOAL CÍVIL EFETIVO COMISSIONADO (RPPS) SEME",
+    "cnpj": "03501574000131",
+    "empenhos": 36,
+    "empenhado": 843820.35,
+    "janelaInicio": "2026-08-04"
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Douradina",
+    "slug": "douradina",
+    "fornecedor": "S.H. INFORMATICA LTDA",
+    "cnpj": "06048539000105",
+    "empenhos": 27,
+    "empenhado": 837718.85,
+    "janelaInicio": "2026-04-30"
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Inocência",
+    "slug": "inocencia",
+    "fornecedor": "S H INFORMATICA LTDA",
+    "cnpj": "06048539000105",
+    "empenhos": 36,
+    "empenhado": 817181.56,
+    "janelaInicio": "2026-08-14"
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Ivinhema",
+    "slug": "ivinhema",
+    "fornecedor": "PREFEITURA MUNICIPAL DE IVINHEMA",
+    "cnpj": "03575875000100",
+    "empenhos": 39,
+    "empenhado": 813570.42,
+    "janelaInicio": "2026-01-29"
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Nova Alvorada do Sul",
+    "slug": "nova-alvorada-do-sul",
+    "fornecedor": "S.H. INFORMÁTICA LTDA",
+    "cnpj": "06048539000105",
+    "empenhos": 27,
+    "empenhado": 804060.77,
+    "janelaInicio": "2026-01-12"
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Aparecida do Taboado",
+    "slug": "aparecida-do-taboado",
+    "fornecedor": "ENERGISA MATO GROSSO DO SUL - DISTRIBUIDORA DE ENE",
+    "cnpj": "15413826000150",
+    "empenhos": 31,
+    "empenhado": 790437.73,
+    "janelaInicio": "2026-01-02"
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Paranaíba",
+    "slug": "paranaiba",
+    "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
+    "cnpj": "09179444000100",
+    "empenhos": 31,
+    "empenhado": 728316.74,
+    "janelaInicio": "2026-08-06"
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Terenos",
+    "slug": "terenos",
+    "fornecedor": "FOLHA DE PAGAMENTO",
+    "cnpj": "03501582000188",
+    "empenhos": 21,
+    "empenhado": 712048.72,
+    "janelaInicio": "2026-08-31"
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Aral Moreira",
+    "slug": "aral-moreira",
+    "fornecedor": "MUNICÍPIO DE ARAL MOREIRA",
+    "cnpj": "03759271000113",
+    "empenhos": 25,
+    "empenhado": 689932.29,
+    "janelaInicio": "2026-11-25"
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Bandeirantes",
+    "slug": "bandeirantes",
+    "fornecedor": "FOLHA DE PAGAMENTO SECRETARIA MUNICIPAL DE ESPORTE E CULTURA",
+    "cnpj": "03501491000142",
+    "empenhos": 25,
+    "empenhado": 689226.68,
+    "janelaInicio": "2026-10-26"
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Paraíso das Águas",
+    "slug": "paraiso-das-aguas",
+    "fornecedor": "INSS - INSTITUTO NACIONAL DO SEGURO SOCIAL",
+    "cnpj": "29979036000140",
+    "empenhos": 36,
+    "empenhado": 677236.63,
+    "janelaInicio": "2026-07-30"
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Ponta Porã",
+    "slug": "ponta-pora",
+    "fornecedor": "PREFEITURA MUNICIPAL DE PONTA PORA",
+    "cnpj": "03434792000109",
+    "empenhos": 26,
+    "empenhado": 670304.62,
+    "janelaInicio": "2026-04-28"
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Aquidauana",
+    "slug": "aquidauana",
+    "fornecedor": "S.H. INFORMATICA LTDA",
+    "cnpj": "06048539000105",
+    "empenhos": 16,
+    "empenhado": 640000.0,
+    "janelaInicio": "2026-05-06"
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "São Gabriel do Oeste",
+    "slug": "sao-gabriel-do-oeste",
+    "fornecedor": "FOLHA DE PAGAMENTO",
+    "cnpj": "15389588000194",
+    "empenhos": 33,
+    "empenhado": 630128.86,
+    "janelaInicio": "2026-09-30"
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Água Clara",
+    "slug": "agua-clara",
+    "fornecedor": "FOLHA DE PAGAMENTO",
+    "cnpj": "03184066000177",
+    "empenhos": 27,
+    "empenhado": 626327.55,
+    "janelaInicio": "2026-01-29"
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Nioaque",
+    "slug": "nioaque",
+    "fornecedor": "CAFURE & GONÇALVES LTDA.",
+    "cnpj": "10983785000113",
+    "empenhos": 20,
+    "empenhado": 613596.85,
+    "janelaInicio": "2026-02-13"
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Nioaque",
+    "slug": "nioaque",
+    "fornecedor": "TRANSPICCOLI TRANSPORTES LTDA - ME",
+    "cnpj": "08394430000147",
+    "empenhos": 20,
+    "empenhado": 589726.56,
+    "janelaInicio": "2026-10-27"
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Três Lagoas",
+    "slug": "tres-lagoas",
+    "fornecedor": "INSTITUTO NACIONAL DO SEGURO SOCIAL",
+    "cnpj": "29979036008982",
+    "empenhos": 19,
+    "empenhado": 575772.6,
+    "janelaInicio": "2026-01-28"
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Três Lagoas",
+    "slug": "tres-lagoas",
+    "fornecedor": "TRIBUNAL DE JUSTIÇA DO ESTADO DE MS",
+    "cnpj": "03979663000198",
+    "empenhos": 38,
+    "empenhado": 572245.94,
+    "janelaInicio": "2026-06-10"
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Aparecida do Taboado",
+    "slug": "aparecida-do-taboado",
+    "fornecedor": "MUNICIPIO DE APARECIDA DO TABOADO",
+    "cnpj": "03563335000106",
+    "empenhos": 24,
+    "empenhado": 555064.46,
+    "janelaInicio": "2026-01-07"
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Bela Vista",
+    "slug": "bela-vista",
+    "fornecedor": "I.N.S.S. INSTITUTO NACION. SEGURO SOCIAL",
+    "cnpj": "29979143017306",
+    "empenhos": 20,
+    "empenhado": 549848.18,
+    "janelaInicio": "2026-08-31"
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Antônio João",
+    "slug": "antonio-joao",
+    "fornecedor": "AUTO POSTO PALOMA LTDA",
+    "cnpj": "01504000000191",
+    "empenhos": 33,
+    "empenhado": 512444.65,
+    "janelaInicio": "2026-11-10"
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Ladário",
+    "slug": "ladario",
+    "fornecedor": "INSTITUTO MUNICIPAL DE PREVIDÊNCIA SOCIAL DE LADÁRIO",
+    "cnpj": "19491264000113",
+    "empenhos": 19,
+    "empenhado": 507937.59,
+    "janelaInicio": "2026-11-25"
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Santa Rita do Pardo",
+    "slug": "santa-rita-do-pardo",
+    "fornecedor": "INSTITUTO NACIONAL DO SEGURO SOCIAL",
+    "cnpj": "29979036000140",
+    "empenhos": 22,
+    "empenhado": 503589.32,
+    "janelaInicio": "2026-05-19"
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Naviraí",
+    "slug": "navirai",
+    "fornecedor": "MUNICIPIO DE NAVIRAI-MS",
+    "cnpj": "03155934000190",
+    "empenhos": 19,
+    "empenhado": 494935.91,
+    "janelaInicio": "2026-07-16"
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Bataguassu",
+    "slug": "bataguassu",
+    "fornecedor": "MUNICIPIO DE BATAGUASSU",
+    "cnpj": "03576220000156",
+    "empenhos": 14,
+    "empenhado": 492459.52,
+    "janelaInicio": "2026-06-10"
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Santa Rita do Pardo",
+    "slug": "santa-rita-do-pardo",
+    "fornecedor": "MAURINO RODRIGUES DE ALMEIDA",
+    "cnpj": "05530372000143",
+    "empenhos": 16,
+    "empenhado": 491035.16,
+    "janelaInicio": "2026-10-13"
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Terenos",
+    "slug": "terenos",
+    "fornecedor": "INSTITUTO DE APOSENTADORIA E PENSÕES DOS SERVIDORES MUNICIPAIS DE TERENOS",
+    "cnpj": "97483499000177",
+    "empenhos": 12,
+    "empenhado": 480239.82,
+    "janelaInicio": "2026-08-31"
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Inocência",
+    "slug": "inocencia",
+    "fornecedor": "FUNDO DO REGIME GERAL DE PREVIDENCIA SOCIAL - INSS",
+    "cnpj": "16727230000197",
+    "empenhos": 20,
+    "empenhado": 478210.38,
+    "janelaInicio": "2026-11-25"
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Sete Quedas",
+    "slug": "sete-quedas",
+    "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
+    "cnpj": "09179444000100",
+    "empenhos": 22,
+    "empenhado": 474175.44,
+    "janelaInicio": "2026-11-04"
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Coxim",
+    "slug": "coxim",
+    "fornecedor": "REGIANE MARIA DE MORAES DE ANDRADE - ME",
+    "cnpj": "11494219000100",
+    "empenhos": 10,
+    "empenhado": 469239.42,
+    "janelaInicio": "2026-02-09"
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Ponta Porã",
+    "slug": "ponta-pora",
+    "fornecedor": "REGINA LIMA PORTELA LTDA",
+    "cnpj": "28807775000192",
+    "empenhos": 13,
+    "empenhado": 467997.63,
+    "janelaInicio": "2026-10-01"
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Bataguassu",
+    "slug": "bataguassu",
+    "fornecedor": "I.N.S.S.",
+    "cnpj": "29979036000140",
+    "empenhos": 16,
+    "empenhado": 453290.67,
+    "janelaInicio": "2026-09-23"
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Costa Rica",
+    "slug": "costa-rica",
+    "fornecedor": "MEM PRODUTOS E VARIEDADES LTDA",
+    "cnpj": "36208680000180",
+    "empenhos": 13,
+    "empenhado": 451815.6,
+    "janelaInicio": "2026-11-09"
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Brasilândia",
+    "slug": "brasilandia",
+    "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
+    "cnpj": "09179444000100",
+    "empenhos": 17,
+    "empenhado": 447577.21,
+    "janelaInicio": "2026-06-03"
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Rochedo",
+    "slug": "rochedo",
+    "fornecedor": "SERVIDORES DIVERSOS - SECRETARIA DE ADMINISTRAÇÃO E FINANÇAS",
+    "cnpj": "03501566000195",
+    "empenhos": 23,
+    "empenhado": 440330.26,
+    "janelaInicio": "2026-01-28"
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Chapadão do Sul",
+    "slug": "chapadao-do-sul",
+    "fornecedor": "MUNICIPIO DE CHAPADAO DO SUL",
+    "cnpj": "24651200000172",
+    "empenhos": 19,
+    "empenhado": 431240.98,
+    "janelaInicio": "2026-04-27"
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Santa Rita do Pardo",
+    "slug": "santa-rita-do-pardo",
+    "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
+    "cnpj": "09179444000100",
+    "empenhos": 17,
+    "empenhado": 427043.47,
+    "janelaInicio": "2026-11-10"
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Bela Vista",
+    "slug": "bela-vista",
+    "fornecedor": "PANTANAL GESTAO E TECNOLOGIA LTDA",
+    "cnpj": "18009871000131",
+    "empenhos": 15,
+    "empenhado": 424079.34,
+    "janelaInicio": "2026-01-12"
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Ponta Porã",
+    "slug": "ponta-pora",
+    "fornecedor": "L R S DISTRIBUIDORA DE ALIMENTOS LTDA",
+    "cnpj": "18933268000141",
+    "empenhos": 10,
+    "empenhado": 421446.71,
+    "janelaInicio": "2026-04-14"
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Bandeirantes",
+    "slug": "bandeirantes",
+    "fornecedor": "INSTITUTO NACIONAL DO SEGURO SOCIAL - INSS",
+    "cnpj": "29979036000140",
+    "empenhos": 27,
+    "empenhado": 417028.22,
+    "janelaInicio": "2026-10-27"
+   }
+  ]
+ },
+ "a10": {
+  "total": 7,
+  "valor": 3309147.9,
+  "cnpjsConsultados": 5090,
+  "itens": [
+   {
+    "ente": "prefeitura",
+    "cidade": "Sidrolândia",
+    "slug": "sidrolandia",
+    "fornecedor": "POLARIS COMERCIO DE ALIMENTOS LTDA",
+    "cnpj": "60947677000163",
+    "abertura": "2025-05-22",
+    "primeiroEmpenho": "2026-02-06",
+    "idadeDias": 260,
+    "pago": 1399625.15
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Paranaíba",
+    "slug": "paranaiba",
+    "fornecedor": "POLARIS COMERCIO DE ALIMENTOS LTDA",
+    "cnpj": "60947677000163",
+    "abertura": "2025-05-22",
+    "primeiroEmpenho": "2026-03-26",
+    "idadeDias": 308,
+    "pago": 844261.25
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Figueirão",
+    "slug": "figueirao",
+    "fornecedor": "CONSORCIO TAQUARI",
+    "cnpj": "59331754000177",
+    "abertura": "2025-02-06",
+    "primeiroEmpenho": "2026-01-30",
+    "idadeDias": 358,
+    "pago": 353633.19
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Nova Alvorada do Sul",
+    "slug": "nova-alvorada-do-sul",
+    "fornecedor": "POLARIS COMERCIO DE ALIMENTOS LTDA",
+    "cnpj": "60947677000163",
+    "abertura": "2025-05-22",
+    "primeiroEmpenho": "2026-03-13",
+    "idadeDias": 295,
+    "pago": 345794.81
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Jardim",
+    "slug": "jardim",
+    "fornecedor": "59.246.614 ROMULO REGIS SILVA SANTOS",
+    "cnpj": "59246614000109",
+    "abertura": "2025-02-03",
+    "primeiroEmpenho": "2026-01-30",
+    "idadeDias": 361,
+    "pago": 140000.0
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Rochedo",
+    "slug": "rochedo",
+    "fornecedor": "AZEVEDO E VILELA INTERMEDIACAO DE NEGOCIOS LTDA",
+    "cnpj": "63033376000112",
+    "abertura": "2025-10-03",
+    "primeiroEmpenho": "2026-04-15",
+    "idadeDias": 194,
+    "pago": 116146.08
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Douradina",
+    "slug": "douradina",
+    "fornecedor": "MERCEARIA ROMA LTDA",
+    "cnpj": "65267972000192",
+    "abertura": "2026-02-23",
+    "primeiroEmpenho": "2026-04-24",
+    "idadeDias": 60,
+    "pago": 109687.42
+   }
+  ]
+ },
+ "a12": {
+  "total": 4,
+  "itens": [
+   {
+    "ente": "prefeitura",
+    "cidade": "Inocência",
+    "slug": "inocencia",
+    "data": "2026-06-02",
+    "fornecedor": "CM INFORMATICA LTDA",
+    "cnpj": "17639260000104",
+    "percentual": 25.0,
+    "empenhado": -73855.04,
+    "descricao": "ANULA-SE PARA EMPENHO DO TERMO ADITIVO 05, PARA O ACRESCIMO DO VALOR DE 25%."
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Inocência",
+    "slug": "inocencia",
+    "data": "2026-04-14",
+    "fornecedor": "INSTAR TECNOLOGIA EM INFORMÁTICA - COMÉRCIO DE EQU",
+    "cnpj": "08225893000185",
+    "percentual": 25.0,
+    "empenhado": -19705.95,
+    "descricao": "ANULA-SE PARA CORREÇÃO DE RESTRIÇÃO NO TCE, ONDE O ADITIVO FOI FEITO COM REAJUSTE DE IPCA E ACRESCIDO DE 25% GERANDO UMA RESTRIÇÃO."
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Jaraguari",
+    "slug": "jaraguari",
+    "data": "2026-10-23",
+    "fornecedor": "SAGA COM. E SERVIÇO. TECN. E INFOR. LTDA",
+    "cnpj": "05870713000120",
+    "percentual": 25.0,
+    "empenhado": 10120.0,
+    "descricao": "Pedido ADITIVO DE 25% (COMBUSTÍVEL) gerado a partir do resultado da Licitação: 001591/23 - Ano Mod.: 2023 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 5 - Mod. Formatada: 5 - Registr"
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Jaraguari",
+    "slug": "jaraguari",
+    "data": "2026-10-23",
+    "fornecedor": "SAGA COM. E SERVIÇO. TECN. E INFOR. LTDA",
+    "cnpj": "05870713000120",
+    "percentual": 25.0,
+    "empenhado": 471256.5,
+    "descricao": "Pedido ADITIVO 25% ( COMBUSTÍVEL)  gerado a partir do resultado da Licitação: 001591/23 - Ano Mod.: 2023 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 5 - Mod. Formatada: 5 - Registro"
+   }
+  ]
  }
 }

@@ -18,6 +18,20 @@ indica irregularidade), sem CPF e sem nome de servidor — fornecedor só pessoa
   A2 pago acima do contrato SÓ com ressalva em destaque e só onde a coleta de contratos
                             está completa: o pago ao fornecedor pode incluir outros
                             contratos e anos — não é o pago deste contrato
+  A7 dispensa repetida      3+ empenhos do mesmo órgão ao mesmo fornecedor com dispensa/
+                            inexigibilidade citada na descrição (citado, não é a
+                            modalidade oficial), somando R$ 50 mil ou mais pagos
+  A8 fracionamento          3+ empenhos do mesmo órgão ao mesmo fornecedor em 30 dias,
+                            cada um entre R$ 5 mil e R$ 60 mil, somando R$ 100 mil ou
+                            mais empenhados (compra recorrente pode explicar)
+  A10 empresa recém-criada  CNPJ aberto há 12 meses ou menos na data do primeiro empenho
+                            do órgão e R$ 100 mil ou mais pagos no ano (só CNPJs já
+                            consultados na Receita; cobertura declarada)
+  A12 aditivo com %         descrição do empenho cita aditivo e percentual de 25% ou
+                            mais (percentual citado no texto, não conferido no contrato)
+
+14/12/2026 (Bloco 3 do plano de excelência aprovado pelo dono): A7, A8, A10 e A12 novos,
+nos mesmos critérios objetivos e linguagem de sinal de atenção.
 
 Gera dados/alertas_contratos_interior.json; a página é /alertas-de-contratos-ms/
 (scripts/gerar_paginas_temas.py). Datas em America/Campo_Grande (scripts/datas_cg.py).
@@ -57,7 +71,9 @@ def orgaos():
 def main():
     pncp = (cd._jload(DADOS / "pncp_entes.json").get("municipios") or {})
     por_cidade = {cd.sa(r.get("cidade")): r for r in pncp.values()}
+    cnpj_cache = cd._jload(DADOS / "cnpj_cache.json") or {}
     a1, a3_cam, a3_pref, a4, a5, a6, a2 = [], [], [], [], [], [], []
+    a7, a8, a10, a12 = [], [], [], []
     cidades_por_cnpj = collections.defaultdict(set)
     nome_por_cnpj = {}
     corte_a1 = (HOJE - timedelta(days=90)).isoformat()
@@ -141,6 +157,57 @@ def main():
                                "fornecedor": cd.sem_cpf(f["nome"]), "cnpj": f["cnpj"],
                                "contratos": len(f["contratos"]),
                                "totalContratos": f["totalContratos"], "pago": f["pago"]})
+        # A7/A8/A10/A12 — por fornecedor (só CNPJ) dentro do órgão
+        por_forn = collections.defaultdict(list)
+        for x in empenhos:
+            doc = _dig(x.get("documento") or x.get("cnpj"))
+            if len(doc) == 14:
+                por_forn[doc].append(x)
+        for doc, xs in por_forn.items():
+            nome = cd.sem_cpf(xs[0].get("fornecedor"))
+            disp = [x for x in xs if "DISPENSA" in cd.sa(x.get("descricao"))
+                    or "INEXIGIBILIDADE" in cd.sa(x.get("descricao"))]
+            if len(disp) >= 3 and sum(x.get("pago") or 0 for x in disp) >= 50_000:
+                a7.append({"ente": ente, "cidade": cidade, "slug": slug, "fornecedor": nome,
+                           "cnpj": doc, "empenhos": len(disp),
+                           "pago": round(sum(x.get("pago") or 0 for x in disp), 2)})
+            # A8: janela de 30 dias com 3+ empenhos de R$ 5–60 mil somando R$ 100 mil+
+            cand = sorted((x for x in xs if 5_000 <= (x.get("empenhado") or 0) <= 60_000
+                           and x.get("data")), key=lambda x: x["data"])
+            melhor = None
+            for i, x in enumerate(cand):
+                ini = date.fromisoformat(x["data"][:10])
+                janela = [y for y in cand[i:] if (date.fromisoformat(y["data"][:10]) - ini).days <= 30]
+                soma = sum(y.get("empenhado") or 0 for y in janela)
+                if len(janela) >= 3 and soma >= 100_000 and (melhor is None or soma > melhor[0]):
+                    melhor = (soma, len(janela), x["data"][:10])
+            if melhor:
+                a8.append({"ente": ente, "cidade": cidade, "slug": slug, "fornecedor": nome,
+                           "cnpj": doc, "empenhos": melhor[1], "empenhado": round(melhor[0], 2),
+                           "janelaInicio": melhor[2]})
+            # A10: CNPJ aberto há ≤12 meses no primeiro empenho e pago ≥ R$ 100 mil no ano
+            reg_cnpj = cnpj_cache.get(doc) or {}
+            abertura = (reg_cnpj.get("abertura") or "")[:10]
+            datas = sorted(x["data"][:10] for x in xs if x.get("data"))
+            pago_total = sum(x.get("pago") or 0 for x in xs)
+            if abertura and datas and pago_total >= 100_000:
+                idade = (date.fromisoformat(datas[0]) - date.fromisoformat(abertura)).days
+                if 0 <= idade <= 365:
+                    a10.append({"ente": ente, "cidade": cidade, "slug": slug, "fornecedor": nome,
+                                "cnpj": doc, "abertura": abertura, "primeiroEmpenho": datas[0],
+                                "idadeDias": idade, "pago": round(pago_total, 2)})
+            # A12: aditivo com percentual citado de 25% ou mais na descrição
+            for x in xs:
+                desc = x.get("descricao") or ""
+                if "ADITIVO" not in cd.sa(desc):
+                    continue
+                pcts = [float(p.replace(",", ".")) for p in
+                        re.findall(r"(\d{1,3}(?:[.,]\d+)?)\s*%", desc)]
+                if pcts and max(pcts) >= 25:
+                    a12.append({"ente": ente, "cidade": cidade, "slug": slug, "data": x.get("data"),
+                                "fornecedor": nome, "cnpj": doc, "percentual": max(pcts),
+                                "empenhado": round(x.get("empenhado") or 0, 2),
+                                "descricao": cd.sem_cpf(desc[:180])})
 
     # A9 — órgão sem contrato no PNCP (todas as cidades, não só as detalhadas)
     a9 = {"prefeituraZero": [], "camaraNaoEncontrada": [], "camaraZero": []}
@@ -166,6 +233,10 @@ def main():
     a5.sort(key=lambda x: -x["percentual"])
     a6.sort(key=lambda x: -x["empenhado"])
     a2.sort(key=lambda x: -(x["pago"] - x["totalContratos"]))
+    a7.sort(key=lambda x: -x["pago"])
+    a8.sort(key=lambda x: -x["empenhado"])
+    a10.sort(key=lambda x: -x["pago"])
+    a12.sort(key=lambda x: -x["percentual"])
     saida = {
         "geradoEm": HOJE.isoformat(), "ano": int(ANO),
         "nota": "Sinais de atenção por critérios objetivos. Nenhum deles indica irregularidade.",
@@ -178,7 +249,11 @@ def main():
             "a5": "maior fornecedor com 15% ou mais do pago em compras, serviços e obras do órgão; ou mesmo CNPJ pago em 4 ou mais cidades",
             "a6": "empenho de R$ 100 mil ou mais emitido até 31/08 do ano e pago igual a zero na coleta (pode ser obra em andamento)",
             "a9": "prefeitura com zero contrato no PNCP; câmara não encontrada no PNCP ou com zero contrato, na consulta registrada",
-            "a2": "pago ao fornecedor no ano acima da soma dos contratos guardados no PNCP, só onde a coleta de contratos está completa — com a ressalva de que o pago pode incluir outros contratos e anos"},
+            "a2": "pago ao fornecedor no ano acima da soma dos contratos guardados no PNCP, só onde a coleta de contratos está completa — com a ressalva de que o pago pode incluir outros contratos e anos",
+            "a7": "3 ou mais empenhos do mesmo órgão ao mesmo fornecedor com dispensa ou inexigibilidade citada na descrição, somando R$ 50 mil ou mais pagos — citado na descrição, não é a modalidade oficial",
+            "a8": "3 ou mais empenhos do mesmo órgão ao mesmo fornecedor em 30 dias, cada um entre R$ 5 mil e R$ 60 mil, somando R$ 100 mil ou mais empenhados — compra recorrente pode explicar",
+            "a10": "empresa aberta há 12 meses ou menos na data do primeiro empenho do órgão, com R$ 100 mil ou mais pagos no ano — só entre os CNPJs já consultados na Receita Federal",
+            "a12": "descrição do empenho cita aditivo e percentual de 25% ou mais — percentual citado no texto, não conferido no contrato original"},
         "a1": {"total": len(a1), "valor": round(sum(x["valor"] for x in a1), 2), "itens": a1[:60]},
         "a3camara": {"total": len(a3_cam), "valor": round(sum(x["valor"] for x in a3_cam), 2),
                      "itens": a3_cam[:60]},
@@ -195,6 +270,11 @@ def main():
                "ressalva": "O pago ao fornecedor pode incluir outros contratos e outros anos — "
                            "não é o pago deste contrato. Este alerta só aparece onde a coleta de "
                            "contratos do PNCP está completa e nunca deve ser lido sem esta ressalva."},
+        "a7": {"total": len(a7), "valor": round(sum(x["pago"] for x in a7), 2), "itens": a7[:60]},
+        "a8": {"total": len(a8), "valor": round(sum(x["empenhado"] for x in a8), 2), "itens": a8[:60]},
+        "a10": {"total": len(a10), "valor": round(sum(x["pago"] for x in a10), 2),
+                "cnpjsConsultados": len(cnpj_cache), "itens": a10[:60]},
+        "a12": {"total": len(a12), "itens": a12[:60]},
     }
     (DADOS / "alertas_contratos_interior.json").write_text(
         json.dumps(saida, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -202,7 +282,8 @@ def main():
           f"A3 prefeitura {saida['a3prefeitura']['empenhos']} empenhos, A4 {saida['a4']['empenhos']}, "
           f"A5 {len(a5)} órgãos + {len(recorrentes)} recorrentes, A6 {len(a6)}, "
           f"A9 pref {len(a9['prefeituraZero'])} / câm não encontrada {len(a9['camaraNaoEncontrada'])} "
-          f"/ câm zero {len(a9['camaraZero'])}, A2 {len(a2)} (com ressalva)")
+          f"/ câm zero {len(a9['camaraZero'])}, A2 {len(a2)} (com ressalva), "
+          f"A7 {len(a7)}, A8 {len(a8)}, A10 {len(a10)}, A12 {len(a12)}")
 
 
 if __name__ == "__main__":
