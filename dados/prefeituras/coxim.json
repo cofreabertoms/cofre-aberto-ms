@@ -1,18 +1,18 @@
 {
  "cidade": "Coxim",
  "ibge": "5003306",
- "ultimaAtualizacao": "2026-12-13T00:40:10",
+ "ultimaAtualizacao": "2026-12-14T00:40:17",
  "sistema": "Fiorilli SCPI",
- "fonte": "Portal de transparência da prefeitura (Fiorilli, pmcoxim.rcmsuporte.com.br:8079) — Dados Abertos (VersaoJson) — 2026-12-13",
+ "fonte": "Portal de transparência da prefeitura (Fiorilli, pmcoxim.rcmsuporte.com.br:8079) — Dados Abertos (VersaoJson) — 2026-12-14",
  "portalOficial": "https://coxim.ms.gov.br/",
  "codigoEntidade": "2",
  "entidadeNosRegistros": [
   "Prefeitura Municipal de Coxim"
  ],
  "despesas": {
-  "totalEmpenhado": 95309700.59,
-  "totalLiquidado": 89128351.62,
-  "totalPago": 82770989.92,
+  "totalEmpenhado": 95436614.87,
+  "totalLiquidado": 89378480.12,
+  "totalPago": 83052718.6,
   "empenhos": 1995,
   "empenhadoPorNaturezaMes": {
    "319004": {
@@ -35,7 +35,7 @@
     "08": -33524.14,
     "09": 259342.44,
     "10": -10000.0,
-    "11": -94000.0
+    "11": 34914.28
    },
    "319091": {
     "01": 798.32,
@@ -145,7 +145,7 @@
     "08": 306492.16,
     "09": 1158342.59,
     "10": 1258730.98,
-    "11": 1118519.38,
+    "11": 1116519.38,
     "12": -48658.08
    },
    "339040": {
@@ -1136,6 +1136,17 @@
    },
    {
     "data": "2026-11-30",
+    "empenho": "1683",
+    "natureza": "319013",
+    "fornecedor": "INSS -INSTITUTO NACIONAL DO SEGURO SOCIA",
+    "documento": "29.979.036/0001-40",
+    "empenhado": 128914.28,
+    "liquidado": 128914.28,
+    "pago": 128914.28,
+    "descricao": "INSS"
+   },
+   {
+    "data": "2026-11-30",
     "empenho": "1681",
     "natureza": "339091",
     "fornecedor": "TRIBUNAL DE JUSTICA DE MS",
@@ -1881,17 +1892,6 @@
     "liquidado": 2616.07,
     "pago": 2616.07,
     "descricao": "EMPENHO ESTIMADO ENERGISA/OBRAS."
-   },
-   {
-    "data": "2026-11-23",
-    "empenho": "1683",
-    "natureza": "339039",
-    "fornecedor": "SANESUL - EMPRESA DE SANEAMENTO DE M.S.",
-    "documento": "03.982.931/0001-20",
-    "empenhado": 2000.0,
-    "liquidado": 0.0,
-    "pago": 0.0,
-    "descricao": "EMPENHO ESTIMADO PARA SANESUL/OBRAS."
    },
    {
     "data": "2026-11-23",
@@ -6223,8 +6223,8 @@
     "fornecedor": "PREVIDENCIA MUNICIPAL",
     "documento": "04.942.949/0001-61",
     "empenhado": 278800.0,
-    "liquidado": 218471.38,
-    "pago": 218471.38,
+    "liquidado": 247739.97,
+    "pago": 247739.97,
     "descricao": "IMPC PATRONAL - GESTÃO E GABINETE"
    },
    {
@@ -21326,8 +21326,8 @@
     "fornecedor": "INSS -INSTITUTO NACIONAL DO SEGURO SOCIA",
     "documento": "29.979.036/0001-40",
     "empenhado": 118663.48,
-    "liquidado": 114059.7,
-    "pago": 114059.7,
+    "liquidado": 118663.48,
+    "pago": 118663.48,
     "descricao": "ESTIMATIVA PATRONAL INSS"
    },
    {
@@ -21348,8 +21348,8 @@
     "fornecedor": "INSS -INSTITUTO NACIONAL DO SEGURO SOCIA",
     "documento": "29.979.036/0001-40",
     "empenhado": 212000.0,
-    "liquidado": 194137.63,
-    "pago": 194137.63,
+    "liquidado": 207808.93,
+    "pago": 207808.93,
     "descricao": "REF INSS PATRONAL ESTIMATIVA - PRÉ ESCOLA."
    },
    {
@@ -21370,8 +21370,8 @@
     "fornecedor": "INSS -INSTITUTO NACIONAL DO SEGURO SOCIA",
     "documento": "29.979.036/0001-40",
     "empenhado": 610000.0,
-    "liquidado": 536329.45,
-    "pago": 536329.45,
+    "liquidado": 610000.0,
+    "pago": 610000.0,
     "descricao": "REF INSS PATRONAL ESTIMATIVA - CRECHE"
    },
    {
@@ -21690,7 +21690,7 @@
     "documento": "29.979.036/0001-40",
     "empenhado": 97187.3,
     "liquidado": 96470.41,
-    "pago": 64870.23,
+    "pago": 96470.41,
     "descricao": "INSS PARTE PATRONAL ESTIMATIVA"
    },
    {
@@ -23310,7 +23310,7 @@
  "outrasEntidadesExecutivo": {
   "3": {
    "nome": "FUNDO MUNICIPAL DE ASSISTÊNCIA SOCIAL",
-   "empenhos": 645,
+   "empenhos": 646,
    "empenhadoPorNaturezaMes": {
     "319011": {
      "01": 6221000.0,
@@ -23326,7 +23326,8 @@
      "07": 35231.89,
      "09": 35784.24,
      "10": 35018.17,
-     "11": 13780.68
+     "11": 13780.68,
+     "12": 16840.09
     },
     "319113": {
      "01": 800000.0,

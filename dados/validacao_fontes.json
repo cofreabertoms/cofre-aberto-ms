@@ -1,9 +1,9 @@
 {
- "geradoEm": "2026-12-13T13:12:38",
+ "geradoEm": "2026-12-14T01:17:09",
  "fontes": {
   "governo-ms": {
    "resultado": "confere",
-   "em": "2026-12-13T01:06:55",
+   "em": "2026-12-14T01:17:09",
    "metodo": "consulta nova ao portal do Estado (mesmo período da coleta): valor pago de cada órgão e totais do ano",
    "fonteUrl": "https://www.transparencia.ms.gov.br/",
    "conferidos": 68,
@@ -23,8 +23,8 @@
     },
     {
      "item": "270901 FUNDO ESPECIAL DE SAUDE DE MS",
-     "site": 2334227876.79,
-     "fonte": 2334227876.79,
+     "site": 2334176633.61,
+     "fonte": 2334176633.61,
      "diferenca": 0.0
     },
     {
@@ -35,8 +35,8 @@
     },
     {
      "item": "310101 SECRETARIA DE ESTADO DE JUST.SEGUR.PUBLICA",
-     "site": 2084274125.19,
-     "fonte": 2084274125.19,
+     "site": 2084271475.19,
+     "fonte": 2084271475.19,
      "diferenca": 0.0
     },
     {
@@ -71,8 +71,8 @@
     },
     {
      "item": "810101 SECRETARIA DE ESTADO DE DIREITOS HUMANOS E ASSISTÊ",
-     "site": 415654830.47,
-     "fonte": 415654830.47,
+     "site": 415653030.47,
+     "fonte": 415653030.47,
      "diferenca": 0.0
     },
     {
@@ -215,8 +215,8 @@
     },
     {
      "item": "330901 FUNDO ESP P APERF DESENV ATIV DEFENSORIA PUB",
-     "site": 30323704.27,
-     "fonte": 30323704.27,
+     "site": 30140537.35,
+     "fonte": 30140537.35,
      "diferenca": 0.0
     },
     {
@@ -407,8 +407,8 @@
     },
     {
      "item": "TOTAL pago",
-     "site": 23984177734.58,
-     "fonte": 23984177734.58,
+     "site": 23983938874.48,
+     "fonte": 23983938874.48,
      "diferenca": 0.0
     },
     {
@@ -423,7 +423,7 @@
    "granularidade": "unidade",
    "unidade": "órgão (total pago no ano)",
    "unidadesBase": 68,
-   "registrosBase": 25144,
+   "registrosBase": 25143,
    "selecao": "todos os órgãos publicados + totais do ano",
    "responsavel": "validar_fontes.py — conferência automática do robô diário (consulta própria à fonte, independente da coleta)",
    "metodologia": "ICP 2.0",
@@ -498,13 +498,13 @@
     "TOTAL empenhado",
     "TOTAL pago"
    ],
-   "registrosAbrangidos": 25144,
-   "coletaRunId": "49067496329",
-   "duracaoSeg": 4
+   "registrosAbrangidos": 25143,
+   "coletaRunId": "49213552417",
+   "duracaoSeg": 3
   },
   "deputados-estaduais": {
    "resultado": "confere",
-   "em": "2026-12-13T01:06:55",
+   "em": "2026-12-14T01:17:09",
    "metodo": "portal da ALEMS (/ceap/data): total do ano de cada deputado",
    "fonteUrl": "https://transparencia2.al.ms.gov.br/ceap",
    "conferidos": 25,
@@ -699,12 +699,12 @@
     "Zé Teixeira"
    ],
    "registrosAbrangidos": 6163,
-   "coletaRunId": "49067496329",
+   "coletaRunId": "49213552417",
    "duracaoSeg": 2
   },
   "senadores": {
    "resultado": "confere",
-   "em": "2026-12-13T01:06:55",
+   "em": "2026-12-14T01:17:09",
    "metodo": "dados abertos do Senado (despesas_ceaps): soma do ano de cada senador de MS e cada reembolso",
    "fonteUrl": "https://adm.senado.gov.br/adm-dadosabertos/",
    "conferidos": 3,
@@ -763,7 +763,7 @@
    },
    "naoAchadosNaFonte": 0,
    "casadosHoje": 538,
-   "coletaRunId": "49067496329",
+   "coletaRunId": "49213552417",
    "duracaoSeg": 5
   },
   "deputados": {
@@ -967,7 +967,7 @@
   },
   "arrecadacao": {
    "resultado": "confere",
-   "em": "2026-12-13T01:06:55",
+   "em": "2026-12-14T01:17:09",
    "metodo": "Siconfi RREO Anexo 3 (2026/5º bim, 2025/6º bim): ICMS mês a mês",
    "fonteUrl": "https://siconfi.tesouro.gov.br/",
    "conferidos": 22,
@@ -1143,8 +1143,8 @@
    "registrosAbrangidos": 22,
    "registrosConferidosUmAUm": 22,
    "registrosPorTotais": 0,
-   "coletaRunId": "49067496329",
-   "duracaoSeg": 2
+   "coletaRunId": "49213552417",
+   "duracaoSeg": 3
   },
   "supersalarios": {
    "resultado": "confere",
@@ -2231,10 +2231,10 @@
    },
    "coletaRunId": "48931708916",
    "duracaoSeg": 106,
-   "ultimaTentativa": "2026-12-13T01:06:55",
+   "ultimaTentativa": "2026-12-14T01:17:09",
    "ultimaTentativaResultado": "não conferida nesta coleta (tempo esgotado: teto da base, 180 s)",
-   "coletasSemConferencia": 1,
-   "duracaoUltimaTentativaSeg": 209
+   "coletasSemConferencia": 2,
+   "duracaoUltimaTentativaSeg": 246
   },
   "shows": {
    "resultado": "confere",
@@ -3684,7 +3684,7 @@
   },
   "votacoes": {
    "resultado": "confere",
-   "em": "2026-12-13T01:06:55",
+   "em": "2026-12-14T01:17:09",
    "metodo": "API da Câmara (/votacoes/{id}/votos): todas as votações nominais do ano; item = voto de um deputado de MS (100 = igual ao site, 0 = diferente)",
    "fonteUrl": "https://dadosabertos.camara.leg.br/",
    "conferidos": 1288,
@@ -4587,12 +4587,12 @@
    "registrosAbrangidos": 161,
    "registrosConferidosUmAUm": 161,
    "registrosPorTotais": 0,
-   "coletaRunId": "49067496329",
-   "duracaoSeg": 50
+   "coletaRunId": "49213552417",
+   "duracaoSeg": 52
   },
   "producao": {
    "resultado": "confere",
-   "em": "2026-12-13T01:06:55",
+   "em": "2026-12-14T01:17:09",
    "metodo": "Câmara (/proposicoes, filtro de tipo na API) e Senado (/processo do autor): nº de projetos de cada parlamentar de MS desde 01/02/2023",
    "fonteUrl": "https://dadosabertos.camara.leg.br/",
    "conferidos": 11,
@@ -4739,12 +4739,12 @@
    },
    "naoAchadosNaFonte": 0,
    "casadosHoje": 1124,
-   "coletaRunId": "49067496329",
-   "duracaoSeg": 14
+   "coletaRunId": "49213552417",
+   "duracaoSeg": 18
   },
   "judiciario": {
    "resultado": "confere",
-   "em": "2026-12-13T01:06:55",
+   "em": "2026-12-14T01:17:09",
    "metodo": "DadosJusBr (contracheques do TJMS enviados ao CNJ, 09/2026): nº de magistrados ativos e soma do subsídio",
    "fonteUrl": "https://dadosjusbr.org/",
    "conferidos": 2,
@@ -4778,12 +4778,12 @@
     "soma do subsídio"
    ],
    "registrosAbrangidos": 227,
-   "coletaRunId": "49067496329",
+   "coletaRunId": "49213552417",
    "duracaoSeg": 0
   },
   "entidades": {
    "resultado": "confere",
-   "em": "2026-12-13T01:06:55",
+   "em": "2026-12-14T01:17:09",
    "metodo": "cadastro CNPJ (minhareceita.org): todas as entidades; item = abertura, município ou situação cadastral (100 = igual ao site, 0 = diferente)",
    "fonteUrl": "https://minhareceita.org/",
    "conferidos": 2940,
@@ -7495,15 +7495,15 @@
     "44056192000123",
     "70366828000143"
    ],
-   "coletaRunId": "49067496329",
-   "duracaoSeg": 53
+   "coletaRunId": "49213552417",
+   "duracaoSeg": 90
   },
   "obras": {
    "resultado": "confere",
-   "em": "2026-12-13T01:06:55",
+   "em": "2026-12-14T01:17:09",
    "metodo": "portal do Estado (contratos de obras, ContratosEkronos): reconsulta de todas as obras do site; item = valor, situação, empresa, datas, % executado e dias aditados/paralisados (100 = igual, 0 = diferente)",
    "fonteUrl": "https://www.transparencia.ms.gov.br/",
-   "conferidos": 2259,
+   "conferidos": 2250,
    "divergentes": [],
    "comparados": [
     {
@@ -7718,60 +7718,6 @@
     },
     {
      "item": "042/2022|57/008.444/2021|02011044000142 · diasParalisados",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "063/2025|79/018.065/2024|07095509000104 · valor",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "063/2025|79/018.065/2024|07095509000104 · situacao",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "063/2025|79/018.065/2024|07095509000104 · cnpj",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "063/2025|79/018.065/2024|07095509000104 · fornecedor",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "063/2025|79/018.065/2024|07095509000104 · inicio",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "063/2025|79/018.065/2024|07095509000104 · fim",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "063/2025|79/018.065/2024|07095509000104 · executado",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "063/2025|79/018.065/2024|07095509000104 · diasAditados",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "063/2025|79/018.065/2024|07095509000104 · diasParalisados",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
@@ -8225,18 +8171,72 @@
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
+    },
+    {
+     "item": "102/2021|57/101.339/2020|19758842000135 · fornecedor",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "102/2021|57/101.339/2020|19758842000135 · inicio",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "102/2021|57/101.339/2020|19758842000135 · fim",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "102/2021|57/101.339/2020|19758842000135 · executado",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "102/2021|57/101.339/2020|19758842000135 · diasAditados",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "102/2021|57/101.339/2020|19758842000135 · diasParalisados",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "274/2022|57/009.206/2021|04326648000103 · valor",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "274/2022|57/009.206/2021|04326648000103 · situacao",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "274/2022|57/009.206/2021|04326648000103 · cnpj",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
     }
    ],
    "naoObtidos": 0,
    "nota": "",
    "granularidade": "registro",
    "unidade": "obra (contrato)",
-   "unidadesBase": 251,
-   "registrosBase": 251,
+   "unidadesBase": 250,
+   "registrosBase": 250,
    "selecao": "todas as obras da base (reconsulta total)",
    "responsavel": "validar_fontes.py — conferência automática do robô diário (consulta própria à fonte, independente da coleta)",
    "metodologia": "ICP 2.0",
-   "unidadesConferidas": 251,
+   "unidadesConferidas": 250,
    "idsConferidos": [
     "001/2024/SEILOG|79/007.517/2023|09493058000199",
     "001/2025/SEILOG|79/010.167/2024|18418424000136",
@@ -8428,7 +8428,6 @@
     "113/2021|57/004.588/2021|07725339000102",
     "113/2025|79/004.849/2025|59598029000160",
     "113/2026|79/003.204/2026|24610826000130",
-    "114/2025|79/004.235/2025|01557107000106",
     "114/2026|79/003.564/2026|36810042000135",
     "115/2021|57/004.001/2021|24617458000152",
     "115/2025|79/000.751/2025|23191400000127",
@@ -8490,7 +8489,7 @@
     "CONCESSÃO SES 001/2026|27/009.945/2025|65330274000194",
     "EX 007/2023 - SEILOG|79/002.650/2023|05684254000190"
    ],
-   "registrosAbrangidos": 251,
+   "registrosAbrangidos": 250,
    "hashes": {
     "001/2024/SEILOG|79/007.517/2023|09493058000199": "02bef50c6070",
     "001/2025/SEILOG|79/010.167/2024|18418424000136": "b2f28222b9af",
@@ -8605,7 +8604,7 @@
     "061/2026|27/007.383/2024|03492162000182": "866070cb7a50",
     "062/2025|79/003.137/2025|79986949000162": "196cfcb31060",
     "062/2026|79/004.863/2025|65342843000111": "18665abefed1",
-    "063/2025|79/018.065/2024|07095509000104": "d2d52f4ae7a6",
+    "063/2025|79/018.065/2024|07095509000104": "01ce14a5fbe8",
     "063/2026|27/038.253/2025|20501854000169": "e6367b5562b0",
     "064/2025|79/015.278/2024|02947216000194": "774dbaf96a24",
     "064/2026|27/014.834/2025|74019472000122": "645d6545fa7b",
@@ -8682,7 +8681,6 @@
     "113/2021|57/004.588/2021|07725339000102": "0324cf6cc617",
     "113/2025|79/004.849/2025|59598029000160": "62805107127d",
     "113/2026|79/003.204/2026|24610826000130": "865e54908631",
-    "114/2025|79/004.235/2025|01557107000106": "5641c9f6125e",
     "114/2026|79/003.564/2026|36810042000135": "4ebf725f645a",
     "115/2021|57/004.001/2021|24617458000152": "b664b109237d",
     "115/2025|79/000.751/2025|23191400000127": "1d27c0ec2083",
@@ -8744,15 +8742,15 @@
     "CONCESSÃO SES 001/2026|27/009.945/2025|65330274000194": "5263e4e03845",
     "EX 007/2023 - SEILOG|79/002.650/2023|05684254000190": "a44f9e216a63"
    },
-   "registrosConferidosUmAUm": 251,
+   "registrosConferidosUmAUm": 250,
    "registrosPorTotais": 0,
    "independencia": "reconsulta na mesma fonte (portal do Estado) — confirma a leitura, não é fonte independente",
-   "coletaRunId": "49067496329",
-   "duracaoSeg": 77
+   "coletaRunId": "49213552417",
+   "duracaoSeg": 74
   },
   "publicidade": {
    "resultado": "confere",
-   "em": "2026-12-13T01:06:55",
+   "em": "2026-12-14T01:17:09",
    "metodo": "portal do Estado (pagamentos do ano por credor) e SIG-Transparência da Prefeitura (empenhos de publicidade): pago e empenhado de cada agência no Estado; empenhado de cada empenho na Prefeitura",
    "fonteUrl": "https://www.transparencia.ms.gov.br/",
    "conferidos": 40,
@@ -9038,12 +9036,12 @@
     "SIG-Transparência da Prefeitura de Campo Grande"
    ],
    "independencia": "reconsulta na mesma fonte (portal do Estado e SIG da Prefeitura) — confirma a leitura, não é fonte independente",
-   "coletaRunId": "49067496329",
-   "duracaoSeg": 9
+   "coletaRunId": "49213552417",
+   "duracaoSeg": 16
   },
   "eleicoes": {
    "resultado": "confere",
-   "em": "2026-12-13T01:06:55",
+   "em": "2026-12-14T01:17:09",
    "metodo": "DivulgaCand do TSE: cada eleito de MS em 2026 — nome completo, partido, cargo, situação e total de bens (100 = igual, 0 = diferente)",
    "fonteUrl": "https://divulgacandcontas.tse.jus.br/",
    "conferidos": 175,
@@ -9865,8 +9863,8 @@
     }
    },
    "independencia": "DivulgaCand do TSE: outro serviço do mesmo órgão (a coleta usa os arquivos de dados abertos do TSE) — confirma os dados da candidatura, não é fonte independente do TSE",
-   "coletaRunId": "49067496329",
-   "duracaoSeg": 12
+   "coletaRunId": "49213552417",
+   "duracaoSeg": 14
   },
   "emendas": {
    "resultado": "diverge",
@@ -10622,7 +10620,7 @@
   },
   "contratos-cg": {
    "resultado": "confere",
-   "em": "2026-12-13T01:06:55",
+   "em": "2026-12-14T01:17:09",
    "metodo": "SIG-Transparência da Prefeitura (consulta de contratos do ano): contrato a contrato — valor, situação, fornecedor e objeto (100 = igual, 0 = diferente)",
    "fonteUrl": "https://sig-transparencia.campogrande.ms.gov.br/contratos/consulta",
    "conferidos": 1536,
@@ -12135,8 +12133,8 @@
    "registrosConferidosUmAUm": 384,
    "registrosPorTotais": 0,
    "independencia": "reconsulta na mesma fonte (SIG-Transparência da Prefeitura) — confirma a leitura, não é fonte independente",
-   "coletaRunId": "49067496329",
-   "duracaoSeg": 38
+   "coletaRunId": "49213552417",
+   "duracaoSeg": 2
   }
  }
 }
