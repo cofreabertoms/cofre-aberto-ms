@@ -1,5 +1,5 @@
 {
- "_doc": "Portais Quality Sistemas (web.qualitysistemas.com.br) com a entidade confirmada pelo nome, cidade e UF que a própria API devolve (/api/v1/despesas/<slug>), em 14/12/2026. A API exige a sessão pública da página do portal (sem login). Coleta de câmara ligada em Terenos, Antônio João, Bandeirantes, Camapuã, Caracol, Figueirão, Ladário, Rio Negro e Rochedo. Miranda confirmada mas sem empenhos de 2026 na pesquisa em 14/12/2026 (idem Angélica, Aparecida do Taboado, Dois Irmãos do Buriti e Porto Murtinho: portal existe, despesas vazias).",
+ "_doc": "Portais Quality Sistemas (web.qualitysistemas.com.br) com a entidade confirmada pelo nome, cidade e UF que a própria API devolve (/api/v1/despesas/<slug>), em 14/12/2026. A API exige a sessão pública da página do portal (sem login). Coleta de câmara ligada em Terenos, Antônio João, Bandeirantes, Camapuã, Caracol, Figueirão, Ladário, Rio Negro, Rochedo, Nioaque e Corguinho. Em 14/12/2026 à noite o dono aprovou publicar folha e contratos das câmaras cuja pesquisa de despesas devolve 0 empenhos de 2026, com as despesas \"não verificado\" e o motivo: Angélica, Aparecida do Taboado, Dois Irmãos do Buriti, Miranda e Porto Murtinho (entidade, cidade e UF=MS conferidos na API na mesma data; folha e contratos respondem nas cinco).",
  "portais": [
   {
    "cidade": "Terenos",
@@ -21,6 +21,7 @@
   },
   {
    "cidade": "Miranda",
+   "coletar": true,
    "ibge": "5005608",
    "idEntidade": 24,
    "nomeConfirmado": "CAMARA MUNICIPAL DE MIRANDA",
@@ -28,179 +29,211 @@
    "tipo": "camara"
   },
   {
-   "tipo": "camara",
    "cidade": "Bandeirantes",
+   "coletar": true,
    "ibge": "5001508",
-   "slug": "camara_municipal_de_bandeirantes",
    "idEntidade": 23,
    "nomeConfirmado": "CAMARA MUNICIPAL DE BANDEIRANTES",
-   "coletar": true
+   "slug": "camara_municipal_de_bandeirantes",
+   "tipo": "camara"
   },
   {
-   "tipo": "camara",
    "cidade": "Camapuã",
+   "coletar": true,
    "ibge": "5002605",
-   "slug": "camara_municipal_de_camapua",
    "idEntidade": 187,
    "nomeConfirmado": "CAMARA MUNICIPAL DE CAMAPUA",
-   "coletar": true
+   "slug": "camara_municipal_de_camapua",
+   "tipo": "camara"
   },
   {
-   "tipo": "camara",
    "cidade": "Caracol",
+   "coletar": true,
    "ibge": "5002803",
-   "slug": "camara_municipal_de_caracol",
    "idEntidade": 15,
    "nomeConfirmado": "CAMARA MUNICIPAL DE CARACOL",
-   "coletar": true
+   "slug": "camara_municipal_de_caracol",
+   "tipo": "camara"
   },
   {
-   "tipo": "camara",
    "cidade": "Figueirão",
+   "coletar": true,
    "ibge": "5003900",
-   "slug": "camara_municipal_de_figueirao",
    "idEntidade": 16,
    "nomeConfirmado": "CAMARA MUNICIPAL DE FIGUEIRÃO",
-   "coletar": true
+   "slug": "camara_municipal_de_figueirao",
+   "tipo": "camara"
   },
   {
-   "tipo": "camara",
    "cidade": "Ladário",
+   "coletar": true,
    "ibge": "5005202",
-   "slug": "camara_municipal_de_ladario",
    "idEntidade": 17,
    "nomeConfirmado": "CAMARA MUNICIPAL DE LADARIO",
-   "coletar": true
+   "slug": "camara_municipal_de_ladario",
+   "tipo": "camara"
   },
   {
-   "tipo": "camara",
    "cidade": "Rio Negro",
+   "coletar": true,
    "ibge": "5007307",
-   "slug": "camara_municipal_de_rio_negro",
    "idEntidade": 21,
    "nomeConfirmado": "CAMARA MUNICIPAL DE RIO NEGRO",
-   "coletar": true
+   "slug": "camara_municipal_de_rio_negro",
+   "tipo": "camara"
   },
   {
-   "tipo": "camara",
    "cidade": "Rochedo",
+   "coletar": true,
    "ibge": "5007505",
-   "slug": "camara_municipal_de_rochedo",
    "idEntidade": 183,
    "nomeConfirmado": "CAMARA MUNICIPAL DE ROCHEDO",
-   "coletar": true
+   "slug": "camara_municipal_de_rochedo",
+   "tipo": "camara"
   },
   {
-   "tipo": "prefeitura",
    "cidade": "Terenos",
+   "coletar": true,
    "ibge": "5008008",
-   "slug": "prefeitura_municipal_de_terenos",
    "idEntidade": 10,
    "nomeConfirmado": "PREFEITURA MUNICIPAL DE TERENOS",
-   "coletar": true
+   "slug": "prefeitura_municipal_de_terenos",
+   "tipo": "prefeitura"
   },
   {
-   "tipo": "prefeitura",
    "cidade": "Antônio João",
+   "coletar": true,
    "ibge": "5000906",
-   "slug": "prefeitura_municipal_de_antonio_joao",
    "idEntidade": 100,
    "nomeConfirmado": "PREFEITURA MUNICIPAL DE ANTONIO JOÃO",
-   "coletar": true
+   "slug": "prefeitura_municipal_de_antonio_joao",
+   "tipo": "prefeitura"
   },
   {
-   "tipo": "prefeitura",
    "cidade": "Bandeirantes",
+   "coletar": true,
    "ibge": "5001508",
-   "slug": "prefeitura_municipal_de_bandeirantes",
    "idEntidade": 255,
    "nomeConfirmado": "PREFEITURA MUNICIPAL DE BANDEIRANTES",
-   "coletar": true
+   "slug": "prefeitura_municipal_de_bandeirantes",
+   "tipo": "prefeitura"
   },
   {
-   "tipo": "prefeitura",
    "cidade": "Corguinho",
+   "coletar": true,
    "ibge": "5003108",
-   "slug": "prefeitura_municipal_de_corguinho",
    "idEntidade": 4,
    "nomeConfirmado": "PREFEITURA MUNICIPAL DE CORGUINHO",
-   "coletar": true
+   "slug": "prefeitura_municipal_de_corguinho",
+   "tipo": "prefeitura"
   },
   {
-   "tipo": "prefeitura",
    "cidade": "Figueirão",
+   "coletar": true,
    "ibge": "5003900",
-   "slug": "prefeitura_municipal_de_figueirao",
    "idEntidade": 5,
    "nomeConfirmado": "PREFEITURA MUNICIPAL DE FIGUEIRÃO",
-   "coletar": true
+   "slug": "prefeitura_municipal_de_figueirao",
+   "tipo": "prefeitura"
   },
   {
-   "tipo": "prefeitura",
    "cidade": "Nioaque",
+   "coletar": true,
    "ibge": "5005806",
-   "slug": "prefeitura_municipal_de_nioaque",
    "idEntidade": 257,
    "nomeConfirmado": "PREFEITURA MUNICIPAL DE NIOAQUE",
-   "coletar": true
+   "slug": "prefeitura_municipal_de_nioaque",
+   "tipo": "prefeitura"
   },
   {
-   "tipo": "prefeitura",
    "cidade": "Rio Negro",
+   "coletar": true,
    "ibge": "5007307",
-   "slug": "prefeitura_municipal_de_rio_negro",
    "idEntidade": 8,
    "nomeConfirmado": "PREFEITURA MUNICIPAL DE RIO NEGRO",
-   "coletar": true
+   "slug": "prefeitura_municipal_de_rio_negro",
+   "tipo": "prefeitura"
   },
   {
-   "tipo": "prefeitura",
    "cidade": "Rochedo",
+   "coletar": true,
    "ibge": "5007505",
-   "slug": "prefeitura_municipal_de_rochedo",
    "idEntidade": 259,
    "nomeConfirmado": "PREFEITURA MUNICIPAL DE ROCHEDO",
-   "coletar": true
+   "slug": "prefeitura_municipal_de_rochedo",
+   "tipo": "prefeitura"
   },
   {
-   "tipo": "prefeitura",
    "cidade": "Ladário",
+   "coletar": true,
    "ibge": "5005202",
-   "slug": "municipio_de_ladario",
    "nomeConfirmado": "MUNICIPIO DE LADARIO",
-   "coletar": true
+   "slug": "municipio_de_ladario",
+   "tipo": "prefeitura"
   },
   {
-   "tipo": "prefeitura",
    "cidade": "Camapuã",
+   "coletar": true,
    "ibge": "5002605",
-   "slug": "municipio_de_camapua",
    "nomeConfirmado": "MUNICIPIO DE CAMAPUA",
-   "coletar": true
+   "slug": "municipio_de_camapua",
+   "tipo": "prefeitura"
   },
   {
-   "tipo": "camara",
    "cidade": "Nioaque",
+   "coletar": true,
    "ibge": "5005806",
-   "slug": "camara_municipal_de_nioaque",
    "nomeConfirmado": "CAMARA MUNICIPAL DE NIOAQUE",
-   "coletar": true
+   "slug": "camara_municipal_de_nioaque",
+   "tipo": "camara"
   },
   {
-   "tipo": "prefeitura",
    "cidade": "Caracol",
+   "coletar": true,
    "ibge": "5002803",
-   "slug": "prefeitura_municipal_de_caracol",
    "nomeConfirmado": "PREFEITURA MUNICIPAL DE CARACOL",
-   "coletar": true
+   "slug": "prefeitura_municipal_de_caracol",
+   "tipo": "prefeitura"
   },
   {
-   "tipo": "camara",
    "cidade": "Corguinho",
+   "coletar": true,
    "ibge": "5003108",
-   "slug": "camara_municipal_de_corguinho",
    "nomeConfirmado": "CAMARA MUNICIPAL DE CORGUINHO",
-   "coletar": true
+   "slug": "camara_municipal_de_corguinho",
+   "tipo": "camara"
+  },
+  {
+   "cidade": "Angélica",
+   "coletar": true,
+   "ibge": "5000856",
+   "nomeConfirmado": "CAMARA MUNICIPAL DE ANGELICA",
+   "slug": "camara_municipal_de_angelica",
+   "tipo": "camara"
+  },
+  {
+   "cidade": "Aparecida do Taboado",
+   "coletar": true,
+   "ibge": "5001003",
+   "nomeConfirmado": "CAMARA MUNICIPAL DE APARECIDA DO TABOADO",
+   "slug": "camara_municipal_de_aparecida_do_taboado",
+   "tipo": "camara"
+  },
+  {
+   "cidade": "Dois Irmãos do Buriti",
+   "coletar": true,
+   "ibge": "5003488",
+   "nomeConfirmado": "CAMARA MUNICIPAL DE DOIS IRMAOS DO BURITI",
+   "slug": "camara_municipal_de_dois_irmaos_do_buriti",
+   "tipo": "camara"
+  },
+  {
+   "cidade": "Porto Murtinho",
+   "coletar": true,
+   "ibge": "5006903",
+   "nomeConfirmado": "CAMARA MUNICIPAL DE PORTO MURTINHO",
+   "slug": "camara_municipal_de_porto_murtinho",
+   "tipo": "camara"
   }
  ]
 }
