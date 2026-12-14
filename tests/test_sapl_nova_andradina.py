@@ -1,5 +1,6 @@
-"""SAPL Nova Andradina (13/12/2026, item 8 aprovado pelo dono): legislativo sem
-financeiro, 13 mandatos atuais = TSE 2024, divergências visíveis, sem mudar nota."""
+"""Nova Andradina: legislativo do SAPL (13/12/2026, item 8 aprovado pelo dono)
+preservado junto do financeiro Betha ligado na expansão de 14/12/2026; 13 mandatos
+atuais confirmados no TSE 2024 e divergências legislativas visíveis."""
 import json
 import sys
 from pathlib import Path
@@ -17,13 +18,16 @@ def check(c, msg):
 d = json.load(open(ROOT / "dados" / "camaras" / "nova-andradina.json", encoding="utf-8"))
 ver = d["vereadores"]
 check(len(ver) == 13 and d["totalVereadores"] == 13, "13 vereadores (mandatos atuais)")
-check(all(v["tse2024"] in ("eleito", "suplente") for v in ver), "todos confirmados no TSE 2024")
-check(all(v["mandatoInicio"] == "2025-01-01" and v["mandatoFim"] == "2028-12-31" for v in ver),
+check(all(v.get("fonteVereador") in ("TSE 2024: eleito", "TSE 2024: suplente") for v in ver),
+      "todos confirmados no TSE 2024")
+check(d["legislativo"].get("legislaturaInicio") == "2025-01-01"
+      and d["legislativo"].get("legislaturaFim") == "2028-12-31",
       "mandato 01/01/2025–31/12/2028 (16ª legislatura)")
-check(d["temDadosFinanceiros"] is False and "não verificado" in d["notaFinanceiro"],
-      "financeiro não verificado, sem valor publicado")
-check(not any(k in v for v in ver for k in ("subsidioMensal", "totalDiarias2026")),
-      "nenhum financeiro por vereador")
+check(d["temDadosFinanceiros"] is True and "Betha" in d["sistema"] and "SAPL" in d["sistema"],
+      "financeiro Betha publicado sem apagar o legislativo SAPL")
+check(all("subsidioMensal" in v for v in ver)
+      and "não verificado" in d.get("naoVerificado", {}).get("notasFiscais", ""),
+      "subsídio por vereador; notas da CEAP seguem não verificadas")
 leg = d["legislativo"]
 check(leg["legislatura"] == 16, "16ª legislatura")
 check(leg["materiasTotal"] >= 5428 and leg["sessoesTotal"] >= 250,
@@ -32,7 +36,7 @@ check(any("WILLIAN DA SILVA MORAES" in x and "WILLIAN MORAES" in x for x in leg[
       "divergência de nome do Willian visível")
 check(any("Problema na fonte" in x and "QUEMUEL" in x for x in leg["problemaNaFonte"]),
       "Quemuel duplicado = problema na fonte")
-check(sum(1 for v in ver if "Quemuel" in v["nome"]) == 1, "Quemuel entra uma vez só")
+check(sum(1 for v in ver if "QUEMUEL" in v["nome"].upper()) == 1, "Quemuel entra uma vez só")
 cfg = json.load(open(ROOT / "config" / "camaras_ms.json", encoding="utf-8"))["camaras"]
 na = next(c for c in cfg if c["cidade"] == "Nova Andradina")
 check(na.get("dadosUrl") == "dados/camaras/nova-andradina.json", "config aponta para os dados")
