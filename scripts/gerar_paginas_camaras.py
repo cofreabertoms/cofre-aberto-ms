@@ -562,6 +562,10 @@ def pagina(nome, sl, c, d, st=None):
     elif ver:
         resumo = f"Câmara Municipal de {nome}: os {n_at} vereadores. Os valores pagos ainda não estão disponíveis em dados abertos."
         titulo = f"Câmara de {nome} (MS): os {n_at} vereadores em {ano} | Cofre Aberto MS"
+    elif d:
+        resumo = (f"Câmara Municipal de {nome} (MS): vereadores eleitos, folha e contratos do portal da câmara, "
+                  "despesa declarada ao Tesouro e limites da Constituição.")
+        titulo = f"Câmara Municipal de {nome} (MS) em {ano}: vereadores e gastos | Cofre Aberto MS"
     else:
         resumo = (f"Câmara Municipal de {nome} (MS): vereadores eleitos, despesa declarada ao Tesouro, limites da Constituição e contratos no PNCP. "
                   "O portal da câmara ainda não é coletado pelo site." if _camada(sl)[0] else
@@ -577,7 +581,8 @@ def pagina(nome, sl, c, d, st=None):
         pass
     _cb, _pn = _camada(sl)
     _ref = next((v.get("referenciaFolha") for v in ver if v.get("subsidioMensal")), None)
-    faq_html, faq_ld = faq_municipal.camara(nome, _cb, n_at, max(set(sub), key=sub.count) if sub else None, _ref, _pn)
+    faq_html, faq_ld = faq_municipal.camara(nome, _cb, n_at, max(set(sub), key=sub.count) if sub else None, _ref, _pn,
+                                            portal_coletado=bool(d))
     corpo = f"""{voltar("/camara-municipal/")}
 <p class="breadcrumb"><a href="/">Início</a> / <a href="/camara-municipal/">Câmaras de MS</a> / {e(nome)} · <a href="/vereadores/">Ver todos os vereadores de MS</a></p>
 <article><h1>Câmara Municipal de {e(nome)}<span class="status {'ok' if tem else 'nao'}">{'dados detalhados' if tem else ('dados básicos' if _camada(sl)[0] else 'dados ainda não coletados')}</span></h1>
