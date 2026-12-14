@@ -2,8 +2,8 @@
 """
 Cofre Aberto MS — limite adaptativo de consultas simultâneas ao PNCP (coletores de Shows e Aluguéis)
 
-O PNCP responde 429 quando recebe consultas demais. Começa com 3 consultas ao mesmo tempo; a cada 429 cai uma (até 1);
-depois de 5 minutos sem 429 sobe uma de volta (no máximo 3). O Retry-After é sempre respeitado (sem ele: 30–60 s).
+O PNCP responde 429 quando recebe consultas demais. Começa com 2 consultas ao mesmo tempo; a cada 429 cai uma (até 1) e TODAS as consultas pausam pelo tempo do Retry-After (pausa global, 14/12/2026);
+depois de 5 minutos sem 429 sobe uma de volta (no máximo 2). O Retry-After é sempre respeitado (sem ele: 30–60 s).
 Os pools de threads dos coletores não mudam — o limite segura quantas consultas saem de fato ao mesmo tempo.
 
   requisitar(url, **kw)  requests.get com o limite (a resposta 429 já reduz o limite)
@@ -15,7 +15,7 @@ import random, threading, time
 
 import requests
 
-MAXIMO, MINIMO, SUBIR_APOS = 3, 1, 5 * 60
+MAXIMO, MINIMO, SUBIR_APOS = 2, 1, 5 * 60
 
 
 class Limite:
@@ -29,6 +29,7 @@ class Limite:
         self.espera_total = 0.0
         self.inicio = relogio()
         self.cond = threading.Condition()
+        self.pausa_ate = 0.0  # pausa global pós-429: nenhuma consulta nova sai antes disso
 
     def _talvez_subir(self):
         t = self.relogio()
@@ -42,17 +43,20 @@ class Limite:
     def entrar(self):
         with self.cond:
             self._talvez_subir()
-            while self.em_uso >= self.atual:
+            while self.em_uso >= self.atual or self.relogio() < self.pausa_ate:
                 self.cond.wait(timeout=5)
                 self._talvez_subir()
             self.em_uso += 1
 
-    def sair(self, status=None):
+    def sair(self, status=None, pausa=0):
         with self.cond:
             self.em_uso -= 1
             if status == 429:
                 self.n429 += 1
                 self.ultimo_429 = self.ultima_mudanca = self.relogio()
+                if pausa:
+                    self.pausa_ate = max(self.pausa_ate, self.relogio() + pausa)
+                    print(f"  PNCP: pausa global de {pausa:.0f} s para todas as consultas")
                 if self.atual > MINIMO:
                     self.atual -= 1
                     print(f"  PNCP: 429 — até {self.atual} consulta(s) ao mesmo tempo")
@@ -66,13 +70,15 @@ def requisitar(url, **kw):
     if "pncp.gov.br" not in url:  # outro host: sem o limite do PNCP
         return requests.get(url, **kw)
     LIMITE.entrar()
-    st = None
+    st, pausa = None, 0
     try:
         r = requests.get(url, **kw)
         st = r.status_code
+        if st == 429:
+            pausa = espera_429(r)
         return r
     finally:
-        LIMITE.sair(st)
+        LIMITE.sair(st, pausa=pausa)
 
 
 def espera_429(resp=None):
