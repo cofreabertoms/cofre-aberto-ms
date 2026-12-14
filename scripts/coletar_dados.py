@@ -111,6 +111,14 @@ def salvar(nome, data):
 # fonte primária; a API por deputado fica só como fallback.
 _CEAP_BULK = {}
 
+def _cnpj_publico(txt):
+    # CPF nunca vai para arquivo público (regra do projeto): só CNPJ de 14 dígitos que não
+    # seja CPF completado com zeros à esquerda (formato que alguns portais Fiorilli devolvem).
+    n = "".join(ch for ch in str(txt or "") if ch.isdigit())
+    if len(n) == 14 and not n.startswith("000"):
+        return (txt or "").strip() if isinstance(txt, str) else n
+    return None
+
 def _formata_cnpj_cpf(txt):
     # O CSV da Câmara traz a máscara deslocada (ex.: "049.904.400/0019-4")
     n = "".join(ch for ch in (txt or "") if ch.isdigit())
@@ -1630,7 +1638,7 @@ def coletar_prefeitura():
                     "orgao": secretaria,
                     "categoria": (row.get("itemclassificacaodespesaitemclassificacaodespesa") or "").strip(),
                     "fornecedor": (row.get("nomefornecedor") or "").strip(),
-                    "cnpj": str(row.get("cnpjfornecedor") or "").strip(),
+                    "cnpj": _cnpj_publico(row.get("cnpjfornecedor")) or "",
                     "valor": round(valor, 2),
                     "empenhado": round(empenhado, 2),
                     "urlDetalhe": f"https://sig-transparencia.campogrande.ms.gov.br/despesas/detalhe/{ano_row}/{uge}/{num}"
@@ -2446,7 +2454,7 @@ def coletar_camara_fiorilli(cfg):
                 # 13/12/2026 (Aral Moreira): nome de fornecedor MEI vem com o CPF colado no fim — CPF nunca vai
                 # para arquivo público (regra do projeto); tira a sequência de 11 dígitos do nome.
                 "fornecedor": _re.sub(r"\s*\b\d{11}\b\s*$", "", (r.get("NOMEFOR") or "").strip()).strip() or None,
-                "cnpj": (r.get("CPFFORMATADO") or "").strip() or None,
+                "cnpj": _cnpj_publico(r.get("CPFFORMATADO")),
                 "categoria": categoria,
                 "valor": valor,
                 "descricao": (r.get("PRODU") or "").strip()[:300] or None,
