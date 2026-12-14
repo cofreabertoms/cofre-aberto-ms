@@ -317,7 +317,45 @@ def gerar_csvs():
                                num(p["mAnterior"][i]) if p.get("mAnterior") else ""])
     contagem["evolucao_mensal.csv"] = grava_csv("evolucao_mensal.csv",
         ["grupo", "parlamentar", "partido", "mes", "mes_nome", f"valor_{ANO}", f"valor_{ANO - 1}"], linhas)
+
+    # 14/12/2026 (Bloco 4): CSV das bases novas do interior
+    linhas = []
+    for f in sorted((DADOS / "prefeituras").glob("*.json")):
+        j = carregar(f"prefeituras/{f.name}")
+        for x in ((j.get("despesas") or {}).get("lista") or []):
+            doc = "".join(ch for ch in str(x.get("documento") or x.get("cnpj") or "") if ch.isdigit())
+            linhas.append([j.get("cidade"), x.get("data"), x.get("empenho"), x.get("natureza"),
+                           x.get("fornecedor"), doc if len(doc) == 14 and not doc.startswith("000") else "",
+                           num(x.get("empenhado")), num(x.get("liquidado")), num(x.get("pago"))])
+    contagem["prefeituras_interior_empenhos.csv"] = grava_csv("prefeituras_interior_empenhos.csv",
+        ["cidade", "data", "empenho", "natureza", "fornecedor", "cnpj", "empenhado", "liquidado", "pago"], linhas)
+
+    lim = carregar("camaras_limites.json")
+    linhas = []
+    for slug, c in sorted((lim.get("camaras") or {}).items()):
+        a, a1, vi, iv = c.get("art29A") or {}, c.get("art29A1") or {}, c.get("art29VI") or {}, c.get("art29IV") or {}
+        linhas.append([c.get("cidade"), c.get("ibge"), (c.get("populacao") or {}).get("censo2022"),
+                       num(a.get("limite")), num(a.get("despesa")), a.get("usoPercentual"), a.get("resultado"),
+                       num(a1.get("limite")), num(a1.get("folha")), a1.get("usoPercentual"), a1.get("resultado"),
+                       num(vi.get("limiteCenso")), num(vi.get("subsidio")), vi.get("resultado"),
+                       iv.get("vagas"), iv.get("maxCenso"), iv.get("resultado")])
+    contagem["camaras_limites.csv"] = grava_csv("camaras_limites.csv",
+        ["cidade", "ibge", "populacao_censo2022", "art29A_limite", "art29A_despesa", "art29A_uso_pct", "art29A_resultado",
+         "art29A1_limite_folha", "art29A1_folha", "art29A1_uso_pct", "art29A1_resultado",
+         "art29VI_limite_subsidio", "art29VI_subsidio", "art29VI_resultado",
+         "art29IV_vagas", "art29IV_maximo", "art29IV_resultado"], linhas)
+
+    al = carregar("alertas_contratos_interior.json")
+    linhas = []
+    for criterio in ("a1", "a2", "a3camara", "a3prefeitura", "a4", "a5", "a6"):
+        for x in ((al.get(criterio) or {}).get("itens") or []):
+            if isinstance(x, dict):
+                linhas.append([criterio, x.get("ente"), x.get("cidade"), x.get("fornecedor"),
+                               x.get("cnpj"), num(x.get("valor") or x.get("pago")), x.get("empenhos")])
+    contagem["alertas_interior.csv"] = grava_csv("alertas_interior.csv",
+        ["criterio", "ente", "cidade", "fornecedor", "cnpj", "valor", "empenhos"], linhas)
     return contagem
+
 
 
 # ------------------------------------------------------------------
