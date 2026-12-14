@@ -61,6 +61,15 @@ Quem implementa é o Muse, não o Claude Code.
 - Miranda confirmada mas pesquisa de despesas devolveu 0 empenhos em 14/12/2026 — conferir de novo
   antes de ligar. Demais Quality (câmaras e 11 prefeituras) depois do piloto conferir.
 
+## Leva Quality prefeituras publicada em 14/12/2026
+
+- Terenos, Antônio João, Bandeirantes, Corguinho, Figueirão, Nioaque, Rio Negro e Rochedo
+  coletadas e ligadas na coleta diária (61 prefeituras do interior detalhadas; 43 câmaras).
+  SICONFI até 10/2026 diverge nas 8 (visível). Folha em totais do mês mais recente completo,
+  histórico acumulando na coleta diária.
+- Pendentes Quality: prefeituras de Camapuã e Ladário (slug padrão 404 em 14/12/2026) e
+  Caracol (503) — confirmar endereço/sistema antes de coletar.
+
 ## Leva Quality câmaras publicada em 14/12/2026
 
 - Bandeirantes, Camapuã, Caracol, Figueirão, Ladário, Rio Negro e Rochedo coletadas e ligadas
