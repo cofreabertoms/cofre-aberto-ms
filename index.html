@@ -613,6 +613,16 @@ footer .footer-links a.footer-whatsapp:hover{color:#25D366;}
     </div>
   </div>
 
+  <section class="busca-capa" aria-labelledby="busca-titulo" style="margin:0 0 60px">
+    <h2 id="busca-titulo" style="font-size:1.4rem;margin-bottom:6px">Busque no Cofre Aberto MS</h2>
+    <p style="color:var(--ink-soft);margin-bottom:14px">Cidade, prefeito, vereador, empresa (nome ou CNPJ) ou órgão.</p>
+    <div style="position:relative;max-width:560px">
+      <input id="busca-capa" type="search" autocomplete="off" placeholder="Ex.: Dourados, um vereador, um CNPJ…"
+        style="width:100%;padding:14px 16px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--ink);font-size:1rem;font-family:inherit">
+      <div id="busca-capa-resultados" style="position:absolute;left:0;right:0;top:calc(100% + 6px);background:var(--surface-2);border:1px solid var(--border);border-radius:12px;z-index:50;max-height:340px;overflow-y:auto;display:none"></div>
+    </div>
+  </section>
+
   <section class="arrecadometro" aria-labelledby="arr-titulo">
     <div class="arr-label" id="arr-titulo">💰 Contador da arrecadação MS · <span id="arr-ano">2026</span></div>
     <div class="arr-total" id="arr-total" aria-live="off">—</div>
@@ -990,6 +1000,48 @@ fetch("dados/atividade.json", { cache: "no-store" }).then(r => r.ok ? r.json() :
   const dia = g === diaCG(0) ? "hoje" : g === diaCG(1) ? "ontem" : "em " + g.split("-").reverse().join("/");
   el.insertAdjacentHTML("afterend", ` · +${n(a.notasHoje)} notas ${dia} · +${n(a.notasSemana)} na semana · ${n(a.registros)} registros`);
 }).catch(() => {});
+</script>
+<script>
+// Busca na capa (Bloco 4, 14/12/2026): cidade, prefeito, vereador do interior,
+// empresa por nome/CNPJ e órgão, dos índices já publicados em dados/.
+(function () {
+  var input = document.getElementById("busca-capa"), box = document.getElementById("busca-capa-resultados");
+  if (!input || !box) return;
+  var indice = null;
+  function sa(t) { return String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }
+  function esc(t) { return String(t || "").replace(/[&<>"']/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function carregar() {
+    if (indice) return Promise.resolve(indice);
+    function j(u) { return fetch(u).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }); }
+    return Promise.all([j("dados/municipios_index.json"), j("dados/agentes_index.json"),
+                        j("dados/empresas_index.json"), j("dados/orgaos_index.json")]).then(function (r) {
+      indice = [];
+      Object.entries(r[0] || {}).forEach(function (e) { indice.push({ nome: e[0], sub: "Município", href: e[1] }); });
+      (r[1].prefeitos || []).forEach(function (a) { indice.push({ nome: a.nome, sub: "Prefeito(a) de " + a.cidade, href: a.url }); });
+      (r[1].vereadores || []).forEach(function (a) { indice.push({ nome: a.nome, sub: "Vereador(a) de " + a.cidade, href: a.url }); });
+      Object.entries(r[2] || {}).forEach(function (e) { indice.push({ nome: e[1], sub: "Empresa · CNPJ " + e[0], href: "/empresa/" + e[0] + "/", doc: e[0] }); });
+      Object.entries(r[3] || {}).forEach(function (e) { indice.push({ nome: e[1].nome || e[0], sub: "Órgão · " + e[0], href: e[1].url }); });
+      return indice;
+    });
+  }
+  input.addEventListener("input", function () {
+    var q = sa(input.value.trim()), qd = input.value.replace(/\D/g, "");
+    if (q.length < 2) { box.style.display = "none"; return; }
+    carregar().then(function (todos) {
+      var achados = todos.filter(function (p) {
+        return sa(p.nome).includes(q) || sa(p.sub).includes(q) ||
+               (qd.length >= 5 && p.doc && qd.startsWith(p.doc.slice(0, Math.min(8, qd.length))));
+      }).sort(function (a, b) { return (sa(a.nome).startsWith(q) ? 0 : 1) - (sa(b.nome).startsWith(q) ? 0 : 1); }).slice(0, 10);
+      if (!achados.length) { box.style.display = "none"; return; }
+      box.innerHTML = achados.map(function (p) {
+        return "<a href='" + esc(p.href) + "' style='display:block;padding:10px 14px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--border)'>" +
+               esc(p.nome) + "<small style='display:block;color:var(--ink-soft)'>" + esc(p.sub) + "</small></a>";
+      }).join("");
+      box.style.display = "block";
+    });
+  });
+  document.addEventListener("click", function (ev) { if (!box.contains(ev.target) && ev.target !== input) box.style.display = "none"; });
+})();
 </script>
 </body>
 </html>
