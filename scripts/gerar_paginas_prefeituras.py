@@ -395,12 +395,12 @@ def pagina(sl, d, conf, rpps, st, analises):
             [f"<tr><td class='f'>{e(a['nome'])}</td><td>{e(a.get('cargo') or '')}</td>"
              f"<td class='num'>{brl(a.get('proventos')) if a.get('proventos') is not None else 'não verificado'}</td>"
              f"<td class='num'>{brl(a.get('descontos')) if a.get('descontos') is not None else '—'}</td>"
-             f"<td class='num'>{brl(a.get('liquido') if a.get('liquido') is not None else (a['proventos'] - a['descontos']))}</td></tr>" for a in pv]))
+             f"<td class='num'>{brl(a.get('liquido') if a.get('liquido') is not None else ((a['proventos'] - a['descontos']) if a.get('descontos') is not None else None))}</td></tr>" for a in pv]))
     if pm:
         blocos.append(f"<h2>Folha de pagamento em {ANO}</h2><p>Só totais por mês: o site não publica nome nem salário de servidor.</p>" + tabela(
             ["Mês", "#Pessoas", "#Bruto", "#Descontos"],
             [f"<tr><td>{mes_nome(m).capitalize()}</td><td class='num'>{milhar(f['servidores'])}</td><td class='num'>{brl(f['proventos'])}</td>"
-             f"<td class='num'>{brl(f['descontos'])}</td></tr>" for m, f in sorted(pm.items())]))
+             f"<td class='num'>{brl(f.get('descontos'))}</td></tr>" for m, f in sorted(pm.items())]))
         orgs = (pm[ult].get("porOrgao") or {}) if ult else {}
         if orgs:
             # Betha publica o líquido por órgão; Fiorilli, o bruto (proventos) — o rótulo diz qual é

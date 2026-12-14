@@ -1,5 +1,5 @@
 {
- "geradoEm": "2026-12-14T14:44:59",
+ "geradoEm": "2026-12-14T16:25:08",
  "metodo": "MSC orçamentária (SICONFI): empenhado acumulado por natureza de despesa (6 dígitos) até o último mês entregue, contra a soma dos empenhos do portal emitidos até o mesmo mês",
  "entidades": {
   "camara:agua-clara": {
@@ -253,6 +253,82 @@
    "naturezasConferidas": 6,
    "naturezasDivergentes": 2,
    "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5000708&an_referencia=2026&me_referencia=10&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
+  },
+  "camara:anaurilandia": {
+   "cidade": "Anaurilândia",
+   "tipo": "camara",
+   "ibge": "5000807",
+   "coletaDoSite": "2026-12-14T16:24:42",
+   "resultado": "diverge",
+   "mesReferencia": "10/2026",
+   "totalSite": 5162619.28,
+   "totalSiconfi": 3779439.7,
+   "diferencaTotal": 1383179.58,
+   "naturezas": [
+    {
+     "natureza": "319011",
+     "site": 2800301.2,
+     "siconfi": 1756676.45,
+     "diferenca": 1043624.75
+    },
+    {
+     "natureza": "319013",
+     "site": 288657.56,
+     "siconfi": 243716.67,
+     "diferenca": 44940.89
+    },
+    {
+     "natureza": "335041",
+     "site": 7292.8,
+     "siconfi": 7292.8,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339014",
+     "site": 521477.02,
+     "siconfi": 500105.01,
+     "diferenca": 21372.01
+    },
+    {
+     "natureza": "339030",
+     "site": 143283.44,
+     "siconfi": 119825.41,
+     "diferenca": 23458.03
+    },
+    {
+     "natureza": "339035",
+     "site": 389802.42,
+     "siconfi": 351768.52,
+     "diferenca": 38033.9
+    },
+    {
+     "natureza": "339036",
+     "site": 4450.0,
+     "siconfi": 4450.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339039",
+     "site": 789509.86,
+     "siconfi": 627727.2,
+     "diferenca": 161782.66
+    },
+    {
+     "natureza": "339040",
+     "site": 169655.08,
+     "siconfi": 119687.74,
+     "diferenca": 49967.34
+    },
+    {
+     "natureza": "449052",
+     "site": 48189.9,
+     "siconfi": 48189.9,
+     "diferenca": 0.0
+    }
+   ],
+   "naturezasConferidas": 3,
+   "naturezasDivergentes": 7,
+   "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5000807&an_referencia=2026&me_referencia=10&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
   },
   "camara:antonio-joao": {
    "cidade": "Antônio João",
@@ -1614,6 +1690,64 @@
    "naturezasDivergentes": 5,
    "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5003454&an_referencia=2026&me_referencia=10&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
   },
+  "camara:douradina": {
+   "cidade": "Douradina",
+   "tipo": "camara",
+   "ibge": "5003504",
+   "coletaDoSite": "2026-12-14T16:24:46",
+   "resultado": "diverge",
+   "mesReferencia": "10/2026",
+   "totalSite": 1584311.75,
+   "totalSiconfi": 1582201.07,
+   "diferencaTotal": 2110.68,
+   "naturezas": [
+    {
+     "natureza": "319011",
+     "site": 717792.78,
+     "siconfi": 717792.78,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319013",
+     "site": 130552.3,
+     "siconfi": 130552.3,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339014",
+     "site": 105194.84,
+     "siconfi": 103084.16,
+     "diferenca": 2110.68
+    },
+    {
+     "natureza": "339030",
+     "site": 47491.4,
+     "siconfi": 47491.4,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339036",
+     "site": 51890.0,
+     "siconfi": 51890.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339039",
+     "site": 529690.43,
+     "siconfi": 529690.43,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449052",
+     "site": 1700.0,
+     "siconfi": 1700.0,
+     "diferenca": 0.0
+    }
+   ],
+   "naturezasConferidas": 6,
+   "naturezasDivergentes": 1,
+   "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5003504&an_referencia=2026&me_referencia=10&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
+  },
   "camara:dourados": {
    "cidade": "Dourados",
    "tipo": "camara",
@@ -2482,6 +2616,88 @@
    "naturezasDivergentes": 0,
    "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5005004&an_referencia=2026&me_referencia=10&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
   },
+  "camara:jatei": {
+   "cidade": "Jateí",
+   "tipo": "camara",
+   "ibge": "5005103",
+   "coletaDoSite": "2026-12-14T16:24:51",
+   "resultado": "diverge",
+   "mesReferencia": "10/2026",
+   "totalSite": 4537527.82,
+   "totalSiconfi": 3964449.46,
+   "diferencaTotal": 573078.36,
+   "naturezas": [
+    {
+     "natureza": "319011",
+     "site": 2400000.0,
+     "siconfi": 2105577.17,
+     "diferenca": 294422.83
+    },
+    {
+     "natureza": "319013",
+     "site": 175156.31,
+     "siconfi": 165312.62,
+     "diferenca": 9843.69
+    },
+    {
+     "natureza": "319113",
+     "site": 130000.0,
+     "siconfi": 102441.45,
+     "diferenca": 27558.55
+    },
+    {
+     "natureza": "339014",
+     "site": 262035.0,
+     "siconfi": 257085.0,
+     "diferenca": 4950.0
+    },
+    {
+     "natureza": "339030",
+     "site": 160050.0,
+     "siconfi": 127000.0,
+     "diferenca": 33050.0
+    },
+    {
+     "natureza": "339035",
+     "site": 135200.0,
+     "siconfi": 121333.4,
+     "diferenca": 13866.6
+    },
+    {
+     "natureza": "339039",
+     "site": 957534.03,
+     "siconfi": 838931.24,
+     "diferenca": 118602.79
+    },
+    {
+     "natureza": "339040",
+     "site": 200887.9,
+     "siconfi": 130104.0,
+     "diferenca": 70783.9
+    },
+    {
+     "natureza": "339092",
+     "site": 3466.66,
+     "siconfi": 3466.66,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339197",
+     "site": 101737.92,
+     "siconfi": 101737.92,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449052",
+     "site": 11460.0,
+     "siconfi": 11460.0,
+     "diferenca": 0.0
+    }
+   ],
+   "naturezasConferidas": 3,
+   "naturezasDivergentes": 8,
+   "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5005103&an_referencia=2026&me_referencia=10&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
+  },
   "camara:ladario": {
    "cidade": "Ladário",
    "tipo": "camara",
@@ -2677,7 +2893,7 @@
    "cidade": "Naviraí",
    "tipo": "camara",
    "ibge": "5005707",
-   "coletaDoSite": "2026-12-14T13:56:48",
+   "coletaDoSite": "2026-12-14T15:59:25",
    "resultado": "diverge",
    "mesReferencia": "10/2026",
    "totalSite": 15990072.3,
@@ -4158,6 +4374,88 @@
    "naturezasConferidas": 21,
    "naturezasDivergentes": 0,
    "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5008305&an_referencia=2026&me_referencia=10&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
+  },
+  "camara:vicentina": {
+   "cidade": "Vicentina",
+   "tipo": "camara",
+   "ibge": "5008404",
+   "coletaDoSite": "2026-12-14T16:24:56",
+   "resultado": "confere",
+   "mesReferencia": "10/2026",
+   "totalSite": 2594542.35,
+   "totalSiconfi": 2594542.35,
+   "diferencaTotal": 0.0,
+   "naturezas": [
+    {
+     "natureza": "319011",
+     "site": 1240523.35,
+     "siconfi": 1240523.35,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319013",
+     "site": 142699.46,
+     "siconfi": 142699.46,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319113",
+     "site": 55433.71,
+     "siconfi": 55433.71,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "335041",
+     "site": 29170.66,
+     "siconfi": 29170.66,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339014",
+     "site": 348010.0,
+     "siconfi": 348010.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339030",
+     "site": 38902.3,
+     "siconfi": 38902.3,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339035",
+     "site": 202643.31,
+     "siconfi": 202643.31,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339036",
+     "site": 12600.0,
+     "siconfi": 12600.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339039",
+     "site": 440089.56,
+     "siconfi": 440089.56,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339040",
+     "site": 74640.0,
+     "siconfi": 74640.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449052",
+     "site": 9830.0,
+     "siconfi": 9830.0,
+     "diferenca": 0.0
+    }
+   ],
+   "naturezasConferidas": 11,
+   "naturezasDivergentes": 0,
+   "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5008404&an_referencia=2026&me_referencia=10&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
   }
  }
 }
