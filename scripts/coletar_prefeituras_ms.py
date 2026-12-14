@@ -130,6 +130,24 @@ def sem_cpf(t):
     return CPF_TXT.sub("[CPF omitido]", t or "")
 
 
+def fornecedor_sem_cpf(t):
+    # 14/12/2026 (Jardim, Nova Alvorada do Sul e Sidrolândia): razão social de MEI vem com o CPF
+    # do dono colado no fim do nome — os dígitos nunca vão para o arquivo (regra do dono).
+    return re.sub(r"\s*\b\d{11}\b\s*$", "", (t or "").strip()).strip() or None
+
+
+def documento_mascarado(t):
+    # 14/12/2026: alguns portais devolvem o CPF completado por zeros no formato de CNPJ
+    # (00.0xx.xxx/xxxx-xx) — vale como CPF completo; grava só a máscara do Portal da Transparência.
+    t = (t or "").strip() or None
+    if t:
+        d = re.sub(r"\D", "", t)
+        if len(d) == 14 and d.startswith("000"):
+            cpf = d[3:]
+            return f"{cpf[:3]}.XXX.XXX-{cpf[-2:]}"
+    return t
+
+
 def gravar(cfg, cidade, cod, base, hoje, nomes, despesas, por_nat_mes, tot, diarias, folha, meses_vazios, agentes, outras, nv, avisos, notas=None):
     host = base.split("//")[1].split("/")[0]
     data = {
@@ -173,7 +191,7 @@ def coletar_prefeitura(cfg):
         nat, emp, liq, pag = natureza(r), valor(r.get("EMPENHADO")), valor(r.get("LIQUIDADO")), valor(r.get("PAGO"))
         d = data_iso(r.get("DATAE"))
         despesas.append({"data": d, "empenho": str(r.get("CODIGO") or "").strip() or None, "natureza": nat,
-                         "fornecedor": (r.get("NOMEFOR") or "").strip() or None, "documento": (r.get("CPFFORMATADO") or "").strip() or None,
+                         "fornecedor": fornecedor_sem_cpf(r.get("NOMEFOR")), "documento": documento_mascarado(r.get("CPFFORMATADO")),
                          "empenhado": round(emp, 2), "liquidado": round(liq, 2), "pago": round(pag, 2),
                          "descricao": sem_cpf((r.get("PRODU") or "").strip())[:200] or None})
         if nat and d:
