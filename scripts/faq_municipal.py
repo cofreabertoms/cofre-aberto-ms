@@ -41,7 +41,7 @@ CSS = (".faq details{border:1px solid var(--border,#2a2f38);border-radius:10px;p
        ".faq summary{cursor:pointer;font-weight:600}.faq p{margin:8px 0 2px}")
 
 
-def camara(nome, cb, n_folha=0, subsidio=None, ref_folha=None, pncp=None):
+def camara(nome, cb, n_folha=0, subsidio=None, ref_folha=None, pncp=None, portal_coletado=False):
     """cb: registro de dados/camada_basica.json; subsidio: valor mais comum na folha; pncp: registro de dados/pncp_entes.json."""
     t = (cb or {}).get("tse") or {}
     s = (cb or {}).get("siconfi") or {}
@@ -57,6 +57,8 @@ def camara(nome, cb, n_folha=0, subsidio=None, ref_folha=None, pncp=None):
                     + (f" ({ref_folha.lower()})" if ref_folha else "") + "."))
     else:
         out.append((f"Quanto ganha um vereador de {nome}?",
+                    "Não verificado: a folha publicada no portal desta câmara não traz o subsídio dos vereadores nesta coleta."
+                    if portal_coletado else
                     "Não verificado: o site ainda não coleta a folha de pagamento do portal desta câmara."))
     a25, a26 = (s.get("ano2025") or {}).get("camara") or {}, s.get("ano2026") or {}
     if a25.get("total"):
