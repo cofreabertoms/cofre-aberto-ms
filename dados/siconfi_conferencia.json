@@ -1,5 +1,5 @@
 {
- "geradoEm": "2026-12-14T13:35:44",
+ "geradoEm": "2026-12-14T13:44:35",
  "metodo": "MSC orçamentária (SICONFI): empenhado acumulado por natureza de despesa (6 dígitos) até o último mês entregue, contra a soma dos empenhos do portal emitidos até o mesmo mês",
  "entidades": {
   "camara:agua-clara": {
@@ -189,6 +189,70 @@
    "naturezasConferidas": 9,
    "naturezasDivergentes": 4,
    "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5000609&an_referencia=2026&me_referencia=10&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
+  },
+  "camara:anastacio": {
+   "cidade": "Anastácio",
+   "tipo": "camara",
+   "ibge": "5000708",
+   "coletaDoSite": "2026-12-14T13:43:52",
+   "resultado": "diverge",
+   "mesReferencia": "10/2026",
+   "totalSite": 5351896.62,
+   "totalSiconfi": 6316246.56,
+   "diferencaTotal": -964349.94,
+   "naturezas": [
+    {
+     "natureza": "319011",
+     "site": 2362465.39,
+     "siconfi": 3211785.33,
+     "diferenca": -849319.94
+    },
+    {
+     "natureza": "319013",
+     "site": 532102.16,
+     "siconfi": 532102.16,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339014",
+     "site": 254400.0,
+     "siconfi": 254400.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339030",
+     "site": 223958.16,
+     "siconfi": 223958.16,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339039",
+     "site": 1362496.36,
+     "siconfi": 1477526.36,
+     "diferenca": -115030.0
+    },
+    {
+     "natureza": "339040",
+     "site": 95400.0,
+     "siconfi": 95400.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339093",
+     "site": 493755.4,
+     "siconfi": 493755.4,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449052",
+     "site": 27319.15,
+     "siconfi": 27319.15,
+     "diferenca": 0.0
+    }
+   ],
+   "naturezasConferidas": 6,
+   "naturezasDivergentes": 2,
+   "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5000708&an_referencia=2026&me_referencia=10&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
   },
   "camara:antonio-joao": {
    "cidade": "Antônio João",
@@ -3700,6 +3764,76 @@
    "coletaDoSite": "2026-10-27T16:54:56",
    "resultado": "nao_verificado",
    "motivo": "a coleta desta câmara ainda não tem a natureza de despesa de cada empenho"
+  },
+  "camara:tacuru": {
+   "cidade": "Tacuru",
+   "tipo": "camara",
+   "ibge": "5007950",
+   "coletaDoSite": "2026-12-14T13:43:55",
+   "resultado": "diverge",
+   "mesReferencia": "10/2026",
+   "totalSite": 2887485.89,
+   "totalSiconfi": 2933703.89,
+   "diferencaTotal": -46218.0,
+   "naturezas": [
+    {
+     "natureza": "319011",
+     "site": 1485439.44,
+     "siconfi": 1490689.44,
+     "diferenca": -5250.0
+    },
+    {
+     "natureza": "319013",
+     "site": 152223.62,
+     "siconfi": 152223.62,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319113",
+     "site": 47986.44,
+     "siconfi": 47986.44,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339014",
+     "site": 68365.12,
+     "siconfi": 68365.12,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339030",
+     "site": 38638.76,
+     "siconfi": 38638.76,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339039",
+     "site": 139019.77,
+     "siconfi": 142519.77,
+     "diferenca": -3500.0
+    },
+    {
+     "natureza": "339040",
+     "site": 152358.45,
+     "siconfi": 152358.45,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339197",
+     "site": 47884.29,
+     "siconfi": 47884.29,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449052",
+     "site": 755570.0,
+     "siconfi": 793038.0,
+     "diferenca": -37468.0
+    }
+   ],
+   "naturezasConferidas": 6,
+   "naturezasDivergentes": 3,
+   "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5007950&an_referencia=2026&me_referencia=10&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
   },
   "camara:terenos": {
    "cidade": "Terenos",

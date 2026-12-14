@@ -62,6 +62,9 @@ def _trabalho_betha(cfg, fila):
         if cfg.get("sistema") == "Quality Sistemas":
             import coletar_quality as cq
             d = cq.coletar_camara(cfg)
+        elif cfg.get("sistema") == "Megasoft":
+            import coletar_megasoft as cm
+            d = cm.coletar_camara(cfg)
         else:
             import coletar_betha as cb
             d = cb.coletar_camara(cfg)
@@ -92,7 +95,7 @@ def coletar_betha(cfg):
 
 
 def coletar(cfg):
-    if cfg.get("sistema") in ("Betha Cloud", "Quality Sistemas"):
+    if cfg.get("sistema") in ("Betha Cloud", "Quality Sistemas", "Megasoft"):
         return coletar_betha(cfg)
     fila = mp.Queue()
     p = mp.Process(target=_trabalho, args=(cfg, fila), daemon=True)
@@ -191,7 +194,7 @@ def main():
     # Betha Cloud e Quality Sistemas: só os portais com "coletar": true nas configs (14/12/2026).
     # Mesmo status e mesma regra de fonte fora do ar das Fiorilli.
     extras = []
-    for arq, sistema in (("betha_portais.json", "Betha Cloud"), ("quality_portais.json", "Quality Sistemas")):
+    for arq, sistema in (("betha_portais.json", "Betha Cloud"), ("quality_portais.json", "Quality Sistemas"), ("megasoft_portais.json", "Megasoft")):
         try:
             extras += [{**c, "sistema": sistema}
                        for c in json.load(open(cd.ROOT / "config" / arq, encoding="utf-8"))["portais"]
