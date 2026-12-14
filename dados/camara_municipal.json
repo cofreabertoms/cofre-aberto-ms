@@ -403,13 +403,13 @@
             },
             "028": {
               "declarado": 96000.0,
-              "notasLidas": 96000.0,
-              "cobertura": 100.0
+              "notasLidas": 72000.0,
+              "cobertura": 75.0
             }
           },
-          "itensRevisar": 2,
-          "itensAtencao": 16,
-          "em": "2026-12-14T02:12:50"
+          "itensRevisar": 3,
+          "itensAtencao": 8,
+          "em": "2026-12-14T17:37:20"
         },
         "leituraDescartada": [
           {
@@ -459,7 +459,7 @@
         "gastoPessoalAnual": 5419771.08,
         "totalEstimado": 5854823.82
       },
-      "totalNotasFiscais": 41,
+      "totalNotasFiscais": 37,
       "despesas": [
         {
           "data": "2026-02-02",
@@ -516,26 +516,6 @@
           "fornecedor": "ALMEIDA CONTABILIDADE E CONSULTORIA LTDA",
           "cnpj": "41.853.280/0001-68",
           "valor": 4000.0,
-          "nf": null,
-          "descricao": "N SERVIÇOS CONTÁBEIS",
-          "ato": "ATO 028",
-          "fornecedorOCR": "ALMEIDA CONTABILIDADE ECONSULTORIA LTDA",
-          "descricaoOCR": "N NF:00162/U SERVIÇOS CONTÁBEIS",
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
-          "statusLeitura": {
-            "status": "nao_verificado",
-            "motivos": [
-              "PDF de origem não disponível"
-            ]
-          }
-        },
-        {
-          "data": "2026-02-02",
-          "fornecedor": "ALMEIDA CONTABILIDADE E CONSULTORIA LTDA",
-          "cnpj": "41.853.280/0001-68",
-          "valor": 4000.0,
           "nf": ":00162",
           "descricao": "SERVIÇOS CONTÁBEIS",
           "ato": "ATO 028",
@@ -551,31 +531,9 @@
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
           },
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
           "statusLeitura": {
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
-          }
-        },
-        {
-          "data": "2026-02-04",
-          "fornecedor": "NASCIMENTO COSTA SOCIEDADE INDIVIDUAL DE ADVOCACIA",
-          "cnpj": "40.114.737/0001-50",
-          "valor": 8000.0,
-          "nf": null,
-          "descricao": "SERVIÇOS JURÍDICOS",
-          "ato": "ATO 028",
-          "descricaoOCR": "NF:00920/U |. SERVIÇOS JURÍDICOS",
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
-          "statusLeitura": {
-            "status": "nao_verificado",
-            "motivos": [
-              "PDF de origem não disponível"
-            ]
           }
         },
         {
@@ -597,9 +555,6 @@
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
           },
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
           "statusLeitura": {
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
@@ -660,46 +615,6 @@
           "fornecedor": "ALMEIDA CONTABILIDADE E CONSULTORIA LTDA",
           "cnpj": "41.853.280/0001-68",
           "valor": 4000.0,
-          "nf": null,
-          "descricao": "SERVIÇOS CONTÁBEIS",
-          "ato": "ATO 028",
-          "fornecedorOCR": "ALMEIDA CONTABILIDADE ECONSULTORIA LTDA NX",
-          "descricaoOCR": ":. NF:00170/U SERVIÇOS CONTÁBEIS",
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
-          "statusLeitura": {
-            "status": "nao_verificado",
-            "motivos": [
-              "PDF de origem não disponível"
-            ]
-          }
-        },
-        {
-          "data": "2026-03-02",
-          "fornecedor": "NASCIMENTO COSTA SOCIEDADE INDIVIDUAL DE ADVOCACIA",
-          "cnpj": "40.114.737/0001-50",
-          "valor": 8000.0,
-          "nf": null,
-          "descricao": "NS SERVIÇOS JURÍDICOS",
-          "ato": "ATO 028",
-          "fornecedorOCR": "NASCIMENTO COSTA SOCIEDADE INDIVIDUAL DE ADVOCACIA i",
-          "descricaoOCR": "NS NF:00937/U SERVIÇOS JURÍDICOS",
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
-          "statusLeitura": {
-            "status": "nao_verificado",
-            "motivos": [
-              "PDF de origem não disponível"
-            ]
-          }
-        },
-        {
-          "data": "2026-03-02",
-          "fornecedor": "ALMEIDA CONTABILIDADE E CONSULTORIA LTDA",
-          "cnpj": "41.853.280/0001-68",
-          "valor": 4000.0,
           "nf": ":00170",
           "descricao": "SERVIÇOS CONTÁBEIS",
           "ato": "ATO 028",
@@ -715,9 +630,6 @@
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
           },
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
           "statusLeitura": {
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
@@ -743,9 +655,6 @@
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
           },
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
           "statusLeitura": {
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
@@ -1754,13 +1663,13 @@
             },
             "028": {
               "declarado": 112500.0,
-              "notasLidas": 49500.0,
-              "cobertura": 44.0
+              "notasLidas": 36000.0,
+              "cobertura": 32.0
             }
           },
           "itensRevisar": 22,
-          "itensAtencao": 14,
-          "em": "2026-12-14T02:12:50"
+          "itensAtencao": 8,
+          "em": "2026-12-14T17:37:20"
         },
         "leituraDescartada": [
           {
@@ -1865,7 +1774,7 @@
         "gastoPessoalAnual": 3629921.52,
         "totalEstimado": 4149183.62
       },
-      "totalNotasFiscais": 126,
+      "totalNotasFiscais": 123,
       "despesas": [
         {
           "data": "2026-01-22",
@@ -1974,26 +1883,6 @@
         },
         {
           "data": "2026-01-30",
-          "fornecedor": "GAMA SOLUCOES LTDA",
-          "cnpj": "07.805.770/0001-50",
-          "valor": 4500.0,
-          "nf": null,
-          "descricao": "NOTA FISCAL 278 GESTÃO DE SERVIÇOS DAS REDES . SOCIAIS DURANTE O MÊS DEJANEIRO DE2026. OBSERVAÇÃO: COM PUBLICAÇÕES E DISPAROS DIÁRIOS",
-          "ato": "ATO 028",
-          "fornecedorOCR": "GAMA SOLUÇÕES LTDA",
-          "descricaoOCR": "NOTA FISCAL 278 | GESTÃO DE SERVIÇOS DAS REDES . SOCIAIS DURANTE O MÊS DEJANEIRO DE2026. OBSERVAÇÃO: COM PUBLICAÇÕES E DISPAROS DIÁRIOS",
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
-          "statusLeitura": {
-            "status": "nao_verificado",
-            "motivos": [
-              "PDF de origem não disponível"
-            ]
-          }
-        },
-        {
-          "data": "2026-01-30",
           "fornecedor": "LR PETROLEO LTDA",
           "cnpj": "15.715.389/0001-29",
           "valor": 216.84,
@@ -2035,9 +1924,7 @@
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
           },
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
+          "descricaoOCR": "NOTA FISCAL 278 | GESTÃO DE SERVIÇOS DAS REDES . SOCIAIS DURANTE O MÊS DEJANEIRO DE2026. OBSERVAÇÃO: COM PUBLICAÇÕES E DISPAROS DIÁRIOS",
           "statusLeitura": {
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
@@ -2260,25 +2147,6 @@
         },
         {
           "data": "2026-02-27",
-          "fornecedor": "GAMA SOLUCOES LTDA",
-          "cnpj": "07.805.770/0001-50",
-          "valor": 4500.0,
-          "nf": null,
-          "descricao": "NOTA FISCAL 281 GESTÃO DE SERVIÇOS DAS REDES SOCIAIS DURANTE OMÊS DE FEVEREIRO DE2026. OBSERVAÇÃO: COM PUBLICAÇÕES E DISPAROS DIÁRIOS",
-          "ato": "ATO 028",
-          "fornecedorOCR": "GAMA SOLUÇÕES LTDA",
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
-          "statusLeitura": {
-            "status": "nao_verificado",
-            "motivos": [
-              "PDF de origem não disponível"
-            ]
-          }
-        },
-        {
-          "data": "2026-02-27",
           "fornecedor": "FENNER POSTO DE ABASTECIMENTO E SERVICOS LTDA",
           "cnpj": "11.037.808/0001-60",
           "valor": 40.14,
@@ -2322,9 +2190,6 @@
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
           },
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
           "statusLeitura": {
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
@@ -2907,26 +2772,6 @@
           "fornecedor": "GAMA SOLUCOES LTDA",
           "cnpj": "07.805.770/0001-50",
           "valor": 4500.0,
-          "nf": null,
-          "descricao": "NOTA FISCAL 283 GESTÃO DESERVIÇOS DASREDES SOCIAIS DURANTEO MÊS DEMARÇO DE 2026. OBSERVAÇÃO: COM PUBLICAÇÕES E DISPAROS DIÁRIOS",
-          "ato": "ATO 028",
-          "fornecedorOCR": "GAMA SOLUÇÕES LTDA",
-          "descricaoOCR": "NOTA FISCAL 283 |GESTÃO DESERVIÇOS DASREDES SOCIAIS DURANTEO MÊS DEMARÇO DE 2026. OBSERVAÇÃO: COM PUBLICAÇÕES E DISPAROS DIÁRIOS",
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
-          "statusLeitura": {
-            "status": "nao_verificado",
-            "motivos": [
-              "PDF de origem não disponível"
-            ]
-          }
-        },
-        {
-          "data": "2026-03-28",
-          "fornecedor": "GAMA SOLUCOES LTDA",
-          "cnpj": "07.805.770/0001-50",
-          "valor": 4500.0,
           "nf": "283",
           "descricao": "GESTÃO DESERVIÇOS DASREDES SOCIAIS DURANTEO MÊS DEMARÇO DE 2026. OBSERVAÇÃO: COM PUBLICAÇÕES E DISPAROS DIÁRIOS",
           "ato": "ATO 028",
@@ -2941,9 +2786,7 @@
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
           },
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
+          "descricaoOCR": "NOTA FISCAL 283 |GESTÃO DESERVIÇOS DASREDES SOCIAIS DURANTEO MÊS DEMARÇO DE 2026. OBSERVAÇÃO: COM PUBLICAÇÕES E DISPAROS DIÁRIOS",
           "statusLeitura": {
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
@@ -5185,7 +5028,7 @@
           },
           "itensRevisar": 6,
           "itensAtencao": 32,
-          "em": "2026-12-14T02:12:50"
+          "em": "2026-12-14T17:37:20"
         }
       },
       "gastosExtras": {
@@ -5210,7 +5053,7 @@
           "ato": "ATO 027",
           "revisar": [
             "o nome lido não confere com o CNPJ na Receita (ROTA LIVRE LOCACOES COMPRA, VENDA DE VEICULOS E EQUIPAMENTOS) — CNPJ pode ter sido lido errado",
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
+            "mesma data, fornecedor e valor, mas nº de documento diferente (29 e 30) — não verificado, conferir na fonte"
           ],
           "statusLeitura": {
             "status": "nao_verificado",
@@ -5229,7 +5072,7 @@
           "ato": "ATO 027",
           "revisar": [
             "o nome lido não confere com o CNPJ na Receita (ROTA LIVRE LOCACOES COMPRA, VENDA DE VEICULOS E EQUIPAMENTOS) — CNPJ pode ter sido lido errado",
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
+            "mesma data, fornecedor e valor, mas nº de documento diferente (29 e 30) — não verificado, conferir na fonte"
           ],
           "statusLeitura": {
             "status": "nao_verificado",
@@ -5248,7 +5091,7 @@
           "ato": "ATO 027",
           "fornecedorOCR": "Central Mídias Ltda",
           "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
+            "possível nota repetida sem nº de documento confirmado dos dois lados — não verificado, conferir na fonte"
           ],
           "statusLeitura": {
             "status": "nao_verificado",
@@ -5278,7 +5121,7 @@
           },
           "revisar": [
             "o nome lido não confere com o CNPJ na Receita (ROTA LIVRE LOCACOES COMPRA, VENDA DE VEICULOS E EQUIPAMENTOS) — CNPJ pode ter sido lido errado",
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
+            "mesma data, fornecedor e valor, mas nº de documento diferente (29 e 30) — não verificado, conferir na fonte"
           ],
           "statusLeitura": {
             "status": "confere",
@@ -5305,7 +5148,7 @@
           },
           "revisar": [
             "o nome lido não confere com o CNPJ na Receita (ROTA LIVRE LOCACOES COMPRA, VENDA DE VEICULOS E EQUIPAMENTOS) — CNPJ pode ter sido lido errado",
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
+            "mesma data, fornecedor e valor, mas nº de documento diferente (29 e 30) — não verificado, conferir na fonte"
           ],
           "statusLeitura": {
             "status": "nao_verificado",
@@ -5667,7 +5510,7 @@
             "metodo": "resolvido automaticamente (2 extratores)"
           },
           "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
+            "mesma data, fornecedor e valor, mas nº de documento diferente (34 e 35) — não verificado, conferir na fonte"
           ],
           "statusLeitura": {
             "status": "confere",
@@ -5695,7 +5538,7 @@
           },
           "revisar": [
             "o nome lido não confere com o CNPJ na Receita (ROTA LIVRE LOCACOES COMPRA, VENDA DE VEICULOS E EQUIPAMENTOS) — CNPJ pode ter sido lido errado",
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
+            "mesma data, fornecedor e valor, mas nº de documento diferente (34 e 35) — não verificado, conferir na fonte"
           ],
           "statusLeitura": {
             "status": "nao_verificado",
@@ -6085,7 +5928,7 @@
             "metodo": "resolvido automaticamente (2 extratores)"
           },
           "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
+            "possível nota repetida sem nº de documento confirmado dos dois lados — não verificado, conferir na fonte"
           ],
           "statusLeitura": {
             "status": "confere",
@@ -7132,7 +6975,7 @@
           },
           "revisar": [
             "o nome lido não confere com o CNPJ na Receita (ROTA LIVRE LOCACOES COMPRA, VENDA DE VEICULOS E EQUIPAMENTOS) — CNPJ pode ter sido lido errado",
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
+            "mesma data, fornecedor e valor, mas nº de documento diferente (51 e 52) — não verificado, conferir na fonte"
           ],
           "statusLeitura": {
             "status": "confere",
@@ -7160,7 +7003,7 @@
             "metodo": "resolvido automaticamente (2 extratores)"
           },
           "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
+            "mesma data, fornecedor e valor, mas nº de documento diferente (51 e 52) — não verificado, conferir na fonte"
           ],
           "statusLeitura": {
             "status": "confere",
@@ -7361,7 +7204,7 @@
           },
           "revisar": [
             "o nome lido não confere com o CNPJ na Receita (ROTA LIVRE LOCACOES COMPRA, VENDA DE VEICULOS E EQUIPAMENTOS) — CNPJ pode ter sido lido errado",
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
+            "possível nota repetida sem nº de documento confirmado dos dois lados — não verificado, conferir na fonte"
           ],
           "statusLeitura": {
             "status": "confere",
@@ -7626,8 +7469,8 @@
           "atos": {
             "027": {
               "declarado": 75000.0,
-              "notasLidas": 78100.0,
-              "cobertura": 104.1
+              "notasLidas": 69300.0,
+              "cobertura": 92.4
             },
             "028": {
               "declarado": 112500.0,
@@ -7636,8 +7479,8 @@
             }
           },
           "itensRevisar": 1,
-          "itensAtencao": 10,
-          "em": "2026-12-14T02:12:50"
+          "itensAtencao": 4,
+          "em": "2026-12-14T17:37:20"
         }
       },
       "gastosExtras": {
@@ -7659,7 +7502,7 @@
         "gastoPessoalAnual": 2154563.88,
         "totalEstimado": 2775856.62
       },
-      "totalNotasFiscais": 40,
+      "totalNotasFiscais": 37,
       "despesas": [
         {
           "data": "2026-01-28",
@@ -7670,26 +7513,6 @@
           "descricao": "Divulgação parlamentar",
           "ato": "ATO 027",
           "fornecedorOCR": "Carlos Roberto Pereira NS",
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
-          "statusLeitura": {
-            "status": "nao_verificado",
-            "motivos": [
-              "PDF de origem não disponível"
-            ]
-          }
-        },
-        {
-          "data": "2026-01-28",
-          "fornecedor": "CARLOS ROBERTO PEREIRA",
-          "cnpj": "40.447.879/0001-39",
-          "valor": 1000.0,
-          "nf": null,
-          "descricao": "NFE 272/U DIVULGAÇÃO DE ATIVIDADES PARLAMENTARES",
-          "ato": "ATO 027",
-          "fornecedorOCR": ") CARLOS ROBERTO PEREIRA",
-          "descricaoOCR": "/ NFE 272/U DIVULGAÇÃO DE ATIVIDADES PARLAMENTARES",
           "origem": {
             "pdf": "d98a60593fafa314",
             "pagina": 2,
@@ -7700,9 +7523,7 @@
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
           },
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
+          "descricaoOCR": "/ NFE 272/U DIVULGAÇÃO DE ATIVIDADES PARLAMENTARES",
           "statusLeitura": {
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
@@ -7741,14 +7562,20 @@
           "descricao": "Divulgação parlamentar",
           "ato": "ATO 027",
           "fornecedorOCR": "Mercuri Serviços e Comunicações Ltda",
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
+          "origem": {
+            "pdf": "d98a60593fafa314",
+            "pagina": 2,
+            "trecho": "29/01/2026 | MERCURI SERVIÇOS E COMUNICAÇÕES LTDA ' 50.117.292/0001-15 - R$ 1.400,00 |) NFE 1120/U DIVULGAÇÃO DE ATIVIDADES PARLAMENTARES"
+          },
+          "competencia": "01/2026",
+          "extracao": {
+            "status": "confere",
+            "metodo": "resolvido automaticamente (2 extratores)"
+          },
+          "descricaoOCR": ") NFE 1120/U DIVULGAÇÃO DE ATIVIDADES PARLAMENTARES",
           "statusLeitura": {
-            "status": "nao_verificado",
-            "motivos": [
-              "PDF de origem não disponível"
-            ]
+            "status": "confere",
+            "metodo": "resolvido automaticamente (2 extratores)"
           }
         },
         {
@@ -7760,53 +7587,6 @@
           "descricao": "Divulgação parlamentar",
           "ato": "ATO 027",
           "fornecedorOCR": "Qualidade Empresa Jornalística Ltda ME",
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
-          "statusLeitura": {
-            "status": "nao_verificado",
-            "motivos": [
-              "PDF de origem não disponível"
-            ]
-          }
-        },
-        {
-          "data": "2026-01-29",
-          "fornecedor": "MERCURI SERVICOS E COMUNICACOES LTDA",
-          "cnpj": "50.117.292/0001-15",
-          "valor": 1400.0,
-          "nf": null,
-          "descricao": "NFE 1120/U DIVULGAÇÃO DE ATIVIDADES PARLAMENTARES",
-          "ato": "ATO 027",
-          "fornecedorOCR": "MERCURI SERVIÇOS E COMUNICAÇÕES LTDA '",
-          "descricaoOCR": ") NFE 1120/U DIVULGAÇÃO DE ATIVIDADES PARLAMENTARES",
-          "origem": {
-            "pdf": "d98a60593fafa314",
-            "pagina": 2,
-            "trecho": "29/01/2026 | MERCURI SERVIÇOS E COMUNICAÇÕES LTDA ' 50.117.292/0001-15 - R$ 1.400,00 |) NFE 1120/U DIVULGAÇÃO DE ATIVIDADES PARLAMENTARES"
-          },
-          "competencia": "01/2026",
-          "extracao": {
-            "status": "confere",
-            "metodo": "resolvido automaticamente (2 extratores)"
-          },
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
-          "statusLeitura": {
-            "status": "confere",
-            "metodo": "resolvido automaticamente (2 extratores)"
-          }
-        },
-        {
-          "data": "2026-01-29",
-          "fornecedor": "QUALIDADE EMPRESA JORNALISTICA LTDA",
-          "cnpj": "05.042.060/0001-90",
-          "valor": 6400.0,
-          "nf": null,
-          "descricao": "NFE 14204/U DIVULGAÇÃO DE ATIVIDADES PARLAMENTARES",
-          "ato": "ATO 027",
-          "fornecedorOCR": "FQUALIDADE EMPRESA JORNALISTICA LTDA ME",
           "origem": {
             "pdf": "d98a60593fafa314",
             "pagina": 2,
@@ -7817,9 +7597,6 @@
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
           },
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
           "statusLeitura": {
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
@@ -8817,7 +8594,7 @@
           },
           "itensRevisar": 9,
           "itensAtencao": 24,
-          "em": "2026-12-14T02:12:50"
+          "em": "2026-12-14T17:37:20"
         },
         "leituraDescartada": [
           {
@@ -11213,7 +10990,7 @@
           },
           "itensRevisar": 3,
           "itensAtencao": 21,
-          "em": "2026-12-14T02:12:50"
+          "em": "2026-12-14T17:37:20"
         },
         "leituraDescartada": [
           {
@@ -11277,7 +11054,7 @@
           },
           "revisar": [
             "o nome lido não confere com o CNPJ na Receita (MARCOS DE CASTRO SOCIEDADE INDIVIDUAL DE ADVOCACIA) — CNPJ pode ter sido lido errado",
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
+            "possível nota repetida sem nº de documento confirmado dos dois lados — não verificado, conferir na fonte"
           ],
           "statusLeitura": {
             "status": "confere",
@@ -11320,7 +11097,7 @@
           "ato": "ATO 027",
           "revisar": [
             "o nome lido não confere com o CNPJ na Receita (BMNOVE COMUNICACAO E TECNOLOGIA LTDA) — CNPJ pode ter sido lido errado",
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
+            "possível nota repetida sem nº de documento confirmado dos dois lados — não verificado, conferir na fonte"
           ],
           "statusLeitura": {
             "status": "nao_verificado",
@@ -11349,7 +11126,7 @@
             "metodo": "resolvido automaticamente (2 extratores)"
           },
           "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
+            "possível nota repetida sem nº de documento confirmado dos dois lados — não verificado, conferir na fonte"
           ],
           "statusLeitura": {
             "status": "confere",
@@ -11448,7 +11225,7 @@
           },
           "revisar": [
             "o nome lido não confere com o CNPJ na Receita (MARCOS DE CASTRO SOCIEDADE INDIVIDUAL DE ADVOCACIA) — CNPJ pode ter sido lido errado",
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
+            "possível nota repetida sem nº de documento confirmado dos dois lados — não verificado, conferir na fonte"
           ],
           "statusLeitura": {
             "status": "confere",
@@ -11465,7 +11242,7 @@
           "ato": "ATO 027",
           "revisar": [
             "o nome lido não confere com o CNPJ na Receita (BMNOVE COMUNICACAO E TECNOLOGIA LTDA) — CNPJ pode ter sido lido errado",
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
+            "possível nota repetida sem nº de documento confirmado dos dois lados — não verificado, conferir na fonte"
           ],
           "statusLeitura": {
             "status": "nao_verificado",
@@ -11586,7 +11363,7 @@
           "ato": "ATO 027",
           "revisar": [
             "o nome lido não confere com o CNPJ na Receita (BMNOVE COMUNICACAO E TECNOLOGIA LTDA) — CNPJ pode ter sido lido errado",
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
+            "possível nota repetida sem nº de documento confirmado dos dois lados — não verificado, conferir na fonte"
           ],
           "statusLeitura": {
             "status": "nao_verificado",
@@ -12973,7 +12750,7 @@
           },
           "itensRevisar": 3,
           "itensAtencao": 11,
-          "em": "2026-12-14T02:12:50"
+          "em": "2026-12-14T17:37:20"
         },
         "leituraDescartada": [
           {
@@ -15243,7 +15020,7 @@
           },
           "itensRevisar": 3,
           "itensAtencao": 1,
-          "em": "2026-12-14T02:12:50"
+          "em": "2026-12-14T17:37:20"
         },
         "leituraDescartada": [
           {
@@ -17013,8 +16790,8 @@
           "atos": {
             "027": {
               "declarado": 99559.25,
-              "notasLidas": 101409.25,
-              "cobertura": 101.9
+              "notasLidas": 94309.25,
+              "cobertura": 94.7
             },
             "028": {
               "declarado": 91950.0,
@@ -17023,8 +16800,8 @@
             }
           },
           "itensRevisar": 2,
-          "itensAtencao": 11,
-          "em": "2026-12-14T02:12:50"
+          "itensAtencao": 8,
+          "em": "2026-12-14T17:37:20"
         }
       },
       "gastosExtras": {
@@ -17062,7 +16839,7 @@
         "gastoPessoalAnual": 1706357.88,
         "totalEstimado": 2187307.62
       },
-      "totalNotasFiscais": 99,
+      "totalNotasFiscais": 97,
       "despesas": [
         {
           "data": "2026-01-16",
@@ -17249,14 +17026,19 @@
           "descricao": "Locação de veículo",
           "ato": "ATO 027",
           "fornecedorOCR": "Gold Rent a Car Locadora",
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
+          "origem": {
+            "pdf": "907fed1b3ddc06fb",
+            "pagina": 11,
+            "trecho": "02/03/2026 | Gold Rent a Car - Locadora 12.605.423/0001-14 2.300,00 | Fatura de Locação 1101 Locação de veículo"
+          },
+          "competencia": "02/2026",
+          "extracao": {
+            "status": "confere",
+            "metodo": "resolvido automaticamente (2 extratores)"
+          },
           "statusLeitura": {
-            "status": "nao_verificado",
-            "motivos": [
-              "PDF de origem não disponível"
-            ]
+            "status": "confere",
+            "metodo": "resolvido automaticamente (2 extratores)"
           }
         },
         {
@@ -17268,53 +17050,6 @@
           "descricao": "Locação de veículo",
           "ato": "ATO 027",
           "fornecedorOCR": "Gold Rent a Car Locadora",
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
-          "statusLeitura": {
-            "status": "nao_verificado",
-            "motivos": [
-              "PDF de origem não disponível"
-            ]
-          }
-        },
-        {
-          "data": "2026-03-02",
-          "fornecedor": "CHAVES E VENTURA LTDA",
-          "cnpj": "12.605.423/0001-14",
-          "valor": 2300.0,
-          "nf": null,
-          "descricao": "Fatura de Locação 1101 Locação de veículo",
-          "ato": "ATO 027",
-          "fornecedorOCR": "Gold Rent a Car - Locadora",
-          "origem": {
-            "pdf": "907fed1b3ddc06fb",
-            "pagina": 11,
-            "trecho": "02/03/2026 | Gold Rent a Car - Locadora 12.605.423/0001-14 2.300,00 | Fatura de Locação 1101 Locação de veículo"
-          },
-          "competencia": "02/2026",
-          "extracao": {
-            "status": "confere",
-            "metodo": "resolvido automaticamente (2 extratores)"
-          },
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
-          "statusLeitura": {
-            "status": "confere",
-            "metodo": "resolvido automaticamente (2 extratores)"
-          }
-        },
-        {
-          "data": "2026-03-02",
-          "fornecedor": "CHAVES E VENTURA LTDA",
-          "cnpj": "12.605.423/0001-14",
-          "valor": 4800.0,
-          "nf": null,
-          "descricao": "Fatura de Locação 1102 Locação de veículo = ( )Transporte ( X )Total",
-          "ato": "ATO 027",
-          "fornecedorOCR": "Gold Rent a Car - Locadora",
-          "descricaoOCR": "+ Fatura de Locação 1102 Locação de veículo =| ( )Transporte ( X )Total",
           "origem": {
             "pdf": "907fed1b3ddc06fb",
             "pagina": 11,
@@ -17325,9 +17060,7 @@
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
           },
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
+          "descricaoOCR": "+ Fatura de Locação 1102 Locação de veículo =| ( )Transporte ( X )Total",
           "statusLeitura": {
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
@@ -19701,8 +19434,8 @@
           "atos": {
             "027": {
               "declarado": 111971.62,
-              "notasLidas": 124613.64,
-              "cobertura": 111.3
+              "notasLidas": 114657.32,
+              "cobertura": 102.4
             },
             "028": {
               "declarado": 112500.0,
@@ -19710,9 +19443,9 @@
               "cobertura": 144.4
             }
           },
-          "itensRevisar": 2,
-          "itensAtencao": 23,
-          "em": "2026-12-14T02:12:50"
+          "itensRevisar": 1,
+          "itensAtencao": 2,
+          "em": "2026-12-14T17:37:20"
         }
       },
       "gastosExtras": {
@@ -19725,7 +19458,7 @@
         "gastoPessoalAnual": 1695374.04,
         "totalEstimado": 2383140.22
       },
-      "totalNotasFiscais": 121,
+      "totalNotasFiscais": 110,
       "despesas": [
         {
           "data": "2026-01-15",
@@ -19737,26 +19470,6 @@
           "ato": "ATO 027",
           "fornecedorOCR": "Posto Liberdade Locatelli Ltda",
           "descricaoOCR": "Diesel S10 Aditivado 66,62L | SMD-8J62",
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
-          "statusLeitura": {
-            "status": "nao_verificado",
-            "motivos": [
-              "PDF de origem não disponível"
-            ]
-          }
-        },
-        {
-          "data": "2026-01-15",
-          "fornecedor": "POSTO LIBERDADE LOCATELLI LTDA",
-          "cnpj": "02.394.473/0001-46",
-          "valor": 399.05,
-          "nf": null,
-          "descricao": "NFC-e n 2781349, IPIMAX DIESEL S10 ADITIVADO - 66,62 - SMD8J62",
-          "ato": "ATO 027",
-          "fornecedorOCR": "+ POSTO LIBERDADE LOCATELL! LTDA",
-          "descricaoOCR": "NFC-e n 2781349, IPIMAX DIESEL S10 ADITIVADO - 66,62 -| SMD8J62",
           "origem": {
             "pdf": "dbe7c0b5308d57f4",
             "pagina": 3,
@@ -19767,9 +19480,6 @@
             "status": "confere",
             "metodo": "conta de fechamento (OCR fecha com o total da página; a camada de texto não)"
           },
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
           "statusLeitura": {
             "status": "confere",
             "metodo": "conta de fechamento (OCR fecha com o total da página; a camada de texto não)"
@@ -19785,14 +19495,19 @@
           "ato": "ATO 027",
           "fornecedorOCR": "Posto Liberdade Locatelli Ltda",
           "descricaoOCR": "Diesel S10 8,34L | SMD-8J62",
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
+          "origem": {
+            "pdf": "dbe7c0b5308d57f4",
+            "pagina": 3,
+            "trecho": "19/01/2026 POSTO LIBERDADE LOCATELUI LTDA - 02.394.473/0001-46 E 50,00 NECe n 2785524 2 | IPIMAX DIESEL s10 ADITIVADO ” 8,34 - | SMD8I62"
+          },
+          "competencia": "01/2026",
+          "extracao": {
+            "status": "confere",
+            "metodo": "conta de fechamento (OCR fecha com o total da página; a camada de texto não)"
+          },
           "statusLeitura": {
-            "status": "nao_verificado",
-            "motivos": [
-              "PDF de origem não disponível"
-            ]
+            "status": "confere",
+            "metodo": "conta de fechamento (OCR fecha com o total da página; a camada de texto não)"
           }
         },
         {
@@ -19820,34 +19535,6 @@
           }
         },
         {
-          "competencia": "01/2026",
-          "origem": {
-            "pdf": "dbe7c0b5308d57f4",
-            "pagina": 3,
-            "trecho": "19/01/2026 POSTO LIBERDADE LOCATELUI LTDA - 02.394.473/0001-46 E 50,00 NECe n 2785524 2 | IPIMAX DIESEL s10 ADITIVADO ” 8,34 - | SMD8I62"
-          },
-          "data": "2026-01-19",
-          "fornecedor": "POSTO LIBERDADE LOCATELLI LTDA",
-          "cnpj": "02.394.473/0001-46",
-          "valor": 50.0,
-          "nf": null,
-          "descricao": "NECe n 2785524 2 IPIMAX DIESEL s10 ADITIVADO 8,34 - SMD8I62",
-          "ato": "ATO 027",
-          "extracao": {
-            "status": "confere",
-            "metodo": "conta de fechamento (OCR fecha com o total da página; a camada de texto não)"
-          },
-          "fornecedorOCR": "POSTO LIBERDADE LOCATELUI LTDA",
-          "descricaoOCR": "NECe n 2785524 2 | IPIMAX DIESEL s10 ADITIVADO ” 8,34 - | SMD8I62",
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
-          "statusLeitura": {
-            "status": "confere",
-            "metodo": "conta de fechamento (OCR fecha com o total da página; a camada de texto não)"
-          }
-        },
-        {
           "data": "2026-01-21",
           "fornecedor": "POSTO LIBERDADE LOCATELLI LTDA",
           "cnpj": "02.394.473/0001-46",
@@ -19857,26 +19544,6 @@
           "ato": "ATO 027",
           "fornecedorOCR": "Posto Liberdade Locatelli Ltda",
           "descricaoOCR": "Diesel S10 25,04L | SMD-8J62",
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
-          "statusLeitura": {
-            "status": "nao_verificado",
-            "motivos": [
-              "PDF de origem não disponível"
-            ]
-          }
-        },
-        {
-          "data": "2026-01-21",
-          "fornecedor": "POSTO LIBERDADE LOCATELLI LTDA",
-          "cnpj": "02.394.473/0001-46",
-          "valor": 150.0,
-          "nf": null,
-          "descricao": "NFC-e n 2788139 IPIMAX DIESEL S10 ADITIVADO 25,04 SMD8J62",
-          "ato": "ATO 027",
-          "fornecedorOCR": "“| POSTO LIBERDADE LOCATELLILTDA",
-          "descricaoOCR": "NFC-e n 2788139 IPIMAX DIESEL S10 ADITIVADO 25,04 “ | SMD8J62 /",
           "origem": {
             "pdf": "dbe7c0b5308d57f4",
             "pagina": 3,
@@ -19887,9 +19554,6 @@
             "status": "confere",
             "metodo": "conta de fechamento (OCR fecha com o total da página; a camada de texto não)"
           },
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
           "statusLeitura": {
             "status": "confere",
             "metodo": "conta de fechamento (OCR fecha com o total da página; a camada de texto não)"
@@ -19905,26 +19569,6 @@
           "ato": "ATO 027",
           "fornecedorOCR": "Posto Caranda Locatelli Ltda",
           "descricaoOCR": "Diesel S10 16,15L | SMD-8J62",
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
-          "statusLeitura": {
-            "status": "nao_verificado",
-            "motivos": [
-              "PDF de origem não disponível"
-            ]
-          }
-        },
-        {
-          "data": "2026-01-24",
-          "fornecedor": "POSTO CARANDA LOCATELLI LTDA",
-          "cnpj": "12.542.545/0001-09",
-          "valor": 100.0,
-          "nf": null,
-          "descricao": "NFC-e n 923680 IPIMAX DIESEL S10 ADITIVADO - 16,15 SMD8J62",
-          "ato": "ATO 027",
-          "fornecedorOCR": "/ POSTO CARANDA LOCATELLI LTDA /",
-          "descricaoOCR": "NFC-e n 923680 IPIMAX DIESEL S10 ADITIVADO - 16,15 | SMD8J62",
           "origem": {
             "pdf": "dbe7c0b5308d57f4",
             "pagina": 3,
@@ -19935,9 +19579,6 @@
             "status": "confere",
             "metodo": "conta de fechamento (OCR fecha com o total da página; a camada de texto não)"
           },
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
           "statusLeitura": {
             "status": "confere",
             "metodo": "conta de fechamento (OCR fecha com o total da página; a camada de texto não)"
@@ -19953,26 +19594,6 @@
           "ato": "ATO 027",
           "fornecedorOCR": "Posto São Francisco Locatelli Ltda",
           "descricaoOCR": "Gasolina Aditivada 37,06L | SLX-6C56",
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
-          "statusLeitura": {
-            "status": "nao_verificado",
-            "motivos": [
-              "PDF de origem não disponível"
-            ]
-          }
-        },
-        {
-          "data": "2026-01-26",
-          "fornecedor": "POSTO SAO FRANCISCO LOCATELLI LTDA",
-          "cnpj": "42.115.947/0001-98",
-          "valor": 229.4,
-          "nf": null,
-          "descricao": "NFC-e n 242860 - IPIMAX GASOLINA ADITIVADA - 37,06 - SLX6C56",
-          "ato": "ATO 027",
-          "fornecedorOCR": "POSTO SÃO FRANCISCO LOCATELL! LTDA",
-          "descricaoOCR": "NFC-e n 242860 - IPIMAX GASOLINA ADITIVADA - 37,06 - | SLX6C56",
           "origem": {
             "pdf": "dbe7c0b5308d57f4",
             "pagina": 3,
@@ -19983,9 +19604,6 @@
             "status": "confere",
             "metodo": "conta de fechamento (OCR fecha com o total da página; a camada de texto não)"
           },
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
           "statusLeitura": {
             "status": "confere",
             "metodo": "conta de fechamento (OCR fecha com o total da página; a camada de texto não)"
@@ -20001,26 +19619,6 @@
           "ato": "ATO 027",
           "fornecedorOCR": "Posto Liberdade Locatelli Ltda",
           "descricaoOCR": "Diesel S10 71,43L | SMD-8J62",
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
-          "statusLeitura": {
-            "status": "nao_verificado",
-            "motivos": [
-              "PDF de origem não disponível"
-            ]
-          }
-        },
-        {
-          "data": "2026-01-27",
-          "fornecedor": "POSTO LIBERDADE LOCATELLI LTDA",
-          "cnpj": "02.394.473/0001-46",
-          "valor": 427.87,
-          "nf": null,
-          "descricao": "NFC-e n 2795622. IPIMAX DIESEL S10 ADITIVADO - 71,43 - SMD8J62",
-          "ato": "ATO 027",
-          "fornecedorOCR": "/) POSTO LIBERDADE LOCATELLILTDA",
-          "descricaoOCR": "NFC-e n 2795622. IPIMAX DIESEL S10 ADITIVADO - 71,43 - | SMD8J62",
           "origem": {
             "pdf": "dbe7c0b5308d57f4",
             "pagina": 3,
@@ -20031,9 +19629,6 @@
             "status": "confere",
             "metodo": "conta de fechamento (OCR fecha com o total da página; a camada de texto não)"
           },
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
           "statusLeitura": {
             "status": "confere",
             "metodo": "conta de fechamento (OCR fecha com o total da página; a camada de texto não)"
@@ -20048,14 +19643,19 @@
           "descricao": "Divulgação parlamentar",
           "ato": "ATO 027",
           "fornecedorOCR": "Mercuri Serviços e Comunicação Ltda",
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
+          "origem": {
+            "pdf": "dbe7c0b5308d57f4",
+            "pagina": 2,
+            "trecho": "02/02/2026 | MERCURI SERVIÇOS E COMUNICAÇÃO LTDA 50.117.292/0001-15 1.000,00 | NFC-e nº 00001121 DIVULGAÇÃO DAS ATIVIDADES DO VEREADOR"
+          },
+          "competencia": "01/2026",
+          "extracao": {
+            "status": "confere",
+            "metodo": "resolvido automaticamente (2 extratores)"
+          },
           "statusLeitura": {
-            "status": "nao_verificado",
-            "motivos": [
-              "PDF de origem não disponível"
-            ]
+            "status": "confere",
+            "metodo": "resolvido automaticamente (2 extratores)"
           }
         },
         {
@@ -20067,14 +19667,20 @@
           "descricao": "Divulgação parlamentar",
           "ato": "ATO 027",
           "fornecedorOCR": "Cynthia Silveira Lescreck Gomes",
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
+          "origem": {
+            "pdf": "dbe7c0b5308d57f4",
+            "pagina": 2,
+            "trecho": "02/02/2026 /| CYNTHIA SILVEIRA LESCRECK GOMES . 44.812.663/0001-86 2.500,00 + NFC-e nº 00000035 DIVULGAÇÃO DAS ATIVIDADES DO VEREADOR"
+          },
+          "competencia": "01/2026",
+          "extracao": {
+            "status": "confere",
+            "metodo": "resolvido automaticamente (2 extratores)"
+          },
+          "descricaoOCR": "+ NFC-e nº 00000035 DIVULGAÇÃO DAS ATIVIDADES DO VEREADOR",
           "statusLeitura": {
-            "status": "nao_verificado",
-            "motivos": [
-              "PDF de origem não disponível"
-            ]
+            "status": "confere",
+            "metodo": "resolvido automaticamente (2 extratores)"
           }
         },
         {
@@ -20087,14 +19693,19 @@
           "ato": "ATO 027",
           "fornecedorOCR": "Posto Caranda Locatelli Ltda",
           "descricaoOCR": "Diesel S10 16,15L | SMD-8J62",
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
+          "origem": {
+            "pdf": "dbe7c0b5308d57f4",
+            "pagina": 3,
+            "trecho": "02/02/2026 /| POSTO CARANDA LOCATELLI LTDA 12.542.545/0001-09 100,00 | NFC-e n 930236 - IPIMAX DIESEL S10 ADITIVADO, 16,15, | SMD8J62 Fonte: Gabinete do Vereador (a) Dr. Jamal Mohamed Salem A presente Verba Indenizatória é paga em consonância com a Lei Municipal n.º 6.157, de O ( )Transporte ( X ) Total R$ 1.456,32 Ate"
+          },
+          "competencia": "01/2026",
+          "extracao": {
+            "status": "confere",
+            "metodo": "conta de fechamento (OCR fecha com o total da página; a camada de texto não)"
+          },
           "statusLeitura": {
-            "status": "nao_verificado",
-            "motivos": [
-              "PDF de origem não disponível"
-            ]
+            "status": "confere",
+            "metodo": "conta de fechamento (OCR fecha com o total da página; a camada de texto não)"
           }
         },
         {
@@ -20131,89 +19742,6 @@
         },
         {
           "data": "2026-02-02",
-          "fornecedor": "MERCURI SERVICOS E COMUNICACOES LTDA",
-          "cnpj": "50.117.292/0001-15",
-          "valor": 1000.0,
-          "nf": null,
-          "descricao": "NFC-e nº 00001121 DIVULGAÇÃO DAS ATIVIDADES DO VEREADOR",
-          "ato": "ATO 027",
-          "fornecedorOCR": "MERCURI SERVIÇOS E COMUNICAÇÃO LTDA",
-          "origem": {
-            "pdf": "dbe7c0b5308d57f4",
-            "pagina": 2,
-            "trecho": "02/02/2026 | MERCURI SERVIÇOS E COMUNICAÇÃO LTDA 50.117.292/0001-15 1.000,00 | NFC-e nº 00001121 DIVULGAÇÃO DAS ATIVIDADES DO VEREADOR"
-          },
-          "competencia": "01/2026",
-          "extracao": {
-            "status": "confere",
-            "metodo": "resolvido automaticamente (2 extratores)"
-          },
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
-          "statusLeitura": {
-            "status": "confere",
-            "metodo": "resolvido automaticamente (2 extratores)"
-          }
-        },
-        {
-          "data": "2026-02-02",
-          "fornecedor": "44.812.663 CYNTHIA SILVEIRA LESCRECK GOMES",
-          "cnpj": "44.812.663/0001-86",
-          "valor": 2500.0,
-          "nf": null,
-          "descricao": "NFC-e nº 00000035 DIVULGAÇÃO DAS ATIVIDADES DO VEREADOR",
-          "ato": "ATO 027",
-          "fornecedorOCR": "/| CYNTHIA SILVEIRA LESCRECK GOMES",
-          "descricaoOCR": "+ NFC-e nº 00000035 DIVULGAÇÃO DAS ATIVIDADES DO VEREADOR",
-          "origem": {
-            "pdf": "dbe7c0b5308d57f4",
-            "pagina": 2,
-            "trecho": "02/02/2026 /| CYNTHIA SILVEIRA LESCRECK GOMES . 44.812.663/0001-86 2.500,00 + NFC-e nº 00000035 DIVULGAÇÃO DAS ATIVIDADES DO VEREADOR"
-          },
-          "competencia": "01/2026",
-          "extracao": {
-            "status": "confere",
-            "metodo": "resolvido automaticamente (2 extratores)"
-          },
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
-          "statusLeitura": {
-            "status": "confere",
-            "metodo": "resolvido automaticamente (2 extratores)"
-          }
-        },
-        {
-          "data": "2026-02-02",
-          "fornecedor": "POSTO CARANDA LOCATELLI LTDA",
-          "cnpj": "12.542.545/0001-09",
-          "valor": 100.0,
-          "nf": null,
-          "descricao": "NFC-e n 930236 - IPIMAX DIESEL S10 ADITIVADO, 16,15, SMD8J62",
-          "ato": "ATO 027",
-          "fornecedorOCR": "/| POSTO CARANDA LOCATELLI LTDA",
-          "descricaoOCR": "NFC-e n 930236 - IPIMAX DIESEL S10 ADITIVADO, 16,15, | SMD8J62",
-          "origem": {
-            "pdf": "dbe7c0b5308d57f4",
-            "pagina": 3,
-            "trecho": "02/02/2026 /| POSTO CARANDA LOCATELLI LTDA 12.542.545/0001-09 100,00 | NFC-e n 930236 - IPIMAX DIESEL S10 ADITIVADO, 16,15, | SMD8J62 Fonte: Gabinete do Vereador (a) Dr. Jamal Mohamed Salem A presente Verba Indenizatória é paga em consonância com a Lei Municipal n.º 6.157, de O ( )Transporte ( X ) Total R$ 1.456,32 Ate"
-          },
-          "competencia": "01/2026",
-          "extracao": {
-            "status": "confere",
-            "metodo": "conta de fechamento (OCR fecha com o total da página; a camada de texto não)"
-          },
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
-          "statusLeitura": {
-            "status": "confere",
-            "metodo": "conta de fechamento (OCR fecha com o total da página; a camada de texto não)"
-          }
-        },
-        {
-          "data": "2026-02-02",
           "fornecedor": "64.097.655 VANDERLEI LOPES DA SILVA",
           "cnpj": "64.097.655/0001-02",
           "valor": 2500.0,
@@ -20245,14 +19773,19 @@
           "descricao": "Divulgação parlamentar",
           "ato": "ATO 027",
           "fornecedorOCR": "Carlos Roberto Pereira NS",
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
+          "origem": {
+            "pdf": "dbe7c0b5308d57f4",
+            "pagina": 2,
+            "trecho": "03/02/2026 |) CARLOS ROBERTO PEREIRA NS 40.447.879/0001-39 2.500,00 NFC-e nº 00000275 DIVULGAÇÃO DAS ATIVIDADES DO VEREADOR"
+          },
+          "competencia": "01/2026",
+          "extracao": {
+            "status": "confere",
+            "metodo": "resolvido automaticamente (2 extratores)"
+          },
           "statusLeitura": {
-            "status": "nao_verificado",
-            "motivos": [
-              "PDF de origem não disponível"
-            ]
+            "status": "confere",
+            "metodo": "resolvido automaticamente (2 extratores)"
           }
         },
         {
@@ -20269,33 +19802,6 @@
             "motivos": [
               "PDF de origem não disponível"
             ]
-          }
-        },
-        {
-          "data": "2026-02-03",
-          "fornecedor": "CARLOS ROBERTO PEREIRA",
-          "cnpj": "40.447.879/0001-39",
-          "valor": 2500.0,
-          "nf": null,
-          "descricao": "NFC-e nº 00000275 DIVULGAÇÃO DAS ATIVIDADES DO VEREADOR",
-          "ato": "ATO 027",
-          "fornecedorOCR": ") CARLOS ROBERTO PEREIRA NS",
-          "origem": {
-            "pdf": "dbe7c0b5308d57f4",
-            "pagina": 2,
-            "trecho": "03/02/2026 |) CARLOS ROBERTO PEREIRA NS 40.447.879/0001-39 2.500,00 NFC-e nº 00000275 DIVULGAÇÃO DAS ATIVIDADES DO VEREADOR"
-          },
-          "competencia": "01/2026",
-          "extracao": {
-            "status": "confere",
-            "metodo": "resolvido automaticamente (2 extratores)"
-          },
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
-          "statusLeitura": {
-            "status": "confere",
-            "metodo": "resolvido automaticamente (2 extratores)"
           }
         },
         {
@@ -20331,14 +19837,19 @@
           "descricao": "Divulgação parlamentar",
           "ato": "ATO 027",
           "fornecedorOCR": "César da Silva Ferreira",
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
+          "origem": {
+            "pdf": "dbe7c0b5308d57f4",
+            "pagina": 2,
+            "trecho": "04/02/2026 | CESAR DA SILVA FERREIRA 39.376.773/0001-02 2.500,00 | NFC-e nº 00000167 DIVULGAÇÃO DAS ATIVIDADES DO VEREADOR Fonte: Gabinete do Vereador (a) Dr. Jamal Mohamed Salem ( )Transporte ( X ) Total R$ 11.000,00 Atesto a veracidade e autenticidade da documentação anexada e declaro que os referidos materiais e/ou "
+          },
+          "competencia": "01/2026",
+          "extracao": {
+            "status": "confere",
+            "metodo": "resolvido automaticamente (2 extratores)"
+          },
           "statusLeitura": {
-            "status": "nao_verificado",
-            "motivos": [
-              "PDF de origem não disponível"
-            ]
+            "status": "confere",
+            "metodo": "resolvido automaticamente (2 extratores)"
           }
         },
         {
@@ -20354,32 +19865,6 @@
             "motivos": [
               "PDF de origem não disponível"
             ]
-          }
-        },
-        {
-          "data": "2026-02-04",
-          "fornecedor": "CESAR DA SILVA FERREIRA",
-          "cnpj": "39.376.773/0001-02",
-          "valor": 2500.0,
-          "nf": null,
-          "descricao": "NFC-e nº 00000167 DIVULGAÇÃO DAS ATIVIDADES DO VEREADOR",
-          "ato": "ATO 027",
-          "origem": {
-            "pdf": "dbe7c0b5308d57f4",
-            "pagina": 2,
-            "trecho": "04/02/2026 | CESAR DA SILVA FERREIRA 39.376.773/0001-02 2.500,00 | NFC-e nº 00000167 DIVULGAÇÃO DAS ATIVIDADES DO VEREADOR Fonte: Gabinete do Vereador (a) Dr. Jamal Mohamed Salem ( )Transporte ( X ) Total R$ 11.000,00 Atesto a veracidade e autenticidade da documentação anexada e declaro que os referidos materiais e/ou "
-          },
-          "competencia": "01/2026",
-          "extracao": {
-            "status": "confere",
-            "metodo": "resolvido automaticamente (2 extratores)"
-          },
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
-          "statusLeitura": {
-            "status": "confere",
-            "metodo": "resolvido automaticamente (2 extratores)"
           }
         },
         {
@@ -22766,8 +22251,8 @@
           "atos": {
             "027": {
               "declarado": 112426.29,
-              "notasLidas": 120152.98,
-              "cobertura": 106.9
+              "notasLidas": 104126.29,
+              "cobertura": 92.6
             },
             "028": {
               "declarado": 108000.0,
@@ -22776,8 +22261,8 @@
             }
           },
           "itensRevisar": 3,
-          "itensAtencao": 15,
-          "em": "2026-12-14T02:12:50"
+          "itensAtencao": 1,
+          "em": "2026-12-14T17:37:20"
         },
         "leituraDescartada": [
           {
@@ -22810,7 +22295,7 @@
         "gastoPessoalAnual": 1682428.8,
         "totalEstimado": 2371429.26
       },
-      "totalNotasFiscais": 42,
+      "totalNotasFiscais": 35,
       "despesas": [
         {
           "data": "2026-02-02",
@@ -22822,14 +22307,19 @@
           "ato": "ATO 027",
           "fornecedorOCR": "Trokar Postos de Serviços Ltda",
           "descricaoOCR": "Gasolina 103,24L | OOH-8367",
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
+          "origem": {
+            "pdf": "0cd94475f363b33a",
+            "pagina": 3,
+            "trecho": "02/02/2026| TROKAR POSTOS DE SERVIÇOS LTDA 02.969.905/0001-08 635,78 NF Nº 313.777 GASOLINA 103,24 OOH-8367 FKXOA31"
+          },
+          "competencia": "01/2026",
+          "extracao": {
+            "status": "confere",
+            "metodo": "resolvido automaticamente (2 extratores)"
+          },
           "statusLeitura": {
-            "status": "nao_verificado",
-            "motivos": [
-              "PDF de origem não disponível"
-            ]
+            "status": "confere",
+            "metodo": "resolvido automaticamente (2 extratores)"
           }
         },
         {
@@ -22847,33 +22337,6 @@
             "motivos": [
               "PDF de origem não disponível"
             ]
-          }
-        },
-        {
-          "data": "2026-02-02",
-          "fornecedor": "TROKAR POSTOS DE SERVICOS LTDA",
-          "cnpj": "02.969.905/0001-08",
-          "valor": 635.78,
-          "nf": null,
-          "descricao": "NF Nº 313.777 GASOLINA 103,24 OOH-8367 FKXOA31",
-          "ato": "ATO 027",
-          "fornecedorOCR": "TROKAR POSTOS DE SERVIÇOS LTDA",
-          "origem": {
-            "pdf": "0cd94475f363b33a",
-            "pagina": 3,
-            "trecho": "02/02/2026| TROKAR POSTOS DE SERVIÇOS LTDA 02.969.905/0001-08 635,78 NF Nº 313.777 GASOLINA 103,24 OOH-8367 FKXOA31"
-          },
-          "competencia": "01/2026",
-          "extracao": {
-            "status": "confere",
-            "metodo": "resolvido automaticamente (2 extratores)"
-          },
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
-          "statusLeitura": {
-            "status": "confere",
-            "metodo": "resolvido automaticamente (2 extratores)"
           }
         },
         {
@@ -22943,14 +22406,19 @@
           "ato": "ATO 027",
           "fornecedorOCR": "Trokar Postos de Serviços Ltda",
           "descricaoOCR": "Gasolina 210,23L | OOH-8367",
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
+          "origem": {
+            "pdf": "0cd94475f363b33a",
+            "pagina": 6,
+            "trecho": "02/03/2026 | TROKAR POSTOS DE SERVIÇOS LTDA 02.969.905/0001-08 — | 1.301,38 NF Nº 314.244 GasoLtina — [21023 | pon-8367 FKXOA31"
+          },
+          "competencia": "02/2026",
+          "extracao": {
+            "status": "confere",
+            "metodo": "resolvido automaticamente (2 extratores)"
+          },
           "statusLeitura": {
-            "status": "nao_verificado",
-            "motivos": [
-              "PDF de origem não disponível"
-            ]
+            "status": "confere",
+            "metodo": "resolvido automaticamente (2 extratores)"
           }
         },
         {
@@ -22963,54 +22431,6 @@
           "ato": "ATO 027",
           "fornecedorOCR": "Trokar Postos de Serviços Ltda",
           "descricaoOCR": "Diesel 261,77L | OOS-6939",
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
-          "statusLeitura": {
-            "status": "nao_verificado",
-            "motivos": [
-              "PDF de origem não disponível"
-            ]
-          }
-        },
-        {
-          "data": "2026-03-02",
-          "fornecedor": "TROKAR POSTOS DE SERVICOS LTDA",
-          "cnpj": "02.969.905/0001-08",
-          "valor": 1301.38,
-          "nf": null,
-          "descricao": "NF Nº 314.244 GasoLtina — [21023 pon-8367 FKXOA31",
-          "ato": "ATO 027",
-          "fornecedorOCR": "TROKAR POSTOS DE SERVIÇOS LTDA",
-          "descricaoOCR": "NF Nº 314.244 GasoLtina — [21023 | pon-8367 FKXOA31",
-          "origem": {
-            "pdf": "0cd94475f363b33a",
-            "pagina": 6,
-            "trecho": "02/03/2026 | TROKAR POSTOS DE SERVIÇOS LTDA 02.969.905/0001-08 — | 1.301,38 NF Nº 314.244 GasoLtina — [21023 | pon-8367 FKXOA31"
-          },
-          "competencia": "02/2026",
-          "extracao": {
-            "status": "confere",
-            "metodo": "resolvido automaticamente (2 extratores)"
-          },
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
-          "statusLeitura": {
-            "status": "confere",
-            "metodo": "resolvido automaticamente (2 extratores)"
-          }
-        },
-        {
-          "data": "2026-03-02",
-          "fornecedor": "TROKAR POSTOS DE SERVICOS LTDA",
-          "cnpj": "02.969.905/0001-08",
-          "valor": 1594.18,
-          "nf": null,
-          "descricao": "NE Nº 314.244 DIESEL 261,77 — 0O0s-6939",
-          "ato": "ATO 027",
-          "fornecedorOCR": "TROKAR POSTOS DE SERVIÇOS LTDA",
-          "descricaoOCR": "NE Nº 314.244 DIESEL 261,77 — | 0O0s-6939",
           "origem": {
             "pdf": "0cd94475f363b33a",
             "pagina": 6,
@@ -23021,9 +22441,6 @@
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
           },
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
           "statusLeitura": {
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
@@ -23039,25 +22456,6 @@
           "ato": "ATO 027",
           "fornecedorOCR": "Trokar Postos de Serviços Ltda",
           "descricaoOCR": "Diesel | QAW-B8E40",
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
-          "statusLeitura": {
-            "status": "nao_verificado",
-            "motivos": [
-              "PDF de origem não disponível"
-            ]
-          }
-        },
-        {
-          "data": "2026-03-16",
-          "fornecedor": "TROKAR POSTOS DE SERVICOS LTDA",
-          "cnpj": "02.969.905/0001-08",
-          "valor": 435.31,
-          "nf": null,
-          "descricao": "NF Nº 314.570 DIESEL 03,18 QAWB8E40",
-          "ato": "ATO 027",
-          "fornecedorOCR": "TROKAR POSTOS DE SERVIÇOS LTDA",
           "origem": {
             "pdf": "0cd94475f363b33a",
             "pagina": 9,
@@ -23068,9 +22466,6 @@
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
           },
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
           "statusLeitura": {
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
@@ -23112,14 +22507,19 @@
           "descricao": "Serviços gráficos",
           "ato": "ATO 027",
           "fornecedorOCR": "J.S. Dalbosco-ME",
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
+          "origem": {
+            "pdf": "0cd94475f363b33a",
+            "pagina": 8,
+            "trecho": "06/04/2026 | J.-S.DALBOSCO-ME 01.683.790/0001-10 SN 9.330,00 | NF Nº2281 Criação de arte /Serviços gráficos / impressão de material Fonte: Gabinete do Vereador (a) ( ) Transporte ( X )Total Atesto a veracidade e autenticidade da documentação anexada e declaro que os referidos materiais e/ou serviços foram, respectivame"
+          },
+          "competencia": "03/2026",
+          "extracao": {
+            "status": "confere",
+            "metodo": "resolvido automaticamente (2 extratores)"
+          },
           "statusLeitura": {
-            "status": "nao_verificado",
-            "motivos": [
-              "PDF de origem não disponível"
-            ]
+            "status": "confere",
+            "metodo": "resolvido automaticamente (2 extratores)"
           }
         },
         {
@@ -23132,14 +22532,19 @@
           "ato": "ATO 027",
           "fornecedorOCR": "Trokar Postos de Serviços Ltda",
           "descricaoOCR": "Diesel 175,44L | OOS-6939",
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
+          "origem": {
+            "pdf": "0cd94475f363b33a",
+            "pagina": 9,
+            "trecho": "06/04/2026| TROKAR POSTOS DE SERVIÇOS LTDA 02.969.905/0001-08 1.224,10 | NF Nº314.986 DIESEL 17544 | 0OS-6939 QAWB8E40"
+          },
+          "competencia": "03/2026",
+          "extracao": {
+            "status": "confere",
+            "metodo": "resolvido automaticamente (2 extratores)"
+          },
           "statusLeitura": {
-            "status": "nao_verificado",
-            "motivos": [
-              "PDF de origem não disponível"
-            ]
+            "status": "confere",
+            "metodo": "resolvido automaticamente (2 extratores)"
           }
         },
         {
@@ -23152,81 +22557,6 @@
           "ato": "ATO 027",
           "fornecedorOCR": "Trokar Postos de Serviços Ltda",
           "descricaoOCR": "Gasolina 236,39L | FKX-OA31",
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
-          "statusLeitura": {
-            "status": "nao_verificado",
-            "motivos": [
-              "PDF de origem não disponível"
-            ]
-          }
-        },
-        {
-          "data": "2026-04-06",
-          "fornecedor": "J.S.DALBOSCO",
-          "cnpj": "01.683.790/0001-10",
-          "valor": 9330.0,
-          "nf": null,
-          "descricao": "NF Nº2281 Criação de arte /Serviços gráficos / impressão de material",
-          "ato": "ATO 027",
-          "fornecedorOCR": "J.-S.DALBOSCO-ME",
-          "origem": {
-            "pdf": "0cd94475f363b33a",
-            "pagina": 8,
-            "trecho": "06/04/2026 | J.-S.DALBOSCO-ME 01.683.790/0001-10 SN 9.330,00 | NF Nº2281 Criação de arte /Serviços gráficos / impressão de material Fonte: Gabinete do Vereador (a) ( ) Transporte ( X )Total Atesto a veracidade e autenticidade da documentação anexada e declaro que os referidos materiais e/ou serviços foram, respectivame"
-          },
-          "competencia": "03/2026",
-          "extracao": {
-            "status": "confere",
-            "metodo": "resolvido automaticamente (2 extratores)"
-          },
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
-          "statusLeitura": {
-            "status": "confere",
-            "metodo": "resolvido automaticamente (2 extratores)"
-          }
-        },
-        {
-          "data": "2026-04-06",
-          "fornecedor": "TROKAR POSTOS DE SERVICOS LTDA",
-          "cnpj": "02.969.905/0001-08",
-          "valor": 1224.1,
-          "nf": null,
-          "descricao": "NF Nº 314.986 DIESEL 17544 0OS-6939 QAWB8E40",
-          "ato": "ATO 027",
-          "fornecedorOCR": "TROKAR POSTOS DE SERVIÇOS LTDA",
-          "descricaoOCR": "NF Nº 314.986 DIESEL 17544 | 0OS-6939 QAWB8E40",
-          "origem": {
-            "pdf": "0cd94475f363b33a",
-            "pagina": 9,
-            "trecho": "06/04/2026| TROKAR POSTOS DE SERVIÇOS LTDA 02.969.905/0001-08 1.224,10 | NF Nº314.986 DIESEL 17544 | 0OS-6939 QAWB8E40"
-          },
-          "competencia": "03/2026",
-          "extracao": {
-            "status": "confere",
-            "metodo": "resolvido automaticamente (2 extratores)"
-          },
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
-          "statusLeitura": {
-            "status": "confere",
-            "metodo": "resolvido automaticamente (2 extratores)"
-          }
-        },
-        {
-          "data": "2026-04-06",
-          "fornecedor": "TROKAR POSTOS DE SERVICOS LTDA",
-          "cnpj": "02.969.905/0001-08",
-          "valor": 1505.94,
-          "nf": null,
-          "descricao": "NFNº314.986 GASOLINA 236,39 FKXOA3I1 OOH8367 VQWIG15",
-          "ato": "ATO 027",
-          "fornecedorOCR": "TROKAR POSTOS DE SERVIÇOS LTDA",
-          "descricaoOCR": "NFNº314.986 GASOLINA 236,39 | FKXOA3I1 OOH8367 VQWIG15",
           "origem": {
             "pdf": "0cd94475f363b33a",
             "pagina": 9,
@@ -23237,9 +22567,6 @@
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
           },
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
           "statusLeitura": {
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
@@ -23993,8 +23320,8 @@
           "atos": {
             "027": {
               "declarado": 76250.0,
-              "notasLidas": 84450.0,
-              "cobertura": 110.8
+              "notasLidas": 81850.0,
+              "cobertura": 107.3
             },
             "028": {
               "declarado": 88500.0,
@@ -24002,9 +23329,9 @@
               "cobertura": 40.7
             }
           },
-          "itensRevisar": 7,
-          "itensAtencao": 11,
-          "em": "2026-12-14T02:12:50"
+          "itensRevisar": 6,
+          "itensAtencao": 8,
+          "em": "2026-12-14T17:37:20"
         },
         "leituraDescartada": [
           {
@@ -24046,7 +23373,7 @@
         "gastoPessoalAnual": 1679269.68,
         "totalEstimado": 2164322.42
       },
-      "totalNotasFiscais": 42,
+      "totalNotasFiscais": 40,
       "despesas": [
         {
           "data": "2026-01-31",
@@ -24072,25 +23399,6 @@
           "fornecedor": "NLM SERVICO E COMERCIO LTDA",
           "cnpj": "27.257.889/0001-43",
           "valor": 1800.0,
-          "nf": "10",
-          "descricao": "Divulgação parlamentar",
-          "ato": "ATO 027",
-          "fornecedorOCR": "NLM Serviços e Comércio Ltda",
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
-          "statusLeitura": {
-            "status": "nao_verificado",
-            "motivos": [
-              "PDF de origem não disponível"
-            ]
-          }
-        },
-        {
-          "data": "2026-02-03",
-          "fornecedor": "NLM SERVICO E COMERCIO LTDA",
-          "cnpj": "27.257.889/0001-43",
-          "valor": 1800.0,
           "nf": ". 00000010",
           "descricao": "DIVULGAÇÃO DE. ATIVIDADE PARLAMENTAR",
           "ato": "ATO 027",
@@ -24105,9 +23413,6 @@
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
           },
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
           "statusLeitura": {
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
@@ -24141,25 +23446,6 @@
           "fornecedor": "ANDRE G. DE SOUZA",
           "cnpj": "27.537.957/0001-28",
           "valor": 800.0,
-          "nf": "328",
-          "descricao": "Locação de Software Gabinett",
-          "ato": "ATO 027",
-          "fornecedorOCR": "André Galvão de Souza",
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
-          "statusLeitura": {
-            "status": "nao_verificado",
-            "motivos": [
-              "PDF de origem não disponível"
-            ]
-          }
-        },
-        {
-          "data": "2026-02-04",
-          "fornecedor": "ANDRE G. DE SOUZA",
-          "cnpj": "27.537.957/0001-28",
-          "valor": 800.0,
           "nf": ". 00000328",
           "descricao": "LOCAÇÃO DE SOFTWARE",
           "ato": "ATO 027",
@@ -24174,9 +23460,6 @@
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
           },
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
           "statusLeitura": {
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
@@ -24218,7 +23501,7 @@
           "ato": "ATO 027",
           "fornecedorOCR": "Tratto Comunicação e Serviços Ltda",
           "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
+            "possível nota repetida sem nº de documento confirmado dos dois lados — não verificado, conferir na fonte"
           ],
           "statusLeitura": {
             "status": "nao_verificado",
@@ -25242,8 +24525,8 @@
           "atos": {
             "027": {
               "declarado": 75736.9,
-              "notasLidas": 75565.99,
-              "cobertura": 99.8
+              "notasLidas": 57165.99,
+              "cobertura": 75.5
             },
             "028": {
               "declarado": 95000.0,
@@ -25251,9 +24534,9 @@
               "cobertura": 100.0
             }
           },
-          "itensRevisar": 6,
-          "itensAtencao": 12,
-          "em": "2026-12-14T02:12:50"
+          "itensRevisar": 7,
+          "itensAtencao": 4,
+          "em": "2026-12-14T17:37:20"
         },
         "leituraDescartada": [
           {
@@ -25313,7 +24596,7 @@
         "gastoPessoalAnual": 1573317.96,
         "totalEstimado": 2011401.4
       },
-      "totalNotasFiscais": 92,
+      "totalNotasFiscais": 88,
       "despesas": [
         {
           "data": "2026-02-02",
@@ -25324,26 +24607,6 @@
           "descricao": "Divulgação parlamentar",
           "ato": "ATO 027",
           "fornecedorOCR": "Roseneide Goulart",
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
-          "statusLeitura": {
-            "status": "nao_verificado",
-            "motivos": [
-              "PDF de origem não disponível"
-            ]
-          }
-        },
-        {
-          "data": "2026-02-02",
-          "fornecedor": "ROSENEIDE GOULART",
-          "cnpj": "08.145.090/0001-10",
-          "valor": 5000.0,
-          "nf": null,
-          "descricao": "NF nº 000000618 DIVULGAÇÃO DE ATIVIDADEPARLAMENTAR — o - PR = . E pe pç) RiNAS EN AA OE CA >",
-          "ato": "ATO 027",
-          "fornecedorOCR": "*ROSENEIDE GOULART >",
-          "descricaoOCR": "NF nº 000000618 | DIVULGAÇÃO DE ATIVIDADEPARLAMENTAR — o - PR = . E pe pç) RiNAS EN AA OE CA >",
           "origem": {
             "pdf": "81d91aac57e65c3c",
             "pagina": 2,
@@ -25354,9 +24617,7 @@
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
           },
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
+          "descricaoOCR": "NF nº 000000618 | DIVULGAÇÃO DE ATIVIDADEPARLAMENTAR — o - PR = . E pe pç) RiNAS EN AA OE CA >",
           "statusLeitura": {
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
@@ -25749,25 +25010,6 @@
           "descricao": "Divulgação parlamentar",
           "ato": "ATO 027",
           "fornecedorOCR": "Marco Antonio L. de Faria Junior",
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
-          "statusLeitura": {
-            "status": "nao_verificado",
-            "motivos": [
-              "PDF de origem não disponível"
-            ]
-          }
-        },
-        {
-          "data": "2026-03-25",
-          "fornecedor": "MARCOS ANTONIO L. DE FARIA JUNIOR",
-          "cnpj": "45.751.727/0001-49",
-          "valor": 4200.0,
-          "nf": null,
-          "descricao": "NFº 00000142 N DIVULGAÇÃO DE ATIVIDADE PARLAMENTAR",
-          "ato": "ATO 027",
-          "fornecedorOCR": "MARCO ANTONIO L.DE FARIA JUNIOR Ni",
           "origem": {
             "pdf": "81d91aac57e65c3c",
             "pagina": 9,
@@ -25778,9 +25020,6 @@
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
           },
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
           "statusLeitura": {
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
@@ -26193,24 +25432,6 @@
           "descricao": "Divulgação parlamentar",
           "ato": "ATO 027",
           "fornecedorOCR": "Roseneide Goulart",
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
-          "statusLeitura": {
-            "status": "nao_verificado",
-            "motivos": [
-              "PDF de origem não disponível"
-            ]
-          }
-        },
-        {
-          "data": "2026-04-30",
-          "fornecedor": "ROSENEIDE GOULART",
-          "cnpj": "08.145.090/0001-10",
-          "valor": 5000.0,
-          "nf": null,
-          "descricao": "NFnº 000000633 é DIVULGAÇÃO DEATIVIDADEPARLAMENTAR",
-          "ato": "ATO 027",
           "origem": {
             "pdf": "81d91aac57e65c3c",
             "pagina": 18,
@@ -26221,9 +25442,6 @@
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
           },
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
           "statusLeitura": {
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
@@ -26433,26 +25651,6 @@
           "descricao": "Divulgação parlamentar",
           "ato": "ATO 027",
           "fornecedorOCR": "Marco Antonio L. de Faria Junior",
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
-          "statusLeitura": {
-            "status": "nao_verificado",
-            "motivos": [
-              "PDF de origem não disponível"
-            ]
-          }
-        },
-        {
-          "data": "2026-05-06",
-          "fornecedor": "MARCOS ANTONIO L. DE FARIA JUNIOR",
-          "cnpj": "45.751.727/0001-49",
-          "valor": 4200.0,
-          "nf": null,
-          "descricao": "NFº00000148 DIVULGAÇÃO DEATIVIDADE PARLAMENTAR",
-          "ato": "ATO 027",
-          "fornecedorOCR": "VMARCO ANTONIO L.DEFARIA JUNIOR",
-          "descricaoOCR": "NFº00000148 DIVULGAÇÃO DEATIVIDADE PARLAMENTAR “",
           "origem": {
             "pdf": "81d91aac57e65c3c",
             "pagina": 18,
@@ -26463,9 +25661,7 @@
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
           },
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
+          "descricaoOCR": "NFº00000148 DIVULGAÇÃO DEATIVIDADE PARLAMENTAR “",
           "statusLeitura": {
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
@@ -26530,7 +25726,7 @@
           "ato": "ATO 027",
           "fornecedorOCR": "Tratto Comunicação e Serviços Ltda",
           "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
+            "mesma data, fornecedor e valor, mas nº de documento diferente (129 e 36) — não verificado, conferir na fonte"
           ],
           "statusLeitura": {
             "status": "nao_verificado",
@@ -26559,7 +25755,7 @@
             "metodo": "resolvido automaticamente (2 extratores)"
           },
           "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
+            "mesma data, fornecedor e valor, mas nº de documento diferente (129 e 36) — não verificado, conferir na fonte"
           ],
           "statusLeitura": {
             "status": "confere",
@@ -27745,7 +26941,7 @@
           },
           "itensRevisar": 2,
           "itensAtencao": 8,
-          "em": "2026-12-14T02:12:50"
+          "em": "2026-12-14T17:37:20"
         }
       },
       "gastosExtras": {
@@ -28005,7 +27201,7 @@
           "ato": "ATO 027",
           "revisar": [
             "o nome lido não confere com o CNPJ na Receita (44.629.929 ALEXANDRE OMEDO DA SILVA) — CNPJ pode ter sido lido errado",
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
+            "possível nota repetida sem nº de documento confirmado dos dois lados — não verificado, conferir na fonte"
           ],
           "statusLeitura": {
             "status": "nao_verificado",
@@ -30473,8 +29669,8 @@
           "atos": {
             "027": {
               "declarado": 111288.89,
-              "notasLidas": 117882.61,
-              "cobertura": 105.9
+              "notasLidas": 90034.92,
+              "cobertura": 80.9
             },
             "028": {
               "declarado": 112500.0,
@@ -30482,9 +29678,9 @@
               "cobertura": 57.8
             }
           },
-          "itensRevisar": 6,
-          "itensAtencao": 26,
-          "em": "2026-12-14T02:12:50"
+          "itensRevisar": 7,
+          "itensAtencao": 1,
+          "em": "2026-12-14T17:37:20"
         },
         "leituraDescartada": [
           {
@@ -30553,7 +29749,7 @@
         "gastoPessoalAnual": 1547559.84,
         "totalEstimado": 2135683.05
       },
-      "totalNotasFiscais": 119,
+      "totalNotasFiscais": 107,
       "despesas": [
         {
           "data": "2026-01-20",
@@ -30664,26 +29860,6 @@
           "descricao": "Locação de Software Gabinett",
           "ato": "ATO 027",
           "fornecedorOCR": "André G. de Souza",
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
-          "statusLeitura": {
-            "status": "nao_verificado",
-            "motivos": [
-              "PDF de origem não disponível"
-            ]
-          }
-        },
-        {
-          "data": "2026-02-04",
-          "fornecedor": "ANDRE G. DE SOUZA",
-          "cnpj": "27.537.957/0001-28",
-          "valor": 700.0,
-          "nf": null,
-          "descricao": "NFSOOOO00325 - LOCAÇÃO DE SOFTWARE",
-          "ato": "ATO 027",
-          "fornecedorOCR": "ANDRÉ G. DE SOUZA",
-          "descricaoOCR": "' NFSOOOO00325 - LOCAÇÃO DE SOFTWARE. “",
           "origem": {
             "pdf": "dc6b0805fbceb3c0",
             "pagina": 2,
@@ -30694,9 +29870,7 @@
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
           },
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
+          "descricaoOCR": "' NFSOOOO00325 - LOCAÇÃO DE SOFTWARE. “",
           "statusLeitura": {
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
@@ -30711,25 +29885,6 @@
           "descricao": "Serviços Gráficos",
           "ato": "ATO 027",
           "fornecedorOCR": "Yvany Xagas de Oliveira",
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
-          "statusLeitura": {
-            "status": "nao_verificado",
-            "motivos": [
-              "PDF de origem não disponível"
-            ]
-          }
-        },
-        {
-          "data": "2026-02-05",
-          "fornecedor": "24.563.537 IVANY XAGAS DE OLIVEIRA",
-          "cnpj": "24.563.537/0001-28",
-          "valor": 10400.0,
-          "nf": null,
-          "descricao": "NFSOOO000277 - SERVIÇOS GRÁFICOS",
-          "ato": "ATO 027",
-          "fornecedorOCR": "YVANY XAGASDE OLIVEIRA “",
           "origem": {
             "pdf": "dc6b0805fbceb3c0",
             "pagina": 2,
@@ -30740,9 +29895,6 @@
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
           },
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
           "statusLeitura": {
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
@@ -30980,14 +30132,19 @@
           "descricao": "Locação de Software",
           "ato": "ATO 027",
           "fornecedorOCR": "André G. de Souza",
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
+          "origem": {
+            "pdf": "dc6b0805fbceb3c0",
+            "pagina": 6,
+            "trecho": "02/03/2026 | ANDRÉ G. DE SOUZA 27.537.957/0001-28 700,00 | NFSEOOO418 LOCAÇÃO DE SOFTWARE"
+          },
+          "competencia": "03/2026",
+          "extracao": {
+            "status": "confere",
+            "metodo": "resolvido automaticamente (2 extratores)"
+          },
           "statusLeitura": {
-            "status": "nao_verificado",
-            "motivos": [
-              "PDF de origem não disponível"
-            ]
+            "status": "confere",
+            "metodo": "resolvido automaticamente (2 extratores)"
           }
         },
         {
@@ -30999,53 +30156,6 @@
           "descricao": "Divulgação parlamentar",
           "ato": "ATO 027",
           "fornecedorOCR": "Conecta Mídia Produção e Marketing Ltda",
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
-          "statusLeitura": {
-            "status": "nao_verificado",
-            "motivos": [
-              "PDF de origem não disponível"
-            ]
-          }
-        },
-        {
-          "data": "2026-03-02",
-          "fornecedor": "ANDRE G. DE SOUZA",
-          "cnpj": "27.537.957/0001-28",
-          "valor": 700.0,
-          "nf": null,
-          "descricao": "NFSEOOO418 LOCAÇÃO DE SOFTWARE",
-          "ato": "ATO 027",
-          "fornecedorOCR": "ANDRÉ G. DE SOUZA",
-          "origem": {
-            "pdf": "dc6b0805fbceb3c0",
-            "pagina": 6,
-            "trecho": "02/03/2026 | ANDRÉ G. DE SOUZA 27.537.957/0001-28 700,00 | NFSEOOO418 LOCAÇÃO DE SOFTWARE"
-          },
-          "competencia": "03/2026",
-          "extracao": {
-            "status": "confere",
-            "metodo": "resolvido automaticamente (2 extratores)"
-          },
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
-          "statusLeitura": {
-            "status": "confere",
-            "metodo": "resolvido automaticamente (2 extratores)"
-          }
-        },
-        {
-          "data": "2026-03-02",
-          "fornecedor": "CONECTA MIDIA PRODUCAO E MARKETING LTDA",
-          "cnpj": "59.109.679/0001-02",
-          "valor": 4500.0,
-          "nf": null,
-          "descricao": "NFSEOOO0103 - DIVULGAÇÃO DE ATIVIDADE PARLAMENTAR",
-          "ato": "ATO 027",
-          "fornecedorOCR": "CONECTA MIDIA PRODUÇÃO E MARKETING LTDA",
-          "descricaoOCR": ") NFSEOOO0103 - DIVULGAÇÃO DE ATIVIDADE PARLAMENTAR",
           "origem": {
             "pdf": "dc6b0805fbceb3c0",
             "pagina": 6,
@@ -31056,9 +30166,7 @@
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
           },
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
+          "descricaoOCR": ") NFSEOOO0103 - DIVULGAÇÃO DE ATIVIDADE PARLAMENTAR",
           "statusLeitura": {
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
@@ -31098,26 +30206,6 @@
           "descricao": "Divulgação parlamentar",
           "ato": "ATO 027",
           "fornecedorOCR": "MGS Comunicação Integrada Ltda",
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
-          "statusLeitura": {
-            "status": "nao_verificado",
-            "motivos": [
-              "PDF de origem não disponível"
-            ]
-          }
-        },
-        {
-          "data": "2026-03-04",
-          "fornecedor": "MGS COMUNICACAO INTEGRADA LTDA",
-          "cnpj": "24.385.414/0001-44",
-          "valor": 4500.0,
-          "nf": null,
-          "descricao": "NFSEOOO0839 DIVULGAÇÃO DE ATIVIDADE PARLAMENTAR",
-          "ato": "ATO 027",
-          "fornecedorOCR": "MGS COMUNICAÇÃO INTEGRADA LTDA",
-          "descricaoOCR": ") NFSEOOO0839 DIVULGAÇÃO DE ATIVIDADE PARLAMENTAR",
           "origem": {
             "pdf": "dc6b0805fbceb3c0",
             "pagina": 6,
@@ -31128,9 +30216,7 @@
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
           },
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
+          "descricaoOCR": ") NFSEOOO0839 DIVULGAÇÃO DE ATIVIDADE PARLAMENTAR",
           "statusLeitura": {
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
@@ -31412,26 +30498,6 @@
           "ato": "ATO 027",
           "fornecedorOCR": "Bertozzi & Bertozzi Comércio de Combustíveis",
           "descricaoOCR": "Gasolina Aditivada 55,22L | QAX-8C34",
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
-          "statusLeitura": {
-            "status": "nao_verificado",
-            "motivos": [
-              "PDF de origem não disponível"
-            ]
-          }
-        },
-        {
-          "data": "2026-03-17",
-          "fornecedor": "BERTOZZI & BERTOZZI COMERCIO DE COMBUSTIVEIS LTDA.",
-          "cnpj": "21.097.620/0001-60",
-          "valor": 350.09,
-          "nf": null,
-          "descricao": "NFCOOO799896 GASOLINA 55,22 QAXBC34 Y ADITIVADA N",
-          "ato": "ATO 027",
-          "fornecedorOCR": "BERTOZZ| & BEROZZ| COMERCIO DE COMBUSTIVEIS LTDA",
-          "descricaoOCR": "NFCOOO799896 | GASOLINA 55,22 QAXBC34 Y “| ADITIVADA N",
           "origem": {
             "pdf": "dc6b0805fbceb3c0",
             "pagina": 12,
@@ -31442,9 +30508,6 @@
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
           },
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
           "statusLeitura": {
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
@@ -31460,26 +30523,6 @@
           "ato": "ATO 027",
           "fornecedorOCR": "Posto Cidade",
           "descricaoOCR": "Gasolina Aditivada 28,52L | REW-OE41",
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
-          "statusLeitura": {
-            "status": "nao_verificado",
-            "motivos": [
-              "PDF de origem não disponível"
-            ]
-          }
-        },
-        {
-          "data": "2026-03-20",
-          "fornecedor": "POSTO DE COMBUSTIVEL CIDADE LTDA",
-          "cnpj": "06.255.176/0001-70",
-          "valor": 185.06,
-          "nf": null,
-          "descricao": "NFCO01273953 GASOLINA 28,515 REWOFE41 : ADITIVADA",
-          "ato": "ATO 027",
-          "fornecedorOCR": "POSTO CIDADE",
-          "descricaoOCR": "NFCO01273953 | GASOLINA 28,515 REWOFE41 : \" | ADITIVADA",
           "origem": {
             "pdf": "dc6b0805fbceb3c0",
             "pagina": 12,
@@ -31490,9 +30533,6 @@
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
           },
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
           "statusLeitura": {
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
@@ -31533,26 +30573,6 @@
           "ato": "ATO 027",
           "fornecedorOCR": "Bertozzi & Bertozzi Comércio de Combustíveis",
           "descricaoOCR": "Gasolina 48,96L | QAX-8C34",
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
-          "statusLeitura": {
-            "status": "nao_verificado",
-            "motivos": [
-              "PDF de origem não disponível"
-            ]
-          }
-        },
-        {
-          "data": "2026-03-23",
-          "fornecedor": "BERTOZZI & BERTOZZI COMERCIO DE COMBUSTIVEIS LTDA.",
-          "cnpj": "21.097.620/0001-60",
-          "valor": 312.85,
-          "nf": null,
-          "descricao": "NFCOOO803733 GASOLINA 48,96 QAXBC34 NY > ) COMUM",
-          "ato": "ATO 027",
-          "fornecedorOCR": "BERTOZZ| & BEROZZ| COMERCIO DE COMBUSTIVEIS LTDA",
-          "descricaoOCR": "NFCOOO803733 | GASOLINA 48,96 | QAXBC34 NY >|) COMUM",
           "origem": {
             "pdf": "dc6b0805fbceb3c0",
             "pagina": 12,
@@ -31563,9 +30583,6 @@
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
           },
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
           "statusLeitura": {
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
@@ -31581,26 +30598,6 @@
           "ato": "ATO 027",
           "fornecedorOCR": "Bertozzi & Bertozzi Comércio de Combustíveis",
           "descricaoOCR": "Gasolina 46,9L | QAX-8C34",
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
-          "statusLeitura": {
-            "status": "nao_verificado",
-            "motivos": [
-              "PDF de origem não disponível"
-            ]
-          }
-        },
-        {
-          "data": "2026-03-29",
-          "fornecedor": "BERTOZZI & BERTOZZI COMERCIO DE COMBUSTIVEIS LTDA.",
-          "cnpj": "21.097.620/0001-60",
-          "valor": 299.69,
-          "nf": null,
-          "descricao": "NFCOOO807109 GASOLINA 46,9 N QAX8C34 o ) CoMUM",
-          "ato": "ATO 027",
-          "fornecedorOCR": "BERTOZZ| & BEROZZI| COMERCIO DE COMBUSTIVEIS LTDA",
-          "descricaoOCR": "] NFCOOO807109 | GASOLINA 46,9 N QAX8C34 o ) CoMUM",
           "origem": {
             "pdf": "dc6b0805fbceb3c0",
             "pagina": 12,
@@ -31611,9 +30608,6 @@
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
           },
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
           "statusLeitura": {
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
@@ -31680,25 +30674,6 @@
           "descricao": "Locação de Software",
           "ato": "ATO 027",
           "fornecedorOCR": "André G. de Souza",
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
-          "statusLeitura": {
-            "status": "nao_verificado",
-            "motivos": [
-              "PDF de origem não disponível"
-            ]
-          }
-        },
-        {
-          "data": "2026-03-31",
-          "fornecedor": "ANDRE G. DE SOUZA",
-          "cnpj": "27.537.957/0001-28",
-          "valor": 700.0,
-          "nf": null,
-          "descricao": "NFOOOO470 Locação de Software",
-          "ato": "ATO 027",
-          "fornecedorOCR": "André G. de Souza",
           "origem": {
             "pdf": "dc6b0805fbceb3c0",
             "pagina": 11,
@@ -31709,9 +30684,6 @@
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
           },
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
           "statusLeitura": {
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
@@ -31751,14 +30723,20 @@
           "descricao": "Divulgação parlamentar",
           "ato": "ATO 027",
           "fornecedorOCR": "MGS Comunicação Integrada Ltda",
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
+          "origem": {
+            "pdf": "dc6b0805fbceb3c0",
+            "pagina": 11,
+            "trecho": "01/04/2026 | MGS Comunicação Integrada LTDA 24.385.414/0001-44 4.500,00 NFOOOO846. | Divulgação de atividade parlamentar"
+          },
+          "competencia": "05/2026",
+          "extracao": {
+            "status": "confere",
+            "metodo": "resolvido automaticamente (2 extratores)"
+          },
+          "descricaoOCR": "NFOOOO846. | Divulgação de atividade parlamentar",
           "statusLeitura": {
-            "status": "nao_verificado",
-            "motivos": [
-              "PDF de origem não disponível"
-            ]
+            "status": "confere",
+            "metodo": "resolvido automaticamente (2 extratores)"
           }
         },
         {
@@ -31775,34 +30753,6 @@
             "motivos": [
               "PDF de origem não disponível"
             ]
-          }
-        },
-        {
-          "data": "2026-04-01",
-          "fornecedor": "MGS COMUNICACAO INTEGRADA LTDA",
-          "cnpj": "24.385.414/0001-44",
-          "valor": 4500.0,
-          "nf": null,
-          "descricao": "NFOOOO846. Divulgação de atividade parlamentar",
-          "ato": "ATO 027",
-          "fornecedorOCR": "MGS Comunicação Integrada LTDA",
-          "descricaoOCR": "NFOOOO846. | Divulgação de atividade parlamentar",
-          "origem": {
-            "pdf": "dc6b0805fbceb3c0",
-            "pagina": 11,
-            "trecho": "01/04/2026 | MGS Comunicação Integrada LTDA 24.385.414/0001-44 4.500,00 NFOOOO846. | Divulgação de atividade parlamentar"
-          },
-          "competencia": "05/2026",
-          "extracao": {
-            "status": "confere",
-            "metodo": "resolvido automaticamente (2 extratores)"
-          },
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
-          "statusLeitura": {
-            "status": "confere",
-            "metodo": "resolvido automaticamente (2 extratores)"
           }
         },
         {
@@ -32039,25 +30989,6 @@
           "descricao": "Locação de Software",
           "ato": "ATO 027",
           "fornecedorOCR": "André G. de Souza",
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
-          "statusLeitura": {
-            "status": "nao_verificado",
-            "motivos": [
-              "PDF de origem não disponível"
-            ]
-          }
-        },
-        {
-          "data": "2026-04-30",
-          "fornecedor": "ANDRE G. DE SOUZA",
-          "cnpj": "27.537.957/0001-28",
-          "valor": 700.0,
-          "nf": null,
-          "descricao": "NFOOOO499 Locação de Software",
-          "ato": "ATO 027",
-          "fornecedorOCR": "André G. de Souza",
           "origem": {
             "pdf": "dc6b0805fbceb3c0",
             "pagina": 15,
@@ -32068,9 +30999,6 @@
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
           },
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
           "statusLeitura": {
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
@@ -33654,7 +32582,7 @@
           },
           "itensRevisar": 2,
           "itensAtencao": 16,
-          "em": "2026-12-14T02:12:50"
+          "em": "2026-12-14T17:37:20"
         }
       },
       "gastosExtras": {
@@ -33703,7 +32631,7 @@
           "ato": "ATO 027",
           "fornecedorOCR": "João Carlos Souza Ormond",
           "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
+            "possível nota repetida sem nº de documento confirmado dos dois lados — não verificado, conferir na fonte"
           ],
           "statusLeitura": {
             "status": "nao_verificado",
@@ -34291,7 +33219,7 @@
           "ato": "ATO 027",
           "fornecedorOCR": "Conecta Gestor Ltda",
           "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
+            "possível nota repetida sem nº de documento confirmado dos dois lados — não verificado, conferir na fonte"
           ],
           "statusLeitura": {
             "status": "nao_verificado",
@@ -34338,7 +33266,7 @@
           "ato": "ATO 027",
           "revisar": [
             "o nome lido não confere com o CNPJ na Receita (50.173.968 VITORIA DOS ANJOS CENTURION) — CNPJ pode ter sido lido errado",
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
+            "possível nota repetida sem nº de documento confirmado dos dois lados — não verificado, conferir na fonte"
           ],
           "statusLeitura": {
             "status": "nao_verificado",
@@ -34357,7 +33285,7 @@
           "ato": "ATO 027",
           "revisar": [
             "o nome lido não confere com o CNPJ na Receita (JOAO CARLOS SOUZA ORMOND ***44161***) — CNPJ pode ter sido lido errado",
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
+            "possível nota repetida sem nº de documento confirmado dos dois lados — não verificado, conferir na fonte"
           ],
           "statusLeitura": {
             "status": "nao_verificado",
@@ -34376,7 +33304,7 @@
           "ato": "ATO 027",
           "fornecedorOCR": "O X Pereira Comunicação Visual",
           "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
+            "possível nota repetida sem nº de documento confirmado dos dois lados — não verificado, conferir na fonte"
           ],
           "statusLeitura": {
             "status": "nao_verificado",
@@ -34477,7 +33405,7 @@
           "ato": "ATO 027",
           "revisar": [
             "o nome lido não confere com o CNPJ na Receita (CRISTIANE ELIAS FARIAS DA SILVA LTDA) — CNPJ pode ter sido lido errado",
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
+            "possível nota repetida sem nº de documento confirmado dos dois lados — não verificado, conferir na fonte"
           ],
           "statusLeitura": {
             "status": "nao_verificado",
@@ -34867,7 +33795,7 @@
           },
           "itensRevisar": 10,
           "itensAtencao": 3,
-          "em": "2026-12-14T02:12:50"
+          "em": "2026-12-14T17:37:20"
         },
         "leituraDescartada": [
           {
@@ -36475,7 +35403,7 @@
           },
           "itensRevisar": 10,
           "itensAtencao": 15,
-          "em": "2026-12-14T02:12:50"
+          "em": "2026-12-14T17:37:20"
         },
         "leituraDescartada": [
           {
@@ -36520,7 +35448,7 @@
           "ato": "ATO 027",
           "revisar": [
             "sem CNPJ legível",
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
+            "possível nota repetida sem nº de documento confirmado dos dois lados — não verificado, conferir na fonte"
           ],
           "statusLeitura": {
             "status": "nao_verificado",
@@ -36716,7 +35644,7 @@
           "ato": "ATO 027",
           "revisar": [
             "sem CNPJ legível",
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
+            "possível nota repetida sem nº de documento confirmado dos dois lados — não verificado, conferir na fonte"
           ],
           "statusLeitura": {
             "status": "nao_verificado",
@@ -36736,7 +35664,7 @@
           "ato": "ATO 027",
           "revisar": [
             "sem CNPJ legível",
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
+            "possível nota repetida sem nº de documento confirmado dos dois lados — não verificado, conferir na fonte"
           ],
           "statusLeitura": {
             "status": "nao_verificado",
@@ -36913,7 +35841,7 @@
           },
           "revisar": [
             "sem CNPJ legível",
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
+            "possível nota repetida sem nº de documento confirmado dos dois lados — não verificado, conferir na fonte"
           ],
           "statusLeitura": {
             "status": "nao_verificado",
@@ -37037,7 +35965,7 @@
           },
           "revisar": [
             "sem CNPJ legível",
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
+            "possível nota repetida sem nº de documento confirmado dos dois lados — não verificado, conferir na fonte"
           ],
           "statusLeitura": {
             "status": "nao_verificado",
@@ -38419,8 +37347,8 @@
           "atos": {
             "027": {
               "declarado": 82025.53,
-              "notasLidas": 104797.7,
-              "cobertura": 127.8
+              "notasLidas": 83925.53,
+              "cobertura": 102.3
             },
             "028": {
               "declarado": 102000.0,
@@ -38428,9 +37356,9 @@
               "cobertura": 67.2
             }
           },
-          "itensRevisar": 6,
-          "itensAtencao": 16,
-          "em": "2026-12-14T02:12:50"
+          "itensRevisar": 5,
+          "itensAtencao": 3,
+          "em": "2026-12-14T17:37:20"
         },
         "leituraDescartada": [
           {
@@ -38472,7 +37400,7 @@
         "gastoPessoalAnual": 1485956.76,
         "totalEstimado": 1939433.94
       },
-      "totalNotasFiscais": 87,
+      "totalNotasFiscais": 80,
       "despesas": [
         {
           "data": "2026-01-10",
@@ -38493,32 +37421,10 @@
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
           },
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
+          "descricaoOCR": "Recibo 12 + | Locação de Veiculo",
           "statusLeitura": {
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
-          }
-        },
-        {
-          "data": "2026-01-10",
-          "fornecedor": "S M SBARDELOTTO & CIA LTDA",
-          "cnpj": "32.537.588/0001-03",
-          "valor": 3800.0,
-          "nf": null,
-          "descricao": "Recibo 12 Locação de Veiculo",
-          "ato": "ATO 027",
-          "fornecedorOCR": "Locar MS",
-          "descricaoOCR": "Recibo 12 + | Locação de Veiculo",
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
-          "statusLeitura": {
-            "status": "nao_verificado",
-            "motivos": [
-              "PDF de origem não disponível"
-            ]
           }
         },
         {
@@ -38651,14 +37557,19 @@
           "descricao": "Divulgação de Atividade Parlamentar",
           "ato": "ATO 027",
           "fornecedorOCR": "Rafael Domingos Fernandes",
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
+          "origem": {
+            "pdf": "52bf1f5726d493a2",
+            "pagina": 2,
+            "trecho": "02/02/2026 | Rafael Domingos Fernandes 35.491.769/0001-34 RS 4.000,00 NFS-e n. 114 Divulgação de Atividade Parlamentar"
+          },
+          "competencia": "01/2026",
+          "extracao": {
+            "status": "confere",
+            "metodo": "resolvido automaticamente (2 extratores)"
+          },
           "statusLeitura": {
-            "status": "nao_verificado",
-            "motivos": [
-              "PDF de origem não disponível"
-            ]
+            "status": "confere",
+            "metodo": "resolvido automaticamente (2 extratores)"
           }
         },
         {
@@ -38680,33 +37591,6 @@
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
           },
-          "statusLeitura": {
-            "status": "confere",
-            "metodo": "resolvido automaticamente (2 extratores)"
-          }
-        },
-        {
-          "data": "2026-02-02",
-          "fornecedor": "35.491.769 RAFAEL DOMINGOS FERNANDES",
-          "cnpj": "35.491.769/0001-34",
-          "valor": 4000.0,
-          "nf": null,
-          "descricao": "NFS-e n. 114 Divulgação de Atividade Parlamentar",
-          "ato": "ATO 027",
-          "fornecedorOCR": "Rafael Domingos Fernandes",
-          "origem": {
-            "pdf": "52bf1f5726d493a2",
-            "pagina": 2,
-            "trecho": "02/02/2026 | Rafael Domingos Fernandes 35.491.769/0001-34 RS 4.000,00 NFS-e n. 114 Divulgação de Atividade Parlamentar"
-          },
-          "competencia": "01/2026",
-          "extracao": {
-            "status": "confere",
-            "metodo": "resolvido automaticamente (2 extratores)"
-          },
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
           "statusLeitura": {
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
@@ -38741,26 +37625,6 @@
           "fornecedor": "S M SBARDELOTTO & CIA LTDA",
           "cnpj": "32.537.588/0001-03",
           "valor": 3800.0,
-          "nf": null,
-          "descricao": "Recibo 1012 Locação de Veiculo 71",
-          "ato": "ATO 027",
-          "fornecedorOCR": "Locar MS",
-          "descricaoOCR": "' Recibo 1012 Locação de Veiculo 71",
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
-          "statusLeitura": {
-            "status": "nao_verificado",
-            "motivos": [
-              "PDF de origem não disponível"
-            ]
-          }
-        },
-        {
-          "data": "2026-02-10",
-          "fornecedor": "S M SBARDELOTTO & CIA LTDA",
-          "cnpj": "32.537.588/0001-03",
-          "valor": 3800.0,
           "nf": "1012",
           "descricao": "Locação de Veiculo 71",
           "ato": "ATO 027",
@@ -38775,9 +37639,7 @@
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
           },
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
+          "descricaoOCR": "' Recibo 1012 Locação de Veiculo 71",
           "statusLeitura": {
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
@@ -38793,14 +37655,19 @@
           "ato": "ATO 027",
           "fornecedorOCR": "Ancelmo e Paulino Ltda",
           "descricaoOCR": "Gasolina Comum 92,07L | OOU-6B08 / GUZ-5C84",
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
+          "origem": {
+            "pdf": "52bf1f5726d493a2",
+            "pagina": 6,
+            "trecho": "27/02/2026 — — Ancelmo e Paulino Ltda. | 04.990.440/0001-94 + R$ 560,74 » NFE n.000.041.789 *— Gasolina Comum 92,07 x OOU-6B08 y > GUZ-5C84"
+          },
+          "competencia": "02/2026",
+          "extracao": {
+            "status": "confere",
+            "metodo": "resolvido automaticamente (2 extratores)"
+          },
           "statusLeitura": {
-            "status": "nao_verificado",
-            "motivos": [
-              "PDF de origem não disponível"
-            ]
+            "status": "confere",
+            "metodo": "resolvido automaticamente (2 extratores)"
           }
         },
         {
@@ -38813,14 +37680,19 @@
           "ato": "ATO 027",
           "fornecedorOCR": "Ancelmo e Paulino Ltda",
           "descricaoOCR": "Gasolina Aditivada 176,69L | HSC-3041 / SME-8D89 / SMG-9A87",
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
+          "origem": {
+            "pdf": "52bf1f5726d493a2",
+            "pagina": 6,
+            "trecho": "27/02/2026 Ancelmo e Paulino Ltda. | 04.990.440/0001-94 R$ 1.111,43 N NFE n. 000.041.789 | Gasolina Aditivada 176,69 |» HSC-3041 » SME-8D89 SMG-9A87 Fonte: Gabinete do Vereador (a) ( ) Transporte ( ) Total Atesto a veracidade e autenticidade da documentação anexada e declaro que os referidos materiais e/ou serviços for"
+          },
+          "competencia": "02/2026",
+          "extracao": {
+            "status": "confere",
+            "metodo": "resolvido automaticamente (2 extratores)"
+          },
           "statusLeitura": {
-            "status": "nao_verificado",
-            "motivos": [
-              "PDF de origem não disponível"
-            ]
+            "status": "confere",
+            "metodo": "resolvido automaticamente (2 extratores)"
           }
         },
         {
@@ -38842,62 +37714,6 @@
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
           },
-          "statusLeitura": {
-            "status": "confere",
-            "metodo": "resolvido automaticamente (2 extratores)"
-          }
-        },
-        {
-          "data": "2026-02-27",
-          "fornecedor": "ANCELMO & PAULINO LTDA",
-          "cnpj": "04.990.440/0001-94",
-          "valor": 560.74,
-          "nf": null,
-          "descricao": "NFE n.000.041.789 *— Gasolina Comum 92,07 x OOU-6B08 y > GUZ-5C84",
-          "ato": "ATO 027",
-          "fornecedorOCR": "Ancelmo e Paulino Ltda",
-          "descricaoOCR": "» NFE n.000.041.789 *— Gasolina Comum 92,07 x OOU-6B08 y > GUZ-5C84",
-          "origem": {
-            "pdf": "52bf1f5726d493a2",
-            "pagina": 6,
-            "trecho": "27/02/2026 — — Ancelmo e Paulino Ltda. | 04.990.440/0001-94 + R$ 560,74 » NFE n.000.041.789 *— Gasolina Comum 92,07 x OOU-6B08 y > GUZ-5C84"
-          },
-          "competencia": "02/2026",
-          "extracao": {
-            "status": "confere",
-            "metodo": "resolvido automaticamente (2 extratores)"
-          },
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
-          "statusLeitura": {
-            "status": "confere",
-            "metodo": "resolvido automaticamente (2 extratores)"
-          }
-        },
-        {
-          "data": "2026-02-27",
-          "fornecedor": "ANCELMO & PAULINO LTDA",
-          "cnpj": "04.990.440/0001-94",
-          "valor": 1111.43,
-          "nf": null,
-          "descricao": "N NFE n. 000.041.789 Gasolina Aditivada 176,69 HSC-3041 SME-8D89 SMG-9A87",
-          "ato": "ATO 027",
-          "fornecedorOCR": "Ancelmo e Paulino Ltda",
-          "descricaoOCR": "N NFE n. 000.041.789 | Gasolina Aditivada 176,69 |» HSC-3041 » SME-8D89 SMG-9A87",
-          "origem": {
-            "pdf": "52bf1f5726d493a2",
-            "pagina": 6,
-            "trecho": "27/02/2026 Ancelmo e Paulino Ltda. | 04.990.440/0001-94 R$ 1.111,43 N NFE n. 000.041.789 | Gasolina Aditivada 176,69 |» HSC-3041 » SME-8D89 SMG-9A87 Fonte: Gabinete do Vereador (a) ( ) Transporte ( ) Total Atesto a veracidade e autenticidade da documentação anexada e declaro que os referidos materiais e/ou serviços for"
-          },
-          "competencia": "02/2026",
-          "extracao": {
-            "status": "confere",
-            "metodo": "resolvido automaticamente (2 extratores)"
-          },
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
           "statusLeitura": {
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
@@ -38982,26 +37798,6 @@
           "fornecedor": "S M SBARDELOTTO & CIA LTDA",
           "cnpj": "32.537.588/0001-03",
           "valor": 3800.0,
-          "nf": null,
-          "descricao": "Recibo 1013 - Locação de Veizulo",
-          "ato": "ATO 027",
-          "fornecedorOCR": ") Locar MS",
-          "descricaoOCR": "“ | Recibo 1013 - Locação de Veizulo ,",
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
-          "statusLeitura": {
-            "status": "nao_verificado",
-            "motivos": [
-              "PDF de origem não disponível"
-            ]
-          }
-        },
-        {
-          "data": "2026-03-10",
-          "fornecedor": "S M SBARDELOTTO & CIA LTDA",
-          "cnpj": "32.537.588/0001-03",
-          "valor": 3800.0,
           "nf": "1013",
           "descricao": "Locação de Veizulo",
           "ato": "ATO 027",
@@ -39017,9 +37813,6 @@
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
           },
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
           "statusLeitura": {
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
@@ -39334,26 +38127,6 @@
           "fornecedor": "S M SBARDELOTTO & CIA LTDA",
           "cnpj": "32.537.588/0001-03",
           "valor": 3800.0,
-          "nf": null,
-          "descricao": "Recibo 1014 Locação de Veiculo 30/042026 André Galvão de Souza",
-          "ato": "ATO 027",
-          "fornecedorOCR": "Locar MS",
-          "descricaoOCR": "Recibo 1014 Locação de Veiculo 30/042026 | André Galvão de Souza",
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
-          "statusLeitura": {
-            "status": "nao_verificado",
-            "motivos": [
-              "PDF de origem não disponível"
-            ]
-          }
-        },
-        {
-          "data": "2026-04-10",
-          "fornecedor": "S M SBARDELOTTO & CIA LTDA",
-          "cnpj": "32.537.588/0001-03",
-          "valor": 3800.0,
           "nf": "1014",
           "descricao": "Locação de Veiculo 30/042026 André Galvão de Souza",
           "ato": "ATO 027",
@@ -39369,9 +38142,6 @@
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
           },
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
           "statusLeitura": {
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
@@ -40758,8 +39528,8 @@
           "atos": {
             "027": {
               "declarado": 102434.3,
-              "notasLidas": 104620.33,
-              "cobertura": 102.1
+              "notasLidas": 88958.01,
+              "cobertura": 86.8
             },
             "028": {
               "declarado": 109500.0,
@@ -40767,9 +39537,9 @@
               "cobertura": 88.1
             }
           },
-          "itensRevisar": 10,
-          "itensAtencao": 26,
-          "em": "2026-12-14T02:12:50"
+          "itensRevisar": 11,
+          "itensAtencao": 15,
+          "em": "2026-12-14T17:37:20"
         },
         "leituraDescartada": [
           {
@@ -40847,7 +39617,7 @@
         "gastoPessoalAnual": 1455028.32,
         "totalEstimado": 2055033.06
       },
-      "totalNotasFiscais": 61,
+      "totalNotasFiscais": 56,
       "despesas": [
         {
           "data": "2026-01-02",
@@ -40858,25 +39628,6 @@
           "descricao": "Locação de veículo",
           "ato": "ATO 027",
           "fornecedorOCR": "DOD Rental Logística Ltda",
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
-          "statusLeitura": {
-            "status": "nao_verificado",
-            "motivos": [
-              "PDF de origem não disponível"
-            ]
-          }
-        },
-        {
-          "data": "2026-01-02",
-          "fornecedor": "DOD RENTAL LOGISTICA LTDA",
-          "cnpj": "41.113.794/0001-87",
-          "valor": 6750.0,
-          "nf": null,
-          "descricao": "O Fatura n. 15087 x) Locação de veículo",
-          "ato": "ATO 027",
-          "fornecedorOCR": "DOD RENTAL LOGÍSTICA LTDA “",
           "origem": {
             "pdf": "5bcf9762f024b75b",
             "pagina": 2,
@@ -40887,9 +39638,6 @@
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
           },
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
           "statusLeitura": {
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
@@ -40953,7 +39701,7 @@
             "metodo": "resolvido automaticamente (2 extratores)"
           },
           "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
+            "possível nota repetida sem nº de documento confirmado dos dois lados — não verificado, conferir na fonte"
           ],
           "statusLeitura": {
             "status": "confere",
@@ -40989,25 +39737,6 @@
           "ato": "ATO 027",
           "fornecedorOCR": "Posto Liberdade Locatelli Ltda",
           "descricaoOCR": "Diesel 24,52L | REY-7F62",
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
-          "statusLeitura": {
-            "status": "nao_verificado",
-            "motivos": [
-              "PDF de origem não disponível"
-            ]
-          }
-        },
-        {
-          "data": "2026-01-21",
-          "fornecedor": "POSTO LIBERDADE LOCATELLI LTDA",
-          "cnpj": "02.394.473/0001-46",
-          "valor": 146.87,
-          "nf": null,
-          "descricao": "NF n. Y Diesel 24,52 REY7F62 : 1 000.227.731 À",
-          "ato": "ATO 027",
-          "fornecedorOCR": "POSTO LIBERDADE LOCATELLI LTDA “x",
           "origem": {
             "pdf": "5bcf9762f024b75b",
             "pagina": 3,
@@ -41018,9 +39747,6 @@
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
           },
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
           "statusLeitura": {
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
@@ -41036,26 +39762,6 @@
           "ato": "ATO 027",
           "fornecedorOCR": "Posto Liberdade Locatelli Ltda",
           "descricaoOCR": "Diesel S10 276,38L | RWG-6I66",
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
-          "statusLeitura": {
-            "status": "nao_verificado",
-            "motivos": [
-              "PDF de origem não disponível"
-            ]
-          }
-        },
-        {
-          "data": "2026-01-30",
-          "fornecedor": "POSTO LIBERDADE LOCATELLI LTDA",
-          "cnpj": "02.394.473/0001-46",
-          "valor": 1655.54,
-          "nf": null,
-          "descricao": "NF n. -) Diesel N 276,3845 RWG6I66 000.228.183 REY7F62",
-          "ato": "ATO 027",
-          "fornecedorOCR": "POSTO LIBERDADE LOCATELLI! LTDA",
-          "descricaoOCR": "NF n. -) Diesel N | 276,3845 | RWG6I66 000.228.183 REY7F62",
           "origem": {
             "pdf": "5bcf9762f024b75b",
             "pagina": 3,
@@ -41066,9 +39772,6 @@
             "status": "nao_verificado",
             "metodo": "os dois extratores discordam e a conta de fechamento não decide (página sem total impresso)"
           },
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
           "statusLeitura": {
             "status": "nao_verificado",
             "motivos": [
@@ -41158,26 +39861,6 @@
           "descricao": "Locação de veículo – Fevereiro",
           "ato": "ATO 027",
           "fornecedorOCR": "DOD Rental Logística Ltda",
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
-          "statusLeitura": {
-            "status": "nao_verificado",
-            "motivos": [
-              "PDF de origem não disponível"
-            ]
-          }
-        },
-        {
-          "data": "2026-02-03",
-          "fornecedor": "DOD RENTAL LOGISTICA LTDA",
-          "cnpj": "41.113.794/0001-87",
-          "valor": 6750.0,
-          "nf": null,
-          "descricao": "x Faturan.15203 N Locação de veículo ND",
-          "ato": "ATO 027",
-          "fornecedorOCR": "DOD RENTAL LOGÍSTICA LTDA",
-          "descricaoOCR": "x Faturan.15203 N| Locação de veículo ND",
           "origem": {
             "pdf": "5bcf9762f024b75b",
             "pagina": 7,
@@ -41188,9 +39871,7 @@
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
           },
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
+          "descricaoOCR": "x Faturan.15203 N| Locação de veículo ND",
           "statusLeitura": {
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
@@ -41248,25 +39929,6 @@
           "descricao": "Telefonia",
           "ato": "ATO 027",
           "fornecedorOCR": "Claro S/A",
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
-          "statusLeitura": {
-            "status": "nao_verificado",
-            "motivos": [
-              "PDF de origem não disponível"
-            ]
-          }
-        },
-        {
-          "data": "2026-02-23",
-          "fornecedor": "CLARO S.A.",
-          "cnpj": "40.432.544/0445-19",
-          "valor": 359.91,
-          "nf": null,
-          "descricao": "Y NF n. 313720 n Telefonia",
-          "ato": "ATO 027",
-          "fornecedorOCR": "CLARO S/A N",
           "origem": {
             "pdf": "5bcf9762f024b75b",
             "pagina": 7,
@@ -41277,9 +39939,6 @@
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
           },
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
           "statusLeitura": {
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
@@ -42483,7 +41142,7 @@
           },
           "itensRevisar": 10,
           "itensAtencao": 7,
-          "em": "2026-12-14T02:12:50"
+          "em": "2026-12-14T17:37:20"
         },
         "leituraDescartada": [
           {
@@ -49392,7 +48051,7 @@
           },
           "itensRevisar": 0,
           "itensAtencao": 0,
-          "em": "2026-12-14T02:12:50"
+          "em": "2026-12-14T17:37:20"
         }
       },
       "gastosExtras": {
@@ -51050,7 +49709,7 @@
           },
           "itensRevisar": 10,
           "itensAtencao": 7,
-          "em": "2026-12-14T02:12:50"
+          "em": "2026-12-14T17:37:20"
         },
         "leituraDescartada": [
           {
@@ -55714,7 +54373,7 @@
           },
           "itensRevisar": 4,
           "itensAtencao": 6,
-          "em": "2026-12-14T02:12:50"
+          "em": "2026-12-14T17:37:20"
         },
         "leituraDescartada": [
           {
@@ -60701,7 +59360,7 @@
           },
           "itensRevisar": 5,
           "itensAtencao": 6,
-          "em": "2026-12-14T02:12:50"
+          "em": "2026-12-14T17:37:20"
         }
       },
       "gastosExtras": {
@@ -60743,7 +59402,7 @@
           "ato": "ATO 027",
           "revisar": [
             "sem CNPJ legível",
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
+            "possível nota repetida sem nº de documento confirmado dos dois lados — não verificado, conferir na fonte"
           ],
           "statusLeitura": {
             "status": "nao_verificado",
@@ -60788,7 +59447,7 @@
           "ato": "ATO 027",
           "revisar": [
             "sem CNPJ legível",
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
+            "possível nota repetida sem nº de documento confirmado dos dois lados — não verificado, conferir na fonte"
           ],
           "statusLeitura": {
             "status": "nao_verificado",
@@ -61011,7 +59670,7 @@
           },
           "revisar": [
             "sem CNPJ legível",
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
+            "possível nota repetida sem nº de documento confirmado dos dois lados — não verificado, conferir na fonte"
           ],
           "statusLeitura": {
             "status": "nao_verificado",
@@ -61030,7 +59689,7 @@
           "ato": "ATO 027",
           "revisar": [
             "sem CNPJ legível",
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
+            "possível nota repetida sem nº de documento confirmado dos dois lados — não verificado, conferir na fonte"
           ],
           "statusLeitura": {
             "status": "nao_verificado",
@@ -62383,7 +61042,7 @@
           },
           "itensRevisar": 10,
           "itensAtencao": 9,
-          "em": "2026-12-14T02:12:50"
+          "em": "2026-12-14T17:37:20"
         },
         "leituraDescartada": [
           {
@@ -62456,7 +61115,7 @@
           },
           "revisar": [
             "sem CNPJ legível",
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
+            "possível nota repetida sem nº de documento confirmado dos dois lados — não verificado, conferir na fonte"
           ],
           "statusLeitura": {
             "status": "nao_verificado",
@@ -62513,7 +61172,7 @@
           },
           "revisar": [
             "sem CNPJ legível",
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
+            "possível nota repetida sem nº de documento confirmado dos dois lados — não verificado, conferir na fonte"
           ],
           "statusLeitura": {
             "status": "nao_verificado",
@@ -62711,7 +61370,7 @@
           },
           "revisar": [
             "sem CNPJ legível",
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
+            "possível nota repetida sem nº de documento confirmado dos dois lados — não verificado, conferir na fonte"
           ],
           "statusLeitura": {
             "status": "nao_verificado",
@@ -62740,7 +61399,7 @@
           },
           "revisar": [
             "sem CNPJ legível",
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
+            "possível nota repetida sem nº de documento confirmado dos dois lados — não verificado, conferir na fonte"
           ],
           "statusLeitura": {
             "status": "nao_verificado",
@@ -62964,7 +61623,7 @@
           },
           "revisar": [
             "sem CNPJ legível",
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
+            "possível nota repetida sem nº de documento confirmado dos dois lados — não verificado, conferir na fonte"
           ],
           "statusLeitura": {
             "status": "nao_verificado",
@@ -62993,7 +61652,7 @@
           },
           "revisar": [
             "sem CNPJ legível",
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
+            "possível nota repetida sem nº de documento confirmado dos dois lados — não verificado, conferir na fonte"
           ],
           "statusLeitura": {
             "status": "nao_verificado",
@@ -64277,7 +62936,7 @@
           },
           "itensRevisar": 0,
           "itensAtencao": 3,
-          "em": "2026-12-14T02:12:50"
+          "em": "2026-12-14T17:37:20"
         }
       },
       "gastosExtras": {
@@ -65502,8 +64161,8 @@
           "atos": {
             "027": {
               "declarado": 56643.27,
-              "notasLidas": 67494.78,
-              "cobertura": 119.2
+              "notasLidas": 61994.78,
+              "cobertura": 109.4
             },
             "028": {
               "declarado": 100000.0,
@@ -65511,9 +64170,9 @@
               "cobertura": 75.0
             }
           },
-          "itensRevisar": 3,
+          "itensRevisar": 2,
           "itensAtencao": 6,
-          "em": "2026-12-14T02:12:50"
+          "em": "2026-12-14T17:37:20"
         },
         "leituraDescartada": [
           {
@@ -65546,7 +64205,7 @@
         "gastoPessoalAnual": 1059532.08,
         "totalEstimado": 1515724.82
       },
-      "totalNotasFiscais": 46,
+      "totalNotasFiscais": 45,
       "despesas": [
         {
           "data": "2026-01-05",
@@ -66228,14 +64887,22 @@
           "descricao": "Locação de Veículo – Março/2026",
           "ato": "ATO 027",
           "fornecedorOCR": "A.P.N Locações Ltda",
+          "origem": {
+            "pdf": "532536b59f3db4f5",
+            "pagina": 12,
+            "trecho": "08.05.26 A.P.N LOCAÇÕES LTDA 58.522.143/0001-43 5.500,00 | Recibo nº 2CO66CO6 LOCAÇÃO DE VEÍCULO - MARÇO"
+          },
+          "competencia": "03/2026",
+          "extracao": {
+            "status": "confere",
+            "metodo": "resolvido automaticamente (2 extratores)"
+          },
           "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
+            "mesma data, fornecedor e valor, mas nº de documento diferente (141866B1 e 2CO66CO6) — não verificado, conferir na fonte"
           ],
           "statusLeitura": {
-            "status": "nao_verificado",
-            "motivos": [
-              "PDF de origem não disponível"
-            ]
+            "status": "confere",
+            "metodo": "resolvido automaticamente (2 extratores)"
           }
         },
         {
@@ -66248,40 +64915,13 @@
           "ato": "ATO 027",
           "fornecedorOCR": "A.P.N Locações Ltda",
           "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
+            "mesma data, fornecedor e valor, mas nº de documento diferente (141866B1 e 2CO66CO6) — não verificado, conferir na fonte"
           ],
           "statusLeitura": {
             "status": "nao_verificado",
             "motivos": [
               "PDF de origem não disponível"
             ]
-          }
-        },
-        {
-          "data": "2026-05-08",
-          "fornecedor": "A.P.N LOCACOES LTDA",
-          "cnpj": "58.522.143/0001-43",
-          "valor": 5500.0,
-          "nf": null,
-          "descricao": "Recibo nº 2CO66CO6 LOCAÇÃO DE VEÍCULO - MARÇO",
-          "ato": "ATO 027",
-          "fornecedorOCR": "26 A.P.N LOCAÇÕES LTDA",
-          "origem": {
-            "pdf": "532536b59f3db4f5",
-            "pagina": 12,
-            "trecho": "08.05.26 A.P.N LOCAÇÕES LTDA 58.522.143/0001-43 5.500,00 | Recibo nº 2CO66CO6 LOCAÇÃO DE VEÍCULO - MARÇO"
-          },
-          "competencia": "03/2026",
-          "extracao": {
-            "status": "confere",
-            "metodo": "resolvido automaticamente (2 extratores)"
-          },
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
-          "statusLeitura": {
-            "status": "confere",
-            "metodo": "resolvido automaticamente (2 extratores)"
           }
         },
         {
@@ -66853,7 +65493,7 @@
           },
           "itensRevisar": 0,
           "itensAtencao": 2,
-          "em": "2026-12-14T02:12:50"
+          "em": "2026-12-14T17:37:20"
         }
       },
       "gastosExtras": {

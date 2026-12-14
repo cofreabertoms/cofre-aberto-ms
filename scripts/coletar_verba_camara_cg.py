@@ -837,9 +837,32 @@ def data_valida(data_br):
         return False
 
 def chave_dedup(data_iso, valor, documento_ou_nf):
-    numeros = re.sub(r"[^0-9]", "", documento_ou_nf or "")
+    # sem zeros à esquerda: 325, 000325 e NFSOOOO00325 são o mesmo documento
+    numeros = re.sub(r"[^0-9]", "", documento_ou_nf or "").lstrip("0")
     v = round(valor, 2) if valor is not None else None
     return (data_iso, v, numeros)
+
+
+def doc_da_descricao(texto):
+    """Nº do documento embutido no texto lido, quando o campo documento vem vazio
+    (ex.: NFSOOOO00325 = 325). Sem isso a mesma nota entra de novo na mesclagem."""
+    if not texto:
+        return None
+    for p in (r"NF[CS]?E?[O0]*\s*[:.ºo°]*\s*[O0]*(\d[\d.]*)", r"NF\s*[-.]?\s*e\s*[- ]?\s*[O0]*(\d[\d.]*)",
+              r"NF[CS]?-?e\s*n[ºo°.]?\s*[O0]*(\d[\d.]*)", r"NF\s*n[ºo°.]?\s*[O0]*(\d[\d.]*)",
+              r"NF\s*[:.]\s*[O0]*(\d[\d.]*)", r"NF[ºo°]\s*[O0]*(\d[\d.]*)", r"NFE\s*n?\.?\s*[O0]*(\d[\d.]*)",
+              r"NOTA FISCAL\s*[O0]*(\d[\d.]*)", r"CUPOM FISCAL/?\s*N[ºo°]?\s*[O0]*(\d[\d.]*)",
+              r"(?:RECIBO|FATURA)(?:\s+DE\s+LOCA[ÇC][ÃA]O)?\s*(?:n[ºo°.]?|:)?\s*[O0]*(\d[\d.]*)",
+              r"N[EF]C?-?e\s*n[ºo°.]?\s*[O0]*(\d[\d.]*)", r"NE\s*N[ºo°]\s*[O0]*(\d[\d.]*)",
+              r"NF\s*n\..*?(\d{3}\.\d{3}\.\d{3})\b"):
+        m = re.search(p, str(texto), re.I)
+        if m and re.sub(r"\D", "", m.group(1)).lstrip("0"):
+            return re.sub(r"\D", "", m.group(1)).lstrip("0")
+    return None
+
+
+def doc_da_nota(d):
+    return d.get("nf") or doc_da_descricao(d.get("descricao")) or doc_da_descricao(d.get("descricaoOCR")) or ""
 
 def limpa_doc(documento):
     if not documento:
@@ -998,7 +1021,7 @@ def mesclar_dados(resultado_extraido):
         vi = v["verbaIndenizatoria"]
         despesas_existentes = v.setdefault("despesas", [])
 
-        chaves_existentes = {chave_dedup(d["data"], d["valor"], d.get("nf") or "") for d in despesas_existentes}
+        chaves_existentes = {chave_dedup(d["data"], d["valor"], doc_da_nota(d)) for d in despesas_existentes}
         notas_novas_vereador = 0
         mes_mudou = False
 
@@ -1039,7 +1062,7 @@ def mesclar_dados(resultado_extraido):
                         continue
                     k_sb = chave_dedup(data_para_iso(sb["data"]), sb["valor"], limpa_doc(sb.get("documento")) or "")
                     for d0 in list(despesas_existentes):
-                        if chave_dedup(d0["data"], d0["valor"], d0.get("nf") or "") == k_sb:
+                        if chave_dedup(d0["data"], d0["valor"], doc_da_nota(d0)) == k_sb:
                             despesas_existentes.remove(d0)
                             chaves_existentes.discard(k_sb)
                             CORRECOES.append({"em": hoje[:10], "vereador": v["nome"], "ato": f"ATO {ato_num}", "competencia": mes_chave,
@@ -1056,11 +1079,11 @@ def mesclar_dados(resultado_extraido):
                                               origem["pdf"], origem["pagina"], origem["trecho"])
                             continue
                         data_iso = data_para_iso(item["data"])
-                        doc_limpo = limpa_doc(item.get("documento"))
+                        doc_limpo = limpa_doc(item.get("documento")) or doc_da_descricao(item.get("objeto") or item.get("descricao"))
                         chave = chave_dedup(data_iso, item["valor"], doc_limpo or "")
                         if chave in chaves_existentes:
                             for d0 in despesas_existentes:  # nota já registrada: completa a origem, sem mexer no valor
-                                if chave_dedup(d0["data"], d0["valor"], d0.get("nf") or "") == chave:
+                                if chave_dedup(d0["data"], d0["valor"], doc_da_nota(d0)) == chave:
                                     if not d0.get("origem") or not (d0["origem"] or {}).get("pagina"):
                                         d0["origem"], d0["competencia"] = origem, mes_chave
                                     if extracao:  # status da dupla extração da leitura mais recente
