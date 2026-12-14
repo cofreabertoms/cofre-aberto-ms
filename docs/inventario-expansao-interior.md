@@ -37,6 +37,17 @@ Quem implementa é o Muse, não o Claude Code.
   câmaras com financeiro 30 (29 Fiorilli + Dourados Betha) + Nova Andradina só SAPL.
 - Simulação de ICP antes de publicar: geral fica 80, camaras-ms 54→57, prefeituras-ms 68.
 
+## Leva Betha 2 publicada em 14/12/2026
+
+- Rio Brilhante, Nova Andradina, Deodápolis e Bodoquena (prefeitura + câmara) coletadas e ligadas
+  na coleta diária: 10 órgãos Betha no total. Contagens: 44 prefeituras e 34 câmaras detalhadas.
+- SICONFI até 10/2026 diverge nos 8 órgãos (visível nas páginas). Simulação ICP: geral 80,
+  camaras-ms 54→58, prefeituras-ms 68.
+- Câmara de Rio Verde de Mato Grosso: portal confirmado mas sem dados coletáveis em 14/12/2026
+  (sem execução/diárias/folha/contratos) — segue "não verificado" + LAI.
+- Restam Betha sem coleta: prefeituras de Angélica, Caarapó, Fátima do Sul, Laguna Carapã,
+  Maracaju, Mundo Novo, Porto Murtinho, Itaquiraí e Novo Horizonte do Sul (9).
+
 ## O que já foi destravado em 14/12/2026
 
 - **Betha sem navegador:** o token anônimo do portal público é pedido direto ao OAuth público da Betha

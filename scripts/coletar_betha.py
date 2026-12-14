@@ -176,7 +176,7 @@ def achar(cs, *padroes, excluir=r"educa"):
     """Primeira consulta cujo título casa com um dos padrões (na ordem), fora as de Educação."""
     for pad in padroes:
         for c in cs:
-            t = c.get("titulo") or ""
+            t = (c.get("titulo") or "").strip().rstrip(".")  # títulos com ponto final (Nova Andradina)
             if re.search(pad, t, re.I) and not (excluir and re.search(excluir, t, re.I)):
                 return c["id"], t
     return None, None
@@ -195,6 +195,22 @@ def abrir(cfg):
     if not ok:
         raise ValueError(f"entidade não confirmada pelo nome no portal: {nome!r} — nada lido")
     return b, nome
+
+
+def escolher_principal(b, cid_exec, principais, avisos):
+    """Entidade principal nos registros. Grafia legada da mesma entidade (Rio Brilhante câmara:
+    2 grafias, só uma com empenhos no ano) não bloqueia: vale a que tem empenho no ano, com aviso.
+    Duas grafias com empenho no ano = ambíguo de verdade, aborta sem gravar."""
+    if len(principais) == 1:
+        return principais[0]
+    com_ano = [e for e in principais
+               if b.total_filtro(cid_exec, {"anoExercicio": [ANO], "nomeEntidade": [e]}) > 0]
+    if len(com_ano) != 1:
+        raise ValueError(f"entidade principal não confirmada nos registros ({len(principais)} candidatas, "
+                         f"{len(com_ano)} com empenhos em {ANO}) — nada gravado")
+    avisos.append("o portal traz a entidade em mais de uma grafia; coletada a grafia com empenhos em "
+                  f"{ANO} ({com_ano[0]}); a outra grafia não tem empenho no ano")
+    return com_ano[0]
 
 
 def empenhos_por_natureza(b, cid, entidades, avisos, rotulo):
@@ -421,18 +437,15 @@ def coletar_prefeitura(cfg):
     log(f"Coletando Prefeitura de {cidade} (Betha Cloud)…")
     b, nome_portal = abrir(cfg)
     cs = consultas(b)
-    cid_exec, _ = achar(cs, r"^execução detalhada de despesas$")
+    cid_exec, _ = achar(cs, r"^execução detalhada d[ae]s? despesas$")
     if not cid_exec:
         raise ValueError("o portal não tem a consulta de execução detalhada de despesas — nada gravado")
     entidades = [e for e in b.valores_filtro(cid_exec, "nomeEntidade") if e]
     principais = [e for e in entidades if entidade_e_prefeitura(e, cidade)]
-    if len(principais) != 1:
-        raise ValueError(f"entidade principal não confirmada nos registros ({len(principais)} candidatas "
-                         f"entre {len(entidades)} entidades) — nada gravado")
-    principal = principais[0]
+    avisos, nao_verificado = [], {}
+    principal = escolher_principal(b, cid_exec, principais, avisos)
     rpps = [e for e in entidades if e != principal and e_rpps(e)]
     outras = [e for e in entidades if e != principal and e not in rpps]
-    avisos, nao_verificado = [], {}
 
     regs, _ = empenhos_por_natureza(b, cid_exec, [principal], avisos, "prefeitura")
     lista = [item_prefeitura(r, nat) for r, nat in regs]
@@ -474,7 +487,7 @@ def coletar_prefeitura(cfg):
 
     ant = anterior("prefeitura", cidade)
     folha = folha_prefeitura(b, cs, principal, ant, avisos, nao_verificado)
-    cid_contr, _ = achar(cs, r"^contratos$")
+    cid_contr, _ = achar(cs, r"^contratos$", r"^relação dos contratos$")
     contr = contratos(b, cid_contr, principal, avisos)
     notas = notas_recebidas(b, cs, avisos, nao_verificado)
     agora = _agora_local_cg().strftime("%Y-%m-%dT%H:%M:%S")
@@ -503,16 +516,13 @@ def coletar_camara(cfg):
     log(f"Coletando Câmara Municipal de {cidade} (Betha Cloud)…")
     b, nome_portal = abrir(cfg)
     cs = consultas(b)
-    cid_exec, _ = achar(cs, r"^execução detalhada de despesas$")
+    cid_exec, _ = achar(cs, r"^execução detalhada d[ae]s? despesas$")
     if not cid_exec:
         raise ValueError("o portal não tem a consulta de execução detalhada de despesas — nada gravado")
     entidades = [e for e in b.valores_filtro(cid_exec, "nomeEntidade") if e]
     principais = [e for e in entidades if entidade_e_camara(e, cidade)]
-    if len(principais) != 1:
-        raise ValueError(f"entidade principal não confirmada nos registros ({len(principais)} candidatas "
-                         f"entre {len(entidades)} entidades) — nada gravado")
-    principal = principais[0]
     avisos, nao_verificado = [], {}
+    principal = escolher_principal(b, cid_exec, principais, avisos)
     if len(entidades) > 1:
         avisos.append("outras entidades no mesmo portal, fora desta coleta: "
                       + ", ".join(e for e in entidades if e != principal))
@@ -547,7 +557,7 @@ def coletar_camara(cfg):
     def _ver(nome):
         return vereadores.setdefault(norm(nome), {"nome": limpa_nome(nome) or nome, "cargo": "Vereador(a)"})
 
-    cid_serv, _ = achar(cs, r"servidores públicos e remunerações", r"servidores e remunera",
+    cid_serv, _ = achar(cs, r"servidores públicos e remunerações", r"servidores e remunera", r"servidores / remunerações",
                         r"^servidores públicos$")
     folha = None
     if cid_serv:
@@ -569,7 +579,7 @@ def coletar_camara(cfg):
                 continue
             por_cargo = defaultdict(lambda: {"servidores": 0, "proventos": 0.0})
             for r in regs_f:
-                cargo = (r.get("cargoAtual") or "cargo não informado").strip().upper()
+                cargo = (r.get("cargoAtual") or r.get("organograma") or "cargo não informado").strip().upper()
                 c = por_cargo[cargo]
                 c["servidores"] += 1
                 c["proventos"] = round(c["proventos"] + (r.get("valorRemuneracaoBruta") or 0), 2)
@@ -579,8 +589,21 @@ def coletar_camara(cfg):
                     v["descontos"] = round((r.get("valorRemuneracaoBruta") or 0)
                                            - (r.get("valorRemuneracaoLiquida") or 0), 2)
                     v["referenciaFolha"] = f"{MESES[mes - 1]}/{ANO}"
+            proventos = round(sum(c["proventos"] for c in por_cargo.values()), 2)
+            if not proventos:
+                # registros sem remuneração individual (Rio Brilhante): o total vem dos totalizadores
+                # da consulta; subsídio individual fica "não verificado" (a fonte não publica por pessoa)
+                try:
+                    for tot in b.totalizadores(cid_serv, {"competencia": [comp]}):
+                        if tot.get("campo") == "valorRemuneracaoBruta":
+                            proventos = round(tot.get("valor") or 0, 2)
+                except Exception:
+                    pass
+                if proventos:
+                    nao_verificado["subsidio"] = ("não verificado: a folha da câmara publica só o total "
+                                                  "da remuneração, sem cargo nem valor por pessoa")
             folha = {"competencia": comp, "servidores": len(regs_f),
-                     "proventos": round(sum(c["proventos"] for c in por_cargo.values()), 2),
+                     "proventos": proventos,
                      "porCargo": dict(sorted(por_cargo.items(), key=lambda kv: -kv[1]["proventos"]))}
             break
     if not folha:
@@ -613,7 +636,7 @@ def coletar_camara(cfg):
 
     # CEAP/verba: empenhos de indenização por vereador (não são notas individuais). Lida antes da trava
     # do TSE: eleito/suplente fora da folha do mês, mas com CEAP paga no ano, tem evidência de exercício.
-    cid_ceap, titulo_ceap = achar(cs, r"ceap|cota para exercício da atividade parlamentar")
+    cid_ceap, titulo_ceap = achar(cs, r"ceap|cota para exercício da atividade parlamentar|cotas? atividade parlamentar|verbas? indenizatórias?")
     regs_ceap = []
     if cid_ceap:
         try:
@@ -688,7 +711,7 @@ def coletar_camara(cfg):
             nao_verificado["verbaIndenizatoria"] = cvb.TEXTO_SEM
             nao_verificado["notasFiscais"] = "não verificado: " + cvb.TEXTO_NOTAS_SEM_VERBA
 
-    cid_contr, _ = achar(cs, r"^contratos$")
+    cid_contr, _ = achar(cs, r"^contratos$", r"^relação dos contratos$")
     contr = contratos(b, cid_contr, principal, avisos)
     ant = anterior("camara", cidade)
     agora = _agora_local_cg().strftime("%Y-%m-%dT%H:%M:%S")

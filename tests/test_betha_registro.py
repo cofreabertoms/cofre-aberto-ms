@@ -3,7 +3,7 @@ pedido direto ao OAuth público do portal (sem navegador e sem login), a entidad
 câmaras de Rio Brilhante, Nova Andradina e Deodápolis foi confirmada pelo nome e pelo
 IBGE em /api/portal; entraram também as câmaras de Bodoquena e Rio Verde de Mato Grosso
 e as prefeituras de Bodoquena, Itaquiraí, Nova Andradina e Novo Horizonte do Sul.
-Total: 20 portais confirmados (14 prefeituras e 6 câmaras). 14/12/2026 (piloto): coleta ligada só para Dourados (prefeitura e câmara); demais em levas."""
+Total: 20 portais confirmados (14 prefeituras e 6 câmaras). 14/12/2026: coleta ligada no piloto Dourados e na leva Rio Brilhante/Nova Andradina/Deodápolis/Bodoquena; demais em levas."""
 import json
 import sys
 from pathlib import Path
@@ -38,8 +38,11 @@ for (tipo, cidade), (ibge, hash_) in esperado.items():
     check(bool(x.get("fonteHash")), f"{tipo} de {cidade}: fonte do hash citada")
 check(len(d["portais"]) == 20, "20 portais Betha confirmados (14 prefeituras e 6 câmaras)")
 ligados = {(x["tipo"], x["cidade"]) for x in d["portais"] if x.get("coletar")}
-check(ligados == {("camara", "Dourados"), ("prefeitura", "Dourados")},
-      "coleta Betha ligada só no piloto Dourados (demais em levas)")
+esperados = {(tipo, cidade) for cidade in
+             ("Dourados", "Rio Brilhante", "Nova Andradina", "Deodápolis", "Bodoquena")
+             for tipo in ("camara", "prefeitura")}
+check(ligados == esperados,
+      "coleta Betha ligada no piloto Dourados + leva Rio Brilhante/Nova Andradina/Deodápolis/Bodoquena")
 check(not (d.get("portaisNaoVerificados") or []),
       "nenhum portal Betha pendente de confirmação de entidade")
 cam = json.load(open(ROOT / "config" / "camaras_ms.json", encoding="utf-8"))["camaras"]
