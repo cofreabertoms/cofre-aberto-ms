@@ -145,8 +145,8 @@
    "cidade": "Ivinhema",
    "portal": "https://www.camaraivinhema.ms.gov.br/",
    "sistema": "Fiorilli SCPI 9.0",
-   "semDados": true,
-   "notaSemDados": "Portal Fiorilli encontrado, mas o código da câmara no portal ainda não foi confirmado (os códigos testados eram de órgãos da prefeitura). Sem coleta até a confirmação."
+   "dadosUrl": "dados/camaras/ivinhema.json",
+   "portalTransparencia": "https://transparencia.ivinhema.ms.gov.br/transparenciacm/"
   },
   {
    "cidade": "São Gabriel do Oeste",
@@ -171,8 +171,8 @@
    "cidade": "Coronel Sapucaia",
    "portal": "https://www.camarasapucaia.ms.gov.br/",
    "sistema": "Fiorilli SCPI 9.0",
-   "semDados": true,
-   "notaSemDados": "Instância Fiorilli localizada, mas o endpoint público retorna erro interno do servidor (500) — investigação em andamento."
+   "dadosUrl": "dados/camaras/coronel-sapucaia.json",
+   "portalTransparencia": "https://coronelsapucaia.rcmsuporte.com.br:8079/transparenciacm/"
   },
   {
    "cidade": "Iguatemi",
@@ -218,8 +218,8 @@
    "cidade": "Guia Lopes da Laguna",
    "portal": "https://camaraguialopesdalaguna.ms.gov.br/",
    "sistema": "Fiorilli SCPI 9.0",
-   "semDados": true,
-   "notaSemDados": "Portal Fiorilli encontrado, mas o código da câmara no portal ainda não foi confirmado (os códigos testados eram de órgãos da prefeitura). Sem coleta até a confirmação."
+   "dadosUrl": "dados/camaras/guia-lopes-da-laguna.json",
+   "portalTransparencia": "http://45.171.204.95:8079/transparenciacm/"
   },
   {
    "cidade": "Inocência",

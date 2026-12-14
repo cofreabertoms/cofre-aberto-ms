@@ -2201,6 +2201,18 @@ FIORILLI_CAMARAS = [
      "confirmado": "Câmara Municipal de Aral Moreira (nome da entidade nos registros); 9 vereadores nas diárias de 2026",
      "semVereadoresOk": True,
      "motivoSemFolha": "a folha de pagamento da câmara não responde no portal de transparência (erro do sistema da câmara)"},
+    # 14/12/2026 — expansão do interior (ordem do dono): códigos CONFIRMADOS pelo nome da entidade nos próprios
+    # registros (NOMEEMPRESA) em 14/12/2026; vereadores das diárias/folha cruzados com o TSE de 2024 na coleta.
+    # Guia Lopes da Laguna: folha responde erro 500 e Ivinhema: folha vazia — subsídio "não verificado", lista das diárias.
+    {"cidade": "Guia Lopes da Laguna", "urlBase": "http://45.171.204.95:8079/transparenciacm", "empresa": "13", "paramAno": "Ano",
+     "temServidores": False, "portalOficial": "https://camaraguialopesdalaguna.ms.gov.br/",
+     "confirmado": "CAMARA MUN.GUIA LOPES DA LAGUNA (nome da entidade nos registros); 10 vereadores nas diárias de 2026 (9 vagas e suplente em exercício, TSE 2024)"},
+    {"cidade": "Ivinhema", "urlBase": "https://transparencia.ivinhema.ms.gov.br/transparenciacm", "empresa": "10", "paramAno": "Ano",
+     "temServidores": False, "portalOficial": "https://www.camaraivinhema.ms.gov.br/",
+     "confirmado": "CAMARA MUNICIPAL DE IVINHEMA (nome da entidade nos registros); 10 dos 11 vereadores eleitos em 2024 nas diárias (TSE)"},
+    {"cidade": "Coronel Sapucaia", "urlBase": "https://coronelsapucaia.rcmsuporte.com.br:8079/transparenciacm", "empresa": "10", "paramAno": "Ano",
+     "temServidores": True, "portalOficial": "https://www.camarasapucaia.ms.gov.br/",
+     "confirmado": "CAMARA MUNICIPAL DE CORONEL SAPUCAIA (nome da entidade nos registros); 9 de 9 vereadores eleitos em 2024 na folha (TSE)"},
 ]
 
 # Câmaras Fiorilli encontradas mas FORA DO AR no diagnóstico de 02/12/2026: o robô só testa se o portal voltou
