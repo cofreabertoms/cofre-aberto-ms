@@ -194,7 +194,9 @@ def abrir(cfg):
     nome = p.get("nome") or ""
     ok = entidade_e_prefeitura(nome, cfg["cidade"]) if cfg["tipo"] == "prefeitura" \
         else entidade_e_camara(nome, cfg["cidade"])
-    if not ok:
+    if not ok and not (cfg.get("nomeGenerico") and "TRANSPARENCIA" in norm(nome)):
+        # nome genérico no portal (Mundo Novo câmara): vale o IBGE conferido acima e a
+        # entidade é confirmada pelo nome nos registros antes de gravar
         raise ValueError(f"entidade não confirmada pelo nome no portal: {nome!r} — nada lido")
     return b, nome
 
