@@ -4,7 +4,7 @@ câmaras de Rio Brilhante, Nova Andradina e Deodápolis foi confirmada pelo nome
 IBGE em /api/portal; entraram também as câmaras de Bodoquena e Rio Verde de Mato Grosso
 e as prefeituras de Bodoquena, Itaquiraí, Nova Andradina e Novo Horizonte do Sul.
 Na leva seguinte entraram as câmaras de Fátima do Sul, Laguna Carapã e Mundo Novo:
-23 portais (14 prefeituras e 9 câmaras), coleta ligada em 14 prefeituras e 8 câmaras
+30 portais (16 prefeituras e 14 câmaras), coleta ligada em 16 prefeituras e 13 câmaras
 (Rio Verde de Mato Grosso sem dados coletáveis)."""
 import json
 import sys
@@ -38,16 +38,18 @@ for (tipo, cidade), (ibge, hash_) in esperado.items():
     check(bool(x.get("nomeConfirmado")) and x.get("confirmadoEm") == "2026-12-14",
           f"{tipo} de {cidade}: entidade confirmada pelo nome em 14/12/2026")
     check(bool(x.get("fonteHash")), f"{tipo} de {cidade}: fonte do hash citada")
-check(len(d["portais"]) == 23, "23 portais Betha registrados (14 prefeituras e 9 câmaras)")
+check(len(d["portais"]) == 30, "30 portais Betha registrados (16 prefeituras e 14 câmaras)")
 ligados = {(x["tipo"], x["cidade"]) for x in d["portais"] if x.get("coletar")}
 esperados = {(tipo, cidade) for cidade in
              ("Dourados", "Rio Brilhante", "Nova Andradina", "Deodápolis", "Bodoquena",
-              "Fátima do Sul", "Laguna Carapã", "Mundo Novo")
+              "Fátima do Sul", "Laguna Carapã", "Mundo Novo", "Taquarussu")
              for tipo in ("camara", "prefeitura")} | {
              ("prefeitura", c) for c in ("Angélica", "Caarapó", "Fátima do Sul", "Laguna Carapã",
-             "Maracaju", "Mundo Novo", "Porto Murtinho", "Itaquiraí", "Novo Horizonte do Sul")}
+             "Maracaju", "Mundo Novo", "Porto Murtinho", "Itaquiraí", "Novo Horizonte do Sul",
+             "Rio Verde de Mato Grosso")} | {
+             ("camara", c) for c in ("Caarapó", "Maracaju", "Batayporã", "Novo Horizonte do Sul")}
 check(ligados == esperados,
-      "coleta Betha ligada nas 14 prefeituras + 8 câmaras (Rio Verde sem dados coletáveis)")
+      "coleta Betha ligada nas 16 prefeituras + 13 câmaras (Rio Verde câmara sem dados coletáveis)")
 check(not (d.get("portaisNaoVerificados") or []),
       "nenhum portal Betha pendente de confirmação de entidade")
 cam = json.load(open(ROOT / "config" / "camaras_ms.json", encoding="utf-8"))["camaras"]
