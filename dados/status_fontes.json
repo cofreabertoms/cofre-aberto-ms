@@ -1,5 +1,5 @@
 {
- "geradoEm": "2026-12-14T01:15:15",
+ "geradoEm": "2026-12-14T13:10:30",
  "fontes": {
   "camara": {
    "fonte": "Portal da Transparência da Câmara Municipal de Campo Grande (SCPI Fiorilli)",
@@ -20,7 +20,7 @@
   "deputados": {
    "fonte": "Câmara dos Deputados — arquivo completo da CEAP",
    "url": "https://www.camara.leg.br/cotas/",
-   "coleta": "2026-12-13T13:08:59",
+   "coleta": "2026-12-14T13:08:47",
    "dadoMaisRecente": "nota fiscal de 09/12/2026",
    "nivel": "ok",
    "mensagem": null
@@ -76,7 +76,7 @@
   "auditoria": {
    "fonte": "Cruzamento das bases do site com a Receita Federal (BrasilAPI / Minha Receita), o TSE e a folha do Estado",
    "url": "https://brasilapi.com.br/docs#tag/CNPJ",
-   "coleta": "2026-12-14T01:15:14",
+   "coleta": "2026-12-14T13:10:29",
    "dadoMaisRecente": "5079 empresas checadas na Receita",
    "nivel": "ok",
    "mensagem": null
@@ -173,15 +173,15 @@
    "fonte": "Portais de transparência das câmaras (Fiorilli SCPI / SAPL)",
    "url": null,
    "coleta": "2026-12-14T00:37:29",
-   "dadoMaisRecente": "26 de 28 câmaras atualizadas",
+   "dadoMaisRecente": "42 de 43 câmaras atualizadas",
    "nivel": "atencao",
-   "mensagem": "sem resposta do portal: Dourados (02/12/2026), Sonora (27/10/2026)"
+   "mensagem": "sem resposta do portal: Sonora (27/10/2026)"
   },
   "prefeituras-ms": {
    "fonte": "Portais de transparência das prefeituras (Fiorilli SCPI)",
    "url": null,
    "coleta": "2026-12-14T00:37:29",
-   "dadoMaisRecente": "36 de 36 prefeituras atualizadas",
+   "dadoMaisRecente": "61 de 61 prefeituras atualizadas",
    "nivel": "ok",
    "mensagem": null
   },
@@ -212,7 +212,7 @@
   "conexoes": {
    "fonte": "Cruzamento das notas fiscais de todas as fontes acima",
    "url": null,
-   "coleta": "2026-12-14T01:15:07",
+   "coleta": "2026-12-14T13:10:26",
    "dadoMaisRecente": "gerado a cada coleta",
    "nivel": "ok",
    "mensagem": null
@@ -220,7 +220,7 @@
   "evolucao": {
    "fonte": "Notas fiscais das fontes acima + histórico do ano anterior",
    "url": null,
-   "coleta": "2026-12-14T01:15:07",
+   "coleta": "2026-12-14T13:10:26",
    "dadoMaisRecente": "gerado a cada coleta",
    "nivel": "ok",
    "mensagem": null

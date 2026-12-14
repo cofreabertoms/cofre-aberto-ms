@@ -1,5 +1,5 @@
 {
- "geradoEm": "2026-12-14T01:17:09",
+ "geradoEm": "2026-12-14T13:11:59",
  "fontes": {
   "governo-ms": {
    "resultado": "confere",
@@ -768,7 +768,7 @@
   },
   "deputados": {
    "resultado": "confere",
-   "em": "2026-12-13T13:12:38",
+   "em": "2026-12-14T13:11:59",
    "metodo": "API da Câmara: soma do valor líquido do ano de cada deputado federal de MS e cada nota",
    "fonteUrl": "https://dadosabertos.camara.leg.br/",
    "conferidos": 8,
@@ -794,8 +794,8 @@
     },
     {
      "item": "Dr. Luiz Ovando",
-     "site": 311691.57,
-     "fonte": 311691.57,
+     "site": 311924.69,
+     "fonte": 311924.69,
      "diferenca": 0.0
     },
     {
@@ -806,20 +806,20 @@
     },
     {
      "item": "Marcos Pollon",
-     "site": 341461.04,
-     "fonte": 341461.04,
+     "site": 347833.05,
+     "fonte": 347833.05,
      "diferenca": 0.0
     },
     {
      "item": "Rodolfo Nogueira",
-     "site": 602692.04,
-     "fonte": 602692.03,
+     "site": 603395.36,
+     "fonte": 603395.35,
      "diferenca": 0.01
     },
     {
      "item": "Vander Loubet",
-     "site": 419757.75,
-     "fonte": 419757.75,
+     "site": 424990.87,
+     "fonte": 424990.87,
      "diferenca": 0.0
     }
    ],
@@ -828,7 +828,7 @@
    "granularidade": "unidade",
    "unidade": "deputado federal (total da CEAP no ano)",
    "unidadesBase": 8,
-   "registrosBase": 2835,
+   "registrosBase": 2841,
    "selecao": "todas as unidades publicadas",
    "responsavel": "validar_fontes.py — conferência automática do robô diário (consulta própria à fonte, independente da coleta)",
    "metodologia": "ICP 2.0",
@@ -843,26 +843,26 @@
     "Rodolfo Nogueira",
     "Vander Loubet"
    ],
-   "registrosAbrangidos": 2835,
-   "registrosPorTotais": 2835,
-   "registrosConferidosUmAUm": 2786,
+   "registrosAbrangidos": 2841,
+   "registrosPorTotais": 2841,
+   "registrosConferidosUmAUm": 2792,
    "digestsUmAUm": {
     "Beto Pereira": {
      "n": 217,
      "hash": "1c2e1e5129550ca3"
     },
     "Rodolfo Nogueira": {
-     "n": 501,
-     "hash": "8306a66d0d6d0332"
+     "n": 502,
+     "hash": "12db91898f3b9d36"
     },
     "Vander Loubet": {
-     "n": 376,
-     "hash": "52823862e37752f5"
+     "n": 378,
+     "hash": "4040e1391719f711"
     }
    },
    "naoAchadosNaFonte": 0,
    "ambiguasNaFonte": 33,
-   "casadosHoje": 2786,
+   "casadosHoje": 2792,
    "leiturasIncompletas": [],
    "problemasNaFonte": [
     {
@@ -962,8 +962,8 @@
      "deputado": "Dr. Luiz Ovando"
     }
    ],
-   "coletaRunId": "49138442979",
-   "duracaoSeg": 68
+   "coletaRunId": "49343731185",
+   "duracaoSeg": 58
   },
   "arrecadacao": {
    "resultado": "confere",
