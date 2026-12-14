@@ -317,7 +317,10 @@ def main():
     for nome, f in (("cartao", lambda: cartao(cache)), ("viagens", lambda: viagens(cache, rapido)), ("orcamento", orcamento),
                     ("remuneracao", remuneracao)):
         try:
-            saida[nome] = f()
+            valor = f()
+            if not valor and anterior.get(nome):
+                raise ValueError("a fonte devolveu vazio")
+            saida[nome] = valor
         except Exception as e:
             print(f"  ⚠️ {nome}: {e} — mantido o anterior")
             saida[nome] = anterior.get(nome)
