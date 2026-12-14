@@ -176,7 +176,7 @@ def achar(cs, *padroes, excluir=r"educa"):
     """Primeira consulta cujo título casa com um dos padrões (na ordem), fora as de Educação."""
     for pad in padroes:
         for c in cs:
-            t = (c.get("titulo") or "").strip().rstrip(".")  # títulos com ponto final (Nova Andradina)
+            t = " ".join((c.get("titulo") or "").split()).rstrip(".")  # ponto final/espaço duplo nos títulos
             if re.search(pad, t, re.I) and not (excluir and re.search(excluir, t, re.I)):
                 return c["id"], t
     return None, None
@@ -198,19 +198,20 @@ def abrir(cfg):
 
 
 def escolher_principal(b, cid_exec, principais, avisos):
-    """Entidade principal nos registros. Grafia legada da mesma entidade (Rio Brilhante câmara:
-    2 grafias, só uma com empenhos no ano) não bloqueia: vale a que tem empenho no ano, com aviso.
-    Duas grafias com empenho no ano = ambíguo de verdade, aborta sem gravar."""
+    """Grafias da entidade principal nos registros. A mesma entidade pode aparecer em duas grafias
+    (Rio Brilhante câmara: só uma com empenho no ano; Mundo Novo prefeitura: as duas com empenho
+    no ano). Coleta as grafias com empenho no ano, somadas, com aviso visível; nenhuma com empenho
+    no ano = entidade não confirmada, aborta sem gravar."""
     if len(principais) == 1:
-        return principais[0]
+        return principais
     com_ano = [e for e in principais
                if b.total_filtro(cid_exec, {"anoExercicio": [ANO], "nomeEntidade": [e]}) > 0]
-    if len(com_ano) != 1:
+    if not com_ano:
         raise ValueError(f"entidade principal não confirmada nos registros ({len(principais)} candidatas, "
-                         f"{len(com_ano)} com empenhos em {ANO}) — nada gravado")
-    avisos.append("o portal traz a entidade em mais de uma grafia; coletada a grafia com empenhos em "
-                  f"{ANO} ({com_ano[0]}); a outra grafia não tem empenho no ano")
-    return com_ano[0]
+                         f"nenhuma com empenhos em {ANO}) — nada gravado")
+    avisos.append("o portal traz a entidade em mais de uma grafia; coletadas as grafias com empenhos em "
+                  f"{ANO}, somadas: " + "; ".join(com_ano))
+    return com_ano
 
 
 def empenhos_por_natureza(b, cid, entidades, avisos, rotulo):
@@ -271,7 +272,7 @@ def contratos(b, cid, entidade, avisos):
     if not cid:
         return None
     try:
-        regs, total = b.registros_filtro(cid, {"ano": [ANO], "nomeEntidade": [entidade]})
+        regs, total = b.registros_filtro(cid, {"ano": [ANO], "nomeEntidade": entidade if isinstance(entidade, list) else [entidade]})
     except Exception as e:
         avisos.append(f"contratos: a consulta não respondeu ({type(e).__name__})")
         return None
@@ -297,7 +298,7 @@ def diarias_ano(b, cid, entidade):
     if not cid:
         return []
     filtro = {"dataEmpenho": [{"minRange": f"{ANO}-01-01", "maxRange": f"{ANO}-12-31"}],
-              "nomeEntidade": [entidade]}
+              "nomeEntidade": entidade if isinstance(entidade, list) else [entidade]}
     regs, _ = b.registros_filtro(cid, filtro)
     return regs
 
@@ -334,12 +335,12 @@ def folha_prefeitura(b, cs, entidade, ant, avisos, nao_verificado):
     for mes in range(1, agora.month + 1):
         comp = f"{ANO}-{mes:02d}"
         try:
-            n = b.total_filtro(cid, {"competencia": [comp], "nomeEntidade": [entidade]})
+            n = b.total_filtro(cid, {"competencia": [comp], "nomeEntidade": entidade if isinstance(entidade, list) else [entidade]})
             if not n:  # algumas instalações não filtram a folha por entidade
                 n = b.total_filtro(cid, {"competencia": [comp]})
                 filtro = {"competencia": [comp]}
             else:
-                filtro = {"competencia": [comp], "nomeEntidade": [entidade]}
+                filtro = {"competencia": [comp], "nomeEntidade": entidade if isinstance(entidade, list) else [entidade]}
         except Exception as e:
             sem.append(f"{mes:02d}")
             avisos.append(f"folha de {MESES[mes - 1]}: a consulta não respondeu ({type(e).__name__})")
@@ -368,7 +369,7 @@ def folha_prefeitura(b, cs, entidade, ant, avisos, nao_verificado):
         ult = max(por_mes)
         comp = f"{ANO}-{ult}"
         try:  # totais por órgão do mês mais recente (só somas; nome de servidor não é gravado)
-            regs, _ = b.registros_filtro(cid, {"competencia": [comp], "nomeEntidade": [entidade]})
+            regs, _ = b.registros_filtro(cid, {"competencia": [comp], "nomeEntidade": entidade if isinstance(entidade, list) else [entidade]})
             if not regs:
                 regs, _ = b.registros_filtro(cid, {"competencia": [comp]})
             orgs = defaultdict(lambda: {"servidores": 0, "liquido": 0.0})
@@ -444,10 +445,10 @@ def coletar_prefeitura(cfg):
     principais = [e for e in entidades if entidade_e_prefeitura(e, cidade)]
     avisos, nao_verificado = [], {}
     principal = escolher_principal(b, cid_exec, principais, avisos)
-    rpps = [e for e in entidades if e != principal and e_rpps(e)]
-    outras = [e for e in entidades if e != principal and e not in rpps]
+    rpps = [e for e in entidades if e not in principal and e_rpps(e)]
+    outras = [e for e in entidades if e not in principal and e not in rpps]
 
-    regs, _ = empenhos_por_natureza(b, cid_exec, [principal], avisos, "prefeitura")
+    regs, _ = empenhos_por_natureza(b, cid_exec, principal, avisos, "prefeitura")
     lista = [item_prefeitura(r, nat) for r, nat in regs]
     lista.sort(key=lambda x: (x.get("data") or "", x.get("empenho") or ""), reverse=True)
     if not lista:
@@ -494,8 +495,8 @@ def coletar_prefeitura(cfg):
     dados = {"cidade": cidade, "ibge": str(cfg["ibge"]), "ultimaAtualizacao": agora,
              "sistema": "Betha Cloud",
              "fonte": f"Portal de transparência da prefeitura (Betha Cloud) — {agora[:10]}",
-             "portalOficial": PORTAL + cfg["hash"], "codigoEntidade": principal,
-             "entidadeNosRegistros": [principal], "despesas": despesas,
+             "portalOficial": PORTAL + cfg["hash"], "codigoEntidade": principal[0],
+             "entidadeNosRegistros": principal, "despesas": despesas,
              "diarias": {"total": round(sum(x["valor"] or 0 for x in diar), 2),
                          "quantidade": len(diar), "lista": diar},
              "folha": folha, "outrasEntidadesExecutivo": outras_ent,
@@ -525,9 +526,9 @@ def coletar_camara(cfg):
     principal = escolher_principal(b, cid_exec, principais, avisos)
     if len(entidades) > 1:
         avisos.append("outras entidades no mesmo portal, fora desta coleta: "
-                      + ", ".join(e for e in entidades if e != principal))
+                      + ", ".join(e for e in entidades if e not in principal))
 
-    regs, _ = empenhos_por_natureza(b, cid_exec, [principal], avisos, "câmara")
+    regs, _ = empenhos_por_natureza(b, cid_exec, principal, avisos, "câmara")
     despesas = []
     for r, nat in regs:
         el = nat[4:6] if nat else None
@@ -547,7 +548,7 @@ def coletar_camara(cfg):
     for x in despesas:
         por_categoria[x["categoria"]] = round(por_categoria[x["categoria"]] + (x["valor"] or 0), 2)
     inst = {"totalGeral": round(sum(x["valor"] or 0 for x in despesas), 2), "totalNotas": len(despesas),
-            "entidadeNosRegistros": [principal],
+            "entidadeNosRegistros": principal,
             "porCategoria": dict(sorted(por_categoria.items(), key=lambda kv: -kv[1])),
             "despesas": despesas}
 
@@ -569,7 +570,7 @@ def coletar_camara(cfg):
             comp = f"{ANO}-{mes:02d}"
             try:
                 regs_f, _ = b.registros_filtro(cid_serv, {"competencia": [comp],
-                                                          "nomeEntidade": [principal]})
+                                                          "nomeEntidade": principal})
                 if not regs_f:
                     regs_f, _ = b.registros_filtro(cid_serv, {"competencia": [comp]})
             except Exception as e:
@@ -641,7 +642,7 @@ def coletar_camara(cfg):
     if cid_ceap:
         try:
             regs_ceap, _ = b.registros_filtro(cid_ceap, {"anoExercicio": [ANO],
-                                                         "nomeEntidade": [principal]})
+                                                         "nomeEntidade": principal})
             if not regs_ceap:
                 regs_ceap, _ = b.registros_filtro(cid_ceap, {"anoExercicio": [ANO]})
             for r in regs_ceap:

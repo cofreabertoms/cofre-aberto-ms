@@ -40,9 +40,11 @@ check(len(d["portais"]) == 20, "20 portais Betha confirmados (14 prefeituras e 6
 ligados = {(x["tipo"], x["cidade"]) for x in d["portais"] if x.get("coletar")}
 esperados = {(tipo, cidade) for cidade in
              ("Dourados", "Rio Brilhante", "Nova Andradina", "Deodápolis", "Bodoquena")
-             for tipo in ("camara", "prefeitura")}
+             for tipo in ("camara", "prefeitura")} | {
+             ("prefeitura", c) for c in ("Angélica", "Caarapó", "Fátima do Sul", "Laguna Carapã",
+             "Maracaju", "Mundo Novo", "Porto Murtinho", "Itaquiraí", "Novo Horizonte do Sul")}
 check(ligados == esperados,
-      "coleta Betha ligada no piloto Dourados + leva Rio Brilhante/Nova Andradina/Deodápolis/Bodoquena")
+      "coleta Betha ligada nas 14 prefeituras + 5 câmaras (Rio Verde sem dados coletáveis)")
 check(not (d.get("portaisNaoVerificados") or []),
       "nenhum portal Betha pendente de confirmação de entidade")
 cam = json.load(open(ROOT / "config" / "camaras_ms.json", encoding="utf-8"))["camaras"]
