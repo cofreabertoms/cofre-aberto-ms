@@ -95,7 +95,21 @@ def coletar_camara(cfg):
     if isinstance(regs, dict):
         regs = regs.get("itens") or regs.get("empenhos") or []
     if not regs:
-        raise ValueError(f"nenhum empenho de {ANO} na API Quality — nada gravado")
+        # 14/12/2026 (dono): câmara com portal confirmado, folha e contratos vivos, mas a
+        # pesquisa de despesas devolve 0 empenhos (Angélica, Aparecida do Taboado, Dois
+        # Irmãos do Buriti, Miranda, Porto Murtinho): publica o que há, com as despesas
+        # "não verificado" e o motivo. Se já houve coleta com empenhos, a trava de queda
+        # abaixo continua valendo — fonte que regrede não apaga o dado anterior.
+        ant_inst = (anterior("camara", cidade).get("despesasInstitucionais") or {})
+        if ant_inst.get("totalNotas"):
+            raise ValueError(f"a fonte devolveu 0 empenhos, menos que os "
+                             f"{ant_inst['totalNotas']} da coleta anterior — dado anterior mantido")
+        nao_verificado["despesas"] = (
+            f"não verificado: a consulta de despesas do portal da câmara devolveu nenhum "
+            f"empenho de {ANO} (conferido em {_agora_local_cg().strftime('%d/%m/%Y')}), "
+            "embora a folha de pagamento e os contratos do mesmo portal estejam publicados; "
+            "as despesas da câmara não são publicadas separadamente nesta consulta — quem "
+            "quiser os empenhos pode pedir à câmara pela Lei de Acesso à Informação (e-SIC)")
     # trava de queda: fonte que regrede (Terenos perdeu set-nov/2026 durante 14/12/2026) não
     # sobrescreve a coleta anterior mais completa
     ant_inst = (anterior("camara", cidade).get("despesasInstitucionais") or {})
@@ -111,7 +125,7 @@ def coletar_camara(cfg):
     # o detalhe (lento no servidor) só é pedido para os elementos cuja natureza varia
     # (13 obrigações patronais: 3.1.90.13 × 3.1.91.13; 92/94 exercícios anteriores) e para
     # uma amostra de cada outro elemento, que fixa a natureza completa daquele elemento.
-    opcoes = q.get(f"despesas/{slug}/pesquisa/opcoes", ano=ANO, unidadeGestora=ug)
+    opcoes = q.get(f"despesas/{slug}/pesquisa/opcoes", ano=ANO, unidadeGestora=ug) if regs else {}
     elemento_de = {}
 
     def _por_elemento(op):
@@ -225,8 +239,10 @@ def coletar_camara(cfg):
             orgao = orgaos[0]["id"]
             grupos = q.get(f"folha-de-pagamento/{slug}/cargos", ano=ANO, mes=mes, orgao=orgao)
         except Exception as e:
-            avisos.append(f"folha da câmara: a consulta não respondeu ({type(e).__name__})")
-            break
+            # competência ainda não publicada pode dar erro (ex.: dezembro) — tenta o mês anterior
+            if recuo == 3:
+                avisos.append(f"folha da câmara: a consulta não respondeu ({type(e).__name__})")
+            continue
         pessoas = [s for g in grupos or [] for s in g.get("servidores") or []]
         if len(pessoas) < 5:
             continue  # mês ainda parcial na fonte (ex.: dezembro com 2 registros)
@@ -250,6 +266,10 @@ def coletar_camara(cfg):
     if not folha:
         nao_verificado["subsidio"] = ("não verificado: a folha de pagamento da câmara não devolveu "
                                       "servidores nas competências recentes do portal")
+    elif not vereadores:
+        nao_verificado["subsidio"] = ("não verificado: a folha de pagamento publicada no portal não "
+                                      "traz os vereadores (só servidores); o subsídio não é publicado "
+                                      "separadamente nesta consulta")
 
     # diárias do ano: nome só de vereador confirmado depois da trava do TSE
     diarias_outros = {"pessoas": 0, "diarias": 0, "total": 0.0}
@@ -329,6 +349,9 @@ def coletar_camara(cfg):
                 "não verificado: a lista de contratos do portal não traz nenhum contrato da unidade "
                 "gestora da câmara (traz contratos de outras unidades); os contratos da câmara não "
                 "são publicados separadamente nesta consulta")
+        else:
+            nao_verificado["contratos"] = (
+                f"não verificado: a consulta de contratos do portal não devolveu nenhum contrato de {ANO}")
     except Exception as e:
         avisos.append(f"contratos: a consulta não respondeu ({type(e).__name__})")
 
@@ -339,7 +362,7 @@ def coletar_camara(cfg):
              "fonte": f"Portal de transparência da câmara (Quality Sistemas) — {agora_s[:10]}",
              "portalOficial": ant.get("portalOficial") or f"{BASE}/portal/transparencia_publica/{slug}",
              "portalTransparencia": f"{BASE}/portal/transparencia_publica/{slug}",
-             "temDadosFinanceiros": True,
+             "temDadosFinanceiros": bool(inst.get("despesas")),
              "totalVereadores": len([v for v in lista_ver if not v.get("exVereador")]),
              "vereadores": lista_ver, "despesasInstitucionais": inst,
              "naoVerificado": nao_verificado, "avisos": avisos}
