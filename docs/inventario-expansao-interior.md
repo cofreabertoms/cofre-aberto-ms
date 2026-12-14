@@ -61,6 +61,13 @@ Quem implementa é o Muse, não o Claude Code.
 - Miranda confirmada mas pesquisa de despesas devolveu 0 empenhos em 14/12/2026 — conferir de novo
   antes de ligar. Demais Quality (câmaras e 11 prefeituras) depois do piloto conferir.
 
+## Leva Quality câmaras publicada em 14/12/2026
+
+- Bandeirantes, Camapuã, Caracol, Figueirão, Ladário, Rio Negro e Rochedo coletadas e ligadas
+  (43 câmaras detalhadas). SICONFI diverge nas 7 (visível).
+- Sem empenhos de 2026 na pesquisa Quality em 14/12/2026: Angélica, Aparecida do Taboado,
+  Dois Irmãos do Buriti, Miranda e Porto Murtinho (portal confirmado, despesas vazias).
+
 ## O que já foi destravado em 14/12/2026
 
 - **Betha sem navegador:** o token anônimo do portal público é pedido direto ao OAuth público da Betha

@@ -1,1 +1,94 @@
-{"_doc":"Portais Quality Sistemas (web.qualitysistemas.com.br) com a entidade confirmada pelo nome, cidade e UF que a própria API devolve (/api/v1/despesas/<slug>), em 14/12/2026. A API exige a sessão pública da página do portal (sem login). Coleta ligada no piloto Terenos + Antônio João; Miranda entra depois da conferência do piloto.","portais":[{"cidade":"Terenos","coletar":true,"ibge":"5008008","idEntidade":22,"nomeConfirmado":"CAMARA MUNICIPAL DE TERENOS","slug":"camara_municipal_de_terenos","tipo":"camara"},{"cidade":"Antônio João","coletar":true,"ibge":"5000906","idEntidade":108,"nomeConfirmado":"CAMARA MUNICIPAL DE ANTONIO JOAO","slug":"camara_municipal_de_antonio_joao","tipo":"camara"},{"cidade":"Miranda","ibge":"5005608","idEntidade":24,"nomeConfirmado":"CAMARA MUNICIPAL DE MIRANDA","slug":"camara_municipal_de_miranda","tipo":"camara"}]}
+{
+ "_doc": "Portais Quality Sistemas (web.qualitysistemas.com.br) com a entidade confirmada pelo nome, cidade e UF que a própria API devolve (/api/v1/despesas/<slug>), em 14/12/2026. A API exige a sessão pública da página do portal (sem login). Coleta de câmara ligada em Terenos, Antônio João, Bandeirantes, Camapuã, Caracol, Figueirão, Ladário, Rio Negro e Rochedo. Miranda confirmada mas sem empenhos de 2026 na pesquisa em 14/12/2026 (idem Angélica, Aparecida do Taboado, Dois Irmãos do Buriti e Porto Murtinho: portal existe, despesas vazias).",
+ "portais": [
+  {
+   "cidade": "Terenos",
+   "coletar": true,
+   "ibge": "5008008",
+   "idEntidade": 22,
+   "nomeConfirmado": "CAMARA MUNICIPAL DE TERENOS",
+   "slug": "camara_municipal_de_terenos",
+   "tipo": "camara"
+  },
+  {
+   "cidade": "Antônio João",
+   "coletar": true,
+   "ibge": "5000906",
+   "idEntidade": 108,
+   "nomeConfirmado": "CAMARA MUNICIPAL DE ANTONIO JOAO",
+   "slug": "camara_municipal_de_antonio_joao",
+   "tipo": "camara"
+  },
+  {
+   "cidade": "Miranda",
+   "ibge": "5005608",
+   "idEntidade": 24,
+   "nomeConfirmado": "CAMARA MUNICIPAL DE MIRANDA",
+   "slug": "camara_municipal_de_miranda",
+   "tipo": "camara"
+  },
+  {
+   "tipo": "camara",
+   "cidade": "Bandeirantes",
+   "ibge": "5001508",
+   "slug": "camara_municipal_de_bandeirantes",
+   "idEntidade": 23,
+   "nomeConfirmado": "CAMARA MUNICIPAL DE BANDEIRANTES",
+   "coletar": true
+  },
+  {
+   "tipo": "camara",
+   "cidade": "Camapuã",
+   "ibge": "5002605",
+   "slug": "camara_municipal_de_camapua",
+   "idEntidade": 187,
+   "nomeConfirmado": "CAMARA MUNICIPAL DE CAMAPUA",
+   "coletar": true
+  },
+  {
+   "tipo": "camara",
+   "cidade": "Caracol",
+   "ibge": "5002803",
+   "slug": "camara_municipal_de_caracol",
+   "idEntidade": 15,
+   "nomeConfirmado": "CAMARA MUNICIPAL DE CARACOL",
+   "coletar": true
+  },
+  {
+   "tipo": "camara",
+   "cidade": "Figueirão",
+   "ibge": "5003900",
+   "slug": "camara_municipal_de_figueirao",
+   "idEntidade": 16,
+   "nomeConfirmado": "CAMARA MUNICIPAL DE FIGUEIRÃO",
+   "coletar": true
+  },
+  {
+   "tipo": "camara",
+   "cidade": "Ladário",
+   "ibge": "5005202",
+   "slug": "camara_municipal_de_ladario",
+   "idEntidade": 17,
+   "nomeConfirmado": "CAMARA MUNICIPAL DE LADARIO",
+   "coletar": true
+  },
+  {
+   "tipo": "camara",
+   "cidade": "Rio Negro",
+   "ibge": "5007307",
+   "slug": "camara_municipal_de_rio_negro",
+   "idEntidade": 21,
+   "nomeConfirmado": "CAMARA MUNICIPAL DE RIO NEGRO",
+   "coletar": true
+  },
+  {
+   "tipo": "camara",
+   "cidade": "Rochedo",
+   "ibge": "5007505",
+   "slug": "camara_municipal_de_rochedo",
+   "idEntidade": 183,
+   "nomeConfirmado": "CAMARA MUNICIPAL DE ROCHEDO",
+   "coletar": true
+  }
+ ]
+}
