@@ -48,6 +48,12 @@ Quem implementa é o Muse, não o Claude Code.
 - Restam Betha sem coleta: prefeituras de Angélica, Caarapó, Fátima do Sul, Laguna Carapã,
   Maracaju, Mundo Novo, Porto Murtinho, Itaquiraí e Novo Horizonte do Sul (9).
 
+## Leva Betha 3 publicada em 14/12/2026 — Betha de prefeitura completa
+
+- As 9 prefeituras Betha restantes coletadas e ligadas: 14/14 prefeituras Betha, 53 prefeituras
+  do interior detalhadas, 34 câmaras detalhadas. SICONFI diverge nas 9 (visível).
+- Betha restante: só a Câmara de Rio Verde de Mato Grosso, sem dados coletáveis no portal.
+
 ## O que já foi destravado em 14/12/2026
 
 - **Betha sem navegador:** o token anônimo do portal público é pedido direto ao OAuth público da Betha
