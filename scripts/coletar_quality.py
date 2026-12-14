@@ -515,6 +515,20 @@ def coletar_prefeitura(cfg):
             for item in classif or []:
                 el = elemento_por_descricao.get(norm(item.get("descricao")))
                 nat = natureza_do_elemento.get(el)
+                if not nat and el:
+                    # elemento só dos fundos: natureza de uma amostra de empenho da própria UG
+                    try:
+                        amostra = q.get(f"despesas/{slug}/pesquisa", unidadeGestora=u["codigo"],
+                                        dataInicial=f"{ANO}0101", dataFinal=f"{ANO}1231", elemento=el)
+                        if amostra:
+                            det = q.get(f"despesas/{slug}/empenho",
+                                        empenho=amostra[0].get("numeroEmpenho"), ano=ANO,
+                                        entidadeCod=u["codigo"])
+                            nat = natureza6((det or {}).get("naturezaDespesa"))
+                            if nat:
+                                natureza_do_elemento[el] = nat
+                    except Exception:
+                        nat = None
                 if not nat:
                     continue
                 meses = por_nat_mes.setdefault(nat, {})
