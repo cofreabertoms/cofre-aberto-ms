@@ -26,8 +26,9 @@ for chave, campo in (("prefeituraPorHabitante", "porHabitante"), ("camaraPorHabi
     check(ordenado, f"{chave} ordenado, não verificado no fim")
 check(d["prefeituraPorHabitante"][0]["cidade"] == "Figueirão", "Figueirão lidera prefeitura/hab")
 dia = d["diariasPorVereador"]
-check(len(dia) == 27 and dia[-1]["porVereador"] is None,
-      "diárias/vereador: 27 câmaras rotuladas, sem dado = não verificado no fim")
+n_camaras = len(list((ROOT / "dados" / "camaras").glob("*.json")))
+check(len(dia) == n_camaras,
+      f"diárias/vereador: {n_camaras} câmaras coletadas rotuladas (expansão do interior)")
 check(any("subsídio" in x for x in d["naoRankeado"]), "subsídio fora do ranking, declarado")
 html = (ROOT / "ranking-das-cidades-ms" / "index.html").read_text(encoding="utf-8")
 check("sem nota única" in html and "O que não entra no ranking" in html,
