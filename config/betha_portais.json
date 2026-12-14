@@ -1,108 +1,164 @@
 {
- "_doc": "Portais Betha Cloud (transparencia.betha.cloud/#/<hash>) com a entidade confirmada pelo nome e pelo código IBGE que o próprio portal devolve (/api/portal), no diagnóstico de 10/12/2026 (workflow diagnostico-betha.yml). Base da prévia do coletor Betha, aprovado pelo dono em 10/12/2026 (publicação só depois da prévia). Camapuã fica de fora: o link do site da prefeitura leva ao portal de Caarapó (a trava de entidade bloqueou). 13/12/2026 (item 6 aprovado pelo dono): hashes das câmaras de Rio Brilhante, Nova Andradina e Deodápolis confirmados nos sites oficiais das câmaras, registrados em portaisNaoVerificados — a entidade ainda é \"não verificado\" (falta o /api/portal, que exige o token anônimo do navegador) e nenhuma coleta é ligada sem essa confirmação.",
- "portais": [
-  {
-   "tipo": "camara",
-   "cidade": "Dourados",
-   "ibge": "5003702",
-   "hash": "a5NyG03gA5IdLN7_UB9meA==",
-   "nomeConfirmado": "CÂMARA MUNICIPAL DE DOURADOS"
-  },
-  {
-   "tipo": "prefeitura",
-   "cidade": "Dourados",
-   "ibge": "5003702",
-   "hash": "yJ9y3J_D09niojsx99D7Dw==",
-   "nomeConfirmado": "MUNICIPIO DE DOURADOS"
-  },
-  {
-   "tipo": "prefeitura",
-   "cidade": "Angélica",
-   "ibge": "5000856",
-   "hash": "3CsimkdlAFWc2SxNasIRBA==",
-   "nomeConfirmado": "PREFEITURA MUNICIPAL DE ANGÉLICA"
-  },
-  {
-   "tipo": "prefeitura",
-   "cidade": "Caarapó",
-   "ibge": "5002407",
-   "hash": "61M0eJ_21GlQw6p7f3svmg==",
-   "nomeConfirmado": "PREFEITURA MUNICIPAL DE CAARAPÓ"
-  },
-  {
-   "tipo": "prefeitura",
-   "cidade": "Deodápolis",
-   "ibge": "5003454",
-   "hash": "whlvWPlYqIFeODuQD0dKgA==",
-   "nomeConfirmado": "PREFEITURA MUNICIPAL DE DEODÁPOLIS"
-  },
-  {
-   "tipo": "prefeitura",
-   "cidade": "Fátima do Sul",
-   "ibge": "5003801",
-   "hash": "m1BNv9tefLrJqrFooPuwlA==",
-   "nomeConfirmado": "MUNICIPIO DE FATIMA DO SUL"
-  },
-  {
-   "tipo": "prefeitura",
-   "cidade": "Laguna Carapã",
-   "ibge": "5005251",
-   "hash": "Qamj9G2f8WhljKQKjl9BnQ==",
-   "nomeConfirmado": "PREFEITURA MUNICIPAL DE LAGUNA CARAPÃ-MS"
-  },
-  {
-   "tipo": "prefeitura",
-   "cidade": "Maracaju",
-   "ibge": "5005400",
-   "hash": "R4DjJwspaMYwPo6TVCk3zw==",
-   "nomeConfirmado": "PREFEITURA MUNICIPAL DE MARACAJU"
-  },
-  {
-   "tipo": "prefeitura",
-   "cidade": "Mundo Novo",
-   "ibge": "5005681",
-   "hash": "S0vZYp2x1AO4UFMuI6vo6w==",
-   "nomeConfirmado": "PREFEITURA MUNICIPAL DE MUNDO NOVO"
-  },
-  {
-   "tipo": "prefeitura",
-   "cidade": "Porto Murtinho",
-   "ibge": "5006903",
-   "hash": "kIdPsun3fy4mlxw5ndcItQ==",
-   "nomeConfirmado": "PREFEITURA MUNICIPAL DE PORTO MURTINHO"
-  },
-  {
-   "tipo": "prefeitura",
-   "cidade": "Rio Brilhante",
-   "ibge": "5007208",
-   "hash": "KLojapoJwJLapEYmhbLUHQ==",
-   "nomeConfirmado": "PREFEITURA MUNICIPAL DE RIO BRILHANTE"
-  }
- ],
- "portaisNaoVerificados": [
-  {
-   "tipo": "camara",
-   "cidade": "Rio Brilhante",
-   "ibge": "5007208",
-   "hash": "1Ky6jhx6LPIGRklhLS_wGQ==",
-   "entidade": "não verificado",
-   "fonteHash": "site oficial da câmara (camarariobrilhante.ms.gov.br), conferido em 13/12/2026"
-  },
-  {
-   "tipo": "camara",
-   "cidade": "Nova Andradina",
-   "ibge": "5006200",
-   "hash": "g8W2Erf-PDWAlWuD2fif9w==",
-   "entidade": "não verificado",
-   "fonteHash": "site oficial da câmara (novaandradina.ms.leg.br), conferido em 13/12/2026"
-  },
-  {
-   "tipo": "camara",
-   "cidade": "Deodápolis",
-   "ibge": "5003454",
-   "hash": "UhKGlSEgXD68Aun9tfrP6w==",
-   "entidade": "não verificado",
-   "fonteHash": "site oficial da câmara (camaradeodapolis.ms.gov.br/mapa-site.php), conferido em 13/12/2026; o site declara Betha a partir de 2025 (Quality antes)"
-  }
- ]
+  "_doc": "Portais Betha Cloud (transparencia.betha.cloud/#/<hash>) com a entidade confirmada pelo nome e pelo código IBGE que o próprio portal devolve (/api/portal), no diagnóstico de 10/12/2026 (workflow diagnostico-betha.yml). Base da prévia do coletor Betha, aprovado pelo dono em 10/12/2026 (publicação só depois da prévia). Camapuã fica de fora: o link do site da prefeitura leva ao portal de Caarapó (a trava de entidade bloqueou). 13/12/2026 (item 6 aprovado pelo dono): hashes das câmaras de Rio Brilhante, Nova Andradina e Deodápolis confirmados nos sites oficiais das câmaras, registrados em portaisNaoVerificados — a entidade ainda é \"não verificado\" (falta o /api/portal, que exige o token anônimo do navegador) e nenhuma coleta é ligada sem essa confirmação. 14/12/2026 (expansão do interior, ordem do dono): com o token anônimo pedido direto ao OAuth público do portal (sem navegador e sem login), a entidade das câmaras de Rio Brilhante, Nova Andradina e Deodápolis foi confirmada pelo nome e pelo IBGE em /api/portal, e entraram também as câmaras de Bodoquena e Rio Verde de Mato Grosso e as prefeituras de Bodoquena, Itaquiraí, Nova Andradina e Novo Horizonte do Sul. Total: 20 portais confirmados (14 prefeituras e 6 câmaras). Coleta ainda não ligada para nenhum deles nesta rodada.",
+  "portais": [
+    {
+      "tipo": "camara",
+      "cidade": "Dourados",
+      "ibge": "5003702",
+      "hash": "a5NyG03gA5IdLN7_UB9meA==",
+      "nomeConfirmado": "CÂMARA MUNICIPAL DE DOURADOS"
+    },
+    {
+      "tipo": "prefeitura",
+      "cidade": "Dourados",
+      "ibge": "5003702",
+      "hash": "yJ9y3J_D09niojsx99D7Dw==",
+      "nomeConfirmado": "MUNICIPIO DE DOURADOS"
+    },
+    {
+      "tipo": "prefeitura",
+      "cidade": "Angélica",
+      "ibge": "5000856",
+      "hash": "3CsimkdlAFWc2SxNasIRBA==",
+      "nomeConfirmado": "PREFEITURA MUNICIPAL DE ANGÉLICA"
+    },
+    {
+      "tipo": "prefeitura",
+      "cidade": "Caarapó",
+      "ibge": "5002407",
+      "hash": "61M0eJ_21GlQw6p7f3svmg==",
+      "nomeConfirmado": "PREFEITURA MUNICIPAL DE CAARAPÓ"
+    },
+    {
+      "tipo": "prefeitura",
+      "cidade": "Deodápolis",
+      "ibge": "5003454",
+      "hash": "whlvWPlYqIFeODuQD0dKgA==",
+      "nomeConfirmado": "PREFEITURA MUNICIPAL DE DEODÁPOLIS"
+    },
+    {
+      "tipo": "prefeitura",
+      "cidade": "Fátima do Sul",
+      "ibge": "5003801",
+      "hash": "m1BNv9tefLrJqrFooPuwlA==",
+      "nomeConfirmado": "MUNICIPIO DE FATIMA DO SUL"
+    },
+    {
+      "tipo": "prefeitura",
+      "cidade": "Laguna Carapã",
+      "ibge": "5005251",
+      "hash": "Qamj9G2f8WhljKQKjl9BnQ==",
+      "nomeConfirmado": "PREFEITURA MUNICIPAL DE LAGUNA CARAPÃ-MS"
+    },
+    {
+      "tipo": "prefeitura",
+      "cidade": "Maracaju",
+      "ibge": "5005400",
+      "hash": "R4DjJwspaMYwPo6TVCk3zw==",
+      "nomeConfirmado": "PREFEITURA MUNICIPAL DE MARACAJU"
+    },
+    {
+      "tipo": "prefeitura",
+      "cidade": "Mundo Novo",
+      "ibge": "5005681",
+      "hash": "S0vZYp2x1AO4UFMuI6vo6w==",
+      "nomeConfirmado": "PREFEITURA MUNICIPAL DE MUNDO NOVO"
+    },
+    {
+      "tipo": "prefeitura",
+      "cidade": "Porto Murtinho",
+      "ibge": "5006903",
+      "hash": "kIdPsun3fy4mlxw5ndcItQ==",
+      "nomeConfirmado": "PREFEITURA MUNICIPAL DE PORTO MURTINHO"
+    },
+    {
+      "tipo": "prefeitura",
+      "cidade": "Rio Brilhante",
+      "ibge": "5007208",
+      "hash": "KLojapoJwJLapEYmhbLUHQ==",
+      "nomeConfirmado": "PREFEITURA MUNICIPAL DE RIO BRILHANTE"
+    },
+    {
+      "tipo": "camara",
+      "cidade": "Rio Brilhante",
+      "ibge": "5007208",
+      "hash": "1Ky6jhx6LPIGRklhLS_wGQ==",
+      "nomeConfirmado": "CÂMARA MUNICIPAL DE RIO BRILHANTE",
+      "confirmadoEm": "2026-12-14",
+      "fonteHash": "site oficial da câmara (camarariobrilhante.ms.gov.br), conferido em 13/12/2026"
+    },
+    {
+      "tipo": "camara",
+      "cidade": "Nova Andradina",
+      "ibge": "5006200",
+      "hash": "g8W2Erf-PDWAlWuD2fif9w==",
+      "nomeConfirmado": "CAMARA MUNICIPAL DE NOVA ANDRADINA - MS",
+      "confirmadoEm": "2026-12-14",
+      "fonteHash": "site oficial da câmara (novaandradina.ms.leg.br), conferido em 13/12/2026"
+    },
+    {
+      "tipo": "camara",
+      "cidade": "Deodápolis",
+      "ibge": "5003454",
+      "hash": "UhKGlSEgXD68Aun9tfrP6w==",
+      "nomeConfirmado": "CAMARA MUNICIPAL DEODAPOLIS",
+      "confirmadoEm": "2026-12-14",
+      "fonteHash": "site oficial da câmara (camaradeodapolis.ms.gov.br/mapa-site.php), conferido em 13/12/2026; o site declara Betha a partir de 2025 (Quality antes)"
+    },
+    {
+      "tipo": "camara",
+      "cidade": "Bodoquena",
+      "ibge": "5002159",
+      "hash": "P3NgJr84krRnV6tC4CRf2Q==",
+      "nomeConfirmado": "CAMARA MUNICIPAL BODOQUENA",
+      "confirmadoEm": "2026-12-14",
+      "fonteHash": "site oficial da câmara, conferido em 14/12/2026"
+    },
+    {
+      "tipo": "camara",
+      "cidade": "Rio Verde de Mato Grosso",
+      "ibge": "5007406",
+      "hash": "Tk5SP_-6D2_7Za3CsW9i7w==",
+      "nomeConfirmado": "CAMARA MUNICIPAL DE RIO VERDE DE MATO GROSSO",
+      "confirmadoEm": "2026-12-14",
+      "fonteHash": "site oficial da câmara, conferido em 14/12/2026"
+    },
+    {
+      "tipo": "prefeitura",
+      "cidade": "Bodoquena",
+      "ibge": "5002159",
+      "hash": "9thTqEHpf4m-Nn7nTliYbw==",
+      "nomeConfirmado": "Prefeitura Municipal de Bodoquena - Portal da Transparência",
+      "confirmadoEm": "2026-12-14",
+      "fonteHash": "link Transparência do site oficial da prefeitura, conferido em 14/12/2026"
+    },
+    {
+      "tipo": "prefeitura",
+      "cidade": "Itaquiraí",
+      "ibge": "5004601",
+      "hash": "RcmjApscCF9ACTYCjyKfrQ==",
+      "nomeConfirmado": "PREFEITURA MUNICIPAL DE ITAQUIRAÍ",
+      "confirmadoEm": "2026-12-14",
+      "fonteHash": "declaração oficial de 07/05/2026, conferido em 14/12/2026"
+    },
+    {
+      "tipo": "prefeitura",
+      "cidade": "Nova Andradina",
+      "ibge": "5006200",
+      "hash": "xBsjdcJl2sm6vP6blTxkvw==",
+      "nomeConfirmado": "PREFEITURA MUNICIPAL DE NOVA ANDRADINA",
+      "confirmadoEm": "2026-12-14",
+      "fonteHash": "editais oficiais de 2026, conferido em 14/12/2026"
+    },
+    {
+      "tipo": "prefeitura",
+      "cidade": "Novo Horizonte do Sul",
+      "ibge": "5006259",
+      "hash": "i6nD94jVj-R0_tWK4pLJiQ==",
+      "nomeConfirmado": "PREFEITURA MUNICIPAL DE NOVO HORIZONTE DO SUL",
+      "confirmadoEm": "2026-12-14",
+      "fonteHash": "página oficial da prefeitura, conferido em 14/12/2026; editais citam o hash sem o hífen, que devolve erro no portal"
+    }
+  ],
+  "portaisNaoVerificados": []
 }
