@@ -1,6 +1,9 @@
-"""Betha parcial (13/12/2026, item 6 aprovado pelo dono): hashes das câmaras de
-Rio Brilhante, Nova Andradina e Deodápolis registrados com entidade "não verificado",
-sem coleta ligada; Deodápolis nas câmaras acompanhadas."""
+"""Betha (14/12/2026, expansão do interior por ordem do dono): com o token anônimo
+pedido direto ao OAuth público do portal (sem navegador e sem login), a entidade das
+câmaras de Rio Brilhante, Nova Andradina e Deodápolis foi confirmada pelo nome e pelo
+IBGE em /api/portal; entraram também as câmaras de Bodoquena e Rio Verde de Mato Grosso
+e as prefeituras de Bodoquena, Itaquiraí, Nova Andradina e Novo Horizonte do Sul.
+Total: 20 portais confirmados (14 prefeituras e 6 câmaras), coleta ainda não ligada."""
 import json
 import sys
 from pathlib import Path
@@ -16,20 +19,26 @@ def check(c, msg):
 
 
 d = json.load(open(ROOT / "config" / "betha_portais.json", encoding="utf-8"))
-nv = {x["cidade"]: x for x in d.get("portaisNaoVerificados") or []}
-esperado = {"Rio Brilhante": ("5007208", "1Ky6jhx6LPIGRklhLS_wGQ=="),
-            "Nova Andradina": ("5006200", "g8W2Erf-PDWAlWuD2fif9w=="),
-            "Deodápolis": ("5003454", "UhKGlSEgXD68Aun9tfrP6w==")}
-for cidade, (ibge, hash_) in esperado.items():
-    x = nv.get(cidade) or {}
-    check(x.get("ibge") == ibge and x.get("hash") == hash_ and x.get("tipo") == "camara",
-          f"{cidade}: hash+IBGE registrados")
-    check(x.get("entidade") == "não verificado" and "nomeConfirmado" not in x,
-          f"{cidade}: entidade não verificado, sem nome confirmado")
-    check(bool(x.get("fonteHash")), f"{cidade}: fonte do hash citada")
-confirmados = {(x["tipo"], x["cidade"]) for x in d["portais"]}
-check(not any(("camara", c) in confirmados for c in esperado),
-      "nenhuma das 3 entrou como portal confirmado (coleta não ligada)")
+portais = {(x["tipo"], x["cidade"]): x for x in d["portais"]}
+esperado = {("camara", "Rio Brilhante"): ("5007208", "1Ky6jhx6LPIGRklhLS_wGQ=="),
+            ("camara", "Nova Andradina"): ("5006200", "g8W2Erf-PDWAlWuD2fif9w=="),
+            ("camara", "Deodápolis"): ("5003454", "UhKGlSEgXD68Aun9tfrP6w=="),
+            ("camara", "Bodoquena"): ("5002159", "P3NgJr84krRnV6tC4CRf2Q=="),
+            ("camara", "Rio Verde de Mato Grosso"): ("5007406", "Tk5SP_-6D2_7Za3CsW9i7w=="),
+            ("prefeitura", "Bodoquena"): ("5002159", "9thTqEHpf4m-Nn7nTliYbw=="),
+            ("prefeitura", "Itaquiraí"): ("5004601", "RcmjApscCF9ACTYCjyKfrQ=="),
+            ("prefeitura", "Nova Andradina"): ("5006200", "xBsjdcJl2sm6vP6blTxkvw=="),
+            ("prefeitura", "Novo Horizonte do Sul"): ("5006259", "i6nD94jVj-R0_tWK4pLJiQ==")}
+for (tipo, cidade), (ibge, hash_) in esperado.items():
+    x = portais.get((tipo, cidade)) or {}
+    check(x.get("ibge") == ibge and x.get("hash") == hash_,
+          f"{tipo} de {cidade}: hash+IBGE registrados")
+    check(bool(x.get("nomeConfirmado")) and x.get("confirmadoEm") == "2026-12-14",
+          f"{tipo} de {cidade}: entidade confirmada pelo nome em 14/12/2026")
+    check(bool(x.get("fonteHash")), f"{tipo} de {cidade}: fonte do hash citada")
+check(len(d["portais"]) == 20, "20 portais Betha confirmados (14 prefeituras e 6 câmaras)")
+check(not (d.get("portaisNaoVerificados") or []),
+      "nenhum portal Betha pendente de confirmação de entidade")
 cam = json.load(open(ROOT / "config" / "camaras_ms.json", encoding="utf-8"))["camaras"]
 deo = next((c for c in cam if c["cidade"] == "Deodápolis"), {})
 check(bool(deo) and "Betha" in deo.get("sistema", "") and not deo.get("dadosUrl"),
