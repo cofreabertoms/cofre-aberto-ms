@@ -343,7 +343,8 @@ def pagina(nome, sl, c, d, st=None):
     sub = [v["subsidioMensal"] for v in ver if v.get("subsidioMensal")]
     dia_tot = sum(v.get(f"totalDiarias{ano}") or 0 for v in ver)
     dia_n = sum(v.get(f"numDiarias{ano}") or 0 for v in ver)
-    tem = bool(ver or inst.get("totalGeral"))
+    tem = bool(ver or inst.get("totalGeral") or (d or {}).get("folhaCamara")
+               or ((d or {}).get("contratos") or {}).get("lista"))
     blocos, itens = [], []
     if ver:
         itens.append((milhar(n_at), "vereadores"))
@@ -389,7 +390,8 @@ def pagina(nome, sl, c, d, st=None):
         blocos.append(f"<p class='aviso'>{e(nota)}</p>")
     if nv:
         rot = {"subsidio": "Subsídio dos vereadores", "verbaIndenizatoria": "Verba indenizatória por vereador",
-               "notasFiscais": "Notas fiscais de cada vereador", "vereadores": "Lista de vereadores"}
+               "notasFiscais": "Notas fiscais de cada vereador", "vereadores": "Lista de vereadores",
+               "despesas": "Despesas da câmara (empenhos)", "contratos": "Contratos da câmara"}
         blocos.append("<p class='aviso'><b>Não verificado</b><br>" + "<br>".join(
             f"{e(rot.get(k, k))}: {e(str(v).removeprefix('não verificado: '))}." for k, v in nv.items()) + "</p>")
     if tem:
