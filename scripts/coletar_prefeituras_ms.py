@@ -391,7 +391,7 @@ def entidades_nao_lidas(base, cod, nomes, outras, ler=None, completar=False):
 
 def _trabalho(cfg, fila):
     try:
-        if cfg.get("sistema") in ("Betha Cloud", "Quality Sistemas", "Megasoft", "Elotech"):  # 14/12/2026 (configs *_portais.json)
+        if cfg.get("sistema") in ("Betha Cloud", "Quality Sistemas", "Megasoft", "Elotech", "Ágili"):  # 14/12/2026 (configs *_portais.json)
             if cfg["sistema"] == "Quality Sistemas":
                 import coletar_quality as cq
                 d = cq.coletar_prefeitura(cfg)
@@ -401,6 +401,9 @@ def _trabalho(cfg, fila):
             elif cfg["sistema"] == "Elotech":
                 import coletar_elotech as ce
                 d = ce.coletar_prefeitura(cfg)
+            elif cfg["sistema"] == "Ágili":
+                import coletar_agili as ca
+                d = ca.coletar_prefeitura(cfg)
             else:
                 import coletar_betha as cb
                 d = cb.coletar_prefeitura(cfg)
@@ -425,7 +428,7 @@ def situacao(desde, agora):
 
 def main(filtro=None):
     cfgs = [c for c in json.load(open(CONFIG, encoding="utf-8"))["prefeituras"] if not filtro or c["cidade"] in filtro]
-    for arq, sistema in (("betha_portais.json", "Betha Cloud"), ("quality_portais.json", "Quality Sistemas"), ("megasoft_portais.json", "Megasoft"), ("elotech_portais.json", "Elotech")):
+    for arq, sistema in (("betha_portais.json", "Betha Cloud"), ("quality_portais.json", "Quality Sistemas"), ("megasoft_portais.json", "Megasoft"), ("elotech_portais.json", "Elotech"), ("agili_portais.json", "Ágili")):
         try:  # só portais com "coletar": true (14/12/2026, expansão do interior)
             cfgs += [{**c, "sistema": sistema}
                      for c in json.load(open(RAIZ / "config" / arq, encoding="utf-8"))["portais"]
