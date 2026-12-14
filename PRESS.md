@@ -17,7 +17,7 @@ O **Cofre Aberto MS** ([cofreabertoms.com.br](https://cofreabertoms.com.br)) é 
 - Supersalários: as maiores remunerações do poder público em MS, com nome e penduricalhos
 - Auditoria automática: 28 testes que cruzam notas e contratos com a Receita Federal, o TSE, a folha do Estado e as sanções da CGU
 - Brasil: 513 deputados federais e 81 senadores (cotas parlamentares) e as transferências da União para Mato Grosso do Sul
-- Câmaras municipais de 28 cidades do interior de MS.
+- Câmaras municipais de 43 cidades do interior de MS.
 
 Todos os dados vêm diretamente de fontes oficiais — Portal da Transparência da Câmara de Campo Grande, da ALEMS, da Câmara dos Deputados e do Senado Federal — e são **coletados e publicados automaticamente todos os dias**, sem edição manual. Cada nota fiscal é individualizada: fornecedor, CNPJ, valor e, quando disponível, link para o documento original.
 
@@ -27,7 +27,7 @@ O projeto nasceu da constatação de que, embora esses dados sejam legalmente p�
 
 | Número | O que é |
 |---|---|
-| **27.853** | Notas fiscais e empenhos individuais catalogados (fornecedor, CNPJ e valor) |
+| **27.859** | Notas fiscais e empenhos individuais catalogados (fornecedor, CNPJ e valor) |
 | **R$ 30,0 bi+** | Total de gastos públicos catalogados em 2026 (Governo do Estado, Prefeitura de CG, verba indenizatória, CEAP estadual e federal, CEAPS, emendas parlamentares pagas em MS) |
 | **R$ 24,0 bi** | Pagos pelo Governo do Estado de MS em 2026 |
 | **R$ 5,4 bi** | Pagos pela Prefeitura de Campo Grande em 2026, em 15.823 empenhos |
@@ -40,7 +40,7 @@ O projeto nasceu da constatação de que, embora esses dados sejam legalmente p�
 | **R$ 24,0 mi/mês** | Folha bruta dos 286 magistrados ativos de MS (TJMS e TRT24, com a gratificação eleitoral do TRE-MS) |
 | **563** | Empresas pagas por mais de um político de MS ou também pela Prefeitura (aba Conexões) |
 | **428** | Pessoas com líquido acima do teto constitucional no último mês publicado (aba Supersalários) |
-| **374** | Sinais de atenção da Auditoria automática (30 de nível forte) |
+| **373** | Sinais de atenção da Auditoria automática (30 de nível forte) |
 | **100%** | Dos dados vêm de fontes oficiais — estimativas são sempre marcadas (ver Metodologia) |
 
 Todos os números são recalculados automaticamente pela coleta diária e podem variar ligeiramente a cada consulta — os valores acima refletem o estado do painel na data desta atualização.
