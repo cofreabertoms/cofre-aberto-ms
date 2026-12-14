@@ -3,7 +3,10 @@
 Cofre Aberto MS — conferência da leitura dos PDFs da verba indenizatória da Câmara de Campo Grande
 
 Os PDFs são documentos digitalizados; o texto vem da camada de OCR do próprio PDF e o robô monta as notas a partir
-dele (coletar_verba_camara_cg.py). Este script NÃO muda nenhum valor: só marca o que precisa de conferência manual.
+dele (coletar_verba_camara_cg.py). Este script NÃO muda nenhum valor declarado: só marca o que precisa de
+conferência manual e retira a duplicidade confirmada da NOSSA leitura (a mesma nota registrada duas vezes,
+com o mesmo nº de documento dos dois lados — correção registrada em dados/camara_cg_correcoes.json).
+Grupo sem o mesmo nº confirmado não é removido: fica marcado como não verificado, com o motivo.
 
 Por vereador e por ato (027 e 028):
   cobertura      soma das notas lidas ÷ total declarado no resumo do PDF (o site exibe o declarado). Fora de 98–102%:
@@ -66,6 +69,91 @@ def chave_nota(d):
     return hashlib.sha1(f"{d.get('data')}|{d.get('valor')}|{d.get('nf') or ''}|{dig(d.get('cnpj'))}".encode()).hexdigest()[:12]
 
 
+# ── duplicidade da nossa leitura ─────────────────────────────────────────────
+# A mesma nota entrou duas vezes: uma linha limpa (nº no campo nf) e outra da
+# releitura OCR (nº embutido na descrição/descricaoOCR, nf vazio). Só sai a
+# cópia quando o nº do documento é o MESMO dos dois lados, conferido um a um.
+
+def _norm_doc(s):
+    t = str(s or "").strip()
+    if t in ("", "—", "-"):
+        return None
+    m = re.search(r"\b([0-9][A-Z]{2}[0-9]{2}[A-Z]{2}[0-9]|[0-9]{6}[A-Z][0-9])\b", t.upper())
+    if m:  # recibo/fatura alfanumérico (ex.: 2CO66CO6)
+        return m.group(1)
+    return dig(t).lstrip("0") or None
+
+
+def _doc_descricao(t):
+    """Nº do documento embutido no texto lido (ex.: NFSOOOO00325 = 325, NFCOOO799896 = 799896)."""
+    if not t:
+        return None
+    t = str(t)
+    m = re.search(r"(?:recibo|fatura)\s*(?:n[ºo°.]?\s*)?([0-9][A-Z]{2}[0-9]{2}[A-Z]{2}[0-9]|[0-9]{6}[A-Z][0-9])", t, re.I)
+    if m:
+        return m.group(1).upper()
+    for p in (r"NF[CS]?E?[O0]*\s*[:.ºo°]*\s*[O0]*(\d[\d.]*)",          # NFSOOOO00325, NFCOOO799896, NFSEOOO0103
+              r"NF\s*[-.]?\s*e\s*[- ]?\s*[O0]*(\d[\d.]*)",              # NFs-e3429
+              r"NF[CS]?-?e\s*n[ºo°.]?\s*[O0]*(\d[\d.]*)",               # NFC-e n 2781349
+              r"NF\s*n[ºo°.]?\s*[O0]*(\d[\d.]*)",                       # NF nº 000000618
+              r"NF\s*[:.]\s*[O0]*(\d[\d.]*)",                           # NF:00162, NF. 00000086
+              r"NF[ºo°]\s*[O0]*(\d[\d.]*)",                             # NFº00000129
+              r"NFE\s*n?\.?\s*[O0]*(\d[\d.]*)",                         # NFE 272, NFE n.000.041.789
+              r"NOTA FISCAL\s*[O0]*(\d[\d.]*)",
+              r"CUPOM FISCAL/?\s*N[ºo°]?\s*[O0]*(\d[\d.]*)",
+              r"(?:RECIBO|FATURA)(?:\s+DE\s+LOCA[ÇC][ÃA]O)?\s*(?:n[ºo°.]?|:)?\s*[O0]*(\d[\d.]*)",
+              r"N[EF]C?-?e\s*n[ºo°.]?\s*[O0]*(\d[\d.]*)",               # NECe n 2785524 (OCR trocou F por E)
+              r"NE\s*N[ºo°]\s*[O0]*(\d[\d.]*)",                         # NE Nº 314.244
+              r"NF\s*n\..*?(\d{3}\.\d{3}\.\d{3})\b"):                   # NF n. ... 000.227.731 (número no fim)
+        m = re.search(p, t, re.I)
+        if m and dig(m.group(1)).lstrip("0"):
+            return dig(m.group(1)).lstrip("0")
+    return None
+
+
+def numero_documento(d):
+    return _norm_doc(d.get("nf")) or _doc_descricao(d.get("descricao")) or _doc_descricao(d.get("descricaoOCR"))
+
+
+def _linha_limpa(d):
+    """Pontua a linha que fica: nf preenchido e descrição sem o nº embutido valem mais."""
+    return (bool(_norm_doc(d.get("nf"))), not _doc_descricao(d.get("descricao")),
+            bool((d.get("origem") or {}).get("pdf")), (d.get("extracao") or {}).get("status") == "confere")
+
+
+def deduplicar_notas(ds):
+    """Retira cópias confirmadas (mesma data, fornecedor, valor e nº de documento).
+
+    Devolve (notas que ficam, removidas) — removida é dict com a nota retirada,
+    a que ficou e o nº do documento. Sem o mesmo nº dos dois lados, nada sai.
+    """
+    grupos = {}
+    for d in ds:
+        grupos.setdefault((d.get("data"), d.get("fornecedor"), d.get("valor")), []).append(d)
+    removidas, fora = [], set()
+    for (data, fornecedor, valor), grupo in grupos.items():
+        if len(grupo) < 2:
+            continue
+        por_doc = {}
+        for d in grupo:
+            doc = numero_documento(d)
+            if doc:
+                por_doc.setdefault(doc, []).append(d)
+        for doc, copias in por_doc.items():
+            if len(copias) < 2:
+                continue
+            fica = max(copias, key=_linha_limpa)
+            for d in copias:
+                if d is fica:
+                    continue
+                for campo in ("origem", "competencia", "extracao", "fornecedorOCR", "descricaoOCR"):
+                    if not fica.get(campo) and d.get(campo):
+                        fica[campo] = d[campo]
+                fora.add(id(d))
+                removidas.append({"nota": d, "fica": fica, "documento": doc})
+    return [d for d in ds if id(d) not in fora], removidas
+
+
 def carregar(nome, padrao=None):
     try:
         return json.load(open(DADOS / nome, encoding="utf-8"))
@@ -84,10 +172,25 @@ def main():
     ano = int(cm.get("ano") or _hoje_cg().year)
     hoje = _agora_local_cg().strftime("%Y-%m-%dT%H:%M:%S")
     itens, snap, mudancas = [], {}, list(rev_ant.get("mudancas") or [])
-    resumo_v = []
+    resumo_v, correcoes_dedup = [], []
 
     for v in cm["vereadores"]:
-        nome, vi, ds = v["nome"], v.get("verbaIndenizatoria") or {}, v.get("despesas") or []
+        nome, vi = v["nome"], v.get("verbaIndenizatoria") or {}
+        # duplicidade confirmada da nossa leitura sai aqui (correção datada registrada abaixo);
+        # grupo sem o mesmo nº de documento dos dois lados fica e é marcado como não verificado
+        ds, removidas = deduplicar_notas(v.get("despesas") or [])
+        if removidas:
+            v["despesas"], v["totalNotasFiscais"] = ds, len(ds)
+            for r in removidas:
+                d, o = r["nota"], r["nota"].get("origem") or {}
+                correcoes_dedup.append({"em": hoje[:10], "vereador": nome, "ato": d.get("ato"),
+                                        "competencia": d.get("competencia") or r["fica"].get("competencia"),
+                                        "pdf": o.get("pdf"), "pagina": o.get("pagina"),
+                                        "antes": {"data": d.get("data"), "valor": d.get("valor"),
+                                                  "fornecedor": d.get("fornecedor"), "documento": r["documento"]},
+                                        "motivo": "duplicidade da nossa leitura: a mesma nota estava registrada duas vezes "
+                                                  "(mesma data, fornecedor, valor e nº de documento) — uma cópia foi retirada; "
+                                                  "o total declarado pela Câmara não muda"})
 
         def marca(d, motivo, gravidade="revisar"):
             d.setdefault("revisar", [])
@@ -123,7 +226,18 @@ def main():
             if not str(d.get("data") or "").startswith(str(ano)):
                 marca(d, f"data fora de {ano} ({d.get('data')})")
             if dup[(d.get("data"), d.get("valor"), c)] > 1 or (d.get("nf") and dup_nf[(d.get("valor"), d.get("nf"), c)] > 1):
-                marca(d, "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)", "atencao")
+                docs_grupo = {numero_documento(x) for x in ds
+                              if (x.get("data"), x.get("valor"), dig(x.get("cnpj"))) == (d.get("data"), d.get("valor"), c)}
+                docs_grupo.discard(None)
+                if len(docs_grupo) > 1:
+                    motivo_dup = ("mesma data, fornecedor e valor, mas nº de documento diferente "
+                                  f"({' e '.join(sorted(docs_grupo))}) — não verificado, conferir na fonte")
+                elif not numero_documento(d):
+                    motivo_dup = ("possível nota repetida sem nº de documento confirmado dos dois lados "
+                                  "— não verificado, conferir na fonte")
+                else:
+                    motivo_dup = "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
+                marca(d, motivo_dup, "atencao")
 
         # ── status de cada nota: confere / não verificado (motivo) — sem fila manual ──
         for d in ds:
@@ -189,6 +303,11 @@ def main():
         resumo_v.append({"vereador": nome, "status": status, "itensRevisar": n_rev, "itensAtencao": n_at, **{f"cobertura{a}": c["cobertura"] for a, c in conf.items()}})
 
     mudancas = [m for m in mudancas if m.get("em")][-300:]
+    if correcoes_dedup:  # histórico público da correção (só acrescenta)
+        hist = carregar("camara_cg_correcoes.json", {"correcoes": []})
+        hist["correcoes"] = (hist.get("correcoes") or []) + correcoes_dedup
+        hist["ultimaAtualizacao"] = hoje
+        (DADOS / "camara_cg_correcoes.json").write_text(json.dumps(hist, ensure_ascii=False, indent=1), encoding="utf-8")
     (DADOS / "camara_municipal.json").write_text(json.dumps(cm, ensure_ascii=False, indent=2), encoding="utf-8")
     (DADOS / "camara_cg_snapshot.json").write_text(json.dumps({k: v for k, v in snap.items()}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     man = carregar("camara_cg_pdfs.json")
@@ -214,7 +333,8 @@ def main():
     print(f"✅ conferência da leitura (Câmara CG): {sum(1 for x in r if x['status'] == 'conferida')} vereadores conferidos, "
           f"{sum(1 for x in r if x['status'] == 'parcial')} parciais, {sum(1 for x in r if x['status'] == 'revisar')} a revisar · "
           f"{sum(1 for i in itens if i['gravidade'] == 'revisar')} itens não verificados, "
-          f"{sum(1 for i in itens if i['gravidade'] == 'atencao')} de atenção · {len(mudancas)} mudanças registradas entre coletas")
+          f"{sum(1 for i in itens if i['gravidade'] == 'atencao')} de atenção · {len(mudancas)} mudanças registradas entre coletas"
+          + (f" · {len(correcoes_dedup)} cópia(s) duplicada(s) da nossa leitura retirada(s)" if correcoes_dedup else ""))
 
 
 if __name__ == "__main__":
