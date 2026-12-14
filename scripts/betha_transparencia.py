@@ -2,8 +2,9 @@
 
 O portal é uma página que só funciona no navegador, mas busca os dados numa API pública
 (api.transparencia.betha.cloud/transparencia/api), sem login: o navegador recebe um token anônimo e um cabeçalho
-"app-context" com o portal. Este módulo abre o portal uma vez no navegador (Playwright) só para pegar esses dois
-cabeçalhos e depois lê a API direto, página por página.
+"App-Context" com o portal. Desde 14/12/2026 o token anônimo é pedido direto ao OAuth público da Betha
+(access_mode=anonymous, mesmo fluxo da página, sem navegador) e o App-Context é montado como a página monta:
+base64 de {"portal": "<hash>"}.
 
 Regras:
 - entidade confirmada pelo nome e pelo código IBGE que o próprio portal devolve (/api/portal) antes de qualquer leitura;
@@ -12,37 +13,37 @@ Regras:
 
 Uso (diagnóstico): python3 scripts/betha_transparencia.py --resumo HASH[:IBGE] [HASH[:IBGE] ...]
 """
-import json, re, sys, time
+import base64, json, re, sys, time, urllib.parse
 from collections import defaultdict
 import requests
 
 API = "https://api.transparencia.betha.cloud/transparencia/api"
 PORTAL = "https://transparencia.betha.cloud/#/"
+OAUTH = "https://plataforma-oauth.betha.cloud/auth/oauth2/authorize"
+# cliente público da própria página do portal (window.authentication no HTML), modo anônimo
+CLIENT_ID = "91a97459-f1d8-4b29-b5fa-2e51d1692623"
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36 CofreAbertoMS"
 
 
-def cabecalhos(hash_portal):
-    """Abre o portal no navegador e devolve os cabeçalhos que a página usa na API (authorization, app-context)."""
-    from playwright.sync_api import sync_playwright
-    achados = {}
-    with sync_playwright() as p:
-        b = p.chromium.launch()
-        pg = b.new_page(user_agent=UA, locale="pt-BR")
+def _token_anonimo():
+    """Token anônimo do portal público (sem login): o OAuth devolve o token no fragmento do redirecionamento."""
+    params = {"response_type": "token", "client_id": CLIENT_ID,
+              "redirect_uri": "https://transparencia.betha.cloud/auth-callback.html",
+              "scope": "transparencia.public", "bth_ignore_origin": "true", "access_mode": "anonymous"}
+    r = requests.get(OAUTH + "?" + urllib.parse.urlencode(params),
+                     headers={"User-Agent": UA}, timeout=(10, 60), allow_redirects=False)
+    frag = urllib.parse.parse_qs(urllib.parse.urlparse(r.headers.get("Location") or "").fragment)
+    token = (frag.get("access_token") or [None])[0]
+    if not token:
+        raise RuntimeError(f"OAuth anônimo da Betha não devolveu token (HTTP {r.status_code})")
+    return token
 
-        def req(r):
-            h = r.headers or {}
-            if "api.transparencia.betha.cloud" in r.url and h.get("authorization") and h.get("app-context") and not achados:
-                achados.update({"authorization": h["authorization"], "app-context": h["app-context"]})
-        pg.on("request", req)
-        pg.goto(PORTAL + hash_portal, wait_until="networkidle", timeout=90000)
-        for _ in range(20):
-            if achados:
-                break
-            pg.wait_for_timeout(500)
-        b.close()
-    if not achados:
-        raise RuntimeError("o portal não fez chamada à API com token (página mudou?)")
-    return {**achados, "accept": "application/json, text/plain, */*", "content-type": "application/json;charset=UTF-8",
+
+def cabecalhos(hash_portal):
+    """Cabeçalhos que a página do portal usa na API (authorization anônimo, App-Context com o hash do portal)."""
+    ctx = base64.b64encode(json.dumps({"portal": hash_portal}, separators=(",", ":")).encode()).decode()
+    return {"authorization": "Bearer " + _token_anonimo(), "app-context": ctx,
+            "accept": "application/json, text/plain, */*", "content-type": "application/json;charset=UTF-8",
             "referer": "https://transparencia.betha.cloud/", "user-agent": UA}
 
 
