@@ -66,7 +66,13 @@ def main():
     for p in sorted((DADOS / "camaras").glob("*.json")):
         d = cd._jload(p)
         ver = [v for v in (d.get("vereadores") or []) if not v.get("exVereador")]
-        if not d.get("cidade") or not ver:
+        if not d.get("cidade"):
+            continue
+        if not ver:  # folha sem vereadores (ex.: Miranda, Dois Irmãos): rotulada não verificada, nunca fora
+            diarias.append({"cidade": d["cidade"], "slug": p.stem, "vereadores": 0,
+                            "totalDiarias": None, "porVereador": None,
+                            "coletadoEm": (d.get("ultimaAtualizacao") or "")[:10] or None,
+                            "motivoNaoVerificado": "não verificado: a folha coletada não traz os vereadores"})
             continue
         total = round(sum(v.get(f"totalDiarias{HOJE.year}") or 0 for v in ver), 2)
         sem_dado = not d.get("temDadosFinanceiros") or total == 0
