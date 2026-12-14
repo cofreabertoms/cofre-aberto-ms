@@ -23,6 +23,20 @@ Quem implementa é o Muse, não o Claude Code.
 - ICP geral em 13/12/2026: 81. Bases: camaras-ms 51 (peso 1), prefeituras-ms 68 (peso 2),
   camada-basica 70 (peso 1). Nenhuma regra, peso ou fórmula muda nesta expansão.
 
+## Piloto Betha Dourados publicado em 14/12/2026 (Bloco 2, primeira leva)
+
+- Coletor Betha completo (scripts/coletar_betha.py) ligado na coleta diária só para Dourados
+  (prefeitura + câmara); as outras 18 entidades Betha confirmadas entram em levas conferidas.
+- Prefeitura: 3.692 empenhos de 2026 (pago R$ 724.118.458,21), folha jan–nov/2026 em totais,
+  134 contratos, 47 notas fiscais recebidas com link (sem vínculo com empenho: "não verificado").
+  SICONFI até 10/2026 diverge: portal R$ 1.626.322.101,94 × declaração R$ 1.643.455.879,39.
+- Câmara: 1.615 empenhos, 21 vereadores com subsídio, CEAP como empenhos de indenização
+  (242 empenhos, pago R$ 2.046.877,57; notas/prestação "não verificado" + LAI).
+  SICONFI até 10/2026 diverge: portal R$ 39.275.299,41 × declaração R$ 38.822.354,37.
+- Contagens após o piloto: prefeituras do interior coletadas 40 (39 Fiorilli + Dourados Betha);
+  câmaras com financeiro 30 (29 Fiorilli + Dourados Betha) + Nova Andradina só SAPL.
+- Simulação de ICP antes de publicar: geral fica 80, camaras-ms 54→57, prefeituras-ms 68.
+
 ## O que já foi destravado em 14/12/2026
 
 - **Betha sem navegador:** o token anônimo do portal público é pedido direto ao OAuth público da Betha
@@ -100,7 +114,7 @@ despesas e diárias de cada vereador e o bloco de notas "não verificado" com o 
 | Deodápolis | 14210 | acompanhada, sem coleta — Betha Cloud (desde 2025; Quality antes) (Portal Betha identificado no site oficial da câmara em 13/12/2026; entidade não verificado e coleta ainda não ligada — nenhum valor financeiro é publicado até a conferência na fonte.) | Betha confirmado, sem coleta |
 | Dois Irmãos do Buriti | 11470 | acompanhada, sem coleta — Quality Sistemas (Sistema identificado (Quality Sistemas), mas o módulo de despesas está com os serviços suspensos temporariamente em toda a plataforma do fornecedor — não é um problema específico desta cidade.) | coletada — Fiorilli SCPI |
 | Douradina | 5749 | só camada básica — Instar (indício: padrão /portal/ + dados abertos JSON) | só camada básica — Ágili |
-| Dourados | 260640 | coletada — SAPL/Interlegis | Betha confirmado, sem coleta |
+| Dourados | 260640 | coletada — Betha (financeiro/CEAP) + SAPL (legislativo), piloto 14/12/2026 | coletada — Betha, piloto 14/12/2026 |
 | Eldorado | 11633 | coletada — Fiorilli SCPI 9.0 | coletada — Fiorilli SCPI |
 | Figueirão | 3709 | só camada básica — Quality Sistemas | só camada básica — Quality Sistemas |
 | Fátima do Sul | 21388 | só camada básica — Instar (indício: padrão /portal/) | Betha confirmado, sem coleta |

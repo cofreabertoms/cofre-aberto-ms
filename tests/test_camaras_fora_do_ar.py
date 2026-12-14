@@ -94,7 +94,7 @@ finally:
     m.cd.log, m.cd.coletar_camara_fiorilli = log_original, coletor_original
 buf = io.StringIO()
 with contextlib.redirect_stdout(buf):
-    rodar("2026-12-12T00:40:00", {m.cd._slug(c["cidade"]) for c in m.cd.FIORILLI_CAMARAS})
+    rodar("2026-12-12T00:40:00", {m.cd._slug(c["cidade"]) for c in m.cd.FIORILLI_CAMARAS} | {"dourados"})  # 14/12/2026: Dourados Betha também precisa falhar para "nenhuma respondeu"
 e = estado_do_log(buf.getvalue())
 check(e in rx.RUIM, f"nenhuma câmara respondeu: continua falha da base (estado: {e})")
 print(f"{'✅' if not erros else '❌'} {ok} checagens OK · {len(erros)} erros")

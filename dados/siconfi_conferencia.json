@@ -1,5 +1,5 @@
 {
- "geradoEm": "2026-12-14T09:50:17",
+ "geradoEm": "2026-12-14T10:36:22",
  "metodo": "MSC orçamentária (SICONFI): empenhado acumulado por natureza de despesa (6 dígitos) até o último mês entregue, contra a soma dos empenhos do portal emitidos até o mesmo mês",
  "entidades": {
   "camara:agua-clara": {
@@ -1080,9 +1080,143 @@
    "cidade": "Dourados",
    "tipo": "camara",
    "ibge": "5003702",
-   "coletaDoSite": "2026-12-02T00:37:26",
-   "resultado": "nao_verificado",
-   "motivo": "a coleta desta câmara ainda não tem a natureza de despesa de cada empenho"
+   "coletaDoSite": "2026-12-14T10:35:15",
+   "resultado": "diverge",
+   "mesReferencia": "10/2026",
+   "totalSite": 39275299.41,
+   "totalSiconfi": 38822354.37,
+   "diferencaTotal": 452945.04,
+   "naturezas": [
+    {
+     "natureza": "319004",
+     "site": 224496.29,
+     "siconfi": 224496.29,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319011",
+     "site": 18885823.83,
+     "siconfi": 18885073.43,
+     "diferenca": 750.4
+    },
+    {
+     "natureza": "319013",
+     "site": 3622500.0,
+     "siconfi": 3622500.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319091",
+     "site": 446959.02,
+     "siconfi": 446959.02,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319094",
+     "site": 305752.87,
+     "siconfi": 305752.87,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319113",
+     "site": 670000.0,
+     "siconfi": 670000.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "335041",
+     "site": 72000.0,
+     "siconfi": 72000.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339008",
+     "site": 360000.0,
+     "siconfi": 360000.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339014",
+     "site": 954150.0,
+     "siconfi": 911200.0,
+     "diferenca": 42950.0
+    },
+    {
+     "natureza": "339030",
+     "site": 374475.02,
+     "siconfi": 359163.38,
+     "diferenca": 15311.64
+    },
+    {
+     "natureza": "339031",
+     "site": 3663.9,
+     "siconfi": 3663.9,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339032",
+     "site": 9263.6,
+     "siconfi": 2013.6,
+     "diferenca": 7250.0
+    },
+    {
+     "natureza": "339033",
+     "site": 257879.99,
+     "siconfi": 255321.47,
+     "diferenca": 2558.52
+    },
+    {
+     "natureza": "339035",
+     "site": 944894.82,
+     "siconfi": 809894.82,
+     "diferenca": 135000.0
+    },
+    {
+     "natureza": "339039",
+     "site": 4946821.0,
+     "siconfi": 4909485.6,
+     "diferenca": 37335.4
+    },
+    {
+     "natureza": "339040",
+     "site": 937600.6,
+     "siconfi": 837261.52,
+     "diferenca": 100339.08
+    },
+    {
+     "natureza": "339046",
+     "site": 3358016.87,
+     "siconfi": 3358016.87,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339093",
+     "site": 1698721.95,
+     "siconfi": 1697671.95,
+     "diferenca": 1050.0
+    },
+    {
+     "natureza": "339197",
+     "site": 450000.0,
+     "siconfi": 450000.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449051",
+     "site": 216000.0,
+     "siconfi": 108000.0,
+     "diferenca": 108000.0
+    },
+    {
+     "natureza": "449052",
+     "site": 536279.65,
+     "siconfi": 533879.65,
+     "diferenca": 2400.0
+    }
+   ],
+   "naturezasConferidas": 10,
+   "naturezasDivergentes": 11,
+   "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5003702&an_referencia=2026&me_referencia=10&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
   },
   "camara:eldorado": {
    "cidade": "Eldorado",

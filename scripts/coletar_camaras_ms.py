@@ -56,7 +56,40 @@ def _trabalho(cfg, fila):
         fila.put({"status": "erro", "motivo": f"{type(e).__name__}: {str(e)[:160]}"})
 
 
+def _trabalho_betha(cfg, fila):
+    """Câmara Betha Cloud (14/12/2026, piloto Dourados): mesmo status/regra de fonte fora do ar."""
+    try:
+        import coletar_betha as cb
+        d = cb.coletar_camara(cfg)
+        inst = d.get("despesasInstitucionais") or {}
+        fila.put({"status": "ok", "vereadores": len(d.get("vereadores") or []),
+                  "diarias": sum(len(v.get("diarias") or []) for v in d.get("vereadores") or []),
+                  "despesas": inst.get("totalNotas") or 0,
+                  "subsidio": "subsidio" not in (d.get("naoVerificado") or {})})
+    except Exception as e:
+        fila.put({"status": "sem_resposta",
+                  "motivo": f"o portal Betha não devolveu dados nesta coleta ({type(e).__name__}: {str(e)[:140]}); o dado anterior foi mantido"})
+
+
+def coletar_betha(cfg):
+    fila = mp.Queue()
+    p = mp.Process(target=_trabalho_betha, args=(cfg, fila), daemon=True)
+    t0 = time.monotonic()
+    p.start()
+    p.join(TEMPO_MAX)
+    if p.is_alive():
+        p.terminate()
+        p.join(5)
+        return {"status": "tempo_esgotado", "motivo": f"passou de {TEMPO_MAX} s; o dado anterior foi mantido",
+                "segundos": TEMPO_MAX}
+    r = fila.get() if not fila.empty() else {"status": "erro", "motivo": "o processo da coleta terminou sem resposta"}
+    r["segundos"] = round(time.monotonic() - t0, 1)
+    return r
+
+
 def coletar(cfg):
+    if cfg.get("sistema") == "Betha Cloud":
+        return coletar_betha(cfg)
     fila = mp.Queue()
     p = mp.Process(target=_trabalho, args=(cfg, fila), daemon=True)
     t0 = time.monotonic()
@@ -151,11 +184,35 @@ def main():
             reg.update(situacao=sit, semRespostaDesde=desde, diasSemResposta=dias)
         out[sl] = reg
         cd.log(f"Câmara de {cfg['cidade']}: {r['status']} — {r['motivo']}")
+    # Betha Cloud: só os portais com "coletar": true em config/betha_portais.json (piloto Dourados, 14/12/2026;
+    # as demais câmaras Betha entram em levas). Mesmo status e mesma regra de fonte fora do ar das Fiorilli.
+    try:
+        betha = [c for c in json.load(open(cd.ROOT / "config" / "betha_portais.json", encoding="utf-8"))["portais"]
+                 if c["tipo"] == "camara" and c.get("coletar")]
+    except Exception:
+        betha = []
+    for cfg in betha:
+        sl = cd._slug(cfg["cidade"])
+        a = ant.get(sl) or {}
+        cd.log(f"Câmara de {cfg['cidade']} (Betha Cloud, até {TEMPO_MAX} s)…")
+        r = coletar({**cfg, "sistema": "Betha Cloud"})
+        ok = r["status"] == "ok"
+        reg = {"cidade": cfg["cidade"], "sistema": "Betha Cloud", "ultimaTentativa": agora, **r,
+               "ultimaColetaOk": agora if ok else (a.get("ultimaColetaOk") or desde_ultima_ok(sl, ant))}
+        if ok:
+            reg.update(situacao="no_ar", semRespostaDesde=None)
+        else:
+            desde = desde_ultima_ok(sl, ant) or agora
+            sit, dias = situacao(desde, agora)
+            reg.update(situacao=sit, semRespostaDesde=desde, diasSemResposta=dias)
+        out[sl] = reg
+        cd.log(f"  → {r['status']}" + (f" ({r.get('motivo')})" if not ok else
+                                       f" ({r.get('vereadores')} vereadores, {r.get('diarias')} diárias, {r.get('despesas')} despesas, {r['segundos']} s)"))
     STATUS.write_text(json.dumps({"geradoEm": agora, "tempoMaximoPorCamara": TEMPO_MAX, "camaras": out}, ensure_ascii=False, indent=1), encoding="utf-8")
     n_ok = sum(1 for v in out.values() if v["status"] == "ok")
     if cd.FIORILLI_CAMARAS and not n_ok:  # nenhuma câmara respondeu: aí sim é falha da base (não é uma câmara sem resposta)
         print("❌ nenhuma câmara Fiorilli respondeu nesta coleta — a coleta da base falhou; dados anteriores mantidos")
-    print(f"✅ câmaras Fiorilli: {n_ok} coletadas de {len(cd.FIORILLI_CAMARAS)}; {len(cd.FIORILLI_FORA_DO_AR)} fora do ar testadas")
+    print(f"✅ câmaras do interior: {n_ok} coletadas de {len(out)} acompanhadas (Fiorilli + Betha); {len(cd.FIORILLI_FORA_DO_AR)} fora do ar testadas")
 
 
 if __name__ == "__main__":
