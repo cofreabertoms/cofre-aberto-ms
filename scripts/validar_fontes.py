@@ -668,18 +668,65 @@ def v_alems():
         if len(d.get("rows") or []) < 50:
             break
     of = {norm(x["deputado"]): brl(x["total"]) for x in rows}
-    itens = []
+    tokens = {norm(x["deputado"]): x.get("detalheToken") for x in rows}
+    itens, por_notas = [], {}
     for v in de.get("vereadores") or []:
         k = norm(v["nome"])
         o = of.get(k)
+        chave = k
         if o is None:
             cand = [x for x in of if k.split()[-1] in x]
-            o = of.get(cand[0]) if len(cand) == 1 else None
+            if len(cand) == 1:
+                chave, o = cand[0], of.get(cand[0])
         itens.append((v["nome"], v["verbaIndenizatoria"].get(f"gastoPago{de.get('ano')}") or 0, o))
+        # 14/12/2026 (Bloco 2): cada nota relida em /ceap/notas e casada uma a uma
+        # (CNPJ + documento + data + valor), mesmo dedupe de 3 ordenações do coletor.
+        token = tokens.get(chave)
+        if not token or not (v.get("despesas") or []):
+            continue
+        vistas, fonte = set(), []
+        for ordem in ("documento", "valor", "emissao"):
+            pagina = 1
+            while True:
+                d2 = get("https://transparencia2.al.ms.gov.br/ceap/notas",
+                         {"ano": de.get("ano"), "token": token, "sort": ordem, "dir": "asc",
+                          "page": pagina, "perPage": 50})
+                if not d2:
+                    break
+                for n in d2.get("rows") or []:
+                    ck = tuple(str(n.get(x) or "") for x in ("documento", "comprovante", "valor", "emissao",
+                                                             "lancamento", "fornecedor", "cpfCnpj", "mes", "categoria"))
+                    if ck in vistas:
+                        continue
+                    vistas.add(ck)
+                    em = str(n.get("emissao") or "")
+                    fonte.append({"cnpj": n.get("cpfCnpj"), "doc": n.get("documento"),
+                                  "data": f"{em[6:10]}-{em[3:5]}-{em[:2]}" if len(em) == 10 else em,
+                                  "valor": brl(n.get("valor"))})
+                if not d2.get("hasMore"):
+                    break
+                pagina += 1
+            if o is None or abs(round(sum(x["valor"] for x in fonte), 2) - o) < 0.01:
+                break
+        if fonte:
+            n_ok, dv, na, amb = casar_em_etapas(
+                v.get("despesas") or [], fonte,
+                lambda x: (_dig(x.get("cnpj")), str(x.get("nf") or "").strip(), str(x.get("data"))[:10]),
+                lambda x: (_dig(x.get("cnpj")), str(x.get("doc") or "").strip(), str(x.get("data"))[:10]),
+                lambda x: x.get("valor"), lambda x: x.get("valor"),
+                ((lambda x: True, lambda x: (_dig(x.get("cnpj")), round(x.get("valor") or 0, 2), str(x.get("data"))[:10]),
+                  lambda x: True, lambda x: (_dig(x.get("cnpj")), round(x.get("valor") or 0, 2), str(x.get("data"))[:10])),
+                 (lambda x: True, lambda x: (_dig(x.get("cnpj")), str(x.get("nf") or "").strip(), round(x.get("valor") or 0, 2)),
+                  lambda x: True, lambda x: (_dig(x.get("cnpj")), str(x.get("doc") or "").strip(), round(x.get("valor") or 0, 2)))))
+            por_notas[v["nome"]] = (v.get("despesas") or [], n_ok, dv, na, amb)
     vs = de.get("vereadores") or []
-    return resultado(itens, "portal da ALEMS (/ceap/data): total do ano de cada deputado", "https://transparencia2.al.ms.gov.br/ceap",
-                     granularidade="unidade", unidade="deputado estadual (total da CEAP no ano)", unidades_base=len(vs),
-                     registros_base=sum(len(v.get("despesas") or []) for v in vs), registros_por_unidade=n_por(vs, "nome", "despesas"))
+    res = resultado(itens, "portal da ALEMS (/ceap/data e /ceap/notas): total do ano de cada deputado e cada nota",
+                    "https://transparencia2.al.ms.gov.br/ceap",
+                    granularidade="unidade", unidade="deputado estadual (total da CEAP no ano)", unidades_base=len(vs),
+                    registros_base=sum(len(v.get("despesas") or []) for v in vs), registros_por_unidade=n_por(vs, "nome", "despesas"))
+    if por_notas and res["resultado"] != "indisponivel":
+        _um_a_um(res, "deputados-estaduais", por_notas, ("cnpj", "nf", "data", "valor"))
+    return res
 
 
 def _dig(t):
@@ -1630,11 +1677,93 @@ def registrar(fonte, r, out):
     return r
 
 
+def v_camada_basica():
+    """14/12/2026 (Bloco 2): relê a MSC orçamentária de dezembro do ano fechado no SICONFI, por caminho próprio,
+    e compara o total liquidado da prefeitura e da câmara de cada um dos 79 municípios com a camada básica."""
+    import concurrent.futures
+    d = J("camada_basica.json")
+    muns = list((d.get("municipios") or {}).values())
+    ano = _hoje_cg().year - 1
+    def um(m):
+        ib = str(m.get("ibge") or "")
+        if not ib.startswith("50"):
+            return m, None
+        itens, off = [], 0
+        try:
+            while True:
+                j = get("https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria",
+                        {"id_ente": ib, "an_referencia": ano, "me_referencia": 12, "co_tipo_matriz": "MSCC",
+                         "classe_conta": 6, "id_tv": "ending_balance", "offset": off}, tent=2, timeout=120)
+                if j is None:
+                    return m, None
+                itens += j.get("items") or []
+                if not j.get("hasMore"):
+                    break
+                off += len(j.get("items") or [])
+        except Exception:
+            return m, None
+        tot = {}
+        for i in itens:
+            if str(i.get("conta_contabil"))[:7] in ("6221303", "6221304") and i.get("natureza_conta") == "C":
+                tot[str(i.get("poder_orgao"))] = tot.get(str(i.get("poder_orgao")), 0.0) + float(i.get("valor") or 0)
+        return m, tot
+    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:
+        leituras = list(ex.map(um, muns))
+    itens = []
+    for m, tot in leituras:
+        sic = ((m.get("siconfi") or {}).get(f"ano{ano}") or {})
+        for rotulo, poder, chave in (("prefeitura", "10131", "prefeitura"), ("câmara", "20231", "camara")):
+            site = ((sic.get(chave) or {}).get("total"))
+            if site is None:
+                continue
+            itens.append((f"{m.get('cidade')} · {rotulo} {ano}", site, round(tot[poder], 2) if tot and poder in tot else None))
+    return resultado(itens, f"SICONFI MSC orçamentária dez/{ano} relida: total liquidado da prefeitura e da câmara de cada município",
+                     "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria",
+                     granularidade="unidade", unidade=f"município-órgão (total liquidado {ano})",
+                     unidades_base=len(itens), registros_base=len(itens))
+
+
+def v_pncp_portal(ente):
+    """14/12/2026 (Bloco 2, regra aprovada em 13/12/2026 na seção 3.0): coleta de contratos das prefeituras
+    completa (79/79; câmaras 77/77 confirmadas, Glória de Dourados não verificado) → a conferência PNCP ×
+    portal entra na nota como nível 2 parcial, com o teto de cobertura 70 + 30 × fração conferida.
+    Só contrato que "confere" conta como registro conferido; parcial/acima/sem empenho/ambíguo não contam;
+    divergência provada é problema na fonte (visível, não conta, não dispara teto de divergência)."""
+    import conferencia_pncp as cpncp
+    v = cpncp.indicadores()[ente]
+    pasta = DADOS / ("prefeituras" if ente == "prefeitura" else "camaras")
+    registros = 0
+    for f in sorted(pasta.glob("*.json")):
+        d = json.loads(f.read_text(encoding="utf-8"))
+        registros += len(((d.get("despesas") or {}).get("lista") or []) if ente == "prefeitura"
+                         else ((d.get("despesasInstitucionais") or {}).get("despesas") or []))
+    cats = v["categorias"]
+    itens = [(cidade, ind["confere"], ind["confere"]) for cidade, ind in
+             ((i["cidade"], i) for i in v["porCidade"].values()) if ind["universo"]]
+    res = resultado(itens, "PNCP × portal, registro por registro (critérios da seção 3.0, sem tolerância): "
+                           f"{v['confere']} de {v['universo']} contratos conferíveis conferem; "
+                           f"{cats.get('empenhado_parcial') or 0} empenhado parcial, {cats.get('empenhado_acima') or 0} acima, "
+                           f"{cats.get('contrato_sem_empenho') or 0} sem empenho, {cats.get('ambiguo') or 0} ambíguos",
+                    "https://pncp.gov.br/", granularidade="unidade", unidade="contrato do PNCP conferível",
+                    unidades_base=v["universo"], registros_base=registros,
+                    selecao="todos os contratos conferíveis (assinados no ano dos empenhos, fornecedor com CNPJ, valor > 0, portal atual)")
+    # cobertura pelos registros: só o que confere um a um; o resto do universo não vira registro conferido
+    res["unidadesConferidas"] = v["universo"]
+    res["registrosConferidosUmAUm"] = v["confere"]
+    res["registrosPorTotais"] = 0
+    res["registrosAbrangidos"] = v["confere"]
+    if v["divergenciasProvadas"]:
+        res["problemasNaFonte"] = v["divergenciasProvadas"]
+        res["nota"] = (f"{len(v['divergenciasProvadas'])} divergência(s) provada(s) entre PNCP e portal do próprio "
+                       "município (problema na fonte, sinal de atenção): não contam como conferidas.")
+    return res
+
+
 CONFERENCIAS = (("governo-ms", lambda: v_governo()), ("deputados-estaduais", lambda: v_alems()), ("senadores", lambda: v_senado()),
                 ("deputados", lambda: v_camara()), ("arrecadacao", lambda: v_siconfi()), ("supersalarios", lambda: v_tjms()),
                 ("shows", lambda: v_pncp("shows.json", "shows", "contratações de show", "shows", n=150)),  # 1.053 no PNCP não cabem num dia: amostra + janela de 30 dias
                 ("votacoes", lambda: v_votacoes()), ("producao", lambda: v_producao()), ("judiciario", lambda: v_judiciario()),
-                ("entidades", lambda: v_entidades()), ("obras", lambda: v_obras()), ("publicidade", lambda: v_publicidade()), ("eleicoes", lambda: v_eleicoes()), ("emendas", lambda: v_emendas()), ("contratos-cg", lambda: v_contratos_cg()),
+                ("entidades", lambda: v_entidades()), ("camada-basica", lambda: v_camada_basica()), ("prefeituras-ms", lambda: v_pncp_portal("prefeitura")), ("camaras-ms", lambda: v_pncp_portal("camara")), ("obras", lambda: v_obras()), ("publicidade", lambda: v_publicidade()), ("eleicoes", lambda: v_eleicoes()), ("emendas", lambda: v_emendas()), ("contratos-cg", lambda: v_contratos_cg()),
                 # por último: o PNCP limita as consultas (429) e as esperas podem consumir o prazo do passo
                 ("alugueis", lambda: v_pncp("alugueis.json", None, "contratações de aluguel", "alugueis", n=50)))  # 208 inteiras levam ~9 min: amostra + janela de 30 dias
 

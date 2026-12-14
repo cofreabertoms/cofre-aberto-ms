@@ -13,15 +13,23 @@ limite de tempo continua: cidade que não couber fica para a próxima execução
 coleta marcada como incompleta (coletaCompleta=false) — nunca como lista completa. Se a consulta de uma cidade
 falhar no meio, o bloco anterior daquela cidade é mantido e o erro fica registrado.
 Fornecedor pessoa física: só "pessoa física", sem nome e sem CPF. O PNCP oscila (504): novas tentativas com espera.
-Uso: python3 scripts/coletar_pncp_entes.py [--so cidade1,cidade2]
+Uso: python3 scripts/coletar_pncp_entes.py [--so cidade1,cidade2] [--minutos N]
+     [--sem-contratacoes] [--paralelo N]
+14/12/2026 (Bloco 2): get() passa pelo limite adaptativo do PNCP (pausa global pós-429,
+scripts/pncp_limite.py, o mesmo de shows/aluguéis); --sem-contratacoes fecha o rodízio de
+contratos preservando as contratações já guardadas (as 14 consultas de licitações da câmara
+são o gargalo); --paralelo N consulta N cidades ao mesmo tempo (o limite do PNCP continua
+segurando quantas consultas saem de fato). Sem as opções, o comportamento diário não muda.
 """
-import json, re, sys, time, unicodedata
+import json, re, sys, threading, time, unicodedata
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from datas_cg import hoje  # noqa: E402
 import mascarar_cpf  # noqa: E402
+import pncp_limite  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 SAIDA = ROOT / "dados" / "pncp_entes.json"
@@ -38,12 +46,17 @@ def sa(t):
 def get(url, params, tent=5):
     for t in range(tent):
         try:
-            r = S.get(url, params=params, timeout=(10, 90))
+            r = pncp_limite.requisitar(url, params=params, timeout=(10, 90),
+                                       headers={"User-Agent": S.headers["User-Agent"]})
             if r.status_code == 204:
                 return {}
             if r.status_code == 200:
                 return r.json()
-            if r.status_code not in (429, 500, 502, 503, 504):
+            if r.status_code == 429:
+                # pausa global já registrada no limite; espera o Retry-After antes de repetir
+                pncp_limite.esperar(pncp_limite.espera_429(r))
+                continue
+            if r.status_code not in (500, 502, 503, 504):
                 return None
         except requests.RequestException:
             pass
@@ -256,37 +269,63 @@ def main(args):
     # 11/12/2026: rodízio com limite de tempo — o PNCP é lento (2 cidades levaram 40 min). Lê primeiro quem nunca foi
     # consultado e depois quem foi consultado há mais tempo, até esgotar --minutos; o resto fica para a próxima execução.
     minutos = float(args[args.index("--minutos") + 1]) if "--minutos" in args else None
+    sem_contratacoes = "--sem-contratacoes" in args
+    paralelo = int(args[args.index("--paralelo") + 1]) if "--paralelo" in args else 1
     inicio = time.time()
     entes = sorted(entes, key=lambda e: (ant.get(e["ibge"]) or {}).get("consultadoEm") or "")
-    for e in entes:
+    trava = threading.Lock()
+
+    def gravar():
+        json.dump({"geradoEm": hoje().isoformat(), "fonte": "Portal Nacional de Contratações Públicas (PNCP), API de consulta", "desde": DESDE,
+                   "municipios": dict(sorted(out.items()))}, open(SAIDA, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
+    def uma_cidade(e):
         cidade = e["municipio"]
         if so and sa(cidade) not in so:
-            continue
+            return
         if minutos and (time.time() - inicio) / 60 > minutos:
-            print(f"⏸ tempo esgotado ({minutos:g} min): as próximas cidades ficam para a próxima execução", flush=True)
-            break
+            print(f"⏸ tempo esgotado ({minutos:g} min): {cidade} fica para a próxima execução", flush=True)
+            return
         r = {"cidade": cidade, "ibge": e["ibge"], "consultadoEm": hoje().isoformat()}
         anterior = ant.get(e["ibge"]) or {}
         pc, tot, err = contratos(e["cnpj"], ate)
         r["prefeitura"] = bloco_contratos(e["cnpj"], pc, tot, err, anterior.get("prefeitura"))
         if sa(cidade) != "CAMPO GRANDE":
-            cc, nome, motivo_cc = cnpj_camara(cidade, e["ibge"])
+            # CNPJ já confirmado numa coleta anterior (gravado no próprio arquivo) não precisa
+            # da busca ampliada de novo — ela é o gargalo do rodízio
+            ant_cam = anterior.get("camara") or {}
+            if ant_cam.get("cnpj"):
+                cc, nome, motivo_cc = ant_cam["cnpj"], ant_cam.get("nomeNoPncp"), None
+            else:
+                cc, nome, motivo_cc = cnpj_camara(cidade, e["ibge"])
             if cc:
                 ct, totc, errc = contratos(cc, ate)
-                lic, err_lic = contratacoes(cc, ate) if not errc else ([], errc)
-                if err_lic:  # falha de leitura não apaga a lista anterior
+                if sem_contratacoes:
+                    # rodízio só de contratos: contratações guardadas são preservadas como estão
                     lic = (anterior.get("camara") or {}).get("contratacoes") or []
+                    err_lic = (anterior.get("camara") or {}).get("erroContratacoes")
+                else:
+                    lic, err_lic = contratacoes(cc, ate) if not errc else ([], errc)
+                    if err_lic:  # falha de leitura não apaga a lista anterior
+                        lic = (anterior.get("camara") or {}).get("contratacoes") or []
                 r["camara"] = {**bloco_contratos(cc, ct, totc, errc, anterior.get("camara")), "nomeNoPncp": nome,
                                "contratacoes": lic, "erroContratacoes": err_lic}
             else:
                 r["camara"] = {"cnpj": None, "motivo": motivo_cc or "a câmara não foi encontrada no PNCP com o nome confirmado"}
-        out[e["ibge"]] = r
-        json.dump({"geradoEm": hoje().isoformat(), "fonte": "Portal Nacional de Contratações Públicas (PNCP), API de consulta", "desde": DESDE,
-                   "municipios": dict(sorted(out.items()))}, open(SAIDA, "w", encoding="utf-8"), ensure_ascii=False, indent=1)  # salva a cada cidade
+        with trava:
+            out[e["ibge"]] = r
+            gravar()  # salva a cada cidade
         print(f"  {cidade}: prefeitura {tot} contratos{' (' + err + ')' if err else ''}; câmara {((r.get('camara') or {}).get('totalContratos'))}", flush=True)
-    json.dump({"geradoEm": hoje().isoformat(), "fonte": "Portal Nacional de Contratações Públicas (PNCP), API de consulta", "desde": DESDE,
-               "municipios": dict(sorted(out.items()))}, open(SAIDA, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
+    if paralelo > 1:
+        with ThreadPoolExecutor(max_workers=paralelo) as ex:
+            list(ex.map(uma_cidade, entes))
+    else:
+        for e in entes:
+            uma_cidade(e)
+    gravar()
     print(f"✅ PNCP: {len(out)} municípios")
+    print(pncp_limite.resumo())
     if "--log" in args:
         txt = json.dumps({k: out[k] for k in out if not so or sa(out[k]["cidade"]) in so}, ensure_ascii=False)
         for i in range(0, len(txt), 3000):  # em pedaços: o log do Actions descarta linha muito longa
