@@ -1,5 +1,5 @@
 {
- "_doc": "Portais Quality Sistemas (web.qualitysistemas.com.br) com a entidade confirmada pelo nome, cidade e UF que a própria API devolve (/api/v1/despesas/<slug>), em 14/12/2026. A API exige a sessão pública da página do portal (sem login). Coleta de câmara ligada em Terenos, Antônio João, Bandeirantes, Camapuã, Caracol, Figueirão, Ladário, Rio Negro, Rochedo, Nioaque e Corguinho. Em 14/12/2026 à noite o dono aprovou publicar folha e contratos das câmaras cuja pesquisa de despesas devolve 0 empenhos de 2026, com as despesas \"não verificado\" e o motivo: Angélica, Aparecida do Taboado, Dois Irmãos do Buriti, Miranda e Porto Murtinho (entidade, cidade e UF=MS conferidos na API na mesma data; folha e contratos respondem nas cinco).",
+ "_doc": "Portais Quality Sistemas (web.qualitysistemas.com.br) com a entidade confirmada pelo nome, cidade e UF que a própria API devolve (/api/v1/despesas/<slug>), em 14/12/2026. A API exige a sessão pública da página do portal (sem login). Coleta de câmara ligada em Terenos, Antônio João, Bandeirantes, Camapuã, Caracol, Figueirão, Ladário, Rio Negro, Rochedo, Nioaque e Corguinho. Em 14/12/2026 à noite o dono aprovou publicar folha e contratos das câmaras cuja pesquisa de despesas devolve 0 empenhos de 2026, com as despesas \"não verificado\" e o motivo: Angélica, Aparecida do Taboado, Dois Irmãos do Buriti, Miranda e Porto Murtinho (entidade, cidade e UF=MS conferidos na API na mesma data; folha e contratos respondem nas cinco). Inocência: o dono apontou em 14/12/2026 que a câmara está no ar e a transparência é Quality (o registro antigo dizia Fiorilli); entidade confirmada na API pelo nome/cidade/UF=MS, despesas 0 empenhos, folha e contratos vivos — coleta ligada com despesas \"não verificado\".",
  "portais": [
   {
    "cidade": "Terenos",
@@ -233,6 +233,15 @@
    "ibge": "5006903",
    "nomeConfirmado": "CAMARA MUNICIPAL DE PORTO MURTINHO",
    "slug": "camara_municipal_de_porto_murtinho",
+   "tipo": "camara"
+  },
+  {
+   "cidade": "Inocência",
+   "coletar": true,
+   "ibge": "5004403",
+   "idEntidade": 289,
+   "nomeConfirmado": "CAMARA MUNICIPAL DE INOCENCIA",
+   "slug": "camara_municipal_de_inocencia",
    "tipo": "camara"
   }
  ]
