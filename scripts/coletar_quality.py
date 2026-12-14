@@ -107,8 +107,21 @@ def coletar_camara(cfg):
         avisos.append(f"a fonte só publica empenhos até {meses[-1]}/{ANO} nesta coleta "
                       "(meses seguintes sem empenho na consulta de despesas)")
 
-    # cache da coleta anterior: natureza/histórico de empenho já detalhado não é pedido de novo
-    # (o detalhe é lento no servidor; na coleta diária só os empenhos novos custam chamada)
+    # natureza de cada empenho: a pesquisa filtrada por elemento diz o elemento de todos;
+    # o detalhe (lento no servidor) só é pedido para os elementos cuja natureza varia
+    # (13 obrigações patronais: 3.1.90.13 × 3.1.91.13; 92/94 exercícios anteriores) e para
+    # uma amostra de cada outro elemento, que fixa a natureza completa daquele elemento.
+    opcoes = q.get(f"despesas/{slug}/pesquisa/opcoes", ano=ANO, unidadeGestora=ug)
+    elemento_de = {}
+    for op in opcoes.get("elemento") or []:
+        try:
+            regs_el = q.get(f"despesas/{slug}/pesquisa", unidadeGestora=ug,
+                            dataInicial=f"{ANO}0101", dataFinal=f"{ANO}1231", elemento=op["codigo"])
+        except Exception:
+            regs_el = []
+        for r in regs_el if isinstance(regs_el, list) else []:
+            elemento_de[str(r.get("numeroEmpenho"))] = str(op["codigo"]).zfill(2)
+
     ant_desp = {str(x.get("empenho")): x
                 for x in (anterior("camara", cidade).get("despesasInstitucionais") or {}).get("despesas") or []
                 if x.get("natureza")}
@@ -126,17 +139,35 @@ def coletar_camara(cfg):
         except Exception:
             return {}
 
+    precisa_detalhe, amostras = [], {}
+    for i, r in enumerate(regs):
+        el = elemento_de.get(str(r.get("numeroEmpenho")))
+        if el in ("13", "92", "94") or el is None:
+            precisa_detalhe.append(i)
+        elif el not in amostras:
+            amostras[el] = i
+            precisa_detalhe.append(i)
+    detalhes = {}
     with ThreadPoolExecutor(max_workers=4) as ex:
-        detalhes = list(ex.map(detalhe, regs))
-    # o servidor derruba parte das chamadas em paralelo: repete em série, com pausa, as que falharam
+        for i, d in zip(precisa_detalhe, ex.map(detalhe, [regs[i] for i in precisa_detalhe])):
+            detalhes[i] = d
     import time
     for rodada in range(2):
-        faltam = [i for i, d in enumerate(detalhes) if not d.get("naturezaDespesa")]
+        faltam = [i for i in precisa_detalhe if not detalhes[i].get("naturezaDespesa")]
         if not faltam:
             break
         time.sleep(5 * (rodada + 1))
         for i in faltam:
             detalhes[i] = detalhe(regs[i])
+    natureza_do_elemento = {}
+    for el, i in amostras.items():
+        nat = natureza6(detalhes[i].get("naturezaDespesa"))
+        if nat:
+            natureza_do_elemento[el] = nat
+    detalhes = [detalhes.get(i) or
+                {"naturezaDespesa": (lambda n: f"{n[0]}.{n[1]}.{n[2:4]}.{n[4:6]}.00.00" if n else None)(
+                    natureza_do_elemento.get(elemento_de.get(str(r.get("numeroEmpenho")))))}
+                for i, r in enumerate(regs)]
     despesas, sem_natureza = [], 0
     for r, d in zip(regs, detalhes):
         nat = natureza6(d.get("naturezaDespesa"))
