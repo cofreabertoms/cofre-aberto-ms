@@ -1,5 +1,5 @@
 {
- "geradoEm": "2026-12-14T12:54:29",
+ "geradoEm": "2026-12-14T13:37:21",
  "metodo": "MSC orçamentária (SICONFI): empenhado acumulado por natureza de despesa (6 dígitos) até o último mês entregue, contra a soma dos empenhos do portal emitidos até o mesmo mês",
  "entidades": {
   "prefeitura:agua-clara": {
@@ -3998,6 +3998,200 @@
    "naturezasConferidas": 11,
    "naturezasDivergentes": 4,
    "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5002407&an_referencia=2026&me_referencia=10&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
+  },
+  "prefeitura:camapua": {
+   "cidade": "Camapuã",
+   "tipo": "prefeitura",
+   "ibge": "5002605",
+   "coletaDoSite": "2026-12-14T13:33:27",
+   "resultado": "diverge",
+   "mesReferencia": "10/2026",
+   "totalSite": 108277216.26,
+   "totalSiconfi": 113346773.62,
+   "diferencaTotal": -5069557.36,
+   "entidadesSomadas": [
+    "PREFEITURA MUNICIPAL DE CAMAPUÃ",
+    "Fundos e demais entidades do Executivo (entidades do portal)"
+   ],
+   "naturezas": [
+    {
+     "natureza": "319011",
+     "site": 44860408.32,
+     "siconfi": 44860408.32,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319013",
+     "site": 1633294.61,
+     "siconfi": 3377540.13,
+     "diferenca": -1744245.52
+    },
+    {
+     "natureza": "319016",
+     "site": 20422.14,
+     "siconfi": 20422.14,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319091",
+     "site": 0,
+     "siconfi": 1141499.88,
+     "diferenca": -1141499.88
+    },
+    {
+     "natureza": "319113",
+     "site": 2901480.42,
+     "siconfi": 4349206.92,
+     "diferenca": -1447726.5
+    },
+    {
+     "natureza": "335041",
+     "site": 114455.0,
+     "siconfi": 115484.0,
+     "diferenca": -1029.0
+    },
+    {
+     "natureza": "335043",
+     "site": 5706606.78,
+     "siconfi": 5731606.78,
+     "diferenca": -25000.0
+    },
+    {
+     "natureza": "337100",
+     "site": 0,
+     "siconfi": 57600.0,
+     "diferenca": -57600.0
+    },
+    {
+     "natureza": "337170",
+     "site": 57600.0,
+     "siconfi": 0,
+     "diferenca": 57600.0
+    },
+    {
+     "natureza": "337239",
+     "site": 0,
+     "siconfi": 105910.8,
+     "diferenca": -105910.8
+    },
+    {
+     "natureza": "339014",
+     "site": 751708.72,
+     "siconfi": 751708.72,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339030",
+     "site": 15614248.52,
+     "siconfi": 15957561.15,
+     "diferenca": -343312.63
+    },
+    {
+     "natureza": "339031",
+     "site": 141000.0,
+     "siconfi": 141000.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339032",
+     "site": 2660794.04,
+     "siconfi": 2777047.05,
+     "diferenca": -116253.01
+    },
+    {
+     "natureza": "339035",
+     "site": 1895104.25,
+     "siconfi": 1895104.26,
+     "diferenca": -0.01
+    },
+    {
+     "natureza": "339036",
+     "site": 1057313.5,
+     "siconfi": 1078977.4,
+     "diferenca": -21663.9
+    },
+    {
+     "natureza": "339039",
+     "site": 15635401.67,
+     "siconfi": 16336466.3,
+     "diferenca": -701064.63
+    },
+    {
+     "natureza": "339040",
+     "site": 2720493.4,
+     "siconfi": 2938556.83,
+     "diferenca": -218063.43
+    },
+    {
+     "natureza": "339047",
+     "site": 948000.0,
+     "siconfi": 948000.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339048",
+     "site": 0,
+     "siconfi": 227636.13,
+     "diferenca": -227636.13
+    },
+    {
+     "natureza": "339091",
+     "site": 2538629.87,
+     "siconfi": 1492128.5,
+     "diferenca": 1046501.37
+    },
+    {
+     "natureza": "339092",
+     "site": 5300.0,
+     "siconfi": 5300.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339093",
+     "site": 787045.75,
+     "siconfi": 366643.21,
+     "diferenca": 420402.54
+    },
+    {
+     "natureza": "339197",
+     "site": 3801000.0,
+     "siconfi": 3801000.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449030",
+     "site": 0,
+     "siconfi": 22400.0,
+     "diferenca": -22400.0
+    },
+    {
+     "natureza": "449051",
+     "site": 2263469.99,
+     "siconfi": 2263470.0,
+     "diferenca": -0.01
+    },
+    {
+     "natureza": "449052",
+     "site": 1913439.28,
+     "siconfi": 1913692.56,
+     "diferenca": -253.28
+    },
+    {
+     "natureza": "449093",
+     "site": 0,
+     "siconfi": 420402.54,
+     "diferenca": -420402.54
+    },
+    {
+     "natureza": "469071",
+     "site": 250000.0,
+     "siconfi": 250000.0,
+     "diferenca": 0.0
+    }
+   ],
+   "naturezasConferidas": 8,
+   "naturezasDivergentes": 21,
+   "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5002605&an_referencia=2026&me_referencia=10&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
   },
   "prefeitura:cassilandia": {
    "cidade": "Cassilândia",
@@ -9251,6 +9445,236 @@
    "naturezasConferidas": 9,
    "naturezasDivergentes": 2,
    "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5005004&an_referencia=2026&me_referencia=10&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
+  },
+  "prefeitura:ladario": {
+   "cidade": "Ladário",
+   "tipo": "prefeitura",
+   "ibge": "5005202",
+   "coletaDoSite": "2026-12-14T13:32:39",
+   "resultado": "diverge",
+   "mesReferencia": "10/2026",
+   "totalSite": 136759631.74,
+   "totalSiconfi": 142318757.18,
+   "diferencaTotal": -5559125.44,
+   "entidadesSomadas": [
+    "MUNICIPIO DE LADARIO",
+    "Fundos e demais entidades do Executivo (entidades do portal)"
+   ],
+   "naturezas": [
+    {
+     "natureza": "319003",
+     "site": 98102.84,
+     "siconfi": 98102.84,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319004",
+     "site": 10776265.48,
+     "siconfi": 10642652.45,
+     "diferenca": 133613.03
+    },
+    {
+     "natureza": "319011",
+     "site": 41330682.35,
+     "siconfi": 41321559.77,
+     "diferenca": 9122.58
+    },
+    {
+     "natureza": "319013",
+     "site": 1189906.03,
+     "siconfi": 3179762.81,
+     "diferenca": -1989856.78
+    },
+    {
+     "natureza": "319092",
+     "site": 309362.17,
+     "siconfi": 311162.17,
+     "diferenca": -1800.0
+    },
+    {
+     "natureza": "319094",
+     "site": 480623.79,
+     "siconfi": 480623.79,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319096",
+     "site": 461256.24,
+     "siconfi": 461256.24,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319113",
+     "site": 3571702.69,
+     "siconfi": 3829330.28,
+     "diferenca": -257627.59
+    },
+    {
+     "natureza": "329021",
+     "site": 1981330.47,
+     "siconfi": 1981330.44,
+     "diferenca": 0.03
+    },
+    {
+     "natureza": "335043",
+     "site": 545323.08,
+     "siconfi": 545323.08,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "337041",
+     "site": 120000.0,
+     "siconfi": 120000.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339008",
+     "site": 405.24,
+     "siconfi": 472.78,
+     "diferenca": -67.54
+    },
+    {
+     "natureza": "339014",
+     "site": 667375.0,
+     "siconfi": 667375.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339030",
+     "site": 4606953.6,
+     "siconfi": 4772233.92,
+     "diferenca": -165280.32
+    },
+    {
+     "natureza": "339031",
+     "site": 19300.0,
+     "siconfi": 19300.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339032",
+     "site": 3479360.68,
+     "siconfi": 3479360.68,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339033",
+     "site": 428000.77,
+     "siconfi": 445031.38,
+     "diferenca": -17030.61
+    },
+    {
+     "natureza": "339035",
+     "site": 1440960.26,
+     "siconfi": 1563599.3,
+     "diferenca": -122639.04
+    },
+    {
+     "natureza": "339036",
+     "site": 2832127.45,
+     "siconfi": 2914522.24,
+     "diferenca": -82394.79
+    },
+    {
+     "natureza": "339039",
+     "site": 25634655.61,
+     "siconfi": 26746791.08,
+     "diferenca": -1112135.47
+    },
+    {
+     "natureza": "339040",
+     "site": 2346264.97,
+     "siconfi": 3080016.9,
+     "diferenca": -733751.93
+    },
+    {
+     "natureza": "339046",
+     "site": 9760.27,
+     "siconfi": 9760.27,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339047",
+     "site": 1527331.99,
+     "siconfi": 1529240.15,
+     "diferenca": -1908.16
+    },
+    {
+     "natureza": "339048",
+     "site": 0,
+     "siconfi": 974133.03,
+     "diferenca": -974133.03
+    },
+    {
+     "natureza": "339091",
+     "site": 489937.76,
+     "siconfi": 489937.75,
+     "diferenca": 0.01
+    },
+    {
+     "natureza": "339092",
+     "site": 71260.04,
+     "siconfi": 69460.04,
+     "diferenca": 1800.0
+    },
+    {
+     "natureza": "339093",
+     "site": 515797.2,
+     "siconfi": 482896.71,
+     "diferenca": 32900.49
+    },
+    {
+     "natureza": "339197",
+     "site": 3348511.48,
+     "siconfi": 3348511.43,
+     "diferenca": 0.05
+    },
+    {
+     "natureza": "449039",
+     "site": 0,
+     "siconfi": 239.03,
+     "diferenca": -239.03
+    },
+    {
+     "natureza": "449051",
+     "site": 16024360.77,
+     "siconfi": 16167897.17,
+     "diferenca": -143536.4
+    },
+    {
+     "natureza": "449052",
+     "site": 10912421.13,
+     "siconfi": 10958323.36,
+     "diferenca": -45902.23
+    },
+    {
+     "natureza": "449093",
+     "site": 0,
+     "siconfi": 32900.49,
+     "diferenca": -32900.49
+    },
+    {
+     "natureza": "469071",
+     "site": 0,
+     "siconfi": 258774.23,
+     "diferenca": -258774.23
+    },
+    {
+     "natureza": "469100",
+     "site": 0,
+     "siconfi": 1336876.37,
+     "diferenca": -1336876.37
+    },
+    {
+     "natureza": "469171",
+     "site": 1540292.38,
+     "siconfi": 0,
+     "diferenca": 1540292.38
+    }
+   ],
+   "naturezasConferidas": 9,
+   "naturezasDivergentes": 26,
+   "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5005202&an_referencia=2026&me_referencia=10&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
   },
   "prefeitura:laguna-carapa": {
    "cidade": "Laguna Carapã",
