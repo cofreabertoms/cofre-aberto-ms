@@ -54,6 +54,13 @@ Quem implementa é o Muse, não o Claude Code.
   do interior detalhadas, 34 câmaras detalhadas. SICONFI diverge nas 9 (visível).
 - Betha restante: só a Câmara de Rio Verde de Mato Grosso, sem dados coletáveis no portal.
 
+## Piloto Quality publicado em 14/12/2026 (Bloco 3)
+
+- Câmaras de Terenos e Antônio João coletadas e ligadas na coleta diária (36 câmaras detalhadas).
+  Rotas reais da API Quality descobertas no bundle público; sessão pública obrigatória.
+- Miranda confirmada mas pesquisa de despesas devolveu 0 empenhos em 14/12/2026 — conferir de novo
+  antes de ligar. Demais Quality (câmaras e 11 prefeituras) depois do piloto conferir.
+
 ## O que já foi destravado em 14/12/2026
 
 - **Betha sem navegador:** o token anônimo do portal público é pedido direto ao OAuth público da Betha

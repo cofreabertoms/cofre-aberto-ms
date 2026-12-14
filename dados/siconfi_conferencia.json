@@ -1,5 +1,5 @@
 {
- "geradoEm": "2026-12-14T11:02:59",
+ "geradoEm": "2026-12-14T11:47:14",
  "metodo": "MSC orçamentária (SICONFI): empenhado acumulado por natureza de despesa (6 dígitos) até o último mês entregue, contra a soma dos empenhos do portal emitidos até o mesmo mês",
  "entidades": {
   "camara:agua-clara": {
@@ -189,6 +189,88 @@
    "naturezasConferidas": 9,
    "naturezasDivergentes": 4,
    "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5000609&an_referencia=2026&me_referencia=10&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
+  },
+  "camara:antonio-joao": {
+   "cidade": "Antônio João",
+   "tipo": "camara",
+   "ibge": "5000906",
+   "coletaDoSite": "2026-12-14T11:46:54",
+   "resultado": "diverge",
+   "mesReferencia": "10/2026",
+   "totalSite": 3682963.79,
+   "totalSiconfi": 3686853.79,
+   "diferencaTotal": -3890.0,
+   "naturezas": [
+    {
+     "natureza": "319011",
+     "site": 1891061.1,
+     "siconfi": 1891061.1,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319013",
+     "site": 240764.12,
+     "siconfi": 244654.12,
+     "diferenca": -3890.0
+    },
+    {
+     "natureza": "319113",
+     "site": 84187.84,
+     "siconfi": 84187.84,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339014",
+     "site": 88632.16,
+     "siconfi": 88632.16,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339030",
+     "site": 61441.58,
+     "siconfi": 61441.58,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339035",
+     "site": 684679.74,
+     "siconfi": 684679.74,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339039",
+     "site": 101074.88,
+     "siconfi": 101074.88,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339040",
+     "site": 232411.51,
+     "siconfi": 232411.51,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449052",
+     "site": 2193.9,
+     "siconfi": 2193.9,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "469171",
+     "site": 296516.96,
+     "siconfi": 0,
+     "diferenca": 296516.96
+    },
+    {
+     "natureza": "469571",
+     "site": 0,
+     "siconfi": 296516.96,
+     "diferenca": -296516.96
+    }
+   ],
+   "naturezasConferidas": 8,
+   "naturezasDivergentes": 3,
+   "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5000906&an_referencia=2026&me_referencia=10&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
   },
   "camara:aquidauana": {
    "cidade": "Aquidauana",
@@ -2837,6 +2919,88 @@
    "coletaDoSite": "2026-10-27T16:54:56",
    "resultado": "nao_verificado",
    "motivo": "a coleta desta câmara ainda não tem a natureza de despesa de cada empenho"
+  },
+  "camara:terenos": {
+   "cidade": "Terenos",
+   "tipo": "camara",
+   "ibge": "5008008",
+   "coletaDoSite": "2026-12-14T11:47:13",
+   "resultado": "diverge",
+   "mesReferencia": "10/2026",
+   "totalSite": 6417598.43,
+   "totalSiconfi": 6444126.34,
+   "diferencaTotal": -26527.91,
+   "naturezas": [
+    {
+     "natureza": "319011",
+     "site": 2164604.22,
+     "siconfi": 2164604.22,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319013",
+     "site": 384904.63,
+     "siconfi": 384904.63,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "335041",
+     "site": 4312.0,
+     "siconfi": 4312.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339014",
+     "site": 17550.0,
+     "siconfi": 17550.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339030",
+     "site": 125766.7,
+     "siconfi": 125766.7,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339035",
+     "site": 1157124.0,
+     "siconfi": 1169124.0,
+     "diferenca": -12000.0
+    },
+    {
+     "natureza": "339036",
+     "site": 21800.0,
+     "siconfi": 21800.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339039",
+     "site": 1925985.45,
+     "siconfi": 1940513.36,
+     "diferenca": -14527.91
+    },
+    {
+     "natureza": "339040",
+     "site": 174251.02,
+     "siconfi": 174251.02,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339093",
+     "site": 434522.4,
+     "siconfi": 434522.4,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449052",
+     "site": 6778.01,
+     "siconfi": 6778.01,
+     "diferenca": 0.0
+    }
+   ],
+   "naturezasConferidas": 9,
+   "naturezasDivergentes": 2,
+   "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5008008&an_referencia=2026&me_referencia=10&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
   },
   "camara:tres-lagoas": {
    "cidade": "Três Lagoas",

@@ -1,0 +1,342 @@
+#!/usr/bin/env python3
+"""Cofre Aberto MS — coletor Quality Sistemas (câmaras; expansão do interior, 14/12/2026).
+
+API pública em web.qualitysistemas.com.br/api/v1, com a sessão pública da página do portal
+(sem login; sem a visita prévia a API devolve 403). Entidade confirmada pelo nome, cidade e
+UF que a própria API devolve antes de qualquer leitura. Só dados públicos.
+
+Câmara: empenhos do ano um a um (pesquisa) + natureza completa no detalhe de cada empenho,
+folha do mês mais recente completo (subsídio de vereador; demais só em totais por cargo),
+diárias por vereador confirmado pelo TSE 2024 (demais somadas sem nome) e contratos do ano
+filtrados pela unidade gestora da câmara. CPF vem completo na pesquisa de despesas: é
+filtrado/mascarado na coleta, antes de gravar, como no Fiorilli e no Betha.
+
+Uso: python3 scripts/coletar_quality.py camara "Terenos" [...]
+"""
+import json, re, sys
+from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+import requests
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import coletar_betha as cb  # noqa: E402  (limpeza de CPF/nomes, trava TSE, gravação no mesmo esquema)
+import vereadores_tse as vtse  # noqa: E402
+from coletar_betha import (ANO, ELEMENTO, ELEMENTOS_SEM_DESCRICAO, MESES, _agora_local_cg,  # noqa: E402
+                           anterior, documento, entidade_e_camara, gravar, limpa_nome, limpa_texto,
+                           log, norm, valor)
+
+ROOT = Path(__file__).resolve().parent.parent
+CONFIG = ROOT / "config" / "quality_portais.json"
+BASE = "https://web.qualitysistemas.com.br"
+
+
+class Quality:
+    def __init__(self, slug):
+        self.slug = slug
+        self._local = __import__("threading").local()
+
+    @property
+    def s(self):
+        # uma sessão pública por thread (o detalhe de cada empenho vai em paralelo)
+        if not hasattr(self._local, "sessao"):
+            s = requests.Session()
+            s.headers["User-Agent"] = "Mozilla/5.0 (CofreAbertoMS)"
+            # sessão pública da página do portal (sem login); sem isso a API devolve 403
+            s.get(f"{BASE}/portal/transparencia_publica/{self.slug}", timeout=30)
+            self._local.sessao = s
+        return self._local.sessao
+
+    def get(self, rota, **params):
+        r = self.s.get(f"{BASE}/api/v1/{rota}", params=params or None, timeout=60)
+        r.raise_for_status()
+        return r.json()
+
+
+def portais(tipo=None, cidade=None):
+    cfg = json.load(open(CONFIG, encoding="utf-8"))["portais"]
+    return [p for p in cfg if (not tipo or p["tipo"] == tipo)
+            and (not cidade or norm(p["cidade"]) == norm(cidade))]
+
+
+def abrir(cfg):
+    """Trava de entidade: nome, cidade e UF da API têm de ser os do cadastro confirmado."""
+    q = Quality(cfg["slug"])
+    base = q.get(f"despesas/{cfg['slug']}")
+    ent = base.get("entidade") or {}
+    if norm(ent.get("cidade")) != norm(cfg["cidade"]) or (ent.get("uf") or "") != "MS" \
+            or not entidade_e_camara(ent.get("nome") or "", cfg["cidade"]):
+        raise ValueError(f"entidade não confirmada na API Quality: {ent.get('nome')!r} "
+                         f"({ent.get('cidade')}/{ent.get('uf')}) — nada lido")
+    ugs = [u for u in base.get("unidadesGestoras") or []
+           if entidade_e_camara(u.get("nome") or "", cfg["cidade"])]
+    if len(ugs) != 1:
+        raise ValueError(f"unidade gestora da câmara não confirmada ({len(ugs)} candidatas) — nada gravado")
+    return q, ugs[0]["codigo"]
+
+
+def natureza6(texto):
+    """'3.3.90.39.00.00 - Outros Serviços...' -> '339039'."""
+    m = re.match(r"\s*(\d)\.(\d)\.(\d{2})\.(\d{2})", texto or "")
+    return "".join(m.groups()) if m else None
+
+
+def coletar_camara(cfg):
+    cidade = cfg["cidade"]
+    log(f"Coletando Câmara Municipal de {cidade} (Quality Sistemas)…")
+    q, ug = abrir(cfg)
+    avisos, nao_verificado = [], {}
+    slug = cfg["slug"]
+
+    # empenhos do ano (pesquisa) + natureza completa no detalhe, um a um
+    regs = q.get(f"despesas/{slug}/pesquisa", unidadeGestora=ug,
+                 dataInicial=f"{ANO}0101", dataFinal=f"{ANO}1231")
+    if isinstance(regs, dict):
+        regs = regs.get("itens") or regs.get("empenhos") or []
+    if not regs:
+        raise ValueError(f"nenhum empenho de {ANO} na API Quality — nada gravado")
+    # trava de queda: fonte que regrede (Terenos perdeu set-nov/2026 durante 14/12/2026) não
+    # sobrescreve a coleta anterior mais completa
+    ant_inst = (anterior("camara", cidade).get("despesasInstitucionais") or {})
+    if ant_inst.get("totalNotas") and len(regs) < ant_inst["totalNotas"]:
+        raise ValueError(f"a fonte devolveu {len(regs)} empenhos, menos que os "
+                         f"{ant_inst['totalNotas']} da coleta anterior — dado anterior mantido")
+    meses = sorted({(r.get("data") or "")[3:5] for r in regs if r.get("data")})
+    if meses and meses[-1] < f"{_agora_local_cg().month:02d}":
+        avisos.append(f"a fonte só publica empenhos até {meses[-1]}/{ANO} nesta coleta "
+                      "(meses seguintes sem empenho na consulta de despesas)")
+
+    # cache da coleta anterior: natureza/histórico de empenho já detalhado não é pedido de novo
+    # (o detalhe é lento no servidor; na coleta diária só os empenhos novos custam chamada)
+    ant_desp = {str(x.get("empenho")): x
+                for x in (anterior("camara", cidade).get("despesasInstitucionais") or {}).get("despesas") or []
+                if x.get("natureza")}
+
+    def detalhe(r):
+        cache = ant_desp.get(str(r.get("numeroEmpenho")))
+        if cache and abs((cache.get("empenhado") or 0) - (valor(r.get("empenhado")) or 0)) < 0.005:
+            nat = cache["natureza"]
+            return {"naturezaDespesa": f"{nat[0]}.{nat[1]}.{nat[2:4]}.{nat[4:6]}.00.00",
+                    "historico": cache.get("descricao")}
+        try:
+            d = q.get(f"despesas/{slug}/empenho", empenho=r.get("numeroEmpenho"),
+                      ano=ANO, entidadeCod=ug)
+            return d if isinstance(d, dict) else {}
+        except Exception:
+            return {}
+
+    with ThreadPoolExecutor(max_workers=4) as ex:
+        detalhes = list(ex.map(detalhe, regs))
+    # o servidor derruba parte das chamadas em paralelo: repete em série, com pausa, as que falharam
+    import time
+    for rodada in range(2):
+        faltam = [i for i, d in enumerate(detalhes) if not d.get("naturezaDespesa")]
+        if not faltam:
+            break
+        time.sleep(5 * (rodada + 1))
+        for i in faltam:
+            detalhes[i] = detalhe(regs[i])
+    despesas, sem_natureza = [], 0
+    for r, d in zip(regs, detalhes):
+        nat = natureza6(d.get("naturezaDespesa"))
+        if not nat:
+            sem_natureza += 1
+        el = nat[4:6] if nat else None
+        pago, empenhado = valor(r.get("pago")), valor(r.get("empenhado"))
+        data = r.get("data") or ""
+        m = re.match(r"(\d{2})/(\d{2})/(\d{4})", data)
+        despesas.append({
+            "data": f"{m.group(3)}-{m.group(2)}-{m.group(1)}" if m else None,
+            "fornecedor": limpa_nome(r.get("credor")),
+            "cnpj": documento(r.get("cpfCnpj")),
+            "categoria": ELEMENTO.get(el, f"Elemento {el}" if el else "Outros"),
+            "valor": pago if pago else empenhado,
+            "descricao": None if el in ELEMENTOS_SEM_DESCRICAO else limpa_texto(d.get("historico")),
+            "empenho": str(r.get("numeroEmpenho") or "") or None,
+            "elemento": el, "natureza": nat, "pago": pago, "empenhado": empenhado})
+    if sem_natureza:
+        avisos.append(f"{sem_natureza} empenho(s) sem a natureza de despesa no detalhe da fonte "
+                      "(entram sem natureza, fora da conferência por natureza com o Tesouro)")
+    despesas.sort(key=lambda x: -(x.get("valor") or 0))
+    por_categoria = defaultdict(float)
+    for x in despesas:
+        por_categoria[x["categoria"]] = round(por_categoria[x["categoria"]] + (x["valor"] or 0), 2)
+    inst = {"totalGeral": round(sum(x["valor"] or 0 for x in despesas), 2),
+            "totalNotas": len(despesas), "entidadeNosRegistros": [cfg["nomeConfirmado"]],
+            "porCategoria": dict(sorted(por_categoria.items(), key=lambda kv: -kv[1])),
+            "despesas": despesas}
+
+    # folha: mês mais recente com pelo menos 5 pessoas; subsídio só de vereador, resto em totais
+    vereadores = {}
+
+    def _ver(nome):
+        return vereadores.setdefault(norm(nome), {"nome": limpa_nome(nome) or nome, "cargo": "Vereador(a)"})
+
+    folha = None
+    agora = _agora_local_cg()
+    for recuo in range(4):
+        mes = agora.month - recuo
+        if mes < 1:
+            break
+        try:
+            orgaos = q.get(f"folha-de-pagamento/{slug}/orgaos", ano=ANO, mes=mes)
+            if not orgaos:
+                continue
+            orgao = orgaos[0]["id"]
+            grupos = q.get(f"folha-de-pagamento/{slug}/cargos", ano=ANO, mes=mes, orgao=orgao)
+        except Exception as e:
+            avisos.append(f"folha da câmara: a consulta não respondeu ({type(e).__name__})")
+            break
+        pessoas = [s for g in grupos or [] for s in g.get("servidores") or []]
+        if len(pessoas) < 5:
+            continue  # mês ainda parcial na fonte (ex.: dezembro com 2 registros)
+        por_cargo = defaultdict(lambda: {"servidores": 0, "proventos": 0.0})
+        for s in pessoas:
+            cargo = (s.get("cargo") or "cargo não informado").strip().upper()
+            proventos = round(sum(valor(s.get(k)) or 0 for k in
+                                  ("salarioBase", "gratificacao", "outrosProventos", "beneficio")), 2)
+            c = por_cargo[cargo]
+            c["servidores"] += 1
+            c["proventos"] = round(c["proventos"] + proventos, 2)
+            if "VEREADOR" in cargo or "ELETIVO" in (s.get("tipoCargo") or "").upper():
+                v = _ver(s.get("nome"))
+                v["subsidioMensal"] = valor(s.get("salarioBase"))
+                v["descontos"] = valor(s.get("descontos"))
+                v["referenciaFolha"] = f"{MESES[mes - 1]}/{ANO}"
+        folha = {"competencia": f"{ANO}-{mes:02d}", "servidores": len(pessoas),
+                 "proventos": round(sum(c["proventos"] for c in por_cargo.values()), 2),
+                 "porCargo": dict(sorted(por_cargo.items(), key=lambda kv: -kv[1]["proventos"]))}
+        break
+    if not folha:
+        nao_verificado["subsidio"] = ("não verificado: a folha de pagamento da câmara não devolveu "
+                                      "servidores nas competências recentes do portal")
+
+    # diárias do ano: nome só de vereador confirmado depois da trava do TSE
+    diarias_outros = {"pessoas": 0, "diarias": 0, "total": 0.0}
+    nomes_outros = set()
+    try:
+        resp = q.get(f"diarias-e-passagens/{slug}/pesquisa", unidadeGestora=ug,
+                     dataInicial=f"{ANO}0101", dataFinal=f"{ANO}1231")
+        itens = [i for g in resp.get("grupos") or [] for i in g.get("itens") or []]
+        for i in itens:
+            nome = limpa_nome(i.get("nome"))
+            val = round((valor(i.get("valor")) or 0) - (valor(i.get("valorDevolvido")) or 0), 2)
+            periodo = i.get("periodo") or ""
+            m = re.match(r"(\d{2})/(\d{2})/(\d{4})", periodo)
+            data = f"{m.group(3)}-{m.group(2)}-{m.group(1)}" if m else None
+            if nome and vtse.situacao_tse(nome, cidade):
+                v = _ver(nome)
+                v.setdefault("diarias", []).append(
+                    {"data": data, "valor": val,
+                     "descricao": limpa_texto(f"{i.get('destino') or ''} — {i.get('justificativa') or ''}", 220)})
+                v[f"totalDiarias{ANO}"] = round(v.get(f"totalDiarias{ANO}", 0) + val, 2)
+                v[f"numDiarias{ANO}"] = v.get(f"numDiarias{ANO}", 0) + 1
+            else:  # servidor/assessor ou não confirmado: só somado, sem nome
+                diarias_outros["diarias"] += 1
+                diarias_outros["total"] = round(diarias_outros["total"] + val, 2)
+                if nome:
+                    nomes_outros.add(norm(nome))
+    except Exception as e:
+        avisos.append(f"diárias: a consulta não respondeu ({type(e).__name__})")
+    diarias_outros["pessoas"] = len(nomes_outros)
+
+    ficam, outros = vtse.separar(vereadores.values(), cidade, ANO)
+    if outros is None:
+        avisos.append("município sem lista do TSE 2024 — vereadores não conferidos")
+        outros = {"pessoas": 0, "diarias": 0, "total": 0.0, "nomes": [], "juntados": []}
+    else:
+        for n in outros.pop("nomes"):
+            log(f"  ℹ️ {cidade}: {n} não confirmado(a) pelo TSE 2024 nem com mandato encerrado "
+                f"registrado — não entra como vereador")
+        outros.pop("juntados", None)
+    diarias_nao_ver = {"pessoas": diarias_outros["pessoas"] + outros.get("pessoas", 0),
+                       "diarias": diarias_outros["diarias"] + outros.get("diarias", 0),
+                       "total": round(diarias_outros["total"] + outros.get("total", 0), 2)}
+    for v in ficam:
+        if v.get("diarias"):
+            v["diarias"].sort(key=lambda x: x.get("data") or "", reverse=True)
+    lista_ver = sorted(ficam, key=lambda v: v["nome"])
+
+    import camaras_verba as cvb
+    dados_tmp = {"vereadores": lista_ver, "despesasInstitucionais": inst}
+    if cvb.verba_por_vereador(dados_tmp):
+        nao_verificado["notasFiscais"] = "não verificado: " + cvb.TEXTO_NOTAS
+    else:
+        nao_verificado["verbaIndenizatoria"] = cvb.TEXTO_SEM
+        nao_verificado["notasFiscais"] = "não verificado: " + cvb.TEXTO_NOTAS_SEM_VERBA
+
+    # contratos do ano, só os da unidade gestora da câmara (sem fiscal, servidor comum)
+    contr = None
+    try:
+        resp = q.get(f"contratos/{slug}/{ANO}", mes=0, tipo=1)
+        todos = resp.get("contratos") or []
+        da_camara = [c for c in todos if str(c.get("entidadeCodigo")) == str(ug)]
+        if da_camara:
+            lista = []
+            for c in da_camara:
+                vig = c.get("vigencia") or ""
+                m = re.match(r"(\d{2})/(\d{2})/(\d{4})", vig)
+                lista.append({"numero": c.get("contrato"),
+                              "assinatura": f"{m.group(3)}-{m.group(2)}-{m.group(1)}" if m else None,
+                              "contratado": limpa_nome(c.get("fornecedor")),
+                              "documento": documento(c.get("cpfCnpj")),
+                              "objeto": limpa_texto(c.get("objeto"), 220),
+                              "valorFinal": valor(c.get("valor")), "situacao": c.get("tipo")})
+            lista.sort(key=lambda x: x.get("assinatura") or "", reverse=True)
+            contr = {"ano": ANO, "quantidade": len(lista), "totalFonte": len(todos), "lista": lista}
+        elif todos:
+            nao_verificado["contratos"] = (
+                "não verificado: a lista de contratos do portal não traz nenhum contrato da unidade "
+                "gestora da câmara (traz contratos de outras unidades); os contratos da câmara não "
+                "são publicados separadamente nesta consulta")
+    except Exception as e:
+        avisos.append(f"contratos: a consulta não respondeu ({type(e).__name__})")
+
+    ant = anterior("camara", cidade)
+    agora_s = _agora_local_cg().strftime("%Y-%m-%dT%H:%M:%S")
+    dados = {"cidade": cidade, "ibge": str(cfg["ibge"]), "ultimaAtualizacao": agora_s,
+             "sistema": "Quality Sistemas",
+             "fonte": f"Portal de transparência da câmara (Quality Sistemas) — {agora_s[:10]}",
+             "portalOficial": ant.get("portalOficial") or f"{BASE}/portal/transparencia_publica/{slug}",
+             "portalTransparencia": f"{BASE}/portal/transparencia_publica/{slug}",
+             "temDadosFinanceiros": True,
+             "totalVereadores": len([v for v in lista_ver if not v.get("exVereador")]),
+             "vereadores": lista_ver, "despesasInstitucionais": inst,
+             "naoVerificado": nao_verificado, "avisos": avisos}
+    if folha:
+        dados["folhaCamara"] = folha
+    if contr:
+        dados["contratos"] = contr
+    if diarias_nao_ver["diarias"]:
+        dados["diariasNaoVereadores"] = diarias_nao_ver
+    cad = {norm(v.get("nomeCompleto") or v.get("nome")): v for v in ant.get("vereadores") or []}
+    cad.update({norm(v.get("nome")): v for v in ant.get("vereadores") or []})
+    for v in lista_ver:
+        c = cad.get(norm(v["nome"]))
+        if c:
+            for k in ("partido", "foto", "urlPerfil", "email", "telefone", "nomeCompleto"):
+                if c.get(k) and not v.get(k):
+                    v[k] = c[k]
+    gravar("camara", cidade, dados)
+    log(f"  {cidade}: {len(lista_ver)} vereadores, {len(despesas)} empenhos, "
+        f"{(contr or {}).get('quantidade', 0)} contratos")
+    return dados
+
+
+def coletar(tipo, cidade):
+    cfgs = portais(tipo, cidade)
+    if not cfgs:
+        raise ValueError(f"portal Quality não confirmado para {tipo} de {cidade}")
+    if tipo != "camara":
+        raise ValueError("coletor Quality de prefeitura ainda não implementado")
+    return coletar_camara(cfgs[0])
+
+
+if __name__ == "__main__":
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    if len(args) < 2:
+        print(__doc__)
+        sys.exit(2)
+    for cidade in args[1:]:
+        coletar(args[0], cidade)

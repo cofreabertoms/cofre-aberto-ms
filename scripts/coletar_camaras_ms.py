@@ -59,8 +59,12 @@ def _trabalho(cfg, fila):
 def _trabalho_betha(cfg, fila):
     """Câmara Betha Cloud (14/12/2026, piloto Dourados): mesmo status/regra de fonte fora do ar."""
     try:
-        import coletar_betha as cb
-        d = cb.coletar_camara(cfg)
+        if cfg.get("sistema") == "Quality Sistemas":
+            import coletar_quality as cq
+            d = cq.coletar_camara(cfg)
+        else:
+            import coletar_betha as cb
+            d = cb.coletar_camara(cfg)
         inst = d.get("despesasInstitucionais") or {}
         fila.put({"status": "ok", "vereadores": len(d.get("vereadores") or []),
                   "diarias": sum(len(v.get("diarias") or []) for v in d.get("vereadores") or []),
@@ -68,7 +72,7 @@ def _trabalho_betha(cfg, fila):
                   "subsidio": "subsidio" not in (d.get("naoVerificado") or {})})
     except Exception as e:
         fila.put({"status": "sem_resposta",
-                  "motivo": f"o portal Betha não devolveu dados nesta coleta ({type(e).__name__}: {str(e)[:140]}); o dado anterior foi mantido"})
+                  "motivo": f"o portal {cfg.get('sistema') or 'Betha Cloud'} não devolveu dados nesta coleta ({type(e).__name__}: {str(e)[:140]}); o dado anterior foi mantido"})
 
 
 def coletar_betha(cfg):
@@ -88,7 +92,7 @@ def coletar_betha(cfg):
 
 
 def coletar(cfg):
-    if cfg.get("sistema") == "Betha Cloud":
+    if cfg.get("sistema") in ("Betha Cloud", "Quality Sistemas"):
         return coletar_betha(cfg)
     fila = mp.Queue()
     p = mp.Process(target=_trabalho, args=(cfg, fila), daemon=True)
@@ -184,20 +188,23 @@ def main():
             reg.update(situacao=sit, semRespostaDesde=desde, diasSemResposta=dias)
         out[sl] = reg
         cd.log(f"Câmara de {cfg['cidade']}: {r['status']} — {r['motivo']}")
-    # Betha Cloud: só os portais com "coletar": true em config/betha_portais.json (piloto Dourados, 14/12/2026;
-    # as demais câmaras Betha entram em levas). Mesmo status e mesma regra de fonte fora do ar das Fiorilli.
-    try:
-        betha = [c for c in json.load(open(cd.ROOT / "config" / "betha_portais.json", encoding="utf-8"))["portais"]
-                 if c["tipo"] == "camara" and c.get("coletar")]
-    except Exception:
-        betha = []
-    for cfg in betha:
+    # Betha Cloud e Quality Sistemas: só os portais com "coletar": true nas configs (14/12/2026).
+    # Mesmo status e mesma regra de fonte fora do ar das Fiorilli.
+    extras = []
+    for arq, sistema in (("betha_portais.json", "Betha Cloud"), ("quality_portais.json", "Quality Sistemas")):
+        try:
+            extras += [{**c, "sistema": sistema}
+                       for c in json.load(open(cd.ROOT / "config" / arq, encoding="utf-8"))["portais"]
+                       if c["tipo"] == "camara" and c.get("coletar")]
+        except Exception:
+            pass
+    for cfg in extras:
         sl = cd._slug(cfg["cidade"])
         a = ant.get(sl) or {}
-        cd.log(f"Câmara de {cfg['cidade']} (Betha Cloud, até {TEMPO_MAX} s)…")
-        r = coletar({**cfg, "sistema": "Betha Cloud"})
+        cd.log(f"Câmara de {cfg['cidade']} ({cfg['sistema']}, até {TEMPO_MAX} s)…")
+        r = coletar(cfg)
         ok = r["status"] == "ok"
-        reg = {"cidade": cfg["cidade"], "sistema": "Betha Cloud", "ultimaTentativa": agora, **r,
+        reg = {"cidade": cfg["cidade"], "sistema": cfg["sistema"], "ultimaTentativa": agora, **r,
                "ultimaColetaOk": agora if ok else (a.get("ultimaColetaOk") or desde_ultima_ok(sl, ant))}
         if ok:
             reg.update(situacao="no_ar", semRespostaDesde=None)
@@ -212,7 +219,7 @@ def main():
     n_ok = sum(1 for v in out.values() if v["status"] == "ok")
     if cd.FIORILLI_CAMARAS and not n_ok:  # nenhuma câmara respondeu: aí sim é falha da base (não é uma câmara sem resposta)
         print("❌ nenhuma câmara Fiorilli respondeu nesta coleta — a coleta da base falhou; dados anteriores mantidos")
-    print(f"✅ câmaras do interior: {n_ok} coletadas de {len(out)} acompanhadas (Fiorilli + Betha); {len(cd.FIORILLI_FORA_DO_AR)} fora do ar testadas")
+    print(f"✅ câmaras do interior: {n_ok} coletadas de {len(out)} acompanhadas (Fiorilli + Betha + Quality); {len(cd.FIORILLI_FORA_DO_AR)} fora do ar testadas")
 
 
 if __name__ == "__main__":
