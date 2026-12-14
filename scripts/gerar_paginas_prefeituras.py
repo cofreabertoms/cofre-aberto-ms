@@ -377,9 +377,19 @@ def pagina(sl, d, conf, rpps, st, analises):
     elif sit == "sem_resposta":
         blocos.append(f"<p class='aviso'><b>Sem resposta desde {desde}.</b> O portal da prefeitura não respondeu na última coleta. Se continuar "
                       "assim por 7 dias seguidos, passa a constar como fonte fora do ar. Os números abaixo são da última coleta que funcionou.</p>")
-    nv = d.get("naoVerificado") or {}
+    nv = dict(d.get("naoVerificado") or {})
+    # 14/12/2026 (Bloco 1): silêncio não é dado — contrato/licitação do portal que o coletor
+    # não traz entra como "não verificado" com o motivo (o PNCP segue no bloco de dados básicos)
+    if not ((d.get("contratos") or {}).get("lista")) and "contratos" not in nv:
+        nv["contratos"] = (f"não verificado: a coleta do portal ({d.get('sistema') or 'sistema do portal'}) não "
+                           "trouxe a lista de contratos assinados no ano nesta rodada; os contratos publicados "
+                           "no PNCP estão no bloco de dados básicos")
+    if "licitacoes" not in nv:
+        nv["licitacoes"] = ("não verificado: as licitações do portal da prefeitura não são coletadas separadamente; "
+                            "as contratações publicadas no PNCP estão no bloco de dados básicos")
     if nv:
-        rot = {"folha": "Folha de pagamento", "diarias": "Diárias", "despesas": "Despesas", "notasFiscais": "Notas fiscais"}
+        rot = {"folha": "Folha de pagamento", "diarias": "Diárias", "despesas": "Despesas", "notasFiscais": "Notas fiscais",
+               "contratos": "Contratos no portal", "licitacoes": "Licitações no portal"}
         blocos.append("<p class='aviso'><b>Não verificado</b><br>" + "<br>".join(
             f"{e(rot.get(k, k))}: {e(str(v).removeprefix('não verificado: '))}." for k, v in nv.items()) + "</p>")
     basico = bloco_basico_pref(sl)
