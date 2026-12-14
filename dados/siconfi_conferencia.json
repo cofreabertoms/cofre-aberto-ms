@@ -1,5 +1,5 @@
 {
- "geradoEm": "2026-12-14T13:44:35",
+ "geradoEm": "2026-12-14T14:44:59",
  "metodo": "MSC orçamentária (SICONFI): empenhado acumulado por natureza de despesa (6 dígitos) até o último mês entregue, contra a soma dos empenhos do portal emitidos até o mesmo mês",
  "entidades": {
   "camara:agua-clara": {
@@ -2672,6 +2672,106 @@
    "resultado": "nao_verificado",
    "mesReferencia": "10/2026",
    "motivo": "a MSC entregue ao Tesouro não traz empenho deste poder (a entidade não declarou separadamente)"
+  },
+  "camara:navirai": {
+   "cidade": "Naviraí",
+   "tipo": "camara",
+   "ibge": "5005707",
+   "coletaDoSite": "2026-12-14T13:56:48",
+   "resultado": "diverge",
+   "mesReferencia": "10/2026",
+   "totalSite": 15990072.3,
+   "totalSiconfi": 16023010.09,
+   "diferencaTotal": -32937.79,
+   "naturezas": [
+    {
+     "natureza": "319011",
+     "site": 10609232.25,
+     "siconfi": 10609232.25,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319013",
+     "site": 1499940.0,
+     "siconfi": 1499940.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319113",
+     "site": 422500.0,
+     "siconfi": 422500.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "335041",
+     "site": 210000.0,
+     "siconfi": 210000.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339008",
+     "site": 10500.6,
+     "siconfi": 10500.6,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339014",
+     "site": 647037.44,
+     "siconfi": 647037.44,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339030",
+     "site": 132127.49,
+     "siconfi": 165055.66,
+     "diferenca": -32928.17
+    },
+    {
+     "natureza": "339039",
+     "site": 291734.43,
+     "siconfi": 291734.43,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339040",
+     "site": 164942.19,
+     "siconfi": 164942.19,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339046",
+     "site": 1400000.0,
+     "siconfi": 1400000.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339093",
+     "site": 66892.14,
+     "siconfi": 66892.14,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339197",
+     "site": 63202.2,
+     "siconfi": 63202.2,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449051",
+     "site": 442384.08,
+     "siconfi": 442393.7,
+     "diferenca": -9.62
+    },
+    {
+     "natureza": "449052",
+     "site": 29579.48,
+     "siconfi": 29579.48,
+     "diferenca": 0.0
+    }
+   ],
+   "naturezasConferidas": 12,
+   "naturezasDivergentes": 2,
+   "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5005707&an_referencia=2026&me_referencia=10&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
   },
   "camara:nioaque": {
    "cidade": "Nioaque",
