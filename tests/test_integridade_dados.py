@@ -286,9 +286,15 @@ checa("Câmaras do interior: arquivos por cidade existem", len(cam) >= 10, f"só
 for f in cam:
     c = json.load(open(f, encoding="utf-8"))
     cid = c.get("cidade") or f.stem
+    # 14/12/2026: câmara cuja folha do portal não traz vereadores (Miranda, Dois Irmãos do
+    # Buriti) publica folha/contratos com subsídio "não verificado" e lista de vereadores
+    # vazia — os eleitos do TSE já estão na camada básica da página, com aviso. Sem esse
+    # registro, lista vazia continua sendo erro.
+    sem_ver_ok = not c.get("vereadores") and "subsidio" in (c.get("naoVerificado") or {})
     checa(f"Câmaras do interior {cid}: tem cidade, data da coleta e vereadores",
-          bool(c.get("cidade")) and bool(c.get("ultimaAtualizacao")) and isinstance(c.get("vereadores"), list) and len(c["vereadores"]) > 0,
-          "arquivo sem cidade, sem data da coleta ou sem vereadores")
+          bool(c.get("cidade")) and bool(c.get("ultimaAtualizacao")) and isinstance(c.get("vereadores"), list)
+          and (len(c["vereadores"]) > 0 or sem_ver_ok),
+          "arquivo sem cidade, sem data da coleta ou sem vereadores (e sem subsídio não verificado)")
     ano = re.search(r"\d{4}", c.get("ultimaAtualizacao") or "")
     chave = f"totalDiarias{ano.group(0) if ano else HOJE.year}"
     for v in c.get("vereadores") or []:
