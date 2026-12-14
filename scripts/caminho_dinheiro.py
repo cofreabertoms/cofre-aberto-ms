@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Cofre Aberto MS — "Caminho do dinheiro" por fornecedor (item 9 aprovado pelo dono em 13/12/2026).
 
-Protótipo nas páginas de prefeitura e câmara de Paranaíba e Aral Moreira. Uma linha por
+Em todas as páginas de prefeitura e câmara com dados detalhados (Bloco 3 aprovado em 14/12/2026; antes protótipo em Paranaíba e Aral Moreira). Uma linha por
 fornecedor (CNPJ): Contrato PNCP -> Empenhado -> Liquidado/Nota -> Pago.
 
 Regras (desenho aprovado, sem afrouxar):
@@ -26,7 +26,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DADOS = ROOT / "dados"
-PROTOTIPO = {"paranaiba", "aral-moreira"}  # protótipo aprovado; espalhar é decisão posterior
 NATUREZAS = {"339030", "339032", "339033", "339035", "339036", "339037", "339039",
              "339040", "449051", "449052", "449039"}
 TOP = 20
@@ -152,8 +151,8 @@ def linhas(ente, dados_cidade, pncp_reg):
 
 
 def bloco_html(ente, slug, dados_cidade, e, brl, milhar, tabela, data_br):
-    """Bloco do protótipo para a página da cidade; "" fora das cidades do protótipo."""
-    if slug not in PROTOTIPO or not dados_cidade:
+    """Bloco para a página da cidade; "" sem dados detalhados ou sem fornecedor no recorte."""
+    if not dados_cidade:
         return ""
     cidade = dados_cidade.get("cidade") or ""
     ls, meta = linhas(ente, dados_cidade, registro_pncp(cidade))
@@ -161,7 +160,7 @@ def bloco_html(ente, slug, dados_cidade, e, brl, milhar, tabela, data_br):
         return ""
     orgao = "da prefeitura" if ente == "prefeitura" else "da câmara"
     ano = meta["ano"] or ""
-    h = [f"<h2>Caminho do dinheiro por fornecedor em {e(ano)} (protótipo)</h2>"
+    h = [f"<h2>Caminho do dinheiro por fornecedor em {e(ano)}</h2>"
          "<p>Uma linha por fornecedor, ligando as etapas que o site coleta: <b>contrato no PNCP → "
          "empenhado → liquidado/nota fiscal → pago</b>. A ligação é pelo <b>CNPJ do fornecedor</b> "
          "(mesmo fornecedor), não pelo número do contrato, que o empenho quase nunca cita; quando a "
