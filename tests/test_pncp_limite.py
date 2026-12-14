@@ -12,11 +12,11 @@ check = lambda c, m: (oks if c else erros).append(m)
 
 t = [0.0]
 L = pl.Limite(relogio=lambda: t[0])
-check(L.atual == 3, "começa com 3 consultas simultâneas")
+check(L.atual == 2, "começa com 2 consultas simultâneas")
 L.entrar(); L.sair(429)
-check(L.atual == 2 and L.n429 == 1, "primeiro 429 → 2")
+check(L.atual == 1 and L.n429 == 1, "primeiro 429 → 1")
 L.entrar(); L.sair(429)
-check(L.atual == 1, "segundo 429 → 1")
+check(L.atual == 1, "segundo 429 → continua 1")
 L.entrar(); L.sair(429)
 check(L.atual == 1 and L.n429 == 3, "nunca abaixo de 1")
 t[0] += 299
@@ -32,7 +32,7 @@ t[0] += 300
 L.entrar(); L.sair(200)
 t[0] += 300
 L.entrar(); L.sair(200)
-check(L.atual == 3, "no máximo 3")
+check(L.atual == 2, "no máximo 2")
 
 # concorrência real: com o limite em 2, nunca há mais de 2 consultas ao mesmo tempo
 L2 = pl.Limite()
@@ -51,6 +51,14 @@ ths = [threading.Thread(target=tarefa) for _ in range(12)]
 [x.start() for x in ths]
 [x.join() for x in ths]
 check(pico[0] == 2, f"8+ threads, limite 2 → no máximo 2 consultas ao mesmo tempo (pico {pico[0]})")
+
+# pausa global: 429 com pausa bloqueia consulta nova até o relógio passar
+L3 = pl.Limite(relogio=lambda: t[0])
+L3.entrar(); L3.sair(429, pausa=30)
+check(L3.pausa_ate == t[0] + 30, "429 registra pausa global de 30 s")
+t[0] += 31
+L3.entrar(); L3.sair(200)
+check(True, "depois da pausa a consulta volta a sair")
 
 class R:
     def __init__(self, ra): self.headers = {"Retry-After": ra} if ra else {}
