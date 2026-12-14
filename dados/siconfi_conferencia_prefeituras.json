@@ -1,5 +1,5 @@
 {
- "geradoEm": "2026-12-14T16:28:29",
+ "geradoEm": "2026-12-14T17:17:12",
  "metodo": "MSC orçamentária (SICONFI): empenhado acumulado por natureza de despesa (6 dígitos) até o último mês entregue, contra a soma dos empenhos do portal emitidos até o mesmo mês",
  "entidades": {
   "prefeitura:agua-clara": {
@@ -4513,6 +4513,194 @@
    "naturezasConferidas": 8,
    "naturezasDivergentes": 21,
    "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5002605&an_referencia=2026&me_referencia=10&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
+  },
+  "prefeitura:caracol": {
+   "cidade": "Caracol",
+   "tipo": "prefeitura",
+   "ibge": "5002803",
+   "coletaDoSite": "2026-12-14T17:05:25",
+   "resultado": "diverge",
+   "mesReferencia": "10/2026",
+   "totalSite": 64875421.12,
+   "totalSiconfi": 68344370.55,
+   "diferencaTotal": -3468949.43,
+   "entidadesSomadas": [
+    "PREFEITURA MUNICIPAL DE CARACOL",
+    "Fundos e demais entidades do Executivo (entidades do portal)"
+   ],
+   "naturezas": [
+    {
+     "natureza": "319001",
+     "site": 92305.59,
+     "siconfi": 92305.59,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319003",
+     "site": 40613.73,
+     "siconfi": 40613.73,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319004",
+     "site": 6292987.6,
+     "siconfi": 6292987.6,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "319011",
+     "site": 16383747.19,
+     "siconfi": 16383747.2,
+     "diferenca": -0.01
+    },
+    {
+     "natureza": "319013",
+     "site": 1799103.72,
+     "siconfi": 4366103.72,
+     "diferenca": -2567000.0
+    },
+    {
+     "natureza": "319091",
+     "site": 0,
+     "siconfi": 50000.0,
+     "diferenca": -50000.0
+    },
+    {
+     "natureza": "333092",
+     "site": 81691.9,
+     "siconfi": 83508.9,
+     "diferenca": -1817.0
+    },
+    {
+     "natureza": "335043",
+     "site": 5061231.1,
+     "siconfi": 5061231.1,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "337100",
+     "site": 0,
+     "siconfi": 341446.12,
+     "diferenca": -341446.12
+    },
+    {
+     "natureza": "337170",
+     "site": 341446.12,
+     "siconfi": 0,
+     "diferenca": 341446.12
+    },
+    {
+     "natureza": "339014",
+     "site": 846205.08,
+     "siconfi": 846927.82,
+     "diferenca": -722.74
+    },
+    {
+     "natureza": "339030",
+     "site": 7411811.15,
+     "siconfi": 7815078.66,
+     "diferenca": -403267.51
+    },
+    {
+     "natureza": "339032",
+     "site": 1465270.39,
+     "siconfi": 1465270.38,
+     "diferenca": 0.01
+    },
+    {
+     "natureza": "339035",
+     "site": 862316.53,
+     "siconfi": 928736.04,
+     "diferenca": -66419.51
+    },
+    {
+     "natureza": "339039",
+     "site": 8149676.19,
+     "siconfi": 8315410.1,
+     "diferenca": -165733.91
+    },
+    {
+     "natureza": "339040",
+     "site": 1309281.74,
+     "siconfi": 1560293.81,
+     "diferenca": -251012.07
+    },
+    {
+     "natureza": "339047",
+     "site": 723217.59,
+     "siconfi": 723217.59,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339048",
+     "site": 277745.62,
+     "siconfi": 277745.62,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "339091",
+     "site": 68568.08,
+     "siconfi": 18568.08,
+     "diferenca": 50000.0
+    },
+    {
+     "natureza": "339092",
+     "site": 27939.79,
+     "siconfi": 26122.79,
+     "diferenca": 1817.0
+    },
+    {
+     "natureza": "339093",
+     "site": 1999839.8,
+     "siconfi": 112709.7,
+     "diferenca": 1887130.1
+    },
+    {
+     "natureza": "449030",
+     "site": 0,
+     "siconfi": 10086.31,
+     "diferenca": -10086.31
+    },
+    {
+     "natureza": "449039",
+     "site": 0,
+     "siconfi": 600.0,
+     "diferenca": -600.0
+    },
+    {
+     "natureza": "449051",
+     "site": 9580946.16,
+     "siconfi": 9580946.16,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "449052",
+     "site": 1439476.05,
+     "siconfi": 1439476.04,
+     "diferenca": 0.01
+    },
+    {
+     "natureza": "449093",
+     "site": 0,
+     "siconfi": 1891237.49,
+     "diferenca": -1891237.49
+    },
+    {
+     "natureza": "459061",
+     "site": 20000.0,
+     "siconfi": 20000.0,
+     "diferenca": 0.0
+    },
+    {
+     "natureza": "469071",
+     "site": 600000.0,
+     "siconfi": 600000.0,
+     "diferenca": 0.0
+    }
+   ],
+   "naturezasConferidas": 9,
+   "naturezasDivergentes": 19,
+   "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5002803&an_referencia=2026&me_referencia=10&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
   },
   "prefeitura:cassilandia": {
    "cidade": "Cassilândia",
@@ -9381,6 +9569,14 @@
    "naturezasConferidas": 31,
    "naturezasDivergentes": 8,
    "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5004700&an_referencia=2026&me_referencia=10&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
+  },
+  "prefeitura:japora": {
+   "cidade": "Japorã",
+   "tipo": "prefeitura",
+   "ibge": "5004809",
+   "coletaDoSite": "2026-12-14T17:08:05",
+   "resultado": "nao_verificado",
+   "motivo": "fundos do Executivo não lidos por completo no portal nesta coleta: outras entidades do Executivo não lidas por completo (tempo)"
   },
   "prefeitura:jaraguari": {
    "cidade": "Jaraguari",

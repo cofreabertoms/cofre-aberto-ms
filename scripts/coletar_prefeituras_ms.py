@@ -133,7 +133,8 @@ def sem_cpf(t):
 def fornecedor_sem_cpf(t):
     # 14/12/2026 (Jardim, Nova Alvorada do Sul e Sidrolândia): razão social de MEI vem com o CPF
     # do dono colado no fim do nome — os dígitos nunca vão para o arquivo (regra do dono).
-    return re.sub(r"\s*\b\d{11}\b\s*$", "", (t or "").strip()).strip() or None
+    t = re.sub(r"\d{3}\.\d{3}\.\d{3}-\d{2}", "", t or "")  # CPF pontuado colado no nome (Japorã)
+    return re.sub(r"\s*\b\d{11}\b\s*$", "", t.strip()).strip(" -") or None
 
 
 def documento_mascarado(t):
