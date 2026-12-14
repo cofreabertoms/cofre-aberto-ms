@@ -2242,6 +2242,13 @@ FIORILLI_CAMARAS = [
     {"cidade": "Coronel Sapucaia", "urlBase": "https://coronelsapucaia.rcmsuporte.com.br:8079/transparenciacm", "empresa": "10", "paramAno": "Ano",
      "temServidores": True, "portalOficial": "https://www.camarasapucaia.ms.gov.br/",
      "confirmado": "CAMARA MUNICIPAL DE CORONEL SAPUCAIA (nome da entidade nos registros); 9 de 9 vereadores eleitos em 2024 na folha (TSE)"},
+    # 14/12/2026 (expansão do interior): entidade confirmada pelo nome nos registros.
+    {"cidade": "Bela Vista", "urlBase": "http://191.5.174.198:8079/transparenciacm", "empresa": "10", "paramAno": "Ano",
+     "temServidores": False, "portalOficial": "https://www.camarabelavista.ms.gov.br/",
+     "confirmado": "CAMARA MUNICIPAL DE BELA VISTA (nome da entidade nos registros); folha vazia no portal — subsídio não verificado"},
+    {"cidade": "Paraíso das Águas", "urlBase": "http://170.81.37.45:8079/transparenciacm", "empresa": "6", "paramAno": "Ano",
+     "temServidores": False, "portalOficial": "https://www.camaraparaisodasaguas.ms.gov.br/",
+     "confirmado": "CÂMARA MUNICIPAL DE PARAÍSO DAS ÁGUAS (nome da entidade nos registros); folha responde erro — subsídio não verificado"},
 ]
 
 # Câmaras Fiorilli encontradas mas FORA DO AR no diagnóstico de 02/12/2026: o robô só testa se o portal voltou
@@ -2356,7 +2363,10 @@ def coletar_camara_fiorilli(cfg):
             # diárias — só é confiável na folha/Servidores. Nesses casos, só
             # inclui quem já foi identificado como vereador ali.
             if not cargo_cru.startswith("VEREADOR") and chave not in vereadores:
-                continue
+                # cargo vazio na diária: entra só quem o TSE 2024 confirma (trava logo abaixo)
+                import vereadores_tse as _vtse
+                if cargo_cru or not _vtse.situacao_tse(nome, cfg["cidade"]):
+                    continue
             vereadores.setdefault(chave, {"nome": nome, "cargo": "Vereador(a)"})
             if _fiorilli_tem_acento(nome) and not _fiorilli_tem_acento(vereadores[chave]["nome"]):
                 vereadores[chave]["nome"] = nome
