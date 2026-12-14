@@ -359,6 +359,13 @@ def pagina(nome, sl, c, d, st=None):
             f"<div class='resumo-item'><div class='resumo-val'>{e(v)}</div><div class='resumo-label'>{e(l)}</div></div>" for v, l in itens) + "</div>")
     nota = (d or {}).get("notaFinanceiro") or (c or {}).get("notaSemDados")
     nv = dict((d or {}).get("naoVerificado") or {})
+    if d and not ((d.get("contratos") or {}).get("lista")) and "contratos" not in nv:
+        nv["contratos"] = (f"não verificado: a coleta do portal ({d.get('sistema') or 'sistema do portal'}) não "
+                           "trouxe a lista de contratos assinados no ano nesta rodada; os contratos publicados "
+                           "no PNCP estão no bloco de dados básicos")
+    if d and "licitacoes" not in nv:
+        nv["licitacoes"] = ("não verificado: as licitações do portal da câmara não são coletadas separadamente; "
+                            "as contratações publicadas no PNCP estão no bloco de dados básicos")
     vb = cvb.verba_por_vereador(d) if d else {}
     if d and (inst.get("despesas") or vb):  # mesmo critério da coleta (código do elemento 3.3.90.93), para todas as câmaras
         nv.pop("verbaIndenizatoria", None)
@@ -391,7 +398,8 @@ def pagina(nome, sl, c, d, st=None):
     if nv:
         rot = {"subsidio": "Subsídio dos vereadores", "verbaIndenizatoria": "Verba indenizatória por vereador",
                "notasFiscais": "Notas fiscais de cada vereador", "vereadores": "Lista de vereadores",
-               "despesas": "Despesas da câmara (empenhos)", "contratos": "Contratos da câmara"}
+               "despesas": "Despesas da câmara (empenhos)", "contratos": "Contratos no portal",
+               "licitacoes": "Licitações no portal"}
         blocos.append("<p class='aviso'><b>Não verificado</b><br>" + "<br>".join(
             f"{e(rot.get(k, k))}: {e(str(v).removeprefix('não verificado: '))}." for k, v in nv.items()) + "</p>")
     if tem:
