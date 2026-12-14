@@ -61,6 +61,25 @@ Quem implementa é o Muse, não o Claude Code.
 - Miranda confirmada mas pesquisa de despesas devolveu 0 empenhos em 14/12/2026 — conferir de novo
   antes de ligar. Demais Quality (câmaras e 11 prefeituras) depois do piloto conferir.
 
+## Estado ao fim de 14/12/2026 (sessão de expansão)
+
+- **72 prefeituras e 57 câmaras do interior com dados detalhados** (de 78+78; Campo Grande à parte).
+  Sistemas coletando todo dia: Fiorilli, Betha (30 portais ligados), Quality, Megasoft
+  (Anastácio, Tacuru), Elotech (Naviraí) e Ágili (Anaurilândia, Douradina, Jateí, Vicentina).
+  ICP geral simulado 80 em todas as levas; nota oficial só na geração da coleta diária.
+- Betha novos ligados em 14/12 (Taquarussu pref+cam, Rio Verde pref, Caarapó/Maracaju/
+  Batayporã/Novo Horizonte cam): primeira coleta na rodada diária (API devolveu 403 na sessão).
+- Faltam prefeituras: Batayporã (hash Betha não localizado), Corumbá (sem entidade prefeitura
+  no Fiorilli — decisão de metodologia), Juti e Sonora (host fora do ar), Taquarussu e Rio Verde
+  (Betha ligado, aguardando primeira coleta).
+- Faltam câmaras: Alcinópolis (NúcleoGov 403), Angélica/Aparecida do Taboado/Dois Irmãos do
+  Buriti/Miranda/Porto Murtinho (Quality com 0 empenhos), Bataguassu/Juti (host fora do ar),
+  Batayporã/Caarapó/Maracaju/Novo Horizonte (Betha ligado, aguardando coleta), Inocência/
+  Jaraguari/Santa Rita do Pardo (Fiorilli erro 500), Itaquiraí/Japorã/Nova Alvorada do Sul/
+  Sete Quedas (sem portal localizado), Rio Verde (portal sem dados), Taquarussu (Betha ligado).
+- Textos de LAI prontos para os restantes em workspace/proactivity/lai-expansao-interior-restantes-1412.md.
+- Escopo estrito MS (ordem do dono em 14/12): nenhum ente de outro estado coletado ou publicado.
+
 ## Leva Quality prefeituras publicada em 14/12/2026
 
 - Terenos, Antônio João, Bandeirantes, Corguinho, Figueirão, Nioaque, Rio Negro e Rochedo
