@@ -33,23 +33,47 @@ def e_indenizacao(x):
     return el.endswith("93") or el == "93" or (x.get("categoria") or "").startswith("Indenizações e Restituições")
 
 
-def vereador_do_favorecido(fornecedor, vereadores):
+def vereador_do_favorecido(fornecedor, vereadores, aliases=None):
     f = set(_norm(fornecedor))
     for v in vereadores:
         p = _norm(v)
         if len(p) >= 2 and p[0] in f and p[-1] in f:
             return v
+    # 14/12/2026 (Dourados/Betha): o favorecido às vezes vem com nome mais curto que o da folha
+    # (sem o último sobrenome); o alias é o nome do candidato no TSE 2024, casado na coleta da página
+    for alias, v in (aliases or {}).items():
+        p = _norm(alias)
+        if len(p) >= 2 and p[0] in f and p[-1] in f:
+            return v
     return None
+
+
+def _aliases_tse(dados):
+    """{nome do candidato/urna no TSE 2024: nome do vereador na folha} para casar favorecido curto."""
+    try:
+        import vereadores_tse as vtse
+    except Exception:
+        return {}
+    cidade = dados.get("cidade") or ""
+    out = {}
+    for v in dados.get("vereadores") or []:
+        _sit, cand = vtse.candidato_tse(v.get("nome"), cidade)
+        if cand:
+            out[cand["nome"]] = v["nome"]
+            if cand.get("urna"):
+                out[cand["urna"]] = v["nome"]
+    return out
 
 
 def verba_por_vereador(dados):
     """{vereador: {"total": R$, "empenhos": [despesa, ...]}} a partir das despesas da câmara (só o ano da coleta)."""
     ver = [v["nome"] for v in dados.get("vereadores") or []]
+    aliases = _aliases_tse(dados)
     out = {}
     for x in (dados.get("despesasInstitucionais") or {}).get("despesas") or []:
         if not e_indenizacao(x):
             continue
-        v = vereador_do_favorecido(x.get("fornecedor"), ver)
+        v = vereador_do_favorecido(x.get("fornecedor"), ver, aliases)
         if v:
             d = out.setdefault(v, {"total": 0.0, "empenhos": []})
             d["total"] = round(d["total"] + (x.get("valor") or 0), 2)
@@ -77,9 +101,10 @@ def despesas_por_vereador(dados):
     """{vereador: {"total", "porCategoria": {rótulo: R$}, "porMes": {"AAAA-MM": R$}, "empenhos": [...]}}
     com TODOS os empenhos do ano cujo favorecido é o vereador (só o ano da coleta)."""
     ver = [v["nome"] for v in dados.get("vereadores") or []]
+    aliases = _aliases_tse(dados)
     out = {}
     for x in (dados.get("despesasInstitucionais") or {}).get("despesas") or []:
-        v = vereador_do_favorecido(x.get("fornecedor"), ver)
+        v = vereador_do_favorecido(x.get("fornecedor"), ver, aliases)
         if not v:
             continue
         d = out.setdefault(v, {"total": 0.0, "porCategoria": {}, "porMes": {}, "empenhos": []})

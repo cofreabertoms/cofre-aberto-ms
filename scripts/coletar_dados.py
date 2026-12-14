@@ -1790,6 +1790,35 @@ def coletar_emendas_ms():
 # Cada c\u00e2mara pode usar um sistema diferente (SAPL, Fiorilli, etc.);
 # uma fun\u00e7\u00e3o por c\u00e2mara, salvando em dados/camaras/<cidade>.json.
 # ============================================================
+def _preservar_financeiro_betha(data, arquivo):
+    """14/12/2026 (piloto Betha Dourados): a coleta SAPL (legislativo) e a Betha (financeiro) gravam o
+    mesmo arquivo em jobs diferentes; quem roda depois preserva a parte da outra, sem apagar financeiro
+    já coletado nem voltar o aviso de "financeiro não verificado" por cima dele."""
+    try:
+        ant = json.load(open(DADOS / arquivo, encoding="utf-8"))
+    except Exception:
+        return data
+    if not (ant.get("despesasInstitucionais") or {}).get("despesas"):
+        return data
+    for k in ("despesasInstitucionais", "folhaCamara", "ceap", "contratos", "diariasNaoVereadores",
+              "naoVerificado", "avisos", "portalTransparencia"):
+        if ant.get(k) is not None:
+            data[k] = ant[k]
+    data["temDadosFinanceiros"] = True
+    data.pop("notaFinanceiro", None)
+    data["sistema"] = "Betha Cloud + SAPL/Interlegis (legislativo)"
+    # subsídio/diárias/CEAP dos vereadores vêm do financeiro; o cadastro SAPL entra por cima
+    fin = {str(v.get("nome") or "").upper(): v for v in ant.get("vereadores") or []}
+    for v in data.get("vereadores") or []:
+        f = fin.get(str(v.get("nomeCompleto") or "").upper()) or fin.get(str(v.get("nome") or "").upper())
+        if f:
+            for k in ("subsidioMensal", "descontos", "referenciaFolha", "diarias",
+                      "totalDiarias2026", "numDiarias2026", "fonteVereador", "ceap"):
+                if f.get(k) is not None and v.get(k) is None:
+                    v[k] = f[k]
+    return data
+
+
 def coletar_camara_dourados():
     log("Coletando C\u00e2mara Municipal de Dourados (SAPL)...")
     import re
@@ -1842,7 +1871,7 @@ def coletar_camara_dourados():
         "totalVereadores": len(vereadores),
         "vereadores": vereadores,
     }
-    salvar("camaras/dourados.json", data)
+    salvar("camaras/dourados.json", _preservar_financeiro_betha(data, "camaras/dourados.json"))
     log(f"  {len(vereadores)} vereadores de Dourados salvos")
     return data
 
@@ -1946,7 +1975,7 @@ def coletar_camara_nova_andradina():
             "divergencias": divergencias, "problemaNaFonte": problema_fonte,
         },
     }
-    salvar("camaras/nova-andradina.json", data)
+    salvar("camaras/nova-andradina.json", _preservar_financeiro_betha(data, "camaras/nova-andradina.json"))
     log(f"  {len(vereadores)} vereadores de Nova Andradina salvos "
         f"({materias_total} matérias, {sessoes_total} sessões)")
     return data

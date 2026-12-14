@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Cofre Aberto MS — Uma página por prefeitura do interior coletada no sistema Fiorilli: /prefeitura-municipal/<slug>/
+Cofre Aberto MS — Uma página por prefeitura do interior coletada nos sistemas Fiorilli e Betha Cloud: /prefeitura-municipal/<slug>/
 
 Base "prefeituras-ms" (aprovada pelo dono em 03/12/2026). Para cada prefeitura de dados/prefeituras/<slug>.json
 (scripts/coletar_prefeituras_ms.py):
@@ -269,6 +269,52 @@ def bloco_notas(d):
     return "".join(h)
 
 
+def bloco_contratos_portal(d):
+    """14/12/2026 (piloto Betha Dourados): contratos assinados no ano no portal da prefeitura/câmara,
+    sem o fiscal do contrato (servidor comum). O PNCP continua no bloco de dados básicos."""
+    ct = d.get("contratos") or {}
+    lista = ct.get("lista") or []
+    if not lista:
+        return ""
+    return (f"<h2>Contratos no portal em {ANO}</h2><p>{milhar(ct.get('quantidade') or len(lista))} contratos "
+            f"assinados em {ANO} publicados no portal de transparência. Os 15 mais recentes:</p>"
+            + tabela(["Assinatura", "Contratado", "Objeto", "#Valor final", "Situação"], [
+                f"<tr><td>{data_br(x.get('assinatura'))}</td><td class='f'>{e(sem_cpf(x.get('contratado')))}"
+                + (f"<small>{e(x['documento'])}</small>" if x.get("documento") else "")
+                + f"</td><td class='f'>{e(sem_cpf((x.get('objeto') or '')[:160]))}</td>"
+                f"<td class='num'>{brl(x.get('valorFinal'))}</td><td>{e(x.get('situacao') or '—')}</td></tr>"
+                for x in lista[:15]]))
+
+
+def bloco_notas_recebidas(d):
+    """14/12/2026 (piloto Betha Dourados): notas fiscais recebidas que o portal publica, com link do
+    documento. Sem vínculo com empenho/liquidação nesta consulta — nenhum vínculo é inventado."""
+    nf = d.get("notasFiscaisRecebidas") or {}
+    lista = nf.get("lista") or []
+    if not lista:
+        return ""
+    por_forn = {}
+    for n in lista:
+        k = sem_cpf(n.get("emitente")) or "—"
+        f = por_forn.setdefault(k, {"q": 0, "total": 0.0, "notas": []})
+        f["q"] += 1
+        f["total"] = round(f["total"] + (n.get("valor") or 0), 2)
+        f["notas"].append(n)
+    h = [f"<h2>Notas fiscais recebidas em {ANO}</h2><p>O portal da prefeitura publica as notas fiscais "
+         f"recebidas: <b>{milhar(nf.get('quantidade') or len(lista))} notas</b> de {ANO}, somando "
+         f"<b>{brl(nf.get('total'))}</b>. A consulta não vincula cada nota ao empenho ou à liquidação, e a "
+         f"cobertura não é conferida (<b>não verificado</b>); a nota mais recente publicada é de "
+         f"{data_br(lista[0].get('data'))}. Clique no fornecedor para abrir as notas dele, com o documento.</p>"]
+    for forn, f in sorted(por_forn.items(), key=lambda kv: -kv[1]["total"]):
+        linhas = [f"<tr><td>{data_br(n.get('data'))}</td><td>{e(n.get('numero') or '—')}</td>"
+                  f"<td class='num'>{brl(n.get('valor'))}</td><td>{e(n.get('status') or '—')}</td>"
+                  f"<td>{('<a href=' + chr(39) + e(n['link']) + chr(39) + ' target=_blank rel=noopener>documento ↗</a>') if n.get('link') else '—'}</td></tr>"
+                  for n in f["notas"]]
+        h.append(f"<details><summary>{e(forn)} — {milhar(f['q'])} nota(s), {brl(f['total'])}</summary>"
+                 + tabela(["Data", "Nota", "#Valor", "Situação", "Documento"], linhas) + "</details>")
+    return "".join(h)
+
+
 def _faq(sl, nome):
     cb = next((v for v in (jload(DADOS_P / "camada_basica.json").get("municipios") or {}).values() if _slug_fq(v.get("cidade") or "") == sl), None)
     pn = (jload(DADOS_P / "pncp_entes.json").get("municipios") or {}).get((cb or {}).get("ibge")) if cb else None
@@ -346,8 +392,10 @@ def pagina(sl, d, conf, rpps, st, analises):
     if pv:
         blocos.append(f"<h2>Prefeito e vice-prefeito</h2><p>Valores da folha de {mes_nome(ult)} de {ANO}, como o portal publica.</p>" + tabela(
             ["Nome", "Cargo", "#Bruto", "#Descontos", "#Líquido"],
-            [f"<tr><td class='f'>{e(a['nome'])}</td><td>{e(a.get('cargo') or '')}</td><td class='num'>{brl(a['proventos'])}</td>"
-             f"<td class='num'>{brl(a['descontos'])}</td><td class='num'>{brl(a['proventos'] - a['descontos'])}</td></tr>" for a in pv]))
+            [f"<tr><td class='f'>{e(a['nome'])}</td><td>{e(a.get('cargo') or '')}</td>"
+             f"<td class='num'>{brl(a.get('proventos')) if a.get('proventos') is not None else 'não verificado'}</td>"
+             f"<td class='num'>{brl(a.get('descontos')) if a.get('descontos') is not None else '—'}</td>"
+             f"<td class='num'>{brl(a.get('liquido') if a.get('liquido') is not None else (a['proventos'] - a['descontos']))}</td></tr>" for a in pv]))
     if pm:
         blocos.append(f"<h2>Folha de pagamento em {ANO}</h2><p>Só totais por mês: o site não publica nome nem salário de servidor.</p>" + tabela(
             ["Mês", "#Pessoas", "#Bruto", "#Descontos"],
@@ -355,7 +403,10 @@ def pagina(sl, d, conf, rpps, st, analises):
              f"<td class='num'>{brl(f['descontos'])}</td></tr>" for m, f in sorted(pm.items())]))
         orgs = (pm[ult].get("porOrgao") or {}) if ult else {}
         if orgs:
-            blocos.append(f"<h3>Folha por órgão em {mes_nome(ult)}</h3>" + barras(sorted(((k, v["proventos"]) for k, v in orgs.items()), key=lambda t: -t[1])[:10]))
+            # Betha publica o líquido por órgão; Fiorilli, o bruto (proventos) — o rótulo diz qual é
+            campo_org = "proventos" if any(v.get("proventos") is not None for v in orgs.values()) else "liquido"
+            blocos.append(f"<h3>Folha por órgão em {mes_nome(ult)} ({'bruto' if campo_org == 'proventos' else 'líquido'})</h3>"
+                          + barras(sorted(((k, v.get(campo_org) or 0) for k, v in orgs.items()), key=lambda t: -t[1])[:10]))
     if fo.get("mesesSemPublicacao"):
         def _mes(m):  # "07" ou "01 (erro HTTPError)" (o portal não respondeu àquele mês)
             mm = re.match(r"\d{1,2}", str(m))
@@ -375,6 +426,8 @@ def pagina(sl, d, conf, rpps, st, analises):
                 f"<td>{e(ELEMENTO.get(str(x.get('natureza') or '')[4:6], ''))}</td><td class='num'>{brl(x.get('empenhado'))}</td><td class='num'>{brl(x.get('pago'))}</td></tr>"
                 for x in sorted(lst, key=lambda x: -(x.get("empenhado") or 0))[:20]]))
     blocos.append(bloco_notas(d))
+    blocos.append(bloco_notas_recebidas(d))
+    blocos.append(bloco_contratos_portal(d))
     blocos.append(caminho_dinheiro.bloco_html("prefeitura", sl, d, e, brl, milhar, tabela, data_br))
     dl = di.get("lista") or []
     if dl:  # 03/12/2026: somadas por cargo; nome só de prefeito e vice (o coletor não grava nome de servidor)
@@ -496,7 +549,7 @@ def main():
                     "/prefeitura-municipal/", None, {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Prefeituras de MS",
                                                      "url": SITE + "/prefeitura-municipal/"}, tipo="website").replace("</style>", CSS_EXTRA + CSS + "</style>", 1) + f"""<p class="breadcrumb"><a href="/">Início</a> / <a href="/prefeitos/">Ver todos os prefeitos de MS</a> · Prefeituras de MS</p>
 <article><h1>Prefeituras de MS</h1><p class="cargo" style="margin-bottom:12px">{len(paginas)} prefeituras do interior com gastos coletados do portal de transparência
-(sistema Fiorilli). A Prefeitura de Campo Grande tem <a href="/prefeitura-campo-grande/">página própria</a>.</p>
+(sistemas Fiorilli e Betha Cloud). A Prefeitura de Campo Grande tem <a href="/prefeitura-campo-grande/">página própria</a>.</p>
 <p><b>Conferência com o Tesouro Nacional:</b> os totais empenhados por tipo de despesa são comparados com a declaração mensal de cada
 prefeitura ao Tesouro (SICONFI). É uma conferência de totais, não de cada empenho. Confere: {cont['confere']} · diverge: {cont['diverge']} ·
 não verificado: {cont['não verificado']}. Quando diverge, o site mostra os dois números e reproduz o portal.</p>

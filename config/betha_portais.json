@@ -1,19 +1,21 @@
 {
-  "_doc": "Portais Betha Cloud (transparencia.betha.cloud/#/<hash>) com a entidade confirmada pelo nome e pelo código IBGE que o próprio portal devolve (/api/portal), no diagnóstico de 10/12/2026 (workflow diagnostico-betha.yml). Base da prévia do coletor Betha, aprovado pelo dono em 10/12/2026 (publicação só depois da prévia). Camapuã fica de fora: o link do site da prefeitura leva ao portal de Caarapó (a trava de entidade bloqueou). 13/12/2026 (item 6 aprovado pelo dono): hashes das câmaras de Rio Brilhante, Nova Andradina e Deodápolis confirmados nos sites oficiais das câmaras, registrados em portaisNaoVerificados — a entidade ainda é \"não verificado\" (falta o /api/portal, que exige o token anônimo do navegador) e nenhuma coleta é ligada sem essa confirmação. 14/12/2026 (expansão do interior, ordem do dono): com o token anônimo pedido direto ao OAuth público do portal (sem navegador e sem login), a entidade das câmaras de Rio Brilhante, Nova Andradina e Deodápolis foi confirmada pelo nome e pelo IBGE em /api/portal, e entraram também as câmaras de Bodoquena e Rio Verde de Mato Grosso e as prefeituras de Bodoquena, Itaquiraí, Nova Andradina e Novo Horizonte do Sul. Total: 20 portais confirmados (14 prefeituras e 6 câmaras). Coleta ainda não ligada para nenhum deles nesta rodada.",
+  "_doc": "Portais Betha Cloud (transparencia.betha.cloud/#/<hash>) com a entidade confirmada pelo nome e pelo código IBGE que o próprio portal devolve (/api/portal), no diagnóstico de 10/12/2026 (workflow diagnostico-betha.yml). Base da prévia do coletor Betha, aprovado pelo dono em 10/12/2026 (publicação só depois da prévia). Camapuã fica de fora: o link do site da prefeitura leva ao portal de Caarapó (a trava de entidade bloqueou). 13/12/2026 (item 6 aprovado pelo dono): hashes das câmaras de Rio Brilhante, Nova Andradina e Deodápolis confirmados nos sites oficiais das câmaras, registrados em portaisNaoVerificados — a entidade ainda é \"não verificado\" (falta o /api/portal, que exige o token anônimo do navegador) e nenhuma coleta é ligada sem essa confirmação. 14/12/2026 (expansão do interior, ordem do dono): com o token anônimo pedido direto ao OAuth público do portal (sem navegador e sem login), a entidade das câmaras de Rio Brilhante, Nova Andradina e Deodápolis foi confirmada pelo nome e pelo IBGE em /api/portal, e entraram também as câmaras de Bodoquena e Rio Verde de Mato Grosso e as prefeituras de Bodoquena, Itaquiraí, Nova Andradina e Novo Horizonte do Sul. Total: 20 portais confirmados (14 prefeituras e 6 câmaras). 14/12/2026 (piloto Betha, ordem do dono): coleta ligada (campo \"coletar\") só para Dourados, prefeitura e câmara (scripts/coletar_betha.py, nos jobs coletar_prefeituras_ms e coletar_camaras_ms); as demais entidades entram em levas, ligando o campo depois da coleta conferida de cada leva.",
   "portais": [
     {
       "tipo": "camara",
       "cidade": "Dourados",
       "ibge": "5003702",
       "hash": "a5NyG03gA5IdLN7_UB9meA==",
-      "nomeConfirmado": "CÂMARA MUNICIPAL DE DOURADOS"
+      "nomeConfirmado": "CÂMARA MUNICIPAL DE DOURADOS",
+      "coletar": true
     },
     {
       "tipo": "prefeitura",
       "cidade": "Dourados",
       "ibge": "5003702",
       "hash": "yJ9y3J_D09niojsx99D7Dw==",
-      "nomeConfirmado": "MUNICIPIO DE DOURADOS"
+      "nomeConfirmado": "MUNICIPIO DE DOURADOS",
+      "coletar": true
     },
     {
       "tipo": "prefeitura",

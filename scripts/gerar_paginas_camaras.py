@@ -286,6 +286,54 @@ def bloco_basico(sl, nome, tem_detalhe):
     return "".join(h)
 
 
+def bloco_ceap(d):
+    """14/12/2026 (piloto Betha Dourados): CEAP são empenhos de indenização por vereador, não notas
+    individuais — rotulado exatamente assim, com a divergência para a execução à vista."""
+    ce = d.get("ceap") or {}
+    if not ce.get("quantidade"):
+        return ""
+    por = ce.get("porVereador") or {}
+    linhas = [f"<tr><td class='f'>{e(nome)}</td><td class='num'>{milhar(x.get('empenhos') or 0)}</td>"
+              f"<td class='num'>{brl(x.get('totalPago'))}</td></tr>"
+              for nome, x in sorted(por.items(), key=lambda kv: -(kv[1].get("totalPago") or 0))]
+    # divergência visível: consulta CEAP × verba indenizatória na execução detalhada (mesmo portal)
+    verba_exec = cvb.verba_por_vereador(d)
+    n_exec = sum(len(x["empenhos"]) for x in verba_exec.values())
+    tot_exec = round(sum(x["total"] for x in verba_exec.values()), 2)
+    txt_div = ""
+    if n_exec and (n_exec != ce["quantidade"] or abs(tot_exec - (ce.get("totalPago") or 0)) > 0.005):
+        txt_div = (f" <b>Sinal de atenção:</b> na execução detalhada de despesas do mesmo portal, a verba "
+                   f"indenizatória atribuída aos vereadores soma {milhar(n_exec)} empenhos e {brl(tot_exec)} "
+                   f"(pago, ou empenhado quando ainda não pago), diferente da consulta de CEAP acima; "
+                   f"o site mostra os dois números sem dizer qual está certo.")
+    outros = ce.get("outrosCredores") or {}
+    txt_outros = (f" Fora da lista: {milhar(outros.get('empenhos') or 0)} empenho(s) de CEAP "
+                  f"({brl(outros.get('totalPago'))} pagos) para credor não confirmado como vereador pelo "
+                  f"TSE de 2024, somados sem nome." if outros.get("empenhos") else "")
+    return (f"<h2>CEAP — cota para o exercício da atividade parlamentar em {ANO}</h2>"
+            f"<p>O portal da câmara publica a CEAP como <b>empenhos de indenização por vereador</b> "
+            f"({milhar(ce['quantidade'])} empenhos em {ANO}, {brl(ce.get('totalPago'))} pagos), "
+            f"<b>não como notas fiscais individuais</b>: as notas e a prestação de contas de cada vereador "
+            f"ficam <b>não verificadas</b> nesta consulta, e quem quiser as notas pode pedir à câmara pela "
+            f"Lei de Acesso à Informação (e-SIC).{txt_outros}{txt_div}</p>"
+            + tabela(["Vereador(a)", "#Empenhos de CEAP", "#Pago em CEAP"], linhas))
+
+
+def bloco_folha_camara(d):
+    """Folha da câmara só em totais por cargo (sem nome de servidor); subsídio de vereador na tabela acima."""
+    fo = d.get("folhaCamara") or {}
+    if not fo.get("servidores"):
+        return ""
+    comp = fo.get("competencia") or ""
+    mes = f"{comp[5:7]}/{comp[:4]}" if len(comp) == 7 else comp
+    linhas = [f"<tr><td class='f'>{e(cargo.title())}</td><td class='num'>{milhar(x.get('servidores') or 0)}</td>"
+              f"<td class='num'>{brl(x.get('proventos'))}</td></tr>"
+              for cargo, x in list((fo.get("porCargo") or {}).items())[:15]]
+    return (f"<h2>Folha de pagamento da câmara ({mes})</h2><p>Só totais por cargo: o site não publica nome "
+            f"nem salário de servidor. São {milhar(fo['servidores'])} pessoas e {brl(fo.get('proventos'))} "
+            f"de folha bruta no mês.</p>" + tabela(["Cargo", "#Pessoas", "#Folha bruta"], linhas))
+
+
 def pagina(nome, sl, c, d, st=None):
     url = f"/camara-municipal/{sl}/"
     ver = (d or {}).get("vereadores") or []
@@ -384,8 +432,10 @@ def pagina(nome, sl, c, d, st=None):
                 f"{milhar(leg.get('materiasAnoAnterior') or 0)} em {ano_leg - 1}) e "
                 f"{milhar(leg.get('sessoesTotal') or 0)} sessões plenárias "
                 f"({milhar(leg.get('sessoesAno') or 0)} com início em {ano_leg}). "
-                f"O SAPL não traz financeiro (subsídio, diária, empenho): financeiro "
-                f"<b>não verificado</b> até a coleta do portal Betha da câmara ser confirmada na fonte.</p>"
+                + (f"O financeiro (subsídio, diárias, empenhos e CEAP) vem do portal Betha da câmara, "
+                   f"coletado e mostrado nos blocos de dados detalhados.</p>" if inst.get("despesas") else
+                   f"O SAPL não traz financeiro (subsídio, diária, empenho): financeiro "
+                   f"<b>não verificado</b> até a coleta do portal Betha da câmara ser confirmada na fonte.</p>")
                 + "".join(f"<p class='aviso'><b>Divergência visível:</b> {e(x)}</p>"
                           for x in leg.get("divergencias") or [])
                 + "".join(f"<p class='aviso'>{e(x)}</p>" for x in leg.get("problemaNaFonte") or []))
@@ -463,6 +513,14 @@ def pagina(nome, sl, c, d, st=None):
                 ["Data", "Vereador(a)", "Descrição", "#Valor"],
                 [f"<tr><td>{data_br(x.get('data'))}</td><td class='f'>{e(n)}</td><td>{e(sem_cpf((x.get('descricao') or '')[:220]))}</td>"
                  f"<td class='num'>{brl(x.get('valor'))}</td></tr>" for x, n in dias[:30]]))
+    if d:
+        blocos.append(bloco_ceap(d))
+        blocos.append(bloco_folha_camara(d))
+        try:
+            from gerar_paginas_prefeituras import bloco_contratos_portal
+            blocos.append(bloco_contratos_portal(d))
+        except Exception:
+            pass
     if inst.get("porCategoria"):
         blocos.append(f"<h2>Gastos da Câmara em {ano}</h2><p>Gasto da câmara como instituição (folha de servidores, contratos, fornecedores), "
                       "que não dá para atribuir a um vereador.</p>" + barras(list(inst["porCategoria"].items())[:8]))

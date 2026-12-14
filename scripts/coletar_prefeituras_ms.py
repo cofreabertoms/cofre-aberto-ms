@@ -391,6 +391,15 @@ def entidades_nao_lidas(base, cod, nomes, outras, ler=None, completar=False):
 
 def _trabalho(cfg, fila):
     try:
+        if cfg.get("sistema") == "Betha Cloud":  # 14/12/2026, piloto Dourados (config/betha_portais.json)
+            import coletar_betha as cb
+            d = cb.coletar_prefeitura(cfg)
+            fila.put({"status": "ok", "empenhos": (d.get("despesas") or {}).get("empenhos"),
+                      "diarias": (d.get("diarias") or {}).get("quantidade"),
+                      "mesesFolha": len((d.get("folha") or {}).get("porMes") or {}),
+                      "naoVerificado": sorted((d.get("naoVerificado") or {}).keys()),
+                      "avisos": d.get("avisos") or []})
+            return
         fila.put(coletar_prefeitura(cfg))
     except Exception as e:
         fila.put({"status": "sem_resposta", "motivo": f"o portal não respondeu ({type(e).__name__}: {str(e)[:120]}); o dado anterior foi mantido"})
@@ -406,6 +415,12 @@ def situacao(desde, agora):
 
 def main(filtro=None):
     cfgs = [c for c in json.load(open(CONFIG, encoding="utf-8"))["prefeituras"] if not filtro or c["cidade"] in filtro]
+    try:  # Betha Cloud: só portais com "coletar": true (piloto Dourados; demais em levas, 14/12/2026)
+        cfgs += [{**c, "sistema": "Betha Cloud"}
+                 for c in json.load(open(RAIZ / "config" / "betha_portais.json", encoding="utf-8"))["portais"]
+                 if c["tipo"] == "prefeitura" and c.get("coletar") and (not filtro or c["cidade"] in filtro)]
+    except Exception:
+        pass
     agora = _agora_local_cg().strftime("%Y-%m-%dT%H:%M:%S")
     try:
         ant = json.load(open(STATUS, encoding="utf-8")).get("prefeituras") or {}
@@ -437,7 +452,8 @@ def main(filtro=None):
             r["segundos"] = round(time.monotonic() - t0, 1)
             sl, a = slug(cfg["cidade"]), ant.get(slug(cfg["cidade"])) or {}
             ok = r["status"] == "ok"
-            reg = {"cidade": cfg["cidade"], "ultimaTentativa": agora, **r,
+            reg = {"cidade": cfg["cidade"], "sistema": cfg.get("sistema") or "Fiorilli SCPI",
+                   "ultimaTentativa": agora, **r,
                    "ultimaColetaOk": agora if ok else a.get("ultimaColetaOk")}
             if ok:
                 reg.update(situacao="no_ar", semRespostaDesde=None)
@@ -456,7 +472,7 @@ def main(filtro=None):
         out = ant
     STATUS.write_text(json.dumps({"geradoEm": agora, "tempoMaximoPorPrefeitura": TEMPO_MAX, "prefeituras": out}, ensure_ascii=False, indent=1), encoding="utf-8")
     n_ok = sum(1 for v in out.values() if v.get("status") == "ok")
-    log(f"✅ prefeituras Fiorilli: {n_ok} coletadas de {len(out)}")
+    log(f"✅ prefeituras do interior: {n_ok} coletadas de {len(out)} (Fiorilli + Betha)")
 
 
 if __name__ == "__main__":

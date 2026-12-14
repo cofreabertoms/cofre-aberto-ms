@@ -89,15 +89,55 @@ class Betha:
 
     def registros(self, consulta, lote=100, limite=200000):
         """Todos os registros de uma consulta (busca-textual paginada)."""
+        return self.registros_filtro(consulta, {}, lote=lote, limite=limite)
+
+    # 14/12/2026 (expansão do interior, piloto Dourados): o corpo do POST da busca-textual é um objeto
+    # {campo: [valores]} (o mesmo que a página pública monta a partir dos filtros); faixa de datas é
+    # {"campo": [{"minRange": "AAAA-MM-DD", "maxRange": "AAAA-MM-DD"}]} e competência é "AAAA-MM".
+    # Conferido na API pública: anoExercicio, nomeEntidade, mascaraElemento, competencia e dataEmpenho filtram.
+    def registros_filtro(self, consulta, filtro, lote=500, limite=200000, sort_by="null", sort_dir="null",
+                         parar=None):
+        """Registros de uma consulta com filtro, paginados. `parar(registro)` encerra a leitura (ex.: notas
+        em ordem decrescente de data, parar ao sair do ano). Devolve (registros, totalHits)."""
         out, off, total = [], 0, None
         while True:
-            j = self.post(f"busca-textual/{consulta}", {}, sortBy="null", sortDirection="null", offset=off, limit=lote, hiperlink="false") or {}
+            j = self.post(f"busca-textual/{consulta}", filtro, sortBy=sort_by, sortDirection=sort_dir,
+                          offset=off, limit=lote, hiperlink="false") or {}
             total = j.get("totalHits", 0) if total is None else total
             hits = j.get("hits") or []
-            out += [h.get("sourceAsMap") or {} for h in hits]
+            for h in hits:
+                r = h.get("sourceAsMap") or {}
+                if parar and parar(r):
+                    return out, total
+                out.append(r)
             off += len(hits)
             if not hits or off >= total or off >= limite:
                 return out, total
+
+    def total_filtro(self, consulta, filtro):
+        """Só a contagem de registros com o filtro (1 registro lido)."""
+        j = self.post(f"busca-textual/{consulta}", filtro, sortBy="null", sortDirection="null",
+                      offset=0, limit=1, hiperlink="false") or {}
+        return j.get("totalHits") or 0
+
+    def valores_filtro(self, consulta, campo):
+        """Valores distintos de um campo (os mesmos que a página oferece no filtro), sem ler registros."""
+        out, after = [], None
+        while True:
+            if after is None:
+                j = self.get(f"busca-textual/{consulta}/filtro/{campo}/MIN", allConfigs="true", limit=1000) or {}
+            else:
+                j = self.post(f"busca-textual/{consulta}/filtro/{campo}/mais",
+                              {"query": None, "ignore": None, "afterKey": [after]}) or {}
+            bk = j.get("buckets") or []
+            out += [x.get("id") for x in bk if x.get("id") is not None]
+            after = j.get("afterKey")
+            if not j.get("hasNext") or not bk or not after:
+                return out
+
+    def totalizadores(self, consulta, filtro):
+        """Somas/contagens que a própria consulta publica para o filtro (sem ler registro a registro)."""
+        return self.post(f"busca-textual/{consulta}/totalizadores", filtro) or []
 
 
 def _ano(x):
