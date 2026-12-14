@@ -80,7 +80,7 @@ def prefeitos():
         links = f"<a href='{pag}'>Prefeitura</a>" + (f" · <a href='/perguntas/quanto-ganha-o-prefeito-de-{sl}/'>Quanto ganha</a>" if quanto.exists() else "")
         n = norm(f"{cidade} {p.get('nome')} {p.get('urna')} {v.get('nome')} {v.get('urna')}")
         linhas.append(f"<tr data-n='{e(n)}'><td><a href='{pag}'>{e(cidade)}</a></td>"
-                      f"<td>{e(titulo(p.get('urna') or p.get('nome')))}<small>{e(titulo(p.get('nome')))}</small></td><td>{e(p.get('partido') or '—')}</td>"
+                      f"<td><a href='/prefeito/{sl}/'>{e(titulo(p.get('urna') or p.get('nome')))}</a><small>{e(titulo(p.get('nome')))}</small></td><td>{e(p.get('partido') or '—')}</td>"
                       f"<td>{e(titulo(v.get('urna') or v.get('nome')))}<small>{e(v.get('partido') or '')}</small></td>"
                       f"<td class='num'>{s_txt}</td><td>{links}</td></tr>")
         itens.append({"@type": "ListItem", "position": len(itens) + 1, "name": f"Prefeito(a) de {cidade}: {titulo(p.get('urna') or p.get('nome'))}",
@@ -122,11 +122,11 @@ def vereadores():
             s_txt = f"{brl(val)}<small>{e(('folha de ' + mes) if mes else 'folha da câmara')}</small>"
         else:
             s_txt = "<small>não confirmado na folha</small>" if d else "<small>portal da câmara ainda não coletado</small>"
-        nomes = ", ".join(titulo(x.get("urna") or x.get("nome")) for x in t.get("eleitos") or [])
+        nomes = ", ".join(f"<a href='/vereador/{sl}-{slug(x.get('urna') or x.get('nome'))}/'>{e(titulo(x.get('urna') or x.get('nome')))}</a>" for x in t.get("eleitos") or [])
         pag = f"/camara-municipal/{sl}/"
         linhas.append(f"<tr data-n='{e(norm(cidade + ' ' + ' '.join((x.get('urna') or '') + ' ' + (x.get('nome') or '') for x in t.get('eleitos') or [])))}'>"
                       f"<td><a href='{pag}'>{e(cidade)}</a></td><td class='num'>{t.get('vagas') or '—'}</td>"
-                      f"<td><small style='display:inline'>{e(nomes) or '—'}</small></td><td class='num'>{s_txt}</td></tr>")
+                      f"<td><small style='display:inline'>{nomes or '—'}</small></td><td class='num'>{s_txt}</td></tr>")
         itens.append({"@type": "ListItem", "position": len(itens) + 1, "name": f"Câmara Municipal de {cidade}", "url": SITE + pag})
     url = "/vereadores/"
     jsonld = {"@context": "https://schema.org", "@graph": [
@@ -148,7 +148,126 @@ A Câmara de Campo Grande tem <a href="/vereadores-campo-grande.html">página pr
     return url, html, len(linhas)
 
 
+
+def _pagina_agente(url, titulo_pag, desc, breadcrumb_nome, corpo):
+    jsonld = {"@context": "https://schema.org", "@graph": [breadcrumb(breadcrumb_nome, url)]}
+    html = cabecalho(titulo_pag, desc, url, None, jsonld, tipo="website").replace(
+        "</style>", CSS_EXTRA + CSS + "</style>", 1) + corpo + RODAPE
+    arq = ROOT / url.strip("/") / "index.html"
+    arq.parent.mkdir(parents=True, exist_ok=True)
+    if not arq.exists() or arq.read_text(encoding="utf-8") != html:
+        arq.write_text(html, encoding="utf-8")
+    return url
+
+
+def individuais():
+    """14/12/2026 (Bloco 4): página individual de cada prefeito (79, /prefeito/<cidade>/)
+    e de cada vereador eleito do interior (820, /vereador/<cidade>-<urna>/; Campo Grande
+    já tem as suas). Só dado público do cargo: TSE 2024, salário/subsídio da folha quando
+    confirmado, diárias e CEAP quando a câmara detalhada publica. Sem contato pessoal."""
+    tse_p = (json.load(open(ROOT / "config" / "prefeitos_tse_2024_ms.json", encoding="utf-8")).get("municipios") or {})
+    tse_v = (json.load(open(ROOT / "config" / "vereadores_tse_2024_ms.json", encoding="utf-8")).get("municipios") or {})
+    n_pref = n_ver = 0
+    indice = {"prefeitos": [], "vereadores": []}
+    for cidade in sorted(tse_p, key=norm):
+        sl = slug(cidade)
+        t = tse_p[cidade]
+        p, v = t.get("prefeito") or {}, t.get("vice") or {}
+        nome = titulo(p.get("urna") or p.get("nome"))
+        pag_pref = "/prefeitura-campo-grande/" if sl == "campo-grande" else f"/prefeitura-municipal/{sl}/"
+        sal = salario_prefeito(sl)
+        if sal:
+            s_txt = f"{brl(sal[0])} brutos por mês (folha de {sal[1]} de {ANO}, portal da prefeitura)"
+        elif sal == "":
+            s_txt = "não verificado — a folha publicada pela prefeitura não traz o prefeito separado"
+        else:
+            s_txt = "não verificado — folha da prefeitura ainda não coletada pelo site"
+        d = J(f"prefeituras/{sl}.json")
+        desp = d.get("despesas") or {}
+        total = (f"<p>A <a href='{pag_pref}'>Prefeitura de {e(cidade)}</a> pagou "
+                 f"<b>{brl(desp['totalPago'])}</b> em {ANO} nos empenhos coletados do portal oficial "
+                 f"(última coleta: {e(d.get('ultimaAtualizacao') or 'não verificado')}).</p>"
+                 if desp.get("totalPago") else
+                 f"<p>As despesas da <a href='{pag_pref}'>Prefeitura de {e(cidade)}</a> ainda não foram "
+                 "coletadas em detalhe pelo site (não verificado); a página da prefeitura traz a camada "
+                 "básica oficial.</p>")
+        quanto = ROOT / "perguntas" / f"quanto-ganha-o-prefeito-de-{sl}" / "index.html"
+        corpo = f"""
+<p class="breadcrumb"><a href="/">Início</a> / <a href="/prefeitos/">Prefeitos de MS</a> / {e(cidade)}</p>
+<article><h1>{e(nome)}, prefeito(a) de {e(cidade)} (MS)</h1>
+<p><b>{e(titulo(p.get('nome')))}</b> ({e(p.get('partido') or 'partido não verificado')}) foi eleito(a) prefeito(a) de
+<a href="/municipio/{sl}/">{e(cidade)}</a> na eleição de 2024, segundo o TSE. Vice: {e(titulo(v.get('urna') or v.get('nome')))}
+({e(v.get('partido') or '—')}). É o resultado da eleição, não necessariamente quem está no cargo hoje.</p>
+<p><b>Salário:</b> {e(s_txt)}.</p>
+{total}
+<p>Veja também: <a href="{pag_pref}">Prefeitura de {e(cidade)}</a> ·
+<a href="/camara-municipal/{sl}/">Câmara de {e(cidade)}</a> ·
+<a href="/municipio/{sl}/">Município de {e(cidade)}</a>{f" · <a href='/perguntas/quanto-ganha-o-prefeito-de-{sl}/'>Quanto ganha o prefeito de {e(cidade)}</a>" if quanto.exists() else ""} ·
+<a href="/prefeitos/">Todos os prefeitos de MS</a></p>
+<p class="aviso">Fontes: TSE (eleição de 2024) e portal de transparência da prefeitura. Valor que a fonte não
+publica fica como não verificado, com o motivo.</p></article>"""
+        _pagina_agente(f"/prefeito/{sl}/",
+                       f"{nome}, prefeito(a) de {cidade} (MS): salário e despesas | Cofre Aberto MS",
+                       f"{nome} ({p.get('partido') or ''}), prefeito(a) eleito(a) de {cidade} em 2024 (TSE): "
+                       f"salário na folha da prefeitura e quanto a prefeitura pagou em {ANO}.",
+                       f"Prefeito(a) de {cidade}", corpo)
+        indice["prefeitos"].append({"nome": nome, "cidade": cidade, "url": f"/prefeito/{sl}/"})
+        n_pref += 1
+    for cidade in sorted(tse_v, key=norm):
+        sl = slug(cidade)
+        if sl == "campo-grande":
+            continue  # CG já tem página individual própria
+        d = J(f"camaras/{sl}.json")
+        na_folha = {norm(x.get("nome")): x for x in d.get("vereadores") or []}
+        for x in (tse_v[cidade].get("eleitos") or []):
+            urna = titulo(x.get("urna") or x.get("nome"))
+            url = f"/vereador/{sl}-{slug(x.get('urna') or x.get('nome'))}/"
+            f = na_folha.get(norm(x.get("nome"))) or {}
+            partes = []
+            if (f.get("subsidioMensal") or 0) > 0:
+                partes.append(f"<p><b>Subsídio:</b> {brl(f['subsidioMensal'])} brutos por mês "
+                              f"(folha da câmara, {e(f.get('referenciaFolha') or 'mês não verificado')}).</p>")
+            elif d:
+                partes.append("<p><b>Subsídio:</b> não verificado — a folha publicada pela câmara não traz "
+                              "o subsídio deste vereador separado.</p>")
+            else:
+                partes.append("<p><b>Subsídio:</b> não verificado — portal da câmara ainda não coletado "
+                              "em detalhe pelo site.</p>")
+            if f.get("numDiarias2026") is not None:
+                partes.append(f"<p><b>Diárias em {ANO}:</b> {brl(f.get('totalDiarias2026') or 0)} em "
+                              f"{f.get('numDiarias2026') or 0} diária(s), no portal da câmara.</p>")
+            ceap = f.get("ceap") if isinstance(f.get("ceap"), dict) else {}
+            if ceap.get("totalPago"):
+                partes.append(f"<p><b>Verba indenizatória (CEAP) em {ANO}:</b> {brl(ceap['totalPago'])} pagos "
+                              "em empenhos de indenização no portal da câmara (não são as notas fiscais "
+                              "individuais; onde a câmara não publica a prestação, ela fica não verificada).</p>")
+            corpo = f"""
+<p class="breadcrumb"><a href="/">Início</a> / <a href="/vereadores/">Vereadores de MS</a> / {e(cidade)}</p>
+<article><h1>{e(urna)}, vereador(a) de {e(cidade)} (MS)</h1>
+<p><b>{e(titulo(x.get('nome')))}</b> ({e(x.get('partido') or 'partido não verificado')}) foi eleito(a) vereador(a) de
+<a href="/municipio/{sl}/">{e(cidade)}</a> na eleição de 2024, segundo o TSE. É o resultado da eleição; quem assumiu
+depois (suplente) aparece na página da câmara.</p>
+{''.join(partes)}
+<p>Veja também: <a href="/camara-municipal/{sl}/">Câmara de {e(cidade)}</a> ·
+<a href="/prefeitura-municipal/{sl}/">Prefeitura de {e(cidade)}</a> ·
+<a href="/municipio/{sl}/">Município de {e(cidade)}</a> ·
+<a href="/vereadores/">Todos os vereadores de MS</a></p>
+<p class="aviso">Fontes: TSE (eleição de 2024) e portal de transparência da câmara. Valor que a fonte não
+publica fica como não verificado, com o motivo.</p></article>"""
+            _pagina_agente(url,
+                           f"{urna}, vereador(a) de {cidade} (MS): subsídio e diárias | Cofre Aberto MS",
+                           f"{urna} ({x.get('partido') or ''}), vereador(a) eleito(a) de {cidade} em 2024 (TSE): "
+                           f"subsídio na folha da câmara e diárias em {ANO}.",
+                           f"Vereador(a) de {cidade}", corpo)
+            indice["vereadores"].append({"nome": urna, "cidade": cidade, "url": url})
+            n_ver += 1
+    (DADOS / "agentes_index.json").write_text(json.dumps(indice, ensure_ascii=False), encoding="utf-8")
+    print(f"✅ páginas individuais: {n_pref} prefeitos, {n_ver} vereadores do interior")
+    return n_pref, n_ver
+
+
 def main():
+    individuais()
     for f in (prefeitos, vereadores):
         url, html, n = f()
         arq = ROOT / url.strip("/") / "index.html"

@@ -4823,11 +4823,17 @@ function montarIndiceBusca() {
     todos.push({ nome: o.nome || sigla, partido: sigla, href: o.url, label: "Órgão" });
   for (const [nome, url] of Object.entries(MUNICIPIOS_BUSCA || {}))
     todos.push({ nome, partido: "emendas e Emendas Pix", href: url, label: "Município" });
+  // prefeito e vereador do interior: página individual própria (Bloco 4, 14/12/2026)
+  for (const a of (AGENTES_BUSCA.prefeitos || []))
+    todos.push({ nome: a.nome, partido: a.cidade, href: a.url, label: "Prefeito(a)" });
+  for (const a of (AGENTES_BUSCA.vereadores || []))
+    todos.push({ nome: a.nome, partido: a.cidade, href: a.url, label: "Vereador(a) do interior" });
   return todos;
 }
-let ORGAOS_BUSCA = {}, PAGINAS_BUSCA = {}, MUNICIPIOS_BUSCA = {};
+let ORGAOS_BUSCA = {}, PAGINAS_BUSCA = {}, MUNICIPIOS_BUSCA = {}, AGENTES_BUSCA = {};
 carregarJSON("dados/paginas_index.json").then(d => { if (d) PAGINAS_BUSCA = d; });
 carregarJSON("dados/orgaos_index.json").then(d => { if (d) ORGAOS_BUSCA = d; });
+carregarJSON("dados/agentes_index.json").then(d => { if (d) AGENTES_BUSCA = d; });
 
 function initBuscaGlobal() {
   const input = document.getElementById("busca-global");
