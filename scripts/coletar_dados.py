@@ -2249,13 +2249,23 @@ FIORILLI_CAMARAS = [
     {"cidade": "Paraíso das Águas", "urlBase": "http://170.81.37.45:8079/transparenciacm", "empresa": "6", "paramAno": "Ano",
      "temServidores": False, "portalOficial": "https://www.camaraparaisodasaguas.ms.gov.br/",
      "confirmado": "CÂMARA MUNICIPAL DE PARAÍSO DAS ÁGUAS (nome da entidade nos registros); folha responde erro — subsídio não verificado"},
+    # 14/12/2026 à noite — correção do dono: o site da câmara está no ar e linka o Fiorilli em
+    # pmjaraguari.rcmsuporte.com.br; Empresa=3 CONFIRMADO pelo nome da entidade nos registros
+    # (Câmara Municipal de Jaraguari - MS, 47 empenhos em janeiro/2026). Sai da lista fora do ar.
+    {"cidade": "Jaraguari", "urlBase": "http://pmjaraguari.rcmsuporte.com.br:8079/transparenciacm", "empresa": "3", "paramAno": "Ano",
+     "temServidores": True, "portalOficial": "https://camarajaraguari.ms.gov.br/",
+     "confirmado": "Câmara Municipal de Jaraguari - MS (nome da entidade nos registros, Empresa=3)"},
+    # 14/12/2026 à noite — idem Santa Rita do Pardo: site oficial no ar linka o Fiorilli em IP próprio;
+    # Empresa=7 CONFIRMADO pelo nome da entidade nos registros (23 empenhos em janeiro/2026).
+    {"cidade": "Santa Rita do Pardo", "urlBase": "http://177.190.74.214:8079/transparenciacm", "empresa": "7", "paramAno": "Ano",
+     "temServidores": True, "portalOficial": "https://www.santaritadopardo.ms.leg.br/",
+     "confirmado": "CÂMARA MUNICIPAL DE SANTA RITA DO PARDO (nome da entidade nos registros, Empresa=7)"},
 ]
 
 # Câmaras Fiorilli encontradas mas FORA DO AR no diagnóstico de 02/12/2026: o robô só testa se o portal voltou
 # (nada é coletado sem o código da câmara confirmado). Ver scripts/coletar_camaras_ms.py.
 FIORILLI_FORA_DO_AR = [
     # "primeiraFalha": primeira tentativa sem resposta conhecida (diagnóstico de 02/12/2026)
-    {"cidade": "Jaraguari", "primeiraFalha": "2026-12-02", "urlBase": "https://pmjaraguari.rcmsuporte.com.br:8079/transparenciacm", "portalOficial": "https://camarajaraguari.ms.gov.br/"},
     {"cidade": "Juti", "primeiraFalha": "2026-12-02", "urlBase": "http://177.73.104.96:5656/transparenciacm", "portalOficial": "https://camarajuti.ms.gov.br/"},
 ]
 
