@@ -391,9 +391,13 @@ def entidades_nao_lidas(base, cod, nomes, outras, ler=None, completar=False):
 
 def _trabalho(cfg, fila):
     try:
-        if cfg.get("sistema") == "Betha Cloud":  # 14/12/2026, piloto Dourados (config/betha_portais.json)
-            import coletar_betha as cb
-            d = cb.coletar_prefeitura(cfg)
+        if cfg.get("sistema") in ("Betha Cloud", "Quality Sistemas"):  # 14/12/2026 (configs *_portais.json)
+            if cfg["sistema"] == "Quality Sistemas":
+                import coletar_quality as cq
+                d = cq.coletar_prefeitura(cfg)
+            else:
+                import coletar_betha as cb
+                d = cb.coletar_prefeitura(cfg)
             fila.put({"status": "ok", "empenhos": (d.get("despesas") or {}).get("empenhos"),
                       "diarias": (d.get("diarias") or {}).get("quantidade"),
                       "mesesFolha": len((d.get("folha") or {}).get("porMes") or {}),
@@ -415,12 +419,13 @@ def situacao(desde, agora):
 
 def main(filtro=None):
     cfgs = [c for c in json.load(open(CONFIG, encoding="utf-8"))["prefeituras"] if not filtro or c["cidade"] in filtro]
-    try:  # Betha Cloud: só portais com "coletar": true (piloto Dourados; demais em levas, 14/12/2026)
-        cfgs += [{**c, "sistema": "Betha Cloud"}
-                 for c in json.load(open(RAIZ / "config" / "betha_portais.json", encoding="utf-8"))["portais"]
-                 if c["tipo"] == "prefeitura" and c.get("coletar") and (not filtro or c["cidade"] in filtro)]
-    except Exception:
-        pass
+    for arq, sistema in (("betha_portais.json", "Betha Cloud"), ("quality_portais.json", "Quality Sistemas")):
+        try:  # só portais com "coletar": true (14/12/2026, expansão do interior)
+            cfgs += [{**c, "sistema": sistema}
+                     for c in json.load(open(RAIZ / "config" / arq, encoding="utf-8"))["portais"]
+                     if c["tipo"] == "prefeitura" and c.get("coletar") and (not filtro or c["cidade"] in filtro)]
+        except Exception:
+            pass
     agora = _agora_local_cg().strftime("%Y-%m-%dT%H:%M:%S")
     try:
         ant = json.load(open(STATUS, encoding="utf-8")).get("prefeituras") or {}
@@ -472,7 +477,7 @@ def main(filtro=None):
         out = ant
     STATUS.write_text(json.dumps({"geradoEm": agora, "tempoMaximoPorPrefeitura": TEMPO_MAX, "prefeituras": out}, ensure_ascii=False, indent=1), encoding="utf-8")
     n_ok = sum(1 for v in out.values() if v.get("status") == "ok")
-    log(f"✅ prefeituras do interior: {n_ok} coletadas de {len(out)} (Fiorilli + Betha)")
+    log(f"✅ prefeituras do interior: {n_ok} coletadas de {len(out)} (Fiorilli + Betha + Quality)")
 
 
 if __name__ == "__main__":
