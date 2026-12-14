@@ -111,8 +111,10 @@ def _encerrado(nome, cidade):
 
 
 def _exercicio(v):
-    """Evidência de exercício: folha ou diárias como vereador, ou parlamentar no sistema da câmara."""
-    return bool("subsidioMensal" in v or v.get("referenciaFolha") or v.get("diarias") or v.get("id") or v.get("urlPerfil"))
+    """Evidência de exercício: folha ou diárias como vereador, parlamentar no sistema da câmara ou
+    empenho de CEAP/verba pago no ano (14/12/2026, Dourados: eleito fora da folha do mês, com CEAP)."""
+    return bool("subsidioMensal" in v or v.get("referenciaFolha") or v.get("diarias") or v.get("id")
+                or v.get("urlPerfil") or v.get("ceap"))
 
 
 def e_vereador(v, cidade):
@@ -163,6 +165,9 @@ def separar(vereadores, cidade, ano):
             sem.append(v)
             continue
         v["fonteVereador"] = f"TSE 2024: {sit}"
+        if v.get("ceap") and "subsidioMensal" not in v:
+            v["naoVerificadoSubsidio"] = ("não verificado: não está na folha do mês mais recente publicado; "
+                                          "o exercício no ano consta dos empenhos de CEAP/verba pagos")
         if "subsidioMensal" in v and not v.get("subsidioMensal"):
             ref = str(v.get("referenciaFolha") or "")
             mes = next((m for m in MESES if m in ref.lower()), None)
