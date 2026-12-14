@@ -391,10 +391,13 @@ def entidades_nao_lidas(base, cod, nomes, outras, ler=None, completar=False):
 
 def _trabalho(cfg, fila):
     try:
-        if cfg.get("sistema") in ("Betha Cloud", "Quality Sistemas"):  # 14/12/2026 (configs *_portais.json)
+        if cfg.get("sistema") in ("Betha Cloud", "Quality Sistemas", "Megasoft"):  # 14/12/2026 (configs *_portais.json)
             if cfg["sistema"] == "Quality Sistemas":
                 import coletar_quality as cq
                 d = cq.coletar_prefeitura(cfg)
+            elif cfg["sistema"] == "Megasoft":
+                import coletar_megasoft as cm
+                d = cm.coletar_prefeitura(cfg)
             else:
                 import coletar_betha as cb
                 d = cb.coletar_prefeitura(cfg)
@@ -419,7 +422,7 @@ def situacao(desde, agora):
 
 def main(filtro=None):
     cfgs = [c for c in json.load(open(CONFIG, encoding="utf-8"))["prefeituras"] if not filtro or c["cidade"] in filtro]
-    for arq, sistema in (("betha_portais.json", "Betha Cloud"), ("quality_portais.json", "Quality Sistemas")):
+    for arq, sistema in (("betha_portais.json", "Betha Cloud"), ("quality_portais.json", "Quality Sistemas"), ("megasoft_portais.json", "Megasoft")):
         try:  # só portais com "coletar": true (14/12/2026, expansão do interior)
             cfgs += [{**c, "sistema": sistema}
                      for c in json.load(open(RAIZ / "config" / arq, encoding="utf-8"))["portais"]
