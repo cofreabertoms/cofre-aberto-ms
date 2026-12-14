@@ -113,14 +113,19 @@ def coletar_camara(cfg):
     # uma amostra de cada outro elemento, que fixa a natureza completa daquele elemento.
     opcoes = q.get(f"despesas/{slug}/pesquisa/opcoes", ano=ANO, unidadeGestora=ug)
     elemento_de = {}
-    for op in opcoes.get("elemento") or []:
+
+    def _por_elemento(op):
         try:
             regs_el = q.get(f"despesas/{slug}/pesquisa", unidadeGestora=ug,
                             dataInicial=f"{ANO}0101", dataFinal=f"{ANO}1231", elemento=op["codigo"])
         except Exception:
             regs_el = []
-        for r in regs_el if isinstance(regs_el, list) else []:
-            elemento_de[str(r.get("numeroEmpenho"))] = str(op["codigo"]).zfill(2)
+        return op, regs_el if isinstance(regs_el, list) else []
+
+    with ThreadPoolExecutor(max_workers=4) as ex:
+        for op, regs_el in ex.map(_por_elemento, opcoes.get("elemento") or []):
+            for r in regs_el:
+                elemento_de[str(r.get("numeroEmpenho"))] = str(op["codigo"]).zfill(2)
 
     ant_desp = {str(x.get("empenho")): x
                 for x in (anterior("camara", cidade).get("despesasInstitucionais") or {}).get("despesas") or []
@@ -142,10 +147,11 @@ def coletar_camara(cfg):
     precisa_detalhe, amostras = [], {}
     for i, r in enumerate(regs):
         el = elemento_de.get(str(r.get("numeroEmpenho")))
-        if el in ("13", "92", "94") or el is None:
-            precisa_detalhe.append(i)
-        elif el not in amostras:
-            amostras[el] = i
+        # natureza varia por credor nos elementos 13/92/94 (ex.: INSS 3.1.90.13 × previdência
+        # própria 3.1.91.13): detalhe de uma amostra por (elemento, credor)
+        chave = (el, norm(r.get("credor"))) if el in ("13", "92", "94") else el
+        if el is None or chave not in amostras:
+            amostras[chave] = i
             precisa_detalhe.append(i)
     detalhes = {}
     with ThreadPoolExecutor(max_workers=4) as ex:
@@ -159,15 +165,17 @@ def coletar_camara(cfg):
         time.sleep(5 * (rodada + 1))
         for i in faltam:
             detalhes[i] = detalhe(regs[i])
-    natureza_do_elemento = {}
-    for el, i in amostras.items():
+    natureza_da_chave = {}
+    for chave, i in amostras.items():
         nat = natureza6(detalhes[i].get("naturezaDespesa"))
         if nat:
-            natureza_do_elemento[el] = nat
-    detalhes = [detalhes.get(i) or
-                {"naturezaDespesa": (lambda n: f"{n[0]}.{n[1]}.{n[2:4]}.{n[4:6]}.00.00" if n else None)(
-                    natureza_do_elemento.get(elemento_de.get(str(r.get("numeroEmpenho")))))}
-                for i, r in enumerate(regs)]
+            natureza_da_chave[chave] = nat
+    def _nat(r):
+        el = elemento_de.get(str(r.get("numeroEmpenho")))
+        chave = (el, norm(r.get("credor"))) if el in ("13", "92", "94") else el
+        n = natureza_da_chave.get(chave)
+        return f"{n[0]}.{n[1]}.{n[2:4]}.{n[4:6]}.00.00" if n else None
+    detalhes = [detalhes.get(i) or {"naturezaDespesa": _nat(r)} for i, r in enumerate(regs)]
     despesas, sem_natureza = [], 0
     for r, d in zip(regs, detalhes):
         nat = natureza6(d.get("naturezaDespesa"))
@@ -355,13 +363,299 @@ def coletar_camara(cfg):
     return dados
 
 
+
+# ─────────────────────────────────────────── prefeitura ───────────────────────────────────────────
+
+def empenhos_ug(q, slug, ug, ant_desp=None):
+    """Empenhos do ano de uma unidade gestora, com natureza (pesquisa por elemento + detalhe
+    só nos elementos cuja natureza varia e numa amostra de cada outro elemento)."""
+    regs = q.get(f"despesas/{slug}/pesquisa", unidadeGestora=ug,
+                 dataInicial=f"{ANO}0101", dataFinal=f"{ANO}1231")
+    if isinstance(regs, dict):
+        regs = regs.get("itens") or regs.get("empenhos") or []
+    if not regs:
+        return [], 0
+    opcoes = q.get(f"despesas/{slug}/pesquisa/opcoes", ano=ANO, unidadeGestora=ug)
+    elemento_de = {}
+
+    def _por_elemento(op):
+        try:
+            regs_el = q.get(f"despesas/{slug}/pesquisa", unidadeGestora=ug,
+                            dataInicial=f"{ANO}0101", dataFinal=f"{ANO}1231", elemento=op["codigo"])
+        except Exception:
+            regs_el = []
+        return op, regs_el if isinstance(regs_el, list) else []
+
+    with ThreadPoolExecutor(max_workers=4) as ex:
+        for op, regs_el in ex.map(_por_elemento, opcoes.get("elemento") or []):
+            for r in regs_el:
+                elemento_de[str(r.get("numeroEmpenho"))] = str(op["codigo"]).zfill(2)
+    ant_desp = ant_desp or {}
+
+    def detalhe(r):
+        cache = ant_desp.get(str(r.get("numeroEmpenho")))
+        if cache and abs((cache.get("empenhado") or 0) - (valor(r.get("empenhado")) or 0)) < 0.005:
+            nat = cache["natureza"]
+            return {"naturezaDespesa": f"{nat[0]}.{nat[1]}.{nat[2:4]}.{nat[4:6]}.00.00",
+                    "historico": cache.get("descricao")}
+        try:
+            d = q.get(f"despesas/{slug}/empenho", empenho=r.get("numeroEmpenho"),
+                      ano=ANO, entidadeCod=ug)
+            return d if isinstance(d, dict) else {}
+        except Exception:
+            return {}
+
+    precisa, amostras = [], {}
+    for i, r in enumerate(regs):
+        el = elemento_de.get(str(r.get("numeroEmpenho")))
+        chave = (el, norm(r.get("credor"))) if el in ("13", "92", "94") else el
+        if el is None or chave not in amostras:
+            amostras[chave] = i
+            precisa.append(i)
+    detalhes = {}
+    with ThreadPoolExecutor(max_workers=4) as ex:
+        for i, d in zip(precisa, ex.map(detalhe, [regs[i] for i in precisa])):
+            detalhes[i] = d
+    import time
+    for rodada in range(2):
+        faltam = [i for i in precisa if not detalhes[i].get("naturezaDespesa")]
+        if not faltam:
+            break
+        time.sleep(5 * (rodada + 1))
+        for i in faltam:
+            detalhes[i] = detalhe(regs[i])
+    natureza_da_chave = {}
+    for chave, i in amostras.items():
+        nat = natureza6(detalhes[i].get("naturezaDespesa"))
+        if nat:
+            natureza_da_chave[chave] = nat
+    itens, sem_natureza = [], 0
+    for i, r in enumerate(regs):
+        d = detalhes.get(i) or {}
+        el_r = elemento_de.get(str(r.get("numeroEmpenho")))
+        chave_r = (el_r, norm(r.get("credor"))) if el_r in ("13", "92", "94") else el_r
+        nat = natureza6(d.get("naturezaDespesa")) or natureza_da_chave.get(chave_r)
+        if not nat:
+            sem_natureza += 1
+        el = nat[4:6] if nat else None
+        data = r.get("data") or ""
+        m = re.match(r"(\d{2})/(\d{2})/(\d{4})", data)
+        itens.append({"data": f"{m.group(3)}-{m.group(2)}-{m.group(1)}" if m else None,
+                      "empenho": str(r.get("numeroEmpenho") or "") or None,
+                      "natureza": nat, "fornecedor": limpa_nome(r.get("credor")),
+                      "documento": documento(r.get("cpfCnpj")),
+                      "empenhado": valor(r.get("empenhado")), "liquidado": valor(r.get("liquidado")),
+                      "pago": valor(r.get("pago")),
+                      "descricao": None if el in ELEMENTOS_SEM_DESCRICAO
+                      else limpa_texto(d.get("historico"))})
+    return itens, sem_natureza, natureza_da_chave
+
+
+def coletar_prefeitura(cfg):
+    cidade = cfg["cidade"]
+    log(f"Coletando Prefeitura de {cidade} (Quality Sistemas)…")
+    slug = cfg["slug"]
+    q = Quality(slug)
+    base = q.get(f"despesas/{slug}")
+    ent = base.get("entidade") or {}
+    if norm(ent.get("cidade")) != norm(cidade) or (ent.get("uf") or "") != "MS" \
+            or not cb.entidade_e_prefeitura(ent.get("nome") or "", cidade):
+        raise ValueError(f"entidade não confirmada na API Quality: {ent.get('nome')!r} "
+                         f"({ent.get('cidade')}/{ent.get('uf')}) — nada lido")
+    ugs = [u for u in base.get("unidadesGestoras") or [] if u.get("codigo")]
+    principais = [u for u in ugs if cb.entidade_e_prefeitura(u.get("nome") or "", cidade)]
+    if len(principais) != 1:
+        raise ValueError(f"unidade gestora principal não confirmada ({len(principais)} candidatas) — nada gravado")
+    principal = principais[0]
+    rpps = [u for u in ugs if u is not principal and cb.e_rpps(u.get("nome") or "")]
+    outras = [u for u in ugs if u is not principal and u not in rpps]
+    avisos, nao_verificado = [], {}
+
+    ant = anterior("prefeitura", cidade)
+    ant_desp = {str(x.get("empenho")): x
+                for x in (ant.get("despesas") or {}).get("lista") or [] if x.get("natureza")}
+    lista, sem_nat, natureza_aprendida = empenhos_ug(q, slug, principal["codigo"], ant_desp)
+    if not lista:
+        raise ValueError(f"nenhum empenho de {ANO} da prefeitura na API Quality — nada gravado")
+    ant_n = (ant.get("despesas") or {}).get("empenhos") or 0
+    if ant_n and len(lista) < ant_n:
+        raise ValueError(f"a fonte devolveu {len(lista)} empenhos, menos que os {ant_n} da "
+                         "coleta anterior — dado anterior mantido")
+    if sem_nat:
+        avisos.append(f"{sem_nat} empenho(s) sem a natureza de despesa no detalhe da fonte "
+                      "(entram sem natureza, fora da conferência por natureza com o Tesouro)")
+    lista.sort(key=lambda x: (x.get("data") or "", x.get("empenho") or ""), reverse=True)
+    despesas = {"totalEmpenhado": round(sum(x["empenhado"] or 0 for x in lista), 2),
+                "totalLiquidado": round(sum(x["liquidado"] or 0 for x in lista), 2),
+                "totalPago": round(sum(x["pago"] or 0 for x in lista), 2),
+                "empenhos": len(lista), "empenhadoPorNaturezaMes": cb.por_natureza_mes(lista),
+                "lista": lista}
+
+    # fundos: totais por natureza/mês da classificação por elemento (1 chamada por UG; a
+    # natureza de cada elemento é a aprendida na entidade principal)
+    opcoes = q.get(f"despesas/{slug}/pesquisa/opcoes", ano=ANO, unidadeGestora=principal["codigo"])
+    elemento_por_descricao = {norm(o.get("descricao")): str(o["codigo"]).zfill(2)
+                              for o in opcoes.get("elemento") or []}
+    natureza_do_elemento = {chave[0] if isinstance(chave, tuple) else chave: nat
+                            for chave, nat in natureza_aprendida.items()}
+    outras_ent = {}
+    for rot, grupo in (("outras", outras), ("rpps", rpps)):
+        if not grupo:
+            continue
+        por_nat_mes, n_emp = {}, 0
+        for u in grupo:
+            try:
+                regs_u = q.get(f"despesas/{slug}/pesquisa", unidadeGestora=u["codigo"],
+                               dataInicial=f"{ANO}0101", dataFinal=f"{ANO}1231")
+                n_emp += len(regs_u) if isinstance(regs_u, list) else 0
+                classif = q.get(f"despesas/{slug}/classificacao", ano=ANO,
+                                unidadeGestora=u["codigo"], tipo="elemento")
+            except Exception:
+                continue
+            for item in classif or []:
+                el = elemento_por_descricao.get(norm(item.get("descricao")))
+                nat = natureza_do_elemento.get(el)
+                if not nat:
+                    continue
+                meses = por_nat_mes.setdefault(nat, {})
+                for i, v in enumerate(item.get("meses") or [], start=1):
+                    if v:
+                        meses[f"{i:02d}"] = round(meses.get(f"{i:02d}", 0) + v, 2)
+        nome_g = grupo[0]["nome"] if len(grupo) == 1 else (
+            "Previdência própria do município (entidades do portal)" if rot == "rpps"
+            else "Fundos e demais entidades do Executivo (entidades do portal)")
+        outras_ent[rot] = {"nome": nome_g, "entidades": [u["nome"] for u in grupo],
+                           "empenhos": n_emp,
+                           "empenhadoPorNaturezaMes": {n: dict(sorted(m.items()))
+                                                       for n, m in sorted(por_nat_mes.items())}}
+
+    # diárias da entidade principal: nome só de prefeito/vice
+    diar = []
+    try:
+        resp = q.get(f"diarias-e-passagens/{slug}/pesquisa", unidadeGestora=principal["codigo"],
+                     dataInicial=f"{ANO}0101", dataFinal=f"{ANO}1231")
+        for g in resp.get("grupos") or []:
+            for i in g.get("itens") or []:
+                periodo = i.get("periodo") or ""
+                m = re.match(r"(\d{2})/(\d{2})/(\d{4})", periodo)
+                diar.append({"data": f"{m.group(3)}-{m.group(2)}-{m.group(1)}" if m else None,
+                             "favorecido": None, "cargo": None,
+                             "valor": round((valor(i.get("valor")) or 0)
+                                            - (valor(i.get("valorDevolvido")) or 0), 2)})
+    except Exception as e:
+        avisos.append(f"diárias: a consulta não respondeu ({type(e).__name__})")
+    diar.sort(key=lambda x: x.get("data") or "", reverse=True)
+    if not diar:
+        nao_verificado["diarias"] = (f"não verificado: a consulta de diárias do portal não devolveu "
+                                     f"diárias de {ANO} da prefeitura nesta coleta")
+
+    # folha: totais por mês somando todos os órgãos; nome só de prefeito/vice
+    # folha: a consulta por órgão é lenta no servidor; coleta só o mês atual e o anterior e
+    # mantém os meses já coletados antes (o histórico acumula na coleta diária)
+    ant_folha = ant.get("folha") or {}
+    folha = {"porMes": dict(ant_folha.get("porMes") or {}), "mesesSemPublicacao": [],
+             "prefeitoVice": dict(ant_folha.get("prefeitoVice") or {})}
+    if ant_folha.get("porOrgao"):
+        folha["porOrgao"] = ant_folha["porOrgao"]
+        folha["competenciaMaisRecente"] = ant_folha.get("competenciaMaisRecente")
+    agora = _agora_local_cg()
+    for mes in sorted({agora.month, max(1, agora.month - 1)}):
+        try:
+            orgaos = q.get(f"folha-de-pagamento/{slug}/orgaos", ano=ANO, mes=mes)
+        except Exception:
+            orgaos = []
+        pessoas, pv = [], []
+
+        def _cargos(orgao):
+            try:
+                return orgao, q.get(f"folha-de-pagamento/{slug}/cargos", ano=ANO, mes=mes,
+                                    orgao=orgao["id"])
+            except Exception:
+                return orgao, []
+
+        with ThreadPoolExecutor(max_workers=4) as ex:
+            resultados = list(ex.map(_cargos, orgaos or []))
+        for orgao, grupos in resultados:
+            for gr in grupos or []:
+                for s in gr.get("servidores") or []:
+                    pessoas.append((orgao.get("descricao") or "", s))
+                    if cb.PREF_RE.match((s.get("cargo") or "").strip()):
+                        pv.append(s)
+        if len(pessoas) < 100:
+            if str(mes) not in folha["porMes"]:
+                folha["mesesSemPublicacao"].append(mes)
+            continue
+        bruto = round(sum(sum(valor(s.get(k)) or 0 for k in
+                              ("salarioBase", "gratificacao", "outrosProventos", "beneficio",
+                               "decimoTerceiro", "ferias")) for _o, s in pessoas), 2)
+        descontos = round(sum(valor(s.get("descontos")) or 0 for _o, s in pessoas), 2)
+        liquido = round(sum(valor(s.get("salarioLiquido")) or 0 for _o, s in pessoas), 2)
+        folha["porMes"][str(mes)] = {"servidores": len(pessoas), "proventos": bruto,
+                                     "descontos": descontos, "liquido": liquido}
+        if pv:
+            folha["prefeitoVice"][str(mes)] = [
+                {"nome": limpa_nome(s.get("nome")), "cargo": (s.get("cargo") or "").strip().upper(),
+                 "proventos": round(sum(valor(s.get(k)) or 0 for k in
+                                        ("salarioBase", "gratificacao", "outrosProventos", "beneficio")), 2),
+                 "descontos": valor(s.get("descontos")), "liquido": valor(s.get("salarioLiquido"))}
+                for s in pv]
+        folha["competenciaMaisRecente"] = f"{ANO}-{mes:02d}"
+        por_orgao = defaultdict(lambda: {"servidores": 0, "liquido": 0.0})
+        for nome_orgao, s in pessoas:
+            c = por_orgao[nome_orgao]
+            c["servidores"] += 1
+            c["liquido"] = round(c["liquido"] + (valor(s.get("salarioLiquido")) or 0), 2)
+        folha["porOrgao"] = dict(sorted(por_orgao.items(), key=lambda kv: -kv[1]["liquido"]))
+    if not folha["porMes"]:
+        nao_verificado["folha"] = ("não verificado: a folha de pagamento do portal não devolveu "
+                                   "servidores nas competências de 2026 nesta coleta")
+
+    # contratos do ano da entidade principal (sem fiscal)
+    contr = None
+    try:
+        resp = q.get(f"contratos/{slug}/{ANO}", mes=0, tipo=1)
+        todos = resp.get("contratos") or []
+        da_pref = [c for c in todos if str(c.get("entidadeCodigo")) == str(principal["codigo"])]
+        if da_pref:
+            lista_c = []
+            for c in da_pref:
+                vig = c.get("vigencia") or ""
+                m = re.match(r"(\d{2})/(\d{2})/(\d{4})", vig)
+                lista_c.append({"numero": c.get("contrato"),
+                                "assinatura": f"{m.group(3)}-{m.group(2)}-{m.group(1)}" if m else None,
+                                "contratado": limpa_nome(c.get("fornecedor")),
+                                "documento": documento(c.get("cpfCnpj")),
+                                "objeto": limpa_texto(c.get("objeto"), 220),
+                                "valorFinal": valor(c.get("valor")), "situacao": c.get("tipo")})
+            lista_c.sort(key=lambda x: x.get("assinatura") or "", reverse=True)
+            contr = {"ano": ANO, "quantidade": len(lista_c), "totalFonte": len(todos), "lista": lista_c}
+    except Exception as e:
+        avisos.append(f"contratos: a consulta não respondeu ({type(e).__name__})")
+
+    agora_s = _agora_local_cg().strftime("%Y-%m-%dT%H:%M:%S")
+    dados = {"cidade": cidade, "ibge": str(cfg["ibge"]), "ultimaAtualizacao": agora_s,
+             "sistema": "Quality Sistemas",
+             "fonte": f"Portal de transparência da prefeitura (Quality Sistemas) — {agora_s[:10]}",
+             "portalOficial": f"{BASE}/portal/transparencia_publica/{slug}",
+             "codigoEntidade": principal["nome"], "entidadeNosRegistros": [principal["nome"]],
+             "despesas": despesas,
+             "diarias": {"total": round(sum(x["valor"] or 0 for x in diar), 2),
+                         "quantidade": len(diar), "lista": diar},
+             "folha": folha, "outrasEntidadesExecutivo": outras_ent,
+             "naoVerificado": nao_verificado, "avisos": avisos}
+    if contr:
+        dados["contratos"] = contr
+    gravar("prefeitura", cidade, dados)
+    log(f"  {cidade}: {len(lista)} empenhos, {len(diar)} diárias, folha {len(folha['porMes'])} meses, "
+        f"{(contr or {}).get('quantidade', 0)} contratos")
+    return dados
+
+
 def coletar(tipo, cidade):
     cfgs = portais(tipo, cidade)
     if not cfgs:
         raise ValueError(f"portal Quality não confirmado para {tipo} de {cidade}")
-    if tipo != "camara":
-        raise ValueError("coletor Quality de prefeitura ainda não implementado")
-    return coletar_camara(cfgs[0])
+    return coletar_prefeitura(cfgs[0]) if tipo == "prefeitura" else coletar_camara(cfgs[0])
 
 
 if __name__ == "__main__":

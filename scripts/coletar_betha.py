@@ -134,8 +134,10 @@ def limpa_texto(t, limite=300):
 def documento(doc):
     """CNPJ formatado; CPF sempre mascarado, sem nenhum dígito; documento parcial da fonte não é publicado."""
     d = re.sub(r"\D", "", str(doc or ""))
-    if len(d) == 14:
+    if len(d) == 14 and not d.startswith("000"):  # 000+CPF completado por zeros não é CNPJ
         return f"{d[:2]}.{d[2:5]}.{d[5:8]}/{d[8:12]}-{d[12:]}"
+    if len(d) == 14:
+        return "***.***.***-**"
     if len(d) == 11:
         return "***.***.***-**"
     return None
