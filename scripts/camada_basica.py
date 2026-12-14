@@ -128,6 +128,22 @@ def municipio(ib, nome, ano_atual, mes_max):
                 "prefeitura": {k: round(v, 2) for k, v in d26[EXE].items()}, "repasseCamara": round(repasse(p26), 2)}
     res["ano2025"] = {"camara": {k: round(v, 2) for k, v in d25[LEG].items()}, "prefeitura": {k: round(v, 2) for k, v in d25[EXE].items()},
                       "repasseCamara": round(rep25, 2)}
+    # 14/12/2026 (Bloco 3): histórico municipal 2023–2025 comparável, mesma MSC de dezembro;
+    # ano sem entrega no SICONFI fica "não verificado" com o motivo, nunca zero disfarçado
+    historico = {str(ano_atual - 1): res["ano2025"]}
+    for ano_hist in (ano_atual - 3, ano_atual - 2):
+        try:
+            dh = despesas(msc("msc_orcamentaria", ib, ano_hist, 12, 6))
+            reph = repasse(msc("msc_patrimonial", ib, ano_hist, 12, 4))
+            bloco = {"camara": {k: round(v, 2) for k, v in dh[LEG].items()},
+                     "prefeitura": {k: round(v, 2) for k, v in dh[EXE].items()},
+                     "repasseCamara": round(reph, 2)}
+            if not bloco["camara"]["total"] and not bloco["prefeitura"]["total"]:
+                bloco["naoVerificado"] = f"o município não entregou a MSC de dezembro de {ano_hist} ao SICONFI"
+            historico[str(ano_hist)] = bloco
+        except Exception as ex:
+            historico[str(ano_hist)] = {"naoVerificado": f"consulta ao SICONFI falhou ({type(ex).__name__})"}
+    res["historico"] = dict(sorted(historico.items()))
     res["ano2026"] = acum
     res["rgf"] = {"camara": rgf(ib, "L", ano_atual) or rgf(ib, "L", ano_atual - 1), "prefeitura": rgf(ib, "E", ano_atual) or rgf(ib, "E", ano_atual - 1)}
     res["fonteMsc"] = f"{API}/msc_orcamentaria?id_ente={ib}&an_referencia={ano_atual - 1}&me_referencia=12&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
@@ -154,6 +170,7 @@ def main(args):
         a = ant.get(ib)
         # o SICONFI muda no máximo uma vez por mês: relê cada município a cada 7 dias (ou com --tudo)
         if a and not tudo and (a.get("siconfi") or {}).get("mesReferencia") and a.get("siconfiLidoEm") and \
+                (a.get("siconfi") or {}).get("historico") and \
                 (h - __import__("datetime").date.fromisoformat(a["siconfiLidoEm"])).days < 7:
             return ib, a.get("siconfi"), "cache"
         try:

@@ -1,5 +1,5 @@
 {
- "geradoEm": "2026-12-14T00:37:37",
+ "geradoEm": "2026-12-14T19:26:04",
  "fontes": {
   "tse": "https://cdn.tse.jus.br/estatistica/sead/odsele/consulta_cand/consulta_cand_2024.zip",
   "siconfi": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt",
@@ -103,6 +103,41 @@
      },
      "repasseCamara": 10559102.04
     },
+    "historico": {
+     "2023": {
+      "camara": {
+       "total": 6552840.86,
+       "pessoal": 4534258.44
+      },
+      "prefeitura": {
+       "total": 148129737.8,
+       "pessoal": 79584723.14
+      },
+      "repasseCamara": 7482552.38
+     },
+     "2024": {
+      "camara": {
+       "total": 7976636.77,
+       "pessoal": 5394496.06
+      },
+      "prefeitura": {
+       "total": 180108125.3,
+       "pessoal": 83063208.6
+      },
+      "repasseCamara": 9060078.12
+     },
+     "2025": {
+      "camara": {
+       "total": 10326118.85,
+       "pessoal": 6716096.66
+      },
+      "prefeitura": {
+       "total": 167027851.71,
+       "pessoal": 90423265.81
+      },
+      "repasseCamara": 10559102.04
+     }
+    },
     "ano2026": {
      "ate": "10/2026",
      "camara": {
@@ -135,7 +170,7 @@
     },
     "fonteMsc": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5000203&an_referencia=2025&me_referencia=12&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
    },
-   "siconfiLidoEm": "2026-12-10",
+   "siconfiLidoEm": "2026-12-14",
    "limites": {
     "art29A": {
      "ano": 2025,
@@ -242,6 +277,41 @@
      },
      "repasseCamara": 5208000.0
     },
+    "historico": {
+     "2023": {
+      "camara": {
+       "total": 3803161.16,
+       "pessoal": 2111985.77
+      },
+      "prefeitura": {
+       "total": 62037853.27,
+       "pessoal": 31100051.03
+      },
+      "repasseCamara": 3969950.76
+     },
+     "2024": {
+      "camara": {
+       "total": 3969170.5,
+       "pessoal": 1932461.23
+      },
+      "prefeitura": {
+       "total": 78031620.64,
+       "pessoal": 31584971.0
+      },
+      "repasseCamara": 4577882.76
+     },
+     "2025": {
+      "camara": {
+       "total": 4728575.8,
+       "pessoal": 2769017.71
+      },
+      "prefeitura": {
+       "total": 79935947.07,
+       "pessoal": 37652027.13
+      },
+      "repasseCamara": 5208000.0
+     }
+    },
     "ano2026": {
      "ate": "10/2026",
      "camara": {
@@ -274,7 +344,7 @@
     },
     "fonteMsc": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5000252&an_referencia=2025&me_referencia=12&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
    },
-   "siconfiLidoEm": "2026-12-10",
+   "siconfiLidoEm": "2026-12-14",
    "limites": {
     "art29A": {
      "ano": 2025,
@@ -401,6 +471,41 @@
      },
      "repasseCamara": 10663404.0
     },
+    "historico": {
+     "2023": {
+      "camara": {
+       "total": 4442415.78,
+       "pessoal": 3023987.19
+      },
+      "prefeitura": {
+       "total": 212552907.55,
+       "pessoal": 126029829.4
+      },
+      "repasseCamara": 9042348.84
+     },
+     "2024": {
+      "camara": {
+       "total": 4414711.03,
+       "pessoal": 3190659.64
+      },
+      "prefeitura": {
+       "total": 224742688.09,
+       "pessoal": 132704972.54
+      },
+      "repasseCamara": 9950304.0
+     },
+     "2025": {
+      "camara": {
+       "total": 6960802.59,
+       "pessoal": 5403317.75
+      },
+      "prefeitura": {
+       "total": 216146178.34,
+       "pessoal": 136649002.78
+      },
+      "repasseCamara": 10663404.0
+     }
+    },
     "ano2026": {
      "ate": "10/2026",
      "camara": {
@@ -415,23 +520,25 @@
     },
     "rgf": {
      "camara": {
-      "ano": 2025,
-      "periodo": "3º quadrimestre",
-      "dtp12m": 5403317.75,
-      "percentualRCL": 2.05,
-      "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2025&in_periodicidade=Q&nr_periodo=3&co_tipo_demonstrativo=RGF&co_poder=L&id_ente=5000609"
+      "ano": 2026,
+      "periodo": "1º semestre",
+      "dtp12m": 5934143.17,
+      "percentualRCL": 2.23,
+      "tipo": "RGF Simplificado",
+      "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2026&in_periodicidade=S&nr_periodo=1&co_tipo_demonstrativo=RGF%20Simplificado&co_poder=L&id_ente=5000609"
      },
      "prefeitura": {
-      "ano": 2025,
-      "periodo": "3º quadrimestre",
-      "dtp12m": 136617300.13,
-      "percentualRCL": 51.72,
-      "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2025&in_periodicidade=Q&nr_periodo=3&co_tipo_demonstrativo=RGF&co_poder=E&id_ente=5000609"
+      "ano": 2026,
+      "periodo": "1º semestre",
+      "dtp12m": 140079221.92,
+      "percentualRCL": 52.71,
+      "tipo": "RGF Simplificado",
+      "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2026&in_periodicidade=S&nr_periodo=1&co_tipo_demonstrativo=RGF%20Simplificado&co_poder=E&id_ente=5000609"
      }
     },
     "fonteMsc": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5000609&an_referencia=2025&me_referencia=12&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
    },
-   "siconfiLidoEm": "2026-12-10",
+   "siconfiLidoEm": "2026-12-14",
    "limites": {
     "art29A": {
      "ano": 2025,
@@ -548,6 +655,41 @@
      },
      "repasseCamara": 7780797.76
     },
+    "historico": {
+     "2023": {
+      "camara": {
+       "total": 5148866.83,
+       "pessoal": 3391379.86
+      },
+      "prefeitura": {
+       "total": 114475176.92,
+       "pessoal": 56960096.2
+      },
+      "repasseCamara": 5149002.36
+     },
+     "2024": {
+      "camara": {
+       "total": 5857783.08,
+       "pessoal": 3585770.75
+      },
+      "prefeitura": {
+       "total": 147836323.6,
+       "pessoal": 53878179.56
+      },
+      "repasseCamara": 5857796.52
+     },
+     "2025": {
+      "camara": {
+       "total": 6658103.02,
+       "pessoal": 4209799.43
+      },
+      "prefeitura": {
+       "total": 133068763.95,
+       "pessoal": 63006832.89
+      },
+      "repasseCamara": 7780797.76
+     }
+    },
     "ano2026": {
      "ate": "10/2026",
      "camara": {
@@ -580,7 +722,7 @@
     },
     "fonteMsc": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5000708&an_referencia=2025&me_referencia=12&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
    },
-   "siconfiLidoEm": "2026-12-10",
+   "siconfiLidoEm": "2026-12-14",
    "limites": {
     "art29A": {
      "resultado": "nao_verificado",
@@ -679,6 +821,41 @@
      },
      "repasseCamara": 3980673.55
     },
+    "historico": {
+     "2023": {
+      "camara": {
+       "total": 2909111.53,
+       "pessoal": 1678205.63
+      },
+      "prefeitura": {
+       "total": 68933426.63,
+       "pessoal": 30699954.05
+      },
+      "repasseCamara": 2939321.29
+     },
+     "2024": {
+      "camara": {
+       "total": 3089307.29,
+       "pessoal": 1671519.22
+      },
+      "prefeitura": {
+       "total": 82994116.96,
+       "pessoal": 34611182.53
+      },
+      "repasseCamara": 3238381.93
+     },
+     "2025": {
+      "camara": {
+       "total": 3811090.77,
+       "pessoal": 1982543.65
+      },
+      "prefeitura": {
+       "total": 70037965.81,
+       "pessoal": 36605237.71
+      },
+      "repasseCamara": 3980673.55
+     }
+    },
     "ano2026": {
      "ate": "10/2026",
      "camara": {
@@ -711,7 +888,7 @@
     },
     "fonteMsc": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5000807&an_referencia=2025&me_referencia=12&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
    },
-   "siconfiLidoEm": "2026-12-10",
+   "siconfiLidoEm": "2026-12-14",
    "limites": {
     "art29A": {
      "ano": 2025,
@@ -818,6 +995,41 @@
      },
      "repasseCamara": 4321545.03
     },
+    "historico": {
+     "2023": {
+      "camara": {
+       "total": 3578877.92,
+       "pessoal": 2011351.32
+      },
+      "prefeitura": {
+       "total": 68870604.66,
+       "pessoal": 37779651.53
+      },
+      "repasseCamara": 3724563.89
+     },
+     "2024": {
+      "camara": {
+       "total": 3191164.26,
+       "pessoal": 1818862.42
+      },
+      "prefeitura": {
+       "total": 83409250.54,
+       "pessoal": 39170016.34
+      },
+      "repasseCamara": 3788217.9
+     },
+     "2025": {
+      "camara": {
+       "total": 3821738.0,
+       "pessoal": 2293635.54
+      },
+      "prefeitura": {
+       "total": 76133026.33,
+       "pessoal": 42332410.74
+      },
+      "repasseCamara": 4321545.03
+     }
+    },
     "ano2026": {
      "ate": "10/2026",
      "camara": {
@@ -850,7 +1062,7 @@
     },
     "fonteMsc": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5000856&an_referencia=2025&me_referencia=12&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
    },
-   "siconfiLidoEm": "2026-12-10",
+   "siconfiLidoEm": "2026-12-14",
    "limites": {
     "art29A": {
      "ano": 2025,
@@ -957,6 +1169,41 @@
      },
      "repasseCamara": 4059602.0
     },
+    "historico": {
+     "2023": {
+      "camara": {
+       "total": 2797285.79,
+       "pessoal": 1612891.25
+      },
+      "prefeitura": {
+       "total": 64702354.39,
+       "pessoal": 31340618.92
+      },
+      "repasseCamara": 2809380.44
+     },
+     "2024": {
+      "camara": {
+       "total": 3159587.94,
+       "pessoal": 1705483.2
+      },
+      "prefeitura": {
+       "total": 79370869.87,
+       "pessoal": 38867479.56
+      },
+      "repasseCamara": 3182209.2
+     },
+     "2025": {
+      "camara": {
+       "total": 3889644.19,
+       "pessoal": 2537665.4
+      },
+      "prefeitura": {
+       "total": 82296249.62,
+       "pessoal": 41727002.1
+      },
+      "repasseCamara": 4059602.0
+     }
+    },
     "ano2026": {
      "ate": "10/2026",
      "camara": {
@@ -983,12 +1230,13 @@
       "periodo": "2º quadrimestre",
       "dtp12m": null,
       "percentualRCL": null,
+      "tipo": "RGF",
       "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2026&in_periodicidade=Q&nr_periodo=2&co_tipo_demonstrativo=RGF&co_poder=E&id_ente=5000906"
      }
     },
     "fonteMsc": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5000906&an_referencia=2025&me_referencia=12&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
    },
-   "siconfiLidoEm": "2026-12-10",
+   "siconfiLidoEm": "2026-12-14",
    "limites": {
     "art29A": {
      "ano": 2025,
@@ -1105,6 +1353,41 @@
      },
      "repasseCamara": 17481830.55
     },
+    "historico": {
+     "2023": {
+      "camara": {
+       "total": 4252901.7,
+       "pessoal": 2833216.21
+      },
+      "prefeitura": {
+       "total": 158388441.58,
+       "pessoal": 69163820.76
+      },
+      "repasseCamara": 7552240.62
+     },
+     "2024": {
+      "camara": {
+       "total": 5438373.53,
+       "pessoal": 2886151.18
+      },
+      "prefeitura": {
+       "total": 179701283.87,
+       "pessoal": 69236254.02
+      },
+      "repasseCamara": 7379018.41
+     },
+     "2025": {
+      "camara": {
+       "total": 9282077.75,
+       "pessoal": 4796231.79
+      },
+      "prefeitura": {
+       "total": 199903520.74,
+       "pessoal": 83434009.82
+      },
+      "repasseCamara": 17481830.55
+     }
+    },
     "ano2026": {
      "ate": "10/2026",
      "camara": {
@@ -1137,7 +1420,7 @@
     },
     "fonteMsc": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5001003&an_referencia=2025&me_referencia=12&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
    },
-   "siconfiLidoEm": "2026-12-10",
+   "siconfiLidoEm": "2026-12-14",
    "limites": {
     "art29A": {
      "ano": 2025,
@@ -1270,6 +1553,41 @@
      },
      "repasseCamara": 12755156.52
     },
+    "historico": {
+     "2023": {
+      "camara": {
+       "total": 7508210.47,
+       "pessoal": 6367361.47
+      },
+      "prefeitura": {
+       "total": 277277171.63,
+       "pessoal": 121010791.79
+      },
+      "repasseCamara": 10215229.08
+     },
+     "2024": {
+      "camara": {
+       "total": 8687059.79,
+       "pessoal": 7584114.73
+      },
+      "prefeitura": {
+       "total": 301898754.2,
+       "pessoal": 140184563.6
+      },
+      "repasseCamara": 11576846.52
+     },
+     "2025": {
+      "camara": {
+       "total": 9956614.4,
+       "pessoal": 8461799.43
+      },
+      "prefeitura": {
+       "total": 324485631.95,
+       "pessoal": 159294115.08
+      },
+      "repasseCamara": 12755156.52
+     }
+    },
     "ano2026": {
      "ate": "10/2026",
      "camara": {
@@ -1302,7 +1620,7 @@
     },
     "fonteMsc": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5001102&an_referencia=2025&me_referencia=12&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
    },
-   "siconfiLidoEm": "2026-12-10",
+   "siconfiLidoEm": "2026-12-14",
    "limites": {
     "art29A": {
      "ano": 2025,
@@ -1409,6 +1727,41 @@
      },
      "repasseCamara": 4536318.24
     },
+    "historico": {
+     "2023": {
+      "camara": {
+       "total": 21508049.28,
+       "pessoal": 13182108.01
+      },
+      "prefeitura": {
+       "total": 72885071.11,
+       "pessoal": 37512730.11
+      },
+      "repasseCamara": 22518549.9
+     },
+     "2024": {
+      "camara": {
+       "total": 18885815.38,
+       "pessoal": 11307566.22
+      },
+      "prefeitura": {
+       "total": 51169250.49,
+       "pessoal": 19157850.64
+      },
+      "repasseCamara": 19897698.74
+     },
+     "2025": {
+      "camara": {
+       "total": 4425089.99,
+       "pessoal": 2658371.78
+      },
+      "prefeitura": {
+       "total": 55492253.99,
+       "pessoal": 32562109.3
+      },
+      "repasseCamara": 4536318.24
+     }
+    },
     "ano2026": {
      "ate": "10/2026",
      "camara": {
@@ -1441,7 +1794,7 @@
     },
     "fonteMsc": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5001243&an_referencia=2025&me_referencia=12&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
    },
-   "siconfiLidoEm": "2026-12-10",
+   "siconfiLidoEm": "2026-12-14",
    "limites": {
     "art29A": {
      "ano": 2025,
@@ -1548,6 +1901,41 @@
      },
      "repasseCamara": 4800734.14
     },
+    "historico": {
+     "2023": {
+      "camara": {
+       "total": 3526987.9,
+       "pessoal": 1785432.79
+      },
+      "prefeitura": {
+       "total": 72740043.54,
+       "pessoal": 35613841.87
+      },
+      "repasseCamara": 3527453.39
+     },
+     "2024": {
+      "camara": {
+       "total": 3918920.35,
+       "pessoal": 1836270.21
+      },
+      "prefeitura": {
+       "total": 84874475.55,
+       "pessoal": 39911373.08
+      },
+      "repasseCamara": 3918929.69
+     },
+     "2025": {
+      "camara": {
+       "total": 4193286.46,
+       "pessoal": 2716425.06
+      },
+      "prefeitura": {
+       "total": 82933777.53,
+       "pessoal": 49274377.17
+      },
+      "repasseCamara": 4800734.14
+     }
+    },
     "ano2026": {
      "ate": "10/2026",
      "camara": {
@@ -1580,7 +1968,7 @@
     },
     "fonteMsc": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5001508&an_referencia=2025&me_referencia=12&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
    },
-   "siconfiLidoEm": "2026-12-10",
+   "siconfiLidoEm": "2026-12-14",
    "limites": {
     "art29A": {
      "ano": 2025,
@@ -1685,7 +2073,7 @@
    "siconfi": {
     "cidade": "Bataguassu",
     "ibge": "5001904",
-    "mesReferencia": "10/2026",
+    "mesReferencia": "11/2026",
     "ano2025": {
      "camara": {
       "total": 7014761.65,
@@ -1697,17 +2085,52 @@
      },
      "repasseCamara": 7930679.52
     },
+    "historico": {
+     "2023": {
+      "camara": {
+       "total": 5953414.8,
+       "pessoal": 3153193.17
+      },
+      "prefeitura": {
+       "total": 125420106.64,
+       "pessoal": 68666810.45
+      },
+      "repasseCamara": 6316524.48
+     },
+     "2024": {
+      "camara": {
+       "total": 6337044.52,
+       "pessoal": 3391160.87
+      },
+      "prefeitura": {
+       "total": 149341681.2,
+       "pessoal": 70406633.14
+      },
+      "repasseCamara": 7207787.88
+     },
+     "2025": {
+      "camara": {
+       "total": 7014761.65,
+       "pessoal": 4012649.92
+      },
+      "prefeitura": {
+       "total": 162131378.23,
+       "pessoal": 76083349.54
+      },
+      "repasseCamara": 7930679.52
+     }
+    },
     "ano2026": {
-     "ate": "10/2026",
+     "ate": "11/2026",
      "camara": {
-      "total": 6479735.68,
-      "pessoal": 3293199.12
+      "total": 7268339.69,
+      "pessoal": 3600829.66
      },
      "prefeitura": {
-      "total": 158882887.35,
-      "pessoal": 71457639.68
+      "total": 175945338.4,
+      "pessoal": 78593308.38
      },
-     "repasseCamara": 8036685.4
+     "repasseCamara": 8840353.94
     },
     "rgf": {
      "camara": {
@@ -1729,7 +2152,7 @@
     },
     "fonteMsc": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5001904&an_referencia=2025&me_referencia=12&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
    },
-   "siconfiLidoEm": "2026-12-10",
+   "siconfiLidoEm": "2026-12-14",
    "limites": {
     "art29A": {
      "ano": 2025,
@@ -1836,6 +2259,41 @@
      },
      "repasseCamara": 4308734.64
     },
+    "historico": {
+     "2023": {
+      "camara": {
+       "total": 2602622.24,
+       "pessoal": 1758118.67
+      },
+      "prefeitura": {
+       "total": 60299690.62,
+       "pessoal": 32913560.25
+      },
+      "repasseCamara": 3215953.69
+     },
+     "2024": {
+      "camara": {
+       "total": 2780207.81,
+       "pessoal": 1755989.3
+      },
+      "prefeitura": {
+       "total": 71791225.07,
+       "pessoal": 36129493.64
+      },
+      "repasseCamara": 3492139.28
+     },
+     "2025": {
+      "camara": {
+       "total": 3560458.57,
+       "pessoal": 2095674.6
+      },
+      "prefeitura": {
+       "total": 82466362.52,
+       "pessoal": 44720974.57
+      },
+      "repasseCamara": 4308734.64
+     }
+    },
     "ano2026": {
      "ate": "10/2026",
      "camara": {
@@ -1854,6 +2312,7 @@
       "periodo": "2º quadrimestre",
       "dtp12m": 2077483.72,
       "percentualRCL": 2.31,
+      "tipo": "RGF",
       "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2026&in_periodicidade=Q&nr_periodo=2&co_tipo_demonstrativo=RGF&co_poder=L&id_ente=5002001"
      },
      "prefeitura": {
@@ -1861,12 +2320,13 @@
       "periodo": "2º quadrimestre",
       "dtp12m": 44905266.44,
       "percentualRCL": 50.03,
+      "tipo": "RGF",
       "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2026&in_periodicidade=Q&nr_periodo=2&co_tipo_demonstrativo=RGF&co_poder=E&id_ente=5002001"
      }
     },
     "fonteMsc": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5002001&an_referencia=2025&me_referencia=12&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
    },
-   "siconfiLidoEm": "2026-12-10",
+   "siconfiLidoEm": "2026-12-14",
    "limites": {
     "art29A": {
      "ano": 2025,
@@ -1983,6 +2443,41 @@
      },
      "repasseCamara": 7469410.56
     },
+    "historico": {
+     "2023": {
+      "camara": {
+       "total": 5047620.77,
+       "pessoal": 2635303.09
+      },
+      "prefeitura": {
+       "total": 151338923.83,
+       "pessoal": 72893760.81
+      },
+      "repasseCamara": 5872479.72
+     },
+     "2024": {
+      "camara": {
+       "total": 4673702.14,
+       "pessoal": 2305082.41
+      },
+      "prefeitura": {
+       "total": 161520001.68,
+       "pessoal": 75418545.71
+      },
+      "repasseCamara": 6847577.4
+     },
+     "2025": {
+      "camara": {
+       "total": 6452270.13,
+       "pessoal": 2764252.94
+      },
+      "prefeitura": {
+       "total": 154671489.86,
+       "pessoal": 83796540.7
+      },
+      "repasseCamara": 7469410.56
+     }
+    },
     "ano2026": {
      "ate": "09/2026",
      "camara": {
@@ -1997,23 +2492,25 @@
     },
     "rgf": {
      "camara": {
-      "ano": 2025,
-      "periodo": "3º quadrimestre",
-      "dtp12m": 2818362.65,
-      "percentualRCL": 1.76,
-      "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2025&in_periodicidade=Q&nr_periodo=3&co_tipo_demonstrativo=RGF&co_poder=L&id_ente=5002100"
+      "ano": 2026,
+      "periodo": "1º semestre",
+      "dtp12m": 3053687.18,
+      "percentualRCL": 1.85,
+      "tipo": "RGF Simplificado",
+      "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2026&in_periodicidade=S&nr_periodo=1&co_tipo_demonstrativo=RGF%20Simplificado&co_poder=L&id_ente=5002100"
      },
      "prefeitura": {
-      "ano": 2025,
-      "periodo": "3º quadrimestre",
-      "dtp12m": 78990653.68,
-      "percentualRCL": 49.44,
-      "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2025&in_periodicidade=Q&nr_periodo=3&co_tipo_demonstrativo=RGF&co_poder=E&id_ente=5002100"
+      "ano": 2026,
+      "periodo": "1º semestre",
+      "dtp12m": 83414450.01,
+      "percentualRCL": 50.49,
+      "tipo": "RGF Simplificado",
+      "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2026&in_periodicidade=S&nr_periodo=1&co_tipo_demonstrativo=RGF%20Simplificado&co_poder=E&id_ente=5002100"
      }
     },
     "fonteMsc": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5002100&an_referencia=2025&me_referencia=12&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
    },
-   "siconfiLidoEm": "2026-12-10",
+   "siconfiLidoEm": "2026-12-14",
    "limites": {
     "art29A": {
      "ano": 2025,
@@ -2120,6 +2617,41 @@
      },
      "repasseCamara": 4757479.83
     },
+    "historico": {
+     "2023": {
+      "camara": {
+       "total": 3242989.05,
+       "pessoal": 1957732.13
+      },
+      "prefeitura": {
+       "total": 75757748.66,
+       "pessoal": 38762662.9
+      },
+      "repasseCamara": 3618129.2
+     },
+     "2024": {
+      "camara": {
+       "total": 3294872.51,
+       "pessoal": 2012546.16
+      },
+      "prefeitura": {
+       "total": 85197193.89,
+       "pessoal": 41037125.47
+      },
+      "repasseCamara": 3981996.29
+     },
+     "2025": {
+      "camara": {
+       "total": 4343919.94,
+       "pessoal": 2432002.98
+      },
+      "prefeitura": {
+       "total": 83514909.29,
+       "pessoal": 46955742.62
+      },
+      "repasseCamara": 4757479.83
+     }
+    },
     "ano2026": {
      "ate": "10/2026",
      "camara": {
@@ -2152,7 +2684,7 @@
     },
     "fonteMsc": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5002159&an_referencia=2025&me_referencia=12&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
    },
-   "siconfiLidoEm": "2026-12-10",
+   "siconfiLidoEm": "2026-12-14",
    "limites": {
     "art29A": {
      "ano": 2025,
@@ -2269,6 +2801,41 @@
      },
      "repasseCamara": 11260467.88
     },
+    "historico": {
+     "2023": {
+      "camara": {
+       "total": 8084712.2,
+       "pessoal": 4337222.51
+      },
+      "prefeitura": {
+       "total": 187568040.43,
+       "pessoal": 74307252.67
+      },
+      "repasseCamara": 8336200.35
+     },
+     "2024": {
+      "camara": {
+       "total": 9885951.57,
+       "pessoal": 4655271.47
+      },
+      "prefeitura": {
+       "total": 207093530.85,
+       "pessoal": 85286387.11
+      },
+      "repasseCamara": 10268392.51
+     },
+     "2025": {
+      "camara": {
+       "total": 9174036.13,
+       "pessoal": 5487228.57
+      },
+      "prefeitura": {
+       "total": 210177433.53,
+       "pessoal": 88837621.34
+      },
+      "repasseCamara": 11260467.88
+     }
+    },
     "ano2026": {
      "ate": "10/2026",
      "camara": {
@@ -2301,7 +2868,7 @@
     },
     "fonteMsc": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5002209&an_referencia=2025&me_referencia=12&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
    },
-   "siconfiLidoEm": "2026-12-10",
+   "siconfiLidoEm": "2026-12-14",
    "limites": {
     "art29A": {
      "ano": 2025,
@@ -2408,6 +2975,41 @@
      },
      "repasseCamara": 6974948.09
     },
+    "historico": {
+     "2023": {
+      "camara": {
+       "total": 3700332.62,
+       "pessoal": 2431957.6
+      },
+      "prefeitura": {
+       "total": 109825538.52,
+       "pessoal": 46114736.16
+      },
+      "repasseCamara": 5501497.67
+     },
+     "2024": {
+      "camara": {
+       "total": 3759364.48,
+       "pessoal": 2528369.92
+      },
+      "prefeitura": {
+       "total": 141609039.27,
+       "pessoal": 48169978.74
+      },
+      "repasseCamara": 6006907.83
+     },
+     "2025": {
+      "camara": {
+       "total": 5778577.47,
+       "pessoal": 3835108.63
+      },
+      "prefeitura": {
+       "total": 133957146.57,
+       "pessoal": 61807886.49
+      },
+      "repasseCamara": 6974948.09
+     }
+    },
     "ano2026": {
      "ate": "10/2026",
      "camara": {
@@ -2440,7 +3042,7 @@
     },
     "fonteMsc": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5002308&an_referencia=2025&me_referencia=12&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
    },
-   "siconfiLidoEm": "2026-12-10",
+   "siconfiLidoEm": "2026-12-14",
    "limites": {
     "art29A": {
      "ano": 2025,
@@ -2557,6 +3159,41 @@
      },
      "repasseCamara": 10680981.06
     },
+    "historico": {
+     "2023": {
+      "camara": {
+       "total": 7058465.33,
+       "pessoal": 4035792.24
+      },
+      "prefeitura": {
+       "total": 192612057.06,
+       "pessoal": 95402836.37
+      },
+      "repasseCamara": 8892318.7
+     },
+     "2024": {
+      "camara": {
+       "total": 6644163.99,
+       "pessoal": 3522535.0
+      },
+      "prefeitura": {
+       "total": 205995431.53,
+       "pessoal": 96690951.37
+      },
+      "repasseCamara": 9954897.6
+     },
+     "2025": {
+      "camara": {
+       "total": 6953453.28,
+       "pessoal": 4546800.23
+      },
+      "prefeitura": {
+       "total": 211880636.87,
+       "pessoal": 112888464.23
+      },
+      "repasseCamara": 10680981.06
+     }
+    },
     "ano2026": {
      "ate": "10/2026",
      "camara": {
@@ -2589,7 +3226,7 @@
     },
     "fonteMsc": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5002407&an_referencia=2025&me_referencia=12&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
    },
-   "siconfiLidoEm": "2026-12-10",
+   "siconfiLidoEm": "2026-12-14",
    "limites": {
     "art29A": {
      "ano": 2025,
@@ -2696,6 +3333,41 @@
      },
      "repasseCamara": 7144688.79
     },
+    "historico": {
+     "2023": {
+      "camara": {
+       "total": 4050868.47,
+       "pessoal": 2474806.2
+      },
+      "prefeitura": {
+       "total": 97908053.98,
+       "pessoal": 55763396.81
+      },
+      "repasseCamara": 5795502.56
+     },
+     "2024": {
+      "camara": {
+       "total": 4705000.55,
+       "pessoal": 2659245.73
+      },
+      "prefeitura": {
+       "total": 115590537.43,
+       "pessoal": 58795224.3
+      },
+      "repasseCamara": 5942706.77
+     },
+     "2025": {
+      "camara": {
+       "total": 5591198.54,
+       "pessoal": 3169383.98
+      },
+      "prefeitura": {
+       "total": 120641252.82,
+       "pessoal": 63988373.01
+      },
+      "repasseCamara": 7144688.79
+     }
+    },
     "ano2026": {
      "ate": "10/2026",
      "camara": {
@@ -2728,7 +3400,7 @@
     },
     "fonteMsc": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5002605&an_referencia=2025&me_referencia=12&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
    },
-   "siconfiLidoEm": "2026-12-10",
+   "siconfiLidoEm": "2026-12-14",
    "limites": {
     "art29A": {
      "ano": 2025,
@@ -2935,6 +3607,41 @@
      },
      "repasseCamara": 128109290.59
     },
+    "historico": {
+     "2023": {
+      "camara": {
+       "total": 106496134.03,
+       "pessoal": 78501426.25
+      },
+      "prefeitura": {
+       "total": 4460509479.68,
+       "pessoal": 2241792230.53
+      },
+      "repasseCamara": 112532345.57
+     },
+     "2024": {
+      "camara": {
+       "total": 116433688.73,
+       "pessoal": 83891745.59
+      },
+      "prefeitura": {
+       "total": 4992403547.72,
+       "pessoal": 2566338704.69
+      },
+      "repasseCamara": 120508275.86
+     },
+     "2025": {
+      "camara": {
+       "total": 125938242.64,
+       "pessoal": 91431638.6
+      },
+      "prefeitura": {
+       "total": 5130363515.21,
+       "pessoal": 2772298657.67
+      },
+      "repasseCamara": 128109290.59
+     }
+    },
     "ano2026": {
      "ate": "10/2026",
      "camara": {
@@ -2953,6 +3660,7 @@
       "periodo": "2º quadrimestre",
       "dtp12m": 96133520.45,
       "percentualRCL": 1.72,
+      "tipo": "RGF",
       "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2026&in_periodicidade=Q&nr_periodo=2&co_tipo_demonstrativo=RGF&co_poder=L&id_ente=5002704"
      },
      "prefeitura": {
@@ -2960,12 +3668,13 @@
       "periodo": "2º quadrimestre",
       "dtp12m": 3015778169.46,
       "percentualRCL": 53.89,
+      "tipo": "RGF",
       "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2026&in_periodicidade=Q&nr_periodo=2&co_tipo_demonstrativo=RGF&co_poder=E&id_ente=5002704"
      }
     },
     "fonteMsc": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5002704&an_referencia=2025&me_referencia=12&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
    },
-   "siconfiLidoEm": "2026-12-10"
+   "siconfiLidoEm": "2026-12-14"
   },
   "5002803": {
    "cidade": "Caracol",
@@ -3054,6 +3763,41 @@
      },
      "repasseCamara": 3494410.93
     },
+    "historico": {
+     "2023": {
+      "camara": {
+       "total": 2448588.54,
+       "pessoal": 1189903.71
+      },
+      "prefeitura": {
+       "total": 47926850.17,
+       "pessoal": 22135550.14
+      },
+      "repasseCamara": 2451392.15
+     },
+     "2024": {
+      "camara": {
+       "total": 2807392.11,
+       "pessoal": 1184209.09
+      },
+      "prefeitura": {
+       "total": 57664062.52,
+       "pessoal": 23612394.71
+      },
+      "repasseCamara": 2810302.79
+     },
+     "2025": {
+      "camara": {
+       "total": 3484198.32,
+       "pessoal": 1518258.23
+      },
+      "prefeitura": {
+       "total": 63684284.86,
+       "pessoal": 29354586.01
+      },
+      "repasseCamara": 3494410.93
+     }
+    },
     "ano2026": {
      "ate": "10/2026",
      "camara": {
@@ -3086,7 +3830,7 @@
     },
     "fonteMsc": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5002803&an_referencia=2025&me_referencia=12&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
    },
-   "siconfiLidoEm": "2026-12-10",
+   "siconfiLidoEm": "2026-12-14",
    "limites": {
     "art29A": {
      "ano": 2025,
@@ -3203,6 +3947,41 @@
      },
      "repasseCamara": 9145513.2
     },
+    "historico": {
+     "2023": {
+      "camara": {
+       "total": 22207089.38,
+       "pessoal": 14648835.73
+      },
+      "prefeitura": {
+       "total": 210744035.73,
+       "pessoal": 104977934.65
+      },
+      "repasseCamara": 28198977.24
+     },
+     "2024": {
+      "camara": {
+       "total": 8952828.86,
+       "pessoal": 6177677.31
+      },
+      "prefeitura": {
+       "total": 309888493.13,
+       "pessoal": 149583908.08
+      },
+      "repasseCamara": 13145353.0
+     },
+     "2025": {
+      "camara": {
+       "total": 7867262.29,
+       "pessoal": 4606782.46
+      },
+      "prefeitura": {
+       "total": 169083624.14,
+       "pessoal": 82597643.51
+      },
+      "repasseCamara": 9145513.2
+     }
+    },
     "ano2026": {
      "ate": "10/2026",
      "camara": {
@@ -3235,7 +4014,7 @@
     },
     "fonteMsc": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5002902&an_referencia=2025&me_referencia=12&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
    },
-   "siconfiLidoEm": "2026-12-10",
+   "siconfiLidoEm": "2026-12-14",
    "limites": {
     "art29A": {
      "ano": 2025,
@@ -3352,17 +4131,52 @@
      },
      "repasseCamara": 15859068.24
     },
+    "historico": {
+     "2023": {
+      "camara": {
+       "total": 8235606.24,
+       "pessoal": 3662409.78
+      },
+      "prefeitura": {
+       "total": 270212591.61,
+       "pessoal": 156942996.75
+      },
+      "repasseCamara": 13315047.0
+     },
+     "2024": {
+      "camara": {
+       "total": 7451606.43,
+       "pessoal": 3447069.47
+      },
+      "prefeitura": {
+       "total": 274266196.77,
+       "pessoal": 145792063.16
+      },
+      "repasseCamara": 14097568.0
+     },
+     "2025": {
+      "camara": {
+       "total": 10254951.29,
+       "pessoal": 4687171.0
+      },
+      "prefeitura": {
+       "total": 291883249.76,
+       "pessoal": 165138951.4
+      },
+      "repasseCamara": 15859068.24
+     }
+    },
     "ano2026": {
      "ate": "10/2026",
      "camara": {
-      "total": 12771164.84,
-      "pessoal": 5466111.27
+      "total": 11434108.35,
+      "pessoal": 4956159.76
      },
      "prefeitura": {
-      "total": 296584154.55,
-      "pessoal": 162120814.88
+      "total": 268312669.59,
+      "pessoal": 147126767.7
      },
-     "repasseCamara": 15861230.0
+     "repasseCamara": 14419300.0
     },
     "rgf": {
      "camara": {
@@ -3384,7 +4198,7 @@
     },
     "fonteMsc": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5002951&an_referencia=2025&me_referencia=12&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
    },
-   "siconfiLidoEm": "2026-12-10",
+   "siconfiLidoEm": "2026-12-14",
    "limites": {
     "art29A": {
      "ano": 2025,
@@ -3491,6 +4305,41 @@
      },
      "repasseCamara": 3029578.84
     },
+    "historico": {
+     "2023": {
+      "camara": {
+       "total": 1570553.17,
+       "pessoal": 1025951.34
+      },
+      "prefeitura": {
+       "total": 45723397.68,
+       "pessoal": 18749395.47
+      },
+      "repasseCamara": 2287566.58
+     },
+     "2024": {
+      "camara": {
+       "total": 2219226.78,
+       "pessoal": 1056903.99
+      },
+      "prefeitura": {
+       "total": 56723938.05,
+       "pessoal": 19023887.12
+      },
+      "repasseCamara": 2438285.01
+     },
+     "2025": {
+      "camara": {
+       "total": 2845742.2,
+       "pessoal": 1627329.49
+      },
+      "prefeitura": {
+       "total": 46109310.03,
+       "pessoal": 22492079.67
+      },
+      "repasseCamara": 3029578.84
+     }
+    },
     "ano2026": {
      "ate": "10/2026",
      "camara": {
@@ -3523,7 +4372,7 @@
     },
     "fonteMsc": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5003108&an_referencia=2025&me_referencia=12&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
    },
-   "siconfiLidoEm": "2026-12-10",
+   "siconfiLidoEm": "2026-12-14",
    "limites": {
     "art29A": {
      "ano": 2025,
@@ -3630,6 +4479,41 @@
      },
      "repasseCamara": 4022536.24
     },
+    "historico": {
+     "2023": {
+      "camara": {
+       "total": 2789707.64,
+       "pessoal": 1722814.54
+      },
+      "prefeitura": {
+       "total": 79607926.31,
+       "pessoal": 38546126.38
+      },
+      "repasseCamara": 2947350.19
+     },
+     "2024": {
+      "camara": {
+       "total": 3055767.95,
+       "pessoal": 2095551.91
+      },
+      "prefeitura": {
+       "total": 100351622.65,
+       "pessoal": 42993091.51
+      },
+      "repasseCamara": 3274781.74
+     },
+     "2025": {
+      "camara": {
+       "total": 3993943.27,
+       "pessoal": 2816548.82
+      },
+      "prefeitura": {
+       "total": 89776391.57,
+       "pessoal": 50523391.45
+      },
+      "repasseCamara": 4022536.24
+     }
+    },
     "ano2026": {
      "ate": "10/2026",
      "camara": {
@@ -3662,7 +4546,7 @@
     },
     "fonteMsc": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5003157&an_referencia=2025&me_referencia=12&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
    },
-   "siconfiLidoEm": "2026-12-10",
+   "siconfiLidoEm": "2026-12-14",
    "limites": {
     "art29A": {
      "ano": 2025,
@@ -3799,6 +4683,41 @@
      },
      "repasseCamara": 43358233.3
     },
+    "historico": {
+     "2023": {
+      "camara": {
+       "total": 26279996.44,
+       "pessoal": 21120656.48
+      },
+      "prefeitura": {
+       "total": 711286958.65,
+       "pessoal": 369049537.77
+      },
+      "repasseCamara": 27380789.95
+     },
+     "2024": {
+      "camara": {
+       "total": 26759320.46,
+       "pessoal": 20491780.21
+      },
+      "prefeitura": {
+       "total": 810371336.14,
+       "pessoal": 404672094.39
+      },
+      "repasseCamara": 31823587.74
+     },
+     "2025": {
+      "camara": {
+       "total": 31426540.95,
+       "pessoal": 24027793.77
+      },
+      "prefeitura": {
+       "total": 807460896.08,
+       "pessoal": 428508621.82
+      },
+      "repasseCamara": 43358233.3
+     }
+    },
     "ano2026": {
      "ate": "10/2026",
      "camara": {
@@ -3817,6 +4736,7 @@
       "periodo": "2º quadrimestre",
       "dtp12m": 27086194.99,
       "percentualRCL": 3.09,
+      "tipo": "RGF",
       "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2026&in_periodicidade=Q&nr_periodo=2&co_tipo_demonstrativo=RGF&co_poder=L&id_ente=5003207"
      },
      "prefeitura": {
@@ -3824,12 +4744,13 @@
       "periodo": "2º quadrimestre",
       "dtp12m": 449565323.65,
       "percentualRCL": 51.37,
+      "tipo": "RGF",
       "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2026&in_periodicidade=Q&nr_periodo=2&co_tipo_demonstrativo=RGF&co_poder=E&id_ente=5003207"
      }
     },
     "fonteMsc": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5003207&an_referencia=2025&me_referencia=12&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
    },
-   "siconfiLidoEm": "2026-12-10",
+   "siconfiLidoEm": "2026-12-14",
    "limites": {
     "art29A": {
      "ano": 2025,
@@ -3946,6 +4867,41 @@
      },
      "repasseCamara": 11532924.43
     },
+    "historico": {
+     "2023": {
+      "camara": {
+       "total": 6375010.7,
+       "pessoal": 3523006.89
+      },
+      "prefeitura": {
+       "total": 205256718.19,
+       "pessoal": 73585328.54
+      },
+      "repasseCamara": 9524540.0
+     },
+     "2024": {
+      "camara": {
+       "total": 6777473.32,
+       "pessoal": 3697748.08
+      },
+      "prefeitura": {
+       "total": 229740945.08,
+       "pessoal": 82213703.53
+      },
+      "repasseCamara": 10552474.41
+     },
+     "2025": {
+      "camara": {
+       "total": 9681436.27,
+       "pessoal": 5217397.61
+      },
+      "prefeitura": {
+       "total": 238676649.8,
+       "pessoal": 90541414.37
+      },
+      "repasseCamara": 11532924.43
+     }
+    },
     "ano2026": {
      "ate": "10/2026",
      "camara": {
@@ -3978,7 +4934,7 @@
     },
     "fonteMsc": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5003256&an_referencia=2025&me_referencia=12&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
    },
-   "siconfiLidoEm": "2026-12-10",
+   "siconfiLidoEm": "2026-12-14",
    "limites": {
     "art29A": {
      "ano": 2025,
@@ -4105,6 +5061,41 @@
      },
      "repasseCamara": 10216038.49
     },
+    "historico": {
+     "2023": {
+      "camara": {
+       "total": 0.0,
+       "pessoal": 0.0
+      },
+      "prefeitura": {
+       "total": 374508.52,
+       "pessoal": 0.0
+      },
+      "repasseCamara": 0
+     },
+     "2024": {
+      "camara": {
+       "total": 12209974.49,
+       "pessoal": 7965409.0
+      },
+      "prefeitura": {
+       "total": 261785396.61,
+       "pessoal": 137239601.4
+      },
+      "repasseCamara": 8913233.31
+     },
+     "2025": {
+      "camara": {
+       "total": 8355437.34,
+       "pessoal": 5495221.86
+      },
+      "prefeitura": {
+       "total": 229523630.63,
+       "pessoal": 111697117.14
+      },
+      "repasseCamara": 10216038.49
+     }
+    },
     "ano2026": {
      "ate": "10/2026",
      "camara": {
@@ -4137,7 +5128,7 @@
     },
     "fonteMsc": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5003306&an_referencia=2025&me_referencia=12&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
    },
-   "siconfiLidoEm": "2026-12-10",
+   "siconfiLidoEm": "2026-12-14",
    "limites": {
     "art29A": {
      "ano": 2025,
@@ -4244,6 +5235,41 @@
      },
      "repasseCamara": 4609057.99
     },
+    "historico": {
+     "2023": {
+      "camara": {
+       "total": 2433247.64,
+       "pessoal": 1504096.6
+      },
+      "prefeitura": {
+       "total": 73038087.21,
+       "pessoal": 39386693.24
+      },
+      "repasseCamara": 2970836.86
+     },
+     "2024": {
+      "camara": {
+       "total": 2769621.62,
+       "pessoal": 1443078.1
+      },
+      "prefeitura": {
+       "total": 91518295.89,
+       "pessoal": 46897406.6
+      },
+      "repasseCamara": 3602490.43
+     },
+     "2025": {
+      "camara": {
+       "total": 3986107.54,
+       "pessoal": 2349746.85
+      },
+      "prefeitura": {
+       "total": 104753669.93,
+       "pessoal": 54597033.63
+      },
+      "repasseCamara": 4609057.99
+     }
+    },
     "ano2026": {
      "ate": "10/2026",
      "camara": {
@@ -4276,7 +5302,7 @@
     },
     "fonteMsc": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5003454&an_referencia=2025&me_referencia=12&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
    },
-   "siconfiLidoEm": "2026-12-10",
+   "siconfiLidoEm": "2026-12-14",
    "limites": {
     "art29A": {
      "ano": 2025,
@@ -4383,6 +5409,41 @@
      },
      "repasseCamara": 4089411.88
     },
+    "historico": {
+     "2023": {
+      "camara": {
+       "total": 3122554.78,
+       "pessoal": 1542823.66
+      },
+      "prefeitura": {
+       "total": 72477611.02,
+       "pessoal": 34347662.85
+      },
+      "repasseCamara": 3248421.97
+     },
+     "2024": {
+      "camara": {
+       "total": 3088760.17,
+       "pessoal": 1169699.29
+      },
+      "prefeitura": {
+       "total": 81466404.27,
+       "pessoal": 41203044.57
+      },
+      "repasseCamara": 3615641.05
+     },
+     "2025": {
+      "camara": {
+       "total": 3859708.34,
+       "pessoal": 1950850.1
+      },
+      "prefeitura": {
+       "total": 90679063.92,
+       "pessoal": 44780975.8
+      },
+      "repasseCamara": 4089411.88
+     }
+    },
     "ano2026": {
      "ate": "10/2026",
      "camara": {
@@ -4415,7 +5476,7 @@
     },
     "fonteMsc": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5003488&an_referencia=2025&me_referencia=12&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
    },
-   "siconfiLidoEm": "2026-12-10",
+   "siconfiLidoEm": "2026-12-14",
    "limites": {
     "art29A": {
      "ano": 2025,
@@ -4522,6 +5583,41 @@
      },
      "repasseCamara": 2590183.68
     },
+    "historico": {
+     "2023": {
+      "camara": {
+       "total": 1855477.63,
+       "pessoal": 939982.67
+      },
+      "prefeitura": {
+       "total": 33277101.48,
+       "pessoal": 16484607.98
+      },
+      "repasseCamara": 1858796.2
+     },
+     "2024": {
+      "camara": {
+       "total": 2004399.68,
+       "pessoal": 975566.24
+      },
+      "prefeitura": {
+       "total": 46911360.82,
+       "pessoal": 19261944.48
+      },
+      "repasseCamara": 2009702.3
+     },
+     "2025": {
+      "camara": {
+       "total": 1591193.32,
+       "pessoal": 982228.08
+      },
+      "prefeitura": {
+       "total": 42527590.2,
+       "pessoal": 23477975.18
+      },
+      "repasseCamara": 2590183.68
+     }
+    },
     "ano2026": {
      "ate": "10/2026",
      "camara": {
@@ -4554,7 +5650,7 @@
     },
     "fonteMsc": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5003504&an_referencia=2025&me_referencia=12&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
    },
-   "siconfiLidoEm": "2026-12-10",
+   "siconfiLidoEm": "2026-12-14",
    "limites": {
     "art29A": {
      "ano": 2025,
@@ -4721,6 +5817,41 @@
      },
      "repasseCamara": 54846412.9
     },
+    "historico": {
+     "2023": {
+      "camara": {
+       "total": 28481533.93,
+       "pessoal": 19770732.37
+      },
+      "prefeitura": {
+       "total": 1261560197.91,
+       "pessoal": 695195257.36
+      },
+      "repasseCamara": 45620525.47
+     },
+     "2024": {
+      "camara": {
+       "total": 35517623.55,
+       "pessoal": 22497152.22
+      },
+      "prefeitura": {
+       "total": 1518675910.65,
+       "pessoal": 773698303.49
+      },
+      "repasseCamara": 50461934.09
+     },
+     "2025": {
+      "camara": {
+       "total": 42934615.33,
+       "pessoal": 26898900.19
+      },
+      "prefeitura": {
+       "total": 1571425071.96,
+       "pessoal": 860936536.72
+      },
+      "repasseCamara": 54846412.9
+     }
+    },
     "ano2026": {
      "ate": "10/2026",
      "camara": {
@@ -4739,6 +5870,7 @@
       "periodo": "2º quadrimestre",
       "dtp12m": 28265807.66,
       "percentualRCL": 1.69,
+      "tipo": "RGF",
       "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2026&in_periodicidade=Q&nr_periodo=2&co_tipo_demonstrativo=RGF&co_poder=L&id_ente=5003702"
      },
      "prefeitura": {
@@ -4746,12 +5878,13 @@
       "periodo": "2º quadrimestre",
       "dtp12m": 915450084.28,
       "percentualRCL": 54.78,
+      "tipo": "RGF",
       "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2026&in_periodicidade=Q&nr_periodo=2&co_tipo_demonstrativo=RGF&co_poder=E&id_ente=5003702"
      }
     },
     "fonteMsc": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5003702&an_referencia=2025&me_referencia=12&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
    },
-   "siconfiLidoEm": "2026-12-10",
+   "siconfiLidoEm": "2026-12-14",
    "limites": {
     "art29A": {
      "ano": 2025,
@@ -4858,6 +5991,41 @@
      },
      "repasseCamara": 4527016.24
     },
+    "historico": {
+     "2023": {
+      "camara": {
+       "total": 3406335.76,
+       "pessoal": 2545387.1
+      },
+      "prefeitura": {
+       "total": 68499364.13,
+       "pessoal": 35370894.19
+      },
+      "repasseCamara": 3612816.05
+     },
+     "2024": {
+      "camara": {
+       "total": 3347130.27,
+       "pessoal": 2183363.04
+      },
+      "prefeitura": {
+       "total": 84893742.98,
+       "pessoal": 43773891.33
+      },
+      "repasseCamara": 3862059.54
+     },
+     "2025": {
+      "camara": {
+       "total": 3495319.65,
+       "pessoal": 2140863.36
+      },
+      "prefeitura": {
+       "total": 93053340.35,
+       "pessoal": 48535373.93
+      },
+      "repasseCamara": 4527016.24
+     }
+    },
     "ano2026": {
      "ate": "10/2026",
      "camara": {
@@ -4890,7 +6058,7 @@
     },
     "fonteMsc": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5003751&an_referencia=2025&me_referencia=12&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
    },
-   "siconfiLidoEm": "2026-12-10",
+   "siconfiLidoEm": "2026-12-14",
    "limites": {
     "art29A": {
      "ano": 2025,
@@ -5007,6 +6175,41 @@
      },
      "repasseCamara": 3089975.03
     },
+    "historico": {
+     "2023": {
+      "camara": {
+       "total": 0.0,
+       "pessoal": 0.0
+      },
+      "prefeitura": {
+       "total": 96566120.4,
+       "pessoal": 55241107.05
+      },
+      "repasseCamara": 4148513.76
+     },
+     "2024": {
+      "camara": {
+       "total": 0.0,
+       "pessoal": 0.0
+      },
+      "prefeitura": {
+       "total": 114273517.72,
+       "pessoal": 53554977.89
+      },
+      "repasseCamara": 4634118.47
+     },
+     "2025": {
+      "camara": {
+       "total": 0.0,
+       "pessoal": 0.0
+      },
+      "prefeitura": {
+       "total": 66302107.35,
+       "pessoal": 32285144.98
+      },
+      "repasseCamara": 3089975.03
+     }
+    },
     "ano2026": {
      "ate": "10/2026",
      "camara": {
@@ -5039,7 +6242,7 @@
     },
     "fonteMsc": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5003801&an_referencia=2025&me_referencia=12&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
    },
-   "siconfiLidoEm": "2026-12-10",
+   "siconfiLidoEm": "2026-12-14",
    "limites": {
     "art29A": {
      "ano": 2025,
@@ -5146,6 +6349,41 @@
      },
      "repasseCamara": 4167246.83
     },
+    "historico": {
+     "2023": {
+      "camara": {
+       "total": 2775897.13,
+       "pessoal": 1193872.89
+      },
+      "prefeitura": {
+       "total": 46314480.95,
+       "pessoal": 18936035.24
+      },
+      "repasseCamara": 2860528.97
+     },
+     "2024": {
+      "camara": {
+       "total": 3276820.81,
+       "pessoal": 1309224.29
+      },
+      "prefeitura": {
+       "total": 50737466.24,
+       "pessoal": 18872699.48
+      },
+      "repasseCamara": 3286834.3
+     },
+     "2025": {
+      "camara": {
+       "total": 3583170.41,
+       "pessoal": 2144849.81
+      },
+      "prefeitura": {
+       "total": 70844032.58,
+       "pessoal": 24094353.7
+      },
+      "repasseCamara": 4167246.83
+     }
+    },
     "ano2026": {
      "ate": "10/2026",
      "camara": {
@@ -5178,7 +6416,7 @@
     },
     "fonteMsc": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5003900&an_referencia=2025&me_referencia=12&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
    },
-   "siconfiLidoEm": "2026-12-10",
+   "siconfiLidoEm": "2026-12-14",
    "limites": {
     "art29A": {
      "ano": 2025,
@@ -5285,6 +6523,41 @@
      },
      "repasseCamara": 3879992.96
     },
+    "historico": {
+     "2023": {
+      "camara": {
+       "total": 1770379.32,
+       "pessoal": 1367393.46
+      },
+      "prefeitura": {
+       "total": 56192712.69,
+       "pessoal": 22632676.36
+      },
+      "repasseCamara": 2385829.49
+     },
+     "2024": {
+      "camara": {
+       "total": 2005699.53,
+       "pessoal": 1537527.01
+      },
+      "prefeitura": {
+       "total": 68912686.47,
+       "pessoal": 24341431.81
+      },
+      "repasseCamara": 3146670.0
+     },
+     "2025": {
+      "camara": {
+       "total": 3561705.73,
+       "pessoal": 2081940.2
+      },
+      "prefeitura": {
+       "total": 70304604.51,
+       "pessoal": 27134408.53
+      },
+      "repasseCamara": 3879992.96
+     }
+    },
     "ano2026": {
      "ate": "10/2026",
      "camara": {
@@ -5317,7 +6590,7 @@
     },
     "fonteMsc": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5004007&an_referencia=2025&me_referencia=12&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
    },
-   "siconfiLidoEm": "2026-12-10",
+   "siconfiLidoEm": "2026-12-14",
    "limites": {
     "art29A": {
      "ano": 2025,
@@ -5424,6 +6697,41 @@
      },
      "repasseCamara": 3251001.99
     },
+    "historico": {
+     "2023": {
+      "camara": {
+       "total": 4236884.98,
+       "pessoal": 2945405.71
+      },
+      "prefeitura": {
+       "total": 55005682.91,
+       "pessoal": 31765188.08
+      },
+      "repasseCamara": 4517176.42
+     },
+     "2024": {
+      "camara": {
+       "total": 16638354.48,
+       "pessoal": 10755760.63
+      },
+      "prefeitura": {
+       "total": 63252312.38,
+       "pessoal": 31338375.98
+      },
+      "repasseCamara": 17184472.58
+     },
+     "2025": {
+      "camara": {
+       "total": 3038140.58,
+       "pessoal": 1814940.08
+      },
+      "prefeitura": {
+       "total": 61095854.59,
+       "pessoal": 33359764.07
+      },
+      "repasseCamara": 3251001.99
+     }
+    },
     "ano2026": {
      "ate": "10/2026",
      "camara": {
@@ -5456,7 +6764,7 @@
     },
     "fonteMsc": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5004106&an_referencia=2025&me_referencia=12&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
    },
-   "siconfiLidoEm": "2026-12-10",
+   "siconfiLidoEm": "2026-12-14",
    "limites": {
     "art29A": {
      "ano": 2025,
@@ -5563,6 +6871,41 @@
      },
      "repasseCamara": 6025254.79
     },
+    "historico": {
+     "2023": {
+      "camara": {
+       "total": 3690130.34,
+       "pessoal": 2133847.82
+      },
+      "prefeitura": {
+       "total": 90374350.23,
+       "pessoal": 47793422.29
+      },
+      "repasseCamara": 4529865.84
+     },
+     "2024": {
+      "camara": {
+       "total": 3852994.73,
+       "pessoal": 2147884.04
+      },
+      "prefeitura": {
+       "total": 112083320.51,
+       "pessoal": 50294233.33
+      },
+      "repasseCamara": 4965477.56
+     },
+     "2025": {
+      "camara": {
+       "total": 4803540.92,
+       "pessoal": 2324021.55
+      },
+      "prefeitura": {
+       "total": 117872027.47,
+       "pessoal": 56911916.88
+      },
+      "repasseCamara": 6025254.79
+     }
+    },
     "ano2026": {
      "ate": "10/2026",
      "camara": {
@@ -5595,7 +6938,7 @@
     },
     "fonteMsc": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5004304&an_referencia=2025&me_referencia=12&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
    },
-   "siconfiLidoEm": "2026-12-10",
+   "siconfiLidoEm": "2026-12-14",
    "limites": {
     "art29A": {
      "ano": 2025,
@@ -5702,6 +7045,41 @@
      },
      "repasseCamara": 7640627.76
     },
+    "historico": {
+     "2023": {
+      "camara": {
+       "total": 4124346.1,
+       "pessoal": 2415810.65
+      },
+      "prefeitura": {
+       "total": 112542083.21,
+       "pessoal": 53338112.26
+      },
+      "repasseCamara": 4708605.33
+     },
+     "2024": {
+      "camara": {
+       "total": 5204755.96,
+       "pessoal": 3039305.94
+      },
+      "prefeitura": {
+       "total": 123555798.74,
+       "pessoal": 65036440.8
+      },
+      "repasseCamara": 6876917.48
+     },
+     "2025": {
+      "camara": {
+       "total": 5987305.44,
+       "pessoal": 3429723.47
+      },
+      "prefeitura": {
+       "total": 153831602.53,
+       "pessoal": 75228915.15
+      },
+      "repasseCamara": 7640627.76
+     }
+    },
     "ano2026": {
      "ate": "10/2026",
      "camara": {
@@ -5734,7 +7112,7 @@
     },
     "fonteMsc": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5004403&an_referencia=2025&me_referencia=12&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
    },
-   "siconfiLidoEm": "2026-12-10",
+   "siconfiLidoEm": "2026-12-14",
    "limites": {
     "art29A": {
      "ano": 2025,
@@ -5851,6 +7229,41 @@
      },
      "repasseCamara": 7168795.12
     },
+    "historico": {
+     "2023": {
+      "camara": {
+       "total": 5404526.47,
+       "pessoal": 3675199.09
+      },
+      "prefeitura": {
+       "total": 113539516.4,
+       "pessoal": 66155622.12
+      },
+      "repasseCamara": 5778746.64
+     },
+     "2024": {
+      "camara": {
+       "total": 6308385.2,
+       "pessoal": 3717502.65
+      },
+      "prefeitura": {
+       "total": 145711835.8,
+       "pessoal": 67710816.93
+      },
+      "repasseCamara": 6620990.0
+     },
+     "2025": {
+      "camara": {
+       "total": 7087556.47,
+       "pessoal": 4661762.2
+      },
+      "prefeitura": {
+       "total": 117985597.98,
+       "pessoal": 63925867.47
+      },
+      "repasseCamara": 7168795.12
+     }
+    },
     "ano2026": {
      "ate": "10/2026",
      "camara": {
@@ -5883,7 +7296,7 @@
     },
     "fonteMsc": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5004502&an_referencia=2025&me_referencia=12&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
    },
-   "siconfiLidoEm": "2026-12-10",
+   "siconfiLidoEm": "2026-12-14",
    "limites": {
     "art29A": {
      "ano": 2025,
@@ -6000,6 +7413,41 @@
      },
      "repasseCamara": 7064578.08
     },
+    "historico": {
+     "2023": {
+      "camara": {
+       "total": 4747067.52,
+       "pessoal": 2850856.58
+      },
+      "prefeitura": {
+       "total": 135972987.97,
+       "pessoal": 72566457.99
+      },
+      "repasseCamara": 4187494.31
+     },
+     "2024": {
+      "camara": {
+       "total": 6092429.64,
+       "pessoal": 3451750.4
+      },
+      "prefeitura": {
+       "total": 135105535.65,
+       "pessoal": 58965836.39
+      },
+      "repasseCamara": 6420575.96
+     },
+     "2025": {
+      "camara": {
+       "total": 6902787.83,
+       "pessoal": 3987677.37
+      },
+      "prefeitura": {
+       "total": 135814344.88,
+       "pessoal": 71238565.49
+      },
+      "repasseCamara": 7064578.08
+     }
+    },
     "ano2026": {
      "ate": "10/2026",
      "camara": {
@@ -6032,7 +7480,7 @@
     },
     "fonteMsc": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5004601&an_referencia=2025&me_referencia=12&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
    },
-   "siconfiLidoEm": "2026-12-10",
+   "siconfiLidoEm": "2026-12-14",
    "limites": {
     "art29A": {
      "ano": 2025,
@@ -6149,6 +7597,41 @@
      },
      "repasseCamara": 9324074.04
     },
+    "historico": {
+     "2023": {
+      "camara": {
+       "total": 5586964.0,
+       "pessoal": 3328695.95
+      },
+      "prefeitura": {
+       "total": 166348332.39,
+       "pessoal": 70412874.97
+      },
+      "repasseCamara": 7397470.67
+     },
+     "2024": {
+      "camara": {
+       "total": 5695606.19,
+       "pessoal": 3411471.62
+      },
+      "prefeitura": {
+       "total": 224831238.55,
+       "pessoal": 79925220.55
+      },
+      "repasseCamara": 6333784.8
+     },
+     "2025": {
+      "camara": {
+       "total": 8889194.09,
+       "pessoal": 5953565.07
+      },
+      "prefeitura": {
+       "total": 198662533.79,
+       "pessoal": 95481914.82
+      },
+      "repasseCamara": 9324074.04
+     }
+    },
     "ano2026": {
      "ate": "10/2026",
      "camara": {
@@ -6181,7 +7664,7 @@
     },
     "fonteMsc": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5004700&an_referencia=2025&me_referencia=12&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
    },
-   "siconfiLidoEm": "2026-12-10",
+   "siconfiLidoEm": "2026-12-14",
    "limites": {
     "art29A": {
      "ano": 2025,
@@ -6288,6 +7771,41 @@
      },
      "repasseCamara": 2533329.24
     },
+    "historico": {
+     "2023": {
+      "camara": {
+       "total": 1369068.32,
+       "pessoal": 669340.32
+      },
+      "prefeitura": {
+       "total": 55183078.72,
+       "pessoal": 24119803.66
+      },
+      "repasseCamara": 1815401.86
+     },
+     "2024": {
+      "camara": {
+       "total": 1079768.62,
+       "pessoal": 437549.27
+      },
+      "prefeitura": {
+       "total": 64377268.35,
+       "pessoal": 26062856.2
+      },
+      "repasseCamara": 2109647.09
+     },
+     "2025": {
+      "camara": {
+       "total": 2465639.72,
+       "pessoal": 1118045.79
+      },
+      "prefeitura": {
+       "total": 64936930.48,
+       "pessoal": 29456783.63
+      },
+      "repasseCamara": 2533329.24
+     }
+    },
     "ano2026": {
      "ate": "10/2026",
      "camara": {
@@ -6306,6 +7824,7 @@
       "periodo": "2º quadrimestre",
       "dtp12m": 1155814.28,
       "percentualRCL": 1.58,
+      "tipo": "RGF",
       "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2026&in_periodicidade=Q&nr_periodo=2&co_tipo_demonstrativo=RGF&co_poder=L&id_ente=5004809"
      },
      "prefeitura": {
@@ -6313,12 +7832,13 @@
       "periodo": "2º quadrimestre",
       "dtp12m": 32654498.68,
       "percentualRCL": 44.55,
+      "tipo": "RGF",
       "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2026&in_periodicidade=Q&nr_periodo=2&co_tipo_demonstrativo=RGF&co_poder=E&id_ente=5004809"
      }
     },
     "fonteMsc": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5004809&an_referencia=2025&me_referencia=12&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
    },
-   "siconfiLidoEm": "2026-12-10",
+   "siconfiLidoEm": "2026-12-14",
    "limites": {
     "art29A": {
      "ano": 2025,
@@ -6425,6 +7945,42 @@
      },
      "repasseCamara": 4093812.92
     },
+    "historico": {
+     "2023": {
+      "camara": {
+       "total": 0.0,
+       "pessoal": 0.0
+      },
+      "prefeitura": {
+       "total": 0.0,
+       "pessoal": 0.0
+      },
+      "repasseCamara": 0,
+      "naoVerificado": "o município não entregou a MSC de dezembro de 2023 ao SICONFI"
+     },
+     "2024": {
+      "camara": {
+       "total": 3290305.06,
+       "pessoal": 1335514.7
+      },
+      "prefeitura": {
+       "total": 76100782.6,
+       "pessoal": 36434697.38
+      },
+      "repasseCamara": 3291544.17
+     },
+     "2025": {
+      "camara": {
+       "total": 3998149.33,
+       "pessoal": 1599734.92
+      },
+      "prefeitura": {
+       "total": 62813449.12,
+       "pessoal": 37841635.51
+      },
+      "repasseCamara": 4093812.92
+     }
+    },
     "ano2026": {
      "ate": "10/2026",
      "camara": {
@@ -6457,7 +8013,7 @@
     },
     "fonteMsc": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5004908&an_referencia=2025&me_referencia=12&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
    },
-   "siconfiLidoEm": "2026-12-10",
+   "siconfiLidoEm": "2026-12-14",
    "limites": {
     "art29A": {
      "ano": 2025,
@@ -6574,6 +8130,41 @@
      },
      "repasseCamara": 7064231.27
     },
+    "historico": {
+     "2023": {
+      "camara": {
+       "total": 4568242.96,
+       "pessoal": 2608952.43
+      },
+      "prefeitura": {
+       "total": 131636725.33,
+       "pessoal": 68017070.93
+      },
+      "repasseCamara": 5627527.56
+     },
+     "2024": {
+      "camara": {
+       "total": 5552587.33,
+       "pessoal": 2845395.46
+      },
+      "prefeitura": {
+       "total": 142048486.45,
+       "pessoal": 74292001.41
+      },
+      "repasseCamara": 6408755.94
+     },
+     "2025": {
+      "camara": {
+       "total": 6660261.92,
+       "pessoal": 4239280.49
+      },
+      "prefeitura": {
+       "total": 159639329.96,
+       "pessoal": 84445105.35
+      },
+      "repasseCamara": 7064231.27
+     }
+    },
     "ano2026": {
      "ate": "10/2026",
      "camara": {
@@ -6606,7 +8197,7 @@
     },
     "fonteMsc": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5005004&an_referencia=2025&me_referencia=12&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
    },
-   "siconfiLidoEm": "2026-12-10",
+   "siconfiLidoEm": "2026-12-14",
    "limites": {
     "art29A": {
      "ano": 2025,
@@ -6713,6 +8304,41 @@
      },
      "repasseCamara": 4635057.36
     },
+    "historico": {
+     "2023": {
+      "camara": {
+       "total": 3576689.98,
+       "pessoal": 2256788.91
+      },
+      "prefeitura": {
+       "total": 57307023.68,
+       "pessoal": 26618252.97
+      },
+      "repasseCamara": 3718717.32
+     },
+     "2024": {
+      "camara": {
+       "total": 3811893.33,
+       "pessoal": 2369699.36
+      },
+      "prefeitura": {
+       "total": 72659919.74,
+       "pessoal": 28627063.19
+      },
+      "repasseCamara": 4405178.28
+     },
+     "2025": {
+      "camara": {
+       "total": 3724834.06,
+       "pessoal": 2306052.64
+      },
+      "prefeitura": {
+       "total": 67109830.0,
+       "pessoal": 30332219.82
+      },
+      "repasseCamara": 4635057.36
+     }
+    },
     "ano2026": {
      "ate": "10/2026",
      "camara": {
@@ -6745,7 +8371,7 @@
     },
     "fonteMsc": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5005103&an_referencia=2025&me_referencia=12&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
    },
-   "siconfiLidoEm": "2026-12-10",
+   "siconfiLidoEm": "2026-12-14",
    "limites": {
     "art29A": {
      "ano": 2025,
@@ -6852,6 +8478,41 @@
      },
      "repasseCamara": 3362044.44
     },
+    "historico": {
+     "2023": {
+      "camara": {
+       "total": 1799561.9,
+       "pessoal": 1159296.88
+      },
+      "prefeitura": {
+       "total": 51910802.47,
+       "pessoal": 25478130.27
+      },
+      "repasseCamara": 2167038.24
+     },
+     "2024": {
+      "camara": {
+       "total": 2209333.97,
+       "pessoal": 1284562.66
+      },
+      "prefeitura": {
+       "total": 61419693.84,
+       "pessoal": 26874140.11
+      },
+      "repasseCamara": 2806101.4
+     },
+     "2025": {
+      "camara": {
+       "total": 2544158.47,
+       "pessoal": 1386558.14
+      },
+      "prefeitura": {
+       "total": 66001600.05,
+       "pessoal": 29755262.94
+      },
+      "repasseCamara": 3362044.44
+     }
+    },
     "ano2026": {
      "ate": "10/2026",
      "camara": {
@@ -6884,7 +8545,7 @@
     },
     "fonteMsc": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5005152&an_referencia=2025&me_referencia=12&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
    },
-   "siconfiLidoEm": "2026-12-10",
+   "siconfiLidoEm": "2026-12-14",
    "limites": {
     "art29A": {
      "ano": 2025,
@@ -7001,6 +8662,41 @@
      },
      "repasseCamara": 5006068.65
     },
+    "historico": {
+     "2023": {
+      "camara": {
+       "total": 3865022.51,
+       "pessoal": 2201223.35
+      },
+      "prefeitura": {
+       "total": 105786847.1,
+       "pessoal": 60385837.93
+      },
+      "repasseCamara": 3933221.89
+     },
+     "2024": {
+      "camara": {
+       "total": 4237635.3,
+       "pessoal": 2216244.66
+      },
+      "prefeitura": {
+       "total": 129721339.87,
+       "pessoal": 66016535.43
+      },
+      "repasseCamara": 4238715.33
+     },
+     "2025": {
+      "camara": {
+       "total": 5005688.15,
+       "pessoal": 2591231.81
+      },
+      "prefeitura": {
+       "total": 129654768.37,
+       "pessoal": 67351336.58
+      },
+      "repasseCamara": 5006068.65
+     }
+    },
     "ano2026": {
      "ate": "10/2026",
      "camara": {
@@ -7015,23 +8711,25 @@
     },
     "rgf": {
      "camara": {
-      "ano": 2025,
-      "periodo": "3º quadrimestre",
-      "dtp12m": 2591431.81,
-      "percentualRCL": 1.89,
-      "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2025&in_periodicidade=Q&nr_periodo=3&co_tipo_demonstrativo=RGF&co_poder=L&id_ente=5005202"
+      "ano": 2026,
+      "periodo": "1º semestre",
+      "dtp12m": 2686977.66,
+      "percentualRCL": 1.99,
+      "tipo": "RGF Simplificado",
+      "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2026&in_periodicidade=S&nr_periodo=1&co_tipo_demonstrativo=RGF%20Simplificado&co_poder=L&id_ente=5005202"
      },
      "prefeitura": {
-      "ano": 2025,
-      "periodo": "3º quadrimestre",
-      "dtp12m": 66322264.81,
-      "percentualRCL": 48.38,
-      "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2025&in_periodicidade=Q&nr_periodo=3&co_tipo_demonstrativo=RGF&co_poder=E&id_ente=5005202"
+      "ano": 2026,
+      "periodo": "1º semestre",
+      "dtp12m": 70746874.08,
+      "percentualRCL": 51.3,
+      "tipo": "RGF Simplificado",
+      "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2026&in_periodicidade=S&nr_periodo=1&co_tipo_demonstrativo=RGF%20Simplificado&co_poder=E&id_ente=5005202"
      }
     },
     "fonteMsc": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5005202&an_referencia=2025&me_referencia=12&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
    },
-   "siconfiLidoEm": "2026-12-10",
+   "siconfiLidoEm": "2026-12-14",
    "limites": {
     "art29A": {
      "ano": 2025,
@@ -7138,6 +8836,41 @@
      },
      "repasseCamara": 4711271.28
     },
+    "historico": {
+     "2023": {
+      "camara": {
+       "total": 3191362.61,
+       "pessoal": 1439861.04
+      },
+      "prefeitura": {
+       "total": 64884803.56,
+       "pessoal": 32724777.53
+      },
+      "repasseCamara": 3306520.19
+     },
+     "2024": {
+      "camara": {
+       "total": 3507955.26,
+       "pessoal": 1425497.61
+      },
+      "prefeitura": {
+       "total": 74695222.63,
+       "pessoal": 37104202.28
+      },
+      "repasseCamara": 3867750.2
+     },
+     "2025": {
+      "camara": {
+       "total": 4479821.8,
+       "pessoal": 1898321.17
+      },
+      "prefeitura": {
+       "total": 79349076.58,
+       "pessoal": 42613203.01
+      },
+      "repasseCamara": 4711271.28
+     }
+    },
     "ano2026": {
      "ate": "10/2026",
      "camara": {
@@ -7170,7 +8903,7 @@
     },
     "fonteMsc": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5005251&an_referencia=2025&me_referencia=12&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
    },
-   "siconfiLidoEm": "2026-12-10",
+   "siconfiLidoEm": "2026-12-14",
    "limites": {
     "art29A": {
      "ano": 2025,
@@ -7297,6 +9030,41 @@
      },
      "repasseCamara": 19983064.56
     },
+    "historico": {
+     "2023": {
+      "camara": {
+       "total": 12602683.04,
+       "pessoal": 6276228.37
+      },
+      "prefeitura": {
+       "total": 349072011.7,
+       "pessoal": 149613730.54
+      },
+      "repasseCamara": 16277779.09
+     },
+     "2024": {
+      "camara": {
+       "total": 13385366.54,
+       "pessoal": 6185447.23
+      },
+      "prefeitura": {
+       "total": 326142537.57,
+       "pessoal": 159057537.34
+      },
+      "repasseCamara": 19076297.19
+     },
+     "2025": {
+      "camara": {
+       "total": 19349727.42,
+       "pessoal": 10929035.96
+      },
+      "prefeitura": {
+       "total": 372300306.14,
+       "pessoal": 198906311.74
+      },
+      "repasseCamara": 19983064.56
+     }
+    },
     "ano2026": {
      "ate": "10/2026",
      "camara": {
@@ -7329,7 +9097,7 @@
     },
     "fonteMsc": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5005400&an_referencia=2025&me_referencia=12&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
    },
-   "siconfiLidoEm": "2026-12-10",
+   "siconfiLidoEm": "2026-12-14",
    "limites": {
     "art29A": {
      "ano": 2025,
@@ -7446,6 +9214,41 @@
      },
      "repasseCamara": 6480428.79
     },
+    "historico": {
+     "2023": {
+      "camara": {
+       "total": 4896235.2,
+       "pessoal": 3325170.02
+      },
+      "prefeitura": {
+       "total": 142663909.69,
+       "pessoal": 69029844.63
+      },
+      "repasseCamara": 5483536.03
+     },
+     "2024": {
+      "camara": {
+       "total": 5693379.79,
+       "pessoal": 3833171.96
+      },
+      "prefeitura": {
+       "total": 154333690.8,
+       "pessoal": 72199397.78
+      },
+      "repasseCamara": 6285749.43
+     },
+     "2025": {
+      "camara": {
+       "total": 6488268.84,
+       "pessoal": 4704536.26
+      },
+      "prefeitura": {
+       "total": 152694361.29,
+       "pessoal": 83840148.87
+      },
+      "repasseCamara": 6480428.79
+     }
+    },
     "ano2026": {
      "ate": "10/2026",
      "camara": {
@@ -7478,7 +9281,7 @@
     },
     "fonteMsc": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5005608&an_referencia=2025&me_referencia=12&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
    },
-   "siconfiLidoEm": "2026-12-10",
+   "siconfiLidoEm": "2026-12-14",
    "limites": {
     "art29A": {
      "ano": 2025,
@@ -7596,6 +9399,41 @@
      },
      "repasseCamara": 2793935.41
     },
+    "historico": {
+     "2023": {
+      "camara": {
+       "total": 3768802.88,
+       "pessoal": 2288393.51
+      },
+      "prefeitura": {
+       "total": 95867625.21,
+       "pessoal": 58940415.31
+      },
+      "repasseCamara": 4255830.0
+     },
+     "2024": {
+      "camara": {
+       "total": 0.0,
+       "pessoal": 0.0
+      },
+      "prefeitura": {
+       "total": 73548945.14,
+       "pessoal": 32196490.02
+      },
+      "repasseCamara": 0
+     },
+     "2025": {
+      "camara": {
+       "total": 1951100.68,
+       "pessoal": 1231951.42
+      },
+      "prefeitura": {
+       "total": 70759273.72,
+       "pessoal": 42489105.87
+      },
+      "repasseCamara": 2793935.41
+     }
+    },
     "ano2026": {
      "ate": "10/2026",
      "camara": {
@@ -7628,7 +9466,7 @@
     },
     "fonteMsc": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5005681&an_referencia=2025&me_referencia=12&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
    },
-   "siconfiLidoEm": "2026-12-10",
+   "siconfiLidoEm": "2026-12-14",
    "limites": {
     "art29A": {
      "ano": 2025,
@@ -7765,6 +9603,41 @@
      },
      "repasseCamara": 10318567.92
     },
+    "historico": {
+     "2023": {
+      "camara": {
+       "total": 10682182.61,
+       "pessoal": 8427382.56
+      },
+      "prefeitura": {
+       "total": 288802295.18,
+       "pessoal": 175721152.32
+      },
+      "repasseCamara": 12477824.81
+     },
+     "2024": {
+      "camara": {
+       "total": 12970644.79,
+       "pessoal": 10439118.73
+      },
+      "prefeitura": {
+       "total": 309036673.98,
+       "pessoal": 183075924.63
+      },
+      "repasseCamara": 14268671.79
+     },
+     "2025": {
+      "camara": {
+       "total": 14506074.21,
+       "pessoal": 11748907.7
+      },
+      "prefeitura": {
+       "total": 341492629.57,
+       "pessoal": 198742346.25
+      },
+      "repasseCamara": 10318567.92
+     }
+    },
     "ano2026": {
      "ate": "10/2026",
      "camara": {
@@ -7783,6 +9656,7 @@
       "periodo": "2º quadrimestre",
       "dtp12m": 12052032.72,
       "percentualRCL": 3.3,
+      "tipo": "RGF",
       "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2026&in_periodicidade=Q&nr_periodo=2&co_tipo_demonstrativo=RGF&co_poder=L&id_ente=5005707"
      },
      "prefeitura": {
@@ -7790,12 +9664,13 @@
       "periodo": "2º quadrimestre",
       "dtp12m": 196579911.92,
       "percentualRCL": 53.79,
+      "tipo": "RGF",
       "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2026&in_periodicidade=Q&nr_periodo=2&co_tipo_demonstrativo=RGF&co_poder=E&id_ente=5005707"
      }
     },
     "fonteMsc": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5005707&an_referencia=2025&me_referencia=12&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
    },
-   "siconfiLidoEm": "2026-12-10",
+   "siconfiLidoEm": "2026-12-14",
    "limites": {
     "art29A": {
      "resultado": "nao_verificado",
@@ -7894,6 +9769,41 @@
      },
      "repasseCamara": 5461912.17
     },
+    "historico": {
+     "2023": {
+      "camara": {
+       "total": 3209029.93,
+       "pessoal": 2226792.67
+      },
+      "prefeitura": {
+       "total": 107729342.11,
+       "pessoal": 43200730.12
+      },
+      "repasseCamara": 4122505.41
+     },
+     "2024": {
+      "camara": {
+       "total": 3476252.56,
+       "pessoal": 2568453.72
+      },
+      "prefeitura": {
+       "total": 115118261.99,
+       "pessoal": 45405174.68
+      },
+      "repasseCamara": 4859904.09
+     },
+     "2025": {
+      "camara": {
+       "total": 4301579.86,
+       "pessoal": 3036416.5
+      },
+      "prefeitura": {
+       "total": 103253141.77,
+       "pessoal": 52167687.94
+      },
+      "repasseCamara": 5461912.17
+     }
+    },
     "ano2026": {
      "ate": "10/2026",
      "camara": {
@@ -7926,7 +9836,7 @@
     },
     "fonteMsc": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5005806&an_referencia=2025&me_referencia=12&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
    },
-   "siconfiLidoEm": "2026-12-10",
+   "siconfiLidoEm": "2026-12-14",
    "limites": {
     "art29A": {
      "ano": 2025,
@@ -8043,6 +9953,41 @@
      },
      "repasseCamara": 0
     },
+    "historico": {
+     "2023": {
+      "camara": {
+       "total": 32990607.3,
+       "pessoal": 31782344.78
+      },
+      "prefeitura": {
+       "total": 134322633.78,
+       "pessoal": 51158732.59
+      },
+      "repasseCamara": 0
+     },
+     "2024": {
+      "camara": {
+       "total": 35569357.6,
+       "pessoal": 34670806.66
+      },
+      "prefeitura": {
+       "total": 142300398.39,
+       "pessoal": 60006316.39
+      },
+      "repasseCamara": 0
+     },
+     "2025": {
+      "camara": {
+       "total": 37440943.98,
+       "pessoal": 36757979.26
+      },
+      "prefeitura": {
+       "total": 140397900.5,
+       "pessoal": 61044321.47
+      },
+      "repasseCamara": 0
+     }
+    },
     "ano2026": {
      "ate": "10/2026",
      "camara": {
@@ -8075,7 +10020,7 @@
     },
     "fonteMsc": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5006002&an_referencia=2025&me_referencia=12&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
    },
-   "siconfiLidoEm": "2026-12-10",
+   "siconfiLidoEm": "2026-12-14",
    "limites": {
     "art29A": {
      "resultado": "nao_verificado",
@@ -8194,6 +10139,41 @@
      },
      "repasseCamara": 14521805.64
     },
+    "historico": {
+     "2023": {
+      "camara": {
+       "total": 8006392.29,
+       "pessoal": 6681639.54
+      },
+      "prefeitura": {
+       "total": 271131248.5,
+       "pessoal": 132830212.69
+      },
+      "repasseCamara": 11615924.79
+     },
+     "2024": {
+      "camara": {
+       "total": 9155345.65,
+       "pessoal": 7607224.96
+      },
+      "prefeitura": {
+       "total": 320743290.2,
+       "pessoal": 143408641.48
+      },
+      "repasseCamara": 12745332.1
+     },
+     "2025": {
+      "camara": {
+       "total": 9574348.57,
+       "pessoal": 8049027.21
+      },
+      "prefeitura": {
+       "total": 331067793.9,
+       "pessoal": 164221937.42
+      },
+      "repasseCamara": 14521805.64
+     }
+    },
     "ano2026": {
      "ate": "10/2026",
      "camara": {
@@ -8212,6 +10192,7 @@
       "periodo": "2º quadrimestre",
       "dtp12m": 8756182.05,
       "percentualRCL": 2.48,
+      "tipo": "RGF",
       "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2026&in_periodicidade=Q&nr_periodo=2&co_tipo_demonstrativo=RGF&co_poder=L&id_ente=5006200"
      },
      "prefeitura": {
@@ -8219,12 +10200,13 @@
       "periodo": "2º quadrimestre",
       "dtp12m": 177488303.36,
       "percentualRCL": 50.22,
+      "tipo": "RGF",
       "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2026&in_periodicidade=Q&nr_periodo=2&co_tipo_demonstrativo=RGF&co_poder=E&id_ente=5006200"
      }
     },
     "fonteMsc": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5006200&an_referencia=2025&me_referencia=12&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
    },
-   "siconfiLidoEm": "2026-12-10",
+   "siconfiLidoEm": "2026-12-14",
    "limites": {
     "art29A": {
      "ano": 2025,
@@ -8331,6 +10313,41 @@
      },
      "repasseCamara": 2786032.2
     },
+    "historico": {
+     "2023": {
+      "camara": {
+       "total": 1944187.34,
+       "pessoal": 1169511.1
+      },
+      "prefeitura": {
+       "total": 38117549.31,
+       "pessoal": 18926206.48
+      },
+      "repasseCamara": 2064422.85
+     },
+     "2024": {
+      "camara": {
+       "total": 2202102.13,
+       "pessoal": 1119896.7
+      },
+      "prefeitura": {
+       "total": 43023277.75,
+       "pessoal": 19805529.74
+      },
+      "repasseCamara": 2203462.43
+     },
+     "2025": {
+      "camara": {
+       "total": 2726085.5,
+       "pessoal": 1609277.09
+      },
+      "prefeitura": {
+       "total": 40490364.24,
+       "pessoal": 21121245.4
+      },
+      "repasseCamara": 2786032.2
+     }
+    },
     "ano2026": {
      "ate": "10/2026",
      "camara": {
@@ -8363,7 +10380,7 @@
     },
     "fonteMsc": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5006259&an_referencia=2025&me_referencia=12&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
    },
-   "siconfiLidoEm": "2026-12-10",
+   "siconfiLidoEm": "2026-12-14",
    "limites": {
     "art29A": {
      "ano": 2025,
@@ -8458,7 +10475,7 @@
    "siconfi": {
     "cidade": "Paraíso das Águas",
     "ibge": "5006275",
-    "mesReferencia": "10/2026",
+    "mesReferencia": "11/2026",
     "ano2025": {
      "camara": {
       "total": 3304720.13,
@@ -8470,17 +10487,52 @@
      },
      "repasseCamara": 6370000.0
     },
+    "historico": {
+     "2023": {
+      "camara": {
+       "total": 2796729.24,
+       "pessoal": 1598607.28
+      },
+      "prefeitura": {
+       "total": 88610764.27,
+       "pessoal": 34613123.54
+      },
+      "repasseCamara": 5075309.05
+     },
+     "2024": {
+      "camara": {
+       "total": 2875325.65,
+       "pessoal": 1665516.95
+      },
+      "prefeitura": {
+       "total": 98433042.34,
+       "pessoal": 36120092.17
+      },
+      "repasseCamara": 5320908.0
+     },
+     "2025": {
+      "camara": {
+       "total": 3304720.13,
+       "pessoal": 1947365.69
+      },
+      "prefeitura": {
+       "total": 91768250.45,
+       "pessoal": 43700988.76
+      },
+      "repasseCamara": 6370000.0
+     }
+    },
     "ano2026": {
-     "ate": "10/2026",
+     "ate": "11/2026",
      "camara": {
-      "total": 2835396.95,
-      "pessoal": 1529369.12
+      "total": 3138113.71,
+      "pessoal": 1679105.13
      },
      "prefeitura": {
-      "total": 84457367.34,
-      "pessoal": 38321050.24
+      "total": 93561819.64,
+      "pessoal": 42379606.07
      },
-     "repasseCamara": 5802587.96
+     "repasseCamara": 6382846.75
     },
     "rgf": {
      "camara": {
@@ -8502,7 +10554,7 @@
     },
     "fonteMsc": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5006275&an_referencia=2025&me_referencia=12&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
    },
-   "siconfiLidoEm": "2026-12-10",
+   "siconfiLidoEm": "2026-12-14",
    "limites": {
     "art29A": {
      "ano": 2025,
@@ -8629,6 +10681,41 @@
      },
      "repasseCamara": 13066463.04
     },
+    "historico": {
+     "2023": {
+      "camara": {
+       "total": 7065547.07,
+       "pessoal": 5089141.59
+      },
+      "prefeitura": {
+       "total": 253407429.99,
+       "pessoal": 113180103.01
+      },
+      "repasseCamara": 9106856.63
+     },
+     "2024": {
+      "camara": {
+       "total": 8407598.66,
+       "pessoal": 6386961.18
+      },
+      "prefeitura": {
+       "total": 289734563.99,
+       "pessoal": 130471677.77
+      },
+      "repasseCamara": 5530208.03
+     },
+     "2025": {
+      "camara": {
+       "total": 11403557.01,
+       "pessoal": 8418295.07
+      },
+      "prefeitura": {
+       "total": 270209853.12,
+       "pessoal": 132581031.32
+      },
+      "repasseCamara": 13066463.04
+     }
+    },
     "ano2026": {
      "ate": "10/2026",
      "camara": {
@@ -8661,7 +10748,7 @@
     },
     "fonteMsc": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5006309&an_referencia=2025&me_referencia=12&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
    },
-   "siconfiLidoEm": "2026-12-10",
+   "siconfiLidoEm": "2026-12-14",
    "limites": {
     "art29A": {
      "ano": 2025,
@@ -8768,6 +10855,41 @@
      },
      "repasseCamara": 3014924.13
     },
+    "historico": {
+     "2023": {
+      "camara": {
+       "total": 2952837.97,
+       "pessoal": 1451334.87
+      },
+      "prefeitura": {
+       "total": 74695241.07,
+       "pessoal": 40078856.36
+      },
+      "repasseCamara": 2953998.83
+     },
+     "2024": {
+      "camara": {
+       "total": 2046298.28,
+       "pessoal": 1043599.14
+      },
+      "prefeitura": {
+       "total": 57105422.75,
+       "pessoal": 27765163.47
+      },
+      "repasseCamara": 1960871.15
+     },
+     "2025": {
+      "camara": {
+       "total": 2727293.85,
+       "pessoal": 1609887.42
+      },
+      "prefeitura": {
+       "total": 53040813.6,
+       "pessoal": 31065532.43
+      },
+      "repasseCamara": 3014924.13
+     }
+    },
     "ano2026": {
      "ate": "10/2026",
      "camara": {
@@ -8800,7 +10922,7 @@
     },
     "fonteMsc": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5006358&an_referencia=2025&me_referencia=12&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
    },
-   "siconfiLidoEm": "2026-12-10",
+   "siconfiLidoEm": "2026-12-14",
    "limites": {
     "art29A": {
      "ano": 2025,
@@ -8907,6 +11029,41 @@
      },
      "repasseCamara": 3813556.3
     },
+    "historico": {
+     "2023": {
+      "camara": {
+       "total": 2714756.49,
+       "pessoal": 1567814.36
+      },
+      "prefeitura": {
+       "total": 55670976.32,
+       "pessoal": 24568166.35
+      },
+      "repasseCamara": 2922051.59
+     },
+     "2024": {
+      "camara": {
+       "total": 2898606.35,
+       "pessoal": 1621102.48
+      },
+      "prefeitura": {
+       "total": 66254900.13,
+       "pessoal": 28365136.3
+      },
+      "repasseCamara": 3196090.8
+     },
+     "2025": {
+      "camara": {
+       "total": 3158432.11,
+       "pessoal": 2053827.88
+      },
+      "prefeitura": {
+       "total": 64647413.09,
+       "pessoal": 32696895.38
+      },
+      "repasseCamara": 3813556.3
+     }
+    },
     "ano2026": {
      "ate": "10/2026",
      "camara": {
@@ -8939,7 +11096,7 @@
     },
     "fonteMsc": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5006408&an_referencia=2025&me_referencia=12&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
    },
-   "siconfiLidoEm": "2026-12-10",
+   "siconfiLidoEm": "2026-12-14",
    "limites": {
     "art29A": {
      "ano": 2025,
@@ -9086,6 +11243,41 @@
      },
      "repasseCamara": 21600000.0
     },
+    "historico": {
+     "2023": {
+      "camara": {
+       "total": 12971293.11,
+       "pessoal": 10018436.68
+      },
+      "prefeitura": {
+       "total": 535400213.9,
+       "pessoal": 215724386.67
+      },
+      "repasseCamara": 16400000.0
+     },
+     "2024": {
+      "camara": {
+       "total": 14811231.08,
+       "pessoal": 11355852.65
+      },
+      "prefeitura": {
+       "total": 629300551.44,
+       "pessoal": 249184421.79
+      },
+      "repasseCamara": 18255000.0
+     },
+     "2025": {
+      "camara": {
+       "total": 16538776.97,
+       "pessoal": 13056099.53
+      },
+      "prefeitura": {
+       "total": 558974394.72,
+       "pessoal": 262476794.51
+      },
+      "repasseCamara": 21600000.0
+     }
+    },
     "ano2026": {
      "ate": "10/2026",
      "camara": {
@@ -9104,6 +11296,7 @@
       "periodo": "2º quadrimestre",
       "dtp12m": 14198297.59,
       "percentualRCL": 2.59,
+      "tipo": "RGF",
       "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2026&in_periodicidade=Q&nr_periodo=2&co_tipo_demonstrativo=RGF&co_poder=L&id_ente=5006606"
      },
      "prefeitura": {
@@ -9111,12 +11304,13 @@
       "periodo": "2º quadrimestre",
       "dtp12m": 273620129.43,
       "percentualRCL": 50,
+      "tipo": "RGF",
       "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2026&in_periodicidade=Q&nr_periodo=2&co_tipo_demonstrativo=RGF&co_poder=E&id_ente=5006606"
      }
     },
     "fonteMsc": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5006606&an_referencia=2025&me_referencia=12&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
    },
-   "siconfiLidoEm": "2026-12-10",
+   "siconfiLidoEm": "2026-12-14",
    "limites": {
     "art29A": {
      "ano": 2025,
@@ -9223,6 +11417,41 @@
      },
      "repasseCamara": 7897524.34
     },
+    "historico": {
+     "2023": {
+      "camara": {
+       "total": 12632028.76,
+       "pessoal": 8640423.76
+      },
+      "prefeitura": {
+       "total": 91165585.12,
+       "pessoal": 50718205.6
+      },
+      "repasseCamara": 12710292.0
+     },
+     "2024": {
+      "camara": {
+       "total": 6621841.83,
+       "pessoal": 4888343.84
+      },
+      "prefeitura": {
+       "total": 59423524.03,
+       "pessoal": 40887785.4
+      },
+      "repasseCamara": 6665250.96
+     },
+     "2025": {
+      "camara": {
+       "total": 7897255.32,
+       "pessoal": 5668850.61
+      },
+      "prefeitura": {
+       "total": 134749500.91,
+       "pessoal": 79649152.56
+      },
+      "repasseCamara": 7897524.34
+     }
+    },
     "ano2026": {
      "ate": "10/2026",
      "camara": {
@@ -9255,7 +11484,7 @@
     },
     "fonteMsc": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5006903&an_referencia=2025&me_referencia=12&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
    },
-   "siconfiLidoEm": "2026-12-10",
+   "siconfiLidoEm": "2026-12-14",
    "limites": {
     "art29A": {
      "resultado": "nao_verificado",
@@ -9364,6 +11593,41 @@
      },
      "repasseCamara": 18695068.25
     },
+    "historico": {
+     "2023": {
+      "camara": {
+       "total": 6221957.9,
+       "pessoal": 4980150.42
+      },
+      "prefeitura": {
+       "total": 243183793.83,
+       "pessoal": 103344918.03
+      },
+      "repasseCamara": 12546875.36
+     },
+     "2024": {
+      "camara": {
+       "total": 11275325.24,
+       "pessoal": 6869266.47
+      },
+      "prefeitura": {
+       "total": 328289258.78,
+       "pessoal": 131598306.89
+      },
+      "repasseCamara": 16927671.23
+     },
+     "2025": {
+      "camara": {
+       "total": 16079732.09,
+       "pessoal": 7274217.74
+      },
+      "prefeitura": {
+       "total": 333651851.85,
+       "pessoal": 153016624.81
+      },
+      "repasseCamara": 18695068.25
+     }
+    },
     "ano2026": {
      "ate": "10/2026",
      "camara": {
@@ -9396,7 +11660,7 @@
     },
     "fonteMsc": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5007109&an_referencia=2025&me_referencia=12&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
    },
-   "siconfiLidoEm": "2026-12-10",
+   "siconfiLidoEm": "2026-12-14",
    "limites": {
     "art29A": {
      "ano": 2025,
@@ -9523,6 +11787,41 @@
      },
      "repasseCamara": 14889047.51
     },
+    "historico": {
+     "2023": {
+      "camara": {
+       "total": 5825607.05,
+       "pessoal": 4493116.9
+      },
+      "prefeitura": {
+       "total": 265648518.29,
+       "pessoal": 138440398.89
+      },
+      "repasseCamara": 12139836.36
+     },
+     "2024": {
+      "camara": {
+       "total": 10335014.89,
+       "pessoal": 5163479.06
+      },
+      "prefeitura": {
+       "total": 306549814.9,
+       "pessoal": 147206747.29
+      },
+      "repasseCamara": 13776177.56
+     },
+     "2025": {
+      "camara": {
+       "total": 9919680.89,
+       "pessoal": 6867918.49
+      },
+      "prefeitura": {
+       "total": 302653339.52,
+       "pessoal": 156241996.38
+      },
+      "repasseCamara": 14889047.51
+     }
+    },
     "ano2026": {
      "ate": "10/2026",
      "camara": {
@@ -9555,7 +11854,7 @@
     },
     "fonteMsc": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5007208&an_referencia=2025&me_referencia=12&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
    },
-   "siconfiLidoEm": "2026-12-10",
+   "siconfiLidoEm": "2026-12-14",
    "limites": {
     "art29A": {
      "ano": 2025,
@@ -9662,6 +11961,41 @@
      },
      "repasseCamara": 2914430.69
     },
+    "historico": {
+     "2023": {
+      "camara": {
+       "total": 2092563.89,
+       "pessoal": 965182.88
+      },
+      "prefeitura": {
+       "total": 47089890.01,
+       "pessoal": 19202243.3
+      },
+      "repasseCamara": 2094540.33
+     },
+     "2024": {
+      "camara": {
+       "total": 2332825.38,
+       "pessoal": 1127842.1
+      },
+      "prefeitura": {
+       "total": 54353314.52,
+       "pessoal": 19909541.77
+      },
+      "repasseCamara": 2336011.73
+     },
+     "2025": {
+      "camara": {
+       "total": 2913782.46,
+       "pessoal": 1489685.49
+      },
+      "prefeitura": {
+       "total": 51915454.54,
+       "pessoal": 22331601.65
+      },
+      "repasseCamara": 2914430.69
+     }
+    },
     "ano2026": {
      "ate": "10/2026",
      "camara": {
@@ -9694,7 +12028,7 @@
     },
     "fonteMsc": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5007307&an_referencia=2025&me_referencia=12&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
    },
-   "siconfiLidoEm": "2026-12-10",
+   "siconfiLidoEm": "2026-12-14",
    "limites": {
     "art29A": {
      "ano": 2025,
@@ -9811,6 +12145,41 @@
      },
      "repasseCamara": 8248347.87
     },
+    "historico": {
+     "2023": {
+      "camara": {
+       "total": 5376576.62,
+       "pessoal": 3424195.66
+      },
+      "prefeitura": {
+       "total": 120623525.75,
+       "pessoal": 67319410.39
+      },
+      "repasseCamara": 6432453.78
+     },
+     "2024": {
+      "camara": {
+       "total": 6367454.51,
+       "pessoal": 4163907.3
+      },
+      "prefeitura": {
+       "total": 144884761.79,
+       "pessoal": 74818345.6
+      },
+      "repasseCamara": 7305411.05
+     },
+     "2025": {
+      "camara": {
+       "total": 7195308.75,
+       "pessoal": 4690286.68
+      },
+      "prefeitura": {
+       "total": 165143109.74,
+       "pessoal": 87145094.66
+      },
+      "repasseCamara": 8248347.87
+     }
+    },
     "ano2026": {
      "ate": "10/2026",
      "camara": {
@@ -9843,7 +12212,7 @@
     },
     "fonteMsc": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5007406&an_referencia=2025&me_referencia=12&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
    },
-   "siconfiLidoEm": "2026-12-10",
+   "siconfiLidoEm": "2026-12-14",
    "limites": {
     "art29A": {
      "ano": 2025,
@@ -9950,6 +12319,41 @@
      },
      "repasseCamara": 3182428.75
     },
+    "historico": {
+     "2023": {
+      "camara": {
+       "total": 2116734.69,
+       "pessoal": 1129693.98
+      },
+      "prefeitura": {
+       "total": 47399532.83,
+       "pessoal": 20920272.36
+      },
+      "repasseCamara": 2277688.51
+     },
+     "2024": {
+      "camara": {
+       "total": 2284283.0,
+       "pessoal": 1338582.84
+      },
+      "prefeitura": {
+       "total": 62375518.77,
+       "pessoal": 23330844.58
+      },
+      "repasseCamara": 2499301.8
+     },
+     "2025": {
+      "camara": {
+       "total": 3181074.13,
+       "pessoal": 1909760.03
+      },
+      "prefeitura": {
+       "total": 56818678.87,
+       "pessoal": 27172748.07
+      },
+      "repasseCamara": 3182428.75
+     }
+    },
     "ano2026": {
      "ate": "10/2026",
      "camara": {
@@ -9982,7 +12386,7 @@
     },
     "fonteMsc": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5007505&an_referencia=2025&me_referencia=12&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
    },
-   "siconfiLidoEm": "2026-12-10",
+   "siconfiLidoEm": "2026-12-14",
    "limites": {
     "art29A": {
      "ano": 2025,
@@ -10089,6 +12493,41 @@
      },
      "repasseCamara": 4973466.3
     },
+    "historico": {
+     "2023": {
+      "camara": {
+       "total": 3255981.12,
+       "pessoal": 1386090.58
+      },
+      "prefeitura": {
+       "total": 87442148.49,
+       "pessoal": 33911058.69
+      },
+      "repasseCamara": 3942342.12
+     },
+     "2024": {
+      "camara": {
+       "total": 3328514.46,
+       "pessoal": 1766036.36
+      },
+      "prefeitura": {
+       "total": 100912976.49,
+       "pessoal": 37240223.08
+      },
+      "repasseCamara": 4847295.12
+     },
+     "2025": {
+      "camara": {
+       "total": 4085641.72,
+       "pessoal": 1998565.68
+      },
+      "prefeitura": {
+       "total": 83782596.83,
+       "pessoal": 43446332.93
+      },
+      "repasseCamara": 4973466.3
+     }
+    },
     "ano2026": {
      "ate": "10/2026",
      "camara": {
@@ -10121,7 +12560,7 @@
     },
     "fonteMsc": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5007554&an_referencia=2025&me_referencia=12&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
    },
-   "siconfiLidoEm": "2026-12-10",
+   "siconfiLidoEm": "2026-12-14",
    "limites": {
     "art29A": {
      "ano": 2025,
@@ -10238,6 +12677,41 @@
      },
      "repasseCamara": 13082127.36
     },
+    "historico": {
+     "2023": {
+      "camara": {
+       "total": 5683833.09,
+       "pessoal": 3757121.42
+      },
+      "prefeitura": {
+       "total": 252490047.26,
+       "pessoal": 113002109.3
+      },
+      "repasseCamara": 8744427.48
+     },
+     "2024": {
+      "camara": {
+       "total": 6163896.29,
+       "pessoal": 4388864.9
+      },
+      "prefeitura": {
+       "total": 310420836.12,
+       "pessoal": 122673454.7
+      },
+      "repasseCamara": 12156734.07
+     },
+     "2025": {
+      "camara": {
+       "total": 8650185.69,
+       "pessoal": 5631534.37
+      },
+      "prefeitura": {
+       "total": 304917195.1,
+       "pessoal": 137616897.66
+      },
+      "repasseCamara": 13082127.36
+     }
+    },
     "ano2026": {
      "ate": "10/2026",
      "camara": {
@@ -10270,7 +12744,7 @@
     },
     "fonteMsc": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5007695&an_referencia=2025&me_referencia=12&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
    },
-   "siconfiLidoEm": "2026-12-10",
+   "siconfiLidoEm": "2026-12-14",
    "limites": {
     "art29A": {
      "ano": 2025,
@@ -10377,6 +12851,41 @@
      },
      "repasseCamara": 3807644.93
     },
+    "historico": {
+     "2023": {
+      "camara": {
+       "total": 2133812.68,
+       "pessoal": 1452555.04
+      },
+      "prefeitura": {
+       "total": 57470674.47,
+       "pessoal": 29002065.95
+      },
+      "repasseCamara": 2852666.7
+     },
+     "2024": {
+      "camara": {
+       "total": 1964602.23,
+       "pessoal": 1631686.68
+      },
+      "prefeitura": {
+       "total": 58968356.92,
+       "pessoal": 31721118.62
+      },
+      "repasseCamara": 3112363.32
+     },
+     "2025": {
+      "camara": {
+       "total": 2393370.28,
+       "pessoal": 1776920.58
+      },
+      "prefeitura": {
+       "total": 69755720.75,
+       "pessoal": 34413477.36
+      },
+      "repasseCamara": 3807644.93
+     }
+    },
     "ano2026": {
      "ate": "10/2026",
      "camara": {
@@ -10409,7 +12918,7 @@
     },
     "fonteMsc": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5007703&an_referencia=2025&me_referencia=12&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
    },
-   "siconfiLidoEm": "2026-12-10",
+   "siconfiLidoEm": "2026-12-14",
    "limites": {
     "art29A": {
      "ano": 2025,
@@ -10516,6 +13025,41 @@
      },
      "repasseCamara": 6482068.0
     },
+    "historico": {
+     "2023": {
+      "camara": {
+       "total": 6071855.08,
+       "pessoal": 3660806.8
+      },
+      "prefeitura": {
+       "total": 95781838.32,
+       "pessoal": 36830162.03
+      },
+      "repasseCamara": 6091141.55
+     },
+     "2024": {
+      "camara": {
+       "total": 6064174.09,
+       "pessoal": 4226196.6
+      },
+      "prefeitura": {
+       "total": 118844725.93,
+       "pessoal": 44314369.22
+      },
+      "repasseCamara": 6065012.87
+     },
+     "2025": {
+      "camara": {
+       "total": 6482064.45,
+       "pessoal": 4598914.04
+      },
+      "prefeitura": {
+       "total": 103782129.85,
+       "pessoal": 49063635.66
+      },
+      "repasseCamara": 6482068.0
+     }
+    },
     "ano2026": {
      "ate": "10/2026",
      "camara": {
@@ -10548,7 +13092,7 @@
     },
     "fonteMsc": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5007802&an_referencia=2025&me_referencia=12&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
    },
-   "siconfiLidoEm": "2026-12-10",
+   "siconfiLidoEm": "2026-12-14",
    "limites": {
     "art29A": {
      "ano": 2025,
@@ -10681,6 +13225,41 @@
      },
      "repasseCamara": 16538433.73
     },
+    "historico": {
+     "2023": {
+      "camara": {
+       "total": 12963616.6,
+       "pessoal": 8564520.26
+      },
+      "prefeitura": {
+       "total": 297427552.37,
+       "pessoal": 158399452.0
+      },
+      "repasseCamara": 12984470.02
+     },
+     "2024": {
+      "camara": {
+       "total": 14989517.92,
+       "pessoal": 10238483.46
+      },
+      "prefeitura": {
+       "total": 357785477.21,
+       "pessoal": 174595832.23
+      },
+      "repasseCamara": 15160066.88
+     },
+     "2025": {
+      "camara": {
+       "total": 16506753.06,
+       "pessoal": 11904407.86
+      },
+      "prefeitura": {
+       "total": 333321488.11,
+       "pessoal": 192382380.91
+      },
+      "repasseCamara": 16538433.73
+     }
+    },
     "ano2026": {
      "ate": "10/2026",
      "camara": {
@@ -10713,7 +13292,7 @@
     },
     "fonteMsc": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5007901&an_referencia=2025&me_referencia=12&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
    },
-   "siconfiLidoEm": "2026-12-10",
+   "siconfiLidoEm": "2026-12-14",
    "limites": {
     "art29A": {
      "ano": 2025,
@@ -10830,6 +13409,41 @@
      },
      "repasseCamara": 7572238.97
     },
+    "historico": {
+     "2023": {
+      "camara": {
+       "total": 11695271.3,
+       "pessoal": 6797914.11
+      },
+      "prefeitura": {
+       "total": 124541239.06,
+       "pessoal": 58140696.91
+      },
+      "repasseCamara": 5569365.33
+     },
+     "2024": {
+      "camara": {
+       "total": 17668447.79,
+       "pessoal": 9842589.1
+      },
+      "prefeitura": {
+       "total": 209730041.25,
+       "pessoal": 102705105.11
+      },
+      "repasseCamara": 6256654.08
+     },
+     "2025": {
+      "camara": {
+       "total": 6718356.01,
+       "pessoal": 3560127.35
+      },
+      "prefeitura": {
+       "total": 142492048.26,
+       "pessoal": 65735792.51
+      },
+      "repasseCamara": 7572238.97
+     }
+    },
     "ano2026": {
      "ate": "08/2026",
      "camara": {
@@ -10862,7 +13476,7 @@
     },
     "fonteMsc": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5007935&an_referencia=2025&me_referencia=12&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
    },
-   "siconfiLidoEm": "2026-12-10",
+   "siconfiLidoEm": "2026-12-14",
    "limites": {
     "art29A": {
      "ano": 2025,
@@ -10969,6 +13583,41 @@
      },
      "repasseCamara": 3780004.24
     },
+    "historico": {
+     "2023": {
+      "camara": {
+       "total": 2917619.24,
+       "pessoal": 2007475.59
+      },
+      "prefeitura": {
+       "total": 72641074.92,
+       "pessoal": 35340690.0
+      },
+      "repasseCamara": 2950005.82
+     },
+     "2024": {
+      "camara": {
+       "total": 3021592.95,
+       "pessoal": 2073153.61
+      },
+      "prefeitura": {
+       "total": 80808227.36,
+       "pessoal": 39022269.99
+      },
+      "repasseCamara": 3340742.13
+     },
+     "2025": {
+      "camara": {
+       "total": 2334283.46,
+       "pessoal": 1941556.43
+      },
+      "prefeitura": {
+       "total": 80052000.82,
+       "pessoal": 43153773.4
+      },
+      "repasseCamara": 3780004.24
+     }
+    },
     "ano2026": {
      "ate": "10/2026",
      "camara": {
@@ -11001,7 +13650,7 @@
     },
     "fonteMsc": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5007950&an_referencia=2025&me_referencia=12&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
    },
-   "siconfiLidoEm": "2026-12-10",
+   "siconfiLidoEm": "2026-12-14",
    "limites": {
     "art29A": {
      "ano": 2025,
@@ -11108,6 +13757,41 @@
      },
      "repasseCamara": 3819200.0
     },
+    "historico": {
+     "2023": {
+      "camara": {
+       "total": 2117646.82,
+       "pessoal": 1459200.23
+      },
+      "prefeitura": {
+       "total": 46519489.65,
+       "pessoal": 22207304.62
+      },
+      "repasseCamara": 2690011.67
+     },
+     "2024": {
+      "camara": {
+       "total": 2134338.57,
+       "pessoal": 1526737.53
+      },
+      "prefeitura": {
+       "total": 53009806.16,
+       "pessoal": 23222011.49
+      },
+      "repasseCamara": 2886870.09
+     },
+     "2025": {
+      "camara": {
+       "total": 2715349.91,
+       "pessoal": 1871163.05
+      },
+      "prefeitura": {
+       "total": 59513802.35,
+       "pessoal": 28881641.22
+      },
+      "repasseCamara": 3819200.0
+     }
+    },
     "ano2026": {
      "ate": "08/2026",
      "camara": {
@@ -11140,7 +13824,7 @@
     },
     "fonteMsc": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5007976&an_referencia=2025&me_referencia=12&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
    },
-   "siconfiLidoEm": "2026-12-10",
+   "siconfiLidoEm": "2026-12-14",
    "limites": {
     "art29A": {
      "ano": 2025,
@@ -11257,6 +13941,41 @@
      },
      "repasseCamara": 6987773.37
     },
+    "historico": {
+     "2023": {
+      "camara": {
+       "total": 5301498.48,
+       "pessoal": 1612385.95
+      },
+      "prefeitura": {
+       "total": 113069434.98,
+       "pessoal": 52961291.76
+      },
+      "repasseCamara": 5301665.71
+     },
+     "2024": {
+      "camara": {
+       "total": 5722057.91,
+       "pessoal": 1615743.44
+      },
+      "prefeitura": {
+       "total": 122505360.03,
+       "pessoal": 59147210.35
+      },
+      "repasseCamara": 5724936.83
+     },
+     "2025": {
+      "camara": {
+       "total": 6947878.06,
+       "pessoal": 2906518.07
+      },
+      "prefeitura": {
+       "total": 120283407.04,
+       "pessoal": 65222655.14
+      },
+      "repasseCamara": 6987773.37
+     }
+    },
     "ano2026": {
      "ate": "10/2026",
      "camara": {
@@ -11289,7 +14008,7 @@
     },
     "fonteMsc": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5008008&an_referencia=2025&me_referencia=12&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
    },
-   "siconfiLidoEm": "2026-12-10",
+   "siconfiLidoEm": "2026-12-14",
    "limites": {
     "art29A": {
      "ano": 2025,
@@ -11426,6 +14145,41 @@
      },
      "repasseCamara": 46921957.01
     },
+    "historico": {
+     "2023": {
+      "camara": {
+       "total": 28489376.8,
+       "pessoal": 17678854.52
+      },
+      "prefeitura": {
+       "total": 980630623.92,
+       "pessoal": 490950606.67
+      },
+      "repasseCamara": 37413362.91
+     },
+     "2024": {
+      "camara": {
+       "total": 28432301.06,
+       "pessoal": 18093457.97
+      },
+      "prefeitura": {
+       "total": 1046015440.45,
+       "pessoal": 554098624.72
+      },
+      "repasseCamara": 30481196.98
+     },
+     "2025": {
+      "camara": {
+       "total": 33648342.87,
+       "pessoal": 22091719.81
+      },
+      "prefeitura": {
+       "total": 1099117063.24,
+       "pessoal": 590043859.71
+      },
+      "repasseCamara": 46921957.01
+     }
+    },
     "ano2026": {
      "ate": "10/2026",
      "camara": {
@@ -11444,6 +14198,7 @@
       "periodo": "2º quadrimestre",
       "dtp12m": 24392630.79,
       "percentualRCL": 2.07,
+      "tipo": "RGF",
       "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2026&in_periodicidade=Q&nr_periodo=2&co_tipo_demonstrativo=RGF&co_poder=L&id_ente=5008305"
      },
      "prefeitura": {
@@ -11451,12 +14206,13 @@
       "periodo": "2º quadrimestre",
       "dtp12m": 594139658.78,
       "percentualRCL": 50.33,
+      "tipo": "RGF",
       "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2026&in_periodicidade=Q&nr_periodo=2&co_tipo_demonstrativo=RGF&co_poder=E&id_ente=5008305"
      }
     },
     "fonteMsc": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5008305&an_referencia=2025&me_referencia=12&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
    },
-   "siconfiLidoEm": "2026-12-10",
+   "siconfiLidoEm": "2026-12-14",
    "limites": {
     "art29A": {
      "ano": 2025,
@@ -11563,6 +14319,41 @@
      },
      "repasseCamara": 3043414.32
     },
+    "historico": {
+     "2023": {
+      "camara": {
+       "total": 2237977.12,
+       "pessoal": 1250239.92
+      },
+      "prefeitura": {
+       "total": 53017945.19,
+       "pessoal": 22265370.75
+      },
+      "repasseCamara": 2241915.24
+     },
+     "2024": {
+      "camara": {
+       "total": 2400748.57,
+       "pessoal": 1292536.64
+      },
+      "prefeitura": {
+       "total": 63934076.47,
+       "pessoal": 26254536.03
+      },
+      "repasseCamara": 2492294.53
+     },
+     "2025": {
+      "camara": {
+       "total": 2896507.12,
+       "pessoal": 1594305.6
+      },
+      "prefeitura": {
+       "total": 52234497.26,
+       "pessoal": 29643675.29
+      },
+      "repasseCamara": 3043414.32
+     }
+    },
     "ano2026": {
      "ate": "10/2026",
      "camara": {
@@ -11595,7 +14386,7 @@
     },
     "fonteMsc": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5008404&an_referencia=2025&me_referencia=12&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
    },
-   "siconfiLidoEm": "2026-12-10",
+   "siconfiLidoEm": "2026-12-14",
    "limites": {
     "art29A": {
      "ano": 2025,
