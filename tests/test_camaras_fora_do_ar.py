@@ -53,7 +53,8 @@ st = rodar("2026-12-10T00:40:00", {"coxim"})
 check(st["coxim"]["situacao"] == "fora_do_ar", f"7+ dias sem resposta: fora do ar ({st['coxim'].get('diasSemResposta')} dias)")
 st = rodar("2026-12-11T00:40:00", set())
 check(st["coxim"]["situacao"] == "no_ar" and not st["coxim"]["semRespostaDesde"], "portal voltou: volta a no ar sozinha")
-check(st["jaraguari"]["situacao"] == "fora_do_ar" and st["jaraguari"]["semRespostaDesde"] == "2026-12-02", "nunca coletada: fora do ar a partir da 1ª falha (02/12)")
+# 14/12/2026: Jaraguari voltou e foi coletada; quem segue nunca coletada é Juti (financeiro sem resposta).
+check(st["juti"]["situacao"] == "fora_do_ar" and st["juti"]["semRespostaDesde"] == "2026-12-02", "nunca coletada: fora do ar a partir da 1ª falha (02/12)")
 
 # ── 03/12/2026: câmara na 1ª falha ("sem resposta", como Jardim) não derruba a base; nenhuma câmara no ar, sim ──
 import contextlib, io, queue  # noqa: E402
