@@ -50,8 +50,8 @@ ls2, meta2 = cd.linhas("prefeitura", DADOS, {"cidade": "Cidade Teste", "prefeitu
     "cnpj": "99999999000199", "totalContratos": 0, "contratos": []}})
 check(meta2["orgaoSemPncp"] and all(not f["contratos"] for f in ls2),
       "órgão sem contrato no PNCP: etapa não verificada, caminho começa no empenho")
-check(cd.bloco_html("prefeitura", "cidade-teste", DADOS, str, str, str, lambda *a: "", str) == "",
-      "fora das cidades do protótipo o bloco não aparece")
+check(cd.bloco_html("prefeitura", "cidade-teste", None, str, str, str, lambda *a: "", str) == "",
+      "sem dados detalhados o bloco não aparece")
 
 if erros:
     print(f"\n❌ {len(erros)} falha(s)")
