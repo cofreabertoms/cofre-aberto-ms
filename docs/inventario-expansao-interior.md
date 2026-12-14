@@ -13,7 +13,13 @@ Quem implementa é o Muse, não o Claude Code.
   20 acompanhadas sem coleta (config/camaras_ms.json, 48 no total) e 30 só com camada básica.
 - Prefeituras do interior: 36 coletadas (Fiorilli SCPI), 10 Betha confirmadas sem coleta
   (Dourados, Angélica, Caarapó, Deodápolis, Fátima do Sul, Laguna Carapã, Maracaju, Mundo Novo,
-  Porto Murtinho e Rio Brilhante) e 32 só com camada básica.
+  Porto Murtinho e Rio Brilhante) e 32 só com camada básica. A pesquisa dessas 32 (14/12/2026, fontes
+  oficiais) achou: Quality 11, Betha 7, Fiorilli 6, Ágili 4, Megasoft 1 (Anastácio), Elotech 1 (Naviraí),
+  CR2 1 (Tacuru) e Sonora não verificado. Migrações confirmadas: Bandeirantes Betha→Quality,
+  Naviraí Pronim→Elotech, Tacuru Megasoft→CR2. Com o token anônimo, as prefeituras Betha de Bodoquena,
+  Itaquiraí, Nova Andradina e Novo Horizonte do Sul foram confirmadas pelo nome e pelo IBGE em
+  14/12/2026 (em Novo Horizonte, o hash válido é o com hífen; o sem hífen, citado em editais, devolve
+  erro) — Betha de prefeitura confirmada sobe para 14.
 - ICP geral em 13/12/2026: 81. Bases: camaras-ms 51 (peso 1), prefeituras-ms 68 (peso 2),
   camada-basica 70 (peso 1). Nenhuma regra, peso ou fórmula muda nesta expansão.
 
@@ -66,60 +72,60 @@ despesas e diárias de cada vereador e o bloco de notas "não verificado" com o 
 |---|---|---|---|
 | Alcinópolis | 4648 | só camada básica — Fiorilli SCPI (portal em IP :8079/transparenciacm; código a confirmar) | coletada — Fiorilli SCPI |
 | Amambai | 41414 | coletada — Fiorilli SCPI 9.0 (gastos) + SAPL/Interlegis (processo legislativo) | coletada — Fiorilli SCPI |
-| Anastácio | 24741 | acompanhada, sem coleta — Megasoft | só camada básica — sistema a identificar |
-| Anaurilândia | 7735 | só camada básica — sistema a identificar | só camada básica — sistema a identificar |
+| Anastácio | 24741 | acompanhada, sem coleta — Megasoft | só camada básica — Megasoft |
+| Anaurilândia | 7735 | só camada básica — Ágili (ÁGILIBlue/OCM Blue) | só camada básica — Ágili (ÁGILIBlue/OCM Blue) |
 | Angélica | 11203 | acompanhada, sem coleta — Quality Sistemas (Sistema identificado (Quality Sistemas), mas o módulo de despesas está com os serviços suspensos temporariamente em toda a plataforma do fornecedor — não é um problema específico desta cidade.) | Betha confirmado, sem coleta |
-| Antônio João | 9641 | acompanhada, sem coleta — Quality Sistemas (Sistema identificado (Quality Sistemas), mas o módulo de despesas está com os serviços suspensos temporariamente em toda a plataforma do fornecedor — não é um problema específico desta cidade.) | só camada básica — sistema a identificar |
+| Antônio João | 9641 | acompanhada, sem coleta — Quality Sistemas (Sistema identificado (Quality Sistemas), mas o módulo de despesas está com os serviços suspensos temporariamente em toda a plataforma do fornecedor — não é um problema específico desta cidade.) | só camada básica — Quality Sistemas |
 | Aparecida do Taboado | 29446 | acompanhada, sem coleta — Quality Sistemas | coletada — Fiorilli SCPI |
 | Aquidauana | 48561 | coletada — Fiorilli SCPI 9.0 | coletada — Fiorilli SCPI |
 | Aral Moreira | 11085 | coletada — Fiorilli SCPI 9.0 | coletada — Fiorilli SCPI |
-| Bandeirantes | 8276 | só camada básica — Quality Sistemas (indício: e-SIC Quality) | só camada básica — sistema a identificar |
+| Bandeirantes | 8276 | só camada básica — Quality Sistemas (indício: e-SIC Quality) | só camada básica — Quality Sistemas (migrou de Betha; fonte oficial 2026) |
 | Bataguassu | 24004 | acompanhada, sem coleta — Fiorilli SCPI 9.0 (Portal Fiorilli encontrado, mas o código da câmara no portal ainda não foi confirmado (os códigos testados eram de órgãos da prefeitura). Sem coleta até a confirmação.) | coletada — Fiorilli SCPI |
-| Batayporã | 10953 | só camada básica — sistema a identificar | só camada básica — sistema a identificar |
+| Batayporã | 10953 | só camada básica — Betha Cloud (hash não localizado) | só camada básica — Betha Cloud (hash não localizado) |
 | Bela Vista | 21965 | acompanhada, sem coleta — A identificar | coletada — Fiorilli SCPI |
-| Bodoquena | 8849 | só camada básica — Betha Cloud (confirmado 14/12) + Quality em contratos/e-SIC | só camada básica — sistema a identificar |
+| Bodoquena | 8849 | só camada básica — Betha Cloud (confirmado 14/12) + Quality em contratos/e-SIC | só camada básica — Betha Cloud (confirmado 14/12 pelo nome/IBGE) |
 | Bonito | 24761 | coletada — Fiorilli SCPI 9.0 + LegisSuper | coletada — Fiorilli SCPI |
 | Brasilândia | 11840 | coletada — Fiorilli SCPI 9.0 | coletada — Fiorilli SCPI |
 | Caarapó | 32406 | só camada básica — sistema a identificar | Betha confirmado, sem coleta |
-| Camapuã | 13920 | só camada básica — sistema a identificar | só camada básica — sistema a identificar |
+| Camapuã | 13920 | só camada básica — Quality Sistemas | só camada básica — Quality Sistemas |
 | Campo Grande | 954537 | coletada (padrão CG) | coletada (padrão CG) |
-| Caracol | 5115 | só camada básica — sistema a identificar | só camada básica — sistema a identificar |
+| Caracol | 5115 | só camada básica — Quality Sistemas | só camada básica — Quality Sistemas |
 | Cassilândia | 21549 | coletada — Fiorilli SCPI 9.0 | coletada — Fiorilli SCPI |
 | Chapadão do Sul | 33791 | coletada — Fiorilli SCPI 9.0 | coletada — Fiorilli SCPI |
-| Corguinho | 4893 | só camada básica — a identificar (SAPL só no legislativo) | só camada básica — sistema a identificar |
+| Corguinho | 4893 | só camada básica — a identificar (SAPL só no legislativo) | só camada básica — Quality Sistemas |
 | Coronel Sapucaia | 14661 | coletada — Fiorilli SCPI 9.0 | coletada — Fiorilli SCPI |
-| Corumbá | 99107 | coletada — Fiorilli SCPI 9.0 | só camada básica — sistema a identificar |
+| Corumbá | 99107 | coletada — Fiorilli SCPI 9.0 | só camada básica — Fiorilli SCPI 9.0 |
 | Costa Rica | 28163 | coletada — Fiorilli SCPI 9.0 | coletada — Fiorilli SCPI |
 | Coxim | 33390 | coletada — Fiorilli SCPI 9.0 + Superlegis | coletada — Fiorilli SCPI |
 | Deodápolis | 14210 | acompanhada, sem coleta — Betha Cloud (desde 2025; Quality antes) (Portal Betha identificado no site oficial da câmara em 13/12/2026; entidade não verificado e coleta ainda não ligada — nenhum valor financeiro é publicado até a conferência na fonte.) | Betha confirmado, sem coleta |
 | Dois Irmãos do Buriti | 11470 | acompanhada, sem coleta — Quality Sistemas (Sistema identificado (Quality Sistemas), mas o módulo de despesas está com os serviços suspensos temporariamente em toda a plataforma do fornecedor — não é um problema específico desta cidade.) | coletada — Fiorilli SCPI |
-| Douradina | 5749 | só camada básica — Instar (indício: padrão /portal/ + dados abertos JSON) | só camada básica — sistema a identificar |
+| Douradina | 5749 | só camada básica — Instar (indício: padrão /portal/ + dados abertos JSON) | só camada básica — Ágili |
 | Dourados | 260640 | coletada — SAPL/Interlegis | Betha confirmado, sem coleta |
 | Eldorado | 11633 | coletada — Fiorilli SCPI 9.0 | coletada — Fiorilli SCPI |
-| Figueirão | 3709 | só camada básica — sistema a identificar | só camada básica — sistema a identificar |
+| Figueirão | 3709 | só camada básica — Quality Sistemas | só camada básica — Quality Sistemas |
 | Fátima do Sul | 21388 | só camada básica — Instar (indício: padrão /portal/) | Betha confirmado, sem coleta |
 | Glória de Dourados | 10777 | coletada — Fiorilli SCPI 9.0 | coletada — Fiorilli SCPI |
 | Guia Lopes da Laguna | 10135 | coletada — Fiorilli SCPI 9.0 | coletada — Fiorilli SCPI |
 | Iguatemi | 14017 | coletada — Fiorilli SCPI 9.0 | coletada — Fiorilli SCPI |
 | Inocência | 8712 | acompanhada, sem coleta — Fiorilli SCPI 9.0 (Portal Fiorilli encontrado, mas o código da câmara no portal ainda não foi confirmado (os códigos testados eram de órgãos da prefeitura). Sem coleta até a confirmação.) | coletada — Fiorilli SCPI |
 | Itaporã | 25075 | coletada — Fiorilli SCPI 9.0 | coletada — Fiorilli SCPI |
-| Itaquiraí | 19996 | só camada básica — sistema a identificar | só camada básica — sistema a identificar |
+| Itaquiraí | 19996 | só camada básica — Betha Cloud (confirmado 14/12 pelo nome/IBGE) | só camada básica — Betha Cloud (confirmado 14/12 pelo nome/IBGE) |
 | Ivinhema | 29613 | coletada — Fiorilli SCPI 9.0 | coletada — Fiorilli SCPI |
-| Japorã | 8409 | só camada básica — sistema a identificar | só camada básica — sistema a identificar |
+| Japorã | 8409 | só camada básica — Fiorilli SCPI | só camada básica — Fiorilli SCPI |
 | Jaraguari | 7425 | acompanhada, sem coleta — Fiorilli SCPI 9.0 (Portal de transparência fora do ar no diagnóstico de 02/12/2026. O robô tenta de novo a cada coleta diária.) | coletada — Fiorilli SCPI |
-| Jardim | 24509 | coletada — Fiorilli SCPI 9.0 + LegisSuper | só camada básica — sistema a identificar |
-| Jateí | 3620 | só camada básica — sistema a identificar | só camada básica — sistema a identificar |
-| Juti | 7009 | acompanhada, sem coleta — Fiorilli SCPI 9.0 (Portal de transparência fora do ar no diagnóstico de 02/12/2026. O robô tenta de novo a cada coleta diária.) | só camada básica — sistema a identificar |
-| Ladário | 22290 | só camada básica — Quality Sistemas (indício: e-SIC Quality) | só camada básica — sistema a identificar |
+| Jardim | 24509 | coletada — Fiorilli SCPI 9.0 + LegisSuper | só camada básica — Fiorilli SCPI |
+| Jateí | 3620 | só camada básica — Ágili (ÁGILIBlue/OCM Blue) | só camada básica — Ágili (ÁGILIBlue/OCM Blue) |
+| Juti | 7009 | acompanhada, sem coleta — Fiorilli SCPI 9.0 (Portal de transparência fora do ar no diagnóstico de 02/12/2026. O robô tenta de novo a cada coleta diária.) | só camada básica — Fiorilli SCPI |
+| Ladário | 22290 | só camada básica — Quality Sistemas (indício: e-SIC Quality) | só camada básica — Quality Sistemas |
 | Laguna Carapã | 7012 | só camada básica — Instar (indício: padrão /portal/ + dados abertos JSON) | Betha confirmado, sem coleta |
 | Maracaju | 47558 | acompanhada, sem coleta — Instar Tecnologia | Betha confirmado, sem coleta |
 | Miranda | 26487 | acompanhada, sem coleta — Quality Sistemas | coletada — Fiorilli SCPI |
 | Mundo Novo | 19937 | só camada básica — Instar (indício: padrão /portal/ + dados abertos JSON) | Betha confirmado, sem coleta |
-| Naviraí | 52707 | acompanhada, sem coleta — Sistema próprio (PHP) | só camada básica — sistema a identificar |
-| Nioaque | 13412 | só camada básica — Instar (indício: padrão /portal/ + dados abertos JSON) | só camada básica — sistema a identificar |
-| Nova Alvorada do Sul | 23054 | só camada básica — sistema a identificar | só camada básica — sistema a identificar |
-| Nova Andradina | 50610 | coletada — SAPL + Betha Cloud | só camada básica — sistema a identificar |
-| Novo Horizonte do Sul | 4811 | só camada básica — sistema a identificar | só camada básica — sistema a identificar |
+| Naviraí | 52707 | acompanhada, sem coleta — Sistema próprio (PHP) | só camada básica — Elotech (migrou de Pronim TB) |
+| Nioaque | 13412 | só camada básica — Instar (indício: padrão /portal/ + dados abertos JSON) | só camada básica — Quality Sistemas |
+| Nova Alvorada do Sul | 23054 | só camada básica — Fiorilli SCPI 9.0 | só camada básica — Fiorilli SCPI 9.0 |
+| Nova Andradina | 50610 | coletada — SAPL + Betha Cloud | só camada básica — Betha Cloud (confirmado 14/12 pelo nome/IBGE) |
+| Novo Horizonte do Sul | 4811 | só camada básica — Betha Cloud (confirmado 14/12; hash válido é o com hífen) | só camada básica — Betha Cloud (confirmado 14/12; hash válido é o com hífen) |
 | Paranaíba | 42543 | coletada — Webline + Fiorilli SCPI 9.0 | coletada — Fiorilli SCPI |
 | Paranhos | 13323 | coletada — Fiorilli SCPI 9.0 | coletada — Fiorilli SCPI |
 | Paraíso das Águas | 5777 | só camada básica — sistema a identificar | coletada — Fiorilli SCPI |
@@ -128,20 +134,20 @@ despesas e diárias de cada vereador e o bloco de notas "não verificado" com o 
 | Porto Murtinho | 12864 | só camada básica — Quality Sistemas (indício: e-SIC Quality) | Betha confirmado, sem coleta |
 | Ribas do Rio Pardo | 23996 | coletada — SAPL + Fiorilli SCPI 9.0 | coletada — Fiorilli SCPI |
 | Rio Brilhante | 39936 | acompanhada, sem coleta — Betha Cloud | Betha confirmado, sem coleta |
-| Rio Negro | 4933 | só camada básica — sistema a identificar | só camada básica — sistema a identificar |
-| Rio Verde de Mato Grosso | 20393 | só camada básica — Betha Cloud (confirmado 14/12; Quality até 2022) | só camada básica — sistema a identificar |
-| Rochedo | 5407 | só camada básica — sistema a identificar | só camada básica — sistema a identificar |
+| Rio Negro | 4933 | só camada básica — Quality Sistemas | só camada básica — Quality Sistemas |
+| Rio Verde de Mato Grosso | 20393 | só camada básica — Betha Cloud (confirmado 14/12; Quality até 2022) | só camada básica — Betha Cloud (hash da prefeitura não localizado) |
+| Rochedo | 5407 | só camada básica — Quality Sistemas | só camada básica — Quality Sistemas |
 | Santa Rita do Pardo | 7174 | só camada básica — sistema a identificar | coletada — Fiorilli SCPI |
 | Selvíria | 8593 | coletada — Fiorilli SCPI 9.0 | coletada — Fiorilli SCPI |
 | Sete Quedas | 11301 | acompanhada, sem coleta — A identificar | coletada — Fiorilli SCPI |
-| Sidrolândia | 49374 | coletada — Fiorilli SCPI 9.0 | só camada básica — sistema a identificar |
-| Sonora | 14822 | coletada — Fiorilli SCPI 9.0 | só camada básica — sistema a identificar |
+| Sidrolândia | 49374 | coletada — Fiorilli SCPI 9.0 | só camada básica — Fiorilli SCPI 9.0 |
+| Sonora | 14822 | coletada — Fiorilli SCPI 9.0 | só camada básica — não verificado (E-Transparência em 2025; endereço :8079 em 2026) |
 | São Gabriel do Oeste | 31694 | coletada — Fiorilli SCPI 9.0 | coletada — Fiorilli SCPI |
-| Tacuru | 11159 | só camada básica — sistema a identificar | só camada básica — sistema a identificar |
-| Taquarussu | 3730 | só camada básica — próprio/documentos no domínio da câmara | só camada básica — sistema a identificar |
-| Terenos | 18139 | acompanhada, sem coleta — Quality Sistemas (Sistema identificado (Quality Sistemas), mas o módulo de despesas está com os serviços suspensos temporariamente em toda a plataforma do fornecedor — não é um problema específico desta cidade.) | só camada básica — sistema a identificar |
+| Tacuru | 11159 | só camada básica — CR2 (migrou de Megasoft) | só camada básica — CR2 (migrou de Megasoft) |
+| Taquarussu | 3730 | só camada básica — próprio/documentos no domínio da câmara | só camada básica — Betha Cloud (hash não localizado) |
+| Terenos | 18139 | acompanhada, sem coleta — Quality Sistemas (Sistema identificado (Quality Sistemas), mas o módulo de despesas está com os serviços suspensos temporariamente em toda a plataforma do fornecedor — não é um problema específico desta cidade.) | só camada básica — Quality Sistemas |
 | Três Lagoas | 141435 | coletada — Fiorilli SCPI 9.0 | coletada — Fiorilli SCPI |
-| Vicentina | 6476 | só camada básica — sistema a identificar | só camada básica — sistema a identificar |
+| Vicentina | 6476 | só camada básica — Ágili (ÁGILIBlue) | só camada básica — Ágili (ÁGILIBlue) |
 | Água Clara | 17647 | coletada — Fiorilli SCPI 9.0 | coletada — Fiorilli SCPI |
 
 Fontes do inventário: config/camaras_ms.json, config/prefeituras_ms.json, config/betha_portais.json,
