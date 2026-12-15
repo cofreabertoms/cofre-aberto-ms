@@ -37,8 +37,29 @@ def obras():
                     "não verificado. Pago maior que liquidado é sinal de atenção, não prova de irregularidade."}
 
 
+def folha():
+    # Item 5: folha agregada do último mês coletado por prefeitura. Nome de servidor
+    # comum não é gravado (regra do projeto): supersalário nominal e acúmulo entre
+    # órgãos ficam "não verificado" até cruzamento na coleta com CPF6 no cofre.
+    linhas = []
+    for d in prefeituras():
+        pm = (d.get("folha") or {}).get("porMes") or {}
+        if not pm:
+            continue
+        mes = max(pm); v = pm[mes]
+        if v.get("servidores"):
+            linhas.append({"cidade": d["cidade"], "mes": mes, "servidores": v["servidores"],
+                           "proventos": round(v.get("proventos") or 0, 2),
+                           "media": round((v.get("proventos") or 0) / v["servidores"], 2)})
+    linhas.sort(key=lambda x: -x["media"])
+    return {"cidades": len(linhas), "porCidade": linhas,
+            "nota": "Folha agregada do último mês coletado em cada portal. Comissionados por cargo, supersalário "
+                    "nominal e acúmulo entre órgãos: não verificado — o nome do servidor comum não é gravado; "
+                    "o cruzamento exige a folha nominal na coleta, com CPF mascarado só no cofre cifrado."}
+
+
 def main():
-    saida = {"geradoEm": str(hoje()), "obras": obras()}
+    saida = {"geradoEm": str(hoje()), "obras": obras(), "folha": folha()}
     (RAIZ / "dados/fiscalizacao_interior.json").write_text(json.dumps(saida, ensure_ascii=False))
     print("✅ fiscalizacao_interior.json", saida["obras"]["totalPago"])
 
