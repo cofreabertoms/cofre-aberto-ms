@@ -334,6 +334,16 @@ def bloco_folha_camara(d):
             f"de folha bruta no mês.</p>" + tabela(["Cargo", "#Pessoas", "#Folha bruta"], linhas))
 
 
+def _motivo_faltante(sl):
+    try:
+        m = json.load(open(ROOT / "config/motivos_faltantes.json"))["camaras"].get(sl)
+    except Exception:
+        m = None
+    if m:
+        return m.removeprefix("não verificado: ")
+    return "o portal de transparência desta câmara ainda não é coletado pelo site"
+
+
 def bloco_despesas_vereador(nome, sl, c, d, ver, nv, vb, ano):
     """14/12/2026 (dono): TODA câmara tem o bloco, mesmo sem gasto coletado — subsídio de cada
     vereador e diárias/verba/outras separados; sem empenho coletado, "não verificado" com motivo
@@ -401,8 +411,7 @@ def bloco_despesas_vereador(nome, sl, c, d, ver, nv, vb, ano):
         if vb and portal_f:
             intro += f" <a href='{e(portal_f)}' target='_blank' rel='noopener'>Ver as verbas indenizatórias no portal da câmara ↗</a>"
     else:
-        motivo = (nv.get("despesas") or "").removeprefix("não verificado: ") or \
-            "o portal de transparência desta câmara ainda não é coletado pelo site"
+        motivo = (nv.get("despesas") or "").removeprefix("não verificado: ") or _motivo_faltante(sl)
         intro = (f"<b>Não verificado:</b> {e(motivo)}. Por isso diárias, verba indenizatória e outras despesas de cada "
                  "vereador aparecem como não verificadas — não é zero, é falta de publicação coletável. O subsídio aparece "
                  "quando a folha publicada traz o valor de cada vereador. Quem quiser os gastos de cada vereador pode pedir "
