@@ -127,7 +127,10 @@ def natureza(r):
 
 
 def sem_cpf(t):
-    return CPF_TXT.sub("[CPF omitido]", t or "")
+    # 15/12/2026 (Corumbá): descrição trazia "CPF\n000.000.000-00" — quebra de linha/espaço entre
+    # o rótulo e o número, e dentro do número, também sai.
+    t = re.sub(r"(?i)\bCPF(?![A-Za-zÀ-ÿ])[\s:.-]*\d{3}[.\s]*\d{3}[.\s]*\d{3}[-\s]*\d{2}\b", "CPF [omitido]", t or "")
+    return CPF_TXT.sub("[CPF omitido]", t)
 
 
 def fornecedor_sem_cpf(t):
@@ -149,13 +152,13 @@ def documento_mascarado(t):
     return t
 
 
-def gravar(cfg, cidade, cod, base, hoje, nomes, despesas, por_nat_mes, tot, diarias, folha, meses_vazios, agentes, outras, nv, avisos, notas=None):
+def gravar(cfg, cidade, cod, base, hoje, nomes, despesas, por_nat_mes, tot, diarias, folha, meses_vazios, agentes, outras, nv, avisos, notas=None, entidades_somadas=None):
     host = base.split("//")[1].split("/")[0]
     data = {
         "cidade": cidade, "ibge": cfg["ibge"], "ultimaAtualizacao": hoje, "sistema": "Fiorilli SCPI",
         "fonte": f"Portal de transparência da prefeitura (Fiorilli, {host}) — Dados Abertos (VersaoJson) — {hoje[:10]}",
         "portalOficial": cfg.get("portalOficial"), "codigoEntidade": cod,
-        "entidadeNosRegistros": [n for n in nomes if entidade_e_prefeitura(n, cidade)][:3],
+        "entidadeNosRegistros": (nomes[:1] if entidades_somadas else [n for n in nomes if entidade_e_prefeitura(n, cidade)][:3]),
         "despesas": {"totalEmpenhado": round(tot["empenhado"], 2), "totalLiquidado": round(tot["liquidado"], 2), "totalPago": round(tot["pago"], 2),
                      "empenhos": len(despesas),
                      "empenhadoPorNaturezaMes": {k: {m: round(v, 2) for m, v in sorted(ms.items())} for k, ms in sorted(por_nat_mes.items())},
@@ -163,6 +166,7 @@ def gravar(cfg, cidade, cod, base, hoje, nomes, despesas, por_nat_mes, tot, diar
         "diarias": {"total": round(sum(x["valor"] for x in diarias), 2), "quantidade": len(diarias), "lista": diarias},
         "folha": {"porMes": folha, "mesesSemPublicacao": meses_vazios, "prefeitoVice": agentes},
         "outrasEntidadesExecutivo": outras,
+        **({"entidadesSomadas": entidades_somadas} if entidades_somadas else {}),
         **({"notasFiscais": notas} if notas is not None else {}),
         "naoVerificado": nv,
         "avisos": avisos,
@@ -178,20 +182,66 @@ def coletar_prefeitura(cfg):
     nv, avisos = {}, []
 
     # 1) despesas do ano — e a confirmação da entidade pelo nome
-    regs = get_json(f"{base}/VersaoJson/" + DESP.format(a=ANO, e=cod), timeout=150)
-    nomes = sorted({str(r.get("NOMEEMPRESA")).strip() for r in regs if r.get("NOMEEMPRESA")})
-    bons = [r for r in regs if entidade_e_prefeitura(r.get("NOMEEMPRESA"), cidade)]
-    if not bons:
-        return {"status": "entidade_nao_confirmada",
-                "motivo": f"nenhum empenho com o nome da prefeitura no código {cod} (veio: {', '.join(nomes[:2]) or 'nada'}); nada foi gravado"}
-    if len(bons) < len(regs):
-        avisos.append(f"{len(regs) - len(bons)} registros de outra entidade descartados ({', '.join(n for n in nomes if not entidade_e_prefeitura(n, cidade))[:120]})")
+    # 15/12/2026 (decisão do dono: "Corumba soma"): prefeitura sem entidade própria de despesas no portal
+    # ("somarEntidadesExecutivo" na config) soma a consulta CONSOLIDADA do Executivo — secretarias, fundos,
+    # fundações e agências — sem a Câmara (outro Poder) e sem a previdência própria (RPPS, outro código no
+    # SICONFI: vai em outrasEntidadesExecutivo só em totais, para a conferência à parte). Sem dupla contagem:
+    # cada empenho da consolidada traz uma única entidade (EMPRESA/NOMEEMPRESA) e entra uma vez.
+    somar = bool(cfg.get("somarEntidadesExecutivo"))
+    entidades_somadas, outras_pre, codigos_diarias = None, {}, [cod]
+    if somar:
+        regs = get_json(f"{base}/VersaoJson/" + DESP.format(a=ANO, e=cfg.get("empresaConsolidada") or cod)
+                        .replace("MostraDadosConsolidado=False", "MostraDadosConsolidado=True"), timeout=300)
+        rpps = re.compile(r"PREV(?!EN)|APOSENT|PENS(AO|OES)|\bRPPS\b")
+        bons, regs_rpps = [], []
+        for r in regs:
+            n = norm(r.get("NOMEEMPRESA"))
+            if re.search(r"\bCAMARA\b", n):
+                continue
+            (regs_rpps if rpps.search(n) else bons).append(r)
+        if not bons:
+            return {"status": "entidade_nao_confirmada",
+                    "motivo": "a consulta consolidada do portal não trouxe empenho do Executivo; nada foi gravado"}
+        por_ent = defaultdict(lambda: {"empenhos": 0, "empenhado": 0.0, "pago": 0.0})
+        for r in bons:
+            e = por_ent[(str(r.get("EMPRESA") or "").strip(), str(r.get("NOMEEMPRESA") or "").strip())]
+            e["empenhos"] += 1; e["empenhado"] += valor(r.get("EMPENHADO")); e["pago"] += valor(r.get("PAGO"))
+        entidades_somadas = [{"codigo": c, "nome": n, "empenhos": v["empenhos"],
+                              "empenhado": round(v["empenhado"], 2), "pago": round(v["pago"], 2)}
+                             for (c, n), v in sorted(por_ent.items(), key=lambda kv: -kv[1]["empenhado"])]
+        codigos_diarias = [c for c, _ in por_ent if c]
+        nomes = [f"Executivo municipal somado ({len(entidades_somadas)} entidades: secretarias, fundos, fundações e "
+                 f"agências do portal; sem a Câmara e sem a previdência própria)"]
+        avisos.append("metodologia (decisão do dono em 15/12/2026): o portal não tem entidade única da prefeitura nas "
+                      "despesas; a página soma secretarias, fundos, fundações e agências da consulta consolidada, "
+                      "sem a Câmara e sem a previdência própria (conferida à parte no SICONFI)")
+        if regs_rpps:
+            pn = defaultdict(lambda: defaultdict(float))
+            for r in regs_rpps:
+                nat, d = natureza(r), data_iso(r.get("DATAE"))
+                if nat and d:
+                    pn[nat][d[5:7]] += valor(r.get("EMPENHADO"))
+            cod_rpps = str(regs_rpps[0].get("EMPRESA") or "rpps").strip()
+            outras_pre[cod_rpps] = {"nome": str(regs_rpps[0].get("NOMEEMPRESA") or "").strip() or None,
+                                    "empenhos": len(regs_rpps),
+                                    "empenhadoPorNaturezaMes": {k: {m: round(v, 2) for m, v in sorted(ms.items())}
+                                                                for k, ms in sorted(pn.items())}}
+    else:
+        regs = get_json(f"{base}/VersaoJson/" + DESP.format(a=ANO, e=cod), timeout=150)
+        nomes = sorted({str(r.get("NOMEEMPRESA")).strip() for r in regs if r.get("NOMEEMPRESA")})
+        bons = [r for r in regs if entidade_e_prefeitura(r.get("NOMEEMPRESA"), cidade)]
+        if not bons:
+            return {"status": "entidade_nao_confirmada",
+                    "motivo": f"nenhum empenho com o nome da prefeitura no código {cod} (veio: {', '.join(nomes[:2]) or 'nada'}); nada foi gravado"}
+        if len(bons) < len(regs):
+            avisos.append(f"{len(regs) - len(bons)} registros de outra entidade descartados ({', '.join(n for n in nomes if not entidade_e_prefeitura(n, cidade))[:120]})")
     despesas, por_nat_mes = [], defaultdict(lambda: defaultdict(float))
     tot = {"empenhado": 0.0, "liquidado": 0.0, "pago": 0.0}
     for r in bons:
         nat, emp, liq, pag = natureza(r), valor(r.get("EMPENHADO")), valor(r.get("LIQUIDADO")), valor(r.get("PAGO"))
         d = data_iso(r.get("DATAE"))
         despesas.append({"data": d, "empenho": str(r.get("CODIGO") or "").strip() or None, "natureza": nat,
+                         **({"entidade": str(r.get("NOMEEMPRESA") or "").strip() or None} if somar else {}),
                          "fornecedor": fornecedor_sem_cpf(r.get("NOMEFOR")), "documento": documento_mascarado(r.get("CPFFORMATADO")),
                          "empenhado": round(emp, 2), "liquidado": round(liq, 2), "pago": round(pag, 2),
                          "descricao": sem_cpf((r.get("PRODU") or "").strip())[:200] or None})
@@ -203,8 +253,16 @@ def coletar_prefeitura(cfg):
     # 2) diárias do ano
     diarias = []
     try:
-        for r in get_json(f"{base}/VersaoJson/" + DIAR.format(a=ANO, e=cod)):
-            if r.get("NOMEEMPRESA") and not entidade_e_prefeitura(r["NOMEEMPRESA"], cidade):
+        regs_diar = []
+        for c_diar in codigos_diarias:  # somar: diárias de cada entidade do Executivo somado
+            try:
+                regs_diar += get_json(f"{base}/VersaoJson/" + DIAR.format(a=ANO, e=c_diar), tentativas=1, timeout=60)
+            except Exception:
+                if not somar:
+                    raise
+                avisos.append(f"diárias da entidade de código {c_diar} não responderam nesta coleta")
+        for r in regs_diar:
+            if not somar and r.get("NOMEEMPRESA") and not entidade_e_prefeitura(r["NOMEEMPRESA"], cidade):
                 continue
             # 03/12/2026: nome do favorecido só de prefeito e vice (agentes políticos); servidor não tem nome nem descrição
             # gravados (a descrição costuma trazer o nome de quem viajou) — a página mostra as diárias somadas por cargo
@@ -261,11 +319,13 @@ def coletar_prefeitura(cfg):
 
     # 4) outras entidades do Executivo no mesmo portal: só totais por natureza (para a conferência com o SICONFI). Só com
     # tempo de sobra: o arquivo da prefeitura já está gravado antes (abaixo, gravar()).
-    outras, raw_outras = {}, {}
-    gravar(cfg, cidade, cod, base, hoje, nomes, despesas, por_nat_mes, tot, diarias, folha, meses_vazios, agentes, outras, nv, avisos)
+    outras, raw_outras = dict(outras_pre), {}
+    gravar(cfg, cidade, cod, base, hoje, nomes, despesas, por_nat_mes, tot, diarias, folha, meses_vazios, agentes, outras, nv, avisos,
+           entidades_somadas=entidades_somadas)
     vazios, falhas = 0, []
     # 03/12/2026: códigos até ENTIDADES_MAX (40); para depois de 10 códigos seguidos sem nada (a partir do 16)
-    for c in range(1, ENTIDADES_MAX + 1):
+    # somar: a consolidada já trouxe todas as entidades — varrer de novo duplicaria a soma na conferência
+    for c in ([] if somar else range(1, ENTIDADES_MAX + 1)):
         if c > 15 and vazios >= 10:
             break
         if time.monotonic() - t_inicio > TEMPO_MAX * 0.9:
@@ -307,7 +367,9 @@ def coletar_prefeitura(cfg):
     # precisa ter sido lida (pelo nome do órgão); se não foi (código com 500, fora da faixa ou não lido), a prefeitura fica
     # "não verificado" com o nome da entidade — um fundo real nunca some da soma em silêncio. Consolidada indisponível:
     # vale a regra anterior (só o que foi lido por código).
-    if time.monotonic() - t_inicio <= TEMPO_MAX * 0.95:
+    if somar:
+        pass  # a soma veio da própria consolidada; a trava abaixo é para a leitura por código
+    elif time.monotonic() - t_inicio <= TEMPO_MAX * 0.95:
         faltam, erro_cons = entidades_nao_lidas(base, cod, nomes, outras, completar=True)
         if erro_cons:
             print(f"  ℹ️ {cidade}: consulta consolidada indisponível ({erro_cons}); vale a leitura por código", flush=True)
@@ -338,7 +400,8 @@ def coletar_prefeitura(cfg):
                 avisos.append(f"notas fiscais: {len(notas['divergencias'])} empenho(s) com divergência entre notas e liquidações (visível na página)")
         except Exception as e:
             nv["notasFiscais"] = f"não verificado: a coleta das notas fiscais não terminou ({type(e).__name__}; tentativa em {hoje[:10]})"
-    gravar(cfg, cidade, cod, base, hoje, nomes, despesas, por_nat_mes, tot, diarias, folha, meses_vazios, agentes, outras, nv, avisos, notas)
+    gravar(cfg, cidade, cod, base, hoje, nomes, despesas, por_nat_mes, tot, diarias, folha, meses_vazios, agentes, outras, nv, avisos, notas,
+           entidades_somadas=entidades_somadas)
     return {"status": "ok", "empenhos": len(despesas), "diarias": len(diarias), "mesesFolha": len(folha),
             **({"notasFiscais": notas["quantidade"]} if notas else {}),
             "naoVerificado": sorted(nv), "avisos": avisos}
