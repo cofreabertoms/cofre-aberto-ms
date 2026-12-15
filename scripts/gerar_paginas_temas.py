@@ -1068,6 +1068,33 @@ def tema_receita_municipios():
             f"Receita dos municípios de MS em {ano}", corpo)
 
 
+def tema_fiscalizacao_interior():
+    # Plano itens 4-10 (15/12/2026): fiscalização do interior com dados já coletados.
+    try:
+        d = carregar("fiscalizacao_interior.json")
+    except Exception:
+        return None
+    o = d.get("obras") or {}
+    if not o:
+        return None
+    corpo = kpis([(compacto(o.get("totalPago") or 0), "pagos em obras pelas prefeituras do interior em 2026"),
+                  (str(o.get("cidades") or 0), "cidades com empenho de obra"),
+                  (str(len(o.get("pagoSemLiquidacao") or [])), "empenhos de obra pagos acima do liquidado")])
+    corpo += "<h2>Obras: quanto cada prefeitura pagou</h2>" + tabela(
+        ["Município", "#Pago em obras em 2026"],
+        [f"<tr><td>{e(v['cidade'])}</td><td class='num'>{brl(v['pago'])}</td></tr>" for v in (o.get("porCidade") or [])[:30]])
+    if o.get("pagoSemLiquidacao"):
+        corpo += "<h2>Sinal de atenção: obra paga acima do liquidado</h2>" + tabela(
+            ["Município", "Empresa", "#Pago", "#Liquidado"],
+            [f"<tr><td>{e(v['cidade'])}</td><td>{e(v.get('fornecedor') or '')}</td>"
+             f"<td class='num'>{brl(v.get('pago') or 0)}</td><td class='num'>{brl(v.get('liquidado') or 0)}</td></tr>"
+             for v in o["pagoSemLiquidacao"]])
+    corpo += f"<p class='aviso'>{e(o.get('nota',''))} Fonte: portais de transparência das prefeituras, coleta de {e(d.get('geradoEm',''))}.</p>"
+    return ("/fiscalizacao-do-interior-ms/", "Fiscalização do interior de MS: obras pagas cidade por cidade | Cofre Aberto MS",
+            "Quanto cada prefeitura do interior de MS pagou em obras em 2026 e os sinais de atenção, com fonte oficial.",
+            "Fiscalização do interior de MS", corpo)
+
+
 # Endereços antigos que mudaram: a página antiga continua existindo e manda o visitante para a nova (links antigos não
 # quebram). Saem do sitemap e do índice dos buscadores (noindex + canonical para a nova).
 REDIRECIONA = {"/impostometro-ms/": ("/contador-da-arrecadacao-ms/", "Contador da arrecadação MS"),
@@ -1445,7 +1472,7 @@ def perguntas_cidades():
 
 
 def main():
-    temas = [t for t in (tema_apoie(), tema_termometro(), tema_votacoes(), tema_governo(), tema_prefeitura(), tema_supersalarios(), tema_teto_stf(), tema_presidencia(), tema_auditoria(), tema_emendas(), tema_alertas_interior(), tema_advocacia_consultoria(), tema_ranking_cidades(), tema_shows(), tema_obras(), tema_publicidade(), tema_entidades(), tema_arrecadacao(), tema_receita_municipios()) if t]
+    temas = [t for t in (tema_apoie(), tema_termometro(), tema_votacoes(), tema_governo(), tema_prefeitura(), tema_supersalarios(), tema_teto_stf(), tema_presidencia(), tema_auditoria(), tema_emendas(), tema_alertas_interior(), tema_advocacia_consultoria(), tema_ranking_cidades(), tema_shows(), tema_obras(), tema_publicidade(), tema_entidades(), tema_arrecadacao(), tema_receita_municipios(), tema_fiscalizacao_interior()) if t]
     pergs = perguntas()
     cidades = perguntas_cidades()  # 04/12/2026: vereador de cada cidade (só subsídio confirmado na folha)
     prefeitos = perguntas_prefeitos()  # 10/12/2026: prefeito de cada cidade do interior (folha da prefeitura)
