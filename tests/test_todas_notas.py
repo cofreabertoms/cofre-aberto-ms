@@ -50,6 +50,11 @@ html = (ROOT / "todas-as-notas-da-cota-ms" / "index.html").read_text(encoding="u
 for trecho in ("Todas as notas da cota em MS", "divergência visível", "não verificado",
                "Categoria comum — regra publicada", "bn-q", "todas_notas_cota_ms.json"):
     check(trecho in html, f"página mostra: {trecho}")
+painel = (ROOT / "cofre-aberto-ms.html").read_text(encoding="utf-8")
+lateral = painel[painel.index('<aside class="sidebar">'):painel.index("</nav>", painel.index('<aside class="sidebar">'))]
+check('class="nav-link"' in lateral and 'href="/todas-as-notas-da-cota-ms/"' in lateral
+      and "Todas as notas MS</a>" in lateral,
+      "aba lateral mostra: Todas as notas MS")
 
 if erros:
     print(f"\n❌ {len(erros)} falha(s)")
