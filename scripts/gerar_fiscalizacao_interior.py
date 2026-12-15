@@ -125,8 +125,21 @@ def limites_prefeitura():
                     "não verificado para a maioria — o índice oficial vem do RREO, que município pequeno não entrega."}
 
 
+def emendas():
+    # Item 9: emenda até o município (CGU). A ponta — empresa executora e obra —
+    # não vem na base da CGU nem é ligada pelo portal municipal: não verificado.
+    d = json.load(open(RAIZ / "dados/emendas_municipios.json"))
+    ms = sorted(d.get("municipios") or [], key=lambda m: -(m.get("total") or 0))[:20]
+    return {"ano": d.get("ano"), "totalMS": d.get("totalMS"),
+            "porMunicipio": [{"cidade": m["municipio"], "total": m.get("total"),
+                              "maiorAutor": (m.get("autores") or [{}])[0].get("autor")} for m in ms],
+            "nota": "Valor pago de emenda parlamentar por município, da base da CGU. Qual empresa executou e "
+                    "qual obra foi entregue: não verificado — a base federal não traz a ponta e o portal "
+                    "municipal não liga o empenho à emenda."}
+
+
 def main():
-    saida = {"geradoEm": str(hoje()), "obras": obras(), "folha": folha(), "empresas": empresas(), "precos": precos(), "limitesPrefeitura": limites_prefeitura()}
+    saida = {"geradoEm": str(hoje()), "obras": obras(), "folha": folha(), "empresas": empresas(), "precos": precos(), "limitesPrefeitura": limites_prefeitura(), "emendas": emendas()}
     (RAIZ / "dados/fiscalizacao_interior.json").write_text(json.dumps(saida, ensure_ascii=False))
     print("✅ fiscalizacao_interior.json", saida["obras"]["totalPago"])
 
