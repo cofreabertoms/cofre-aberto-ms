@@ -63,23 +63,27 @@ Quem implementa é o Muse, não o Claude Code.
 
 ## Estado ao fim de 14/12/2026 (sessão de expansão)
 
-- **72 prefeituras e 65 câmaras do interior com dados detalhados** (de 78+78; Campo Grande à parte).
+- **74 prefeituras e 68 câmaras do interior com dados detalhados** (de 78+78; Campo Grande à parte).
+  Em 14/12 à noite o Betha respondeu: Caarapó, Maracaju e Taquarussu (câmaras) e Taquarussu e
+  Rio Verde de Mato Grosso (prefeituras) coletadas. Batayporã e Rio Verde (câmaras): portal sem
+  consulta de execução detalhada; Novo Horizonte do Sul (câmara): entidade principal não
+  confirmada nos registros — nada gravado.
   Sistemas coletando todo dia: Fiorilli, Betha (30 portais ligados), Quality, Megasoft
   (Anastácio, Tacuru), Elotech (Naviraí) e Ágili (Anaurilândia, Douradina, Jateí, Vicentina).
   ICP geral simulado 80 em todas as levas; nota oficial só na geração da coleta diária.
 - Betha novos ligados em 14/12 (Taquarussu pref+cam, Rio Verde pref, Caarapó/Maracaju/
   Batayporã/Novo Horizonte cam): primeira coleta na rodada diária (API devolveu 403 na sessão).
-- Faltam prefeituras: Batayporã (hash Betha não localizado), Corumbá (sem entidade prefeitura
-  no Fiorilli — decisão de metodologia), Juti e Sonora (host fora do ar), Taquarussu e Rio Verde
-  (Betha ligado, aguardando primeira coleta).
+- Faltam prefeituras (4): Batayporã (hash Betha não localizado), Corumbá (sem entidade prefeitura
+  no Fiorilli — decisão de metodologia, segue camada básica + LAI), Juti e Sonora (host fora do ar).
 - Bloco 1 (14/12 à noite): Angélica, Aparecida do Taboado, Dois Irmãos do Buriti, Miranda e
   Porto Murtinho publicadas com folha/contratos Quality e despesas "não verificado" (0 empenhos
   na fonte).
 - Inocência (14/12 à noite, correção do dono): a câmara está no ar e a transparência é Quality, não Fiorilli; entidade confirmada na API (nome/cidade/UF=MS), folha 12/2026 com 9 vereadores e subsídio, 30 contratos, despesas 0 empenhos na fonte ("não verificado" + LAI).
 - Jaraguari e Santa Rita do Pardo (14/12 à noite, verificação do dono): sites oficiais no ar linkando o Fiorilli; entidade confirmada pelo nome nos registros (Jaraguari Empresa=3, Santa Rita Empresa=7) e coletadas com vereadores, subsídio e empenhos. Juti: site no ar, mas o financeiro (177.73.104.96:5656/transparenciacm) não respondeu (timeout em 14/12 à noite). Alcinópolis: site no ar, financeiro NúcleoGov responde 403.
-- Faltam câmaras (13): Alcinópolis (NúcleoGov 403), Bataguassu (sem site, página padrão Plesk), Juti (site no ar; financeiro sem resposta) e Alcinópolis (site no ar; financeiro 403),
-  Batayporã/Caarapó/Maracaju/Novo Horizonte (Betha ligado, aguardando coleta), Jaraguari/Santa Rita do Pardo (Fiorilli erro 500), Itaquiraí/Japorã/Nova Alvorada do Sul/
-  Sete Quedas (sem portal localizado), Rio Verde (portal sem dados), Taquarussu (Betha ligado).
+- Faltam câmaras (10): Alcinópolis (NúcleoGov 403), Bataguassu (código da câmara não confirmado),
+  Juti (site no ar; financeiro sem resposta), Batayporã e Rio Verde (Betha sem consulta de
+  execução detalhada), Novo Horizonte do Sul (entidade principal não confirmada nos registros),
+  Itaquiraí/Japorã/Nova Alvorada do Sul/Sete Quedas (sem portal localizado).
 - Textos de LAI prontos para os restantes em workspace/proactivity/lai-expansao-interior-restantes-1412.md.
 - Escopo estrito MS (ordem do dono em 14/12): nenhum ente de outro estado coletado ou publicado.
 
