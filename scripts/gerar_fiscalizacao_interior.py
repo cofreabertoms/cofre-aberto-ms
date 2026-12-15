@@ -138,8 +138,29 @@ def emendas():
                     "municipal não liga o empenho à emenda."}
 
 
+def mudancas():
+    # Item 10: portal parado/sem resposta com data (mudança no dado visível).
+    linhas = []
+    for arq, chave, ente in (("camaras_status.json", "camaras", "Câmara"),
+                             ("prefeituras_status.json", "prefeituras", "Prefeitura")):
+        try:
+            d = json.load(open(RAIZ / "dados" / arq))
+        except Exception:
+            continue
+        for v in (d.get(chave) or {}).values():
+            if v.get("status") and v["status"] != "ok":
+                linhas.append({"ente": ente, "cidade": v.get("cidade"), "status": v["status"],
+                               "desde": v.get("semRespostaDesde") or v.get("ultimaColetaOk") or "",
+                               "motivo": (v.get("motivo") or "")[:160]})
+    linhas.sort(key=lambda x: x["desde"])
+    return {"portaisParados": linhas,
+            "nota": "Portal que não devolveu dado na última coleta, com a data em que parou. Valor alterado ou "
+                    "empenho apagado entre coletas: a comparação dia a dia entra quando houver histórico guardado "
+                    "por empenho — hoje, não verificado."}
+
+
 def main():
-    saida = {"geradoEm": str(hoje()), "obras": obras(), "folha": folha(), "empresas": empresas(), "precos": precos(), "limitesPrefeitura": limites_prefeitura(), "emendas": emendas()}
+    saida = {"geradoEm": str(hoje()), "obras": obras(), "folha": folha(), "empresas": empresas(), "precos": precos(), "limitesPrefeitura": limites_prefeitura(), "emendas": emendas(), "mudancas": mudancas()}
     (RAIZ / "dados/fiscalizacao_interior.json").write_text(json.dumps(saida, ensure_ascii=False))
     print("✅ fiscalizacao_interior.json", saida["obras"]["totalPago"])
 
