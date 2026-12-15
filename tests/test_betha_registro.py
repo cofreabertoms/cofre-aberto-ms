@@ -4,7 +4,7 @@ câmaras de Rio Brilhante, Nova Andradina e Deodápolis foi confirmada pelo nome
 IBGE em /api/portal; entraram também as câmaras de Bodoquena e Rio Verde de Mato Grosso
 e as prefeituras de Bodoquena, Itaquiraí, Nova Andradina e Novo Horizonte do Sul.
 Na leva seguinte entraram as câmaras de Fátima do Sul, Laguna Carapã e Mundo Novo:
-32 portais (16 prefeituras e 16 câmaras), coleta ligada em 16 prefeituras e 15 câmaras
+32 portais (16 prefeituras e 16 câmaras), coleta ligada em 16 prefeituras e 14 câmaras
 (Rio Verde de Mato Grosso sem dados coletáveis)."""
 import json
 import sys
@@ -48,9 +48,9 @@ esperados = {(tipo, cidade) for cidade in
              "Maracaju", "Mundo Novo", "Porto Murtinho", "Itaquiraí", "Novo Horizonte do Sul",
              "Rio Verde de Mato Grosso")} | {
              ("camara", c) for c in ("Caarapó", "Maracaju", "Batayporã", "Novo Horizonte do Sul",
-             "Angélica", "Porto Murtinho")}
+             "Porto Murtinho")}
 check(ligados == esperados,
-      "coleta Betha ligada nas 16 prefeituras + 15 câmaras (Rio Verde câmara sem dados coletáveis)")
+      "coleta Betha ligada nas 16 prefeituras + 14 câmaras (Rio Verde sem consulta detalhada; Angélica coleta pelo Quality)")
 check(not (d.get("portaisNaoVerificados") or []),
       "nenhum portal Betha pendente de confirmação de entidade")
 cam = json.load(open(ROOT / "config" / "camaras_ms.json", encoding="utf-8"))["camaras"]
