@@ -99,11 +99,16 @@ def rgf(ib, poder, ano):
             it = r.json().get("items") or [] if r.ok else []
         except Exception:
             it = []
-        dtp = [i for i in it if i.get("anexo") == "RGF-Anexo 01" and "DESPESA TOTAL COM PESSOAL" in (i.get("conta") or "").upper()]
+        # 15/12/2026: consórcio com o mesmo id_ente entrega RGF completo e sequestrava a
+        # consulta (Antônio João: DespesaComPessoalTotalConsorcio, sem coluna Valor/RCL,
+        # retornava null sem tentar o simplificado da prefeitura). Só a conta exata vale.
+        dtp = [i for i in it if i.get("anexo") == "RGF-Anexo 01" and i.get("cod_conta") == "DespesaComPessoalTotal"]
         if dtp:
             val = next((i["valor"] for i in dtp if (i.get("coluna") or "").strip().lower() == "valor"), None)
             pct = next((i["valor"] for i in dtp if "RCL" in (i.get("coluna") or "") and "Ajustada" in (i.get("coluna") or "")), None) \
                 or next((i["valor"] for i in dtp if "RCL" in (i.get("coluna") or "")), None)
+            if val is None or pct is None:
+                continue
             return {"ano": ano, "periodo": f"{n}º {'quadrimestre' if per == 'Q' else 'semestre'}", "dtp12m": val, "percentualRCL": pct,
                     "tipo": tipo, "fonteUrl": f"{API}/rgf?an_exercicio={ano}&in_periodicidade={per}&nr_periodo={n}&co_tipo_demonstrativo={tipo.replace(' ', '%20')}&co_poder={poder}&id_ente={ib}"}
     return None
