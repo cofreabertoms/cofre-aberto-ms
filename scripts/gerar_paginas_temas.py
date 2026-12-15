@@ -922,6 +922,164 @@ def tema_gastos_tema():
             f"Gastos por tema em MS em {ano}", "".join(corpo))
 
 
+def tema_todas_notas():
+    """15/12/2026 (pedido do dono): todas as notas da cota em MS numa página só,
+    com busca e filtros. Dados de dados/todas_notas_cota_ms.json (gerar_todas_notas.py),
+    texto e visual nossos."""
+    d = carregar("todas_notas_cota_ms.json")
+    if not d.get("notas"):
+        return None
+    ano = d.get("ano", ANO)
+    cg = next((c for c in d["casas"] if c["chave"] == "vereadores-cg"), {})
+    corpo = [f"<p>Todas as notas da cota dos parlamentares de Mato Grosso do Sul reunidas numa busca só: "
+             f"<strong>{milhar(d['totalNotas'])} notas</strong> de <strong>{d['totalParlamentares']} parlamentares</strong> "
+             f"(25 deputados estaduais, 8 deputados federais, 3 senadores e 29 vereadores de Campo Grande), "
+             f"somando <strong>{brl(d['totalGeral'])}</strong> nas notas lidas. Cada nota mostra parlamentar, data, "
+             f"categoria da Casa, categoria comum, fornecedor, documento e valor — com o link do documento "
+             f"quando a fonte publica. Sinal de atenção não indica irregularidade.</p>",
+             kpis([(milhar(d["totalNotas"]), "notas da cota reunidas"),
+                   (brl(d["totalGeral"]), "somados nas notas lidas"),
+                   (str(d["totalParlamentares"]), "parlamentares de MS"),
+                   (milhar(len(d["notas"])), "notas pesquisáveis abaixo")]),
+             "<h2>Totais por Casa</h2>" + tabela(
+                 ["Casa", "Período das notas", "#Parlamentares", "#Notas", "#Total nas notas lidas"],
+                 [f"<tr><td>{e(c['rotulo'])}</td><td>{e(c['periodo'])}</td><td class='num'>{c['parlamentares']}</td>"
+                  f"<td class='num'>{milhar(c['notas'])}</td><td class='num'>{brl(c['total'])}</td></tr>"
+                  for c in d["casas"]]),
+             (f"<p class='aviso'><strong>Vereadores de Campo Grande — divergência visível:</strong> as notas são de "
+              f"<strong>jan–set/{ano}</strong>, lidas dos PDFs da Câmara. O total <strong>declarado</strong> pela Câmara "
+              f"no período é <strong>{brl(cg.get('declarado'))}</strong> e o total das <strong>notas lidas</strong> é "
+              f"<strong>{brl(cg.get('total'))}</strong> — diferença de <strong>{brl(cg.get('diferencaDeclaradoLido'))}</strong> "
+              f"ainda não reconciliada nota a nota. Os dois números ficam lado a lado; nenhum foi ajustado para fechar. "
+              f"Outubro em diante: <strong>não verificado</strong>, porque a prestação publicada e lida vai até setembro.</p>"
+              if cg else ""),
+             "<h2>Categoria comum — regra publicada</h2>"
+             f"<p>Cada Casa nomeia a despesa do seu jeito. Para comparar, cada nota entra em <b>uma</b> categoria comum "
+             f"pela regra escrita aqui: {e(d.get('regraCategoriaComum') or '')} A categoria original da Casa continua "
+             f"visível em cada nota da busca.</p>" +
+             barras(sorted(d["totalPorCategoriaComum"].items(), key=lambda kv: -kv[1])),
+             "<h2>Mês a mês (pela data da nota)</h2>" +
+             barras([(f"{k[5:]}/{k[:4]}", v) for k, v in d["meses"].items()]) +
+             "<p><small>Nota com data de novembro/dezembro do ano anterior entra no mês da própria data; "
+             "a competência declarada pela Casa pode ser do ano corrente.</small></p>",
+             "<h2>Fornecedores que mais receberam da cota</h2>" + tabela(
+                 ["Fornecedor", "Documento", "#Notas", "#Parlamentares", "#Total", "#% do total"],
+                 [f"<tr><td>{e(f['nome'])}</td><td>{e(f['documento'] or 'não verificado')}</td>"
+                  f"<td class='num'>{milhar(f['notas'])}</td><td class='num'>{f['parlamentares']}</td>"
+                  f"<td class='num'>{brl(f['valor'])}</td><td class='num'>{str(f['pct']).replace('.', ',')}%</td></tr>"
+                  for f in d["topFornecedores"]]),
+             "<h2>Cada parlamentar</h2><p>Total nas notas lidas, número de notas e quanto do total foi para o "
+             "maior fornecedor (concentração). Toque num nome para ver categorias, mês a mês e os 10 maiores "
+             "fornecedores dele.</p>" + tabela(
+                 ["Parlamentar", "Casa", "#Notas", "#Total lido", "Maior fornecedor", "#Concentração"],
+                 [f"<tr><td><a href='#busca-notas' data-parl=\"{e(p['nome'])}\" data-casa=\"{e(p['casa'])}\">{e(p['nome'])}</a> "
+                  f"<small>{e(p.get('partido') or '')}</small></td><td><small>{e(p['casaRotulo'])}</small></td>"
+                  f"<td class='num'>{milhar(p['notas'])}</td><td class='num'>{brl(p['total'])}</td>"
+                  f"<td><small>{e((p.get('maiorFornecedor') or {}).get('nome') or 'não verificado')}</small></td>"
+                  f"<td class='num'>{str((p.get('maiorFornecedor') or {}).get('pct', '')).replace('.', ',')}%</td></tr>"
+                  for p in d["parlamentares"]]),
+             "<div id='detalhe-parl'></div>",
+             "<h2 id='busca-notas'>Buscar nas notas</h2>"
+             "<p>Busque por parlamentar, fornecedor, CNPJ ou número do documento. Filtre por Casa, categoria "
+             "comum e mês, e ordene por data ou valor. Documento de pessoa física só aparece mascarado. "
+             "Onde a fonte não publica o documento da nota (senadores, vereadores de CG e passagens aéreas "
+             "federais), a coluna mostra <strong>não verificado</strong> com o motivo.</p>"
+             "<div class='busca-notas'>"
+             "<input id='bn-q' type='search' placeholder='Parlamentar, fornecedor, CNPJ ou documento' aria-label='Buscar nas notas'>"
+             "<select id='bn-casa' aria-label='Casa'><option value=''>Todas as Casas</option></select>"
+             "<select id='bn-cat' aria-label='Categoria comum'><option value=''>Todas as categorias</option></select>"
+             "<select id='bn-mes' aria-label='Mês'><option value=''>Todos os meses</option></select>"
+             "<select id='bn-ordem' aria-label='Ordenar'><option value='data-desc'>Data: mais recentes</option>"
+             "<option value='data-asc'>Data: mais antigas</option><option value='valor-desc'>Valor: maiores</option>"
+             "<option value='valor-asc'>Valor: menores</option></select></div>"
+             "<p id='bn-resumo'>Carregando as notas…</p>"
+             "<div class='tabela-wrap'><table><thead><tr><th>Data</th><th>Parlamentar</th><th>Fornecedor</th>"
+             "<th>Categoria</th><th class='num'>Valor</th><th>Documento</th></tr></thead>"
+             "<tbody id='bn-corpo'></tbody></table></div>"
+             "<p><button id='bn-mais' type='button' hidden>Mostrar mais notas</button></p>"
+             "<style>.busca-notas{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}"
+             ".busca-notas input,.busca-notas select{flex:1 1 160px;padding:9px 11px;border:1px solid var(--border);"
+             "border-radius:9px;background:var(--surface);color:var(--ink);font:inherit;font-size:.9rem}"
+             "#bn-mais{padding:9px 16px;border:1px solid var(--border);border-radius:999px;background:var(--surface);"
+             "color:var(--ink);font:inherit;font-weight:600;cursor:pointer}</style>"
+             + _JS_TODAS_NOTAS,
+             "<p class='aviso'>Fontes: Portal da Transparência da ALEMS (notas com PDF), Câmara dos Deputados "
+             "(CEAP, documento quando publicado), Senado Federal (CEAPS, sem link do documento na fonte — "
+             "não verificado) e Câmara Municipal de Campo Grande (PDFs da verba indenizatória jan–set, sem link "
+             "por nota — não verificado). Só parlamentares de MS. Base completa para baixar: "
+             "<a href='/dados/todas_notas_cota_ms.json'>todas_notas_cota_ms.json</a>.</p>"]
+    titulo = f"Todas as notas da cota em MS em {ano}: {milhar(d['totalNotas'])} notas pesquisáveis | Cofre Aberto MS"
+    desc = (f"Busque nas {milhar(d['totalNotas'])} notas da cota de deputados estaduais, federais, senadores e "
+            f"vereadores de Campo Grande: {brl(d['totalGeral'])} em notas lidas, por parlamentar, fornecedor e categoria.")
+    return ("/todas-as-notas-da-cota-ms/", titulo, desc,
+            f"Todas as notas da cota em MS em {ano}", "".join(corpo))
+
+
+_JS_TODAS_NOTAS = """<script>
+(function(){
+var CASAS={},NOTAS=[],PARL=[],limite=100,filtradas=[];
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function brl(v){return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});}
+function dataBR(s){return s&&s.length===10?s.slice(8)+'/'+s.slice(5,7)+'/'+s.slice(0,4):'não verificado';}
+function norm(s){return String(s||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase();}
+function opcoes(id,valores,rotulo){var sel=document.getElementById(id);valores.forEach(function(v){var o=document.createElement('option');o.value=v[0];o.textContent=rotulo?rotulo(v):v[1];sel.appendChild(o);});}
+function aplicar(){
+ var q=norm(document.getElementById('bn-q').value),qd=q.replace(/\\D/g,'');
+ var casa=document.getElementById('bn-casa').value,cat=document.getElementById('bn-cat').value,
+     mes=document.getElementById('bn-mes').value,ordem=document.getElementById('bn-ordem').value;
+ filtradas=NOTAS.filter(function(n){
+  if(casa&&n[0]!==casa)return false;
+  if(cat&&n[4]!==cat)return false;
+  if(mes&&n[2].slice(0,7)!==mes)return false;
+  if(!q)return true;
+  var texto=norm(n[1]+' '+n[5]+' '+n[3]+' '+n[7]);
+  return texto.indexOf(q)>=0||(qd.length>=3&&n[6].replace(/\\D/g,'').indexOf(qd)>=0);
+ });
+ var campo=ordem.indexOf('valor')===0?8:2,dir=ordem.slice(-4)==='desc'?-1:1;
+ filtradas.sort(function(a,b){return (a[campo]<b[campo]?-1:a[campo]>b[campo]?1:0)*dir;});
+ limite=100;render();
+}
+function render(){
+ var total=filtradas.reduce(function(s,n){return s+n[8];},0);
+ document.getElementById('bn-resumo').textContent=filtradas.length.toLocaleString('pt-BR')+' nota(s) · '+brl(total)+' no filtro atual.';
+ document.getElementById('bn-corpo').innerHTML=filtradas.slice(0,limite).map(function(n){
+  var doc=n[9]?'<a href="'+esc(n[9])+'" target="_blank" rel="noopener">ver documento</a>':'<small>não verificado: a fonte não publica o link desta nota</small>';
+  return '<tr><td>'+dataBR(n[2])+'</td><td>'+esc(n[1])+'<br><small>'+esc(CASAS[n[0]]||n[0])+'</small></td>'+
+   '<td>'+esc(n[5])+'<br><small>'+esc(n[6]||'documento do fornecedor não verificado')+(n[7]?' · doc. '+esc(n[7]):'')+'</small></td>'+
+   '<td><small>'+esc(n[4])+'<br>'+esc(n[3])+'</small></td><td class="num">'+brl(n[8])+'</td><td>'+doc+'</td></tr>';
+ }).join('')||'<tr><td colspan="6">Nenhuma nota neste filtro.</td></tr>';
+ document.getElementById('bn-mais').hidden=filtradas.length<=limite;
+}
+function detalhe(nome,casa){
+ var p=PARL.filter(function(x){return x.nome===nome&&x.casa===casa;})[0];if(!p)return;
+ function lista(obj){return Object.keys(obj||{}).map(function(k){return '<li>'+esc(k)+': '+brl(obj[k])+'</li>';}).join('');}
+ var top=(p.topFornecedores||[]).map(function(f){return '<li>'+esc(f.nome)+' ('+esc(f.documento||'não verificado')+'): '+brl(f.valor)+' · '+String(f.pct).replace('.',',')+'% · '+f.notas+' nota(s)</li>';}).join('');
+ var decl=p.declarado!=null?'<p>Declarado pela Câmara (jan–set): '+brl(p.declarado)+' · notas lidas: '+brl(p.total)+' · diferença: '+brl(p.diferencaDeclaradoLido)+' (divergência visível, sem ajuste).</p>':'';
+ document.getElementById('detalhe-parl').innerHTML='<div class="dest"><b>'+esc(p.nome)+' — '+esc(p.casaRotulo)+'</b>'+
+  '<small>'+p.notas.toLocaleString('pt-BR')+' notas · '+brl(p.total)+' nas notas lidas</small>'+decl+
+  '<p><strong>Categorias comuns</strong></p><ul>'+lista(p.categoriasComuns)+'</ul>'+
+  '<p><strong>Tipos de despesa da Casa</strong></p><ul>'+lista(p.categoriasCasa)+'</ul>'+
+  '<p><strong>Mês a mês</strong></p><ul>'+lista(p.meses)+'</ul>'+
+  '<p><strong>10 maiores fornecedores</strong></p><ol>'+top+'</ol></div>';
+ document.getElementById('bn-q').value=p.nome;aplicar();
+}
+fetch('/dados/todas_notas_cota_ms.json').then(function(r){return r.json();}).then(function(d){
+ d.casas.forEach(function(c){CASAS[c.chave]=c.rotulo;});
+ NOTAS=d.notas;PARL=d.parlamentares;
+ opcoes('bn-casa',d.casas.map(function(c){return[c.chave,c.rotulo];}));
+ opcoes('bn-cat',d.categoriasComuns.map(function(c){return[c,c];}));
+ opcoes('bn-mes',Object.keys(d.meses).sort().map(function(m){return[m,m.slice(5)+'/'+m.slice(0,4)];}));
+ ['bn-q','bn-casa','bn-cat','bn-mes','bn-ordem'].forEach(function(id){
+  document.getElementById(id).addEventListener(id==='bn-q'?'input':'change',aplicar);});
+ document.getElementById('bn-mais').addEventListener('click',function(){limite+=200;render();});
+ document.querySelectorAll('[data-parl]').forEach(function(a){
+  a.addEventListener('click',function(){detalhe(a.getAttribute('data-parl'),a.getAttribute('data-casa'));});});
+ aplicar();
+}).catch(function(){document.getElementById('bn-resumo').textContent='Não foi possível carregar as notas agora — não verificado neste momento. Tente recarregar a página.';});
+})();
+</script>"""
+
+
 def tema_ranking_cidades():
     """13/12/2026 (item 13 aprovado pelo dono): ranking entre cidades por critério separado."""
     d = carregar("ranking_cidades.json")
@@ -1729,7 +1887,7 @@ def perguntas_cidades():
 
 
 def main():
-    temas = [t for t in (tema_apoie(), tema_termometro(), tema_votacoes(), tema_governo(), tema_prefeitura(), tema_supersalarios(), tema_teto_stf(), tema_presidencia(), tema_auditoria(), tema_emendas(), tema_alertas_interior(), tema_advocacia_consultoria(), tema_ranking_cidades(), tema_shows(), tema_obras(), tema_publicidade(), tema_entidades(), tema_arrecadacao(), tema_receita_municipios(), tema_fiscalizacao_interior(), tema_pca(), tema_gastos_tema()) if t]
+    temas = [t for t in (tema_apoie(), tema_termometro(), tema_votacoes(), tema_governo(), tema_prefeitura(), tema_supersalarios(), tema_teto_stf(), tema_presidencia(), tema_auditoria(), tema_emendas(), tema_alertas_interior(), tema_advocacia_consultoria(), tema_ranking_cidades(), tema_shows(), tema_obras(), tema_publicidade(), tema_entidades(), tema_arrecadacao(), tema_receita_municipios(), tema_fiscalizacao_interior(), tema_pca(), tema_gastos_tema(), tema_todas_notas()) if t]
     pergs = perguntas()
     cidades = perguntas_cidades()  # 04/12/2026: vereador de cada cidade (só subsídio confirmado na folha)
     prefeitos = perguntas_prefeitos()  # 10/12/2026: prefeito de cada cidade do interior (folha da prefeitura)
