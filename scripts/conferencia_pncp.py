@@ -238,8 +238,8 @@ def texto_indicador(ind, milhar):
         if n:
             partes.append(f"{milhar(n)} {ROTULOS[cat]}")
     nv = sum(ind["naoVerificado"].values())
-    txt = (f"Conferência registro por registro com os empenhos do portal (indicador à parte, não entra na nota "
-           f"do ICP): dos {milhar(ind['universo'])} contratos conferíveis assinados em {ind.get('anoEmpenhos')} "
+    txt = (f"Conferência registro por registro com os empenhos do portal (entra na nota do ICP como nível 2 parcial, "
+           f"com teto de cobertura): dos {milhar(ind['universo'])} contratos conferíveis assinados em {ind.get('anoEmpenhos')} "
            f"(fornecedor com CNPJ e valor), " + "; ".join(partes) + ".")
     if nv:
         txt += f" Outros {milhar(nv)} contratos gravados ficam \"não verificado\" (assinatura fora do ano dos empenhos, fornecedor sem CNPJ ou sem valor)."

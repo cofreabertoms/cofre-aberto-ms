@@ -721,13 +721,29 @@ def pagina(p, irmaos):
             {"@type": "ListItem", "position": 3, "name": p["nome"], "item": url_abs}]},
         {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": f"Quanto {p['nome']} gastou de {g['cota']} em {ANO}?",
                                              "acceptedAnswer": {"@type": "Answer", "text": desc.split(". Veja")[0] + "."}}]}]}
+    # Câmara CG: divergência notas lidas x total declarado sempre visível na página
+    bloco_conf = ""
+    if p["grupo"] == "vereador":
+        rev = carregar("camara_cg_revisao.json")
+        rv = next((x for x in rev.get("vereadores") or [] if x.get("vereador") == p["nome"]), None)
+        soma_notas = sum(float(x.get("valor") or 0) for x in p["notas"])
+        if rv and total:
+            cob = soma_notas / total * 100
+            bloco_conf = (f"<p class='aviso'><b>Conferência das notas:</b> o total acima é o declarado no resumo "
+                          f"dos PDFs de prestação de contas da Câmara. As {milhar(n)} notas lidas uma a uma somam "
+                          f"{brl(soma_notas)} ({cob:.1f}% do declarado; Ato 027: {str(rv.get('cobertura027')).replace('.', ',')}%, "
+                          f"Ato 028: {str(rv.get('cobertura028')).replace('.', ',')}%). "
+                          + (f"{rv.get('itensRevisar')} item(ns) estão <b>não verificado</b> na dupla extração (texto + OCR) "
+                             f"e a diferença fica visível, sem dizer qual número está certo. " if rv.get("itensRevisar") else
+                             "A soma das notas confere com o declarado. ")
+                          + f"Revisão de {data_br(str(rev.get('geradoEm'))[:10])}.</p>")
     fonte_data = carregar("status.json").get("ultimaAtualizacao", "")[:10]
     corpo = f"""<p class="breadcrumb"><a href="/">Início</a> / <a href="/{g['pasta']}/">{e(g['plural'])}</a> / {e(p['nome'])}</p>
 <article>
 <div class="perfil">{img_html}<div><h1>{e(p['nome'])}</h1>
 <div class="cargo">{e(cargo)} · {e(p['partido'] or 'sem partido')}{f" · {e(p['nomeCompleto'])}" if p.get('nomeCompleto') else ''}</div>{f"<div class='cargo'><b>Fora de exercício: {e(p['situacaoExercicio'])}</b></div>" if p.get('situacaoExercicio') else ''}{f"<div class='cargo'>⏳ Aguardando a fonte: {e(p['aguardandoFonte'])}. O total é a soma das notas publicadas.</div>" if p.get('aguardandoFonte') else ''}{tm.aviso(p, _mandatos_de(p), _TRANS["reeleitos"].get((p["grupo"], p["nome"])), HOJE) if p.get("ms") and p["grupo"] in ("federal", "senador", "estadual") else ""}</div></div>
 <p><strong>{e(p['nome'])}</strong> gastou <strong>{brl(total)}</strong> de {e(g['cota'])} em {ANO}{f", registrados em <strong>{milhar(n)}</strong> notas fiscais" if n else ""}.{var_txt}</p>
-{nota_correcao(p)}<div class="resumo-grid">{resumo}</div>
+{nota_correcao(p)}{bloco_conf}<div class="resumo-grid">{resumo}</div>
 <div class="acoes">
 <a class="btn prim" href="{painel}">Ver detalhes no painel</a>
 <a class="btn zap" href="{zap}" target="_blank" rel="noopener">💬 Compartilhar no WhatsApp</a>
