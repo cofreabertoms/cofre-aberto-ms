@@ -569,6 +569,69 @@ def _cnpj_link(nome, cnpj):
     return link_empresa(nome, f"/empresa/{cnpj[:8]}/" if cnpj and cnpj[:8] in pag else None)
 
 
+def tema_pca():
+    """15/12/2026 (aprovado pelo dono): planos de contratações anuais (PCA) dos órgãos de MS no PNCP."""
+    d = carregar("pca_ms.json")
+    if not d.get("orgaos"):
+        return None
+    ano = d.get("ano", ANO + 1)
+    com = [o for o in d["orgaos"] if o.get("itens")]
+    sem = [o for o in d["orgaos"] if not o.get("itens")]
+    corpo = [f"<p>O que os órgãos públicos de Mato Grosso do Sul <b>planejam comprar em {ano}</b>, segundo os "
+             "Planos de Contratações Anuais publicados no Portal Nacional de Contratações Públicas (PNCP). "
+             "<b>Plano não é gasto</b>: é a intenção de compra registrada antes do ano começar — o valor é "
+             "estimado, pode mudar, e item planejado pode nunca virar licitação, empenho ou pagamento. "
+             "Serve para olhar antes de o dinheiro sair.</p>",
+             kpis([(compacto(d.get("totalPlanejado") or 0), f"planejados para {ano} nos planos localizados"),
+                   (f"{milhar(d.get('orgaosComPlano') or 0)} de {milhar(d.get('orgaosConsultados') or 0)}",
+                    "órgãos de MS com plano localizado no PNCP"),
+                   (milhar(d.get("totalItens") or 0), "itens planejados, um a um"),
+                   (milhar(d.get("itensComSinal") or 0), "itens com sinal de atenção de digitação")])]
+    if com:
+        corpo.append("<h2>Órgãos com plano publicado</h2><p>Total planejado por órgão, somando os itens do "
+                     "plano como estão no PNCP. Item com valor impossível (total de R$ 100 milhões ou mais, "
+                     "ou unitário de R$ 10 milhões ou mais) continua na soma para bater com a fonte, marcado "
+                     "como sinal de atenção de provável erro de digitação, com o peso dele no total do órgão "
+                     "declarado na tabela de itens.</p>" + tabela(
+            ["Órgão", "Cidade", "#Itens", "#Total planejado", "#Itens com sinal"],
+            [f"<tr><td>{e(o['nome'])}</td><td>{e(o.get('cidade') or '')}</td>"
+             f"<td class='num'>{milhar(len(o['itens']))}</td>"
+             f"<td class='num'>{brl(o.get('totalPlanejado'))}</td>"
+             f"<td class='num'>{milhar(o.get('itensComSinal') or 0)}</td></tr>" for o in com[:60]]))
+        maiores = sorted((dict(it, orgao=o["nome"]) for o in com for it in o["itens"]),
+                         key=lambda x: -(x.get("valorTotal") or 0))[:40]
+        corpo.append("<h2>Maiores itens planejados</h2>" + tabela(
+            ["Item", "Órgão", "#Quantidade", "#Valor estimado", "Sinal"],
+            [f"<tr><td>{e((it.get('descricao') or 'item sem descrição na fonte')[:160])}</td>"
+             f"<td>{e(it['orgao'])}</td>"
+             f"<td class='num'>{milhar(it['quantidade']) if isinstance(it.get('quantidade'), (int, float)) else 'não verificado'}</td>"
+             f"<td class='num'>{brl(it.get('valorTotal')) if it.get('valorTotal') is not None else 'não verificado'}</td>"
+             f"<td>{'sinal de atenção: provável erro de digitação (' + str(it.get('pesoNoOrgao')).replace('.', ',') + '% do plano do órgão)' if it.get('sinalDigitacao') else '—'}</td></tr>"
+             for it in maiores]))
+    else:
+        corpo.append("<h2>Planos localizados</h2><p><b>Não verificado</b> nesta primeira publicação: nenhum "
+                     "plano foi lido ainda. A consulta órgão a órgão entra no rodízio da coleta diária e esta "
+                     "página passa a mostrar os itens assim que o PNCP responder. Órgão sem plano localizado "
+                     "não significa que não planeja comprar nada.</p>")
+    if sem:
+        corpo.append(f"<h2>Órgãos sem plano localizado ({milhar(len(sem))})</h2><p>Estes órgãos ficam como "
+                     "<b>não verificado</b>, com o motivo registrado na coleta — ausência de plano no PNCP não "
+                     "é prova de que o órgão não tem plano. Os primeiros da lista:</p>" + tabela(
+            ["Órgão", "Cidade", "Motivo"],
+            [f"<tr><td>{e(o['nome'])}</td><td>{e(o.get('cidade') or '')}</td>"
+             f"<td>{e(o.get('naoVerificado') or 'não verificado')}</td></tr>" for o in sem[:40]]))
+    corpo.append(f"<p class='nota'>Fonte: {e(d.get('fonte') or 'PNCP')}. Só órgãos de MS: prefeituras e câmaras "
+                 "com código IBGE iniciado em 50 e órgãos estaduais que já publicam no PNCP. A ligação entre "
+                 "item planejado e contrato assinado, quando existir, será só por chave exata do PNCP — "
+                 "semelhança de descrição não vira vínculo.</p>")
+    titulo = f"O que MS planeja comprar em {ano}: planos de contratações dos órgãos no PNCP | Cofre Aberto MS"
+    desc = (f"Planos de Contratações Anuais (PCA) de {ano} dos órgãos de Mato Grosso do Sul no PNCP: "
+            f"{milhar(d.get('orgaosComPlano') or 0)} órgãos com plano localizado, "
+            f"{compacto(d.get('totalPlanejado') or 0)} planejados. Plano não é gasto.")
+    return ("/planos-de-compras-ms/", titulo, desc,
+            f"O que MS planeja comprar em {ano}", "".join(corpo))
+
+
 def tema_alertas_interior():
     """13/12/2026 (item 10 aprovado pelo dono): alertas de contrato do interior, critério seguro."""
     d = carregar("alertas_contratos_interior.json")
@@ -1605,7 +1668,7 @@ def perguntas_cidades():
 
 
 def main():
-    temas = [t for t in (tema_apoie(), tema_termometro(), tema_votacoes(), tema_governo(), tema_prefeitura(), tema_supersalarios(), tema_teto_stf(), tema_presidencia(), tema_auditoria(), tema_emendas(), tema_alertas_interior(), tema_advocacia_consultoria(), tema_ranking_cidades(), tema_shows(), tema_obras(), tema_publicidade(), tema_entidades(), tema_arrecadacao(), tema_receita_municipios(), tema_fiscalizacao_interior()) if t]
+    temas = [t for t in (tema_apoie(), tema_termometro(), tema_votacoes(), tema_governo(), tema_prefeitura(), tema_supersalarios(), tema_teto_stf(), tema_presidencia(), tema_auditoria(), tema_emendas(), tema_alertas_interior(), tema_advocacia_consultoria(), tema_ranking_cidades(), tema_shows(), tema_obras(), tema_publicidade(), tema_entidades(), tema_arrecadacao(), tema_receita_municipios(), tema_fiscalizacao_interior(), tema_pca()) if t]
     pergs = perguntas()
     cidades = perguntas_cidades()  # 04/12/2026: vereador de cada cidade (só subsídio confirmado na folha)
     prefeitos = perguntas_prefeitos()  # 10/12/2026: prefeito de cada cidade do interior (folha da prefeitura)
