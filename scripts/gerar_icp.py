@@ -635,7 +635,7 @@ def pncp_indicador(ente):
     if not v["universo"]:
         return None
     cats = v["categorias"]
-    txt = (f"Indicador à parte, que não entra na nota: conferência registro por registro dos contratos do PNCP com os "
+    txt = (f"Nível 2 parcial na nota (teto de cobertura 70 + 30 × fração conferida): conferência registro por registro dos contratos do PNCP com os "
            f"empenhos do portal (sem tolerância; contrato é valor global e empenho é execução do ano, por isso "
            f"empenhado parcial ou acima não é divergência provada). {fmt_n(v['confere'])} de {fmt_n(v['universo'])} "
            f"contratos conferíveis conferem; {fmt_n(cats.get('empenhado_parcial') or 0)} empenhado parcial, "

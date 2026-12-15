@@ -48,14 +48,14 @@ check({(d["cidade"], d["empenho"]) for d in divs} >= {("São Gabriel do Oeste", 
       f"divergências provadas reais incluem São Gabriel 285/287 ({[(d['cidade'], d['empenho']) for d in divs]})")
 check(not inds["camara"]["divergenciasProvadas"], "câmaras: nenhuma divergência provada nos dados de hoje")
 txt = cp.texto_indicador(inds["prefeitura"]["porCidade"]["SAO GABRIEL DO OESTE"], lambda n: str(n))
-check("indicador à parte" in txt and "problema na fonte" in txt and "fraude" not in txt.lower(),
-      "texto do indicador por cidade: à parte, problema na fonte, sem a palavra proibida")
+check("nível 2 parcial" in txt and "problema na fonte" in txt and "fraude" not in txt.lower(),
+      "texto do indicador por cidade: nível 2 parcial, problema na fonte, sem a palavra proibida")
 
 # ICP: o indicador entra como aviso e não muda nota/peso/nível (a função só devolve texto)
 import gerar_icp as gicp  # noqa: E402
 aviso = gicp.pncp_indicador("prefeitura")
-check(aviso and "não entra na nota" in aviso and "problema na fonte" in aviso and "teto" in aviso,
-      "aviso do ICP: indicador à parte, problema na fonte sem teto de divergência")
+check(aviso and "Nível 2 parcial" in aviso and "problema na fonte" in aviso and "teto" in aviso,
+      "aviso do ICP: nível 2 parcial, problema na fonte sem teto de divergência")
 
 pag = (ROOT / "prefeitura-municipal" / "sao-gabriel-do-oeste" / "index.html").read_text(encoding="utf-8")
 check("Problema na fonte" in pag and "R$ 414,00" in pag and "R$ 41.400,00" in pag
