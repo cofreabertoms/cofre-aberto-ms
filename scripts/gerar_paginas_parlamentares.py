@@ -945,9 +945,21 @@ def main():
                 for el, u in sorted(novos_por_grupo[grupo], key=lambda t: t[0]["nome"])) + "</ul>")
             html_idx = html_idx.replace("</article>", sec + "</article>", 1)
         escreve_se_mudou(ROOT / g["pasta"] / "index.html", html_idx)
-        # remove páginas de quem saiu (ex.: suplente que deixou o cargo)
+        # remove páginas de quem saiu (ex.: suplente que deixou o cargo).
+        # NUNCA apagar página de outro gerador na mesma pasta: /vereador/ também
+        # guarda os 820 vereadores do interior (gerar_paginas_agentes.py, índice
+        # em dados/agentes_index.json) — em 15/12/2026 esta limpeza apagou as 820.
+        protegidas = set()
+        try:
+            agentes = json.loads((DADOS / "agentes_index.json").read_text(encoding="utf-8"))
+            for item in agentes.get("vereadores") or []:
+                url = item.get("url") or ""
+                if url.startswith("/vereador/"):
+                    protegidas.add(ROOT / url.strip("/"))
+        except Exception:
+            pass
         for d in (ROOT / g["pasta"]).iterdir():
-            if d.is_dir() and d not in validos:
+            if d.is_dir() and d not in validos and d not in protegidas:
                 for f in d.iterdir():
                     f.unlink()
                 d.rmdir()
