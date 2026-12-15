@@ -1119,6 +1119,13 @@ def tema_fiscalizacao_interior():
              f"<td class='num'>{str(v['razao']).replace('.', ',')}x</td><td>{e(v.get('cidadeMaior') or '')}</td></tr>"
              for v in pr["produtos"][:15]])
         corpo += f"<p class='aviso'>{e(pr.get('nota',''))} Base de preços atualizada em {e(str(pr.get('atualizadoEm',''))[:10])}.</p>"
+    li = d.get("limitesPrefeitura") or {}
+    if li.get("porCidade"):
+        corpo += "<h2>Limite de pessoal das prefeituras (54% da receita)</h2>" + tabela(
+            ["Município", "#Pessoal sobre a receita", "Período declarado"],
+            [f"<tr><td>{e(v['cidade'])}</td><td class='num'>{str(v['percentualRCL']).replace('.', ',')}%</td>"
+             f"<td>{e(str(v.get('periodo') or ''))} de {v.get('ano') or ''}</td></tr>" for v in li["porCidade"][:20]])
+        corpo += f"<p class='aviso'>{e(li.get('nota',''))}</p>"
     corpo += f"<p class='aviso'>{e(o.get('nota',''))} Fonte: portais de transparência das prefeituras, coleta de {e(d.get('geradoEm',''))}.</p>"
     return ("/fiscalizacao-do-interior-ms/", "Fiscalização do interior de MS: obras pagas cidade por cidade | Cofre Aberto MS",
             "Quanto cada prefeitura do interior de MS pagou em obras em 2026 e os sinais de atenção, com fonte oficial.",
