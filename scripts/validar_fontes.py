@@ -761,14 +761,18 @@ def casar_em_etapas(site, fonte, chave_s, chave_f, valor_s, valor_f, etapas=()):
     """Como casar(), e depois tenta de novo, em etapas, o que ficou sem par. Cada etapa = (filtro_site, chave_site,
     filtro_fonte, chave_fonte), com o valor dentro da chave, e usa só registros da fonte ainda livres. Numa etapa, a
     chave conta como conferida só se casar exatamente 1 registro do site com 1 da fonte; mais de um par possível →
-    ambígua (não conta, não diverge). Devolve (n_casados, divergencias, n_nao_achados, n_ambiguas)."""
+    ambígua (não conta, não diverge). Chave primária None (documento ou data ausente) não agrupa: o registro vai
+    direto para as etapas de resgate. Devolve (n_casados, divergencias, n_nao_achados, n_ambiguas)."""
     import collections
     gs, gf = collections.defaultdict(list), collections.defaultdict(list)
+    pend, livres0 = [], []
     for x in site:
-        gs[chave_s(x)].append(x)
+        k = chave_s(x)
+        (pend if k is None else gs[k]).append(x)
     for x in fonte:
-        gf[chave_f(x)].append(x)
-    ok, div, pend, amb = 0, [], [], 0
+        k = chave_f(x)
+        (livres0 if k is None else gf[k]).append(x)
+    ok, div, amb = 0, [], 0
     for k, xs in gs.items():
         if k not in gf:
             pend += xs
@@ -778,7 +782,7 @@ def casar_em_etapas(site, fonte, chave_s, chave_f, valor_s, valor_f, etapas=()):
             ok += len(xs)
         else:
             div.append((k, a, b))
-    livres = [x for k, xs in gf.items() if k not in gs for x in xs]
+    livres = livres0 + [x for k, xs in gf.items() if k not in gs for x in xs]
     for f_s, k_s, f_f, k_f in etapas:
         cs, cf = collections.defaultdict(list), collections.defaultdict(list)
         resto = []
@@ -880,6 +884,29 @@ def _valor_chave(v):
     return round(abs(float(v or 0)), 2)
 
 
+def _doc_valido(doc):
+    return str(doc or "").strip().lower() not in ("", "s/n", "sn", "0", "none", "null", "-")
+
+
+def _data_valida(data):
+    return bool(re.match(r"\d{4}-\d{2}-\d{2}", str(data or "")))
+
+
+def chave_primaria_site(x):
+    """Chave completa da nota no site; sem nº de documento ou sem data, None (não agrupa — vai para o resgate).
+    Agrupar pelo vazio juntava lançamentos mensais distintos (ex.: complementação de auxílio-moradia sem documento)
+    numa chave só e gerava divergência falsa."""
+    if not _doc_valido(x.get("doc")) or not _data_valida(x.get("data")):
+        return None
+    return (_dig(x.get("cnpjCpfFornecedor")), str(x.get("doc")).strip(), str(x.get("data"))[:10])
+
+
+def chave_primaria_fonte(x):
+    if not _doc_valido(x.get("numDocumento")) or not _data_valida(x.get("dataDocumento")):
+        return None
+    return (_dig(x.get("cnpjCpfFornecedor")), str(x.get("numDocumento")).strip(), str(x.get("dataDocumento"))[:10])
+
+
 # notas da CEAP que não casam pela chave completa (CNPJ/CPF + nº + data), dentro do mesmo deputado:
 ETAPAS_CAMARA = (
     # a API não informa a data da nota → nº da nota + valor + CNPJ/CPF
@@ -887,11 +914,35 @@ ETAPAS_CAMARA = (
      lambda x: (_dig(x.get("cnpjCpfFornecedor")), str(x.get("doc") or "").strip(), _valor_chave(x.get("valor"))),
      lambda x: not x.get("dataDocumento"),
      lambda x: (_dig(x.get("cnpjCpfFornecedor")), str(x.get("numDocumento") or "").strip(), _valor_chave(x.get("valorLiquido")))),
+    # o site não informa a data da nota → nº da nota + valor + CNPJ/CPF (a data da fonte não é ignorada quando o
+    # site tem data: nesse caso a chave primária já comparou e data diferente não vira par no resgate)
+    (lambda x: not _data_valida(x.get("data")) and _doc_valido(x.get("doc")) and "*" not in str(x.get("cnpjCpfFornecedor") or ""),
+     lambda x: (_dig(x.get("cnpjCpfFornecedor")), str(x.get("doc") or "").strip(), _valor_chave(x.get("valor"))),
+     lambda x: _doc_valido(x.get("numDocumento")),
+     lambda x: (_dig(x.get("cnpjCpfFornecedor")), str(x.get("numDocumento") or "").strip(), _valor_chave(x.get("valorLiquido")))),
     # CPF mascarado no site (***.123.456-**) → 6 dígitos visíveis + nº da nota + valor (com ou sem data na API)
     (lambda x: "*" in str(x.get("cnpjCpfFornecedor") or "") and len(_dig(x.get("cnpjCpfFornecedor"))) == 6,
      lambda x: (_dig(x.get("cnpjCpfFornecedor")), str(x.get("doc") or "").strip(), _valor_chave(x.get("valor"))),
      lambda x: len(_dig(x.get("cnpjCpfFornecedor"))) == 11,
      lambda x: (_dig(x.get("cnpjCpfFornecedor"))[3:9], str(x.get("numDocumento") or "").strip(), _valor_chave(x.get("valorLiquido")))),
+    # sem nº de documento dos dois lados, mas com data → CNPJ/CPF + data + valor
+    (lambda x: not _doc_valido(x.get("doc")) and _data_valida(x.get("data")) and "*" not in str(x.get("cnpjCpfFornecedor") or ""),
+     lambda x: (_dig(x.get("cnpjCpfFornecedor")), str(x.get("data"))[:10], _valor_chave(x.get("valor"))),
+     lambda x: not _doc_valido(x.get("numDocumento")) and _data_valida(x.get("dataDocumento")),
+     lambda x: (_dig(x.get("cnpjCpfFornecedor")), str(x.get("dataDocumento"))[:10], _valor_chave(x.get("valorLiquido")))),
+    # sem documento ou sem data (ex.: complementação de auxílio-moradia mensal) → CNPJ/CPF + valor;
+    # vários lançamentos iguais = vários pares possíveis → ambíguo, não conferido, nunca divergência
+    (lambda x: (not _doc_valido(x.get("doc")) or not _data_valida(x.get("data"))) and "*" not in str(x.get("cnpjCpfFornecedor") or ""),
+     lambda x: (_dig(x.get("cnpjCpfFornecedor")), _valor_chave(x.get("valor"))),
+     lambda x: not _doc_valido(x.get("numDocumento")) or not _data_valida(x.get("dataDocumento")),
+     lambda x: (_dig(x.get("cnpjCpfFornecedor")), _valor_chave(x.get("valorLiquido")))),
+    # idem com CPF mascarado no site → 6 dígitos visíveis + valor
+    (lambda x: (not _doc_valido(x.get("doc")) or not _data_valida(x.get("data")))
+     and "*" in str(x.get("cnpjCpfFornecedor") or "") and len(_dig(x.get("cnpjCpfFornecedor"))) == 6,
+     lambda x: (_dig(x.get("cnpjCpfFornecedor")), _valor_chave(x.get("valor"))),
+     lambda x: (not _doc_valido(x.get("numDocumento")) or not _data_valida(x.get("dataDocumento")))
+     and len(_dig(x.get("cnpjCpfFornecedor"))) == 11,
+     lambda x: (_dig(x.get("cnpjCpfFornecedor"))[3:9], _valor_chave(x.get("valorLiquido")))),
 )
 
 
@@ -1043,9 +1094,7 @@ def v_camara(ler_dep=None, espera=None):
             site_ok = [x for x in p.get("despesas") or [] if chave_site(x) not in chaves_prob]
             problemas += [{**c, "deputado": p["nome"]} for c in probs]
             n_ok, dv, na, amb = casar_em_etapas(
-                site_ok, fonte_ok,
-                lambda x: (_dig(x.get("cnpjCpfFornecedor")), str(x.get("doc") or "").strip(), str(x.get("data"))[:10]),
-                lambda x: (_dig(x.get("cnpjCpfFornecedor")), str(x.get("numDocumento") or "").strip(), str(x.get("dataDocumento"))[:10]),
+                site_ok, fonte_ok, chave_primaria_site, chave_primaria_fonte,
                 lambda x: x.get("valor"), lambda x: x.get("valorLiquido"), ETAPAS_CAMARA)
             por_notas[p["nome"]] = (p.get("despesas") or [], n_ok, dv, na, amb)
     ps = d.get("deputados") or []

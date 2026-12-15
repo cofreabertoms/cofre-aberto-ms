@@ -239,8 +239,7 @@ CJ = "04.990.440/0001-94"
 def nota_s(doc, valor, data="2026-10-05", cnpj=CJ): return {"cnpjCpfFornecedor": cnpj, "doc": doc, "data": data, "valor": valor}
 def nota_f(doc, valor, data="2026-10-05T00:00:00", cnpj="04990440000194"): return {"cnpjCpfFornecedor": cnpj, "numDocumento": doc, "dataDocumento": data, "valorLiquido": valor}
 def casa(site, fonte):
-    return v.casar_em_etapas(site, fonte, lambda x: (v._dig(x.get("cnpjCpfFornecedor")), str(x.get("doc") or "").strip(), str(x.get("data"))[:10]),
-                             lambda x: (v._dig(x.get("cnpjCpfFornecedor")), str(x.get("numDocumento") or "").strip(), str(x.get("dataDocumento"))[:10]),
+    return v.casar_em_etapas(site, fonte, v.chave_primaria_site, v.chave_primaria_fonte,
                              lambda x: x.get("valor"), lambda x: x.get("valorLiquido"), v.ETAPAS_CAMARA)
 check(casa([nota_s("1", 100)], [nota_f("1", 100)])[:4] == (1, [], 0, 0), "nota com data: casa pela chave completa")
 check(casa([nota_s("1", 100)], [nota_f("1", 100, data=None)])[:4] == (1, [], 0, 0), "API sem data: casa por nº + valor + CNPJ")
@@ -258,6 +257,25 @@ check(casa([nota_s("s/n", 4539, cnpj=M)], [nota_f("s/n", 4539, cnpj=C1), nota_f(
       "CPF mascarado: dois CPFs da fonte com os mesmos 6 dígitos, nº e valor → ambígua, não conferida")
 check(casa([nota_s("s/n", 4539, cnpj=M)], [nota_f("s/n", 4500, cnpj=C1)])[:4] == (0, [], 1, 0), "CPF mascarado e valor diferente: não achada")
 check(casa([nota_s("s/n", 4539, cnpj=M)], [nota_f("s/n", 4539, cnpj="04990440000194")])[:4] == (0, [], 1, 0), "CPF mascarado não casa com CNPJ")
+
+# sem documento/data não agrupa na chave primária (caso Dr. Luiz Ovando, 15/12/2026): 11 complementações mensais
+# de auxílio-moradia sem nº de documento — no site com data do mês, na API sem data; o total confere, mas cada
+# lançamento tem vários pares possíveis → ambíguos (não conferidos), nunca divergência falsa
+AM = "00.530.352/0001-59"
+_site_am = [nota_s("", -2347.0, data="2026-01-01", cnpj=AM), nota_s("", -2347.0, data="2026-02-01", cnpj=AM)] + \
+           [nota_s("", -2747.0, data=f"2026-{m:02d}-01", cnpj=AM) for m in range(3, 11)] + \
+           [nota_s("", -2747.0, data=None, cnpj=AM)]
+_fonte_am = [nota_f("", -2347.0, data=None, cnpj="00530352000159")] * 2 + \
+            [nota_f("", -2747.0, data=None, cnpj="00530352000159")] * 9
+check(casa(_site_am, _fonte_am)[:4] == (0, [], 0, 11),
+      "auxílio-moradia sem documento/data: 11 lançamentos ambíguos, nenhuma divergência (total igual não vira conferido um a um)")
+check(casa([nota_s("", -2747.0, data="2026-11-01", cnpj=AM)], [nota_f("", -2747.0, data=None, cnpj="00530352000159")])[:4] == (1, [], 0, 0),
+      "sem documento e par único por CNPJ + valor: resgate confere")
+check(casa([nota_s("", 100, data="2026-10-05")], [nota_f("", 100, data="2026-10-05T00:00:00")])[:4] == (1, [], 0, 0),
+      "sem documento dos dois lados, com data: resgate por CNPJ + data + valor")
+check(casa([nota_s("1", 100, data=None)], [nota_f("1", 100)])[:4] == (1, [], 0, 0),
+      "site sem data e fonte com data: não agrupa no vazio, resgate confere o par único")
+check(casa([nota_s("1", 100)], [nota_f("1", 90)])[1] != [], "documento e data presentes com valor diferente: continua divergência")
 
 # amostra diária do PNCP: primeiro o que não vale na janela, depois as conferências mais antigas
 _jc, _rp = v.ja_conferidos_na_janela, v.J
