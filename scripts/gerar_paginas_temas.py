@@ -1059,6 +1059,23 @@ def tema_receita_municipios():
         [f"<tr><td>{e(v['cidade'])}</td><td class='num'>{brl(v.get('receitaTotal') or 0)}</td>"
          f"<td class='num'>{brl(v.get('fpm') or 0)}</td><td class='num'>{brl(v.get('icms') or 0)}</td>"
          f"<td class='num'>{brl(v.get('ipva') or 0)}</td><td class='num'>{brl(v.get('fundeb') or 0)}</td></tr>" for v in ms])
+    ms12 = [v for v in ms if (v.get("ultimos12m") or {}).get("receitaTotal12m") is not None]
+    if ms12:
+        ms12.sort(key=lambda v: -v["ultimos12m"]["receitaTotal12m"])
+        def comp(v, chave):
+            c = (v["ultimos12m"].get("componentes12m") or {}).get(chave)
+            return brl(c) if c is not None else "não verificado"
+        corpo += "<h2>Últimos 12 meses correntes</h2>" + tabela(
+            ["Município", "#Receita total 12 meses", "#FPM", "#ICMS", "#IPVA", "#FUNDEB", "Até"],
+            [f"<tr><td>{e(v['cidade'])}</td><td class='num'>{brl(v['ultimos12m']['receitaTotal12m'])}</td>"
+             f"<td class='num'>{comp(v, 'fpm')}</td><td class='num'>{comp(v, 'icms')}</td>"
+             f"<td class='num'>{comp(v, 'ipva')}</td><td class='num'>{comp(v, 'fundeb')}</td>"
+             f"<td>{e(v['ultimos12m']['mesReferencia'])}</td></tr>" for v in ms12])
+        corpo += ("<p class='aviso'>Receita total dos últimos 12 meses pelo RREO-Anexo 01 do SICONFI "
+                  "(receitas exceto intra-orçamentárias, soma móvel dos bimestres). FPM, ICMS, IPVA e FUNDEB "
+                  "vêm do Anexo 03; município que entrega o relatório simplificado só publica esse anexo no "
+                  "fechamento do semestre, por isso o componente pode ter referência anterior ao total — "
+                  "a coluna Até é a referência do total de cada município.</p>")
     corpo += (f"<p class='aviso'>Fonte: {e(d.get('fonte',''))}, ano de {ano} (último ano fechado; município pequeno não entrega "
               "o relatório bimestral de receita, por isso o ano fechado é a base que cobre os 79). Emendas e convênios entram "
               "na receita total como transferência; o destino de cada emenda está na página de emendas parlamentares. "
