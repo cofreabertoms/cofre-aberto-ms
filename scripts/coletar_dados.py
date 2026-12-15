@@ -2287,6 +2287,11 @@ FIORILLI_CAMARAS = [
     {"cidade": "Nova Alvorada do Sul", "urlBase": "http://138.255.112.243:8079/transparenciacm", "empresa": "9", "paramAno": "Ano",
      "temServidores": True, "portalOficial": "https://www.camaranovaalvoradadosul.ms.gov.br/",
      "confirmado": "CAMARA MUNICIPAL DE NOVA ALVORADA DO SUL (nome da entidade nos registros, Empresa=9)"},
+    # 15/12/2026 (plano item 1) — mesmo host Fiorilli da prefeitura, caminho /transparenciacm;
+    # Empresa=7 CONFIRMADA pelo nome nos registros (271 empenhos em 2026).
+    {"cidade": "Alcinópolis", "urlBase": "http://pmalcinopolis.rcmsuporte.com.br:8079/transparenciacm", "empresa": "7", "paramAno": "Ano",
+     "temServidores": True, "portalOficial": "http://www.alcinopolis.ms.gov.br/",
+     "confirmado": "CÂMARA MUNICIPAL DE ALCINÓPOLIS (nome da entidade nos registros, Empresa=7)"},
 ]
 
 # Câmaras Fiorilli encontradas mas FORA DO AR no diagnóstico de 02/12/2026: o robô só testa se o portal voltou
