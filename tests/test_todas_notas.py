@@ -55,6 +55,23 @@ lateral = painel[painel.index('<aside class="sidebar">'):painel.index("</nav>", 
 check('class="nav-link"' in lateral and 'href="/todas-as-notas-da-cota-ms/"' in lateral
       and "Todas as notas MS</a>" in lateral,
       "aba lateral mostra: Todas as notas MS")
+for href, rotulo in (
+        ("/governo-ms/", "Governo MS completo"),
+        ("/contador-da-arrecadacao-ms/", "Contador da arrecadação"),
+        ("/fiscalizacao-do-interior-ms/", "Fiscalização do interior"),
+        ("/alertas-de-contratos-ms/", "Alertas de contratos"),
+        ("/planos-de-compras-ms/", "Planos de compras"),
+        ("/gastos-por-tema-ms/", "Gastos por tema"),
+        ("/advocacia-e-consultoria-ms/", "Advocacia e consultoria"),
+        ("/ranking-das-cidades-ms/", "Ranking das cidades"),
+        ("/receita-dos-municipios-ms/", "Receita dos municípios"),
+        ("/termometro-da-transparencia/", "Termômetro"),
+        ("/cartao-corporativo-presidente/", "Cartão do presidente"),
+        ("/salario-ministros-stf/", "Salário do STF"),
+        ("/perguntas/", "Perguntas")):
+    check(f'href="{href}"' in lateral and f"{rotulo}</a>" in lateral
+          and (ROOT / href.strip("/") / "index.html").exists(),
+          f"aba lateral mostra: {rotulo}")
 
 if erros:
     print(f"\n❌ {len(erros)} falha(s)")
