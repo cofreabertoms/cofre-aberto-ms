@@ -1110,6 +1110,23 @@ def tema_fiscalizacao_interior():
              f"<td class='num'>{v['cidades']}</td><td class='num'>{brl(v['pago'])}</td></tr>"
              for v in em["situacaoNaoAtiva"]])
         corpo += f"<p class='aviso'>{e(em.get('nota',''))}</p>"
+    sa = em.get("sancionadas") or {}
+    if sa.get("porEmpresa"):
+        corpo += "<h2>Sinal de atenção: empresa sancionada paga durante a sanção</h2>" + tabela(
+            ["Empresa", "Sanção (CEIS/CNEP)", "Quem pagou no interior", "#Pago na vigência"],
+            [f"<tr><td>{e(v.get('fornecedor') or '')}<br><small>{e(v['cnpj'])}</small></td>"
+             f"<td>{'<br>'.join(e(s['categoria'] + ' — ' + str(s.get('orgao') or '') + ' (' + str(s.get('uf') or '') + '), ' + str(s.get('inicio') or '') + ' a ' + str(s.get('fim') or 'sem prazo') + ('; vale para o pagador' if s.get('valeParaPagador') else '; vale para outro ente')) for s in v['sancoes'])}</td>"
+             f"<td>{'<br>'.join(e(o['orgao'] + ': ' + brl(o['pago'])) for o in v['orgaos'][:4])}</td>"
+             f"<td class='num'>{brl(v['pago'])}</td></tr>" for v in sa["porEmpresa"]])
+        corpo += f"<p class='aviso'>{e(sa.get('nota',''))}</p>"
+    ms = em.get("mesmoSocio") or {}
+    if ms.get("porConjunto"):
+        corpo += "<h2>Mesmo sócio em várias empresas que recebem do interior</h2>" + tabela(
+            ["Empresas com sócio em comum", "#Sócios em comum", "#Pago no interior em 2026"],
+            [f"<tr><td>{'<br>'.join(e(x['fornecedor'] + ' (' + x['cnpj'] + '): ' + brl(x['pago'])) for x in v['empresas'])}</td>"
+             f"<td class='num'>{v['sociosEmComum']}</td><td class='num'>{brl(v['total'])}</td></tr>"
+             for v in ms["porConjunto"]])
+        corpo += f"<p class='aviso'>{e(ms.get('nota',''))}</p>"
     pr = d.get("precos") or {}
     if pr.get("produtos"):
         corpo += "<h2>Preço fora da curva entre cidades</h2>" + tabela(

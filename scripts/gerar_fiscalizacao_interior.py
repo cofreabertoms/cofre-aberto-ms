@@ -81,9 +81,119 @@ def empresas():
                             "cidades": len(v["cidades"]), "pago": round(v["pago"], 2)})
     inaptas.sort(key=lambda x: -x["pago"])
     return {"variasPrefeituras": multi, "situacaoNaoAtiva": inaptas[:30],
+            "sancionadas": sancionadas(), "mesmoSocio": mesmo_socio(),
             "nota": "Situação cadastral da Receita Federal só para CNPJ já consultado pelo site; fora disso, "
-                    "não verificado. Mesmo sócio em várias empresas: ver alerta A11 e a página de conexões. "
-                    "Dívida ativa: não verificado (sem fonte aberta consultada nesta leva)."}
+                    "não verificado. Dívida ativa: não verificado (sem fonte aberta consultada nesta leva)."}
+
+
+def _empenhos_interior():
+    """Empenhos com CNPJ das prefeituras e câmaras do interior já coletadas."""
+    for ente, pasta, chave in (("Prefeitura", "prefeituras", None), ("Câmara", "camaras", None)):
+        for f in sorted(glob.glob(str(RAIZ / f"dados/{pasta}/*.json"))):
+            d = json.load(open(f))
+            lista = (d.get("despesas") or {}).get("lista") if ente == "Prefeitura" \
+                else (d.get("despesasInstitucionais") or {}).get("despesas")
+            for e in lista or []:
+                doc = re.sub(r"\D", "", e.get("documento") or e.get("cnpj") or "")
+                if len(doc) == 14:
+                    yield {"ente": ente, "cidade": d.get("cidade"), "data": e.get("data"),
+                           "cnpj": doc, "fornecedor": e.get("fornecedor"), "pago": e.get("pago") or 0}
+
+
+def sancionadas():
+    # Item 6: empresa no CEIS/CNEP (CGU) paga em empenho emitido durante a vigência
+    # da sanção que impede contratar. "Vale para o pagador" só quando a abrangência
+    # alcança todas as esferas; o resto é histórico de outro ente, sinal de atenção.
+    impede = re.compile(r"IMPEDIMENTO|SUSPENS|INIDONE|PROIBI", re.I)
+    sanc = json.load(open(RAIZ / "dados/sancoes.json")).get("empresas") or []
+    por_cnpj = collections.defaultdict(list)
+    for e in _empenhos_interior():
+        if e["pago"] > 0:
+            por_cnpj[e["cnpj"]].append(e)
+    agg = {}
+    for x in sanc:
+        if not impede.search(x.get("categoria") or ""):
+            continue
+        for e in por_cnpj.get(x["cnpj"], []):
+            if not e["data"] or e["data"] < (x.get("inicio") or "") or (x.get("fim") and e["data"] > x["fim"]):
+                continue
+            a = agg.setdefault(x["cnpj"], {"fornecedor": x["nome"], "cnpj": x["cnpj"], "pago": 0.0,
+                                           "orgaos": collections.Counter(), "sancoes": {}, "_vistos": set()})
+            chave = (e["ente"], e["cidade"], e["data"], e["pago"])
+            if chave not in a["_vistos"]:
+                a["_vistos"].add(chave)
+                a["pago"] += e["pago"]
+                a["orgaos"][f"{e['ente']} de {e['cidade']}"] += e["pago"]
+            a["sancoes"][(x["cadastro"], x["categoria"], x["inicio"], x["fim"])] = {
+                "cadastro": x["cadastro"], "categoria": x["categoria"], "inicio": x["inicio"],
+                "fim": x["fim"], "orgao": x["orgao"], "uf": x.get("uf"), "abrangencia": x.get("abrangencia"),
+                "valeParaPagador": "TODAS AS ESFERAS" in (x.get("abrangencia") or "").upper()}
+    linhas = []
+    for a in agg.values():
+        linhas.append({"fornecedor": a["fornecedor"], "cnpj": a["cnpj"], "pago": round(a["pago"], 2),
+                       "orgaos": [{"orgao": k, "pago": round(v, 2)}
+                                  for k, v in a["orgaos"].most_common()],
+                       "sancoes": sorted(a["sancoes"].values(), key=lambda s: s["inicio"] or ""),
+                       "valeParaPagador": any(s["valeParaPagador"] for s in a["sancoes"].values())})
+    linhas.sort(key=lambda x: -x["pago"])
+    return {"empresas": len(linhas), "pagoTotal": round(sum(v["pago"] for v in linhas), 2),
+            "valeParaPagador": sum(1 for v in linhas if v["valeParaPagador"]), "porEmpresa": linhas,
+            "nota": "Empresa no CEIS/CNEP da CGU paga em empenho emitido durante a vigência de sanção que impede "
+                    "contratar (a data é a do empenho, o portal não traz a data do pagamento). Só a sanção com "
+                    "abrangência em todas as esferas alcança o pagador do interior; as demais valem para o ente "
+                    "que puniu e entram como histórico — sinal de atenção, não prova de irregularidade. Pode haver "
+                    "decisão judicial suspendendo a punição. Cobertura parcial: portal sem CNPJ do fornecedor e "
+                    "fornecedor ainda não consultado na Receita ficam fora — é um piso, não o total."}
+
+
+def mesmo_socio():
+    # Item 6: mesmo sócio em várias empresas que recebem do interior. Nome do sócio
+    # NÃO é publicado (decisão pendente do dono): só empresas, CNPJs, valores e
+    # cidades. Agrupamento por nome normalizado no quadro da Receita — homônimo
+    # possível, por isso "sócio em comum pelo nome, não verificado por CPF".
+    import unicodedata
+    def norm(t):
+        return re.sub(r"\s+", " ", unicodedata.normalize("NFKD", t or "").encode("ascii", "ignore").decode().upper()).strip()
+    empresarial = re.compile(r"Limitada|Empres[aá]rio|EIRELI|Unipessoal|Sociedade Simples|An[oô]nima Fechada", re.I)
+    pago, orgaos = collections.Counter(), collections.defaultdict(collections.Counter)
+    for e in _empenhos_interior():
+        pago[e["cnpj"]] += e["pago"]
+        orgaos[e["cnpj"]][f"{e['ente']} de {e['cidade']}"] += e["pago"]
+    cache = json.load(open(RAIZ / "dados/cnpj_cache.json"))
+    grupos = collections.defaultdict(dict)
+    for cnpj, total in pago.items():
+        info = cache.get(cnpj) or {}
+        if total < 50000 or not empresarial.search(info.get("natureza") or ""):
+            continue
+        for q in info.get("socios") or []:
+            grupos[norm(q.get("nome"))][cnpj] = q.get("qualificacao")
+    conjuntos = {}
+    socios = 0
+    for nome, cs in grupos.items():
+        por_raiz = {}
+        for c in cs:
+            if c[:8] not in por_raiz or pago[c] > pago[por_raiz[c[:8]]]:
+                por_raiz[c[:8]] = c
+        cs = {c: cs[c] for c in por_raiz.values()}
+        if len(cs) < 2:
+            continue
+        socios += 1
+        chave = tuple(sorted(cs))
+        if chave in conjuntos:
+            conjuntos[chave]["sociosEmComum"] += 1
+            continue
+        empresas = [{"fornecedor": (cache.get(c) or {}).get("razao") or c, "cnpj": c,
+                     "pago": round(pago[c], 2),
+                     "orgaos": [k for k, _ in orgaos[c].most_common(4)]} for c in cs]
+        empresas.sort(key=lambda x: -x["pago"])
+        conjuntos[chave] = {"sociosEmComum": 1, "total": round(sum(v["pago"] for v in empresas), 2),
+                            "empresas": empresas}
+    linhas = sorted(conjuntos.values(), key=lambda x: -x["total"])
+    return {"socios": socios, "conjuntos": len(linhas), "porConjunto": linhas,
+            "nota": "Empresas de natureza empresarial com o mesmo sócio no quadro da Receita Federal, cada uma com "
+                    "R$ 50 mil ou mais pagos pelo interior em 2026. O nome do sócio não é publicado; o agrupamento "
+                    "é pelo nome, sem conferência por CPF — homônimo possível, não verificado. Cobertura parcial: "
+                    "só CNPJ já consultado na Receita entra — é um piso."}
 
 
 def precos():
