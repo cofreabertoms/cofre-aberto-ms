@@ -2268,6 +2268,15 @@ FIORILLI_CAMARAS = [
     {"cidade": "Santa Rita do Pardo", "urlBase": "http://177.190.74.214:8079/transparenciacm", "empresa": "7", "paramAno": "Ano",
      "temServidores": True, "portalOficial": "https://www.santaritadopardo.ms.leg.br/",
      "confirmado": "CÂMARA MUNICIPAL DE SANTA RITA DO PARDO (nome da entidade nos registros, Empresa=7)"},
+    # 14/12/2026 à noite (dono: câmaras sem gasto por vereador) — o Quality devolve 0 empenhos
+    # porque o SIAFIC migrou: o link oficial no portal Quality aponta o Fiorilli. Empresa
+    # CONFIRMADA pelo nome da entidade nos registros de janeiro/2026.
+    {"cidade": "Aparecida do Taboado", "urlBase": "http://143.0.127.202:8079/transparenciacm", "empresa": "10", "paramAno": "Ano",
+     "temServidores": True, "portalOficial": "https://camaraaparecidadotaboado.ms.gov.br/",
+     "confirmado": "CÂMARA MUNICIPAL DE APARECIDA DO TABOADO (nome da entidade nos registros, Empresa=10; link SIAFIC do portal Quality)"},
+    {"cidade": "Dois Irmãos do Buriti", "urlBase": "http://177.85.177.163:8079/transparenciacm", "empresa": "12", "paramAno": "Ano",
+     "temServidores": True, "portalOficial": "https://www.camaradoisirmaosdoburiti.ms.gov.br/",
+     "confirmado": "CÂMARA MUNICIPAL DE DOIS IRMÃOS DO BURITI (nome da entidade nos registros, Empresa=12; link SIAFIC do portal Quality)"},
 ]
 
 # Câmaras Fiorilli encontradas mas FORA DO AR no diagnóstico de 02/12/2026: o robô só testa se o portal voltou
@@ -2494,6 +2503,19 @@ def coletar_camara_fiorilli(cfg):
         log(f"  ⚠️ Nenhum dado coletado para {cfg['cidade']} — mantendo dados anteriores")
         return None
     lista = sorted(vereadores.values(), key=lambda v: v["nome"])
+    if not any("subsidioMensal" in v for v in lista):
+        # folha indisponível nesta coleta: mantém subsídio já coletado (ex.: portal anterior)
+        try:
+            ant = json.load(open(DADOS / "camaras" / f"{_slug(cfg['cidade'])}.json", encoding="utf-8"))
+            sub_ant = {_fiorilli_chave_nome(v["nome"]): v for v in ant.get("vereadores") or []
+                       if v.get("subsidioMensal")}
+            for v in lista:
+                a = sub_ant.get(_fiorilli_chave_nome(v["nome"]))
+                if a:
+                    v["subsidioMensal"] = a["subsidioMensal"]
+                    v["referenciaFolha"] = a.get("referenciaFolha")
+        except Exception:
+            pass
     tem_subsidio = any("subsidioMensal" in v for v in lista)
     host = base.split("//")[1].split("/")[0]
     data = {
