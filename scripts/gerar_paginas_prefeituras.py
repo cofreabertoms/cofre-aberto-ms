@@ -323,6 +323,15 @@ def _faq(sl, nome):
     return faq_municipal.prefeitura(nome, cb, sal[0] if sal else None, f"{sal[1]} de {ANO}" if sal else None, pn)
 
 
+def _motivo_faltante(sl):
+    try:
+        m = json.load(open(ROOT / "config/motivos_faltantes.json"))["prefeituras"].get(sl)
+    except Exception:
+        m = None
+    return (m[:1].upper() + m[1:] + ".") if m else ("Não verificado: o site ainda não coleta o portal de "
+            "transparência desta prefeitura; falta confirmar a entidade pelo nome e IBGE antes de coletar.")
+
+
 def pagina_basica(sl, r):
     """Página de prefeitura sem coleta detalhada: só a camada básica, com o aviso do que falta e por quê."""
     nome = r["cidade"]
@@ -337,8 +346,8 @@ def pagina_basica(sl, r):
 <article><h1>Prefeitura de {e(nome)}</h1>
 <p class="cargo" style="margin-bottom:16px">{e(resumo)}</p>
 {bloco_basico_pref(sl)}
-<h2 class='camada'>Dados detalhados (portal da prefeitura)</h2><p>O site ainda não coleta o portal de transparência desta prefeitura, por isso
-não há empenho a empenho, folha nem diárias. Falta: ler o sistema do portal (ainda não lido pelo robô) e confirmar a entidade pelo nome antes de coletar.</p>
+<h2 class='camada'>Dados detalhados (portal da prefeitura)</h2><p>{e(_motivo_faltante(sl))} Por isso
+não há empenho a empenho, folha nem diárias nesta página — não é zero, é falta de publicação coletável. Quem quiser pode pedir à prefeitura pela Lei de Acesso à Informação (e-SIC).</p>
 <p style="margin-top:18px"><a href="/camara-municipal/{sl}/">Câmara Municipal de {e(nome)} →</a> · <a href="/municipio/{sl}/">emendas e transferências da União →</a></p>
 {faq_html}
 </article>"""

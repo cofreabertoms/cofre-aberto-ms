@@ -1,6 +1,6 @@
 {
- "geradoEm": "2026-12-15T09:22:26",
- "tempoMaximoPorPrefeitura": 600,
+ "geradoEm": "2026-12-15T11:31:26",
+ "tempoMaximoPorPrefeitura": 180,
  "prefeituras": {
   "bataguassu": {
    "cidade": "Bataguassu",
@@ -261,17 +261,17 @@
   "aparecida-do-taboado": {
    "cidade": "Aparecida do Taboado",
    "sistema": "Fiorilli SCPI",
-   "ultimaTentativa": "2026-12-15T00:37:34",
+   "ultimaTentativa": "2026-12-15T11:31:26",
    "status": "ok",
    "empenhos": 3493,
    "diarias": 229,
-   "mesesFolha": 0,
+   "mesesFolha": 11,
    "naoVerificado": [
     "folha"
    ],
    "avisos": [],
-   "segundos": 583.8,
-   "ultimaColetaOk": "2026-12-15T00:37:34",
+   "segundos": 127.1,
+   "ultimaColetaOk": "2026-12-15T11:31:26",
    "situacao": "no_ar",
    "semRespostaDesde": null
   },
@@ -1169,6 +1169,24 @@
    ],
    "segundos": 164.6,
    "ultimaColetaOk": "2026-12-15T09:22:26",
+   "situacao": "no_ar",
+   "semRespostaDesde": null
+  },
+  "sonora": {
+   "cidade": "Sonora",
+   "sistema": "Fiorilli SCPI",
+   "ultimaTentativa": "2026-12-15T11:26:22",
+   "status": "ok",
+   "empenhos": 3330,
+   "diarias": 403,
+   "mesesFolha": 11,
+   "naoVerificado": [
+    "folha",
+    "prefeitoVice"
+   ],
+   "avisos": [],
+   "segundos": 130.1,
+   "ultimaColetaOk": "2026-12-15T11:26:22",
    "situacao": "no_ar",
    "semRespostaDesde": null
   }

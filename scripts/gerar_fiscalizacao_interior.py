@@ -58,9 +58,10 @@ def folha():
         pm = (d.get("folha") or {}).get("porMes") or {}
         if not pm:
             continue
-        mes = max(pm); v = pm[mes]
-        if (v.get("servidores") or 0) >= 50:  # abaixo disso a folha coletada é parcial (ex.: Jardim, 7)
-            linhas.append({"cidade": d["cidade"], "mes": mes, "servidores": v["servidores"],
+        completos = [m for m in pm if (pm[m].get("servidores") or 0) >= 50]
+        if completos:  # mês mais recente completo; mês parcial posterior não apaga a folha
+            mes = max(completos); v = pm[mes]
+            linhas.append({"cidade": d["cidade"], "mes": mes, "mesParcialPosterior": max(pm) if max(pm) > mes else None, "servidores": v["servidores"],
                            "proventos": round(v.get("proventos") or 0, 2),
                            "media": round((v.get("proventos") or 0) / v["servidores"], 2)})
     linhas.sort(key=lambda x: -x["media"])
