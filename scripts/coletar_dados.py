@@ -2277,6 +2277,16 @@ FIORILLI_CAMARAS = [
     {"cidade": "Dois Irmãos do Buriti", "urlBase": "http://177.85.177.163:8079/transparenciacm", "empresa": "12", "paramAno": "Ano",
      "temServidores": True, "portalOficial": "https://www.camaradoisirmaosdoburiti.ms.gov.br/",
      "confirmado": "CÂMARA MUNICIPAL DE DOIS IRMÃOS DO BURITI (nome da entidade nos registros, Empresa=12; link SIAFIC do portal Quality)"},
+    # 15/12/2026 (plano item 1) — site oficial da Câmara de Sete Quedas linka o Fiorilli
+    # pmsetequedas.../transparenciaCM; Empresa=8 CONFIRMADA pelo nome nos registros (218 empenhos em 2026).
+    {"cidade": "Sete Quedas", "urlBase": "https://pmsetequedas.rcmsuporte.com.br:8079/TransparenciaCM", "empresa": "8", "paramAno": "Ano",
+     "temServidores": True, "portalOficial": "https://www.camarasetequedas.ms.gov.br/",
+     "confirmado": "CÂMARA MUNICIPAL DE SETE QUEDAS (nome da entidade nos registros, Empresa=8)"},
+    # 15/12/2026 (plano item 1) — site oficial linka o Fiorilli em IP próprio; Empresa=9
+    # CONFIRMADA pelo nome nos registros (1.318 empenhos em 2026).
+    {"cidade": "Nova Alvorada do Sul", "urlBase": "http://138.255.112.243:8079/transparenciacm", "empresa": "9", "paramAno": "Ano",
+     "temServidores": True, "portalOficial": "https://www.camaranovaalvoradadosul.ms.gov.br/",
+     "confirmado": "CAMARA MUNICIPAL DE NOVA ALVORADA DO SUL (nome da entidade nos registros, Empresa=9)"},
 ]
 
 # Câmaras Fiorilli encontradas mas FORA DO AR no diagnóstico de 02/12/2026: o robô só testa se o portal voltou
