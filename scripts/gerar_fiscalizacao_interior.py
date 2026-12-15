@@ -255,7 +255,8 @@ def limites_prefeitura():
         mn = v.get("minimos") or {}
         if mn.get("saude") is not None:
             minimos.append({"cidade": v["cidade"], "saude": mn["saude"], "educacao": mn.get("educacao"),
-                            "fundeb": mn.get("fundeb"), "ano": mn["ano"], "bimestre": mn["bimestre"]})
+                            "fundeb": mn.get("fundeb"), "ano": mn["ano"], "bimestre": mn["bimestre"],
+                            "entregaAtrasada": mn.get("entregaAtrasada")})
         dv = v.get("endividamento") or {}
         if dv.get("dcl") is not None:
             divida.append({"cidade": v["cidade"], "dcl": dv["dcl"], "percentualRCL": dv.get("percentualRCL"),
@@ -268,7 +269,10 @@ def limites_prefeitura():
         "porCidade": sorted(minimos, key=lambda x: x["saude"]),
         "nota": "Percentual aplicado até o bimestre declarado, do RREO-Anexo 14 que a prefeitura enviou ao Tesouro. "
                 "O mínimo é anual: bimestre intermediário abaixo do mínimo é sinal de atenção, o fechamento é o "
-                "6º bimestre. Município pequeno só publica esse anexo no fechamento do semestre."}
+                "6º bimestre. Município pequeno só publica esse anexo no fechamento do semestre. "
+                + ("Sinal de atenção, entrega atrasada ao Tesouro: " + "; ".join(
+                    f"{v['cidade']} (última entrega {v['ano']})" for v in minimos if v.get("entregaAtrasada")) + "."
+                   if any(v.get("entregaAtrasada") for v in minimos) else "")}
     saida["endividamento"] = {
         "cidades": len(divida), "limite": 120,
         "acimaDoLimite": [v for v in divida if (v["percentualRCL"] or 0) > 120],
@@ -279,16 +283,81 @@ def limites_prefeitura():
 
 
 def emendas():
-    # Item 9: emenda até o município (CGU). A ponta — empresa executora e obra —
-    # não vem na base da CGU nem é ligada pelo portal municipal: não verificado.
+    # Item 9: emenda até o município (CGU) e, onde o portal municipal cita a
+    # emenda na descrição do empenho, até a ponta. Vínculo só quando a fonte
+    # declara; o resto é compatibilidade/não verificado, nunca ligação inventada.
     d = json.load(open(RAIZ / "dados/emendas_municipios.json"))
     ms = sorted(d.get("municipios") or [], key=lambda m: -(m.get("total") or 0))[:20]
+    codigos = {p.get("emenda"): p for p in d.get("pagamentosMS") or []}
+    pat = re.compile(r"\bEMENDA\b", re.I)
+    por_cidade, exemplos, total_emp, total_val, com_codigo = collections.Counter(), [], 0, 0.0, 0
+    for pref in prefeituras():
+        for e in (pref.get("despesas") or {}).get("lista") or []:
+            desc = str(e.get("descricao") or "")
+            if not pat.search(desc):
+                continue
+            total_emp += 1
+            total_val += e.get("empenhado") or 0
+            por_cidade[pref["cidade"]] += e.get("empenhado") or 0
+            cod = [c for c in re.findall(r"\d{12}", desc) if c in codigos]
+            if cod:
+                com_codigo += 1
+                if len(exemplos) < 20:
+                    doc = re.sub(r"\D", "", str(e.get("documento") or e.get("cnpj") or ""))
+                    exemplos.append({"cidade": pref["cidade"], "emenda": cod[0],
+                                     "autor": codigos[cod[0]].get("autor"),
+                                     "fornecedor": e.get("fornecedor") if len(doc) == 14 else "pessoa física",
+                                     "empenhado": e.get("empenhado"), "pago": e.get("pago"),
+                                     "descricao": desc[:200]})
+    fundo = sum(p.get("valor") or 0 for p in d.get("pagamentosMS") or []
+                if "FUNDO" in (p.get("favorecido") or ""))
     return {"ano": d.get("ano"), "totalMS": d.get("totalMS"),
             "porMunicipio": [{"cidade": m["municipio"], "total": m.get("total"),
                               "maiorAutor": (m.get("autores") or [{}])[0].get("autor")} for m in ms],
-            "nota": "Valor pago de emenda parlamentar por município, da base da CGU. Qual empresa executou e "
-                    "qual obra foi entregue: não verificado — a base federal não traz a ponta e o portal "
-                    "municipal não liga o empenho à emenda."}
+            "ponta": {"empenhosCitamEmenda": total_emp, "empenhado": round(total_val, 2),
+                      "comCodigoDaEmenda": com_codigo,
+                      "porCidade": [{"cidade": c, "empenhado": round(v, 2)}
+                                    for c, v in por_cidade.most_common(20)],
+                      "exemplosComCodigo": exemplos,
+                      "pagoAFundos": round(fundo, 2)},
+            "nota": "Valor pago de emenda parlamentar por município, da base da CGU. A ponta só fecha onde o "
+                    "portal municipal cita a emenda na descrição do empenho — e com código da emenda em "
+                    "poucos casos. A maior parte do dinheiro vai para fundos municipais, cujos empenhos não "
+                    "estão na coleta da entidade principal: empresa executora e obra entregue ficam não "
+                    "verificado nesses casos, com o motivo. Empenho que cita emenda sem código é "
+                    "compatível, não vínculo provado."}
+
+
+def licitacoes():
+    # Licitações/contratos do interior pelo PNCP (campo próprio, sem duplicar
+    # contrato): quantos contratos cada prefeitura/câmara declarou, valor e
+    # quem não declarou nenhum — ausência no PNCP é sinal de atenção, não prova
+    # de que não houve licitação.
+    try:
+        d = json.load(open(RAIZ / "dados/pncp_entes.json"))
+    except Exception:
+        return {}
+    linhas, sem = [], []
+    for ibge, m in sorted((d.get("municipios") or {}).items()):
+        if not str(ibge).startswith("50"):
+            continue
+        for ente, rotulo in (("prefeitura", "Prefeitura"), ("camara", "Câmara")):
+            v = m.get(ente) or {}
+            cs = v.get("contratos") or []
+            if cs:
+                linhas.append({"cidade": m.get("cidade"), "ente": rotulo, "contratos": len(cs),
+                               "valor": round(sum(c.get("valor") or 0 for c in cs), 2),
+                               "coletaCompleta": bool(v.get("coletaCompleta"))})
+            elif v.get("totalContratos") is not None:
+                sem.append({"cidade": m.get("cidade"), "ente": rotulo,
+                            "coletaCompleta": bool(v.get("coletaCompleta"))})
+    linhas.sort(key=lambda x: -x["valor"])
+    return {"desde": d.get("desde"), "porEnte": linhas[:40], "semContratoDeclarado": sem,
+            "totalContratos": sum(x["contratos"] for x in linhas),
+            "nota": "Contratos declarados no PNCP desde a data indicada, por prefeitura e câmara. "
+                    "Licitação em si (edital, participantes, ata) não é coletada separadamente nos "
+                    "portais do interior: não verificado. Ente sem contrato declarado no PNCP é sinal "
+                    "de atenção — pode ser coleta incompleta do rodízio, declarado na tabela."}
 
 
 def mudancas():
@@ -337,7 +406,7 @@ def mudancas():
 
 
 def main():
-    saida = {"geradoEm": str(hoje()), "obras": obras(), "folha": folha(), "empresas": empresas(), "precos": precos(), "limitesPrefeitura": limites_prefeitura(), "emendas": emendas(), "mudancas": mudancas()}
+    saida = {"geradoEm": str(hoje()), "obras": obras(), "folha": folha(), "empresas": empresas(), "precos": precos(), "limitesPrefeitura": limites_prefeitura(), "emendas": emendas(), "licitacoes": licitacoes(), "mudancas": mudancas()}
     (RAIZ / "dados/fiscalizacao_interior.json").write_text(json.dumps(saida, ensure_ascii=False))
     print("✅ fiscalizacao_interior.json", saida["obras"]["totalPago"])
 

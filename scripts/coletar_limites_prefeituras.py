@@ -93,12 +93,16 @@ def coletar():
         if not ibge.startswith("50"):
             reg["naoVerificado"] = "fora de MS"
             return ibge, reg
-        a14 = anexo14(ibge, ano) or anexo14(ibge, ano - 1)
+        a14 = anexo14(ibge, ano) or anexo14(ibge, ano - 1) or anexo14(ibge, ano - 2) or anexo14(ibge, ano - 3)
         if a14:
             reg["minimos"] = a14
+            if a14["ano"] < ano - 1:
+                reg["minimos"]["entregaAtrasada"] = (
+                    f"sinal de atenção: última entrega do RREO-Anexo 14 é de {a14['ano']}; "
+                    f"sem entrega de {ano - 1} nem de {ano} até esta coleta")
         else:
             reg["minimosNaoVerificado"] = ("não verificado: a prefeitura não entregou o RREO-Anexo 14 "
-                                           f"de {ano - 1} nem de {ano} ao SICONFI até esta coleta")
+                                           f"de {ano - 3} a {ano} ao SICONFI até esta coleta")
         div = endividamento(ibge, ano) or endividamento(ibge, ano - 1)
         if div:
             reg["endividamento"] = div

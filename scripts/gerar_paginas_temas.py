@@ -1191,6 +1191,30 @@ def tema_fiscalizacao_interior():
             [f"<tr><td>{e(v['cidade'])}</td><td class='num'>{brl(v.get('total') or 0)}</td>"
              f"<td>{e(v.get('maiorAutor') or '')}</td></tr>" for v in em9["porMunicipio"]])
         corpo += f"<p class='aviso'>{e(em9.get('nota',''))}</p>"
+    po = em9.get("ponta") or {}
+    if po.get("exemplosComCodigo"):
+        corpo += "<h2>Emenda até a ponta: empenho que cita o código da emenda</h2>" + tabela(
+            ["Município", "Emenda", "Autor", "Empresa", "#Empenhado", "#Pago"],
+            [f"<tr><td>{e(v['cidade'])}</td><td>{e(v['emenda'])}</td><td>{e(v.get('autor') or '')}</td>"
+             f"<td>{e(v.get('fornecedor') or '')}</td><td class='num'>{brl(v.get('empenhado') or 0)}</td>"
+             f"<td class='num'>{brl(v.get('pago') or 0)}</td></tr>" for v in po["exemplosComCodigo"]])
+        corpo += (f"<p class='aviso'>{po.get('empenhosCitamEmenda')} empenhos do interior citam emenda na "
+                  f"descrição ({brl(po.get('empenhado') or 0)} empenhados); só {po.get('comCodigoDaEmenda')} "
+                  f"trazem o código da emenda, que são os da tabela. {brl(po.get('pagoAFundos') or 0)} das "
+                  f"emendas foram pagos a fundos municipais, fora da coleta da entidade principal: ponta "
+                  f"não verificada nesses casos.</p>")
+    lc = d.get("licitacoes") or {}
+    if lc.get("porEnte"):
+        corpo += "<h2>Licitações e contratos declarados no PNCP</h2>" + tabela(
+            ["Município", "Órgão", "#Contratos declarados", "#Valor declarado", "Coleta completa"],
+            [f"<tr><td>{e(v['cidade'])}</td><td>{e(v['ente'])}</td><td class='num'>{v['contratos']}</td>"
+             f"<td class='num'>{brl(v['valor'])}</td><td>{'sim' if v['coletaCompleta'] else 'rodízio em andamento'}</td></tr>"
+             for v in lc["porEnte"]])
+        if lc.get("semContratoDeclarado"):
+            corpo += ("<p class='aviso'>Sem contrato declarado no PNCP nesta rodada: " +
+                      e(", ".join(f"{v['ente']} de {v['cidade']}" for v in lc["semContratoDeclarado"])) +
+                      " — sinal de atenção, pode ser rodízio incompleto.</p>")
+        corpo += f"<p class='aviso'>{e(lc.get('nota',''))}</p>"
     mu = d.get("mudancas") or {}
     if mu.get("portaisParados"):
         corpo += "<h2>Portal parado ou sem resposta</h2>" + tabela(
