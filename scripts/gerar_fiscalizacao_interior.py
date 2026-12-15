@@ -47,7 +47,7 @@ def folha():
         if not pm:
             continue
         mes = max(pm); v = pm[mes]
-        if v.get("servidores"):
+        if (v.get("servidores") or 0) >= 50:  # abaixo disso a folha coletada é parcial (ex.: Jardim, 7)
             linhas.append({"cidade": d["cidade"], "mes": mes, "servidores": v["servidores"],
                            "proventos": round(v.get("proventos") or 0, 2),
                            "media": round((v.get("proventos") or 0) / v["servidores"], 2)})
