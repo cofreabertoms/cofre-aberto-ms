@@ -444,6 +444,11 @@ jobs:
         continue-on-error: true   # opcional: estourar o tempo não derruba o job (o erro fica no log e no ICP)
         run: python3 -u scripts/coletar_shows.py || echo "⚠️ coletar_shows.py falhou — dados anteriores mantidos"
 
+      - name: Planos de contratações anuais dos órgãos de MS (PCA no PNCP, rodízio)
+        timeout-minutes: 15
+        continue-on-error: true
+        run: python3 -u scripts/coletar_pca_ms.py --minutos 10 || echo "⚠️ coletar_pca_ms.py falhou — dados anteriores mantidos"
+
       # Preços pagos desligado a pedido — para voltar, descomente:
       # - name: Preço unitário pago pelo mesmo item em órgãos de MS (PNCP)
       #   timeout-minutes: 17
@@ -470,6 +475,8 @@ jobs:
             dados/prefeitura_contratos.json
             dados/shows.json
             dados/shows_cache.json
+            dados/pca_ms.json
+            dados/pca_ms_cache.json
             dados/precos.json
             dados/precos_cache.json
             dados/alugueis.json
