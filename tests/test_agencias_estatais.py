@@ -68,7 +68,7 @@ checa(0 < i_gov < i_ag < i_pref, "menu lateral: Agências e estatais logo abaixo
 checa('id="tab-pg-agencias"' in painel and '[/^\\/agencias-e-estatais\\//, "pg-agencias"]' in painel, "aba e rota do painel")
 import mapa_site  # noqa: E402
 exe = dict((g, [n for n, _ in it]) for g, _, it in mapa_site.GRUPOS)["Executivo"]
-checa(exe[:2] == ["Governo MS", "Agências e estatais"], "mapa do rodapé: Agências e estatais depois de Governo MS")
+checa(exe[:3] == ["Governo MS", "Governo MS completo", "Agências e estatais"], "mapa do rodapé: Agências e estatais depois de Governo MS")
 site = (ROOT / ".github" / "site.txt").read_text(encoding="utf-8").split()
 pub = (ROOT / ".github" / "publicar.txt").read_text(encoding="utf-8").split()
 checa("agencias-e-estatais" in site, "site.txt publica a pasta")
