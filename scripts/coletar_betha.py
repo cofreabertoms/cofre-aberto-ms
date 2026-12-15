@@ -716,6 +716,10 @@ def coletar_camara(cfg):
             nao_verificado["verbaIndenizatoria"] = cvb.TEXTO_SEM
             nao_verificado["notasFiscais"] = "não verificado: " + cvb.TEXTO_NOTAS_SEM_VERBA
 
+    if not lista_ver:
+        nao_verificado["subsidio"] = ("não verificado: a folha publicada no portal não traz vereadores "
+                                      "separados nesta coleta, então o subsídio de cada vereador não "
+                                      "aparece; as despesas da câmara como instituição estão coletadas")
     cid_contr, _ = achar(cs, r"^contratos$", r"^relação dos contratos$")
     contr = contratos(b, cid_contr, principal, avisos)
     ant = anterior("camara", cidade)
