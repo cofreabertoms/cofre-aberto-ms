@@ -716,6 +716,12 @@ def coletar_camara(cfg):
             nao_verificado["verbaIndenizatoria"] = cvb.TEXTO_SEM
             nao_verificado["notasFiscais"] = "não verificado: " + cvb.TEXTO_NOTAS_SEM_VERBA
 
+    if not lista_ver and (anterior("camara", cidade).get("vereadores") or []):
+        # 14/12/2026 (Porto Murtinho): empenhos no Betha, folha/subsídio só no portal anterior
+        # (Quality) — mantém os vereadores já coletados, sem apagar o subsídio publicado.
+        lista_ver = anterior("camara", cidade)["vereadores"]
+        nao_verificado.pop("subsidio", None)
+        avisos.append("folha sem vereadores neste portal: lista e subsídio mantidos da coleta anterior")
     if not lista_ver:
         nao_verificado["subsidio"] = ("não verificado: a folha publicada no portal não traz vereadores "
                                       "separados nesta coleta, então o subsídio de cada vereador não "
