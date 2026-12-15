@@ -871,7 +871,9 @@ jobs:
         run: python3 scripts/gerar_alertas_contratos.py || echo "⚠️ gerar_alertas_contratos.py falhou — alertas anteriores mantidos"
 
       - name: Alertas de contrato do interior (critério objetivo, sinal de atenção)
-        run: python3 scripts/gerar_alertas_interior.py || echo "⚠️ gerar_alertas_interior.py falhou — alertas anteriores mantidos"
+        run: |
+          python3 scripts/gerar_alertas_interior.py || echo "⚠️ gerar_alertas_interior.py falhou — alertas anteriores mantidos"
+          python3 scripts/gerar_fiscalizacao_interior.py || echo "⚠️ gerar_fiscalizacao_interior.py falhou — dados anteriores mantidos"
 
       - name: Advocacia, consultoria e assessoria no interior
         run: python3 scripts/gerar_advocacia_consultoria.py || echo "⚠️ gerar_advocacia_consultoria.py falhou — dados anteriores mantidos"
