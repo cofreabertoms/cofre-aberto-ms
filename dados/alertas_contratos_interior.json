@@ -3,7 +3,7 @@
  "ano": 2026,
  "nota": "Sinais de atenção por critérios objetivos. Nenhum deles indica irregularidade.",
  "orgaosDetalhados": {
-  "prefeitura": 74,
+  "prefeitura": 75,
   "camara": 65
  },
  "criterios": {
@@ -18,11 +18,12 @@
   "a7": "3 ou mais empenhos do mesmo órgão ao mesmo fornecedor com dispensa ou inexigibilidade citada na descrição, somando R$ 50 mil ou mais pagos — citado na descrição, não é a modalidade oficial",
   "a8": "3 ou mais empenhos do mesmo órgão ao mesmo fornecedor em 30 dias, cada um entre R$ 5 mil e R$ 60 mil, somando R$ 100 mil ou mais empenhados — compra recorrente pode explicar",
   "a10": "empresa aberta há 12 meses ou menos na data do primeiro empenho do órgão, com R$ 100 mil ou mais pagos no ano — só entre os CNPJs já consultados na Receita Federal",
-  "a12": "descrição do empenho cita aditivo e percentual de 25% ou mais — percentual citado no texto, não conferido no contrato original"
+  "a12": "descrição do empenho cita aditivo e percentual de 25% ou mais — percentual citado no texto, não conferido no contrato original",
+  "a11": "sócio de empresa de natureza empresarial que recebeu R$ 50 mil ou mais pagos de um órgão do interior no ano e é servidor estadual ativo, confirmado por nome e 6 dígitos do CPF (folha do Estado × Receita Federal); nome publicado só neste bloco, por decisão do dono em 15/12/2026, sem CPF. Servidor municipal e doador de campanha municipal ficam não verificados até a coleta nominal e a de doadores do interior fecharem — homônimo sem confirmação não é caso"
  },
  "a1": {
-  "total": 2022,
-  "valor": 1704803819.99,
+  "total": 2036,
+  "valor": 1714153218.7,
   "itens": [
    {
     "ente": "prefeitura",
@@ -1293,9 +1294,9 @@
   ]
  },
  "a3prefeitura": {
-  "orgaos": 62,
-  "empenhos": 6983,
-  "pago": 247213617.33,
+  "orgaos": 63,
+  "empenhos": 7800,
+  "pago": 261732706.33,
   "itens": [
    {
     "cidade": "Três Lagoas",
@@ -1314,6 +1315,12 @@
     "slug": "inocencia",
     "empenhos": 355,
     "pago": 14838526.78
+   },
+   {
+    "cidade": "Corumbá",
+    "slug": "corumba",
+    "empenhos": 817,
+    "pago": 14519089.0
    },
    {
     "cidade": "Ponta Porã",
@@ -1672,9 +1679,9 @@
   ]
  },
  "a4": {
-  "orgaos": 99,
-  "empenhos": 3275,
-  "pago": 171760398.2,
+  "orgaos": 100,
+  "empenhos": 3367,
+  "pago": 181713992.07,
   "itens": [
    {
     "ente": "prefeitura",
@@ -1717,6 +1724,13 @@
     "slug": "brasilandia",
     "empenhos": 265,
     "pago": 10006444.95
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Corumbá",
+    "slug": "corumba",
+    "empenhos": 92,
+    "pago": 9953593.87
    },
    {
     "ente": "prefeitura",
@@ -2372,7 +2386,7 @@
   ]
  },
  "a5": {
-  "orgaos": 57,
+  "orgaos": 58,
   "itens": [
    {
     "ente": "camara",
@@ -2925,6 +2939,16 @@
     "percentual": 15.8
    },
    {
+    "ente": "prefeitura",
+    "cidade": "Corumbá",
+    "slug": "corumba",
+    "fornecedor": "ANDRE L. DOS SANTOS LTDA",
+    "cnpj": "08594032000174",
+    "pago": 25809153.51,
+    "totalRecorte": 163968799.34,
+    "percentual": 15.7
+   },
+   {
     "ente": "camara",
     "cidade": "Anaurilândia",
     "slug": "anaurilandia",
@@ -3071,7 +3095,7 @@
    {
     "fornecedor": "UNIAO DOS DIRIGENTES MUNICIPAIS DE EDUCACAO DE MS",
     "cnpj": "33793092000163",
-    "cidades": 48,
+    "cidades": 49,
     "listaCidades": [
      "Alcinópolis",
      "Anaurilândia",
@@ -3087,6 +3111,7 @@
      "Cassilândia",
      "Chapadão do Sul",
      "Coronel Sapucaia",
+     "Corumbá",
      "Costa Rica",
      "Coxim",
      "Douradina",
@@ -3233,7 +3258,7 @@
    {
     "fornecedor": "CONFAZ - M/MS",
     "cnpj": "10464578000152",
-    "cidades": 40,
+    "cidades": 41,
     "listaCidades": [
      "Alcinópolis",
      "Amambai",
@@ -3247,6 +3272,7 @@
      "Cassilândia",
      "Chapadão do Sul",
      "Coronel Sapucaia",
+     "Corumbá",
      "Costa Rica",
      "Dois Irmãos do Buriti",
      "Douradina",
@@ -3280,7 +3306,7 @@
    {
     "fornecedor": "GENTE SEGURADORA SA",
     "cnpj": "90180605000102",
-    "cidades": 37,
+    "cidades": 38,
     "listaCidades": [
      "Alcinópolis",
      "Amambai",
@@ -3294,6 +3320,7 @@
      "Cassilândia",
      "Chapadão do Sul",
      "Coronel Sapucaia",
+     "Corumbá",
      "Costa Rica",
      "Coxim",
      "Dois Irmãos do Buriti",
@@ -3319,6 +3346,51 @@
      "São Gabriel do Oeste",
      "Vicentina",
      "Água Clara"
+    ]
+   },
+   {
+    "fornecedor": "CAIXA ECONÔMICA FEDERAL",
+    "cnpj": "00360305000104",
+    "cidades": 38,
+    "listaCidades": [
+     "Alcinópolis",
+     "Anaurilândia",
+     "Antônio João",
+     "Aquidauana",
+     "Aral Moreira",
+     "Brasilândia",
+     "Camapuã",
+     "Cassilândia",
+     "Chapadão do Sul",
+     "Coronel Sapucaia",
+     "Corumbá",
+     "Costa Rica",
+     "Douradina",
+     "Eldorado",
+     "Figueirão",
+     "Glória de Dourados",
+     "Guia Lopes da Laguna",
+     "Iguatemi",
+     "Inocência",
+     "Itaporã",
+     "Ivinhema",
+     "Jaraguari",
+     "Jardim",
+     "Jateí",
+     "Ladário",
+     "Miranda",
+     "Naviraí",
+     "Paranaíba",
+     "Paranhos",
+     "Paraíso das Águas",
+     "Ribas do Rio Pardo",
+     "Rio Negro",
+     "Rochedo",
+     "Santa Rita do Pardo",
+     "Sete Quedas",
+     "Sidrolândia",
+     "Terenos",
+     "Três Lagoas"
     ]
    },
    {
@@ -3363,50 +3435,6 @@
      "Terenos",
      "Três Lagoas",
      "Água Clara"
-    ]
-   },
-   {
-    "fornecedor": "CAIXA ECONÔMICA FEDERAL",
-    "cnpj": "00360305000104",
-    "cidades": 37,
-    "listaCidades": [
-     "Alcinópolis",
-     "Anaurilândia",
-     "Antônio João",
-     "Aquidauana",
-     "Aral Moreira",
-     "Brasilândia",
-     "Camapuã",
-     "Cassilândia",
-     "Chapadão do Sul",
-     "Coronel Sapucaia",
-     "Costa Rica",
-     "Douradina",
-     "Eldorado",
-     "Figueirão",
-     "Glória de Dourados",
-     "Guia Lopes da Laguna",
-     "Iguatemi",
-     "Inocência",
-     "Itaporã",
-     "Ivinhema",
-     "Jaraguari",
-     "Jardim",
-     "Jateí",
-     "Ladário",
-     "Miranda",
-     "Naviraí",
-     "Paranaíba",
-     "Paranhos",
-     "Paraíso das Águas",
-     "Ribas do Rio Pardo",
-     "Rio Negro",
-     "Rochedo",
-     "Santa Rita do Pardo",
-     "Sete Quedas",
-     "Sidrolândia",
-     "Terenos",
-     "Três Lagoas"
     ]
    },
    {
@@ -3615,6 +3643,105 @@
     ]
    },
    {
+    "fornecedor": "CAIXA DE ASSISTENCIA DOS SERVIDORES DO ESTADO MS",
+    "cnpj": "04311093000126",
+    "cidades": 26,
+    "listaCidades": [
+     "Alcinópolis",
+     "Amambai",
+     "Bandeirantes",
+     "Bonito",
+     "Brasilândia",
+     "Camapuã",
+     "Chapadão do Sul",
+     "Corumbá",
+     "Costa Rica",
+     "Eldorado",
+     "Figueirão",
+     "Glória de Dourados",
+     "Iguatemi",
+     "Jaraguari",
+     "Jardim",
+     "Jateí",
+     "Ladário",
+     "Paraíso das Águas",
+     "Pedro Gomes",
+     "Ribas do Rio Pardo",
+     "Sete Quedas",
+     "Sidrolândia",
+     "Terenos",
+     "Três Lagoas",
+     "Vicentina",
+     "Água Clara"
+    ]
+   },
+   {
+    "fornecedor": "PORTO SEGURO COMPANHIA DE SEGUROS GERAIS",
+    "cnpj": "61198164000160",
+    "cidades": 26,
+    "listaCidades": [
+     "Alcinópolis",
+     "Amambai",
+     "Aparecida do Taboado",
+     "Aquidauana",
+     "Bonito",
+     "Brasilândia",
+     "Caracol",
+     "Cassilândia",
+     "Chapadão do Sul",
+     "Coronel Sapucaia",
+     "Corumbá",
+     "Eldorado",
+     "Iguatemi",
+     "Itaporã",
+     "Japorã",
+     "Jaraguari",
+     "Naviraí",
+     "Paranhos",
+     "Paraíso das Águas",
+     "Ponta Porã",
+     "Ribas do Rio Pardo",
+     "Santa Rita do Pardo",
+     "Selvíria",
+     "Sidrolândia",
+     "Três Lagoas",
+     "Água Clara"
+    ]
+   },
+   {
+    "fornecedor": "S.H. INFORMATICA LTDA",
+    "cnpj": "06048539000105",
+    "cidades": 26,
+    "listaCidades": [
+     "Alcinópolis",
+     "Aquidauana",
+     "Bandeirantes",
+     "Camapuã",
+     "Cassilândia",
+     "Corumbá",
+     "Costa Rica",
+     "Coxim",
+     "Douradina",
+     "Figueirão",
+     "Glória de Dourados",
+     "Guia Lopes da Laguna",
+     "Inocência",
+     "Itaporã",
+     "Ivinhema",
+     "Japorã",
+     "Jateí",
+     "Ladário",
+     "Naviraí",
+     "Nioaque",
+     "Nova Alvorada do Sul",
+     "Pedro Gomes",
+     "Ponta Porã",
+     "Ribas do Rio Pardo",
+     "Rio Negro",
+     "Três Lagoas"
+    ]
+   },
+   {
     "fornecedor": "SEFAZ - SECRETARIA DE ESTADO DE FAZENDA",
     "cnpj": "02935843000105",
     "cidades": 26,
@@ -3681,38 +3808,6 @@
     ]
    },
    {
-    "fornecedor": "CAIXA DE ASSISTENCIA DOS SERVIDORES DO ESTADO MS",
-    "cnpj": "04311093000126",
-    "cidades": 25,
-    "listaCidades": [
-     "Alcinópolis",
-     "Amambai",
-     "Bandeirantes",
-     "Bonito",
-     "Brasilândia",
-     "Camapuã",
-     "Chapadão do Sul",
-     "Costa Rica",
-     "Eldorado",
-     "Figueirão",
-     "Glória de Dourados",
-     "Iguatemi",
-     "Jaraguari",
-     "Jardim",
-     "Jateí",
-     "Ladário",
-     "Paraíso das Águas",
-     "Pedro Gomes",
-     "Ribas do Rio Pardo",
-     "Sete Quedas",
-     "Sidrolândia",
-     "Terenos",
-     "Três Lagoas",
-     "Vicentina",
-     "Água Clara"
-    ]
-   },
-   {
     "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
     "cnpj": "09179444000100",
     "cidades": 25,
@@ -3745,73 +3840,9 @@
     ]
    },
    {
-    "fornecedor": "PORTO SEGURO COMPANHIA DE SEGUROS GERAIS",
-    "cnpj": "61198164000160",
-    "cidades": 25,
-    "listaCidades": [
-     "Alcinópolis",
-     "Amambai",
-     "Aparecida do Taboado",
-     "Aquidauana",
-     "Bonito",
-     "Brasilândia",
-     "Caracol",
-     "Cassilândia",
-     "Chapadão do Sul",
-     "Coronel Sapucaia",
-     "Eldorado",
-     "Iguatemi",
-     "Itaporã",
-     "Japorã",
-     "Jaraguari",
-     "Naviraí",
-     "Paranhos",
-     "Paraíso das Águas",
-     "Ponta Porã",
-     "Ribas do Rio Pardo",
-     "Santa Rita do Pardo",
-     "Selvíria",
-     "Sidrolândia",
-     "Três Lagoas",
-     "Água Clara"
-    ]
-   },
-   {
-    "fornecedor": "S.H. INFORMATICA LTDA",
-    "cnpj": "06048539000105",
-    "cidades": 25,
-    "listaCidades": [
-     "Alcinópolis",
-     "Aquidauana",
-     "Bandeirantes",
-     "Camapuã",
-     "Cassilândia",
-     "Costa Rica",
-     "Coxim",
-     "Douradina",
-     "Figueirão",
-     "Glória de Dourados",
-     "Guia Lopes da Laguna",
-     "Inocência",
-     "Itaporã",
-     "Ivinhema",
-     "Japorã",
-     "Jateí",
-     "Ladário",
-     "Naviraí",
-     "Nioaque",
-     "Nova Alvorada do Sul",
-     "Pedro Gomes",
-     "Ponta Porã",
-     "Ribas do Rio Pardo",
-     "Rio Negro",
-     "Três Lagoas"
-    ]
-   },
-   {
     "fornecedor": "N & N COMERCIO DE PRODUTOS LTDA",
     "cnpj": "42351193000175",
-    "cidades": 24,
+    "cidades": 25,
     "listaCidades": [
      "Amambai",
      "Aquidauana",
@@ -3820,6 +3851,7 @@
      "Bonito",
      "Camapuã",
      "Chapadão do Sul",
+     "Corumbá",
      "Costa Rica",
      "Coxim",
      "Douradina",
@@ -3837,6 +3869,38 @@
      "Sidrolândia",
      "Terenos",
      "Água Clara"
+    ]
+   },
+   {
+    "fornecedor": "G & L INDUSTRIA E COMERCIO LTDA",
+    "cnpj": "01236234000103",
+    "cidades": 25,
+    "listaCidades": [
+     "Alcinópolis",
+     "Anaurilândia",
+     "Antônio João",
+     "Aparecida do Taboado",
+     "Aral Moreira",
+     "Bandeirantes",
+     "Bataguassu",
+     "Caracol",
+     "Cassilândia",
+     "Corumbá",
+     "Coxim",
+     "Figueirão",
+     "Japorã",
+     "Jardim",
+     "Jateí",
+     "Ladário",
+     "Nioaque",
+     "Nova Alvorada do Sul",
+     "Paraíso das Águas",
+     "Ponta Porã",
+     "Ribas do Rio Pardo",
+     "Sete Quedas",
+     "Sidrolândia",
+     "Terenos",
+     "Vicentina"
     ]
    },
    {
@@ -3902,37 +3966,6 @@
     ]
    },
    {
-    "fornecedor": "G & L INDUSTRIA E COMERCIO LTDA",
-    "cnpj": "01236234000103",
-    "cidades": 24,
-    "listaCidades": [
-     "Alcinópolis",
-     "Anaurilândia",
-     "Antônio João",
-     "Aparecida do Taboado",
-     "Aral Moreira",
-     "Bandeirantes",
-     "Bataguassu",
-     "Caracol",
-     "Cassilândia",
-     "Coxim",
-     "Figueirão",
-     "Japorã",
-     "Jardim",
-     "Jateí",
-     "Ladário",
-     "Nioaque",
-     "Nova Alvorada do Sul",
-     "Paraíso das Águas",
-     "Ponta Porã",
-     "Ribas do Rio Pardo",
-     "Sete Quedas",
-     "Sidrolândia",
-     "Terenos",
-     "Vicentina"
-    ]
-   },
-   {
     "fornecedor": "EFFICIENCE EVENTOS CORPORATIVOS LTDA",
     "cnpj": "57725821000102",
     "cidades": 24,
@@ -3961,6 +3994,36 @@
      "Rio Negro",
      "Sete Quedas",
      "São Gabriel do Oeste"
+    ]
+   },
+   {
+    "fornecedor": "ESCRITORIO CENTRAL DE ARRECADACAO E DISTRIBUICAO E",
+    "cnpj": "00474973000162",
+    "cidades": 23,
+    "listaCidades": [
+     "Anaurilândia",
+     "Aparecida do Taboado",
+     "Aral Moreira",
+     "Bandeirantes",
+     "Caracol",
+     "Cassilândia",
+     "Chapadão do Sul",
+     "Corumbá",
+     "Eldorado",
+     "Figueirão",
+     "Iguatemi",
+     "Inocência",
+     "Itaporã",
+     "Ivinhema",
+     "Jardim",
+     "Jateí",
+     "Nova Alvorada do Sul",
+     "Paranaíba",
+     "Paraíso das Águas",
+     "Ponta Porã",
+     "Sete Quedas",
+     "Três Lagoas",
+     "Água Clara"
     ]
    },
    {
@@ -3994,31 +4057,31 @@
     ]
    },
    {
-    "fornecedor": "ESCRITORIO CENTRAL DE ARRECADACAO E DISTRIBUICAO E",
-    "cnpj": "00474973000162",
+    "fornecedor": "IMPRENSA NACIONAL",
+    "cnpj": "04196645000100",
     "cidades": 22,
     "listaCidades": [
-     "Anaurilândia",
-     "Aparecida do Taboado",
-     "Aral Moreira",
-     "Bandeirantes",
-     "Caracol",
-     "Cassilândia",
+     "Alcinópolis",
+     "Camapuã",
      "Chapadão do Sul",
-     "Eldorado",
-     "Figueirão",
+     "Corguinho",
+     "Corumbá",
+     "Coxim",
+     "Douradina",
+     "Glória de Dourados",
      "Iguatemi",
      "Inocência",
      "Itaporã",
-     "Ivinhema",
+     "Japorã",
+     "Jaraguari",
      "Jardim",
-     "Jateí",
-     "Nova Alvorada do Sul",
-     "Paranaíba",
+     "Miranda",
+     "Naviraí",
+     "Nioaque",
      "Paraíso das Águas",
-     "Ponta Porã",
+     "Ribas do Rio Pardo",
      "Sete Quedas",
-     "Três Lagoas",
+     "Terenos",
      "Água Clara"
     ]
    },
@@ -4079,41 +4142,13 @@
      "Três Lagoas",
      "Vicentina"
     ]
-   },
-   {
-    "fornecedor": "IMPRENSA NACIONAL",
-    "cnpj": "04196645000100",
-    "cidades": 21,
-    "listaCidades": [
-     "Alcinópolis",
-     "Camapuã",
-     "Chapadão do Sul",
-     "Corguinho",
-     "Coxim",
-     "Douradina",
-     "Glória de Dourados",
-     "Iguatemi",
-     "Inocência",
-     "Itaporã",
-     "Japorã",
-     "Jaraguari",
-     "Jardim",
-     "Miranda",
-     "Naviraí",
-     "Nioaque",
-     "Paraíso das Águas",
-     "Ribas do Rio Pardo",
-     "Sete Quedas",
-     "Terenos",
-     "Água Clara"
-    ]
    }
   ],
-  "totalRecorrentes": 531
+  "totalRecorrentes": 547
  },
  "a6": {
-  "total": 611,
-  "empenhado": 320153623.38,
+  "total": 640,
+  "empenhado": 331872473.41,
   "itens": [
    {
     "ente": "prefeitura",
@@ -4194,6 +4229,16 @@
     "fornecedor": "RBN CONSTRUCAO CIVIL LTDA",
     "empenhado": 3980000.0,
     "descricao": "Pedido gerado a partir do resultado da Licitação: 000058/26 - Ano Mod.: 2026 - Modalidade: CONCORRÊNCIA ELETRÔNICA - Nº Mod.: 3 - Mod. Formatada: 3 - Contratação de Empresa Especia"
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Corumbá",
+    "slug": "corumba",
+    "data": "2026-06-03",
+    "empenho": "1",
+    "fornecedor": "EQUIPE ENGENHARIA LTDA",
+    "empenhado": 3500000.0,
+    "descricao": "Pedido gerado a partir do resultado da Licitação: 015227/25 - Ano Mod.: 2025 - Modalidade: CONCORRÊNCIA ELETRÔNICA - Nº Mod.: 3 - Mod. Formatada: 3 - CONTRATAÇÃO DE EMPRESA ESPECIA"
    },
    {
     "ente": "prefeitura",
@@ -4627,6 +4672,16 @@
    },
    {
     "ente": "prefeitura",
+    "cidade": "Corumbá",
+    "slug": "corumba",
+    "data": "2026-01-23",
+    "empenho": "77",
+    "fornecedor": "INSS - INSTIT. NACIONAL DE SEGURO SOCIAL",
+    "empenhado": 1332000.0,
+    "descricao": "Pedido gerado a partir do resultado Solicitação: 00555/26\r\nREFERENTE A DESPESAS COM ESTIMATIVA DE 12 (DOZE) MESES COM PAGAMENTO DE PARCELAMENTO INSS N° •••."
+   },
+   {
+    "ente": "prefeitura",
     "cidade": "Sidrolândia",
     "slug": "sidrolandia",
     "data": "2026-01-22",
@@ -4693,26 +4748,6 @@
     "empenho": "1011",
     "fornecedor": "AR PAVIMENTACAO E SINALIZACAO LTDA",
     "empenhado": 1212000.0,
-    "descricao": ""
-   },
-   {
-    "ente": "prefeitura",
-    "cidade": "Ponta Porã",
-    "slug": "ponta-pora",
-    "data": "2026-01-16",
-    "empenho": "114",
-    "fornecedor": "INSTITUTO DE PREVIDENCIA DOS SERVIDORES MUNICIPAIS",
-    "empenhado": 1200000.0,
-    "descricao": "DESPESA REF. A ESTIMATIVA DE EMPENHO DO PARCELAMENTO DA DÍVIDA DE CONFISSÃO DE DÉBITOS PREVIDENCIARIOS, CONFORME TERMO DE ACORDO - TERMO DE PARCELAMENTO - CADPREV - 0287/2023 - EST"
-   },
-   {
-    "ente": "prefeitura",
-    "cidade": "Anaurilândia",
-    "slug": "anaurilandia",
-    "data": "2026-07-17",
-    "empenho": "1184",
-    "fornecedor": "NEXSOLAR SOLUCOES EM ENERGIA SOLAR LTDA",
-    "empenhado": 1188000.0,
     "descricao": ""
    }
   ]
@@ -4786,8 +4821,18 @@
   ]
  },
  "a2": {
-  "total": 309,
+  "total": 328,
   "itens": [
+   {
+    "ente": "prefeitura",
+    "cidade": "Corumbá",
+    "slug": "corumba",
+    "fornecedor": "ENERGISA MS - DISTRIBUIDORA ENERGIA S.A.",
+    "cnpj": "15413826000150",
+    "contratos": 1,
+    "totalContratos": 858669.96,
+    "pago": 8783344.06
+   },
    {
     "ente": "prefeitura",
     "cidade": "Chapadão do Sul",
@@ -4807,6 +4852,16 @@
     "contratos": 1,
     "totalContratos": 1104830.0,
     "pago": 5184537.88
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Corumbá",
+    "slug": "corumba",
+    "fornecedor": "S.H. INFORMÁTICA LTDA,",
+    "cnpj": "06048539000105",
+    "contratos": 12,
+    "totalContratos": 2178393.72,
+    "pago": 5948739.26
    },
    {
     "ente": "prefeitura",
@@ -4850,6 +4905,16 @@
    },
    {
     "ente": "prefeitura",
+    "cidade": "Corumbá",
+    "slug": "corumba",
+    "fornecedor": "SELBETTI TECNOLOGIA S.A.",
+    "cnpj": "83483230000186",
+    "contratos": 3,
+    "totalContratos": 33520.0,
+    "pago": 3018372.12
+   },
+   {
+    "ente": "prefeitura",
     "cidade": "Chapadão do Sul",
     "slug": "chapadao-do-sul",
     "fornecedor": "ECOBROOKS SOLUCOES SUSTENTAVEIS LTDA",
@@ -4880,6 +4945,16 @@
    },
    {
     "ente": "prefeitura",
+    "cidade": "Corumbá",
+    "slug": "corumba",
+    "fornecedor": "SANESUL-EMPRESA DE SANEAMENTO DE MS",
+    "cnpj": "03982931000120",
+    "contratos": 1,
+    "totalContratos": 68040.0,
+    "pago": 2229655.76
+   },
+   {
+    "ente": "prefeitura",
     "cidade": "Amambai",
     "slug": "amambai",
     "fornecedor": "TRANSPORTE COLETIVO CIDADE CREPÚSCULO EIRELI EPP",
@@ -4897,6 +4972,16 @@
     "contratos": 2,
     "totalContratos": 1199382.0,
     "pago": 3138015.66
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Corumbá",
+    "slug": "corumba",
+    "fornecedor": "FRV SOLUCOES AMBIENTAIS, SERVIÇOS DE ENGENHARIA E LOCAÇÕES DE ESTRUTURAS EIRELI ME",
+    "cnpj": "33278747000165",
+    "contratos": 3,
+    "totalContratos": 34207.8,
+    "pago": 1965077.56
    },
    {
     "ente": "prefeitura",
@@ -5140,6 +5225,16 @@
    },
    {
     "ente": "prefeitura",
+    "cidade": "Corumbá",
+    "slug": "corumba",
+    "fornecedor": "RCM INFORMATICA LTDA",
+    "cnpj": "10550745000188",
+    "contratos": 1,
+    "totalContratos": 1350000.0,
+    "pago": 2047500.0
+   },
+   {
+    "ente": "prefeitura",
     "cidade": "São Gabriel do Oeste",
     "slug": "sao-gabriel-do-oeste",
     "fornecedor": "BRUM SERVICOS EIRELI",
@@ -5157,6 +5252,16 @@
     "contratos": 3,
     "totalContratos": 1965351.0,
     "pago": 2647098.4
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Corumbá",
+    "slug": "corumba",
+    "fornecedor": "CAARAPO SEGURANÇA PRIVADA LTDA",
+    "cnpj": "51676926000132",
+    "contratos": 2,
+    "totalContratos": 52430.4,
+    "pago": 711426.1
    },
    {
     "ente": "prefeitura",
@@ -5317,83 +5422,13 @@
     "contratos": 1,
     "totalContratos": 0,
     "pago": 457876.0
-   },
-   {
-    "ente": "prefeitura",
-    "cidade": "Inocência",
-    "slug": "inocencia",
-    "fornecedor": "MARIA JOSE MACHADO DE PAULA",
-    "cnpj": "19630158000173",
-    "contratos": 3,
-    "totalContratos": 659120.39,
-    "pago": 1110827.72
-   },
-   {
-    "ente": "prefeitura",
-    "cidade": "Chapadão do Sul",
-    "slug": "chapadao-do-sul",
-    "fornecedor": "NOVO RUMO LOCAÇÃO DE MÁQUINAS LTDA",
-    "cnpj": "34458639000137",
-    "contratos": 1,
-    "totalContratos": 0,
-    "pago": 451531.22
-   },
-   {
-    "ente": "prefeitura",
-    "cidade": "Três Lagoas",
-    "slug": "tres-lagoas",
-    "fornecedor": "M. A. DE MOURA LTDA",
-    "cnpj": "54206088000121",
-    "contratos": 7,
-    "totalContratos": 334294.85,
-    "pago": 782834.82
-   },
-   {
-    "ente": "prefeitura",
-    "cidade": "Miranda",
-    "slug": "miranda",
-    "fornecedor": "R3GED GESTÃO DE DOCUMENTOS LTDA",
-    "cnpj": "21268622000175",
-    "contratos": 1,
-    "totalContratos": 0,
-    "pago": 434931.48
-   },
-   {
-    "ente": "prefeitura",
-    "cidade": "Três Lagoas",
-    "slug": "tres-lagoas",
-    "fornecedor": "INSTITUTO AVALIA DE INOVACAO EM AVALIACAO E SELECA",
-    "cnpj": "40417695000126",
-    "contratos": 1,
-    "totalContratos": 280000.0,
-    "pago": 711900.0
-   },
-   {
-    "ente": "prefeitura",
-    "cidade": "Alcinópolis",
-    "slug": "alcinopolis",
-    "fornecedor": "JANAINA MALAQUIAS DA SILVA LTDA",
-    "cnpj": "32391079000115",
-    "contratos": 3,
-    "totalContratos": 654626.8,
-    "pago": 1083865.8
-   },
-   {
-    "ente": "prefeitura",
-    "cidade": "Ivinhema",
-    "slug": "ivinhema",
-    "fornecedor": "B A MARQUES LTDA ME",
-    "cnpj": "15310799000190",
-    "contratos": 1,
-    "totalContratos": 880.0,
-    "pago": 422813.86
    }
   ],
   "ressalva": "O pago ao fornecedor pode incluir outros contratos e outros anos — não é o pago deste contrato. Este alerta só aparece onde a coleta de contratos do PNCP está completa e nunca deve ser lido sem esta ressalva."
  },
  "a7": {
-  "total": 304,
-  "valor": 122819382.29,
+  "total": 332,
+  "valor": 129393900.76,
   "itens": [
    {
     "ente": "prefeitura",
@@ -5586,6 +5621,15 @@
    },
    {
     "ente": "prefeitura",
+    "cidade": "Corumbá",
+    "slug": "corumba",
+    "fornecedor": "L DA C VAZ EIRELI",
+    "cnpj": "17640840000111",
+    "empenhos": 31,
+    "pago": 1266858.77
+   },
+   {
+    "ente": "prefeitura",
     "cidade": "Ponta Porã",
     "slug": "ponta-pora",
     "fornecedor": "CLIMOBILE – SAUDE E SEGURANCA DO TRABALHO LTDA",
@@ -5739,6 +5783,15 @@
    },
    {
     "ente": "prefeitura",
+    "cidade": "Corumbá",
+    "slug": "corumba",
+    "fornecedor": "COOPERATIVA DE PRODUCAO E CONSUMO FAMILIAR NOSSA T",
+    "cnpj": "05047086000121",
+    "empenhos": 7,
+    "pago": 709922.65
+   },
+   {
+    "ente": "prefeitura",
     "cidade": "Coxim",
     "slug": "coxim",
     "fornecedor": "D. DE OLIVEIRA LOCA.  E SERVIÇOS EIRELI",
@@ -5811,6 +5864,15 @@
    },
    {
     "ente": "prefeitura",
+    "cidade": "Corumbá",
+    "slug": "corumba",
+    "fornecedor": "CLINICA DE DIALISE RENAL MED LTDA",
+    "cnpj": "01739679000106",
+    "empenhos": 6,
+    "pago": 579195.0
+   },
+   {
+    "ente": "prefeitura",
     "cidade": "Ribas do Rio Pardo",
     "slug": "ribas-do-rio-pardo",
     "fornecedor": "CERRADO SUL TRANSPORTE E TURISMO LTDA",
@@ -5844,6 +5906,15 @@
     "cnpj": "05443806000178",
     "empenhos": 3,
     "pago": 491838.5
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Corumbá",
+    "slug": "corumba",
+    "fornecedor": "EI SOLUCOES INTELIGENTES - CONSULTORIA",
+    "cnpj": "11626937000193",
+    "empenhos": 3,
+    "pago": 488880.0
    },
    {
     "ente": "prefeitura",
@@ -5898,49 +5969,23 @@
     "cnpj": "07530947000153",
     "empenhos": 15,
     "pago": 456365.96
-   },
-   {
-    "ente": "prefeitura",
-    "cidade": "Três Lagoas",
-    "slug": "tres-lagoas",
-    "fornecedor": "MKJ - ASSESSORIA CONTÁBIL LTDA",
-    "cnpj": "18180813000176",
-    "empenhos": 3,
-    "pago": 452500.0
-   },
-   {
-    "ente": "prefeitura",
-    "cidade": "Jardim",
-    "slug": "jardim",
-    "fornecedor": "LUIZ CLAUDIO NETO PALERMO SOCIEDADE INDIVIDUAL DE",
-    "cnpj": "32421031000102",
-    "empenhos": 5,
-    "pago": 449806.08
-   },
-   {
-    "ente": "prefeitura",
-    "cidade": "Dois Irmãos do Buriti",
-    "slug": "dois-irmaos-do-buriti",
-    "fornecedor": "LUCIANE LOPES DA SILVA",
-    "cnpj": "09440855000108",
-    "empenhos": 81,
-    "pago": 431653.98
-   },
-   {
-    "ente": "prefeitura",
-    "cidade": "Ponta Porã",
-    "slug": "ponta-pora",
-    "fornecedor": "HORIZON EDITORIAL LTDA",
-    "cnpj": "19357288000184",
-    "empenhos": 3,
-    "pago": 427997.5
    }
   ]
  },
  "a8": {
-  "total": 647,
-  "valor": 152098325.54,
+  "total": 691,
+  "valor": 166968289.35,
   "itens": [
+   {
+    "ente": "prefeitura",
+    "cidade": "Corumbá",
+    "slug": "corumba",
+    "fornecedor": "MUNICIPIO DE CORUMBA",
+    "cnpj": "03330461000110",
+    "empenhos": 237,
+    "empenhado": 5225673.21,
+    "janelaInicio": "2026-01-27"
+   },
    {
     "ente": "prefeitura",
     "cidade": "Paranaíba",
@@ -6223,6 +6268,16 @@
    },
    {
     "ente": "prefeitura",
+    "cidade": "Corumbá",
+    "slug": "corumba",
+    "fornecedor": "S.H. INFORMATICA LTDA",
+    "cnpj": "06048539000105",
+    "empenhos": 26,
+    "empenhado": 689461.83,
+    "janelaInicio": "2026-01-05"
+   },
+   {
+    "ente": "prefeitura",
     "cidade": "Bandeirantes",
     "slug": "bandeirantes",
     "fornecedor": "FOLHA DE PAGAMENTO SECRETARIA MUNICIPAL DE ESPORTE E CULTURA",
@@ -6260,6 +6315,16 @@
     "empenhos": 16,
     "empenhado": 640000.0,
     "janelaInicio": "2026-05-06"
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Corumbá",
+    "slug": "corumba",
+    "fornecedor": "FUNPREV",
+    "cnpj": "04727444000184",
+    "empenhos": 26,
+    "empenhado": 630241.04,
+    "janelaInicio": "2026-09-29"
    },
    {
     "ente": "prefeitura",
@@ -6403,6 +6468,16 @@
    },
    {
     "ente": "prefeitura",
+    "cidade": "Corumbá",
+    "slug": "corumba",
+    "fornecedor": "ENERGISA MS - DISTRIBUIDORA ENERGIA S.A.",
+    "cnpj": "15413826000150",
+    "empenhos": 21,
+    "empenhado": 484465.93,
+    "janelaInicio": "2026-01-05"
+   },
+   {
+    "ente": "prefeitura",
     "cidade": "Terenos",
     "slug": "terenos",
     "fornecedor": "INSTITUTO DE APOSENTADORIA E PENSÕES DOS SERVIDORES MUNICIPAIS DE TERENOS",
@@ -6473,6 +6548,16 @@
    },
    {
     "ente": "prefeitura",
+    "cidade": "Corumbá",
+    "slug": "corumba",
+    "fornecedor": "ASSOCIACAO DE PAIS E AMIGOS DOS EXCEPCIONAIS DE CO",
+    "cnpj": "03030798000102",
+    "empenhos": 11,
+    "empenhado": 447871.74,
+    "janelaInicio": "2026-11-25"
+   },
+   {
+    "ente": "prefeitura",
     "cidade": "Brasilândia",
     "slug": "brasilandia",
     "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
@@ -6483,63 +6568,13 @@
    },
    {
     "ente": "prefeitura",
-    "cidade": "Rochedo",
-    "slug": "rochedo",
-    "fornecedor": "SERVIDORES DIVERSOS - SECRETARIA DE ADMINISTRAÇÃO E FINANÇAS",
-    "cnpj": "03501566000195",
-    "empenhos": 23,
-    "empenhado": 440330.26,
-    "janelaInicio": "2026-01-28"
-   },
-   {
-    "ente": "prefeitura",
-    "cidade": "Chapadão do Sul",
-    "slug": "chapadao-do-sul",
-    "fornecedor": "MUNICIPIO DE CHAPADAO DO SUL",
-    "cnpj": "24651200000172",
-    "empenhos": 19,
-    "empenhado": 431240.98,
-    "janelaInicio": "2026-04-27"
-   },
-   {
-    "ente": "prefeitura",
-    "cidade": "Santa Rita do Pardo",
-    "slug": "santa-rita-do-pardo",
-    "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
-    "cnpj": "09179444000100",
-    "empenhos": 17,
-    "empenhado": 427043.47,
-    "janelaInicio": "2026-11-10"
-   },
-   {
-    "ente": "prefeitura",
-    "cidade": "Bela Vista",
-    "slug": "bela-vista",
-    "fornecedor": "PANTANAL GESTAO E TECNOLOGIA LTDA",
-    "cnpj": "18009871000131",
-    "empenhos": 15,
-    "empenhado": 424079.34,
-    "janelaInicio": "2026-01-12"
-   },
-   {
-    "ente": "prefeitura",
-    "cidade": "Ponta Porã",
-    "slug": "ponta-pora",
-    "fornecedor": "L R S DISTRIBUIDORA DE ALIMENTOS LTDA",
-    "cnpj": "18933268000141",
-    "empenhos": 10,
-    "empenhado": 421446.71,
-    "janelaInicio": "2026-04-14"
-   },
-   {
-    "ente": "prefeitura",
-    "cidade": "Bandeirantes",
-    "slug": "bandeirantes",
-    "fornecedor": "INSTITUTO NACIONAL DO SEGURO SOCIAL - INSS",
-    "cnpj": "29979036000140",
-    "empenhos": 27,
-    "empenhado": 417028.22,
-    "janelaInicio": "2026-10-27"
+    "cidade": "Corumbá",
+    "slug": "corumba",
+    "fornecedor": "L DA C VAZ EIRELI",
+    "cnpj": "17640840000111",
+    "empenhos": 18,
+    "empenhado": 445720.98,
+    "janelaInicio": "2026-02-06"
    }
   ]
  },
@@ -6673,6 +6708,182 @@
     "percentual": 25.0,
     "empenhado": 471256.5,
     "descricao": "Pedido ADITIVO 25% ( COMBUSTÍVEL)  gerado a partir do resultado da Licitação: 001591/23 - Ano Mod.: 2023 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 5 - Mod. Formatada: 5 - Registro"
+   }
+  ]
+ },
+ "a11": {
+  "total": 12,
+  "valor": 2607309.38,
+  "mesFolhaEstado": "11/2026",
+  "naoVerificado": "servidor municipal: a folha nominal do interior ainda não é cruzada (só totais são gravados); doador de campanha municipal: a coleta de doadores de prefeito/vereador do interior entrou na rotina em 15/12/2026 e o cruzamento confirmado (nome + 6 dígitos do CPF) começa quando ela fechar. Homônimo sem confirmação não é publicado.",
+  "itens": [
+   {
+    "ente": "prefeitura",
+    "cidade": "Sidrolândia",
+    "slug": "sidrolandia",
+    "fornecedor": "SUPORTECH COMERCIO E SERVICOS LTDA",
+    "cnpj": "34249964000190",
+    "pago": 682950.98,
+    "empenhos": 143,
+    "socioServidor": "Simone Franco Ricardo",
+    "cargoServidor": "Agente de ações de trabalho",
+    "orgaoServidor": "FUNDACAO DO TRABALHO DE MATO GROSSO DO SUL",
+    "qualificacao": "Sócio",
+    "confirmacao": "confirmado por nome e 6 dígitos do CPF (folha do Estado × Receita Federal)"
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Dois Irmãos do Buriti",
+    "slug": "dois-irmaos-do-buriti",
+    "fornecedor": "SUPORTECH COMERCIO E SERVICOS LTDA",
+    "cnpj": "34249964000190",
+    "pago": 414645.41,
+    "empenhos": 58,
+    "socioServidor": "Simone Franco Ricardo",
+    "cargoServidor": "Agente de ações de trabalho",
+    "orgaoServidor": "FUNDACAO DO TRABALHO DE MATO GROSSO DO SUL",
+    "qualificacao": "Sócio",
+    "confirmacao": "confirmado por nome e 6 dígitos do CPF (folha do Estado × Receita Federal)"
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Nova Alvorada do Sul",
+    "slug": "nova-alvorada-do-sul",
+    "fornecedor": "SUPORTECH COMERCIO E SERVICOS LTDA",
+    "cnpj": "34249964000190",
+    "pago": 260513.92,
+    "empenhos": 28,
+    "socioServidor": "Simone Franco Ricardo",
+    "cargoServidor": "Agente de ações de trabalho",
+    "orgaoServidor": "FUNDACAO DO TRABALHO DE MATO GROSSO DO SUL",
+    "qualificacao": "Sócio",
+    "confirmacao": "confirmado por nome e 6 dígitos do CPF (folha do Estado × Receita Federal)"
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Ribas do Rio Pardo",
+    "slug": "ribas-do-rio-pardo",
+    "fornecedor": "SUPORTECH COMERCIO E SERVICOS LTDA",
+    "cnpj": "34249964000190",
+    "pago": 181602.97,
+    "empenhos": 52,
+    "socioServidor": "Simone Franco Ricardo",
+    "cargoServidor": "Agente de ações de trabalho",
+    "orgaoServidor": "FUNDACAO DO TRABALHO DE MATO GROSSO DO SUL",
+    "qualificacao": "Sócio",
+    "confirmacao": "confirmado por nome e 6 dígitos do CPF (folha do Estado × Receita Federal)"
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Bataguassu",
+    "slug": "bataguassu",
+    "fornecedor": "SOUZA, FERREIRA E NOVAES SOCIEDADE DE ADVOGADOS",
+    "cnpj": "13333277000188",
+    "pago": 171000.0,
+    "empenhos": 1,
+    "socioServidor": "Bruno Oliveira Pinheiro",
+    "cargoServidor": "Conselheiro",
+    "orgaoServidor": "SECRETARIA DE ESTADO DE FAZENDA",
+    "qualificacao": "Sócio sem Capital",
+    "confirmacao": "confirmado por nome e 6 dígitos do CPF (folha do Estado × Receita Federal)"
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Aparecida do Taboado",
+    "slug": "aparecida-do-taboado",
+    "fornecedor": "SOUZA, FERREIRA, MATTOS & NOVAES SOCIEDADE DE ADVO",
+    "cnpj": "13333277000188",
+    "pago": 160017.6,
+    "empenhos": 4,
+    "socioServidor": "Bruno Oliveira Pinheiro",
+    "cargoServidor": "Conselheiro",
+    "orgaoServidor": "SECRETARIA DE ESTADO DE FAZENDA",
+    "qualificacao": "Sócio sem Capital",
+    "confirmacao": "confirmado por nome e 6 dígitos do CPF (folha do Estado × Receita Federal)"
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Ponta Porã",
+    "slug": "ponta-pora",
+    "fornecedor": "INVICTUS ADMINISTRACAO DE BENS LTDA",
+    "cnpj": "49905554000127",
+    "pago": 160000.0,
+    "empenhos": 3,
+    "socioServidor": "Jordao Raphael Fujii Ramos",
+    "cargoServidor": "Médico residente",
+    "orgaoServidor": "FUNDACAO SERVICOS DE SAUDE DE MS",
+    "qualificacao": "Sócio",
+    "confirmacao": "confirmado por nome e 6 dígitos do CPF (folha do Estado × Receita Federal)"
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Santa Rita do Pardo",
+    "slug": "santa-rita-do-pardo",
+    "fornecedor": "SOUZA, FERREIRA, MATTOS & NOVAES SOCIEDADE DE ADVO",
+    "cnpj": "13333277000188",
+    "pago": 159040.0,
+    "empenhos": 1,
+    "socioServidor": "Bruno Oliveira Pinheiro",
+    "cargoServidor": "Conselheiro",
+    "orgaoServidor": "SECRETARIA DE ESTADO DE FAZENDA",
+    "qualificacao": "Sócio sem Capital",
+    "confirmacao": "confirmado por nome e 6 dígitos do CPF (folha do Estado × Receita Federal)"
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Chapadão do Sul",
+    "slug": "chapadao-do-sul",
+    "fornecedor": "SOUZA, FERREIRA, MATTOS & NOVAES SOCIEDADE DE ADVO",
+    "cnpj": "13333277000188",
+    "pago": 148000.0,
+    "empenhos": 2,
+    "socioServidor": "Bruno Oliveira Pinheiro",
+    "cargoServidor": "Conselheiro",
+    "orgaoServidor": "SECRETARIA DE ESTADO DE FAZENDA",
+    "qualificacao": "Sócio sem Capital",
+    "confirmacao": "confirmado por nome e 6 dígitos do CPF (folha do Estado × Receita Federal)"
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Água Clara",
+    "slug": "agua-clara",
+    "fornecedor": "SOUZA, FERREIRA, MATTOS & NOVAES SOCIEDADE DE ADVO",
+    "cnpj": "13333277000188",
+    "pago": 125000.0,
+    "empenhos": 1,
+    "socioServidor": "Bruno Oliveira Pinheiro",
+    "cargoServidor": "Conselheiro",
+    "orgaoServidor": "SECRETARIA DE ESTADO DE FAZENDA",
+    "qualificacao": "Sócio sem Capital",
+    "confirmacao": "confirmado por nome e 6 dígitos do CPF (folha do Estado × Receita Federal)"
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Inocência",
+    "slug": "inocencia",
+    "fornecedor": "SOUZA, FERREIRA E NOVAES SOCIEDADE DE ADVOGADOS",
+    "cnpj": "13333277000188",
+    "pago": 84000.0,
+    "empenhos": 1,
+    "socioServidor": "Bruno Oliveira Pinheiro",
+    "cargoServidor": "Conselheiro",
+    "orgaoServidor": "SECRETARIA DE ESTADO DE FAZENDA",
+    "qualificacao": "Sócio sem Capital",
+    "confirmacao": "confirmado por nome e 6 dígitos do CPF (folha do Estado × Receita Federal)"
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Coxim",
+    "slug": "coxim",
+    "fornecedor": "HOTEL TAYAMÃ LTDA ME",
+    "cnpj": "06353645000194",
+    "pago": 60538.5,
+    "empenhos": 4,
+    "socioServidor": "Andrea Paulino Da Silva",
+    "cargoServidor": "Professor",
+    "orgaoServidor": "SECRETARIA DE ESTADO DE EDUCACAO",
+    "qualificacao": "Sócio-Administrador",
+    "confirmacao": "confirmado por nome e 6 dígitos do CPF (folha do Estado × Receita Federal)"
    }
   ]
  }

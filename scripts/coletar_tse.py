@@ -199,6 +199,22 @@ def main():
         else:
             print(f"  ⚠️ {chave}: {len(eleitos)} candidaturas eleitas encontradas")
 
+    # 15/12/2026 (decisão do dono: alerta de sócio doador no interior): prefeitos, vices e vereadores
+    # eleitos em 2024 em todos os municípios de MS (Campo Grande já entra nos grupos acima), para
+    # cruzar doador da campanha da cidade com sócio de fornecedor do órgão da mesma cidade.
+    for c in candidatos.get(2024, []):
+        cargo = c["DS_CARGO"].upper()
+        if cargo in ("PREFEITO", "VICE-PREFEITO", "VEREADOR") \
+                and re.match(r"ELEITO", c.get("DS_SIT_TOT_TURNO", "").upper()):
+            k = f"interior|{c['NM_UE'].title()}|{cargo.title()}|{c['NM_URNA_CANDIDATO'].title()}"
+            if k not in saida:
+                saida[k] = {"ano": 2024, "cargo": cargo.title(), "cidade": c["NM_UE"].title(),
+                            "nomeCompleto": c["NM_CANDIDATO"].title(), "urna": c["NM_URNA_CANDIDATO"],
+                            "situacao": c.get("DS_SIT_TOT_TURNO", "").title(), "sq": c["SQ_CANDIDATO"],
+                            "cpf6": cpf6(c.get("NR_CPF_CANDIDATO")),
+                            "doadores": {}, "fornecedores": {}, "totalReceitas": 0.0, "totalDespesas": 0.0}
+    print(f"  interior 2024: {sum(1 for k in saida if k.startswith('interior|'))} eleitos municipais")
+
     # eleição de 2026: todos os eleitos de MS (governador, senadores, deputados federais e estaduais)
     if 2026 not in candidatos:
         try:

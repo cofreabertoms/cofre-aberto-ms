@@ -96,6 +96,24 @@ def cnpjs_alvo():
     for d, v in pref.items():
         if v >= 50000:
             soma(d, v)
+    # 15/12/2026 (decisão do dono: alerta de sócio servidor/doador no interior): fornecedores de
+    # prefeituras e câmaras do interior com R$ 50 mil ou mais pagos no ano entram na fila de
+    # consulta de sócios (400/dia, por valor) — a cobertura cresce a cada coleta diária.
+    import glob as _glob
+    interior = {}
+    for pasta, chave in (("prefeituras", "despesas"), ("camaras", "despesasInstitucionais")):
+        for arq in _glob.glob(str(DADOS / pasta / "*.json")):
+            try:
+                dd = json.load(open(arq, encoding="utf-8"))
+            except Exception:
+                continue
+            for x in (dd.get(chave) or {}).get("lista") or (dd.get(chave) or {}).get("despesas") or []:
+                doc = dig(x.get("documento") or x.get("cnpj"))
+                if len(doc) == 14:
+                    interior[doc] = interior.get(doc, 0) + (x.get("pago") or 0)
+    for d, v in interior.items():
+        if v >= 50000:
+            soma(d, v)
     # filial (0002, 0016...): também a matriz (0001), para saber desde quando a empresa ou entidade existe de fato
     for c, v in list(valor.items()):
         if c[8:12] != "0001":
