@@ -226,10 +226,14 @@ def gerar_csvs():
         ["ano", "ministro", "orgao", "viagens", "diarias", "passagens", "outros", "total", "destinos_mais_frequentes"],
         [[a, m["nome"], m["orgao"], m["viagens"], num(m["diarias"]), num(m["passagens"]), num(m["outros"]), num(m["total"]), " | ".join(m["destinos"])]
          for a, v in sorted((pr.get("viagens") or {}).items()) for m in v.get("ministros", [])])
+    ministros = (pr.get("remuneracao") or {}).get("ministros", [])
     contagem["presidencia_ministros.csv"] = grava_csv("presidencia_ministros.csv",
         ["mes", "ministro", "orgao", "remuneracao_bruta", "abate_teto", "eventuais_jetons", "ferias", "gratificacao_natalina", "liquido", "indenizatorias"],
         [[(pr.get("remuneracao") or {}).get("mes"), m["nome"], m["orgao"], num(m["bruto"]), num(m["abateTeto"]), num(m["eventuais"]),
-          num(m["ferias"]), num(m["natalina"]), num(m["liquido"]), num(m["indenizatorias"])] for m in (pr.get("remuneracao") or {}).get("ministros", [])])
+          num(m["ferias"]), num(m["natalina"]), num(m["liquido"]), num(m["indenizatorias"])] for m in ministros]
+        # 15/12/2026 (auditoria): coleta da remuneração falhou — CSV vazio sem explicação vira linha "não verificado"
+        or [[None, "não verificado: a coleta da remuneração dos ministros não retornou dados nesta rodada "
+                   "(fonte CGU/SIAPE); a planilha volta a ter linhas quando a coleta fechar"] + [None] * 8])
     ms = carregar("transferencias_uniao_ms.json")
     contagem["uniao_transferencias_ms.csv"] = grava_csv("uniao_transferencias_ms.csv", ["recorte", "nome", f"valor_{ms.get('ano')}"],
         [[r, x["nome"], num(x["valor"])] for r in ("tipo", "orgao", "municipio") for x in ms.get(r, [])])

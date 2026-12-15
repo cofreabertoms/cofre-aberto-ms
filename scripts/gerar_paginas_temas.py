@@ -408,6 +408,23 @@ def termometro():
         else:
             linhas.append({"orgao": nome, "dado": "despesas e diárias", "ultimo": col.isoformat() if col else None, "dias": 0, "prazo": 3, "base": rt,
                            "nivel": "ok", "obs": "portal no ar e atualizado"})
+    # 15/12/2026 (auditoria): órgão sem arquivo de coleta ou sem resposta na última rodada também
+    # aparece no termômetro, com o motivo — antes só entrava quem tinha arquivo em dados/camaras.
+    ja = {x["orgao"] for x in linhas}
+    for arq_status, rotulo in (("camaras_status.json", "Câmara Municipal de {}"),
+                               ("prefeituras_status.json", "Prefeitura Municipal de {}")):
+        st = carregar(arq_status)
+        regs = next((v for v in st.values() if isinstance(v, dict)), {})
+        for v in regs.values():
+            if not isinstance(v, dict) or v.get("situacao") in (None, "no_ar"):
+                continue
+            nome = rotulo.format(v.get("cidade"))
+            if nome in ja:
+                continue
+            ja.add(nome)
+            linhas.append({"orgao": nome, "dado": "despesas e diárias", "ultimo": (v.get("ultimaColetaOk") or "")[:10] or None,
+                           "dias": v.get("diasSemResposta"), "prazo": 3, "base": rt, "nivel": "fora",
+                           "obs": (v.get("motivo") or "sem resposta na última coleta")[:220]})
     ordem = {"fora": 0, "ruim": 1, "atencao": 2, "ok": 3}
     linhas.sort(key=lambda x: (ordem[x["nivel"]], -(x["dias"] or 0)))
     escreve_se_mudou(DADOS / "termometro.json", json.dumps({"geradoEm": HOJE.isoformat(), "orgaos": linhas}, ensure_ascii=False, indent=1))
