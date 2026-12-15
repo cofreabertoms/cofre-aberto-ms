@@ -106,36 +106,21 @@ python3 scripts/verificar_dados.py
 python3 -m http.server 8000 & node tests/smoke.js http://localhost:8000/
 ```
 
-### Como configurar do zero
+### Uso deste repositório
 
-#### 1. Fork / Clone este repositório
-```bash
-git clone https://github.com/SEU_USUARIO/cofre-aberto-ms.git
-cd cofre-aberto-ms
-```
+Este repositório é público para fins de transparência e auditoria: qualquer
+pessoa pode ler o código e conferir como os dados são coletados e conferidos.
+Isso **não** é uma licença aberta do código. Código, layout, textos, nome e
+organização das páginas têm todos os direitos reservados — é proibido copiar,
+modificar ou publicar este código ou o site, no todo ou em parte, inclusive
+para montar outro site, sem autorização prévia e por escrito. Ver
+[LICENSE.md](LICENSE.md).
 
-#### 2. Configurar Netlify
-- Acesse [app.netlify.com](https://app.netlify.com)
-- **Add new site → Import from Git → GitHub**
-- Selecione este repositório
-- Build command: *(vazio)*
-- Publish directory: `.`
-- **Deploy site**
-
-A partir daí, todo `git push` faz deploy automático no Netlify.
-
-#### 3. Ativar o GitHub Actions
-O workflow já está em `.github/workflows/atualizar.yml`.
-Acesse **Actions** no repositório e clique em **Enable**.
-
-Para rodar manualmente: Actions → "Atualizar dados" → **Run workflow**.
-
-#### 4. Rodar localmente
-```bash
-pip install requests
-python scripts/coletar_dados.py   # coleta dados das APIs
-python scripts/rebuild_html.py    # atualiza o HTML
-```
+O que é livre são os **dados compilados** (pasta `dados/`, incluindo
+`dados/csv/`), sob CC BY 4.0: podem ser usados, copiados e adaptados,
+inclusive em reportagens, pesquisas e trabalhos comerciais, citando a fonte
+"Cofre Aberto MS (cofreabertoms.com.br)", a fonte oficial de cada dado e a
+data de acesso.
 
 ---
 
