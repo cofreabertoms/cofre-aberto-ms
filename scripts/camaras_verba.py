@@ -83,7 +83,8 @@ def verba_por_vereador(dados):
     return out
 
 
-ROTULOS = {"14": "Diárias", "93": "Verba indenizatória", "33": "Passagens e locomoção"}
+ROTULOS = {"14": "Diárias", "93": "Verba indenizatória", "33": "Passagens e locomoção",
+           "11": "Vencimentos (subsídio)"}
 
 
 def rotulo_categoria(x):

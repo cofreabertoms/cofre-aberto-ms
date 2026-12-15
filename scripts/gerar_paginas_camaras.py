@@ -334,6 +334,84 @@ def bloco_folha_camara(d):
             f"de folha bruta no mês.</p>" + tabela(["Cargo", "#Pessoas", "#Folha bruta"], linhas))
 
 
+def bloco_despesas_vereador(nome, sl, c, d, ver, nv, vb, ano):
+    """14/12/2026 (dono): TODA câmara tem o bloco, mesmo sem gasto coletado — subsídio de cada
+    vereador e diárias/verba/outras separados; sem empenho coletado, "não verificado" com motivo
+    por vereador, nunca bloco ausente nem zero disfarçado."""
+    desp_v = cvb.despesas_por_vereador(d) if d else {}
+    inst = (d or {}).get("despesasInstitucionais") or {}
+    tem_emp = bool(inst.get("despesas"))
+    pessoas = list(ver)
+    if not pessoas:
+        camada, _pn = _camada(sl)
+        eleitos = ((camada or {}).get("tse") or {}).get("eleitos") or []
+        pessoas = [{"nome": x["nome"], "cargo": "Vereador(a) eleito(a) em 2024 (TSE)"} for x in eleitos]
+    if not pessoas:
+        return (f"<h2>Despesas de cada vereador em {ano}</h2><p class='aviso'><b>Não verificado:</b> "
+                "a lista de vereadores desta câmara ainda não foi coletada nem consta da camada "
+                "básica do TSE; subsídio, diárias e verba de cada vereador ficam não verificados "
+                "até a coleta. Quem quiser os valores pode pedir à câmara pela Lei de Acesso à "
+                "Informação (e-SIC).</p>")
+    portal_f = (((c or {}).get("portalTransparencia") or "") + "?AcessoIndividual=lnkDespesasVerbasIndenizatorias") if (c or {}).get("portalTransparencia") \
+        else (d or {}).get("portalOficial")
+    def cel(x, rot):
+        if x and x["porCategoria"].get(rot):
+            return brl(x["porCategoria"][rot])
+        return "—" if tem_emp else "não verificado"
+    linhas = []
+    ordenadas = sorted(pessoas, key=lambda v: (-((desp_v.get(v["nome"]) or {}).get("total") or 0), v["nome"]))
+    for v in ordenadas:
+        x = desp_v.get(v["nome"])
+        det = ""
+        if x:
+            emps = "".join(f"<li>{data_br(em.get('data'))} · {e(cvb.rotulo_categoria(em))} · {brl(em.get('valor'))}"
+                           + (f" · empenho {e(em['empenho'])}" if em.get("empenho") else "")
+                           + f" — {e(sem_cpf((em.get('descricao') or '')[:160]))}</li>" for em in x["empenhos"][:120])
+            meses = " · ".join(f"{m[5:]}/{m[:4]} {brl(v_)}" for m, v_ in x["porMes"].items())
+            det = (f"<details><summary>{len(x['empenhos'])} empenho(s) em {ano}</summary>"
+                   + (f"<p style='font-size:.82rem;margin:6px 0 0'>Por mês: {e(meses)}</p>" if meses else "")
+                   + f"<ul style='margin:6px 0 0 18px'>{emps}</ul>"
+                   + (f"<p style='font-size:.82rem'>Mostrando os 120 empenhos mais recentes de {len(x['empenhos'])}.</p>" if len(x["empenhos"]) > 120 else "")
+                   + "</details>")
+        outras = sum(val for rot, val in (x or {}).get("porCategoria", {}).items()
+                     if rot not in ("Diárias", "Verba indenizatória"))
+        sub_v = v.get("subsidioMensal")
+        linhas.append(f"<tr><td class='f'>{e(v['nome'])}{det}</td>"
+                      f"<td class='num'>{brl(sub_v) if sub_v else 'não verificado'}</td>"
+                      f"<td class='num'>{cel(x, 'Diárias')}</td>"
+                      f"<td class='num'>{cel(x, 'Verba indenizatória')}</td>"
+                      f"<td class='num'>{brl(outras) if outras else ('—' if tem_emp else 'não verificado')}</td>"
+                      f"<td class='num'><b>{brl(x['total']) if x else ('—' if tem_emp else 'não verificado')}</b></td></tr>")
+    if tem_emp:
+        intro = ("Como na Câmara de Campo Grande: o que o portal de transparência atribui a cada vereador — empenhos em que o "
+                 "favorecido é o próprio vereador, separados em diárias, verba indenizatória (elemento 3.3.90.93) e outras "
+                 "despesas atribuíveis (passagens, vencimentos e demais elementos, detalhados em cada linha). O valor é o pago "
+                 "informado pelo portal ou, quando ele não traz o pago, o empenhado. <b>Não entra aqui</b> o que o portal não "
+                 "separa por vereador: a folha agregada, os servidores e os gastos da câmara como instituição. Vereador com "
+                 "\"—\" não teve empenho em seu nome no portal neste ano.")
+        if vb:
+            intro += (" <b>Notas fiscais de cada vereador: não verificado</b> — o portal mostra o valor da verba pago a cada "
+                      "vereador, mas não publica as notas fiscais nem a prestação de contas de cada um. Quem quiser as notas "
+                      "pode pedir à câmara pela Lei de Acesso à Informação (e-SIC).")
+        else:
+            intro += (" <b>Verba indenizatória: não verificado</b> — não há empenho de indenização (elemento 3.3.90.93) pago a "
+                      "vereador neste portal; se a câmara paga verba indenizatória, ela não aparece separada por vereador. "
+                      "<b>Notas fiscais de cada vereador: não verificado</b> — o portal não publica notas separadas por vereador "
+                      "nem prestação de contas de cada um; quem quiser pode pedir pela Lei de Acesso à Informação (e-SIC).")
+        if vb and portal_f:
+            intro += f" <a href='{e(portal_f)}' target='_blank' rel='noopener'>Ver as verbas indenizatórias no portal da câmara ↗</a>"
+    else:
+        motivo = (nv.get("despesas") or "").removeprefix("não verificado: ") or \
+            "o portal de transparência desta câmara ainda não é coletado pelo site"
+        intro = (f"<b>Não verificado:</b> {e(motivo)}. Por isso diárias, verba indenizatória e outras despesas de cada "
+                 "vereador aparecem como não verificadas — não é zero, é falta de publicação coletável. O subsídio aparece "
+                 "quando a folha publicada traz o valor de cada vereador. Quem quiser os gastos de cada vereador pode pedir "
+                 "à câmara pela Lei de Acesso à Informação (e-SIC).")
+    return (f"<h2>Despesas de cada vereador em {ano}</h2><p>{intro}</p>"
+            + tabela(["Vereador(a)", "#Subsídio mensal", f"#Diárias {ano}", f"#Verba indenizatória {ano}",
+                      f"#Outras despesas {ano}", f"#Total {ano}"], linhas))
+
+
 def pagina(nome, sl, c, d, st=None):
     url = f"/camara-municipal/{sl}/"
     ver = (d or {}).get("vereadores") or []
@@ -453,45 +531,8 @@ def pagina(nome, sl, c, d, st=None):
         # atribui à pessoa (favorecido = vereador), por categoria, com os empenhos um a um. O que o portal
         # não separa por vereador (folha agregada, servidores, fornecedores) fica institucional, sem atribuição.
         desp_v = cvb.despesas_por_vereador(d) if d else {}
+        blocos.append(bloco_despesas_vereador(nome, sl, c, d, ver, nv, vb, ano))
         if desp_v:
-            portal_f = (((c or {}).get("portalTransparencia") or "") + "?AcessoIndividual=lnkDespesasVerbasIndenizatorias") if (c or {}).get("portalTransparencia") \
-                else (d or {}).get("portalOficial")
-            cats = [rot for rot in ("Diárias", "Verba indenizatória", "Passagens e locomoção")
-                    if rot == "Verba indenizatória" or any(rot in x["porCategoria"] for x in desp_v.values())]
-            outras = sorted({rot for x in desp_v.values() for rot in x["porCategoria"]} - set(cats))
-            sub_por_nome = {v["nome"]: v.get("subsidioMensal") for v in ver}
-            linhas_dv = []
-            for nome_v, x in sorted(desp_v.items(), key=lambda kv: (-kv[1]["total"], kv[0])):
-                emps = "".join(f"<li>{data_br(em.get('data'))} · {e(cvb.rotulo_categoria(em))} · {brl(em.get('valor'))}"
-                               + (f" · empenho {e(em['empenho'])}" if em.get("empenho") else "")
-                               + f" — {e(sem_cpf((em.get('descricao') or '')[:160]))}</li>" for em in x["empenhos"][:120])
-                meses = " · ".join(f"{m[5:]}/{m[:4]} {brl(v_)}" for m, v_ in x["porMes"].items())
-                det = (f"<details><summary>{len(x['empenhos'])} empenho(s) em {ano}</summary>"
-                       + (f"<p style='font-size:.82rem;margin:6px 0 0'>Por mês: {e(meses)}</p>" if meses else "")
-                       + f"<ul style='margin:6px 0 0 18px'>{emps}</ul>"
-                       + (f"<p style='font-size:.82rem'>Mostrando os 120 empenhos mais recentes de {len(x['empenhos'])}.</p>" if len(x["empenhos"]) > 120 else "")
-                       + "</details>")
-                cel = lambda rot: f"<td class='num'>{brl(x['porCategoria'][rot]) if x['porCategoria'].get(rot) else '—'}</td>"
-                sub_v = sub_por_nome.get(nome_v)
-                linhas_dv.append(f"<tr><td class='f'>{e(nome_v)}{det}</td>"
-                                 f"<td class='num'>{brl(sub_v) if sub_v else ('não verificado' if 'subsidio' in nv else '—')}</td>"
-                                 + "".join(cel(rot) for rot in cats)
-                                 + (f"<td class='num'>{brl(sum(x['porCategoria'].get(r) or 0 for r in outras)) if any(x['porCategoria'].get(r) for r in outras) else '—'}</td>" if outras else "")
-                                 + f"<td class='num'><b>{brl(x['total'])}</b></td></tr>")
-            cab_dv = (["Vereador(a)", "#Subsídio mensal"] + [f"#{r} {ano}" for r in cats]
-                      + ([f"#Outras despesas {ano}"] if outras else []) + [f"#Total {ano}"])
-            blocos.append(f"<h2>Despesas de cada vereador em {ano}</h2>"
-                          f"<p>Como na Câmara de Campo Grande: o que o portal de transparência atribui a cada vereador — empenhos em que o "
-                          f"favorecido é o próprio vereador, separados por tipo de despesa (diárias; verba indenizatória, elemento 3.3.90.93; "
-                          f"passagens), com os empenhos um a um. O valor é o pago informado pelo portal ou, quando ele não traz o pago, o empenhado; "
-                          f"empenho anual \"por estimativa\" (de janeiro a dezembro) pode mostrar o valor reservado para o ano. "
-                          f"<b>Não entra aqui</b> o que o portal não separa por vereador: a folha de pagamento agregada, os servidores e os gastos da "
-                          f"câmara como instituição, que ficam nos blocos abaixo, sem atribuição a ninguém."
-                          + (" <b>Notas fiscais de cada vereador: não verificado</b> — o portal mostra o valor da verba pago a cada vereador, mas não publica as notas fiscais nem a prestação de contas de cada um (em Campo Grande, as notas vêm dos PDFs de prestação de contas publicados pela câmara). Quem quiser as notas pode pedir à câmara pela Lei de Acesso à Informação (e-SIC)." if vb else
-                             " <b>Verba indenizatória: não verificado</b> — não há empenho de indenização (elemento 3.3.90.93) pago a vereador neste portal; se a câmara paga verba indenizatória, ela não aparece separada por vereador. <b>Notas fiscais de cada vereador: não verificado</b> — o portal não publica notas fiscais separadas por vereador nem prestação de contas de cada um (em Campo Grande, as notas vêm dos PDFs de prestação de contas publicados pela câmara). Quem quiser as notas de cada vereador pode pedir à câmara pela Lei de Acesso à Informação (e-SIC).")
-                          + (f" Outras despesas: {e(', '.join(outras))}." if outras else "")
-                          + (f" <a href='{e(portal_f)}' target='_blank' rel='noopener'>Ver as verbas indenizatórias no portal de transparência da câmara ↗</a>" if vb and portal_f else "")
-                          + "</p>" + tabela(cab_dv, linhas_dv))
             # divergência visível: a listagem de diárias do portal × os empenhos de diárias pagos
             div_dia = []
             for v in ver:
@@ -523,6 +564,8 @@ def pagina(nome, sl, c, d, st=None):
                 ["Data", "Vereador(a)", "Descrição", "#Valor"],
                 [f"<tr><td>{data_br(x.get('data'))}</td><td class='f'>{e(n)}</td><td>{e(sem_cpf((x.get('descricao') or '')[:220]))}</td>"
                  f"<td class='num'>{brl(x.get('valor'))}</td></tr>" for x, n in dias[:30]]))
+    if not ver:
+        blocos.append(bloco_despesas_vereador(nome, sl, c, d, ver, nv, vb, ano))
     if d:
         blocos.append(bloco_ceap(d))
         blocos.append(bloco_folha_camara(d))
