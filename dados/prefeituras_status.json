@@ -1,6 +1,6 @@
 {
- "geradoEm": "2026-12-15T00:37:34",
- "tempoMaximoPorPrefeitura": 900,
+ "geradoEm": "2026-12-15T09:22:26",
+ "tempoMaximoPorPrefeitura": 600,
  "prefeituras": {
   "bataguassu": {
    "cidade": "Bataguassu",
@@ -1152,6 +1152,23 @@
    ],
    "segundos": 298.6,
    "ultimaColetaOk": "2026-12-15T00:37:34",
+   "situacao": "no_ar",
+   "semRespostaDesde": null
+  },
+  "corumba": {
+   "cidade": "Corumbá",
+   "sistema": "Fiorilli SCPI",
+   "ultimaTentativa": "2026-12-15T09:22:26",
+   "status": "ok",
+   "empenhos": 10577,
+   "diarias": 570,
+   "mesesFolha": 11,
+   "naoVerificado": [],
+   "avisos": [
+    "metodologia (decisão do dono em 15/12/2026): o portal não tem entidade única da prefeitura nas despesas; a página soma secretarias, fundos, fundações e agências da consulta consolidada, sem a Câmara e sem a previdência própria (conferida à parte no SICONFI)"
+   ],
+   "segundos": 164.6,
+   "ultimaColetaOk": "2026-12-15T09:22:26",
    "situacao": "no_ar",
    "semRespostaDesde": null
   }

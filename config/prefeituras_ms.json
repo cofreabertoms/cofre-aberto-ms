@@ -1,5 +1,5 @@
 {
-  "_doc": "Prefeituras de MS no sistema Fiorilli SCPI com a entidade CONFIRMADA PELO NOME (diagnóstico das três frentes, 02–03/12/2026, só leitura). 'empresa' é o código da prefeitura no portal (muda de um portal para outro: 1, 2 ou 14); 'nomeEntidade' é o nome que vem em cada empenho (NOMEEMPRESA). A coleta (scripts/coletar_prefeituras_ms.py) confere o nome em toda execução e não grava nada se não bater. Folha só em totais (por mês e por órgão), sem nomes; exceção: prefeito e vice-prefeito (agentes políticos). 14/12/2026 (expansão do interior, ordem do dono): Jardim, Nova Alvorada do Sul e Sidrolândia entram na coleta Fiorilli — código da entidade (Empresa=1) confirmado pelo nome nos empenhos de janeiro/2026.",
+  "_doc": "Prefeituras de MS no sistema Fiorilli SCPI com a entidade CONFIRMADA PELO NOME (diagnóstico das três frentes, 02–03/12/2026, só leitura). 'empresa' é o código da prefeitura no portal (muda de um portal para outro: 1, 2 ou 14); 'nomeEntidade' é o nome que vem em cada empenho (NOMEEMPRESA). A coleta (scripts/coletar_prefeituras_ms.py) confere o nome em toda execução e não grava nada se não bater. Folha só em totais (por mês e por órgão), sem nomes; exceção: prefeito e vice-prefeito (agentes políticos). 14/12/2026 (expansão do interior, ordem do dono): Jardim, Nova Alvorada do Sul e Sidrolândia entram na coleta Fiorilli — código da entidade (Empresa=1) confirmado pelo nome nos empenhos de janeiro/2026. 15/12/2026 (decisão do dono: 'Corumba soma'): Corumbá entra somando secretarias, fundos, fundações e agências da consulta consolidada do Fiorilli (sem Câmara, sem previdência própria); folha na entidade 1.",
   "prefeituras": [
     {
       "cidade": "Alcinópolis",
@@ -321,6 +321,16 @@
       "empresa": "2",
       "nomeEntidade": "PREFEITURA MUNICIPAL JAPORÃ",
       "portalOficial": "https://www.japora.ms.gov.br/"
+    },
+    {
+      "cidade": "Corumbá",
+      "ibge": "5003207",
+      "urlBase": "http://swb.corumba.ms.gov.br:8079/transparencia",
+      "empresa": "1",
+      "empresaConsolidada": "2",
+      "somarEntidadesExecutivo": true,
+      "nomeEntidade": "Executivo municipal somado (secretarias, fundos, fundações e agências; sem Câmara e sem previdência própria)",
+      "portalOficial": "https://www.corumba.ms.gov.br/"
     }
   ]
 }
