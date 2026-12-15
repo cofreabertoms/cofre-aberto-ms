@@ -62,8 +62,9 @@ def endividamento(ibge, ano):
     """DCL e % sobre a RCL ajustada do RGF-Anexo 06 (poder E), último período."""
     for tipo, per, n in (("RGF", "Q", 3), ("RGF Simplificado", "S", 2), ("RGF", "S", 2),
                          ("RGF", "Q", 2), ("RGF Simplificado", "S", 1), ("RGF", "S", 1), ("RGF", "Q", 1)):
-        it = [i for i in get("rgf", {"an_exercicio": ano, "in_periodicidade": per, "nr_periodo": n,
-                                     "co_tipo_demonstrativo": tipo, "co_poder": "E", "id_ente": ibge})
+        todos = get("rgf", {"an_exercicio": ano, "in_periodicidade": per, "nr_periodo": n,
+                            "co_tipo_demonstrativo": tipo, "co_poder": "E", "id_ente": ibge})
+        it = [i for i in todos
               if i.get("anexo") == "RGF-Anexo 06"
               and i.get("cod_conta") == "DividaConsolidadaLiquidaDemonstrativoSimplificado"
               and "consorcio" not in (i.get("instituicao") or "").lower()]
@@ -73,7 +74,16 @@ def endividamento(ibge, ano):
         pct = next((i["valor"] for i in it if "%" in (i.get("coluna") or "")), None)
         if valor is None:
             continue
-        return {"dcl": valor, "percentualRCL": pct, "limite": 120, "ano": ano,
+        dcl2 = next((i["valor"] for i in todos if i.get("anexo") == "RGF-Anexo 02"
+                     and i.get("cod_conta") == "DividaConsolidadaLiquida"
+                     and (i.get("coluna") or "").lower().startswith("até")), None)
+        div = None
+        if dcl2 is not None and abs(dcl2 - valor) > 1:
+            div = {"dclAnexo06": valor, "dclAnexo02": dcl2,
+                   "nota": "problema na fonte: o valor da DCL do Anexo 06 diverge do Anexo 02; "
+                           "o percentual declarado acompanha o Anexo 02"}
+            valor = dcl2
+        return {"dcl": valor, "percentualRCL": pct, "limite": 120, "ano": ano, "divergenciaFonte": div,
                 "periodo": f"{n}º {'quadrimestre' if per == 'Q' else 'semestre'}", "tipo": tipo,
                 "fonteUrl": f"{API}/rgf?an_exercicio={ano}&in_periodicidade={per}&nr_periodo={n}"
                             f"&co_tipo_demonstrativo={tipo.replace(' ', '%20')}&co_poder=E&id_ente={ibge}"}

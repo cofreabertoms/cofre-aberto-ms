@@ -331,7 +331,7 @@ def folha_prefeitura(b, cs, entidade, ant, avisos, nao_verificado):
     """Folha só em totais: totalizadores por competência (bruto, líquido, descontos) e, no mês mais
     recente publicado, totais por órgão e prefeito/vice. Nenhum nome de servidor é gravado; a consulta
     que traz CPF só é lida pelos totalizadores."""
-    cid, _ = achar(cs, r"^servidores e remunerações - detalhamento$", r"servidores e remunera",
+    cid, _ = achar(cs, r"^servidores e remunerações - detalhamento$", r"servidores e remunera", r"servidores / remunerações",
                    r"^folha de pagamento$")
     if not cid:
         nao_verificado["folha"] = "não verificado: o portal não tem consulta de servidores e remunerações"
@@ -445,7 +445,7 @@ def coletar_prefeitura(cfg):
     log(f"Coletando Prefeitura de {cidade} (Betha Cloud)…")
     b, nome_portal = abrir(cfg)
     cs = consultas(b)
-    cid_exec, _ = achar(cs, r"^execução detalhada d[ae]s? despesas$")
+    cid_exec, _ = achar(cs, r"^execução detalhada d[ae]s? despesas$", r"^despesas pagas$")
     if not cid_exec:
         raise ValueError("o portal não tem a consulta de execução detalhada de despesas — nada gravado")
     entidades = [e for e in b.valores_filtro(cid_exec, "nomeEntidade") if e]
@@ -524,7 +524,7 @@ def coletar_camara(cfg):
     log(f"Coletando Câmara Municipal de {cidade} (Betha Cloud)…")
     b, nome_portal = abrir(cfg)
     cs = consultas(b)
-    cid_exec, _ = achar(cs, r"^execução detalhada d[ae]s? despesas$")
+    cid_exec, _ = achar(cs, r"^execução detalhada d[ae]s? despesas$", r"^despesas pagas$")
     if not cid_exec:
         raise ValueError("o portal não tem a consulta de execução detalhada de despesas — nada gravado")
     entidades = [e for e in b.valores_filtro(cid_exec, "nomeEntidade") if e]
