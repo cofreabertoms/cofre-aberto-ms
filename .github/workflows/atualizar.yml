@@ -622,7 +622,9 @@ jobs:
       - name: Arrecadação do Governo de MS e da Prefeitura de CG (Tesouro Nacional — Siconfi)
         timeout-minutes: 10
         continue-on-error: true   # opcional: estourar o tempo não derruba o job (o erro fica no log e no ICP)
-        run: python3 scripts/coletar_receitas.py || echo "⚠️ coletar_receitas.py falhou — dados anteriores mantidos"
+        run: |
+          python3 scripts/coletar_receitas.py || echo "⚠️ coletar_receitas.py falhou — dados anteriores mantidos"
+          python3 scripts/coletar_receita_municipios.py || echo "⚠️ coletar_receita_municipios.py falhou — dados anteriores mantidos"
 
       - name: Mascarar CPF antes de entregar os dados deste robô (LGPD — o artefato é baixável)
         run: python3 scripts/mascarar_cpf.py && python3 tests/test_cpf.py  # LGPD: sem CPF, ou o pacote não é enviado
