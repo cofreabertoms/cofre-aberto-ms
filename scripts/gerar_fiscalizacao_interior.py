@@ -106,9 +106,9 @@ def precos():
 
 
 def limites_prefeitura():
-    # Item 8: pessoal/RCL do RGF que cada prefeitura envia ao Tesouro (limite LRF 54%).
-    # Saúde 15% e educação 25%: o índice oficial sai do RREO Anexos 12 e 8, que só os
-    # municípios maiores entregam — para os demais, não verificado com motivo.
+    # Item 8 completo: pessoal/RCL (RGF, limite 54%), saúde 15%, educação 25% e
+    # FUNDEB 70% (RREO-Anexo 14) e endividamento DCL/RCL (RGF-Anexo 06, limite
+    # 120%), como cada prefeitura declarou ao Tesouro (dados/limites_prefeituras.json).
     base = json.load(open(RAIZ / "dados/camada_basica.json"))["municipios"]
     linhas = []
     for m in base.values():
@@ -117,12 +117,41 @@ def limites_prefeitura():
             linhas.append({"cidade": m["cidade"], "percentualRCL": rgf["percentualRCL"],
                            "periodo": rgf.get("periodo"), "ano": rgf.get("ano")})
     linhas.sort(key=lambda x: -x["percentualRCL"])
-    return {"limitePessoal": 54, "acimaDoLimite": [v for v in linhas if v["percentualRCL"] > 54],
-            "porCidade": linhas,
-            "nota": "Percentual da receita corrente líquida gasto com pessoal, como a própria prefeitura declarou "
-                    "no Relatório de Gestão Fiscal ao Tesouro Nacional. Acima de 54% é sinal de atenção (limite da "
-                    "Lei de Responsabilidade Fiscal para o Executivo municipal). Saúde (15%) e educação (25%): "
-                    "não verificado para a maioria — o índice oficial vem do RREO, que município pequeno não entrega."}
+    saida = {"limitePessoal": 54, "acimaDoLimite": [v for v in linhas if v["percentualRCL"] > 54],
+             "porCidade": linhas,
+             "nota": "Percentual da receita corrente líquida gasto com pessoal, como a própria prefeitura declarou "
+                     "no Relatório de Gestão Fiscal ao Tesouro Nacional. Acima de 54% é sinal de atenção (limite da "
+                     "Lei de Responsabilidade Fiscal para o Executivo municipal)."}
+    try:
+        lim = json.load(open(RAIZ / "dados/limites_prefeituras.json"))["municipios"]
+    except Exception:
+        lim = {}
+    minimos, divida = [], []
+    for v in lim.values():
+        mn = v.get("minimos") or {}
+        if mn.get("saude") is not None:
+            minimos.append({"cidade": v["cidade"], "saude": mn["saude"], "educacao": mn.get("educacao"),
+                            "fundeb": mn.get("fundeb"), "ano": mn["ano"], "bimestre": mn["bimestre"]})
+        dv = v.get("endividamento") or {}
+        if dv.get("dcl") is not None:
+            divida.append({"cidade": v["cidade"], "dcl": dv["dcl"], "percentualRCL": dv.get("percentualRCL"),
+                           "ano": dv["ano"], "periodo": dv["periodo"]})
+    saida["minimos"] = {
+        "cidades": len(minimos),
+        "abaixoSaude": sorted([v for v in minimos if v["saude"] < 15], key=lambda x: x["saude"]),
+        "abaixoEducacao": sorted([v for v in minimos if (v["educacao"] or 0) < 25], key=lambda x: x["educacao"] or 0),
+        "abaixoFundeb": sorted([v for v in minimos if (v["fundeb"] or 0) < 70], key=lambda x: x["fundeb"] or 0),
+        "porCidade": sorted(minimos, key=lambda x: x["saude"]),
+        "nota": "Percentual aplicado até o bimestre declarado, do RREO-Anexo 14 que a prefeitura enviou ao Tesouro. "
+                "O mínimo é anual: bimestre intermediário abaixo do mínimo é sinal de atenção, o fechamento é o "
+                "6º bimestre. Município pequeno só publica esse anexo no fechamento do semestre."}
+    saida["endividamento"] = {
+        "cidades": len(divida), "limite": 120,
+        "acimaDoLimite": [v for v in divida if (v["percentualRCL"] or 0) > 120],
+        "porCidade": sorted(divida, key=lambda x: -(x["percentualRCL"] or -999))[:20],
+        "nota": "Dívida consolidada líquida sobre a receita corrente líquida ajustada, do RGF-Anexo 06 declarado "
+                "ao Tesouro. Limite do Senado: 120%. Valor negativo é caixa maior que a dívida, como declarado."}
+    return saida
 
 
 def emendas():

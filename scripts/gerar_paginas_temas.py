@@ -1126,6 +1126,23 @@ def tema_fiscalizacao_interior():
             [f"<tr><td>{e(v['cidade'])}</td><td class='num'>{str(v['percentualRCL']).replace('.', ',')}%</td>"
              f"<td>{e(str(v.get('periodo') or ''))} de {v.get('ano') or ''}</td></tr>" for v in li["porCidade"][:20]])
         corpo += f"<p class='aviso'>{e(li.get('nota',''))}</p>"
+    mn = li.get("minimos") or {}
+    if mn.get("porCidade"):
+        corpo += "<h2>Saúde, educação e FUNDEB: os mínimos constitucionais</h2>" + tabela(
+            ["Município", "#Saúde (mín. 15%)", "#Educação (mín. 25%)", "#FUNDEB profissionais (mín. 70%)", "Referência"],
+            [f"<tr><td>{e(v['cidade'])}</td><td class='num'>{str(v['saude']).replace('.', ',')}%</td>"
+             f"<td class='num'>{str(v.get('educacao')).replace('.', ',')}%</td>"
+             f"<td class='num'>{str(v.get('fundeb')).replace('.', ',')}%</td>"
+             f"<td>{v['bimestre']}º bimestre de {v['ano']}</td></tr>" for v in mn["porCidade"]])
+        corpo += f"<p class='aviso'>{e(mn.get('nota',''))}</p>"
+    dv = li.get("endividamento") or {}
+    if dv.get("porCidade"):
+        corpo += "<h2>Endividamento das prefeituras (limite de 120% da receita)</h2>" + tabela(
+            ["Município", "#Dívida líquida", "#Sobre a receita", "Período declarado"],
+            [f"<tr><td>{e(v['cidade'])}</td><td class='num'>{brl(v['dcl'])}</td>"
+             f"<td class='num'>{str(v.get('percentualRCL')).replace('.', ',')}%</td>"
+             f"<td>{e(str(v.get('periodo') or ''))} de {v.get('ano') or ''}</td></tr>" for v in dv["porCidade"]])
+        corpo += f"<p class='aviso'>{e(dv.get('nota',''))}</p>"
     em9 = d.get("emendas") or {}
     if em9.get("porMunicipio"):
         corpo += "<h2>Emenda parlamentar por município</h2>" + tabela(
