@@ -595,7 +595,12 @@ def pagina(nome, sl, c, d, st=None):
         if not tem:
             cab_det += ("<p>O site ainda não coleta o portal de transparência desta câmara, por isso não há folha, diárias nem empenho a "
                         "empenho. Falta: " + ("confirmar o código da câmara no portal antes de coletar." if sit == "no_ar_sem_codigo" else
-                                              "o portal responder (fora do ar)." if sit in ("fora_do_ar", "sem_resposta") else
+                                              "o portal responder (fora do ar)." if sit == "fora_do_ar" else
+                                              ("a consulta de execução detalhada de despesas no portal (o portal responde, mas não publica empenho a empenho)."
+                                               if "consulta de execução detalhada" in (st.get("motivo") or "") else
+                                               "confirmar a entidade da câmara nos registros do portal (o portal responde, mas nenhum registro confirma a entidade)."
+                                               if "entidade principal não confirmada" in (st.get("motivo") or "") else
+                                               "o portal voltar a responder com dados.") if sit == "sem_resposta" else
                                               "o sistema do portal ainda não é lido pelo robô." if (c or {}).get("sistema") else
                                               "identificar o portal de transparência da câmara.") + "</p>"
                         + (f"<p class='aviso'>{e(c['notaSemDados'])}</p>" if (c or {}).get("notaSemDados") else ""))
