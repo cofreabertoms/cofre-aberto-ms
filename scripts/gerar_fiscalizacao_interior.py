@@ -5,7 +5,7 @@ Grava dados/fiscalizacao_interior.json."""
 import sys as _s, pathlib as _p
 _s.path.insert(0, str(_p.Path(__file__).resolve().parent))
 from datas_cg import hoje
-import collections, glob, json
+import collections, glob, json, re
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -58,8 +58,36 @@ def folha():
                     "o cruzamento exige a folha nominal na coleta, com CPF mascarado só no cofre cifrado."}
 
 
+def empresas():
+    # Item 6: empresa recebendo de várias prefeituras; situação cadastral na Receita
+    # (cache do site) quando consultada — inapta/baixada recebendo é sinal de atenção.
+    emp = {}
+    for d in prefeituras():
+        for e in (d.get("despesas") or {}).get("lista") or []:
+            doc = re.sub(r"\D", "", e.get("documento") or "")
+            if len(doc) != 14:
+                continue
+            r = emp.setdefault(doc, {"fornecedor": e.get("fornecedor"), "cnpj": doc, "cidades": set(), "pago": 0.0})
+            r["cidades"].add(d["cidade"]); r["pago"] += e.get("pago") or 0
+    cache = json.load(open(RAIZ / "dados/cnpj_cache.json"))
+    multi = sorted(({"fornecedor": v["fornecedor"], "cnpj": k, "cidades": len(v["cidades"]),
+                     "pago": round(v["pago"], 2)} for k, v in emp.items() if len(v["cidades"]) >= 10),
+                   key=lambda x: -x["cidades"])[:30]
+    inaptas = []
+    for k, v in emp.items():
+        sit = (cache.get(k) or {}).get("situacao") or ""
+        if sit and sit.upper() not in ("ATIVA",) and v["pago"] >= 50000:
+            inaptas.append({"fornecedor": v["fornecedor"], "cnpj": k, "situacao": sit,
+                            "cidades": len(v["cidades"]), "pago": round(v["pago"], 2)})
+    inaptas.sort(key=lambda x: -x["pago"])
+    return {"variasPrefeituras": multi, "situacaoNaoAtiva": inaptas[:30],
+            "nota": "Situação cadastral da Receita Federal só para CNPJ já consultado pelo site; fora disso, "
+                    "não verificado. Mesmo sócio em várias empresas: ver alerta A11 e a página de conexões. "
+                    "Dívida ativa: não verificado (sem fonte aberta consultada nesta leva)."}
+
+
 def main():
-    saida = {"geradoEm": str(hoje()), "obras": obras(), "folha": folha()}
+    saida = {"geradoEm": str(hoje()), "obras": obras(), "folha": folha(), "empresas": empresas()}
     (RAIZ / "dados/fiscalizacao_interior.json").write_text(json.dumps(saida, ensure_ascii=False))
     print("✅ fiscalizacao_interior.json", saida["obras"]["totalPago"])
 

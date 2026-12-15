@@ -1097,6 +1097,19 @@ def tema_fiscalizacao_interior():
              f"<td class='num'>{brl(v['proventos'])}</td><td class='num'>{brl(v['media'])}</td></tr>"
              for v in fo["porCidade"][:30]])
         corpo += f"<p class='aviso'>{e(fo.get('nota',''))}</p>"
+    em = d.get("empresas") or {}
+    if em.get("variasPrefeituras"):
+        corpo += "<h2>Empresa que recebe de várias prefeituras</h2>" + tabela(
+            ["Empresa", "#Prefeituras", "#Pago em 2026"],
+            [f"<tr><td>{e(v.get('fornecedor') or '')}</td><td class='num'>{v['cidades']}</td>"
+             f"<td class='num'>{brl(v['pago'])}</td></tr>" for v in em["variasPrefeituras"]])
+    if em.get("situacaoNaoAtiva"):
+        corpo += "<h2>Sinal de atenção: situação cadastral não ativa recebendo</h2>" + tabela(
+            ["Empresa", "Situação na Receita", "#Prefeituras", "#Pago em 2026"],
+            [f"<tr><td>{e(v.get('fornecedor') or '')}</td><td>{e(v.get('situacao') or '')}</td>"
+             f"<td class='num'>{v['cidades']}</td><td class='num'>{brl(v['pago'])}</td></tr>"
+             for v in em["situacaoNaoAtiva"]])
+        corpo += f"<p class='aviso'>{e(em.get('nota',''))}</p>"
     corpo += f"<p class='aviso'>{e(o.get('nota',''))} Fonte: portais de transparência das prefeituras, coleta de {e(d.get('geradoEm',''))}.</p>"
     return ("/fiscalizacao-do-interior-ms/", "Fiscalização do interior de MS: obras pagas cidade por cidade | Cofre Aberto MS",
             "Quanto cada prefeitura do interior de MS pagou em obras em 2026 e os sinais de atenção, com fonte oficial.",
