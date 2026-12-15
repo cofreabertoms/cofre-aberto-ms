@@ -1035,6 +1035,39 @@ def tema_arrecadacao():
             f"Contador da arrecadação MS: impostos arrecadados em {ano}", corpo)
 
 
+def tema_receita_municipios():
+    # Plano item 3 (15/12/2026): receita de cada município (DCA/SICONFI, ano fechado).
+    try:
+        d = carregar("receita_municipios.json")
+    except Exception:
+        return None
+    ms = [v for v in (d.get("municipios") or {}).values() if v.get("fpm") is not None]
+    if not ms:
+        return None
+    ano = ms[0].get("ano")
+    ms.sort(key=lambda v: -(v.get("receitaTotal") or 0))
+    tot = sum(v.get("receitaTotal") or 0 for v in ms)
+    corpo = kpis([(compacto(tot), f"receita total dos 79 municípios em {ano}"),
+                  (compacto(sum(v.get("fpm") or 0 for v in ms)), "de FPM (União)"),
+                  (compacto(sum(v.get("icms") or 0 for v in ms)), "de cota do ICMS (Estado)"),
+                  (compacto(sum(v.get("ipva") or 0 for v in ms)), "de cota do IPVA (Estado)")])
+    corpo += (f"<div class='resposta'>Em {ano}, as 79 prefeituras de Mato Grosso do Sul arrecadaram <strong>{brl(tot)}</strong>. "
+              "A maior parte não vem de imposto da cidade: vem de repasse da União (FPM) e do Estado (cota do ICMS e do IPVA) "
+              "e do FUNDEB, o fundo da educação. A tabela mostra, cidade por cidade, de onde veio o dinheiro.</div>")
+    corpo += "<h2>Receita de cada município</h2>" + tabela(
+        ["Município", "#Receita total", "#FPM", "#ICMS", "#IPVA", "#FUNDEB"],
+        [f"<tr><td>{e(v['cidade'])}</td><td class='num'>{brl(v.get('receitaTotal') or 0)}</td>"
+         f"<td class='num'>{brl(v.get('fpm') or 0)}</td><td class='num'>{brl(v.get('icms') or 0)}</td>"
+         f"<td class='num'>{brl(v.get('ipva') or 0)}</td><td class='num'>{brl(v.get('fundeb') or 0)}</td></tr>" for v in ms])
+    corpo += (f"<p class='aviso'>Fonte: {e(d.get('fonte',''))}, ano de {ano} (último ano fechado; município pequeno não entrega "
+              "o relatório bimestral de receita, por isso o ano fechado é a base que cobre os 79). Emendas e convênios entram "
+              "na receita total como transferência; o destino de cada emenda está na página de emendas parlamentares. "
+              "Valores brutos realizados, como cada prefeitura declarou ao Tesouro Nacional.</p>")
+    return ("/receita-dos-municipios-ms/", f"Receita dos municípios de MS em {ano}: FPM, ICMS, IPVA e FUNDEB cidade por cidade | Cofre Aberto MS",
+            f"Quanto cada uma das 79 prefeituras de MS arrecadou em {ano} e de onde veio: FPM, cota do ICMS, IPVA e FUNDEB. Fonte: Tesouro Nacional (SICONFI).",
+            f"Receita dos municípios de MS em {ano}", corpo)
+
+
 # Endereços antigos que mudaram: a página antiga continua existindo e manda o visitante para a nova (links antigos não
 # quebram). Saem do sitemap e do índice dos buscadores (noindex + canonical para a nova).
 REDIRECIONA = {"/impostometro-ms/": ("/contador-da-arrecadacao-ms/", "Contador da arrecadação MS"),
@@ -1412,7 +1445,7 @@ def perguntas_cidades():
 
 
 def main():
-    temas = [t for t in (tema_apoie(), tema_termometro(), tema_votacoes(), tema_governo(), tema_prefeitura(), tema_supersalarios(), tema_teto_stf(), tema_presidencia(), tema_auditoria(), tema_emendas(), tema_alertas_interior(), tema_advocacia_consultoria(), tema_ranking_cidades(), tema_shows(), tema_obras(), tema_publicidade(), tema_entidades(), tema_arrecadacao()) if t]
+    temas = [t for t in (tema_apoie(), tema_termometro(), tema_votacoes(), tema_governo(), tema_prefeitura(), tema_supersalarios(), tema_teto_stf(), tema_presidencia(), tema_auditoria(), tema_emendas(), tema_alertas_interior(), tema_advocacia_consultoria(), tema_ranking_cidades(), tema_shows(), tema_obras(), tema_publicidade(), tema_entidades(), tema_arrecadacao(), tema_receita_municipios()) if t]
     pergs = perguntas()
     cidades = perguntas_cidades()  # 04/12/2026: vereador de cada cidade (só subsídio confirmado na folha)
     prefeitos = perguntas_prefeitos()  # 10/12/2026: prefeito de cada cidade do interior (folha da prefeitura)
