@@ -1,0 +1,3648 @@
+{
+ "geradoEm": "2026-12-15",
+ "ano": 2026,
+ "orgaosInterior": {
+  "prefeitura": 76,
+  "camara": 72
+ },
+ "criterio": "classificação só pelo CNAE principal da empresa no cadastro da Receita, na ordem da tabela de temas; cada fornecedor entra em no máximo um tema; CNAE secundário não classifica; fornecedor sem CNAE consultado fica não verificado e fora dos temas. Atividade da empresa não prova o objeto comprado.",
+ "temas": {
+  "combustivel": {
+   "rotulo": "Combustível",
+   "regra": "CNAE principal 4731 (comércio varejista de combustíveis) ou 4681 (atacadista de combustíveis)",
+   "pago": 62994839.83,
+   "registros": 2463,
+   "cnpjs": 55,
+   "porUniverso": {
+    "governo": 8353901.89,
+    "campo_grande": 975360.43,
+    "interior": 53665577.51
+   }
+  },
+  "locacao_veiculos": {
+   "rotulo": "Locação de veículos e máquinas",
+   "regra": "CNAE principal 771 (locação de meios de transporte sem condutor)",
+   "pago": 15459619.9,
+   "registros": 91,
+   "cnpjs": 9,
+   "porUniverso": {
+    "governo": 13728227.33,
+    "campo_grande": 79100.63,
+    "interior": 1652291.94
+   }
+  },
+  "software_tecnologia": {
+   "rotulo": "Software e tecnologia",
+   "regra": "CNAE principal 62 (tecnologia da informação) ou 63 (serviços de informação)",
+   "pago": 636303485.03,
+   "registros": 2891,
+   "cnpjs": 70,
+   "porUniverso": {
+    "governo": 510424532.92,
+    "campo_grande": 21347773.73,
+    "interior": 104531178.38
+   }
+  },
+  "limpeza_vigilancia": {
+   "rotulo": "Limpeza, vigilância e apoio a edifícios",
+   "regra": "CNAE principal 80 (vigilância e segurança) ou 81 (serviços para edifícios e paisagismo)",
+   "pago": 139524784.88,
+   "registros": 250,
+   "cnpjs": 24,
+   "porUniverso": {
+    "governo": 135191641.37,
+    "campo_grande": 1212114.98,
+    "interior": 3121028.53
+   }
+  },
+  "treinamentos": {
+   "rotulo": "Educação e treinamentos",
+   "regra": "CNAE principal 85 (educação, incluindo cursos e treinamentos)",
+   "pago": 234444525.75,
+   "registros": 221,
+   "cnpjs": 72,
+   "porUniverso": {
+    "governo": 198001785.71,
+    "campo_grande": 30947023.46,
+    "interior": 5495716.58
+   }
+  },
+  "alimentacao": {
+   "rotulo": "Alimentação",
+   "regra": "CNAE principal 56 (alimentação), 471/472 (varejo de alimentos), 463 (atacado de alimentos) ou 10 (indústria de alimentos)",
+   "pago": 265763194.02,
+   "registros": 6928,
+   "cnpjs": 129,
+   "porUniverso": {
+    "governo": 160750814.91,
+    "campo_grande": 55463157.0,
+    "interior": 49549222.11
+   }
+  },
+  "saude_medicamentos": {
+   "rotulo": "Saúde e medicamentos",
+   "regra": "CNAE principal 86 (saúde), 464 (atacado farmacêutico e de artigos médicos) ou 477 (varejo farmacêutico)",
+   "pago": 1435782055.88,
+   "registros": 3339,
+   "cnpjs": 381,
+   "porUniverso": {
+    "governo": 571506635.55,
+    "campo_grande": 855653742.26,
+    "interior": 8621678.07
+   }
+  },
+  "obras_construcao": {
+   "rotulo": "Obras e construção",
+   "regra": "CNAE principal 41, 42 ou 43 (construção)",
+   "pago": 2100532254.4,
+   "registros": 2261,
+   "cnpjs": 227,
+   "porUniverso": {
+    "governo": 1743783219.59,
+    "campo_grande": 132973508.46,
+    "interior": 223775526.35
+   }
+  },
+  "energia_agua_residuos": {
+   "rotulo": "Energia, água e resíduos",
+   "regra": "CNAE principal 35 a 39 (energia, água, esgoto e resíduos)",
+   "pago": 634319422.05,
+   "registros": 5742,
+   "cnpjs": 14,
+   "porUniverso": {
+    "governo": 222174608.21,
+    "campo_grande": 266163426.82,
+    "interior": 145981387.02
+   }
+  },
+  "transporte": {
+   "rotulo": "Transporte e logística",
+   "regra": "CNAE principal 49 a 52 (transporte terrestre, aquaviário, aéreo e armazenagem)",
+   "pago": 165926740.61,
+   "registros": 1113,
+   "cnpjs": 32,
+   "porUniverso": {
+    "governo": 76454723.86,
+    "campo_grande": 52278867.6,
+    "interior": 37193149.15
+   }
+  },
+  "publicidade_comunicacao": {
+   "rotulo": "Publicidade e comunicação",
+   "regra": "CNAE principal 73 (publicidade), 60 (rádio e TV) ou 61 (telecomunicações)",
+   "pago": 314608673.32,
+   "registros": 1220,
+   "cnpjs": 48,
+   "porUniverso": {
+    "governo": 233312127.96,
+    "campo_grande": 38094660.08,
+    "interior": 43201885.28
+   }
+  },
+  "servicos_administrativos": {
+   "rotulo": "Serviços administrativos e profissionais",
+   "regra": "CNAE principal 69 a 74, 78 ou 82 (jurídico, consultoria, engenharia, seleção de pessoal e apoio administrativo)",
+   "pago": 680894044.75,
+   "registros": 1584,
+   "cnpjs": 170,
+   "porUniverso": {
+    "governo": 524063447.81,
+    "campo_grande": 71222104.44,
+    "interior": 85608492.5
+   }
+  }
+ },
+ "totalEmTemas": 6686553640.42,
+ "cobertura": {
+  "governo": {
+   "pagoRecorte": 6310936287.89,
+   "pagoComCnae": 6284691125.97,
+   "pagoEmTema": 4397745667.11,
+   "registros": 1000,
+   "registrosSemCnae": 30,
+   "pagoSemCnae": 26245161.92,
+   "pctComCnae": 99.6
+  },
+  "campo_grande": {
+   "pagoRecorte": 5417639654.8,
+   "pagoComCnae": 5336193413.39,
+   "pagoEmTema": 1526410839.89,
+   "registros": 15910,
+   "registrosSemCnae": 6860,
+   "pagoSemCnae": 81446241.41,
+   "pctComCnae": 98.5
+  },
+  "interior": {
+   "pagoRecorte": 7983932396.71,
+   "pagoComCnae": 1335273256.05,
+   "pagoEmTema": 762397133.42,
+   "registros": 296168,
+   "registrosSemCnae": 252114,
+   "pagoSemCnae": 6648659140.66,
+   "pctComCnae": 16.7
+  }
+ },
+ "ranking": [
+  {
+   "cnpj": "03276524000106",
+   "nome": "ASSOCIACAO BENEFICENTE SANTA CASA DE CAMPO GRANDE",
+   "tema": "saude_medicamentos",
+   "cnae": "8610101",
+   "cnaeDesc": "Atividades de atendimento hospitalar, exceto pronto-socorro e unidades para atendimento a urgências",
+   "pago": 441804187.71,
+   "registros": 50,
+   "porUniverso": {
+    "governo": 8700000.0,
+    "campo_grande": 433104187.71
+   },
+   "nCidades": 1
+  },
+  {
+   "cnpj": "15413826000150",
+   "nome": "ENERGISA MATO GROSSO DO SUL - DISTRIBUIDORA DE ENERGIA S.A.",
+   "tema": "energia_agua_residuos",
+   "cnae": "3514000",
+   "cnaeDesc": "Distribuição de energia elétrica",
+   "pago": 240138729.42,
+   "registros": 3398,
+   "porUniverso": {
+    "governo": 81860530.04,
+    "campo_grande": 50762088.32,
+    "interior": 107516111.06
+   },
+   "nCidades": 57
+  },
+  {
+   "cnpj": "17064901000140",
+   "nome": "C.G SOLURB SOLUCOES AMBIENTAIS SPE LTDA",
+   "tema": "energia_agua_residuos",
+   "cnae": "3811400",
+   "cnaeDesc": "Coleta de resíduos não-perigosos",
+   "pago": 200138336.9,
+   "registros": 19,
+   "porUniverso": {
+    "campo_grande": 199762104.9,
+    "interior": 376232.0
+   },
+   "nCidades": 2
+  },
+  {
+   "cnpj": "06048539000105",
+   "nome": "S.H. INFORMATICA LTDA",
+   "tema": "software_tecnologia",
+   "cnae": "6209100",
+   "cnaeDesc": "Suporte técnico, manutenção e outros serviços em tecnologia da informação",
+   "pago": 152753453.53,
+   "registros": 2263,
+   "porUniverso": {
+    "governo": 63551519.27,
+    "campo_grande": 6230738.1,
+    "interior": 82971196.16
+   },
+   "nCidades": 27
+  },
+  {
+   "cnpj": "05029600000287",
+   "nome": "ASSOCIACAO DE GESTAO, INOVACAO E RESULTADOS EM SAUDE",
+   "tema": "saude_medicamentos",
+   "cnae": "8660700",
+   "cnaeDesc": "Atividades de apoio à gestão de saúde",
+   "pago": 144726919.86,
+   "registros": 1,
+   "porUniverso": {
+    "governo": 144726919.86
+   },
+   "nCidades": 0
+  },
+  {
+   "cnpj": "04089570000150",
+   "nome": "AGUAS GUARIROBA SA",
+   "tema": "energia_agua_residuos",
+   "cnae": "3600601",
+   "cnaeDesc": "Captação, tratamento e distribuição de água",
+   "pago": 142421955.56,
+   "registros": 79,
+   "porUniverso": {
+    "governo": 126932305.68,
+    "campo_grande": 15489649.88
+   },
+   "nCidades": 1
+  },
+  {
+   "cnpj": "50344902000113",
+   "nome": "VALE DO RIO NOVO ENGENHARIA E CONSTRUCOES LTDA",
+   "tema": "obras_construcao",
+   "cnae": "4211101",
+   "cnaeDesc": "Construção de rodovias e ferrovias",
+   "pago": 141272748.79,
+   "registros": 1,
+   "porUniverso": {
+    "governo": 141272748.79
+   },
+   "nCidades": 0
+  },
+  {
+   "cnpj": "03254082002302",
+   "nome": "INSTITUTO ACQUA - ACAO, CIDADANIA, QUALIDADE URBANA E AMBIENTAL",
+   "tema": "saude_medicamentos",
+   "cnae": "8660700",
+   "cnaeDesc": "Atividades de apoio à gestão de saúde",
+   "pago": 128493569.38,
+   "registros": 2,
+   "porUniverso": {
+    "governo": 128492677.13,
+    "interior": 892.25
+   },
+   "nCidades": 1
+  },
+  {
+   "cnpj": "04336212000103",
+   "nome": "CONSTRUTORA PERFIL LTDA",
+   "tema": "obras_construcao",
+   "cnae": "4313400",
+   "cnaeDesc": "Obras de terraplenagem",
+   "pago": 112295571.48,
+   "registros": 1,
+   "porUniverso": {
+    "governo": 112295571.48
+   },
+   "nCidades": 0
+  },
+  {
+   "cnpj": "82595174000109",
+   "nome": "EQUIPE ENGENHARIA LTDA",
+   "tema": "obras_construcao",
+   "cnae": "4211101",
+   "cnaeDesc": "Construção de rodovias e ferrovias",
+   "pago": 102945648.67,
+   "registros": 54,
+   "porUniverso": {
+    "governo": 86884241.66,
+    "campo_grande": 6322240.39,
+    "interior": 9739166.62
+   },
+   "nCidades": 3
+  },
+  {
+   "cnpj": "18963002001628",
+   "nome": "INSTITUTO SOCIAL MAIS SAUDE",
+   "tema": "saude_medicamentos",
+   "cnae": "8610101",
+   "cnaeDesc": "Atividades de atendimento hospitalar, exceto pronto-socorro e unidades para atendimento a urgências",
+   "pago": 102763202.79,
+   "registros": 2,
+   "porUniverso": {
+    "governo": 102762827.13,
+    "interior": 375.66
+   },
+   "nCidades": 1
+  },
+  {
+   "cnpj": "04496152000188",
+   "nome": "DIGITHOBRASIL SOLUCOES EM SOFTWARE LTDA",
+   "tema": "software_tecnologia",
+   "cnae": "6203100",
+   "cnaeDesc": "Desenvolvimento e licenciamento de programas de computador não-customizáveis",
+   "pago": 100218792.61,
+   "registros": 1,
+   "porUniverso": {
+    "governo": 100218792.61
+   },
+   "nCidades": 0
+  },
+  {
+   "cnpj": "59598029000160",
+   "nome": "ENGENHARIA E COMERCIO BANDEIRANTES LTDA",
+   "tema": "obras_construcao",
+   "cnae": "4211101",
+   "cnaeDesc": "Construção de rodovias e ferrovias",
+   "pago": 97088856.31,
+   "registros": 1,
+   "porUniverso": {
+    "governo": 97088856.31
+   },
+   "nCidades": 0
+  },
+  {
+   "cnpj": "17634508000144",
+   "nome": "AVANCE CONSTRUTORA LTDA",
+   "tema": "servicos_administrativos",
+   "cnae": "7112000",
+   "cnaeDesc": "Serviços de engenharia",
+   "pago": 94586209.77,
+   "registros": 7,
+   "porUniverso": {
+    "governo": 93228286.65,
+    "interior": 1357923.12
+   },
+   "nCidades": 1
+  },
+  {
+   "cnpj": "01618204000153",
+   "nome": "ENGEPAR - ENGENHARIA E PARTICIPACOES LTDA",
+   "tema": "obras_construcao",
+   "cnae": "4120400",
+   "cnaeDesc": "Construção de edifícios",
+   "pago": 93766075.61,
+   "registros": 1,
+   "porUniverso": {
+    "governo": 93766075.61
+   },
+   "nCidades": 0
+  },
+  {
+   "cnpj": "00073357000108",
+   "nome": "INOVVATI TECNOLOGIA LTDA",
+   "tema": "software_tecnologia",
+   "cnae": "6209100",
+   "cnaeDesc": "Suporte técnico, manutenção e outros serviços em tecnologia da informação",
+   "pago": 82327904.22,
+   "registros": 1,
+   "porUniverso": {
+    "governo": 82327904.22
+   },
+   "nCidades": 0
+  },
+  {
+   "cnpj": "60332319000146",
+   "nome": "S A PAULISTA DE CONSTRUCOES E COMERCIO",
+   "tema": "obras_construcao",
+   "cnae": "4211101",
+   "cnaeDesc": "Construção de rodovias e ferrovias",
+   "pago": 73039651.8,
+   "registros": 1,
+   "porUniverso": {
+    "governo": 73039651.8
+   },
+   "nCidades": 0
+  },
+  {
+   "cnpj": "19758842000135",
+   "nome": "LCM CONSTRUCAO E COMERCIO S.A",
+   "tema": "obras_construcao",
+   "cnae": "4211101",
+   "cnaeDesc": "Construção de rodovias e ferrovias",
+   "pago": 69266673.49,
+   "registros": 2,
+   "porUniverso": {
+    "governo": 66823600.74,
+    "interior": 2443072.75
+   },
+   "nCidades": 1
+  },
+  {
+   "cnpj": "01534855000165",
+   "nome": "MIL TEC TECNOLOGIA DA INFORMACAO LTDA",
+   "tema": "software_tecnologia",
+   "cnae": "6209100",
+   "cnaeDesc": "Suporte técnico, manutenção e outros serviços em tecnologia da informação",
+   "pago": 67163827.33,
+   "registros": 1,
+   "porUniverso": {
+    "governo": 67163827.33
+   },
+   "nCidades": 0
+  },
+  {
+   "cnpj": "04879275000106",
+   "nome": "CONSTRUTORA TRIPOLO LTDA",
+   "tema": "obras_construcao",
+   "cnae": "4211101",
+   "cnaeDesc": "Construção de rodovias e ferrovias",
+   "pago": 64695867.7,
+   "registros": 1,
+   "porUniverso": {
+    "governo": 64695867.7
+   },
+   "nCidades": 0
+  },
+  {
+   "cnpj": "24823958000140",
+   "nome": "INSTITUICAO ADVENTISTA BRASILEIRA DE PROMOCAO A SAUDE",
+   "tema": "saude_medicamentos",
+   "cnae": "8610101",
+   "cnaeDesc": "Atividades de atendimento hospitalar, exceto pronto-socorro e unidades para atendimento a urgências",
+   "pago": 63562072.42,
+   "registros": 26,
+   "porUniverso": {
+    "campo_grande": 63562072.42
+   },
+   "nCidades": 1
+  },
+  {
+   "cnpj": "08594032000174",
+   "nome": "ANDRE L. DOS SANTOS LTDA",
+   "tema": "obras_construcao",
+   "cnae": "4120400",
+   "cnaeDesc": "Construção de edifícios",
+   "pago": 63504303.15,
+   "registros": 72,
+   "porUniverso": {
+    "governo": 29658027.84,
+    "campo_grande": 2657507.09,
+    "interior": 31188768.22
+   },
+   "nCidades": 4
+  },
+  {
+   "cnpj": "26631473000180",
+   "nome": "ETICA CONSTRUTORA LTDA",
+   "tema": "obras_construcao",
+   "cnae": "4299599",
+   "cnaeDesc": "Outras obras de engenharia civil não especificadas anteriormente",
+   "pago": 61291023.42,
+   "registros": 3,
+   "porUniverso": {
+    "governo": 60873853.21,
+    "interior": 417170.21
+   },
+   "nCidades": 1
+  },
+  {
+   "cnpj": "03273885000190",
+   "nome": "ASSOC DE AUX E RECUP DOS HANSENIANOS",
+   "tema": "saude_medicamentos",
+   "cnae": "8610101",
+   "cnaeDesc": "Atividades de atendimento hospitalar, exceto pronto-socorro e unidades para atendimento a urgências",
+   "pago": 57270294.29,
+   "registros": 24,
+   "porUniverso": {
+    "governo": 2463249.5,
+    "campo_grande": 54806844.79,
+    "interior": 200.0
+   },
+   "nCidades": 2
+  },
+  {
+   "cnpj": "51531120000156",
+   "nome": "INFRA+ S/A - EM RECUPERACAO JUDICIAL EM RECUPERACAO JUDICIAL",
+   "tema": "servicos_administrativos",
+   "cnae": "7112000",
+   "cnaeDesc": "Serviços de engenharia",
+   "pago": 57143864.79,
+   "registros": 13,
+   "porUniverso": {
+    "governo": 55638375.09,
+    "interior": 1505489.7
+   },
+   "nCidades": 3
+  },
+  {
+   "cnpj": "03703179000131",
+   "nome": "GUATOS PRESTADORA DE SERVICOS LTDA",
+   "tema": "limpeza_vigilancia",
+   "cnae": "8111700",
+   "cnaeDesc": "Serviços combinados para apoio a edifícios, exceto condomínios prediais",
+   "pago": 56352791.25,
+   "registros": 1,
+   "porUniverso": {
+    "governo": 56352791.25
+   },
+   "nCidades": 0
+  },
+  {
+   "cnpj": "03272689000100",
+   "nome": "ASSOCIACAO DE AMPARO A MATERNIDADE E A INFANCIA",
+   "tema": "saude_medicamentos",
+   "cnae": "8610101",
+   "cnaeDesc": "Atividades de atendimento hospitalar, exceto pronto-socorro e unidades para atendimento a urgências",
+   "pago": 55000284.59,
+   "registros": 29,
+   "porUniverso": {
+    "campo_grande": 55000284.59
+   },
+   "nCidades": 1
+  },
+  {
+   "cnpj": "76535764000143",
+   "nome": "OI S.A. - EM RECUPERACAO JUDICIAL",
+   "tema": "publicidade_comunicacao",
+   "cnae": "6110801",
+   "cnaeDesc": "Serviços de telefonia fixa comutada - STFC",
+   "pago": 54054310.96,
+   "registros": 85,
+   "porUniverso": {
+    "governo": 53405052.6,
+    "interior": 649258.36
+   },
+   "nCidades": 17
+  },
+  {
+   "cnpj": "03817702000150",
+   "nome": "VOLUS INSTITUICAO DE PAGAMENTO LTDA",
+   "tema": "servicos_administrativos",
+   "cnae": "8299702",
+   "cnaeDesc": "Emissão de vales-alimentação, vales-transporte e similares",
+   "pago": 53881240.77,
+   "registros": 269,
+   "porUniverso": {
+    "governo": 39817424.87,
+    "campo_grande": 625905.19,
+    "interior": 13437910.71
+   },
+   "nCidades": 12
+  },
+  {
+   "cnpj": "03221702000193",
+   "nome": "FUNDACAO CARMEM PRUDENTE DE MATO GROSSO DO SUL",
+   "tema": "saude_medicamentos",
+   "cnae": "8610101",
+   "cnaeDesc": "Atividades de atendimento hospitalar, exceto pronto-socorro e unidades para atendimento a urgências",
+   "pago": 52800714.25,
+   "registros": 27,
+   "porUniverso": {
+    "campo_grande": 52800714.25
+   },
+   "nCidades": 1
+  },
+  {
+   "cnpj": "05269841000112",
+   "nome": "MARACAJU ENGENHARIA E EMPREENDIMENTOS LTDA",
+   "tema": "obras_construcao",
+   "cnae": "4211101",
+   "cnaeDesc": "Construção de rodovias e ferrovias",
+   "pago": 48874324.91,
+   "registros": 123,
+   "porUniverso": {
+    "governo": 28134703.85,
+    "interior": 20739621.06
+   },
+   "nCidades": 6
+  },
+  {
+   "cnpj": "12423787000183",
+   "nome": "GEOI2 TECNOLOGIA DA INFORMACAO LTDA",
+   "tema": "software_tecnologia",
+   "cnae": "6201501",
+   "cnaeDesc": "Desenvolvimento de programas de computador sob encomenda",
+   "pago": 48262337.83,
+   "registros": 4,
+   "porUniverso": {
+    "governo": 48153257.63,
+    "interior": 109080.2
+   },
+   "nCidades": 1
+  },
+  {
+   "cnpj": "14042710000199",
+   "nome": "J.P.L. GOMES ENGENHARIA LTDA",
+   "tema": "obras_construcao",
+   "cnae": "4120400",
+   "cnaeDesc": "Construção de edifícios",
+   "pago": 44788786.48,
+   "registros": 2,
+   "porUniverso": {
+    "governo": 44784843.36,
+    "interior": 3943.12
+   },
+   "nCidades": 1
+  },
+  {
+   "cnpj": "40432544000147",
+   "nome": "CLARO S.A.",
+   "tema": "publicidade_comunicacao",
+   "cnae": "6120501",
+   "cnaeDesc": "Telefonia móvel celular",
+   "pago": 44777530.17,
+   "registros": 24,
+   "porUniverso": {
+    "governo": 44634299.79,
+    "interior": 143230.38
+   },
+   "nCidades": 10
+  },
+  {
+   "cnpj": "03629806000131",
+   "nome": "RED TRANSPORTES LTDA",
+   "tema": "transporte",
+   "cnae": "4930203",
+   "cnaeDesc": "Transporte rodoviário de produtos perigosos",
+   "pago": 44378790.77,
+   "registros": 1,
+   "porUniverso": {
+    "governo": 44378790.77
+   },
+   "nCidades": 0
+  },
+  {
+   "cnpj": "05864917000158",
+   "nome": "FORCA ENGENHARIA LTDA",
+   "tema": "obras_construcao",
+   "cnae": "4313400",
+   "cnaeDesc": "Obras de terraplenagem",
+   "pago": 42732074.4,
+   "registros": 39,
+   "porUniverso": {
+    "governo": 24467992.8,
+    "campo_grande": 18264081.6
+   },
+   "nCidades": 1
+  },
+  {
+   "cnpj": "03618386000198",
+   "nome": "NOSDE ENGENHARIA LTDA",
+   "tema": "servicos_administrativos",
+   "cnae": "7112000",
+   "cnaeDesc": "Serviços de engenharia",
+   "pago": 42122819.03,
+   "registros": 1,
+   "porUniverso": {
+    "governo": 42122819.03
+   },
+   "nCidades": 0
+  },
+  {
+   "cnpj": "16907526000190",
+   "nome": "ZION PRIME OBRAS E PAVIMENTACAO LTDA",
+   "tema": "obras_construcao",
+   "cnae": "4313400",
+   "cnaeDesc": "Obras de terraplenagem",
+   "pago": 40152185.02,
+   "registros": 1,
+   "porUniverso": {
+    "governo": 40152185.02
+   },
+   "nCidades": 0
+  },
+  {
+   "cnpj": "11388737000140",
+   "nome": "GRADUAL ENGENHARIA E CONSULTORIA LTDA",
+   "tema": "servicos_administrativos",
+   "cnae": "7112000",
+   "cnaeDesc": "Serviços de engenharia",
+   "pago": 38325689.07,
+   "registros": 13,
+   "porUniverso": {
+    "governo": 35526084.13,
+    "campo_grande": 2799604.94
+   },
+   "nCidades": 1
+  },
+  {
+   "cnpj": "46567023000183",
+   "nome": "SONDA INFOVIA DIGITAL DO ESTADO DE MS SERVICOS DE TRANSPORTE DE DADOS SPE S.A.",
+   "tema": "publicidade_comunicacao",
+   "cnae": "6110803",
+   "cnaeDesc": "Serviços de comunicação multimídia - SCM",
+   "pago": 37851181.2,
+   "registros": 1,
+   "porUniverso": {
+    "governo": 37851181.2
+   },
+   "nCidades": 0
+  },
+  {
+   "cnpj": "57609398000770",
+   "nome": "REAL FOOD ALIMENTACAO LTDA",
+   "tema": "alimentacao",
+   "cnae": "5620101",
+   "cnaeDesc": "Fornecimento de alimentos preparados preponderantemente para empresas",
+   "pago": 36556013.41,
+   "registros": 1,
+   "porUniverso": {
+    "governo": 36556013.41
+   },
+   "nCidades": 0
+  },
+  {
+   "cnpj": "07095509000104",
+   "nome": "AGRIMAT ENGENHARIA E EMPREENDIMENTOS LTDA",
+   "tema": "obras_construcao",
+   "cnae": "4299599",
+   "cnaeDesc": "Outras obras de engenharia civil não especificadas anteriormente",
+   "pago": 34197675.87,
+   "registros": 1,
+   "porUniverso": {
+    "governo": 34197675.87
+   },
+   "nCidades": 0
+  },
+  {
+   "cnpj": "02011044000142",
+   "nome": "CONSTRUTORA ALVORADA LTDA",
+   "tema": "servicos_administrativos",
+   "cnae": "7112000",
+   "cnaeDesc": "Serviços de engenharia",
+   "pago": 33481661.08,
+   "registros": 1,
+   "porUniverso": {
+    "governo": 33481661.08
+   },
+   "nCidades": 0
+  },
+  {
+   "cnpj": "10558895000138",
+   "nome": "NOROMIX CONCRETO S/A",
+   "tema": "obras_construcao",
+   "cnae": "4213800",
+   "cnaeDesc": "Obras de urbanização - ruas, praças e calçadas",
+   "pago": 32882483.93,
+   "registros": 122,
+   "porUniverso": {
+    "governo": 4014442.68,
+    "interior": 28868041.25
+   },
+   "nCidades": 7
+  },
+  {
+   "cnpj": "03982931000120",
+   "nome": "EMPRESA DE SANEAMENTO DE MATO GROSSO DO SUL S.A.SANESUL",
+   "tema": "energia_agua_residuos",
+   "cnae": "3600601",
+   "cnaeDesc": "Captação, tratamento e distribuição de água",
+   "pago": 30242271.04,
+   "registros": 1167,
+   "porUniverso": {
+    "governo": 7588284.97,
+    "interior": 22653986.07
+   },
+   "nCidades": 48
+  },
+  {
+   "cnpj": "42534963000115",
+   "nome": "FUNCHAL CONSTRUCAO E SERVICOS LTDA",
+   "tema": "servicos_administrativos",
+   "cnae": "7112000",
+   "cnaeDesc": "Serviços de engenharia",
+   "pago": 29669856.11,
+   "registros": 32,
+   "porUniverso": {
+    "governo": 27710801.68,
+    "interior": 1959054.43
+   },
+   "nCidades": 3
+  },
+  {
+   "cnpj": "00974843000199",
+   "nome": "AGILITA PROPAGANDA E MARKETING LTDA",
+   "tema": "publicidade_comunicacao",
+   "cnae": "7311400",
+   "cnaeDesc": "Agências de publicidade",
+   "pago": 29664477.29,
+   "registros": 20,
+   "porUniverso": {
+    "governo": 21539334.77,
+    "campo_grande": 862990.01,
+    "interior": 7262152.51
+   },
+   "nCidades": 2
+  },
+  {
+   "cnpj": "00568986000109",
+   "nome": "BTG EMPREENDIMENTOS LOCACOES E SERVICOS LTDA - EM RECUPERACAO JUDICIAL",
+   "tema": "obras_construcao",
+   "cnae": "4211101",
+   "cnaeDesc": "Construção de rodovias e ferrovias",
+   "pago": 29561109.99,
+   "registros": 16,
+   "porUniverso": {
+    "governo": 24682401.54,
+    "interior": 4878708.45
+   },
+   "nCidades": 1
+  },
+  {
+   "cnpj": "50404987000188",
+   "nome": "DATEC CONSTRUCAO E INFRAESTRUTURA LTDA",
+   "tema": "obras_construcao",
+   "cnae": "4211101",
+   "cnaeDesc": "Construção de rodovias e ferrovias",
+   "pago": 29406617.59,
+   "registros": 1,
+   "porUniverso": {
+    "governo": 29406617.59
+   },
+   "nCidades": 0
+  },
+  {
+   "cnpj": "24610826000130",
+   "nome": "SANTA CRUZ CONSTRUCOES E TERRAPLENAGEM LTDA",
+   "tema": "obras_construcao",
+   "cnae": "4313400",
+   "cnaeDesc": "Obras de terraplenagem",
+   "pago": 29110259.74,
+   "registros": 28,
+   "porUniverso": {
+    "governo": 25812908.82,
+    "campo_grande": 3297350.92
+   },
+   "nCidades": 1
+  },
+  {
+   "cnpj": "17832629000109",
+   "nome": "PRODUSERV SERVICOS LTDA",
+   "tema": "servicos_administrativos",
+   "cnae": "7820500",
+   "cnaeDesc": "Locação de mão-de-obra temporária",
+   "pago": 28664813.72,
+   "registros": 43,
+   "porUniverso": {
+    "campo_grande": 28664813.72
+   },
+   "nCidades": 1
+  },
+  {
+   "cnpj": "07725339000102",
+   "nome": "AGUIA CONSTRUTORA LTDA.",
+   "tema": "obras_construcao",
+   "cnae": "4212000",
+   "cnaeDesc": "Construção de obras de arte especiais",
+   "pago": 27170236.79,
+   "registros": 21,
+   "porUniverso": {
+    "governo": 24641085.39,
+    "interior": 2529151.4
+   },
+   "nCidades": 5
+  },
+  {
+   "cnpj": "07981809000190",
+   "nome": "RR BARROS SERVICOS E CONSTRUCOES LTDA",
+   "tema": "obras_construcao",
+   "cnae": "4211101",
+   "cnaeDesc": "Construção de rodovias e ferrovias",
+   "pago": 26659238.55,
+   "registros": 51,
+   "porUniverso": {
+    "governo": 836232.42,
+    "campo_grande": 24950482.8,
+    "interior": 872523.33
+   },
+   "nCidades": 3
+  },
+  {
+   "cnpj": "23864908000149",
+   "nome": "ISOCON ENGENHARIA LTDA",
+   "tema": "servicos_administrativos",
+   "cnae": "7112000",
+   "cnaeDesc": "Serviços de engenharia",
+   "pago": 26438768.85,
+   "registros": 9,
+   "porUniverso": {
+    "governo": 13139596.67,
+    "interior": 13299172.18
+   },
+   "nCidades": 1
+  },
+  {
+   "cnpj": "15427958000130",
+   "nome": "A & T PUBLICIDADE E ASSESSORIA LTDA",
+   "tema": "publicidade_comunicacao",
+   "cnae": "7311400",
+   "cnaeDesc": "Agências de publicidade",
+   "pago": 25538656.15,
+   "registros": 125,
+   "porUniverso": {
+    "governo": 2219048.29,
+    "campo_grande": 17429783.77,
+    "interior": 5889824.09
+   },
+   "nCidades": 7
+  },
+  {
+   "cnpj": "09461890000103",
+   "nome": "F. C. A. COMERCIO DE ALIMENTOS E EVENTOS LTDA",
+   "tema": "alimentacao",
+   "cnae": "5620102",
+   "cnaeDesc": "Serviços de alimentação para eventos e recepções - bufê",
+   "pago": 24747908.4,
+   "registros": 14,
+   "porUniverso": {
+    "governo": 14527607.93,
+    "campo_grande": 10220300.47
+   },
+   "nCidades": 1
+  },
+  {
+   "cnpj": "03772576000165",
+   "nome": "SENAI-SERVICO NACIONAL DE APRENDIZAGEM INDUSTRIAL",
+   "tema": "treinamentos",
+   "cnae": "8599699",
+   "cnaeDesc": "Outras atividades de ensino não especificadas anteriormente",
+   "pago": 23283069.41,
+   "registros": 14,
+   "porUniverso": {
+    "governo": 21433480.81,
+    "interior": 1849588.6
+   },
+   "nCidades": 3
+  },
+  {
+   "cnpj": "24598492000127",
+   "nome": "AZ TECNOLOGIA EM GESTAO LTDA",
+   "tema": "software_tecnologia",
+   "cnae": "6201501",
+   "cnaeDesc": "Desenvolvimento de programas de computador sob encomenda",
+   "pago": 22956647.83,
+   "registros": 22,
+   "porUniverso": {
+    "governo": 21967702.32,
+    "campo_grande": 988945.51
+   },
+   "nCidades": 1
+  },
+  {
+   "cnpj": "42563692000126",
+   "nome": "M.I. MONTREAL INFORMATICA S.A",
+   "tema": "software_tecnologia",
+   "cnae": "6204000",
+   "cnaeDesc": "Consultoria em tecnologia da informação",
+   "pago": 22719823.52,
+   "registros": 1,
+   "porUniverso": {
+    "governo": 22719823.52
+   },
+   "nCidades": 0
+  },
+  {
+   "cnpj": "01156039000165",
+   "nome": "CAMPOTERRA CONSTRUTORA LTDA",
+   "tema": "obras_construcao",
+   "cnae": "4313400",
+   "cnaeDesc": "Obras de terraplenagem",
+   "pago": 22653888.98,
+   "registros": 1,
+   "porUniverso": {
+    "governo": 22653888.98
+   },
+   "nCidades": 0
+  },
+  {
+   "cnpj": "07695627000153",
+   "nome": "INFORTECH INFORMATICA LTDA",
+   "tema": "software_tecnologia",
+   "cnae": "6202300",
+   "cnaeDesc": "Desenvolvimento e licenciamento de programas de computador customizáveis",
+   "pago": 21997822.83,
+   "registros": 1,
+   "porUniverso": {
+    "governo": 21997822.83
+   },
+   "nCidades": 0
+  },
+  {
+   "cnpj": "44362171000136",
+   "nome": "INSTITUTO DE INOVACAO, TECNOLOGIA E DESENVOLVIMENTO EDUCACIONAL - INOVATIVA",
+   "tema": "treinamentos",
+   "cnae": "8532500",
+   "cnaeDesc": "Educação superior - graduação e pós-graduação",
+   "pago": 21948240.96,
+   "registros": 1,
+   "porUniverso": {
+    "governo": 21948240.96
+   },
+   "nCidades": 0
+  },
+  {
+   "cnpj": "79986949000162",
+   "nome": "WEILLER CONSTRUCAO CIVIL LTDA",
+   "tema": "obras_construcao",
+   "cnae": "4211101",
+   "cnaeDesc": "Construção de rodovias e ferrovias",
+   "pago": 21200920.37,
+   "registros": 1,
+   "porUniverso": {
+    "governo": 21200920.37
+   },
+   "nCidades": 0
+  },
+  {
+   "cnpj": "03211236000327",
+   "nome": "IIN TECNOLOGIAS LTDA",
+   "tema": "limpeza_vigilancia",
+   "cnae": "8020001",
+   "cnaeDesc": "Atividades de monitoramento de sistemas de segurança eletrônico",
+   "pago": 21021208.21,
+   "registros": 1,
+   "porUniverso": {
+    "governo": 21021208.21
+   },
+   "nCidades": 0
+  },
+  {
+   "cnpj": "54664542000198",
+   "nome": "FACINTEC - INSTITUTO DE EDUCACAO TECNICA E ENSINO SUPERIOR LTDA",
+   "tema": "treinamentos",
+   "cnae": "8531700",
+   "cnaeDesc": "Educação superior - graduação",
+   "pago": 20193747.28,
+   "registros": 1,
+   "porUniverso": {
+    "governo": 20193747.28
+   },
+   "nCidades": 0
+  },
+  {
+   "cnpj": "20501854000169",
+   "nome": "ALCANCE ENGENHARIA E CONSTRUCAO LTDA",
+   "tema": "obras_construcao",
+   "cnae": "4120400",
+   "cnaeDesc": "Construção de edifícios",
+   "pago": 19868435.93,
+   "registros": 2,
+   "porUniverso": {
+    "governo": 18804990.42,
+    "interior": 1063445.51
+   },
+   "nCidades": 1
+  },
+  {
+   "cnpj": "08394430000147",
+   "nome": "TRANSPICCOLI TRANSPORTES LTDA",
+   "tema": "transporte",
+   "cnae": "4924800",
+   "cnaeDesc": "Transporte escolar",
+   "pago": 19864561.63,
+   "registros": 192,
+   "porUniverso": {
+    "governo": 4525370.98,
+    "campo_grande": 2519088.68,
+    "interior": 12820101.97
+   },
+   "nCidades": 4
+  },
+  {
+   "cnpj": "07238773000150",
+   "nome": "GALASSI EMPREENDIMENTOS LTDA",
+   "tema": "obras_construcao",
+   "cnae": "4120400",
+   "cnaeDesc": "Construção de edifícios",
+   "pago": 19737876.82,
+   "registros": 1,
+   "porUniverso": {
+    "governo": 19737876.82
+   },
+   "nCidades": 0
+  },
+  {
+   "cnpj": "10840894000181",
+   "nome": "FORTES COMERCIO DE ALIMENTOS LTDA",
+   "tema": "alimentacao",
+   "cnae": "4637199",
+   "cnaeDesc": "Comércio atacadista especializado em outros produtos alimentícios não especificados anteriormente",
+   "pago": 19721350.7,
+   "registros": 1,
+   "porUniverso": {
+    "governo": 19721350.7
+   },
+   "nCidades": 0
+  },
+  {
+   "cnpj": "00779059000120",
+   "nome": "CONSTRUTORA LUIZ COSTA LTDA",
+   "tema": "obras_construcao",
+   "cnae": "4212000",
+   "cnaeDesc": "Construção de obras de arte especiais",
+   "pago": 19413626.7,
+   "registros": 1,
+   "porUniverso": {
+    "governo": 19413626.7
+   },
+   "nCidades": 0
+  },
+  {
+   "cnpj": "21268622000175",
+   "nome": "R3GED GESTAO DE DOCUMENTOS LTDA",
+   "tema": "software_tecnologia",
+   "cnae": "6202300",
+   "cnaeDesc": "Desenvolvimento e licenciamento de programas de computador customizáveis",
+   "pago": 18435992.7,
+   "registros": 283,
+   "porUniverso": {
+    "interior": 18435992.7
+   },
+   "nCidades": 36
+  },
+  {
+   "cnpj": "03492162000182",
+   "nome": "POLIGONAL ENGENHARIA E CONSTRUCOES LTDA",
+   "tema": "obras_construcao",
+   "cnae": "4120400",
+   "cnaeDesc": "Construção de edifícios",
+   "pago": 18031409.83,
+   "registros": 34,
+   "porUniverso": {
+    "governo": 14198146.13,
+    "interior": 3833263.7
+   },
+   "nCidades": 4
+  },
+  {
+   "cnpj": "58836933000101",
+   "nome": "ENSIN EMPRESA NACIONAL DE SINALIZACAO E ELETRIFICACAO LTDA",
+   "tema": "obras_construcao",
+   "cnae": "4213800",
+   "cnaeDesc": "Obras de urbanização - ruas, praças e calçadas",
+   "pago": 17835015.24,
+   "registros": 1,
+   "porUniverso": {
+    "governo": 17835015.24
+   },
+   "nCidades": 0
+  },
+  {
+   "cnpj": "07361085000425",
+   "nome": "HEALTH NUTRICAO E SERVICOS LTDA",
+   "tema": "alimentacao",
+   "cnae": "5620101",
+   "cnaeDesc": "Fornecimento de alimentos preparados preponderantemente para empresas",
+   "pago": 17638013.87,
+   "registros": 1,
+   "porUniverso": {
+    "governo": 17638013.87
+   },
+   "nCidades": 0
+  },
+  {
+   "cnpj": "14164094000149",
+   "nome": "COMPNET TECNOLOGIA LTDA",
+   "tema": "software_tecnologia",
+   "cnae": "6201501",
+   "cnaeDesc": "Desenvolvimento de programas de computador sob encomenda",
+   "pago": 17634517.55,
+   "registros": 1,
+   "porUniverso": {
+    "governo": 17634517.55
+   },
+   "nCidades": 0
+  },
+  {
+   "cnpj": "43599871000186",
+   "nome": "MSPAV CONSTRUCOES S/A",
+   "tema": "obras_construcao",
+   "cnae": "4211101",
+   "cnaeDesc": "Construção de rodovias e ferrovias",
+   "pago": 17369017.06,
+   "registros": 67,
+   "porUniverso": {
+    "governo": 1861039.61,
+    "interior": 15507977.45
+   },
+   "nCidades": 1
+  },
+  {
+   "cnpj": "08935828000143",
+   "nome": "OITENTA VINTE MARKETING LTDA",
+   "tema": "publicidade_comunicacao",
+   "cnae": "7311400",
+   "cnaeDesc": "Agências de publicidade",
+   "pago": 17101429.92,
+   "registros": 10,
+   "porUniverso": {
+    "governo": 13433193.71,
+    "interior": 3668236.21
+   },
+   "nCidades": 2
+  },
+  {
+   "cnpj": "36810042000135",
+   "nome": "CONSTRUTORA JUPIA LTDA",
+   "tema": "obras_construcao",
+   "cnae": "4120400",
+   "cnaeDesc": "Construção de edifícios",
+   "pago": 17098085.73,
+   "registros": 72,
+   "porUniverso": {
+    "governo": 2787855.08,
+    "interior": 14310230.65
+   },
+   "nCidades": 1
+  },
+  {
+   "cnpj": "01962760000142",
+   "nome": "M. V COMUNICACAO E PLANEJAMENTO LTDA",
+   "tema": "publicidade_comunicacao",
+   "cnae": "7311400",
+   "cnaeDesc": "Agências de publicidade",
+   "pago": 16791901.52,
+   "registros": 26,
+   "porUniverso": {
+    "governo": 8320828.06,
+    "interior": 8471073.46
+   },
+   "nCidades": 2
+  },
+  {
+   "cnpj": "60947677000163",
+   "nome": "POLARIS COMERCIO DE ALIMENTOS LTDA",
+   "tema": "alimentacao",
+   "cnae": "4712100",
+   "cnaeDesc": "Comércio varejista de mercadorias em geral, com predominância de produtos alimentícios - minimercados, mercearias e armazéns",
+   "pago": 16467269.23,
+   "registros": 286,
+   "porUniverso": {
+    "campo_grande": 12863520.32,
+    "interior": 3603748.91
+   },
+   "nCidades": 11
+  }
+ ],
+ "porTema": {
+  "combustivel": [
+   {
+    "cnpj": "10983785000113",
+    "nome": "CAFURE AUTO POSTO LTDA",
+    "tema": "combustivel",
+    "cnae": "4731800",
+    "cnaeDesc": "Comércio varejista de combustíveis para veículos automotores",
+    "pago": 7442684.54,
+    "registros": 167,
+    "porUniverso": {
+     "interior": 7442684.54
+    },
+    "nCidades": 1
+   },
+   {
+    "cnpj": "13462206000185",
+    "nome": "SAVE REVENDEDOR RETALHISTA LTDA.",
+    "tema": "combustivel",
+    "cnae": "4681802",
+    "cnaeDesc": "Comércio atacadista de combustíveis realizado por transportador retalhista (T.R.R.)",
+    "pago": 6751680.11,
+    "registros": 96,
+    "porUniverso": {
+     "campo_grande": 461441.71,
+     "interior": 6290238.4
+    },
+    "nCidades": 5
+   },
+   {
+    "cnpj": "00858886000370",
+    "nome": "UNIPETRO M S DISTRIBUIDORA DE PETROLEO LTDA",
+    "tema": "combustivel",
+    "cnae": "4681802",
+    "cnaeDesc": "Comércio atacadista de combustíveis realizado por transportador retalhista (T.R.R.)",
+    "pago": 5659715.99,
+    "registros": 1,
+    "porUniverso": {
+     "governo": 5659715.99
+    },
+    "nCidades": 0
+   },
+   {
+    "cnpj": "13133504000121",
+    "nome": "B & N COMERCIO DE COMBUSTIVEIS LTDA",
+    "tema": "combustivel",
+    "cnae": "4731800",
+    "cnaeDesc": "Comércio varejista de combustíveis para veículos automotores",
+    "pago": 4797847.64,
+    "registros": 408,
+    "porUniverso": {
+     "interior": 4797847.64
+    },
+    "nCidades": 2
+   },
+   {
+    "cnpj": "00213199000136",
+    "nome": "AUTO POSTO INTERNACIONAL LTDA",
+    "tema": "combustivel",
+    "cnae": "4731800",
+    "cnaeDesc": "Comércio varejista de combustíveis para veículos automotores",
+    "pago": 4357043.6,
+    "registros": 201,
+    "porUniverso": {
+     "interior": 4357043.6
+    },
+    "nCidades": 2
+   },
+   {
+    "cnpj": "01452651000185",
+    "nome": "TAURUS DISTRIBUIDORA DE PETROLEO LTDA",
+    "tema": "combustivel",
+    "cnae": "4681801",
+    "cnaeDesc": "Comércio atacadista de álcool carburante, biodiesel, gasolina e demais derivados de petróleo, exceto lubrificantes, não realizado por transportador re",
+    "pago": 4127500.0,
+    "registros": 23,
+    "porUniverso": {
+     "interior": 4127500.0
+    },
+    "nCidades": 1
+   },
+   {
+    "cnpj": "24624272000120",
+    "nome": "AUTO POSTO JACARE LTDA",
+    "tema": "combustivel",
+    "cnae": "4731800",
+    "cnaeDesc": "Comércio varejista de combustíveis para veículos automotores",
+    "pago": 3266873.81,
+    "registros": 30,
+    "porUniverso": {
+     "interior": 3266873.81
+    },
+    "nCidades": 1
+   },
+   {
+    "cnpj": "02032894000127",
+    "nome": "AUTO POSTO BISOL LTDA",
+    "tema": "combustivel",
+    "cnae": "4731800",
+    "cnaeDesc": "Comércio varejista de combustíveis para veículos automotores",
+    "pago": 2725464.99,
+    "registros": 122,
+    "porUniverso": {
+     "interior": 2725464.99
+    },
+    "nCidades": 1
+   },
+   {
+    "cnpj": "01504000000191",
+    "nome": "AUTO POSTO PALOMA LTDA",
+    "tema": "combustivel",
+    "cnae": "4731800",
+    "cnaeDesc": "Comércio varejista de combustíveis para veículos automotores",
+    "pago": 2442851.96,
+    "registros": 212,
+    "porUniverso": {
+     "interior": 2442851.96
+    },
+    "nCidades": 1
+   },
+   {
+    "cnpj": "03797656000175",
+    "nome": "R. S. BONDEZAN LTDA",
+    "tema": "combustivel",
+    "cnae": "4731800",
+    "cnaeDesc": "Comércio varejista de combustíveis para veículos automotores",
+    "pago": 2439328.43,
+    "registros": 62,
+    "porUniverso": {
+     "interior": 2439328.43
+    },
+    "nCidades": 1
+   },
+   {
+    "cnpj": "12069372000153",
+    "nome": "AUTO POSTO SANTA ANA LTDA",
+    "tema": "combustivel",
+    "cnae": "4731800",
+    "cnaeDesc": "Comércio varejista de combustíveis para veículos automotores",
+    "pago": 2143322.89,
+    "registros": 134,
+    "porUniverso": {
+     "interior": 2143322.89
+    },
+    "nCidades": 1
+   },
+   {
+    "cnpj": "52543830000592",
+    "nome": "ESPADARTE COMERCIO DE PETROLEO E DERIVADOS LTDA",
+    "tema": "combustivel",
+    "cnae": "4731800",
+    "cnaeDesc": "Comércio varejista de combustíveis para veículos automotores",
+    "pago": 1981866.76,
+    "registros": 1,
+    "porUniverso": {
+     "governo": 1981866.76
+    },
+    "nCidades": 0
+   },
+   {
+    "cnpj": "15502263000176",
+    "nome": "SHALOM AUTO POSTO LTDA",
+    "tema": "combustivel",
+    "cnae": "4731800",
+    "cnaeDesc": "Comércio varejista de combustíveis para veículos automotores",
+    "pago": 1860830.7,
+    "registros": 92,
+    "porUniverso": {
+     "interior": 1860830.7
+    },
+    "nCidades": 2
+   },
+   {
+    "cnpj": "73465585000199",
+    "nome": "POZZER & MARTINAZZO LTDA",
+    "tema": "combustivel",
+    "cnae": "4731800",
+    "cnaeDesc": "Comércio varejista de combustíveis para veículos automotores",
+    "pago": 1533689.58,
+    "registros": 58,
+    "porUniverso": {
+     "interior": 1533689.58
+    },
+    "nCidades": 1
+   },
+   {
+    "cnpj": "34274233000102",
+    "nome": "VIBRA ENERGIA S.A",
+    "tema": "combustivel",
+    "cnae": "4681801",
+    "cnaeDesc": "Comércio atacadista de álcool carburante, biodiesel, gasolina e demais derivados de petróleo, exceto lubrificantes, não realizado por transportador re",
+    "pago": 1464108.34,
+    "registros": 4,
+    "porUniverso": {
+     "governo": 712319.14,
+     "interior": 751789.2
+    },
+    "nCidades": 1
+   }
+  ],
+  "locacao_veiculos": [
+   {
+    "cnpj": "27595780000116",
+    "nome": "CS BRASIL FROTAS S.A.",
+    "tema": "locacao_veiculos",
+    "cnae": "7711000",
+    "cnaeDesc": "Locação de automóveis sem condutor",
+    "pago": 5479967.93,
+    "registros": 1,
+    "porUniverso": {
+     "governo": 5479967.93
+    },
+    "nCidades": 0
+   },
+   {
+    "cnpj": "36801199000102",
+    "nome": "RENTAL LOCADORA DE BENS E VEICULOS LTDA",
+    "tema": "locacao_veiculos",
+    "cnae": "7711000",
+    "cnaeDesc": "Locação de automóveis sem condutor",
+    "pago": 3643850.16,
+    "registros": 1,
+    "porUniverso": {
+     "governo": 3643850.16
+    },
+    "nCidades": 0
+   },
+   {
+    "cnpj": "08714430000187",
+    "nome": "FLAVIO VASCONCELOS ALVES E CASTRO",
+    "tema": "locacao_veiculos",
+    "cnae": "7711000",
+    "cnaeDesc": "Locação de automóveis sem condutor",
+    "pago": 2419034.29,
+    "registros": 31,
+    "porUniverso": {
+     "governo": 1877776.41,
+     "campo_grande": 79100.63,
+     "interior": 462157.25
+    },
+    "nCidades": 3
+   },
+   {
+    "cnpj": "03878464000193",
+    "nome": "C A PADILHA E CIA LTDA",
+    "tema": "locacao_veiculos",
+    "cnae": "7711000",
+    "cnaeDesc": "Locação de automóveis sem condutor",
+    "pago": 1703285.2,
+    "registros": 20,
+    "porUniverso": {
+     "governo": 1225955.0,
+     "interior": 477330.2
+    },
+    "nCidades": 1
+   },
+   {
+    "cnpj": "09003066000100",
+    "nome": "LOCAMEDI LOCACAO DE EQUIPAMENTOS E ASSISTENCIA MEDICA LTDA",
+    "tema": "locacao_veiculos",
+    "cnae": "7719599",
+    "cnaeDesc": "Locação de outros meios de transporte não especificados anteriormente, sem condutor",
+    "pago": 1500677.83,
+    "registros": 1,
+    "porUniverso": {
+     "governo": 1500677.83
+    },
+    "nCidades": 0
+   },
+   {
+    "cnpj": "32537588000103",
+    "nome": "S M SBARDELOTTO & CIA LTDA",
+    "tema": "locacao_veiculos",
+    "cnae": "7711000",
+    "cnaeDesc": "Locação de automóveis sem condutor",
+    "pago": 417839.96,
+    "registros": 29,
+    "porUniverso": {
+     "interior": 417839.96
+    },
+    "nCidades": 2
+   },
+   {
+    "cnpj": "58522143000143",
+    "nome": "A.P.N LOCACOES LTDA",
+    "tema": "locacao_veiculos",
+    "cnae": "7711000",
+    "cnaeDesc": "Locação de automóveis sem condutor",
+    "pago": 149400.0,
+    "registros": 1,
+    "porUniverso": {
+     "interior": 149400.0
+    },
+    "nCidades": 1
+   },
+   {
+    "cnpj": "09315090000184",
+    "nome": "VISUALIZA ALUGUEL DE CARROS LTDA",
+    "tema": "locacao_veiculos",
+    "cnae": "7711000",
+    "cnaeDesc": "Locação de automóveis sem condutor",
+    "pago": 126524.53,
+    "registros": 6,
+    "porUniverso": {
+     "interior": 126524.53
+    },
+    "nCidades": 3
+   },
+   {
+    "cnpj": "03618263000157",
+    "nome": "K & L - MULTI EMPRESARIAL LTDA",
+    "tema": "locacao_veiculos",
+    "cnae": "7711000",
+    "cnaeDesc": "Locação de automóveis sem condutor",
+    "pago": 19040.0,
+    "registros": 1,
+    "porUniverso": {
+     "interior": 19040.0
+    },
+    "nCidades": 1
+   }
+  ],
+  "software_tecnologia": [
+   {
+    "cnpj": "06048539000105",
+    "nome": "S.H. INFORMATICA LTDA",
+    "tema": "software_tecnologia",
+    "cnae": "6209100",
+    "cnaeDesc": "Suporte técnico, manutenção e outros serviços em tecnologia da informação",
+    "pago": 152753453.53,
+    "registros": 2263,
+    "porUniverso": {
+     "governo": 63551519.27,
+     "campo_grande": 6230738.1,
+     "interior": 82971196.16
+    },
+    "nCidades": 27
+   },
+   {
+    "cnpj": "04496152000188",
+    "nome": "DIGITHOBRASIL SOLUCOES EM SOFTWARE LTDA",
+    "tema": "software_tecnologia",
+    "cnae": "6203100",
+    "cnaeDesc": "Desenvolvimento e licenciamento de programas de computador não-customizáveis",
+    "pago": 100218792.61,
+    "registros": 1,
+    "porUniverso": {
+     "governo": 100218792.61
+    },
+    "nCidades": 0
+   },
+   {
+    "cnpj": "00073357000108",
+    "nome": "INOVVATI TECNOLOGIA LTDA",
+    "tema": "software_tecnologia",
+    "cnae": "6209100",
+    "cnaeDesc": "Suporte técnico, manutenção e outros serviços em tecnologia da informação",
+    "pago": 82327904.22,
+    "registros": 1,
+    "porUniverso": {
+     "governo": 82327904.22
+    },
+    "nCidades": 0
+   },
+   {
+    "cnpj": "01534855000165",
+    "nome": "MIL TEC TECNOLOGIA DA INFORMACAO LTDA",
+    "tema": "software_tecnologia",
+    "cnae": "6209100",
+    "cnaeDesc": "Suporte técnico, manutenção e outros serviços em tecnologia da informação",
+    "pago": 67163827.33,
+    "registros": 1,
+    "porUniverso": {
+     "governo": 67163827.33
+    },
+    "nCidades": 0
+   },
+   {
+    "cnpj": "12423787000183",
+    "nome": "GEOI2 TECNOLOGIA DA INFORMACAO LTDA",
+    "tema": "software_tecnologia",
+    "cnae": "6201501",
+    "cnaeDesc": "Desenvolvimento de programas de computador sob encomenda",
+    "pago": 48262337.83,
+    "registros": 4,
+    "porUniverso": {
+     "governo": 48153257.63,
+     "interior": 109080.2
+    },
+    "nCidades": 1
+   },
+   {
+    "cnpj": "24598492000127",
+    "nome": "AZ TECNOLOGIA EM GESTAO LTDA",
+    "tema": "software_tecnologia",
+    "cnae": "6201501",
+    "cnaeDesc": "Desenvolvimento de programas de computador sob encomenda",
+    "pago": 22956647.83,
+    "registros": 22,
+    "porUniverso": {
+     "governo": 21967702.32,
+     "campo_grande": 988945.51
+    },
+    "nCidades": 1
+   },
+   {
+    "cnpj": "42563692000126",
+    "nome": "M.I. MONTREAL INFORMATICA S.A",
+    "tema": "software_tecnologia",
+    "cnae": "6204000",
+    "cnaeDesc": "Consultoria em tecnologia da informação",
+    "pago": 22719823.52,
+    "registros": 1,
+    "porUniverso": {
+     "governo": 22719823.52
+    },
+    "nCidades": 0
+   },
+   {
+    "cnpj": "07695627000153",
+    "nome": "INFORTECH INFORMATICA LTDA",
+    "tema": "software_tecnologia",
+    "cnae": "6202300",
+    "cnaeDesc": "Desenvolvimento e licenciamento de programas de computador customizáveis",
+    "pago": 21997822.83,
+    "registros": 1,
+    "porUniverso": {
+     "governo": 21997822.83
+    },
+    "nCidades": 0
+   },
+   {
+    "cnpj": "21268622000175",
+    "nome": "R3GED GESTAO DE DOCUMENTOS LTDA",
+    "tema": "software_tecnologia",
+    "cnae": "6202300",
+    "cnaeDesc": "Desenvolvimento e licenciamento de programas de computador customizáveis",
+    "pago": 18435992.7,
+    "registros": 283,
+    "porUniverso": {
+     "interior": 18435992.7
+    },
+    "nCidades": 36
+   },
+   {
+    "cnpj": "14164094000149",
+    "nome": "COMPNET TECNOLOGIA LTDA",
+    "tema": "software_tecnologia",
+    "cnae": "6201501",
+    "cnaeDesc": "Desenvolvimento de programas de computador sob encomenda",
+    "pago": 17634517.55,
+    "registros": 1,
+    "porUniverso": {
+     "governo": 17634517.55
+    },
+    "nCidades": 0
+   },
+   {
+    "cnpj": "33078478000193",
+    "nome": "CONEXT TECNOLOGIAS, INFORMATICA E SISTEMAS LTDA",
+    "tema": "software_tecnologia",
+    "cnae": "6201501",
+    "cnaeDesc": "Desenvolvimento de programas de computador sob encomenda",
+    "pago": 5487513.69,
+    "registros": 4,
+    "porUniverso": {
+     "governo": 5420504.76,
+     "interior": 67008.93
+    },
+    "nCidades": 1
+   },
+   {
+    "cnpj": "31356145000153",
+    "nome": "ACTO SOLUCOES EM TECNOLOGIA LTDA",
+    "tema": "software_tecnologia",
+    "cnae": "6202300",
+    "cnaeDesc": "Desenvolvimento e licenciamento de programas de computador customizáveis",
+    "pago": 5245464.23,
+    "registros": 1,
+    "porUniverso": {
+     "governo": 5245464.23
+    },
+    "nCidades": 0
+   },
+   {
+    "cnpj": "35194946000110",
+    "nome": "3STRUCTURE IT LTDA",
+    "tema": "software_tecnologia",
+    "cnae": "6202300",
+    "cnaeDesc": "Desenvolvimento e licenciamento de programas de computador customizáveis",
+    "pago": 4997793.44,
+    "registros": 1,
+    "porUniverso": {
+     "governo": 4997793.44
+    },
+    "nCidades": 0
+   },
+   {
+    "cnpj": "19609588000103",
+    "nome": "EF EDUCACAO ESPECIALIZADA E VIAGENS AO EXTERIOR LTDA.",
+    "tema": "software_tecnologia",
+    "cnae": "6319400",
+    "cnaeDesc": "Portais, provedores de conteúdo e outros serviços de informação na internet",
+    "pago": 4658500.0,
+    "registros": 1,
+    "porUniverso": {
+     "governo": 4658500.0
+    },
+    "nCidades": 0
+   },
+   {
+    "cnpj": "11626937000193",
+    "nome": "EI SOLUCOES INTELIGENTES - CONSULTORIA EM GESTAO DE INFORMACOES LTDA",
+    "tema": "software_tecnologia",
+    "cnae": "6201501",
+    "cnaeDesc": "Desenvolvimento de programas de computador sob encomenda",
+    "pago": 4649874.39,
+    "registros": 7,
+    "porUniverso": {
+     "governo": 3602744.39,
+     "campo_grande": 558250.0,
+     "interior": 488880.0
+    },
+    "nCidades": 2
+   }
+  ],
+  "limpeza_vigilancia": [
+   {
+    "cnpj": "03703179000131",
+    "nome": "GUATOS PRESTADORA DE SERVICOS LTDA",
+    "tema": "limpeza_vigilancia",
+    "cnae": "8111700",
+    "cnaeDesc": "Serviços combinados para apoio a edifícios, exceto condomínios prediais",
+    "pago": 56352791.25,
+    "registros": 1,
+    "porUniverso": {
+     "governo": 56352791.25
+    },
+    "nCidades": 0
+   },
+   {
+    "cnpj": "03211236000327",
+    "nome": "IIN TECNOLOGIAS LTDA",
+    "tema": "limpeza_vigilancia",
+    "cnae": "8020001",
+    "cnaeDesc": "Atividades de monitoramento de sistemas de segurança eletrônico",
+    "pago": 21021208.21,
+    "registros": 1,
+    "porUniverso": {
+     "governo": 21021208.21
+    },
+    "nCidades": 0
+   },
+   {
+    "cnpj": "09070101000103",
+    "nome": "SPACECOMM MONITORAMENTO S/A",
+    "tema": "limpeza_vigilancia",
+    "cnae": "8020001",
+    "cnaeDesc": "Atividades de monitoramento de sistemas de segurança eletrônico",
+    "pago": 15561181.43,
+    "registros": 1,
+    "porUniverso": {
+     "governo": 15561181.43
+    },
+    "nCidades": 0
+   },
+   {
+    "cnpj": "05738058000150",
+    "nome": "TRACK LAND LTDA",
+    "tema": "limpeza_vigilancia",
+    "cnae": "8020001",
+    "cnaeDesc": "Atividades de monitoramento de sistemas de segurança eletrônico",
+    "pago": 12642507.98,
+    "registros": 123,
+    "porUniverso": {
+     "governo": 10498038.25,
+     "interior": 2144469.73
+    },
+    "nCidades": 6
+   },
+   {
+    "cnpj": "19097389000163",
+    "nome": "KARBECK SEGURANCA LTDA",
+    "tema": "limpeza_vigilancia",
+    "cnae": "8011101",
+    "cnaeDesc": "Atividades de vigilância e segurança privada",
+    "pago": 6675684.41,
+    "registros": 1,
+    "porUniverso": {
+     "governo": 6675684.41
+    },
+    "nCidades": 0
+   },
+   {
+    "cnpj": "30076936000167",
+    "nome": "GRANSEG SEGURANCA PRIVADA LTDA",
+    "tema": "limpeza_vigilancia",
+    "cnae": "8011101",
+    "cnaeDesc": "Atividades de vigilância e segurança privada",
+    "pago": 6191690.22,
+    "registros": 1,
+    "porUniverso": {
+     "governo": 6191690.22
+    },
+    "nCidades": 0
+   },
+   {
+    "cnpj": "15439139000103",
+    "nome": "SAFETY ASSESSORIA PLANEJAMENTO E EXECUCAO EM SEGURANCA LTDA",
+    "tema": "limpeza_vigilancia",
+    "cnae": "8011101",
+    "cnaeDesc": "Atividades de vigilância e segurança privada",
+    "pago": 5588487.13,
+    "registros": 2,
+    "porUniverso": {
+     "governo": 5582271.13,
+     "interior": 6216.0
+    },
+    "nCidades": 1
+   },
+   {
+    "cnpj": "06031060000239",
+    "nome": "L.S. INFORMATICA E TELECOMUNICACOES LTDA",
+    "tema": "limpeza_vigilancia",
+    "cnae": "8020001",
+    "cnaeDesc": "Atividades de monitoramento de sistemas de segurança eletrônico",
+    "pago": 4379436.48,
+    "registros": 1,
+    "porUniverso": {
+     "governo": 4379436.48
+    },
+    "nCidades": 0
+   },
+   {
+    "cnpj": "04701639000317",
+    "nome": "CENTRO OESTE VIGILANCIA E SEGURANCA LTDA EM RECUPERACAO JUDICIAL",
+    "tema": "limpeza_vigilancia",
+    "cnae": "8011101",
+    "cnaeDesc": "Atividades de vigilância e segurança privada",
+    "pago": 3914570.73,
+    "registros": 1,
+    "porUniverso": {
+     "governo": 3914570.73
+    },
+    "nCidades": 0
+   },
+   {
+    "cnpj": "10599807000146",
+    "nome": "GRADI VIGILANCIA E SEGURANCA LTDA",
+    "tema": "limpeza_vigilancia",
+    "cnae": "8011101",
+    "cnaeDesc": "Atividades de vigilância e segurança privada",
+    "pago": 1577917.72,
+    "registros": 10,
+    "porUniverso": {
+     "governo": 1496272.72,
+     "interior": 81645.0
+    },
+    "nCidades": 2
+   },
+   {
+    "cnpj": "23476403000107",
+    "nome": "DUAL SERVICOS TERCEIRIZADOS LTDA",
+    "tema": "limpeza_vigilancia",
+    "cnae": "8121400",
+    "cnaeDesc": "Limpeza em prédios e em domicílios",
+    "pago": 1078612.62,
+    "registros": 1,
+    "porUniverso": {
+     "governo": 1078612.62
+    },
+    "nCidades": 0
+   },
+   {
+    "cnpj": "23210165000193",
+    "nome": "H. G. W. MUHLEN LTDA",
+    "tema": "limpeza_vigilancia",
+    "cnae": "8121400",
+    "cnaeDesc": "Limpeza em prédios e em domicílios",
+    "pago": 890177.43,
+    "registros": 11,
+    "porUniverso": {
+     "campo_grande": 890177.43
+    },
+    "nCidades": 1
+   },
+   {
+    "cnpj": "08953397000148",
+    "nome": "GADU SEGURANCA LTDA",
+    "tema": "limpeza_vigilancia",
+    "cnae": "8011101",
+    "cnaeDesc": "Atividades de vigilância e segurança privada",
+    "pago": 843434.81,
+    "registros": 68,
+    "porUniverso": {
+     "interior": 843434.81
+    },
+    "nCidades": 9
+   },
+   {
+    "cnpj": "02282245000184",
+    "nome": "PRESTA CONSTRUTORA E SERVICOS GERAIS LTDA",
+    "tema": "limpeza_vigilancia",
+    "cnae": "8121400",
+    "cnaeDesc": "Limpeza em prédios e em domicílios",
+    "pago": 646065.09,
+    "registros": 1,
+    "porUniverso": {
+     "governo": 646065.09
+    },
+    "nCidades": 0
+   },
+   {
+    "cnpj": "06031060000158",
+    "nome": "L.S. INFORMATICA E TELECOMUNICACOES LTDA",
+    "tema": "limpeza_vigilancia",
+    "cnae": "8020001",
+    "cnaeDesc": "Atividades de monitoramento de sistemas de segurança eletrônico",
+    "pago": 600252.48,
+    "registros": 1,
+    "porUniverso": {
+     "governo": 600252.48
+    },
+    "nCidades": 0
+   }
+  ],
+  "treinamentos": [
+   {
+    "cnpj": "03772576000165",
+    "nome": "SENAI-SERVICO NACIONAL DE APRENDIZAGEM INDUSTRIAL",
+    "tema": "treinamentos",
+    "cnae": "8599699",
+    "cnaeDesc": "Outras atividades de ensino não especificadas anteriormente",
+    "pago": 23283069.41,
+    "registros": 14,
+    "porUniverso": {
+     "governo": 21433480.81,
+     "interior": 1849588.6
+    },
+    "nCidades": 3
+   },
+   {
+    "cnpj": "44362171000136",
+    "nome": "INSTITUTO DE INOVACAO, TECNOLOGIA E DESENVOLVIMENTO EDUCACIONAL - INOVATIVA",
+    "tema": "treinamentos",
+    "cnae": "8532500",
+    "cnaeDesc": "Educação superior - graduação e pós-graduação",
+    "pago": 21948240.96,
+    "registros": 1,
+    "porUniverso": {
+     "governo": 21948240.96
+    },
+    "nCidades": 0
+   },
+   {
+    "cnpj": "54664542000198",
+    "nome": "FACINTEC - INSTITUTO DE EDUCACAO TECNICA E ENSINO SUPERIOR LTDA",
+    "tema": "treinamentos",
+    "cnae": "8531700",
+    "cnaeDesc": "Educação superior - graduação",
+    "pago": 20193747.28,
+    "registros": 1,
+    "porUniverso": {
+     "governo": 20193747.28
+    },
+    "nCidades": 0
+   },
+   {
+    "cnpj": "03644843000119",
+    "nome": "SERVICO NACIONAL DE APRENDIZAGEM COMERCIAL",
+    "tema": "treinamentos",
+    "cnae": "8599699",
+    "cnaeDesc": "Outras atividades de ensino não especificadas anteriormente",
+    "pago": 13180749.05,
+    "registros": 5,
+    "porUniverso": {
+     "governo": 13034740.7,
+     "interior": 146008.35
+    },
+    "nCidades": 3
+   },
+   {
+    "cnpj": "63257186000189",
+    "nome": "CENTRO EDUCACIONAL DIOFANTO LTDA",
+    "tema": "treinamentos",
+    "cnae": "8513900",
+    "cnaeDesc": "Ensino fundamental",
+    "pago": 12977884.81,
+    "registros": 1,
+    "porUniverso": {
+     "governo": 12977884.81
+    },
+    "nCidades": 0
+   },
+   {
+    "cnpj": "37868675000167",
+    "nome": "FAPRIME FACULDADE PRIME LTDA",
+    "tema": "treinamentos",
+    "cnae": "8532500",
+    "cnaeDesc": "Educação superior - graduação e pós-graduação",
+    "pago": 11493388.07,
+    "registros": 1,
+    "porUniverso": {
+     "governo": 11493388.07
+    },
+    "nCidades": 0
+   },
+   {
+    "cnpj": "15513690000150",
+    "nome": "FUNDACAO DE APOIO A PESQUISA AO ENSINO E A CULTURA",
+    "tema": "treinamentos",
+    "cnae": "8550302",
+    "cnaeDesc": "Atividades de apoio à educação, exceto caixas escolares",
+    "pago": 10987222.19,
+    "registros": 31,
+    "porUniverso": {
+     "governo": 9824588.02,
+     "campo_grande": 74906.58,
+     "interior": 1087727.59
+    },
+    "nCidades": 11
+   },
+   {
+    "cnpj": "29582366000106",
+    "nome": "GRADUAL ESTUDO E GESTAO LTDA",
+    "tema": "treinamentos",
+    "cnae": "8599605",
+    "cnaeDesc": "Cursos preparatórios para concursos",
+    "pago": 10709218.69,
+    "registros": 1,
+    "porUniverso": {
+     "governo": 10709218.69
+    },
+    "nCidades": 0
+   },
+   {
+    "cnpj": "05598154000140",
+    "nome": "INSTITUTO MURANO DE ENSINO TECNICO E SUPERIOR LTDA",
+    "tema": "treinamentos",
+    "cnae": "8532500",
+    "cnaeDesc": "Educação superior - graduação e pós-graduação",
+    "pago": 9641985.44,
+    "registros": 1,
+    "porUniverso": {
+     "governo": 9641985.44
+    },
+    "nCidades": 0
+   },
+   {
+    "cnpj": "59984683000101",
+    "nome": "NOVYTEC EDUCACAO PROFISSIONAL LTDA",
+    "tema": "treinamentos",
+    "cnae": "8532500",
+    "cnaeDesc": "Educação superior - graduação e pós-graduação",
+    "pago": 8115775.07,
+    "registros": 1,
+    "porUniverso": {
+     "governo": 8115775.07
+    },
+    "nCidades": 0
+   },
+   {
+    "cnpj": "12964574000169",
+    "nome": "CETEPS - CENTRO DE TECNOLOGIA E DE EDUCACAO PROFISSIONAL LTDA",
+    "tema": "treinamentos",
+    "cnae": "8541400",
+    "cnaeDesc": "Educação profissional de nível técnico",
+    "pago": 7773798.83,
+    "registros": 1,
+    "porUniverso": {
+     "governo": 7773798.83
+    },
+    "nCidades": 0
+   },
+   {
+    "cnpj": "06020740000176",
+    "nome": "INSTITUTO SUL-MATOGROSSENSE DE ENSINO SUPERIOR LTDA",
+    "tema": "treinamentos",
+    "cnae": "8531700",
+    "cnaeDesc": "Educação superior - graduação",
+    "pago": 7458438.5,
+    "registros": 1,
+    "porUniverso": {
+     "governo": 7458438.5
+    },
+    "nCidades": 0
+   },
+   {
+    "cnpj": "14844334000156",
+    "nome": "EITED ESCOLA DE INOVACAO, TECNOLOGIA E DESENVOLVIMENTO EDUCACIONAL LTDA",
+    "tema": "treinamentos",
+    "cnae": "8550302",
+    "cnaeDesc": "Atividades de apoio à educação, exceto caixas escolares",
+    "pago": 7226904.44,
+    "registros": 1,
+    "porUniverso": {
+     "governo": 7226904.44
+    },
+    "nCidades": 0
+   },
+   {
+    "cnpj": "02254462000160",
+    "nome": "FUNDACAO EDUCACIONAL PARA O DESENVOLVIMENTO RURAL - FUNAR",
+    "tema": "treinamentos",
+    "cnae": "8599699",
+    "cnaeDesc": "Outras atividades de ensino não especificadas anteriormente",
+    "pago": 7001853.58,
+    "registros": 4,
+    "porUniverso": {
+     "governo": 7000000.0,
+     "campo_grande": 1853.58
+    },
+    "nCidades": 1
+   },
+   {
+    "cnpj": "86816196000102",
+    "nome": "SOCIEDADE ASSISTENCIAL MEIMEI",
+    "tema": "treinamentos",
+    "cnae": "8511200",
+    "cnaeDesc": "Educação infantil - creche",
+    "pago": 4149115.61,
+    "registros": 5,
+    "porUniverso": {
+     "campo_grande": 4149115.61
+    },
+    "nCidades": 1
+   }
+  ],
+  "alimentacao": [
+   {
+    "cnpj": "57609398000770",
+    "nome": "REAL FOOD ALIMENTACAO LTDA",
+    "tema": "alimentacao",
+    "cnae": "5620101",
+    "cnaeDesc": "Fornecimento de alimentos preparados preponderantemente para empresas",
+    "pago": 36556013.41,
+    "registros": 1,
+    "porUniverso": {
+     "governo": 36556013.41
+    },
+    "nCidades": 0
+   },
+   {
+    "cnpj": "09461890000103",
+    "nome": "F. C. A. COMERCIO DE ALIMENTOS E EVENTOS LTDA",
+    "tema": "alimentacao",
+    "cnae": "5620102",
+    "cnaeDesc": "Serviços de alimentação para eventos e recepções - bufê",
+    "pago": 24747908.4,
+    "registros": 14,
+    "porUniverso": {
+     "governo": 14527607.93,
+     "campo_grande": 10220300.47
+    },
+    "nCidades": 1
+   },
+   {
+    "cnpj": "10840894000181",
+    "nome": "FORTES COMERCIO DE ALIMENTOS LTDA",
+    "tema": "alimentacao",
+    "cnae": "4637199",
+    "cnaeDesc": "Comércio atacadista especializado em outros produtos alimentícios não especificados anteriormente",
+    "pago": 19721350.7,
+    "registros": 1,
+    "porUniverso": {
+     "governo": 19721350.7
+    },
+    "nCidades": 0
+   },
+   {
+    "cnpj": "07361085000425",
+    "nome": "HEALTH NUTRICAO E SERVICOS LTDA",
+    "tema": "alimentacao",
+    "cnae": "5620101",
+    "cnaeDesc": "Fornecimento de alimentos preparados preponderantemente para empresas",
+    "pago": 17638013.87,
+    "registros": 1,
+    "porUniverso": {
+     "governo": 17638013.87
+    },
+    "nCidades": 0
+   },
+   {
+    "cnpj": "60947677000163",
+    "nome": "POLARIS COMERCIO DE ALIMENTOS LTDA",
+    "tema": "alimentacao",
+    "cnae": "4712100",
+    "cnaeDesc": "Comércio varejista de mercadorias em geral, com predominância de produtos alimentícios - minimercados, mercearias e armazéns",
+    "pago": 16467269.23,
+    "registros": 286,
+    "porUniverso": {
+     "campo_grande": 12863520.32,
+     "interior": 3603748.91
+    },
+    "nCidades": 11
+   },
+   {
+    "cnpj": "07361085000506",
+    "nome": "HEALTH NUTRICAO E SERVICOS LTDA",
+    "tema": "alimentacao",
+    "cnae": "5620101",
+    "cnaeDesc": "Fornecimento de alimentos preparados preponderantemente para empresas",
+    "pago": 16188968.22,
+    "registros": 1,
+    "porUniverso": {
+     "governo": 16188968.22
+    },
+    "nCidades": 0
+   },
+   {
+    "cnpj": "00641325000153",
+    "nome": "TAVARES & SOARES LTDA",
+    "tema": "alimentacao",
+    "cnae": "4639701",
+    "cnaeDesc": "Comércio atacadista de produtos alimentícios em geral",
+    "pago": 12451089.66,
+    "registros": 1,
+    "porUniverso": {
+     "governo": 12451089.66
+    },
+    "nCidades": 0
+   },
+   {
+    "cnpj": "21879733000118",
+    "nome": "UEDER SILVA FEITOSA LTDA",
+    "tema": "alimentacao",
+    "cnae": "4729699",
+    "cnaeDesc": "Comércio varejista de produtos alimentícios em geral ou especializado em produtos alimentícios não especificados anteriormente",
+    "pago": 11058603.26,
+    "registros": 22,
+    "porUniverso": {
+     "campo_grande": 11058603.26
+    },
+    "nCidades": 1
+   },
+   {
+    "cnpj": "39652869000156",
+    "nome": "GJV INDUSTRIA DE CARNES E ALIMENTOS PROCESSADOS LTDA",
+    "tema": "alimentacao",
+    "cnae": "4634601",
+    "cnaeDesc": "Comércio atacadista de carnes bovinas e suínas e derivados",
+    "pago": 7671333.21,
+    "registros": 204,
+    "porUniverso": {
+     "campo_grande": 3302744.34,
+     "interior": 4368588.87
+    },
+    "nCidades": 13
+   },
+   {
+    "cnpj": "08265264000189",
+    "nome": "FORTHE LUX COMERCIO E SERVICO LTDA",
+    "tema": "alimentacao",
+    "cnae": "4729699",
+    "cnaeDesc": "Comércio varejista de produtos alimentícios em geral ou especializado em produtos alimentícios não especificados anteriormente",
+    "pago": 7592958.89,
+    "registros": 1,
+    "porUniverso": {
+     "governo": 7592958.89
+    },
+    "nCidades": 0
+   },
+   {
+    "cnpj": "07361085000263",
+    "nome": "HEALTH NUTRICAO E SERVICOS LTDA",
+    "tema": "alimentacao",
+    "cnae": "5620101",
+    "cnaeDesc": "Fornecimento de alimentos preparados preponderantemente para empresas",
+    "pago": 5191759.8,
+    "registros": 1,
+    "porUniverso": {
+     "governo": 5191759.8
+    },
+    "nCidades": 0
+   },
+   {
+    "cnpj": "05081979000193",
+    "nome": "NUTRI & SAUDE REFEICOES COLETIVAS LTDA.",
+    "tema": "alimentacao",
+    "cnae": "5620101",
+    "cnaeDesc": "Fornecimento de alimentos preparados preponderantemente para empresas",
+    "pago": 4697588.33,
+    "registros": 36,
+    "porUniverso": {
+     "interior": 4697588.33
+    },
+    "nCidades": 1
+   },
+   {
+    "cnpj": "56005692000115",
+    "nome": "PONTUAL DISTRIBUIDORA DE ALIMENTOS LTDA",
+    "tema": "alimentacao",
+    "cnae": "4712100",
+    "cnaeDesc": "Comércio varejista de mercadorias em geral, com predominância de produtos alimentícios - minimercados, mercearias e armazéns",
+    "pago": 4439404.38,
+    "registros": 310,
+    "porUniverso": {
+     "campo_grande": 2318837.95,
+     "interior": 2120566.43
+    },
+    "nCidades": 15
+   },
+   {
+    "cnpj": "23190666000155",
+    "nome": "GALETO LTDA",
+    "tema": "alimentacao",
+    "cnae": "5611201",
+    "cnaeDesc": "Restaurantes e similares",
+    "pago": 4362440.2,
+    "registros": 659,
+    "porUniverso": {
+     "governo": 3163581.95,
+     "interior": 1198858.25
+    },
+    "nCidades": 5
+   },
+   {
+    "cnpj": "05853281001200",
+    "nome": "ADILIA COMERCIO DE REFEICOES E SERVICOS LTDA",
+    "tema": "alimentacao",
+    "cnae": "5620101",
+    "cnaeDesc": "Fornecimento de alimentos preparados preponderantemente para empresas",
+    "pago": 3873117.52,
+    "registros": 1,
+    "porUniverso": {
+     "governo": 3873117.52
+    },
+    "nCidades": 0
+   }
+  ],
+  "saude_medicamentos": [
+   {
+    "cnpj": "03276524000106",
+    "nome": "ASSOCIACAO BENEFICENTE SANTA CASA DE CAMPO GRANDE",
+    "tema": "saude_medicamentos",
+    "cnae": "8610101",
+    "cnaeDesc": "Atividades de atendimento hospitalar, exceto pronto-socorro e unidades para atendimento a urgências",
+    "pago": 441804187.71,
+    "registros": 50,
+    "porUniverso": {
+     "governo": 8700000.0,
+     "campo_grande": 433104187.71
+    },
+    "nCidades": 1
+   },
+   {
+    "cnpj": "05029600000287",
+    "nome": "ASSOCIACAO DE GESTAO, INOVACAO E RESULTADOS EM SAUDE",
+    "tema": "saude_medicamentos",
+    "cnae": "8660700",
+    "cnaeDesc": "Atividades de apoio à gestão de saúde",
+    "pago": 144726919.86,
+    "registros": 1,
+    "porUniverso": {
+     "governo": 144726919.86
+    },
+    "nCidades": 0
+   },
+   {
+    "cnpj": "03254082002302",
+    "nome": "INSTITUTO ACQUA - ACAO, CIDADANIA, QUALIDADE URBANA E AMBIENTAL",
+    "tema": "saude_medicamentos",
+    "cnae": "8660700",
+    "cnaeDesc": "Atividades de apoio à gestão de saúde",
+    "pago": 128493569.38,
+    "registros": 2,
+    "porUniverso": {
+     "governo": 128492677.13,
+     "interior": 892.25
+    },
+    "nCidades": 1
+   },
+   {
+    "cnpj": "18963002001628",
+    "nome": "INSTITUTO SOCIAL MAIS SAUDE",
+    "tema": "saude_medicamentos",
+    "cnae": "8610101",
+    "cnaeDesc": "Atividades de atendimento hospitalar, exceto pronto-socorro e unidades para atendimento a urgências",
+    "pago": 102763202.79,
+    "registros": 2,
+    "porUniverso": {
+     "governo": 102762827.13,
+     "interior": 375.66
+    },
+    "nCidades": 1
+   },
+   {
+    "cnpj": "24823958000140",
+    "nome": "INSTITUICAO ADVENTISTA BRASILEIRA DE PROMOCAO A SAUDE",
+    "tema": "saude_medicamentos",
+    "cnae": "8610101",
+    "cnaeDesc": "Atividades de atendimento hospitalar, exceto pronto-socorro e unidades para atendimento a urgências",
+    "pago": 63562072.42,
+    "registros": 26,
+    "porUniverso": {
+     "campo_grande": 63562072.42
+    },
+    "nCidades": 1
+   },
+   {
+    "cnpj": "03273885000190",
+    "nome": "ASSOC DE AUX E RECUP DOS HANSENIANOS",
+    "tema": "saude_medicamentos",
+    "cnae": "8610101",
+    "cnaeDesc": "Atividades de atendimento hospitalar, exceto pronto-socorro e unidades para atendimento a urgências",
+    "pago": 57270294.29,
+    "registros": 24,
+    "porUniverso": {
+     "governo": 2463249.5,
+     "campo_grande": 54806844.79,
+     "interior": 200.0
+    },
+    "nCidades": 2
+   },
+   {
+    "cnpj": "03272689000100",
+    "nome": "ASSOCIACAO DE AMPARO A MATERNIDADE E A INFANCIA",
+    "tema": "saude_medicamentos",
+    "cnae": "8610101",
+    "cnaeDesc": "Atividades de atendimento hospitalar, exceto pronto-socorro e unidades para atendimento a urgências",
+    "pago": 55000284.59,
+    "registros": 29,
+    "porUniverso": {
+     "campo_grande": 55000284.59
+    },
+    "nCidades": 1
+   },
+   {
+    "cnpj": "03221702000193",
+    "nome": "FUNDACAO CARMEM PRUDENTE DE MATO GROSSO DO SUL",
+    "tema": "saude_medicamentos",
+    "cnae": "8610101",
+    "cnaeDesc": "Atividades de atendimento hospitalar, exceto pronto-socorro e unidades para atendimento a urgências",
+    "pago": 52800714.25,
+    "registros": 27,
+    "porUniverso": {
+     "campo_grande": 52800714.25
+    },
+    "nCidades": 1
+   },
+   {
+    "cnpj": "41643738000154",
+    "nome": "CONSORCIO LIM LOGISTICA INTELIGENTE DE MEDICAMENTOS",
+    "tema": "saude_medicamentos",
+    "cnae": "8660700",
+    "cnaeDesc": "Atividades de apoio à gestão de saúde",
+    "pago": 16172416.35,
+    "registros": 1,
+    "porUniverso": {
+     "governo": 16172416.35
+    },
+    "nCidades": 0
+   },
+   {
+    "cnpj": "00860841000179",
+    "nome": "CLINICA DE CAMPO GRANDE S/A",
+    "tema": "saude_medicamentos",
+    "cnae": "8610102",
+    "cnaeDesc": "Atividades de atendimento em pronto-socorro e unidades hospitalares para atendimento a urgências",
+    "pago": 14456679.1,
+    "registros": 7,
+    "porUniverso": {
+     "campo_grande": 14456679.1
+    },
+    "nCidades": 1
+   },
+   {
+    "cnpj": "04022212000120",
+    "nome": "SERVAN ANESTESIOLOGIA DE CAMPO GRANDE LTDA",
+    "tema": "saude_medicamentos",
+    "cnae": "8630599",
+    "cnaeDesc": "Atividades de atenção ambulatorial não especificadas anteriormente",
+    "pago": 12748722.43,
+    "registros": 15,
+    "porUniverso": {
+     "governo": 9005881.77,
+     "campo_grande": 3742840.66
+    },
+    "nCidades": 1
+   },
+   {
+    "cnpj": "55401178000136",
+    "nome": "FUNDACAO INTEGRADA DE DIAGNOSTICO, PESQUISA, EDUCACAO E INOVACAO EM SAUDE FIDI",
+    "tema": "saude_medicamentos",
+    "cnae": "8640205",
+    "cnaeDesc": "Serviços de diagnóstico por imagem com uso de radiação ionizante, exceto tomografia",
+    "pago": 10909788.02,
+    "registros": 1,
+    "porUniverso": {
+     "governo": 10909788.02
+    },
+    "nCidades": 0
+   },
+   {
+    "cnpj": "11224757000185",
+    "nome": "G2 PRODUTOS MEDICOS HOSPITALARES LTDA",
+    "tema": "saude_medicamentos",
+    "cnae": "4645101",
+    "cnaeDesc": "Comércio atacadista de instrumentos e materiais para uso médico, cirúrgico, hospitalar e de laboratórios",
+    "pago": 10356692.24,
+    "registros": 1,
+    "porUniverso": {
+     "governo": 10356692.24
+    },
+    "nCidades": 0
+   },
+   {
+    "cnpj": "03121241000268",
+    "nome": "PRONCOR UNIDADE INTENSIVA CARDIORESPIRATORIA S.A.",
+    "tema": "saude_medicamentos",
+    "cnae": "8610102",
+    "cnaeDesc": "Atividades de atendimento em pronto-socorro e unidades hospitalares para atendimento a urgências",
+    "pago": 9764843.88,
+    "registros": 10,
+    "porUniverso": {
+     "campo_grande": 9764843.88
+    },
+    "nCidades": 1
+   },
+   {
+    "cnpj": "01951177000136",
+    "nome": "SOCIEDADE INTEGRADA DE ASSISTENCIA SOC DE FAT DO SUL",
+    "tema": "saude_medicamentos",
+    "cnae": "8610102",
+    "cnaeDesc": "Atividades de atendimento em pronto-socorro e unidades hospitalares para atendimento a urgências",
+    "pago": 8642718.63,
+    "registros": 24,
+    "porUniverso": {
+     "governo": 8212624.34,
+     "interior": 430094.29
+    },
+    "nCidades": 2
+   }
+  ],
+  "obras_construcao": [
+   {
+    "cnpj": "50344902000113",
+    "nome": "VALE DO RIO NOVO ENGENHARIA E CONSTRUCOES LTDA",
+    "tema": "obras_construcao",
+    "cnae": "4211101",
+    "cnaeDesc": "Construção de rodovias e ferrovias",
+    "pago": 141272748.79,
+    "registros": 1,
+    "porUniverso": {
+     "governo": 141272748.79
+    },
+    "nCidades": 0
+   },
+   {
+    "cnpj": "04336212000103",
+    "nome": "CONSTRUTORA PERFIL LTDA",
+    "tema": "obras_construcao",
+    "cnae": "4313400",
+    "cnaeDesc": "Obras de terraplenagem",
+    "pago": 112295571.48,
+    "registros": 1,
+    "porUniverso": {
+     "governo": 112295571.48
+    },
+    "nCidades": 0
+   },
+   {
+    "cnpj": "82595174000109",
+    "nome": "EQUIPE ENGENHARIA LTDA",
+    "tema": "obras_construcao",
+    "cnae": "4211101",
+    "cnaeDesc": "Construção de rodovias e ferrovias",
+    "pago": 102945648.67,
+    "registros": 54,
+    "porUniverso": {
+     "governo": 86884241.66,
+     "campo_grande": 6322240.39,
+     "interior": 9739166.62
+    },
+    "nCidades": 3
+   },
+   {
+    "cnpj": "59598029000160",
+    "nome": "ENGENHARIA E COMERCIO BANDEIRANTES LTDA",
+    "tema": "obras_construcao",
+    "cnae": "4211101",
+    "cnaeDesc": "Construção de rodovias e ferrovias",
+    "pago": 97088856.31,
+    "registros": 1,
+    "porUniverso": {
+     "governo": 97088856.31
+    },
+    "nCidades": 0
+   },
+   {
+    "cnpj": "01618204000153",
+    "nome": "ENGEPAR - ENGENHARIA E PARTICIPACOES LTDA",
+    "tema": "obras_construcao",
+    "cnae": "4120400",
+    "cnaeDesc": "Construção de edifícios",
+    "pago": 93766075.61,
+    "registros": 1,
+    "porUniverso": {
+     "governo": 93766075.61
+    },
+    "nCidades": 0
+   },
+   {
+    "cnpj": "60332319000146",
+    "nome": "S A PAULISTA DE CONSTRUCOES E COMERCIO",
+    "tema": "obras_construcao",
+    "cnae": "4211101",
+    "cnaeDesc": "Construção de rodovias e ferrovias",
+    "pago": 73039651.8,
+    "registros": 1,
+    "porUniverso": {
+     "governo": 73039651.8
+    },
+    "nCidades": 0
+   },
+   {
+    "cnpj": "19758842000135",
+    "nome": "LCM CONSTRUCAO E COMERCIO S.A",
+    "tema": "obras_construcao",
+    "cnae": "4211101",
+    "cnaeDesc": "Construção de rodovias e ferrovias",
+    "pago": 69266673.49,
+    "registros": 2,
+    "porUniverso": {
+     "governo": 66823600.74,
+     "interior": 2443072.75
+    },
+    "nCidades": 1
+   },
+   {
+    "cnpj": "04879275000106",
+    "nome": "CONSTRUTORA TRIPOLO LTDA",
+    "tema": "obras_construcao",
+    "cnae": "4211101",
+    "cnaeDesc": "Construção de rodovias e ferrovias",
+    "pago": 64695867.7,
+    "registros": 1,
+    "porUniverso": {
+     "governo": 64695867.7
+    },
+    "nCidades": 0
+   },
+   {
+    "cnpj": "08594032000174",
+    "nome": "ANDRE L. DOS SANTOS LTDA",
+    "tema": "obras_construcao",
+    "cnae": "4120400",
+    "cnaeDesc": "Construção de edifícios",
+    "pago": 63504303.15,
+    "registros": 72,
+    "porUniverso": {
+     "governo": 29658027.84,
+     "campo_grande": 2657507.09,
+     "interior": 31188768.22
+    },
+    "nCidades": 4
+   },
+   {
+    "cnpj": "26631473000180",
+    "nome": "ETICA CONSTRUTORA LTDA",
+    "tema": "obras_construcao",
+    "cnae": "4299599",
+    "cnaeDesc": "Outras obras de engenharia civil não especificadas anteriormente",
+    "pago": 61291023.42,
+    "registros": 3,
+    "porUniverso": {
+     "governo": 60873853.21,
+     "interior": 417170.21
+    },
+    "nCidades": 1
+   },
+   {
+    "cnpj": "05269841000112",
+    "nome": "MARACAJU ENGENHARIA E EMPREENDIMENTOS LTDA",
+    "tema": "obras_construcao",
+    "cnae": "4211101",
+    "cnaeDesc": "Construção de rodovias e ferrovias",
+    "pago": 48874324.91,
+    "registros": 123,
+    "porUniverso": {
+     "governo": 28134703.85,
+     "interior": 20739621.06
+    },
+    "nCidades": 6
+   },
+   {
+    "cnpj": "14042710000199",
+    "nome": "J.P.L. GOMES ENGENHARIA LTDA",
+    "tema": "obras_construcao",
+    "cnae": "4120400",
+    "cnaeDesc": "Construção de edifícios",
+    "pago": 44788786.48,
+    "registros": 2,
+    "porUniverso": {
+     "governo": 44784843.36,
+     "interior": 3943.12
+    },
+    "nCidades": 1
+   },
+   {
+    "cnpj": "05864917000158",
+    "nome": "FORCA ENGENHARIA LTDA",
+    "tema": "obras_construcao",
+    "cnae": "4313400",
+    "cnaeDesc": "Obras de terraplenagem",
+    "pago": 42732074.4,
+    "registros": 39,
+    "porUniverso": {
+     "governo": 24467992.8,
+     "campo_grande": 18264081.6
+    },
+    "nCidades": 1
+   },
+   {
+    "cnpj": "16907526000190",
+    "nome": "ZION PRIME OBRAS E PAVIMENTACAO LTDA",
+    "tema": "obras_construcao",
+    "cnae": "4313400",
+    "cnaeDesc": "Obras de terraplenagem",
+    "pago": 40152185.02,
+    "registros": 1,
+    "porUniverso": {
+     "governo": 40152185.02
+    },
+    "nCidades": 0
+   },
+   {
+    "cnpj": "07095509000104",
+    "nome": "AGRIMAT ENGENHARIA E EMPREENDIMENTOS LTDA",
+    "tema": "obras_construcao",
+    "cnae": "4299599",
+    "cnaeDesc": "Outras obras de engenharia civil não especificadas anteriormente",
+    "pago": 34197675.87,
+    "registros": 1,
+    "porUniverso": {
+     "governo": 34197675.87
+    },
+    "nCidades": 0
+   }
+  ],
+  "energia_agua_residuos": [
+   {
+    "cnpj": "15413826000150",
+    "nome": "ENERGISA MATO GROSSO DO SUL - DISTRIBUIDORA DE ENERGIA S.A.",
+    "tema": "energia_agua_residuos",
+    "cnae": "3514000",
+    "cnaeDesc": "Distribuição de energia elétrica",
+    "pago": 240138729.42,
+    "registros": 3398,
+    "porUniverso": {
+     "governo": 81860530.04,
+     "campo_grande": 50762088.32,
+     "interior": 107516111.06
+    },
+    "nCidades": 57
+   },
+   {
+    "cnpj": "17064901000140",
+    "nome": "C.G SOLURB SOLUCOES AMBIENTAIS SPE LTDA",
+    "tema": "energia_agua_residuos",
+    "cnae": "3811400",
+    "cnaeDesc": "Coleta de resíduos não-perigosos",
+    "pago": 200138336.9,
+    "registros": 19,
+    "porUniverso": {
+     "campo_grande": 199762104.9,
+     "interior": 376232.0
+    },
+    "nCidades": 2
+   },
+   {
+    "cnpj": "04089570000150",
+    "nome": "AGUAS GUARIROBA SA",
+    "tema": "energia_agua_residuos",
+    "cnae": "3600601",
+    "cnaeDesc": "Captação, tratamento e distribuição de água",
+    "pago": 142421955.56,
+    "registros": 79,
+    "porUniverso": {
+     "governo": 126932305.68,
+     "campo_grande": 15489649.88
+    },
+    "nCidades": 1
+   },
+   {
+    "cnpj": "03982931000120",
+    "nome": "EMPRESA DE SANEAMENTO DE MATO GROSSO DO SUL S.A.SANESUL",
+    "tema": "energia_agua_residuos",
+    "cnae": "3600601",
+    "cnaeDesc": "Captação, tratamento e distribuição de água",
+    "pago": 30242271.04,
+    "registros": 1167,
+    "porUniverso": {
+     "governo": 7588284.97,
+     "interior": 22653986.07
+    },
+    "nCidades": 48
+   },
+   {
+    "cnpj": "02328280000197",
+    "nome": "ELEKTRO REDES S.A.",
+    "tema": "energia_agua_residuos",
+    "cnae": "3514000",
+    "cnaeDesc": "Distribuição de energia elétrica",
+    "pago": 15348130.37,
+    "registros": 166,
+    "porUniverso": {
+     "governo": 3665157.57,
+     "interior": 11682972.8
+    },
+    "nCidades": 4
+   },
+   {
+    "cnpj": "02328280000278",
+    "nome": "ELEKTRO REDES S.A.",
+    "tema": "energia_agua_residuos",
+    "cnae": "3514000",
+    "cnaeDesc": "Distribuição de energia elétrica",
+    "pago": 2801443.36,
+    "registros": 160,
+    "porUniverso": {
+     "governo": 386138.14,
+     "interior": 2415305.22
+    },
+    "nCidades": 5
+   },
+   {
+    "cnpj": "03487121000106",
+    "nome": "COESO - COOPERATIVA DE ENERGIZACAO E DESENVOLVIMENTO RURAL DO SUDOESTE SULMATOGROSSENSE",
+    "tema": "energia_agua_residuos",
+    "cnae": "3514000",
+    "cnaeDesc": "Distribuição de energia elétrica",
+    "pago": 764528.09,
+    "registros": 14,
+    "porUniverso": {
+     "governo": 652337.03,
+     "interior": 112191.06
+    },
+    "nCidades": 1
+   },
+   {
+    "cnpj": "15553985000150",
+    "nome": "SERVICO AUTONOMO DE AGUA E ESGOTO DE SAO GABRIEL DO OESTE - MS",
+    "tema": "energia_agua_residuos",
+    "cnae": "3600601",
+    "cnaeDesc": "Captação, tratamento e distribuição de água",
+    "pago": 729134.06,
+    "registros": 587,
+    "porUniverso": {
+     "governo": 370243.2,
+     "interior": 358890.86
+    },
+    "nCidades": 1
+   },
+   {
+    "cnpj": "03167814000103",
+    "nome": "SERVICO AUTONOMO DE AGUA E ESGOTO",
+    "tema": "energia_agua_residuos",
+    "cnae": "3600601",
+    "cnaeDesc": "Captação, tratamento e distribuição de água",
+    "pago": 530673.0,
+    "registros": 8,
+    "porUniverso": {
+     "governo": 367103.91,
+     "interior": 163569.09
+    },
+    "nCidades": 1
+   },
+   {
+    "cnpj": "00202770000117",
+    "nome": "SERVICO MUNICIPAL DE AGUA E ESGOTO",
+    "tema": "energia_agua_residuos",
+    "cnae": "3600601",
+    "cnaeDesc": "Captação, tratamento e distribuição de água",
+    "pago": 469777.67,
+    "registros": 116,
+    "porUniverso": {
+     "interior": 469777.67
+    },
+    "nCidades": 1
+   },
+   {
+    "cnpj": "14147098000119",
+    "nome": "SANCRISTO - COLETA DE RESIDUOS LTDA",
+    "tema": "energia_agua_residuos",
+    "cnae": "3812200",
+    "cnaeDesc": "Coleta de resíduos perigosos",
+    "pago": 352507.67,
+    "registros": 1,
+    "porUniverso": {
+     "governo": 352507.67
+    },
+    "nCidades": 0
+   },
+   {
+    "cnpj": "15435936000112",
+    "nome": "SERVICO AUTONOMO DE AGUA E ESGOTO DE JARAGUARI",
+    "tema": "energia_agua_residuos",
+    "cnae": "3600601",
+    "cnaeDesc": "Captação, tratamento e distribuição de água",
+    "pago": 212706.97,
+    "registros": 24,
+    "porUniverso": {
+     "interior": 212706.97
+    },
+    "nCidades": 1
+   },
+   {
+    "cnpj": "24563963000161",
+    "nome": "AMBIENTAL SOLUTIONS LTDA .",
+    "tema": "energia_agua_residuos",
+    "cnae": "3839499",
+    "cnaeDesc": "Recuperação de materiais não especificados anteriormente",
+    "pago": 149583.72,
+    "registros": 1,
+    "porUniverso": {
+     "campo_grande": 149583.72
+    },
+    "nCidades": 1
+   },
+   {
+    "cnpj": "36785392000199",
+    "nome": "SANAGUA - SANEAMENTO E TRATAMENTO DE AGUA LTDA",
+    "tema": "energia_agua_residuos",
+    "cnae": "3600601",
+    "cnaeDesc": "Captação, tratamento e distribuição de água",
+    "pago": 19644.22,
+    "registros": 2,
+    "porUniverso": {
+     "interior": 19644.22
+    },
+    "nCidades": 2
+   }
+  ],
+  "transporte": [
+   {
+    "cnpj": "03629806000131",
+    "nome": "RED TRANSPORTES LTDA",
+    "tema": "transporte",
+    "cnae": "4930203",
+    "cnaeDesc": "Transporte rodoviário de produtos perigosos",
+    "pago": 44378790.77,
+    "registros": 1,
+    "porUniverso": {
+     "governo": 44378790.77
+    },
+    "nCidades": 0
+   },
+   {
+    "cnpj": "08394430000147",
+    "nome": "TRANSPICCOLI TRANSPORTES LTDA",
+    "tema": "transporte",
+    "cnae": "4924800",
+    "cnaeDesc": "Transporte escolar",
+    "pago": 19864561.63,
+    "registros": 192,
+    "porUniverso": {
+     "governo": 4525370.98,
+     "campo_grande": 2519088.68,
+     "interior": 12820101.97
+    },
+    "nCidades": 4
+   },
+   {
+    "cnpj": "03229127000175",
+    "nome": "VIACAO CIDADE MORENA LTDA",
+    "tema": "transporte",
+    "cnae": "4921301",
+    "cnaeDesc": "Transporte rodoviário coletivo de passageiros, com itinerário fixo, municipal",
+    "pago": 15488297.08,
+    "registros": 87,
+    "porUniverso": {
+     "campo_grande": 15488297.08
+    },
+    "nCidades": 1
+   },
+   {
+    "cnpj": "03541406000170",
+    "nome": "JAGUAR TRANSPORTES URBANOS LTDA",
+    "tema": "transporte",
+    "cnae": "4921301",
+    "cnaeDesc": "Transporte rodoviário coletivo de passageiros, com itinerário fixo, municipal",
+    "pago": 10643104.49,
+    "registros": 85,
+    "porUniverso": {
+     "campo_grande": 10643104.49
+    },
+    "nCidades": 1
+   },
+   {
+    "cnpj": "02856274000102",
+    "nome": "VIACAO CAMPO GRANDE LTDA",
+    "tema": "transporte",
+    "cnae": "4921301",
+    "cnaeDesc": "Transporte rodoviário coletivo de passageiros, com itinerário fixo, municipal",
+    "pago": 9368073.47,
+    "registros": 85,
+    "porUniverso": {
+     "campo_grande": 9368073.47
+    },
+    "nCidades": 1
+   },
+   {
+    "cnpj": "03409286000151",
+    "nome": "VIATUR TRANSPORTES E TURISMO LTDA",
+    "tema": "transporte",
+    "cnae": "4923002",
+    "cnaeDesc": "Serviço de transporte de passageiros - locação de automóveis com motorista",
+    "pago": 9286705.55,
+    "registros": 85,
+    "porUniverso": {
+     "governo": 2671267.8,
+     "campo_grande": 23662.88,
+     "interior": 6591774.87
+    },
+    "nCidades": 4
+   },
+   {
+    "cnpj": "08814897000107",
+    "nome": "TUCA TRANSPORTES LTDA",
+    "tema": "transporte",
+    "cnae": "4924800",
+    "cnaeDesc": "Transporte escolar",
+    "pago": 7975613.45,
+    "registros": 90,
+    "porUniverso": {
+     "governo": 1305667.72,
+     "campo_grande": 619840.91,
+     "interior": 6050104.82
+    },
+    "nCidades": 3
+   },
+   {
+    "cnpj": "03221900000157",
+    "nome": "VIACAO SAO FRANCISCO LTDA",
+    "tema": "transporte",
+    "cnae": "4921301",
+    "cnaeDesc": "Transporte rodoviário coletivo de passageiros, com itinerário fixo, municipal",
+    "pago": 7657979.16,
+    "registros": 84,
+    "porUniverso": {
+     "campo_grande": 7657979.16
+    },
+    "nCidades": 1
+   },
+   {
+    "cnpj": "02988078000191",
+    "nome": "CQP TRANSPORTES LTDA",
+    "tema": "transporte",
+    "cnae": "4924800",
+    "cnaeDesc": "Transporte escolar",
+    "pago": 5495374.04,
+    "registros": 22,
+    "porUniverso": {
+     "governo": 3153783.5,
+     "campo_grande": 133930.03,
+     "interior": 2207660.51
+    },
+    "nCidades": 2
+   },
+   {
+    "cnpj": "03232675000154",
+    "nome": "VIACAO CRUZEIRO DO SUL LTDA",
+    "tema": "transporte",
+    "cnae": "4922101",
+    "cnaeDesc": "Transporte rodoviário coletivo de passageiros, com itinerário fixo, intermunicipal, exceto em região metropolitana",
+    "pago": 4238869.84,
+    "registros": 1,
+    "porUniverso": {
+     "governo": 4238869.84
+    },
+    "nCidades": 0
+   },
+   {
+    "cnpj": "05478594001489",
+    "nome": "CRUZEIRO DO SUL ENCOMENDAS LTDA",
+    "tema": "transporte",
+    "cnae": "4930202",
+    "cnaeDesc": "Transporte rodoviário de carga, exceto produtos perigosos e mudanças, intermunicipal, interestadual e internacional",
+    "pago": 3490342.06,
+    "registros": 1,
+    "porUniverso": {
+     "governo": 3490342.06
+    },
+    "nCidades": 0
+   },
+   {
+    "cnpj": "32352772000189",
+    "nome": "EMPRESA DE TRANSPORTES MODERNA LTDA",
+    "tema": "transporte",
+    "cnae": "4929902",
+    "cnaeDesc": "Transporte rodoviário coletivo de passageiros, sob regime de fretamento, intermunicipal, interestadual e internacional",
+    "pago": 3422826.87,
+    "registros": 71,
+    "porUniverso": {
+     "governo": 1777017.0,
+     "campo_grande": 277752.73,
+     "interior": 1368057.14
+    },
+    "nCidades": 4
+   },
+   {
+    "cnpj": "16622965000156",
+    "nome": "NAF TRANSPORTES LTDA",
+    "tema": "transporte",
+    "cnae": "4924800",
+    "cnaeDesc": "Transporte escolar",
+    "pago": 3300818.25,
+    "registros": 39,
+    "porUniverso": {
+     "governo": 1246266.34,
+     "campo_grande": 708673.69,
+     "interior": 1345878.22
+    },
+    "nCidades": 2
+   },
+   {
+    "cnpj": "51115880000182",
+    "nome": "IRIS A F TRANSPORTES LTDA",
+    "tema": "transporte",
+    "cnae": "4924800",
+    "cnaeDesc": "Transporte escolar",
+    "pago": 3214372.79,
+    "registros": 83,
+    "porUniverso": {
+     "campo_grande": 1910779.18,
+     "interior": 1303593.61
+    },
+    "nCidades": 4
+   },
+   {
+    "cnpj": "01794845000169",
+    "nome": "R2 SERVICOS, COBRANCAS & NEGOCIACOES LTDA",
+    "tema": "transporte",
+    "cnae": "4924800",
+    "cnaeDesc": "Transporte escolar",
+    "pago": 2954219.19,
+    "registros": 22,
+    "porUniverso": {
+     "campo_grande": 341795.32,
+     "interior": 2612423.87
+    },
+    "nCidades": 3
+   }
+  ],
+  "publicidade_comunicacao": [
+   {
+    "cnpj": "76535764000143",
+    "nome": "OI S.A. - EM RECUPERACAO JUDICIAL",
+    "tema": "publicidade_comunicacao",
+    "cnae": "6110801",
+    "cnaeDesc": "Serviços de telefonia fixa comutada - STFC",
+    "pago": 54054310.96,
+    "registros": 85,
+    "porUniverso": {
+     "governo": 53405052.6,
+     "interior": 649258.36
+    },
+    "nCidades": 17
+   },
+   {
+    "cnpj": "40432544000147",
+    "nome": "CLARO S.A.",
+    "tema": "publicidade_comunicacao",
+    "cnae": "6120501",
+    "cnaeDesc": "Telefonia móvel celular",
+    "pago": 44777530.17,
+    "registros": 24,
+    "porUniverso": {
+     "governo": 44634299.79,
+     "interior": 143230.38
+    },
+    "nCidades": 10
+   },
+   {
+    "cnpj": "46567023000183",
+    "nome": "SONDA INFOVIA DIGITAL DO ESTADO DE MS SERVICOS DE TRANSPORTE DE DADOS SPE S.A.",
+    "tema": "publicidade_comunicacao",
+    "cnae": "6110803",
+    "cnaeDesc": "Serviços de comunicação multimídia - SCM",
+    "pago": 37851181.2,
+    "registros": 1,
+    "porUniverso": {
+     "governo": 37851181.2
+    },
+    "nCidades": 0
+   },
+   {
+    "cnpj": "00974843000199",
+    "nome": "AGILITA PROPAGANDA E MARKETING LTDA",
+    "tema": "publicidade_comunicacao",
+    "cnae": "7311400",
+    "cnaeDesc": "Agências de publicidade",
+    "pago": 29664477.29,
+    "registros": 20,
+    "porUniverso": {
+     "governo": 21539334.77,
+     "campo_grande": 862990.01,
+     "interior": 7262152.51
+    },
+    "nCidades": 2
+   },
+   {
+    "cnpj": "15427958000130",
+    "nome": "A & T PUBLICIDADE E ASSESSORIA LTDA",
+    "tema": "publicidade_comunicacao",
+    "cnae": "7311400",
+    "cnaeDesc": "Agências de publicidade",
+    "pago": 25538656.15,
+    "registros": 125,
+    "porUniverso": {
+     "governo": 2219048.29,
+     "campo_grande": 17429783.77,
+     "interior": 5889824.09
+    },
+    "nCidades": 7
+   },
+   {
+    "cnpj": "08935828000143",
+    "nome": "OITENTA VINTE MARKETING LTDA",
+    "tema": "publicidade_comunicacao",
+    "cnae": "7311400",
+    "cnaeDesc": "Agências de publicidade",
+    "pago": 17101429.92,
+    "registros": 10,
+    "porUniverso": {
+     "governo": 13433193.71,
+     "interior": 3668236.21
+    },
+    "nCidades": 2
+   },
+   {
+    "cnpj": "01962760000142",
+    "nome": "M. V COMUNICACAO E PLANEJAMENTO LTDA",
+    "tema": "publicidade_comunicacao",
+    "cnae": "7311400",
+    "cnaeDesc": "Agências de publicidade",
+    "pago": 16791901.52,
+    "registros": 26,
+    "porUniverso": {
+     "governo": 8320828.06,
+     "interior": 8471073.46
+    },
+    "nCidades": 2
+   },
+   {
+    "cnpj": "02033066000103",
+    "nome": "RAMAL PROPAGANDA LTDA",
+    "tema": "publicidade_comunicacao",
+    "cnae": "7311400",
+    "cnaeDesc": "Agências de publicidade",
+    "pago": 11431210.02,
+    "registros": 30,
+    "porUniverso": {
+     "governo": 10188024.98,
+     "interior": 1243185.04
+    },
+    "nCidades": 2
+   },
+   {
+    "cnpj": "03196366000176",
+    "nome": "COMUNIART COMUNICACAO & MARKETING LTDA",
+    "tema": "publicidade_comunicacao",
+    "cnae": "7311400",
+    "cnaeDesc": "Agências de publicidade",
+    "pago": 10627023.17,
+    "registros": 22,
+    "porUniverso": {
+     "governo": 6776908.32,
+     "interior": 3850114.85
+    },
+    "nCidades": 5
+   },
+   {
+    "cnpj": "06301987000160",
+    "nome": "NOVO ENGENHO COMUNICACAO INTEGRADA LTDA",
+    "tema": "publicidade_comunicacao",
+    "cnae": "7319004",
+    "cnaeDesc": "Consultoria em publicidade",
+    "pago": 9387192.92,
+    "registros": 2,
+    "porUniverso": {
+     "governo": 9122685.48,
+     "interior": 264507.44
+    },
+    "nCidades": 1
+   },
+   {
+    "cnpj": "07068584000186",
+    "nome": "OK COMUNICACOES LTDA",
+    "tema": "publicidade_comunicacao",
+    "cnae": "7311400",
+    "cnaeDesc": "Agências de publicidade",
+    "pago": 8332612.63,
+    "registros": 37,
+    "porUniverso": {
+     "campo_grande": 6785061.59,
+     "interior": 1547551.04
+    },
+    "nCidades": 4
+   },
+   {
+    "cnpj": "04328891000160",
+    "nome": "VERTICE PUBLICIDADE LTDA",
+    "tema": "publicidade_comunicacao",
+    "cnae": "7311400",
+    "cnaeDesc": "Agências de publicidade",
+    "pago": 7741080.94,
+    "registros": 113,
+    "porUniverso": {
+     "governo": 3316013.76,
+     "interior": 4425067.18
+    },
+    "nCidades": 11
+   },
+   {
+    "cnpj": "12730961000130",
+    "nome": "THINK SERVICE DESIGN LTDA",
+    "tema": "publicidade_comunicacao",
+    "cnae": "7311400",
+    "cnaeDesc": "Agências de publicidade",
+    "pago": 6181206.13,
+    "registros": 37,
+    "porUniverso": {
+     "governo": 5192810.32,
+     "interior": 988395.81
+    },
+    "nCidades": 2
+   },
+   {
+    "cnpj": "37204476000154",
+    "nome": "B & W TRES PROPAGANDA LTDA",
+    "tema": "publicidade_comunicacao",
+    "cnae": "7311400",
+    "cnaeDesc": "Agências de publicidade",
+    "pago": 6119768.86,
+    "registros": 1,
+    "porUniverso": {
+     "governo": 6119768.86
+    },
+    "nCidades": 0
+   },
+   {
+    "cnpj": "02421421000111",
+    "nome": "TIM S A",
+    "tema": "publicidade_comunicacao",
+    "cnae": "6110801",
+    "cnaeDesc": "Serviços de telefonia fixa comutada - STFC",
+    "pago": 3381202.6,
+    "registros": 11,
+    "porUniverso": {
+     "governo": 2841299.82,
+     "interior": 539902.78
+    },
+    "nCidades": 4
+   }
+  ],
+  "servicos_administrativos": [
+   {
+    "cnpj": "17634508000144",
+    "nome": "AVANCE CONSTRUTORA LTDA",
+    "tema": "servicos_administrativos",
+    "cnae": "7112000",
+    "cnaeDesc": "Serviços de engenharia",
+    "pago": 94586209.77,
+    "registros": 7,
+    "porUniverso": {
+     "governo": 93228286.65,
+     "interior": 1357923.12
+    },
+    "nCidades": 1
+   },
+   {
+    "cnpj": "51531120000156",
+    "nome": "INFRA+ S/A - EM RECUPERACAO JUDICIAL EM RECUPERACAO JUDICIAL",
+    "tema": "servicos_administrativos",
+    "cnae": "7112000",
+    "cnaeDesc": "Serviços de engenharia",
+    "pago": 57143864.79,
+    "registros": 13,
+    "porUniverso": {
+     "governo": 55638375.09,
+     "interior": 1505489.7
+    },
+    "nCidades": 3
+   },
+   {
+    "cnpj": "03817702000150",
+    "nome": "VOLUS INSTITUICAO DE PAGAMENTO LTDA",
+    "tema": "servicos_administrativos",
+    "cnae": "8299702",
+    "cnaeDesc": "Emissão de vales-alimentação, vales-transporte e similares",
+    "pago": 53881240.77,
+    "registros": 269,
+    "porUniverso": {
+     "governo": 39817424.87,
+     "campo_grande": 625905.19,
+     "interior": 13437910.71
+    },
+    "nCidades": 12
+   },
+   {
+    "cnpj": "03618386000198",
+    "nome": "NOSDE ENGENHARIA LTDA",
+    "tema": "servicos_administrativos",
+    "cnae": "7112000",
+    "cnaeDesc": "Serviços de engenharia",
+    "pago": 42122819.03,
+    "registros": 1,
+    "porUniverso": {
+     "governo": 42122819.03
+    },
+    "nCidades": 0
+   },
+   {
+    "cnpj": "11388737000140",
+    "nome": "GRADUAL ENGENHARIA E CONSULTORIA LTDA",
+    "tema": "servicos_administrativos",
+    "cnae": "7112000",
+    "cnaeDesc": "Serviços de engenharia",
+    "pago": 38325689.07,
+    "registros": 13,
+    "porUniverso": {
+     "governo": 35526084.13,
+     "campo_grande": 2799604.94
+    },
+    "nCidades": 1
+   },
+   {
+    "cnpj": "02011044000142",
+    "nome": "CONSTRUTORA ALVORADA LTDA",
+    "tema": "servicos_administrativos",
+    "cnae": "7112000",
+    "cnaeDesc": "Serviços de engenharia",
+    "pago": 33481661.08,
+    "registros": 1,
+    "porUniverso": {
+     "governo": 33481661.08
+    },
+    "nCidades": 0
+   },
+   {
+    "cnpj": "42534963000115",
+    "nome": "FUNCHAL CONSTRUCAO E SERVICOS LTDA",
+    "tema": "servicos_administrativos",
+    "cnae": "7112000",
+    "cnaeDesc": "Serviços de engenharia",
+    "pago": 29669856.11,
+    "registros": 32,
+    "porUniverso": {
+     "governo": 27710801.68,
+     "interior": 1959054.43
+    },
+    "nCidades": 3
+   },
+   {
+    "cnpj": "17832629000109",
+    "nome": "PRODUSERV SERVICOS LTDA",
+    "tema": "servicos_administrativos",
+    "cnae": "7820500",
+    "cnaeDesc": "Locação de mão-de-obra temporária",
+    "pago": 28664813.72,
+    "registros": 43,
+    "porUniverso": {
+     "campo_grande": 28664813.72
+    },
+    "nCidades": 1
+   },
+   {
+    "cnpj": "23864908000149",
+    "nome": "ISOCON ENGENHARIA LTDA",
+    "tema": "servicos_administrativos",
+    "cnae": "7112000",
+    "cnaeDesc": "Serviços de engenharia",
+    "pago": 26438768.85,
+    "registros": 9,
+    "porUniverso": {
+     "governo": 13139596.67,
+     "interior": 13299172.18
+    },
+    "nCidades": 1
+   },
+   {
+    "cnpj": "03688640000124",
+    "nome": "TITANIUM CONSTRUCOES E PAVIMENTACAO LTDA",
+    "tema": "servicos_administrativos",
+    "cnae": "7112000",
+    "cnaeDesc": "Serviços de engenharia",
+    "pago": 16415408.12,
+    "registros": 56,
+    "porUniverso": {
+     "governo": 7685066.77,
+     "campo_grande": 2599226.43,
+     "interior": 6131114.92
+    },
+    "nCidades": 12
+   },
+   {
+    "cnpj": "55905350000199",
+    "nome": "PAINEIRAS LIMPEZA E SERVICOS GERAIS LTDA",
+    "tema": "servicos_administrativos",
+    "cnae": "7830200",
+    "cnaeDesc": "Fornecimento e gestão de recursos humanos para terceiros",
+    "pago": 15568212.9,
+    "registros": 1,
+    "porUniverso": {
+     "governo": 15568212.9
+    },
+    "nCidades": 0
+   },
+   {
+    "cnpj": "19431243000102",
+    "nome": "RELEVO ENGENHARIA LTDA",
+    "tema": "servicos_administrativos",
+    "cnae": "7112000",
+    "cnaeDesc": "Serviços de engenharia",
+    "pago": 12161769.08,
+    "registros": 23,
+    "porUniverso": {
+     "governo": 10246510.13,
+     "campo_grande": 1178971.61,
+     "interior": 736287.34
+    },
+    "nCidades": 5
+   },
+   {
+    "cnpj": "01397004000118",
+    "nome": "CONSVANM CONSTRUTORA E INCORPORADORA LTDA",
+    "tema": "servicos_administrativos",
+    "cnae": "7112000",
+    "cnaeDesc": "Serviços de engenharia",
+    "pago": 11958450.25,
+    "registros": 1,
+    "porUniverso": {
+     "governo": 11958450.25
+    },
+    "nCidades": 0
+   },
+   {
+    "cnpj": "24011741000136",
+    "nome": "HDO ENGENHARIA E CONSULTORIA LTDA",
+    "tema": "servicos_administrativos",
+    "cnae": "7112000",
+    "cnaeDesc": "Serviços de engenharia",
+    "pago": 11061148.37,
+    "registros": 50,
+    "porUniverso": {
+     "governo": 4753849.82,
+     "interior": 6307298.55
+    },
+    "nCidades": 6
+   },
+   {
+    "cnpj": "05340639000130",
+    "nome": "PRIME CONSULTORIA E ASSESSORIA EMPRESARIAL LTDA",
+    "tema": "servicos_administrativos",
+    "cnae": "7020400",
+    "cnaeDesc": "Atividades de consultoria em gestão empresarial, exceto consultoria técnica específica",
+    "pago": 9935219.82,
+    "registros": 16,
+    "porUniverso": {
+     "governo": 6456045.19,
+     "interior": 3479174.63
+    },
+    "nCidades": 2
+   }
+  ]
+ }
+}
