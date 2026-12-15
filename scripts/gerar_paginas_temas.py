@@ -137,6 +137,9 @@ def link_empresa(nome, url):
 
 # ---------------------------------------------------------------- temas
 def tema_governo():
+    """15/12/2026 (pedido do dono): Governo de MS completo numa página — órgãos,
+    mês a mês, busca na lista completa de credores, função e natureza do SICONFI,
+    diárias e licitações com busca. Texto e visual nossos."""
     g, gc = carregar("governo_ms.json"), carregar("governo_ms_contratos.json")
     if not g.get("totais"):
         return None
@@ -144,28 +147,232 @@ def tema_governo():
     pe = (g.get("primeiroEscalao") or {}).get("pessoas") or []
     gov = next((p for p in pe if p["cargo"] == "GOVERNADOR"), None)
     forn = sorted((c for c in g.get("credores", []) if c.get("tipo") == "fornecedor"), key=lambda c: -(c.get("pago") or 0))[:15]
-    corpo = kpis([(compacto(t["pago"]), f"pagos pelo Governo de MS em {ano}"), (compacto(t["empenhado"]), "empenhados (comprometidos)"),
-                  (milhar(g.get("totalCredores") or len(g.get("credores", []))), "credores que receberam"),
-                  (milhar(len(gc.get("contratos") or [])), f"contratos celebrados em {gc.get('ano', ANO)}")])
-    corpo += (f"<p>Em {ano}, o Governo do Estado de Mato Grosso do Sul pagou <strong>{brl(t['pago'])}</strong>, segundo o Portal da Transparência do Estado. "
-              f"A maior parte vai para previdência, educação, saúde e segurança; abaixo, os órgãos que mais pagaram e as empresas que mais receberam.</p>")
-    corpo += "<h2>Órgãos que mais pagaram</h2>" + barras([(o["orgao"].title(), o.get("pago") or 0) for o in g.get("orgaos", [])[:12]])
-    corpo += "<h2>Empresas e fornecedores que mais receberam</h2>" + tabela(["Fornecedor", "CNPJ", "#Pago no ano"], [
-        f"<tr><td>{e(c['credor'])}</td><td>{e(c.get('cnpj') or '')}</td><td class='num'>{brl(c.get('pago'))}</td></tr>" for c in forn])
+    cred = carregar("governo_ms_credores.json")
+    n_cred_lista = len(cred.get("credores") or [])
+    n_cred_total = g.get("totalCredores") or n_cred_lista
+    lic = carregar("governo_ms_licitacoes.json")
+    di = g.get("diarias") or {}
+    sic = carregar("siconfi_estado.json")
+    meses = (g.get("meses") or {}).get(str(ano)) or []
+    nomes_mes = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"]
+    corpo = [kpis([(compacto(t["pago"]), f"pagos pelo Governo de MS em {ano}"),
+                   (compacto(t["empenhado"]), "empenhados (comprometidos)"),
+                   (compacto(t["liquidado"]), "liquidados (entregues/conferidos)"),
+                   (str(len(g.get("orgaos") or [])), "órgãos e fundos na tabela completa")]),
+             f"<p>Em {ano}, o Governo do Estado de Mato Grosso do Sul pagou <strong>{brl(t['pago'])}</strong>, "
+             f"empenhou <strong>{brl(t['empenhado'])}</strong> e liquidou <strong>{brl(t['liquidado'])}</strong>, "
+             f"segundo o Portal da Transparência do Estado (coleta de {data_br((g.get('ultimaAtualizacao') or '')[:10])}). "
+             f"Abaixo: todos os órgãos, o pago mês a mês, busca na lista completa de quem recebeu, a despesa por "
+             f"área e por natureza declarada ao Tesouro, diárias e licitações. Sinal de atenção não indica irregularidade.</p>",
+             f"<h2>Todos os órgãos — empenhado, liquidado e pago</h2>"
+             f"<p>Os {len(g.get('orgaos') or [])} órgãos e fundos do Estado na consulta do portal, do maior pago para o menor. "
+             f"A soma da coluna Pago fecha o total acima.</p>" + tabela(
+                 ["Órgão", "#Empenhado", "#Liquidado", "#Pago"],
+                 [f"<tr><td>{e(o['orgao'].title())}<br><small>código {e(o.get('codigo'))}</small></td>"
+                  f"<td class='num'>{brl(o.get('empenhado'))}</td><td class='num'>{brl(o.get('liquidado'))}</td>"
+                  f"<td class='num'>{brl(o.get('pago'))}</td></tr>" for o in g.get("orgaos", [])]),
+             "<h2>Pago mês a mês</h2>" + barras(
+                 [(f"{nomes_mes[i]}/{str(ano)[2:]}", v or 0) for i, v in enumerate(meses)]) +
+             tabela(["Mês", "#Pago"], [f"<tr><td>{nomes_mes[i]}/{ano}</td><td class='num'>{brl(v)}</td></tr>"
+                                       for i, v in enumerate(meses)]),
+             "<h2>Quem recebeu — busca na lista completa de credores</h2>"
+             f"<p>A busca cobre os <strong>{milhar(n_cred_lista)} credores</strong> com pago ou empenhado maior que zero "
+             f"em {ano} (fornecedores, folha, repasses a órgãos públicos e bancos, separados pelo tipo). "
+             f"Documento de pessoa física só aparece mascarado.</p>"
+             f"<p class='aviso'><strong>Nota de correção e divergência explicada (15/12/2026):</strong> a página dizia "
+             f"<strong>{milhar(n_cred_total)} credores</strong> e a lista para baixar tinha <strong>{milhar(n_cred_lista)}</strong>. "
+             f"A diferença de <strong>{milhar(n_cred_total - n_cred_lista)}</strong> são credores que o portal devolve com "
+             f"<strong>pago e empenhado zerados</strong> no ano: eles entram na contagem bruta da consulta, mas fora da lista "
+             f"publicada, que só guarda quem tem valor. Nenhum valor mudou; a contagem da lista é {milhar(n_cred_lista)} e a "
+             f"bruta do portal é {milhar(n_cred_total)} — as duas ficam escritas aqui.</p>"
+             "<div class='busca-notas'><input id='gv-cred-q' type='search' placeholder='Nome ou CNPJ do credor' "
+             "aria-label='Buscar credor'><select id='gv-cred-tipo' aria-label='Tipo de credor'>"
+             "<option value=''>Todos os tipos</option><option value='fornecedor'>Fornecedor</option>"
+             "<option value='folha'>Folha e previdência</option><option value='publico'>Órgão público</option>"
+             "<option value='financeiro'>Banco e dívida</option></select></div>"
+             "<p id='gv-cred-resumo'>Toque na busca para carregar a lista completa.</p>"
+             "<div class='tabela-wrap'><table><thead><tr><th>Credor</th><th>Documento</th><th>Tipo</th>"
+             "<th class='num'>Pago</th><th class='num'>Empenhado</th></tr></thead>"
+             "<tbody id='gv-cred-corpo'></tbody></table></div>",
+             "<h2>Empresas e fornecedores que mais receberam</h2>" + tabela(["Fornecedor", "CNPJ", "#Pago no ano"], [
+                 f"<tr><td>{e(c['credor'])}</td><td>{e(c.get('cnpj') or 'não verificado')}</td>"
+                 f"<td class='num'>{brl(c.get('pago'))}</td></tr>" for c in forn])]
+    # ---- SICONFI: função/área e natureza/elemento declarados ao Tesouro
+    if sic.get("funcoes"):
+        st = sic.get("totais") or {}
+        corpo.append(
+            f"<h2>Despesa por área e por natureza — declaração ao Tesouro (SICONFI)</h2>"
+            f"<p>O Estado declara a despesa ao Tesouro Nacional a cada bimestre. A última declaração guardada é a do "
+            f"<strong>{sic.get('periodo')}º bimestre de {ano} (até {e(sic.get('mesReferencia'))})</strong>: empenhado "
+            f"<strong>{brl(st.get('empenhado'))}</strong>, liquidado <strong>{brl(st.get('liquidado'))}</strong> e pago "
+            f"<strong>{brl(st.get('pago'))}</strong> (RREO Anexos 01 e 02, somando despesas intra-orçamentárias).</p>"
+            f"<p class='aviso'><strong>Divergência visível, sem reconciliação silenciosa:</strong> o Portal da Transparência "
+            f"acima é diário e já inclui os meses seguintes a {e(sic.get('mesReferencia'))}; o SICONFI fecha no bimestre. "
+            f"Os dois números medem períodos diferentes e ficam lado a lado — nenhum foi ajustado para fechar com o outro.</p>"
+            "<h3>Por função (área do governo)</h3>" + tabela(
+                ["Função", "Maiores subfunções", "#Empenhado", "#Liquidado", "#% do empenhado"],
+                [f"<tr><td>{e(f['funcao'])}</td><td><small>"
+                 + " · ".join(f"{e(s['subfuncao'])} ({compacto(s['empenhado'])})" for s in (f.get("subfuncoes") or [])[:3])
+                 + f"</small></td><td class='num'>{brl(f['empenhado'])}</td><td class='num'>{brl(f['liquidado'])}</td>"
+                 f"<td class='num'>{str(round(f['empenhado'] / st['empenhado'] * 100, 1) if st.get('empenhado') else 0).replace('.', ',')}%</td></tr>"
+                 for f in sic["funcoes"]]) +
+            "<h3>Por grupo de natureza</h3>"
+            f"<p><small>Escopo: {e(sic.get('gruposEscopo') or '')}.</small></p>" + tabela(
+                ["Grupo de natureza", "#Empenhado", "#Liquidado", "#Pago"],
+                [f"<tr><td>{e(x['grupo'])}</td><td class='num'>{brl(x.get('empenhado'))}</td>"
+                 f"<td class='num'>{brl(x.get('liquidado'))}</td><td class='num'>{brl(x.get('pago'))}</td></tr>"
+                 for x in sic.get("gruposNatureza") or []]) +
+            f"<h3>Por natureza e elemento (os 20 maiores de {len(sic.get('naturezas') or [])})</h3>"
+            f"<p>Empenhado até {e(sic.get('mesReferencia'))} por natureza de despesa completa (MSC orçamentária). "
+            f"Lista inteira em <a href='/dados/siconfi_estado.json'>siconfi_estado.json</a>.</p>" + tabela(
+                ["Natureza", "Elemento", "#Empenhado"],
+                [f"<tr><td>{e(n['natureza'])}</td><td>{e(n['elemento'])}</td>"
+                 f"<td class='num'>{brl(n['empenhado'])}</td></tr>" for n in (sic.get("naturezas") or [])[:20]]))
+    else:
+        corpo.append("<h2>Despesa por área e por natureza — declaração ao Tesouro (SICONFI)</h2>"
+                     f"<p><strong>Não verificado:</strong> {e(sic.get('naoVerificado') or 'a declaração do Estado ao Tesouro ainda não foi coletada')}. "
+                     "O restante desta página vem do Portal da Transparência do Estado.</p>")
+    # ---- diárias
+    if di.get("total"):
+        corpo.append(
+            f"<h2>Diárias e viagens</h2><p>Em {ano}, o Estado pagou <strong>{brl(di['total'])}</strong> em diárias: "
+            f"<strong>{milhar(di.get('trechos'))} trechos</strong> de <strong>{milhar(di.get('beneficiarios'))} beneficiários</strong>, "
+            f"segundo o Portal da Transparência. Abaixo, por órgão, mês a mês e os maiores beneficiários já publicados "
+            f"(lista dos 200 maiores em <a href='/dados/csv/governo_ms_diarias.csv'>CSV</a>; nenhum nome novo além do já publicado).</p>"
+            "<h3>Diárias por órgão</h3>" + tabela(
+                ["Órgão", "#Trechos", "#Valor"],
+                [f"<tr><td>{e(o['orgao'])}</td><td class='num'>{milhar(o.get('trechos'))}</td>"
+                 f"<td class='num'>{brl(o.get('valor'))}</td></tr>" for o in di.get("porOrgao") or []]) +
+            "<h3>Diárias mês a mês</h3>" + barras(
+                [(f"{nomes_mes[i]}/{str(ano)[2:]}", (m or {}).get("valor") or 0)
+                 for i, m in enumerate(di.get("meses") or [])]) +
+            "<h3>Maiores beneficiários de diárias</h3>" + tabela(
+                ["Beneficiário", "Órgão", "#Trechos", "#Valor", "Destinos mais frequentes"],
+                [f"<tr><td>{e(p.get('nome'))}<br><small>{e(p.get('cargo') or '')} · {e(p.get('cpf') or '')}</small></td>"
+                 f"<td>{e(p.get('orgao'))}</td><td class='num'>{milhar(p.get('trechos'))}</td>"
+                 f"<td class='num'>{brl(p.get('valor'))}</td>"
+                 f"<td><small>{e(' · '.join(p.get('destinos') or []))}</small></td></tr>"
+                 for p in (di.get("maiores") or [])[:20]]))
+    # ---- licitações PNCP com busca e cobertura declarada
+    if lic.get("compras"):
+        mods = lic.get("modalidades") or []
+        orgaos_lic = len({c.get("orgao") for c in lic["compras"]})
+        corpo.append(
+            f"<h2>Licitações e compras no PNCP — busca</h2>"
+            f"<p>Coletamos <strong>{milhar(lic.get('total'))} compras</strong> de <strong>{orgaos_lic} órgãos</strong> da esfera "
+            f"estadual de MS publicadas no Portal Nacional de Contratações Públicas em {ano}, nas modalidades abaixo. "
+            f"<strong>Cobertura declarada:</strong> só essas modalidades e só órgãos estaduais de MS; compra de outra "
+            f"modalidade, de prefeitura/câmara ou ainda não publicada no PNCP fica fora — <strong>não verificado</strong> "
+            f"nesta busca, não é zero. Valor homologado só aparece onde o PNCP já publicou o resultado.</p>"
+            + tabela(["Modalidade", "#Compras", "#Valor estimado", "#Valor homologado"],
+                     [f"<tr><td>{e(m['modalidade'])}</td><td class='num'>{milhar(m.get('compras'))}</td>"
+                      f"<td class='num'>{brl(m.get('estimado'))}</td><td class='num'>{brl(m.get('homologado'))}</td></tr>"
+                      for m in mods]) +
+            "<div class='busca-notas'><input id='gv-lic-q' type='search' placeholder='Objeto, órgão ou número da compra' "
+            "aria-label='Buscar licitação'><select id='gv-lic-mod' aria-label='Modalidade'>"
+            "<option value=''>Todas as modalidades</option></select>"
+            "<select id='gv-lic-sit' aria-label='Situação'><option value=''>Todas as situações</option></select></div>"
+            "<p id='gv-lic-resumo'>Toque na busca para carregar as compras coletadas.</p>"
+            "<div class='tabela-wrap'><table><thead><tr><th>Data</th><th>Compra</th><th>Objeto</th>"
+            "<th class='num'>Estimado</th><th class='num'>Homologado</th><th>Situação</th></tr></thead>"
+            "<tbody id='gv-lic-corpo'></tbody></table></div>"
+            "<style>.busca-notas{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}"
+            ".busca-notas input,.busca-notas select{flex:1 1 160px;padding:9px 11px;border:1px solid var(--border);"
+            "border-radius:9px;background:var(--surface);color:var(--ink);font:inherit;font-size:.9rem}</style>"
+            + _JS_GOVERNO)
     if gc.get("contratos"):
-        corpo += f"<h2>Maiores contratos celebrados em {gc.get('ano', ANO)}</h2>" + tabela(["Contrato", "Órgão", "#Valor"], [
+        corpo.append(f"<h2>Maiores contratos celebrados em {gc.get('ano', ANO)}</h2>" + tabela(["Contrato", "Órgão", "#Valor"], [
             f"<tr><td>{e(c['fornecedor'])}<br><small>nº {e(c.get('numero') or '')} · {e(c.get('modalidade') or '')}</small></td><td>{e(c.get('orgao') or '')}</td>"
-            f"<td class='num'>{brl(c['valor'])}</td></tr>" for c in gc["contratos"][:12]])
+            f"<td class='num'>{brl(c['valor'])}</td></tr>" for c in gc["contratos"][:12]]))
     if gov:
-        corpo += (f"<h2>Salário do governador e do secretariado</h2><p>O governador {e(gov['nome'].title())} recebeu <strong>{brl(gov['bruto'])}</strong> brutos "
-                  f"({brl(gov['liquido'])} líquidos) em {e(g['primeiroEscalao'].get('competencia', ''))}. "
-                  f"<a href='/perguntas/quanto-ganha-o-governador-de-ms/'>Veja quanto ganham o governador, o vice e os secretários →</a></p>")
-    corpo += bloco_doacao.bloco(bloco_doacao.do_executivo("Governo de MS"), "politico")
-    corpo += "<p>" + painel("governo-ms", "Despesas, contratos, obras e licitações do Governo no painel") + "</p>"
-    corpo += f"<p class='aviso'>Fonte: Portal da Transparência do Estado de MS ({e(g.get('fonte') or 'transparencia.ms.gov.br')}).</p>"
-    return ("/governo-ms/", f"Gastos do Governo de MS em {ano}: órgãos, empresas e contratos | Cofre Aberto MS",
-            f"Quanto o Governo de Mato Grosso do Sul pagou em {ano} ({compacto(t['pago'])}), quais órgãos mais gastaram, as empresas que mais receberam e os maiores contratos.",
-            f"Gastos do Governo de MS em {ano}", corpo)
+        corpo.append(f"<h2>Salário do governador e do secretariado</h2><p>O governador {e(gov['nome'].title())} recebeu <strong>{brl(gov['bruto'])}</strong> brutos "
+                     f"({brl(gov['liquido'])} líquidos) em {e(g['primeiroEscalao'].get('competencia', ''))}. "
+                     f"<a href='/perguntas/quanto-ganha-o-governador-de-ms/'>Veja quanto ganham o governador, o vice e os secretários →</a></p>")
+    corpo.append(bloco_doacao.bloco(bloco_doacao.do_executivo("Governo de MS"), "politico"))
+    corpo.append("<p>" + painel("governo-ms", "Despesas, contratos, obras e licitações do Governo no painel") + "</p>")
+    corpo.append(f"<p class='aviso'>Fontes: Portal da Transparência do Estado de MS ({e(g.get('fonte') or 'transparencia.ms.gov.br')}), "
+                 f"SICONFI/Tesouro Nacional (declaração do Estado, até {e(sic.get('mesReferencia') or 'não verificado')}) e "
+                 f"PNCP (licitações). Só Mato Grosso do Sul.</p>")
+    return ("/governo-ms/", f"Gastos do Governo de MS em {ano}: órgãos, credores, diárias e licitações | Cofre Aberto MS",
+            f"Quanto o Governo de Mato Grosso do Sul pagou em {ano} ({compacto(t['pago'])}): todos os órgãos, busca em "
+            f"{milhar(n_cred_lista)} credores, despesa por área e natureza no SICONFI, diárias e licitações do PNCP.",
+            f"Gastos do Governo de MS em {ano}", "".join(corpo))
+
+
+_JS_GOVERNO = r"""<script>
+(function(){
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function brl(v){return (v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});}
+function norm(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();}
+var ROT={fornecedor:'Fornecedor',folha:'Folha e previdência',publico:'Órgão público',financeiro:'Banco e dívida'};
+var credores=null,compras=null;
+function buscarCredores(){
+ if(!credores)return;
+ var q=norm(document.getElementById('gv-cred-q').value),qd=q.replace(/\D/g,''),
+     tipo=document.getElementById('gv-cred-tipo').value;
+ var achados=credores.filter(function(c){
+  if(tipo&&c[4]!==tipo)return false;
+  if(!q)return true;
+  return norm(c[1]).indexOf(q)>=0||(qd.length>=3&&String(c[0]).replace(/\D/g,'').indexOf(qd)>=0);
+ });
+ var pago=achados.reduce(function(s,c){return s+(c[2]||0);},0);
+ document.getElementById('gv-cred-resumo').textContent=achados.length.toLocaleString('pt-BR')+
+  ' credor(es) · '+brl(pago)+' pagos no filtro (mostrando até 100, do maior pago para o menor).';
+ document.getElementById('gv-cred-corpo').innerHTML=achados.slice(0,100).map(function(c){
+  return '<tr><td>'+esc(c[1])+'</td><td>'+esc(c[0])+'</td><td>'+esc(ROT[c[4]]||c[4])+'</td>'+
+   '<td class="num">'+brl(c[2])+'</td><td class="num">'+brl(c[3])+'</td></tr>';
+ }).join('')||'<tr><td colspan="5">Nenhum credor neste filtro.</td></tr>';
+}
+function carregarCredores(){
+ if(credores!==null)return;credores=[];
+ document.getElementById('gv-cred-resumo').textContent='Carregando a lista completa de credores…';
+ fetch('/dados/governo_ms_credores.json').then(function(r){return r.json();}).then(function(d){
+  credores=(d.credores||[]).slice().sort(function(a,b){return (b[2]||0)-(a[2]||0);});buscarCredores();
+ }).catch(function(){document.getElementById('gv-cred-resumo').textContent='Não foi possível carregar os credores agora — não verificado neste momento.';});
+}
+function buscarLic(){
+ if(!compras)return;
+ var q=norm(document.getElementById('gv-lic-q').value),
+     mod=document.getElementById('gv-lic-mod').value,sit=document.getElementById('gv-lic-sit').value;
+ var achadas=compras.filter(function(c){
+  if(mod&&c.modalidade!==mod)return false;
+  if(sit&&c.situacao!==sit)return false;
+  if(!q)return true;
+  return norm(c.objeto+' '+c.orgao+' '+c.numero+' '+c.processo).indexOf(q)>=0;
+ });
+ document.getElementById('gv-lic-resumo').textContent=achadas.length.toLocaleString('pt-BR')+
+  ' compra(s) coletada(s) neste filtro (mostrando até 50, das mais recentes).';
+ document.getElementById('gv-lic-corpo').innerHTML=achadas.slice(0,50).map(function(c){
+  var obj=String(c.objeto||'');if(obj.length>220)obj=obj.slice(0,220)+'…';
+  return '<tr><td>'+(c.data?c.data.slice(8)+'/'+c.data.slice(5,7)+'/'+c.data.slice(0,4):'não verificado')+'</td>'+
+   '<td>'+esc(c.orgao)+'<br><small>'+esc(c.modalidade)+' · '+esc(c.numero||'')+'</small></td>'+
+   '<td><small>'+esc(obj)+'</small>'+(c.link?' <a href="'+esc(c.link)+'" target="_blank" rel="noopener">ver no PNCP</a>':'')+'</td>'+
+   '<td class="num">'+(c.estimado!=null?brl(c.estimado):'não verificado')+'</td>'+
+   '<td class="num">'+(c.homologado!=null?brl(c.homologado):'não verificado')+'</td>'+
+   '<td>'+esc(c.situacao||'não verificado')+'</td></tr>';
+ }).join('')||'<tr><td colspan="6">Nenhuma compra coletada neste filtro.</td></tr>';
+}
+function opcoes(id,valores){var sel=document.getElementById(id);
+ valores.forEach(function(v){var o=document.createElement('option');o.value=v;o.textContent=v;sel.appendChild(o);});}
+function carregarLic(){
+ if(compras!==null)return;compras=[];
+ document.getElementById('gv-lic-resumo').textContent='Carregando as compras coletadas…';
+ fetch('/dados/governo_ms_licitacoes.json').then(function(r){return r.json();}).then(function(d){
+  compras=(d.compras||[]).slice().sort(function(a,b){return String(b.data||'').localeCompare(String(a.data||''));});
+  opcoes('gv-lic-mod',Array.from(new Set(compras.map(function(c){return c.modalidade;}))).sort());
+  opcoes('gv-lic-sit',Array.from(new Set(compras.map(function(c){return c.situacao;}))).sort());
+  buscarLic();
+ }).catch(function(){document.getElementById('gv-lic-resumo').textContent='Não foi possível carregar as licitações agora — não verificado neste momento.';});
+}
+['gv-cred-q','gv-cred-tipo'].forEach(function(id){var el=document.getElementById(id);if(!el)return;
+ el.addEventListener('focus',carregarCredores);
+ el.addEventListener(id==='gv-cred-q'?'input':'change',function(){carregarCredores();buscarCredores();});});
+['gv-lic-q','gv-lic-mod','gv-lic-sit'].forEach(function(id){var el=document.getElementById(id);if(!el)return;
+ el.addEventListener('focus',carregarLic);
+ el.addEventListener(id==='gv-lic-q'?'input':'change',function(){carregarLic();buscarLic();});});
+})();
+</script>"""
+
 
 
 def tema_prefeitura():
@@ -1015,16 +1222,16 @@ def tema_todas_notas():
             f"Todas as notas da cota em MS em {ano}", "".join(corpo))
 
 
-_JS_TODAS_NOTAS = """<script>
+_JS_TODAS_NOTAS = r"""<script>
 (function(){
 var CASAS={},NOTAS=[],PARL=[],limite=100,filtradas=[];
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function brl(v){return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});}
 function dataBR(s){return s&&s.length===10?s.slice(8)+'/'+s.slice(5,7)+'/'+s.slice(0,4):'não verificado';}
-function norm(s){return String(s||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase();}
+function norm(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();}
 function opcoes(id,valores,rotulo){var sel=document.getElementById(id);valores.forEach(function(v){var o=document.createElement('option');o.value=v[0];o.textContent=rotulo?rotulo(v):v[1];sel.appendChild(o);});}
 function aplicar(){
- var q=norm(document.getElementById('bn-q').value),qd=q.replace(/\\D/g,'');
+ var q=norm(document.getElementById('bn-q').value),qd=q.replace(/\D/g,'');
  var casa=document.getElementById('bn-casa').value,cat=document.getElementById('bn-cat').value,
      mes=document.getElementById('bn-mes').value,ordem=document.getElementById('bn-ordem').value;
  filtradas=NOTAS.filter(function(n){
@@ -1033,7 +1240,7 @@ function aplicar(){
   if(mes&&n[2].slice(0,7)!==mes)return false;
   if(!q)return true;
   var texto=norm(n[1]+' '+n[5]+' '+n[3]+' '+n[7]);
-  return texto.indexOf(q)>=0||(qd.length>=3&&n[6].replace(/\\D/g,'').indexOf(qd)>=0);
+  return texto.indexOf(q)>=0||(qd.length>=3&&n[6].replace(/\D/g,'').indexOf(qd)>=0);
  });
  var campo=ordem.indexOf('valor')===0?8:2,dir=ordem.slice(-4)==='desc'?-1:1;
  filtradas.sort(function(a,b){return (a[campo]<b[campo]?-1:a[campo]>b[campo]?1:0)*dir;});

@@ -892,6 +892,9 @@ jobs:
       - name: Todas as notas da cota em MS (base da busca; antes das páginas de tema)
         run: python3 scripts/gerar_todas_notas.py || echo "⚠️ gerar_todas_notas.py falhou — dados anteriores mantidos"
 
+      - name: SICONFI do Estado (função e natureza declaradas ao Tesouro; antes das páginas de tema)
+        run: python3 scripts/coletar_siconfi_estado.py || echo "⚠️ coletar_siconfi_estado.py falhou — dados anteriores mantidos"
+
       - name: Ranking entre cidades por critério separado
         run: python3 scripts/gerar_ranking_cidades.py || echo "⚠️ gerar_ranking_cidades.py falhou — dados anteriores mantidos"
 
