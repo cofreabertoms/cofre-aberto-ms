@@ -38,7 +38,7 @@ for (tipo, cidade), (ibge, hash_) in esperado.items():
     check(bool(x.get("nomeConfirmado")) and x.get("confirmadoEm") == "2026-12-14",
           f"{tipo} de {cidade}: entidade confirmada pelo nome em 14/12/2026")
     check(bool(x.get("fonteHash")), f"{tipo} de {cidade}: fonte do hash citada")
-check(len(d["portais"]) == 32, "32 portais Betha registrados (16 prefeituras e 16 câmaras)")
+check(len(d["portais"]) == 33, "33 portais Betha registrados (16 prefeituras e 17 câmaras)")
 ligados = {(x["tipo"], x["cidade"]) for x in d["portais"] if x.get("coletar")}
 esperados = {(tipo, cidade) for cidade in
              ("Dourados", "Rio Brilhante", "Nova Andradina", "Deodápolis", "Bodoquena",
@@ -48,9 +48,9 @@ esperados = {(tipo, cidade) for cidade in
              "Maracaju", "Mundo Novo", "Porto Murtinho", "Itaquiraí", "Novo Horizonte do Sul",
              "Rio Verde de Mato Grosso")} | {
              ("camara", c) for c in ("Caarapó", "Maracaju", "Batayporã", "Novo Horizonte do Sul",
-             "Porto Murtinho")}
+             "Porto Murtinho", "Itaquiraí", "Rio Verde de Mato Grosso")}
 check(ligados == esperados,
-      "coleta Betha ligada nas 16 prefeituras + 14 câmaras (Rio Verde sem consulta detalhada; Angélica coleta pelo Quality)")
+      "coleta Betha ligada nas 16 prefeituras + 16 câmaras (Rio Verde e Batayporã sem consulta detalhada; câmara de Angélica fora, coleta pelo Quality)")
 check(not (d.get("portaisNaoVerificados") or []),
       "nenhum portal Betha pendente de confirmação de entidade")
 cam = json.load(open(ROOT / "config" / "camaras_ms.json", encoding="utf-8"))["camaras"]
