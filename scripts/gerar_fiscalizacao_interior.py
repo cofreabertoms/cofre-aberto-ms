@@ -86,8 +86,27 @@ def empresas():
                     "Dívida ativa: não verificado (sem fonte aberta consultada nesta leva)."}
 
 
+def precos():
+    # Item 7: preço fora da curva entre cidades (PNCP, itens homologados).
+    # Sinal: maior preço pago >= 2x a mediana do produto em MS.
+    d = json.load(open(RAIZ / "dados/precos.json"))
+    linhas = []
+    for pr in d.get("produtos") or []:
+        if not pr.get("mediana"):
+            continue
+        razao = (pr.get("maior") or 0) / pr["mediana"]
+        maior_item = max(pr.get("itens") or [{}], key=lambda i: i.get("precoUnidade") or 0)
+        linhas.append({"produto": pr["nome"], "compras": pr.get("compras"), "mediana": pr["mediana"],
+                       "maior": pr.get("maior"), "razao": round(razao, 2),
+                       "cidadeMaior": maior_item.get("cidade"), "orgaoMaior": maior_item.get("orgao")})
+    linhas.sort(key=lambda x: -x["razao"])
+    return {"atualizadoEm": d.get("ultimaAtualizacao"), "produtos": linhas,
+            "nota": "Preço unitário homologado no PNCP, com unidade comparável. Maior preço 2x ou mais a mediana "
+                    "é sinal de atenção: pode ser embalagem, frete ou urgência — conferir o item na fonte."}
+
+
 def main():
-    saida = {"geradoEm": str(hoje()), "obras": obras(), "folha": folha(), "empresas": empresas()}
+    saida = {"geradoEm": str(hoje()), "obras": obras(), "folha": folha(), "empresas": empresas(), "precos": precos()}
     (RAIZ / "dados/fiscalizacao_interior.json").write_text(json.dumps(saida, ensure_ascii=False))
     print("✅ fiscalizacao_interior.json", saida["obras"]["totalPago"])
 
