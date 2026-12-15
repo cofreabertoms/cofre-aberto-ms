@@ -29,6 +29,15 @@ indica irregularidade), sem CPF e sem nome de servidor — fornecedor só pessoa
                             consultados na Receita; cobertura declarada)
   A12 aditivo com %         descrição do empenho cita aditivo e percentual de 25% ou
                             mais (percentual citado no texto, não conferido no contrato)
+  A11 sócio servidor/doador 15/12/2026 (decisão do dono: "sócio servidor faz"): sócio de
+                            empresa de natureza empresarial que recebeu R$ 50 mil ou mais
+                            pagos de um órgão do interior e é servidor estadual ativo
+                            confirmado por nome + 6 dígitos do CPF (folha do Estado ×
+                            Receita, cruzamento já gravado em servidores_socios.json).
+                            Nome publicado só neste bloco, por autorização do dono; sem
+                            CPF. Servidor municipal e doador de campanha municipal:
+                            "não verificado" até a coleta nominal/doadores do interior
+                            fechar — homônimo sem confirmação nunca vira caso.
 
 14/12/2026 (Bloco 3 do plano de excelência aprovado pelo dono): A7, A8, A10 e A12 novos,
 nos mesmos critérios objetivos e linguagem de sinal de atenção.
@@ -74,6 +83,7 @@ def main():
     cnpj_cache = cd._jload(DADOS / "cnpj_cache.json") or {}
     a1, a3_cam, a3_pref, a4, a5, a6, a2 = [], [], [], [], [], [], []
     a7, a8, a10, a12 = [], [], [], []
+    pago_orgao_cnpj = {}  # (ente, slug, cidade, cnpj) -> [pago, empenhos, nome] p/ o A11
     cidades_por_cnpj = collections.defaultdict(set)
     nome_por_cnpj = {}
     corte_a1 = (HOJE - timedelta(days=90)).isoformat()
@@ -165,6 +175,8 @@ def main():
                 por_forn[doc].append(x)
         for doc, xs in por_forn.items():
             nome = cd.sem_cpf(xs[0].get("fornecedor"))
+            pago_orgao_cnpj[(ente, slug, cidade, doc)] = [
+                sum(x.get("pago") or 0 for x in xs), len(xs), nome]
             disp = [x for x in xs if "DISPENSA" in cd.sa(x.get("descricao"))
                     or "INEXIGIBILIDADE" in cd.sa(x.get("descricao"))]
             if len(disp) >= 3 and sum(x.get("pago") or 0 for x in disp) >= 50_000:
@@ -221,6 +233,25 @@ def main():
             a9["camaraNaoEncontrada"].append({"cidade": r["cidade"], "motivo": cm.get("motivo")})
         elif (cm.get("totalContratos") or 0) == 0:
             a9["camaraZero"].append(r["cidade"])
+    # A11 — sócio servidor estadual confirmado recebendo de órgão do interior (15/12/2026)
+    empresarial = re.compile(r"Limitada|Empres[aá]rio|EIRELI|Unipessoal|Sociedade Simples|An[oô]nima Fechada", re.I)
+    serv = cd._jload(DADOS / "servidores_socios.json") or {}
+    a11 = []
+    for ach in serv.get("achados") or []:
+        doc = _dig(ach.get("cnpj"))
+        info = cnpj_cache.get(doc) or {}
+        if not empresarial.search(info.get("natureza") or ""):
+            continue  # associação/cooperativa/economia mista fora, como na auditoria
+        for (ente, slug, cidade, cnpj), (pago, n_emp, nome) in pago_orgao_cnpj.items():
+            if cnpj == doc and pago >= 50_000:
+                a11.append({"ente": ente, "cidade": cidade, "slug": slug,
+                            "fornecedor": cd.sem_cpf(nome or ach.get("empresa")), "cnpj": doc,
+                            "pago": round(pago, 2), "empenhos": n_emp,
+                            "socioServidor": ach.get("nome"), "cargoServidor": ach.get("cargo"),
+                            "orgaoServidor": ach.get("orgaoNome") or ach.get("orgao"),
+                            "qualificacao": ach.get("qualificacao"),
+                            "confirmacao": "confirmado por nome e 6 dígitos do CPF (folha do Estado × Receita Federal)"})
+    a11.sort(key=lambda x: -x["pago"])
     recorrentes = sorted(
         ({"fornecedor": nome_por_cnpj.get(doc) or doc, "cnpj": doc, "cidades": len(cs),
           "listaCidades": sorted(cs)} for doc, cs in cidades_por_cnpj.items() if len(cs) >= 4),
@@ -253,7 +284,8 @@ def main():
             "a7": "3 ou mais empenhos do mesmo órgão ao mesmo fornecedor com dispensa ou inexigibilidade citada na descrição, somando R$ 50 mil ou mais pagos — citado na descrição, não é a modalidade oficial",
             "a8": "3 ou mais empenhos do mesmo órgão ao mesmo fornecedor em 30 dias, cada um entre R$ 5 mil e R$ 60 mil, somando R$ 100 mil ou mais empenhados — compra recorrente pode explicar",
             "a10": "empresa aberta há 12 meses ou menos na data do primeiro empenho do órgão, com R$ 100 mil ou mais pagos no ano — só entre os CNPJs já consultados na Receita Federal",
-            "a12": "descrição do empenho cita aditivo e percentual de 25% ou mais — percentual citado no texto, não conferido no contrato original"},
+            "a12": "descrição do empenho cita aditivo e percentual de 25% ou mais — percentual citado no texto, não conferido no contrato original",
+            "a11": "sócio de empresa de natureza empresarial que recebeu R$ 50 mil ou mais pagos de um órgão do interior no ano e é servidor estadual ativo, confirmado por nome e 6 dígitos do CPF (folha do Estado × Receita Federal); nome publicado só neste bloco, por decisão do dono em 15/12/2026, sem CPF. Servidor municipal e doador de campanha municipal ficam não verificados até a coleta nominal e a de doadores do interior fecharem — homônimo sem confirmação não é caso"},
         "a1": {"total": len(a1), "valor": round(sum(x["valor"] for x in a1), 2), "itens": a1[:60]},
         "a3camara": {"total": len(a3_cam), "valor": round(sum(x["valor"] for x in a3_cam), 2),
                      "itens": a3_cam[:60]},
@@ -275,6 +307,14 @@ def main():
         "a10": {"total": len(a10), "valor": round(sum(x["pago"] for x in a10), 2),
                 "cnpjsConsultados": len(cnpj_cache), "itens": a10[:60]},
         "a12": {"total": len(a12), "itens": a12[:60]},
+        "a11": {"total": len(a11), "valor": round(sum(x["pago"] for x in a11), 2),
+                "mesFolhaEstado": serv.get("mesFolha"),
+                "naoVerificado": "servidor municipal: a folha nominal do interior ainda não é cruzada "
+                                 "(só totais são gravados); doador de campanha municipal: a coleta de "
+                                 "doadores de prefeito/vereador do interior entrou na rotina em "
+                                 "15/12/2026 e o cruzamento confirmado (nome + 6 dígitos do CPF) "
+                                 "começa quando ela fechar. Homônimo sem confirmação não é publicado.",
+                "itens": a11[:60]},
     }
     (DADOS / "alertas_contratos_interior.json").write_text(
         json.dumps(saida, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -283,7 +323,7 @@ def main():
           f"A5 {len(a5)} órgãos + {len(recorrentes)} recorrentes, A6 {len(a6)}, "
           f"A9 pref {len(a9['prefeituraZero'])} / câm não encontrada {len(a9['camaraNaoEncontrada'])} "
           f"/ câm zero {len(a9['camaraZero'])}, A2 {len(a2)} (com ressalva), "
-          f"A7 {len(a7)}, A8 {len(a8)}, A10 {len(a10)}, A12 {len(a12)}")
+          f"A7 {len(a7)}, A8 {len(a8)}, A10 {len(a10)}, A12 {len(a12)}, A11 sócio servidor {len(a11)}")
 
 
 if __name__ == "__main__":
