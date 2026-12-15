@@ -110,7 +110,8 @@ def entidade_e_prefeitura(nome, cidade):
 
 def entidade_e_camara(nome, cidade):
     n = norm(nome)
-    return "CAMARA" in n.split() and _cidade_no_nome(n, cidade)
+    # "CM <cidade> - CONSOLIDADO" (Novo Horizonte do Sul, 15/12/2026) também é a câmara
+    return ("CAMARA" in n.split() or n.startswith("CM ")) and _cidade_no_nome(n, cidade)
 
 
 def e_rpps(nome):
@@ -221,7 +222,9 @@ def escolher_principal(b, cid_exec, principais, avisos):
 def empenhos_por_natureza(b, cid, entidades, avisos, rotulo):
     """Empenhos do ano das entidades, com a natureza de cada um (busca por máscara do elemento).
     Devolve [(registro, natureza6|None)]; empenho sem máscara entra sem natureza, com aviso."""
-    base = {"anoExercicio": [ANO], "nomeEntidade": entidades}
+    base = {"anoExercicio": [ANO]}
+    if entidades:
+        base["nomeEntidade"] = entidades
     total = b.total_filtro(cid, base)
     mascaras = [m for m in b.valores_filtro(cid, "mascaraElemento") if m and re.fullmatch(r"\d{14}", str(m))]
     por_nat = defaultdict(list)
@@ -527,12 +530,22 @@ def coletar_camara(cfg):
     entidades = [e for e in b.valores_filtro(cid_exec, "nomeEntidade") if e]
     principais = [e for e in entidades if entidade_e_camara(e, cidade)]
     avisos, nao_verificado = [], {}
-    principal = escolher_principal(b, cid_exec, principais, avisos)
+    if not entidades:
+        # 15/12/2026: Novo Horizonte do Sul — registros sem nome da entidade, mas o
+        # portal confirma nome+IBGE na abertura; coleta sem filtro de entidade.
+        principal = [nome_portal]
+        avisos.append("os registros do portal não trazem o nome da entidade; a entidade foi "
+                      "confirmada pelo nome e IBGE do portal na abertura da coleta")
+        regs, _ = empenhos_por_natureza(b, cid_exec, None, avisos, "câmara")
+    else:
+        principal = escolher_principal(b, cid_exec, principais, avisos)
+        regs = None
     if len(entidades) > 1:
         avisos.append("outras entidades no mesmo portal, fora desta coleta: "
                       + ", ".join(e for e in entidades if e not in principal))
 
-    regs, _ = empenhos_por_natureza(b, cid_exec, principal, avisos, "câmara")
+    if regs is None:
+        regs, _ = empenhos_por_natureza(b, cid_exec, principal, avisos, "câmara")
     despesas = []
     for r, nat in regs:
         el = nat[4:6] if nat else None

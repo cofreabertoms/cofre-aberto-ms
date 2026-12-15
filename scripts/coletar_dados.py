@@ -2292,6 +2292,12 @@ FIORILLI_CAMARAS = [
     {"cidade": "Alcinópolis", "urlBase": "http://pmalcinopolis.rcmsuporte.com.br:8079/transparenciacm", "empresa": "7", "paramAno": "Ano",
      "temServidores": True, "portalOficial": "http://www.alcinopolis.ms.gov.br/",
      "confirmado": "CÂMARA MUNICIPAL DE ALCINÓPOLIS (nome da entidade nos registros, Empresa=7)"},
+    # 15/12/2026 (plano item 1, reteste) — mesmo host Fiorilli da prefeitura, caminho
+    # /transparenciacm; Empresa=10 CONFIRMADA pelo nome nos registros (empenhos de
+    # jan/2026 com NOMEEMPRESA = CAMARA MUNICIPAL DE JAPORA). Site oficial com bot-check.
+    {"cidade": "Japorã", "urlBase": "http://181.191.195.74:5656/transparenciacm", "empresa": "10", "paramAno": "Ano",
+     "temServidores": True, "portalOficial": "https://www.camarajapora.ms.gov.br/",
+     "confirmado": "CAMARA MUNICIPAL DE JAPORA (nome da entidade nos registros, Empresa=10)"},
 ]
 
 # Câmaras Fiorilli encontradas mas FORA DO AR no diagnóstico de 02/12/2026: o robô só testa se o portal voltou
