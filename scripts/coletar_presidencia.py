@@ -81,11 +81,22 @@ def zip_local(caminho):
     return None
 
 
-def zip_remoto(caminho):
-    """Zip grande (viagens, servidores): lido por Range, só o arquivo que interessa."""
+def url_remota(caminho):
     r = requests.head(PORTAL.format(caminho), headers=UA, timeout=60, allow_redirects=False)
-    url = r.headers.get("location") or PORTAL.format(caminho)
-    return zipfile.ZipFile(io.BufferedReader(ArquivoRemoto(url), buffer_size=1 << 22))
+    return r.headers.get("location") or PORTAL.format(caminho)
+
+
+def zip_remoto(caminho, url=None):
+    """Zip grande (viagens, servidores): lido por Range, só o arquivo que interessa.
+    Buffer de 1 MiB: pedaço menor = menos bytes repetidos quando uma faixa falha no meio."""
+    return zipfile.ZipFile(io.BufferedReader(ArquivoRemoto(url or url_remota(caminho)), buffer_size=1 << 20))
+
+
+def cabecalho_remoto(caminho):
+    """(url final, ETag, status) do arquivo, sem baixar o conteúdo — para o cache por mês+ETag."""
+    url = url_remota(caminho)
+    h = requests.head(url, headers=UA, timeout=60)
+    return url, (h.headers.get("etag") or h.headers.get("ETag")), h.status_code
 
 
 def linhas(z, filtro=None):
@@ -271,12 +282,26 @@ def orcamento():
 
 
 # ── Remuneração ───────────────────────────────────────────────────────
-def remuneracao():
+def remuneracao(cache=None):
+    """Ministros no SIAPE, com cache por mês+ETag: arquivo inalterado na CGU não é relido (~86 MB por coleta);
+    ETag diferente relê inteiro. Sem ETag na fonte, relê (cache sem prova de igualdade não vale)."""
+    guardado = (cache or {}).get("remuneracao") or {}
     for k in range(0, 4):
         a, m = divmod(HOJE.year * 12 + HOJE.month - 1 - k, 12)
         m += 1
+        chave = f"{a}{m:02d}"
+        url = etag = None
         try:
-            z = zip_remoto(f"servidores/{a}{m:02d}_Servidores_SIAPE")
+            url, etag, status = cabecalho_remoto(f"servidores/{chave}_Servidores_SIAPE")
+            if status != 200:
+                continue  # mês ainda não publicado
+        except Exception:
+            url = etag = None  # sem cabeçalho, tenta ler direto (o erro da leitura fica registrado)
+        if etag and guardado.get("mes") == chave and guardado.get("etag") == etag and guardado.get("dados"):
+            print(f"  remuneração {m:02d}/{a}: cache (ETag igual, arquivo inalterado na CGU)")
+            return guardado["dados"]
+        try:
+            z = zip_remoto(f"servidores/{chave}_Servidores_SIAPE", url=url)
         except Exception:
             continue
         ids = {}
@@ -296,7 +321,10 @@ def remuneracao():
                          "indenizatorias": g("TOTAL DE VERBAS INDENIZATÓRIAS (R$)(*)")})
         if mins:
             print(f"  remuneração {m:02d}/{a}: {len(mins)} ministros")
-            return {"mes": f"{m:02d}/{a}", "ministros": sorted(mins, key=lambda x: -(x["bruto"] + x["eventuais"]))}
+            dados = {"mes": f"{m:02d}/{a}", "ministros": sorted(mins, key=lambda x: -(x["bruto"] + x["eventuais"]))}
+            if cache is not None and etag:
+                cache["remuneracao"] = {"mes": chave, "etag": etag, "dados": dados}
+            return dados
     return None
 
 
@@ -315,7 +343,7 @@ def main():
              "fonte": "Portal da Transparência do Governo Federal (CGU) — dados abertos",
              "subsidio": [{"desde": d, "valor": v} for d, v in SUBSIDIO]}
     for nome, f in (("cartao", lambda: cartao(cache)), ("viagens", lambda: viagens(cache, rapido)), ("orcamento", orcamento),
-                    ("remuneracao", remuneracao)):
+                    ("remuneracao", lambda: remuneracao(cache))):
         try:
             valor = f()
             if not valor and anterior.get(nome):

@@ -48,10 +48,19 @@ GRUPOS = [
 
 
 class ArquivoRemoto(io.RawIOBase):
-    """Arquivo HTTP lido por pedaços (Range), para abrir um zip sem baixá-lo inteiro."""
-    def __init__(self, url):
+    """Arquivo HTTP lido por pedaços (Range), para abrir um zip sem baixá-lo inteiro.
+
+    Falha no meio de um pedaço não descarta o que já veio: a nova tentativa pede só a sub-faixa que faltou
+    (antes repetia o pedaço inteiro, descartava o erro e uma falha transitória virava falha da base).
+    Os erros ficam registrados em self.erros e o último entra na mensagem se esgotarem as tentativas."""
+    def __init__(self, url, get=None, head=None, espera=None):
         self.url, self.pos = url, 0
-        self.size = int(requests.head(url, headers=UA, timeout=60).headers["content-length"])
+        self._get = get or requests.get
+        self._espera = espera or time.sleep
+        self.erros = []
+        h = (head or requests.head)(url, headers=UA, timeout=60)
+        self.size = int(h.headers["content-length"])
+        self.etag = h.headers.get("etag") or h.headers.get("ETag")
 
     def seekable(self):
         return True
@@ -71,20 +80,44 @@ class ArquivoRemoto(io.RawIOBase):
             return 0
         fim = min(self.pos + len(b), self.size) - 1
         esperado = fim - self.pos + 1
-        for t in range(6):
+        buf, falhas = bytearray(), 0
+        while len(buf) < esperado:
+            ini = self.pos + len(buf)  # retoma da sub-faixa que faltou, sem repetir o que já veio
+            antes = len(buf)
             try:
-                r = requests.get(self.url, headers={**UA, "Range": f"bytes={self.pos}-{fim}"}, timeout=120)
-                d = r.content
-                if r.status_code == 206 and len(d) == esperado:  # pedaço completo; senão, tenta de novo
-                    break
-            except requests.RequestException:
-                pass
-            if t == 5:
-                raise IOError(f"leitura parcial falhou em {self.url} ({self.pos}-{fim})")
-            time.sleep(2 * (t + 1))
-        b[:len(d)] = d
-        self.pos += len(d)
-        return len(d)
+                r = self._get(self.url, headers={**UA, "Range": f"bytes={ini}-{fim}"}, timeout=120, stream=True)
+                try:
+                    faixa = (r.headers.get("content-range") or r.headers.get("Content-Range") or "")
+                    m = re.match(r"bytes (\d+)-", faixa)
+                    if r.status_code == 206 and (not m or int(m.group(1)) == ini):
+                        for pedaco in r.iter_content(1 << 16):
+                            if pedaco:
+                                buf += pedaco[:esperado - len(buf)]
+                            if len(buf) >= esperado:
+                                break
+                    elif r.status_code == 200 and ini == 0:  # servidor ignorou o Range: vale o começo do arquivo
+                        for pedaco in r.iter_content(1 << 16):
+                            if pedaco:
+                                buf += pedaco[:esperado - len(buf)]
+                            if len(buf) >= esperado:
+                                break
+                    else:
+                        self.erros.append(f"HTTP {r.status_code} em {ini}-{fim}" + (f" (Content-Range: {faixa})" if faixa else ""))
+                finally:
+                    r.close()
+            except requests.RequestException as e:
+                self.erros.append(f"{type(e).__name__}: {e} (em {ini}-{fim}, {len(buf)}/{esperado} bytes)")
+            if len(buf) > antes:
+                falhas = 0  # houve progresso: a contagem de tentativas recomeça para a sub-faixa seguinte
+                continue
+            falhas += 1
+            if falhas >= 6:
+                raise IOError(f"leitura parcial falhou em {self.url} ({self.pos}-{fim}); "
+                              f"último erro: {self.erros[-1] if self.erros else 'sem resposta'}")
+            self._espera(2 * falhas)
+        b[:len(buf)] = buf
+        self.pos += len(buf)
+        return len(buf)
 
 
 _zips = {}

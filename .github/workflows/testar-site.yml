@@ -172,6 +172,8 @@ jobs:
 
       - name: ICP — conferidores na fonte oficial (fonte simulada, sem rede)
         run: python3 tests/test_conferidores.py
+      - name: Presidência — retomada por sub-faixa e cache mês+ETag (fonte simulada, sem rede)
+        run: pip install -q requests && python3 tests/test_presidencia_leitura.py
       - name: Conferência de Supersalários — campo não informado e divergência com o Anexo VIII
         run: python3 tests/test_conferencia_campos.py
 
