@@ -29,7 +29,19 @@ def obras():
                 sinais.append({"cidade": d["cidade"], "empenho": e.get("empenho"),
                                "fornecedor": e.get("fornecedor"), "pago": e.get("pago"),
                                "liquidado": e.get("liquidado"), "descricao": (e.get("descricao") or "")[:160]})
+    por_fornecedor, maiores = collections.Counter(), []
+    for d in prefeituras():
+        for e in (d.get("despesas") or {}).get("lista") or []:
+            if str(e.get("natureza", "")).startswith("449051") and (e.get("pago") or 0) > 0:
+                por_fornecedor[e.get("fornecedor") or "não informado"] += e["pago"]
+                maiores.append({"cidade": d["cidade"], "fornecedor": e.get("fornecedor"),
+                                "pago": e["pago"], "empenhado": e.get("empenhado"),
+                                "descricao": (e.get("descricao") or "")[:160]})
+    maiores.sort(key=lambda x: -x["pago"])
     return {"totalPago": round(sum(por_cidade.values()), 2), "cidades": len(por_cidade),
+            "porFornecedor": [{"fornecedor": f, "pago": round(v, 2)}
+                              for f, v in por_fornecedor.most_common(20)],
+            "maioresEmpenhos": maiores[:20],
             "porCidade": [{"cidade": c, "pago": round(v, 2)} for c, v in por_cidade.most_common()],
             "pagoSemLiquidacao": sorted(sinais, key=lambda x: -(x["pago"] - x["liquidado"]))[:30],
             "nota": "Obra aqui é o empenho de natureza 4.4.90.51 (obras e instalações) no portal da prefeitura. "
@@ -52,7 +64,9 @@ def folha():
                            "proventos": round(v.get("proventos") or 0, 2),
                            "media": round((v.get("proventos") or 0) / v["servidores"], 2)})
     linhas.sort(key=lambda x: -x["media"])
-    return {"cidades": len(linhas), "porCidade": linhas,
+    com_folha = {v["cidade"] for v in linhas}
+    sem_folha = sorted(d["cidade"] for d in prefeituras() if d["cidade"] not in com_folha)
+    return {"cidades": len(linhas), "porCidade": linhas, "semFolhaColetada": sem_folha,
             "nota": "Folha agregada do último mês coletado em cada portal. Comissionados por cargo, supersalário "
                     "nominal e acúmulo entre órgãos: não verificado — o nome do servidor comum não é gravado; "
                     "o cruzamento exige a folha nominal na coleta, com CPF mascarado só no cofre cifrado."}
@@ -292,10 +306,34 @@ def mudancas():
                                "desde": v.get("semRespostaDesde") or v.get("ultimaColetaOk") or "",
                                "motivo": (v.get("motivo") or "")[:160]})
     linhas.sort(key=lambda x: x["desde"])
-    return {"portaisParados": linhas,
-            "nota": "Portal que não devolveu dado na última coleta, com a data em que parou. Valor alterado ou "
-                    "empenho apagado entre coletas: a comparação dia a dia entra quando houver histórico guardado "
-                    "por empenho — hoje, não verificado."}
+    # 15/12/2026: retrato diário dos empenhos por prefeitura (quantidade e pago
+    # total) para flagrar valor que cai ou empenho que some entre coletas.
+    import hashlib
+    atual = {}
+    for d in prefeituras():
+        lista = (d.get("despesas") or {}).get("lista") or []
+        atual[d["cidade"]] = {"empenhos": len(lista),
+                              "pago": round(sum(e.get("pago") or 0 for e in lista), 2),
+                              "hash": hashlib.sha256(json.dumps(
+                                  sorted((str(e.get("empenho")), e.get("data"), e.get("pago")) for e in lista),
+                                  ensure_ascii=False).encode()).hexdigest()[:16]}
+    arq = RAIZ / "dados/historico_snapshot_empenhos.json"
+    anterior = {}
+    if arq.exists():
+        anterior = json.load(open(arq)).get("prefeituras") or {}
+    alteradas = []
+    for cidade, v in atual.items():
+        a = anterior.get(cidade)
+        if a and (v["empenhos"] < a["empenhos"] or v["pago"] < a["pago"] - 0.01):
+            alteradas.append({"cidade": cidade, "empenhosAntes": a["empenhos"], "empenhosAgora": v["empenhos"],
+                              "pagoAntes": a["pago"], "pagoAgora": v["pago"]})
+    arq.write_text(json.dumps({"geradoEm": str(hoje()), "prefeituras": atual}, ensure_ascii=False))
+    return {"portaisParados": linhas, "empenhosQueSumiram": alteradas,
+            "nota": "Portal que não devolveu dado na última coleta, com a data em que parou. O retrato diário "
+                    "dos empenhos de cada prefeitura é guardado e comparado: quantidade ou pago total que cai "
+                    "entre coletas aparece como sinal de atenção (pode ser correção da fonte). " +
+                    ("Primeiro retrato guardado hoje; a comparação vale a partir da próxima coleta."
+                     if not anterior else f"Comparação com o retrato anterior: {len(alteradas)} prefeitura(s) com queda.")}
 
 
 def main():
