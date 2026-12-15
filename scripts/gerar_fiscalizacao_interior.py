@@ -105,8 +105,28 @@ def precos():
                     "é sinal de atenção: pode ser embalagem, frete ou urgência — conferir o item na fonte."}
 
 
+def limites_prefeitura():
+    # Item 8: pessoal/RCL do RGF que cada prefeitura envia ao Tesouro (limite LRF 54%).
+    # Saúde 15% e educação 25%: o índice oficial sai do RREO Anexos 12 e 8, que só os
+    # municípios maiores entregam — para os demais, não verificado com motivo.
+    base = json.load(open(RAIZ / "dados/camada_basica.json"))["municipios"]
+    linhas = []
+    for m in base.values():
+        rgf = ((m.get("siconfi") or {}).get("rgf") or {}).get("prefeitura") or {}
+        if rgf.get("percentualRCL") is not None:
+            linhas.append({"cidade": m["cidade"], "percentualRCL": rgf["percentualRCL"],
+                           "periodo": rgf.get("periodo"), "ano": rgf.get("ano")})
+    linhas.sort(key=lambda x: -x["percentualRCL"])
+    return {"limitePessoal": 54, "acimaDoLimite": [v for v in linhas if v["percentualRCL"] > 54],
+            "porCidade": linhas,
+            "nota": "Percentual da receita corrente líquida gasto com pessoal, como a própria prefeitura declarou "
+                    "no Relatório de Gestão Fiscal ao Tesouro Nacional. Acima de 54% é sinal de atenção (limite da "
+                    "Lei de Responsabilidade Fiscal para o Executivo municipal). Saúde (15%) e educação (25%): "
+                    "não verificado para a maioria — o índice oficial vem do RREO, que município pequeno não entrega."}
+
+
 def main():
-    saida = {"geradoEm": str(hoje()), "obras": obras(), "folha": folha(), "empresas": empresas(), "precos": precos()}
+    saida = {"geradoEm": str(hoje()), "obras": obras(), "folha": folha(), "empresas": empresas(), "precos": precos(), "limitesPrefeitura": limites_prefeitura()}
     (RAIZ / "dados/fiscalizacao_interior.json").write_text(json.dumps(saida, ensure_ascii=False))
     print("✅ fiscalizacao_interior.json", saida["obras"]["totalPago"])
 
