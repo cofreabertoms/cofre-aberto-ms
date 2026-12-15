@@ -1,10 +1,10 @@
 {
- "geradoEm": "2026-12-15T01:12:06",
+ "geradoEm": "2026-12-15T13:54:49",
  "fontes": {
   "camara": {
    "fonte": "Portal da Transparência da Câmara Municipal de Campo Grande (SCPI Fiorilli)",
    "url": "http://45.225.6.93:8079/transparencia/",
-   "coleta": "2026-12-15T00:45:00",
+   "coleta": "2026-12-15T02:50:35",
    "dadoMaisRecente": "verba indenizatória até set/2026",
    "nivel": "ok",
    "mensagem": null
@@ -20,8 +20,8 @@
   "deputados": {
    "fonte": "Câmara dos Deputados — arquivo completo da CEAP",
    "url": "https://www.camara.leg.br/cotas/",
-   "coleta": "2026-12-14T13:08:47",
-   "dadoMaisRecente": "nota fiscal de 09/12/2026",
+   "coleta": "2026-12-15T13:52:38",
+   "dadoMaisRecente": "nota fiscal de 10/12/2026",
    "nivel": "ok",
    "mensagem": null
   },
@@ -76,7 +76,7 @@
   "auditoria": {
    "fonte": "Cruzamento das bases do site com a Receita Federal (BrasilAPI / Minha Receita), o TSE e a folha do Estado",
    "url": "https://brasilapi.com.br/docs#tag/CNPJ",
-   "coleta": "2026-12-15T01:12:04",
+   "coleta": "2026-12-15T13:54:46",
    "dadoMaisRecente": "5079 empresas checadas na Receita",
    "nivel": "ok",
    "mensagem": null
@@ -173,7 +173,7 @@
    "fonte": "Portais de transparência das câmaras (Fiorilli SCPI / SAPL)",
    "url": null,
    "coleta": "2026-12-15T00:37:35",
-   "dadoMaisRecente": "67 de 68 câmaras atualizadas",
+   "dadoMaisRecente": "74 de 75 câmaras atualizadas",
    "nivel": "atencao",
    "mensagem": "sem resposta do portal: Sonora (27/10/2026)"
   },
@@ -181,7 +181,7 @@
    "fonte": "Portais de transparência das prefeituras (Fiorilli SCPI)",
    "url": null,
    "coleta": "2026-12-15T00:37:35",
-   "dadoMaisRecente": "74 de 74 prefeituras atualizadas",
+   "dadoMaisRecente": "76 de 76 prefeituras atualizadas",
    "nivel": "ok",
    "mensagem": null
   },
@@ -212,7 +212,7 @@
   "conexoes": {
    "fonte": "Cruzamento das notas fiscais de todas as fontes acima",
    "url": null,
-   "coleta": "2026-12-15T01:11:54",
+   "coleta": "2026-12-15T13:54:43",
    "dadoMaisRecente": "gerado a cada coleta",
    "nivel": "ok",
    "mensagem": null
@@ -220,7 +220,7 @@
   "evolucao": {
    "fonte": "Notas fiscais das fontes acima + histórico do ano anterior",
    "url": null,
-   "coleta": "2026-12-15T01:11:54",
+   "coleta": "2026-12-15T13:54:43",
    "dadoMaisRecente": "gerado a cada coleta",
    "nivel": "ok",
    "mensagem": null
