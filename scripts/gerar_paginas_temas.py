@@ -1100,6 +1100,11 @@ def tema_fiscalizacao_interior():
     corpo += "<h2>Obras: quanto cada prefeitura pagou</h2>" + tabela(
         ["Município", "#Pago em obras em 2026"],
         [f"<tr><td>{e(v['cidade'])}</td><td class='num'>{brl(v['pago'])}</td></tr>" for v in (o.get("porCidade") or [])[:30]])
+    if o.get("porFornecedor"):
+        corpo += "<h2>Obras: empresas que mais receberam</h2>" + tabela(
+            ["Empresa", "#Pago em obras em 2026"],
+            [f"<tr><td>{e(v.get('fornecedor') or '')}</td><td class='num'>{brl(v['pago'])}</td></tr>"
+             for v in o["porFornecedor"]])
     if o.get("pagoSemLiquidacao"):
         corpo += "<h2>Sinal de atenção: obra paga acima do liquidado</h2>" + tabela(
             ["Município", "Empresa", "#Pago", "#Liquidado"],
@@ -1113,7 +1118,9 @@ def tema_fiscalizacao_interior():
             [f"<tr><td>{e(v['cidade'])}</td><td class='num'>{v['servidores']}</td>"
              f"<td class='num'>{brl(v['proventos'])}</td><td class='num'>{brl(v['media'])}</td></tr>"
              for v in fo["porCidade"][:30]])
-        corpo += f"<p class='aviso'>{e(fo.get('nota',''))}</p>"
+        corpo += f"<p class='aviso'>{e(fo.get('nota',''))}" + (
+            f" Sem folha coletada nesta rodada: {e(', '.join(fo['semFolhaColetada']))} — não verificado."
+            if fo.get("semFolhaColetada") else "") + "</p>"
     em = d.get("empresas") or {}
     if em.get("variasPrefeituras"):
         corpo += "<h2>Empresa que recebe de várias prefeituras</h2>" + tabela(
