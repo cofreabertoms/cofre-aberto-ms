@@ -1,9 +1,9 @@
 {
  "cidade": "Deodápolis",
  "ibge": "5003454",
- "ultimaAtualizacao": "2026-12-14T10:58:46",
+ "ultimaAtualizacao": "2026-12-15T00:49:55",
  "sistema": "Betha Cloud",
- "fonte": "Portal de transparência da câmara (Betha Cloud) — 2026-12-14",
+ "fonte": "Portal de transparência da câmara (Betha Cloud) — 2026-12-15",
  "portalOficial": "https://transparencia.betha.cloud/#/UhKGlSEgXD68Aun9tfrP6w==",
  "portalTransparencia": "https://transparencia.betha.cloud/#/UhKGlSEgXD68Aun9tfrP6w==",
  "temDadosFinanceiros": true,
@@ -20,13 +20,13 @@
     },
     {
      "data": "2026-11-17",
-     "valor": 557.14,
-     "descricao": "Viagem para Campo Grande-Ms no gabinete do Deputado Londres Machado, para tratar de assuntos de interesse do Município de Deodápolis-Ms"
+     "valor": 4750.0,
+     "descricao": "Viagem para Brasília-DF para tratar de assuntos referentes ao Município de Deodápolis-Ms"
     },
     {
      "data": "2026-11-17",
-     "valor": 4750.0,
-     "descricao": "Viagem para Brasília-DF para tratar de assuntos referentes ao Município de Deodápolis-Ms"
+     "valor": 557.14,
+     "descricao": "Viagem para Campo Grande-Ms no gabinete do Deputado Londres Machado, para tratar de assuntos de interesse do Município de Deodápolis-Ms"
     },
     {
      "data": "2026-11-10",
@@ -822,38 +822,25 @@
   }
  ],
  "despesasInstitucionais": {
-  "totalGeral": 4616111.9,
-  "totalNotas": 381,
+  "totalGeral": 4356182.56,
+  "totalNotas": 383,
   "entidadeNosRegistros": [
    "CAMARA MUNICIPAL DEODAPOLIS"
   ],
   "porCategoria": {
-   "Vencimentos e vantagens fixas": 2263050.56,
+   "Vencimentos e vantagens fixas": 1968144.34,
    "Diárias": 531078.42,
-   "Serviços de terceiros — pessoa jurídica": 422052.04,
+   "Serviços de terceiros — pessoa jurídica": 422432.04,
    "Serviços de tecnologia da informação": 418805.97,
    "Serviços de consultoria": 408901.59,
-   "Obrigações patronais": 374949.44,
+   "Obrigações patronais": 408206.32,
    "Serviços de terceiros — pessoa física": 87111.0,
    "Auxílio-alimentação": 52660.14,
-   "Material de consumo": 38198.58,
+   "Material de consumo": 39538.58,
    "Indenizações e restituições": 9902.16,
    "Equipamentos e material permanente": 9402.0
   },
   "despesas": [
-   {
-    "data": "2026-12-10",
-    "fornecedor": "CAMARA MUNICIPAL DE DEODAPOLIS",
-    "cnpj": null,
-    "categoria": "Vencimentos e vantagens fixas",
-    "valor": 294906.22,
-    "descricao": null,
-    "empenho": "381",
-    "elemento": "11",
-    "natureza": "319011",
-    "pago": 0.0,
-    "empenhado": 294906.22
-   },
    {
     "data": "2026-01-14",
     "fornecedor": "CAMARA MUNICIPAL DE DEODAPOLIS",
@@ -1176,7 +1163,7 @@
     "empenho": "352",
     "elemento": "13",
     "natureza": "319013",
-    "pago": 0.0,
+    "pago": 34279.33,
     "empenhado": 34279.33
    },
    {
@@ -1269,6 +1256,19 @@
     "natureza": "319013",
     "pago": 33386.81,
     "empenhado": 33386.81
+   },
+   {
+    "data": "2026-12-14",
+    "fornecedor": "INSTITUTO NACIONAL SEGURIDADE SOCIAL",
+    "cnpj": null,
+    "categoria": "Obrigações patronais",
+    "valor": 33256.88,
+    "descricao": null,
+    "empenho": "383",
+    "elemento": "13",
+    "natureza": "319013",
+    "pago": null,
+    "empenhado": 33256.88
    },
    {
     "data": "2026-07-20",
@@ -3022,7 +3022,7 @@
     "empenho": "329",
     "elemento": "14",
     "natureza": "339014",
-    "pago": null,
+    "pago": 3899.98,
     "empenhado": 3899.98
    },
    {
@@ -3243,7 +3243,7 @@
     "empenho": "330",
     "elemento": "14",
     "natureza": "339014",
-    "pago": null,
+    "pago": 2730.0,
     "empenhado": 2730.0
    },
    {
@@ -3742,19 +3742,6 @@
    },
    {
     "data": "2026-09-17",
-    "fornecedor": "GILBERTO DIAS GUIMARÃES",
-    "cnpj": null,
-    "categoria": "Diárias",
-    "valor": 1950.0,
-    "descricao": null,
-    "empenho": "301",
-    "elemento": "14",
-    "natureza": "339014",
-    "pago": 1950.0,
-    "empenhado": 1950.0
-   },
-   {
-    "data": "2026-09-17",
     "fornecedor": "FRANCISCO EUZÉBIO DE OLIVEIRA (VEREADOR)",
     "cnpj": null,
     "categoria": "Diárias",
@@ -3764,6 +3751,19 @@
     "elemento": "14",
     "natureza": "339014",
     "pago": 0.0,
+    "empenhado": 1950.0
+   },
+   {
+    "data": "2026-09-17",
+    "fornecedor": "GILBERTO DIAS GUIMARÃES",
+    "cnpj": null,
+    "categoria": "Diárias",
+    "valor": 1950.0,
+    "descricao": null,
+    "empenho": "301",
+    "elemento": "14",
+    "natureza": "339014",
+    "pago": 1950.0,
     "empenhado": 1950.0
    },
    {
@@ -5015,6 +5015,19 @@
     "empenhado": 1360.0
    },
    {
+    "data": "2026-12-14",
+    "fornecedor": "FIGUEIRA AUTO CENTER LTDA",
+    "cnpj": null,
+    "categoria": "Material de consumo",
+    "valor": 1340.0,
+    "descricao": "Empenho referente a Contratação de Empresa Especializada para Manutenção Corretiva dos Veículos Oficiais com Fornecimento de Mão de Obra, peças automotivas, insumos e Pneus. Dispensa de Licitação n. 019/2026, Processo Licitatório n. 074/2026.",
+    "empenho": "384",
+    "elemento": "30",
+    "natureza": "339030",
+    "pago": null,
+    "empenhado": 1340.0
+   },
+   {
     "data": "2026-11-26",
     "fornecedor": "KCM CENTRO NACIONAL DE TREINAMENTOS, CAPACITACOES E ASSESSORIA LTDA",
     "cnpj": null,
@@ -5133,12 +5146,12 @@
    },
    {
     "data": "2026-07-01",
-    "fornecedor": "GILBERTO DIAS GUIMARÃES",
+    "fornecedor": "FRANCISCO EUZÉBIO DE OLIVEIRA (VEREADOR)",
     "cnpj": null,
     "categoria": "Diárias",
     "valor": 1170.0,
     "descricao": null,
-    "empenho": "213",
+    "empenho": "214",
     "elemento": "14",
     "natureza": "339014",
     "pago": 1170.0,
@@ -5146,12 +5159,12 @@
    },
    {
     "data": "2026-07-01",
-    "fornecedor": "FRANCISCO EUZÉBIO DE OLIVEIRA (VEREADOR)",
+    "fornecedor": "GILBERTO DIAS GUIMARÃES",
     "cnpj": null,
     "categoria": "Diárias",
     "valor": 1170.0,
     "descricao": null,
-    "empenho": "214",
+    "empenho": "213",
     "elemento": "14",
     "natureza": "339014",
     "pago": 1170.0,
@@ -5650,6 +5663,19 @@
     "natureza": "339093",
     "pago": 383.96,
     "empenhado": 383.96
+   },
+   {
+    "data": "2026-12-14",
+    "fornecedor": "FIGUEIRA AUTO CENTER LTDA",
+    "cnpj": null,
+    "categoria": "Serviços de terceiros — pessoa jurídica",
+    "valor": 380.0,
+    "descricao": "Empenho referente a Contratação de Empresa Especializada para Manutenção Corretiva dos Veículos Oficiais com Fornecimento de Mão de Obra, peças automotivas, insumos e Pneus. Dispensa de Licitação n. 019/2026, Processo Licitatório n. 074/2026.",
+    "empenho": "385",
+    "elemento": "39",
+    "natureza": "339039",
+    "pago": null,
+    "empenhado": 380.0
    },
    {
     "data": "2026-11-03",
