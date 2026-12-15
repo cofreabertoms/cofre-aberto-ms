@@ -778,7 +778,7 @@ def tema_ranking_cidades():
 
     def tab_hab(lista, pasta, rotulo):
         return tabela(["#", "Cidade", "#População (IBGE 2024)", "#Despesa 2025 (SICONFI)", "#Por habitante"],
-                      [f"<tr><td>{i + 1}</td><td><a href='/{pasta}/{x['slug']}/'>{e(x['cidade'])}</a></td>"
+                      [f"<tr><td>{i + 1}</td><td><a href='/{'prefeitura-campo-grande' if x['slug'] == 'campo-grande' else pasta + '/' + x['slug']}/'>{e(x['cidade'])}</a></td>"
                        f"<td class='num'>{milhar(x['populacao']) if x['populacao'] else 'não verificado'}</td>"
                        f"<td class='num'>{brl(x['despesa2025']) if x['despesa2025'] else 'não verificado'}</td>"
                        f"<td class='num'>{brl(x['porHabitante']) if x['porHabitante'] else 'não verificado'}</td></tr>"

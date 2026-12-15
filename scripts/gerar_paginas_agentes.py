@@ -175,6 +175,7 @@ def individuais():
         p, v = t.get("prefeito") or {}, t.get("vice") or {}
         nome = titulo(p.get("urna") or p.get("nome"))
         pag_pref = "/prefeitura-campo-grande/" if sl == "campo-grande" else f"/prefeitura-municipal/{sl}/"
+        pag_cam = "/vereadores-campo-grande.html" if sl == "campo-grande" else f"/camara-municipal/{sl}/"
         sal = salario_prefeito(sl)
         if sal:
             s_txt = f"{brl(sal[0])} brutos por mês (folha de {sal[1]} de {ANO}, portal da prefeitura)"
@@ -201,7 +202,7 @@ def individuais():
 <p><b>Salário:</b> {e(s_txt)}.</p>
 {total}
 <p>Veja também: <a href="{pag_pref}">Prefeitura de {e(cidade)}</a> ·
-<a href="/camara-municipal/{sl}/">Câmara de {e(cidade)}</a> ·
+<a href="{pag_cam}">Câmara de {e(cidade)}</a> ·
 <a href="/municipio/{sl}/">Município de {e(cidade)}</a>{f" · <a href='/perguntas/quanto-ganha-o-prefeito-de-{sl}/'>Quanto ganha o prefeito de {e(cidade)}</a>" if quanto.exists() else ""} ·
 <a href="/prefeitos/">Todos os prefeitos de MS</a></p>
 <p class="aviso">Fontes: TSE (eleição de 2024) e portal de transparência da prefeitura. Valor que a fonte não
