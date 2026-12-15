@@ -1,0 +1,992 @@
+{
+ "ano": 2026,
+ "periodo": 5,
+ "mesReferencia": "10/2026",
+ "ultimaAtualizacao": "2026-12-15T14:38:14",
+ "fonte": "SICONFI/Tesouro Nacional — RREO Anexos 01 e 02 e MSC orçamentária do Estado de MS (ente 50)",
+ "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rreo?an_exercicio=2026&nr_periodo=5&co_tipo_demonstrativo=RREO&no_anexo=RREO-Anexo%2002&co_esfera=E&id_ente=50",
+ "totais": {
+  "empenhado": 26409378938.01,
+  "liquidado": 24305557088.88,
+  "pago": 23535227824.24
+ },
+ "funcoes": [
+  {
+   "funcao": "Previdência Social",
+   "empenhado": 5091976399.59,
+   "liquidado": 5068332370.78,
+   "subfuncoes": [
+    {
+     "subfuncao": "Previdência do Regime Estatutário",
+     "empenhado": 4210989191.89
+    },
+    {
+     "subfuncao": "Previdência Especial",
+     "empenhado": 880987207.7
+    }
+   ]
+  },
+  {
+   "funcao": "Educação",
+   "empenhado": 4324988438.16,
+   "liquidado": 4122252537.3,
+   "subfuncoes": [
+    {
+     "subfuncao": "Ensino Médio",
+     "empenhado": 1766641155.0
+    },
+    {
+     "subfuncao": "FU12 - Administração Geral",
+     "empenhado": 1539259626.82
+    },
+    {
+     "subfuncao": "Ensino Fundamental",
+     "empenhado": 622270539.65
+    },
+    {
+     "subfuncao": "Ensino Superior",
+     "empenhado": 255321849.18
+    },
+    {
+     "subfuncao": "Ensino Profissional",
+     "empenhado": 110251091.48
+    },
+    {
+     "subfuncao": "Educação Infantil",
+     "empenhado": 14920958.32
+    },
+    {
+     "subfuncao": "FU12 - Demais Subfunções",
+     "empenhado": 13799515.72
+    },
+    {
+     "subfuncao": "Educação Básica",
+     "empenhado": 2523701.99
+    }
+   ]
+  },
+  {
+   "funcao": "Transporte",
+   "empenhado": 2606936008.5,
+   "liquidado": 2179552244.7,
+   "subfuncoes": [
+    {
+     "subfuncao": "Transporte Rodoviário",
+     "empenhado": 2411995144.06
+    },
+    {
+     "subfuncao": "FU26 - Administração Geral",
+     "empenhado": 194940864.44
+    }
+   ]
+  },
+  {
+   "funcao": "Saúde",
+   "empenhado": 2508415876.13,
+   "liquidado": 2259474986.27,
+   "subfuncoes": [
+    {
+     "subfuncao": "Assistência Hospitalar e Ambulatorial",
+     "empenhado": 1888119295.21
+    },
+    {
+     "subfuncao": "FU10 - Administração Geral",
+     "empenhado": 304622063.95
+    },
+    {
+     "subfuncao": "Atenção Básica",
+     "empenhado": 158390971.67
+    },
+    {
+     "subfuncao": "Suporte Profilático e Terapêutico",
+     "empenhado": 109529522.16
+    },
+    {
+     "subfuncao": "Vigilância Epidemiológica",
+     "empenhado": 43158849.17
+    },
+    {
+     "subfuncao": "FU10 - Demais Subfunções",
+     "empenhado": 3957866.16
+    },
+    {
+     "subfuncao": "Vigilância Sanitária",
+     "empenhado": 637307.81
+    }
+   ]
+  },
+  {
+   "funcao": "Segurança Pública",
+   "empenhado": 2344943906.62,
+   "liquidado": 2218811766.76,
+   "subfuncoes": [
+    {
+     "subfuncao": "Policiamento",
+     "empenhado": 1560540849.83
+    },
+    {
+     "subfuncao": "FU06 - Administração Geral",
+     "empenhado": 767732245.98
+    },
+    {
+     "subfuncao": "FU06 - Demais Subfunções",
+     "empenhado": 16670810.81
+    }
+   ]
+  },
+  {
+   "funcao": "Judiciária",
+   "empenhado": 1890452293.84,
+   "liquidado": 1511009149.43,
+   "subfuncoes": [
+    {
+     "subfuncao": "Ação Judiciária",
+     "empenhado": 1809819504.39
+    },
+    {
+     "subfuncao": "FU02 - Demais Subfunções",
+     "empenhado": 80632789.45
+    }
+   ]
+  },
+  {
+   "funcao": "Administração",
+   "empenhado": 1793810840.43,
+   "liquidado": 1708887132.62,
+   "subfuncoes": [
+    {
+     "subfuncao": "Administração Financeira",
+     "empenhado": 988115049.99
+    },
+    {
+     "subfuncao": "FU04 - Administração Geral",
+     "empenhado": 683980395.95
+    },
+    {
+     "subfuncao": "Controle Interno",
+     "empenhado": 78182902.84
+    },
+    {
+     "subfuncao": "FU04 - Demais Subfunções",
+     "empenhado": 28009540.31
+    },
+    {
+     "subfuncao": "Tecnologia da Informação",
+     "empenhado": 10229487.48
+    },
+    {
+     "subfuncao": "Formação de Recursos Humanos",
+     "empenhado": 5293463.86
+    }
+   ]
+  },
+  {
+   "funcao": "Encargos Especiais",
+   "empenhado": 1761477273.33,
+   "liquidado": 1696729488.03,
+   "subfuncoes": [
+    {
+     "subfuncao": "Outros Encargos Especiais",
+     "empenhado": 912924707.06
+    },
+    {
+     "subfuncao": "Refinanciamento da Dívida Interna",
+     "empenhado": 418922394.95
+    },
+    {
+     "subfuncao": "Serviço da Dívida Interna",
+     "empenhado": 235988889.5
+    },
+    {
+     "subfuncao": "Serviço da Dívida Externa",
+     "empenhado": 193641281.82
+    }
+   ]
+  },
+  {
+   "funcao": "Essencial à Justiça",
+   "empenhado": 1230238385.24,
+   "liquidado": 1057483795.59,
+   "subfuncoes": [
+    {
+     "subfuncao": "Defesa da Ordem Jurídica",
+     "empenhado": 704629033.62
+    },
+    {
+     "subfuncao": "FU03 - Demais Subfunções",
+     "empenhado": 372588598.89
+    },
+    {
+     "subfuncao": "Representação Judicial e Extrajudicial",
+     "empenhado": 112752760.93
+    },
+    {
+     "subfuncao": "FU03 - Administração Geral",
+     "empenhado": 40267991.8
+    }
+   ]
+  },
+  {
+   "funcao": "Legislativa",
+   "empenhado": 845763111.46,
+   "liquidado": 718831733.31,
+   "subfuncoes": [
+    {
+     "subfuncao": "Ação Legislativa",
+     "empenhado": 446318022.8
+    },
+    {
+     "subfuncao": "Controle Externo",
+     "empenhado": 399445088.66
+    }
+   ]
+  },
+  {
+   "funcao": "Direitos da Cidadania",
+   "empenhado": 513219788.4,
+   "liquidado": 489374719.3,
+   "subfuncoes": [
+    {
+     "subfuncao": "Custódia e Reintegração Social",
+     "empenhado": 480323831.99
+    },
+    {
+     "subfuncao": "Direitos Individuais Coletivos e Difusos",
+     "empenhado": 32895956.41
+    }
+   ]
+  },
+  {
+   "funcao": "Assistência Social",
+   "empenhado": 408079379.25,
+   "liquidado": 396246651.41,
+   "subfuncoes": [
+    {
+     "subfuncao": "Segurança e Renda",
+     "empenhado": 304687164.12
+    },
+    {
+     "subfuncao": "FU08 - Administração Geral",
+     "empenhado": 54194275.29
+    },
+    {
+     "subfuncao": "Serviços Socioassistenciais",
+     "empenhado": 45840890.36
+    },
+    {
+     "subfuncao": "Assistência à Criança e ao Adolescente",
+     "empenhado": 2290454.48
+    },
+    {
+     "subfuncao": "Assistência Comunitária",
+     "empenhado": 1052370.0
+    },
+    {
+     "subfuncao": "FU08 - Demais Subfunções",
+     "empenhado": 9825.0
+    },
+    {
+     "subfuncao": "Assistência ao Idoso",
+     "empenhado": 4400.0
+    }
+   ]
+  },
+  {
+   "funcao": "Agricultura",
+   "empenhado": 283944577.33,
+   "liquidado": 264965967.34,
+   "subfuncoes": [
+    {
+     "subfuncao": "Defesa Agropecuária",
+     "empenhado": 110351856.84
+    },
+    {
+     "subfuncao": "Extensão Rural",
+     "empenhado": 75031199.09
+    },
+    {
+     "subfuncao": "FU20 - Administração Geral",
+     "empenhado": 67009993.3
+    },
+    {
+     "subfuncao": "Promoção da Produção Agropecuária",
+     "empenhado": 24103630.06
+    },
+    {
+     "subfuncao": "FU20 - Demais Subfunções",
+     "empenhado": 5959391.27
+    },
+    {
+     "subfuncao": "Abastecimento",
+     "empenhado": 1488506.77
+    }
+   ]
+  },
+  {
+   "funcao": "Habitação",
+   "empenhado": 228749284.52,
+   "liquidado": 140720864.72,
+   "subfuncoes": [
+    {
+     "subfuncao": "Habitação Urbana",
+     "empenhado": 212134704.49
+    },
+    {
+     "subfuncao": "FU16 - Administração Geral",
+     "empenhado": 11145838.4
+    },
+    {
+     "subfuncao": "FU16 - Demais Subfunções",
+     "empenhado": 5468741.63
+    }
+   ]
+  },
+  {
+   "funcao": "Cultura",
+   "empenhado": 138743436.97,
+   "liquidado": 119898514.54,
+   "subfuncoes": [
+    {
+     "subfuncao": "Difusão Cultural",
+     "empenhado": 122322744.98
+    },
+    {
+     "subfuncao": "FU13 - Administração Geral",
+     "empenhado": 16011231.62
+    },
+    {
+     "subfuncao": "Patrimônio Histórico Artístico e Arqueológico",
+     "empenhado": 409460.37
+    }
+   ]
+  },
+  {
+   "funcao": "Gestão Ambiental",
+   "empenhado": 132245994.8,
+   "liquidado": 120493210.76,
+   "subfuncoes": [
+    {
+     "subfuncao": "FU18 - Administração Geral",
+     "empenhado": 68429955.56
+    },
+    {
+     "subfuncao": "Preservação e Conservação Ambiental",
+     "empenhado": 49450399.79
+    },
+    {
+     "subfuncao": "Recuperação de Áreas Degradadas",
+     "empenhado": 9608773.83
+    },
+    {
+     "subfuncao": "FU18 - Demais Subfunções",
+     "empenhado": 3606923.33
+    },
+    {
+     "subfuncao": "Recursos Hídricos",
+     "empenhado": 706545.95
+    },
+    {
+     "subfuncao": "Meteorologia",
+     "empenhado": 443396.34
+    }
+   ]
+  },
+  {
+   "funcao": "Saneamento",
+   "empenhado": 97425950.38,
+   "liquidado": 43946604.82,
+   "subfuncoes": [
+    {
+     "subfuncao": "FU17 - Demais Subfunções",
+     "empenhado": 72773398.0
+    },
+    {
+     "subfuncao": "Saneamento Básico Urbano",
+     "empenhado": 24652552.38
+    }
+   ]
+  },
+  {
+   "funcao": "Comércio e Serviços",
+   "empenhado": 66044867.57,
+   "liquidado": 59326687.59,
+   "subfuncoes": [
+    {
+     "subfuncao": "Promoção Comercial",
+     "empenhado": 23532745.81
+    },
+    {
+     "subfuncao": "FU23 - Demais Subfunções",
+     "empenhado": 18849590.15
+    },
+    {
+     "subfuncao": "Turismo",
+     "empenhado": 16134322.92
+    },
+    {
+     "subfuncao": "Comercialização",
+     "empenhado": 7528208.69
+    }
+   ]
+  },
+  {
+   "funcao": "Desporto e Lazer",
+   "empenhado": 64795051.17,
+   "liquidado": 61257489.17,
+   "subfuncoes": [
+    {
+     "subfuncao": "Desporto de Rendimento",
+     "empenhado": 49870189.47
+    },
+    {
+     "subfuncao": "Desporto Comunitário",
+     "empenhado": 14924861.7
+    }
+   ]
+  },
+  {
+   "funcao": "Ciência e Tecnologia",
+   "empenhado": 52862619.67,
+   "liquidado": 44237446.16,
+   "subfuncoes": [
+    {
+     "subfuncao": "Difusão do Conhecimento Científico e Tecnológico",
+     "empenhado": 52862619.67
+    }
+   ]
+  },
+  {
+   "funcao": "Trabalho",
+   "empenhado": 17555650.94,
+   "liquidado": 17141420.48,
+   "subfuncoes": [
+    {
+     "subfuncao": "FU11 - Administração Geral",
+     "empenhado": 12539070.3
+    },
+    {
+     "subfuncao": "Fomento ao Trabalho",
+     "empenhado": 5016580.64
+    }
+   ]
+  },
+  {
+   "funcao": "Organização Agrária",
+   "empenhado": 5385436.17,
+   "liquidado": 5381814.63,
+   "subfuncoes": [
+    {
+     "subfuncao": "Reforma Agrária",
+     "empenhado": 5385436.17
+    }
+   ]
+  },
+  {
+   "funcao": "Energia",
+   "empenhado": 1324367.54,
+   "liquidado": 1200493.17,
+   "subfuncoes": [
+    {
+     "subfuncao": "Energia Elétrica",
+     "empenhado": 1324367.54
+    }
+   ]
+  }
+ ],
+ "gruposNatureza": [
+  {
+   "grupo": "Pessoal e encargos sociais",
+   "empenhado": 12666359537.3,
+   "liquidado": 12346436676.38,
+   "pago": 12283483537.14
+  },
+  {
+   "grupo": "Juros e encargos da dívida",
+   "empenhado": 314232597.37,
+   "liquidado": 313919308.45,
+   "pago": 313919308.45
+  },
+  {
+   "grupo": "Outras despesas correntes",
+   "empenhado": 7365968402.84,
+   "liquidado": 6345051399.16,
+   "pago": 5935056541.71
+  },
+  {
+   "grupo": "Investimentos",
+   "empenhado": 2937260344.9,
+   "liquidado": 2235855443.09,
+   "pago": 2190563692.73
+  },
+  {
+   "grupo": "Inversões financeiras",
+   "empenhado": 354800105.12,
+   "liquidado": 346711494.43,
+   "pago": 345365244.02
+  },
+  {
+   "grupo": "Amortização da dívida",
+   "empenhado": 427807953.71,
+   "liquidado": 382077171.38,
+   "pago": 382077171.38
+  }
+ ],
+ "gruposEscopo": "exceto intra-orçamentárias (o Anexo 01 separa esse bloco; funções e naturezas somam o total)",
+ "naturezas": [
+  {
+   "natureza": "319011",
+   "elemento": "Vencimentos e vantagens fixas",
+   "empenhado": 4941565200.79
+  },
+  {
+   "natureza": "319001",
+   "elemento": "Aposentadorias e reformas",
+   "empenhado": 4416999455.4
+  },
+  {
+   "natureza": "449051",
+   "elemento": "Obras e instalações",
+   "empenhado": 2519028224.51
+  },
+  {
+   "natureza": "319113",
+   "elemento": "Obrigações patronais (intra-orçamentária)",
+   "empenhado": 2085140814.42
+  },
+  {
+   "natureza": "339039",
+   "elemento": "Outros serviços de terceiros (pessoa jurídica)",
+   "empenhado": 1742150017.06
+  },
+  {
+   "natureza": "319012",
+   "elemento": "Vencimentos e vantagens fixas (militar)",
+   "empenhado": 883358591.25
+  },
+  {
+   "natureza": "319004",
+   "elemento": "Contratação por tempo determinado",
+   "empenhado": 860885562.95
+  },
+  {
+   "natureza": "334141",
+   "elemento": "Transferências a municípios (fundo a fundo)",
+   "empenhado": 817935100.78
+  },
+  {
+   "natureza": "339040",
+   "elemento": "Serviços de tecnologia da informação",
+   "empenhado": 771608156.84
+  },
+  {
+   "natureza": "319003",
+   "elemento": "Pensões",
+   "empenhado": 673311867.66
+  },
+  {
+   "natureza": "339093",
+   "elemento": "Indenizações e restituições",
+   "empenhado": 631049071.91
+  },
+  {
+   "natureza": "469071",
+   "elemento": "Principal da dívida contratual resgatado",
+   "empenhado": 427807953.71
+  },
+  {
+   "natureza": "335085",
+   "elemento": "Contrato de gestão",
+   "empenhado": 333726700.14
+  },
+  {
+   "natureza": "339037",
+   "elemento": "Locação de mão de obra",
+   "empenhado": 333450075.09
+  },
+  {
+   "natureza": "334081",
+   "elemento": "Distribuição constitucional/legal de receitas",
+   "empenhado": 301317058.39
+  },
+  {
+   "natureza": "339048",
+   "elemento": "Outros auxílios financeiros a pessoas físicas",
+   "empenhado": 298831926.41
+  },
+  {
+   "natureza": "319013",
+   "elemento": "Obrigações patronais",
+   "empenhado": 296238467.07
+  },
+  {
+   "natureza": "329021",
+   "elemento": "Juros sobre a dívida por contrato",
+   "empenhado": 291370585.86
+  },
+  {
+   "natureza": "335041",
+   "elemento": "Contribuições a instituições privadas",
+   "empenhado": 268883232.58
+  },
+  {
+   "natureza": "339046",
+   "elemento": "Auxílio-alimentação",
+   "empenhado": 260502923.48
+  },
+  {
+   "natureza": "339030",
+   "elemento": "Material de consumo",
+   "empenhado": 233475206.23
+  },
+  {
+   "natureza": "459093",
+   "elemento": "não verificado (elemento fora da nossa lista de rótulos)",
+   "empenhado": 227264229.1
+  },
+  {
+   "natureza": "339008",
+   "elemento": "Outros benefícios assistenciais",
+   "empenhado": 222406683.25
+  },
+  {
+   "natureza": "339197",
+   "elemento": "não verificado (elemento fora da nossa lista de rótulos)",
+   "empenhado": 202554868.05
+  },
+  {
+   "natureza": "339047",
+   "elemento": "Obrigações tributárias e contributivas",
+   "empenhado": 197632877.16
+  },
+  {
+   "natureza": "449052",
+   "elemento": "Equipamentos e material permanente",
+   "empenhado": 196774588.89
+  },
+  {
+   "natureza": "319016",
+   "elemento": "Outras despesas variáveis",
+   "empenhado": 179680254.71
+  },
+  {
+   "natureza": "319091",
+   "elemento": "Sentenças judiciais (pessoal)",
+   "empenhado": 162515559.9
+  },
+  {
+   "natureza": "444042",
+   "elemento": "Auxílios de capital",
+   "empenhado": 132253558.79
+  },
+  {
+   "natureza": "339091",
+   "elemento": "Sentenças judiciais",
+   "empenhado": 115998996.99
+  },
+  {
+   "natureza": "339049",
+   "elemento": "Auxílio-transporte",
+   "empenhado": 112516721.56
+  },
+  {
+   "natureza": "335043",
+   "elemento": "Subvenções sociais",
+   "empenhado": 110638004.18
+  },
+  {
+   "natureza": "459084",
+   "elemento": "não verificado (elemento fora da nossa lista de rótulos)",
+   "empenhado": 100386784.85
+  },
+  {
+   "natureza": "319096",
+   "elemento": "não verificado (elemento fora da nossa lista de rótulos)",
+   "empenhado": 94813623.43
+  },
+  {
+   "natureza": "339092",
+   "elemento": "Despesas de exercícios anteriores",
+   "empenhado": 92181168.32
+  },
+  {
+   "natureza": "334041",
+   "elemento": "Contribuições a municípios",
+   "empenhado": 90155305.49
+  },
+  {
+   "natureza": "319094",
+   "elemento": "Indenizações trabalhistas",
+   "empenhado": 83887813.38
+  },
+  {
+   "natureza": "339032",
+   "elemento": "Material de distribuição gratuita",
+   "empenhado": 77603793.91
+  },
+  {
+   "natureza": "339018",
+   "elemento": "não verificado (elemento fora da nossa lista de rótulos)",
+   "empenhado": 73338846.63
+  },
+  {
+   "natureza": "339036",
+   "elemento": "Outros serviços de terceiros (pessoa física)",
+   "empenhado": 57031531.91
+  },
+  {
+   "natureza": "319008",
+   "elemento": "Outros benefícios assistenciais",
+   "empenhado": 50561424.37
+  },
+  {
+   "natureza": "339033",
+   "elemento": "Passagens e locomoção",
+   "empenhado": 41104669.88
+  },
+  {
+   "natureza": "339014",
+   "elemento": "Diárias",
+   "empenhado": 40985076.47
+  },
+  {
+   "natureza": "339147",
+   "elemento": "Obrigações tributárias (intra-orçamentária)",
+   "empenhado": 33740650.69
+  },
+  {
+   "natureza": "336783",
+   "elemento": "não verificado (elemento fora da nossa lista de rótulos)",
+   "empenhado": 28464875.42
+  },
+  {
+   "natureza": "449040",
+   "elemento": "não verificado (elemento fora da nossa lista de rótulos)",
+   "empenhado": 25955819.11
+  },
+  {
+   "natureza": "329022",
+   "elemento": "Outros encargos sobre a dívida",
+   "empenhado": 22862011.51
+  },
+  {
+   "natureza": "339020",
+   "elemento": "não verificado (elemento fora da nossa lista de rótulos)",
+   "empenhado": 22381812.53
+  },
+  {
+   "natureza": "456782",
+   "elemento": "não verificado (elemento fora da nossa lista de rótulos)",
+   "empenhado": 22355818.09
+  },
+  {
+   "natureza": "445042",
+   "elemento": "Auxílios de capital a instituições privadas",
+   "empenhado": 19163512.61
+  },
+  {
+   "natureza": "339015",
+   "elemento": "não verificado (elemento fora da nossa lista de rótulos)",
+   "empenhado": 17202145.0
+  },
+  {
+   "natureza": "449093",
+   "elemento": "Indenizações e restituições (capital)",
+   "empenhado": 16354524.17
+  },
+  {
+   "natureza": "445041",
+   "elemento": "não verificado (elemento fora da nossa lista de rótulos)",
+   "empenhado": 14620795.75
+  },
+  {
+   "natureza": "339034",
+   "elemento": "Outras despesas de pessoal (terceirização)",
+   "empenhado": 14299070.64
+  },
+  {
+   "natureza": "337100",
+   "elemento": "não verificado (elemento fora da nossa lista de rótulos)",
+   "empenhado": 12898904.87
+  },
+  {
+   "natureza": "444041",
+   "elemento": "Contribuições de capital",
+   "empenhado": 11406886.99
+  },
+  {
+   "natureza": "332041",
+   "elemento": "não verificado (elemento fora da nossa lista de rótulos)",
+   "empenhado": 10212626.46
+  },
+  {
+   "natureza": "339193",
+   "elemento": "Indenizações (intra-orçamentária)",
+   "empenhado": 9725244.41
+  },
+  {
+   "natureza": "319092",
+   "elemento": "Despesas de exercícios anteriores (pessoal)",
+   "empenhado": 8407623.81
+  },
+  {
+   "natureza": "335020",
+   "elemento": "não verificado (elemento fora da nossa lista de rótulos)",
+   "empenhado": 8200000.0
+  },
+  {
+   "natureza": "339035",
+   "elemento": "Serviços de consultoria",
+   "empenhado": 7766988.16
+  },
+  {
+   "natureza": "449151",
+   "elemento": "não verificado (elemento fora da nossa lista de rótulos)",
+   "empenhado": 7000000.0
+  },
+  {
+   "natureza": "339031",
+   "elemento": "Premiações",
+   "empenhado": 6044321.38
+  },
+  {
+   "natureza": "319017",
+   "elemento": "Outras despesas variáveis (militar)",
+   "empenhado": 5506538.35
+  },
+  {
+   "natureza": "339200",
+   "elemento": "não verificado (elemento fora da nossa lista de rótulos)",
+   "empenhado": 5051208.41
+  },
+  {
+   "natureza": "459061",
+   "elemento": "Aquisição de imóveis (inversão)",
+   "empenhado": 4793273.08
+  },
+  {
+   "natureza": "319200",
+   "elemento": "não verificado (elemento fora da nossa lista de rótulos)",
+   "empenhado": 4605344.26
+  },
+  {
+   "natureza": "319007",
+   "elemento": "Contribuição a entidades fechadas de previdência",
+   "empenhado": 3252440.31
+  },
+  {
+   "natureza": "338041",
+   "elemento": "não verificado (elemento fora da nossa lista de rótulos)",
+   "empenhado": 3000000.0
+  },
+  {
+   "natureza": "449140",
+   "elemento": "não verificado (elemento fora da nossa lista de rótulos)",
+   "empenhado": 2000000.0
+  },
+  {
+   "natureza": "449199",
+   "elemento": "não verificado (elemento fora da nossa lista de rótulos)",
+   "empenhado": 1342837.29
+  },
+  {
+   "natureza": "336045",
+   "elemento": "não verificado (elemento fora da nossa lista de rótulos)",
+   "empenhado": 1238000.0
+  },
+  {
+   "natureza": "339240",
+   "elemento": "não verificado (elemento fora da nossa lista de rótulos)",
+   "empenhado": 1215150.0
+  },
+  {
+   "natureza": "335092",
+   "elemento": "não verificado (elemento fora da nossa lista de rótulos)",
+   "empenhado": 1205218.7
+  },
+  {
+   "natureza": "339086",
+   "elemento": "não verificado (elemento fora da nossa lista de rótulos)",
+   "empenhado": 1099170.19
+  },
+  {
+   "natureza": "459165",
+   "elemento": "não verificado (elemento fora da nossa lista de rótulos)",
+   "empenhado": 1000100.0
+  },
+  {
+   "natureza": "449030",
+   "elemento": "não verificado (elemento fora da nossa lista de rótulos)",
+   "empenhado": 944397.84
+  },
+  {
+   "natureza": "333041",
+   "elemento": "não verificado (elemento fora da nossa lista de rótulos)",
+   "empenhado": 906156.0
+  },
+  {
+   "natureza": "317100",
+   "elemento": "não verificado (elemento fora da nossa lista de rótulos)",
+   "empenhado": 703928.56
+  },
+  {
+   "natureza": "449039",
+   "elemento": "não verificado (elemento fora da nossa lista de rótulos)",
+   "empenhado": 454913.86
+  },
+  {
+   "natureza": "319192",
+   "elemento": "não verificado (elemento fora da nossa lista de rótulos)",
+   "empenhado": 437578.91
+  },
+  {
+   "natureza": "449035",
+   "elemento": "não verificado (elemento fora da nossa lista de rótulos)",
+   "empenhado": 216089.38
+  },
+  {
+   "natureza": "339019",
+   "elemento": "não verificado (elemento fora da nossa lista de rótulos)",
+   "empenhado": 208227.03
+  },
+  {
+   "natureza": "319086",
+   "elemento": "não verificado (elemento fora da nossa lista de rótulos)",
+   "empenhado": 65841.1
+  },
+  {
+   "natureza": "339041",
+   "elemento": "não verificado (elemento fora da nossa lista de rótulos)",
+   "empenhado": 50000.0
+  },
+  {
+   "natureza": "449200",
+   "elemento": "não verificado (elemento fora da nossa lista de rótulos)",
+   "empenhado": 47340.0
+  },
+  {
+   "natureza": "449020",
+   "elemento": "não verificado (elemento fora da nossa lista de rótulos)",
+   "empenhado": 31550.0
+  },
+  {
+   "natureza": "447100",
+   "elemento": "não verificado (elemento fora da nossa lista de rótulos)",
+   "empenhado": 8143.0
+  },
+  {
+   "natureza": "339139",
+   "elemento": "Outros serviços de terceiros (intra-orçamentária)",
+   "empenhado": 7903.0
+  },
+  {
+   "natureza": "339239",
+   "elemento": "não verificado (elemento fora da nossa lista de rótulos)",
+   "empenhado": 1256.19
+  },
+  {
+   "natureza": "339230",
+   "elemento": "não verificado (elemento fora da nossa lista de rótulos)",
+   "empenhado": 127.2
+  }
+ ]
+}
