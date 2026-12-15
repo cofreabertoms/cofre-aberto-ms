@@ -861,6 +861,67 @@ def tema_advocacia_consultoria():
             "Advocacia, consultoria e assessoria no interior de MS", "".join(corpo))
 
 
+def tema_gastos_tema():
+    """15/12/2026 (aprovado pelo dono): gastos por tema amplo, pelo CNAE principal da empresa."""
+    d = carregar("gastos_tema.json")
+    if not d.get("temas"):
+        return None
+    ano, cov = d.get("ano", ANO), d.get("cobertura") or {}
+    temas = sorted(d["temas"].items(), key=lambda kv: -kv[1]["pago"])
+    rot_univ = {"governo": "Governo do Estado", "campo_grande": "Prefeitura de Campo Grande",
+                "interior": "Interior (prefeituras e câmaras coletadas)"}
+    corpo = [f"<p>Quanto o poder público de Mato Grosso do Sul pagou em {ano} a empresas de cada "
+             "<b>tema amplo</b> — software, limpeza e vigilância, combustível, alimentação e outros — "
+             "classificando cada fornecedor pela <b>atividade principal (CNAE) registrada na Receita "
+             "Federal</b>. Atividade da empresa não prova o objeto comprado: empresa de software paga por "
+             "outra coisa entra em software. A regra de cada tema está escrita na tabela, e correção é "
+             "aceita. Sinal de atenção não indica irregularidade.</p>",
+             kpis([(compacto(d["totalEmTemas"]), "pagos a empresas dos temas abaixo (piso, ver cobertura)"),
+                   (compacto(temas[0][1]["pago"]), f"maior tema: {temas[0][1]['rotulo'].lower()}"),
+                   (f"{str((cov.get('interior') or {}).get('pctComCnae')).replace('.', ',')}%",
+                    "do pago no interior já tem CNAE consultado"),
+                   (milhar(len(temas)), "temas, sem dupla contagem")]),
+             "<h2>Cobertura — o que este total não alcança</h2><p>Cada fornecedor entra em no máximo um "
+             "tema, pelo CNAE principal; CNAE secundário não classifica. Fornecedor <b>sem CNAE "
+             "consultado fica não verificado</b> e fora dos temas — no interior a consulta ao cadastro da "
+             "Receita avança em rodízio na coleta diária, então o total do interior é piso e cresce a "
+             "cada coleta. Governo do Estado entra pelos maiores credores fornecedores listados; "
+             "interior, pela entidade principal das prefeituras e câmaras com portal coletado.</p>" +
+             tabela(["Universo", "#Pago no recorte", "#Com CNAE consultado", "#Em algum tema", "#Não verificado (sem CNAE)"],
+                    [f"<tr><td>{e(rot_univ.get(u, u))}</td><td class='num'>{brl(c['pagoRecorte'])}</td>"
+                     f"<td class='num'>{brl(c['pagoComCnae'])} ({str(c['pctComCnae']).replace('.', ',')}%)</td>"
+                     f"<td class='num'>{brl(c['pagoEmTema'])}</td>"
+                     f"<td class='num'>{brl(c['pagoSemCnae'])}</td></tr>"
+                     for u, c in cov.items()]),
+             "<h2>Temas</h2>" + tabela(
+                 ["Tema", "Regra de classificação", "#Pago", "#Empresas", "#Governo", "#Campo Grande", "#Interior"],
+                 [f"<tr><td>{e(v['rotulo'])}</td><td><small>{e(v['regra'])}</small></td>"
+                  f"<td class='num'>{brl(v['pago'])}</td><td class='num'>{milhar(v['cnpjs'])}</td>"
+                  f"<td class='num'>{brl(v['porUniverso'].get('governo'))}</td>"
+                  f"<td class='num'>{brl(v['porUniverso'].get('campo_grande'))}</td>"
+                  f"<td class='num'>{brl(v['porUniverso'].get('interior'))}</td></tr>"
+                  for _k, v in temas])]
+    for chave, v in temas:
+        if not d["porTema"].get(chave):
+            continue
+        corpo.append(f"<h2>{e(v['rotulo'])} — maiores empresas</h2>" + tabela(
+            ["Empresa", "Atividade principal (Receita)", "#Pago", "#Cidades"],
+            [f"<tr><td class='f'>{_cnpj_link(x['nome'], x.get('cnpj'))}</td>"
+             f"<td><small>{e(x.get('cnaeDesc') or 'não verificado')}</small></td>"
+             f"<td class='num'>{brl(x['pago'])}</td><td class='num'>{milhar(x['nCidades'])}</td></tr>"
+             for x in d["porTema"][chave][:10]]))
+    corpo.append("<p class='nota'>Fontes: Portal da Transparência do Estado (maiores credores), "
+                 "SIG-Transparência da Prefeitura de Campo Grande, portais das prefeituras e câmaras do "
+                 "interior coletadas e cadastro de CNPJ da Receita Federal (CNAE principal). Só pessoa "
+                 "jurídica; sem CPF. Temas já detalhados em página própria — shows, advocacia e "
+                 "consultoria, publicidade e aluguéis — continuam valendo pelo critério deles.</p>")
+    titulo = f"Gastos por tema em MS em {ano}: software, combustível, limpeza e mais | Cofre Aberto MS"
+    desc = (f"Quanto o Governo de MS, Campo Grande e o interior pagaram em {ano} por tema amplo "
+            f"(CNAE da empresa): {compacto(d['totalEmTemas'])} nos temas, com cobertura e regra declaradas.")
+    return ("/gastos-por-tema-ms/", titulo, desc,
+            f"Gastos por tema em MS em {ano}", "".join(corpo))
+
+
 def tema_ranking_cidades():
     """13/12/2026 (item 13 aprovado pelo dono): ranking entre cidades por critério separado."""
     d = carregar("ranking_cidades.json")
@@ -1668,7 +1729,7 @@ def perguntas_cidades():
 
 
 def main():
-    temas = [t for t in (tema_apoie(), tema_termometro(), tema_votacoes(), tema_governo(), tema_prefeitura(), tema_supersalarios(), tema_teto_stf(), tema_presidencia(), tema_auditoria(), tema_emendas(), tema_alertas_interior(), tema_advocacia_consultoria(), tema_ranking_cidades(), tema_shows(), tema_obras(), tema_publicidade(), tema_entidades(), tema_arrecadacao(), tema_receita_municipios(), tema_fiscalizacao_interior(), tema_pca()) if t]
+    temas = [t for t in (tema_apoie(), tema_termometro(), tema_votacoes(), tema_governo(), tema_prefeitura(), tema_supersalarios(), tema_teto_stf(), tema_presidencia(), tema_auditoria(), tema_emendas(), tema_alertas_interior(), tema_advocacia_consultoria(), tema_ranking_cidades(), tema_shows(), tema_obras(), tema_publicidade(), tema_entidades(), tema_arrecadacao(), tema_receita_municipios(), tema_fiscalizacao_interior(), tema_pca(), tema_gastos_tema()) if t]
     pergs = perguntas()
     cidades = perguntas_cidades()  # 04/12/2026: vereador de cada cidade (só subsídio confirmado na folha)
     prefeitos = perguntas_prefeitos()  # 10/12/2026: prefeito de cada cidade do interior (folha da prefeitura)
