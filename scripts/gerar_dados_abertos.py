@@ -149,6 +149,16 @@ def gerar_csvs():
           n.get("cnpjCpf"), n.get("doc"), n.get("detalhamento"), num(n.get("valor"))] for s in sen for n in s.get("notasCeaps") or []])
 
     # "Deputados federais — Brasil (513)" saiu em 26/11/2026 ("Foco em MS")
+    evcg = carregar("emendas_vereadores_cg.json")
+    add("emendas-vereadores-cg", "Diogrande — anexo da LOA 2026 da Câmara de Campo Grande (emendas impositivas)",
+        "https://cofreabertoms.com.br/emendas-vereadores-campo-grande/", evcg.get("geradoEm"),
+        f"{len(evcg.get('itens') or [])} emendas de 2026 indicadas", bool(evcg.get("itens")))
+    evi = carregar("emendas_vereadores_interior.json")
+    add("emendas-vereadores-interior", "LOA/diário oficial e sistemas legislativos das câmaras do interior (emendas impositivas)",
+        "https://cofreabertoms.com.br/emendas-vereadores-interior/", evi.get("geradoEm"),
+        f"{sum(len(c.get('itens') or []) for c in evi.get('cidades') or [])} emendas coletadas em levas",
+        bool(evi.get("cidades")))
+
     sbr = carregar("senadores_brasil.json").get("senadores", [])
     contagem["senadores_brasil.csv"] = grava_csv("senadores_brasil.csv",
         ["senador", "id_senado", "partido", "uf", f"ceaps_{ANO}", "portal_oficial"],
@@ -571,7 +581,7 @@ def status_fontes():
 
     for v in st.values():
         dd = dias(v["coleta"])
-        if dd is not None and dd > (8 if v is st.get("eleicoes") else 3) and v["nivel"] == "ok":  # TSE: o coletor refaz a cada 7 dias
+        if dd is not None and dd > (8 if v is st.get("eleicoes") else 400 if v in (st.get("emendas-vereadores-cg"), st.get("emendas-vereadores-interior")) else 3) and v["nivel"] == "ok":  # TSE 7 dias; emendas de vereador: LOA anual, coleta em levas
             v["nivel"] = "atencao"
             v["mensagem"] = v["mensagem"] or "a coleta automática não atualizou esta fonte nos últimos dias"
     saida = {"geradoEm": _agora_local_cg().strftime("%Y-%m-%dT%H:%M:%S"), "fontes": st}

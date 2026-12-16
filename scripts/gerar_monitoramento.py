@@ -158,6 +158,21 @@ FONTES = {
             lambda: None, lambda: None, "ministro + mês"),
     "eleicoes": ("TSE — eleitos 2026 e patrimônio declarado", ["eleicoes.json"], "dadosabertos.tse.jus.br", "bens declarados por eleição", "eleições", 7, 400,
                  lambda: len(J("eleicoes.json").get("eleitos2026") or []), lambda: None, "sequencial do candidato no TSE"),
+    # 16/12/2026 (correção de erro nosso): as bases foram definidas no ICP em 15/12 mas ficaram fora do
+    # monitoramento, então não entraram na nota (série dizia 27, cálculo 25). LOA é anual e a coleta é em
+    # levas: intervalo 30 dias, atraso normal 400 — sem afrouxar peso (2), teto de teste interno nem fórmula.
+    "emendas-vereadores-cg": ("Câmara de Campo Grande — emendas impositivas dos vereadores (LOA)", ["emendas_vereadores_cg.json"],
+               "Diogrande: anexo da LOA 2026 (Lei n. 7.565/2025) com alterações das Leis n. 7.596, 7.616 e 7.649/2026",
+               "anexo escaneado lido por OCR e conferido item a item; soma por vereador fecha a cota; pago não verificado com motivo",
+               "ano corrente (LOA anual)", 30, 400, lambda: len(J("emendas_vereadores_cg.json").get("itens") or []),
+               lambda: J("emendas_vereadores_cg.json").get("totalIndicado"), "nº da emenda + lei/anexo (campo fonte de cada item)"),
+    "emendas-vereadores-interior": ("Câmaras do interior — emendas impositivas dos vereadores (LOA)", ["emendas_vereadores_interior.json"],
+               "LOA/diário oficial, SAPL, LegisSuper e empenhos de cada câmara, em levas das maiores primeiro",
+               "autor, entidade e valor indicado por item; pago só onde termo/empenho identificado fecha o vínculo",
+               "ano corrente (LOA anual), cobertura parcial declarada", 30, 400,
+               lambda: sum(len(c.get("itens") or []) for c in J("emendas_vereadores_interior.json").get("cidades") or []),
+               lambda: soma(i.get("valor") for c in J("emendas_vereadores_interior.json").get("cidades") or [] for i in c.get("itens") or []),
+               "cidade + nº da emenda + fonte de cada item"),
     "auditoria": ("Sinais de atenção (gerados pelo site)", ["auditoria.json"], "cruzamento das fontes acima + Receita, CEIS/CNEP, TSE", "~30 testes automáticos",
                   "dados mais recentes de cada fonte", 1, 3, lambda: len(J("auditoria.json").get("sinais") or []), lambda: None, "id do sinal"),
 }
