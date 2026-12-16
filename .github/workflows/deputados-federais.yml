@@ -103,6 +103,7 @@ jobs:
                    gerar_paginas_temas gerar_atividade gerar_painel_leve atualizar_paginas; do
             python3 scripts/$s.py || echo "⚠️ $s.py falhou — versão anterior mantida"
           done
+          python3 scripts/mapa_site.py
           python3 scripts/mascarar_cpf.py --paginas
 
       - name: Proteger a publicação — CPF, integridade, formato e variações (falhou = mantém a versão publicada)

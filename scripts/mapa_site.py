@@ -3,7 +3,14 @@
 
 Fonte única: as páginas geradas usam MAPA_HTML no RODAPE; index.html e cofre-aberto-ms.html recebem o mesmo bloco
 entre <!--MAPA--> e <!--/MAPA--> (injetar()).
+
+A aba lateral das páginas soltas é montada pelo embutido.js a partir de mapa-site.json (gerado daqui,
+gerar_json()), um arquivo único publicado — assim uma mudança de menu vale para todas as páginas sem
+reescrever as ~3.100 cópias embutidas no rodapé (15/12/2026: subir as cópias pela API do GitHub estourava
+o limite de chamadas). Se o JSON falhar, o embutido.js usa a cópia do rodapé da própria página. As cópias
+do rodapé continuam sincronizadas por sincronizar() na coleta diária dentro do Actions.
 """
+import json
 import re
 from pathlib import Path
 
@@ -76,7 +83,67 @@ def injetar(caminho):
     return False
 
 
+_BLOCO = re.compile(r"<style>\.mapa-wrap.*?</nav></div>", re.S)
+
+
+def sincronizar(raiz):
+    """Troca o bloco do mapa embutido em TODAS as páginas pela versão atual da fonte única.
+
+    A aba lateral das páginas soltas é montada pelo embutido.js a partir deste bloco; página
+    gerada antes de uma mudança de menu ficava com a lateral antiga (bug de 15/12/2026:
+    fiscalização mostrava "Todas as notas da cota" e a capa, "Todas as notas MS").
+    Retorna (atualizadas, já iguais, sem mapa)."""
+    atualizadas = iguais = sem = 0
+    for p in sorted(Path(raiz).rglob("*.html")):
+        if ".git" in p.parts:
+            continue
+        h = p.read_text(encoding="utf-8", errors="ignore")
+        m = _BLOCO.search(h)
+        if not m:
+            sem += 1
+            continue
+        if m.group(0) == MAPA_HTML:
+            iguais += 1
+            continue
+        p.write_text(h[:m.start()] + MAPA_HTML + h[m.end():], encoding="utf-8")
+        atualizadas += 1
+    return atualizadas, iguais, sem
+
+
+def dados_json():
+    """Grupos da aba lateral no formato do mapa-site.json (o que o embutido.js consome).
+
+    Mesmo recorte que a lateral sempre teve a partir do rodapé: "Contato" fica fora (no rodapé é um
+    <details> com o WhatsApp, nunca entrou na lateral) e "Apoie" vai marcado, para o embutido.js só
+    mostrar quando o interruptor de apoie-config.js estiver ligado."""
+    grupos = []
+    for titulo, cor, itens in GRUPOS:
+        lista = []
+        for n, u in itens:
+            if u == "CONTATO":
+                continue
+            if u == "APOIE":
+                lista.append([n, "/apoie/", "apoie"])
+            else:
+                lista.append([n, u])
+        grupos.append({"titulo": titulo, "cor": cor, "itens": lista})
+    return {"grupos": grupos}
+
+
+def gerar_json(raiz):
+    """Grava mapa-site.json na raiz a partir de GRUPOS. Retorna True se mudou."""
+    p = Path(raiz) / "mapa-site.json"
+    novo = json.dumps(dados_json(), ensure_ascii=False, indent=1) + "\n"
+    if p.exists() and p.read_text(encoding="utf-8") == novo:
+        return False
+    p.write_text(novo, encoding="utf-8")
+    return True
+
+
 if __name__ == "__main__":
     raiz = Path(__file__).parent.parent
     for f in ("index.html", "cofre-aberto-ms.html"):
         print(f, "atualizado" if injetar(raiz / f) else "sem mudança")
+    print("mapa-site.json", "atualizado" if gerar_json(raiz) else "sem mudança")
+    a, i, s = sincronizar(raiz)
+    print(f"mapa sincronizado: {a} páginas atualizadas, {i} já iguais, {s} sem mapa")
