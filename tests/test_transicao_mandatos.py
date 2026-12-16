@@ -188,6 +188,22 @@ check("Toma posse em 01/02/2027" in h and "PESSOA COMUM DOADORA" not in h and "P
       "item 2: página de quem entra — posse, sem nome de doador nem de fornecedor pessoa física")
 check(not re.search(r"ranking|posição|gastou|comparad|média dos", h, re.I), "item 2: página de quem entra sem ranking, comparação ou gasto")
 
+# ---------- item 3 (15/12/2026): rankings por ano e legislatura ----------
+_pess = [{"nome": "Titular A", "url": "/a/", "partido": "X", "mensal": {2027: [100.0] + [50.0] * 11}, "periodos": [("2023-02-01", "2027-01-31"), ("2027-02-01", "2031-01-31")]},
+         {"nome": "Suplente B", "url": "/b/", "partido": "Y", "mensal": {2027: [0.0] * 5 + [90.0, 90.0] + [0.0] * 5}, "periodos": [("2027-06-01", "2027-07-31")]},
+         {"nome": "Saiu C", "url": "/c/", "partido": "Z", "mensal": {2027: [300.0] + [0.0] * 11}, "periodos": [("2023-02-01", "2027-01-31")]}]
+lr = tm.linhas_ranking("federal", _pess, 2027)
+check([(x["nome"], x["legislatura"][:3], x["meses"], x["total"]) for x in lr] ==
+      [("Titular A", "58ª", 11, 550.0), ("Saiu C", "57ª", 1, 300.0), ("Suplente B", "58ª", 2, 180.0), ("Titular A", "57ª", 1, 100.0)],
+      f"item 3: linhas por pessoa e legislatura, meses de exercício pelo período, ordem pelo total ({[(x['nome'], x['legislatura'][:3], x['meses'], x['total']) for x in lr]})")
+check(abs(lr[0]["media"] - 50.0) < 0.01 and abs(lr[2]["media"] - 90.0) < 0.01, "item 3: média por mês = total ÷ meses de exercício")
+hb = tm.bloco_ranking("federal", _pess, [2027], 12, "CEAP", _esc, _brl)
+check("Total da casa: R$ 1,130.00" in hb and "57ª (2023–2027): R$ 400.00" in hb and "58ª (2027–2031): R$ 730.00" in hb,
+      "item 3: total da casa = soma de todos que exerceram, com a quebra por legislatura")
+check("(exerceu 2 meses)" in hb and "(exerceu 1 mês)" in hb and hb.count("(exerceu") == 3, "item 3: marca 'exerceu N meses' só para quem tem menos de 3 meses")
+check("ordRank(this,'total')" in hb and "ordRank(this,'media')" in hb and "data-media=" in hb, "item 3: opção de ordenar pela média (padrão: total)")
+check(tm.legislatura("vereador", "2026-05-01") == "mandato 2025–2028", "item 3: vereadores com o mandato municipal (1º de janeiro)")
+
 for m in oks:
     print("✓", m)
 for m in erros:

@@ -869,9 +869,24 @@ def indice(grupo, lst):
     corpo = f"""<p class="breadcrumb"><a href="/">Início</a> / {e(g['plural'])}</p>
 <article><h1>{e(g['plural'])}</h1>
 <p class="cargo" style="margin-bottom:18px">Gastos de {e(g['cota'])} em {ANO} — clique num nome para ver as notas fiscais, os fornecedores e a evolução mês a mês.</p>
-{quanto_ganha(grupo)}{corpo_lista}</article>
+{quanto_ganha(grupo)}{_ranking_legislatura(grupo, lst)}{corpo_lista}</article>
 """
     return cabecalho(titulo, desc, url, None, jsonld, tipo="website") + corpo + RODAPE
+
+
+def _ranking_legislatura(grupo, lst):
+    """Item 3 da transição de mandatos (15/12/2026): ranking dos parlamentares de MS por ano e legislatura."""
+    ms = [p for p in lst if p.get("ms")]
+    pessoas = []
+    for p in ms:
+        mand = _mandatos_de(p) or []
+        pessoas.append({"nome": p["nome"], "url": p["url"], "partido": p.get("partido"), "mensal": _gastos_por_ano(p),
+                        "periodos": [(m.get("inicio"), m.get("fim")) for m in mand if m.get("inicio")] or None})
+    anos = sorted({a for x in pessoas for a in x["mensal"]})
+    if not anos:
+        return ""
+    mes = int((carregar("evolucao_mensal.json") or {}).get("mesAtual") or 12)
+    return tm.bloco_ranking(grupo, pessoas, anos, mes, GRUPOS[grupo]["cota"], e, brl)
 
 
 OUTROS_ESTADOS = ROOT / "config" / "deputados_federais_outros_estados.json"

@@ -37,6 +37,9 @@ def tokens(t):
 def legislatura(grupo, d):
     """Legislatura de uma data: federal (Câmara e Senado) 57ª = 01/02/2023–31/01/2027; ALEMS 12ª no mesmo período."""
     d = d if isinstance(d, date) else date.fromisoformat(str(d)[:10])
+    if grupo == "vereador":  # câmara municipal: mandato de 1º de janeiro, 4 anos (2025–2028)
+        ini = 2025 + 4 * ((d.year - 2025) // 4)
+        return f"mandato {ini}–{ini + 3}"
     off = ((d.year - 2023) * 12 + d.month - 2) // 48
     ini = 2023 + 4 * off
     n = (12 if grupo == "estadual" else 57) + off
@@ -157,3 +160,76 @@ salário entram aqui depois da posse, quando a casa passa a publicar os dados do
 <a href="/{g['pasta']}/">{e(g['plural'].lower())}</a>.</p>
 </article>
 """
+
+
+# ─────────── item 3 (15/12/2026): totais e rankings por ano e por legislatura ───────────
+def em_exercicio(periodos, ano, mes):
+    """O mês (ano, mes) cruza algum período (inicio, fim ISO) de exercício?"""
+    ini_m, fim_m = f"{ano}-{mes:02d}-01", f"{ano}-{mes:02d}-31"
+    return any((a or "0000") <= fim_m and (b or "9999") >= ini_m for a, b in periodos)
+
+
+def linhas_ranking(grupo, pessoas, ano, ultimo_mes=12):
+    """pessoas: [{nome, url, partido, mensal: {ano: [12]}, periodos: [(ini, fim)] ou None}] →
+    [{nome, url, partido, legislatura, total, meses, media}] — uma linha por pessoa e legislatura em que exerceu no ano.
+    Meses de exercício: meses do período de mandato (fonte da casa); sem período conhecido, meses com gasto."""
+    out = []
+    for p in pessoas:
+        m = (p.get("mensal") or {}).get(ano)
+        if not m or not any(m):
+            continue
+        seg = {}
+        for i in range(min(12, ultimo_mes)):
+            mes = i + 1
+            leg = legislatura(grupo, date(ano, mes, 1))
+            exerceu = em_exercicio(p["periodos"], ano, mes) if p.get("periodos") else bool(m[i])
+            s = seg.setdefault(leg, {"total": 0.0, "meses": 0})
+            s["total"] += m[i] or 0
+            s["meses"] += 1 if exerceu else 0
+        for leg, s in seg.items():
+            if s["total"] or s["meses"]:
+                meses = max(s["meses"], 1 if s["total"] else 0)
+                out.append({**{k: p.get(k) for k in ("nome", "url", "partido")}, "legislatura": leg, "total": round(s["total"], 2),
+                            "meses": meses, "media": round(s["total"] / meses, 2) if meses else 0.0})
+    return sorted(out, key=lambda x: -x["total"])
+
+
+JS_ORDENAR = ("<script>function ordRank(b,c){var t=b.closest('section').querySelector('tbody');var r=[].slice.call(t.rows);"
+              "r.sort(function(x,y){return y.dataset[c]-x.dataset[c]});r.forEach(function(x,i){x.cells[0].textContent=i+1;t.appendChild(x)});"
+              "[].forEach.call(b.parentNode.querySelectorAll('button'),function(z){z.setAttribute('aria-pressed',z===b)})}</script>")
+
+
+def bloco_ranking(grupo, pessoas, anos, ultimo_mes, cota, e, brl):
+    """Ranking por ano (mais recente primeiro), com legislatura, total, meses de exercício e média por mês lado a lado."""
+    if not pessoas:
+        return ""
+    html = ["<h2 id='ranking'>Ranking por ano e legislatura</h2><p>Total, meses de exercício e média por mês lado a lado. "
+            "Quem exerceu menos de 3 meses aparece com a marca \"exerceu N meses\" ao lado da média, porque a média de poucos meses "
+            "não se compara com a de quem exerceu o ano inteiro. O total da casa soma todos que exerceram no ano."
+            + (" Vereadores: a Câmara não publica o período de exercício, então os meses são os meses com verba declarada." if grupo == "vereador" else "")
+            + "</p>"]
+    for ano in sorted(anos, reverse=True):
+        lin = linhas_ranking(grupo, pessoas, ano, ultimo_mes if ano == max(anos) else 12)
+        if not lin:
+            continue
+        por_leg = {}
+        for x in lin:
+            por_leg[x["legislatura"]] = por_leg.get(x["legislatura"], 0) + x["total"]
+        quebra = " · ".join(f"{e(k)}: {brl(v)}" for k, v in sorted(por_leg.items()))
+        def linha(i, x):
+            nome = f"<a href='{x['url']}'>{e(x['nome'])}</a>" if x.get("url") else e(x["nome"])
+            marca = f" <small>(exerceu {x['meses']} {'mês' if x['meses'] == 1 else 'meses'})</small>" if x["meses"] < 3 else ""
+            return (f"<tr data-total='{x['total']}' data-media='{x['media']}'><td class='num'>{i + 1}</td>"
+                    f"<td>{nome}<small style='display:block;opacity:.7'>{e(x.get('partido') or '')}</small></td><td>{e(x['legislatura'])}</td>"
+                    f"<td class='num'>{brl(x['total'])}</td><td class='num'>{x['meses']}</td><td class='num'>{brl(x['media'])}{marca}</td></tr>")
+        corpo = "".join(linha(i, x) for i, x in enumerate(lin))
+        html.append(f"<section class='rank-ano'><h3>{ano}{' (até o mês atual)' if ano == max(anos) else ''}</h3>"
+                    f"<p><strong>Total da casa: {brl(sum(por_leg.values()))}</strong> ({len({x['nome'] for x in lin})} parlamentares que exerceram). "
+                    f"Por legislatura: {quebra}.</p>"
+                    "<div class='rank-ord'>Ordenar por: <button type='button' aria-pressed='true' onclick=\"ordRank(this,'total')\">total</button> "
+                    "<button type='button' aria-pressed='false' onclick=\"ordRank(this,'media')\">média por mês</button></div>"
+                    f"<div class='tabela-wrap'><table><thead><tr><th class='num'>#</th><th>Nome</th><th>Legislatura</th><th class='num'>Total ({e(cota)})</th>"
+                    f"<th class='num'>Meses de exercício</th><th class='num'>Média por mês</th></tr></thead><tbody>{corpo}</tbody></table></div></section>")
+    return "".join(html) + JS_ORDENAR + ("<style>.rank-ord{margin:6px 0 10px;font-size:.85rem}.rank-ord button{border:1px solid var(--border,#444);"
+                                        "background:transparent;color:inherit;border-radius:8px;padding:3px 10px;cursor:pointer}"
+                                        ".rank-ord button[aria-pressed=true]{background:#199e70;color:#fff;border-color:#199e70}</style>")
