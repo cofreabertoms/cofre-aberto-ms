@@ -23349,6 +23349,43 @@
      "pagoMotivo": "Não verificado: a fonte oficial localizada não informa empenho, liquidação ou pagamento desta emenda em 2026."
     }
    ]
+  },
+  {
+   "cidade": "Aral Moreira",
+   "slug": "aral-moreira",
+   "ibge": "5001243",
+   "status": "parcial",
+   "cota": null,
+   "nota": "Anexo único da LOA 2026 traz só 2 emendas impositivas (R$ 543.000,00), sem autor por emenda; cota por vereador não informada na fonte. Parcial e sem rateio: não se atribui autor nem se divide o valor entre vereadores. Divergência de numeração visível: o ato republicado cita Lei nº 952/2025 e a busca oficial também registra Lei nº 963, de 22/12/2025, como a LOA 2026 de Aral Moreira. Pago não verificado.",
+   "fonte": "https://diario.deodapolis.ms.gov.br/ato/8632/pdf (Lei nº 952/2025, Anexo Único – Emendas Impositivas à LOA 2026, emenda modificativa 003/2025, Diário edição 2058 de 29/12/2025)",
+   "itens": [
+    {
+     "numero": "001/2025",
+     "vereador": "Não informado na fonte oficial",
+     "entidade": "Fundo Municipal de Saúde",
+     "texto": "Aquisição de uma ambulância semi-UTI (função 10.302, elemento 4.4.90.52 – equipamentos e material permanente)",
+     "valor": 400000.0,
+     "area": "Saúde",
+     "saude": true,
+     "fonte": "https://diario.deodapolis.ms.gov.br/ato/8632/pdf (Lei nº 952/2025, Anexo Único – Emendas Impositivas à LOA 2026, emenda modificativa 003/2025, Diário edição 2058 de 29/12/2025)",
+     "ano": 2026,
+     "pago": null,
+     "pagoMotivo": "Não verificado: a fonte oficial localizada não informa empenho, liquidação ou pagamento desta emenda em 2026."
+    },
+    {
+     "numero": "002/2025",
+     "vereador": "Não informado na fonte oficial",
+     "entidade": "Secretaria Municipal de Infraestrutura",
+     "texto": "Reforma da quadra de esportes do Distrito de Rio Verde do Sul (função 15.451, elemento 4.4.90.51 – obras e instalações)",
+     "valor": 143000.0,
+     "area": "Esporte e infraestrutura",
+     "saude": false,
+     "fonte": "https://diario.deodapolis.ms.gov.br/ato/8632/pdf (Lei nº 952/2025, Anexo Único – Emendas Impositivas à LOA 2026, emenda modificativa 003/2025, Diário edição 2058 de 29/12/2025)",
+     "ano": 2026,
+     "pago": null,
+     "pagoMotivo": "Não verificado: a fonte oficial localizada não informa empenho, liquidação ou pagamento desta emenda em 2026."
+    }
+   ]
   }
  ],
  "triagem": {
@@ -24008,12 +24045,12 @@
    {
     "artigo": null,
     "cidade": "Aral Moreira",
-    "classe": "fonte_dificil",
+    "classe": "coletado_parcial",
     "desde": null,
-    "fonteAnexo": "diário/LOA 2026 (anexo único de emendas)",
+    "fonteAnexo": "https://diario.deodapolis.ms.gov.br/ato/8632/pdf (Lei nº 952/2025, Anexo Único – Emendas Impositivas à LOA 2026, emenda modificativa 003/2025, Diário edição 2058 de 29/12/2025)",
     "fonteUrl": "https://diario.deodapolis.ms.gov.br/ato/8632/pdf",
     "ibge": 5001243,
-    "nota": "LOA 2026 traz anexo único de emendas impositivas com objeto e valor (ex.: ambulância semi-UTI R$ 400 mil; quadra Rio Verde do Sul R$ 143 mil), mas autor por emenda não confirmado e PDF hospedado em diário de outro município; artigo/% da Lei Orgânica não localizados.",
+    "nota": "Anexo único da LOA 2026 traz só 2 emendas impositivas (R$ 543.000,00), sem autor por emenda; cota por vereador não informada na fonte. Parcial e sem rateio: não se atribui autor nem se divide o valor entre vereadores. Divergência de numeração visível: o ato republicado cita Lei nº 952/2025 e a busca oficial também registra Lei nº 963, de 22/12/2025, como a LOA 2026 de Aral Moreira. Pago não verificado.",
     "regra": null,
     "saudePct": null,
     "populacao2024": 11085
