@@ -19230,6 +19230,16 @@
    "nota": "Não verificado: cota localizada apenas em fonte não oficial na triagem anterior; anexo/relação 2026 autor→entidade→valor não fechado em fonte oficial, nenhum item incluído e cota não registrada.",
    "fonte": "Cota apenas em fonte não oficial, conforme triagem anterior; anexo oficial 2026 não localizado",
    "itens": []
+  },
+  {
+   "cidade": "Aparecida do Taboado",
+   "slug": "aparecida-do-taboado",
+   "ibge": 5001003,
+   "status": "nao_verificado",
+   "cota": null,
+   "nota": "Não verificado: seção oficial de emendas vazia na triagem anterior; relação 2026 autor→entidade→valor não localizada, nenhum item incluído.",
+   "fonte": "Seção oficial de emendas vazia, conforme triagem anterior; relação 2026 não localizada",
+   "itens": []
   }
  ],
  "triagem": {
@@ -19460,12 +19470,12 @@
    {
     "artigo": null,
     "cidade": "Aparecida do Taboado",
-    "classe": "fonte_dificil",
+    "classe": "nao_verificado",
     "desde": "2017",
-    "fonteAnexo": "portal da Prefeitura (seção Emendas do Poder Legislativo)",
+    "fonteAnexo": "Seção oficial de emendas vazia, conforme triagem anterior; relação 2026 não localizada",
     "fonteUrl": "https://www.aparecidadotaboado.ms.gov.br/emendas-do-poder-legislativo-municipal",
     "ibge": "5001003",
-    "nota": "Prefeitura informa orçamento impositivo aprovado na Câmara em 2017. Seção do portal afirma disponibilizar as emendas, mas a extração não mostrou lista/documentos de 2026. Artigo da LOM e % saúde não confirmados.",
+    "nota": "Não verificado: seção oficial de emendas vazia na triagem anterior; relação 2026 autor→entidade→valor não localizada, nenhum item incluído.",
     "regra": "Individuais até 2% da RCL e bancada até 1% da RCL, nos moldes da Lei Orgânica (LOA)",
     "saudePct": null,
     "populacao2024": 29446
