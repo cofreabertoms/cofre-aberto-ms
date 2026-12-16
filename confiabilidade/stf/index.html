@@ -63,7 +63,12 @@ p{font-size:.93rem;color:var(--ink-soft);line-height:1.7;margin-bottom:12px;max-
 .bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;font-size:.82rem;color:var(--ink-soft)}
 .bar .t{height:6px;border-radius:3px;background:var(--surface-2);grid-column:1/-1;overflow:hidden}.bar .t i{display:block;height:100%;background:var(--amber);border-radius:3px}
 .bar b{color:var(--ink);font-weight:600;white-space:nowrap}
-.tabela-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+.tabela-wrap{overflow-x:auto;max-width:100%;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+/* tabela larga não pode comer coluna (foto do dono, 16/12/2026): detalhe longo da célula quebra
+   linha em vez de empurrar as colunas da direita para fora; valor continua inteiro */
+.tabela-wrap td{overflow-wrap:break-word}
+.tabela-wrap td small{white-space:normal;overflow-wrap:anywhere}
+.tabela-wrap th{white-space:normal}
 @media(max-width:640px){
 .tabela-wrap.cartoes-m{overflow:visible;border:0;background:none}
 .tabela-wrap.cartoes-m table,.tabela-wrap.cartoes-m tbody{display:block;width:100%}
@@ -126,7 +131,7 @@ dl{display:grid;grid-template-columns:minmax(150px,240px) minmax(0,1fr);gap:6px 
 <nav><a href="/"><img src="/logo.svg?v=2" alt="Cofre Aberto MS" width="147" height="44" style="display:block"/></a>
 <span style="display:flex;gap:8px"><a class="nav-cta btn-apoie" href="/apoie/" style="display:none;background:transparent;border:1px solid #f5c84299"><svg aria-hidden="true" width="14" height="13" viewBox="0 0 24 22" style="flex-shrink:0;vertical-align:-1px;margin-right:2px"><path fill="#e11d2e" d="M12 21.6 10.3 20C4.2 14.5 0 10.7 0 6.1 0 2.7 2.7 0 6.1 0c1.9 0 3.8.9 5 2.3C12.1.9 14 0 15.9 0 19.3 0 22 2.7 22 6.1c0 4.6-4.2 8.4-10.3 13.9z" transform="translate(1 0)"/></svg> Apoie</a><a class="nav-cta" href="/cofre-aberto-ms.html">Abrir o painel →</a></span></nav>
 <main class='w'><p><small><a href='/cofre-aberto-ms.html#aba=confiabilidade'>Confiabilidade dos Dados</a> › base · <a href='/cofre-aberto-ms.html#aba=confiabilidade&p=stf'>abrir no painel</a></small></p>
-<h1>STF — contracheques e despesa com pessoal</h1><p><span class='selo verde'>Conferido na fonte (abrangente)</span> <span style='font-size:1.4rem;font-weight:800;margin-left:10px'>100</span><small> / 100</small></p>
+<h1>STF — contracheques e despesa com pessoal</h1><p><span class='selo verde'>Conferido na fonte (abrangente) · na mesma fonte da coleta</span> <span style='font-size:1.4rem;font-weight:800;margin-left:10px'>100</span><small> / 100</small></p>
 <p class='lead'>conferido direto na fonte em 2026-12-16: DadosJusBr (contracheques do STF, 2026-08, ministro a ministro: base, outras verbas, descontos e líquido) e SICONFI RGF-Anexo 01 (despesa com pessoal do último quadrimestre)</p>
 <h2>Evidência que sustenta a nota</h2><dl><dt>Nível de evidência</dt><dd><b>3 · Conferência abrangente</b></dd><dt>Total de registros da base</dt><dd>—</dd><dt>Registros cobertos pela conferência</dt><dd>0 de 11 — <b>0%</b></dd><dt>Unidades conferidas</dt><dd>11 de 11 ministro-mês e quadrimestre de pessoal</dd><dt>Seleção</dt><dd>último mês de contracheque publicado e último quadrimestre do RGF</dd><dt>Resultado</dt><dd>confere · nenhuma divergência</dd><dt>Data da conferência</dt><dd>16/12/2026 01:46</dd><dt>Fonte usada</dt><dd>https://dadosjusbr.org/</dd><dt>Responsável</dt><dd>validar_fontes.py — conferência automática do robô diário (consulta própria à fonte, independente da coleta)</dd><dt>Testes internos</dt><dd>6 aprovados · 0 erros · tipos cobertos: contagem, duplicidade, estrutura, faixa, totais (5 de 5)</dd><dt>Metodologia</dt><dd>ICP 2.0 · pela metodologia 1.0 a nota era 100</dd></dl><ul><li>Reconsulta na reconsulta nas mesmas fontes da coleta (DadosJusBr e SICONFI) — confirma a leitura, não é fonte independente.</li><li>Foram conferidos na fonte os totais de todas as unidades (ministro-mês e quadrimestre de pessoal). Os registros individuais entram nesses totais, mas não foram comparados um a um; erros que se compensam dentro de uma mesma unidade não seriam detectados.</li><li>A nota considera apenas as evidências disponíveis até 16/12/2026.</li></ul>
 <h2>O que foi verificado</h2><p>Conferida em 16/12/2026 01:46 (DadosJusBr (contracheques do STF, 2026-08, ministro a ministro: base, outras verbas, descontos e líquido) e SICONFI RGF-Anexo 01 (despesa com pessoal do último quadrimestre)): resultado <b>confere</b>, 42 itens comparados.</p>
@@ -138,7 +143,7 @@ dl{display:grid;grid-template-columns:minmax(150px,240px) minmax(0,1fr);gap:6px 
 <dt>Origem (endpoint / arquivo)</dt><dd>DadosJusBr + Siconfi</dd>
 <dt>Método de coleta e processamento</dt><dd>bruto por ministro e mês</dd>
 <dt>Frequência de atualização</dt><dd>coleta a cada 1 dia(s); atraso normal de publicação da fonte: até 120 dias</dd>
-<dt>Última coleta bem-sucedida</dt><dd>16/12/2026 01:03 (última tentativa 16/12/2026 02:28)</dd>
+<dt>Última coleta bem-sucedida</dt><dd>16/12/2026 01:03 (última tentativa 16/12/2026 13:16)</dd>
 <dt>Período coberto</dt><dd>último mês publicado · dado mais recente: contracheques até 08/2026</dd>
 <dt>Registros</dt><dd>—</dd>
 <dt>Identificador do registro original</dt><dd>ministro + mês</dd>
