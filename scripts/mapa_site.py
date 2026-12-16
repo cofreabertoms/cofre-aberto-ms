@@ -34,6 +34,63 @@ GRUPOS = [
                                     ("Apoie", "APOIE"), ("Contato", "CONTATO")]),
 ]
 
+# Ícones do menu do painel (foto certa de 15/12/2026): o mesmo desenho ao lado de cada item
+# em TODAS as páginas. Extraídos da lateral de cofre-aberto-ms.html; item novo sem ícone aqui
+# entra com o genérico do embutido.js — o teste do menu cobra ícone para todo item do painel.
+ICONES = {
+    "Home": "<path d=\"M3 11 12 4l9 7\"/><path d=\"M5 10v10h14V10\"/>",
+    "Apoie": "<path fill=\"#e11d2e\" d=\"M12 21.6 10.3 20C4.2 14.5 0 10.7 0 6.1 0 2.7 2.7 0 6.1 0c1.9 0 3.8.9 5 2.3C12.1.9 14 0 15.9 0 19.3 0 22 2.7 22 6.1c0 4.6-4.2 8.4-10.3 13.9z\" transform=\"translate(1 0)\"/>",
+    "Panorama": "<path d=\"M4 20V10M10 20V4M16 20v-7M22 20H2\"/>",
+    "Senado MS": "<path d=\"M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6\"/>",
+    "Dep. Federais MS": "<path d=\"M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6\"/>",
+    "Dep. Estaduais MS": "<path d=\"M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6\"/>",
+    "Câmara CG": "<path d=\"M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6\"/>",
+    "Câmaras MS": "<path d=\"M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z\"/><circle cx=\"12\" cy=\"10\" r=\"2.5\"/>",
+    "Vereadores MS": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/><path d=\"M16 3.13a4 4 0 0 1 0 7.75\"/>",
+    "Todas as notas MS": "<path d=\"M5 3h14v18l-2-1.5L15 21l-2-1.5L11 21l-2-1.5L7 21l-2-1.5z\"/><path d=\"M9 8h6M9 12h6\"/>",
+    "Governo MS": "<rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"2\"/><path d=\"M8 7h8M8 11h8M8 15h5\"/>",
+    "Governo MS completo": "<rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"2\"/><path d=\"M8 7h2M8 11h2M8 15h2M14 7h2M14 11h2M14 15h2\"/>",
+    "Agências e estatais": "<path d=\"M3 21h18\"/><path d=\"M5 21V10l7-5 7 5v11\"/><path d=\"M9 21v-6h6v6\"/>",
+    "Prefeitura CG": "<rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"2\"/><path d=\"M8 7h8M8 11h8M8 15h5\"/>",
+    "Prefeitos MS": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/><path d=\"M16 3.13a4 4 0 0 1 0 7.75\"/>",
+    "Contratos CG": "<path d=\"M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z\"/><path d=\"M14 3v6h6\"/>",
+    "Arrecadação": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6v2M12 16v2\"/>",
+    "Contador da arrecadação": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 3\"/>",
+    "Emendas Parlamentares": "<path d=\"M4 12h16M14 6l6 6-6 6\"/>",
+    "Emendas Municípios": "<path d=\"M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z\"/><path d=\"M9 4v14M15 6v14\"/>",
+    "Judiciário MS": "<path d=\"M12 3v18M5 7h14M7 7l-3 7h6zM17 7l-3 7h6z\"/>",
+    "Supersalários": "<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21c0-4 3.6-7 8-7s8 3 8 7\"/>",
+    "Auditoria": "<path d=\"M9 12l2 2 4-4\"/><path d=\"M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z\"/>",
+    "Conexões": "<circle cx=\"6\" cy=\"6\" r=\"2.5\"/><circle cx=\"18\" cy=\"8\" r=\"2.5\"/><circle cx=\"10\" cy=\"18\" r=\"2.5\"/><path d=\"M8.2 7.2 15.6 7.6M7 8.3l2.2 7.4M16.6 10l-4.7 6.2\"/>",
+    "Obras atrasadas": "<path d=\"M2 20h20M4 20V9l5-3v14M13 20V4l7 4v12\"/>",
+    "Shows": "<path d=\"M9 18V5l11-2v13\"/><circle cx=\"6.5\" cy=\"18\" r=\"2.5\"/><circle cx=\"17.5\" cy=\"16\" r=\"2.5\"/>",
+    "Aluguéis": "<circle cx=\"8\" cy=\"15\" r=\"4\"/><path d=\"m11 12 9-9M17 6l3 3M14 9l2 2\"/>",
+    "Publicidade": "<path d=\"M3 11v2a1 1 0 0 0 1 1h3l6 4V6L7 10H4a1 1 0 0 0-1 1z\"/><path d=\"M17 9a4 4 0 0 1 0 6\"/>",
+    "ONGs e entidades": "<circle cx=\"9\" cy=\"8\" r=\"3.5\"/><path d=\"M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6\"/><path d=\"M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.5c1.8.8 3 2.7 3 5.5\"/>",
+    "Votos e projetos": "<rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"2\"/><path d=\"m8 12 3 3 5-6\"/>",
+    "Eleições e patrimônio": "<path d=\"M4 10h16v10H4z\"/><path d=\"M8 10V4h8v6M10 7h4\"/>",
+    "Evolução": "<path d=\"M3 17l6-6 4 4 8-8\"/><path d=\"M15 7h6v6\"/>",
+    "Fiscalização do interior": "<path d=\"M8 6h13M8 12h13M8 18h13M3.5 6h.5M3.5 12h.5M3.5 18h.5\"/>",
+    "Alertas de contratos": "<path d=\"M12 3 2 20h20z\"/><path d=\"M12 10v4M12 17.5v.5\"/>",
+    "Planos de compras": "<path d=\"M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z\"/><path d=\"M14 3v6h6M9 13h6M9 17h6\"/>",
+    "Gastos por tema": "<path d=\"M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z\"/>",
+    "Advocacia e consultoria": "<path d=\"M12 3v18M5 7h14M7 7l-3 7h6zM17 7l-3 7h6zM8 21h8\"/>",
+    "Ranking das cidades": "<path d=\"M4 20V10M10 20V4M16 20v-7M22 20H2\"/>",
+    "Receita dos municípios": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v10M15 9.5c-.6-1-1.7-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 4 0 1.3-1.3 2.3-3 2.3-1.3 0-2.4-.6-3-1.6\"/>",
+    "Termômetro": "<path d=\"M10 4a2 2 0 0 1 4 0v9.3a4.5 4.5 0 1 1-4 0z\"/><path d=\"M12 9v7\"/>",
+    "Presidência": "<path d=\"M5 21V4\"/><path d=\"M5 4h11l-2 4 2 4H5\"/>",
+    "STF": "<path d=\"M3 21h18M4 10h16M12 3l8 5H4z\"/><path d=\"M6 10v8M10 10v8M14 10v8M18 10v8\"/>",
+    "Cartão do presidente": "<rect x=\"3\" y=\"6\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M3 10h18M7 15h4\"/>",
+    "Salário do STF": "<path d=\"M12 3v18M5 7h14M7 7l-3 7h6zM17 7l-3 7h6zM8 21h8\"/>",
+    "Boletim semanal": "<path d=\"M4 5h13v14H6a2 2 0 0 1-2-2z\"/><path d=\"M17 8h3v9a2 2 0 0 1-2 2M8 9h5M8 13h5\"/>",
+    "Empresas": "<rect x=\"3\" y=\"7\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M8 7V5a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M3 13h18\"/>",
+    "Órgãos": "<path d=\"M4 21V6l8-3 8 3v15\"/><path d=\"M9 9h1M14 9h1M9 13h1M14 13h1M10 21v-4h4v4\"/>",
+    "Perguntas": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M9.5 9.5A2.5 2.5 0 1 1 12 12v1M12 16.5v.5\"/>",
+    "Sobre": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 11v5M12 8h.01\"/>",
+    "Metodologia e dados": "<path d=\"M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z\"/><path d=\"M8 7h7\"/>",
+    "Confiabilidade dos Dados": "<path d=\"M12 3l2.4 1.6 2.9-.2 1 2.7 2.3 1.8-.9 2.7.9 2.7-2.3 1.8-1 2.7-2.9-.2L12 21l-2.4-1.6-2.9.2-1-2.7-2.3-1.8.9-2.7-.9-2.7 2.3-1.8 1-2.7 2.9.2z\"/><path d=\"m9 12 2 2 4-4\"/>"
+}
+
 # Rodapé: a troca de layout segue a largura do próprio rodapé (container query), não a da tela — nas páginas
 # estáticas o conteúdo tem ~850 px mesmo em tela larga. Até 960 px de rodapé: colunas de jornal (3; 2 até 520 px),
 # sem buracos entre grupos de alturas diferentes; acima: 8 colunas iguais, uma por grupo (GRUPOS).
@@ -111,23 +168,24 @@ def sincronizar(raiz):
 
 
 def dados_json():
-    """Grupos da aba lateral no formato do mapa-site.json (o que o embutido.js consome).
+    """Menu lateral no formato do mapa-site.json (o que o embutido.js consome).
 
-    Mesmo recorte que a lateral sempre teve a partir do rodapé: "Contato" fica fora (no rodapé é um
-    <details> com o WhatsApp, nunca entrou na lateral) e "Apoie" vai marcado, para o embutido.js só
-    mostrar quando o interruptor de apoie-config.js estiver ligado."""
+    Idêntico ao menu do painel (15/12/2026, foto certa de Fabricio): topo com
+    Home, Apoie (coração, caixa dourada; só aparece com o interruptor de
+    apoie-config.js ligado) e Panorama, título "Mato Grosso do Sul", grupos
+    coloridos e ícone ao lado de cada item. O rodapé (MAPA_HTML) mantém o
+    recorte maior (Início, Painel, Imprensa, Termos, Privacidade, Contato);
+    na lateral valem só os itens do painel."""
+    topo = [["Home", "/", ICONES["Home"]],
+            ["Apoie", "/apoie/", ICONES["Apoie"], "apoie"],
+            ["Panorama", P + "panorama", ICONES["Panorama"]]]
+    fora_da_lateral = {"CONTATO", "APOIE", "/", "/cofre-aberto-ms.html",
+                       "/press.html", "/termos/", "/privacidade/"}
     grupos = []
     for titulo, cor, itens in GRUPOS:
-        lista = []
-        for n, u in itens:
-            if u == "CONTATO":
-                continue
-            if u == "APOIE":
-                lista.append([n, "/apoie/", "apoie"])
-            else:
-                lista.append([n, u])
+        lista = [[n, u, ICONES.get(n, "")] for n, u in itens if u not in fora_da_lateral]
         grupos.append({"titulo": titulo, "cor": cor, "itens": lista})
-    return {"grupos": grupos}
+    return {"topo": topo, "grupos": grupos}
 
 
 def gerar_json(raiz):
