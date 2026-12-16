@@ -95,4 +95,20 @@ check(gi.mesma_fonte("reconsulta na mesma fonte (PNCP) — confirma a leitura", 
       and not gi.mesma_fonte("DivulgaCand do TSE: outro serviço do mesmo órgão", "verificado"),
       "selo com 'na mesma fonte da coleta' só onde a conferência é reconsulta na mesma fonte")
 
+# 16/12/2026: emendas em rodízio — a nunca tentada nos últimos 30 dias vem antes da tentada há mais tempo
+import json as _json, tempfile as _tf, pathlib as _pl  # noqa: E402
+_d = _pl.Path(_tf.mkdtemp())
+_hoje = vf._hoje_cg()
+with open(_d / "icp_verificacoes.jsonl", "w", encoding="utf-8") as _fh:
+    for _em, _ids in ((str(_hoje - __import__("datetime").timedelta(days=40)), ["E0|1|01/2026"]),
+                      (str(_hoje - __import__("datetime").timedelta(days=5)), ["E1|1|01/2026"]),
+                      (str(_hoje - __import__("datetime").timedelta(days=1)), ["E2|1|01/2026"])):
+        _fh.write(_json.dumps({"base": "emendas", "em": _em + "T01:00:00", "idsConferidos": _ids}) + "\n")
+_orig_dados, vf.DADOS = vf.DADOS, _d
+_u = vf._ultima_tentativa_emendas()
+vf.DADOS = _orig_dados
+_ordem = sorted(["E2", "E1", "E0", "E3"], key=lambda e: (_u.get(e, ""), e))
+check("E0" not in _u and _ordem[:2] == ["E0", "E3"] and _ordem[-1] == "E2",
+      "emendas: rodízio põe primeiro as nunca tentadas em 30 dias e por último a tentada mais recentemente")
+
 sys.exit(1 if erros else 0)
