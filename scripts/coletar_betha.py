@@ -376,8 +376,10 @@ def folha_prefeitura(b, cs, entidade, ant, avisos, nao_verificado):
                     cid = c["id"]
     qa = quadro_ativo(b, cs, avisos)
     if not cid:
-        nao_verificado["folha"] = ("não verificado: o portal não tem consulta de servidores e "
-                                   "remunerações nem folha de pagamento mensal"
+        hoje = _agora_local_cg().strftime("%d/%m/%Y")
+        nao_verificado["folha"] = (f"não verificado: em {hoje} o portal de transparência estava no ar, "
+                                   "mas não tem consulta de servidores e remunerações nem folha de "
+                                   "pagamento mensal no menu"
                                    + ("; o quadro ativo com a remuneração contratual está publicado "
                                       "à parte e não é a folha do mês" if qa else ""))
         folha = {"porMes": {}, "mesesSemPublicacao": [], "prefeitoVice": {}}
