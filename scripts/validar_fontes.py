@@ -2015,7 +2015,7 @@ def v_camara_cg():
         r["nota"] = "fonte inacessível a partir do robô"
         return r
     chaves = list(registros[0].keys())
-    campo_lot = next((c for c in chaves if any(x in c.upper() for x in ("LOTA", "SETOR", "LOCAL", "DEPARTAMENTO", "SECRETARIA"))), None)
+    campo_lot = next((c for c in chaves if any(x in c.upper() for x in ("LOTA", "SETOR", "LOCAL", "DIVISAO", "DEPARTAMENTO", "SECRETARIA", "UNIDADE", "ORGAO", "CENTRO"))), None)
     campo_val = next((c for c in chaves if "PROVENTO" in c.upper()), None) or next((c for c in chaves if "BRUTO" in c.upper()), None)
     norm_lot = lambda t: re.sub(r"[^A-Z0-9 ]", "", cv._sem_acento(t)).strip()
     por_lotacao = {norm_lot(v["nome"]): v["nome"] for v in vers}

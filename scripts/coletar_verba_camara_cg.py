@@ -1195,7 +1195,7 @@ def baixar_folha_servidores():
                 # coleta parava mantendo o dado anterior. Só aceita folha com lotação e proventos;
                 # sem isso, tenta o outro parâmetro e o mês anterior (folha fechada).
                 chaves = list(dados[0].keys())
-                tem_lot = any(any(x in c.upper() for x in ("LOTA", "SETOR", "LOCAL", "DEPARTAMENTO", "SECRETARIA", "UNIDADE", "ORGAO", "CENTRO")) for c in chaves)
+                tem_lot = any(any(x in c.upper() for x in ("LOTA", "SETOR", "LOCAL", "DIVISAO", "DEPARTAMENTO", "SECRETARIA", "UNIDADE", "ORGAO", "CENTRO")) for c in chaves)
                 tem_val = any("PROVENTO" in c.upper() or "BRUTO" in c.upper() for c in chaves)
                 if tem_lot and tem_val:
                     return dados, mes, ano
@@ -1210,7 +1210,7 @@ def coletar_pessoal_gabinetes():
         return
     chaves = list(registros[0].keys())
     log(f" {len(registros)} registros na folha {mes:02d}/{ano}; campos: {chaves}")
-    campo_lot = next((c for c in chaves if any(x in c.upper() for x in ("LOTA", "SETOR", "LOCAL", "DEPARTAMENTO", "SECRETARIA", "UNIDADE", "ORGAO", "CENTRO"))), None)
+    campo_lot = next((c for c in chaves if any(x in c.upper() for x in ("LOTA", "SETOR", "LOCAL", "DIVISAO", "DEPARTAMENTO", "SECRETARIA", "UNIDADE", "ORGAO", "CENTRO"))), None)
     campo_val = next((c for c in chaves if "PROVENTO" in c.upper()), None) or next((c for c in chaves if "BRUTO" in c.upper()), None)
     if not campo_lot or not campo_val:
         log(f" ⚠️ Sem campo de lotação/proventos reconhecível (lotação={campo_lot}, valor={campo_val}) — mantendo dados anteriores")
@@ -1244,7 +1244,7 @@ def coletar_pessoal_gabinetes():
         log(f" maiores salários da Câmara ({mes:02d}/{ano}): {[(x['nome'], x['bruto']) for x in lst[:3]]}")
     except Exception as e:
         log(f" ⚠️ maiores salários: {e}")
-    # No Fiorilli da CG a lotação (LOCALDETRABALHO) de cada servidor de gabinete
+    # No Fiorilli da CG a lotação (LOCALDETRABALHO; DIVISAO desde a folha de 11/2026) de cada servidor de gabinete
     # é o próprio nome parlamentar do vereador ("PAPY", "DR. VICTOR ROCHA"...);
     # a equipe da Mesa fica em "PRESIDÊNCIA".
     norm = lambda t: re.sub(r"[^A-Z0-9 ]", "", _sem_acento(t)).strip()
