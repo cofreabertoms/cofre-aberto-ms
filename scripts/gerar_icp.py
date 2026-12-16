@@ -561,7 +561,7 @@ def main():
                            "niveis": met.NOME_NIVEL, "confianca": met.CONFIANCA, "categoriasTeste": list(met.CATEGORIAS_TESTE),
                            "anterior": {"versao": "1.0", "nota": geral_v1, "formula": "média das dimensões avaliadas (mín. 4); tetos: divergência 40, falha 50, revisão 70, sem conferência 80; bases com menos de 4 dimensões fora da média"}},
            "aviso": f"A nota considera apenas as evidências disponíveis até {AGORA:%d/%m/%Y}.",
-           "serieHistorica": serie_historica(geral, AGORA.strftime("%Y-%m-%dT%H:%M:%S")),
+           "serieHistorica": serie_historica(geral, AGORA.strftime("%Y-%m-%dT%H:%M:%S"), len(bases)),
            "indicadores": ind, "criticos": [{"id": b["id"], "nome": b["nome"], "status": b["statusRotulo"], "motivo": b["alerta"], "nota": b["nota"]} for b in criticos],
            "status": {k: {"rotulo": v[0], "cor": v[1]} for k, v in STATUS.items()}, "bases": bases,
            "verificacoesRecentes": sorted(hist_ver, key=lambda h: h["em"])[-25:][::-1],
@@ -709,7 +709,7 @@ def cobertura_camaras():
             "foraDoAr": sorted(n for n, s_ in situ.items() if s_ == "fora_do_ar")}
 
 
-def serie_historica(nota_atual=None, em_atual=None):
+def serie_historica(nota_atual=None, em_atual=None, n_bases=None):
     """Nota geral de cada geração registrada em icp_notas_historico.jsonl, recalculada só com as bases que o ICP tem hoje
     (as notas por base são as registradas; os pesos de importância, os atuais). O arquivo bruto não muda (só acrescenta).
     Uma base que voltou (VOLTA) só entra nas gerações a partir da data da volta."""
@@ -723,7 +723,7 @@ def serie_historica(nota_atual=None, em_atual=None):
     # a geração atual entra na série mesmo quando o histórico ainda não a registrou
     # (recálculo pós-conferência da mesma coleta não acrescenta linha no .jsonl)
     if nota_atual is not None and (not out or out[-1]["nota"] != nota_atual):
-        out.append({"em": em_atual, "metodologia": met.VERSAO, "nota": nota_atual, "bases": len(EXTRA)})
+        out.append({"em": em_atual, "metodologia": met.VERSAO, "nota": nota_atual, "bases": n_bases if n_bases is not None else len(EXTRA)})  # bases calculadas, não definidas (16/12/2026)
     return out
 
 

@@ -1191,7 +1191,15 @@ def baixar_folha_servidores():
                 log(f"   folha {mes:02d}/{ano} ({param.split('=')[0]}): {e}")
                 continue
             if isinstance(dados, list) and dados:
-                return dados, mes, ano
+                # 16/12/2026 (erro nosso): o mês corrente pode voltar sem o campo de lotação e a
+                # coleta parava mantendo o dado anterior. Só aceita folha com lotação e proventos;
+                # sem isso, tenta o outro parâmetro e o mês anterior (folha fechada).
+                chaves = list(dados[0].keys())
+                tem_lot = any(any(x in c.upper() for x in ("LOTA", "SETOR", "LOCAL", "DEPARTAMENTO", "SECRETARIA", "UNIDADE", "ORGAO", "CENTRO")) for c in chaves)
+                tem_val = any("PROVENTO" in c.upper() or "BRUTO" in c.upper() for c in chaves)
+                if tem_lot and tem_val:
+                    return dados, mes, ano
+                log(f"   folha {mes:02d}/{ano}: sem campo de lotação/proventos (campos: {chaves}) — tentando mês anterior")
     return None, None, None
 
 def coletar_pessoal_gabinetes():
@@ -1202,7 +1210,7 @@ def coletar_pessoal_gabinetes():
         return
     chaves = list(registros[0].keys())
     log(f" {len(registros)} registros na folha {mes:02d}/{ano}; campos: {chaves}")
-    campo_lot = next((c for c in chaves if any(x in c.upper() for x in ("LOTA", "SETOR", "LOCAL", "DEPARTAMENTO", "SECRETARIA"))), None)
+    campo_lot = next((c for c in chaves if any(x in c.upper() for x in ("LOTA", "SETOR", "LOCAL", "DEPARTAMENTO", "SECRETARIA", "UNIDADE", "ORGAO", "CENTRO"))), None)
     campo_val = next((c for c in chaves if "PROVENTO" in c.upper()), None) or next((c for c in chaves if "BRUTO" in c.upper()), None)
     if not campo_lot or not campo_val:
         log(f" ⚠️ Sem campo de lotação/proventos reconhecível (lotação={campo_lot}, valor={campo_val}) — mantendo dados anteriores")

@@ -176,6 +176,8 @@ jobs:
         run: python3 tests/test_conferidores.py
       - name: ICP — conferidores novos STF/Prefeitura CG/Câmara CG e PNCP exato (fonte simulada)
         run: python3 tests/test_conferidores_icp.py
+      - name: ICP — bases de emendas de vereador no monitoramento e na nota
+        run: python3 tests/test_icp_bases_emendas.py
       - name: Presidência — retomada por sub-faixa e cache mês+ETag (fonte simulada, sem rede)
         run: pip install -q requests && python3 tests/test_presidencia_leitura.py
       - name: Conferência de Supersalários — campo não informado e divergência com o Anexo VIII

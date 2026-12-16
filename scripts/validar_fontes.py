@@ -1957,18 +1957,21 @@ def v_prefeitura_cg():
             itens.append((f"{k} · empenhado", 100.0, None))
             continue
         f = next((y for y in fs if abs(_num_sig(y.get("total_empenhado")) - (x.get("empenhado") or 0)) <= 1), fs[0])
-        # 16/12/2026 (decisão do dono de 16/12/2026): CNPJ ausente no site fica "não verificado", nunca "igual"
-        if not _dig(x.get("cnpj")):
+        # 16/12/2026: CNPJ ausente no site (decisão do dono) ou vazio na exportação do SIG
+        # (20 empenhos recentes de 11–15/12/2026, erro nosso) fica "não verificado", nunca
+        # "igual" nem divergência — o CNPJ do site vem da página de cada empenho.
+        if not _dig(x.get("cnpj")) or not _dig(f.get("cpf_cnpj")):
             itens.append((f"{k} · cnpj", 100.0, None))
             sem_cnpj.add(k)  # o registro não conta como conferido um a um: um campo ficou não verificado
         checks = {"empenhado": abs(_num_sig(f.get("total_empenhado")) - (x.get("empenhado") or 0)) <= 1,
-                  **({"cnpj": _dig(f.get("cpf_cnpj")) == _dig(x.get("cnpj"))} if _dig(x.get("cnpj")) else {}),
+                  **({"cnpj": _dig(f.get("cpf_cnpj")) == _dig(x.get("cnpj"))}
+                     if _dig(x.get("cnpj")) and _dig(f.get("cpf_cnpj")) else {}),
                   "data": str(f.get("dataempenho") or "")[:10] in (x.get("data") or "",)
                           or (lambda t: f"{t[6:]}-{t[3:5]}-{t[:2]}" if len(t) == 10 and t[2] == "/" else t)(
                               str(f.get("dataempenho") or "")[:10]) == (x.get("data") or "")}
         for campo, ok in checks.items():
-            itens.append((f"{k} · {campo}", 100.0, 100.0 if ok else 0.0))
-            if not ok:
+            itens.append((f"{k} · {campo}", 100.0, None if ok is None else 100.0 if ok else 0.0))
+            if ok is False:
                 ruins.add(k)
     res = resultado(itens, "SIG-Transparência da Prefeitura (reexportação das despesas do ano): empenho a empenho — "
                            "valor empenhado, CNPJ do fornecedor e data (100 = igual, 0 = diferente). Valor pago não "
