@@ -18,6 +18,7 @@ import camaras_verba as cvb
 import conferencia_pncp as cpncp  # noqa: E402  indicador PNCP × portal, à parte (13/12/2026, item 2)
 import bloco_emendas_vereadores as bev  # emendas impositivas do interior (15/12/2026)
 import caminho_dinheiro  # noqa: E402  protótipo Paranaíba + Aral Moreira (13/12/2026, item 9)
+import ranking_transparencia as rkt  # noqa: E402  ranking de transparência (aprovado pelo dono em 16/12/2026)
 
 from gerar_paginas_municipios import (CSS_EXTRA, CSS_VOLTAR, barras, carregar, chave, slug, tabela,  # noqa: E402
                                       voltar)
@@ -656,7 +657,7 @@ def pagina(nome, sl, c, d, st=None):
 <p class="breadcrumb"><a href="/">Início</a> / <a href="/camara-municipal/">Câmaras de MS</a> / {e(nome)} · <a href="/vereadores/">Ver todos os vereadores de MS</a></p>
 <article><h1>Câmara Municipal de {e(nome)}<span class="status {'ok' if tem else 'nao'}">{'dados detalhados' if tem else ('dados básicos' if _camada(sl)[0] else 'dados ainda não coletados')}</span></h1>
 <p class="cargo" style="margin-bottom:16px">{e(resumo)}</p>
-{correcao}{''.join(blocos)}
+{correcao}{rkt.bloco_html("camara", sl, esc=e)}{''.join(blocos)}
 {f'<p style="margin-top:18px"><a href="/perguntas/quanto-ganha-um-vereador-de-{sl}/">Quanto ganha um vereador de {e(nome)}? →</a></p>' if (ROOT / "perguntas" / f"quanto-ganha-um-vereador-de-{sl}" / "index.html").exists() else ''}<p style="margin-top:18px"><a href="/municipio/{sl}/">{e(nome)}: emendas parlamentares e transferências da União →</a></p>
 <div class="acoes" style="margin-top:12px"><a class="btn prim" href="/cofre-aberto-ms.html#aba=camaras-ms">Câmaras MS no painel</a>
 {'<a class="btn" href="/dados/csv/camaras_interior.csv" download>Baixar planilha (CSV)</a>' if tem else ''}</div>

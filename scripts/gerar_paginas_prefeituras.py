@@ -26,6 +26,7 @@ from gerar_paginas_municipios import CSS_EXTRA, CSS_VOLTAR, barras, chave, tabel
 import faq_municipal  # noqa: E402  perguntas frequentes (11/12/2026)
 import conferencia_pncp as cpncp  # noqa: E402  indicador PNCP × portal, à parte (13/12/2026, item 2)
 import caminho_dinheiro  # noqa: E402  protótipo Paranaíba + Aral Moreira (13/12/2026, item 9)
+import ranking_transparencia as rkt  # noqa: E402  ranking de transparência (aprovado pelo dono em 16/12/2026)
 from gerar_paginas_municipios import slug as _slug_fq  # noqa: E402
 from gerar_paginas_parlamentares import (ANO, DADOS, HOJE, ROOT, RODAPE, SITE, brl, cabecalho, compacto, data_br, e,  # noqa: E402
                                          escreve_se_mudou, milhar)
@@ -541,7 +542,7 @@ def pagina(sl, d, conf, rpps, st, analises):
 <p class="breadcrumb"><a href="/">Início</a> / <a href="/prefeitura-municipal/">Prefeituras de MS</a> / {e(nome)} · <a href="/prefeitos/">Ver todos os prefeitos de MS</a></p>
 <article><h1>Prefeitura de {e(nome)}<span class="status {cls}">{txt}</span></h1>
 <p class="cargo" style="margin-bottom:16px">{e(resumo)}</p>
-{''.join(blocos)}
+{rkt.bloco_html("prefeitura", sl, esc=e)}{''.join(blocos)}
 <p style="margin-top:18px"><a href="/camara-municipal/{sl}/">Câmara Municipal de {e(nome)} →</a> · <a href="/municipio/{sl}/">emendas e transferências da União →</a></p>
 {faq_html}
 </article>"""

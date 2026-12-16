@@ -1313,6 +1313,31 @@ fetch('/dados/todas_notas_cota_ms.json').then(function(r){return r.json();}).the
 </script>"""
 
 
+def bloco_ranking_transparencia():
+    """Ranking de transparência das câmaras e prefeituras do interior (aprovado pelo dono em 16/12/2026):
+    duas posições separadas, sem nota única; explicação em 2 linhas e data dos dados."""
+    try:
+        import ranking_transparencia as rkt
+        rk = rkt.calcular()
+    except Exception:
+        return ""
+    hoje = _hoje_cg().strftime("%d/%m/%Y")
+    h = [f"<h2 id='transparencia'>Ranking de transparência</h2>"
+         f"<p><b>Itens publicados</b>: quantos itens básicos o portal publica (câmara: despesas, subsídio, contratos, vereadores e, só se paga verba a vereador, as notas dessa verba; prefeitura: despesas, diárias, folha, contratos e subsídio do prefeito e do vice), em proporção dos que se aplicam.<br>"
+         f"<b>Dados em dia</b>: há quantos dias está a despesa mais recente publicada. São duas listas separadas, sem nota única; empate divide a posição e portal fora do ar vai para o fim. Dados da coleta de {hoje}.</p>"]
+    for tipo, pasta, nome in (("camara", "camara-municipal", "Câmaras"), ("prefeitura", "prefeitura-municipal", "Prefeituras")):
+        ls = sorted(rk.get(tipo, {}).values(), key=lambda x: (x["posItens"], x["posEmDia"], x["cidade"]))
+        if not ls:
+            continue
+        h.append(f"<details><summary>{nome} do interior ({len(ls)})</summary>" + tabela(
+            ["Cidade", "#Itens publicados", "#Posição (itens)", "#Dias desde a última despesa", "#Posição (em dia)"],
+            [f"<tr><td><a href='/{pasta}/{x['slug']}/'>{e(x['cidade'])}</a></td>"
+             f"<td class='num'>{x['publicados']} de {x['aplicaveis']}</td><td class='num'>{x['posItens']}º</td>"
+             f"<td class='num'>{'fora do ar' if x['fora'] else (x['dias'] if x['dias'] is not None else 'não verificado')}</td>"
+             f"<td class='num'>{x['posEmDia']}º</td></tr>" for x in ls]) + "</details>")
+    return "".join(h)
+
+
 def tema_ranking_cidades():
     """13/12/2026 (item 13 aprovado pelo dono): ranking entre cidades por critério separado."""
     d = carregar("ranking_cidades.json")
@@ -1369,6 +1394,7 @@ def tema_ranking_cidades():
              f"<td class='num'>{brl(x['totalDiarias']) if x['totalDiarias'] is not None else 'não verificado'}</td>"
              f"<td class='num'>{brl(x['porVereador']) if x['porVereador'] is not None else 'não verificado'}</td>"
              f"<td>{data_br(x.get('coletadoEm'))}</td></tr>" for i, x in enumerate(dia)]),
+        bloco_ranking_transparencia(),
         "<h2>O que não entra no ranking</h2><p>Subsídio de vereador: 64 das 78 câmaras estão não verificadas "
         "neste critério, então rankear seria comparar o incomparável. Pago da prefeitura por habitante pelo "
         "portal: a coleta detalhada é só da entidade principal, sem os fundos, e o recorte muda por cidade — "
