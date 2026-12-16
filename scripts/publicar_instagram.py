@@ -56,7 +56,8 @@ def hoje_cg(agora=None):
 # 26/11/2026: dois posts por dia, um em cada horário (Campo Grande): 11h47 ("manhã") e 19h00 ("noite").
 # Antes das 15h é o horário da manhã; das 15h em diante, o da noite. No máximo 1 post por horário (2 por dia).
 CORTE_NOITE_H = 15
-MAX_POR_DIA = 2
+MAX_POR_DIA = 1   # 16/12/2026: o post das 19h00 foi cancelado (decisão do dono de 06/12, confirmada em 16/12) — 1 por dia
+HORARIOS_ATIVOS = {"manhã"}   # só o post das 11h47; um disparo das 19h (Worker ainda com o Cron Trigger "0 23") não publica
 CRON_HORARIO = {"47 15 * * *": "manhã", "0 23 * * *": "noite"}   # agendamentos do GitHub (reserva), em UTC
 
 
@@ -113,6 +114,8 @@ def decidir_dia(evento, hist, agora=None, cron=None):
     GitHub no mesmo horário é só reserva: encerra se o post daquele horário já saiu, e uma reserva atrasada que caia
     no outro horário não publica no lugar dele. Manual segue as regras do publicador (1 por horário, 2 por dia)."""
     t = horario(agora)
+    if evento in ("externo", "schedule") and t not in HORARIOS_ATIVOS:
+        return False, f"o post da {t} foi cancelado (decisão do dono de 06/12/2026, confirmada em 16/12/2026) — só o post das 11h47; encerrado"
     if evento == "schedule" and cron in CRON_HORARIO and CRON_HORARIO[cron] != t:
         return False, f"reserva do GitHub do horário da {CRON_HORARIO[cron]} rodou atrasada, já no horário da {t} — encerrada sem publicar"
     if evento == "schedule":
