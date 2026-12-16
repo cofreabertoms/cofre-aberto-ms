@@ -23,6 +23,9 @@ ficaram de fora depois do teste com os dados de nov/2026):
                         empresa não recebe de nenhum outro órgão que o site cobre
   capital_baixo         capital social muito baixo para o volume recebido
   gasto_acima_colegas   gasto mensal numa categoria muito acima dos colegas do mesmo cargo
+  fornecedor_concentrado maior fornecedor com 40% ou mais do valor das notas lidas do ano
+                        (senadores, federais e estaduais) ou 50% ou mais (vereadores de CG,
+                        faixa mais alta porque a verba do Ato 028 é assessoria técnica)
   socio_doador          sócio da empresa (nome + 6 dígitos do CPF) doou para a campanha do
                         parlamentar que hoje paga a empresa com a cota/verba (TSE)
   fornecedor_campanha   empresa contratada pela campanha que depois passou a receber da cota
@@ -68,7 +71,8 @@ LIM_DISPENSA, LIM_DISPENSA_OBRA = 65492.11, 130984.20  # Decreto 12.807/2025, de
 NIVEL = {"mei_acima_limite": "forte", "situacao_irregular": "forte", "socio_parlamentar": "forte",
          "socios_licitacao": "médio", "dispensa_acima_limite": "forte", "empresa_nova": "médio",
          "atividade_incompativel": "médio", "cliente_unico": "médio", "capital_baixo": "médio",
-         "gasto_acima_colegas": "médio", "socio_doador": "forte", "fornecedor_campanha": "médio",
+         "gasto_acima_colegas": "médio", "fornecedor_concentrado": "médio",
+         "socio_doador": "forte", "fornecedor_campanha": "médio",
          "servidor_socio_pagador": "forte", "servidor_socio": "médio", "endereco_comum": "médio",
          "empresa_sancionada": "forte", "sancionada_outro_ente": "médio", "socio_sancionado": "forte",
          "entidade_parlamentar": "médio",
@@ -79,6 +83,7 @@ ROTULO = {"mei_acima_limite": "MEI acima do limite de faturamento", "situacao_ir
           "dispensa_acima_limite": "Possível fracionamento de dispensa", "empresa_nova": "Empresa recém-aberta",
           "atividade_incompativel": "Atividade não combina com o serviço", "cliente_unico": "Fornecedor de um cliente só",
           "capital_baixo": "Capital social muito baixo", "gasto_acima_colegas": "Gasto muito acima dos colegas",
+          "fornecedor_concentrado": "Um fornecedor concentra a cota",
           "socio_doador": "Sócio doou para a campanha", "fornecedor_campanha": "Fornecedor da campanha pago pela cota",
           "servidor_socio_pagador": "Sócio é servidor do órgão que paga", "servidor_socio": "Sócio é servidor público",
           "endereco_comum": "Endereço ou telefone em comum",
@@ -151,6 +156,81 @@ def notas_parlamentares():
         for n in v.get("notasCeaps") or []:
             add("senador", "Senador(a)", "senadores", v, n, n.get("cnpjCpf"), n.get("doc"), n.get("categoria"))
     return out
+
+
+# Concentração de fornecedor na cota (decisão do dono, 15/12/2026): faixa por Casa sobre o
+# valor das notas lidas do ano. Vereador de CG tem faixa mais alta porque a verba do Ato 028
+# é assessoria técnica por desenho — um escritório só concentra essa parte legitimamente.
+FAIXA_CONCENTRACAO = {"vereador": 0.50}
+FAIXA_CONCENTRACAO_PADRAO = 0.40  # senadores, deputados federais e estaduais
+
+
+def faixa_concentracao(grupo):
+    return FAIXA_CONCENTRACAO.get(grupo, FAIXA_CONCENTRACAO_PADRAO)
+
+
+def concentracoes(notas):
+    """Parlamentares cujo maior fornecedor atinge a faixa da Casa.
+
+    Denominador: valor de todas as notas lidas do parlamentar no ano (inclusive as sem
+    CNPJ ou sem nome de fornecedor). Fornecedor agrupado pelo CNPJ completo; sem CNPJ,
+    pelo nome normalizado; nota sem os dois entra só no denominador. Função pura, para
+    o teste provar as faixas sem rede (tests/test_fornecedor_concentrado.py).
+    """
+    por_parl = {}
+    for n in notas:
+        d = por_parl.setdefault((n["grupo"], n["p"]),
+                                {"grupo": n["grupo"], "p": n["p"], "rotulo": n.get("rotulo"), "url": n.get("url"),
+                                 "total": 0.0, "nNotas": 0, "fornecedores": {}})
+        d["total"] += n["valor"]
+        d["nNotas"] += 1
+        d["url"] = d["url"] or n.get("url")
+        c = dig(n.get("cnpj"))
+        chave = c if len(c) == 14 else ("nome:" + norm(n.get("forn")) if norm(n.get("forn")) else None)
+        if chave is None:
+            continue
+        f = d["fornecedores"].setdefault(chave, {"chave": chave, "cnpj": c if len(c) == 14 else None,
+                                                 "valor": 0.0, "nNotas": 0, "nomes": {}})
+        f["valor"] += n["valor"]
+        f["nNotas"] += 1
+        if n.get("forn"):
+            f["nomes"][n["forn"]] = f["nomes"].get(n["forn"], 0) + 1
+    out = []
+    for d in por_parl.values():
+        if d["total"] <= 0 or not d["fornecedores"]:
+            continue
+        maior = max(d["fornecedores"].values(), key=lambda f: (f["valor"], f["chave"]))
+        participacao = maior["valor"] / d["total"]
+        faixa = faixa_concentracao(d["grupo"])
+        if participacao >= faixa:
+            out.append({"grupo": d["grupo"], "p": d["p"], "rotulo": d["rotulo"], "url": d["url"],
+                        "total": d["total"], "nNotas": d["nNotas"], "chave": maior["chave"], "cnpj": maior["cnpj"],
+                        "forn": max(maior["nomes"], key=maior["nomes"].get) if maior["nomes"] else "",
+                        "valor": maior["valor"], "nNotasForn": maior["nNotas"],
+                        "participacao": participacao, "faixa": faixa})
+    return sorted(out, key=lambda x: (x["grupo"], x["p"]))
+
+
+CASA_DE = {"senador": "senadores", "federal": "deputados federais",
+           "estadual": "deputados estaduais", "vereador": "vereadores de Campo Grande"}
+
+
+def texto_concentracao(x, nome):
+    """(título, descrição, evidências) do sinal de concentração de um parlamentar."""
+    pct = f"{x['participacao'] * 100:.1f}".replace(".", ",") + "%"
+    casa = CASA_DE.get(x["grupo"], x["grupo"])
+    ressalva = (" Ressalva: na Câmara de Campo Grande, a verba do Ato 028 é assessoria técnica por desenho — "
+                "um escritório só pode concentrar essa parte sem que isso, por si, indique problema; por isso "
+                "a faixa do vereador é mais alta (50%)." if x["grupo"] == "vereador" else "")
+    return (f"{x['p']}: {nome} concentra {pct} das notas lidas de {ANO}",
+            f"De {brl(x['total'])} em notas da cota/verba lidas de {ANO} ({x['nNotas']} notas), {brl(x['valor'])} ({pct}) "
+            f"foram para um só fornecedor, {nome} ({x['nNotasForn']} notas) — na faixa de {x['faixa']:.0%} ou mais adotada "
+            f"para {casa}. Concentrar não é proibido: passagens aéreas, advocacia e "
+            f"assessoria costumam ficar com um prestador só. O sinal marca onde a dependência de um fornecedor merece "
+            f"transparência — preço, contrato e entrega.{ressalva}",
+            [f"Total das notas lidas em {ANO}: {brl(x['total'])} ({x['nNotas']} notas)",
+             f"{nome}: {brl(x['valor'])} ({pct}, {x['nNotasForn']} notas)",
+             f"Faixa do sinal para {casa}: {x['faixa']:.0%} ou mais num só fornecedor"])
 
 
 # página de consulta do TSE (DivulgaCandContas). O endereço com o caminho do candidato não pôde ser validado (10/12/2026).
@@ -866,6 +946,13 @@ def main():
                         f"Média de {brl(m)} por mês em {nome_cat}, contra a mediana de {brl(md)} dos {len(med)} colegas do mesmo cargo "
                         f"com esse gasto. Não indica irregularidade por si — pode refletir o tamanho do estado, a agenda ou o tipo de mandato.",
                         soma[p], [f"Total no ano: {brl(soma[p])}", f"Meses com gasto: {len(meses[p])}"], p)
+
+    # ── Concentração de fornecedor na cota (faixa por Casa; ver concentracoes()) ──
+    for x in concentracoes(notas):
+        nome = (cad.get(x["cnpj"]) or {}).get("razao") or x["forn"] or x["chave"]
+        titulo, descricao, evid = texto_concentracao(x, nome)
+        add("fornecedor_concentrado", (x["p"], x["chave"]), titulo, descricao, x["valor"], evid,
+            x["p"], x["cnpj"], x["url"], extra={"grupo": x["grupo"]})
 
     # ── Dispensa acima do limite legal no mesmo processo (Prefeitura) ──
     proc = {}

@@ -19,6 +19,7 @@ INOCENTE = {
     "socio_doador": "Doar para campanha é permitido e não impede a empresa de receber do poder público.",
     "fornecedor_campanha": "Quem trabalhou na campanha pode ser contratado depois, dentro das regras da cota.",
     "gasto_acima_colegas": "A rotina do mandato pode exigir mais desse gasto; a comparação é com a mediana dos colegas.",
+    "fornecedor_concentrado": "Concentrar não é proibido: passagens aéreas, advocacia e assessoria costumam ficar com um prestador só.",
     "atividade_incompativel": "A empresa pode ter atividade secundária ou ter atualizado o cadastro depois do serviço.",
     "empresa_sancionada": "Pode haver decisão judicial suspendendo a punição; confira no Portal da Transparência.",
     "sancionada_outro_ente": "A punição pode valer só para o órgão que a aplicou, não para quem pagou aqui.",
@@ -30,6 +31,17 @@ INOCENTE = {
     "servidor_socio_pagador": "Pode haver autorização ou afastamento; o vínculo com o próprio órgão pagador pede esclarecimento.",
 }
 INOCENTE_PADRAO = "Pode haver explicação legítima; o sinal indica onde vale pedir esclarecimento, não uma conclusão."
+# Ressalva do Ato 028 (15/12/2026): só no cartão do vereador de CG, cuja faixa já é mais alta (50%).
+RESSALVA_ATO_028 = ("Ressalva do Ato 028: essa verba da Câmara de Campo Grande é assessoria técnica por desenho, "
+                    "e um escritório só pode concentrar essa parte sem que isso, por si, indique problema.")
+
+
+def inocente(s):
+    """Explicação inocente do cartão; concentração de vereador ganha a ressalva do Ato 028."""
+    txt = INOCENTE.get(s.get("teste"), INOCENTE_PADRAO)
+    if s.get("teste") == "fornecedor_concentrado" and s.get("grupo") == "vereador":
+        txt += " " + RESSALVA_ATO_028
+    return txt
 
 
 def e(t):
@@ -95,7 +107,7 @@ def bloco(nome):
             + (f"Valor envolvido: <b>{brl(s.get('valor'))}</b> · " if s.get("valor") else "")
             + f"<a href='/cofre-aberto-ms.html#aba=auditoria&amp;sinal={e(s.get('id'))}'>Ver o detalhe na Auditoria →</a></p>"
             f"<p style='margin:6px 0 0;font-size:.8rem;color:var(--ink-caption)'>Explicação inocente possível: "
-            f"{e(INOCENTE.get(s.get('teste'), INOCENTE_PADRAO))}</p></div>")
+            f"{e(inocente(s))}</p></div>")
     return (f"<h2 id='sinais'>Sinais de atenção ({len(ss)})</h2>"
             f"<p class='aviso'><b>Sinal de atenção não é acusação.</b> São cruzamentos automáticos da auditoria do Cofre "
             f"sobre dados públicos (notas da cota, Receita, TSE, sanções). Cada cartão mostra a regra, o valor e onde "
