@@ -112,6 +112,38 @@ def _atual(atualizacao, hoje):
         return False
 
 
+def _grupo_casa_exato(contrato, contratos, cand, ano):
+    """Grupo do fornecedor casa um a um: contratos do ano (CNPJ, valor > 0) somam o mesmo que os empenhos
+    líquidos por número, e existe casamento perfeito contrato↔empenho de valor exato com objeto compatível."""
+    grupo = [o for o in contratos if o.get("cnpjFornecedor") == contrato["cnpjFornecedor"]
+             and (o.get("assinatura") or "")[:4] == ano and _cent(o.get("valor")) > 0]
+    por_num = collections.defaultdict(list)
+    for x in cand:
+        por_num[x["empenho"].lstrip("0") or "0"].append(x)
+    emps = [(num, _cent(sum(x["empenhado"] for x in xs)), xs) for num, xs in por_num.items()]
+    emps = [e for e in emps if e[1] > 0]
+    if len(grupo) != len(emps) or _cent(sum(_cent(o["valor"]) for o in grupo)) != _cent(sum(e[1] for e in emps)):
+        return False
+    usados = [False] * len(emps)
+
+    def casa(i):
+        if i == len(grupo):
+            return True
+        o = grupo[i]
+        for j, (_, v, xs) in enumerate(emps):
+            if usados[j] or v != _cent(o["valor"]):
+                continue
+            if not any(_objeto_compativel(o.get("objeto"), x.get("descricao")) for x in xs):
+                continue
+            usados[j] = True
+            if casa(i + 1):
+                return True
+            usados[j] = False
+        return False
+
+    return casa(0)
+
+
 def indicador_cidade(ente, registro_pncp, empenhos, atualizacao, hoje):
     """Indicador PNCP de uma cidade/ente. registro_pncp: bloco de dados/pncp_entes.json do município."""
     bloco = (registro_pncp or {}).get(ente) or {}
@@ -178,6 +210,11 @@ def indicador_cidade(ente, registro_pncp, empenhos, atualizacao, hoje):
         elif not cand:
             cat = "contrato_sem_empenho"
         elif soma == valor and contratos_ano_pj[c["cnpjFornecedor"]] == 1:
+            cat = "confere"
+        elif soma == valor and _grupo_casa_exato(c, contratos, cand, ano):
+            # 15/12/2026 (plano ICP, bloco 3): vários contratos do fornecedor, mas o conjunto casa um a um —
+            # soma dos contratos do ano = soma dos empenhos e cada contrato tem um empenho líquido de valor
+            # exato distinto, com objeto compatível. Sem tolerância; fora disso continua ambíguo.
             cat = "confere"
         elif soma == valor:
             cat = "ambiguo"
