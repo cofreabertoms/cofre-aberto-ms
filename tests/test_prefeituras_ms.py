@@ -95,5 +95,18 @@ with tempfile.TemporaryDirectory() as tmp:
     check("índice: Amambai sem dado aparece como sem resposta", "Amambai" in i and "sem resposta desde 03/12/2026" in i, "")
     check("mês com erro de folha vira nome do mês", "dezembro (o portal deu erro na consulta)" in b, "")
 
+# 16/12/2026 (item 5): reteste dos faltantes e da folha das 7 — motivo exato e datado
+_mot = json.load(open(ROOT / "config" / "motivos_faltantes.json", encoding="utf-8"))
+check("motivos dos faltantes datados do reteste de 16/12/2026",
+      all("16/12/2026" in v for grupo in ("camaras", "prefeituras") for v in _mot[grupo].values())
+      and set(_mot["camaras"]) == {"bataguassu", "juti", "rio-verde-de-mato-grosso"}
+      and set(_mot["prefeituras"]) == {"bataypora", "juti"}, "")
+for _s in ("itaquirai", "bonito", "miranda", "anaurilandia", "douradina", "jatei", "vicentina"):
+    _d = json.load(open(ROOT / "dados" / "prefeituras" / f"{_s}.json", encoding="utf-8"))
+    _nv = (_d.get("naoVerificado") or {}).get("folha") or ""
+    check(f"folha de {_s} não verificada com motivo datado de 16/12/2026",
+          not (_d.get("folha") or {}).get("porMes") and ("16/12/2026" in _nv or "2026-12-16" in _nv), "")
+
+
 print(f"{'✅' if not erros else '❌'} prefeituras-ms: {erros} erro(s)")
 sys.exit(1 if erros else 0)
