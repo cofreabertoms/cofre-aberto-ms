@@ -211,7 +211,10 @@ jobs:
         run: python3 tests/test_icp.py
 
       - name: Sinais por parlamentar — selo nas listas e cartões na página individual
-        run: python3 tests/test_sinais_parlamentar.py
+        run: |
+          python3 tests/test_sinais_parlamentar.py
+          python3 tests/test_fornecedor_concentrado.py
+          python3 tests/test_emendas_vereadores_cg.py
 
       - name: Testar o painel
         run: |
