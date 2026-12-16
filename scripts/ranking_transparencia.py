@@ -19,6 +19,9 @@ Ranking é sinal de atenção sobre a transparência do portal, não nota da ges
 import json
 from datetime import date
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from datas_cg import hoje as _hoje_cg  # noqa: E402 — datas em Campo Grande
 
 ROOT = Path(__file__).resolve().parent.parent
 DADOS = ROOT / "dados"
@@ -90,7 +93,7 @@ def _posicoes(linhas, chave):
 
 
 def calcular(hoje=None):
-    hoje = hoje or date.today()
+    hoje = hoje or _hoje_cg()
     termo = {x["orgao"]: x for x in (_j(DADOS / "termometro.json", {}) or {}).get("orgaos", [])}
     out = {}
     for tipo, arq, chave in (("camara", "camaras_status.json", "camaras"), ("prefeitura", "prefeituras_status.json", "prefeituras")):
@@ -131,7 +134,7 @@ def bloco_html(tipo, slug, rk=None, esc=lambda t: str(t)):
             f"fora do ar vai para o fim.</p>"
             f"<div class='tabela-wrap'><table><thead><tr><th>Item</th><th>No portal</th><th>Motivo</th></tr></thead><tbody>{linhas}</tbody></table></div>"
             f"<p class='aviso'>Sinal de atenção sobre a transparência do portal, medido pela coleta automática do site em "
-            f"{date.today().strftime('%d/%m/%Y')} — não é nota da gestão nem prova de irregularidade. Se o órgão publica e o site não "
+            f"{_hoje_cg().strftime('%d/%m/%Y')} — não é nota da gestão nem prova de irregularidade. Se o órgão publica e o site não "
             f"captou, <a href='/metodologia.html'>avise-nos</a>. O que não está publicado pode ser pedido pela Lei de Acesso à Informação.</p>")
 
 
