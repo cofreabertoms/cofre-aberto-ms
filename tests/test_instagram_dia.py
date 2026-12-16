@@ -82,16 +82,15 @@ const ctx = { waitUntil: (p) => p };
 # dois horários por dia (26/11/2026): 11h47 e 19h00 de Campo Grande, 1 post por horário, 2 por dia
 noite = datetime(2026, 11, 26, 23, 0, tzinfo=timezone.utc)   # 19h00 em Campo Grande
 check(pi.horario(onze47) == "manhã" and pi.horario(noite) == "noite", "horários manhã/noite pelo relógio de Campo Grande")
+# 16/12/2026: o post das 19h00 foi cancelado (decisão do dono): disparo externo ou reserva à noite não publica
 s1 = pi.decidir_dia("externo", hoje, noite)
-check(s1[0], f"19h: o post da manhã já saiu, o da noite ainda não — publica: {s1[1]}")
-dois = {"publicados": hoje["publicados"] + [{"tema": "shows", "data": "2026-11-26T23:00:40", "link": "z"}]}
-check(not pi.decidir_dia("externo", dois, noite)[0], "19h: o post da noite já saiu — não repete")
-check(not pi.decidir_dia("schedule", dois, noite, cron="0 23 * * *")[0], "reserva das 19h encerra se o post da noite já saiu")
+check(not s1[0] and "cancelado" in s1[1], f"19h: disparo externo à noite não publica (post da noite cancelado): {s1[1]}")
+check(not pi.decidir_dia("schedule", ontem, noite, cron="0 23 * * *")[0], "reserva das 19h também não publica")
 s2 = pi.decidir_dia("schedule", hoje, noite, cron="47 15 * * *")
-check(not s2[0] and "atrasada" in s2[1], f"reserva da manhã que roda atrasada à noite não publica no lugar do post da noite: {s2[1]}")
-check(pi.decidir_dia("schedule", ontem, noite, cron="0 23 * * *")[0], "reserva das 19h publica se o disparo externo falhou")
+check(not s2[0], f"reserva da manhã que roda atrasada à noite não publica: {s2[1]}")
+check(pi.MAX_POR_DIA == 1 and pi.HORARIOS_ATIVOS == {"manhã"}, "no máximo 1 post por dia, só o das 11h47")
 src = (ROOT / "scripts" / "publicar_instagram.py").read_text(encoding="utf-8")
-check("post_do_horario(hist)" in src and "MAX_POR_DIA" in src, "publicador: no máximo 1 por horário e 2 por dia")
+check("post_do_horario(hist)" in src and "MAX_POR_DIA" in src, "publicador: no máximo 1 por horário e o limite do dia")
 # janela de cada horário (01/12/2026): reserva fora da janela não publica (em 01/12 uma reserva publicou às 02h11)
 madrugada = datetime(2026, 12, 1, 6, 11, tzinfo=timezone.utc)   # 02h11 em Campo Grande
 s3 = pi.decidir_dia("schedule", {"publicados": []}, madrugada, cron="47 15 * * *")

@@ -52,7 +52,7 @@ Quando um valor já publicado muda por correção, a página mostra uma **nota d
 
 ## Instagram
 - Interruptores em `instagram/config.json` (`publicar`, `stories`). Não mexer no token (`IG_TOKEN`) nem nos interruptores sem o dono pedir.
-- No máximo 1 post por horário e 2 por dia. Janelas (Campo Grande): **manhã 11h00–13h00, noite 18h30–21h00**; reserva fora da janela não publica.
+- No máximo **1 post por dia**, às 11h47 (o post das 19h00 foi cancelado; decisão do dono de 06/12/2026, confirmada em 16/12/2026). Janela (Campo Grande): **manhã 11h00–13h00**; reserva fora da janela e qualquer disparo à noite não publicam.
 - Conteúdo: só bases com o ICP "confere"; nome em sinal de atenção ou com divergência sem resposta não entra; texto neutro, com fonte.
 - **Rodízio** base + ângulo (`scripts/instagram_pautas.py`): nada repetido em 7 dias (nem a combinação, nem o número principal, também os números das legendas); número fraco pula o ângulo; sem combinação nova, não há post nem story.
 - Publicação só com o contêiner pronto (FINISHED), até 3 tentativas; falha fica registrada e a base sai do horário seguinte.
