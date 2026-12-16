@@ -1,12 +1,12 @@
 {
- "geradoEm": "2026-12-15",
+ "geradoEm": "2026-12-16",
  "fonte": "Portal Nacional de Contratações Públicas (PNCP), API de consulta",
  "desde": "20250101",
  "municipios": {
   "5000203": {
    "cidade": "Água Clara",
    "ibge": "5000203",
-   "consultadoEm": "2026-12-14",
+   "consultadoEm": "2026-12-16",
    "prefeitura": {
     "cnpj": "03184066000177",
     "totalContratos": 199,
@@ -2015,13 +2015,13 @@
     "coletaCompleta": true,
     "nomeNoPncp": "AGUA CLARA CAMARA MUNICIPAL",
     "contratacoes": [],
-    "erroContratacoes": "idem"
+    "erroContratacoes": "o PNCP não respondeu na consulta de contratações"
    }
   },
   "5000252": {
    "cidade": "Alcinópolis",
    "ibge": "5000252",
-   "consultadoEm": "2026-12-15",
+   "consultadoEm": "2026-12-16",
    "prefeitura": {
     "cnpj": "37226651000104",
     "totalContratos": 104,
@@ -3067,9 +3067,9 @@
       "link": "https://pncp.gov.br/app/contratos/37226651000104/2024/52"
      }
     ],
-    "erro": "o PNCP não respondeu",
+    "erro": null,
     "contratosGravados": 104,
-    "coletaCompleta": false
+    "coletaCompleta": true
    },
    "camara": {
     "cnpj": "37226784000180",
@@ -3286,9 +3286,9 @@
       "link": "https://pncp.gov.br/app/contratos/37226784000180/2025/5"
      }
     ],
-    "erro": "o PNCP não respondeu",
+    "erro": null,
     "contratosGravados": 21,
-    "coletaCompleta": false,
+    "coletaCompleta": true,
     "nomeNoPncp": "CAMARA MUNICIPAL DE ALCINOPOLIS",
     "contratacoes": [
      {
@@ -3612,17 +3612,27 @@
       "link": "https://pncp.gov.br/app/editais/37226784000180/2026/15"
      }
     ],
-    "erroContratacoes": "o PNCP não respondeu"
+    "erroContratacoes": null
    }
   },
   "5000609": {
    "cidade": "Amambai",
    "ibge": "5000609",
-   "consultadoEm": "2026-12-15",
+   "consultadoEm": "2026-12-16",
    "prefeitura": {
     "cnpj": "03568433000136",
-    "totalContratos": 201,
+    "totalContratos": 202,
     "contratos": [
+     {
+      "numero": "000387",
+      "objeto": "INEXIGIBILIDADE DE LICITAÇÃO Nº 025/2026“CONTRATAÇÃO DE EMPRESA ESPECIALIZADA PARA PRESTAÇÃO DE SERVIÇOS TÉCNICOS CONTINUADOS DE ASSESSORIA, CONSULTORIA, ORIENTAÇÃO, TREINAMENTO, CAPACITAÇÃO, ACOMPANHAMENTO, ANÁLISE, MANUTENÇÃO, CONFERÊNCIA E SUPORTE OPERACIONAL EM eSOCIAL, e-SFINGE/TCE-MS, ROTINAS ",
+      "fornecedor": "ASM SOLUÇÕES ADMINISTRATIVAS E TÉCNICAS LTDA",
+      "cnpjFornecedor": "24611906000100",
+      "valor": 95400.0,
+      "assinatura": "2026-12-11",
+      "tipo": "Contrato (termo inicial)",
+      "link": "https://pncp.gov.br/app/contratos/03568433000136/2026/114"
+     },
      {
       "numero": "000383",
       "objeto": "CREDENCIAMENTO DE PESSOAS JURÍDICAS ESPECIALIZADAS PARA PRESTAÇÃO DE SERVIÇOS DE PEQUENOS REPAROS E MANUTENÇÃO PREDIAL EM IMÓVEIS UTILIZADOS PELA ADMINISTRAÇÃO PÚBLICA DO MUNICÍPIO DE AMAMBAI/MS, COMPREENDENDO, EM ORDEM ALFABÉTICA DE ESPECIALIDADE, SERVIÇOS DE CALHEIRO, CARPINTEIRO, ELETRICISTA PRED",
@@ -5634,9 +5644,9 @@
       "link": "https://pncp.gov.br/app/contratos/03568433000136/2024/128"
      }
     ],
-    "erro": "o PNCP não respondeu",
-    "contratosGravados": 201,
-    "coletaCompleta": false
+    "erro": null,
+    "contratosGravados": 202,
+    "coletaCompleta": true
    },
    "camara": {
     "cnpj": "03888674000162",
@@ -5953,9 +5963,9 @@
       "link": "https://pncp.gov.br/app/contratos/03888674000162/2024/20"
      }
     ],
-    "erro": "o PNCP não respondeu",
+    "erro": null,
     "contratosGravados": 31,
-    "coletaCompleta": false,
+    "coletaCompleta": true,
     "nomeNoPncp": "CAMARA MUNICIPAL DE AMAMBAI",
     "contratacoes": [
      {
@@ -6609,6 +6619,16 @@
       "link": "https://pncp.gov.br/app/editais/03888674000162/2026/30"
      },
      {
+      "numero": "32",
+      "modalidade": "Dispensa",
+      "objeto": "Contratação de empresa especializada para a recarga e manutenção de 20 (vinte) extintores de incêndio e o fornecimento de 49 (quarenta e nove) placas de sinalização de segurança contra incêndio, destinados à Câmara Municipal de Amambai/MS.",
+      "valorEstimado": 3367.5,
+      "valorHomologado": 3367.5,
+      "publicacao": "2026-12-15",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/03888674000162/2026/31"
+     },
+     {
       "numero": "1",
       "modalidade": "Inexigibilidade",
       "objeto": "02 (duas) inscrições para a participação dos servidores Agente de Contratação e Assessor Jurídico no “Curso de Licitações e Compras Públicas”, que acontecerá nos dias 26, 27 e 28 de março de 2025.",
@@ -6699,13 +6719,13 @@
       "link": "https://pncp.gov.br/app/editais/03888674000162/2026/2"
      }
     ],
-    "erroContratacoes": "o PNCP não respondeu"
+    "erroContratacoes": null
    }
   },
   "5000708": {
    "cidade": "Anastácio",
    "ibge": "5000708",
-   "consultadoEm": "2026-12-15",
+   "consultadoEm": "2026-12-16",
    "prefeitura": {
     "cnpj": "03452307000111",
     "totalContratos": 165,
@@ -8361,50 +8381,50 @@
       "link": "https://pncp.gov.br/app/contratos/03452307000111/2025/1"
      }
     ],
-    "erro": "o PNCP não respondeu",
+    "erro": null,
     "contratosGravados": 165,
-    "coletaCompleta": false
+    "coletaCompleta": true
    },
    "camara": {
     "cnpj": "15465149000113",
     "totalContratos": 0,
     "contratos": [],
-    "erro": "o PNCP não respondeu",
+    "erro": null,
     "contratosGravados": 0,
-    "coletaCompleta": false,
+    "coletaCompleta": true,
     "nomeNoPncp": "ANASTACIO CAMARA MUNICIPAL",
     "contratacoes": [],
-    "erroContratacoes": "o PNCP não respondeu"
+    "erroContratacoes": null
    }
   },
   "5000807": {
    "cidade": "Anaurilândia",
    "ibge": "5000807",
-   "consultadoEm": "2026-12-15",
+   "consultadoEm": "2026-12-16",
    "prefeitura": {
     "cnpj": "03575727000195",
     "totalContratos": 0,
     "contratos": [],
-    "erro": "o PNCP não respondeu",
+    "erro": null,
     "contratosGravados": 0,
-    "coletaCompleta": false
+    "coletaCompleta": true
    },
    "camara": {
     "cnpj": "15487960000103",
     "totalContratos": 0,
     "contratos": [],
-    "erro": "o PNCP não respondeu",
+    "erro": null,
     "contratosGravados": 0,
-    "coletaCompleta": false,
+    "coletaCompleta": true,
     "nomeNoPncp": "CAMARA MUNICIPAL DE ANAURILANDIA",
     "contratacoes": [],
-    "erroContratacoes": "o PNCP não respondeu"
+    "erroContratacoes": null
    }
   },
   "5000856": {
    "cidade": "Angélica",
    "ibge": "5000856",
-   "consultadoEm": "2026-12-15",
+   "consultadoEm": "2026-12-16",
    "prefeitura": {
     "cnpj": "03747649000169",
     "totalContratos": 0,
@@ -8417,18 +8437,18 @@
     "cnpj": "15487887000161",
     "totalContratos": 0,
     "contratos": [],
-    "erro": "o PNCP não respondeu",
+    "erro": null,
     "contratosGravados": 0,
-    "coletaCompleta": false,
+    "coletaCompleta": true,
     "nomeNoPncp": "CAMARA MUNICIPAL DE ANGELICA",
     "contratacoes": [],
-    "erroContratacoes": "o PNCP não respondeu"
+    "erroContratacoes": null
    }
   },
   "5000906": {
    "cidade": "Antônio João",
    "ibge": "5000906",
-   "consultadoEm": "2026-12-15",
+   "consultadoEm": "2026-12-16",
    "prefeitura": {
     "cnpj": "03567930000110",
     "totalContratos": 3,
@@ -8464,9 +8484,9 @@
       "link": "https://pncp.gov.br/app/contratos/03567930000110/2025/3"
      }
     ],
-    "erro": "o PNCP não respondeu",
+    "erro": null,
     "contratosGravados": 3,
-    "coletaCompleta": false
+    "coletaCompleta": true
    },
    "camara": {
     "cnpj": "05548101000115",
@@ -8563,9 +8583,9 @@
       "link": "https://pncp.gov.br/app/contratos/05548101000115/2026/3"
      }
     ],
-    "erro": "o PNCP não respondeu",
+    "erro": null,
     "contratosGravados": 9,
-    "coletaCompleta": false,
+    "coletaCompleta": true,
     "nomeNoPncp": "CAMARA MUNICIPAL DE ANTONIO JOAO",
     "contratacoes": [
      {
@@ -8749,17 +8769,27 @@
       "link": "https://pncp.gov.br/app/editais/05548101000115/2026/6"
      }
     ],
-    "erroContratacoes": "o PNCP não respondeu"
+    "erroContratacoes": null
    }
   },
   "5001003": {
    "cidade": "Aparecida do Taboado",
    "ibge": "5001003",
-   "consultadoEm": "2026-12-15",
+   "consultadoEm": "2026-12-16",
    "prefeitura": {
     "cnpj": "03563335000106",
-    "totalContratos": 189,
+    "totalContratos": 190,
     "contratos": [
+     {
+      "numero": "000145",
+      "objeto": "Adesão à ATA DE REGISTRO DE PREÇOS N.º 010/2024, extraída do PREGÃO ELETRÔNICO Nº 010/2024 do CONSÓRCIO DE DESENVOLVIMENTO DO VALE DO RIO GRANDE - CODEVAR, CNPJ: 23.816.422/0001-35",
+      "fornecedor": "CEF IMPORTADORA DE PAPELARIA E TECNOLOGIA PARA EDU",
+      "cnpjFornecedor": "11465173000100",
+      "valor": 1501860.0,
+      "assinatura": "2026-12-10",
+      "tipo": "Contrato (termo inicial)",
+      "link": "https://pncp.gov.br/app/contratos/03563335000106/2026/84"
+     },
      {
       "numero": "000143",
       "objeto": "CONTRATAÇÃO DE EMPRESA ESPECIALIZADA EM SERVIÇOS DE ELABORAÇÃO DE PROJETO E EXECUÇÃO DE CONSTRUÇÃO MODULAR EM PAINÉIS ISOTÉRMICOS DE POLIISOCIANURATO (PIR) ESTRUTURADOS, CLIMATIZADOS E COM INFRAESTRUTURA EXTERNA COMPLETA, DESTINADA À AMPLIAÇÃO DE NOVAS SALAS DE AULA E BANHEIROS NAS ESCOLAS MUNICIPAI",
@@ -10651,9 +10681,9 @@
       "link": "https://pncp.gov.br/app/contratos/03563335000106/2024/92"
      }
     ],
-    "erro": "o PNCP não respondeu",
-    "contratosGravados": 189,
-    "coletaCompleta": false
+    "erro": null,
+    "contratosGravados": 190,
+    "coletaCompleta": true
    },
    "camara": {
     "cnpj": "15386444000184",
@@ -10680,9 +10710,9 @@
       "link": "https://pncp.gov.br/app/contratos/15386444000184/2024/1"
      }
     ],
-    "erro": "o PNCP não respondeu",
+    "erro": null,
     "contratosGravados": 2,
-    "coletaCompleta": false,
+    "coletaCompleta": true,
     "nomeNoPncp": "CAMARA MUNICIPAL DE APARECIDA DO TABOADO/MS",
     "contratacoes": [
      {
@@ -11226,13 +11256,13 @@
       "link": "https://pncp.gov.br/app/editais/15386444000184/2026/15"
      }
     ],
-    "erroContratacoes": "o PNCP não respondeu"
+    "erroContratacoes": null
    }
   },
   "5001102": {
    "cidade": "Aquidauana",
    "ibge": "5001102",
-   "consultadoEm": "2026-12-15",
+   "consultadoEm": "2026-12-16",
    "prefeitura": {
     "cnpj": "03452299000103",
     "totalContratos": 372,
@@ -14958,9 +14988,9 @@
       "link": "https://pncp.gov.br/app/contratos/03452299000103/2024/146"
      }
     ],
-    "erro": "o PNCP não respondeu",
+    "erro": null,
     "contratosGravados": 372,
-    "coletaCompleta": false
+    "coletaCompleta": true
    },
    "camara": {
     "cnpj": "15388606000113",
@@ -15637,9 +15667,9 @@
       "link": "https://pncp.gov.br/app/contratos/15388606000113/2025/2"
      }
     ],
-    "erro": "o PNCP não respondeu",
+    "erro": null,
     "contratosGravados": 67,
-    "coletaCompleta": false,
+    "coletaCompleta": true,
     "nomeNoPncp": "AQUIDAUANA CAMARA MUNICIPAL",
     "contratacoes": [
      {
@@ -16163,37 +16193,37 @@
       "link": "https://pncp.gov.br/app/editais/15388606000113/2026/26"
      }
     ],
-    "erroContratacoes": "o PNCP não respondeu"
+    "erroContratacoes": null
    }
   },
   "5001243": {
    "cidade": "Aral Moreira",
    "ibge": "5001243",
-   "consultadoEm": "2026-12-15",
+   "consultadoEm": "2026-12-16",
    "prefeitura": {
     "cnpj": "03759271000113",
     "totalContratos": 0,
     "contratos": [],
-    "erro": "o PNCP não respondeu",
+    "erro": null,
     "contratosGravados": 0,
-    "coletaCompleta": false
+    "coletaCompleta": true
    },
    "camara": {
     "cnpj": "03973104000170",
     "totalContratos": 0,
     "contratos": [],
-    "erro": "o PNCP não respondeu",
+    "erro": null,
     "contratosGravados": 0,
-    "coletaCompleta": false,
+    "coletaCompleta": true,
     "nomeNoPncp": "CAMARA MUNICIPAL DE ARAL MOREIRA",
     "contratacoes": [],
-    "erroContratacoes": "o PNCP não respondeu"
+    "erroContratacoes": null
    }
   },
   "5001508": {
    "cidade": "Bandeirantes",
    "ibge": "5001508",
-   "consultadoEm": "2026-12-15",
+   "consultadoEm": "2026-12-16",
    "prefeitura": {
     "cnpj": "03501491000142",
     "totalContratos": 2,
@@ -16219,17 +16249,17 @@
       "link": "https://pncp.gov.br/app/contratos/03501491000142/2025/3"
      }
     ],
-    "erro": "o PNCP não respondeu",
+    "erro": null,
     "contratosGravados": 2,
-    "coletaCompleta": false
+    "coletaCompleta": true
    },
    "camara": {
     "cnpj": "15479389000177",
     "totalContratos": 0,
     "contratos": [],
-    "erro": "o PNCP não respondeu",
+    "erro": null,
     "contratosGravados": 0,
-    "coletaCompleta": false,
+    "coletaCompleta": true,
     "nomeNoPncp": "CAMARA MUNICIPAL DE BANDEIRANTES",
     "contratacoes": [
      {
@@ -16253,17 +16283,27 @@
       "link": "https://pncp.gov.br/app/editais/15479389000177/2025/1"
      }
     ],
-    "erroContratacoes": "o PNCP não respondeu"
+    "erroContratacoes": null
    }
   },
   "5001904": {
    "cidade": "Bataguassu",
    "ibge": "5001904",
-   "consultadoEm": "2026-12-15",
+   "consultadoEm": "2026-12-16",
    "prefeitura": {
     "cnpj": "03576220000156",
-    "totalContratos": 294,
+    "totalContratos": 295,
     "contratos": [
+     {
+      "numero": "000286",
+      "objeto": "Contratação de empresa de engenharia especializada para execução dos serviços de sinalização viária horizontal em vias urbanas, no Município de Bataguassu/MS, conforme condições, exigências e especificações técnicas constantes no Projeto Básico, Memorial Descritivo e Termo de Referência, anexos dest",
+      "fornecedor": "IDEIA FIXA SINALIZACAO LTDA",
+      "cnpjFornecedor": "13900882000193",
+      "valor": 140000.0,
+      "assinatura": "2026-12-15",
+      "tipo": "Contrato (termo inicial)",
+      "link": "https://pncp.gov.br/app/contratos/03576220000156/2026/125"
+     },
      {
       "numero": "000269",
       "objeto": "Contratação de serviços de acesso à internet via satélite de baixa órbita (LEO), incluindo fornecimento de antena e demais equipamentos em comodato, instalação, configuração, manutenção e suporte técnico remoto e presencial, solicitada pelas Secretarias Municipais de Educação e Cultura, Saúde e Meio",
@@ -19205,17 +19245,17 @@
       "link": "https://pncp.gov.br/app/contratos/03576220000156/2023/1"
      }
     ],
-    "erro": "o PNCP não respondeu",
-    "contratosGravados": 294,
-    "coletaCompleta": false
+    "erro": null,
+    "contratosGravados": 295,
+    "coletaCompleta": true
    },
    "camara": {
     "cnpj": "15487630000100",
     "totalContratos": 0,
     "contratos": [],
-    "erro": "o PNCP não respondeu",
+    "erro": null,
     "contratosGravados": 0,
-    "coletaCompleta": false,
+    "coletaCompleta": true,
     "nomeNoPncp": "CAMARA MUNICIPAL DE BATAGUASSU",
     "contratacoes": [
      {
@@ -19269,13 +19309,13 @@
       "link": "https://pncp.gov.br/app/editais/15487630000100/2025/3"
      }
     ],
-    "erroContratacoes": "o PNCP não respondeu"
+    "erroContratacoes": null
    }
   },
   "5002001": {
    "cidade": "Batayporã",
    "ibge": "5002001",
-   "consultadoEm": "2026-12-15",
+   "consultadoEm": "2026-12-16",
    "prefeitura": {
     "cnpj": "03505013000100",
     "totalContratos": 63,
@@ -19911,26 +19951,26 @@
       "link": "https://pncp.gov.br/app/contratos/03505013000100/2026/1"
      }
     ],
-    "erro": "o PNCP não respondeu",
+    "erro": null,
     "contratosGravados": 63,
-    "coletaCompleta": false
+    "coletaCompleta": true
    },
    "camara": {
     "cnpj": "01676115000163",
     "totalContratos": 0,
     "contratos": [],
-    "erro": "o PNCP não respondeu",
+    "erro": null,
     "contratosGravados": 0,
-    "coletaCompleta": false,
+    "coletaCompleta": true,
     "nomeNoPncp": "CAMARA MUNICIPAL DE BATAYPORA",
     "contratacoes": [],
-    "erroContratacoes": "o PNCP não respondeu"
+    "erroContratacoes": null
    }
   },
   "5002100": {
    "cidade": "Bela Vista",
    "ibge": "5002100",
-   "consultadoEm": "2026-12-15",
+   "consultadoEm": "2026-12-16",
    "prefeitura": {
     "cnpj": "03217916000196",
     "totalContratos": 153,
@@ -21466,14 +21506,24 @@
       "link": "https://pncp.gov.br/app/contratos/03217916000196/2025/1"
      }
     ],
-    "erro": "o PNCP não respondeu",
+    "erro": null,
     "contratosGravados": 153,
-    "coletaCompleta": false
+    "coletaCompleta": true
    },
    "camara": {
     "cnpj": "15380447000100",
-    "totalContratos": 11,
+    "totalContratos": 12,
     "contratos": [
+     {
+      "numero": "015",
+      "objeto": "Contratação de empresa especializada em gerenciamento informatizado de manutenção e abastecimento de frota, por plataforma web, cartões ou identificadores equivalentes e rede credenciada, suporte e registros necessários ao controle das aquisições de combustíveis e das manutenções preventivas e corre",
+      "fornecedor": "SH informática Ltda",
+      "cnpjFornecedor": "06048539000105",
+      "valor": 48000.0,
+      "assinatura": "2026-12-14",
+      "tipo": "Contrato (termo inicial)",
+      "link": "https://pncp.gov.br/app/contratos/15380447000100/2026/4"
+     },
      {
       "numero": "2/2026",
       "objeto": "CONTRATAÇÃO DE 01 (UMA) AGÊNCIA DE PUBLICIDADE PARA PRESTAÇÃO DE SERVIÇOS PUBLICITÁRIOS DE NATUREZA CONTÍNUA, COMPREENDENDO O ESTUDO, PLANEJAMENTO, CONCEITUAÇÃO, CONCEPÇÃO, CRIAÇÃO, EXECUÇÃO INTERNA, INTERMEDIAÇÃO, SUPERVISÃO DA EXECUÇÃO EXTERNA, DISTRIBUIÇÃO E VEICULAÇÃO DE PUBLICIDADE AOS VEÍCULOS",
@@ -21585,9 +21635,9 @@
       "link": "https://pncp.gov.br/app/contratos/15380447000100/2025/9"
      }
     ],
-    "erro": "o PNCP não respondeu",
-    "contratosGravados": 11,
-    "coletaCompleta": false,
+    "erro": null,
+    "contratosGravados": 12,
+    "coletaCompleta": true,
     "nomeNoPncp": "CAMARA MUNICIPAL DE BELA VISTA",
     "contratacoes": [
      {
@@ -21821,13 +21871,13 @@
       "link": "https://pncp.gov.br/app/editais/15380447000100/2026/3"
      }
     ],
-    "erroContratacoes": "o PNCP não respondeu"
+    "erroContratacoes": null
    }
   },
   "5002159": {
    "cidade": "Bodoquena",
    "ibge": "5002159",
-   "consultadoEm": "2026-12-15",
+   "consultadoEm": "2026-12-16",
    "prefeitura": {
     "cnpj": "15465016000147",
     "totalContratos": 2,
@@ -21853,20 +21903,20 @@
       "link": "https://pncp.gov.br/app/contratos/15465016000147/2026/2"
      }
     ],
-    "erro": "o PNCP não respondeu",
+    "erro": null,
     "contratosGravados": 2,
-    "coletaCompleta": false
+    "coletaCompleta": true
    },
    "camara": {
     "cnpj": "15465164000161",
     "totalContratos": 0,
     "contratos": [],
-    "erro": "o PNCP não respondeu",
+    "erro": null,
     "contratosGravados": 0,
-    "coletaCompleta": false,
+    "coletaCompleta": true,
     "nomeNoPncp": "CAMARA MUNICIPAL DE BODOQUENA",
     "contratacoes": [],
-    "erroContratacoes": "o PNCP não respondeu"
+    "erroContratacoes": null
    }
   },
   "5002209": {
@@ -134533,7 +134583,7 @@
   "5007935": {
    "cidade": "Sonora",
    "ibge": "5007935",
-   "consultadoEm": "2026-12-14",
+   "consultadoEm": "2026-12-16",
    "prefeitura": {
     "cnpj": "24651234000167",
     "totalContratos": 132,
@@ -137070,7 +137120,7 @@
   "5007950": {
    "cidade": "Tacuru",
    "ibge": "5007950",
-   "consultadoEm": "2026-12-14",
+   "consultadoEm": "2026-12-16",
    "prefeitura": {
     "cnpj": "03888989000100",
     "totalContratos": 0,
@@ -137094,7 +137144,7 @@
   "5007976": {
    "cidade": "Taquarussu",
    "ibge": "5007976",
-   "consultadoEm": "2026-12-14",
+   "consultadoEm": "2026-12-16",
    "prefeitura": {
     "cnpj": "03923703000180",
     "totalContratos": 0,
@@ -137112,13 +137162,13 @@
     "coletaCompleta": true,
     "nomeNoPncp": "CAMARA MUNICIPAL DE TAQUARUSSU",
     "contratacoes": [],
-    "erroContratacoes": "idem"
+    "erroContratacoes": null
    }
   },
   "5008008": {
    "cidade": "Terenos",
    "ibge": "5008008",
-   "consultadoEm": "2026-12-14",
+   "consultadoEm": "2026-12-16",
    "prefeitura": {
     "cnpj": "03501582000188",
     "totalContratos": 1,
@@ -137176,6 +137226,46 @@
       "publicacao": "2026-07-27",
       "situacao": "Divulgada no PNCP",
       "link": "https://pncp.gov.br/app/editais/15570096000109/2026/1"
+     },
+     {
+      "numero": "01",
+      "modalidade": "Dispensa",
+      "objeto": "Contratação por dispensa de licitação, de materiais de expediente para atender as demandas da Câmara Municipal de Terenos/MS.",
+      "valorEstimado": 51053.71,
+      "valorHomologado": null,
+      "publicacao": "2025-06-12",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15570096000109/2025/2"
+     },
+     {
+      "numero": "100215825",
+      "modalidade": "Dispensa",
+      "objeto": "Prestação de Serviços de Digitalização de Documentos",
+      "valorEstimado": 57799.8,
+      "valorHomologado": null,
+      "publicacao": "2025-07-26",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15570096000109/2025/3"
+     },
+     {
+      "numero": "012",
+      "modalidade": "Dispensa",
+      "objeto": "Locação de Mesa de Som incluindo a sua Operacionalização",
+      "valorEstimado": 58800.0,
+      "valorHomologado": null,
+      "publicacao": "2025-07-26",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15570096000109/2025/4"
+     },
+     {
+      "numero": "013",
+      "modalidade": "Dispensa",
+      "objeto": "CONTRATACAO DIRETA EQUIPAMENTO DE SOM",
+      "valorEstimado": 60900.0,
+      "valorHomologado": null,
+      "publicacao": "2025-07-26",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15570096000109/2025/5"
      }
     ],
     "erroContratacoes": null
@@ -137184,11 +137274,21 @@
   "5008305": {
    "cidade": "Três Lagoas",
    "ibge": "5008305",
-   "consultadoEm": "2026-12-14",
+   "consultadoEm": "2026-12-16",
    "prefeitura": {
     "cnpj": "03184041000173",
-    "totalContratos": 586,
+    "totalContratos": 587,
     "contratos": [
+     {
+      "numero": "000438",
+      "objeto": "Contratação da Associação do Aprendizado, Ressocialização e Trabalho do Apenado de Mato Grosso do Sul, CNPJ: 07.315.122/0001-16 para a confecção de uniformes escolares, para atender os alunos da Rede Municipal de Ensino de Três Lagoas- MS. CÓDIGO N°: D1DEF744AD9728FBFE430FFC144172ED3D0B2D7C",
+      "fornecedor": "ASSOCIACAO DO APRENDIZADO RESSOCIALIZACAO E TRABAL",
+      "cnpjFornecedor": "07315122000116",
+      "valor": 2452476.8,
+      "assinatura": "2026-12-11",
+      "tipo": "Outros",
+      "link": "https://pncp.gov.br/app/contratos/03184041000173/2026/250"
+     },
      {
       "numero": "4480",
       "objeto": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000045/26 - Ano Mod.: 2026 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 18 - Mod. Formatada: 000018 - “REGISTRO DE PREÇOS visando a contratação, por lote, de empresa(s) especializada(s) para prestação de serviços de estruturação e",
@@ -143051,7 +143151,7 @@
      }
     ],
     "erro": null,
-    "contratosGravados": 586,
+    "contratosGravados": 587,
     "coletaCompleta": true
    },
    "camara": {
@@ -144383,14 +144483,1435 @@
     "contratosGravados": 132,
     "coletaCompleta": true,
     "nomeNoPncp": "TRES LAGOAS CAMARA MUNICIPAL",
-    "contratacoes": [],
-    "erroContratacoes": "licitações entram no próximo rodízio da coleta do PNCP"
+    "contratacoes": [
+     {
+      "numero": "06/2024",
+      "modalidade": "Pregão - Eletrônico",
+      "objeto": "Contratação de empresa especializada para o fornecimento de itens alimentícios (café, açúcar, chá, adoçante, água mineral, e alimentos e bebidas para uso em coffee break), para a Câmara Municipal de Três Lagoas-MS, conforme especificações contidas no Termo de Referência – anexo II",
+      "valorEstimado": 136333.05,
+      "valorHomologado": 94354.66,
+      "publicacao": "2025-01-27",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2025/9"
+     },
+     {
+      "numero": "01",
+      "modalidade": "Pregão - Eletrônico",
+      "objeto": "Constitui objeto da presente licitação a Contratação de empresa especializada para o fornecimento de materiais gráficos para a Câmara Municipal de Três Lagoas, conforme condições e exigências estabelecidas no Termo de Referência – anexo II.",
+      "valorEstimado": 117010.75,
+      "valorHomologado": 91181.37,
+      "publicacao": "2025-02-25",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2025/10"
+     },
+     {
+      "numero": "02",
+      "modalidade": "Pregão - Eletrônico",
+      "objeto": "Constitui objeto da presente licitação a Contratação de empresa especializada para aquisição de gêneros alimentícios (café, açúcar, erva mate, adoçante, suco e pão de queijo), de forma contínua, para a Câmara Municipal de Três Lagoas-MS, conforme condições e exigências estabelecidas no Termo de Refe",
+      "valorEstimado": 58057.18,
+      "valorHomologado": 57939.0,
+      "publicacao": "2025-05-12",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2025/27"
+     },
+     {
+      "numero": "03",
+      "modalidade": "Pregão - Eletrônico",
+      "objeto": "Contratação de empresa especializada para prestação de Serviços de Higienização em condensadora e evaporadoras VRV, de forma contínua, para a Câmara Municipal de Três Lagoas-MS, conforme condições e exigências estabelecidas no Termo de Referência – anexo II.",
+      "valorEstimado": 39800.0,
+      "valorHomologado": 28862.99,
+      "publicacao": "2025-06-02",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2025/33"
+     },
+     {
+      "numero": "04",
+      "modalidade": "Pregão - Eletrônico",
+      "objeto": "Contratação de equipamentos audiovisuais (câmera digital mirrorless e acessórios), microfone sem fio, pedestal para microfone e cabo P2-P10 para a Câmara Municipal de Três Lagoas MS, conforme condições e exigências estabelecidas no Termo de Referência.",
+      "valorEstimado": 90490.15,
+      "valorHomologado": 70727.07,
+      "publicacao": "2025-07-14",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2025/38"
+     },
+     {
+      "numero": "05",
+      "modalidade": "Pregão - Eletrônico",
+      "objeto": "Contratação de uma empresa especializada na prestação de serviços de instalação e fornecimento de link dedicado à internet (IP dedicado) por meio de fibra óptica, com velocidade de 2 Gbps (Gigabits por segundo)full duplex (2 Gbps down e 2 Gbps up) (...) durante os 7 (sete) dias da semana, com garant",
+      "valorEstimado": 155339.76,
+      "valorHomologado": 17964.0,
+      "publicacao": "2025-07-14",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2025/39"
+     },
+     {
+      "numero": "07",
+      "modalidade": "Pregão - Eletrônico",
+      "objeto": "Contratação de uma empresa para locação de impressoras, de forma contínua, para a Câmara Municipal de Três Lagoas-MS, conforme condições e exigências estabelecidas no Termo de Referência.",
+      "valorEstimado": 112800.0,
+      "valorHomologado": 74624.76,
+      "publicacao": "2025-07-23",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2025/41"
+     },
+     {
+      "numero": "08",
+      "modalidade": "Pregão - Eletrônico",
+      "objeto": "Contratação de uma empresa para prestação de serviços de gerenciamento e operacionalização de ferramenta para a realização de sessões virtuais na Câmara Municipal de Três Lagoas/MS, conforme condições e exigências estabelecidas no Termo de Referência – anexo II.",
+      "valorEstimado": 81999.96,
+      "valorHomologado": 35100.0,
+      "publicacao": "2025-09-03",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2025/49"
+     },
+     {
+      "numero": "06",
+      "modalidade": "Pregão - Eletrônico",
+      "objeto": "Contratação de ferramenta (software) para gestão o processo legislativo municipal, envolvendo o licenciamento, a implantação, o treinamento, o suporte técnico, a manutenção e a capacitação (treinamento), de forma contínua, para a Câmara Municipal de Três Lagoas-MS, conforme condições e exigências es",
+      "valorEstimado": 454089.12,
+      "valorHomologado": 449000.0,
+      "publicacao": "2025-09-26",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2025/53"
+     },
+     {
+      "numero": "09",
+      "modalidade": "Pregão - Eletrônico",
+      "objeto": "Contratação de empresa para fornecer e manter plataforma de telefonia digital com solução de PABX em nuvem, incluindo instalação, configuração, suporte, manutenção e treinamento baseado em protocolo SIP e tecnologias VoIP (Voz sobre IP), nas modalidades local e longa distância nacional, para termina",
+      "valorEstimado": 99519.96,
+      "valorHomologado": 21360.0,
+      "publicacao": "2025-09-26",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2025/54"
+     },
+     {
+      "numero": "04/2024",
+      "modalidade": "Pregão - Eletrônico",
+      "objeto": "Contratação de serviços técnicos especializados na área de tecnologia da informação para fornecimento de LICENÇA DE USO DE SOFTWARE DE GERENCIAMENTO DE PROCESSO ELETRÔNICO COM ASSINATURA DIGITAL, bem como, prestação de serviços técnicos de natureza continuada, tais como: implantação, manutenção, tre",
+      "valorEstimado": 123364.76,
+      "valorHomologado": 101300.0,
+      "publicacao": "2025-10-29",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2025/61"
+     },
+     {
+      "numero": "11",
+      "modalidade": "Pregão - Eletrônico",
+      "objeto": "Contratação de uma empresa especializada no fornecimento de veículos para transporte de vereadores e servidores da Câmara Municipal de Três Lagoas, conforme condições e exigências estabelecidas no Termo de Referência.",
+      "valorEstimado": 386906.0,
+      "valorHomologado": 322000.0,
+      "publicacao": "2025-12-04",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2025/73"
+     },
+     {
+      "numero": "12",
+      "modalidade": "Pregão - Eletrônico",
+      "objeto": "Contratação de empresa especializada no serviço de registro, armazenamento e envio em tempo real dos eventos realizados pela Câmara Municipal de Três Lagoas-MS, conforme condições e exigências estabelecidas no Termo de Referência – anexo II.",
+      "valorEstimado": 601599.96,
+      "valorHomologado": 178800.0,
+      "publicacao": "2025-12-04",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2025/74"
+     },
+     {
+      "numero": "13",
+      "modalidade": "Pregão - Eletrônico",
+      "objeto": "Contratação de empresa para fornecimento de itens alimentícios (Kit Lanche), para uso nas Visitas Guiadas realizadas na Câmara Municipal de Três Lagoas-MS, conforme condições e exigências estabelecidas no Termo de Referência.",
+      "valorEstimado": 40504.8,
+      "valorHomologado": null,
+      "publicacao": "2026-01-29",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2025/76"
+     },
+     {
+      "numero": "02",
+      "modalidade": "Pregão - Eletrônico",
+      "objeto": "Contratação de empresa para fornecimento de itens alimentícios (Kit Lanche), para uso nas Visitas Guiadas realizadas na Câmara Municipal de Três Lagoas-MS, conforme condições e exigências estabelecidas no Termo de Referência.",
+      "valorEstimado": 40504.8,
+      "valorHomologado": 30240.0,
+      "publicacao": "2026-02-20",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2026/6"
+     },
+     {
+      "numero": "03",
+      "modalidade": "Pregão - Eletrônico",
+      "objeto": "Contratação de empresa especializada para o fornecimento placas de títulos com estojo, pasta porta diploma e medalhas para a Câmara Municipal de Três Lagoas-MS, conforme condições e exigências estabelecidas no Termo de Referência.",
+      "valorEstimado": 76404.76,
+      "valorHomologado": 65682.8,
+      "publicacao": "2026-04-30",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2026/18"
+     },
+     {
+      "numero": "01",
+      "modalidade": "Pregão - Eletrônico",
+      "objeto": "Contratação de empresa especializada para o fornecimento de materiais gráficos para a Câmara Municipal de Três Lagoas, conforme condições e exigências estabelecidas no Termo de Referência – anexo II.",
+      "valorEstimado": 73134.29,
+      "valorHomologado": 34133.0,
+      "publicacao": "2026-05-08",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2026/20"
+     },
+     {
+      "numero": "04",
+      "modalidade": "Pregão - Eletrônico",
+      "objeto": "Contratação de empresa para aquisição tela interativa 4k e suportes, para uso da Câmara Municipal de Três Lagoas-MS, conforme condições e exigências estabelecidas no Termo de Referência.",
+      "valorEstimado": 23213.98,
+      "valorHomologado": 15436.0,
+      "publicacao": "2026-06-11",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2026/30"
+     },
+     {
+      "numero": "05",
+      "modalidade": "Pregão - Eletrônico",
+      "objeto": "Contratação de empresa especializada para o fornecimento de 26 (vinte e seis) conjuntos de painéis comemorativos e memoriais (compostos por placa central em aço inoxidável AISI 304 gravada em baixo relevo sobreposta a moldura em alumínio polido com fundo em ACM azul cerimonial e acabamento metálico ",
+      "valorEstimado": 18642.0,
+      "valorHomologado": null,
+      "publicacao": "2026-12-02",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2026/65"
+     },
+     {
+      "numero": "34/2024",
+      "modalidade": "Dispensa",
+      "objeto": "Contratação de empresa especializada para serviço de vidraçaria (manutenção de portas de correr e abrir) para a Câmara Municipal de Três Lagoas-MS, conforme condições e exigências estabelecidas no Termo de Referência.",
+      "valorEstimado": 5000.0,
+      "valorHomologado": null,
+      "publicacao": "2025-01-17",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2025/1"
+     },
+     {
+      "numero": "28/2024",
+      "modalidade": "Dispensa",
+      "objeto": "Contratação de empresa especializada para aquisição de Gás Liquefeito de Petróleo (GLP), para a Câmara Municipal de Três Lagoas, nas condições estabelecidas no Termo de Referência.",
+      "valorEstimado": 4379.4,
+      "valorHomologado": null,
+      "publicacao": "2025-01-17",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2025/2"
+     },
+     {
+      "numero": "33/2024",
+      "modalidade": "Dispensa",
+      "objeto": "Contratação de empresa especializada para serviço de chaveiro para a Câmara Municipal de Três Lagoas-MS, conforme especificações contidas no Termo de Referência – anexo III.",
+      "valorEstimado": 1522.0,
+      "valorHomologado": null,
+      "publicacao": "2025-01-17",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2025/3"
+     },
+     {
+      "numero": "31/2024",
+      "modalidade": "Dispensa",
+      "objeto": "Contratação de empresa especializada para o fornecimento de materiais e utensílios de copa e cozinha de uso comum para a Câmara Municipal de Três Lagoas, nas condições estabelecidas no Termo de Referência.",
+      "valorEstimado": 9374.2,
+      "valorHomologado": 7636.19,
+      "publicacao": "2025-01-20",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2025/4"
+     },
+     {
+      "numero": "30/2024",
+      "modalidade": "Dispensa",
+      "objeto": "Contratação de empresa especializada para serviços de Locação de Caçambas para a Câmara Municipal de Três Lagoas-MS, conforme condições e exigências estabelecidas no Termo de Referência.",
+      "valorEstimado": 2045.0,
+      "valorHomologado": null,
+      "publicacao": "2025-01-21",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2025/5"
+     },
+     {
+      "numero": "29/2024",
+      "modalidade": "Dispensa",
+      "objeto": "Contratação de empresa especializada para o fornecimento placas de títulos com estojo, pasta porta diploma e medalhas para a Câmara Municipal de Três Lagoas-MS, conforme condições e exigências estabelecidas no Termo de Referência – anexo III.",
+      "valorEstimado": 40000.21,
+      "valorHomologado": 32286.5,
+      "publicacao": "2025-01-21",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2025/6"
+     },
+     {
+      "numero": "02",
+      "modalidade": "Dispensa",
+      "objeto": "CONTRATAÇÃO DE EMPRESA ESPECIALIZADA PARA FORNECIMENTO DE COMBUSTÍVEIS (ETANOL E ÓLEO DIESEL S-10) PARA A FROTA DE VEÍCULOS OFICIAIS DA CÂMARA MUNICIPAL DE TRÊS LAGOAS, CONFORME CONDIÇÕES E EXIGÊNCIAS ESTABELECIDAS NO TERMO DE REFERÊNCIA.",
+      "valorEstimado": 10591.0,
+      "valorHomologado": null,
+      "publicacao": "2025-01-22",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2025/7"
+     },
+     {
+      "numero": "01",
+      "modalidade": "Dispensa",
+      "objeto": "Contratação de empresa especializada para o fornecimento de materiais de limpeza e higienização de uso comum para a Câmara Municipal de Três Lagoas, conforme especificações contidas no Termo de Referência.",
+      "valorEstimado": 28782.67,
+      "valorHomologado": 23144.75,
+      "publicacao": "2025-01-22",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2025/8"
+     },
+     {
+      "numero": "03",
+      "modalidade": "Dispensa",
+      "objeto": "Contratação de empresa especializada para Serviço de Limpeza e Higienização da Frota de veículos oficiais da Câmara Municipal de Três Lagoas-MS, conforme condições e exigências estabelecidas no Termo de Referência – anexo III.",
+      "valorEstimado": 13211.25,
+      "valorHomologado": null,
+      "publicacao": "2025-02-26",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2025/11"
+     },
+     {
+      "numero": "27/2024",
+      "modalidade": "Dispensa",
+      "objeto": "Contratação de empresa para serviço técnico especializado para criação e fornecimento de licença de uso de site (portal de conteúdo gerenciável), com área de transparência, plataforma de atendimento ao cidadão (contendo os módulos de ouvidoria, pedido de informação – SIC e secretarias), atendendo as",
+      "valorEstimado": 32370.7,
+      "valorHomologado": 20500.0,
+      "publicacao": "2025-02-27",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2025/12"
+     },
+     {
+      "numero": "003",
+      "modalidade": "Dispensa",
+      "objeto": "Contratação de empresa especializada para Serviço de Limpeza e Higienização da Frota de veículos oficiais da Câmara Municipal de Três Lagoas-MS, conforme condições e exigências estabelecidas no Termo de Referência – anexo III.",
+      "valorEstimado": 13211.25,
+      "valorHomologado": 12350.0,
+      "publicacao": "2025-03-10",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2025/13"
+     },
+     {
+      "numero": "05",
+      "modalidade": "Dispensa",
+      "objeto": "Contratação de empresa para serviço de limpeza de placas solares, de forma contínua, para Câmara Municipal de Três Lagoas-MS, conforme condições e exigências estabelecidas no Termo de Referência – anexo III.",
+      "valorEstimado": 3200.0,
+      "valorHomologado": 2944.0,
+      "publicacao": "2025-04-02",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2025/16"
+     },
+     {
+      "numero": "09",
+      "modalidade": "Dispensa",
+      "objeto": "Contratação de empresa especializada para aquisição de Gás Liquefeito de Petróleo (GLP), de forma contínua, para a Câmara Municipal de Três Lagoas-MS, conforme condições e exigências estabelecidas no Termo de Referência.",
+      "valorEstimado": 3628.2,
+      "valorHomologado": null,
+      "publicacao": "2025-04-07",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2025/17"
+     },
+     {
+      "numero": "1",
+      "modalidade": "Dispensa",
+      "objeto": "PASSAGENS AÉREAS - DESPESA ART. 95, § 2º, LEI 14.133/2021 - RESOLUÇÃO Nº 05/2025 - CMTLS",
+      "valorEstimado": 1337.79,
+      "valorHomologado": 1337.79,
+      "publicacao": "2025-04-08",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2025/18"
+     },
+     {
+      "numero": "04",
+      "modalidade": "Dispensa",
+      "objeto": "Contratação de empresa para aquisição de materiais de expediente de uso comum, de forma continua, para Câmara Municipal de Três Lagoas-MS, conforme especificações contidas no Termo de Referência — anexo III.",
+      "valorEstimado": 25528.99,
+      "valorHomologado": 21987.92,
+      "publicacao": "2025-04-11",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2025/21"
+     },
+     {
+      "numero": "11",
+      "modalidade": "Dispensa",
+      "objeto": "Contratação de uma empresa especializada no fornecimento de microfone sem fio, pedestal para microfone, cabo P2-P10 e cabo HDMI, que são itens indispensáveis para qualquer tipo de evento realizado na Câmara Municipal de Três Lagoas, conforme condições e exigências estabelecidas no Termo de Referênci",
+      "valorEstimado": 809.54,
+      "valorHomologado": 359.02,
+      "publicacao": "2025-04-23",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2025/22"
+     },
+     {
+      "numero": "10",
+      "modalidade": "Dispensa",
+      "objeto": "Contratação de uma empresa especializada na manutenção com recarga dos extintores, de forma contínua, da Câmara Municipal de Três Lagoas-MS, conforme condições e exigências estabelecidas no Termo de Referência – anexo III.",
+      "valorEstimado": 2860.9,
+      "valorHomologado": 1809.0,
+      "publicacao": "2025-04-23",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2025/23"
+     },
+     {
+      "numero": "08",
+      "modalidade": "Dispensa",
+      "objeto": "Contratação de empresa especializada para o fornecimento de Equipamento de Proteção Individual para Câmara Municipal de Três Lagoas-MS, conforme condições e exigências estabelecidas no Termo de Referência – anexo III.",
+      "valorEstimado": 1913.37,
+      "valorHomologado": 1806.31,
+      "publicacao": "2025-04-23",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2025/24"
+     },
+     {
+      "numero": "5",
+      "modalidade": "Dispensa",
+      "objeto": "DESPESA ART. 95, § 2º, LEI 14.133/2021 - RESOLUÇÃO Nº 05/2025 - CMTLS PRONTO PAGAMENTO PARA SERVIÇOS DE SERRALHERIA - NECESSIDADE IMEDIATA DE REMOÇÃO E INSTALAÇÃO DO PORTÃO DO ESTACIONAMENTO PRINCIPAL, COMO ETAPA INDISPENSÁV EL PARA IMPLEMENTAÇÃO DO NOVO SISTEMA DE CONTROLE DE ACESSO VEICULAR COM RE",
+      "valorEstimado": 3500.0,
+      "valorHomologado": 3500.0,
+      "publicacao": "2025-05-12",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2025/28"
+     },
+     {
+      "numero": "3",
+      "modalidade": "Dispensa",
+      "objeto": "DESPESA ART. 95, § 2º, LEI 14.133/2021 - RESOLUÇÃO Nº 05/2025 - CMTLS PRONTO PAGAMENTO - Diária em Hotel para Palestrante.",
+      "valorEstimado": 175.0,
+      "valorHomologado": 175.0,
+      "publicacao": "2025-05-12",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2025/29"
+     },
+     {
+      "numero": "4",
+      "modalidade": "Dispensa",
+      "objeto": "DESPESA ART. 95, § 2º, LEI 14.133/2021 - RESOLUÇÃO Nº 05/2025 - CMTLS PRONTO PAGAMENTO PARA MANUTENÇÃO DO VEÍCULO OFICIAL - CHEVROLET ONIX PLUS 1.0 TURBO PREMIERE II - PLACA QAY7E75",
+      "valorEstimado": 5315.47,
+      "valorHomologado": 5315.47,
+      "publicacao": "2025-05-12",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2025/30"
+     },
+     {
+      "numero": "12",
+      "modalidade": "Dispensa",
+      "objeto": "Contratação de empresa especializada para serviços de Locação de Caçambas para a Câmara Municipal de Três Lagoas-MS, conforme condições e exigências estabelecidas no Termo de Referência – anexo III.",
+      "valorEstimado": 2184.0,
+      "valorHomologado": 2180.0,
+      "publicacao": "2025-05-30",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2025/32"
+     },
+     {
+      "numero": "6",
+      "modalidade": "Dispensa",
+      "objeto": "DESPESA ART. 95, § 2º, LEI 14.133/2021 - RESOLUÇÃO Nº 05/2025 - PRONTO PAGAMENTO - Contratação de empresa para fornecimento de produtos/equipamentos, instalação e treinamento para sistema de câmeras (captação de imagens) e gerenciamento eletrônico (controle de acesso de pessoas e veículos) para a Câ",
+      "valorEstimado": 2640.0,
+      "valorHomologado": 2640.0,
+      "publicacao": "2025-06-12",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2025/35"
+     },
+     {
+      "numero": "13",
+      "modalidade": "Dispensa",
+      "objeto": "Contratação de empresa especializada para aquisição de pilhas e baterias, materiais elétricos e hidráulicos para uso da Câmara Municipal de Três Lagoas-MS, conforme condições e exigências do Termo de Referência – anexo III.",
+      "valorEstimado": 5416.16,
+      "valorHomologado": 4778.73,
+      "publicacao": "2025-06-23",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2025/36"
+     },
+     {
+      "numero": "14",
+      "modalidade": "Dispensa",
+      "objeto": "Contratação de empresa para prestação de serviços de Dedetização, Desratização, Descupinização e Limpeza de Caixa D’Água, de forma contínua, para a Câmara Municipal de Três Lagoas-MS, conforme condições e exigências estabelecidas no Termo de Referência – anexo III.",
+      "valorEstimado": 13340.0,
+      "valorHomologado": 6116.0,
+      "publicacao": "2025-07-03",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2025/37"
+     },
+     {
+      "numero": "16",
+      "modalidade": "Dispensa",
+      "objeto": "Contratação de uma empresa especializada no fornecimento de uniformes e calçados para os servidores da Câmara Municipal de Três Lagoas-MS, conforme condições e exigências do Termo de Referência – anexo III.",
+      "valorEstimado": 12741.15,
+      "valorHomologado": 10499.32,
+      "publicacao": "2025-08-15",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2025/45"
+     },
+     {
+      "numero": "15",
+      "modalidade": "Dispensa",
+      "objeto": "Contratação de uma empresa especializada no fornecimento de mobiliário para o gabinete da Presidência da Câmara Municipal de Três Lagoas, conforme condições e exigências do Termo de Referência – anexo III.",
+      "valorEstimado": 54919.0,
+      "valorHomologado": 40882.74,
+      "publicacao": "2025-09-03",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2025/48"
+     },
+     {
+      "numero": "17",
+      "modalidade": "Dispensa",
+      "objeto": "Contratação de empresa para aquisição de pneus para os carros da frota da Câmara Municipal de Três Lagoas-MS, e execução de serviço de troca, alinhamento e balanceamento, conforme condições e exigências do Termo de Referência – anexo III.",
+      "valorEstimado": 16175.45,
+      "valorHomologado": 15956.0,
+      "publicacao": "2025-09-05",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2025/50"
+     },
+     {
+      "numero": "18",
+      "modalidade": "Dispensa",
+      "objeto": "Contratação de empresa especializada para prestação de Serviços contínuos de Higienização (limpeza externa e interna) de bebedouros, para a Câmara Municipal de Três Lagoas-MS, conforme condições e exigências estabelecidas no Termo de Referência – anexo III.",
+      "valorEstimado": 3009.09,
+      "valorHomologado": 2299.77,
+      "publicacao": "2025-09-10",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2025/52"
+     },
+     {
+      "numero": "7",
+      "modalidade": "Dispensa",
+      "objeto": "DESPESA ART. 95, § 2º, LEI 14.133/2021 - RESOLUÇÃO Nº 05/2025 - PRONTO PAGAMENTO - PARA AQUISIÇÃO DE PLACA DE CIRCUITO PARA EVAPORADORA K7 DO SISTEMA DE AR VRV DO PLENÁRIO DA CÂMARA MUNICIPAL DE TRÊS LAGOAS - MS.",
+      "valorEstimado": 4800.0,
+      "valorHomologado": 4800.0,
+      "publicacao": "2025-10-01",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2025/56"
+     },
+     {
+      "numero": "19",
+      "modalidade": "Dispensa",
+      "objeto": "Contratação de empresa para aquisição de garrafas térmicas para uso do setor de Copa e Cozinha da Câmara Municipal de Três Lagoas-MS, conforme condições e exigências do Termo de Referência – anexo III.",
+      "valorEstimado": 1243.32,
+      "valorHomologado": 1009.98,
+      "publicacao": "2025-11-10",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2025/67"
+     },
+     {
+      "numero": "20",
+      "modalidade": "Dispensa",
+      "objeto": "Contratação de empresa para prestação de serviço de Poda, Extração, Limpeza e descarte de resíduos originários dos serviços, com escopo de melhor atender às necessidades, da Câmara Municipal de Três Lagoas/MS, conforme condições e exigências estabelecidas no Termo de Referência – anexo III.",
+      "valorEstimado": 8605.74,
+      "valorHomologado": 8587.2,
+      "publicacao": "2025-11-13",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2025/70"
+     },
+     {
+      "numero": "8",
+      "modalidade": "Dispensa",
+      "objeto": "DESPESA ART. 95, § 2º, LEI 14.133/2021 - RESOLUÇÃO Nº 05/2025 - CMTLS PRONTO PAGAMENTO - Diária em Hotel para Palestrante.",
+      "valorEstimado": 268.0,
+      "valorHomologado": 268.0,
+      "publicacao": "2025-11-18",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2025/71"
+     },
+     {
+      "numero": "21",
+      "modalidade": "Dispensa",
+      "objeto": "Contratação de Certificados Digitais para os servidores da Câmara Municipal de Três Lagoas-MS, conforme condições e exigências do Termo de Referência – anexo III.",
+      "valorEstimado": 2646.0,
+      "valorHomologado": 2015.0,
+      "publicacao": "2025-12-02",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2025/72"
+     },
+     {
+      "numero": "1",
+      "modalidade": "Dispensa",
+      "objeto": "PRONTO PAGAMENTO: SERVIÇOS DE VEDAÇÃO DE RUFOS, COLOCAÇÃO DE NOVAS SAÍDAS DE DRENAGEM DE ÁGUAS PLUVIAIS DAS CALHAS DO TELHADO DO PLENÁRIO E DO GABINETE DO VEREADOR PRESIDENTE E SERVIÇOS DE SUBSTITUIÇÃO DE FORRO PVC E DE MANTA TÉRMICA DO PLENARINHO DESTA CASA DE LEIS.",
+      "valorEstimado": 12980.0,
+      "valorHomologado": 12980.0,
+      "publicacao": "2026-01-27",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2026/1"
+     },
+     {
+      "numero": "2",
+      "modalidade": "Dispensa",
+      "objeto": "PRONTO PAGAMENTO - CONTRATAÇÃO DE EMPRESA ESPECIALIZADA PARA O FORNECIMENTO E INSTALAÇÃO DE 03 (TRÊS) EXAUSTORES NOS BANHEIROS DO PRÉDIO III DA CÂMARA MUNICIPAL, INCLUINDO MÃO DE OBRA, MATERIAIS, EQUIPAMENTOS E TODOS OS INSUMOS NECESSÁRIOS À ADEQUADA EXECUÇÃO DOS SERVIÇOS.",
+      "valorEstimado": 3000.0,
+      "valorHomologado": 3000.0,
+      "publicacao": "2026-02-13",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2026/4"
+     },
+     {
+      "numero": "3",
+      "modalidade": "Dispensa",
+      "objeto": "PRONTO PAGAMENTO - CONTRATAÇÃO DE SERVIÇOS DE PINTURA DAS PAREDES E DO TETO DA RECEPÇÃO DOS FUNDOS PLENÁRIO, BEM COMO DA PAREDE DE FUNDO DO PLENÁRIO, INCLUINDO FORNECIMENTO DE MÃO DE OBRA E MATERIAIS NECESSÁRIOS, COM APLICAÇÃO DE TINTA NA COR AZUL, VISANDO A MANUTENÇÃO, PADRONIZAÇÃO ESTÉTICA E ADEQU",
+      "valorEstimado": 3000.0,
+      "valorHomologado": 3000.0,
+      "publicacao": "2026-02-13",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2026/5"
+     },
+     {
+      "numero": "4",
+      "modalidade": "Dispensa",
+      "objeto": "PRONTO PAGAMENTO manutenção corretiva nos rufos e calhas do salão de eventos desta Casa de Leis.",
+      "valorEstimado": 6800.0,
+      "valorHomologado": 6800.0,
+      "publicacao": "2026-03-06",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2026/8"
+     },
+     {
+      "numero": "04",
+      "modalidade": "Dispensa",
+      "objeto": "Contratação de empresas especializadas na prestação de serviço de seguro veicular para um novo veículo que passa a compor a frota dos veículos oficiais da Câmara Municipal de Três Lagoas/MS, conforme condições e exigências do Termo de Referência – anexo III.",
+      "valorEstimado": 2386.83,
+      "valorHomologado": 2150.0,
+      "publicacao": "2026-04-06",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2026/13"
+     },
+     {
+      "numero": "03",
+      "modalidade": "Dispensa",
+      "objeto": "Contratação de empresa especializada para o fornecimento de materiais e utensílios de copa e cozinha de uso comum para a Câmara Municipal de Três Lagoas, conforme condições e exigências do Termo de Referência – anexo III.",
+      "valorEstimado": 11327.14,
+      "valorHomologado": 9986.4,
+      "publicacao": "2026-05-18",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2026/25"
+     },
+     {
+      "numero": "01",
+      "modalidade": "Dispensa",
+      "objeto": "Contratação de empresa especializada para o fornecimento de materiais de limpeza e higienização para a Câmara Municipal de Três Lagoas, conforme condições e exigências do Termo de Referência – anexo III.",
+      "valorEstimado": 7763.61,
+      "valorHomologado": 6708.98,
+      "publicacao": "2026-05-18",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2026/26"
+     },
+     {
+      "numero": "5",
+      "modalidade": "Dispensa",
+      "objeto": "PRONTO PAGAMENTO: Serviços de remoção e instalação de um motor eletrônico novo com a cremalheira no portão do estacionamento da Câmara Municipal de Três Lagoas com os seguintes serviços: Remoção do motor atual Remoção das cremalheiras atual Instalação de um motor eletrônico de portão deslizante mode",
+      "valorEstimado": 2730.0,
+      "valorHomologado": 2730.0,
+      "publicacao": "2026-05-22",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2026/28"
+     },
+     {
+      "numero": "08",
+      "modalidade": "Dispensa",
+      "objeto": "Contratação de empresa especializada para o fornecimento de cadeiras de rodas destinadas à promoção da acessibilidade nas dependências da Casa de Leis, conforme condições e exigências do Termo de Referência.",
+      "valorEstimado": 3058.8,
+      "valorHomologado": 2070.4,
+      "publicacao": "2026-06-16",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2026/31"
+     },
+     {
+      "numero": "10",
+      "modalidade": "Dispensa",
+      "objeto": "CONTRATAÇÃO DE EMPRESA ESPECIALIZADA PARA AQUISIÇÃO DE DOIS SOPRADORES A BATERIA SEM CARREGADOR E SEM BATERIA, SENDO COMPATÍVEL COM AS BATERIAS AP 300 S, CONFORME CONDIÇÕES E EXIGÊNCIAS DO TERMO DE REFERÊNCIA.",
+      "valorEstimado": 2889.2,
+      "valorHomologado": 2818.0,
+      "publicacao": "2026-06-16",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2026/32"
+     },
+     {
+      "numero": "07",
+      "modalidade": "Dispensa",
+      "objeto": "Contratação de empresa especializada para aquisição de aparelhos Smart TV para Câmara Municipal de Três Lagoas-MS, conforme condições e exigências do Termo de Referência – anexo III.",
+      "valorEstimado": 5984.0,
+      "valorHomologado": 5480.0,
+      "publicacao": "2026-06-16",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2026/33"
+     },
+     {
+      "numero": "11",
+      "modalidade": "Dispensa",
+      "objeto": "Contratação de empresa para aquisição de carrinhos funcionais de limpeza para Câmara Municipal de Três Lagoas-MS, conforme condições e exigências do Termo de Referência – anexo III.",
+      "valorEstimado": 6594.95,
+      "valorHomologado": 6499.95,
+      "publicacao": "2026-06-17",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2026/35"
+     },
+     {
+      "numero": "06",
+      "modalidade": "Dispensa",
+      "objeto": "Contratação de empresa para aquisição e instalação de aparelhos de ar condicionado para a Câmara Municipal de Três Lagoas-MS, conforme condições e exigências do Termo de Referência.",
+      "valorEstimado": 10449.0,
+      "valorHomologado": 10449.0,
+      "publicacao": "2026-06-17",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2026/36"
+     },
+     {
+      "numero": "02",
+      "modalidade": "Dispensa",
+      "objeto": "Contratação de empresa especializada para o fornecimento de ecobags tipo mochila para atender as Visitas Guiadas da Câmara Municipal de Três Lagoas-MS, conforme condições e exigências do Termo de Referência – anexo III.",
+      "valorEstimado": 27900.0,
+      "valorHomologado": 18600.0,
+      "publicacao": "2026-06-17",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2026/37"
+     },
+     {
+      "numero": "05",
+      "modalidade": "Dispensa",
+      "objeto": "Contratação de empresa para aquisição de máquina de lavar e secar para o uso do setor de copa e cozinha da Câmara Municipal de Três Lagoas-MS, conforme condições e exigências do Termo de Referência.",
+      "valorEstimado": 3804.8,
+      "valorHomologado": 3500.0,
+      "publicacao": "2026-06-17",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2026/38"
+     },
+     {
+      "numero": "09",
+      "modalidade": "Dispensa",
+      "objeto": "CONTRATAÇÃO DE UMA EMPRESA ESPECIALIZADA NO FORNECIMENTO DE CAMISETAS PERSONALIZADAS PARA A PROCURADORIA DA MULHER DA CÂMARA MUNICIPAL DE TRÊS LAGOAS-MS, CONFORME CONDIÇÕES E EXIGÊNCIAS ESTABELECIDAS NO TERMO DE REFERÊNCIA.",
+      "valorEstimado": 6720.0,
+      "valorHomologado": 3940.0,
+      "publicacao": "2026-06-19",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2026/39"
+     },
+     {
+      "numero": "12",
+      "modalidade": "Dispensa",
+      "objeto": "Contratação de empresa para serviço de remoção e instalação de película de controle solar na Guarita, Gabinete da Presidência e Sala de Reuniões da Presidência da Câmara Municipal de Três Lagoas-MS, conforme condições e exigências estabelecidas neste instrumento, conforme condições e exigências do T",
+      "valorEstimado": 4515.0,
+      "valorHomologado": 4515.0,
+      "publicacao": "2026-09-09",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2026/47"
+     },
+     {
+      "numero": "17",
+      "modalidade": "Dispensa",
+      "objeto": "Contratação de empresa para aquisição de materiais de expediente de uso comum para Câmara Municipal de Três Lagoas-MS, conforme condições e exigências estabelecidas do Termo de Referência.",
+      "valorEstimado": 17118.84,
+      "valorHomologado": 8277.94,
+      "publicacao": "2026-09-10",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2026/48"
+     },
+     {
+      "numero": "13",
+      "modalidade": "Dispensa",
+      "objeto": "Contratação de empresa para aquisição de internet via satélite para carros da frota da Câmara Municipal de Três Lagoas-MS, conforme condições e exigências do Termo de Referência.",
+      "valorEstimado": 31956.0,
+      "valorHomologado": 31095.0,
+      "publicacao": "2026-09-15",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2026/49"
+     },
+     {
+      "numero": "16",
+      "modalidade": "Dispensa",
+      "objeto": "Contratação de empresas especializadas para aquisição de suporte de banner e backdrop para uso nas dependências da Câmara Municipal de Três Lagoas/MS, conforme condições e exigências estabelecidas do Termo de Referência – anexo III.",
+      "valorEstimado": 2104.75,
+      "valorHomologado": 1436.2,
+      "publicacao": "2026-09-18",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2026/50"
+     },
+     {
+      "numero": "14",
+      "modalidade": "Dispensa",
+      "objeto": "Contratação de empresa para aquisição de Smartphone e Estabilizador de Imagem (Gimbal) e para o setor de Imprensa da Câmara Municipal de Três Lagoas-MS, conforme condições e exigências estabelecidas no termo de referência.",
+      "valorEstimado": 8298.5,
+      "valorHomologado": 5600.0,
+      "publicacao": "2026-10-06",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2026/53"
+     },
+     {
+      "numero": "6",
+      "modalidade": "Dispensa",
+      "objeto": "PRONTO PAGAMENTO - CADEIRA EXECUTIVA, COM APOIO DE CABEÇA - FUNDAMENTO LEGAL - ART 95, §2º Lei 14.133/21 e Resolução 005 de 01 de abril de 2025 da Câmara Municipal de Três Lagoas-MS",
+      "valorEstimado": 2002.0,
+      "valorHomologado": 2002.0,
+      "publicacao": "2026-10-28",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2026/58"
+     },
+     {
+      "numero": "19",
+      "modalidade": "Dispensa",
+      "objeto": "Contratação de empresa especializada para o fornecimento de papel toalha interfolhas para a Câmara Municipal de Três Lagoas, conforme condições e exigências estabelecidas do Termo de Referência – anexo III.",
+      "valorEstimado": 8782.5,
+      "valorHomologado": 8752.5,
+      "publicacao": "2026-11-04",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2026/59"
+     },
+     {
+      "numero": "7",
+      "modalidade": "Dispensa",
+      "objeto": "PRONTO PAGAMENTO - Contratação tem por objeto o fornecimento de 02 (dois) discos rígidos (HDs) WD Purple Surveillance, com capacidade de 8 TB cada, acompanhados dos serviços especializados de instalação, configuração, integração, migração das configurações existentes, testes operacionais e colocação",
+      "valorEstimado": 11399.0,
+      "valorHomologado": 11399.0,
+      "publicacao": "2026-12-01",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2026/64"
+     },
+     {
+      "numero": "20",
+      "modalidade": "Dispensa",
+      "objeto": "Contratação de empresa especializada na emissão de certificados digitais do tipo A1, nas modalidades e-CPF e e-CNPJ, no padrão da Infraestrutura de Chaves Públicas Brasileira – ICP-Brasil, destinados aos servidores e à Câmara Municipal de Três Lagoas/MS, conforme condições e exigências estabelecidas",
+      "valorEstimado": 2742.75,
+      "valorHomologado": null,
+      "publicacao": "2026-12-03",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2026/66"
+     },
+     {
+      "numero": "21",
+      "modalidade": "Dispensa",
+      "objeto": "Contratação de empresa especializada no fornecimento de bandeiras oficiais e acessórios cerimoniais destinados à padronização e estruturação dos espaços institucionais da Câmara Municipal de Três Lagoas-MS, conforme condições e exigências estabelecidas do Termo de Referência – anexo III.",
+      "valorEstimado": 39654.24,
+      "valorHomologado": null,
+      "publicacao": "2026-12-07",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2026/67"
+     },
+     {
+      "numero": "4",
+      "modalidade": "Inexigibilidade",
+      "objeto": "Contratação de empresa especializada para realização de revisão veicular preventiva (8ª Revisão – SW4) para veículos da frota oficial da Câmara Municipal de Três Lagoas-MS, conforme condições e exigências estabelecidas no Termo de Referência.",
+      "valorEstimado": 5406.0,
+      "valorHomologado": 5406.0,
+      "publicacao": "2025-03-18",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2025/14"
+     },
+     {
+      "numero": "6",
+      "modalidade": "Inexigibilidade",
+      "objeto": "Contratação de empresa especializada, na prestação de serviço de capacitação que realizará o evento denominado ”1º Licitar MS: Licitações e Compras Públicas”, oferecido pela empresa EFFICIENCE EVENTOS CORPORATIVOS LTDA – CNPJ: 57.725.821/0001-02.",
+      "valorEstimado": 9000.0,
+      "valorHomologado": 9000.0,
+      "publicacao": "2025-03-20",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2025/15"
+     },
+     {
+      "numero": "7",
+      "modalidade": "Inexigibilidade",
+      "objeto": "Contratação da rede autorizada da Toyota para os reparos necessários no sistema de freio do veículo SW4 DSL SR – Placa QAY8D90, pertencente à frota da Câmara Municipal de Três Lagoas-MS, conforme condições e exigências estabelecidas no termo de referência.",
+      "valorEstimado": 2965.3,
+      "valorHomologado": 2965.3,
+      "publicacao": "2025-04-09",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2025/19"
+     },
+     {
+      "numero": "3",
+      "modalidade": "Inexigibilidade",
+      "objeto": "Contratação de empresa especializada, na prestação de serviço de capacitação que realizará o evento denominado ”Lei 14.133/2021: Inovação e eficiência nas Contratações Governamentais!”, oferecido pela empresa Connect On Marketing de Eventos LTDA – CNPJ: 13.859.951/0001-62, conforme condições e exigê",
+      "valorEstimado": 6290.0,
+      "valorHomologado": 6290.0,
+      "publicacao": "2025-04-11",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2025/20"
+     },
+     {
+      "numero": "8",
+      "modalidade": "Inexigibilidade",
+      "objeto": "Contratação de empresa especializada, na prestação de serviço de capacitação para o Curso ” FOTOGRAFIA INSTITUCIONAL: TÉCNICAS E ESTRATÉGIAS PARA COMUNICAÇÃO NO SETOR PÚBLICO”, oferecido pela empresa INLEGIS CONSULTORIA E TREINAMENTO – CNPJ: 30.050.141/0001-80, conforme condições e exigências estabe",
+      "valorEstimado": 1390.0,
+      "valorHomologado": 1390.0,
+      "publicacao": "2025-04-28",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2025/25"
+     },
+     {
+      "numero": "9",
+      "modalidade": "Inexigibilidade",
+      "objeto": "Contratação de empresa especializada, na prestação de serviço de capacitação que realizará o evento denominado ” Congresso Comunique 2025 - O maior encontro de marketing político do Centro Oeste”, oferecido pela empresa Visiona9 Gestão Empresarial LTDA – CNPJ: 58.521.834/0001-22, nos dias 08 e 09 de",
+      "valorEstimado": 27692.0,
+      "valorHomologado": 24920.0,
+      "publicacao": "2025-05-07",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2025/26"
+     },
+     {
+      "numero": "10",
+      "modalidade": "Inexigibilidade",
+      "objeto": "Contratação de empresa especializada, na prestação de serviço de capacitação que realizará o evento denominado ”Chatgpt E Similares Na Elaboração Do Documento Da Fase De Planejamento”, oferecido pela empresa Efficience Eventos Corporativos Ltda – CNPJ: 57.725.821/0001-02, conforme condições e exigên",
+      "valorEstimado": 13500.0,
+      "valorHomologado": 13500.0,
+      "publicacao": "2025-05-16",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2025/31"
+     },
+     {
+      "numero": "11",
+      "modalidade": "Inexigibilidade",
+      "objeto": "Contratação da rede autorizada da Toyota para os reparos necessários no sistema de freio traseiro do veículo SW4 DSL SR – Placa QAY8D90, pertencente à frota da Câmara Municipal de Três Lagoas -MS, conforme condições e exigências estabelecidas no termo de referência.",
+      "valorEstimado": 2357.28,
+      "valorHomologado": 2357.28,
+      "publicacao": "2025-06-09",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2025/34"
+     },
+     {
+      "numero": "26",
+      "modalidade": "Inexigibilidade",
+      "objeto": "Contratação da Empresa Brasileira de Correios e Telégrafos (CORREIOS) para pacote de produtos e serviços para a Câmara Municipal de Três Lagoas-MS, conforme condições e exigências estabelecidas no Termo de Referência.",
+      "valorEstimado": 880.0,
+      "valorHomologado": 880.0,
+      "publicacao": "2025-06-09",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2024/61"
+     },
+     {
+      "numero": "13",
+      "modalidade": "Inexigibilidade",
+      "objeto": "Contratação de empresa especializada para ministrar curso de capacitação com o tema \"Gestão e Fiscalização de Contratos Administrativos - Lei nº 14.133/21\", com carga horária de 16 horas presenciais, para 50 participantes, ministrado pelo Professor Evaldo Ramos através da empresa Alfa Consultoria e ",
+      "valorEstimado": 55000.0,
+      "valorHomologado": 55000.0,
+      "publicacao": "2025-07-21",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2025/40"
+     },
+     {
+      "numero": "14",
+      "modalidade": "Inexigibilidade",
+      "objeto": "Contratação de empresa especializada (Toyota) para realização de revisão veicular preventiva (9ª Revisão – SW4) para veículos da frota oficial da Câmara Municipal de Três Lagoas-MS, conforme condições e exigências estabelecidas no Termo de Referência.",
+      "valorEstimado": 3222.0,
+      "valorHomologado": 3222.0,
+      "publicacao": "2025-07-23",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2025/42"
+     },
+     {
+      "numero": "15",
+      "modalidade": "Inexigibilidade",
+      "objeto": "Contratação de empresa especializada, na prestação de serviço de capacitação que realizará o evento denominado “CURSO DE ANÁLISE DE BALANÇOS E ELABORAÇÃO DE NOTAS EXPLICATIVAS”, oferecido pela empresa Supercia Capacitação e Marketing LTDA, CNPJ: 11.128.083/0001-15, conforme condições e exigências es",
+      "valorEstimado": 2480.0,
+      "valorHomologado": 2480.0,
+      "publicacao": "2025-07-28",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2025/43"
+     },
+     {
+      "numero": "16",
+      "modalidade": "Inexigibilidade",
+      "objeto": "Contratação de empresa especializada, na prestação de serviço de capacitação que realizará o evento denominado INOVAÇÃO LEGISLATIVA E RESPONSABILIDADE PÚBLICA: DESAFIOS CONTEMPORÂNEOS DA GESTÃO MUNICIPAL, oferecido pela empresa UNECTA EVENTOS LTDA – CNPJ: 51.777.038/0001-06, do dia 06 e 08 de agosto",
+      "valorEstimado": 12870.0,
+      "valorHomologado": 12870.0,
+      "publicacao": "2025-08-05",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2025/44"
+     },
+     {
+      "numero": "17",
+      "modalidade": "Inexigibilidade",
+      "objeto": "Contratação de empresa especializada, na prestação de serviço de capacitação que realizará o evento denominado ”Simpósio Brasileiro de Cibersegurança (SBSeg)”, oferecido pela empresa Sociedade Brasileira de Computação – CNPJ: 29.532.264/0001-78, conforme condições e exigências estabelecidas no Termo",
+      "valorEstimado": 1918.0,
+      "valorHomologado": 1918.0,
+      "publicacao": "2025-08-29",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2025/46"
+     },
+     {
+      "numero": "18",
+      "modalidade": "Inexigibilidade",
+      "objeto": "Contratação de empresa especializada, na prestação de serviço de capacitação que realizará o evento denominado ” Programa de Capacitação: Ordenadores de Despesas”, oferecido pela empresa Instituto Brasil Planeja – CNPJ: 56.122.580/0001-44, conforme condições e exigências estabelecidas no Termo de Re",
+      "valorEstimado": 8200.0,
+      "valorHomologado": 8200.0,
+      "publicacao": "2025-08-29",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2025/47"
+     },
+     {
+      "numero": "19",
+      "modalidade": "Inexigibilidade",
+      "objeto": "Contratação de empresa especializada, na prestação de serviço de capacitação que realizará o seminário denominado “Líder em Cena - Presença, Voz e Impacto: Toda Liderança Merece Protagonismo”, oferecido pela empresa Unecta Eventos LTDA – CNPJ: 51.777.038/0001-06, conforme condições e exigências esta",
+      "valorEstimado": 18810.0,
+      "valorHomologado": null,
+      "publicacao": "2025-09-05",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2025/51"
+     },
+     {
+      "numero": "21",
+      "modalidade": "Inexigibilidade",
+      "objeto": "Contratação de empresa especializada na prestação de serviço de capacitação que realizará o evento denominado \"CURSO FOLHA DE PAGAMENTO NO SERVIÇO PÚBLICO - ANÁLISE DE LEGISLAÇÃO, CÁLCULOS E PRATICAS ATUALIZADAS\", oferecido pela empresa CONSULTRE - CONSULTORIA E TREINAMENTO LTDA - CNPJ 36.003.671/00",
+      "valorEstimado": 10908.0,
+      "valorHomologado": 10908.0,
+      "publicacao": "2025-09-29",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2025/55"
+     },
+     {
+      "numero": "23",
+      "modalidade": "Inexigibilidade",
+      "objeto": "Contratação de empresa especializada, na prestação de serviço de capacitação que realizará o evento denominado ”Seminário Encontro Legislativo: Construção De Políticas Públicas Para Mulheres E Procuradorias Especializadas”, Oferecido Pela Empresa Unecta Eventos Ltda”, oferecido pela empresa Sociedad",
+      "valorEstimado": 17820.0,
+      "valorHomologado": 17820.0,
+      "publicacao": "2025-10-07",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2025/57"
+     },
+     {
+      "numero": "24",
+      "modalidade": "Inexigibilidade",
+      "objeto": "Contratação de empresa especializada na prestação de serviços de administração, gerenciamento, emissão e fornecimento de vale alimentação, na forma de cartões de chip e magnéticos, para aquisição em estabelecimentos comerciais que comercializem gêneros alimentícios “in natura” aos servidores da Câma",
+      "valorEstimado": 3590400.0,
+      "valorHomologado": 3590400.0,
+      "publicacao": "2025-10-22",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2025/58"
+     },
+     {
+      "numero": "25",
+      "modalidade": "Inexigibilidade",
+      "objeto": "Contratação de empresa especializada, na prestação de serviço de capacitação que realizará o evento denominado “CONTROLE INTERNO COM INTELIGÊNCIA ARTIFICIAL: INOVAÇÃO, CONFORMIDADE E EFICIÊNCIA EM CÂMARAS E PREFEITURAS”, oferecido pela empresa GESTAO PUBLICA BRASIL LTDA – CNPJ: 40.178.961/0001-05, c",
+      "valorEstimado": 4580.0,
+      "valorHomologado": 4580.0,
+      "publicacao": "2025-10-22",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2025/59"
+     },
+     {
+      "numero": "26",
+      "modalidade": "Inexigibilidade",
+      "objeto": "Contratação de empresa especializada, na prestação de serviço de capacitação que realizará o curso denominado “IMERSÃO PRÁTICA EM LICITAÇÕES E CONTRATOS – NOVA LEI 14.133/21”, oferecido pela empresa CGov Solucoes Nas Compras Governamentais – CNPJ: 29.412.895/0001-53, conforme condições e exigências ",
+      "valorEstimado": 10260.0,
+      "valorHomologado": 10260.0,
+      "publicacao": "2025-10-23",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2025/60"
+     },
+     {
+      "numero": "27",
+      "modalidade": "Inexigibilidade",
+      "objeto": "Contratação de empresa especializada, na prestação de serviço de capacitação que realizará o curso denominado “\"I CONGRESSO BRASILEIRO DE POLÍTICAS PÚBLICAS PARA CIDADES INCLUSIVAS, COM FOCO NO AUTISMO”, oferecido pela empresa VALERIOTE CURSOS, CONSULTORIA, GESTÃO E EMPREENDIMENTOS LTDA – CNPJ: 19.0",
+      "valorEstimado": 4800.0,
+      "valorHomologado": 4800.0,
+      "publicacao": "2025-10-29",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2025/62"
+     },
+     {
+      "numero": "28",
+      "modalidade": "Inexigibilidade",
+      "objeto": "Contratação de empresa especializada, na prestação de serviço de capacitação que realizará o treinamento denominado “Treinamento Oficial de Adobe Premiere e After Effects”, oferecido pela empresa ENG Comercio de Computadores Limitada – CNPJ: 52.913.241/0001-25, conforme condições e exigências estabe",
+      "valorEstimado": 3960.0,
+      "valorHomologado": 3960.0,
+      "publicacao": "2025-10-30",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2025/63"
+     },
+     {
+      "numero": "22",
+      "modalidade": "Inexigibilidade",
+      "objeto": "Aquisição de licenças (usuário – senha) de acesso à ferramenta de pesquisa e comparação de preços, denominada Banco de Preços, para uso de servidores da Câmara Municipal de Três Lagoas-MS, conforme condições e exigências estabelecidas no Termo de Referência.",
+      "valorEstimado": 24600.0,
+      "valorHomologado": 24600.0,
+      "publicacao": "2025-11-03",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2025/64"
+     },
+     {
+      "numero": "29",
+      "modalidade": "Inexigibilidade",
+      "objeto": "Contratação de empresa especializada, na prestação de serviço de capacitação que realizará o curso denominado “28º SEMINÁRIO DE GESTÃO PÚBLICA”, oferecido pela empresa INSTITUTO ULYSSES GUIMARÃES – CNPJ: 40.033.708/0001-63, conforme condições e exigências estabelecidas no Termo de Referência.",
+      "valorEstimado": 2200.0,
+      "valorHomologado": 2200.0,
+      "publicacao": "2025-11-07",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2025/65"
+     },
+     {
+      "numero": "30",
+      "modalidade": "Inexigibilidade",
+      "objeto": "Contratação de empresa especializada, na prestação de serviço de capacitação que realizará o curso denominado “ENCONTRO LEGISLATIVO: ORÇAMENTO PÚBLICO MUNICIPAL COM ÊNFASE NAS EMENDAS IMPOSITIVAS”, oferecido pela empresa UNECTA EVENTOS LTDA – CNPJ: 51.777.038/0001-06, conforme condições e exigências",
+      "valorEstimado": 9900.0,
+      "valorHomologado": 9900.0,
+      "publicacao": "2025-11-10",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2025/66"
+     },
+     {
+      "numero": "32",
+      "modalidade": "Inexigibilidade",
+      "objeto": "Contratação de empresa especializada, na prestação de serviço de capacitação que realizará o curso denominado “CURSO DE PARECER JURÍDICO COM O AUXÍLIO DE INTELIGÊNCIA ARTIFICIAL”, oferecido pela empresa GRUPO CLG” – CNPJ: 46.875.281\\0001-27, conforme condições e exigências estabelecidas no Termo de ",
+      "valorEstimado": 1500.0,
+      "valorHomologado": 1500.0,
+      "publicacao": "2025-11-12",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2025/69"
+     },
+     {
+      "numero": "1",
+      "modalidade": "Inexigibilidade",
+      "objeto": "Contratação de empresa especializada para abastecimento de água potável e coleta de esgoto sanitário para atender as necessidades da Câmara Municipal de Três Lagoas-MS, conforme condições e exigências estabelecidas no termo de referência.",
+      "valorEstimado": 1430.52,
+      "valorHomologado": 1430.52,
+      "publicacao": "2026-01-21",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2025/75"
+     },
+     {
+      "numero": "1",
+      "modalidade": "Inexigibilidade",
+      "objeto": "Contratação de empresa especializada, na prestação de serviço de capacitação que realizará o evento denominado “ANO LEGISLATIVO EM FOCO: Planejamento, segurança jurídica e atuação do vereador em ano eleitoral”, oferecido pela empresa UNECTA EVENTOS LTDA – CNPJ: 51.777.038/0001-06, conforme condições",
+      "valorEstimado": 11880.0,
+      "valorHomologado": 11880.0,
+      "publicacao": "2026-02-03",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2026/2"
+     },
+     {
+      "numero": "2",
+      "modalidade": "Inexigibilidade",
+      "objeto": "Contratação de empresa especializada (Toyota) para realização de revisão veicular preventiva (10ª Revisão – SW4) para veículos da frota oficial da Câmara Municipal de Três Lagoas-MS, conforme condições e exigências estabelecidas no termo de referência.",
+      "valorEstimado": 3228.0,
+      "valorHomologado": 3228.0,
+      "publicacao": "2026-02-23",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2026/7"
+     },
+     {
+      "numero": "3",
+      "modalidade": "Inexigibilidade",
+      "objeto": "Contratação de empresa especializada, na prestação de serviço de capacitação que realizará o evento denominado “Alta Performance no Legislativo Municipal: Decisão Política, Gestão Segura e Inovação”, oferecido pela empresa UNECTA EVENTOS LTDA – CNPJ: 51.777.038/0001-06, conforme condições e exigênci",
+      "valorEstimado": 25740.0,
+      "valorHomologado": 25740.0,
+      "publicacao": "2026-03-10",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2026/9"
+     },
+     {
+      "numero": "4",
+      "modalidade": "Inexigibilidade",
+      "objeto": "Contratação de empresa especializada, na prestação de serviço de capacitação que realizará o evento denominado “Retenção na Fonte de Tributos na Administração Pública: Análise das inovações tributárias na administração pública — IN RFB nº 2.110/2022 e revogação da IN RFB nº 971/09”, oferecido pela e",
+      "valorEstimado": 7980.0,
+      "valorHomologado": 7980.0,
+      "publicacao": "2026-03-19",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2026/10"
+     },
+     {
+      "numero": "5",
+      "modalidade": "Inexigibilidade",
+      "objeto": "Contratação de empresa especializada, na prestação de serviço de capacitação que realizará o evento denominado “CURSO COMPLETO SOBRE LICITAÇÕES E CONTRATAÇÃO DE OBRAS E SERVIÇOS DE ENGENHARIA”, oferecido pela empresa ESAFI - ESCOLA DE ADMINISTRAÇÃO E TREINAMENTO LTDA – CNPJ: 35.963.479/0001-46, a se",
+      "valorEstimado": 17160.0,
+      "valorHomologado": 17160.0,
+      "publicacao": "2026-03-20",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2026/11"
+     },
+     {
+      "numero": "6",
+      "modalidade": "Inexigibilidade",
+      "objeto": "Contratação de empresa especializada, na prestação de serviço de capacitação que realizará o evento denominado “4º Curso de Pesquisa de Preço Segundo a Lei nº 14.133/21, a IN SEGES nº 65/21 e Jurisprudência do TCU”, oferecido pela empresa ABOP - Associação Brasileira de Orçamento Público – CNPJ: 00.",
+      "valorEstimado": 5200.0,
+      "valorHomologado": 5200.0,
+      "publicacao": "2026-03-20",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2026/12"
+     },
+     {
+      "numero": "7",
+      "modalidade": "Inexigibilidade",
+      "objeto": "Contratação de empresa especializada, na prestação de serviço de capacitação que realizará o evento denominado “UCV/MS SUMMIT – EDIÇÃO CONECTA (Congresso de Vereadores de Mato Grosso do Sul)”, oferecido pela empresa União das Câmaras de Vereadores de Mato Grosso do Sul – CNPJ: 01.941.195/0001-37, co",
+      "valorEstimado": 25922.0,
+      "valorHomologado": 25922.0,
+      "publicacao": "2026-04-07",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2026/14"
+     },
+     {
+      "numero": "9",
+      "modalidade": "Inexigibilidade",
+      "objeto": "Contratação de empresa especializada, na prestação de serviço de capacitação que realizará o evento denominado “REFORMA TRIBUTÁRIA DETALHADA PARA A ADMINISTRAÇÃO PÚBLICA”, oferecido pela empresa Supercia Capacitação e Marketing LTDA – CNPJ: 11.128.083/0001-15, conforme condições e exigências estabel",
+      "valorEstimado": 2280.0,
+      "valorHomologado": 2280.0,
+      "publicacao": "2026-04-28",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2026/15"
+     },
+     {
+      "numero": "8",
+      "modalidade": "Inexigibilidade",
+      "objeto": "Contratação de empresa especializada, na prestação de serviço de capacitação que realizará o curso denominado ”Treinamento Oficial de Adobe Illustrator”, oferecido pela empresa ENGDTP & Multimídia Comércio e Prestação de Serviços de Informática LTDA – CNPJ: 03.556.998\\0001-01, a ser realizado na cid",
+      "valorEstimado": 2500.0,
+      "valorHomologado": 2500.0,
+      "publicacao": "2026-04-29",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2026/16"
+     },
+     {
+      "numero": "10",
+      "modalidade": "Inexigibilidade",
+      "objeto": "Contratação de empresa especializada, na prestação de serviço de capacitação que realizará o curso denominado ”Treinamento Adobe Photoshop Avançado”, oferecido pela empresa ENGDTP & Multimídia Comércio e Prestação de Serviços de Informática LTDA – CNPJ: 03.556.998\\0001-01, nos dias 25 a 29 de maio e",
+      "valorEstimado": 2500.0,
+      "valorHomologado": 2500.0,
+      "publicacao": "2026-04-29",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2026/17"
+     },
+     {
+      "numero": "11",
+      "modalidade": "Inexigibilidade",
+      "objeto": "Contratação de empresa especializada, na prestação de serviço de capacitação que realizará o evento denominado “DIGITAL TECH SHOW 2026”, oferecido pela empresa IIMA INFO MANAGEMENT COMUNICAÇÃO LTDA – CNPJ: 38.904.674/0001-93, nos dias 05 a 06 de maio de 2026 em São Paulo-SP, conforme condições e exi",
+      "valorEstimado": 1397.0,
+      "valorHomologado": 1397.0,
+      "publicacao": "2026-05-04",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2026/19"
+     },
+     {
+      "numero": "15",
+      "modalidade": "Inexigibilidade",
+      "objeto": "Contratação de empresa especializada, na prestação de serviço de capacitação que realizará o evento denominado “COMUNIQUE Congresso de Estratégias e Comunicação”, oferecido pela empresa VISIONA9 Gestão Empresarial LTDA – CNPJ: 58.521.834/0001-22, conforme condições e exigências estabelecidas no term",
+      "valorEstimado": 28768.0,
+      "valorHomologado": 28768.0,
+      "publicacao": "2026-05-13",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2026/21"
+     },
+     {
+      "numero": "13",
+      "modalidade": "Inexigibilidade",
+      "objeto": "Contratação de empresa especializada, na prestação de serviço de capacitação que realizará o “curso prático de fotografia e vídeo institucionais para Câmaras Municipais e Prefeituras”, oferecido pela empresa INLEGIS COSULTORIA E TREINAMENTO – CNPJ: 30.050.141/0001-80, nos dias 19 a 22 de maio de 202",
+      "valorEstimado": 1590.0,
+      "valorHomologado": 1590.0,
+      "publicacao": "2026-05-13",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2026/22"
+     },
+     {
+      "numero": "12",
+      "modalidade": "Inexigibilidade",
+      "objeto": "Aquisição da cartilha Constituição em Miúdos I – edição da Constituição da República Federativa do Brasil elaborada pelo Senado Federal, voltada ao público infanto-juvenil, para atender às Visitas Guiadas e o Parlamento Jovem da Câmara Municipal de Três Lagoas-MS, conforme condições e exigências est",
+      "valorEstimado": 10000.0,
+      "valorHomologado": 10000.0,
+      "publicacao": "2026-05-14",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2026/23"
+     },
+     {
+      "numero": "14",
+      "modalidade": "Inexigibilidade",
+      "objeto": "Contratação de empresa especializada, na prestação de serviço de capacitação que realizará o evento denominado “3º Curso de Elaboração de Artefatos de Planejamento da Contratação por meio de Inteligência Artificial – Manual Prático na Administração Pública”, oferecido pela empresa ABOP - Associação ",
+      "valorEstimado": 5000.0,
+      "valorHomologado": 5000.0,
+      "publicacao": "2026-05-15",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2026/24"
+     },
+     {
+      "numero": "16",
+      "modalidade": "Inexigibilidade",
+      "objeto": "Contratação de empresa especializada, na prestação de serviço de capacitação que realizará o evento denominado “CONGRESSO NACIONAL DE LICITAÇÕES E CONTRATOS”, nos dias 25 a 28 de maio de 2026 na cidade de Brasília-DF, oferecido pela empresa CONNECT ON MARKETING DE EVENTOS LTDA – CNPJ: 13.859.951/000",
+      "valorEstimado": 6890.0,
+      "valorHomologado": 6890.0,
+      "publicacao": "2026-05-19",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2026/27"
+     },
+     {
+      "numero": "17",
+      "modalidade": "Inexigibilidade",
+      "objeto": "Contratação de empresa especializada, na prestação de serviço de capacitação que realizará o curso denominado ”Treinamento para PODCAST: Produção e Edição”, oferecido pela empresa ENGDTP & Multimídia Comércio e Prestação de Serviços de Informática LTDA – CNPJ: 03.556.998\\0001-01, conforme condições ",
+      "valorEstimado": 5000.0,
+      "valorHomologado": 5000.0,
+      "publicacao": "2026-06-02",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2026/29"
+     },
+     {
+      "numero": "18",
+      "modalidade": "Inexigibilidade",
+      "objeto": "Contratação de empresa especializada, na prestação de serviço de capacitação que realizará o evento denominado “COMUNICAÇÃO LEGISLATIVA ESTRATÉGICA: IA, PRODUÇÃO DE CONTEÚDO E POSICIONAMENTO INSTITUCIONAL PARA CÂMARAS MUNICIPAIS”, oferecido pela empresa UNECTA EVENTOS LTDA – CNPJ: 51.777.038/0001-06",
+      "valorEstimado": 16830.0,
+      "valorHomologado": 16830.0,
+      "publicacao": "2026-06-16",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2026/34"
+     },
+     {
+      "numero": "21",
+      "modalidade": "Inexigibilidade",
+      "objeto": "Contratação de empresa especializada, na prestação de serviço de capacitação que realizará o evento denominado “Gestão Integrada no Poder Legislativo Municipal: Eficiência, Governança e Inovação”, oferecido pela UNIÃO DAS CÂMARAS DE VEREADORES DE MATO GROSSO DO SUL realizado pela empresa UNECTA EVEN",
+      "valorEstimado": 20790.0,
+      "valorHomologado": 20790.0,
+      "publicacao": "2026-07-21",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2026/40"
+     },
+     {
+      "numero": "22",
+      "modalidade": "Inexigibilidade",
+      "objeto": "Contratação de empresa especializada, na prestação de serviço de capacitação que realizará o evento denominado “Portal e LGPD e-SIC e Ouvidoria”, oferecido pela empresa UNYFLEX - UNYGOV CAPACITACAO E TREINAMENTOS GOVERNAMENTAIS LTDA – CNPJ: 55.930.096/0001-89, conforme condições e exigências estabel",
+      "valorEstimado": 5960.0,
+      "valorHomologado": 5960.0,
+      "publicacao": "2026-08-13",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2026/41"
+     },
+     {
+      "numero": "23",
+      "modalidade": "Inexigibilidade",
+      "objeto": "Contratação de empresa especializada, na prestação de serviço de capacitação que realizará o evento denominado “Inteligência artificial (IA) nos fluxos e rotinas de trabalho da Administração Pública”, oferecido pela empresa ESAFI - ESCOLA DE ADMINISTRACAO E TREINAMENTO LTDA – CNPJ: 35.963.479/0001-4",
+      "valorEstimado": 4590.0,
+      "valorHomologado": 4590.0,
+      "publicacao": "2026-08-14",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2026/42"
+     },
+     {
+      "numero": "24",
+      "modalidade": "Inexigibilidade",
+      "objeto": "Contratação de empresa especializada, na prestação de serviço de capacitação que realizará o evento denominado “LICITAÇÕES COM INTELIGÊNCIA ARTIFICIAL”, oferecido pela empresa UNYFLEX - UNYGOV CAPACITACAO E TREINAMENTOS GOVERNAMENTAIS LTDA– CNPJ: 55.930.096/0001-89, conforme condições e exigências e",
+      "valorEstimado": 8940.0,
+      "valorHomologado": 8940.0,
+      "publicacao": "2026-08-21",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2026/43"
+     },
+     {
+      "numero": "25",
+      "modalidade": "Inexigibilidade",
+      "objeto": "Contratação de empresa especializada, na prestação de serviço de capacitação que realizará o evento denominado “SEMINÁRIO: “NOVOS DESAFIOS DO LEGISLATIVO MUNICIPAL: ATUAÇÃO PARLAMENTAR, TECNOLOGIA E GESTÃO PÚBLICA”, oferecido pela empresa UNECTA EVENTOS LTDA – CNPJ: 51.777.038/0001-06, conforme cond",
+      "valorEstimado": 11880.0,
+      "valorHomologado": 11880.0,
+      "publicacao": "2026-09-01",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2026/44"
+     },
+     {
+      "numero": "19",
+      "modalidade": "Inexigibilidade",
+      "objeto": "Contratação de serviços técnicos especializados de consultoria jurídica, caracterizados pela natureza singular do objeto e pela notória especialização do contratado, destinados à elaboração, revisão, adequação e implementação do regime jurídico das emendas parlamentares impositivas, a revisão e atua",
+      "valorEstimado": 360000.0,
+      "valorHomologado": 360000.0,
+      "publicacao": "2026-09-04",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2026/45"
+     },
+     {
+      "numero": "26",
+      "modalidade": "Inexigibilidade",
+      "objeto": "Contratação de empresa especializada, na prestação de serviço de capacitação que realizará o evento denominado “DA FASE PREPARATÓRIA À GESTÃO E FISCALIZAÇÃO DE CONTRATOS”, oferecido pela empresa CONNECT ON MARKETING DE EVENTOS LTDA– CNPJ: 13.859.951/0001-62, conforme condições e exigências estabelec",
+      "valorEstimado": 13002.0,
+      "valorHomologado": 13002.0,
+      "publicacao": "2026-09-09",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2026/46"
+     },
+     {
+      "numero": "29",
+      "modalidade": "Inexigibilidade",
+      "objeto": "Contratação de empresa especializada, na prestação de serviço de capacitação que realizará o curso denominado “Avaliação de Desempenho na Administração Pública - Curso Completo”, realizado entre 05/10/2026 e 06/10/2026 na cidade de Ribeirão Preto-SP oferecido pela empresa TCS BRASIL SERVICOS LTDA – ",
+      "valorEstimado": 5731.2,
+      "valorHomologado": 5731.2,
+      "publicacao": "2026-10-02",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2026/51"
+     },
+     {
+      "numero": "20",
+      "modalidade": "Inexigibilidade",
+      "objeto": "Contratação da empresa Leis LTDA para prestação de serviços técnicos especializados de gerenciamento, consolidação, compilação, versionamento, atualização e publicação on-line dos atos oficiais municipais, mediante cessão de direito de uso de plataforma tecnológica especializada para atender as nece",
+      "valorEstimado": 61000.0,
+      "valorHomologado": 61000.0,
+      "publicacao": "2026-10-02",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2026/52"
+     },
+     {
+      "numero": "30",
+      "modalidade": "Inexigibilidade",
+      "objeto": "Contratação de empresa especializada, na prestação de serviço de capacitação que realizará o evento denominado “Auditoria Governamental, Controles Interno e Externo, Compliance, Governança e Gestão de Riscos”, oferecido pela empresa ESAFI – Escola de Adm. E Treinamento – CNPJ: 35.963.479/0001-46, co",
+      "valorEstimado": 9580.0,
+      "valorHomologado": 9580.0,
+      "publicacao": "2026-10-19",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2026/54"
+     },
+     {
+      "numero": "28",
+      "modalidade": "Inexigibilidade",
+      "objeto": "REFERENTE AO PROC 43/2024 - INEX 17/2024 - CREDENCIAMENTO 01/2024 - contratação de empresa especializada na prestação de serviços de administração, gerenciamento, emissão e fornecimento de vale alimentação, na forma de cartões de chip e magnéticos, para aquisição em estabelecimentos comerciais que c",
+      "valorEstimado": 3929400.0,
+      "valorHomologado": 3929400.0,
+      "publicacao": "2026-10-19",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2026/55"
+     },
+     {
+      "numero": "31",
+      "modalidade": "Inexigibilidade",
+      "objeto": "Contratação de empresa especializada na prestação de serviços de capacitação para a realização de 24 (vinte e quatro) inscrições no evento denominado SEMINÁRIO: \"CÂMARAS MUNICIPAIS EM FOCO: DESENVOLVIMENTO, PROCESSO LEGISLATIVO E GOVERNANÇA PÚBLICA\", a ser realizado na cidade de Campo Grande/MS, no ",
+      "valorEstimado": 23760.0,
+      "valorHomologado": 23760.0,
+      "publicacao": "2026-10-20",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2026/56"
+     },
+     {
+      "numero": "32",
+      "modalidade": "Inexigibilidade",
+      "objeto": "Contratação de empresa especializada na prestação de serviço de capacitação que realizará o curso denominado \"Gestão Patrimonial Pública efetiva - curso completo: Procedimentos para o gerenciamento do Patrimônio, Material e Almoxarifado (Os impactos e procedimentos impostos pelo Decreto Federal nº 1",
+      "valorEstimado": 4790.0,
+      "valorHomologado": 4790.0,
+      "publicacao": "2026-11-04",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2026/60"
+     },
+     {
+      "numero": "33",
+      "modalidade": "Inexigibilidade",
+      "objeto": "Contratação de empresa especializada na prestação de serviços de capacitação profissional para a realização de 10 (dez) inscrições no evento denominado II CONGRESSO BRASILEIRO DE POLÍTICAS PÚBLICAS PARA CIDADES INCLUSIVAS COM FOCO NO AUTISMO, a ser realizado na cidade de Brasília - DF, no período de",
+      "valorEstimado": 17100.0,
+      "valorHomologado": 17100.0,
+      "publicacao": "2026-11-09",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2026/61"
+     },
+     {
+      "numero": "34",
+      "modalidade": "Inexigibilidade",
+      "objeto": "Contratação de empresa especializada, na prestação de serviço de capacitação que realizará o evento denominado “Masterclass de Formação de Agentes de Contratação, Pregoeiros e Equipe de Apoio”, oferecido pela empresa INSTITUTO NEGOCIOS PUBLICOS DO BRASIL - ESTUDOS E PESQUISAS NA ADMNIISTRACAO PUBLIC",
+      "valorEstimado": 14013.0,
+      "valorHomologado": 14013.0,
+      "publicacao": "2026-11-17",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2026/62"
+     },
+     {
+      "numero": "36",
+      "modalidade": "Inexigibilidade",
+      "objeto": "Contratação de empresa especializada na prestação de serviços de capacitação para a realização de 24 (vinte e quatro) inscrições no evento denominado SEMINÁRIO: \"LEGISLATIVO EM FOCO: PLANEJAMENTO, CONTRATAÇÕES PÚBLICAS, GESTÃO E SEGURANÇA JURÍDICA NAS CÂMARAS MUNICIPAIS\", a ser realizado na cidade d",
+      "valorEstimado": 23760.0,
+      "valorHomologado": 23760.0,
+      "publicacao": "2026-11-24",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2026/63"
+     },
+     {
+      "numero": "38",
+      "modalidade": "Inexigibilidade",
+      "objeto": "Contratação de entidade especializada na prestação de serviços técnicos de capacitação profissional para a realização de 1 (uma) inscrição individual no curso online 100% ao vivo denominado \"SICX E MARKETPLACE PÚBLICO – DECRETO Nº 13.106/2026: FUNCIONAMENTO, OPORTUNIDADES, RISCOS E DESAFIOS PARA A A",
+      "valorEstimado": 2550.0,
+      "valorHomologado": 2550.0,
+      "publicacao": "2026-12-08",
+      "situacao": "Divulgada no PNCP",
+      "link": "https://pncp.gov.br/app/editais/15410145000138/2026/68"
+     }
+    ],
+    "erroContratacoes": null
    }
   },
   "5008404": {
    "cidade": "Vicentina",
    "ibge": "5008404",
-   "consultadoEm": "2026-12-14",
+   "consultadoEm": "2026-12-16",
    "prefeitura": {
     "cnpj": "24644502000113",
     "totalContratos": 9,
@@ -144499,7 +146020,7 @@
     "coletaCompleta": true,
     "nomeNoPncp": "CAMARA MUNICIPAL DE VICENTINA",
     "contratacoes": [],
-    "erroContratacoes": "idem"
+    "erroContratacoes": null
    }
   }
  }
