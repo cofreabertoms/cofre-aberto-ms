@@ -13,6 +13,8 @@ REGRAS = [
     ("prefeitura", r"^Prefeitura[ :]|prefeitura\.json|Prefeitura de Campo Grande — despesas|^prefeitura\b"),
     ("contratos-cg", r"prefeitura_contratos|contratos e licitações|contratos-cg"),
     ("governo-ms", r"^Governo MS|governo_ms|Governo de MS \(Poder Executivo\)|governo-ms|versões governo"),
+    ("emendas-vereadores-cg", r"emendas-vereadores-cg|emendas_vereadores_cg"),
+    ("emendas-vereadores-interior", r"emendas-vereadores-interior|emendas_vereadores_interior"),
     ("emendas", r"^Emendas|emendas_municipios|emendas parlamentares pagas|^emendas\b"),
     ("shows", r"^Shows|shows\.json|shows contratados|^shows\b"),
     ("obras", r"^Obras|obras\.json|obras \(contratos\)|^obras\b"),

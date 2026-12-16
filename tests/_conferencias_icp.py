@@ -326,6 +326,34 @@ def rodar(D: Path, checa, igual, soma):
         neg = [x.get("mes") for x in se_ if any(num(x.get(k)) and x[k] < 0 for k in ("pr", "prSig", "vice", "viceSig"))]
         checa("presidencia: nenhum valor mensal negativo", not neg, f"meses: {neg[:3]}")
 
+
+    # ── Emendas impositivas dos vereadores (CG e interior; bases no ICP desde 15/12/2026) ──
+    ev = J("emendas_vereadores_cg.json")
+    if ev:
+        itens = ev.get("itens") or []
+        sem = campos(itens, ("numero", "vereador", "valor", "fonte"))
+        checa("emendas-vereadores-cg: campos obrigatórios em todo item (número, vereador, valor, fonte)", not sem, f"{len(sem)} itens sem campo")
+        r = repetidos([i.get("numero") for i in itens])
+        checa("emendas-vereadores-cg: nenhum número de emenda repetido (único)", not r, f"repetidos: {r[:3]}")
+        checa("emendas-vereadores-cg: total indicado = soma dos itens", igual(soma(i.get("valor") for i in itens), ev.get("totalIndicado")),
+              f"soma {soma(i.get('valor') for i in itens)} x total {ev.get('totalIndicado')}")
+        neg = [i.get("numero") for i in itens if num(i.get("valor")) and i["valor"] < 0]
+        checa("emendas-vereadores-cg: nenhum valor negativo", not neg, f"itens: {neg[:3]}")
+        checa("emendas-vereadores-cg: nº de itens = registros da lista", len(itens) == 320, f"{len(itens)} itens")
+    evi = J("emendas_vereadores_interior.json")
+    if evi:
+        cidades = evi.get("cidades") or []
+        todos = [(c.get("cidade"), i) for c in cidades for i in c.get("itens") or []]
+        sem = [f"{cid}/{i.get('numero')}" for cid, i in todos if not i.get("vereador") or not i.get("fonte")]
+        checa("emendas-vereadores-interior: campos obrigatórios em todo item (vereador, fonte)", not sem, f"{len(sem)} itens sem campo: {sem[:3]}")
+        # número repete em emenda coletiva (vários autores) e sem número no PDF: único é o item inteiro
+        r = repetidos([f"{cid}|{i.get('numero')}|{i.get('vereador')}|{i.get('entidade')}|{i.get('valor')}" for cid, i in todos])
+        checa("emendas-vereadores-interior: nenhum item repetido (cidade+número+vereador+entidade+valor únicos)", not r, f"repetidos: {r[:3]}")
+        neg = [f"{cid}/{i.get('numero')}" for cid, i in todos if num(i.get("valor")) and i["valor"] < 0]
+        checa("emendas-vereadores-interior: nenhum valor negativo", not neg, f"itens: {neg[:3]}")
+        checa("emendas-vereadores-interior: triagem cobre as 78 câmaras (contagem)", len((evi.get("triagem") or {}).get("cidades") or []) == 78,
+              f"{len((evi.get('triagem') or {}).get('cidades') or [])} na triagem")
+
     # ── STF ──
     st = J("stf.json")
     if st:
