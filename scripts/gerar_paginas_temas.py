@@ -1692,8 +1692,63 @@ def tema_fiscalizacao_interior():
         corpo += (f"<p class='aviso'>{po.get('empenhosCitamEmenda')} empenhos do interior citam emenda na "
                   f"descrição ({brl(po.get('empenhado') or 0)} empenhados); só {po.get('comCodigoDaEmenda')} "
                   f"trazem o código da emenda, que são os da tabela. {brl(po.get('pagoAFundos') or 0)} das "
-                  f"emendas foram pagos a fundos municipais, fora da coleta da entidade principal: ponta "
-                  f"não verificada nesses casos.</p>")
+                  f"emendas foram pagos a fundos municipais, fora da coleta da entidade principal — a ponta "
+                  f"desses fundos, pela fonte de recurso do empenho, está no bloco seguinte.</p>")
+    pn = em9.get("pontaNova") or {}
+    if pn.get("registros"):
+        ef = pn.get("emFundos") or {}
+        corpo += "<h2>Emenda até a ponta: fonte de recurso do empenho, incluindo os fundos</h2>"
+        corpo += (f"<p class='aviso'>{milhar(pn['registros'])} registros da ponta em "
+                  f"{pn.get('cidadesComRegistro')} cidades ({brl(pn.get('empenhado') or 0)} empenhados, "
+                  f"{brl(pn.get('pago') or 0)} pagos), coletados em {e(str(pn.get('geradoEm') or '')[:10])} "
+                  f"em {pn.get('cidadesOk')} de {pn.get('cidadesTotal')} prefeituras do interior. "
+                  f"Nos fundos municipais: {milhar(ef.get('registros') or 0)} registros, "
+                  f"{brl(ef.get('pago') or 0)} pagos. Com o código da emenda: "
+                  f"{milhar(pn.get('comCodigoEmenda') or 0)}; com autor identificado pelo código: "
+                  f"{milhar(pn.get('comAutorIdentificado') or 0)}. "
+                  f"{milhar(pn.get('compativeisSemVinculo') or 0)} empenhos citam emenda sem código nem "
+                  f"fonte de emenda: compatíveis, sem vínculo provado. {e(pn.get('nota',''))}</p>")
+        if pn.get("porCidade"):
+            corpo += tabela(
+                ["Município", "#Registros da ponta", "#Empenhado", "#Pago"],
+                [f"<tr><td>{e(v['cidade'])}</td><td class='num'>{milhar(v['registros'])}</td>"
+                 f"<td class='num'>{brl(v['empenhado'])}</td><td class='num'>{brl(v['pago'])}</td></tr>"
+                 for v in pn["porCidade"]])
+        if pn.get("maioresRegistros"):
+            corpo += "<h3>Maiores registros da ponta (quem recebeu)</h3>" + tabela(
+                ["Município", "Entidade", "Quem recebeu", "Tipo de emenda", "#Empenhado", "#Pago"],
+                [f"<tr><td>{e(v['cidade'])}</td><td>{e(v.get('entidade') or '')}</td>"
+                 f"<td>{e(v.get('fornecedor') or '')}"
+                 + (f"<br><small>{e(v['aviso'])}</small>" if v.get("aviso") else "")
+                 + f"</td><td>{e(v.get('tipoEmenda') or '')}"
+                 + (f"<br><small>{e(v['codigoEmenda'])} — {e(v.get('autor') or '')}</small>"
+                    if v.get("codigoEmenda") else "")
+                 + f"</td><td class='num'>{brl(v.get('empenhado') or 0)}</td>"
+                 f"<td class='num'>{brl(v.get('pago') or 0)}</td></tr>"
+                 for v in pn["maioresRegistros"]])
+        if pn.get("naoVerificadas"):
+            corpo += ("<p class='aviso'>Ponta não verificada nesta coleta: " + e("; ".join(
+                f"{v['cidade']} ({v.get('sistema')}) — {v.get('motivo') or 'sem motivo registrado'}"
+                for v in pn["naoVerificadas"])) + "</p>")
+        tg = pn.get("transferegovPix") or {}
+        if tg.get("planos"):
+            corpo += "<h2>Emenda Pix: plano de ação e de trabalho no Transferegov</h2>"
+            corpo += (f"<p class='aviso'>{milhar(tg['planos'])} planos de ação de Transferência Especial "
+                      f"de MS em {em9.get('ano') or ''} ({tg.get('municipiosComPlano')} municípios), "
+                      f"{brl(tg.get('valorTotal') or 0)} no total e {brl(tg.get('empenhadoFederal') or 0)} "
+                      f"empenhados pela União; {milhar(tg.get('semPlanoTrabalho') or 0)} sem plano de "
+                      f"trabalho publicado. Situação do plano de trabalho: "
+                      + e("; ".join(f"{k}: {v}" for k, v in (tg.get("porSituacaoPlanoTrabalho") or {}).items()))
+                      + f". {e(tg.get('nota',''))}</p>")
+            if pn.get("maioresPlanosPix"):
+                corpo += tabela(
+                    ["Município", "Autor", "Emenda", "Objeto", "Plano de trabalho", "#Valor do plano"],
+                    [f"<tr><td>{e(v.get('cidade') or 'Estado/beneficiário sem município casado')}</td>"
+                     f"<td>{e(v.get('autor') or '')}</td><td>{e(v.get('codigoEmenda') or '')}</td>"
+                     f"<td>{e(v.get('objeto') or '')}</td>"
+                     f"<td>{e(v.get('situacaoPlanoTrabalho') or 'não verificado — sem plano de trabalho publicado')}</td>"
+                     f"<td class='num'>{brl(v.get('valorTotal') or 0)}</td></tr>"
+                     for v in pn["maioresPlanosPix"]])
     lc = d.get("licitacoes") or {}
     if lc.get("porEnte"):
         corpo += "<h2>Licitações e contratos declarados no PNCP</h2>" + tabela(
