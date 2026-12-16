@@ -24282,6 +24282,30 @@
    "nota": "Não verificado: o Projeto de Lei nº 1.127/2025 (LOA 2026) consta na página oficial de projetos da Câmara, mas o anexo com autor, entidade e valor das emendas impositivas de vereadores para 2026 não foi localizado em fonte oficial nesta reextração. Nota oficial da Câmara sobre emendas da LOA 2025 não publicadas/inexequíveis não se confunde com o exercício de 2026. Não se afirma que não houve emenda. Mesmo resultado da coleta anterior (nao_verificado, 0 itens).",
    "fonte": "https://camarabandeirantes.ms.gov.br/category/legislacao/projetos-de-lei/",
    "itens": []
+  },
+  {
+   "cidade": "Anaurilândia",
+   "slug": "anaurilandia",
+   "ibge": "5000807",
+   "status": "parcial",
+   "cota": null,
+   "nota": "Parcial: o Ofício nº 371/2025/SCMA-MS encaminha o autógrafo da LOA 2026 (Lei nº 913/2025) juntamente com a Emenda Impositiva nº 001/2025, de autoria de todos os vereadores, com verbas para o HSCJ (Hospital Sagrado Coração de Jesus). O valor da emenda não foi localizado no texto oficial acessível (busca no autógrafo por HSCJ/Sagrado/Impositiva sem ocorrências no texto extraído). Regra local registrada na triagem: art. 148, §3º, até 1,2% da RCL, metade para saúde. Mesmo resultado da coleta anterior (parcial, 1 item sem valor).",
+   "fonte": "https://www.camaraanaurilandia.ms.gov.br/legislacao-municipal/371-2025-scma-ms",
+   "itens": [
+    {
+     "numero": "001/2025",
+     "vereador": "Todos os vereadores",
+     "entidade": "Hospital Sagrado Coração de Jesus (HSCJ)",
+     "texto": "Emenda Impositiva coletiva de todos os vereadores com verbas destinadas ao HSCJ, encaminhada junto ao autógrafo da LOA 2026 (Lei nº 913/2025). Valor não informado na fonte oficial localizada.",
+     "valor": null,
+     "area": "Saúde",
+     "saude": true,
+     "fonte": "https://www.camaraanaurilandia.ms.gov.br/legislacao-municipal/371-2025-scma-ms",
+     "ano": 2026,
+     "pago": null,
+     "pagoMotivo": "Não verificado: a fonte oficial localizada não informa empenho, liquidação ou pagamento desta emenda em 2026."
+    }
+   ]
   }
  ],
  "triagem": {
@@ -25071,12 +25095,12 @@
    {
     "artigo": "art. 148, § 3º",
     "cidade": "Anaurilândia",
-    "classe": "fonte_dificil",
+    "classe": "coletado_parcial",
     "desde": 2022,
-    "fonteAnexo": "portal da Câmara (ofício da LOA 2026)",
+    "fonteAnexo": "https://www.camaraanaurilandia.ms.gov.br/legislacao-municipal/371-2025-scma-ms",
     "fonteUrl": "https://www.camaraanaurilandia.ms.gov.br/legislacao-municipal/371-2025-scma-ms",
     "ibge": 5000807,
-    "nota": "LOA 2026 encaminhada com Emenda Impositiva nº 001/2025 coletiva (todos os vereadores, verbas HSCJ), sem valor localizado; Emenda à LO nº 014/2026 altera o art. 148, § 3º — efeito sobre 2026 não verificado.",
+    "nota": "Parcial: o Ofício nº 371/2025/SCMA-MS encaminha o autógrafo da LOA 2026 (Lei nº 913/2025) juntamente com a Emenda Impositiva nº 001/2025, de autoria de todos os vereadores, com verbas para o HSCJ (Hospital Sagrado Coração de Jesus). O valor da emenda não foi localizado no texto oficial acessível (busca no autógrafo por HSCJ/Sagrado/Impositiva sem ocorrências no texto extraído). Regra local registrada na triagem: art. 148, §3º, até 1,2% da RCL, metade para saúde. Mesmo resultado da coleta anterior (parcial, 1 item sem valor).",
     "regra": "emendas de execução obrigatória até 1,2% da RCL prevista (Emenda à LO nº 011/2022)",
     "saudePct": 50,
     "populacao2024": 7735
