@@ -25,6 +25,11 @@ for v, t in tot.items():
 saude = sum(r["valor"] for r in itens if "SAUDE" in bev._norm(r.get("area")))
 assert saude / d["totalIndicado"] > 0.5, saude
 assert d["ano2027"]["status"] == "não verificado"
+pc = d["pagoCobertura"]
+assert pc["fecharam"] == 0 and pc["de"] == 320
+mon = pc["monitoramentoPrefeitura15_12_2026"]["2026"]["municipalImpositiva"]
+assert mon["linhas"] == 118 and mon["codigos"] == 26, mon
+assert abs(mon["pagoSomaLinhas"] - 1710000.0) < 0.01
 texto = json.dumps(d, ensure_ascii=False)
 assert not re.search(r"\d{3}\.\d{3}\.\d{3}-\d{2}", texto), "CPF na base"
 assert "Emendas impositivas municipais de 2026" in bev.bloco("Ana Portela")
