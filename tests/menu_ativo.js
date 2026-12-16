@@ -16,7 +16,7 @@ const amostras = [
   ["/todas-as-notas-da-cota-ms/", "Todas as notas MS"],
   ["/agencias-e-estatais/", "Agências e estatais"],
   ["/cartao-corporativo-presidente/", "Cartão do presidente"],
-  ["/salario-ministros-stf/", "Salário do STF"],
+  ["/salario-ministros-stf/", "STF"],
   ["/camara-municipal/dourados/", "Câmaras MS"],
   ["/vereador/exemplo/", "Câmara CG"],
   ["/empresa/123/", "Empresas"],

@@ -43,6 +43,7 @@ nomes = [it[0] for g in dados.get("grupos", []) for it in g.get("itens", [])]
 check("Todas as notas MS" in nomes, "item 'Todas as notas MS' no mapa-site.json")
 check("Fiscalização do interior" in nomes, "item 'Fiscalização do interior' no mapa-site.json")
 check("Todas as notas da cota" not in nomes, "rótulo antigo fora do mapa-site.json")
+check("Salário do STF" not in nomes and "STF" in nomes, "sem item duplicado 'Salário do STF'; item STF fica (15/12/2026)")
 check(">Todas as notas MS<" in MAPA_HTML, "item 'Todas as notas MS' na fonte única")
 
 # embutido.js busca o JSON e cai para a cópia do rodapé se falhar
