@@ -1,5 +1,5 @@
 {
- "geradoEm": "2026-12-16T13:15:15",
+ "geradoEm": "2026-12-16T15:08:27",
  "fontes": {
   "governo-ms": {
    "resultado": "confere",
@@ -779,91 +779,48 @@
    "duracaoUltimaTentativaSeg": 61
   },
   "deputados": {
-   "resultado": "diverge",
-   "em": "2026-12-16T13:15:15",
+   "resultado": "confere",
+   "em": "2026-12-16T15:08:27",
    "metodo": "API da Câmara: soma do valor líquido do ano de cada deputado federal de MS e cada nota",
    "fonteUrl": "https://dadosabertos.camara.leg.br/",
    "conferidos": 8,
-   "divergentes": [
-    {
-     "item": "Beto Pereira",
-     "site": 449526.64,
-     "fonte": 450503.04,
-     "diferenca": -976.4
-    },
-    {
-     "item": "Camila Jara",
-     "site": 614974.6,
-     "fonte": 615174.58,
-     "diferenca": -199.98
-    },
-    {
-     "item": "Dagoberto Nogueira",
-     "site": 527909.87,
-     "fonte": 528376.11,
-     "diferenca": -466.24
-    },
-    {
-     "item": "Dr. Luiz Ovando",
-     "site": 309177.69,
-     "fonte": 309527.37,
-     "diferenca": -349.68
-    },
-    {
-     "item": "Geraldo Resende",
-     "site": 613693.72,
-     "fonte": 616306.27,
-     "diferenca": -2612.55
-    },
-    {
-     "item": "Marcos Pollon",
-     "site": 348466.13,
-     "fonte": 349231.89,
-     "diferenca": -765.76
-    },
-    {
-     "item": "Vander Loubet",
-     "site": 428490.87,
-     "fonte": 428957.11,
-     "diferenca": -466.24
-    }
-   ],
+   "divergentes": [],
    "comparados": [
     {
      "item": "Beto Pereira",
-     "site": 449526.64,
+     "site": 450503.09,
      "fonte": 450503.04,
-     "diferenca": -976.4
+     "diferenca": 0.05
     },
     {
      "item": "Camila Jara",
-     "site": 614974.6,
+     "site": 615174.6,
      "fonte": 615174.58,
-     "diferenca": -199.98
+     "diferenca": 0.02
     },
     {
      "item": "Dagoberto Nogueira",
-     "site": 527909.87,
+     "site": 528376.11,
      "fonte": 528376.11,
-     "diferenca": -466.24
+     "diferenca": 0.0
     },
     {
      "item": "Dr. Luiz Ovando",
-     "site": 309177.69,
+     "site": 309527.37,
      "fonte": 309527.37,
-     "diferenca": -349.68
+     "diferenca": 0.0
     },
     {
      "item": "Geraldo Resende",
-     "site": 613693.72,
+     "site": 616306.27,
      "fonte": 616306.27,
-     "diferenca": -2612.55
+     "diferenca": 0.0
     },
     {
      "item": "Marcos Pollon",
-     "site": 348466.13,
+     "site": 349231.89,
      "fonte": 349231.89,
-     "diferenca": -765.76
+     "diferenca": 0.0
     },
     {
      "item": "Rodolfo Nogueira",
@@ -873,9 +830,9 @@
     },
     {
      "item": "Vander Loubet",
-     "site": 428490.87,
+     "site": 428957.11,
      "fonte": 428957.11,
-     "diferenca": -466.24
+     "diferenca": 0.0
     }
    ],
    "naoObtidos": 0,
@@ -883,7 +840,7 @@
    "granularidade": "unidade",
    "unidade": "deputado federal (total da CEAP no ano)",
    "unidadesBase": 8,
-   "registrosBase": 2846,
+   "registrosBase": 2855,
    "selecao": "todas as unidades publicadas",
    "responsavel": "validar_fontes.py — conferência automática do robô diário (consulta própria à fonte, independente da coleta)",
    "metodologia": "ICP 2.0",
@@ -898,26 +855,26 @@
     "Rodolfo Nogueira",
     "Vander Loubet"
    ],
-   "registrosAbrangidos": 2846,
-   "registrosPorTotais": 2846,
-   "registrosConferidosUmAUm": 2796,
+   "registrosAbrangidos": 2855,
+   "registrosPorTotais": 2855,
+   "registrosConferidosUmAUm": 2805,
    "digestsUmAUm": {
     "Beto Pereira": {
-     "n": 217,
-     "hash": "1c2e1e5129550ca3"
+     "n": 218,
+     "hash": "766c5f709a28d879"
     },
     "Rodolfo Nogueira": {
      "n": 503,
      "hash": "91d2c4bf7d70b658"
     },
     "Vander Loubet": {
-     "n": 379,
-     "hash": "a1093f76ff0734dd"
+     "n": 380,
+     "hash": "72fffef17d0e1bbb"
     }
    },
    "naoAchadosNaFonte": 0,
    "ambiguasNaFonte": 34,
-   "casadosHoje": 2796,
+   "casadosHoje": 2805,
    "leiturasIncompletas": [],
    "problemasNaFonte": [
     {
@@ -1017,8 +974,8 @@
      "deputado": "Dr. Luiz Ovando"
     }
    ],
-   "coletaRunId": "49855044549",
-   "duracaoSeg": 53
+   "coletaRunId": "49879371146",
+   "duracaoSeg": 70
   },
   "arrecadacao": {
    "resultado": "confere",
