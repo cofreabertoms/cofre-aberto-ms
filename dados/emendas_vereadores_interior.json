@@ -24306,6 +24306,16 @@
      "pagoMotivo": "Não verificado: a fonte oficial localizada não informa empenho, liquidação ou pagamento desta emenda em 2026."
     }
    ]
+  },
+  {
+   "cidade": "Santa Rita do Pardo",
+   "slug": "santa-rita-do-pardo",
+   "ibge": "5007554",
+   "status": "nao_verificado",
+   "cota": null,
+   "nota": "Não verificado: a LOA 2026 é a Lei nº 1.302/2025 e o sistema oficial de legislação indica existência de anexo, mas a página oficial aberta não expõe o arquivo nem os itens (autor, entidade e valor) das emendas de vereadores. Regra local registrada na triagem: art. 151, até 1,2% da RCL, metade para saúde. Não se afirma que não houve emenda; falta acesso ao anexo publicado. Mesmo resultado da coleta anterior (nao_verificado, 0 itens).",
+   "fonte": "https://legislacao.santaritadopardo.ms.gov.br/leis-processadas/legislacao-leis-ordinarias-629c8d734f46082bc0300f41a6d7c26e",
+   "itens": []
   }
  ],
  "triagem": {
@@ -25121,12 +25131,12 @@
    {
     "artigo": "art. 151",
     "cidade": "Santa Rita do Pardo",
-    "classe": "fonte_dificil",
+    "classe": "nao_verificado",
     "desde": null,
-    "fonteAnexo": "sistema de legislação (LOA 2026, Lei 1.302/2025)",
+    "fonteAnexo": "https://legislacao.santaritadopardo.ms.gov.br/leis-processadas/legislacao-leis-ordinarias-629c8d734f46082bc0300f41a6d7c26e",
     "fonteUrl": "https://legislacao.santaritadopardo.ms.gov.br/leis-processadas/legislacao-leis-ordinarias-629c8d734f46082bc0300f41a6d7c26e",
     "ibge": 5007554,
-    "nota": "Regra lida na Lei Orgânica oficial; anexo da LOA 2026 existe no sistema, mas autor→entidade→valor não confirmado na leitura.",
+    "nota": "Não verificado: a LOA 2026 é a Lei nº 1.302/2025 e o sistema oficial de legislação indica existência de anexo, mas a página oficial aberta não expõe o arquivo nem os itens (autor, entidade e valor) das emendas de vereadores. Regra local registrada na triagem: art. 151, até 1,2% da RCL, metade para saúde. Não se afirma que não houve emenda; falta acesso ao anexo publicado. Mesmo resultado da coleta anterior (nao_verificado, 0 itens).",
     "regra": "emendas individuais até 1,2% da RCL prevista; execução obrigatória de 1,2% da RCL realizada no exercício anterior",
     "saudePct": 50,
     "populacao2024": 7174
