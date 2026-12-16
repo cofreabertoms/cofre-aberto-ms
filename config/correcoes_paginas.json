@@ -1,5 +1,5 @@
 {
- "_leia": "Notas de correção exibidas nas páginas de parlamentares (scripts/gerar_paginas_parlamentares.py) até a data 'ate'. Valores 'de' e 'para' fixos, do dia da correção. Grupo \"camara-municipal\": nota de correção de texto (sem \"de\"/\"para\") nas páginas /camara-municipal/<cidade>/ (scripts/gerar_paginas_camaras.py).",
+ "_leia": "Notas de correção exibidas nas páginas de parlamentares (scripts/gerar_paginas_parlamentares.py) até a data 'ate'. Valores 'de' e 'para' fixos, do dia da correção. Grupo \"camara-municipal\": nota de correção de texto (sem \"de\"/\"para\") nas páginas /camara-municipal/<cidade>/ (scripts/gerar_paginas_camaras.py). Sem \"de\"/\"para\", a nota é só de texto (desde 16/12/2026).",
  "correcoes": [
   {
    "grupo": "federal",
@@ -216,6 +216,55 @@
    "data": "2026-12-03",
    "ate": "2027-03-03",
    "texto": "Até esta correção, 1 vereador(a) aparecia duas vezes na lista desta câmara, porque a folha de pagamento e as diárias escrevem o nome de formas diferentes. O número de vereadores passou de 16 para 15; os valores pagos não mudam, só passam a ficar num registro só."
+  },
+  {
+   "grupo": "estadual",
+   "nome": "Gerson Claro",
+   "data": "2026-12-16",
+   "ate": "2027-03-16",
+   "texto": "Um sinal de atenção desta página (sócio de empresa fornecedora é servidor público) mostrava o nome, o cargo e o órgão do servidor. Essa informação foi retirada; o sinal continua com a empresa, o CNPJ, o valor e a frase \"sócio é servidor estadual ativo\"."
+  },
+  {
+   "grupo": "estadual",
+   "nome": "João Cesar Mattogrosso",
+   "data": "2026-12-16",
+   "ate": "2027-03-16",
+   "texto": "Um sinal de atenção desta página (sócio de empresa fornecedora é servidor público) mostrava o nome, o cargo e o órgão do servidor. Essa informação foi retirada; o sinal continua com a empresa, o CNPJ, o valor e a frase \"sócio é servidor estadual ativo\"."
+  },
+  {
+   "grupo": "estadual",
+   "nome": "Paulo Corrêa",
+   "data": "2026-12-16",
+   "ate": "2027-03-16",
+   "texto": "Um sinal de atenção desta página (sócio de empresa fornecedora é servidor público) mostrava o nome, o cargo e o órgão do servidor. Essa informação foi retirada; o sinal continua com a empresa, o CNPJ, o valor e a frase \"sócio é servidor estadual ativo\"."
+  },
+  {
+   "grupo": "estadual",
+   "nome": "Professor Rinaldo",
+   "data": "2026-12-16",
+   "ate": "2027-03-16",
+   "texto": "Um sinal de atenção desta página (sócio de empresa fornecedora é servidor público) mostrava o nome, o cargo e o órgão do servidor. Essa informação foi retirada; o sinal continua com a empresa, o CNPJ, o valor e a frase \"sócio é servidor estadual ativo\"."
+  },
+  {
+   "grupo": "federal",
+   "nome": "Vander Loubet",
+   "data": "2026-12-16",
+   "ate": "2027-03-16",
+   "texto": "Um sinal de atenção desta página (sócio de empresa fornecedora é servidor público) mostrava o nome, o cargo e o órgão do servidor. Essa informação foi retirada; o sinal continua com a empresa, o CNPJ, o valor e a frase \"sócio é servidor estadual ativo\"."
+  },
+  {
+   "grupo": "vereador",
+   "nome": "Landmark",
+   "data": "2026-12-16",
+   "ate": "2027-03-16",
+   "texto": "Um sinal de atenção desta página (sócio de empresa fornecedora é servidor público) mostrava o nome, o cargo e o órgão do servidor. Essa informação foi retirada; o sinal continua com a empresa, o CNPJ, o valor e a frase \"sócio é servidor estadual ativo\"."
+  },
+  {
+   "grupo": "vereador",
+   "nome": "Neto Santos",
+   "data": "2026-12-16",
+   "ate": "2027-03-16",
+   "texto": "Um sinal de atenção desta página (sócio de empresa fornecedora é servidor público) mostrava o nome, o cargo e o órgão do servidor. Essa informação foi retirada; o sinal continua com a empresa, o CNPJ, o valor e a frase \"sócio é servidor estadual ativo\"."
   }
  ]
 }

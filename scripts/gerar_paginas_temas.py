@@ -534,6 +534,10 @@ def tema_auditoria():
                   (milhar(au.get("empresasConsultadas") or 0), "empresas checadas na Receita"), (milhar(len(regras)), "testes automáticos")])
     corpo += ("<p>A Auditoria cruza notas fiscais, contratos e pagamentos com a Receita Federal, o TSE, a folha do Estado e as sanções da CGU, "
               "e aponta padrões atípicos. <strong>Sinal de atenção não é acusação</strong> — muitos têm explicação legal.</p>")
+    if _hoje_cg().isoformat() <= "2027-03-16":  # nota de correção datada, 90 dias (decisão do dono de 16/12/2026)
+        corpo += ("<p class='aviso'><small><b>Correção em 16/12/2026:</b> os sinais \"sócio é servidor público\" e \"acúmulo de cargos\" "
+                  "mostravam o nome, o cargo e o órgão de servidores. Essa informação foi retirada: ficam a empresa, o CNPJ, o valor e a frase "
+                  "\"sócio é servidor estadual ativo\" (no acúmulo, o cargo e o órgão, sem o nome).</small></p>")
     corpo += "<h2>Sinais por teste</h2>" + barras_n([(regras.get(k, k), v) for k, v in sorted(res.items(), key=lambda kv: -kv[1]) if v])
     corpo += "<h2>Sinais de nível forte</h2>" + "".join(
         f"<div class='dest'><b>{link_empresa(s['titulo'], s.get('paginaEmpresa'))}</b><small>{e(s.get('rotulo') or '')} · {e(resumo(s.get('descricao') or '', 220))}</small></div>"

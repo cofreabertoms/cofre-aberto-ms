@@ -579,7 +579,7 @@ def main():
         m = re.search(r"\(([A-Z][A-Z0-9-]{1,14})\)", o.get("orgao") or "")
         if m:
             sigla_nome.setdefault(m[1], o["orgao"])
-    ss = carregar("servidores_socios.json") or {}
+    ss = cpf_privado.servidores_socios()
     por_emp = {}
     for x in ss.get("achados", []):
         if EMPRESARIAL.search((cad.get(x["cnpj"]) or {}).get("natureza") or ""):  # federações, conselhos e associações ficam de fora
@@ -589,7 +589,8 @@ def main():
         if not pg or sum(pg.values()) < 5000:
             continue
         orgs = sorted({x["orgao"] for x in lst})
-        quem_s = "; ".join(f"{x['nome']} ({x['cargo'].lower()}, {x['orgao']})" for x in lst[:6]) + (f" e mais {len(lst) - 6}" if len(lst) > 6 else "")
+        # 16/12/2026 (decisão do dono de 16/12/2026): sem nome, cargo ou órgão do servidor — empresa, CNPJ, valor e o sinal
+        quem_s = (f"{len(lst)} sócio(s) — sócio é servidor estadual ativo")
         emp = lst[0].get("empresa") or c
         plural = len(lst) > 1
         pagou = pagadores_gov.get(c)  # [[órgão, pago, empenhado, elemento, modalidade]]
@@ -604,26 +605,26 @@ def main():
             add("servidor_socio_pagador", (c,), f"{emp}: {len(mesmos) or len(lst)} sócio(s) {'são servidores' if (len(mesmos) or len(lst)) > 1 else 'é servidor(a)'} "
                 f"{'do mesmo órgão que paga a empresa' if mesmos else 'do Governo de MS, que paga a empresa'}",
                 f"Na folha do Estado de {ss.get('mesFolha')} {'estão' if plural else 'está'}, com o mesmo nome e os mesmos 6 dígitos do meio do CPF "
-                f"do quadro de sócios: {quem_s}. O Governo pagou {brl(pg['Governo de MS'])} à empresa em {ANO}. {txt_org}"
+                f"do quadro de sócios: {quem_s} (nome não publicado). O Governo pagou {brl(pg['Governo de MS'])} à empresa em {ANO}. {txt_org}"
                 f"A Lei 14.133/2021 (art. 9º, § 1º) proíbe que servidor do órgão contratante participe, direta ou indiretamente, da contratação. "
                 f"Há exceções na prática (médicos de hospital público em empresas que prestam serviço ao próprio hospital, por exemplo), que o "
                 f"órgão precisa justificar.",
-                pg["Governo de MS"], [f"Órgãos dos servidores: {', '.join(orgs)}"]
-                + [f"Pago por: {o[0].title()} — {brl(o[1])} ({(o[3] or '').lower()})" for o in (pagou or [])[:3]]
-                + [f"{x['nome']}: {x.get('qualificacao') or 'sócio'} desde {data_br(x.get('entradaSociedade'))}" for x in lst[:4]],
+                pg["Governo de MS"], ["Sócio é servidor estadual ativo"]
+                + [f"Pago por: {o[0].title()} — {brl(o[1])} ({(o[3] or '').lower()})" for o in (pagou or [])[:3]],
                 "Governo de MS", c, "#aba=governo-ms")
         elif "Governo de MS" in pg:
             add("servidor_socio", (c,), f"{emp}: {len(lst)} sócio(s) {'são servidores' if plural else 'é servidor(a)'} de outro órgão do Estado",
-                f"Na folha do Estado {'estão' if plural else 'está'}, com o mesmo nome e os mesmos 6 dígitos do meio do CPF: {quem_s}. A empresa recebeu "
+                f"Na folha do Estado {'estão' if plural else 'está'}, com o mesmo nome e os mesmos 6 dígitos do meio do CPF: {quem_s} (nome não publicado). A empresa recebeu "
                 f"{brl(pg['Governo de MS'])} do Governo em {ANO}, pago por: " + "; ".join(f"{o[0].title()} ({brl(o[1])})" for o in pagou if o[1] or o[2])[:300]
                 + " — órgão(s) diferente(s) do dos servidores. Servidor pode ser sócio cotista, mas em geral não pode administrar a empresa.",
-                pg["Governo de MS"], [f"Órgãos dos servidores: {', '.join(orgs)}"], "Governo de MS", c, "#aba=governo-ms")
+                pg["Governo de MS"], ["Sócio é servidor estadual ativo"], "Governo de MS", c, "#aba=governo-ms")
         else:
             add("servidor_socio", (c,), f"{emp}: {len(lst)} sócio(s) {'são servidores ativos' if plural else 'é servidor(a) ativo(a)'} do Governo de MS",
-                f"Na folha do Estado {'estão' if plural else 'está'}, com o mesmo nome e os mesmos 6 dígitos do meio do CPF: {quem_s}. A empresa recebeu: "
+                f"Na folha do Estado {'estão' if plural else 'está'}, com o mesmo nome e os mesmos 6 dígitos do meio do CPF: {quem_s} (nome não publicado). A empresa recebeu: "
                 + ", ".join(f"{k} ({brl(v)})" for k, v in pg.items()) + ". Servidor pode ser sócio cotista, mas em geral não pode administrar a empresa.",
-                sum(pg.values()), [f"Órgãos: {', '.join(orgs)}"], max(pg, key=pg.get), c)
-    # ALEMS e Câmara CG: só o nome é publicado (sem CPF) — exige nome com 3+ palavras, único na folha, e pagamento da própria casa
+                sum(pg.values()), ["Sócio é servidor estadual ativo"], max(pg, key=pg.get), c)
+    _ja_casa = set()
+    # ALEMS e Câmara CG: o nome do servidor NÃO é publicado desde 16/12/2026 (decisão do dono de 16/12/2026); sem CPF — exige nome com 3+ palavras, único na folha, e pagamento da própria casa
     for arq, chave, grupo_pag, casa in (("alems_servidores.json", None, "estadual", "ALEMS"), ("camara_municipal.json", "servidoresNomes", "vereador", "Câmara de CG")):
         j = carregar(arq) or {}
         lst = [(x["nome"], x.get("cargo")) for x in j.get("servidores", [])] if chave is None else \
@@ -638,12 +639,13 @@ def main():
                 continue
             for q in (cad.get(c) or {}).get("socios") or []:
                 cg = idx.get(norm(q.get("nome")))
-                if cg is not None:
+                if cg is not None and (c, casa) not in _ja_casa:
+                    _ja_casa.add((c, casa))  # 16/12/2026: um sinal por empresa e casa, sem nome nem cargo do servidor
                     add("servidor_socio", (c, casa, norm(q["nome"])), f"{cad[c].get('razao') or c}: sócio(a) com o nome de um(a) servidor(a) da {casa}",
-                        f"{q['nome']} ({q.get('qualificacao') or 'sócio'}) tem o mesmo nome de um(a) servidor(a) da {casa} ({(cg or 'cargo não informado').lower()}), "
+                        f"Um(a) sócio(a) tem o mesmo nome de um(a) servidor(a) da {casa} (nome não publicado), "
                         f"e a empresa recebeu da verba de: " + ", ".join(f"{p} ({brl(v)})" for p, v in sorted(pag.items(), key=lambda kv: -kv[1])[:3])
                         + f". A {casa} não publica o CPF dos servidores, então pode ser homônimo.",
-                        sum(pag.values()), [f"Servidor(a) da {casa}: {q['nome']} — {cg or '—'}"], max(pag, key=pag.get), c)
+                        sum(pag.values()), [f"Sócio tem o nome de servidor(a) da {casa}"], max(pag, key=pag.get), c)
 
     # ── Sanções da CGU (CEIS / CNEP) ──
     sanc = carregar("sancoes.json") or {}
@@ -985,7 +987,7 @@ def main():
                 "Prefeitura de CG", p_["forn"][f0], p_["url"])
 
     # ── Acúmulo de cargos: Estado × ALEMS / Câmara de CG (coletar_servidores_socios.py, pelo nome completo) ──
-    for x in (carregar("servidores_socios.json") or {}).get("acumulos") or []:
+    for x in cpf_privado.servidores_socios().get("acumulos") or []:
         vinc, cargo_e, cargo_o = (x.get("estadoVinculo") or "").upper(), (x.get("estadoCargo") or "").upper(), (x.get("outroCargo") or "").upper()
         if re.search(r"BOLSIST|AUTONOM|RESERVA|ESTAGI", vinc) or re.search(r"BOLSA", cargo_e):
             continue  # bolsa, autônomo, reserva e estágio não são cargo efetivo
@@ -993,9 +995,10 @@ def main():
             continue  # policial cedido para a segurança da Assembleia: cessão, não acúmulo
         if re.search(r"CEDID", cargo_o):
             continue  # "cedidos c/ ônus": servidor emprestado oficialmente pelo Estado — cessão, não acúmulo
+        # 16/12/2026 (decisão do dono de 16/12/2026): sem o nome do servidor; o id (hash) continua o mesmo
         add("acumulo_cargos", (x["nome"], x["outroOrgao"]),
-            f"{x['nome']}: {x['estadoCargo'].lower()} do Estado ({x['estadoOrgao']}) e {x['outroCargo'].split(' — ')[0].lower()} na {x['outroOrgao'].split(' (')[0]}",
-            f"O mesmo nome completo aparece como servidor(a) ativo(a) do Governo de MS ({x['estadoCargo']}, {x['estadoOrgao']}, vínculo "
+            f"Servidor(a) do Estado ({x['estadoCargo'].lower()}, {x['estadoOrgao']}) também como {x['outroCargo'].split(' — ')[0].lower()} na {x['outroOrgao'].split(' (')[0]}",
+            f"Um mesmo nome completo (não publicado) aparece como servidor(a) ativo(a) do Governo de MS ({x['estadoCargo']}, {x['estadoOrgao']}, vínculo "
             f"{x['estadoVinculo'].lower()}, folha de {x.get('mesFolha')}) e na folha da {x['outroOrgao']} ({x['outroCargo']}). A Constituição só "
             f"permite acumular cargos públicos em poucos casos (art. 37, XVI: dois de professor, professor com técnico ou científico, dois da "
             f"saúde) e com horários compatíveis. Pode ser homônimo (ALEMS e Câmara não publicam CPF), cessão ou licença — vale conferir.",
@@ -1083,6 +1086,7 @@ def main():
     # ── Fonte que falhou nesta coleta: os sinais anteriores ficam, com a data original, marcados "não reconferido" ──
     # Nunca remove e recria: sinal só sai quando a fonte respondeu e o sinal deixou de existir nela.
     sem_licit = not licit
+    cruzamento_ok = bool(cpf_privado.servidores_socios())  # 16/12/2026: o cruzamento só existe no cofre aberto
     atuais = {x["id"] for x in sinais}
     for s_ant in anterior.values():
         if s_ant["id"] in atuais or s_ant.get("teste") not in ROTULO:
@@ -1090,6 +1094,8 @@ def main():
         motivo = None
         if s_ant["teste"] in ("socios_licitacao", "endereco_comum") and sem_licit:
             motivo = "licitações da Prefeitura não vieram nesta coleta"
+        elif s_ant["teste"] in ("servidor_socio", "servidor_socio_pagador", "acumulo_cargos") and not cruzamento_ok:
+            motivo = "cruzamento com a folha do Estado indisponível nesta coleta (cofre cifrado)"
         else:
             faltam = [c for c in (s_ant.get("cnpjs") or [s_ant.get("cnpj")]) if c and (c not in cad or "socios" not in cad[c]) and not (cad.get(c) or {}).get("naoEncontrado")]
             if faltam:

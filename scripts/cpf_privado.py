@@ -128,7 +128,28 @@ def retirar_tse(parlamentares):
 
 
 def _hash(p):
-    return hashlib.sha256(arq(p).read_bytes()).hexdigest() if arq(p).exists() else ""
+    """Hash de todos os arquivos da parte (desde 16/12/2026 a parte "socios" guarda também o cruzamento
+    servidores_socios.json, que saiu dos dados publicados por decisão do dono de 16/12/2026)."""
+    if not arq(p).exists():
+        return ""
+    h = hashlib.sha256()
+    for f in sorted(arq(p).parent.glob("*.json")):
+        h.update(f.name.encode() + b"\0" + f.read_bytes())
+    return h.hexdigest()
+
+
+def servidores_socios_arquivo():
+    """Cruzamento folha do Estado × sócios (nomes de servidores): só no cofre cifrado, nunca em dados/."""
+    return PRIV / "cpf6" / "socios" / "servidores_socios.json"
+
+
+def servidores_socios():
+    """Lê o cruzamento do cofre aberto; sem o cofre, {} (os sinais que dependem dele ficam de fora nesta execução)."""
+    f = servidores_socios_arquivo()
+    try:
+        return json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+    except ValueError:
+        return {}
 
 
 def main(args):
