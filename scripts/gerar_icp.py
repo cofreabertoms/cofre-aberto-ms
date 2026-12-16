@@ -130,7 +130,8 @@ EXTRA = {
     "presidencia": ("Presidência da República (CGU)", 1, None, []),
     "stf": ("Supremo Tribunal Federal", 1, None, []),
     "eleicoes": ("TSE", 1, None, []),
-    "auditoria": ("Cofre Aberto MS (cruzamentos)", 1, None, ["Sinais de atenção calculados pelo site; não são dados oficiais."]),
+    "auditoria": ("Cofre Aberto MS (cruzamentos)", 1, None, ["Sinais de atenção calculados pelo site; não são dados oficiais.",
+                                                             "Sem conferência independente registro a registro: os sinais são cruzamentos de várias bases e não há fonte oficial única para reconferir cada sinal — a base mantém o teto de teste interno (plano ICP de 15/12/2026)."]),
 }
 STATUS = {  # rótulo, cor — metodologia 2.0: verde só com conferência ABRANGENTE na fonte (nível 3 ou 4)
     "verificado_reforcado": ("Conferência abrangente reforçada", "verde"), "verificado": ("Conferido na fonte (abrangente)", "verde"),
