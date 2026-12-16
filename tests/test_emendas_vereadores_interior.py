@@ -27,6 +27,16 @@ for c in d["cidades"]:
         ok(bool(r.get("fonte")), f"{c['cidade']} item {r.get('numero')} sem fonte")
         if r.get("pago") is None:
             ok(bool(r.get("pagoMotivo")), f"{c['cidade']} item {r.get('numero')} pago sem motivo")
+tri = (d.get("triagem") or {}).get("cidades") or []
+ok(len(tri) == 78, f"triagem: 78 câmaras, veio {len(tri)}")
+ok(len({r["ibge"] for r in tri}) == 78, "triagem: IBGE único")
+for r in tri:
+    ok(str(r["ibge"]).startswith("50"), f"triagem {r['cidade']}: IBGE MS")
+    ok(r["classe"] in {"coletado", "coletado_parcial", "fonte_pronta", "fonte_dificil",
+                       "sem_previsao", "nao_verificado", "estreia_2027"},
+       f"triagem {r['cidade']}: classe válida")
+    if r["classe"] == "sem_previsao":
+        ok(bool(r.get("nota")), f"triagem {r['cidade']}: sem previsão exige nota da leitura da LO")
 texto = json.dumps(d, ensure_ascii=False)
 ok(not re.search(r"\d{3}\.\d{3}\.\d{3}-\d{2}", texto), "CPF formatado na base")
 pag = ROOT/"emendas-vereadores-interior"/"index.html"
