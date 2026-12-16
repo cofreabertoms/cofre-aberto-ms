@@ -87,4 +87,12 @@ cand[1]["descricao"] = "OUTRA COISA QUALQUER"
 check(not cpncp._grupo_casa_exato(contratos[0], contratos, cand, "2026"),
       "PNCP objeto incompatível continua ambíguo (sem afrouxar)")
 
+# 16/12/2026 (decisão do dono de 16/12/2026): selo mostra "na mesma fonte da coleta"
+import gerar_icp as gi  # noqa: E402
+check(gi.mesma_fonte("reconsulta na mesma fonte (PNCP) — confirma a leitura", "verificado")
+      and gi.mesma_fonte("reconsulta nas mesmas fontes da coleta", "parcial")
+      and not gi.mesma_fonte(None, "verificado") and not gi.mesma_fonte("reconsulta na mesma fonte", "falha_coleta")
+      and not gi.mesma_fonte("DivulgaCand do TSE: outro serviço do mesmo órgão", "verificado"),
+      "selo com 'na mesma fonte da coleta' só onde a conferência é reconsulta na mesma fonte")
+
 sys.exit(1 if erros else 0)
