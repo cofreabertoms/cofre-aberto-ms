@@ -471,6 +471,24 @@ def pagina(sl, d, conf, rpps, st, analises):
             mm = re.match(r"\d{1,2}", str(m))
             return (mes_nome(mm.group()) if mm else str(m)) + (" (o portal deu erro na consulta)" if "erro" in str(m) else "")
         blocos.append(f"<p class='nota-p'>Meses sem folha no portal nesta coleta: {e(', '.join(_mes(m) for m in fo['mesesSemPublicacao']))}.</p>")
+    qa = fo.get("quadroAtivo") or {}
+    if qa.get("servidores"):
+        # 16/12/2026 (item 3): quadro ativo rotulado exatamente assim — remuneração contratual
+        # não é a folha do mês (sem descontos nem pago no mês); só totais, sem nome de servidor
+        blocos.append(
+            f"<h2>Quadro ativo — remuneração contratual</h2><p>O portal publica o quadro ativo da "
+            f"prefeitura: <b>{milhar(qa['servidores'])} pessoas</b>, com soma da remuneração "
+            f"contratual de <b>{brl(qa.get('remuneracaoContratual'))}</b>. Remuneração contratual "
+            f"não é a folha de pagamento do mês: não inclui descontos nem o valor pago no mês. "
+            f"Só totais por vínculo e situação: o site não publica nome nem salário de servidor.</p>"
+            + tabela(["Vínculo", "#Pessoas", "#Remuneração contratual"],
+                     [f"<tr><td>{e(k)}</td><td class='num'>{milhar(v['servidores'])}</td>"
+                      f"<td class='num'>{brl(v.get('remuneracaoContratual'))}</td></tr>"
+                      for k, v in (qa.get("porVinculo") or {}).items()])
+            + tabela(["Situação", "#Pessoas", "#Remuneração contratual"],
+                     [f"<tr><td>{e(k)}</td><td class='num'>{milhar(v['servidores'])}</td>"
+                      f"<td class='num'>{brl(v.get('remuneracaoContratual'))}</td></tr>"
+                      for k, v in (qa.get("porSituacao") or {}).items()]))
     lst = de.get("lista") or []
     if lst:
         forn = {}

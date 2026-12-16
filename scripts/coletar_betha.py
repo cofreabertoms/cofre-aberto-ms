@@ -327,6 +327,38 @@ def gravar(tipo, cidade, dados):
 
 # ─────────────────────────────────────────── prefeitura ───────────────────────────────────────────
 
+def quadro_ativo(b, cs, avisos):
+    """Quadro ativo com remuneração contratual (consulta "Servidores Públicos Ativos"), só em
+    totais por vínculo e situação. Não é a folha do mês: remuneração contratual não inclui
+    descontos nem o pago no mês. Nenhum nome de servidor é gravado (decisão do dono de
+    16/12/2026, item 3: publicar rotulado exatamente como quadro ativo/remuneração contratual)."""
+    cid, _ = achar(cs, r"^servidores públicos ativos$")
+    if not cid:
+        return None
+    try:
+        regs, total = b.registros_filtro(cid, {})
+    except Exception as e:
+        avisos.append(f"quadro ativo: a consulta não respondeu ({type(e).__name__})")
+        return None
+    if not regs:
+        return None
+    por_vinculo, por_situacao = {}, {}
+    for r in regs:
+        v = valor(r.get("valorRemuneracaoContratual")) or 0
+        for destino, chave in ((por_vinculo, (r.get("vinculoEmpregaticio") or "vínculo não informado").strip()),
+                               (por_situacao, (r.get("situacao") or "situação não informada").strip())):
+            d = destino.setdefault(chave, {"servidores": 0, "remuneracaoContratual": 0.0})
+            d["servidores"] += 1
+            d["remuneracaoContratual"] = round(d["remuneracaoContratual"] + v, 2)
+    return {"servidores": len(regs), "totalFonte": total,
+            "remuneracaoContratual": round(sum(valor(r.get("valorRemuneracaoContratual")) or 0
+                                               for r in regs), 2),
+            "porVinculo": dict(sorted(por_vinculo.items(),
+                                      key=lambda kv: -kv[1]["remuneracaoContratual"])),
+            "porSituacao": dict(sorted(por_situacao.items(),
+                                       key=lambda kv: -kv[1]["remuneracaoContratual"]))}
+
+
 def folha_prefeitura(b, cs, entidade, ant, avisos, nao_verificado):
     """Folha só em totais: totalizadores por competência (bruto, líquido, descontos) e, no mês mais
     recente publicado, totais por órgão e prefeito/vice. Nenhum nome de servidor é gravado; a consulta
@@ -334,13 +366,36 @@ def folha_prefeitura(b, cs, entidade, ant, avisos, nao_verificado):
     cid, _ = achar(cs, r"^servidores e remunerações - detalhamento$", r"servidores e remunera", r"servidores / remunerações",
                    r"^folha de pagamento$")
     if not cid:
-        nao_verificado["folha"] = "não verificado: o portal não tem consulta de servidores e remunerações"
-        return {"porMes": {}, "mesesSemPublicacao": [], "prefeitoVice": {}}
+        # 16/12/2026 (Nova Andradina, correção de erro nosso): a folha mensal existe como
+        # consulta AGRUPADOR "Folha de Pagamento." — consultas() só lista CONSULTA_PADRAO e a
+        # folha ficava "não verificado" sem ser. O quadro ativo entra rotulado à parte.
+        for g in b.menu():
+            for c in g.get("consultas") or []:
+                titulo = " ".join((c.get("titulo") or "").split()).rstrip(".")
+                if c.get("tipo") == "AGRUPADOR" and re.match(r"^folha de pagamento$", titulo, re.I):
+                    cid = c["id"]
+    qa = quadro_ativo(b, cs, avisos)
+    if not cid:
+        nao_verificado["folha"] = ("não verificado: o portal não tem consulta de servidores e "
+                                   "remunerações nem folha de pagamento mensal"
+                                   + ("; o quadro ativo com a remuneração contratual está publicado "
+                                      "à parte e não é a folha do mês" if qa else ""))
+        folha = {"porMes": {}, "mesesSemPublicacao": [], "prefeitoVice": {}}
+        if qa:
+            folha["quadroAtivo"] = qa
+        return folha
+    # competência vem "AAAA-MM" na maioria e "MM/AAAA" no agrupador (Nova Andradina)
+    try:
+        comps = [str(x) for x in b.valores_filtro(cid, "competencia")]
+    except Exception:
+        comps = []
+    comp_de = (lambda mes: f"{mes:02d}/{ANO}") if any(
+        re.fullmatch(rf"\d{{2}}/{ANO}", c) for c in comps) else (lambda mes: f"{ANO}-{mes:02d}")
     agora = _agora_local_cg()
     por_mes, sem, incompletos = {}, [], []
     ant_mes = ((ant.get("folha") or {}).get("porMes") or {})
     for mes in range(1, agora.month + 1):
-        comp = f"{ANO}-{mes:02d}"
+        comp = comp_de(mes)
         try:
             n = b.total_filtro(cid, {"competencia": [comp], "nomeEntidade": entidade if isinstance(entidade, list) else [entidade]})
             if not n:  # algumas instalações não filtram a folha por entidade
@@ -374,17 +429,37 @@ def folha_prefeitura(b, cs, entidade, ant, avisos, nao_verificado):
     prefeito_vice = dict((ant.get("folha") or {}).get("prefeitoVice") or {})
     if por_mes:
         ult = max(por_mes)
-        comp = f"{ANO}-{ult}"
+        comp = comp_de(int(ult))
         try:  # totais por órgão do mês mais recente (só somas; nome de servidor não é gravado)
-            regs, _ = b.registros_filtro(cid, {"competencia": [comp], "nomeEntidade": entidade if isinstance(entidade, list) else [entidade]})
-            if not regs:
-                regs, _ = b.registros_filtro(cid, {"competencia": [comp]})
-            orgs = defaultdict(lambda: {"servidores": 0, "liquido": 0.0})
-            for r in regs:
-                o = orgs[(r.get("orgao") or r.get("organograma") or "órgão não informado").strip()]
-                o["servidores"] += 1
-                o["liquido"] = round(o["liquido"] + (r.get("valorRemuneracaoLiquida") or 0), 2)
-            por_mes[ult]["porOrgao"] = dict(sorted(orgs.items(), key=lambda kv: -kv[1]["liquido"]))
+            regs, _ = b.registros_filtro(cid, {"competencia": [comp], "nomeEntidade": entidade if isinstance(entidade, list) else [entidade]},
+                                         lote=5, limite=5)
+            if regs and not any(r.get("orgao") or r.get("organograma") for r in regs):
+                # agrupador sem órgão no registro (e com CPF): totais por órgão só pelos
+                # filtros/totalizadores da própria consulta, sem ler registro a registro
+                orgs = {}
+                for org in b.valores_filtro(cid, "orgao"):
+                    if not org:
+                        continue
+                    f = {"competencia": [comp], "orgao": [org]}
+                    n_org = b.total_filtro(cid, f)
+                    if not n_org:
+                        continue
+                    tot = {x.get("campo"): x.get("valor") for x in b.totalizadores(cid, f)}
+                    orgs[str(org).strip()] = {"servidores": n_org,
+                                              "liquido": valor(tot.get("valorRemuneracaoLiquida")) or 0.0}
+                if orgs:
+                    por_mes[ult]["porOrgao"] = dict(sorted(orgs.items(),
+                                                           key=lambda kv: -kv[1]["liquido"]))
+            else:
+                regs, _ = b.registros_filtro(cid, {"competencia": [comp], "nomeEntidade": entidade if isinstance(entidade, list) else [entidade]})
+                if not regs:
+                    regs, _ = b.registros_filtro(cid, {"competencia": [comp]})
+                orgs = defaultdict(lambda: {"servidores": 0, "liquido": 0.0})
+                for r in regs:
+                    o = orgs[(r.get("orgao") or r.get("organograma") or "órgão não informado").strip()]
+                    o["servidores"] += 1
+                    o["liquido"] = round(o["liquido"] + (r.get("valorRemuneracaoLiquida") or 0), 2)
+                por_mes[ult]["porOrgao"] = dict(sorted(orgs.items(), key=lambda kv: -kv[1]["liquido"]))
         except Exception as e:
             avisos.append(f"folha por órgão de {MESES[int(ult) - 1]}: a consulta não respondeu ({type(e).__name__})")
         try:  # prefeito e vice: agentes políticos, com nome e valores do mês
@@ -408,7 +483,10 @@ def folha_prefeitura(b, cs, entidade, ant, avisos, nao_verificado):
                 prefeito_vice[ult] = sorted(pv, key=lambda x: x["cargo"])
         except Exception as e:
             avisos.append(f"prefeito e vice na folha: a consulta não respondeu ({type(e).__name__})")
-    return {"porMes": por_mes, "mesesSemPublicacao": sem, "prefeitoVice": prefeito_vice}
+    folha = {"porMes": por_mes, "mesesSemPublicacao": sem, "prefeitoVice": prefeito_vice}
+    if qa:
+        folha["quadroAtivo"] = qa
+    return folha
 
 
 def notas_recebidas(b, cs, avisos, nao_verificado):
