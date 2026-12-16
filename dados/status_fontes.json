@@ -1,10 +1,10 @@
 {
- "geradoEm": "2026-12-16T01:43:30",
+ "geradoEm": "2026-12-16T14:04:49",
  "fontes": {
   "camara": {
    "fonte": "Portal da Transparência da Câmara Municipal de Campo Grande (SCPI Fiorilli)",
    "url": "http://45.225.6.93:8079/transparencia/",
-   "coleta": "2026-12-16T01:10:53",
+   "coleta": "2026-12-15T23:56:45",
    "dadoMaisRecente": "verba indenizatória até set/2026",
    "nivel": "ok",
    "mensagem": null
@@ -68,7 +68,7 @@
   "supersalarios": {
    "fonte": "DadosJusBr / Transparência Brasil (Judiciário) e Portal da Transparência de MS (folha do Estado)",
    "url": "https://dadosjusbr.org/",
-   "coleta": "2026-12-15T00:40:34",
+   "coleta": "2026-12-15T23:51:05",
    "dadoMaisRecente": "contracheques de 09/2026, 11/2026",
    "nivel": "ok",
    "mensagem": null
@@ -145,6 +145,14 @@
    "nivel": "ok",
    "mensagem": null
   },
+  "precos": {
+   "fonte": "Portal Nacional de Contratações Públicas (PNCP) — itens e preços homologados das compras de órgãos de MS",
+   "url": "https://pncp.gov.br/",
+   "coleta": "2026-12-16T11:28:50",
+   "dadoMaisRecente": "3068 preços comparados",
+   "nivel": "ok",
+   "mensagem": null
+  },
   "alugueis": {
    "fonte": "PNCP (aluguel de imóvel sem licitação em MS) e SIG-Transparência da Prefeitura de CG (locação de imóveis)",
    "url": "https://pncp.gov.br/",
@@ -156,8 +164,24 @@
   "producao": {
    "fonte": "Câmara dos Deputados e Senado Federal — dados abertos das proposições (autoria e situação)",
    "url": "https://dadosabertos.camara.leg.br/",
-   "coleta": "2026-12-14T00:48:29",
-   "dadoMaisRecente": "537 projetos de 11 parlamentares",
+   "coleta": "2026-12-15T23:54:01",
+   "dadoMaisRecente": "553 projetos de 11 parlamentares",
+   "nivel": "ok",
+   "mensagem": null
+  },
+  "emendas-vereadores-cg": {
+   "fonte": "Diogrande — anexo da LOA 2026 da Câmara de Campo Grande (emendas impositivas)",
+   "url": "https://cofreabertoms.com.br/emendas-vereadores-campo-grande/",
+   "coleta": "2026-12-15",
+   "dadoMaisRecente": "320 emendas de 2026 indicadas",
+   "nivel": "ok",
+   "mensagem": null
+  },
+  "emendas-vereadores-interior": {
+   "fonte": "LOA/diário oficial e sistemas legislativos das câmaras do interior (emendas impositivas)",
+   "url": "https://cofreabertoms.com.br/emendas-vereadores-interior/",
+   "coleta": "2026-12-16",
+   "dadoMaisRecente": "1891 emendas coletadas em levas",
    "nivel": "ok",
    "mensagem": null
   },
