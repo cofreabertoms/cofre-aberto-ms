@@ -22457,6 +22457,16 @@
      "pagoMotivo": "Não verificado: o relatório da Câmara não informa pagamento; a Prefeitura informou suspensão temporária da execução das emendas em 2026 (Decreto nº 6.487/2026, adequação à ADPF 854/TCE-MS) e, em maio/2026, que a liberação dependia do Projeto de Emenda à Lei Orgânica nº 01/2026."
     }
    ]
+  },
+  {
+   "cidade": "Eldorado",
+   "slug": "eldorado",
+   "ibge": "5003751",
+   "status": "nao_verificado",
+   "cota": null,
+   "nota": "Não verificado: a Câmara registrou a leitura das emendas impositivas de todos os vereadores na sessão ordinária de 01/12/2026 (para o orçamento seguinte) e a Lei Orgânica prevê emendas individuais de execução obrigatória até 1,2% da RCL (art. 61, §§ 8º e seguintes), mas nenhum anexo oficial 2026 com autor, entidade e valor foi localizado nesta reextração no site da Câmara nem no da Prefeitura. Não se afirma que não houve emenda em 2026; falta a publicação oficial dos itens. Mesmo resultado da coleta anterior.",
+   "fonte": "https://camaraeldorado.ms.gov.br/resumo-da-sessao-ordinaria-01-12-2026/",
+   "itens": []
   }
  ],
  "triagem": {
@@ -23051,12 +23061,12 @@
    {
     "artigo": null,
     "cidade": "Eldorado",
-    "classe": "fonte_dificil",
+    "classe": "nao_verificado",
     "desde": null,
-    "fonteAnexo": "site da Câmara (resumo de sessão); anexo 2026 autor→entidade→valor não localizado",
+    "fonteAnexo": "https://camaraeldorado.ms.gov.br/resumo-da-sessao-ordinaria-01-12-2026/",
     "fonteUrl": "https://camaraeldorado.ms.gov.br/resumo-da-sessao-ordinaria-01-12-2026/",
     "ibge": "5003751",
-    "nota": "Lei Orgânica 'com Emendas' localizada (arquivo de 2022) não traz 'impositiva' nem 'obrigatória a execução' e parece desatualizada diante da prática de 2026; por isso não é sem_previsao. Artigo, %, saúde e desde não verificados.",
+    "nota": "Não verificado: a Câmara registrou a leitura das emendas impositivas de todos os vereadores na sessão ordinária de 01/12/2026 (para o orçamento seguinte) e a Lei Orgânica prevê emendas individuais de execução obrigatória até 1,2% da RCL (art. 61, §§ 8º e seguintes), mas nenhum anexo oficial 2026 com autor, entidade e valor foi localizado nesta reextração no site da Câmara nem no da Prefeitura. Não se afirma que não houve emenda em 2026; falta a publicação oficial dos itens. Mesmo resultado da coleta anterior.",
     "regra": "Emendas impositivas de todos os vereadores lidas em sessão ordinária de 01/12/2026; regra (% da RCL) não localizada",
     "saudePct": null,
     "populacao2024": 11633
