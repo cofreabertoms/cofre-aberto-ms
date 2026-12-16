@@ -365,6 +365,7 @@ def cabecalho(titulo, descricao, url, imagem, jsonld, tipo="profile"):
 from mapa_site import MAPA_HTML  # noqa: E402
 import bloco_doacao  # noqa: E402  doação de campanha × pagamento (10/12/2026)
 import bloco_sinais  # noqa: E402  selo e cartões de sinais por parlamentar (15/12/2026)
+import bloco_emendas_vereadores  # noqa: E402  emendas impositivas municipais na página do vereador de CG (15/12/2026)
 from cartoes import cartao  # noqa: E402
 
 RODAPE = MAPA_HTML + f"""<footer><span>© {ANO} Cofre Aberto MS — dados públicos de fontes oficiais, coletados automaticamente.</span>
@@ -756,7 +757,7 @@ def pagina(p, irmaos):
 {bloco_cat}
 {bloco_equipe(p)}
 {bloco_producao(p)}
-{bloco_emendas(p)}
+{bloco_emendas(p)}{bloco_emendas_vereadores.bloco(p["nome"]) if p["grupo"]=="vereador" else ""}
 {tm.bloco_mandatos(_mandatos_de(p), _TRANS["reeleitos"].get((p["grupo"], p["nome"])), e) if p.get("ms") and p["grupo"] in ("federal", "senador", "estadual") else ""}
 {tm.bloco_gastos(p["grupo"], _gastos_por_ano(p), g["cota"], brl, e) if p.get("ms") and p["grupo"] in ("federal", "senador", "estadual") else ""}
 {bloco_patrimonio(p)}
