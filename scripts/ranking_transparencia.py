@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Cofre Aberto MS — ranking de transparência das câmaras e prefeituras de MS (PRÉVIA, 16/12/2026).
+"""Cofre Aberto MS — ranking de transparência das câmaras e prefeituras de MS.
 
-Pedido do dono em 16/12/2026 (item 4): prévia em 2 cidades antes de aplicar nas páginas. Segue a regra do
+Prévia pedida pelo dono em 16/12/2026 (item 4) e aprovada pelo dono em 16/12/2026 para todas as páginas. Segue a regra do
 ranking das cidades: critério separado, sem nota única somando tudo. Duas listas independentes por tipo de órgão:
 
 1. Itens publicados: quantos dos itens básicos o portal publica (o que a coleta marcou como "não verificado"
@@ -107,8 +107,18 @@ def calcular(hoje=None):
     return out
 
 
+_CACHE = {}
+
+
+def cache():
+    """Ranking calculado uma vez por execução do gerador de páginas."""
+    if "rk" not in _CACHE:
+        _CACHE["rk"] = calcular()
+    return _CACHE["rk"]
+
+
 def bloco_html(tipo, slug, rk=None, esc=lambda t: str(t)):
-    rk = rk or calcular()
+    rk = rk or cache()
     x = (rk.get(tipo) or {}).get(slug)
     if not x:
         return ""
@@ -135,7 +145,8 @@ def bloco_html(tipo, slug, rk=None, esc=lambda t: str(t)):
             f"<div class='tabela-wrap'><table><thead><tr><th>Item</th><th>No portal</th><th>Motivo</th></tr></thead><tbody>{linhas}</tbody></table></div>"
             f"<p class='aviso'>Sinal de atenção sobre a transparência do portal, medido pela coleta automática do site em "
             f"{_hoje_cg().strftime('%d/%m/%Y')} — não é nota da gestão nem prova de irregularidade. Se o órgão publica e o site não "
-            f"captou, <a href='/metodologia.html'>avise-nos</a>. O que não está publicado pode ser pedido pela Lei de Acesso à Informação.</p>")
+            f"captou, <a href='/metodologia.html'>avise-nos</a>. O que não está publicado pode ser pedido pela Lei de Acesso à Informação. "
+            f"<a href='/ranking-das-cidades-ms/#transparencia'>Ver o ranking completo →</a></p>")
 
 
 if __name__ == "__main__":
