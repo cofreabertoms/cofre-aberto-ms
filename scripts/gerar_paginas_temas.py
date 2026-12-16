@@ -375,6 +375,31 @@ function carregarLic(){
 
 
 
+def bloco_pncp_cg(pc):
+    """16/12/2026 (decisão do dono de 16/12/2026, item 2): contratos do PNCP × portal da Prefeitura, indicador à parte;
+    as diferenças são sinal de atenção, sem mudar a nota do ICP."""
+    try:
+        import conferencia_pncp_cg as pcg
+        ind = pcg.conferir(contratos=pc)
+    except Exception:
+        return ""
+    if not ind["comparados"]:
+        return ""
+    h = ["<h2>Contratos conferidos no PNCP</h2>",
+         "<p>O Portal Nacional de Contratações Públicas (PNCP) é um sistema nacional, separado do portal da Prefeitura. "
+         f"Comparamos contrato a contrato o que a Prefeitura publicou nos dois: {e(pcg.texto(ind))}. "
+         "É um indicador à parte: não muda a nota de confiabilidade.</p>"]
+    if ind["sinaisAtencao"]:
+        h.append("<p><b>Sinal de atenção:</b> diferenças entre as duas publicações da própria Prefeitura. Não indicam irregularidade; "
+                 "podem ser aditivo, item cancelado ou atraso de atualização em um dos portais.</p>")
+        h.append(tabela(["Assinatura", "Fornecedor", "#No PNCP", "#No portal da Prefeitura", "Situação"], [
+            f"<tr><td>{data_br(x['assinatura'])}</td><td>{e(x['fornecedor'])}</td><td class='num'>{brl(x['valorPncp'])}</td>"
+            f"<td class='num'>{brl(x['valorSite']) if x['valorSite'] is not None else 'não encontrado'}</td>"
+            f"<td>{e(x['rotulo'])}" + (f" · <a href='{e(x['link'])}' target='_blank' rel='noopener'>ver no PNCP ↗</a>" if x.get("link") else "") + "</td></tr>"
+            for x in sorted(ind["sinaisAtencao"], key=lambda x: x["assinatura"], reverse=True)]))
+    return "".join(h)
+
+
 def tema_prefeitura():
     p, pc = carregar("prefeitura.json"), carregar("prefeitura_contratos.json")
     if not p.get("totalDespesas"):
@@ -401,6 +426,7 @@ def tema_prefeitura():
         corpo += "<h2>Maiores contratos de compras e serviços</h2>" + tabela(["Contrato", "Início", "#Valor"], [
             f"<tr><td>{e(c['fornecedor'])}<br><small>{e((c.get('objeto') or '')[:140])}</small></td><td>{data_br(c.get('inicio'))}</td><td class='num'>{brl(c['valor'])}</td></tr>"
             for c in sorted(ct, key=lambda c: -float(c['valor'] or 0))[:12]])
+    corpo += bloco_pncp_cg(pc)
     corpo += "<p>" + painel("prefeitura", "Empenhos, fornecedores e secretarias no painel") + " " + painel("contratos-cg", "Contratos, licitações e aditivos") + "</p>"
     return ("/prefeitura-campo-grande/", f"Gastos e contratos da Prefeitura de Campo Grande {ano} | Cofre Aberto MS",
             f"Quanto a Prefeitura de Campo Grande gastou em {ano} ({compacto(p['totalDespesas'])}), por secretaria, as empresas com mais contratos e os maiores contratos.",

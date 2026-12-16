@@ -597,6 +597,18 @@ def v_contratos_cg():
     if nao:
         res["naoAchadosNaFonte"] = nao
     res["independencia"] = "reconsulta na mesma fonte (SIG-Transparência da Prefeitura) — confirma a leitura, não é fonte independente"
+    # 16/12/2026 (decisão do dono de 16/12/2026, item 2): PNCP × SIG, fonte independente, INDICADOR À PARTE —
+    # não entra em conferidos nem na nota; as diferenças aparecem como sinal de atenção na página e no ICP.
+    try:
+        import conferencia_pncp_cg as pcg
+        ind = pcg.conferir(contratos=d)
+        if ind["comparados"]:
+            res["indicadorPncp"] = {"texto": pcg.texto(ind), "comparados": ind["comparados"], "contagem": ind["contagem"],
+                                    "consultadoEm": ind["consultadoEm"],
+                                    "sinaisAtencao": [{k: x[k] for k in ("assinatura", "fornecedor", "valorPncp", "valorSite", "rotulo")}
+                                                      for x in ind["sinaisAtencao"]][:30]}
+    except Exception as e:  # o indicador nunca derruba a conferência oficial
+        res["indicadorPncp"] = {"texto": f"PNCP × portal não verificado nesta execução ({type(e).__name__})", "comparados": 0}
     return res
 
 
@@ -1761,7 +1773,7 @@ def registrar(fonte, r, out):
                                 **{k: r[k] for k in ("independencia", "totaisDeOrgaoConferidos", "registrosConferidosUmAUm", "registrosPorTotais", "semFiltro",
                                                      "digestsUmAUm", "soNaFonte", "naoAchadosNaFonte", "divergentesRegistros", "fonteIndependente",
                                                      "fonteInacessivel", "ambiguasNaFonte", "problemasNaFonte", "motivosRegistros", "aguardandoFonte",
-                                                     "leiturasIncompletas", "indicadorTotais") if r.get(k) is not None}},
+                                                     "leiturasIncompletas", "indicadorTotais", "indicadorPncp") if r.get(k) is not None}},
                                ensure_ascii=False) + "\n")
     out[fonte] = r
     return r
