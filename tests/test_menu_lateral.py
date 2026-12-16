@@ -16,6 +16,8 @@ Correção: python3 scripts/mapa_site.py (gera o JSON e sincroniza os rodapés).
 """
 import json
 import re
+import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -49,6 +51,34 @@ check('fetch("/mapa-site.json"' in js, "embutido.js busca /mapa-site.json")
 check("dadosDoMapa" in js and ".catch(" in js, "embutido.js tem reserva (cópia do rodapé) se o JSON falhar")
 check("mapa-site.json" in (ROOT / ".github" / "site.txt").read_text(encoding="utf-8").split(),
       "mapa-site.json na lista do site publicado (.github/site.txt)")
+
+# exatamente um item ativo por página (bug 15/12/2026: Contador marcava dois)
+check("var escolhido" in js and 'var atual = (aba' not in js,
+      "embutido.js escolhe um único item ativo (URL exata > prefixo > aba)")
+if shutil.which("node"):
+    r = subprocess.run(["node", str(ROOT / "tests" / "menu_ativo.js")],
+                       capture_output=True, text=True)
+    print(r.stdout, end="")
+    check(r.returncode == 0, "um item ativo por página nas amostras (tests/menu_ativo.js)")
+else:
+    print("  ℹ️ node ausente: amostras de item ativo não rodaram")
+
+# menu das páginas soltas = menu do painel, item a item e na mesma ordem,
+# com ícone em todos (foto certa de 15/12/2026: Home, Apoie, Panorama, figuras)
+painel = (ROOT / "cofre-aberto-ms.html").read_text(encoding="utf-8")
+nav = re.sub(r"<!--.*?-->", "", painel[painel.index('<aside class="sidebar">'):painel.index("</aside>")], flags=re.S)
+itens_painel = []
+for m in re.finditer(r"<(button|a)\b[^>]*>(.*?)</\1>", nav, re.S):
+    nome = re.sub(r"<svg.*?</svg>", "", m.group(2), flags=re.S).strip()
+    if nome and "Todas as seções" not in nome:
+        itens_painel.append(nome)
+itens_lateral = [t[0] for t in dados.get("topo", [])] + \
+                [it[0] for g in dados.get("grupos", []) for it in g.get("itens", [])]
+check(itens_lateral == itens_painel,
+      f"menu lateral igual ao do painel ({len(itens_lateral)} itens, mesma ordem)")
+check(all(len(it) > 2 and it[2] for it in
+          dados.get("topo", []) + [it for g in dados.get("grupos", []) for it in g.get("itens", [])]),
+      "ícone em todos os itens do menu lateral")
 
 # capa, painel e fiscalização com os itens novos
 for pagina in ("index.html", "cofre-aberto-ms.html", "fiscalizacao-do-interior-ms/index.html"):

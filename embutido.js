@@ -55,41 +55,92 @@ function menuSite() {
     [/^\/emendas-parlamentares/, "emendas"], [/^\/contador-da-arrecadacao|^\/impostometro/, "arrecadacao"], [/^\/cartao-corporativo-presidente/, "presidencia"],
     [/^\/salario-ministros-stf/, "stf"], [/^\/confiabilidade\//, "confiabilidade"], [/^\/presenca-votacoes/, "votacoes"], [/metodologia\.html/, "pg-metodologia"]];
   var aba = (ABA.find(function (x) { return x[0].test(p); }) || [])[1];
+  // Menu idêntico ao do painel (15/12/2026): Home, Apoie (coração, caixa
+  // dourada), Panorama, título "Mato Grosso do Sul", grupos coloridos e ícone
+  // ao lado de cada item; ativo com ícone dourado e barra lateral da cor do
+  // grupo. Os ícones vêm do mapa-site.json; na reserva (rodapé) os itens vão
+  // sem ícone próprio e usam o genérico, mas o topo mantém as figuras.
+  var ICO = function (desenho) {
+    return '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" ' +
+      'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      (desenho || '<circle cx="12" cy="12" r="3"/>') + "</svg>";
+  };
+  var TOPO_RESERVA = [
+    ["Home", "/", '<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/>'],
+    ["Apoie", "/apoie/", '<path fill="#e11d2e" stroke="none" d="M12 21.6 10.3 20C4.2 14.5 0 10.7 0 6.1 0 2.7 2.7 0 6.1 0c1.9 0 3.8.9 5 2.3C12.1.9 14 0 15.9 0 19.3 0 22 2.7 22 6.1c0 4.6-4.2 8.4-10.3 13.9z" transform="translate(1 0)"/>', "apoie"],
+    ["Panorama", "/cofre-aberto-ms.html#aba=panorama", '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>']];
+  var FORA_DA_LATERAL = { "Início": 1, "Painel": 1, "Imprensa": 1, "Termos de uso": 1, "Privacidade e LGPD": 1, "Apoie": 1 };
   var montar = function (dados) {
     if (document.querySelector(".menu-site")) return;
-    var grupos = dados.map(function (g) {
-      var itens = g.itens.map(function (it) {
-        var nome = it[0], h = it[1];
-        if (it[2] === "apoie" && !apoieLigado()) return "";
-        var atual = (aba && h.indexOf("#aba=" + aba) > -1) || (h.charAt(0) === "/" && h.length > 1 && p.indexOf(h) === 0);
-        return '<a href="' + esc(h) + '"' + (atual ? ' class="atual" aria-current="page"' : "") + ">" + esc(nome) + "</a>";
-      }).join("");
-      return '<div class="ms-grupo" style="--cor:' + esc(g.cor || "#8b95aa") + '"><div class="ms-rot">' + esc(g.titulo) + "</div>" + itens + "</div>";
+    if (Array.isArray(dados)) dados = { topo: TOPO_RESERVA, grupos: dados };
+    var topo = dados.topo || TOPO_RESERVA;
+    var gruposDados = dados.grupos.map(function (g) {
+      return { titulo: g.titulo, cor: g.cor,
+               itens: g.itens.filter(function (it) { return !FORA_DA_LATERAL[it[0]]; }) };
+    }).filter(function (g) { return g.itens.length; });
+    // Exatamente UM item ativo por página (bug 15/12/2026: no Contador da
+    // arrecadação, "Arrecadação" casava pela aba do painel e "Contador da
+    // arrecadação" pela URL — os dois ficavam azuis). Prioridade: URL exata
+    // desta página; depois o prefixo mais longo (subpágina temática); depois
+    // a aba do painel correspondente. Nunca dois.
+    var pNorm = p.replace(/index\.html$/, "");
+    var todos = topo.concat([].concat.apply([], gruposDados.map(function (g) { return g.itens; })));
+    var exato = -1, porAba = -1, porPrefixo = -1, melhorPrefixo = -1;
+    todos.forEach(function (it, i) {
+      var h = it[1];
+      if (h === pNorm || h === pNorm + "/") exato = i;
+      else if (aba && h.indexOf("#aba=" + aba) > -1) { if (porAba < 0) porAba = i; }
+      else if (h.charAt(0) === "/" && h.length > 1 && h.charAt(h.length - 1) === "/" &&
+          pNorm.indexOf(h) === 0 && h.length > melhorPrefixo) { melhorPrefixo = h.length; porPrefixo = i; }
+    });
+    var escolhido = exato >= 0 ? exato : (porPrefixo >= 0 ? porPrefixo : porAba);
+    var indice = 0;
+    var itemHtml = function (it, cor) {
+      var atual = indice++ === escolhido;
+      if (it[3] === "apoie" && !apoieLigado()) return "";
+      var cls = (it[3] === "apoie" ? "ms-apoie" : "") + (atual ? " atual" : "");
+      return '<a href="' + esc(it[1]) + '"' + (cor ? ' style="--cor:' + esc(cor) + '"' : "") +
+        (cls ? ' class="' + cls.trim() + '"' : "") + (atual ? ' aria-current="page"' : "") + ">" +
+        ICO(it[2]) + esc(it[0]) + "</a>";
+    };
+    var topoHtml = topo.map(function (it) { return itemHtml(it, null); }).join("");
+    var grupos = gruposDados.map(function (g, gi) {
+      var rotulo = gi === 0 ? '<div class="ms-ms">Mato Grosso do Sul</div>' : "";
+      var classeRot = gi < 5 ? "ms-sub" : "ms-grupo-rot";
+      return rotulo + '<div class="ms-grupo" style="--cor:' + esc(g.cor || "#8b95aa") + '">' +
+        '<div class="' + classeRot + '">' + esc(g.titulo) + "</div>" +
+        g.itens.map(function (it) { return itemHtml(it, g.cor); }).join("") + "</div>";
     }).join("");
-  var css = ".menu-site{font:14px/1.35 Inter,system-ui,sans-serif;background:#0f1117;border-color:#232839;z-index:50}" +
-    ".menu-site a{display:block;color:#c9d1e3;text-decoration:none;padding:5px 10px;border-radius:7px}.menu-site a:hover{background:#161a23;color:#fff}" +
-    ".menu-site a.atual{background:#161a23;color:#fff;box-shadow:inset 3px 0 0 var(--cor)}" +
-    ".menu-site .ms-rot{font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--cor);padding:12px 10px 4px}" +
-    ".menu-site .ms-topo{display:flex;align-items:center;gap:10px;padding:14px 12px 6px}.menu-site .ms-topo img{width:130px;height:auto}" +
-    ".menu-site .ms-painel{margin:6px 10px 4px;display:block;text-align:center;background:#3f6bf0;color:#fff!important;font-weight:600}" +
-    "@media(min-width:1180px){.menu-site{position:fixed;top:0;left:0;bottom:0;width:240px;overflow-y:auto;border-right:1px solid #232839;padding-bottom:24px}" +
-    "body{padding-left:240px}.menu-site summary{display:none}.menu-site details>div{display:block}}" +
-    "@media(max-width:1179px){.menu-site{position:sticky;top:0;border-bottom:1px solid #232839}.menu-site .ms-topo{display:none}" +
-    ".menu-site summary{list-style:none;cursor:pointer;padding:11px 16px;color:#f0f3fa;font-weight:600;display:flex;justify-content:space-between}" +
-    ".menu-site summary::-webkit-details-marker{display:none}.menu-site summary::after{content:'▾';color:#8b95aa}.menu-site details[open] summary::after{content:'▴'}" +
-    ".menu-site details>div{max-height:70vh;overflow-y:auto;padding:0 8px 12px;display:grid;grid-template-columns:1fr 1fr;gap:0 8px}.menu-site details>div .ms-painel{grid-column:1/-1;align-self:start}}";
-  var st = document.createElement("style");
-  st.textContent = css;
-  document.head.appendChild(st);
-  var m = document.createElement("aside");
-  m.className = "menu-site";
-  m.setAttribute("aria-label", "Seções do site");
-  var largo = window.matchMedia("(min-width:1180px)").matches;
-  m.innerHTML = '<details' + (largo ? " open" : "") + '><summary>☰ Todas as seções' + (aba ? "" : "") + "</summary><div>" +
-    '<div class="ms-topo"><a href="/" style="padding:0"><img src="/logo.svg?v=2" alt="Cofre Aberto MS" width="130" height="39"></a></div>' +
-    '<a class="ms-painel" href="/cofre-aberto-ms.html">Abrir o painel →</a>' + grupos + "</div></details>";
-  document.body.insertBefore(m, document.body.firstChild);
-  window.matchMedia("(min-width:1180px)").addEventListener("change", function (e) { m.querySelector("details").open = e.matches; });
+    var css = ".menu-site{font:14px/1.6 Inter,system-ui,sans-serif;background:#0f1117;border-color:#232839;z-index:50}" +
+      ".menu-site a{display:flex;align-items:center;gap:9px;color:#8b95aa;text-decoration:none;font-size:.875rem;font-weight:500;padding:8px 10px;border-radius:8px;transition:all .15s}" +
+      ".menu-site a:hover{background:color-mix(in srgb,var(--cor,#8b95aa) 10%,transparent);color:#f0f3fa}" +
+      ".menu-site a.atual{background:color-mix(in srgb,var(--cor,#f5c842) 18%,transparent);color:#f0f3fa;font-weight:600;box-shadow:inset 3px 0 0 var(--cor,#f5c842)}" +
+      ".menu-site .ico{width:16px;height:16px;flex-shrink:0;color:#6b7387;transition:color .15s}" +
+      ".menu-site a:hover .ico{color:#8b95aa}.menu-site a.atual .ico{color:#f5c842}" +
+      ".menu-site a.ms-apoie{color:#f5c842;font-size:.83rem;font-weight:600;padding:7px 10px;border:1px solid #f5c84299;margin-bottom:4px;white-space:nowrap}" +
+      ".menu-site a.ms-apoie .ico{width:14px;height:13px}" +
+      ".menu-site .ms-ms{font-size:.76rem;text-transform:uppercase;letter-spacing:.06em;color:#6b7387;font-weight:700;padding:16px 10px 4px 12px}" +
+      ".menu-site .ms-sub{font-size:.76rem;font-weight:700;padding:12px 10px 3px 12px;letter-spacing:.06em;text-transform:uppercase;color:var(--cor)}" +
+      ".menu-site .ms-grupo-rot{font-size:.76rem;text-transform:uppercase;letter-spacing:.06em;font-weight:700;padding:16px 10px 4px 12px;color:var(--cor)}" +
+      ".menu-site .ms-topo{padding:0 0 8px}.menu-site .ms-topo img{width:100%;max-width:180px;height:auto;display:block}" +
+      "@media(min-width:1180px){.menu-site{position:fixed;top:0;left:0;bottom:0;width:232px;overflow-y:auto;border-right:1px solid #232839;padding:24px 14px}" +
+      "body{padding-left:232px}.menu-site summary{display:none}.menu-site details>div{display:block}}" +
+      "@media(max-width:1179px){.menu-site{position:sticky;top:0;border-bottom:1px solid #232839}.menu-site .ms-topo{display:none}" +
+      ".menu-site summary{list-style:none;cursor:pointer;padding:11px 16px;color:#f0f3fa;font-weight:600;display:flex;justify-content:space-between}" +
+      ".menu-site summary::-webkit-details-marker{display:none}.menu-site summary::after{content:'▾';color:#8b95aa}.menu-site details[open] summary::after{content:'▴'}" +
+      ".menu-site details>div{max-height:70vh;overflow-y:auto;padding:0 8px 12px}}";
+    var st = document.createElement("style");
+    st.textContent = css;
+    document.head.appendChild(st);
+    var m = document.createElement("aside");
+    m.className = "menu-site";
+    m.setAttribute("aria-label", "Seções do site");
+    var largo = window.matchMedia("(min-width:1180px)").matches;
+    m.innerHTML = '<details' + (largo ? " open" : "") + '><summary>☰ Todas as seções</summary><div>' +
+      '<div class="ms-topo"><a href="/" style="padding:0"><img src="/logo.svg?v=2" alt="Cofre Aberto MS" width="400" height="120"></a></div>' +
+      topoHtml + grupos + "</div></details>";
+    document.body.insertBefore(m, document.body.firstChild);
+    window.matchMedia("(min-width:1180px)").addEventListener("change", function (e) { m.querySelector("details").open = e.matches; });
   };
   var reserva = function () { montar(dadosDoMapa()); };
   if (!window.fetch) { reserva(); return; }
@@ -99,12 +150,13 @@ function menuSite() {
     .then(function (r) { if (!r.ok) throw new Error("mapa-site.json " + r.status); return r.json(); })
     .then(function (d) {
       if (prazo) clearTimeout(prazo);
-      var ok = d && Array.isArray(d.grupos) && d.grupos.length > 0 && d.grupos.every(function (g) {
-        return g && typeof g.titulo === "string" && Array.isArray(g.itens) && g.itens.length > 0 &&
-          g.itens.every(function (it) { return Array.isArray(it) && typeof it[0] === "string" && typeof it[1] === "string"; });
-      });
+      var itemOk = function (it) { return Array.isArray(it) && typeof it[0] === "string" && typeof it[1] === "string"; };
+      var ok = d && Array.isArray(d.topo) && d.topo.length === 3 && d.topo.every(itemOk) &&
+        Array.isArray(d.grupos) && d.grupos.length > 0 && d.grupos.every(function (g) {
+          return g && typeof g.titulo === "string" && Array.isArray(g.itens) && g.itens.length > 0 && g.itens.every(itemOk);
+        });
       if (!ok) throw new Error("mapa-site.json fora do formato");
-      montar(d.grupos);
+      montar(d);
     })
     .catch(function () { if (prazo) clearTimeout(prazo); reserva(); });
 }
