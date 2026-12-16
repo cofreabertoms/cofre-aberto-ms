@@ -1648,7 +1648,9 @@ def tema_fiscalizacao_interior():
              f"<td class='num'>{brl(v['mediana'])}</td><td class='num'>{brl(v.get('maior') or 0)}</td>"
              f"<td class='num'>{str(v['razao']).replace('.', ',')}x</td><td>{e(v.get('cidadeMaior') or '')}</td></tr>"
              for v in pr["produtos"][:15]])
-        corpo += f"<p class='aviso'>{e(pr.get('nota',''))} Base de preços atualizada em {e(str(pr.get('atualizadoEm',''))[:10])}.</p>"
+        corpo += (f"<p class='aviso'>{e(pr.get('nota',''))} Base de preços atualizada em "
+                  f"{e(data_br(str(pr.get('atualizadoEm',''))[:10]))}: {milhar(pr.get('totalPrecos') or 0)} preços "
+                  f"comparados em {pr.get('totalProdutos') or len(pr['produtos'])} produtos.</p>")
     li = d.get("limitesPrefeitura") or {}
     if li.get("porCidade"):
         corpo += "<h2>Limite de pessoal das prefeituras (54% da receita)</h2>" + tabela(
