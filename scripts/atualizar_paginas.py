@@ -241,6 +241,26 @@ def press_md(html):
         topo += f"*Última atualização: {data.group(1).strip()} — gerado automaticamente a partir de press.html*\n\n"
     return topo + t + "\n"
 
+def bloco_mais_buscados():
+    """Bloco 'Mais buscados' da capa: dado real datado de config/mais_buscados.json
+    (Search Console + Analytics, atualização manual — nunca inventar ranking)."""
+    try:
+        cfg = json.load(open(ROOT / "config" / "mais_buscados.json", encoding="utf-8"))
+    except Exception:
+        return ""
+    itens = "".join(
+        f'<li style="margin:6px 0"><a href="{x["url"]}">{x["titulo"]}</a> '
+        f'<span style="color:var(--ink-caption);font-size:.82rem">· {x["cliques"]} cliques da busca</span></li>'
+        for x in cfg.get("paginas", []))
+    if not itens:
+        return ""
+    a, m, d = cfg["atualizadoEm"].split("-")
+    return (f'<p style="color:var(--ink-soft);margin-bottom:10px">As páginas que mais receberam cliques vindos do Google '
+            f'({cfg["periodoSearchConsole"]}).</p><ol style="padding-left:22px;line-height:1.6">{itens}</ol>'
+            f'<p style="color:var(--ink-caption);font-size:.8rem;margin-top:10px">Fonte: {cfg["fonte"]}. '
+            f'Atualizado em {d}/{m}/{a}; não é tempo real.</p>')
+
+
 def main():
     cg = carregar("camara_municipal.json")
     est = carregar("deputados_estaduais_ms.json")
@@ -356,6 +376,7 @@ def main():
     if status.get("ultimaAtualizacao"):
         a, m, d = status["ultimaAtualizacao"][:10].split("-")
         html = re.sub(r'(<time id="data-atualizacao">)[^<]*(</time>)', rf"\g<1>{d}/{m}/{a}\2", html)
+    html = troca_auto(html, "mais-buscados", bloco_mais_buscados())
     p.write_text(html, encoding="utf-8")
     print(f"✅ index.html — {milhar(n_total)} notas, {len(deps_est)} dep. estaduais, {ativos} magistrados")
 
