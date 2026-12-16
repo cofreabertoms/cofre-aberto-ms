@@ -38,8 +38,8 @@ linhas = []
 for x in desps:
     k = vf.id_empenho_cg(x).split("/")
     linhas.append({"ano": k[0], "uge": k[1], "num": k[2], "total_empenhado": x["empenhado"],
-                   "cpf_cnpj": x["cnpj"], "dataempenho": x["data"], "total_pago": 0})
-vf._sig_exportacao_despesas = lambda ano, categoria="": linhas
+                   "cnpjfornecedor": x["cnpj"], "dataempenho": x["data"], "total_pago": 0})
+vf._sig_exportacao_despesas = lambda ano, categoria="": linhas  # campos com os nomes reais da exportação (cnpjfornecedor)
 orig_j = vf.J
 vf.J = lambda n: {"ano": 2026, "despesas": desps} if n == "prefeitura.json" else orig_j(n)
 sem_cnpj = sum(1 for x in desps if not vf._dig(x.get("cnpj")))
