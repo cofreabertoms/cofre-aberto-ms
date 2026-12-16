@@ -312,7 +312,8 @@ def main():
     hist[TENTATIVA[:16]] = {fid: {k: f[k] for k in ("registros", "total", "dataDadoMaisRecente", "ultimaColeta", "classe")} for fid, f in out.items()}
     hist = dict(sorted(hist.items())[-800:])
     (DADOS / "monitoramento_historico.json").write_text(json.dumps(hist, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    pagina(mon, rev)
+    # sem página própria: /monitoramento/ é redirect para a aba do ICP (gerar_icp.py).
+    # Escrever a página antiga aqui sobrescrevia o redirect (16/12/2026).
     print("✅ monitoramento.json — " + ", ".join(f"{ROTULO[c]}: {n}" for c, n in mon["resumo"].items() if n) + f" · consistência interna: {cons.get('resumo')}")
 
 
