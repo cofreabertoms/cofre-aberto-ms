@@ -108,4 +108,23 @@ check("Notas fiscais recebidas" in html_pref and "Contratos no portal" in html_p
 check("empenhos de indenização por vereador" in html_cam and "não como notas fiscais individuais" in html_cam,
       "página da câmara rotula a CEAP como empenho de indenização")
 
+# 16/12/2026 (item 3): Nova Andradina — folha mensal do agrupador + quadro ativo rotulado
+na = json.load(open(ROOT / "dados" / "prefeituras" / "nova-andradina.json", encoding="utf-8"))
+check(len((na.get("folha") or {}).get("porMes") or {}) == 12,
+      "Nova Andradina com folha mensal de 12 meses (agrupador Betha)")
+qa = (na.get("folha") or {}).get("quadroAtivo") or {}
+check(qa.get("servidores", 0) > 1000 and qa.get("remuneracaoContratual", 0) > 0
+      and sum(v["servidores"] for v in (qa.get("porVinculo") or {}).values()) == qa["servidores"],
+      "quadro ativo de Nova Andradina só em totais por vínculo")
+check("folha" not in (na.get("naoVerificado") or {}),
+      "folha de Nova Andradina não fica não verificada com a fonte publicando o mês")
+txt_na = json.dumps(na, ensure_ascii=False)
+check(not re.search(r"\b\d{3}\.\d{3}\.\d{3}-\d{2}\b", txt_na)
+      and not re.search(r'"\d{11}"', txt_na), "nenhum CPF no arquivo de Nova Andradina")
+html_na = (ROOT / "prefeitura-municipal" / "nova-andradina" / "index.html").read_text(encoding="utf-8")
+check("Quadro ativo — remuneração contratual" in html_na
+      and "não é a folha de pagamento do mês" in html_na
+      and "Folha de pagamento em" in html_na,
+      "página de Nova Andradina rotula quadro ativo e folha mensal separados")
+
 sys.exit(1 if erros else 0)
