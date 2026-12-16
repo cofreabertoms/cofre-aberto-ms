@@ -1705,6 +1705,16 @@ def tema_fiscalizacao_interior():
             corpo += ("<p class='aviso'>Sem contrato declarado no PNCP nesta rodada: " +
                       e(", ".join(f"{v['ente']} de {v['cidade']}" for v in lc["semContratoDeclarado"])) +
                       " — sinal de atenção, pode ser rodízio incompleto.</p>")
+        lp = lc.get("licitacoesPrefeitura") or {}
+        if lp.get("porCidade"):
+            corpo += (f"<h3>Licitações das prefeituras no PNCP ({lp.get('lidas')} de {lp.get('total')} prefeituras lidas)</h3>"
+                      + tabela(["Município", "#Licitações e contratações diretas", "#Valor homologado declarado", "Lidas em"],
+                               [f"<tr><td>{e(v['cidade'])}</td><td class='num'>{milhar(v['licitacoes'])}</td>"
+                                f"<td class='num'>{brl(v['valorHomologado'])}</td><td>{e(data_br(v.get('lidasEm')))}</td></tr>"
+                                for v in lp["porCidade"]]))
+        if lp.get("semLeitura"):
+            corpo += ("<p class='aviso'>Licitações ainda não lidas no rodízio, não verificado: " +
+                      e(", ".join(lp["semLeitura"])) + ".</p>")
         corpo += f"<p class='aviso'>{e(lc.get('nota',''))}</p>"
     mu = d.get("mudancas") or {}
     if mu.get("portaisParados"):

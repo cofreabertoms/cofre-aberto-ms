@@ -355,9 +355,23 @@ def licitacoes():
     except Exception:
         return {}
     linhas, sem = [], []
+    # 16/12/2026: licitações da prefeitura no PNCP, em rodízio, com cobertura declarada
+    cob = d.get("contratacoesPrefeitura") or {}
+    lic_pref, pref_lidas, pref_total, pref_sem_leitura = [], 0, 0, []
     for ibge, m in sorted((d.get("municipios") or {}).items()):
         if not str(ibge).startswith("50"):
             continue
+        pf = m.get("prefeitura") or {}
+        pref_total += 1
+        if pf.get("contratacoesLidasEm"):
+            pref_lidas += 1
+            lic = pf.get("contratacoes") or []
+            lic_pref.append({"cidade": m.get("cidade"), "licitacoes": len(lic),
+                             "valorHomologado": round(sum(c.get("valorHomologado") or 0 for c in lic), 2),
+                             "lidasEm": pf.get("contratacoesLidasEm"),
+                             "erro": pf.get("erroContratacoes")})
+        else:
+            pref_sem_leitura.append(m.get("cidade"))
         for ente, rotulo in (("prefeitura", "Prefeitura"), ("camara", "Câmara")):
             v = m.get(ente) or {}
             cs = v.get("contratos") or []
@@ -369,12 +383,20 @@ def licitacoes():
                 sem.append({"cidade": m.get("cidade"), "ente": rotulo,
                             "coletaCompleta": bool(v.get("coletaCompleta"))})
     linhas.sort(key=lambda x: -x["valor"])
+    lic_pref.sort(key=lambda x: -x["licitacoes"])
     return {"desde": d.get("desde"), "porEnte": linhas[:40], "semContratoDeclarado": sem,
             "totalContratos": sum(x["contratos"] for x in linhas),
+            "licitacoesPrefeitura": {"lidas": cob.get("lidas", pref_lidas), "total": cob.get("total", pref_total),
+                                     "totalLicitacoes": sum(x["licitacoes"] for x in lic_pref),
+                                     "porCidade": lic_pref[:40], "semLeitura": pref_sem_leitura},
             "nota": "Contratos declarados no PNCP desde a data indicada, por prefeitura e câmara. "
-                    "Licitação em si (edital, participantes, ata) não é coletada separadamente nos "
-                    "portais do interior: não verificado. Ente sem contrato declarado no PNCP é sinal "
-                    "de atenção — pode ser coleta incompleta do rodízio, declarado na tabela."}
+                    f"Licitações e contratações diretas das prefeituras no PNCP: lidas em {pref_lidas} das "
+                    f"{pref_total} prefeituras no rodízio (concorrência, pregão, dispensa, inexigibilidade e "
+                    "credenciamento, desde 01/01/2025); nas demais, não verificado até a leitura passar — "
+                    "ausência aqui não é prova de que não houve licitação. Edital, participantes e ata não são "
+                    "coletados separadamente nos portais do interior: não verificado. Ente sem contrato "
+                    "declarado no PNCP é sinal de atenção — pode ser coleta incompleta do rodízio, declarado "
+                    "na tabela."}
 
 
 def mudancas():

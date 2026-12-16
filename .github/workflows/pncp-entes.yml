@@ -1,9 +1,11 @@
 name: PNCP — câmaras e prefeituras (camada básica)
 
-# Lê no PNCP os contratos das prefeituras e os contratos e licitações das câmaras de MS (câmara só com o CNPJ confirmado
+# Lê no PNCP os contratos e licitações das prefeituras e das câmaras de MS (câmara só com o CNPJ confirmado
 # pelo nome e pela UF) e grava dados/pncp_entes.json. Rodízio com limite de tempo (o PNCP é lento): cada execução lê as
 # cidades consultadas há mais tempo e grava o que conseguiu (11/12/2026, item 2 do pedido do dono). Desde 13/12/2026
 # grava TODOS os contratos das prefeituras, sem o corte de 30, paginando de 500 em 500 (item 1 aprovado pelo dono).
+# Desde 16/12/2026 (decisão do dono de 16/12/2026) lê também as licitações das prefeituras, em campo próprio:
+# quem nunca foi lido vai primeiro; depois, releitura a cada 14 dias. Cobertura declarada nas páginas.
 # Dados públicos de
 # contratos; fornecedor pessoa física sai só como "pessoa física". Ver scripts/coletar_pncp_entes.py.
 on:
@@ -45,7 +47,9 @@ jobs:
           SO: ${{ inputs.so }}
           MINUTOS: ${{ inputs.minutos || '150' }}
         run: |
-          if [ -n "$SO" ]; then python3 -u scripts/coletar_pncp_entes.py --so "$SO" --minutos "$MINUTOS"; else python3 -u scripts/coletar_pncp_entes.py --minutos "$MINUTOS"; fi
+          # --paralelo 2 (16/12/2026): duas cidades ao mesmo tempo; o limite adaptativo do PNCP continua
+          # segurando quantas consultas saem de fato (máx. 2, pausa global pós-429)
+          if [ -n "$SO" ]; then python3 -u scripts/coletar_pncp_entes.py --so "$SO" --minutos "$MINUTOS" --paralelo 2; else python3 -u scripts/coletar_pncp_entes.py --minutos "$MINUTOS" --paralelo 2; fi
       - name: Sem CPF no arquivo
         run: python3 tests/test_cpf.py
       - name: Gravar

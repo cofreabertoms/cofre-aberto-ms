@@ -69,5 +69,35 @@ check(not _b["coletaCompleta"] and len(_b["contratos"]) == 1 and _b["erro"],
       "PNCP: erro na consulta preserva a lista anterior e não passa por completa")
 check(_pe.PAGINA == 500, "PNCP: paginação de 500 em 500 (menos pedidos para gravar todos os contratos)")
 
+# 16/12/2026 (decisão do dono de 16/12/2026): licitações da prefeitura no PNCP em rodízio, campo próprio
+from datetime import date as _date  # noqa: E402
+_hoje = _date(2026, 12, 16)
+check(_pe.precisa_ler_contratacoes_pref({}, _hoje), "licitações prefeitura: nunca lida entra no rodízio")
+check(_pe.precisa_ler_contratacoes_pref({"contratacoesLidasEm": "2026-12-10"}, _hoje) is False,
+      "licitações prefeitura: leitura de 6 dias não relê")
+check(_pe.precisa_ler_contratacoes_pref({"contratacoesLidasEm": "2026-12-02"}, _hoje),
+      "licitações prefeitura: leitura de 14 dias relê")
+check(_pe.precisa_ler_contratacoes_pref({"contratacoesLidasEm": "2026-12-15", "erroContratacoes": "x"}, _hoje),
+      "licitações prefeitura: última tentativa com erro relê")
+_c = _pe.campos_contratacoes_pref({"contratacoes": [{"publicacao": "2025-01-01"}], "contratacoesLidasEm": "2026-12-01"},
+                                  [], "o PNCP não respondeu", _hoje)
+check(len(_c["contratacoes"]) == 1 and _c["contratacoesLidasEm"] == "2026-12-01" and _c["erroContratacoes"],
+      "licitações prefeitura: erro preserva lista e data anteriores")
+_c = _pe.campos_contratacoes_pref({}, [{"publicacao": "2026-01-02"}, {"publicacao": "2026-03-01"}], None, _hoje)
+check(_c["contratacoes"][0]["publicacao"] == "2026-03-01" and _c["contratacoesLidasEm"] == "2026-12-16",
+      "licitações prefeitura: leitura nova ordena das mais recentes e data a leitura")
+_cob = _pe.cobertura_contratacoes_pref({"5003702": {"prefeitura": {"contratacoesLidasEm": "2026-12-16"}},
+                                        "5002704": {"prefeitura": {}}, "3550308": {"prefeitura": {"contratacoesLidasEm": "2026-12-16"}}})
+check(_cob["lidas"] == 1 and _cob["total"] == 2, "cobertura só conta IBGE de MS (50)")
+_html = gpp.bloco_licitacoes_pref({}, {"lidas": 3, "total": 79})
+check("Não verificado" in _html and "3 das 79" in _html, "página declara não verificado com cobertura")
+_html = gpp.bloco_licitacoes_pref({"contratacoes": [{"publicacao": "2026-12-01", "modalidade": "Pregão eletrônico",
+                                                     "objeto": "Merenda", "valorEstimado": 1000, "valorHomologado": 900,
+                                                     "link": "https://pncp.gov.br/app/editais/1/2026/1"}],
+                                   "contratacoesLidasEm": "2026-12-16", "erroContratacoes": None},
+                                  {"lidas": 3, "total": 79})
+check("Licitações no PNCP" in _html and "Merenda" in _html and "3 das 79" in _html,
+      "página mostra licitações lidas com cobertura")
+
 print(f"\n{'✅' if not erros else '❌'} camada básica: {len(erros)} erro(s)")
 sys.exit(1 if erros else 0)

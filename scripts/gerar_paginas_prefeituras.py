@@ -128,15 +128,52 @@ def bloco_conf(r, rotulo, quem, analise):
 def _camada(sl):
     from gerar_paginas_municipios import slug as _slug
     cb = (jload(DADOS_P / "camada_basica.json").get("municipios") or {})
-    pn = (jload(DADOS_P / "pncp_entes.json").get("municipios") or {})
+    _pn_arq = jload(DADOS_P / "pncp_entes.json")
+    pn = (_pn_arq.get("municipios") or {})
     r = next((v for v in cb.values() if _slug(v.get("cidade") or "") == sl), None)
-    return r, (pn.get(r["ibge"]) if r else None)
+    # cobertura das licitações de prefeitura já lidas no rodízio (16/12/2026), declarada na página
+    cob = _pn_arq.get("contratacoesPrefeitura") or {
+        "lidas": sum(1 for k, v in pn.items() if str(k).startswith("50")
+                     and ((v.get("prefeitura") or {}).get("contratacoesLidasEm"))),
+        "total": sum(1 for k in pn if str(k).startswith("50"))}
+    return r, (pn.get(r["ibge"]) if r else None), cob
+
+
+def bloco_licitacoes_pref(pf, cob):
+    """16/12/2026 (decisão do dono de 16/12/2026): licitações e contratações diretas da prefeitura
+    publicadas no PNCP, espelhando o bloco da câmara. Campo próprio, ligação só pela chave exata
+    do PNCP; quem o rodízio ainda não leu fica não verificado com o motivo e a cobertura."""
+    lic = pf.get("contratacoes")
+    lidas_em = pf.get("contratacoesLidasEm")
+    cobertura = (f" Cobertura do rodízio: licitações já lidas em {cob.get('lidas')} das {cob.get('total')} "
+                 "prefeituras de MS; o resto é não verificado até a leitura passar.") if cob.get("total") else ""
+    if lic is None or not lidas_em:
+        motivo = pf.get("erroContratacoes") or "o rodízio de leitura do PNCP ainda não passou por esta prefeitura"
+        return (f"<h3>Licitações no PNCP</h3><p class='aviso'><b>Não verificado:</b> {e(motivo)}.{cobertura}</p>")
+    h = (f"<h3>Licitações no PNCP</h3><p>{milhar(len(lic))} {'licitação ou contratação direta publicada' if len(lic) == 1 else 'licitações e contratações diretas publicadas'} "
+         f"pela prefeitura no Portal Nacional de Contratações Públicas desde 01/01/2025 (concorrência, pregão, "
+         f"dispensa, inexigibilidade e credenciamento), lidas em {data_br(lidas_em)} e relidas em rodízio a cada "
+         f"14 dias.{cobertura}</p>")
+    if pf.get("erroContratacoes"):
+        h += (f"<p class='aviso'><b>Sinal de atenção:</b> a última tentativa de leitura falhou "
+              f"({e(pf['erroContratacoes'])}); vale a lista lida em {data_br(lidas_em)}.</p>")
+    if lic:
+        h += tabela(["Publicação", "Modalidade", "Objeto", "#Valor estimado", "#Valor homologado", "Documento"], [
+            f"<tr><td>{data_br(x.get('publicacao'))}</td><td>{e(x.get('modalidade') or '')}</td><td class='f'>{e((x.get('objeto') or '')[:160])}</td>"
+            f"<td class='num'>{brl(x.get('valorEstimado')) if x.get('valorEstimado') else '—'}</td>"
+            f"<td class='num'>{brl(x.get('valorHomologado')) if x.get('valorHomologado') else '—'}</td>"
+            f"<td>{('<a href=' + chr(39) + e(x['link']) + chr(39) + ' target=_blank rel=noopener>PNCP ↗</a>') if x.get('link') else '—'}</td></tr>"
+            for x in sorted(lic, key=lambda x: x.get("publicacao") or "", reverse=True)[:15]])
+        h += (f"<p class='nota'>Mostrando as {min(15, len(lic))} mais recentes das {milhar(len(lic))} guardadas. "
+              "Licitação e contrato são publicações separadas no PNCP; o site não liga uma à outra nem ao empenho "
+              "sem a chave exata da fonte.</p>")
+    return h
 
 
 def bloco_basico_pref(sl):
     """10/12/2026 (pedido do dono): camada básica das prefeituras — prefeito e vice eleitos (TSE), despesa total e com
     pessoal (SICONFI), RGF do Executivo e contratos publicados no PNCP."""
-    r, pn = _camada(sl)
+    r, pn, cob_lic = _camada(sl)
     if not r:
         return ""
     t, sic = r.get("tse") or {}, r.get("siconfi") or {}
@@ -208,6 +245,7 @@ def bloco_basico_pref(sl):
                      "conferido no ICP e não dispara o teto de divergência.</p>"
                      + tabela(["Empenho", "Fornecedor", "#Valor no PNCP", "#Valor no portal", "Documento"],
                               cpncp.linhas_divergencias(_ind, e, brl)))
+    h.append(bloco_licitacoes_pref(pf, cob_lic))
     return "".join(h)
 
 
@@ -394,8 +432,10 @@ def pagina(sl, d, conf, rpps, st, analises):
                            "trouxe a lista de contratos assinados no ano nesta rodada; os contratos publicados "
                            "no PNCP estão no bloco de dados básicos")
     if "licitacoes" not in nv:
+        # 16/12/2026: as contratações da prefeitura no PNCP passaram a ser coletadas em rodízio
         nv["licitacoes"] = ("não verificado: as licitações do portal da prefeitura não são coletadas separadamente; "
-                            "as contratações publicadas no PNCP estão no bloco de dados básicos")
+                            "as licitações e contratações diretas publicadas no PNCP estão no bloco de dados "
+                            "básicos, com a cobertura do rodízio declarada")
     if nv:
         rot = {"folha": "Folha de pagamento", "diarias": "Diárias", "despesas": "Despesas", "notasFiscais": "Notas fiscais",
                "contratos": "Contratos no portal", "licitacoes": "Licitações no portal"}
