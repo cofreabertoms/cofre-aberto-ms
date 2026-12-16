@@ -54,6 +54,49 @@ Fonte: {e(c.get('fonte') or '')}.</p>
 {tabela}"""
 
 
+ROTULOS = {
+    "coletado": "coletado", "coletado_parcial": "coletado parcial",
+    "fonte_pronta": "fonte pronta", "fonte_dificil": "fonte difícil",
+    "sem_previsao": "sem previsão na Lei Orgânica",
+    "nao_verificado": "não verificado", "estreia_2027": "estreia em 2027",
+}
+
+
+def secao_triagem(d):
+    tri = (d.get("triagem") or {}).get("cidades") or []
+    if not tri:
+        return ""
+    cont = collections.Counter(r["classe"] for r in tri)
+    resumo = " · ".join(f"{ROTULOS.get(k, k)}: {v}" for k, v in
+                         sorted(cont.items(), key=lambda x: -x[1]))
+    fila = [r["cidade"] for r in tri if r["classe"] == "fonte_pronta"]
+    linhas = ""
+    for r in tri:
+        regra = " — ".join(x for x in [r.get("artigo"), r.get("regra")] if x) or "não verificado"
+        saude = f"{r['saudePct']}%" if r.get("saudePct") is not None else "não verificado"
+        desde = str(r["desde"]) if r.get("desde") else "não verificado"
+        fonte = e(r.get("fonteAnexo") or "não verificado")
+        if r.get("fonteUrl"):
+            fonte += f' (<a href="{e(r["fonteUrl"])}">fonte</a>)'
+        linhas += (
+            f"<tr data-busca=\"{e(bev._norm(r['cidade'] + ' ' + ROTULOS.get(r['classe'], '')))}\">"
+            f"<td>{e(r['cidade'])}</td><td>{e(ROTULOS.get(r['classe'], r['classe']))}</td>"
+            f"<td>{e(regra)}</td><td>{saude}</td><td>{desde}</td><td>{fonte}"
+            f"<br><small>{e(r.get('nota') or '')}</small></td></tr>")
+    return f"""
+<h2>Triagem das 78 câmaras do interior (15/12/2026)</h2>
+<p>Cada câmara foi classificada pela Lei Orgânica e pela fonte do anexo de 2026
+(autor → entidade → valor): <strong>{e(resumo)}</strong>. “Sem previsão” só aparece onde a
+Lei Orgânica foi lida e não prevê emenda impositiva; sem fonte localizada, fica
+<strong>não verificado</strong>, com o motivo — nunca “não tem” sem ler a lei.</p>
+<p><strong>Fila das próximas levas</strong> (fonte pronta, das maiores primeiro):
+{e(", ".join(fila))}. Depois vêm as de fonte difícil, por tamanho, e LAI onde o anexo
+não estiver publicado.</p>
+<div style="overflow-x:auto"><table class="tabela-emendas"><thead><tr><th>Cidade</th>
+<th>Situação</th><th>Lei Orgânica / regra</th><th>Saúde</th><th>Desde</th>
+<th>Fonte do anexo 2026</th></tr></thead><tbody>{linhas}</tbody></table></div>"""
+
+
 def main():
     d = bev.dados_interior()
     cidades = d.get("cidades") or []
@@ -62,8 +105,10 @@ def main():
 <p class="resposta">Emendas impositivas dos vereadores do interior de MS, coletadas em levas,
 das maiores cidades primeiro. <strong>Leva 1 (15/12/2026):</strong> Corumbá e Sidrolândia com itens;
 Dourados e Ponta Porã não verificadas com o motivo e LAI pronta; Três Lagoas estreia em 2027.
-As demais 73 câmaras ainda não entraram — cobertura declarada, sem fingir que está completo.
+A <strong>triagem das 78 câmaras</strong> está abaixo, com a fila das próximas levas —
+cobertura declarada, sem fingir que está completo.
 Campo Grande tem <a href="/emendas-vereadores-campo-grande/">página própria</a>.</p>
+{secao_triagem(d)}
 <p><input id="busca-emenda" type="search" placeholder="Buscar por cidade, vereador ou entidade"
 style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--ink)"></p>
 {secoes}
