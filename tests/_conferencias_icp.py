@@ -346,9 +346,11 @@ def rodar(D: Path, checa, igual, soma):
         todos = [(c.get("cidade"), i) for c in cidades for i in c.get("itens") or []]
         sem = [f"{cid}/{i.get('numero')}" for cid, i in todos if not i.get("vereador") or not i.get("fonte")]
         checa("emendas-vereadores-interior: campos obrigatórios em todo item (vereador, fonte)", not sem, f"{len(sem)} itens sem campo: {sem[:3]}")
-        # número repete em emenda coletiva (vários autores) e sem número no PDF: único é o item inteiro
-        r = repetidos([f"{cid}|{i.get('numero')}|{i.get('vereador')}|{i.get('entidade')}|{i.get('valor')}" for cid, i in todos])
-        checa("emendas-vereadores-interior: nenhum item repetido (cidade+número+vereador+entidade+valor únicos)", not r, f"repetidos: {r[:3]}")
+        # número repete em emenda coletiva (vários autores) e sem número no PDF: único é o item inteiro,
+        # incluindo área e texto — mesmo vereador pode destinar o mesmo valor a objetos diferentes
+        # (Rio Verde, Antônio João e Rochedo em 16/12/2026; sem texto, o teste marcava repetição falsa).
+        r = repetidos([f"{cid}|{i.get('numero')}|{i.get('vereador')}|{i.get('entidade')}|{i.get('valor')}|{i.get('area')}|{i.get('texto')}" for cid, i in todos])
+        checa("emendas-vereadores-interior: nenhum item repetido (cidade+número+vereador+entidade+valor+área+texto únicos)", not r, f"repetidos: {r[:3]}")
         neg = [f"{cid}/{i.get('numero')}" for cid, i in todos if num(i.get("valor")) and i["valor"] < 0]
         checa("emendas-vereadores-interior: nenhum valor negativo", not neg, f"itens: {neg[:3]}")
         checa("emendas-vereadores-interior: triagem cobre as 78 câmaras (contagem)", len((evi.get("triagem") or {}).get("cidades") or []) == 78,
