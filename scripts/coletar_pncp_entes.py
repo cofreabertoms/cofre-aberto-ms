@@ -20,6 +20,15 @@ scripts/pncp_limite.py, o mesmo de shows/aluguéis); --sem-contratacoes fecha o 
 contratos preservando as contratações já guardadas (as 14 consultas de licitações da câmara
 são o gargalo); --paralelo N consulta N cidades ao mesmo tempo (o limite do PNCP continua
 segurando quantas consultas saem de fato). Sem as opções, o comportamento diário não muda.
+16/12/2026 (decisão do dono de 16/12/2026): as contratações (licitações) da PREFEITURA entram
+no mesmo rodízio, espelhando a câmara, em campo próprio (prefeitura.contratacoes, com
+contratacoesLidasEm e erroContratacoes; ligação com o PNCP só pela chave exata
+numeroControlePNCP, gravada em "controle" — nenhum vínculo inventado com contrato ou empenho).
+Quem nunca foi lido vai primeiro na fila; depois de lida, a prefeitura só é relida quando a
+leitura tem 14 dias ou mais (ou se a última tentativa falhou), para o rodízio de contratos não
+travar. Cobertura declarada no arquivo (contratacoesPrefeitura: lidas de 79) e nas páginas;
+quem ainda não foi lido fica "não verificado" com o motivo. Só MS: IBGE iniciado em 50 é
+filtrado antes de qualquer requisição.
 """
 import json, re, sys, threading, time, unicodedata
 from concurrent.futures import ThreadPoolExecutor
@@ -237,7 +246,8 @@ def contratacoes(cnpj, ate):
             for c in j.get("data") or []:
                 ctrl = c.get("numeroControlePNCP") or ""
                 m = re.match(r"(\d{14})-1-(\d+)/(\d{4})", ctrl)
-                out.append({"numero": c.get("numeroCompra"), "modalidade": c.get("modalidadeNome"), "objeto": sem_cpf(c.get("objetoCompra"))[:300],
+                out.append({"controle": ctrl or None,  # chave exata do PNCP; o link sai só dela (16/12/2026)
+                            "numero": c.get("numeroCompra"), "modalidade": c.get("modalidadeNome"), "objeto": sem_cpf(c.get("objetoCompra"))[:300],
                             "valorEstimado": c.get("valorTotalEstimado"), "valorHomologado": c.get("valorTotalHomologado"),
                             "publicacao": (c.get("dataPublicacaoPncp") or "")[:10], "situacao": c.get("situacaoCompraNome"),
                             "link": f"https://pncp.gov.br/app/editais/{m.group(1)}/{m.group(3)}/{int(m.group(2))}" if m else None})
@@ -260,9 +270,49 @@ def bloco_contratos(cnpj, lista, total, err, anterior=None):
             "coletaCompleta": bool(not err and total is not None and len(ordenada) >= total)}
 
 
+DIAS_RELER_CONTRATACOES_PREF = 14
+
+
+def precisa_ler_contratacoes_pref(anterior_pref, hoje_d):
+    """Rodízio das licitações da prefeitura (16/12/2026): lê quem nunca foi lido, quem falhou na
+    última tentativa e quem foi lido há 14 dias ou mais. Sem isso, as 14 consultas por prefeitura
+    travariam o rodízio de contratos."""
+    ant = anterior_pref or {}
+    lidas = ant.get("contratacoesLidasEm")
+    if not lidas or ant.get("erroContratacoes"):
+        return True
+    try:
+        from datetime import date as _date
+        return (hoje_d - _date.fromisoformat(lidas)).days >= DIAS_RELER_CONTRATACOES_PREF
+    except (TypeError, ValueError):
+        return True
+
+
+def campos_contratacoes_pref(anterior_pref, lic, err_lic, hoje_d):
+    """Campos de contratações da prefeitura para juntar ao bloco de contratos. Com erro, a lista
+    anterior e a data da leitura dela são preservadas e o erro fica registrado — lista vazia por
+    falha de leitura não é 'a prefeitura não publicou licitação'."""
+    ant = anterior_pref or {}
+    if err_lic:
+        return {"contratacoes": ant.get("contratacoes") or [], "erroContratacoes": err_lic,
+                "contratacoesLidasEm": ant.get("contratacoesLidasEm")}
+    return {"contratacoes": sorted(lic, key=lambda c: c.get("publicacao") or "", reverse=True),
+            "erroContratacoes": None, "contratacoesLidasEm": hoje_d.isoformat()}
+
+
+def cobertura_contratacoes_pref(municipios):
+    """Quantas das 79 prefeituras já tiveram as contratações lidas no PNCP (cobertura declarada)."""
+    ms = {k: v for k, v in (municipios or {}).items() if str(k).startswith("50")}
+    lidas = sum(1 for v in ms.values() if ((v.get("prefeitura") or {}).get("contratacoesLidasEm")))
+    return {"lidas": lidas, "total": len(ms), "desde": DESDE,
+            "modalidades": ["concorrência eletrônica e presencial", "pregão eletrônico e presencial",
+                            "dispensa", "inexigibilidade", "credenciamento"]}
+
+
 def main(args):
     so = {sa(x) for x in args[args.index("--so") + 1].split(",")} if "--so" in args else set()
-    entes = json.load(open(ROOT / "config" / "municipios_diag.json", encoding="utf-8"))["entes"]
+    entes = [e for e in json.load(open(ROOT / "config" / "municipios_diag.json", encoding="utf-8"))["entes"]
+             if str(e.get("ibge") or "").startswith("50")]  # só MS, antes de qualquer requisição
     ate = hoje().strftime("%Y%m%d")
     ant = json.load(open(SAIDA, encoding="utf-8")).get("municipios", {}) if SAIDA.exists() else {}
     out = dict(ant)
@@ -272,11 +322,16 @@ def main(args):
     sem_contratacoes = "--sem-contratacoes" in args
     paralelo = int(args[args.index("--paralelo") + 1]) if "--paralelo" in args else 1
     inicio = time.time()
-    entes = sorted(entes, key=lambda e: (ant.get(e["ibge"]) or {}).get("consultadoEm") or "")
+    # 16/12/2026: prefeitura que nunca teve as contratações lidas vai primeiro (fecha a cobertura);
+    # depois vale a ordem de sempre, consultada há mais tempo primeiro
+    entes = sorted(entes, key=lambda e: (
+        0 if not (((ant.get(e["ibge"]) or {}).get("prefeitura") or {}).get("contratacoesLidasEm")) else 1,
+        (ant.get(e["ibge"]) or {}).get("consultadoEm") or ""))
     trava = threading.Lock()
 
     def gravar():
         json.dump({"geradoEm": hoje().isoformat(), "fonte": "Portal Nacional de Contratações Públicas (PNCP), API de consulta", "desde": DESDE,
+                   "contratacoesPrefeitura": cobertura_contratacoes_pref(out),
                    "municipios": dict(sorted(out.items()))}, open(SAIDA, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
     def uma_cidade(e):
@@ -290,6 +345,16 @@ def main(args):
         anterior = ant.get(e["ibge"]) or {}
         pc, tot, err = contratos(e["cnpj"], ate)
         r["prefeitura"] = bloco_contratos(e["cnpj"], pc, tot, err, anterior.get("prefeitura"))
+        # 16/12/2026: licitações da prefeitura no PNCP, espelhando a câmara, em campo próprio e em rodízio
+        ant_pref = anterior.get("prefeitura") or {}
+        if sem_contratacoes or not precisa_ler_contratacoes_pref(ant_pref, hoje()):
+            # preserva como está (rodízio só de contratos, ou leitura recente das contratações)
+            for campo in ("contratacoes", "erroContratacoes", "contratacoesLidasEm"):
+                if campo in ant_pref:
+                    r["prefeitura"][campo] = ant_pref[campo]
+        else:
+            lic_p, err_lic_p = contratacoes(e["cnpj"], ate) if not err else ([], err)
+            r["prefeitura"].update(campos_contratacoes_pref(ant_pref, lic_p, err_lic_p, hoje()))
         if sa(cidade) != "CAMPO GRANDE":
             # CNPJ já confirmado numa coleta anterior (gravado no próprio arquivo) não precisa
             # da busca ampliada de novo — ela é o gargalo do rodízio
@@ -315,7 +380,11 @@ def main(args):
         with trava:
             out[e["ibge"]] = r
             gravar()  # salva a cada cidade
-        print(f"  {cidade}: prefeitura {tot} contratos{' (' + err + ')' if err else ''}; câmara {((r.get('camara') or {}).get('totalContratos'))}", flush=True)
+        _licp = r["prefeitura"].get("contratacoes")
+        print(f"  {cidade}: prefeitura {tot} contratos{' (' + err + ')' if err else ''}, "
+              f"{len(_licp) if _licp is not None else '—'} licitações no PNCP"
+              f"{' (' + r['prefeitura']['erroContratacoes'] + ')' if r['prefeitura'].get('erroContratacoes') else ''}; "
+              f"câmara {((r.get('camara') or {}).get('totalContratos'))}", flush=True)
 
     if paralelo > 1:
         with ThreadPoolExecutor(max_workers=paralelo) as ex:
@@ -324,7 +393,10 @@ def main(args):
         for e in entes:
             uma_cidade(e)
     gravar()
-    print(f"✅ PNCP: {len(out)} municípios")
+    _cob = cobertura_contratacoes_pref(out)
+    print(f"✅ PNCP: {len(out)} municípios; licitações de prefeitura lidas em {_cob['lidas']} de {_cob['total']}")
+    if _cob["lidas"] < _cob["total"]:
+        print(f"⚠️ licitações de prefeitura: {_cob['total'] - _cob['lidas']} prefeituras ainda sem leitura no rodízio — não verificado nas páginas")
     print(pncp_limite.resumo())
     if "--log" in args:
         txt = json.dumps({k: out[k] for k in out if not so or sa(out[k]["cidade"]) in so}, ensure_ascii=False)
