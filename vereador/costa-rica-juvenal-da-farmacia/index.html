@@ -63,7 +63,12 @@ p{font-size:.93rem;color:var(--ink-soft);line-height:1.7;margin-bottom:12px;max-
 .bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;font-size:.82rem;color:var(--ink-soft)}
 .bar .t{height:6px;border-radius:3px;background:var(--surface-2);grid-column:1/-1;overflow:hidden}.bar .t i{display:block;height:100%;background:var(--amber);border-radius:3px}
 .bar b{color:var(--ink);font-weight:600;white-space:nowrap}
-.tabela-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+.tabela-wrap{overflow-x:auto;max-width:100%;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+/* tabela larga não pode comer coluna (foto do dono, 16/12/2026): detalhe longo da célula quebra
+   linha em vez de empurrar as colunas da direita para fora; valor continua inteiro */
+.tabela-wrap td{overflow-wrap:break-word}
+.tabela-wrap td small{white-space:normal;overflow-wrap:anywhere}
+.tabela-wrap th{white-space:normal}
 @media(max-width:640px){
 .tabela-wrap.cartoes-m{overflow:visible;border:0;background:none}
 .tabela-wrap.cartoes-m table,.tabela-wrap.cartoes-m tbody{display:block;width:100%}
@@ -121,7 +126,14 @@ table.lst td small{display:block;color:var(--ink-soft,#9aa3b2);font-size:.78rem}
 <p><b>Jovenaldo Francisco dos Santos</b> (PP) foi eleito(a) vereador(a) de
 <a href="/municipio/costa-rica/">Costa Rica</a> na eleição de 2024, segundo o TSE. É o resultado da eleição; quem assumiu
 depois (suplente) aparece na página da câmara.</p>
-<p><b>Subsídio:</b> R$ 10.432,39 brutos por mês (folha da câmara, Folha Mensal - Dezembro).</p><p><b>Diárias em 2026:</b> R$ 126.363,12 em 25 diária(s), no portal da câmara.</p>
+<p><b>Subsídio:</b> R$ 10.432,39 brutos por mês (folha da câmara, Folha Mensal - Dezembro).</p><p><b>Diárias em 2026:</b> R$ 126.363,12 em 25 diária(s), no portal da câmara.</p><h2 id="emendas-impositivas">Emendas impositivas municipais de 2026</h2>
+<p>JOVENALDO FRANCISCO DOS SANTOS tem 1 emendas impositivas registradas em Costa Rica em 2026,
+somando <strong>R$ 3.000,00</strong> nos itens com valor localizado (1 de 1),
+sendo R$ 0,00 para a saúde pela classificação da fonte. Item sem valor/entidade localizado e o
+pago que não fecha por termo ou empenho identificado ficam <strong>não verificados</strong>, com o motivo
+na página de cobertura. Veja todas em <a href="/emendas-vereadores-interior/">Emendas dos vereadores
+do interior</a>.</p>
+<div style='overflow-x:auto'><table><thead><tr><th>Nº</th><th>Entidade / texto da emenda</th><th>Área</th><th style='text-align:right'>Indicado</th><th>Pago</th></tr></thead><tbody><tr><td>Ofício nº 26/2026/CMCR/GVJFS</td><td>APM da Escola Estadual Santos Dumont<br><small>Revitalização e criação de espaços educativos, com ênfase na construção de jardim de contemplação e ornamentação no ambiente escolar</small></td><td>educação</td><td style='text-align:right'>R$ 3.000,00</td><td>não verificado</td></tr></tbody></table></div>
 <p>Veja também: <a href="/camara-municipal/costa-rica/">Câmara de Costa Rica</a> ·
 <a href="/prefeitura-municipal/costa-rica/">Prefeitura de Costa Rica</a> ·
 <a href="/municipio/costa-rica/">Município de Costa Rica</a> ·

@@ -63,7 +63,12 @@ p{font-size:.93rem;color:var(--ink-soft);line-height:1.7;margin-bottom:12px;max-
 .bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;font-size:.82rem;color:var(--ink-soft)}
 .bar .t{height:6px;border-radius:3px;background:var(--surface-2);grid-column:1/-1;overflow:hidden}.bar .t i{display:block;height:100%;background:var(--amber);border-radius:3px}
 .bar b{color:var(--ink);font-weight:600;white-space:nowrap}
-.tabela-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+.tabela-wrap{overflow-x:auto;max-width:100%;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+/* tabela larga não pode comer coluna (foto do dono, 16/12/2026): detalhe longo da célula quebra
+   linha em vez de empurrar as colunas da direita para fora; valor continua inteiro */
+.tabela-wrap td{overflow-wrap:break-word}
+.tabela-wrap td small{white-space:normal;overflow-wrap:anywhere}
+.tabela-wrap th{white-space:normal}
 @media(max-width:640px){
 .tabela-wrap.cartoes-m{overflow:visible;border:0;background:none}
 .tabela-wrap.cartoes-m table,.tabela-wrap.cartoes-m tbody{display:block;width:100%}
@@ -121,7 +126,14 @@ table.lst td small{display:block;color:var(--ink-soft,#9aa3b2);font-size:.78rem}
 <p><b>Luiz Gonzaga Alves de Lima Filho</b> (MDB) foi eleito(a) vereador(a) de
 <a href="/municipio/camapua/">Camapuã</a> na eleição de 2024, segundo o TSE. É o resultado da eleição; quem assumiu
 depois (suplente) aparece na página da câmara.</p>
-<p><b>Subsídio:</b> não verificado — a folha publicada pela câmara não traz o subsídio deste vereador separado.</p>
+<p><b>Subsídio:</b> não verificado — a folha publicada pela câmara não traz o subsídio deste vereador separado.</p><h2 id="emendas-impositivas">Emendas impositivas municipais de 2026</h2>
+<p>LUIZ GONZAGA ALVES DE LIMA FILHO tem 7 emendas impositivas registradas em Camapuã em 2026,
+somando <strong>R$ 260.737,84</strong> nos itens com valor localizado (7 de 7),
+sendo R$ 130.737,84 para a saúde pela classificação da fonte. Item sem valor/entidade localizado e o
+pago que não fecha por termo ou empenho identificado ficam <strong>não verificados</strong>, com o motivo
+na página de cobertura. Veja todas em <a href="/emendas-vereadores-interior/">Emendas dos vereadores
+do interior</a>.</p>
+<div style='overflow-x:auto'><table><thead><tr><th>Nº</th><th>Entidade / texto da emenda</th><th>Área</th><th style='text-align:right'>Indicado</th><th>Pago</th></tr></thead><tbody><tr><td>9.1</td><td>Prefeitura Municipal De Camapuã<br><small>A presente emenda tem por finalidade destinar subvenção à apae - associação de pais amigos dos excepcionais de camapuã - ms, visando a contratação de um professor de jiu-jitsu para atendimento a crianças assistidas pela </small></td><td>Educação</td><td style='text-align:right'>R$ 45.000,00</td><td>não verificado</td></tr><tr><td>9.2</td><td>Assoc.Ben. De Camapua Casa De Amparo Às Crianças<br><small>Concessão de subvenção social à associação de amparo as crianças de camapuã-ms, creche menino jesus, com a finalidade de custear a aquisição de equipamentos (aparelhos de ar-condicionado e mobiliário) destinados ao atend</small></td><td>Educação</td><td style='text-align:right'>R$ 20.000,00</td><td>R$ 20.000,00</td></tr><tr><td>9.3</td><td>Igreja Evangélica Assembleia De Deus De Mato Grosso<br><small>Concessão de subvenção social à igreja evangélica assembleia de deus de mato grosso do sul, com a finalidade específica de custear obras de reforma, manutenção e melhoria da infraestrutura do templo</small></td><td>Cultura</td><td style='text-align:right'>R$ 35.000,00</td><td>R$ 35.000,00</td></tr><tr><td>9.4</td><td>Ipgc Igreja Pentecostal Gideoes De Cristo<br><small>Concessão de subvenção social à igreja pentecostal gideões de cristo - ipgc, destinada à aquisição de equipamentos permanentes</small></td><td>Cultura</td><td style='text-align:right'>R$ 20.000,00</td><td>R$ 20.000,00</td></tr><tr><td>9.5</td><td>Fundo Municipal De Saúde De Camapuã - Fms<br><small>Para aquisição parcial correspondente a 50% do total estimado para aquisição de veiculo automotor do tipo passeio</small></td><td>Saúde</td><td style='text-align:right'>R$ 65.000,00</td><td>não verificado</td></tr><tr><td>9.6</td><td>Sociedade De Prot. A Mat. E A Infancia De Camapua<br><small>Subvenção social destinada à spromic - sociedade de proteção a maternidade e a infância de camapuã, com a finalidade de aquisição de equipamentos hospitalares, visando à melhoria das condições estruturais e de atendiment</small></td><td>Saúde</td><td style='text-align:right'>R$ 65.737,84</td><td>R$ 65.737,84</td></tr><tr><td>9.7</td><td>Mitra Diocesana De Coxim-Paroquia São João Batista<br><small>Concessão de subvenção social à mitra diocesana de coxim - capela são joão bastista (capela são pedro), destinada à execução de obras de reforma e manutenção predial</small></td><td>Cultura</td><td style='text-align:right'>R$ 10.000,00</td><td>R$ 10.000,00</td></tr></tbody></table></div>
 <p>Veja também: <a href="/camara-municipal/camapua/">Câmara de Camapuã</a> ·
 <a href="/prefeitura-municipal/camapua/">Prefeitura de Camapuã</a> ·
 <a href="/municipio/camapua/">Município de Camapuã</a> ·
