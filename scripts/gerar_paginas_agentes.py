@@ -16,7 +16,8 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from gerar_paginas_parlamentares import ANO, DADOS, ROOT, RODAPE, SITE, brl, cabecalho, e  # noqa: E402
-from gerar_paginas_municipios import CSS_EXTRA, slug  # noqa: E402
+from gerar_paginas_municipios import CSS_EXTRA, slug
+import bloco_emendas_vereadores as bev  # emendas impositivas do interior (15/12/2026)  # noqa: E402
 
 MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"]
 CSS = """.busca{width:100%;max-width:420px;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--card,transparent);color:inherit;margin:6px 0 14px}
@@ -248,7 +249,7 @@ publica fica como não verificado, com o motivo.</p></article>"""
 <p><b>{e(titulo(x.get('nome')))}</b> ({e(x.get('partido') or 'partido não verificado')}) foi eleito(a) vereador(a) de
 <a href="/municipio/{sl}/">{e(cidade)}</a> na eleição de 2024, segundo o TSE. É o resultado da eleição; quem assumiu
 depois (suplente) aparece na página da câmara.</p>
-{''.join(partes)}
+{''.join(partes)}{bev.bloco_interior(sl, x.get('nome') or '') or bev.bloco_interior(sl, urna)}
 <p>Veja também: <a href="/camara-municipal/{sl}/">Câmara de {e(cidade)}</a> ·
 <a href="/prefeitura-municipal/{sl}/">Prefeitura de {e(cidade)}</a> ·
 <a href="/municipio/{sl}/">Município de {e(cidade)}</a> ·

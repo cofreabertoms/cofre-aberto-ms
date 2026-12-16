@@ -138,6 +138,13 @@ EXTRA = {
                               ["Anexo da LOA escaneado, lido por OCR e conferido item a item; a soma por vereador fecha a cota.",
                                "Pago por emenda não verificado: MROSC respondeu 403 em 15/12/2026 e os empenhos da Prefeitura não separam emenda impositiva.",
                                "2027 não verificado até o anexo oficial da LOA 2027 ser publicado."]),
+    # 15/12/2026 (dono): emendas do interior em levas, maiores primeiro; peso 2,
+    # teto de teste interno; cobertura parcial declarada na página.
+    "emendas-vereadores-interior": ("Câmaras do interior de MS (LOA, SAPL, LegisSuper, empenhos)", 2,
+                              _rast("emendas_vereadores_interior.json", "cidades", "itens", lambda r: bool(r.get("fonte"))),
+                              ["Leva 1: Corumbá e Sidrolândia com itens; Dourados e Ponta Porã não verificadas com motivo e LAI pronta; Três Lagoas estreia em 2027.",
+                               "Pago só onde termo ou empenho identificado fecha o vínculo; resto não verificado.",
+                               "Cobertura parcial: as demais câmaras entram em levas, declaradas na página."]),
     "auditoria": ("Cofre Aberto MS (cruzamentos)", 1, None, ["Sinais de atenção calculados pelo site; não são dados oficiais.",
                                                              "Sem conferência independente registro a registro: os sinais são cruzamentos de várias bases e não há fonte oficial única para reconferir cada sinal — a base mantém o teto de teste interno (plano ICP de 15/12/2026)."]),
 }
