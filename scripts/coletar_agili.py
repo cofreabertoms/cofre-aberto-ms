@@ -7,8 +7,8 @@ API pública transparencia-ocmblue.com.br/api, sem login, entidade no cabeçalho
 registros antes de gravar. Só municípios de MS. Empenhos com natureza completa na
 lista; diárias com nome — nome só de prefeito/vice e de vereador confirmado pelo
 TSE 2024, resto agregado. CPF completo vem no campo cru: filtrado/mascarado na coleta.
-Folha: a consulta de servidores devolveu vazio nos testes de 14/12/2026 (subsídio e
-folha "não verificado" com esse motivo). Contratos/verba: a consulta devolve erro do
+Folha: a consulta de servidores é chamada a cada coleta e devolveu vazio nos retestes de
+14 e 16/12/2026 nas 4 prefeituras (folha "não verificado" com motivo datado). Contratos/verba: a consulta devolve erro do
 servidor com os filtros da página — "não verificado".
 
 Uso: python3 scripts/coletar_agili.py prefeitura|camara "Anaurilândia" [...]
@@ -83,6 +83,10 @@ class Agili:
         regs = self.consulta("diarias", [{"field": "AnoExercicio", "value": ANO}])
         return [r for r in regs if (r.get("inicioAfastamento") or "").startswith(str(ANO))]
 
+    def servidores(self, mes):
+        return self.consulta("servidores", [{"field": "Ano", "value": ANO},
+                                            {"field": "Mes", "value": mes}])
+
 
 def natureza(r):
     nat = re.sub(r"\D", "", str(r.get("naturezaDespesa") or ""))[:6]
@@ -99,6 +103,54 @@ def item_prefeitura(r):
             "empenhado": valor(r.get("empenhado")), "liquidado": valor(r.get("liquidado")),
             "pago": valor(r.get("pago")),
             "descricao": None if el in ELEMENTOS_SEM_DESCRICAO else limpa_texto(r.get("historico"))}
+
+
+def folha_prefeitura(a, avisos, nao_verificado):
+    """Folha só em totais por mês/órgão (prefeito e vice com nome), como nas outras coletas.
+    Reteste de 16/12/2026 (item 5): a consulta de servidores é chamada de verdade a cada
+    coleta — nas 4 prefeituras Ágili ela devolveu vazio em todas as competências de 2026
+    testadas, com o portal no ar; o motivo sai datado. CPF e nome de servidor comum nunca
+    são gravados."""
+    por_mes, prefeito_vice, sem = {}, {}, []
+    for mes in range(1, _agora_local_cg().month + 1):
+        try:
+            regs = a.servidores(mes)
+        except Exception as e:
+            sem.append(f"{mes:02d}")
+            avisos.append(f"folha do mês {mes:02d}: a consulta não respondeu ({type(e).__name__})")
+            continue
+        if not regs or len(regs) < cb.MIN_SERVIDORES_PREF:
+            sem.append(f"{mes:02d}")
+            continue
+        orgs = defaultdict(lambda: {"servidores": 0, "proventos": 0.0, "descontos": 0.0})
+        pv = []
+        for r in regs:
+            o = orgs[(r.get("secretaria") or r.get("lotacao") or "órgão não informado").strip()]
+            o["servidores"] += 1
+            o["proventos"] = round(o["proventos"] + (valor(r.get("salarioBruto")) or 0), 2)
+            o["descontos"] = round(o["descontos"] + (valor(r.get("descontos")) or 0), 2)
+            cargo = (r.get("cargoDescricao") or "").strip()
+            if cb.PREF_RE.match(cargo):
+                nome = limpa_nome(r.get("nomeRazaoSocial"))
+                if nome:
+                    pv.append({"nome": nome, "cargo": cargo.upper(),
+                               "proventos": valor(r.get("salarioBruto")),
+                               "descontos": valor(r.get("descontos")),
+                               "liquido": valor(r.get("salarioLiquido"))})
+        por_mes[f"{mes:02d}"] = {
+            "servidores": len(regs),
+            "proventos": round(sum(o["proventos"] for o in orgs.values()), 2),
+            "descontos": round(sum(o["descontos"] for o in orgs.values()), 2),
+            "liquido": round(sum(valor(r.get("salarioLiquido")) or 0 for r in regs), 2),
+            "porOrgao": dict(sorted(orgs.items(), key=lambda kv: -kv[1]["proventos"]))}
+        if pv:
+            prefeito_vice[f"{mes:02d}"] = sorted(pv, key=lambda x: x["cargo"])
+    if not por_mes:
+        hoje = _agora_local_cg().strftime("%d/%m/%Y")
+        nao_verificado["folha"] = (f"não verificado: em {hoje} o portal de transparência estava "
+                                   f"no ar, mas a consulta de servidores devolveu vazio nas "
+                                   f"competências de {ANO} testadas nesta coleta")
+    return {"porMes": por_mes, "mesesSemPublicacao": sem, "prefeitoVice": prefeito_vice}
 
 
 def coletar_prefeitura(cfg):
@@ -137,8 +189,7 @@ def coletar_prefeitura(cfg):
     if not diar:
         nao_verificado["diarias"] = (f"não verificado: a consulta de diárias do portal não "
                                      f"devolveu diárias de {ANO} nesta coleta")
-    nao_verificado["folha"] = ("não verificado: a consulta de servidores do portal devolveu "
-                               "vazio nas competências de 2026 nesta coleta")
+    folha = folha_prefeitura(a, avisos, nao_verificado)
     nao_verificado["contratos"] = ("não verificado: a consulta de contratos do portal devolve "
                                    "erro do servidor com os filtros da própria página")
     agora_s = _agora_local_cg().strftime("%Y-%m-%dT%H:%M:%S")
@@ -150,7 +201,7 @@ def coletar_prefeitura(cfg):
              "despesas": despesas,
              "diarias": {"total": round(sum(x["valor"] or 0 for x in diar), 2),
                          "quantidade": len(diar), "lista": diar},
-             "folha": {"porMes": {}, "mesesSemPublicacao": [], "prefeitoVice": {}},
+             "folha": folha,
              "outrasEntidadesExecutivo": {},
              "naoVerificado": nao_verificado, "avisos": avisos}
     gravar("prefeitura", cidade, dados)
@@ -196,9 +247,10 @@ def coletar_camara(cfg):
             "totalNotas": len(despesas), "entidadeNosRegistros": [ug],
             "porCategoria": dict(sorted(por_categoria.items(), key=lambda kv: -kv[1])),
             "despesas": despesas}
-    nao_verificado["subsidio"] = ("não verificado: a consulta de servidores do portal devolveu "
-                                  "vazio nas competências recentes; o subsídio dos vereadores "
-                                  "não é publicado nesta consulta")
+    nao_verificado["subsidio"] = ("não verificado: em " + _agora_local_cg().strftime("%d/%m/%Y")
+                                  + " a consulta de servidores do portal devolveu vazio nas "
+                                  "competências recentes; o subsídio dos vereadores não é "
+                                  "publicado nesta consulta")
     vereadores = {}
 
     def _ver(nome):

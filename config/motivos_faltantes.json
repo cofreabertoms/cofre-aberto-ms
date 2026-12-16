@@ -1,7 +1,12 @@
-{"_doc":"Motivo exato e datado dos entes do interior ainda sem coleta detalhada (reteste de 15/12/2026). Sai da lista quando a coleta ligar.","camaras":{
-"bataguassu":"não verificado: em 15/12/2026 o site oficial da câmara estava no ar e linkava a transparência Fiorilli e o sistema Lamper SIG, mas o financeiro não respondeu à coleta e o código da entidade não foi confirmado; sem confirmação, nenhum número é publicado",
-"juti":"não verificado: em 15/12/2026 o site oficial da câmara estava no ar e linkava a transparência Fiorilli, mas o financeiro não respondeu à coleta; sem resposta do portal, nenhum número é publicado",
-"rio-verde-de-mato-grosso":"não verificado: em 15/12/2026 a transparência Betha da câmara expunha só parte das consultas — diárias completas, mas despesas só de pessoal e sem folha no menu; publicar só o parcial esconderia o resto, então a despesa completa fica não verificada até a fonte abrir ou responder à LAI"},
-"prefeituras":{
-"bataypora":"não verificado: em 15/12/2026 o site oficial da prefeitura respondeu com bloqueio de acesso automatizado e o link atual da transparência (Betha) não pôde ser confirmado pelo nome e IBGE; sem essa confirmação, nenhum número é publicado",
-"juti":"não verificado: em 15/12/2026 o site oficial da prefeitura estava no ar e linkava a transparência Fiorilli, mas o financeiro não respondeu à coleta; sem resposta do portal, nenhum número é publicado"}}
+{
+ "_doc": "Motivo exato e datado dos entes do interior ainda sem coleta detalhada (reteste pelos sites oficiais em 16/12/2026, decisão do dono de 16/12/2026, item 5). Sai da lista quando a coleta ligar. LAI pronta em workspace/proactivity/lai-faltantes-1512.md, protocolo no login do dono.",
+ "camaras": {
+  "bataguassu": "não verificado: em 16/12/2026 o site oficial da câmara estava no ar e linkava a transparência Fiorilli e o sistema Lamper SIG, mas o financeiro Fiorilli respondeu com bloqueio (403 na página e 404 na consulta de dados) e o código da entidade não foi confirmado; sem confirmação pelo nome nos registros, nenhum número é publicado",
+  "juti": "não verificado: em 16/12/2026 o site oficial da câmara estava no ar e o portal de transparência Fiorilli abria, mas a consulta financeira de despesas devolveu erro do servidor (500) em todos os códigos de entidade testados; sem resposta do financeiro, nenhum número é publicado",
+  "rio-verde-de-mato-grosso": "não verificado: em 16/12/2026 o site oficial da câmara estava no ar e linkava a transparência Betha, mas o menu Betha expõe só 3 consultas e as consultas linkadas trazem só parte do financeiro — diárias de 2026 (322 registros) e despesas só de pessoal (40 empenhos de 2026, vencimentos e obrigações patronais), sem folha de pagamento nem execução completa; publicar só o parcial esconderia o resto, então a despesa completa fica não verificada até a fonte abrir ou responder à LAI"
+ },
+ "prefeituras": {
+  "bataypora": "não verificado: em 16/12/2026 o site oficial da prefeitura estava no ar, mas respondeu com bloqueio de acesso automatizado (403) e o link atual da transparência não pôde ser confirmado pelo nome e IBGE; sem essa confirmação, nenhum número é publicado",
+  "juti": "não verificado: em 16/12/2026 o site oficial da prefeitura estava no ar e o portal de transparência Fiorilli abria, mas a consulta financeira de despesas devolveu erro do servidor (500) nos códigos de entidade testados; sem resposta do financeiro, nenhum número é publicado"
+ }
+}
