@@ -26,5 +26,18 @@ import validar_fontes as vf
 src = Path(vf.__file__).read_text(encoding="utf-8")
 if "not _dig(f.get(\"cpf_cnpj\"))" not in src:
     falhas.append("v_prefeitura_cg: CNPJ vazio na fonte voltaria a ser divergência")
+# 16/12/2026: add() das emendas entrou em gerar_csvs() (onde add não existe) e derrubou
+# gerar_dados_abertos.py inteiro — status_fontes congelou e produção/emendas ficaram sem
+# carimbo ("nunca coletado"/3 dias). Trava: toda base de FONTES tem add() em status_fontes().
+import ast
+arvore = ast.parse((Path(__file__).parent.parent / "scripts" / "gerar_dados_abertos.py").read_text(encoding="utf-8"))
+for fn in arvore.body:
+    if isinstance(fn, ast.FunctionDef) and fn.name == "status_fontes":
+        adds = {n.args[0].value for n in ast.walk(fn)
+                if isinstance(n, ast.Call) and getattr(n.func, "id", None) == "add"
+                and n.args and isinstance(n.args[0], ast.Constant)}
+        for fid in gm.FONTES:
+            if fid not in adds:
+                falhas.append(f"{fid}: sem add() em status_fontes (ficaria 'nunca coletado')")
 print("❌ " + "; ".join(falhas) if falhas else "✅ bases de emendas no monitoramento e na nota (peso 2)")
 sys.exit(1 if falhas else 0)

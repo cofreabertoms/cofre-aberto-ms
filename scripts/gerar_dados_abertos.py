@@ -149,16 +149,7 @@ def gerar_csvs():
           n.get("cnpjCpf"), n.get("doc"), n.get("detalhamento"), num(n.get("valor"))] for s in sen for n in s.get("notasCeaps") or []])
 
     # "Deputados federais — Brasil (513)" saiu em 26/11/2026 ("Foco em MS")
-    evcg = carregar("emendas_vereadores_cg.json")
-    add("emendas-vereadores-cg", "Diogrande — anexo da LOA 2026 da Câmara de Campo Grande (emendas impositivas)",
-        "https://cofreabertoms.com.br/emendas-vereadores-campo-grande/", evcg.get("geradoEm"),
-        f"{len(evcg.get('itens') or [])} emendas de 2026 indicadas", bool(evcg.get("itens")))
-    evi = carregar("emendas_vereadores_interior.json")
-    add("emendas-vereadores-interior", "LOA/diário oficial e sistemas legislativos das câmaras do interior (emendas impositivas)",
-        "https://cofreabertoms.com.br/emendas-vereadores-interior/", evi.get("geradoEm"),
-        f"{sum(len(c.get('itens') or []) for c in evi.get('cidades') or [])} emendas coletadas em levas",
-        bool(evi.get("cidades")))
-
+    # (o status das emendas de vereador fica em status_fontes(), onde add() existe — 16/12/2026)
     sbr = carregar("senadores_brasil.json").get("senadores", [])
     contagem["senadores_brasil.csv"] = grava_csv("senadores_brasil.csv",
         ["senador", "id_senado", "partido", "uf", f"ceaps_{ANO}", "portal_oficial"],
@@ -517,6 +508,16 @@ def status_fontes():
         "https://dadosabertos.camara.leg.br/", pl.get("ultimaAtualizacao"),
         f"{sum(p.get('projetosPrincipal') or 0 for p in pl.get('parlamentares') or [])} projetos de {len(pl.get('parlamentares') or [])} parlamentares" if pl else None,
         bool(pl) and em_dia(pl.get("ultimaAtualizacao"), 3))
+    # emendas impositivas de vereador (16/12/2026): carimbo = geradoEm real da coleta em levas (LOA anual)
+    evcg = carregar("emendas_vereadores_cg.json")
+    add("emendas-vereadores-cg", "Diogrande — anexo da LOA 2026 da Câmara de Campo Grande (emendas impositivas)",
+        "https://cofreabertoms.com.br/emendas-vereadores-campo-grande/", evcg.get("geradoEm"),
+        f"{len(evcg.get('itens') or [])} emendas de 2026 indicadas", bool(evcg.get("itens")))
+    evi = carregar("emendas_vereadores_interior.json")
+    add("emendas-vereadores-interior", "LOA/diário oficial e sistemas legislativos das câmaras do interior (emendas impositivas)",
+        "https://cofreabertoms.com.br/emendas-vereadores-interior/", evi.get("geradoEm"),
+        f"{sum(len(c.get('itens') or []) for c in evi.get('cidades') or [])} emendas coletadas em levas",
+        bool(evi.get("cidades")))
     vt = carregar("votacoes.json")
     qc, qs = (vt.get("quadroCamara") or {}).get("votacoes") or [], (vt.get("quadroSenado") or {}).get("votacoes") or []
     add("votacoes", "Câmara dos Deputados e Senado Federal — dados abertos das votações nominais do plenário",
