@@ -31,7 +31,7 @@ import sys as _sys_cg, pathlib as _pl_cg  # noqa: E401
 _sys_cg.path.insert(0, str(_pl_cg.Path(__file__).resolve().parent))
 from datas_cg import hoje as _hoje_cg, agora as _agora_cg, agora_local as _agora_local_cg  # noqa: E402,F401 — datas em Campo Grande
 import json, os, random, re, sys, time, unicodedata
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 
 import re as _re
@@ -403,6 +403,30 @@ def parte_da_emenda(obs, emenda):
     return "compartilhado", None
 
 
+def _ultima_tentativa_emendas(dias=30):
+    """Data da última tentativa de conferência de cada emenda (conferida ou com motivo de não verificado) nos últimos
+    `dias` dias, lida do histórico dados/icp_verificacoes.jsonl. Emenda ausente = nunca tentada na janela."""
+    limite = (_hoje_cg() - timedelta(days=dias)).isoformat()
+    ult = {}
+    try:
+        with open(DADOS / "icp_verificacoes.jsonl", encoding="utf-8") as fh:
+            for ln in fh:
+                if '"emendas"' not in ln[:300]:
+                    continue
+                try:
+                    d = json.loads(ln)
+                except ValueError:
+                    continue
+                if d.get("base") != "emendas" or str(d.get("em") or "") < limite:
+                    continue
+                for k in list(d.get("idsConferidos") or []) + list((d.get("motivosRegistros") or {}).keys()):
+                    e = str(k).split("|")[0]
+                    ult[e] = max(ult.get(e, ""), d["em"])
+    except OSError:
+        pass
+    return ult
+
+
 def v_emendas(n_emendas=30):
     """Emendas pagas a favorecidos de MS no ano (recorte do site): amostra diária de emendas (semente = data; primeiro
     as que não valem na janela de 30 dias), e, de cada uma, todos os documentos de PAGAMENTO na API da CGU com o detalhe
@@ -421,9 +445,14 @@ def v_emendas(n_emendas=30):
     idp = lambda x: f"{x['emenda']}|{_dig(x.get('doc')) or norm(x.get('favorecido'))}|{x['mes']}"
     valem = ja_conferidos_na_janela("emendas")
     emendas = sorted({x["emenda"] for x in pags})
-    random.seed(_hoje_cg().toordinal())
     pendentes = [e for e in emendas if not all(idp(x) in valem for x in pags if x["emenda"] == e)]
-    escolhidas = random.sample(pendentes, min(n_emendas, len(pendentes)))
+    # 16/12/2026 (pedido do dono em 16/12/2026): rodízio em vez de sorteio — primeiro as emendas nunca tentadas nos
+    # últimos 30 dias, depois as tentadas há mais tempo. Com 30 por dia e ~353 emendas, todas são tentadas dentro de
+    # 30 dias; as chamadas à API continuam no mesmo volume (limite_cgu: no máximo 300/min, a CGU aceita 400).
+    ult = _ultima_tentativa_emendas()
+    random.seed(_hoje_cg().toordinal())
+    pendentes.sort(key=lambda e: (ult.get(e, ""), random.random()))
+    escolhidas = pendentes[:min(n_emendas, len(pendentes))]
     escolhidas += [e for e in sorted(set(emendas) - set(pendentes), key=lambda e: min(valem.get(idp(x), "") for x in pags if x["emenda"] == e))][:max(0, n_emendas - len(escolhidas))]
     ano = str(em.get("ano") or _hoje_cg().year)
     itens, chamadas, motivos, dobro = [], 0, {}, []
@@ -487,7 +516,7 @@ def v_emendas(n_emendas=30):
     res = resultado(itens, "API da CGU (documentos de pagamento de cada emenda, com favorecido, UF, valor e data): pagamento a pagamento "
                     "(emenda + favorecido + mês)", "https://portaldatransparencia.gov.br/emendas", granularidade="registro",
                     unidade="pagamento (emenda + favorecido + mês)", unidades_base=len(pags), registros_base=len(pags),
-                    selecao=f"amostra diária de {n_emendas} emendas (semente = data), primeiro as que não valem na janela de 30 dias")
+                    selecao=f"rodízio diário de {n_emendas} emendas: primeiro as que não valem na janela de 30 dias, das nunca tentadas para as tentadas há mais tempo")
     res = com_hashes(res, "emendas", {str(i[0]) for i in itens if i[2] is not None and abs(i[1] - i[2]) <= 1})
     res["registrosConferidosUmAUm"] = len(res.get("hashes") or {})
     res["registrosPorTotais"] = 0
