@@ -67,7 +67,7 @@ for href, rotulo in (
         ("/receita-dos-municipios-ms/", "Receita dos municípios"),
         ("/termometro-da-transparencia/", "Termômetro"),
         ("/cartao-corporativo-presidente/", "Cartão do presidente"),
-        ("/salario-ministros-stf/", "Salário do STF"),
+        # "Salário do STF" saiu do menu em 16/12/2026 (item duplicado: fica o STF, commit 63e82fe4f7)
         ("/perguntas/", "Perguntas")):
     check(f'href="{href}"' in lateral and f"{rotulo}</a>" in lateral
           and (ROOT / href.strip("/") / "index.html").exists(),
