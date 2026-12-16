@@ -1,3 +1,17 @@
+/* Cofre Aberto MS — tabela larga não pode comer coluna (16/12/2026): nas páginas já publicadas o CSS
+   embutido punha white-space:nowrap na célula numérica inteira, e o detalhe longo (lista de contratos
+   do caminho do dinheiro) empurrava Empenhado/Liquidado/Pago para fora da tela. A correção entra aqui
+   para valer em toda página que carrega este script, solta ou dentro do painel; o CSS base dos
+   geradores (scripts/gerar_paginas_parlamentares.py) traz a mesma regra para as páginas novas. */
+(function () {
+  var st = document.createElement("style");
+  st.textContent = ".tabela-wrap,.tw{overflow-x:auto;max-width:100%}" +
+    ".tabela-wrap td,.tw td{overflow-wrap:break-word}" +
+    ".tabela-wrap td small,.tw td small{white-space:normal;overflow-wrap:anywhere}" +
+    ".tabela-wrap th,.tw th{white-space:normal}";
+  (document.head || document.documentElement).appendChild(st);
+})();
+
 /* Cofre Aberto MS — quando uma página (boletim, empresas, órgãos, municípios, metodologia) é aberta DENTRO do painel
    (num quadro), esconde o cabeçalho, o rodapé e o mapa do site dela — o painel já tem o menu — e faz os links que
    levam ao painel ou à capa abrirem na janela inteira. */
