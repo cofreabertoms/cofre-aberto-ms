@@ -885,8 +885,8 @@ def tema_alertas_interior():
     corpo = [f"<p>Sinais de atenção nos contratos e empenhos das {milhar(org.get('prefeitura') or 0)} prefeituras e "
              f"{milhar(org.get('camara') or 0)} câmaras do interior com portal coletado, em {ano}, por critérios "
              "objetivos escritos em cada bloco. <b>Nenhum deles indica irregularidade</b>: são pontos para olhar "
-             "a fonte oficial, que está linkada em cada linha. Fornecedor só pessoa jurídica; sem CPF. Nome de "
-             "servidor só no bloco de sócio servidor, por decisão do dono em 15/12/2026.</p>",
+             "a fonte oficial, que está linkada em cada linha. Fornecedor só pessoa jurídica; sem CPF e sem nome "
+             "de servidor.</p>",
              kpis([(milhar(d["a1"]["total"]), "contratos sem empenho do fornecedor (A1)"),
                    (milhar(d["a3camara"]["total"]), "dispensa/inexigibilidade em câmara ≥ R$ 50 mil (A3)"),
                    (milhar(d["a6"]["total"]), "empenhos antigos sem pagamento (A6)"),
@@ -1022,11 +1022,14 @@ def tema_alertas_interior():
             "empresas cujo sócio é servidor estadual ativo, confirmado por nome e 6 dígitos do CPF "
             f"(folha do Estado de {e(d['a11'].get('mesFolhaEstado') or '—')} × Receita Federal). Ser sócio não é "
             "irregularidade: servidor pode ser cotista; o sinal é para olhar se ele administra a empresa ou "
-            "decide a contratação. <b>Não verificado:</b> " + e(d["a11"].get("naoVerificado") or ""),
-            ["Órgão que pagou", "Empresa", "Sócio servidor (cargo no Estado)", "#Pago no ano"],
+            "decide a contratação. <b>Não verificado:</b> " + e(d["a11"].get("naoVerificado") or "")
+            + ("<br><small><b>Correção em 16/12/2026:</b> até esta data o bloco mostrava o nome, o cargo e o órgão do "
+               "servidor; essa informação foi retirada. Ficam a empresa, o CNPJ, o valor e o sinal.</small>"
+               if _hoje_cg().isoformat() <= "2027-03-16" else ""),
+            ["Órgão que pagou", "Empresa", "Sinal", "#Pago no ano"],
             [f"<tr><td>{link_cidade(x['ente'], x['slug'], x['cidade'])}</td>"
-             f"<td class='f'>{_cnpj_link(x['fornecedor'], x.get('cnpj'))}<small>{e(x.get('qualificacao'))}</small></td>"
-             f"<td class='f'>{e(x.get('socioServidor'))}<small>{e(x.get('cargoServidor'))} — {e(x.get('orgaoServidor'))}</small></td>"
+             f"<td class='f'>{_cnpj_link(x['fornecedor'], x.get('cnpj'))}</td>"
+             f"<td>sócio é servidor estadual ativo</td>"
              f"<td class='num'>{brl(x['pago'])}</td></tr>"
              for x in d["a11"]["itens"][:30]]))
     corpo.append("<p class='nota'>Fontes: PNCP (contratos e contratações) e portais de transparência das "

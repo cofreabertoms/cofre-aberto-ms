@@ -357,10 +357,11 @@ def gerar_csvs():
             if isinstance(x, dict):
                 linhas.append([criterio, x.get("ente"), x.get("cidade"), x.get("fornecedor"),
                                x.get("cnpj"), num(x.get("valor") or x.get("pago")), x.get("empenhos"),
-                               x.get("socioServidor"), x.get("cargoServidor"), x.get("confirmacao")])
+                               x.get("sinal"), x.get("confirmacao")])
+    # 16/12/2026 (decisão do dono de 16/12/2026): sem nome nem cargo de servidor no CSV do A11
     contagem["alertas_interior.csv"] = grava_csv("alertas_interior.csv",
         ["criterio", "ente", "cidade", "fornecedor", "cnpj", "valor", "empenhos",
-         "socio_servidor", "cargo_servidor", "confirmacao"], linhas)
+         "sinal", "confirmacao"], linhas)
     return contagem
 
 
