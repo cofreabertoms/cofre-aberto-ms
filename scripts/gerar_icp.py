@@ -311,6 +311,12 @@ def fmt_n(x):
     return f"{x:,}".replace(",", ".") if isinstance(x, int) else str(x)
 
 
+def mesma_fonte(indep, status):
+    """16/12/2026 (decisão do dono de 16/12/2026): base cuja conferência é reconsulta na mesma fonte da coleta mostra isso
+    no próprio selo, ao lado do status (vale para qualquer status de conferência na fonte)."""
+    return bool(indep) and "mesma" in str(indep) and status in ("verificado_reforcado", "verificado", "parcial", "divergencia")
+
+
 def avisos_metodologicos(nivel, cob, classe, estado, f, dims, cats):
     """Explicações em linguagem simples do que a nota significa (nunca transformam ausência de evidência em erro ou acerto)."""
     a = []
@@ -486,7 +492,8 @@ def main():
                              f"{fi['fonte']}, {fi['periodo']}, média mensal × folha de {fi['mesFolha']} — {txt} (tolerância {fi['tolerancia']}%). "
                              "Não conta como registro conferido.")
         bases[fid] = {**f, "id": fid, "orgao": extra[0], "importancia": extra[1], "limitacoes": extra[3], "classe": classe,
-                      "status": status, "statusRotulo": STATUS[status][0], "statusCor": STATUS[status][1],
+                      "status": status, "statusRotulo": STATUS[status][0] + (" · na mesma fonte da coleta" if mesma_fonte(indep, status) else ""),
+                      "statusCor": STATUS[status][1], "mesmaFonte": mesma_fonte(indep, status),
                       "dimensoes": {k: dims.get(k) for k in PESOS_DIM}, "nota": nota, "testes": {k: tst[k] for k in ("ok", "avisos", "erros")},
                       "testesItens": [{"nivel": x["nivel"], "texto": x["texto"]} for x in tst["itens"]][:200],
                       "ultimaVerificacao": ({k: ver[fid].get(k) for k in ("em", "resultado", "metodo", "fonteUrl", "conferidos", "comparados", "divergentes", "nota", "tipo")} if fid in ver else None),
