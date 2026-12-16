@@ -10,7 +10,7 @@ mesmo trecho (***.123.456-** na folha, ***123456** na Receita) —, o que
 praticamente elimina homônimos.
 
 Só entram servidores ativos (aposentados e pensionistas podem ser sócios
-livremente). Gera dados/servidores_socios.json, usado por gerar_auditoria.py.
+livremente). Gera o cruzamento no cofre cifrado (privado/cpf6/socios/servidores_socios.json), usado por gerar_auditoria.py.
 """
 
 import sys as _sys_cg, pathlib as _pl_cg  # noqa: E401
@@ -147,7 +147,12 @@ def main():
     if len(linhas) < 50000:
         print(f"❌ folha do Estado com só {len(linhas)} registros — arquivo mantido")
         sys.exit(1)
-    (DADOS / "servidores_socios.json").write_text(json.dumps({
+    # 16/12/2026 (decisão do dono de 16/12/2026): o cruzamento tem nomes de servidores — vai só para o cofre
+    # cifrado (privado/cpf6/socios, cifrado em cifrado/cpf6-socios.tar.gpg), nunca para dados/ (publicado).
+    destino = cpf_privado.servidores_socios_arquivo()
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    (DADOS / "servidores_socios.json").unlink(missing_ok=True)
+    destino.write_text(json.dumps({
         "ultimaAtualizacao": _agora_local_cg().strftime("%Y-%m-%dT%H:%M:%S"), "mesFolha": mes, "registrosFolha": len(linhas),
         "sociosComCpf": len(socios), "achados": achados, "acumulos": acumulos}, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"✅ servidores_socios.json — folha {mes} ({len(linhas)} registros) × {len(socios)} sócios: {len(achados)} servidores ativos sócios")

@@ -618,9 +618,9 @@ def nota_correcao(p, hoje=None):
     for c in cs:
         if c.get("grupo") == p["grupo"] and c.get("nome") == p["nome"] and str(hoje) <= str(c.get("ate")):
             dia = datetime.fromisoformat(c["data"]).strftime("%d/%m/%Y")
+            o_que = (f"o total desta página passou de {brl(c['de'])} para {brl(c['para'])}. " if c.get("de") is not None else "")
             out.append(f"<p class='correcao' style='font-size:.82rem;color:var(--ink-soft,#9aa0a6);border-left:3px solid var(--border,#3a3f47);"
-                       f"padding:4px 10px;margin:8px 0 14px'>Correção em {dia}: o total desta página passou de {brl(c['de'])} para "
-                       f"{brl(c['para'])}. {e(c.get('texto') or '')}</p>")
+                       f"padding:4px 10px;margin:8px 0 14px'>Correção em {dia}: {o_que}{e(c.get('texto') or '')}</p>")
     return "".join(out)
 
 

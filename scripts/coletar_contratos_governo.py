@@ -18,6 +18,7 @@ Gera dados/governo_ms_contratos.json.
 """
 
 import sys as _sys_cg, pathlib as _pl_cg  # noqa: E401
+import cpf_privado  # noqa: E402  cruzamento servidores × sócios só no cofre (16/12/2026)
 _sys_cg.path.insert(0, str(_pl_cg.Path(__file__).resolve().parent))
 from datas_cg import hoje as _hoje_cg, agora as _agora_cg, agora_local as _agora_local_cg  # noqa: E402,F401 — datas em Campo Grande
 import json, re, sys, time
@@ -103,7 +104,7 @@ def obras():
 def pagadores():
     """Para a lista de vigilância da Auditoria: qual órgão do Estado pagou a empresa."""
     cad = carregar("cnpj_cache.json")
-    vig = {x["cnpj"] for x in carregar("servidores_socios.json").get("achados", [])}
+    vig = {x["cnpj"] for x in cpf_privado.servidores_socios().get("achados", [])}
     vig |= {x["cnpj"] for x in carregar("sancoes.json").get("empresas", [])}
     for c, i in cad.items():
         if i.get("naoEncontrado"):

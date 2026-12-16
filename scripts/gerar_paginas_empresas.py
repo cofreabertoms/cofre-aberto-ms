@@ -210,8 +210,14 @@ def pagina(x, nome):
     # os sinais de doação já aparecem no bloco acima (sem repetir)
     sinais = [s_ for s_ in SINAIS if (s_.get("cnpj") or "")[:8] == raiz and s_.get("teste") not in bloco_doacao.TESTES]
     if sinais:
+        # 16/12/2026 (decisão do dono de 16/12/2026): nota de correção datada (90 dias) onde o sinal mostrava o nome do servidor
+        corr = ("<br><small>Correção em 16/12/2026: este sinal mostrava o nome, o cargo e o órgão do servidor; essa informação foi "
+                "retirada. Ficam a empresa, o CNPJ, o valor e o sinal.</small>")
+        corr_ok = str(HOJE) <= "2027-03-16"
         cards = "".join(f"<li style='margin-bottom:8px'><b>{e(s_['rotulo'])}</b> (nível {e(s_['nivel'])}): {e(s_['descricao'])} "
-                        f"<a href='/cofre-aberto-ms.html#aba=auditoria&sinal={s_['id']}'>ver na Auditoria →</a></li>" for s_ in sinais)
+                        f"<a href='/cofre-aberto-ms.html#aba=auditoria&sinal={s_['id']}'>ver na Auditoria →</a>"
+                        f"{corr if corr_ok and s_.get('teste') in ('servidor_socio', 'servidor_socio_pagador', 'acumulo_cargos') else ''}</li>"
+                        for s_ in sinais)
         corpo.append(f"""<h2>Sinais de atenção</h2>
 <p class="aviso">Os testes automáticos da <a href="/cofre-aberto-ms.html#aba=auditoria">Auditoria</a> apontaram os padrões abaixo. <b>Sinal de atenção não é acusação</b>: muitos têm explicação legal. Se você representa a empresa, pode enviar sua explicação pelos <a href="/metodologia.html#correcoes">canais de correção</a> — ela é publicada aqui.</p>
 <ul>{cards}</ul>""")
