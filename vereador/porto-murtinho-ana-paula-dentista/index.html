@@ -63,7 +63,12 @@ p{font-size:.93rem;color:var(--ink-soft);line-height:1.7;margin-bottom:12px;max-
 .bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;font-size:.82rem;color:var(--ink-soft)}
 .bar .t{height:6px;border-radius:3px;background:var(--surface-2);grid-column:1/-1;overflow:hidden}.bar .t i{display:block;height:100%;background:var(--amber);border-radius:3px}
 .bar b{color:var(--ink);font-weight:600;white-space:nowrap}
-.tabela-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+.tabela-wrap{overflow-x:auto;max-width:100%;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+/* tabela larga não pode comer coluna (foto do dono, 16/12/2026): detalhe longo da célula quebra
+   linha em vez de empurrar as colunas da direita para fora; valor continua inteiro */
+.tabela-wrap td{overflow-wrap:break-word}
+.tabela-wrap td small{white-space:normal;overflow-wrap:anywhere}
+.tabela-wrap th{white-space:normal}
 @media(max-width:640px){
 .tabela-wrap.cartoes-m{overflow:visible;border:0;background:none}
 .tabela-wrap.cartoes-m table,.tabela-wrap.cartoes-m tbody{display:block;width:100%}
@@ -121,7 +126,14 @@ table.lst td small{display:block;color:var(--ink-soft,#9aa3b2);font-size:.78rem}
 <p><b>Ana Paula Bittencourt</b> (PSDB) foi eleito(a) vereador(a) de
 <a href="/municipio/porto-murtinho/">Porto Murtinho</a> na eleição de 2024, segundo o TSE. É o resultado da eleição; quem assumiu
 depois (suplente) aparece na página da câmara.</p>
-<p><b>Subsídio:</b> R$ 9.901,91 brutos por mês (folha da câmara, novembro/2026).</p>
+<p><b>Subsídio:</b> R$ 9.901,91 brutos por mês (folha da câmara, novembro/2026).</p><h2 id="emendas-impositivas">Emendas impositivas municipais de 2026</h2>
+<p>ANA PAULA BITTENCOURT tem 6 emendas impositivas registradas em Porto Murtinho em 2026,
+somando <strong>R$ 233.074,52</strong> nos itens com valor localizado (6 de 6),
+sendo R$ 116.537,26 para a saúde pela classificação da fonte. Item sem valor/entidade localizado e o
+pago que não fecha por termo ou empenho identificado ficam <strong>não verificados</strong>, com o motivo
+na página de cobertura. Veja todas em <a href="/emendas-vereadores-interior/">Emendas dos vereadores
+do interior</a>.</p>
+<div style='overflow-x:auto'><table><thead><tr><th>Nº</th><th>Entidade / texto da emenda</th><th>Área</th><th style='text-align:right'>Indicado</th><th>Pago</th></tr></thead><tbody><tr><td>020/2026</td><td>Secretaria Municipal de Saúde / Fundo Municipal de Saúde<br><small>A Emenda Impositiva tem como objetivo o fortalecimento do Sistema Único de Saúde (SUS) no âmbito municipal, por meio da destinação de recursos financeiros para aquisição de equipamentos permanentes, para atender aos agen</small></td><td>saúde</td><td style='text-align:right'>R$ 116.537,26</td><td>não verificado</td></tr><tr><td>021/2026</td><td>Secretaria Municipal de Educação<br><small>A Emenda impositiva tem como objetivo destinar recursos financeiros para atender as necessidades da educação municipal, abrangendo ações de manutenção, ampliação e melhoria da rede física, com a aquisição de equipamentos</small></td><td>educação</td><td style='text-align:right'>R$ 80.537,26</td><td>não verificado</td></tr><tr><td>022/2026</td><td>Secretaria Municipal de Educação (equipamentos tecnológicos)<br><small>Emenda Impositiva destinada para atender as demandas de equipamento e ferramenta tecnológicas, para execução de tarefas, tal equipamentos contribuirá pra modernização dos problemas internos e sistemas informatizados, ela</small></td><td>educação</td><td style='text-align:right'>R$ 6.000,00</td><td>não verificado</td></tr><tr><td>023/2026</td><td>Secretaria Municipal de Turismo (economia criativa)<br><small>A presente Emenda Impositiva tem como objetivo destinar recursos financeiros para o fomento da economia criativa, com foco especial nos músicos e artistas locais de nossa cidade, investir em nossos músicos, artesãos e de</small></td><td>cultura/turismo</td><td style='text-align:right'>R$ 10.000,00</td><td>não verificado</td></tr><tr><td>024/2026</td><td>Obras Sociais da Paróquia de Porto Murtinho - Asilo<br><small>Fortalecer as atividades desenvolvidas por meio de parceria firmada nos termos da Lei de Diretrizes Orçamentárias para o exercício de 2026, mediante a transferência de recursos financeiros à entidade “Obras Sociais da Pa</small></td><td>assistência social</td><td style='text-align:right'>R$ 10.000,00</td><td>não verificado</td></tr><tr><td>025/2026</td><td>Secretaria Municipal de Educação<br><small>A Emenda Impositiva tem como finalidade destinar recursos financeiros para atender às demandas da educação municipal, com foco na promoção do desenvolvimento infantil. Os recursos serão aplicadas na aquisição de brinqued</small></td><td>educação</td><td style='text-align:right'>R$ 10.000,00</td><td>não verificado</td></tr></tbody></table></div>
 <p>Veja também: <a href="/camara-municipal/porto-murtinho/">Câmara de Porto Murtinho</a> ·
 <a href="/prefeitura-municipal/porto-murtinho/">Prefeitura de Porto Murtinho</a> ·
 <a href="/municipio/porto-murtinho/">Município de Porto Murtinho</a> ·

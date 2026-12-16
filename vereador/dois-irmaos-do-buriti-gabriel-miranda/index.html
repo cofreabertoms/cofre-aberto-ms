@@ -63,7 +63,12 @@ p{font-size:.93rem;color:var(--ink-soft);line-height:1.7;margin-bottom:12px;max-
 .bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;font-size:.82rem;color:var(--ink-soft)}
 .bar .t{height:6px;border-radius:3px;background:var(--surface-2);grid-column:1/-1;overflow:hidden}.bar .t i{display:block;height:100%;background:var(--amber);border-radius:3px}
 .bar b{color:var(--ink);font-weight:600;white-space:nowrap}
-.tabela-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+.tabela-wrap{overflow-x:auto;max-width:100%;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+/* tabela larga não pode comer coluna (foto do dono, 16/12/2026): detalhe longo da célula quebra
+   linha em vez de empurrar as colunas da direita para fora; valor continua inteiro */
+.tabela-wrap td{overflow-wrap:break-word}
+.tabela-wrap td small{white-space:normal;overflow-wrap:anywhere}
+.tabela-wrap th{white-space:normal}
 @media(max-width:640px){
 .tabela-wrap.cartoes-m{overflow:visible;border:0;background:none}
 .tabela-wrap.cartoes-m table,.tabela-wrap.cartoes-m tbody{display:block;width:100%}
@@ -121,7 +126,14 @@ table.lst td small{display:block;color:var(--ink-soft,#9aa3b2);font-size:.78rem}
 <p><b>Gabriel Alves Miranda</b> (PP) foi eleito(a) vereador(a) de
 <a href="/municipio/dois-irmaos-do-buriti/">Dois Irmãos Do Buriti</a> na eleição de 2024, segundo o TSE. É o resultado da eleição; quem assumiu
 depois (suplente) aparece na página da câmara.</p>
-<p><b>Subsídio:</b> não verificado — a folha publicada pela câmara não traz o subsídio deste vereador separado.</p><p><b>Diárias em 2026:</b> R$ 12.750,00 em 17 diária(s), no portal da câmara.</p>
+<p><b>Subsídio:</b> não verificado — a folha publicada pela câmara não traz o subsídio deste vereador separado.</p><p><b>Diárias em 2026:</b> R$ 12.750,00 em 17 diária(s), no portal da câmara.</p><h2 id="emendas-impositivas">Emendas impositivas municipais de 2026</h2>
+<p>GABRIEL ALVES MIRANDA tem 9 emendas impositivas registradas em Dois Irmãos do Buriti em 2026,
+somando <strong>R$ 143.000,00</strong> nos itens com valor localizado (9 de 9),
+sendo R$ 55.400,00 para a saúde pela classificação da fonte. Item sem valor/entidade localizado e o
+pago que não fecha por termo ou empenho identificado ficam <strong>não verificados</strong>, com o motivo
+na página de cobertura. Veja todas em <a href="/emendas-vereadores-interior/">Emendas dos vereadores
+do interior</a>.</p>
+<div style='overflow-x:auto'><table><thead><tr><th>Nº</th><th>Entidade / texto da emenda</th><th>Área</th><th style='text-align:right'>Indicado</th><th>Pago</th></tr></thead><tbody><tr><td>55/2026</td><td>Secretaria Municipal de Saúde<br><small>Aquisição de veículo novo para atender as aldeias indígenas</small></td><td>Saúde</td><td style='text-align:right'>R$ 55.400,00</td><td>não verificado</td></tr><tr><td>56/2026</td><td>Secretaria Municipal de Desenvolvimento Econômico e Social / Associação Projeto Real Buritiense<br><small>Aquisição de materiais esportivos para fomento das atividades esportivas da Associação Projeto Real Buritiense</small></td><td>Esporte</td><td style='text-align:right'>R$ 5.000,00</td><td>não verificado</td></tr><tr><td>57/2026</td><td>Secretaria Municipal de Administração<br><small>Custeio da realização do evento da corrida anual de velocross</small></td><td>Esporte e cultura</td><td style='text-align:right'>R$ 25.000,00</td><td>não verificado</td></tr><tr><td>58/2026</td><td>Secretaria Municipal de Administração<br><small>Custeio da realização do evento da Festa de Comemoração do Assentamento Marcos Freire</small></td><td>Cultura</td><td style='text-align:right'>R$ 10.000,00</td><td>não verificado</td></tr><tr><td>59/2026</td><td>Secretaria Municipal de Desenvolvimento Econômico e Social / Conselho de Pastores<br><small>Custeio e fomento de atividades e projetos sociais do Conselho de Pastores, exceto pagamento de pessoal</small></td><td>Assistência social</td><td style='text-align:right'>R$ 5.000,00</td><td>não verificado</td></tr><tr><td>60/2026</td><td>Secretaria Municipal de Administração<br><small>Custeio da realização do evento da Festa de Rodeio da Aldeia Indígena dos Andres</small></td><td>Cultura</td><td style='text-align:right'>R$ 5.000,00</td><td>não verificado</td></tr><tr><td>61/2026</td><td>Secretaria Municipal de Educação / Escola Municipal Felicia Emiko Kawamura Sakitani<br><small>Construção de sala e reforma de banheiros da Escola Municipal Felicia Emiko Kawamura Sakitani</small></td><td>Educação</td><td style='text-align:right'>R$ 27.600,00</td><td>não verificado</td></tr><tr><td>62/2026</td><td>Secretaria Municipal de Assuntos Indígenas<br><small>Custeio, aquisição de combustível óleo diesel e sementes para a Aldeia Indígena Recanto</small></td><td>Agricultura e povos indígenas</td><td style='text-align:right'>R$ 5.000,00</td><td>não verificado</td></tr><tr><td>63/2026</td><td>Secretaria Municipal de Assuntos Indígenas<br><small>Custeio, aquisição de combustível óleo diesel e sementes para a Aldeia Indígena Olho D’Água</small></td><td>Agricultura e povos indígenas</td><td style='text-align:right'>R$ 5.000,00</td><td>não verificado</td></tr></tbody></table></div>
 <p>Veja também: <a href="/camara-municipal/dois-irmaos-do-buriti/">Câmara de Dois Irmãos Do Buriti</a> ·
 <a href="/prefeitura-municipal/dois-irmaos-do-buriti/">Prefeitura de Dois Irmãos Do Buriti</a> ·
 <a href="/municipio/dois-irmaos-do-buriti/">Município de Dois Irmãos Do Buriti</a> ·
