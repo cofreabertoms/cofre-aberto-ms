@@ -136,7 +136,7 @@ EXTRA = {
     "emendas-vereadores-cg": ("Câmara Municipal de Campo Grande / Diogrande", 2,
                               _rast("emendas_vereadores_cg.json", "itens", None, lambda r: bool(r.get("fonte"))),
                               ["Anexo da LOA escaneado, lido por OCR e conferido item a item; a soma por vereador fecha a cota.",
-                               "Pago por emenda não verificado: MROSC respondeu 403 em 15/12/2026 e os empenhos da Prefeitura não separam emenda impositiva.",
+                               "Pago por emenda não verificado: a exportação do MROSC de 15/12/2026 (1.293 termos) não traz modalidade nem número da emenda; 0 dos 320 itens fecham sem inventar vínculo.",
                                "2027 não verificado até o anexo oficial da LOA 2027 ser publicado."]),
     # 15/12/2026 (dono): emendas do interior em levas, maiores primeiro; peso 2,
     # teto de teste interno; cobertura parcial declarada na página.

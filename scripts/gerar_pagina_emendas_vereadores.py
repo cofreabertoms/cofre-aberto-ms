@@ -51,11 +51,15 @@ que a regra manda. Indicado não é pago: o pagamento de cada emenda está
 <div class="kpi"><b>não verificado</b><span>pago por emenda</span></div>
 </div>
 <h2>Por que o pago está não verificado</h2>
-<p>A plataforma MROSC, onde ficam os termos de fomento das entidades, respondeu 403
-(acesso negado) na checagem de 15/12/2026. Os empenhos publicados da Prefeitura mostram
-o pago por entidade, mas não separam o que veio de emenda impositiva — somar o pago da
-entidade como se fosse da emenda inventaria um vínculo. Quando uma das duas fontes
-fechar por emenda, a coluna passa a mostrar o valor conferido.</p>
+<p>A plataforma MROSC, onde ficam os termos de fomento das entidades, abriu pelo navegador
+em 15/12/2026 e a exportação baixada traz 1.293 termos de 2022 a 2026 (369 com termo de
+2026), com entidade, CNPJ, órgão, tipo, número do termo, valor total e valor repassado —
+mas <strong>não traz a modalidade nem o número da emenda</strong>. Sem esse número, nenhum
+dos 320 itens fecha por emenda: casar só por entidade e valor inventaria um vínculo, porque
+o termo pode agregar várias fontes. Os empenhos publicados da Prefeitura também não separam
+o que veio de emenda impositiva. Falta exportar do MROSC com a modalidade Emenda
+Parlamentar (assinatura 2025 e 2026); quando fechar por emenda, a coluna passa a mostrar
+o valor conferido.</p>
 <h2>2027</h2>
 <p><strong>Não verificado:</strong> {e((d.get('ano2027') or {}).get('motivo') or '')}</p>
 <h2>Total indicado por vereador (2026)</h2>
