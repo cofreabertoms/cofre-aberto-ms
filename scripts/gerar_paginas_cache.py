@@ -134,8 +134,8 @@ def main():
                f"<tr><td><a href='{u}'>{e(n)}</a></td><td class='num'>{milhar(c)}</td><td class='num'>{brl(t)}</td></tr>" for u, n, t, c in linhas]))
     if outras:
         idx += ("<h2>Outros artistas com página</h2><p class='aviso'>" + " · ".join(f"<a href='{u}'>{e(n)}</a>" for u, n, *_ in outras) + "</p>")
-    paginas.append(("/cache/", pagina("/cache/", f"Cachês de artistas pagos por órgãos de MS em {ano} | Cofre Aberto MS",
-                                      f"Cachês de {milhar(len(linhas))} artistas contratados por prefeituras e órgãos de MS em {ano}, com o contrato de cada show no PNCP.",
+    paginas.append(("/cache/", pagina("/cache/", f"Quanto custa o cachê de um artista? Shows pagos por órgãos de MS em {ano} | Cofre Aberto MS",
+                                      f"Cachê de artista pago com dinheiro público em MS em {ano}: {milhar(len(linhas))} artistas, valor de cada show e o contrato no PNCP.",
                                       f"Cachês de artistas pagos em MS em {ano}", idx).replace("{RELACIONADAS}", "")))
     mudou = sum(escreve_se_mudou(ROOT / u.strip("/") / "index.html", h) or 0 for u, h in paginas if h)
     # chave do artista → página, para os links da lista de shows e das páginas de município
