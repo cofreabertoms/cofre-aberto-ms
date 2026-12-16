@@ -210,6 +210,9 @@ jobs:
       - name: ICP — status, notas, tetos, histórico, páginas e integração
         run: python3 tests/test_icp.py
 
+      - name: Sinais por parlamentar — selo nas listas e cartões na página individual
+        run: python3 tests/test_sinais_parlamentar.py
+
       - name: Testar o painel
         run: |
           python3 -m http.server 8000 >/dev/null 2>&1 &
