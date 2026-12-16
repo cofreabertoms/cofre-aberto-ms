@@ -698,7 +698,7 @@ jobs:
         continue-on-error: true   # opcional: estourar o tempo não derruba o job (o erro fica no log e no ICP)
         run: python3 scripts/coletar_cnpj.py 400 || echo "⚠️ coletar_cnpj.py falhou — cadastro anterior mantido"
 
-      - name: Servidores do Estado que são sócios de empresas pagas (folha × Receita)
+      - name: Servidores do Estado que são sócios de empresas pagas (folha × Receita; resultado só no cofre cifrado)
         timeout-minutes: 15
         continue-on-error: true   # opcional: estourar o tempo não derruba o job (o erro fica no log e no ICP)
         run: python3 scripts/coletar_servidores_socios.py || echo "⚠️ coletar_servidores_socios.py falhou — cruzamento anterior mantido"
@@ -742,7 +742,6 @@ jobs:
           name: dados-auditoria
           path: |
             dados/cnpj_cache.json
-            dados/servidores_socios.json
             dados/governo_ms_contratos.json
             dados/prefeitura_aditivos.json
             dados/governo_ms_licitacoes.json

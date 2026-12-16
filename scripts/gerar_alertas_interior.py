@@ -46,6 +46,7 @@ Gera dados/alertas_contratos_interior.json; a página é /alertas-de-contratos-m
 (scripts/gerar_paginas_temas.py). Datas em America/Campo_Grande (scripts/datas_cg.py).
 """
 import collections
+import cpf_privado  # noqa: E402  cruzamento servidores × sócios só no cofre (16/12/2026)
 import json
 import re
 import sys
@@ -235,7 +236,7 @@ def main():
             a9["camaraZero"].append(r["cidade"])
     # A11 — sócio servidor estadual confirmado recebendo de órgão do interior (15/12/2026)
     empresarial = re.compile(r"Limitada|Empres[aá]rio|EIRELI|Unipessoal|Sociedade Simples|An[oô]nima Fechada", re.I)
-    serv = cd._jload(DADOS / "servidores_socios.json") or {}
+    serv = cpf_privado.servidores_socios()
     a11 = []
     for ach in serv.get("achados") or []:
         doc = _dig(ach.get("cnpj"))

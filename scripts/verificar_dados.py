@@ -19,6 +19,7 @@ Saída: código 1 se houver algum ERRO, 0 caso contrário.
 """
 
 import sys as _sys_cg, pathlib as _pl_cg  # noqa: E401
+import cpf_privado  # noqa: E402  cruzamento servidores × sócios só no cofre (16/12/2026)
 _sys_cg.path.insert(0, str(_pl_cg.Path(__file__).resolve().parent))
 from datas_cg import hoje as _hoje_cg, agora as _agora_cg, agora_local as _agora_local_cg  # noqa: E402,F401 — datas em Campo Grande
 import json, re, subprocess, sys
@@ -252,7 +253,7 @@ def main():
     ad = carregar("prefeitura_aditivos.json")
     if ad:
         recente("Aditivos da Prefeitura", ad.get("ultimaAtualizacao"), 3, nivel="aviso", o_que="última coleta")
-    sso = carregar("servidores_socios.json")
+    sso = cpf_privado.servidores_socios()
     if sso:
         recente("Servidores sócios (folha do Estado)", sso.get("ultimaAtualizacao"), 3, nivel="aviso", o_que="último cruzamento")
     ss = carregar("supersalarios.json")

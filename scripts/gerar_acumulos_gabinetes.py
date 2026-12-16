@@ -15,6 +15,7 @@ Grava em cada servidor da equipe o campo "outroVinculo": [{orgao, cargo, vinculo
 """
 
 import json, re, unicodedata
+import cpf_privado  # noqa: E402  cruzamento servidores × sócios só no cofre (16/12/2026)
 from collections import Counter
 from pathlib import Path
 
@@ -41,7 +42,7 @@ def main():
     n_alems = Counter(norm(s.get("nome")) for s in alems)
     alems_por = {norm(s.get("nome")): s for s in alems}
     estado = {}
-    for x in carregar("servidores_socios.json").get("acumulos") or []:
+    for x in cpf_privado.servidores_socios().get("acumulos") or []:
         if "Câmara" in (x.get("outroOrgao") or ""):
             estado[norm(x["nome"])] = x
     todos = [x for v in cm["vereadores"] for x in (v.get("gabinete") or {}).get("equipe") or []]
