@@ -215,6 +215,7 @@ jobs:
           python3 tests/test_sinais_parlamentar.py
           python3 tests/test_fornecedor_concentrado.py
           python3 tests/test_emendas_vereadores_cg.py
+          python3 tests/test_emendas_vereadores_interior.py
 
       - name: Testar o painel
         run: |
