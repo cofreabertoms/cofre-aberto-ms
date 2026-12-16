@@ -19107,6 +19107,69 @@
    "nota": "26 emendas (002/2025 a 027/2025) de 9 vereadores à LOA 2026 (PL 292/2025), aprovadas na sessão extraordinária 2068 de 19/12/2025. Total indicado R$ 1.349.411,04; saúde R$ 674.705,52 (50,0%, 9 emendas de R$ 74.967,28 à Secretaria Municipal de Saúde). Conferência cota: cada vereador soma exatamente R$ 149.934,56 (metade saúde), sem divergência. Regra percentual/RCL não localizada na fonte consultada (não verificado). Pago não verificado por emenda.",
    "slug": "jaraguari",
    "status": "coletado"
+  },
+  {
+   "cidade": "Alcinópolis",
+   "cota": null,
+   "fonte": "Diário Oficial Eletrônico de Alcinópolis nº 2.082 (08/04/2026) - Lei 627/2026, que altera o Anexo das Emendas Parlamentares Impositivas da Lei 618/2025 (LOA 2026)",
+   "ibge": "5000252",
+   "itens": [
+    {
+     "ano": 2026,
+     "area": "Educação",
+     "entidade": "Secretaria Municipal de Educação, Cultura e Esportes",
+     "fonte": "https://pncp.gov.br/pncp-api/v1/orgaos/37226651000104/compras/2026/11/arquivos/3",
+     "numero": "001/2025 (coletiva) - 1",
+     "pago": null,
+     "pagoMotivo": "Execução/pagamento por destinação não localizada em fonte oficial consultada",
+     "saude": false,
+     "texto": "Instalação de Internet Móvel e Programa de Monitoramento dos ônibus escolares (manutenção do transporte escolar)",
+     "valor": 100000.0,
+     "vereador": "Coletiva (Câmara Municipal)"
+    },
+    {
+     "ano": 2026,
+     "area": "Obras/Infraestrutura",
+     "entidade": "Secretaria Municipal de Obras e Serviços Públicos",
+     "fonte": "https://pncp.gov.br/pncp-api/v1/orgaos/37226651000104/compras/2026/11/arquivos/3",
+     "numero": "001/2025 (coletiva) - 2",
+     "pago": null,
+     "pagoMotivo": "Execução/pagamento por destinação não localizada em fonte oficial consultada",
+     "saude": false,
+     "texto": "Aquisição de pá carregadeira",
+     "valor": 696040.0,
+     "vereador": "Coletiva (Câmara Municipal)"
+    },
+    {
+     "ano": 2026,
+     "area": "Saúde",
+     "entidade": "Fundo Municipal de Saúde de Alcinópolis-MS",
+     "fonte": "https://pncp.gov.br/pncp-api/v1/orgaos/37226651000104/compras/2026/11/arquivos/3",
+     "numero": "001/2025 (coletiva) - 3",
+     "pago": null,
+     "pagoMotivo": "Execução/pagamento por destinação não localizada em fonte oficial consultada",
+     "saude": true,
+     "texto": "Aquisição de 01 ambulância tipo UTI móvel, 01 ambulância tipo SAMU, 01 veículo tipo mini van de 07 lugares e 01 veículo utilitário",
+     "valor": 1400000.0,
+     "vereador": "Coletiva (Câmara Municipal)"
+    },
+    {
+     "ano": 2026,
+     "area": "Saúde",
+     "entidade": "Fundo Municipal de Saúde de Alcinópolis-MS",
+     "fonte": "https://pncp.gov.br/pncp-api/v1/orgaos/37226651000104/compras/2026/11/arquivos/3",
+     "numero": "001/2025 (coletiva) - 4",
+     "pago": null,
+     "pagoMotivo": "Execução/pagamento por destinação não localizada em fonte oficial consultada",
+     "saude": true,
+     "texto": "Aquisição de equipamento COBAS C 111 para o laboratório municipal (manutenção da UBS)",
+     "valor": 200000.0,
+     "vereador": "Coletiva (Câmara Municipal)"
+    }
+   ],
+   "nota": "Emenda coletiva única 001/2025 com 4 destinações no Anexo das Emendas Parlamentares Impositivas da LOA 2026 (Lei 618/2025), na redação alterada pela Lei 627/2026 (Diário Oficial Eletrônico nº 2.082, 08/04/2026). Total R$ 2.396.040,00; saúde R$ 1.600.000,00 (66,8% do total, acima da metade). Sem autor individual na fonte: tipo COLETIVA, por isso cota individual não verificada (total/9 vereadores seria R$ 266.226,67, mas não é cota oficial publicada - não usado). Alteração da Lei 627/2026 restringiu-se à readequação da destinação de Obras (pá carregadeira R$ 696.040,00). Pago não verificado por destinação.",
+   "slug": "alcinopolis",
+   "status": "coletado"
   }
  ],
  "triagem": {
@@ -20078,14 +20141,14 @@
    {
     "cidade": "Alcinópolis",
     "ibge": 5000252,
-    "classe": "fonte_pronta",
+    "classe": "coletado",
     "artigo": "137-A",
     "regra": "Individuais até 2,0% da RCL realizada anterior, metade saúde; bancada até 1% RCL",
     "saudePct": 50,
     "desde": "2023",
     "fonteAnexo": "diário oficial: Anexo das Emendas da LOA 2026 (Lei 618/2025), alterado pela Lei 627/2026",
     "fonteUrl": "https://www.alcinopolis.ms.gov.br/site/wp-content/uploads/2023/09/Diario-Oficial-Eletronico-Edicao-no-1.318-18-09-23-Extra.pdf",
-    "nota": "ELOM 001/2023 de 23/08/2023",
+    "nota": "ELOM 001/2023 de 23/08/2023 Coleta 15/12/2026: coletado, 4 itens.",
     "populacao2024": 4648
    },
    {
