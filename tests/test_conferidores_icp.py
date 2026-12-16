@@ -66,7 +66,7 @@ regs = []
 for v in cam["vereadores"]:
     g = v.get("gabinete") or {}
     for i in range(g.get("numFuncionarios") or 0):
-        regs.append({"NOME": f"Servidor {i}", "CARGO": "Assessor", "LOCALDETRABALHO": v["nome"],
+        regs.append({"NOME": f"Servidor {i}", "CARGO": "Assessor", "DIVISAO": v["nome"],
                      "PROVENTOS": round((g.get("gastoPessoalMensal") or 0) / max(1, g.get("numFuncionarios") or 1), 2)})
 cv.baixar_folha_servidores = lambda: (regs, 11, 2026)
 r = vf.v_camara_cg()
