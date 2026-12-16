@@ -3,8 +3,8 @@
 
 15/12/2026 (aprovado pelo dono): autor -> entidade -> valor indicado, do anexo
 da LOA 2026 no Diogrande com as leis de alteração (vale o ato mais recente).
-Pago por emenda fica "não verificado" com o motivo (MROSC 403; empenhos da
-Prefeitura não separam emenda). Sem nome de servidor comum; sem CPF.
+Pago por emenda fica "não verificado" com o motivo (exportação do MROSC sem
+modalidade/número da emenda; empenhos da Prefeitura não separam emenda). Sem nome de servidor comum; sem CPF.
 """
 import html
 import json
@@ -58,8 +58,8 @@ def bloco(nome):
 <p>{html.escape(nome)} indicou <strong>{brl(total)}</strong> em {len(itens)} emendas impositivas
 na LOA 2026, sendo {brl(saude)} para a área da saúde (a regra é metade da cota para saúde).
 O valor <strong>pago</strong> de cada emenda está <strong>não verificado</strong>: a plataforma
-MROSC respondeu 403 em 15/12/2026 e os empenhos publicados da Prefeitura não separam o que é
-emenda impositiva. Veja todas em <a href="/emendas-vereadores-campo-grande/">Emendas dos
+a exportação do MROSC baixada em 15/12/2026 não traz a modalidade nem o número da emenda, e os
+empenhos publicados da Prefeitura não separam o que é emenda impositiva. Veja todas em <a href="/emendas-vereadores-campo-grande/">Emendas dos
 vereadores de Campo Grande</a>.</p>
 <div style="overflow-x:auto"><table><thead><tr><th>Nº</th><th>Entidade / texto da emenda</th>
 <th>Área</th><th style="text-align:right">Indicado</th><th>Pago</th></tr></thead>
