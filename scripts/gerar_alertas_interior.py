@@ -29,7 +29,7 @@ indica irregularidade), sem CPF e sem nome de servidor — fornecedor só pessoa
                             consultados na Receita; cobertura declarada)
   A12 aditivo com %         descrição do empenho cita aditivo e percentual de 25% ou
                             mais (percentual citado no texto, não conferido no contrato)
-  A11 sócio servidor/doador 15/12/2026 (decisão do dono: "sócio servidor faz"): sócio de
+  A11 sócio servidor/doador 15/12/2026, sem aprovação do dono; desde 16/12/2026 sem nome do servidor: sócio de
                             empresa de natureza empresarial que recebeu R$ 50 mil ou mais
                             pagos de um órgão do interior e é servidor estadual ativo
                             confirmado por nome + 6 dígitos do CPF (folha do Estado ×
@@ -244,14 +244,16 @@ def main():
             continue  # associação/cooperativa/economia mista fora, como na auditoria
         for (ente, slug, cidade, cnpj), (pago, n_emp, nome) in pago_orgao_cnpj.items():
             if cnpj == doc and pago >= 50_000:
+                # 16/12/2026 (decisão do dono de 16/12/2026): sem nome, cargo ou órgão do servidor — só a
+                # empresa, o CNPJ, o valor e o sinal. Um sócio servidor basta: a linha é por órgão + empresa.
                 a11.append({"ente": ente, "cidade": cidade, "slug": slug,
                             "fornecedor": cd.sem_cpf(nome or ach.get("empresa")), "cnpj": doc,
                             "pago": round(pago, 2), "empenhos": n_emp,
-                            "socioServidor": ach.get("nome"), "cargoServidor": ach.get("cargo"),
-                            "orgaoServidor": ach.get("orgaoNome") or ach.get("orgao"),
-                            "qualificacao": ach.get("qualificacao"),
+                            "sinal": "sócio é servidor estadual ativo",
                             "confirmacao": "confirmado por nome e 6 dígitos do CPF (folha do Estado × Receita Federal)"})
-    a11.sort(key=lambda x: -x["pago"])
+    _vistos = set()
+    a11 = [x for x in sorted(a11, key=lambda x: -x["pago"])
+           if (x["ente"], x["slug"], x["cnpj"]) not in _vistos and not _vistos.add((x["ente"], x["slug"], x["cnpj"]))]
     recorrentes = sorted(
         ({"fornecedor": nome_por_cnpj.get(doc) or doc, "cnpj": doc, "cidades": len(cs),
           "listaCidades": sorted(cs)} for doc, cs in cidades_por_cnpj.items() if len(cs) >= 4),
@@ -285,7 +287,7 @@ def main():
             "a8": "3 ou mais empenhos do mesmo órgão ao mesmo fornecedor em 30 dias, cada um entre R$ 5 mil e R$ 60 mil, somando R$ 100 mil ou mais empenhados — compra recorrente pode explicar",
             "a10": "empresa aberta há 12 meses ou menos na data do primeiro empenho do órgão, com R$ 100 mil ou mais pagos no ano — só entre os CNPJs já consultados na Receita Federal",
             "a12": "descrição do empenho cita aditivo e percentual de 25% ou mais — percentual citado no texto, não conferido no contrato original",
-            "a11": "sócio de empresa de natureza empresarial que recebeu R$ 50 mil ou mais pagos de um órgão do interior no ano e é servidor estadual ativo, confirmado por nome e 6 dígitos do CPF (folha do Estado × Receita Federal); nome publicado só neste bloco, por decisão do dono em 15/12/2026, sem CPF. Servidor municipal e doador de campanha municipal ficam não verificados até a coleta nominal e a de doadores do interior fecharem — homônimo sem confirmação não é caso"},
+            "a11": "sócio de empresa de natureza empresarial que recebeu R$ 50 mil ou mais pagos de um órgão do interior no ano e é servidor estadual ativo, confirmado por nome e 6 dígitos do CPF (folha do Estado × Receita Federal); sem nome, cargo ou CPF do servidor (decisão do dono de 16/12/2026: o nome publicado em 15/12/2026 foi retirado). Servidor municipal e doador de campanha municipal ficam não verificados até a coleta nominal e a de doadores do interior fecharem — homônimo sem confirmação não é caso"},
         "a1": {"total": len(a1), "valor": round(sum(x["valor"] for x in a1), 2), "itens": a1[:60]},
         "a3camara": {"total": len(a3_cam), "valor": round(sum(x["valor"] for x in a3_cam), 2),
                      "itens": a3_cam[:60]},
