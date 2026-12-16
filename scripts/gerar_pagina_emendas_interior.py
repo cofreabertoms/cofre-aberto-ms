@@ -101,11 +101,11 @@ def main():
     d = bev.dados_interior()
     cidades = d.get("cidades") or []
     secoes = "".join(secao_cidade(c) for c in cidades)
+    com_itens = [c["cidade"] for c in cidades if c.get("itens")]
     corpo = f"""
 <p class="resposta">Emendas impositivas dos vereadores do interior de MS, coletadas em levas,
-das maiores cidades primeiro. <strong>Leva 1 (15/12/2026):</strong> Corumbá e Sidrolândia com itens;
-Dourados e Ponta Porã não verificadas com o motivo e LAI pronta; Três Lagoas estreia em 2027.
-A <strong>triagem das 78 câmaras</strong> está abaixo, com a fila das próximas levas —
+das maiores cidades primeiro. <strong>{len(com_itens)} cidades com itens coletados</strong>
+({e(", ".join(com_itens))}); as demais seguem na triagem abaixo, com o motivo —
 cobertura declarada, sem fingir que está completo.
 Campo Grande tem <a href="/emendas-vereadores-campo-grande/">página própria</a>.</p>
 {secao_triagem(d)}
