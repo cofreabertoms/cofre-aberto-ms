@@ -24,7 +24,7 @@ if s[-1]["bases"] != 27:
 # campo vazio na fonte não é divergência (Prefeitura CG, CNPJ vazio na exportação)
 import validar_fontes as vf
 src = Path(vf.__file__).read_text(encoding="utf-8")
-if "not _dig(f.get(\"cpf_cnpj\"))" not in src:
+if "not cnpj_fonte" not in src or "cnpjfornecedor" not in src:
     falhas.append("v_prefeitura_cg: CNPJ vazio na fonte voltaria a ser divergência")
 # 16/12/2026: add() das emendas entrou em gerar_csvs() (onde add não existe) e derrubou
 # gerar_dados_abertos.py inteiro — status_fontes congelou e produção/emendas ficaram sem
