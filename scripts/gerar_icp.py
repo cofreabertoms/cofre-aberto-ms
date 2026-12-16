@@ -485,6 +485,10 @@ def main():
             avisos.insert(0, f"Indicador à parte (não conta como conferido): totais por {it_['unidade']} da folha de {it_['mes']} — "
                              f"{it_['iguais']} de {it_['comparados']} iguais à fonte"
                              + (f", {it_['diferentes']} diferentes (ex.: {', '.join(it_['exemplos'][:3])})" if it_.get("diferentes") else "") + ".")
+        ip_ = (ver_auto.get(fid) or {}).get("indicadorPncp")
+        if ip_ and ip_.get("texto"):  # 16/12/2026: PNCP × SIG da Prefeitura CG, fonte independente, indicador à parte
+            avisos.insert(0, "Fonte independente, indicador à parte (não conta como conferido e não muda a nota): " + ip_["texto"]
+                          + (". As diferenças aparecem como sinal de atenção na página da Prefeitura de Campo Grande." if ip_.get("sinaisAtencao") else "."))
         fi = (ver_auto.get(fid) or {}).get("fonteIndependente")
         if fi and fi.get("linhas"):  # selo separado: fonte independente, só agregado (não conta registro conferido)
             txt = "; ".join(f"{l['grupo']} {l['diferencaPct']:+.1f}%".replace(".", ",") for l in fi["linhas"])
