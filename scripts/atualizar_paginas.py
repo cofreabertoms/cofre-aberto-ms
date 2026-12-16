@@ -17,6 +17,7 @@ from pathlib import Path
 _sys.path.insert(0, str(Path(__file__).parent))
 from ano_ref import ano_referencia
 from datas_cg import hoje as _hoje_cg  # 03/12/2026: datas no dia de Campo Grande
+import bloco_sinais  # selo de sinais nas listas de cada Casa (15/12/2026)
 ANO = ano_referencia()
 
 ROOT = Path(__file__).parent.parent
@@ -68,7 +69,8 @@ def link_nome(grupo, nome):
     if _IDX is None:
         _IDX = carregar("paginas_index.json")
     url = _IDX.get(f"{grupo}|{nome}")
-    return f'<td class="nome"><a href="{url}" style="color:inherit;text-decoration:underline;text-decoration-color:var(--border)">{nome}</a></td>' if url else f'<td class="nome">{nome}</td>'
+    selo = bloco_sinais.selo(nome)
+    return f'<td class="nome"><a href="{url}" style="color:inherit;text-decoration:underline;text-decoration-color:var(--border)">{nome}</a>{selo}</td>' if url else f'<td class="nome">{nome}{selo}</td>'
 
 
 MESES_EXTENSO = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto",
