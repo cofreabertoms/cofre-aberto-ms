@@ -198,9 +198,11 @@ def v_governo():
     except Exception:
         f = [("pago", 0, None)]
     n_cred = len(J("governo_ms_credores.json").get("credores") or []) or None  # todos os credores do ano (governo_ms.json só traz os maiores)
-    return resultado(f, "consulta nova ao portal do Estado (mesmo período da coleta): valor pago de cada órgão e totais do ano", "https://www.transparencia.ms.gov.br/",
-                     granularidade="unidade", unidade="órgão (total pago no ano)", unidades_base=len(orgaos) + 2, registros_base=n_cred,
-                     registros_por_unidade={"TOTAL pago": n_cred}, selecao="todos os órgãos publicados + totais do ano")
+    res = resultado(f, "consulta nova ao portal do Estado (mesmo período da coleta): valor pago de cada órgão e totais do ano", "https://www.transparencia.ms.gov.br/",
+                    granularidade="unidade", unidade="órgão (total pago no ano)", unidades_base=len(orgaos) + 2, registros_base=n_cred,
+                    registros_por_unidade={"TOTAL pago": n_cred}, selecao="todos os órgãos publicados + totais do ano")
+    res["independencia"] = "reconsulta na mesma fonte (portal da Transparência do Estado) — confirma a leitura, não é fonte independente"
+    return res
 
 
 def v_obras():
@@ -1504,7 +1506,9 @@ def v_pncp(arquivo, chave_lista, rotulo, base, n=8):
                     "https://pncp.gov.br/", granularidade="registro", unidade="contratação (nº de controle PNCP)", unidades_base=len(lst), registros_base=len(lst),
                     selecao="todas as contratações da base (reconsulta total)" if todas else
                     f"amostra de {n} por dia (semente = data), sorteada primeiro entre as que ainda não valem na janela de 30 dias")
-    return com_hashes(res, base, {str(i[0]) for i in itens if i[2] is not None and abs(i[1] - i[2]) <= 1})
+    res = com_hashes(res, base, {str(i[0]) for i in itens if i[2] is not None and abs(i[1] - i[2]) <= 1})
+    res["independencia"] = "reconsulta na mesma fonte (PNCP) — confirma a leitura, não é fonte independente"
+    return res
 
 
 CAM = "https://dadosabertos.camara.leg.br/api/v2"
