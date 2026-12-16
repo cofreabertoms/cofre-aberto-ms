@@ -364,6 +364,7 @@ def cabecalho(titulo, descricao, url, imagem, jsonld, tipo="profile"):
 
 from mapa_site import MAPA_HTML  # noqa: E402
 import bloco_doacao  # noqa: E402  doação de campanha × pagamento (10/12/2026)
+import bloco_sinais  # noqa: E402  selo e cartões de sinais por parlamentar (15/12/2026)
 from cartoes import cartao  # noqa: E402
 
 RODAPE = MAPA_HTML + f"""<footer><span>© {ANO} Cofre Aberto MS — dados públicos de fontes oficiais, coletados automaticamente.</span>
@@ -761,7 +762,7 @@ def pagina(p, irmaos):
 {bloco_patrimonio(p)}
 {bloco_votacoes(p)}
 {bloco_notas}
-{(lambda b: b + chr(10) if b else "")(bloco_doacao.bloco(bloco_doacao.do_politico(p["nome"]), "politico"))}{bloco_cx}
+{bloco_sinais.bloco(p["nome"]) if p.get("ms") else ""}{bloco_cx}
 {bloco_irmaos}
 <h2>Como citar</h2>
 <div class="citar">COFRE ABERTO MS. <i>{e(p['nome'])} ({e(cargo)}): gastos de {e(g['cota'])} em {ANO}</i>. Fonte dos dados: {e(FONTE_OFICIAL[p['grupo']])}. Coletados em {data_br(fonte_data)}. Disponível em: {e(url_abs)}. Acesso em: {data_br(HOJE.isoformat())}.</div>
@@ -857,11 +858,11 @@ def indice(grupo, lst):
             por_uf.setdefault(p["uf"] or "—", []).append(p)
         ordem = ["MS"] + sorted(u for u in por_uf if u != "MS")
         corpo_lista = "<div class='lista'>" + "".join(
-            f"<div class='uf'><h3>{e(u)}</h3>" + "".join(f"<div><a href='{p['url']}'>{e(p['nome'])}</a> <span>{e(p['partido'] or '')} · {compacto(p['total'])}</span></div>" for p in por_uf[u]) + "</div>"
+            f"<div class='uf'><h3>{e(u)}</h3>" + "".join(f"<div><a href='{p['url']}'>{e(p['nome'])}</a>{bloco_sinais.selo(p['nome']) if p.get('ms') else ''} <span>{e(p['partido'] or '')} · {compacto(p['total'])}</span></div>" for p in por_uf[u]) + "</div>"
             for u in ordem if u in por_uf) + "</div>"
     else:
         corpo_lista = "<div class='lista'>" + "".join(
-            f"<div><a href='{p['url']}'>{e(p['nome'])}</a> <span>{e(p['partido'] or '')} · {compacto(p['total'])}</span></div>"
+            f"<div><a href='{p['url']}'>{e(p['nome'])}</a>{bloco_sinais.selo(p['nome'])} <span>{e(p['partido'] or '')} · {compacto(p['total'])}</span></div>"
             for p in sorted(lst, key=lambda p: -p["total"])) + "</div>"
     jsonld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": titulo, "url": SITE + url}
     corpo = f"""<p class="breadcrumb"><a href="/">Início</a> / {e(g['plural'])}</p>
