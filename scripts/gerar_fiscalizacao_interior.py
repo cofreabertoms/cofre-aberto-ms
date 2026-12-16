@@ -225,9 +225,25 @@ def precos():
                        "maior": pr.get("maior"), "razao": round(razao, 2),
                        "cidadeMaior": maior_item.get("cidade"), "orgaoMaior": maior_item.get("orgao")})
     linhas.sort(key=lambda x: -x["razao"])
+    # 16/12/2026: coleta religada em rodízio de meses — a página declara data, contagens e meses pendentes
+    meses = d.get("meses") or []
+    atrasados = [m["mes"] for m in meses if m.get("situacao") == "atrasado"]
+    em_dia = [m["mes"] for m in meses if m.get("situacao") == "em_dia"]
     return {"atualizadoEm": d.get("ultimaAtualizacao"), "produtos": linhas,
+            "totalPrecos": d.get("totalPrecos") or sum(x["compras"] or 0 for x in linhas),
+            "totalProdutos": len(linhas), "mesesAtrasados": atrasados, "mesesEmDia": em_dia,
+            "comprasPendentes": (d.get("comprasPendentes") or {}).get("quantidade"),
             "nota": "Preço unitário homologado no PNCP, com unidade comparável. Maior preço 2x ou mais a mediana "
-                    "é sinal de atenção: pode ser embalagem, frete ou urgência — conferir o item na fonte."}
+                    "é sinal de atenção: pode ser embalagem, frete ou urgência — conferir o item na fonte. "
+                    "A coleta lê os meses em rodízio (mês atual e anterior todo dia; os fechados, pela leitura "
+                    "completa mais antiga)"
+                    + (f"; meses ainda sem leitura completa nesta rodada: {', '.join(atrasados)} — valem os preços "
+                       "já guardados, e o resto fica não verificado até o rodízio passar" if atrasados else "")
+                    + (f"; meses fechados em dia no rodízio, com a última leitura completa há até 7 dias: "
+                       f"{', '.join(em_dia)}" if em_dia else "")
+                    + (f"; {(d.get('comprasPendentes') or {}).get('quantidade')} compras da cesta ainda aguardam "
+                       "a leitura dos itens no rodízio diário (as mais novas são lidas primeiro), e os preços "
+                       "delas ficam não verificados até lá" if (d.get("comprasPendentes") or {}).get("quantidade") else "") + "."}
 
 
 def limites_prefeitura():
