@@ -1957,15 +1957,17 @@ def v_prefeitura_cg():
             itens.append((f"{k} · empenhado", 100.0, None))
             continue
         f = next((y for y in fs if abs(_num_sig(y.get("total_empenhado")) - (x.get("empenhado") or 0)) <= 1), fs[0])
-        # 16/12/2026: CNPJ ausente no site (decisão do dono) ou vazio na exportação do SIG
-        # (20 empenhos recentes de 11–15/12/2026, erro nosso) fica "não verificado", nunca
-        # "igual" nem divergência — o CNPJ do site vem da página de cada empenho.
-        if not _dig(x.get("cnpj")) or not _dig(f.get("cpf_cnpj")):
+        # 16/12/2026: CNPJ ausente no site (decisão do dono) ou vazio na exportação do SIG fica
+        # "não verificado", nunca "igual" nem divergência. Erro nosso corrigido em 16/12/2026: a
+        # exportação traz o CNPJ em "cnpjfornecedor" (não em "cpf_cnpj"); ler o campo antigo
+        # comparava todo CNPJ com vazio.
+        cnpj_fonte = _dig(f.get("cnpjfornecedor") or f.get("cpf_cnpj"))
+        if not _dig(x.get("cnpj")) or not cnpj_fonte:
             itens.append((f"{k} · cnpj", 100.0, None))
             sem_cnpj.add(k)  # o registro não conta como conferido um a um: um campo ficou não verificado
         checks = {"empenhado": abs(_num_sig(f.get("total_empenhado")) - (x.get("empenhado") or 0)) <= 1,
-                  **({"cnpj": _dig(f.get("cpf_cnpj")) == _dig(x.get("cnpj"))}
-                     if _dig(x.get("cnpj")) and _dig(f.get("cpf_cnpj")) else {}),
+                  **({"cnpj": cnpj_fonte == _dig(x.get("cnpj"))}
+                     if _dig(x.get("cnpj")) and cnpj_fonte else {}),
                   "data": str(f.get("dataempenho") or "")[:10] in (x.get("data") or "",)
                           or (lambda t: f"{t[6:]}-{t[3:5]}-{t[:2]}" if len(t) == 10 and t[2] == "/" else t)(
                               str(f.get("dataempenho") or "")[:10]) == (x.get("data") or "")}
@@ -1986,7 +1988,7 @@ def v_prefeitura_cg():
         res["registrosConferidosUmAUm"], res["registrosPorTotais"] = len(set(ids) - ruins), 0
     if sem_cnpj:
         res["naoVerificadoCnpj"] = len(sem_cnpj)
-        res.setdefault("motivosRegistros", {}).update({k: "CNPJ do fornecedor ausente no site — não verificado" for k in sorted(sem_cnpj)[:50]})
+        res.setdefault("motivosRegistros", {}).update({k: "CNPJ não publicado no site (a fonte traz número que começa com 000: pode ser CPF completado com zeros, que o site nunca publica) ou vazio na fonte — não verificado" for k in sorted(sem_cnpj)[:50]})
     if nao:
         res["naoAchadosNaFonte"] = nao
     res["independencia"] = "reconsulta na mesma fonte (SIG-Transparência da Prefeitura) — confirma a leitura, não é fonte independente"
