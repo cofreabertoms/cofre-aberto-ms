@@ -47,6 +47,8 @@ check(">Todas as notas MS<" in MAPA_HTML, "item 'Todas as notas MS' na fonte ún
 js = (ROOT / "embutido.js").read_text(encoding="utf-8")
 check('fetch("/mapa-site.json"' in js, "embutido.js busca /mapa-site.json")
 check("dadosDoMapa" in js and ".catch(" in js, "embutido.js tem reserva (cópia do rodapé) se o JSON falhar")
+check("mapa-site.json" in (ROOT / ".github" / "site.txt").read_text(encoding="utf-8").split(),
+      "mapa-site.json na lista do site publicado (.github/site.txt)")
 
 # capa, painel e fiscalização com os itens novos
 for pagina in ("index.html", "cofre-aberto-ms.html", "fiscalizacao-do-interior-ms/index.html"):
