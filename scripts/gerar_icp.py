@@ -130,6 +130,14 @@ EXTRA = {
     "presidencia": ("Presidência da República (CGU)", 1, None, []),
     "stf": ("Supremo Tribunal Federal", 1, None, []),
     "eleicoes": ("TSE", 1, None, []),
+    # 15/12/2026 (dono): peso 2 = recorte relevante de Campo Grande; teto de teste interno
+    # até conferência independente (anexo escaneado lido por OCR, cota por vereador conferida).
+    # Simulação: base nota 70 peso 2 leva a geral de 83,45 para 82,92 — sem afrouxar regra.
+    "emendas-vereadores-cg": ("Câmara Municipal de Campo Grande / Diogrande", 2,
+                              _rast("emendas_vereadores_cg.json", "itens", None, lambda r: bool(r.get("fonte"))),
+                              ["Anexo da LOA escaneado, lido por OCR e conferido item a item; a soma por vereador fecha a cota.",
+                               "Pago por emenda não verificado: MROSC respondeu 403 em 15/12/2026 e os empenhos da Prefeitura não separam emenda impositiva.",
+                               "2027 não verificado até o anexo oficial da LOA 2027 ser publicado."]),
     "auditoria": ("Cofre Aberto MS (cruzamentos)", 1, None, ["Sinais de atenção calculados pelo site; não são dados oficiais.",
                                                              "Sem conferência independente registro a registro: os sinais são cruzamentos de várias bases e não há fonte oficial única para reconferir cada sinal — a base mantém o teto de teste interno (plano ICP de 15/12/2026)."]),
 }
