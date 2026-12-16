@@ -19,7 +19,7 @@
   "a8": "3 ou mais empenhos do mesmo órgão ao mesmo fornecedor em 30 dias, cada um entre R$ 5 mil e R$ 60 mil, somando R$ 100 mil ou mais empenhados — compra recorrente pode explicar",
   "a10": "empresa aberta há 12 meses ou menos na data do primeiro empenho do órgão, com R$ 100 mil ou mais pagos no ano — só entre os CNPJs já consultados na Receita Federal",
   "a12": "descrição do empenho cita aditivo e percentual de 25% ou mais — percentual citado no texto, não conferido no contrato original",
-  "a11": "sócio de empresa de natureza empresarial que recebeu R$ 50 mil ou mais pagos de um órgão do interior no ano e é servidor estadual ativo, confirmado por nome e 6 dígitos do CPF (folha do Estado × Receita Federal); nome publicado só neste bloco, por decisão do dono em 15/12/2026, sem CPF. Servidor municipal e doador de campanha municipal ficam não verificados até a coleta nominal e a de doadores do interior fecharem — homônimo sem confirmação não é caso"
+  "a11": "sócio de empresa de natureza empresarial que recebeu R$ 50 mil ou mais pagos de um órgão do interior no ano e é servidor estadual ativo, confirmado por nome e 6 dígitos do CPF (folha do Estado × Receita Federal); sem nome, cargo ou CPF do servidor (decisão do dono de 16/12/2026: o nome publicado em 15/12/2026 foi retirado). Servidor municipal e doador de campanha municipal ficam não verificados até a coleta nominal e a de doadores do interior fecharem — homônimo sem confirmação não é caso"
  },
  "a1": {
   "total": 2050,
@@ -688,9 +688,29 @@
   ]
  },
  "a3camara": {
-  "total": 248,
-  "valor": 34414772.83,
+  "total": 257,
+  "valor": 42639126.34,
   "itens": [
+   {
+    "cidade": "Três Lagoas",
+    "slug": "tres-lagoas",
+    "modalidade": "Inexigibilidade",
+    "objeto": "REFERENTE AO PROC 43/2024 - INEX 17/2024 - CREDENCIAMENTO 01/2024 - contratação de empresa especializada na prestação de serviços de administração, gerenciamento, emissão e fornecimento de vale alimentação, na forma de c",
+    "valor": 3929400.0,
+    "valorTipo": "homologado",
+    "publicacao": "2026-10-19",
+    "link": "https://pncp.gov.br/app/editais/15410145000138/2026/55"
+   },
+   {
+    "cidade": "Três Lagoas",
+    "slug": "tres-lagoas",
+    "modalidade": "Inexigibilidade",
+    "objeto": "Contratação de empresa especializada na prestação de serviços de administração, gerenciamento, emissão e fornecimento de vale alimentação, na forma de cartões de chip e magnéticos, para aquisição em estabelecimentos come",
+    "valor": 3590400.0,
+    "valorTipo": "homologado",
+    "publicacao": "2025-10-22",
+    "link": "https://pncp.gov.br/app/editais/15410145000138/2025/58"
+   },
    {
     "cidade": "Cassilândia",
     "slug": "cassilandia",
@@ -780,6 +800,16 @@
     "valorTipo": "homologado",
     "publicacao": "2026-12-04",
     "link": "https://pncp.gov.br/app/editais/05443531000172/2026/52"
+   },
+   {
+    "cidade": "Três Lagoas",
+    "slug": "tres-lagoas",
+    "modalidade": "Inexigibilidade",
+    "objeto": "Contratação de serviços técnicos especializados de consultoria jurídica, caracterizados pela natureza singular do objeto e pela notória especialização do contratado, destinados à elaboração, revisão, adequação e implemen",
+    "valor": 360000.0,
+    "valorTipo": "homologado",
+    "publicacao": "2026-09-04",
+    "link": "https://pncp.gov.br/app/editais/15410145000138/2026/45"
    },
    {
     "cidade": "Brasilândia",
@@ -1260,43 +1290,13 @@
     "valorTipo": "estimado",
     "publicacao": "2025-04-10",
     "link": "https://pncp.gov.br/app/editais/15380447000100/2025/6"
-   },
-   {
-    "cidade": "Bela Vista",
-    "slug": "bela-vista",
-    "modalidade": "Inexigibilidade",
-    "objeto": "Serviços de Consultoria técnica especializada em contabilidade pública com transmissão de conhecimentos via treinamentos aos servidores envolvidos em cada setor ligado ao objeto da presente contratação. Os serviços serão",
-    "valor": 192000.0,
-    "valorTipo": "estimado",
-    "publicacao": "2025-06-27",
-    "link": "https://pncp.gov.br/app/editais/15380447000100/2025/9"
-   },
-   {
-    "cidade": "Bonito",
-    "slug": "bonito",
-    "modalidade": "Inexigibilidade",
-    "objeto": "Contratação de empresa para a prestação de serviços técnicos especializados consultoria em gestão de compras, licitações e contratos,",
-    "valor": 192000.0,
-    "valorTipo": "homologado",
-    "publicacao": "2026-03-17",
-    "link": "https://pncp.gov.br/app/editais/01952787000154/2026/4"
-   },
-   {
-    "cidade": "Ladário",
-    "slug": "ladario",
-    "modalidade": "Inexigibilidade",
-    "objeto": "Contratação de empresa especializada em assessoria e consultoria jurídica especializada em direito público para a prestação de serviços técnicos no patrocínio de causas administrativas, judiciais de segunda instância nas",
-    "valor": 184680.0,
-    "valorTipo": "estimado",
-    "publicacao": "2025-05-14",
-    "link": "https://pncp.gov.br/app/editais/02017960000190/2025/2"
    }
   ]
  },
  "a3prefeitura": {
   "orgaos": 64,
   "empenhos": 8113,
-  "pago": 271802428.84,
+  "pago": 271821251.31,
   "itens": [
    {
     "cidade": "Três Lagoas",
@@ -1524,7 +1524,7 @@
     "cidade": "Itaquiraí",
     "slug": "itaquirai",
     "empenhos": 31,
-    "pago": 1297763.46
+    "pago": 1316585.93
    },
    {
     "cidade": "Aral Moreira",
@@ -2506,16 +2506,6 @@
     "percentual": 30.6
    },
    {
-    "ente": "prefeitura",
-    "cidade": "Anaurilândia",
-    "slug": "anaurilandia",
-    "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
-    "cnpj": "09179444000100",
-    "pago": 9672899.11,
-    "totalRecorte": 32068475.68,
-    "percentual": 30.2
-   },
-   {
     "ente": "camara",
     "cidade": "Cassilândia",
     "slug": "cassilandia",
@@ -2524,6 +2514,16 @@
     "pago": 324512.29,
     "totalRecorte": 1075154.68,
     "percentual": 30.2
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Anaurilândia",
+    "slug": "anaurilandia",
+    "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
+    "cnpj": "09179444000100",
+    "pago": 9776891.46,
+    "totalRecorte": 32477921.51,
+    "percentual": 30.1
    },
    {
     "ente": "camara",
@@ -4919,7 +4919,7 @@
   ]
  },
  "a2": {
-  "total": 342,
+  "total": 341,
   "itens": [
    {
     "ente": "prefeitura",
@@ -6072,7 +6072,7 @@
  },
  "a8": {
   "total": 714,
-  "valor": 171520395.18,
+  "valor": 171671624.09,
   "itens": [
    {
     "ente": "prefeitura",
@@ -6889,10 +6889,7 @@
     "cnpj": "40959590000107",
     "pago": 1606548.31,
     "empenhos": 11,
-    "socioServidor": "Gabriel Cardoso Espindola",
-    "cargoServidor": "Professor convocado - em sala",
-    "orgaoServidor": "SECRETARIA DE ESTADO DE EDUCACAO",
-    "qualificacao": "Sócio-Administrador",
+    "sinal": "sócio é servidor estadual ativo",
     "confirmacao": "confirmado por nome e 6 dígitos do CPF (folha do Estado × Receita Federal)"
    },
    {
@@ -6903,10 +6900,7 @@
     "cnpj": "34249964000190",
     "pago": 682950.98,
     "empenhos": 143,
-    "socioServidor": "Simone Franco Ricardo",
-    "cargoServidor": "Agente de ações de trabalho",
-    "orgaoServidor": "FUNDACAO DO TRABALHO DE MATO GROSSO DO SUL",
-    "qualificacao": "Sócio",
+    "sinal": "sócio é servidor estadual ativo",
     "confirmacao": "confirmado por nome e 6 dígitos do CPF (folha do Estado × Receita Federal)"
    },
    {
@@ -6917,10 +6911,7 @@
     "cnpj": "34249964000190",
     "pago": 414645.41,
     "empenhos": 58,
-    "socioServidor": "Simone Franco Ricardo",
-    "cargoServidor": "Agente de ações de trabalho",
-    "orgaoServidor": "FUNDACAO DO TRABALHO DE MATO GROSSO DO SUL",
-    "qualificacao": "Sócio",
+    "sinal": "sócio é servidor estadual ativo",
     "confirmacao": "confirmado por nome e 6 dígitos do CPF (folha do Estado × Receita Federal)"
    },
    {
@@ -6931,10 +6922,7 @@
     "cnpj": "34249964000190",
     "pago": 260513.92,
     "empenhos": 28,
-    "socioServidor": "Simone Franco Ricardo",
-    "cargoServidor": "Agente de ações de trabalho",
-    "orgaoServidor": "FUNDACAO DO TRABALHO DE MATO GROSSO DO SUL",
-    "qualificacao": "Sócio",
+    "sinal": "sócio é servidor estadual ativo",
     "confirmacao": "confirmado por nome e 6 dígitos do CPF (folha do Estado × Receita Federal)"
    },
    {
@@ -6945,10 +6933,7 @@
     "cnpj": "34249964000190",
     "pago": 181602.97,
     "empenhos": 52,
-    "socioServidor": "Simone Franco Ricardo",
-    "cargoServidor": "Agente de ações de trabalho",
-    "orgaoServidor": "FUNDACAO DO TRABALHO DE MATO GROSSO DO SUL",
-    "qualificacao": "Sócio",
+    "sinal": "sócio é servidor estadual ativo",
     "confirmacao": "confirmado por nome e 6 dígitos do CPF (folha do Estado × Receita Federal)"
    },
    {
@@ -6959,10 +6944,7 @@
     "cnpj": "13333277000188",
     "pago": 171000.0,
     "empenhos": 1,
-    "socioServidor": "Bruno Oliveira Pinheiro",
-    "cargoServidor": "Conselheiro",
-    "orgaoServidor": "SECRETARIA DE ESTADO DE FAZENDA",
-    "qualificacao": "Sócio sem Capital",
+    "sinal": "sócio é servidor estadual ativo",
     "confirmacao": "confirmado por nome e 6 dígitos do CPF (folha do Estado × Receita Federal)"
    },
    {
@@ -6973,10 +6955,7 @@
     "cnpj": "13333277000188",
     "pago": 160017.6,
     "empenhos": 4,
-    "socioServidor": "Bruno Oliveira Pinheiro",
-    "cargoServidor": "Conselheiro",
-    "orgaoServidor": "SECRETARIA DE ESTADO DE FAZENDA",
-    "qualificacao": "Sócio sem Capital",
+    "sinal": "sócio é servidor estadual ativo",
     "confirmacao": "confirmado por nome e 6 dígitos do CPF (folha do Estado × Receita Federal)"
    },
    {
@@ -6987,10 +6966,7 @@
     "cnpj": "49905554000127",
     "pago": 160000.0,
     "empenhos": 3,
-    "socioServidor": "Jordao Raphael Fujii Ramos",
-    "cargoServidor": "Médico residente",
-    "orgaoServidor": "FUNDACAO SERVICOS DE SAUDE DE MS",
-    "qualificacao": "Sócio",
+    "sinal": "sócio é servidor estadual ativo",
     "confirmacao": "confirmado por nome e 6 dígitos do CPF (folha do Estado × Receita Federal)"
    },
    {
@@ -7001,10 +6977,7 @@
     "cnpj": "13333277000188",
     "pago": 159040.0,
     "empenhos": 1,
-    "socioServidor": "Bruno Oliveira Pinheiro",
-    "cargoServidor": "Conselheiro",
-    "orgaoServidor": "SECRETARIA DE ESTADO DE FAZENDA",
-    "qualificacao": "Sócio sem Capital",
+    "sinal": "sócio é servidor estadual ativo",
     "confirmacao": "confirmado por nome e 6 dígitos do CPF (folha do Estado × Receita Federal)"
    },
    {
@@ -7015,10 +6988,7 @@
     "cnpj": "13333277000188",
     "pago": 148000.0,
     "empenhos": 2,
-    "socioServidor": "Bruno Oliveira Pinheiro",
-    "cargoServidor": "Conselheiro",
-    "orgaoServidor": "SECRETARIA DE ESTADO DE FAZENDA",
-    "qualificacao": "Sócio sem Capital",
+    "sinal": "sócio é servidor estadual ativo",
     "confirmacao": "confirmado por nome e 6 dígitos do CPF (folha do Estado × Receita Federal)"
    },
    {
@@ -7029,10 +6999,7 @@
     "cnpj": "40959590000107",
     "pago": 139595.23,
     "empenhos": 13,
-    "socioServidor": "Gabriel Cardoso Espindola",
-    "cargoServidor": "Professor convocado - em sala",
-    "orgaoServidor": "SECRETARIA DE ESTADO DE EDUCACAO",
-    "qualificacao": "Sócio-Administrador",
+    "sinal": "sócio é servidor estadual ativo",
     "confirmacao": "confirmado por nome e 6 dígitos do CPF (folha do Estado × Receita Federal)"
    },
    {
@@ -7043,10 +7010,7 @@
     "cnpj": "13333277000188",
     "pago": 125000.0,
     "empenhos": 1,
-    "socioServidor": "Bruno Oliveira Pinheiro",
-    "cargoServidor": "Conselheiro",
-    "orgaoServidor": "SECRETARIA DE ESTADO DE FAZENDA",
-    "qualificacao": "Sócio sem Capital",
+    "sinal": "sócio é servidor estadual ativo",
     "confirmacao": "confirmado por nome e 6 dígitos do CPF (folha do Estado × Receita Federal)"
    },
    {
@@ -7057,10 +7021,7 @@
     "cnpj": "13333277000188",
     "pago": 84000.0,
     "empenhos": 1,
-    "socioServidor": "Bruno Oliveira Pinheiro",
-    "cargoServidor": "Conselheiro",
-    "orgaoServidor": "SECRETARIA DE ESTADO DE FAZENDA",
-    "qualificacao": "Sócio sem Capital",
+    "sinal": "sócio é servidor estadual ativo",
     "confirmacao": "confirmado por nome e 6 dígitos do CPF (folha do Estado × Receita Federal)"
    },
    {
@@ -7071,10 +7032,7 @@
     "cnpj": "06353645000194",
     "pago": 60538.5,
     "empenhos": 4,
-    "socioServidor": "Andrea Paulino Da Silva",
-    "cargoServidor": "Professor",
-    "orgaoServidor": "SECRETARIA DE ESTADO DE EDUCACAO",
-    "qualificacao": "Sócio-Administrador",
+    "sinal": "sócio é servidor estadual ativo",
     "confirmacao": "confirmado por nome e 6 dígitos do CPF (folha do Estado × Receita Federal)"
    }
   ]
