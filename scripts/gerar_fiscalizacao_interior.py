@@ -328,7 +328,53 @@ def emendas():
                                      "descricao": desc[:200]})
     fundo = sum(p.get("valor") or 0 for p in d.get("pagamentosMS") or []
                 if "FUNDO" in (p.get("favorecido") or ""))
-    return {"ano": d.get("ano"), "totalMS": d.get("totalMS"),
+    # 16/12/2026 (decisão do dono, item 4): ponta pela fonte de recurso do
+    # empenho (principal e fundos) + consulta Betha de emendas + planos Pix
+    # do Transferegov, coletados em dados/emendas_ponta.json. Resumo aqui;
+    # registro a registro fica no arquivo de dados abertos.
+    ponta_nova = None
+    try:
+        pn = json.load(open(RAIZ / "dados/emendas_ponta.json"))
+        t, cob = pn.get("totais") or {}, pn.get("cobertura") or []
+        tg = pn.get("transferegovPix") or {}
+        ponta_nova = {
+            "geradoEm": pn.get("geradoEm"), "registros": t.get("registros"),
+            "empenhado": t.get("empenhado"), "pago": t.get("pago"),
+            "cidadesComRegistro": t.get("cidadesComRegistro"),
+            "comCodigoEmenda": t.get("comCodigoEmenda"),
+            "comAutorIdentificado": t.get("comAutorIdentificado"),
+            "emFundos": t.get("emFundos"), "porSistema": t.get("porSistema"),
+            "porTipo": t.get("porTipo"), "porCidade": (t.get("porCidade") or [])[:20],
+            "compativeisSemVinculo": t.get("compativeisSemVinculo"),
+            "cidadesOk": sum(1 for c in cob if c.get("status") == "ok"),
+            "cidadesTotal": len(cob),
+            "naoVerificadas": [{"cidade": c["cidade"], "sistema": c.get("sistema"),
+                                "motivo": c.get("motivo")} for c in cob if c.get("status") != "ok"],
+            "maioresRegistros": [{k: r.get(k) for k in
+                                  ("cidade", "entidade", "fornecedor", "tipoEmenda", "codigoEmenda",
+                                   "autor", "empenhado", "pago", "aviso")}
+                                 for r in (pn.get("registros") or [])[:20]],
+            "transferegovPix": {k: tg.get(k) for k in
+                                ("planos", "municipiosComPlano", "valorTotal", "empenhadoFederal",
+                                 "semPlanoTrabalho", "porSituacaoPlanoTrabalho", "nota")} if tg else None,
+            "maioresPlanosPix": [{k: x.get(k) for k in
+                                  ("cidade", "autor", "codigoEmenda", "objeto", "valorTotal",
+                                   "empenhadoFederal")}
+                                 | {"situacaoPlanoTrabalho":
+                                    (x.get("planoTrabalho") or {}).get("situacao")}
+                                 for x in (tg.get("lista") or [])[:15]],
+            "nota": "A ponta fecha onde a fonte declara o vínculo: complemento/fonte de recurso "
+                    "de emenda no empenho da prefeitura e dos fundos (fonte 706 é a Emenda Pix), "
+                    "código de 12 dígitos casado na CGU, consulta de execução de emendas do "
+                    "portal Betha com origem Federal e plano de ação/trabalho do Transferegov. "
+                    "Autor só pelo código da emenda ou pelo plano do Transferegov; nenhum vínculo "
+                    "por CNPJ ou nome sozinho. Empenho que só cita emenda na descrição, sem código "
+                    "nem fonte, é compatível e fica contado à parte. Cidade/sistema que não "
+                    "respondeu fica não verificado com o motivo. Registro a registro em "
+                    "dados/emendas_ponta.json (dados abertos)."}
+    except Exception:
+        ponta_nova = None
+    return {"ano": d.get("ano"), "totalMS": d.get("totalMS"), "pontaNova": ponta_nova,
             "porMunicipio": [{"cidade": m["municipio"], "total": m.get("total"),
                               "maiorAutor": (m.get("autores") or [{}])[0].get("autor")} for m in ms],
             "ponta": {"empenhosCitamEmenda": total_emp, "empenhado": round(total_val, 2),
@@ -337,11 +383,10 @@ def emendas():
                                     for c, v in por_cidade.most_common(20)],
                       "exemplosComCodigo": exemplos,
                       "pagoAFundos": round(fundo, 2)},
-            "nota": "Valor pago de emenda parlamentar por município, da base da CGU. A ponta só fecha onde o "
-                    "portal municipal cita a emenda na descrição do empenho — e com código da emenda em "
-                    "poucos casos. A maior parte do dinheiro vai para fundos municipais, cujos empenhos não "
-                    "estão na coleta da entidade principal: empresa executora e obra entregue ficam não "
-                    "verificado nesses casos, com o motivo. Empenho que cita emenda sem código é "
+            "nota": "Valor pago de emenda parlamentar por município, da base da CGU. A ponta pela descrição "
+                    "do empenho da entidade principal fecha em poucos casos com código; a ponta pela fonte "
+                    "de recurso do empenho, incluindo os fundos municipais, está no bloco seguinte "
+                    "(coleta de 16/12/2026). Empenho que cita emenda sem código nem fonte de emenda é "
                     "compatível, não vínculo provado."}
 
 

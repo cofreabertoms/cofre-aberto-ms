@@ -208,6 +208,11 @@ jobs:
         continue-on-error: true
         run: python3 -u scripts/conferir_siconfi_municipios.py --prefeituras || echo "⚠️ conferência SICONFI das prefeituras não terminou — vale a anterior"
 
+      - name: Emenda federal até a ponta — fonte de recurso do empenho, fundos e planos Pix (decisão do dono de 16/12/2026, item 4)
+        timeout-minutes: 25
+        continue-on-error: true
+        run: python3 -u scripts/coletar_emendas_ponta.py || echo "⚠️ emendas_ponta não atualizada — arquivo anterior mantido"
+
       - name: Mascarar CPF antes de entregar os dados deste robô (LGPD — o artefato é baixável)
         run: python3 scripts/mascarar_cpf.py && python3 tests/test_cpf.py
 
@@ -219,6 +224,7 @@ jobs:
             dados/prefeituras/**
             dados/prefeituras_status.json
             dados/siconfi_conferencia_prefeituras.json
+            dados/emendas_ponta.json
           if-no-files-found: ignore
           retention-days: 1
 
