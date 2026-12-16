@@ -63,7 +63,12 @@ p{font-size:.93rem;color:var(--ink-soft);line-height:1.7;margin-bottom:12px;max-
 .bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;font-size:.82rem;color:var(--ink-soft)}
 .bar .t{height:6px;border-radius:3px;background:var(--surface-2);grid-column:1/-1;overflow:hidden}.bar .t i{display:block;height:100%;background:var(--amber);border-radius:3px}
 .bar b{color:var(--ink);font-weight:600;white-space:nowrap}
-.tabela-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+.tabela-wrap{overflow-x:auto;max-width:100%;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+/* tabela larga não pode comer coluna (foto do dono, 16/12/2026): detalhe longo da célula quebra
+   linha em vez de empurrar as colunas da direita para fora; valor continua inteiro */
+.tabela-wrap td{overflow-wrap:break-word}
+.tabela-wrap td small{white-space:normal;overflow-wrap:anywhere}
+.tabela-wrap th{white-space:normal}
 @media(max-width:640px){
 .tabela-wrap.cartoes-m{overflow:visible;border:0;background:none}
 .tabela-wrap.cartoes-m table,.tabela-wrap.cartoes-m tbody{display:block;width:100%}
@@ -121,7 +126,14 @@ table.lst td small{display:block;color:var(--ink-soft,#9aa3b2);font-size:.78rem}
 <p><b>Juliane Aparecida da Silva Rodrigues</b> (MDB) foi eleito(a) vereador(a) de
 <a href="/municipio/brasilandia/">Brasilândia</a> na eleição de 2024, segundo o TSE. É o resultado da eleição; quem assumiu
 depois (suplente) aparece na página da câmara.</p>
-<p><b>Subsídio:</b> não verificado — a folha publicada pela câmara não traz o subsídio deste vereador separado.</p>
+<p><b>Subsídio:</b> não verificado — a folha publicada pela câmara não traz o subsídio deste vereador separado.</p><h2 id="emendas-impositivas">Emendas impositivas municipais de 2026</h2>
+<p>JULIANE APARECIDA DA SILVA RODRIGUES tem 11 emendas impositivas registradas em Brasilândia em 2026,
+somando <strong>R$ 160.000,00</strong> nos itens com valor localizado (11 de 11),
+sendo R$ 95.000,00 para a saúde pela classificação da fonte. Item sem valor/entidade localizado e o
+pago que não fecha por termo ou empenho identificado ficam <strong>não verificados</strong>, com o motivo
+na página de cobertura. Veja todas em <a href="/emendas-vereadores-interior/">Emendas dos vereadores
+do interior</a>.</p>
+<div style='overflow-x:auto'><table><thead><tr><th>Nº</th><th>Entidade / texto da emenda</th><th>Área</th><th style='text-align:right'>Indicado</th><th>Pago</th></tr></thead><tbody><tr><td>2</td><td>AUBRAS - Associação dos Universitários de Brasilândia<br><small>Auxílio no pagamento das mensalidades</small></td><td>Assistência social e comunidade</td><td style='text-align:right'>R$ 18.000,00</td><td>não verificado</td></tr><tr><td>11</td><td>AUBRAS - Associação dos Universitários de Brasilândia<br><small>Auxílio no pagamento das mensalidades</small></td><td>Assistência social e comunidade</td><td style='text-align:right'>R$ 10.000,00</td><td>não verificado</td></tr><tr><td>30</td><td>Associação de Voluntários de Combate ao Câncer - AVCC<br><small>Pagamento da locação do imóvel de apoio em Jaú - AVCC</small></td><td>Saúde</td><td style='text-align:right'>R$ 30.000,00</td><td>não verificado</td></tr><tr><td>32</td><td>Secretaria Municipal de Saúde<br><small>Compra de óculos de grau para crianças e adolescentes da rede de ensino</small></td><td>Saúde</td><td style='text-align:right'>R$ 20.000,00</td><td>não verificado</td></tr><tr><td>40</td><td>Associação Beneficente Dr. Júlio Cesar Paulino Maia<br><small>Compra de cadeiras de descanso para os acompanhantes</small></td><td>Saúde</td><td style='text-align:right'>R$ 6.000,00</td><td>não verificado</td></tr><tr><td>44</td><td>Associação Projeto Givas de Apoio à Criança e ao Adolescente<br><small>Não especificada no relatório de origem.</small></td><td>Educação e assistência social</td><td style='text-align:right'>R$ 4.000,00</td><td>não verificado</td></tr><tr><td>56</td><td>Associação de Pais e Amigos dos Excepcionais - APAE<br><small>Folha de pagamento dos profissionais da área da saúde, psicólogo e fisioterapeuta</small></td><td>Saúde</td><td style='text-align:right'>R$ 39.000,00</td><td>não verificado</td></tr><tr><td>69</td><td>Associação de Pequenos Produtores Rurais do Reassentamento Pedra Bonita<br><small>Não especificada no relatório de origem.</small></td><td>Agricultura e desenvolvimento rural</td><td style='text-align:right'>R$ 4.000,00</td><td>não verificado</td></tr><tr><td>89</td><td>Associação de Produtores Agroecológicos de Subsistências Familiar do Reassentamento Santana e Santa Emília<br><small>Compra de mesas e cadeiras</small></td><td>Agricultura e desenvolvimento rural</td><td style='text-align:right'>R$ 4.000,00</td><td>não verificado</td></tr><tr><td>93</td><td>Associação de Artesão de Brasilândia - AARTEBRAS<br><small>Não especificada no relatório de origem.</small></td><td>Assistência social e comunidade</td><td style='text-align:right'>R$ 5.000,00</td><td>não verificado</td></tr><tr><td>112</td><td>Associação Recreativa Masters<br><small>Realização do Projeto Master do Futuro no Reassentamento Novo Porto João André</small></td><td>Agricultura e desenvolvimento rural</td><td style='text-align:right'>R$ 20.000,00</td><td>não verificado</td></tr></tbody></table></div>
 <p>Veja também: <a href="/camara-municipal/brasilandia/">Câmara de Brasilândia</a> ·
 <a href="/prefeitura-municipal/brasilandia/">Prefeitura de Brasilândia</a> ·
 <a href="/municipio/brasilandia/">Município de Brasilândia</a> ·

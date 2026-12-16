@@ -63,7 +63,12 @@ p{font-size:.93rem;color:var(--ink-soft);line-height:1.7;margin-bottom:12px;max-
 .bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;font-size:.82rem;color:var(--ink-soft)}
 .bar .t{height:6px;border-radius:3px;background:var(--surface-2);grid-column:1/-1;overflow:hidden}.bar .t i{display:block;height:100%;background:var(--amber);border-radius:3px}
 .bar b{color:var(--ink);font-weight:600;white-space:nowrap}
-.tabela-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+.tabela-wrap{overflow-x:auto;max-width:100%;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+/* tabela larga não pode comer coluna (foto do dono, 16/12/2026): detalhe longo da célula quebra
+   linha em vez de empurrar as colunas da direita para fora; valor continua inteiro */
+.tabela-wrap td{overflow-wrap:break-word}
+.tabela-wrap td small{white-space:normal;overflow-wrap:anywhere}
+.tabela-wrap th{white-space:normal}
 @media(max-width:640px){
 .tabela-wrap.cartoes-m{overflow:visible;border:0;background:none}
 .tabela-wrap.cartoes-m table,.tabela-wrap.cartoes-m tbody{display:block;width:100%}
@@ -121,7 +126,14 @@ table.lst td small{display:block;color:var(--ink-soft,#9aa3b2);font-size:.78rem}
 <p><b>José Orliflai Mendes</b> (PL) foi eleito(a) vereador(a) de
 <a href="/municipio/pedro-gomes/">Pedro Gomes</a> na eleição de 2024, segundo o TSE. É o resultado da eleição; quem assumiu
 depois (suplente) aparece na página da câmara.</p>
-<p><b>Subsídio:</b> R$ 6.954,92 brutos por mês (folha da câmara, Folha Mensal - Novembro).</p><p><b>Diárias em 2026:</b> R$ 22.781,40 em 6 diária(s), no portal da câmara.</p>
+<p><b>Subsídio:</b> R$ 6.954,92 brutos por mês (folha da câmara, Folha Mensal - Novembro).</p><p><b>Diárias em 2026:</b> R$ 22.781,40 em 6 diária(s), no portal da câmara.</p><h2 id="emendas-impositivas">Emendas impositivas municipais de 2026</h2>
+<p>JOSÉ ORLIFLAI MENDES tem 1 emendas impositivas registradas em Pedro Gomes em 2026,
+somando <strong>R$ 0,00</strong> nos itens com valor localizado (0 de 1),
+sendo R$ 0,00 para a saúde pela classificação da fonte. Item sem valor/entidade localizado e o
+pago que não fecha por termo ou empenho identificado ficam <strong>não verificados</strong>, com o motivo
+na página de cobertura. Veja todas em <a href="/emendas-vereadores-interior/">Emendas dos vereadores
+do interior</a>.</p>
+<div style='overflow-x:auto'><table><thead><tr><th>Nº</th><th>Entidade / texto da emenda</th><th>Área</th><th style='text-align:right'>Indicado</th><th>Pago</th></tr></thead><tbody><tr><td>003/2025</td><td>Sindicato Rural de Pedro Gomes<br><small>Arena completa para o Sindicato Rural de Pedro Gomes. Valor não informado na ata.</small></td><td>Esporte</td><td style='text-align:right'>não verificado</td><td>não verificado</td></tr></tbody></table></div>
 <p>Veja também: <a href="/camara-municipal/pedro-gomes/">Câmara de Pedro Gomes</a> ·
 <a href="/prefeitura-municipal/pedro-gomes/">Prefeitura de Pedro Gomes</a> ·
 <a href="/municipio/pedro-gomes/">Município de Pedro Gomes</a> ·
