@@ -58,6 +58,7 @@ CAMPOS_CONFERIDOS = {"shows": ("id", "valor"), "alugueis": ("id", "valor"),
                      "obras": ("numero", "processo") + OBRA_CAMPOS,
                      "emendas": ("emenda", "doc", "mes", "valor"),
                      "contratos-cg": ("registro", "inicio", "fim", "tipo", "valor", "situacao", "fornecedor", "objeto"),
+                     "prefeitura": ("data", "cnpj", "empenhado", "urlDetalhe"),
                      "entidades": ("cnpj", "abertura", "aberturaFilial", "municipio", "situacao")}
 
 
@@ -80,6 +81,9 @@ def registros_por_id(base):
         return {id_obra(x): x for x in J("obras.json").get("obras") or []}
     if base == "contratos-cg":
         return {id_contrato_cg(x): x for x in J("prefeitura_contratos.json").get("contratos") or []}
+    if base == "prefeitura":
+        return {(x.get("urlDetalhe") or "").split("/despesas/detalhe/")[-1]: x
+                for x in J("prefeitura.json").get("despesas") or [] if x.get("urlDetalhe")}
     if base == "emendas":
         return {f"{x['emenda']}|{_dig(x.get('doc')) or norm(x.get('favorecido'))}|{x['mes']}": x for x in J("emendas_municipios.json").get("pagamentosMS") or []}
     return None
@@ -297,25 +301,16 @@ def v_publicidade():
     # Prefeitura (SIG): empenho a empenho, valor empenhado
     pags = pb.get("pagamentosPrefeitura") or []
     sig, sig_erro = None, None
-    try:
-        sess = requests.Session()
-        sess.headers.update({"User-Agent": "Mozilla/5.0 (CofreAbertoMS; transparencia publica)"})
-        base = "https://sig-transparencia.campogrande.ms.gov.br/despesas/consulta"
-        r = sess.get(base, timeout=40)
-        r.raise_for_status()
-        m = re.search(r'name="_token" value="([^"]+)"', r.text)
-        if not m:
-            raise RuntimeError("token do formulário não encontrado")
-        r = sess.post(base, timeout=240, data={"_token": m.group(1), "page": "1", "orderColumn": "dataempenho", "orderDirection": "DESC", "download": "json",
-                                               "periodo-inicio": ini.isoformat(), "periodo-fim": _hoje_cg().isoformat(), "orgao": "", "fornecedor": "",
-                                               "cpf_cnpj": "", "categoria": "88"})
-        r.raise_for_status()
-        linhas = r.json()
-        if not isinstance(linhas, list):
-            raise RuntimeError("resposta não é lista")
-        sig = {f"{str(x.get('ano') or '').strip()}/{str(x.get('uge') or '').strip()}/{str(x.get('num') or '').strip()}": x for x in linhas}
-    except Exception as e:
-        sig_erro = type(e).__name__
+    for tentativa in range(2):  # 15/12/2026 (plano ICP, bloco 5): uma falha transitória do SIG não derruba a parte da Prefeitura
+        try:
+            linhas = _sig_exportacao_despesas(ini.year, categoria="88")
+            sig = {f"{str(x.get('ano') or '').strip()}/{str(x.get('uge') or '').strip()}/{str(x.get('num') or '').strip()}": x for x in linhas}
+            sig_erro = None
+            break
+        except Exception as e:
+            sig_erro = type(e).__name__
+            if tentativa == 0:
+                time.sleep(10)
     for p_ in pags:
         k = (p_.get("urlDetalhe") or "").split("/despesas/detalhe/")[-1]
         x = (sig or {}).get(k)
@@ -1600,11 +1595,24 @@ def v_judiciario():
     d = get(f"https://api.dadosjusbr.org/v2/dados/tjms/{int(a)}/{int(m)}")
     s = ((d or {}).get("sumarios") or {}).get("membros_ativos") or {}
     q, base = s.get("quantidade"), (s.get("remuneracao_base") or {}).get("total")
+    # 15/12/2026 (plano ICP, bloco 4): mais campos do sumário do DadosJusBr (descontos, líquido+diárias e
+    # diárias). TRT24: o DadosJusBr não tinha o mês publicado no site (10/2026) na conferência de 15/12;
+    # TRE-MS: sem órgão no DadosJusBr — os dois ficam não conferidos, com o motivo, sem comparar mês trocado.
+    desc = (s.get("descontos") or {}).get("total")
+    rem = (s.get("remuneracoes") or {}).get("total")
+    dia = ((s.get("resumo_rubricas") or {}).get("diarias"))
+    soma = lambda k: round(sum(x.get(k) or 0 for x in ms), 2)
     itens = [("magistrados ativos", float(sum(1 for x in ms if x.get("situacao") == "ATIVO")), None if q is None else float(q), 0),
-             ("soma do subsídio", round(sum(x.get("subsidio") or 0 for x in ms), 2), None if base is None else round(base, 2))]
-    return resultado(itens, f"DadosJusBr (contracheques do TJMS enviados ao CNJ, {t.get('mesReferencia')}): nº de magistrados ativos e soma do subsídio",
-                     "https://dadosjusbr.org/", granularidade="total", unidade="folha do mês (quantidade e subsídio)", unidades_base=2,
-                     registros_base=len(ms), selecao="o mês publicado no site (TJMS; TRT24 e TRE-MS não conferidos)")
+             ("soma do subsídio", soma("subsidio"), None if base is None else round(base, 2)),
+             ("soma dos descontos", soma("totalDescontos"), None if desc is None else round(desc, 2)),
+             ("soma do líquido + diárias", round(soma("remuneracaoLiquida") + soma("diarias"), 2),
+              None if rem is None else round(rem, 2)),
+             ("soma das diárias", soma("diarias"), None if dia is None else round(dia, 2))]
+    return resultado(itens, f"DadosJusBr (contracheques do TJMS enviados ao CNJ, {t.get('mesReferencia')}): nº de magistrados "
+                            "ativos, soma do subsídio, dos descontos, do líquido+diárias e das diárias. TRT24 e TRE-MS "
+                            "não conferidos: o DadosJusBr não publica o mês/órgão do site (não verificado)",
+                     "https://dadosjusbr.org/", granularidade="total", unidade="folha do mês (quantidade e somas)", unidades_base=5,
+                     registros_base=len(ms), selecao="o mês publicado no site (TJMS; TRT24 e TRE-MS não conferidos, motivo no método)")
 
 
 RECONSULTAR = DADOS / "cnpj_reconsultar.json"
@@ -1808,12 +1816,228 @@ def v_pncp_portal(ente):
     return res
 
 
+def v_stf():
+    """15/12/2026 (plano ICP, bloco 2): STF sai do teto de teste interno. Reconsulta, por caminho próprio:
+    (1) contracheques do último mês publicado no DadosJusBr, ministro a ministro (base, outras verbas,
+    descontos e líquido); (2) despesa com pessoal do último quadrimestre no RGF do SICONFI (bruta e DTP).
+    Mesmas fontes da coleta — confirma a leitura, não é fonte independente. Diárias/contratos do portal do
+    STF não entram na base (portal recusa acesso de fora do Brasil) e ficam fora da conferência."""
+    d = J("stf.json")
+    ult = ((d.get("remuneracao") or {}).get("ultimoMes") or {})
+    mes, ministros = ult.get("mes") or "", ult.get("ministros") or []
+    itens = []
+    fonte = None
+    if mes and ministros:
+        try:
+            import coletar_stf as cs
+            ano, m = (int(x) for x in mes.split("-"))
+            fonte = cs.mes_stf(ano, m)
+        except Exception:
+            fonte = None
+    por_nome = {norm(p.get("nome")): p for p in (fonte or {}).get("ministros") or []}
+    for p in ministros:
+        f = por_nome.get(norm(p.get("nome")))
+        for campo in ("base", "outras", "descontos", "liquido"):
+            itens.append((f"{p.get('nome')} · {campo} {mes}", round(p.get(campo) or 0, 2),
+                          round(f[campo], 2) if f else None))
+    pessoal = d.get("pessoal") or {}
+    serie = pessoal.get("serie") or []
+    if serie:
+        s = serie[-1]
+        ano, q = int(s["ano"]), int(s["quadrimestre"])
+        rows, off = [], 0
+        while True:
+            j = get("https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf",
+                    {"an_exercicio": ano, "in_periodicidade": "Q", "nr_periodo": q,
+                     "co_tipo_demonstrativo": "RGF", "no_anexo": "RGF-Anexo 01", "co_esfera": "U",
+                     "co_poder": "J", "id_ente": 1, "offset": off}, tent=2, timeout=120)
+            if j is None:
+                break
+            rows += j.get("items") or []
+            if not j.get("hasMore"):
+                break
+            off += len(j.get("items") or [])
+        contas = {"DespesaComPessoalBruta": "bruta", "DespesaComPessoalTotal": "dtp"}
+        achado = {}
+        for x in rows:
+            if x.get("instituicao") != "Supremo Tribunal Federal" or x.get("cod_conta") not in contas:
+                continue
+            col = str(x.get("coluna") or "").upper()
+            if col.startswith("TOTAL (ÚLTIMOS 12 MESES)") or (x["cod_conta"] == "DespesaComPessoalTotal" and col == "VALOR"):
+                achado[contas[x["cod_conta"]]] = round(float(x.get("valor") or 0), 2)
+        for campo in ("bruta", "dtp"):
+            if s.get(campo) is not None:
+                itens.append((f"pessoal STF · {campo} {s.get('periodo')}", round(s[campo], 2), achado.get(campo)))
+    res = resultado(itens, f"DadosJusBr (contracheques do STF, {mes}, ministro a ministro: base, outras verbas, "
+                           "descontos e líquido) e SICONFI RGF-Anexo 01 (despesa com pessoal do último quadrimestre)",
+                    "https://dadosjusbr.org/", granularidade="unidade", unidade="ministro-mês e quadrimestre de pessoal",
+                    unidades_base=len(ministros) + (1 if serie else 0), registros_base=len(ministros) + (1 if serie else 0),
+                    selecao="último mês de contracheque publicado e último quadrimestre do RGF")
+    res["independencia"] = "reconsulta nas mesmas fontes da coleta (DadosJusBr e SICONFI) — confirma a leitura, não é fonte independente"
+    return res
+
+
+def _sig_exportacao_despesas(ano, categoria=""):
+    """Exportação JSON da consulta de despesas do SIG (caminho próprio do conferidor, como em v_publicidade)."""
+    sess = requests.Session()
+    sess.headers.update({"User-Agent": "Mozilla/5.0 (CofreAbertoMS; transparencia publica)"})
+    base = "https://sig-transparencia.campogrande.ms.gov.br/despesas/consulta"
+    r = sess.get(base, timeout=40)
+    r.raise_for_status()
+    m = re.search(r'name="_token" value="([^"]+)"', r.text)
+    if not m:
+        raise RuntimeError("token do formulário não encontrado")
+    fim = _hoje_cg() if ano == _hoje_cg().year else date(ano, 12, 31)
+    r = sess.post(base, timeout=240, data={"_token": m.group(1), "page": "1", "orderColumn": "dataempenho",
+                                           "orderDirection": "DESC", "download": "json",
+                                           "periodo-inicio": f"{ano}-01-01", "periodo-fim": fim.isoformat(),
+                                           "orgao": "", "fornecedor": "", "cpf_cnpj": "", "categoria": categoria})
+    r.raise_for_status()
+    linhas = r.json()
+    if not isinstance(linhas, list) or not linhas:
+        raise RuntimeError("exportação vazia")
+    return linhas
+
+
+def _num_sig(v):
+    if isinstance(v, (int, float)):
+        return float(v)
+    t = str(v or "0").replace("R$", "").strip()
+    if "," in t:
+        t = t.replace(".", "").replace(",", ".")
+    try:
+        return float(t or 0)
+    except ValueError:
+        return 0.0
+
+
+def id_empenho_cg(x):
+    return (x.get("urlDetalhe") or "").split("/despesas/detalhe/")[-1]
+
+
+def v_prefeitura_cg():
+    """15/12/2026 (plano ICP, bloco 2): Prefeitura CG sai do teto de teste interno. Reexporta as despesas do
+    ano no SIG-Transparência e compara empenho a empenho (ano/UGE/número): valor empenhado, CNPJ do
+    fornecedor e data do empenho. O valor PAGO não é conferido aqui: a exportação do SIG congelou os pagos
+    em 02/10/2026 e o site lê o pago na página de cada empenho — comparar com a exportação congelada
+    marcaria divergência onde a fonte é que parou (não verificado, motivo declarado). Mesma fonte da coleta."""
+    d = J("prefeitura.json")
+    desps = d.get("despesas") or []
+    ano = int(d.get("ano") or _hoje_cg().year)
+    linhas, erro_sig = None, None
+    for tentativa in range(2):  # falha transitória do SIG não derruba a conferência (bloco 5)
+        try:
+            linhas = _sig_exportacao_despesas(ano)
+            break
+        except Exception as e:
+            erro_sig = e
+            if tentativa == 0:
+                time.sleep(10)
+    if linhas is None:
+        e = erro_sig
+        r = resultado([(id_empenho_cg(x), 100.0, None) for x in desps[:1]], "SIG-Transparência (despesas)",
+                      "https://sig-transparencia.campogrande.ms.gov.br/despesas/consulta")
+        r["fonteInacessivel"] = ["SIG-Transparência da Prefeitura de Campo Grande"]
+        r["nota"] = f"fonte inacessível a partir do robô ({type(e).__name__})"
+        return r
+    fonte = {}
+    for x in linhas:
+        k = f"{str(x.get('ano') or '').strip()}/{str(x.get('uge') or '').strip()}/{str(x.get('num') or '').strip()}"
+        fonte.setdefault(k, []).append(x)
+    itens, ruins, nao = [], set(), 0
+    for x in desps:
+        k = id_empenho_cg(x)
+        fs = fonte.get(k) or []
+        if not fs:
+            nao += 1
+            itens.append((f"{k} · empenhado", 100.0, None))
+            continue
+        f = next((y for y in fs if abs(_num_sig(y.get("total_empenhado")) - (x.get("empenhado") or 0)) <= 1), fs[0])
+        checks = {"empenhado": abs(_num_sig(f.get("total_empenhado")) - (x.get("empenhado") or 0)) <= 1,
+                  "cnpj": _dig(f.get("cpf_cnpj")) == _dig(x.get("cnpj")) or not _dig(x.get("cnpj")),
+                  "data": str(f.get("dataempenho") or "")[:10] in (x.get("data") or "",)
+                          or (lambda t: f"{t[6:]}-{t[3:5]}-{t[:2]}" if len(t) == 10 and t[2] == "/" else t)(
+                              str(f.get("dataempenho") or "")[:10]) == (x.get("data") or "")}
+        for campo, ok in checks.items():
+            itens.append((f"{k} · {campo}", 100.0, 100.0 if ok else 0.0))
+            if not ok:
+                ruins.add(k)
+    res = resultado(itens, "SIG-Transparência da Prefeitura (reexportação das despesas do ano): empenho a empenho — "
+                           "valor empenhado, CNPJ do fornecedor e data (100 = igual, 0 = diferente). Valor pago não "
+                           "conferido: a exportação congelou os pagos em 02/10/2026 (não verificado)",
+                    "https://sig-transparencia.campogrande.ms.gov.br/despesas/consulta", granularidade="registro",
+                    unidade="empenho", unidades_base=len(desps), registros_base=len(desps),
+                    selecao="todos os empenhos publicados (reexportação total: uma consulta)")
+    if res["resultado"] in ("confere", "diverge"):
+        ids = sorted({str(i[0]).split(" · ")[0] for i in itens if i[2] is not None})
+        res.update({"unidadesConferidas": len(ids), "idsConferidos": ids, "registrosAbrangidos": len(ids)})
+        com_hashes(res, "prefeitura", set(ids) - ruins)
+        res["registrosConferidosUmAUm"], res["registrosPorTotais"] = len(set(ids) - ruins), 0
+    if nao:
+        res["naoAchadosNaFonte"] = nao
+    res["independencia"] = "reconsulta na mesma fonte (SIG-Transparência da Prefeitura) — confirma a leitura, não é fonte independente"
+    return res
+
+
+def v_camara_cg():
+    """15/12/2026 (plano ICP, bloco 2): Câmara CG — a folha dos gabinetes é reconsultada no Fiorilli da Câmara
+    (VersaoJson/Pessoal) e comparada gabinete a gabinete (nº de servidores e gasto mensal). As notas da
+    verba indenizatória NÃO entram: a fonte publica PDF digitalizado e a leitura é OCR do próprio robô —
+    reconferir seria reler o mesmo OCR, não conferência independente (não verificado, motivo declarado;
+    a divergência declarado × lido segue visível nas páginas). Mesma fonte da coleta."""
+    import coletar_verba_camara_cg as cv
+    d = J("camara_municipal.json")
+    vers = d.get("vereadores") or []
+    try:
+        registros, mes, ano = cv.baixar_folha_servidores()
+    except Exception:
+        registros = None
+    if not registros:
+        r = resultado([(v.get("nome"), 100.0, None) for v in vers[:1]], "Fiorilli da Câmara CG (folha)",
+                      cv.BASE_URL)
+        r["fonteInacessivel"] = ["portal Fiorilli da Câmara de Campo Grande"]
+        r["nota"] = "fonte inacessível a partir do robô"
+        return r
+    chaves = list(registros[0].keys())
+    campo_lot = next((c for c in chaves if any(x in c.upper() for x in ("LOTA", "SETOR", "LOCAL", "DEPARTAMENTO", "SECRETARIA"))), None)
+    campo_val = next((c for c in chaves if "PROVENTO" in c.upper()), None) or next((c for c in chaves if "BRUTO" in c.upper()), None)
+    norm_lot = lambda t: re.sub(r"[^A-Z0-9 ]", "", cv._sem_acento(t)).strip()
+    por_lotacao = {norm_lot(v["nome"]): v["nome"] for v in vers}
+    gab = {}
+    for reg in registros:
+        if cv._sem_acento(reg.get("CARGO")).startswith("VEREADOR"):
+            continue
+        nome = por_lotacao.get(norm_lot(reg.get(campo_lot)))
+        if not nome:
+            continue
+        g = gab.setdefault(nome, {"n": 0, "total": 0.0})
+        g["n"] += 1
+        g["total"] += cv._valor_fiorilli(reg.get(campo_val))
+    itens = []
+    for v in vers:
+        g = gab.get(v["nome"])
+        gab_site = v.get("gabinete") or {}
+        itens.append((f"{v['nome']} · servidores", float(gab_site.get("numFuncionarios") or 0),
+                      float(g["n"]) if g else None, 0))
+        itens.append((f"{v['nome']} · gasto mensal", round(gab_site.get("gastoPessoalMensal") or 0, 2),
+                      round(g["total"], 2) if g else None))
+    res = resultado(itens, f"Fiorilli da Câmara CG (folha {mes:02d}/{ano} reconsultada): gabinete a gabinete — "
+                           "nº de servidores e gasto mensal. Notas da verba (PDF/OCR) não conferidas: a fonte não "
+                           "publica dado estruturado (não verificado)",
+                    cv.BASE_URL, granularidade="unidade", unidade="gabinete",
+                    unidades_base=len(vers), registros_base=len(vers),
+                    selecao="todos os gabinetes (folha do mês de referência)")
+    res["independencia"] = "reconsulta na mesma fonte (Fiorilli da Câmara CG) — confirma a leitura, não é fonte independente"
+    return res
+
+
 CONFERENCIAS = (("governo-ms", lambda: v_governo()), ("deputados-estaduais", lambda: v_alems()), ("senadores", lambda: v_senado()),
                 ("deputados", lambda: v_camara()), ("arrecadacao", lambda: v_siconfi()), ("supersalarios", lambda: v_tjms()),
                 ("shows", lambda: v_pncp("shows.json", "shows", "contratações de show", "shows", n=150)),  # 1.053 no PNCP não cabem num dia: amostra + janela de 30 dias
                 ("votacoes", lambda: v_votacoes()), ("producao", lambda: v_producao()), ("judiciario", lambda: v_judiciario()),
                 ("entidades", lambda: v_entidades()), ("camada-basica", lambda: v_camada_basica()), ("prefeituras-ms", lambda: v_pncp_portal("prefeitura")), ("camaras-ms", lambda: v_pncp_portal("camara")), ("obras", lambda: v_obras()), ("publicidade", lambda: v_publicidade()), ("eleicoes", lambda: v_eleicoes()), ("emendas", lambda: v_emendas()), ("contratos-cg", lambda: v_contratos_cg()),
                 # por último: o PNCP limita as consultas (429) e as esperas podem consumir o prazo do passo
+                ("stf", lambda: v_stf()), ("prefeitura", lambda: v_prefeitura_cg()), ("camara", lambda: v_camara_cg()),
                 ("alugueis", lambda: v_pncp("alugueis.json", None, "contratações de aluguel", "alugueis", n=50)))  # 208 inteiras levam ~9 min: amostra + janela de 30 dias
 
 
@@ -1850,6 +2074,7 @@ def janela_coleta(agora_utc=None):
 # sem tirar tempo das outras. Os tetos vêm do tempo típico de cada base (coletas de 24 e 25/11) com folga; o que uma
 # base não usa fica para as seguintes, mas nenhuma passa do próprio teto. Bases fora da lista: TETO_PADRAO_SEG.
 TETO_BASE_SEG = {"shows": 840, "alugueis": 300, "emendas": 300, "supersalarios": 180, "entidades": 150, "deputados": 150,
+                 "prefeitura": 300, "stf": 180, "camara": 180,
                  "votacoes": 90, "obras": 90}
 TETO_PADRAO_SEG = 60
 # 05/12/2026: Shows e Aluguéis (PNCP) saíram do passo principal — 3 coletas seguidas (02 a 04/12) estouraram os 840 s e
