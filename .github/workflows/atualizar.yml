@@ -421,7 +421,7 @@ jobs:
     needs: [decidir]
     if: needs.decidir.outputs.coletar != 'false'
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60   # 16/12/2026: +15 para caber o passo de preços religado (10 min) sem estourar o job
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -449,10 +449,12 @@ jobs:
         continue-on-error: true
         run: python3 -u scripts/coletar_pca_ms.py --minutos 10 || echo "⚠️ coletar_pca_ms.py falhou — dados anteriores mantidos"
 
-      # Preços pagos desligado a pedido — para voltar, descomente:
-      # - name: Preço unitário pago pelo mesmo item em órgãos de MS (PNCP)
-      #   timeout-minutes: 17
-      #   run: python3 -u scripts/coletar_precos.py || echo "⚠️ coletar_precos.py falhou — dados anteriores mantidos"
+      # 16/12/2026 (decisão do dono de 16/12/2026): preços religados, com limite adaptativo do PNCP e rodízio
+      # de meses; orçamento de 10 min para caber na janela do job (timeout do job subiu de 45 para 60).
+      - name: Preço unitário pago pelo mesmo item em órgãos de MS (PNCP, rodízio)
+        timeout-minutes: 12
+        continue-on-error: true
+        run: python3 -u scripts/coletar_precos.py --minutos 10 || echo "⚠️ coletar_precos.py falhou — dados anteriores mantidos"
 
       - name: Abrir o cofre dos dígitos de CPF (só em memória nos cruzamentos; nunca em arquivo público)
         env:

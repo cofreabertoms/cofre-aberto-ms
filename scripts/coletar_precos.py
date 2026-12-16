@@ -17,6 +17,12 @@ Preço por unidade comparável: o valor unitário homologado, convertido para kg
 (ex.: café 500 g → preço × 2). Itens sem unidade clara ficam de fora.
 
 Gera dados/precos.json; cache em dados/precos_cache.json.
+
+16/12/2026 (decisão do dono de 16/12/2026): coleta religada depois de desligada a pedido (base parada em
+17/11/2026). Passa pelo limite adaptativo do PNCP (scripts/pncp_limite.py: pausa global pós-429, Retry-After
+respeitado) e pelo rodízio de meses (scripts/pncp_meses.py: mês atual e anterior todo dia, meses fechados pela
+leitura completa mais antiga; mês não lido por inteiro fica declarado em precos.json, nunca como completo).
+Uso: python3 scripts/coletar_precos.py [--minutos N] [--so-saida]
 """
 
 import sys as _sys_cg, pathlib as _pl_cg  # noqa: E401
@@ -28,6 +34,10 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 
 import requests
+
+import mascarar_cpf  # noqa: E402
+import pncp_limite as pl  # noqa: E402  (limite adaptativo de consultas simultâneas ao PNCP)
+import pncp_meses as pm  # noqa: E402  (rodízio dos meses lidos)
 
 DADOS = Path(__file__).parent.parent / "dados"
 SAIDA, CACHE = DADOS / "precos.json", DADOS / "precos_cache.json"
@@ -151,33 +161,65 @@ def papel_resma(desc, unid, preco):
 
 
 def get(url, params=None, tent=4):
+    """JSON do PNCP ou None. Passa pelo limite adaptativo (pncp_limite); 429 espera o Retry-After (ou 30–60 s)."""
     for t in range(tent):
         if time.monotonic() - T0 > LIMITE + 60:
             return None
+        espera = 2 * (t + 1)
         try:
-            r = requests.get(url, params=params, headers=H, timeout=60)
+            r = pl.requisitar(url, params=params, headers=H, timeout=60)
             if r.status_code == 200:
                 return r.json()
             if r.status_code in (204, 404):
                 return None
+            if r.status_code == 429:
+                espera = pl.espera_429(r)
         except (requests.RequestException, ValueError):
             pass
-        time.sleep(2 * (t + 1))
+        if t < tent - 1:
+            pl.esperar(espera)
     return None
 
 
-def listar(ini, fim, mod):
+def listar(ini, fim, mod, prazo):
+    """Compras de MS da modalidade publicadas no mês: (lista, completo, motivo). Só MS (uf=MS na consulta).
+    completo=False se alguma página não veio ou o prazo da listagem acabou — o mês entra no rodízio
+    (pncp_meses) e fica declarado, nunca como leitura completa."""
     out, p = [], 1
     while True:
-        d = get(f"{API}/consulta/v1/contratacoes/publicacao", {"dataInicial": ini.strftime("%Y%m%d"), "dataFinal": fim.strftime("%Y%m%d"),
-                                                               "codigoModalidadeContratacao": mod, "uf": "MS", "pagina": p, "tamanhoPagina": 50})
-        if not d:
-            break
+        if time.monotonic() > prazo:
+            return out, False, "tempo da listagem esgotado nesta coleta"
+        prm = {"dataInicial": ini.strftime("%Y%m%d"), "dataFinal": fim.strftime("%Y%m%d"),
+               "codigoModalidadeContratacao": mod, "uf": "MS", "pagina": p, "tamanhoPagina": 50}
+        d, motivo = None, None
+        for t in range(3):
+            if time.monotonic() > prazo:
+                return out, False, "tempo da listagem esgotado nesta coleta"
+            espera = 2 * (t + 1)
+            try:
+                r = pl.requisitar(f"{API}/consulta/v1/contratacoes/publicacao", params=prm, headers=H, timeout=60)
+                if r.status_code == 204:  # sem compra no período: resposta legítima e vazia
+                    return out, True, None
+                if r.status_code == 200:
+                    d = r.json()
+                    break
+                motivo = f"HTTP {r.status_code}"
+                if r.status_code == 429:
+                    espera = pl.espera_429(r)
+                elif r.status_code < 500:
+                    break
+            except requests.Timeout:
+                motivo = "timeout"
+            except (requests.RequestException, ValueError) as e:
+                motivo = type(e).__name__
+            if t < 2:
+                pl.esperar(espera)
+        if d is None:
+            return out, False, f"o PNCP não respondeu ({motivo})"
         out += d.get("data") or []
         if p >= (d.get("totalPaginas") or 1):
-            break
+            return out, True, None
         p += 1
-    return out
 
 
 def itens_da_compra(c):
@@ -208,29 +250,60 @@ def itens_da_compra(c):
                 f = papel_resma if k == "papelA4" else fn
                 pn = f(desc, unid, pu)
                 if pn:
+                    # fornecedor pessoa física: só "pessoa física", sem nome e sem CPF (16/12/2026)
+                    ni = re.sub(r"\D", "", r.get("niFornecedor") or "")
+                    nome = re.sub(r"\s{2,}", " ", re.sub(r"(?<!\d)\d{3}\.?\d{3}\.?\d{3}-?\d{2}(?!\d)", "",
+                                                          (r.get("nomeRazaoSocialFornecedor") or ""))).strip(" -")
+                    pj = len(ni) == 14 and not mascarar_cpf.cpf_do_valor(r.get("niFornecedor") or "", nome)
                     out.append({"produto": k, "descricao": (it.get("descricao") or "")[:160], "unidade": it.get("unidadeMedida"),
                                 "quantidade": r.get("quantidadeHomologada") or it.get("quantidade"), "preco": round(pu, 4), "precoUnidade": round(pn, 4),
-                                "fornecedor": (r.get("nomeRazaoSocialFornecedor") or "").strip(), "cnpjFornecedor": r.get("niFornecedor")})
+                                "fornecedor": nome if pj else "pessoa física", "cnpjFornecedor": ni if pj else None})
             break
     return out
 
 
 def main():
+    global LIMITE
+    if "--minutos" in sys.argv:
+        LIMITE = float(sys.argv[sys.argv.index("--minutos") + 1]) * 60
     try:
         cache = json.load(open(CACHE, encoding="utf-8"))
     except Exception:
         cache = {}
     if "--so-saida" in sys.argv:  # só remonta precos.json a partir do cache (sem consultar o PNCP)
-        return montar(cache)
-    meses, ini = [], date(ANO, 1, 1)
-    while ini <= HOJE:
-        fim = min(HOJE, date(ini.year + (ini.month == 12), ini.month % 12 + 1, 1) - timedelta(days=1))
-        meses.append((ini, fim))
-        ini = fim + timedelta(days=1)
-    lidos = []
+        try:
+            meses_ant = json.load(open(SAIDA, encoding="utf-8")).get("meses")
+        except Exception:
+            meses_ant = None
+        return montar(cache, meses_ant)
+    # rodízio de meses (pncp_meses): atual e anterior todo dia; fechados pela leitura completa mais antiga.
+    # A listagem tem no máximo metade do tempo — o resto é para ler os itens das compras novas (mais novas antes).
+    meses = pm.meses_do_ano(HOJE)
+    estado = cache.setdefault("_meses", {})
+    ordem = pm.ordem(meses, estado, HOJE)
+    print("  ordem de leitura: " + ", ".join(pm.chave(i) for i, _ in ordem))
+    prazo_lista = T0 + LIMITE / 2
+    lidos, incompletos, motivos = [], set(), {}
     with ThreadPoolExecutor(4) as ex:
-        for r in ex.map(lambda a: listar(*a), [(i, f, m) for i, f in meses for m in (6, 7, 8)]):
+        for (a, _b), (r, completo, motivo) in zip(
+                [m for m in ordem for _ in (6, 7, 8)],
+                ex.map(lambda x: listar(x[0], x[1], x[2], prazo_lista),
+                       [(i, f, m) for i, f in ordem for m in (6, 7, 8)])):
             lidos += r
+            if not completo:
+                incompletos.add(pm.chave(a))
+                motivos.setdefault(pm.chave(a), motivo)
+    sit = pm.atualizar(estado, {pm.chave(i) for i, _ in meses} - incompletos, motivos, meses, HOJE)
+    atrasados = sorted(m for m, x in sit.items() if x == "atrasado")
+    em_dia = sorted(m for m, x in sit.items() if x == "em_dia")
+    print(f"  PNCP: {len(lidos)} compras em MS em {ANO} lidas nesta coleta "
+          f"({len(meses) - len(incompletos)} de {len(meses)} meses completos)")
+    if em_dia:
+        print("ℹ️ preços: meses fechados fora da leitura de hoje, em dia no rodízio (última leitura completa há até 7 dias): "
+              + ", ".join(f"{m} (lido em {estado[m]['lidoEm']})" for m in em_dia))
+    if atrasados:
+        print(f"⚠️ preços: leitura incompleta de {', '.join(atrasados)} "
+              f"({'; '.join(sorted({motivos.get(m) or 'sem motivo' for m in atrasados}))}) — esses meses ficam com os dados já guardados")
     alvo = {}
     for x in lidos:
         o = x.get("orgaoEntidade") or {}
@@ -244,25 +317,32 @@ def main():
                    "objeto": (x.get("objetoCompra") or "")[:240],
                    "link": f"https://pncp.gov.br/app/editais/{o.get('cnpj')}/{x.get('anoCompra')}/{x.get('sequencialCompra')}"}
     pend = [c for k, c in alvo.items() if k not in cache] + [c for k, c in alvo.items() if k in cache and (cache[k].get("v") or 1) < VERSAO_CESTA]
-    print(f"  PNCP: {len(lidos)} compras em MS em {ANO}; {len(alvo)} com objeto da cesta; {len(pend)} para ler")
+    pend.sort(key=lambda c: c.get("data") or "", reverse=True)  # compras mais novas primeiro
+    print(f"  {len(alvo)} compras com objeto da cesta nesta leitura; {len(pend)} para ler os itens")
 
     def ler(c):
         return c, (itens_da_compra(c) if time.monotonic() - T0 < LIMITE else None)
 
+    lidas = 0
     with ThreadPoolExecutor(5) as ex:
         for c, its in ex.map(ler, pend):
             if its is not None:
                 cache[c["id"]] = {**c, "itens": its, "v": VERSAO_CESTA}
+                lidas += 1
+    print(f"  itens lidos de {lidas} de {len(pend)} compras")
+    # cobertura declarada: compras da cesta ainda sem leitura dos itens (rodízio diário, mais novas antes)
+    cache["_pendentes"] = {"quantidade": len(pend) - lidas, "em": HOJE.isoformat()}
     if time.monotonic() - T0 > LIMITE:
         print("  ⚠️ tempo esgotado — o que faltou fica para a próxima coleta")
+    print("  " + pl.resumo())
     CACHE.write_text(json.dumps(cache, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    montar(cache)
+    montar(cache, pm.resumo_publico(estado, sit))
 
 
-def montar(cache):
+def montar(cache, meses=None):
     produtos = {}
-    for c in cache.values():
-        if str(c.get("ano")) != str(ANO):
+    for chave, c in cache.items():
+        if chave.startswith("_") or str(c.get("ano")) != str(ANO):
             continue
         for it in c.get("itens") or []:
             k = it["produto"]
@@ -291,7 +371,11 @@ def montar(cache):
     saida.sort(key=lambda p: -p["compras"])
     SAIDA.write_text(json.dumps({"ano": ANO, "ultimaAtualizacao": _agora_local_cg().strftime("%Y-%m-%dT%H:%M:%S"),
                                  "fonte": "Portal Nacional de Contratações Públicas (PNCP) — itens e resultados homologados de compras de órgãos de MS",
-                                 "fonteUrl": "https://pncp.gov.br/", "produtos": saida}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+                                 "fonteUrl": "https://pncp.gov.br/",
+                                 "totalPrecos": sum(p["compras"] for p in saida),
+                                 "comprasPendentes": cache.get("_pendentes"),
+                                 "meses": meses,  # rodízio: data da leitura completa de cada mês e situação (16/12/2026)
+                                 "produtos": saida}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"✅ precos.json — " + ", ".join(f"{p['nome']}: {p['compras']} preços, mediana R$ {p['mediana']}" for p in saida))
 
 
