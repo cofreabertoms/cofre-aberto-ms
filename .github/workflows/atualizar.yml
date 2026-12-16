@@ -968,8 +968,9 @@ jobs:
         run: python3 scripts/gerar_paginas_agencias.py || echo "⚠️ gerar_paginas_agencias.py falhou — páginas anteriores mantidas"
 
       - name: Páginas por tema e perguntas frequentes (para as buscas) (+ sitemap)
-        run: python3 scripts/gerar_pagina_emendas_vereadores.py || echo "⚠️ emendas CG falhou"
-          python3 scripts/gerar_pagina_emendas_interior.py || echo "⚠️ gerar_pagina_emendas_vereadores.py falhou — página anterior mantida"
+        run: |
+          python3 scripts/gerar_pagina_emendas_vereadores.py || echo "⚠️ gerar_pagina_emendas_vereadores.py falhou — página anterior mantida"
+          python3 scripts/gerar_pagina_emendas_interior.py || echo "⚠️ gerar_pagina_emendas_interior.py falhou — página anterior mantida"
           python3 scripts/gerar_paginas_temas.py || echo "⚠️ gerar_paginas_temas.py falhou — páginas anteriores mantidas"
       - name: Metodologia — tabela de mudanças de regra do ICP (a partir de ICP_DOCUMENTACAO.md, seção 3.0)
         run: python3 scripts/gerar_mudancas_metodologia.py || echo "⚠️ tabela de mudanças de regra não atualizada"
