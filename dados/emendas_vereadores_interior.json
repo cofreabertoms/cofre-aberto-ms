@@ -24252,6 +24252,16 @@
      "pagoMotivo": "Não verificado: a fonte oficial localizada não informa empenho, liquidação ou pagamento desta emenda em 2026."
     }
    ]
+  },
+  {
+   "cidade": "Bodoquena",
+   "slug": "bodoquena",
+   "ibge": "5002159",
+   "status": "nao_verificado",
+   "cota": null,
+   "nota": "Não verificado: no LegisSuper da Câmara, a categoria Emendas Parlamentares (tipo 5) retornou 0 resultados para 2025 e para 2026 nesta reextração, e nenhum anexo oficial 2026 com autor, entidade e valor foi localizado no site da Câmara. A prática de emenda impositiva com 50% para saúde consta de ata de 27/12/2023 (revisão da Lei Orgânica), sem anexo 2026 publicado. Não se afirma que não houve emenda; falta a publicação oficial dos itens. Mesmo resultado da coleta anterior.",
+   "fonte": "https://cmbodoquena.legissuper.com.br/materias?front_layout=new&tab=documents&type=5&year=2026",
+   "itens": []
   }
  ],
  "triagem": {
@@ -24976,12 +24986,12 @@
    {
     "artigo": null,
     "cidade": "Bodoquena",
-    "classe": "fonte_dificil",
+    "classe": "nao_verificado",
     "desde": 2023,
-    "fonteAnexo": "não localizado (só LAI)",
+    "fonteAnexo": "https://cmbodoquena.legissuper.com.br/materias?front_layout=new&tab=documents&type=5&year=2026",
     "fonteUrl": "https://cmbodoquena.legissuper.com.br/sessoes/47/ata/pdf",
     "ibge": 5002159,
-    "nota": "Ata de 27/12/2023 confirma criação e 50% saúde (uso prático ~0,4% do orçamento, não é teto legal); artigo, % da RCL e anexo 2026 autor→entidade→valor não localizados.",
+    "nota": "Não verificado: no LegisSuper da Câmara, a categoria Emendas Parlamentares (tipo 5) retornou 0 resultados para 2025 e para 2026 nesta reextração, e nenhum anexo oficial 2026 com autor, entidade e valor foi localizado no site da Câmara. A prática de emenda impositiva com 50% para saúde consta de ata de 27/12/2023 (revisão da Lei Orgânica), sem anexo 2026 publicado. Não se afirma que não houve emenda; falta a publicação oficial dos itens. Mesmo resultado da coleta anterior.",
     "regra": "emenda impositiva criada na revisão da Lei Orgânica de 2023; 50% saúde, restante obras/infraestrutura",
     "saudePct": 50,
     "populacao2024": 8849
