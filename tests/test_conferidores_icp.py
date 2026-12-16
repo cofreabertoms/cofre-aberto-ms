@@ -42,13 +42,21 @@ for x in desps:
 vf._sig_exportacao_despesas = lambda ano, categoria="": linhas
 orig_j = vf.J
 vf.J = lambda n: {"ano": 2026, "despesas": desps} if n == "prefeitura.json" else orig_j(n)
+sem_cnpj = sum(1 for x in desps if not vf._dig(x.get("cnpj")))
 r = vf.v_prefeitura_cg()
-check(r["resultado"] == "confere" and r["registrosConferidosUmAUm"] == 50,
+check(r["resultado"] == "confere" and r["registrosConferidosUmAUm"] == 50 - sem_cnpj,
       "Prefeitura CG confere empenho a empenho (pago congelado fora da comparação)")
 linhas[0]["total_empenhado"] += 5000
 r = vf.v_prefeitura_cg()
-check(r["resultado"] == "diverge" and r["registrosConferidosUmAUm"] == 49,
+check(r["resultado"] == "diverge" and r["registrosConferidosUmAUm"] == 49 - sem_cnpj + (0 if vf._dig(desps[0].get("cnpj")) else 1),
       "Prefeitura CG empenhado diferente diverge e não conta como conferido")
+linhas[0]["total_empenhado"] -= 5000
+# 16/12/2026: CNPJ ausente no site fica "não verificado" e o empenho não conta como conferido um a um
+i1 = next(i for i, x in enumerate(desps) if vf._dig(x.get("cnpj")))
+desps[i1] = {**desps[i1], "cnpj": ""}
+r = vf.v_prefeitura_cg()
+check(r["registrosConferidosUmAUm"] == 50 - sem_cnpj - 1 and r.get("naoVerificadoCnpj") == sem_cnpj + 1 and vf.id_empenho_cg(desps[i1]) not in r["idsConferidos"],
+      "Prefeitura CG: CNPJ ausente no site = não verificado (não conta como igual)")
 vf.J = orig_j
 
 # Câmara CG: folha simulada igual aos gabinetes do site
@@ -62,8 +70,9 @@ for v in cam["vereadores"]:
                      "PROVENTOS": round((g.get("gastoPessoalMensal") or 0) / max(1, g.get("numFuncionarios") or 1), 2)})
 cv.baixar_folha_servidores = lambda: (regs, 11, 2026)
 r = vf.v_camara_cg()
-check(r["unidadesBase"] == 29 and "não verificado" in r["metodo"],
-      "Câmara CG confere gabinete a gabinete e declara a verba (PDF/OCR) não verificada")
+check(r["resultado"] == "nao_verificado" and r["conferidos"] == 0 and r["indicadorTotais"]["comparados"] >= 1
+      and r["indicadorTotais"]["diferentes"] == 0 and "indicador à parte" in r["metodo"],
+      "Câmara CG: totais por gabinete são indicador à parte (não conta como conferido)")
 
 # PNCP: grupo que casa um a um confere; objeto incompatível continua ambíguo
 contratos = [{"cnpjFornecedor": "11111111000111", "assinatura": "2026-01-10", "valor": 100.0,

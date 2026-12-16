@@ -1728,7 +1728,7 @@ def registrar(fonte, r, out):
                                 **{k: r[k] for k in ("independencia", "totaisDeOrgaoConferidos", "registrosConferidosUmAUm", "registrosPorTotais", "semFiltro",
                                                      "digestsUmAUm", "soNaFonte", "naoAchadosNaFonte", "divergentesRegistros", "fonteIndependente",
                                                      "fonteInacessivel", "ambiguasNaFonte", "problemasNaFonte", "motivosRegistros", "aguardandoFonte",
-                                                     "leiturasIncompletas") if r.get(k) is not None}},
+                                                     "leiturasIncompletas", "indicadorTotais") if r.get(k) is not None}},
                                ensure_ascii=False) + "\n")
     out[fonte] = r
     return r
@@ -1944,7 +1944,7 @@ def v_prefeitura_cg():
     for x in linhas:
         k = f"{str(x.get('ano') or '').strip()}/{str(x.get('uge') or '').strip()}/{str(x.get('num') or '').strip()}"
         fonte.setdefault(k, []).append(x)
-    itens, ruins, nao = [], set(), 0
+    itens, ruins, nao, sem_cnpj = [], set(), 0, set()
     for x in desps:
         k = id_empenho_cg(x)
         fs = fonte.get(k) or []
@@ -1953,8 +1953,12 @@ def v_prefeitura_cg():
             itens.append((f"{k} · empenhado", 100.0, None))
             continue
         f = next((y for y in fs if abs(_num_sig(y.get("total_empenhado")) - (x.get("empenhado") or 0)) <= 1), fs[0])
+        # 16/12/2026 (decisão do dono de 16/12/2026): CNPJ ausente no site fica "não verificado", nunca "igual"
+        if not _dig(x.get("cnpj")):
+            itens.append((f"{k} · cnpj", 100.0, None))
+            sem_cnpj.add(k)  # o registro não conta como conferido um a um: um campo ficou não verificado
         checks = {"empenhado": abs(_num_sig(f.get("total_empenhado")) - (x.get("empenhado") or 0)) <= 1,
-                  "cnpj": _dig(f.get("cpf_cnpj")) == _dig(x.get("cnpj")) or not _dig(x.get("cnpj")),
+                  **({"cnpj": _dig(f.get("cpf_cnpj")) == _dig(x.get("cnpj"))} if _dig(x.get("cnpj")) else {}),
                   "data": str(f.get("dataempenho") or "")[:10] in (x.get("data") or "",)
                           or (lambda t: f"{t[6:]}-{t[3:5]}-{t[:2]}" if len(t) == 10 and t[2] == "/" else t)(
                               str(f.get("dataempenho") or "")[:10]) == (x.get("data") or "")}
@@ -1969,10 +1973,13 @@ def v_prefeitura_cg():
                     unidade="empenho", unidades_base=len(desps), registros_base=len(desps),
                     selecao="todos os empenhos publicados (reexportação total: uma consulta)")
     if res["resultado"] in ("confere", "diverge"):
-        ids = sorted({str(i[0]).split(" · ")[0] for i in itens if i[2] is not None})
+        ids = sorted({str(i[0]).split(" · ")[0] for i in itens if i[2] is not None} - sem_cnpj)
         res.update({"unidadesConferidas": len(ids), "idsConferidos": ids, "registrosAbrangidos": len(ids)})
         com_hashes(res, "prefeitura", set(ids) - ruins)
         res["registrosConferidosUmAUm"], res["registrosPorTotais"] = len(set(ids) - ruins), 0
+    if sem_cnpj:
+        res["naoVerificadoCnpj"] = len(sem_cnpj)
+        res.setdefault("motivosRegistros", {}).update({k: "CNPJ do fornecedor ausente no site — não verificado" for k in sorted(sem_cnpj)[:50]})
     if nao:
         res["naoAchadosNaFonte"] = nao
     res["independencia"] = "reconsulta na mesma fonte (SIG-Transparência da Prefeitura) — confirma a leitura, não é fonte independente"
@@ -2021,12 +2028,20 @@ def v_camara_cg():
                       float(g["n"]) if g else None, 0))
         itens.append((f"{v['nome']} · gasto mensal", round(gab_site.get("gastoPessoalMensal") or 0, 2),
                       round(g["total"], 2) if g else None))
-    res = resultado(itens, f"Fiorilli da Câmara CG (folha {mes:02d}/{ano} reconsultada): gabinete a gabinete — "
-                           "nº de servidores e gasto mensal. Notas da verba (PDF/OCR) não conferidas: a fonte não "
-                           "publica dado estruturado (não verificado)",
-                    cv.BASE_URL, granularidade="unidade", unidade="gabinete",
-                    unidades_base=len(vers), registros_base=len(vers),
-                    selecao="todos os gabinetes (folha do mês de referência)")
+    tot = resultado(itens, "totais por gabinete", cv.BASE_URL, granularidade="unidade", unidade="gabinete",
+                    unidades_base=len(vers), registros_base=len(vers))
+    # 16/12/2026 (decisão do dono de 16/12/2026): a comparação é de totais por gabinete (nº de servidores e gasto do
+    # mês), não pessoa a pessoa — total que bate é indicador à parte e não conta como conferido (CLAUDE.md, regras do ICP)
+    div_gab = sorted({d["item"].split(" · ")[0] for d in tot.get("divergentes") or []})
+    obt_gab = sorted({c["item"].split(" · ")[0] for c in tot.get("comparados") or []})
+    metodo = (f"Fiorilli da Câmara CG (folha {mes:02d}/{ano} reconsultada): só totais por gabinete — indicador à parte, "
+              "não conta como conferido. Notas da verba (PDF/OCR) não conferidas: a fonte não publica dado estruturado")
+    res = {"resultado": "nao_verificado", "em": AGORA, "metodo": metodo, "fonteUrl": cv.BASE_URL, "conferidos": 0,
+           "nota": "comparação só por totais de gabinete (indicador à parte); folha pessoa a pessoa não comparada",
+           "granularidade": "unidade", "unidade": "gabinete", "unidadesBase": len(vers), "registrosBase": len(vers),
+           "selecao": "todos os gabinetes (folha do mês de referência)", "responsavel": RESPONSAVEL, "metodologia": METODOLOGIA,
+           "indicadorTotais": {"unidade": "gabinete", "mes": f"{mes:02d}/{ano}", "comparados": len(obt_gab),
+                               "iguais": len(obt_gab) - len(div_gab), "diferentes": len(div_gab), "exemplos": div_gab[:5]}}
     res["independencia"] = "reconsulta na mesma fonte (Fiorilli da Câmara CG) — confirma a leitura, não é fonte independente"
     return res
 

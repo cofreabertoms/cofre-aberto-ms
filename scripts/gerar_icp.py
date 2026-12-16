@@ -474,6 +474,11 @@ def main():
                              + (f" Fora do ar ou sem resposta: {', '.join(cobc['fora'])}." if cobc["fora"] else ""))
         if indep:  # a reconsulta usa a mesma fonte da coleta: confirma a leitura, não é fonte independente
             avisos.insert(0, f"Reconsulta na {indep}.")
+        it_ = (ver_auto.get(fid) or {}).get("indicadorTotais")
+        if it_ and it_.get("comparados"):  # 16/12/2026: totais por unidade são indicador à parte, não conferência
+            avisos.insert(0, f"Indicador à parte (não conta como conferido): totais por {it_['unidade']} da folha de {it_['mes']} — "
+                             f"{it_['iguais']} de {it_['comparados']} iguais à fonte"
+                             + (f", {it_['diferentes']} diferentes (ex.: {', '.join(it_['exemplos'][:3])})" if it_.get("diferentes") else "") + ".")
         fi = (ver_auto.get(fid) or {}).get("fonteIndependente")
         if fi and fi.get("linhas"):  # selo separado: fonte independente, só agregado (não conta registro conferido)
             txt = "; ".join(f"{l['grupo']} {l['diferencaPct']:+.1f}%".replace(".", ",") for l in fi["linhas"])
