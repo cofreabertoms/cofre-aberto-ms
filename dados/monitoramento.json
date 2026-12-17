@@ -1,6 +1,6 @@
 {
- "geradoEm": "2026-12-17T03:27:28",
- "ultimaTentativa": "2026-12-17T03:27:28",
+ "geradoEm": "2026-12-17T05:38:21",
+ "ultimaTentativa": "2026-12-17T04:35:33",
  "classes": {
   "falha_coleta": "Falha de coleta",
   "divergencia": "Divergência na fonte",
@@ -10,12 +10,14 @@
   "importado": "Importado, não conferido na fonte"
  },
  "consistenciaInterna": {
-  "resultado": "ok",
-  "resumo": "✅ 3042 conferências OK · ⚠️ 4 avisos · ❌ 0 erros",
+  "resultado": "erro",
+  "resumo": "✅ 3042 conferências OK · ⚠️ 4 avisos · ❌ 2 erros",
   "ok": 3042,
   "avisos": 4,
-  "erros": 0,
+  "erros": 2,
   "detalhes": [
+   "❌ icp_execucoes.json: contém NaN/Infinity",
+   "❌ icp_publicacao.json: contém NaN/Infinity",
    "⚠️ deputados_federais_ms.json Camila Jara: notas repetidas: 7 grupos iguais (data, fornecedor, valor, nº doc), ex. [('2026-09-04', 'LATAM Airlines Brasil', 94.0, '9572204697084')]",
    "⚠️ Supersalários: topo do ranking com salário-base: 5 dos 20 primeiros sem salário-base (rescisão/indenização?), ex. [('Oficiais superiores', 'PMMS', 442033.2), ('Oficiais superiores', 'CBMMS', 296382.32), ('Auditor fiscal da rec estadual', 'SEFAZ', 179549.42)]",
    "⚠️ Câmaras do interior Sonora: coletado nos últimos 7 dias: última coleta há 50 dias (o portal pode estar fora do ar; dado anterior mantido)",
@@ -36,7 +38,7 @@
    "metodo": "texto da camada de OCR dos PDFs digitalizados; o gasto exibido é o TOTAL DECLARADO no resumo de cada mês; notas montadas por CNPJ; conferência automática da leitura (validar_camara_cg.py)",
    "periodoReferencia": "ano corrente, por mês de prestação de contas",
    "identificadorOriginal": "hash do PDF + página (campo origem de cada nota)",
-   "ultimaTentativa": "2026-12-17T03:27:28",
+   "ultimaTentativa": "2026-12-17T04:35:33",
    "ultimaColeta": "2026-12-17T01:50:33",
    "diasDesdeColeta": 0.1,
    "dadoMaisRecente": "verba indenizatória até set/2026",
@@ -50,7 +52,7 @@
    "mensagemFonte": null,
    "validacao": {
     "resultado": "nao_verificado",
-    "em": "2026-12-16T22:22:40",
+    "em": "2026-12-17T05:31:12",
     "metodo": "Fiorilli da Câmara CG (folha 11/2026 reconsultada): só totais por gabinete — indicador à parte, não conta como conferido. Notas da verba (PDF/OCR) não conferidas: a fonte não publica dado estruturado",
     "conferidos": 0,
     "nota": "comparação só por totais de gabinete (indicador à parte); folha pessoa a pessoa não comparada"
@@ -70,7 +72,7 @@
    "metodo": "soma das notas por deputado",
    "periodoReferencia": "ano corrente",
    "identificadorOriginal": "PDF de cada nota (urlPdf)",
-   "ultimaTentativa": "2026-12-17T03:27:28",
+   "ultimaTentativa": "2026-12-17T04:35:33",
    "ultimaColeta": "2026-12-16T01:02:40",
    "diasDesdeColeta": 1.1,
    "dadoMaisRecente": "nota fiscal de 15/12/2026",
@@ -105,9 +107,9 @@
    "metodo": "valor líquido do arquivo anual + passagens SIGEPA da API (o arquivo anual de 2026 não as traz)",
    "periodoReferencia": "ano corrente",
    "identificadorOriginal": "urlDocumento / nº do documento de cada nota",
-   "ultimaTentativa": "2026-12-17T03:27:28",
+   "ultimaTentativa": "2026-12-17T04:35:33",
    "ultimaColeta": "2026-12-16T15:03:40",
-   "diasDesdeColeta": 0.5,
+   "diasDesdeColeta": 0.6,
    "dadoMaisRecente": "nota fiscal de 14/12/2026",
    "dataDadoMaisRecente": "2026-12-14",
    "diasDesdeDado": 3,
@@ -140,7 +142,7 @@
    "metodo": "soma do valor reembolsado por senador",
    "periodoReferencia": "ano corrente",
    "identificadorOriginal": "id de cada despesa (notasCeaps)",
-   "ultimaTentativa": "2026-12-17T03:27:28",
+   "ultimaTentativa": "2026-12-17T04:35:33",
    "ultimaColeta": "2026-12-16T01:02:40",
    "diasDesdeColeta": 1.1,
    "dadoMaisRecente": "nota fiscal de 07/12/2026",
@@ -154,7 +156,7 @@
    "mensagemFonte": null,
    "validacao": {
     "resultado": "confere",
-    "em": "2026-12-16T22:22:40",
+    "em": "2026-12-17T05:31:12",
     "metodo": "dados abertos do Senado (despesas_ceaps): soma do ano de cada senador de MS e cada reembolso",
     "conferidos": 3,
     "divergentes": [],
@@ -162,7 +164,7 @@
    },
    "classe": "verificado",
    "classeRotulo": "Verificado na fonte oficial",
-   "motivo": "conferido direto na fonte em 2026-12-16: dados abertos do Senado (despesas_ceaps): soma do ano de cada senador de MS e cada reembolso"
+   "motivo": "conferido direto na fonte em 2026-12-17: dados abertos do Senado (despesas_ceaps): soma do ano de cada senador de MS e cada reembolso"
   },
   "prefeitura": {
    "nome": "Prefeitura de Campo Grande — despesas pagas",
@@ -175,7 +177,7 @@
    "metodo": "valor pago de cada empenho do ano (lido na página do empenho quando a exportação está parada)",
    "periodoReferencia": "ano corrente",
    "identificadorOriginal": "link do empenho (urlDetalhe)",
-   "ultimaTentativa": "2026-12-17T03:27:28",
+   "ultimaTentativa": "2026-12-17T04:35:33",
    "ultimaColeta": "2026-12-16T01:02:40",
    "diasDesdeColeta": 1.1,
    "dadoMaisRecente": "empenho de 15/12/2026",
@@ -189,7 +191,7 @@
    "mensagemFonte": null,
    "validacao": {
     "resultado": "diverge",
-    "em": "2026-12-16T22:22:40",
+    "em": "2026-12-17T05:31:12",
     "metodo": "SIG-Transparência da Prefeitura (reexportação das despesas do ano): empenho a empenho — valor empenhado, CNPJ do fornecedor e data (100 = igual, 0 = diferente). Valor pago não conferido: a exportação congelou os pagos em 02/10/2026 (não verificado)",
     "conferidos": 42405,
     "divergentes": [
@@ -252,7 +254,7 @@
    },
    "classe": "divergencia",
    "classeRotulo": "Divergência na fonte",
-   "motivo": "9 item(ns) com valor diferente do da fonte na conferência de 2026-12-16"
+   "motivo": "9 item(ns) com valor diferente do da fonte na conferência de 2026-12-17"
   },
   "contratos-cg": {
    "nome": "Prefeitura de Campo Grande — contratos e licitações",
@@ -265,7 +267,7 @@
    "metodo": "lista de contratos do ano",
    "periodoReferencia": "ano corrente",
    "identificadorOriginal": "nº do registro do contrato",
-   "ultimaTentativa": "2026-12-17T03:27:28",
+   "ultimaTentativa": "2026-12-17T04:35:33",
    "ultimaColeta": "2026-12-17T01:43:02",
    "diasDesdeColeta": 0.1,
    "dadoMaisRecente": "contrato de 16/12/2026, licitação de 15/12/2026",
@@ -279,7 +281,7 @@
    "mensagemFonte": null,
    "validacao": {
     "resultado": "confere",
-    "em": "2026-12-16T22:22:40",
+    "em": "2026-12-17T05:31:12",
     "metodo": "SIG-Transparência da Prefeitura (consulta de contratos do ano): contrato a contrato — valor, situação, fornecedor e objeto (100 = igual, 0 = diferente)",
     "conferidos": 1588,
     "divergentes": [],
@@ -287,7 +289,7 @@
    },
    "classe": "verificado",
    "classeRotulo": "Verificado na fonte oficial",
-   "motivo": "conferido direto na fonte em 2026-12-16: SIG-Transparência da Prefeitura (consulta de contratos do ano): contrato a contrato — valor, situação, fornecedor e objeto (100 = igual, 0 = diferente)"
+   "motivo": "conferido direto na fonte em 2026-12-17: SIG-Transparência da Prefeitura (consulta de contratos do ano): contrato a contrato — valor, situação, fornecedor e objeto (100 = igual, 0 = diferente)"
   },
   "governo-ms": {
    "nome": "Governo de MS (Poder Executivo) — despesas",
@@ -302,7 +304,7 @@
    "metodo": "totais do portal por órgão; credores; contratos",
    "periodoReferencia": "ano corrente até a data da coleta",
    "identificadorOriginal": "código do órgão / CPF-CNPJ do credor",
-   "ultimaTentativa": "2026-12-17T03:27:28",
+   "ultimaTentativa": "2026-12-17T04:35:33",
    "ultimaColeta": "2026-12-17T01:42:55",
    "diasDesdeColeta": 0.1,
    "dadoMaisRecente": "despesas até 17/12/2026, folha de 11/2026, 68.599 trechos de diárias",
@@ -316,7 +318,7 @@
    "mensagemFonte": null,
    "validacao": {
     "resultado": "confere",
-    "em": "2026-12-16T22:22:40",
+    "em": "2026-12-17T05:31:12",
     "metodo": "consulta nova ao portal do Estado (mesmo período da coleta): valor pago de cada órgão e totais do ano",
     "conferidos": 68,
     "divergentes": [],
@@ -324,7 +326,7 @@
    },
    "classe": "verificado",
    "classeRotulo": "Verificado na fonte oficial",
-   "motivo": "conferido direto na fonte em 2026-12-16: consulta nova ao portal do Estado (mesmo período da coleta): valor pago de cada órgão e totais do ano"
+   "motivo": "conferido direto na fonte em 2026-12-17: consulta nova ao portal do Estado (mesmo período da coleta): valor pago de cada órgão e totais do ano"
   },
   "emendas": {
    "nome": "Portal da Transparência (CGU) — emendas parlamentares pagas em MS",
@@ -337,7 +339,7 @@
    "metodo": "soma do valor recebido em MS no ano, por município, autor e favorecido",
    "periodoReferencia": "ano corrente, mês do pagamento",
    "identificadorOriginal": "código da emenda + favorecido",
-   "ultimaTentativa": "2026-12-17T03:27:28",
+   "ultimaTentativa": "2026-12-17T04:35:33",
    "ultimaColeta": "2026-12-17T01:43:04",
    "diasDesdeColeta": 0.1,
    "dadoMaisRecente": "pagamentos até 12/2026",
@@ -372,7 +374,7 @@
    "metodo": "remuneração bruta e líquida do mês; diárias fora do bruto (padrão CNJ)",
    "periodoReferencia": "último mês publicado de cada órgão",
    "identificadorOriginal": "órgão + mês + nome",
-   "ultimaTentativa": "2026-12-17T03:27:28",
+   "ultimaTentativa": "2026-12-17T04:35:33",
    "ultimaColeta": "2026-12-17T01:45:16",
    "diasDesdeColeta": 0.1,
    "dadoMaisRecente": "contracheques de 09/2026, 11/2026",
@@ -407,7 +409,7 @@
    "metodo": "receita mês a mês; o contador ao vivo é ESTIMATIVA (ritmo dos últimos 12 meses)",
    "periodoReferencia": "até o último bimestre publicado (o RREO sai até 30 dias depois do bimestre)",
    "identificadorOriginal": "ente + mês + conta do RREO",
-   "ultimaTentativa": "2026-12-17T03:27:28",
+   "ultimaTentativa": "2026-12-17T04:35:33",
    "ultimaColeta": "2026-12-17T01:50:18",
    "diasDesdeColeta": 0.1,
    "dadoMaisRecente": "mês 10/2026",
@@ -421,7 +423,7 @@
    "mensagemFonte": "O Estado e a Prefeitura publicam esse relatório a cada dois meses, até 30 dias após o fim do bimestre.",
    "validacao": {
     "resultado": "confere",
-    "em": "2026-12-16T22:22:40",
+    "em": "2026-12-17T05:31:12",
     "metodo": "Siconfi RREO Anexo 3 (2026/5º bim, 2025/6º bim): ICMS mês a mês",
     "conferidos": 22,
     "divergentes": [],
@@ -429,7 +431,7 @@
    },
    "classe": "verificado",
    "classeRotulo": "Verificado na fonte oficial",
-   "motivo": "conferido direto na fonte em 2026-12-16: Siconfi RREO Anexo 3 (2026/5º bim, 2025/6º bim): ICMS mês a mês"
+   "motivo": "conferido direto na fonte em 2026-12-17: Siconfi RREO Anexo 3 (2026/5º bim, 2025/6º bim): ICMS mês a mês"
   },
   "shows": {
    "nome": "PNCP — shows contratados por órgãos de MS",
@@ -442,7 +444,7 @@
    "metodo": "valor homologado (ou estimado) de cada contratação",
    "periodoReferencia": "ano corrente",
    "identificadorOriginal": "nº de controle PNCP (link)",
-   "ultimaTentativa": "2026-12-17T03:27:28",
+   "ultimaTentativa": "2026-12-17T04:35:33",
    "ultimaColeta": "2026-12-16T01:14:22",
    "diasDesdeColeta": 1.1,
    "dadoMaisRecente": "publicação de 15/12/2026",
@@ -477,9 +479,9 @@
    "metodo": "valor do contrato (PNCP) e pagamentos do ano (Prefeitura); compras de imóvel excluídas",
    "periodoReferencia": "ano corrente",
    "identificadorOriginal": "nº de controle PNCP / link do empenho",
-   "ultimaTentativa": "2026-12-17T03:27:28",
+   "ultimaTentativa": "2026-12-17T04:35:33",
    "ultimaColeta": "2026-12-17T02:33:09",
-   "diasDesdeColeta": 0.0,
+   "diasDesdeColeta": 0.1,
    "dadoMaisRecente": "219 contratos e 84 locadores da Prefeitura",
    "dataDadoMaisRecente": null,
    "diasDesdeDado": null,
@@ -512,7 +514,7 @@
    "metodo": "projetos por autoria (principal/coautor) e situação",
    "periodoReferencia": "legislatura atual (desde 02/2023)",
    "identificadorOriginal": "id da proposição (link)",
-   "ultimaTentativa": "2026-12-17T03:27:28",
+   "ultimaTentativa": "2026-12-17T04:35:33",
    "ultimaColeta": "2026-12-17T01:50:14",
    "diasDesdeColeta": 0.1,
    "dadoMaisRecente": "571 projetos de 11 parlamentares",
@@ -526,7 +528,7 @@
    "mensagemFonte": null,
    "validacao": {
     "resultado": "confere",
-    "em": "2026-12-16T22:22:40",
+    "em": "2026-12-17T05:31:12",
     "metodo": "Câmara (/proposicoes, filtro de tipo na API) e Senado (/processo do autor): nº de projetos de cada parlamentar de MS desde 01/02/2023",
     "conferidos": 11,
     "divergentes": [],
@@ -534,7 +536,7 @@
    },
    "classe": "verificado",
    "classeRotulo": "Verificado na fonte oficial",
-   "motivo": "conferido direto na fonte em 2026-12-16: Câmara (/proposicoes, filtro de tipo na API) e Senado (/processo do autor): nº de projetos de cada parlamentar de MS desde 01/02/2023"
+   "motivo": "conferido direto na fonte em 2026-12-17: Câmara (/proposicoes, filtro de tipo na API) e Senado (/processo do autor): nº de projetos de cada parlamentar de MS desde 01/02/2023"
   },
   "votacoes": {
    "nome": "Câmara e Senado — votações nominais",
@@ -547,7 +549,7 @@
    "metodo": "participação = votou ÷ votações nominais",
    "periodoReferencia": "ano corrente",
    "identificadorOriginal": "id da votação",
-   "ultimaTentativa": "2026-12-17T03:27:28",
+   "ultimaTentativa": "2026-12-17T04:35:33",
    "ultimaColeta": "2026-12-17T01:47:54",
    "diasDesdeColeta": 0.1,
    "dadoMaisRecente": "votação de 16/12/2026",
@@ -561,15 +563,15 @@
    "mensagemFonte": null,
    "validacao": {
     "resultado": "confere",
-    "em": "2026-12-16T22:22:40",
+    "em": "2026-12-17T05:31:12",
     "metodo": "API da Câmara (/votacoes/{id}/votos): todas as votações nominais do ano; item = voto de um deputado de MS (100 = igual ao site, 0 = diferente)",
-    "conferidos": 1328,
+    "conferidos": 1376,
     "divergentes": [],
     "nota": ""
    },
    "classe": "verificado",
    "classeRotulo": "Verificado na fonte oficial",
-   "motivo": "conferido direto na fonte em 2026-12-16: API da Câmara (/votacoes/{id}/votos): todas as votações nominais do ano; item = voto de um deputado de MS (100 = igual ao site, 0 = diferente)"
+   "motivo": "conferido direto na fonte em 2026-12-17: API da Câmara (/votacoes/{id}/votos): todas as votações nominais do ano; item = voto de um deputado de MS (100 = igual ao site, 0 = diferente)"
   },
   "obras": {
    "nome": "Governo de MS — obras (contratos)",
@@ -582,7 +584,7 @@
    "metodo": "% executado e datas publicados pelo Estado",
    "periodoReferencia": "contratos em andamento",
    "identificadorOriginal": "nº do contrato",
-   "ultimaTentativa": "2026-12-17T03:27:28",
+   "ultimaTentativa": "2026-12-17T04:35:33",
    "ultimaColeta": "2026-12-16T01:15:06",
    "diasDesdeColeta": 1.1,
    "dadoMaisRecente": "247 obras em andamento",
@@ -596,10 +598,16 @@
    "mensagemFonte": null,
    "validacao": {
     "resultado": "diverge",
-    "em": "2026-12-16T22:22:40",
+    "em": "2026-12-17T05:31:12",
     "metodo": "portal do Estado (contratos de obras, ContratosEkronos): reconsulta de todas as obras do site; item = valor, situação, empresa, datas, % executado e dias aditados/paralisados (100 = igual, 0 = diferente)",
     "conferidos": 2223,
     "divergentes": [
+     {
+      "item": "238/2020|57/101.295/2020|00568986000109 · situacao",
+      "site": 100.0,
+      "fonte": 0.0,
+      "diferenca": 100.0
+     },
      {
       "item": "238/2020|57/101.295/2020|00568986000109 · executado",
       "site": 100.0,
@@ -647,7 +655,7 @@
    },
    "classe": "divergencia",
    "classeRotulo": "Divergência na fonte",
-   "motivo": "7 item(ns) com valor diferente do da fonte na conferência de 2026-12-16"
+   "motivo": "8 item(ns) com valor diferente do da fonte na conferência de 2026-12-17"
   },
   "publicidade": {
    "nome": "Publicidade (Estado e Prefeitura)",
@@ -660,9 +668,9 @@
    "metodo": "soma por agência",
    "periodoReferencia": "ano corrente",
    "identificadorOriginal": "CNPJ da agência",
-   "ultimaTentativa": "2026-12-17T03:27:28",
+   "ultimaTentativa": "2026-12-17T04:35:33",
    "ultimaColeta": "2026-12-17T02:36:31",
-   "diasDesdeColeta": 0.0,
+   "diasDesdeColeta": 0.1,
    "dadoMaisRecente": "pagamento da Prefeitura de 15/12/2026",
    "dataDadoMaisRecente": "2026-12-15",
    "diasDesdeDado": 2,
@@ -674,7 +682,7 @@
    "mensagemFonte": null,
    "validacao": {
     "resultado": "confere",
-    "em": "2026-12-16T22:22:40",
+    "em": "2026-12-17T05:31:12",
     "metodo": "portal do Estado (pagamentos do ano por credor) e SIG-Transparência da Prefeitura (empenhos de publicidade): pago e empenhado de cada agência no Estado; empenhado de cada empenho na Prefeitura",
     "conferidos": 40,
     "divergentes": [],
@@ -682,7 +690,7 @@
    },
    "classe": "verificado",
    "classeRotulo": "Verificado na fonte oficial",
-   "motivo": "conferido direto na fonte em 2026-12-16: portal do Estado (pagamentos do ano por credor) e SIG-Transparência da Prefeitura (empenhos de publicidade): pago e empenhado de cada agência no Estado; empenhado de cada empenho na Prefeitura —  Parte da Prefeitura: fonte inacessível a partir do robô (RuntimeError) — não conferida."
+   "motivo": "conferido direto na fonte em 2026-12-17: portal do Estado (pagamentos do ano por credor) e SIG-Transparência da Prefeitura (empenhos de publicidade): pago e empenhado de cada agência no Estado; empenhado de cada empenho na Prefeitura —  Parte da Prefeitura: fonte inacessível a partir do robô (RuntimeError) — não conferida."
   },
   "entidades": {
    "nome": "Entidades sem fins lucrativos (Estado, Prefeitura, emendas)",
@@ -695,9 +703,9 @@
    "metodo": "soma por entidade",
    "periodoReferencia": "ano corrente",
    "identificadorOriginal": "CNPJ",
-   "ultimaTentativa": "2026-12-17T03:27:28",
+   "ultimaTentativa": "2026-12-17T04:35:33",
    "ultimaColeta": "2026-12-17T02:36:31",
-   "diasDesdeColeta": 0.0,
+   "diasDesdeColeta": 0.1,
    "dadoMaisRecente": "985 entidades",
    "dataDadoMaisRecente": null,
    "diasDesdeDado": null,
@@ -709,7 +717,7 @@
    "mensagemFonte": null,
    "validacao": {
     "resultado": "confere",
-    "em": "2026-12-16T22:22:40",
+    "em": "2026-12-17T05:31:12",
     "metodo": "cadastro CNPJ (minhareceita.org): todas as entidades; item = abertura, município ou situação cadastral (100 = igual ao site, 0 = diferente)",
     "conferidos": 2931,
     "divergentes": [],
@@ -717,7 +725,7 @@
    },
    "classe": "verificado",
    "classeRotulo": "Verificado na fonte oficial",
-   "motivo": "conferido direto na fonte em 2026-12-16: cadastro CNPJ (minhareceita.org): todas as entidades; item = abertura, município ou situação cadastral (100 = igual ao site, 0 = diferente) —  8 entidade(s) sem dados cadastrais no site (a coleta do cadastro não as alcança): não conferidas."
+   "motivo": "conferido direto na fonte em 2026-12-17: cadastro CNPJ (minhareceita.org): todas as entidades; item = abertura, município ou situação cadastral (100 = igual ao site, 0 = diferente) —  8 entidade(s) sem dados cadastrais no site (a coleta do cadastro não as alcança): não conferidas."
   },
   "camaras-ms": {
    "nome": "Câmaras municipais do interior — despesas institucionais, remuneração e diárias dos vereadores",
@@ -804,7 +812,7 @@
    "metodo": "despesas institucionais (empenhos) da câmara; diárias e remuneração por vereador",
    "periodoReferencia": "ano corrente",
    "identificadorOriginal": "câmara + nº do empenho institucional",
-   "ultimaTentativa": "2026-12-17T03:27:28",
+   "ultimaTentativa": "2026-12-17T04:35:33",
    "ultimaColeta": "2026-12-16T01:02:40",
    "diasDesdeColeta": 1.1,
    "dadoMaisRecente": "74 de 75 câmaras atualizadas",
@@ -818,7 +826,7 @@
    "mensagemFonte": "sem resposta do portal: Sonora (27/10/2026)",
    "validacao": {
     "resultado": "confere",
-    "em": "2026-12-16T22:22:40",
+    "em": "2026-12-17T05:31:12",
     "metodo": "PNCP × portal, registro por registro (critérios da seção 3.0, sem tolerância): 209 de 473 contratos conferíveis conferem; 92 empenhado parcial, 49 acima, 120 sem empenho, 3 ambíguos",
     "conferidos": 32,
     "divergentes": [],
@@ -826,7 +834,7 @@
    },
    "classe": "verificado",
    "classeRotulo": "Verificado na fonte oficial",
-   "motivo": "conferido direto na fonte em 2026-12-16: PNCP × portal, registro por registro (critérios da seção 3.0, sem tolerância): 209 de 473 contratos conferíveis conferem; 92 empenhado parcial, 49 acima, 120 sem empenho, 3 ambíguos"
+   "motivo": "conferido direto na fonte em 2026-12-17: PNCP × portal, registro por registro (critérios da seção 3.0, sem tolerância): 209 de 473 contratos conferíveis conferem; 92 empenhado parcial, 49 acima, 120 sem empenho, 3 ambíguos"
   },
   "prefeituras-ms": {
    "nome": "Prefeituras do interior — empenhos, folha e diárias",
@@ -914,7 +922,7 @@
    "metodo": "empenhos da prefeitura (entidade confirmada pelo nome); folha só em totais; diárias por cargo",
    "periodoReferencia": "ano corrente",
    "identificadorOriginal": "prefeitura + nº do empenho",
-   "ultimaTentativa": "2026-12-17T03:27:28",
+   "ultimaTentativa": "2026-12-17T04:35:33",
    "ultimaColeta": "2026-12-16T01:02:40",
    "diasDesdeColeta": 1.1,
    "dadoMaisRecente": "76 de 76 prefeituras atualizadas",
@@ -928,15 +936,15 @@
    "mensagemFonte": null,
    "validacao": {
     "resultado": "confere",
-    "em": "2026-12-16T22:22:40",
-    "metodo": "PNCP × portal, registro por registro (critérios da seção 3.0, sem tolerância): 1102 de 4194 contratos conferíveis conferem; 661 empenhado parcial, 604 acima, 1799 sem empenho, 25 ambíguos",
+    "em": "2026-12-17T05:31:12",
+    "metodo": "PNCP × portal, registro por registro (critérios da seção 3.0, sem tolerância): 1103 de 4205 contratos conferíveis conferem; 661 empenhado parcial, 608 acima, 1805 sem empenho, 25 ambíguos",
     "conferidos": 59,
     "divergentes": [],
     "nota": "3 divergência(s) provada(s) entre PNCP e portal do próprio município (problema na fonte, sinal de atenção): não contam como conferidas."
    },
    "classe": "verificado",
    "classeRotulo": "Verificado na fonte oficial",
-   "motivo": "conferido direto na fonte em 2026-12-16: PNCP × portal, registro por registro (critérios da seção 3.0, sem tolerância): 1102 de 4194 contratos conferíveis conferem; 661 empenhado parcial, 604 acima, 1799 sem empenho, 25 ambíguos — 3 divergência(s) provada(s) entre PNCP e portal do próprio município (problema na fonte, sinal de atenção): não contam como conferidas."
+   "motivo": "conferido direto na fonte em 2026-12-17: PNCP × portal, registro por registro (critérios da seção 3.0, sem tolerância): 1103 de 4205 contratos conferíveis conferem; 661 empenhado parcial, 608 acima, 1805 sem empenho, 25 ambíguos — 3 divergência(s) provada(s) entre PNCP e portal do próprio município (problema na fonte, sinal de atenção): não contam como conferidas."
   },
   "camada-basica": {
    "nome": "Câmaras e prefeituras — dados básicos (fontes nacionais)",
@@ -950,7 +958,7 @@
    "metodo": "eleitos, vagas e prefeito pelo TSE; despesa liquidada, pessoal e repasse à câmara pelo SICONFI; limites da Constituição calculados com esses totais",
    "periodoReferencia": "eleição de 2024; ano de 2025 e 2026 até o último mês publicado no SICONFI",
    "identificadorOriginal": "código IBGE do município + conta do SICONFI",
-   "ultimaTentativa": "2026-12-17T03:27:28",
+   "ultimaTentativa": "2026-12-17T04:35:33",
    "ultimaColeta": "2026-12-17T01:43:05",
    "diasDesdeColeta": 0.1,
    "dadoMaisRecente": "SICONFI até 11/2026",
@@ -964,7 +972,7 @@
    "mensagemFonte": null,
    "validacao": {
     "resultado": "confere",
-    "em": "2026-12-16T22:22:40",
+    "em": "2026-12-17T05:31:12",
     "metodo": "SICONFI MSC orçamentária dez/2025 relida: total liquidado da prefeitura e da câmara de cada município",
     "conferidos": 157,
     "divergentes": [],
@@ -972,7 +980,7 @@
    },
    "classe": "verificado",
    "classeRotulo": "Verificado na fonte oficial",
-   "motivo": "conferido direto na fonte em 2026-12-16: SICONFI MSC orçamentária dez/2025 relida: total liquidado da prefeitura e da câmara de cada município"
+   "motivo": "conferido direto na fonte em 2026-12-17: SICONFI MSC orçamentária dez/2025 relida: total liquidado da prefeitura e da câmara de cada município"
   },
   "judiciario": {
    "nome": "TJMS, TRT24 e TRE-MS — remuneração",
@@ -985,7 +993,7 @@
    "metodo": "bruto, descontos, líquido; diárias à parte",
    "periodoReferencia": "último mês publicado",
    "identificadorOriginal": "tribunal + mês + nome",
-   "ultimaTentativa": "2026-12-17T03:27:28",
+   "ultimaTentativa": "2026-12-17T04:35:33",
    "ultimaColeta": "2026-12-17T01:42:57",
    "diasDesdeColeta": 0.1,
    "dadoMaisRecente": "folha de TRT24 10/2026, TRE-MS 11/2026, TJMS 09/2026",
@@ -999,7 +1007,7 @@
    "mensagemFonte": null,
    "validacao": {
     "resultado": "confere",
-    "em": "2026-12-16T22:22:40",
+    "em": "2026-12-17T05:31:12",
     "metodo": "DadosJusBr (contracheques do TJMS enviados ao CNJ, 09/2026): nº de magistrados ativos, soma do subsídio, dos descontos, do líquido+diárias e das diárias. TRT24 e TRE-MS não conferidos: o DadosJusBr não publica o mês/órgão do site (não verificado)",
     "conferidos": 5,
     "divergentes": [],
@@ -1007,7 +1015,7 @@
    },
    "classe": "verificado",
    "classeRotulo": "Verificado na fonte oficial",
-   "motivo": "conferido direto na fonte em 2026-12-16: DadosJusBr (contracheques do TJMS enviados ao CNJ, 09/2026): nº de magistrados ativos, soma do subsídio, dos descontos, do líquido+diárias e das diárias. TRT24 e TRE-MS não conferidos: o DadosJusBr não publica o mês/órgão do site (não verificado)"
+   "motivo": "conferido direto na fonte em 2026-12-17: DadosJusBr (contracheques do TJMS enviados ao CNJ, 09/2026): nº de magistrados ativos, soma do subsídio, dos descontos, do líquido+diárias e das diárias. TRT24 e TRE-MS não conferidos: o DadosJusBr não publica o mês/órgão do site (não verificado)"
   },
   "presidencia": {
    "nome": "Presidência da República (CGU) — cartão, viagens, remuneração",
@@ -1020,7 +1028,7 @@
    "metodo": "soma por mês",
    "periodoReferencia": "ano corrente",
    "identificadorOriginal": "mês + órgão",
-   "ultimaTentativa": "2026-12-17T03:27:28",
+   "ultimaTentativa": "2026-12-17T04:35:33",
    "ultimaColeta": "2026-12-17T01:43:10",
    "diasDesdeColeta": 0.1,
    "dadoMaisRecente": "cartão até 11/2026",
@@ -1048,7 +1056,7 @@
    "metodo": "bruto por ministro e mês",
    "periodoReferencia": "último mês publicado",
    "identificadorOriginal": "ministro + mês",
-   "ultimaTentativa": "2026-12-17T03:27:28",
+   "ultimaTentativa": "2026-12-17T04:35:33",
    "ultimaColeta": "2026-12-17T01:43:18",
    "diasDesdeColeta": 0.1,
    "dadoMaisRecente": "contracheques até 08/2026",
@@ -1062,7 +1070,7 @@
    "mensagemFonte": null,
    "validacao": {
     "resultado": "confere",
-    "em": "2026-12-16T22:22:40",
+    "em": "2026-12-17T05:31:12",
     "metodo": "DadosJusBr (contracheques do STF, 2026-08, ministro a ministro: base, outras verbas, descontos e líquido) e SICONFI RGF-Anexo 01 (despesa com pessoal do último quadrimestre)",
     "conferidos": 42,
     "divergentes": [],
@@ -1070,7 +1078,7 @@
    },
    "classe": "verificado",
    "classeRotulo": "Verificado na fonte oficial",
-   "motivo": "conferido direto na fonte em 2026-12-16: DadosJusBr (contracheques do STF, 2026-08, ministro a ministro: base, outras verbas, descontos e líquido) e SICONFI RGF-Anexo 01 (despesa com pessoal do último quadrimestre)"
+   "motivo": "conferido direto na fonte em 2026-12-17: DadosJusBr (contracheques do STF, 2026-08, ministro a ministro: base, outras verbas, descontos e líquido) e SICONFI RGF-Anexo 01 (despesa com pessoal do último quadrimestre)"
   },
   "eleicoes": {
    "nome": "TSE — eleitos 2026 e patrimônio declarado",
@@ -1083,9 +1091,9 @@
    "metodo": "bens declarados por eleição",
    "periodoReferencia": "eleições",
    "identificadorOriginal": "sequencial do candidato no TSE",
-   "ultimaTentativa": "2026-12-17T03:27:28",
+   "ultimaTentativa": "2026-12-17T04:35:33",
    "ultimaColeta": "2026-12-12T00:37:51",
-   "diasDesdeColeta": 5.1,
+   "diasDesdeColeta": 5.2,
    "dadoMaisRecente": "35 eleitos em 2026",
    "dataDadoMaisRecente": null,
    "diasDesdeDado": null,
@@ -1097,7 +1105,7 @@
    "mensagemFonte": null,
    "validacao": {
     "resultado": "confere",
-    "em": "2026-12-16T22:22:40",
+    "em": "2026-12-17T05:31:12",
     "metodo": "DivulgaCand do TSE: cada eleito de MS em 2026 — nome completo, partido, cargo, situação e total de bens (100 = igual, 0 = diferente)",
     "conferidos": 175,
     "divergentes": [],
@@ -1105,7 +1113,7 @@
    },
    "classe": "verificado",
    "classeRotulo": "Verificado na fonte oficial",
-   "motivo": "conferido direto na fonte em 2026-12-16: DivulgaCand do TSE: cada eleito de MS em 2026 — nome completo, partido, cargo, situação e total de bens (100 = igual, 0 = diferente)"
+   "motivo": "conferido direto na fonte em 2026-12-17: DivulgaCand do TSE: cada eleito de MS em 2026 — nome completo, partido, cargo, situação e total de bens (100 = igual, 0 = diferente)"
   },
   "emendas-vereadores-cg": {
    "nome": "Câmara de Campo Grande — emendas impositivas dos vereadores (LOA)",
@@ -1118,9 +1126,9 @@
    "metodo": "anexo escaneado lido por OCR e conferido item a item; soma por vereador fecha a cota; pago não verificado com motivo",
    "periodoReferencia": "ano corrente (LOA anual)",
    "identificadorOriginal": "nº da emenda + lei/anexo (campo fonte de cada item)",
-   "ultimaTentativa": "2026-12-17T03:27:28",
+   "ultimaTentativa": "2026-12-17T04:35:33",
    "ultimaColeta": "2026-12-15",
-   "diasDesdeColeta": 2.1,
+   "diasDesdeColeta": 2.2,
    "dadoMaisRecente": "320 emendas de 2026 indicadas",
    "dataDadoMaisRecente": null,
    "diasDesdeDado": null,
@@ -1146,9 +1154,9 @@
    "metodo": "autor, entidade e valor indicado por item; pago só onde termo/empenho identificado fecha o vínculo",
    "periodoReferencia": "ano corrente (LOA anual), cobertura parcial declarada",
    "identificadorOriginal": "cidade + nº da emenda + fonte de cada item",
-   "ultimaTentativa": "2026-12-17T03:27:28",
+   "ultimaTentativa": "2026-12-17T04:35:33",
    "ultimaColeta": "2026-12-16",
-   "diasDesdeColeta": 1.1,
+   "diasDesdeColeta": 1.2,
    "dadoMaisRecente": "1891 emendas coletadas em levas",
    "dataDadoMaisRecente": null,
    "diasDesdeDado": null,
@@ -1174,9 +1182,9 @@
    "metodo": "~30 testes automáticos",
    "periodoReferencia": "dados mais recentes de cada fonte",
    "identificadorOriginal": "id do sinal",
-   "ultimaTentativa": "2026-12-17T03:27:28",
+   "ultimaTentativa": "2026-12-17T04:35:33",
    "ultimaColeta": "2026-12-17T02:36:35",
-   "diasDesdeColeta": 0.0,
+   "diasDesdeColeta": 0.1,
    "dadoMaisRecente": "6274 empresas checadas na Receita",
    "dataDadoMaisRecente": null,
    "diasDesdeDado": null,
