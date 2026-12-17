@@ -15,6 +15,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from gerar_paginas_parlamentares import ROOT, brl, e, escreve_se_mudou, milhar  # noqa: E402
 from gerar_paginas_temas import pagina  # noqa: E402
 import bloco_diogrande as bd  # noqa: E402
+import diario_ui as ui  # noqa: E402
 
 
 def main():
@@ -40,9 +41,9 @@ def main():
                      + (f" · <a href='{e(c['empresaUrl'])}'>página da empresa</a>" if c.get("empresaUrl") else "")
                      + "</small>")
         linhas += (f"<tr data-busca=\"{e(busca)}\" data-tipo=\"{e(a['rotulo'])}\" "
-                   f"data-valor=\"{a.get('valor') or 0}\">"
-                   f"<td>{bd.data_br(a['data'])}<br><small>n. {a['edicao']}, p. {a['pagina']}</small></td>"
-                   f"<td>{e(a['rotulo'])}</td><td>{e(a['titulo'])}"
+                   f"data-valor=\"{a.get('valor') or 0}\" data-grupos=\"{ui.grupos(a)}\">"
+                   f"<td data-rotulo='Data / edição'>{bd.data_br(a['data'])}<br><small>n. {a['edicao']}, p. {a['pagina']}</small></td>"
+                   f"<td data-rotulo='Tipo'>{e(a['rotulo'])}</td><td data-rotulo='Ato'>{e(a['titulo'])}"
                    + (f"<br><small>{e(a['resumo'][:240])}</small>" if a.get("resumo") else "")
                    + "".join(f"<br><small>{e(x['nome'])} — {e(x.get('cargo') or 'cargo não verificado')}"
                              + (f" · {e(x['orgao'])}" if x.get("orgao") else "")
@@ -55,9 +56,9 @@ def main():
                    + cruz
                    + "".join(f"<br><small>{e(s)}</small>" for s in a.get("sinais") or [])
                    + "".join(f"<br><small>não verificado: {e(s)}</small>" for s in a.get("naoVerificado") or [])
-                   + f"</td><td>{e(a.get('orgao') or 'não verificado')}</td>"
-                   f"<td style='text-align:right'>{brl(a['valor']) if a.get('valor') else 'não verificado'}</td>"
-                   f"<td><a href='{e(a['link'])}' target='_blank' rel='noopener'>PDF oficial, p. {a['pagina']}</a></td></tr>")
+                   + f"</td><td data-rotulo='Órgão'>{e(a.get('orgao') or 'não verificado')}</td>"
+                   f"<td class='valor' data-rotulo='Valor'>{ui.valor_html(a, brl)}</td>"
+                   f"<td data-rotulo='Fonte'><a href='{e(a['link'])}' target='_blank' rel='noopener'>PDF oficial, p. {a['pagina']}</a></td></tr>")
     ed_linhas = "".join(
         f"<tr><td>n. {x['numero']}</td><td>{bd.data_br(x['data'])}</td><td>{x['paginas']}</td>"
         f"<td>{milhar(x['bytes'])} bytes</td><td>{x['atos']}</td>"
@@ -71,7 +72,7 @@ crédito e nomeação/exoneração com nome e cargo. Edição mais recente colet
 <strong>n. {ultima.get('numero', 'não verificado')}</strong>, de {bd.data_br(ultima.get('data'))},
 com <strong>{len(do_dia)} atos</strong> extraídos. Piloto: {len(edicoes)} edições,
 {milhar(len(atos))} atos, {com_valor} com valor rotulado no extrato somando {brl(soma)}
-(soma só dos valores rotulados; o resto fica não verificado, com o motivo).</p>
+(soma só dos valores rotulados; nomeação/exoneração fica sem valor no ato e o resto sem valor lido fica não verificado, com o motivo).</p>
 <div class="kpis">
 <div class="kpi"><b>{milhar(len(atos))}</b><span>atos extraídos ({len(edicoes)} edições)</span></div>
 <div class="kpi"><b>{len(do_dia)}</b><span>atos na edição n. {ultima.get('numero', '—')}</span></div>
@@ -87,31 +88,20 @@ atenção. CNPJ do ato é cruzado com contratos e
 empenhos da Prefeitura de Campo Grande já coletados; quando não casa, vira sinal de
 atenção — pode ser contrato novo, de outro órgão ou lacuna nossa, sem dizer qual.</p>
 <h2>Buscar atos</h2>
-<p><input id="busca-diogrande" type="search" placeholder="Buscar por nome, cargo, empresa, CNPJ, órgão ou palavra do ato"
+{ui.ESTILO}<div class='diario-wrap'>{ui.abas_html(atos)}
+<p><input id="busca-diogrande" class="diario-busca" type="search" placeholder="Buscar por nome, cargo, empresa, CNPJ, órgão ou palavra do ato"
 style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--ink)"></p>
-<p><select id="tipo-diogrande" style="padding:10px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--ink)">
+<p><select id="tipo-diogrande" class="diario-tipo" style="padding:10px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--ink)">
 <option value="">Todos os tipos</option>{tipos}</select>
-<input id="valor-diogrande" type="number" min="0" placeholder="Valor mínimo (R$)"
+<input id="valor-diogrande" class="diario-valor-min" type="number" min="0" placeholder="Valor mínimo (R$)"
 style="padding:10px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--ink)"></p>
-<div style="overflow-x:auto"><table id="tabela-diogrande"><thead><tr><th>Data / edição</th><th>Tipo</th>
-<th>Ato</th><th>Órgão</th><th style="text-align:right">Valor</th><th>Fonte</th></tr></thead>
-<tbody>{linhas}</tbody></table></div>
+{ui.tabela_html(['Data / edição','Tipo','Ato','Órgão','Valor','Fonte'], linhas)}</div>
 <h2>Edições coletadas</h2>
 <div style="overflow-x:auto"><table><thead><tr><th>Edição</th><th>Data</th><th>Páginas</th>
 <th>Tamanho do PDF</th><th>Atos</th><th>SHA-256</th><th>Fonte</th></tr></thead>
 <tbody>{ed_linhas}</tbody></table></div>
 <p><small>Fonte: {e(d.get('fonte') or '')}. {e(d.get('nota') or '')}</small></p>
-<script>
-function filtrarDiogrande(){{
- var q=document.getElementById('busca-diogrande').value.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toUpperCase();
- var t=document.getElementById('tipo-diogrande').value;
- var v=parseFloat(document.getElementById('valor-diogrande').value||'0');
- document.querySelectorAll('#tabela-diogrande tbody tr').forEach(function(tr){{
-  var ok=tr.dataset.busca.indexOf(q)>-1&&(!t||tr.dataset.tipo===t)&&(parseFloat(tr.dataset.valor)>=v);
-  tr.style.display=ok?'':'none';}});}}
-['busca-diogrande','tipo-diogrande','valor-diogrande'].forEach(function(id){{
- document.getElementById(id).addEventListener('input',filtrarDiogrande);}});
-</script>"""
+{ui.SCRIPT}"""
     html = pagina("/diario-oficial-campo-grande/",
                   "Diário Oficial de Campo Grande: contratos, dispensas e atos do DIOGRANDE",
                   f"{milhar(len(atos))} atos do DIOGRANDE extraídos com busca por empresa, CNPJ e órgão, "
