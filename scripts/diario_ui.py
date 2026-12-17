@@ -33,6 +33,26 @@ def contagens(atos):
     }
 
 
+def classe_linha(a):
+    return " class='com-sinal'" if a.get("sinais") else ""
+
+
+def sinais_html(a):
+    """Motivo específico de cada sinal, como gravado no dado, em destaque."""
+    itens = []
+    for s in a.get("sinais") or []:
+        motivo = str(s)
+        for prefixo in ("sinal de atenção: ", "sinal de atenção - "):
+            if motivo.lower().startswith(prefixo):
+                motivo = motivo[len(prefixo):]
+                break
+        itens.append(f"<li>{e(motivo[:1].upper() + motivo[1:])}</li>")
+    if not itens:
+        return ""
+    return ("<div class='sinal-desc'><b>⚠ Sinal de atenção — por quê:</b>"
+            f"<ul>{''.join(itens)}</ul></div>")
+
+
 def valor_html(a, brl):
     if a.get("valor"):
         return brl(a["valor"])
@@ -66,12 +86,18 @@ table.diario-tabela th{position:sticky;top:0;z-index:2;background:var(--surface)
 table.diario-tabela td{overflow-wrap:anywhere;vertical-align:top}
 table.diario-tabela td.valor{text-align:right;white-space:nowrap}
 table.diario-tabela td.valor small{white-space:normal}
+table.diario-tabela tr.com-sinal td{background:rgba(244,200,65,.16)}
+table.diario-tabela tr.com-sinal td:first-child{box-shadow:inset 5px 0 0 #d97706}
+.sinal-desc{margin-top:8px;padding:8px 10px;border-left:4px solid #d97706;border-radius:6px;background:rgba(217,119,6,.18);white-space:normal}
+.sinal-desc ul{margin:4px 0 0;padding-left:18px}
 @media (max-width:700px){
  .diario-rolagem{display:none}
  .diario-tabela-wrap{overflow-x:visible}
  table.diario-tabela{min-width:0}
  table.diario-tabela thead{display:none}
  table.diario-tabela tr{display:block;border:1px solid var(--border);border-radius:12px;padding:10px;margin:0 0 12px;background:var(--surface)}
+ table.diario-tabela tr.com-sinal{border:2px solid #d97706;background:rgba(244,200,65,.16)}
+ table.diario-tabela tr.com-sinal td{background:transparent;box-shadow:none}
  table.diario-tabela td{display:block;width:auto!important;padding:4px 0;border:0}
  table.diario-tabela td::before{content:attr(data-rotulo);display:block;font-size:.78em;font-weight:700;opacity:.75;text-transform:uppercase}
  table.diario-tabela td.valor{text-align:left}
