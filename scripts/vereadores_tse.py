@@ -50,7 +50,7 @@ def _palavra(a, b):
     return a == b or (len(a) == 1 and b.startswith(a)) or (len(b) == 1 and a.startswith(b))
 
 
-def _parecido(a, b):
+def _parecido(a, b, estrito=False):
     if not a or not b:
         return False
     if a == b or a.replace(" ", "") == b.replace(" ", ""):
@@ -67,9 +67,12 @@ def _parecido(a, b):
             i += 1
         else:
             extra = len(longo) - len(curto)
-            # 16/12/2026 (erro nosso): nome curto de 2 palavras só casa se a 2ª for o último
-            # sobrenome do nome longo; "ANA PAULA" + outro sobrenome é outra pessoa.
-            if extra <= 2 and (len(curto) >= 3 or _palavra(curto[-1], longo[-1])):
+            # 16/12/2026 (erro nosso): nome de URNA curto de 2 palavras só casa se a 2ª for
+            # o último sobrenome do nome longo; "ANA PAULA" + outro sobrenome é outra
+            # pessoa. Contra o nome civil, sobrenome a mais no fim continua valendo
+            # (Rozenir Pereira -> Rozenir Pereira Lins na folha).
+            if extra <= 2 and (len(curto) >= 3 or _palavra(curto[-1], longo[-1])
+                               or (not estrito and extra == 1 and i == len(longo) - 1)):
                 return True
     return difflib.SequenceMatcher(None, a.replace(" ", ""), b.replace(" ", "")).ratio() >= 0.92
 
@@ -82,7 +85,7 @@ def candidato_tse(nome, cidade):
     n = norm(nome)
     for grupo, rot in (("eleitos", "eleito"), ("suplentes", "suplente")):
         for c in lst[grupo]:
-            if _parecido(n, norm(c["nome"])) or _parecido(n, norm(c.get("urna"))):
+            if _parecido(n, norm(c["nome"])) or _parecido(n, norm(c.get("urna")), estrito=True):
                 return rot, c
     return None, None
 
