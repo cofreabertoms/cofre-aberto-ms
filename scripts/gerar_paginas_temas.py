@@ -246,9 +246,10 @@ def tema_governo():
             "<h3>Diárias mês a mês</h3>" + barras(
                 [(f"{nomes_mes[i]}/{str(ano)[2:]}", (m or {}).get("valor") or 0)
                  for i, m in enumerate(di.get("meses") or [])]) +
-            "<h3>Maiores beneficiários de diárias</h3>" + tabela(
-                ["Beneficiário", "Órgão", "#Trechos", "#Valor", "Destinos mais frequentes"],
-                [f"<tr><td>{e(p.get('nome'))}<br><small>{e(p.get('cargo') or '')} · {e(p.get('cpf') or '')}</small></td>"
+            "<h3>Maiores beneficiários de diárias</h3>" + ("<p><small><b>Correção em 16/12/2026:</b> a lista mostrava o nome e o CPF "
+            "mascarado de quem recebeu; agora ficam o cargo, o órgão, os destinos e o valor.</small></p>" if _hoje_cg().isoformat() <= "2027-03-16" else "") + tabela(
+                ["Cargo de quem recebeu (sem nome)", "Órgão", "#Trechos", "#Valor", "Destinos mais frequentes"],
+                [f"<tr><td>{e(p.get('cargo') or '—')}<br><small>{e(p.get('tipo') or '')}</small></td>"
                  f"<td>{e(p.get('orgao'))}</td><td class='num'>{milhar(p.get('trechos'))}</td>"
                  f"<td class='num'>{brl(p.get('valor'))}</td>"
                  f"<td><small>{e(' · '.join(p.get('destinos') or []))}</small></td></tr>"
@@ -510,9 +511,13 @@ def tema_supersalarios():
     corpo += kpis([(brl(ss["teto"]), "teto constitucional (subsídio do STF)"), (milhar(ss.get("liquidoAcimaTeto") or 0), "pessoas com líquido acima do teto"),
                   (milhar(ss.get("acimaTeto") or 0), "com bruto acima do teto"), (milhar(ss.get("totalPessoas") or 0), "contracheques analisados")])
     corpo += ("<p>O teto do funcionalismo é o subsídio de ministro do STF. Mesmo assim, verbas indenizatórias e outros "
-              "\"penduricalhos\" fazem muita gente receber mais. Abaixo, os maiores contracheques líquidos do último mês publicado em MS.</p>")
+              "\"penduricalhos\" fazem muita gente receber mais. Abaixo, os maiores contracheques líquidos do último mês publicado em MS. "
+              "O nome aparece só para magistrados e membros do Ministério Público e do Tribunal de Contas; dos demais servidores, ficam o cargo e o órgão.</p>")
+    if _hoje_cg().isoformat() <= "2027-03-16":
+        corpo += ("<p class='aviso'><small><b>Correção em 16/12/2026:</b> esta página mostrava o nome de todos os servidores da lista; "
+                  "agora o nome fica só para magistrados e membros do Ministério Público e do Tribunal de Contas.</small></p>")
     corpo += "<h2>Maiores contracheques líquidos</h2>" + tabela(["Nome", "Cargo e órgão", "#Líquido"], [
-        f"<tr><td>{e(p['nome'])}</td><td>{e(p.get('cargo') or '')}<br><small>{e(p.get('orgao') or '')} · {e(p.get('mes') or '')}</small></td>"
+        f"<tr><td>{e(p.get('nome') or 'Servidor(a) — nome não publicado')}</td><td>{e(p.get('cargo') or '')}<br><small>{e(p.get('orgao') or '')} · {e(p.get('mes') or '')}</small></td>"
         f"<td class='num'>{brl(p.get('liquido'))}</td></tr>" for p in rk])
     corpo += "<h2>Por órgão</h2>" + tabela(["Órgão", "#Pessoas", "#Líquido acima do teto", "#Maior líquido"], [
         f"<tr><td>{e(o['orgao'])}<br><small>{e(o.get('mes') or '')}</small></td><td class='num'>{milhar(o.get('pessoas') or 0)}</td>"

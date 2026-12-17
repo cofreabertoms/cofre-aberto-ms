@@ -973,10 +973,11 @@ table.notes-table tr:hover td{background:var(--surface-2);}
       <p class="section-note" id="alems-nota-base" style="margin:0 0 10px"></p>
       <div class="bar-list largo" id="alems-niveis"></div>
       <div class="subhead">Buscar servidor</div>
-      <input class="search-box" id="busca-alems" type="text" placeholder="buscar por nome, cargo, símbolo ou matrícula…" />
+      <input class="search-box" id="busca-alems" type="text" placeholder="buscar por cargo ou símbolo…" />
       <div class="card card-x-scroll">
+        <p class="section-note" style="margin:4px 0 8px">Correção em 16/12/2026: a lista mostrava o nome e a matrícula de cada servidor da ALEMS; agora ficam o cargo, o símbolo e o salário.</p>
         <table class="notes-table" id="tabela-alems">
-          <thead><tr><th>Nome</th><th>Cargo</th><th>Símbolo</th><th class="num">Vencimento-base</th></tr></thead>
+          <thead><tr><th>Cargo</th><th>Símbolo</th><th class="num">Vencimento-base</th></tr></thead>
           <tbody></tbody>
         </table>
       </div>
@@ -1274,10 +1275,11 @@ table.notes-table tr:hover td{background:var(--surface-2);}
       <div class="subhead">Por órgão</div>
       <div class="bar-list largo" id="gov-diarias-orgaos"></div>
       <div class="subhead">Quem mais recebeu diárias</div>
-      <input class="search-box" id="busca-gov-diarias" type="text" placeholder="buscar por nome, cargo, órgão ou destino…" />
+      <input class="search-box" id="busca-gov-diarias" type="text" placeholder="buscar por cargo, órgão ou destino…" />
       <div class="card card-x-scroll">
+        <p class="section-note" style="margin:4px 0 8px">Correção em 16/12/2026: a lista mostrava o nome e o CPF mascarado de quem recebeu as diárias; agora ficam o cargo, o órgão, os destinos e o valor.</p>
         <table class="notes-table" id="tabela-gov-diarias">
-          <thead><tr><th>Nome</th><th>Cargo</th><th>Órgão</th><th class="num">Trechos</th><th>Destinos mais frequentes</th><th class="num">Valor</th></tr></thead>
+          <thead><tr><th>Cargo</th><th>Órgão</th><th class="num">Trechos</th><th>Destinos mais frequentes</th><th class="num">Valor</th></tr></thead>
           <tbody></tbody>
         </table>
       </div>
@@ -1440,6 +1442,7 @@ table.notes-table tr:hover td{background:var(--surface-2);}
         <label class="cx-check"><input type="checkbox" id="ss-so-liquido"> só quem recebeu líquido acima do teto</label>
       </div>
       <div class="card card-x-scroll">
+        <p class="section-note" style="margin:4px 0 8px">Correção em 16/12/2026: o nome aparece só para magistrados e membros do Ministério Público e do Tribunal de Contas; dos demais servidores, ficam o cargo, o órgão e os valores.</p>
         <table class="ranking" id="ranking-ss">
           <thead><tr><th class="num">#</th><th>Nome</th><th class="num">Bruto</th><th class="num">Líquido</th><th class="num">Acima do teto (bruto)</th></tr></thead>
           <tbody></tbody>
@@ -3722,9 +3725,10 @@ function renderCamaraMunicipal(data) {
       </div>
       ${(gabinete.equipe || []).length ? `<div class="equipe-gab">
       <div class="subhead">Servidores do gabinete (${gabinete.equipe.length})</div>
+      <p class="section-note" style="margin:4px 0 8px">Correção em 16/12/2026: a lista mostrava o nome de cada servidor; agora ficam o cargo e o salário.</p>
       <table class="notes-table">
-        <thead><tr><th>Nome</th><th>Cargo</th>${gabinete.equipe.some(x => x.bruto != null) ? '<th class="num">Salário bruto</th>' : ""}</tr></thead>
-        <tbody>${gabinete.equipe.map(x => `<tr><td>${escHTML(x.nome)}${(x.outroVinculo || []).map(o => `<div class="outro-vinc${o.cessao ? " cessao" : ""}">${o.cessao ? "Também na folha (provável cessão)" : "⚠ Outro vínculo público"}: ${escHTML(o.orgao)} — ${escHTML(o.cargo || "")}</div>`).join("")}</td><td>${escHTML(x.cargo || "—")}</td>${x.bruto != null ? `<td class="num">${formatBRL(x.bruto)}</td>` : ""}</tr>`).join("")}</tbody>
+        <thead><tr><th>Cargo</th>${gabinete.equipe.some(x => x.bruto != null) ? '<th class="num">Salário bruto</th>' : ""}</tr></thead>
+        <tbody>${gabinete.equipe.map(x => `<tr><td>${escHTML(x.cargo || "—")}${(x.outroVinculo || []).map(o => `<div class="outro-vinc${o.cessao ? " cessao" : ""}">${o.cessao ? "Também na folha (provável cessão)" : "⚠ Outro vínculo público"}: ${escHTML(o.orgao)} — ${escHTML(o.cargo || "")}</div>`).join("")}</td>${x.bruto != null ? `<td class="num">${formatBRL(x.bruto)}</td>` : ""}</tr>`).join("")}</tbody>
       </table>
       <p class="section-note" style="margin-top:10px">Servidores lotados no gabinete na folha de ${DADOS_REF_PESSOAL_CG}, segundo o Portal da Transparência da Câmara (campo "local de trabalho"). Salário bruto do mês, antes dos descontos. Se o vereador é da Mesa Diretora, parte da equipe pode atender à Mesa.${gabinete.equipe.some(x => x.outroVinculo) ? " <b>Outro vínculo público</b>: o mesmo nome completo (único em cada folha) aparece também na folha do Governo de MS ou da Assembleia. As folhas não publicam CPF, então pode ser homônimo; acumular cargos é permitido em alguns casos (CF, art. 37, XVI) e policial ou servidor cedido à Câmara é cessão, não acúmulo. É sinal de atenção, não acusação." : ""}</p></div>` : ""}
 
@@ -6000,12 +6004,11 @@ function renderServidoresAlems(d) {
   const b = document.getElementById("busca-alems");
   const desenhar = () => {
     const f = b.value.trim().toLowerCase();
-    const lista = serv.filter(x => !f || [x.nome, x.cargo, x.simbolo, x.matricula].some(v => String(v || "").toLowerCase().includes(f)));
+    const lista = serv.filter(x => !f || [x.cargo, x.simbolo].some(v => String(v || "").toLowerCase().includes(f)));
     paginarTabela(document.querySelector("#tabela-alems tbody"), document.getElementById("alems-mais"), lista, x => `
-      <tr><td><b>${escHTML(x.nome)}</b><br><span class="rank-meta">matrícula ${escHTML(x.matricula)}</span></td>
-        <td style="font-size:.78rem">${escHTML(x.cargo)}</td><td style="font-size:.76rem">${escHTML(x.simbolo)}</td>
+      <tr><td style="font-size:.78rem">${escHTML(x.cargo)}</td><td style="font-size:.76rem">${escHTML(x.simbolo)}</td>
         <td class="num">${x.vencimento ? formatBRL(x.vencimento) : "—"}</td></tr>`,
-      `<tr><td colspan="4" style="padding:14px;color:var(--ink-soft)">Nenhum servidor encontrado.</td></tr>`, 30);
+      `<tr><td colspan="3" style="padding:14px;color:var(--ink-soft)">Nenhum cargo encontrado.</td></tr>`, 30);
   };
   b.addEventListener("input", desenhar);
   desenhar();
@@ -6266,10 +6269,11 @@ function renderSupersalarios(d) {
     [...new Set(rk.map(p => p.orgao.startsWith("Governo MS") ? "Governo do Estado" : p.orgao))].forEach(o => fo.insertAdjacentHTML("beforeend", `<option>${escHTML(o)}</option>`));
     const painel = document.getElementById("detail-ss"), tb = document.querySelector("#ranking-ss tbody");
     let filtrados = rk, limite = 50, divSS = {};
-    const divDe = p => divSS[chaveSS(p.nome, p.orgaoId, p.mes)];
+    const divDe = p => divSS[chaveSS(p.nome || (p.matricula ? "m:" + p.matricula : ""), p.orgaoId, p.mes)];
+    const nomeSS = p => p.nome || "Servidor(a) — nome não publicado";  // 16/12/2026: nome só de magistrado e membro do MP e do TCE
     const linha = (p, i) => `
       <tr class="clickable" data-idx="${i}"><td class="rank-pos">${String(p.pos).padStart(2, "0")}</td>
-        <td><div class="rank-name">${escHTML(p.nome)}</div><div class="rank-meta">${escHTML(p.cargo)} · ${escHTML(p.orgao)}${p.situacao && p.situacao !== "Ativo" ? ` · ${escHTML(p.situacao)}` : ""} · ${escHTML(p.mes)}</div>
+        <td><div class="rank-name">${escHTML(nomeSS(p))}</div><div class="rank-meta">${escHTML(p.cargo)} · ${escHTML(p.orgao)}${p.situacao && p.situacao !== "Ativo" ? ` · ${escHTML(p.situacao)}` : ""} · ${escHTML(p.mes)}</div>
           ${eventual(p) ? `<span class="cx-tag" style="border-color:var(--amber);color:var(--amber)" title="Sem remuneração base no mês: o valor é todo de pagamentos eventuais">pagamento eventual no mês</span>` : ""}
           ${divDe(p) ? `<span class="cx-tag" style="border-color:var(--amber);color:var(--amber)" title="${escHTML(fraseSS(divDe(p)))}">diverge da fonte original</span>` : ""}</td>
         <td class="num">${formatBRL(p.bruto)}</td><td class="num">${formatBRL(p.liquido)}</td>
@@ -6289,7 +6293,7 @@ function renderSupersalarios(d) {
     const detalhe = p => {
       const itens = p.itens || [];
       painel.innerHTML = `
-        <div class="detail-header"><div class="detail-header-text"><h3>${escHTML(p.nome)}</h3>
+        <div class="detail-header"><div class="detail-header-text"><h3>${escHTML(nomeSS(p))}</h3>
           <div class="detail-meta">${escHTML(p.cargo)} · ${escHTML(p.orgao)}${p.lotacao ? ` · ${escHTML(p.lotacao)}` : ""} · ${escHTML(p.situacao || "")} · contracheque de ${escHTML(p.mes)}</div></div></div>
         <div class="stat-grid" style="margin-bottom:14px">
           <div class="stat-card"><p class="stat-label">Remuneração base</p><p class="stat-value">${formatBRL(p.base)}</p></div>
@@ -6311,7 +6315,7 @@ function renderSupersalarios(d) {
     document.getElementById("ss-mais").onclick = () => { limite += 100; desenhar(); };
     desenhar();
     pConfSS.then(cs => {
-      ((cs || {}).divergenciasFonte || []).forEach(dv => { divSS[chaveSS(dv.nome, dv.orgaoId, dv.mes)] = dv; });
+      ((cs || {}).divergenciasFonte || []).forEach(dv => { divSS[chaveSS(dv.nome || (dv.matricula ? "m:" + dv.matricula : ""), dv.orgaoId, dv.mes)] = dv; });
       if (Object.keys(divSS).length) desenhar();
     }).catch(() => {});
   };
@@ -6459,13 +6463,12 @@ function renderGovernoMS(d) {
     const bd = document.getElementById("busca-gov-diarias"), tbD = document.querySelector("#tabela-gov-diarias tbody");
     const desenhaD = () => {
       const f = bd.value.trim().toLowerCase();
-      const lista = (di.maiores || []).filter(p => !f || [p.nome, p.cargo, p.orgao, ...(p.destinos || [])].some(x => (x || "").toLowerCase().includes(f)));
+      const lista = (di.maiores || []).filter(p => !f || [p.cargo, p.orgao, p.tipo, ...(p.destinos || [])].some(x => (x || "").toLowerCase().includes(f)));
       tbD.innerHTML = lista.slice(0, 200).map(p => `
-        <tr><td><b>${escHTML(p.nome)}</b><br><span class="rank-meta">${escHTML(p.cpf)} · ${escHTML(p.tipo)}</span></td>
-          <td class="quebra-curta" style="font-size:.76rem">${escHTML(p.cargo)}</td><td style="font-size:.78rem">${escHTML(p.orgao)}</td>
+        <tr><td class="quebra-curta" style="font-size:.76rem"><b>${escHTML(p.cargo)}</b><br><span class="rank-meta">${escHTML(p.tipo)}</span></td><td style="font-size:.78rem">${escHTML(p.orgao)}</td>
           <td class="num">${p.trechos}</td><td class="quebra-curta" style="font-size:.76rem">${escHTML((p.destinos || []).join(", "))}</td>
           <td class="num">${formatBRL(p.valor)}</td></tr>`).join("") ||
-        `<tr><td colspan="6" style="padding:14px;color:var(--ink-soft)">Ninguém encontrado entre os 200 maiores.</td></tr>`;
+        `<tr><td colspan="5" style="padding:14px;color:var(--ink-soft)">Nada encontrado entre os 200 maiores.</td></tr>`;
     };
     bd.addEventListener("input", desenhaD);
     desenhaD();
