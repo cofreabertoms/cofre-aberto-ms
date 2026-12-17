@@ -10,9 +10,13 @@ Como funciona, sem rede e sem segredo:
   (folhas coletadas) e, quando o cofre cifrado está aberto (coleta), o cruzamento folha do Estado × sócios
   (privado/cpf6/socios/servidores_socios.json). Só nomes com 3 palavras ou mais (reduz coincidência).
 - Agentes políticos (podem aparecer): vereadores, deputados, senadores, prefeitos, vices e secretários das listas do site;
-  nos supersalários, magistrados e membros do MP e do TCE (regra do dono de 16/12/2026). Sem exceções por arquivo.
-- Checagens estruturais: equipe de gabinete, folha da ALEMS, diárias do Governo e supersalários não podem voltar a
-  ter o campo de nome (scripts/anonimizar_servidores.py).
+  magistrados e membros do MP e do TCE.
+- Única exceção por arquivo: a aba Supersalários e os dados dela (ABA_SUPERSALARIOS) publicam o nome de todos os
+  servidores, sem CPF (aprovado pelo dono em 16/12/2026). Fora dela, o nome de servidor dos supersalários que não é
+  magistrado nem membro entra na lista de nomes protegidos (não pode aparecer perto de "servidor"). A mesma pessoa
+  pode aparecer em outro papel público (candidato, sócio de empresa, fornecedor) — isso não é publicação como servidor.
+- Checagens estruturais: equipe de gabinete, folha da ALEMS e diárias do Governo não podem voltar a ter o campo de
+  nome (scripts/anonimizar_servidores.py); supersalários não podem ter CPF, nem mascarado.
 - Janela: 300 caracteres antes e depois (HTML conta as tags) de cada "servidor".
 - Não conta: nome seguido de sufixo de empresa (LTDA, ME, EIRELI, EPP, S/A...) — é razão social — nem nome que também
   é razão social no cadastro da Receita (sócio pessoa jurídica). Razão social é dado público da empresa.
@@ -33,9 +37,14 @@ EXT = {".html", ".json", ".csv", ".xml", ".txt", ".js"}
 JANELA = 300
 PAL = re.compile(r"servidor(?:a|es|as)?", re.I)
 INSTITUICAO = re.compile(r"(ASSIST|PREVID|SAUDE|INSTITUTO|CAIXA|SINDICATO|FEDERACAO|ASSOCIACAO|FUNDO|CASSEMS|SERVIMED|UNISAUDE|IPA|IMPCG)[A-Z ]{0,40}$")
+# favorecido pessoa física de licitação/contrato como a fonte publica ("NOME (***.123.456-**)"): papel de fornecedor
+FORNECEDOR_PF = re.compile(r"[^|;:,\"\n]+\(\*{3}\.\d{3}\.\d{3}-\*{2}\)")
 MEI = re.compile(r"\b\d{2}\.\d{3}\.\d{3}(?:/\d{4}-\d{2})?\s+[^|,;\n\"]+")
 DIRIGENTE = {"PRESIDENTE", "DIRETOR PRESIDENTE", "DIRETORA PRESIDENTE", "SECRETARIO", "SECRETARIA", "PREFEITO", "PREFEITA",
              "GOVERNADOR", "DEPUTADO", "DEPUTADA", "VEREADOR", "VEREADORA", "SENADOR", "SENADORA"}
+ABA_SUPERSALARIOS = re.compile(r"^(dados/supersalarios\.json|dados/painel/supersalarios(_ranking)?\.json|"
+                               r"dados/csv/supersalarios_[a-z_]+\.csv|dados/verificacao/(conferencia_supersalarios\.(json|csv)|"
+                               r"alertas_\d{4}-\d{2}\.csv|checagem_[\w-]+\.json)|supersalarios-ms/index\.html)$")
 SUFIXO = re.compile(r"\b(LTDA|ME|EIRELI|EPP|S A|SA|SS|S S|SOC|SOCIEDADE|SOCIEDADE INDIVIDUAL|MEI|LIMITADA|CIA|COMPANHIA)\b")
 
 
@@ -130,7 +139,7 @@ def achados(texto, proibidos, maxn, csv=False):
             q = texto.find("\n", m.end())
             fim = min(fim, q if q >= 0 else len(texto))
         # razão social de MEI ("12.345.678 FULANO DE TAL"): é a empresa, dado público do CNPJ
-        janela = norm(MEI.sub(" ", texto[ini:fim])).split()
+        janela = norm(FORNECEDOR_PF.sub(" ", MEI.sub(" ", texto[ini:fim]))).split()
         hit = False
         for i in range(len(janela)):
             for k in range(3, maxn + 1):
@@ -170,13 +179,22 @@ def checagens_estruturais():
     for f in (DADOS / "governo_ms.json", DADOS / "painel" / "governo_ms.json"):
         if any(x.get("nome") or x.get("cpf") for x in (_j(f).get("diarias") or {}).get("maiores") or []):
             out.append(f"{f.relative_to(ROOT)}: diárias do Governo com nome ou CPF mascarado")
+    cpf = re.compile(r"\d{3}\.\d{3}\.\d{3}-\d{2}|\*{3}\.\d{3}\.\d{3}-\*{2}|\"cpf\"", re.I)
     for f in (DADOS / "supersalarios.json", DADOS / "painel" / "supersalarios.json", DADOS / "painel" / "supersalarios_ranking.json"):
-        d = _j(f)
-        n = sum(1 for x in d.get("ranking") or [] if x.get("nome") and not an.eh_membro(x))
-        n += sum(1 for o in d.get("orgaosGoverno") or [] for x in o.get("maiores") or [] if x.get("nome"))
-        if n:
-            out.append(f"{f.relative_to(ROOT)}: {n} nome(s) de servidor que não é magistrado nem membro")
+        if f.exists() and cpf.search(f.read_text(encoding="utf-8")):
+            out.append(f"{f.relative_to(ROOT)}: supersalários com CPF (nem mascarado pode)")
     return out
+
+
+def nomes_supersalarios_fora_da_aba():
+    """Nomes da aba Supersalários que não são de magistrado nem membro (3+ palavras)."""
+    import anonimizar_servidores as an
+    n = set()
+    d = _j(DADOS / "supersalarios.json")
+    for x in (d.get("ranking") or []) + [y for o in d.get("orgaosGoverno") or [] for y in o.get("maiores") or []]:
+        if x.get("nome") and not an.eh_membro(x) and len(norm(x["nome"]).split()) >= 3:
+            n.add(norm(x["nome"]))
+    return n - agentes_politicos()
 
 
 def registros_json(o):
@@ -226,11 +244,13 @@ def problemas(f, t, proibidos, maxn):
 
 
 def main():
-    proibidos = nomes_protegidos() - agentes_politicos()
+    proibidos = (nomes_protegidos() | nomes_supersalarios_fora_da_aba()) - agentes_politicos()
     maxn = max((len(x.split()) for x in proibidos), default=3)
     arquivos = [f for f in montar_site.selecionados() if Path(f).suffix.lower() in EXT]
     ruins = {}
     for f in arquivos:
+        if ABA_SUPERSALARIOS.match(str(f)):
+            continue  # aba Supersalários e dados dela: nome de todos os servidores (aprovado pelo dono em 16/12/2026)
         try:
             t = (ROOT / f).read_text(encoding="utf-8", errors="ignore")
         except OSError:
