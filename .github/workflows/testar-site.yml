@@ -175,6 +175,8 @@ jobs:
         run: python3 tests/test_menu_lateral.py
       - name: DIOGRANDE — atos sem CPF, base ICP peso 1, menu com figura
         run: python3 tests/test_diogrande.py
+      - name: Diários ASSOMASUL/DOEMS — CPF descartado na entrada, filtro, bases ICP
+        run: python3 tests/test_diarios.py
 
       - name: Prefeituras do interior — páginas, diárias sem nome de servidor e trava da consolidada (sem rede)
         run: pip install -q requests && python3 tests/test_prefeituras_ms.py
