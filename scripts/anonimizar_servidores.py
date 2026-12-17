@@ -71,7 +71,7 @@ PARA_PALAVRAS |= {
 CONECTOR = {"DE", "DA", "DO", "DAS", "DOS", "E"}
 AGENTE_NO_TEXTO = re.compile(r"\b(VEREADOR|VEREADORA|VEREADORES|PREFEIT[OA]|VICE-?PREFEIT|SECRET[AÁ]RI[OA] MUNICIPAL|PRESIDENTE DA C[AÂ]MARA)\b", re.I)
 # o que pode vir entre "servidor" e o nome: vínculo e cargo (nunca "para", "viagem", lugar)
-QUALIF = {"PUBLICOS", "PUBLICAS", "EFETIVOS", "EFETIVAS", "COMISSIONADOS", "PUBLICO", "PUBLICA", "MUNICIPAL", "EFETIVO", "EFETIVA", "EM", "COMISSAO", "COMISSIONADO", "COMISSIONADA",
+QUALIF = {"MUNICIPAIS", "ESTADUAIS", "FEDERAIS", "PUBLICOS", "PUBLICAS", "EFETIVOS", "EFETIVAS", "COMISSIONADOS", "PUBLICO", "PUBLICA", "MUNICIPAL", "EFETIVO", "EFETIVA", "EM", "COMISSAO", "COMISSIONADO", "COMISSIONADA",
           "CONTRATADO", "CONTRATADA", "ATIVO", "ATIVA", "APOSENTADO", "APOSENTADA", "ESTADUAL", "MOTORISTA", "PROFESSOR",
           "PROFESSORA", "ENFERMEIRA", "ENFERMEIRO", "AGENTE", "TECNICO", "TECNICA", "ASSESSOR", "ASSESSORA", "AUXILIAR",
           "OPERADOR", "VIGIA", "MEDICO", "MEDICA", "DIRETOR", "DIRETORA", "CHEFE", "COORDENADOR", "COORDENADORA", "GERENTE",
@@ -191,15 +191,17 @@ CARGO_LISTA = re.compile(r"^(GESTOR|GESTORA|OCUPANTE|PORTADOR|PORTADORA|SUPERINT
                          r"MONITOR|MONITORA|CUIDADOR|CUIDADORA|ATENDENTE|RECEPCIONISTA|DIGITADOR|TESOUREIRO|TESOUREIRA|"
                          r"AGENTES|PERIODO|PERIODOS|AQUISITIVO|AQUISITIVOS|ESTEVE|ESTEVEM|PRESENTE|PRESENTES|CONSELHERIA|CONSELHARIA|"
                          r"TUTELAR|CONTRATACAO|LICITACAO|COMISSAO|EQUIPE|SETOR|DEPARTAMENTO|ESCOLA|UNIDADE|CENTRO|CURSO|"
-                         r"I|II|III|IV|V|VI|VII|VIII|IX|X|[A-Z]{1,3}\d*)$")
+                         r"I|II|III|IV|V|VI|VII|VIII|IX|X|[A-Z]{1,2}\d*|[A-Z]{1,3}\d+)$")
 
 
 def _item_lista_ok(out, k, f2, agentes):
     """Item da lista "SERVIDORES [servidor], NOME SOBRENOME, ..." que pode virar [servidor]: não é agente político
     nem razão social de empresa (LTDA, ME, EIRELI, S/A logo depois ou no meio do nome) — decisão do dono de 16/12/2026."""
     cand = norm(out[k:f2])
-    if cand in agentes or any(a in cand for a in agentes if len(a.split()) >= 2 and len(a) >= 8):
+    if any(_eh_agente(p.strip(), agentes) for p in re.split(r"\bE\b", cand) if p.strip()):
         return False
+    if set(cand.split()) & ANTES_NAO_PESSOA:
+        return False  # lugar ou título ("IRÁ ATÉ JARDIM", "SENADORA X")
     if EMPRESA_TOKENS & set(cand.split()) or EMPRESA_LISTA.match(out[f2:]):
         return False
     toks = [t for t in cand.split() if t not in CONECTOR]
@@ -253,6 +255,15 @@ def limpa_descricao(desc, nomes_extra=(), agentes=frozenset()):
                 f2 = _nome_apos_servidor(out, k, 2)
                 if f2 <= 0:
                     break
+                if not _item_lista_ok(out, k, f2, agentes) and re.search(r"\s+[Ee]\s+", out[k:f2]):
+                    # "X e Y" num trecho só, um deles agente político: troca só quem não é agente
+                    partes = re.split(r"(\s+[Ee]\s+)", out[k:f2])
+                    novo = "".join(MARCA if i % 2 == 0 and len(norm(pt).split()) >= 2 and _item_lista_ok(pt, 0, len(pt), agentes)
+                                   else pt for i, pt in enumerate(partes))
+                    if novo != out[k:f2]:
+                        out = out[:k] + novo + out[f2:]
+                        pos = k + len(novo)
+                        continue
                 if not _item_lista_ok(out, k, f2, agentes):
                     em = EMPRESA_LISTA.match(out[f2:])
                     pos = f2 + (em.end() if em else 0)  # agente político ou empresa: fica com o nome, a lista segue
@@ -261,6 +272,239 @@ def limpa_descricao(desc, nomes_extra=(), agentes=frozenset()):
                 pos = k + len(MARCA)
         else:
             pos = m.end()
+    return out
+
+
+
+# ---------------------------------------------------------------- 4b. qualquer pessoa física nas descrições
+# Decisão do dono de 16/12/2026: em descrição de empenho, todo nome de pessoa física vira "[pessoa]" (pacientes e
+# beneficiários primeiro: dado de saúde e social). Ficam com nome agente político e empresa (LTDA, ME, EIRELI, EPP,
+# S/A). Mantém as exceções de cargo/expressão (CARGO_LISTA, PARA_PALAVRAS). "[servidor]" continua onde já era servidor.
+MARCA_P = "[pessoa]"
+GATILHO_P = re.compile(r"\b(SRA?\.?|SENHORA?|PACIENTES?|BENEFICI[AÁ]RI[OA]S?|ALUN[OA]S?|MUN[IÍ]CIPES?|USU[AÁ]RI[OA]S?|"
+                       r"MENOR|CRIAN[CÇ]AS?|GESTANTES?|IDOS[OA]S?|REQUERENTES?|ACOMPANHANTES?|SOLICITANTES?|"
+                       r"INTERESSAD[OA]S?|FAVORECID[OA]S?|NOME DE|FILH[OA] DE|M[AÃ]E DE|PAI DE|ESPOSA DE|ESPOSO DE|"
+                       r"VI[UÚ]V[OA] DE|HERDEIR[OA]S? DE|ESP[OÓ]LIO DE|FALECID[OA]|PARTURIENTE|ATLETAS?|ARTISTAS?|"
+                       r"PROPRIET[AÁ]RI[OA]|LOCADORA?|INSTRUTORA?|PALESTRANTES?|DOCENTES?)"
+                       r"(?:\s*[:\-–]\s*|\s+)(?=[A-ZÀ-Ýa-zà-ÿ])", re.I)
+# antes do nome: logradouro, escola, unidade, lugar — "RUA JOSÉ ANTÔNIO", "ESCOLA MUNICIPAL MARIA ..." não é pessoa
+LUGAR_ANTES = re.compile(r"\b(RUA|R\.|AV\.?|AVENIDA|TRAVESSA|TV\.?|PRA[CÇ]A|ALAMEDA|RODOVIA|ESTRADA|LINHA|ESCOLA|E\.?\s?M\.?|"
+                         r"E\.?\s?E\.?|CEI|CMEI|CEINF|COL[EÉ]GIO|HOSPITAL|POSTO|UBS|ESF|USF|UNIDADE|CENTRO|BAIRRO|JARDIM|JD\.?|"
+                         r"VILA|PARQUE|LOTEAMENTO|CONJUNTO|RESIDENCIAL|FAZENDA|S[IÍ]TIO|CH[AÁ]CARA|ASSENTAMENTO|DISTRITO|"
+                         r"GIN[AÁ]SIO|EST[AÁ]DIO|PONTE|CRECHE|MUNICIPAL|ESTADUAL|PROFESSORA?|PROF\.?|PREFEITO|GOVERNADOR|"
+                         r"SANTA|SANTO|S[AÃ]O|N\.?\s?S(?:RA)?\.?|NOSSA SENHORA|IGREJA|PAR[OÓ]QUIA|CAPELA|CEMIT[EÉ]RIO|"
+                         r"FUNDA[CÇ][AÃ]O|INSTITUTO|ASSOCIA[CÇ][AÃ]O|CLUBE|LAR|CASA|ABRIGO|PROJETO|PROGRAMA|PR[EÊ]MIO|"
+                         r"TROF[EÉ]U|TORNEIO|COPA|TA[CÇ]A|FESTIVAL|EDITAL|LEI|DECRETO|PORTARIA|CONV[EÊ]NIO)\s*$", re.I)
+_PRIM = None
+_CIDADES = None
+
+
+def primeiros_nomes():
+    global _PRIM
+    if _PRIM is None:
+        _PRIM = set((_j(ROOT / "config" / "primeiros_nomes.json", {}) or {}).get("nomes") or [])
+    return _PRIM
+
+
+def _cidades():
+    global _CIDADES
+    if _CIDADES is None:
+        _CIDADES = {norm(f.stem.replace("-", " ")) for f in (DADOS / "prefeituras").glob("*.json")}
+        _CIDADES |= {"CAMPO GRANDE", "MATO GROSSO", "MATO GROSSO DO SUL", "SAO PAULO", "RIO DE JANEIRO", "BELO HORIZONTE"}
+    return _CIDADES
+
+
+def _eh_agente(cand, agentes):
+    """Agente político: o nome todo, ou parte dele (2+ palavras), ou o nome do agente contido no trecho."""
+    if cand in agentes:
+        return True
+    tt = [t for t in cand.split() if t not in CONECTOR]
+    t = set(tt)
+    if len(t) < 2:
+        return False
+    idx = _agentes_por_primeiro(agentes)
+    for p in tt:
+        for a in idx.get(p, ()):
+            if t <= a or (len(a) >= 3 and a <= t):
+                return True
+    return False
+
+
+_IDX = {}
+
+
+def _agentes_por_primeiro(agentes):
+    k = id(agentes)
+    if k not in _IDX:
+        idx = {}
+        titulos = {"DR", "DRA", "PROF", "PROFESSOR", "PROFESSORA", "PASTOR", "PASTORA", "CORONEL", "DELEGADO", "DELEGADA",
+                   "CAPITAO", "SARGENTO", "TENENTE", "SUBTENENTE", "MAJOR", "IRMAO", "IRMA", "PADRE", "ENFERMEIRA", "ENFERMEIRO"}
+        for a in agentes:
+            tt = [t for t in a.split() if t not in titulos and t not in CONECTOR]
+            for p in set(tt):
+                idx.setdefault(p, []).append(set(tt))
+        _IDX.clear()
+        _IDX[k] = idx
+    return _IDX[k]
+
+
+# palavra antes do nome que diz que é lugar (escola, rua, bairro, unidade) ou agente político (título)
+ANTES_NAO_PESSOA = {
+    "RUA", "R", "AV", "AVENIDA", "TRAVESSA", "TV", "PRACA", "ALAMEDA", "RODOVIA", "ESTRADA", "LINHA", "ESCOLA", "ESCOLAS",
+    "EE", "CEI", "CEIM", "CMEI", "CEINF", "EMEI", "COLEGIO", "HOSPITAL", "POSTO", "UBS", "ESF", "USF", "UNIDADE",
+    "UNIDADES", "ESCOLAR", "ESCOLARES", "CENTRO", "INFANTIL", "EXTENSAO", "NUCLEO", "BAIRRO", "JARDIM", "JD", "VILA",
+    "PARQUE", "LOTEAMENTO", "CONJUNTO", "RESIDENCIAL", "FAZENDA", "SITIO", "CHACARA", "ASSENTAMENTO", "DISTRITO", "GINASIO",
+    "ESTADIO", "PONTE", "CRECHE", "MUNICIPAL", "MUNICIPAIS", "ESTADUAL", "ESTADUAIS", "PROFESSOR", "PROFESSORA", "PROF",
+    "DR", "DRA", "DOUTOR", "DOUTORA", "SANTA", "SANTO", "SAO", "IGREJA", "PAROQUIA", "CAPELA", "CEMITERIO", "FUNDACAO",
+    "INSTITUTO", "ASSOCIACAO", "CLUBE", "LAR", "CASA", "ABRIGO", "PROJETO", "PROGRAMA", "PREMIO", "TROFEU", "TORNEIO",
+    "COPA", "TACA", "FESTIVAL", "EDITAL", "LEI", "DECRETO", "PORTARIA", "CONVENIO", "EF", "EDUCACAO", "CIVICO", "MILITAR",
+    "VEREADOR", "VEREADORA", "VEREADORES", "PREFEITO", "PREFEITA", "VICE", "SENADOR", "SENADORA", "DEPUTADO", "DEPUTADA",
+    "GOVERNADOR", "GOVERNADORA", "SECRETARIO", "SECRETARIA", "PRESIDENTE", "MINISTRO", "MINISTRA", "PARLAMENTAR",
+    "GABINETE", "EMENDA", "MANDATO", "EMEIEF", "EMEF", "EMEB", "CIEI", "RUAS", "GRUPO", "DESTINO", "SAIDA", "FINANCEIRO",
+    "NACIONAL", "MOTO", "REI", "RAINHA", "HOTEL", "POUSADA", "ALDEIA", "COMUNIDADE", "URBANISTA", "SETE", "OESTE", "NORTE",
+    "SUL", "LESTE", "RIO", "LAGOA", "SERRA", "MONTE", "PORTO", "PONTA", "QUEDAS", "CIDADE", "AEROPORTO", "RODOVIARIA",
+    "TERMINAL", "QUADRA", "ARENA", "AUDITORIO", "TEATRO", "BIBLIOTECA", "MUSEU", "MEMORIAL", "SALAO", "SALA", "BLOCO",
+    "FEIRA", "EXPOSICAO", "SEMANA", "JORNADA", "CONGRESSO", "ENCONTRO", "SEMINARIO", "CURSO", "OFICINA", "EVENTO", "SHOW",
+    "BANDA", "DUPLA", "CANTOR", "CANTORA", "TRIO", "CORAL", "ORQUESTRA", "PAVILHAO", "CAPITAO", "SARGENTO", "CORONEL",
+    "TENENTE", "MAJOR", "GENERAL", "MARECHAL", "PADRE", "FREI", "DOM", "IRMA", "PASTOR", "BISPO", "PAPA", "SANTUARIO",
+    "BANCO", "EMPRESA", "CONSELHO", "IMPRENSA", "MATERNIDADE", "ASSESSORIA", "JUSTICA", "TAIS", "COMO", "CONCRETO", "RIOS",
+    "BRASIL", "BRASILEIRA", "CORREIOS", "SEGURANCA", "POLICIA", "TRIBUNAL", "MINISTERIO", "DEFENSORIA", "PROCURADORIA",
+    "AGENCIA", "COMPANHIA", "CIA", "CONSORCIO", "SINDICATO", "COOPERATIVA", "UNIVERSIDADE", "FACULDADE", "EDITORA", "RADIO",
+    "JORNAL", "REVISTA", "LABORATORIO", "CLINICA", "FARMACIA", "MERCADO", "SUPERMERCADO", "AUTO", "PECAS", "KOLPING",
+    "CACIQUE", "INDIGENA", "POLO", "DEPUTADOS", "SENADORES", "PREFEITOS", "SECRETARIOS", "SECRETARIAS", "MINISTROS"}
+# palavra que abre o trecho mas não faz parte do nome ("PACIENTES JOÃO ...", "AUTOR FULANO"): o nome começa depois dela
+SKIP_INICIO = {"PACIENTE", "PACIENTES", "AUTOR", "AUTORA", "LOCADO", "LOCADA", "LOCADOR", "LOCADORA", "REQUERIDO",
+               "REQUERIDA", "REQUERENTE", "ACOMPANHANTE", "BENEFICIARIO", "BENEFICIARIA", "SR", "SRA", "SENHOR", "SENHORA",
+               "ALUNO", "ALUNA", "ALUNOS", "ALUNAS", "MUNICIPE", "USUARIO", "USUARIA", "FAVORECIDO", "FAVORECIDA",
+               "PROPRIETARIO", "PROPRIETARIA", "INSTRUTOR", "INSTRUTORA", "PALESTRANTE", "DOCENTE", "ATLETA", "ARTISTA"}
+EMPRESA_PERTO = re.compile(r"^\W{0,3}(SOCIEDADE|ADVOCACIA|ADVOGADOS|ASSOCIADOS|CONSULTORIA|ENGENHARIA|COM[EÉ]RCIO|"
+                           r"SERVI[CÇ]OS|TRANSPORTES?|DISTRIBUIDORA|CONSTRU|EVENTOS|PRODU[CÇ][OÕ]ES|& )", re.I)
+EMPRESA_NO_NOME = {"SOCIEDADE", "ADVOCACIA", "ADVOGADOS", "ASSOCIADOS", "CONSULTORIA", "ENGENHARIA", "COMERCIO", "SERVICOS",
+                   "TRANSPORTES", "DISTRIBUIDORA", "EVENTOS", "PRODUCOES", "DEERE", "INDIVIDUAL", "SOC"}
+# título de agente político ou lugar até 6 palavras antes, na mesma oração
+ANTES_FORTE = {"VEREADOR", "VEREADORA", "PREFEITO", "PREFEITA", "VICE", "SECRETARIO", "SECRETARIA", "DEPUTADO", "DEPUTADA",
+               "SENADOR", "SENADORA", "GOVERNADOR", "GOVERNADORA", "MINISTRO", "MINISTRA", "GINASIO", "ESTADIO", "ESCOLA",
+               "HOSPITAL", "CEI", "CMEI", "CEINF", "EXTENSAO", "UNIDADE", "RUA", "AVENIDA", "BAIRRO", "ASSENTAMENTO",
+               "ALDEIA", "COLEGIO", "CRECHE", "PRACA", "PARQUE", "RESIDENCIAL", "LOTEAMENTO", "CACIQUE", "POLO"}
+# lista de escolas/unidades ("Escolas Municipais: A, B, C"): os itens depois de vírgula são nomes de escola
+LISTA_LUGARES = re.compile(r"\b(ESCOLAS|UNIDADES ESCOLARES|UNIDADES|CEIS|CMEIS|CEINFS|EXTENS[OÕ]ES|BAIRROS|RUAS|"
+                           r"ALDEIAS|ASSENTAMENTOS|DISTRITOS|ESCOLAS MUNICIPAIS|ESCOLAS ESTADUAIS)\b[^.;\n]*$", re.I)
+
+
+def _candidato_ok(out, k, f2, agentes, exige_primeiro=True):
+    """O trecho out[k:f2] é nome de pessoa física que pode virar [pessoa]? Um dos dois primeiros nomes tem de ser
+    primeiro nome conhecido (config/primeiros_nomes.json); lugar, empresa, cargo e agente político ficam."""
+    cand = norm(out[k:f2])
+    toks = [t for t in cand.split() if t not in CONECTOR]
+    if len(toks) < 2 or len(toks[0]) < 3:
+        return False
+    if set(toks) & ANTES_NAO_PESSOA:
+        return False  # o trecho começa ou contém palavra de lugar/título ("CMEI FULANO", "RUA JOSÉ", "SENADORA X")
+    if not (set(toks[:2]) & primeiros_nomes()):
+        return False
+    if any(CARGO_LISTA.match(t) for t in toks) or (EMPRESA_TOKENS | EMPRESA_NO_NOME) & set(toks) \
+            or EMPRESA_LISTA.match(out[f2:]) or EMPRESA_PERTO.match(out[f2:]):
+        return False
+    if any(cand == c or cand.startswith(c + " ") for c in _cidades()):
+        return False
+    antes = norm(out[max(0, k - 60):k]).split()[-2:]
+    if set(antes) & ANTES_NAO_PESSOA or LUGAR_ANTES.search(out[max(0, k - 40):k]):
+        return False
+    clausula = re.split(r"[,.;:()\n]", out[max(0, k - 80):k])[-1]
+    tc = norm(clausula).split()
+    for i in range(len(tc) - 1, -1, -1):  # "SECRETARIA DE SAÚDE ... PACIENTE X": o que vale é depois de PACIENTE
+        if tc[i] in SKIP_INICIO:
+            tc = tc[i + 1:]
+            break
+    if set(tc[-6:]) & ANTES_FORTE:
+        return False  # "SECRETÁRIA MUNICIPAL DE ASSISTÊNCIA SOCIAL X", "GINÁSIO DE ESPORTES X"
+    if LISTA_LUGARES.search(out[max(0, k - 250):k]):
+        return False
+    if re.search(r"[-/]$", out[max(0, k - 1):k]):
+        return False  # "PORTARIA 7317/25-EF-NOME": sigla de unidade, não pessoa
+    return not _eh_agente(cand, agentes)
+
+
+def _parece_pessoa(nome):
+    """Favorecido "pessoa física" do registro que é mesmo nome de gente (não "IMPRENSA NACIONAL", "BANCO DO BRASIL")."""
+    t = [x for x in norm(nome).split() if x not in CONECTOR]
+    return len(t) >= 2 and bool(set(t[:2]) & primeiros_nomes()) and not (set(t) & (ANTES_NAO_PESSOA | EMPRESA_TOKENS | EMPRESA_NO_NOME))
+
+
+def limpa_pessoas(desc, agentes=frozenset()):
+    """Troca por [pessoa] nome de pessoa física numa descrição: (1) depois de SR./SRA./PACIENTE/BENEFICIÁRIO/ALUNO...
+    (lista "X, Y e Z" também); (2) logo antes de "servidor(a)"; (3) qualquer nome que comece por primeiro nome
+    conhecido (config/primeiros_nomes.json). Idempotente."""
+    if not desc or not isinstance(desc, str):
+        return desc
+    out = desc
+    # (1) gatilhos: o contexto já diz que é pessoa; o primeiro nome não precisa estar na lista
+    pos = 0
+    while True:
+        m = GATILHO_P.search(out, pos)
+        if not m:
+            break
+        k = m.end()
+        f2 = _nome_apos_servidor(out, k, 2)
+        if f2 > 0 and _candidato_ok(out, k, f2, agentes, exige_primeiro=False):
+            out = out[:k] + MARCA_P + out[f2:]
+            pos = k + len(MARCA_P)
+            while True:
+                e_ = re.match(r"\s*,\s*|\s+e\s+", out[pos:], re.I)
+                if not e_:
+                    break
+                k2 = pos + e_.end()
+                f3 = _nome_apos_servidor(out, k2, 2)
+                if f3 <= 0 or not _candidato_ok(out, k2, f3, agentes, exige_primeiro=False):
+                    break
+                out = out[:k2] + MARCA_P + out[f3:]
+                pos = k2 + len(MARCA_P)
+        else:
+            pos = m.end()
+    # (2) nome logo antes de "servidor(a)": "FULANO DE TAL, SERVIDOR", "FULANO DE TAL (SERVIDORA"
+    for m in reversed(list(SERV.finditer(out))):
+        antes = out[:m.start()]
+        mm = re.search(r"([A-ZÀ-Ýa-zà-ÿ][A-Za-zÀ-ÿ']+(?:\s+[A-Za-zÀ-ÿ']+){1,6})\s*[,\-–(]?\s*(?:O|A|AO|À)?\s*$", antes)
+        if not mm:
+            continue
+        toks = mm.group(1).split()
+        # recorta do fim para trás até uma palavra que não é de nome
+        i = len(toks)
+        while i > 0 and toks[i - 1][0].isupper() and norm(toks[i - 1]) not in PARA_PALAVRAS | {"AO", "A", "O"} \
+                and not CARGO_LISTA.match(norm(toks[i - 1])) or (i > 1 and norm(toks[i - 1]) in CONECTOR):
+            i -= 1
+        nome = toks[i:]
+        while nome and norm(nome[0]) in CONECTOR:
+            nome = nome[1:]
+        if len(nome) < 2:
+            continue
+        ini = mm.start(1) + len(" ".join(toks[:len(toks) - len(nome)])) + (1 if len(toks) > len(nome) else 0)
+        fim = ini + len(" ".join(nome))
+        if out[ini:fim] == " ".join(nome) and _candidato_ok(out, ini, fim, agentes):
+            out = out[:ini] + MARCA_P + out[fim:]
+    # (3) qualquer nome que comece por primeiro nome conhecido
+    prim = primeiros_nomes()
+    pos = 0
+    while True:
+        m = re.compile(r"(?<![A-Za-zÀ-ÿ\[])([A-ZÀ-Ý][A-Za-zÀ-ÿ']+)").search(out, pos)
+        if not m:
+            break
+        if norm(m.group(1)) in SKIP_INICIO:
+            pos = m.end()
+            continue
+        f2 = _nome_apos_servidor(out, m.start(), 2)
+        if f2 > 0 and norm(m.group(1)) not in prim and set(norm(out[m.start():f2]).split()[1:2]) & prim:
+            pos = m.end()  # "ATIVIDADES MARIA DE ...": o nome começa na palavra seguinte
+            continue
+        if f2 > 0 and set(norm(out[m.start():f2]).split()[:1]) & prim:
+            if f2 > 0 and _candidato_ok(out, m.start(), f2, agentes):
+                out = out[:m.start()] + MARCA_P + out[f2:]
+                pos = m.start() + len(MARCA_P)
+                continue
+            if f2 > 0:
+                pos = f2  # não é pessoa (lugar, empresa, agente): pula o trecho inteiro
+                continue
+        pos = m.end()
     return out
 
 
@@ -288,6 +532,12 @@ def _registro_interior(x, agentes, chave_forn="fornecedor", chave_doc="documento
             x[chave_doc] = None
     elif desc and SERV.search(str(desc)):
         x["descricao"] = limpa_descricao(desc, (), agentes)
+    if x.get("descricao"):
+        nomes_pf = (forn,) if pf and not eh_agente and forn and forn != MARCA and _parece_pessoa(forn) else ()
+        d2 = x["descricao"]
+        for n in sorted({y for y in nomes_pf if len(norm(y).split()) >= 2}, key=len, reverse=True):
+            d2 = re.sub(r"\b" + r"\W+".join(re.escape(t) for t in n.split()) + r"\b", MARCA_P, d2, flags=re.I)
+        x["descricao"] = limpa_pessoas(d2, agentes)
     return json.dumps(x, ensure_ascii=False, sort_keys=True) != antes
 
 
@@ -309,6 +559,10 @@ def interior(agentes):
                 mud = True
             if x.get("descricao") and SERV.search(str(x["descricao"])):
                 novo = limpa_descricao(x["descricao"], (fav,), agentes)
+                mud |= novo != x["descricao"]
+                x["descricao"] = novo
+            if x.get("descricao"):
+                novo = limpa_pessoas(x["descricao"], agentes)
                 mud |= novo != x["descricao"]
                 x["descricao"] = novo
         if mud:
