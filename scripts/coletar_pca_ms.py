@@ -103,8 +103,8 @@ def normalizar_item(it, total_orgao=None):
             "descricao": re.sub(r"\s+", " ", str(_primeiro(
                 it, ("descricao", "descricaoItem", "objeto", "nome", "pdmDescricao", "grupoContratacaoNome",
                      "classificacaoSuperiorNome")) or "")).strip()[:300],
-            "classificacao": _primeiro(it, ("classificacaoSuperiorNome", "nomeClassificacaoCatalogo", "classificacaoCatalogo",
-                                            "nomeClassificacaoSuperior", "classificacaoSuperior")),
+            "classificacao": (str(_primeiro(it, ("classificacaoSuperiorNome", "nomeClassificacaoCatalogo", "classificacaoCatalogo",
+                                            "nomeClassificacaoSuperior", "classificacaoSuperior")) or "")[:120] or None),
             "quantidade": qtd, "unidade": _primeiro(it, ("unidadeFornecimento", "unidadeMedida", "unidade")),
             "valorUnitario": unit, "valorTotal": total,
             "dataDesejada": str(_primeiro(it, ("dataDesejada", "dataPrevista", "dataContratacao")) or "")[:10] or None,
@@ -112,6 +112,7 @@ def normalizar_item(it, total_orgao=None):
             "pesoNoOrgao": round(total / total_orgao * 100, 1) if sinal and total and total_orgao else None}
 
 
+MAX_ITENS = 100
 API_ORGAO = "https://pncp.gov.br/api/pncp/v1/orgaos/{cnpj}/pca/{ano}"
 
 
@@ -193,9 +194,13 @@ def montar_orgao(cnpj, info, itens, erro, anterior, resumo=None):
         if it["sinalDigitacao"] and it["valorTotal"] and total:
             it["pesoNoOrgao"] = round(it["valorTotal"] / total * 100, 1)
     unicos.sort(key=lambda x: -(x["valorTotal"] or 0))
-    return {**info, "cnpj": cnpj, "ano": ANO_ALVO, "itens": unicos, "totalPlanejado": total,
-            "itensComSinal": sum(1 for it in unicos if it["sinalDigitacao"]),
-            "valorComSinal": round(sum(it["valorTotal"] or 0 for it in unicos if it["sinalDigitacao"]), 2),
+    # 17/12/2026: com a consulta nova vêm todos os itens (90 mil em 68 órgãos, 34 MB); o arquivo publicado guarda os
+    # MAX_ITENS de maior valor de cada órgão, e total, contagem e sinais de todos os itens
+    n_itens, todos = len(unicos), unicos
+    unicos = unicos[:MAX_ITENS]
+    return {**info, "cnpj": cnpj, "ano": ANO_ALVO, "itens": unicos, "totalPlanejado": total, "itensNoPlano": n_itens,
+            "itensComSinal": sum(1 for it in todos if it["sinalDigitacao"]),
+            "valorComSinal": round(sum(it["valorTotal"] or 0 for it in todos if it["sinalDigitacao"]), 2),
             "idsPncp": sorted(set(ids)), "link": "https://pncp.gov.br/",
             "resumoFonte": {"quantidade": (resumo or {}).get("quantidade"), "valorTotal": (resumo or {}).get("valorTotal"),
                             "publicadoEm": str((resumo or {}).get("dataPublicacaoPncp") or "")[:10] or None,
@@ -245,7 +250,7 @@ def main(args):
              "orgaosConsultados": len(lista), "orgaosComPlano": len(com),
              "orgaosNaoPublicaram": sum(1 for o in lista if o.get("naoPublicado")),
              "totalPlanejado": round(sum(o["totalPlanejado"] or 0 for o in com), 2),
-             "totalItens": sum(len(o["itens"]) for o in com),
+             "totalItens": sum(o.get("itensNoPlano") or len(o["itens"]) for o in com),
              "itensComSinal": sum(o.get("itensComSinal") or 0 for o in com),
              "valorComSinal": round(sum(o.get("valorComSinal") or 0 for o in com), 2),
              "orgaos": lista}
