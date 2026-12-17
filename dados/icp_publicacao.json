@@ -1,6 +1,6 @@
 {
- "em": "2026-12-17T11:30:13",
- "runId": "50077303403",
+ "em": "2026-12-17T15:02:34",
+ "runId": "50109756718",
  "testes": {
   "json": {
    "codigo": 0,
@@ -23,43 +23,6 @@
    "erros": 0
   }
  },
- "resultado": "publicado_parcial",
- "motivos": [
-  {
-   "teste": "variacoes",
-   "base": "supersalarios",
-   "texto": "supersalarios: registros caíram de 92919 para 1383 (-99%) entre 2026-12-17T10:06 e 2026-12-17T10:34"
-  },
-  {
-   "teste": "variacoes",
-   "base": "supersalarios",
-   "texto": "supersalarios: total acumulado caiu de 57,851,833.08 para 34,676,749.74 (-40.1%) — no mesmo ano o acumulado não deveria cair"
-  }
- ],
- "basesAfetadas": [
-  "supersalarios"
- ],
- "basesMantidas": {
-  "supersalarios": {
-   "dadosDe": "17/12",
-   "arquivos": [
-    "dados/supersalarios.json"
-   ],
-   "motivos": [
-    {
-     "teste": "variacoes",
-     "base": "supersalarios",
-     "texto": "supersalarios: registros caíram de 92919 para 1383 (-99%) entre 2026-12-17T10:06 e 2026-12-17T10:34"
-    },
-    {
-     "teste": "variacoes",
-     "base": "supersalarios",
-     "texto": "supersalarios: total acumulado caiu de 57,851,833.08 para 34,676,749.74 (-40.1%) — no mesmo ano o acumulado não deveria cair"
-    }
-   ],
-   "texto": "dados de 17/12: a coleta de hoje não passou no teste de integridade"
-  }
- },
- "versaoMantida": "68619c533ede32b957cf489c5828d3b082eccb11",
- "evidencias": "artefato coleta-bloqueada-50077303403 (cifrado, 1 dia)"
+ "resultado": "publicado",
+ "motivos": []
 }
