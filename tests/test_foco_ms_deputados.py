@@ -64,8 +64,10 @@ cs = [c for c in todas if c["data"] == "2026-11-26"]
 from datetime import timedelta as _td  # noqa: E402
 for c in [c for c in todas if c["data"] != "2026-11-26"]:
     check(c["ate"] == str(date.fromisoformat(c["data"]) + _td(days=90)) and c.get("texto"), f"{c['nome']} ({c['data']}): nota por 90 dias, com o motivo")
-    check(f"Correção em {c['data'][8:]}/{c['data'][5:7]}/{c['data'][:4]}: o total desta página passou de R$ {br(c['de'])} para R$ {br(c['para'])}."
-          in gp.nota_correcao({"grupo": "federal", "nome": c["nome"]}, date.fromisoformat(c["data"])), f"{c['nome']} ({c['data']}): texto da nota")
+    # 16/12/2026: nota só de texto (sem "de"/"para"), ex.: nome de servidor retirado de um sinal da auditoria
+    esperado = (f"Correção em {c['data'][8:]}/{c['data'][5:7]}/{c['data'][:4]}: o total desta página passou de R$ {br(c['de'])} para R$ {br(c['para'])}."
+                if c.get("de") is not None else f"Correção em {c['data'][8:]}/{c['data'][5:7]}/{c['data'][:4]}: {gp.e(c['texto'])}")
+    check(esperado in gp.nota_correcao({"grupo": "federal", "nome": c["nome"]}, date.fromisoformat(c["data"])), f"{c['nome']} ({c['data']}): texto da nota")
 check(len(cs) == 8 and all(c["ate"] == "2027-02-24" and c["para"] > c["de"] for c in cs), "8 correções, até 24/02/2027 (90 dias)")
 for c in cs:
     url = fed.get(f"federal|{c['nome']}")
