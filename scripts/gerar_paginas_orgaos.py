@@ -99,6 +99,79 @@ def bloco_cargos_cg():
               "Campo Grande (Fiorilli SCPI, folha de servidores). A lotação publicada na folha não separa os "
               "gabinetes neste mês, por isso o recorte é só por cargo.</p>")
 
+def bloco_contratos_cg():
+    """Contratos clicáveis da Câmara CG (16/12/2026): lista do portal Fiorilli,
+    vigentes de fato, alertas nossos e termos de aditivo não verificados."""
+    d = carregar("camara_cg_contratos.json")
+    contratos = d.get("contratos") or []
+    if not contratos:
+        return ""
+    r = d.get("resumo") or {}
+    vig = [c for c in contratos if c.get("vigente")]
+    ano = (r.get("referencia") or "")[:4]
+    linhas_ano = sum(1 for c in contratos if c.get("exercicioConsulta") == int(ano)) if ano.isdigit() else 0
+    def link_empresa(c):
+        digitos = "".join(ch for ch in (c.get("cnpj") or "") if ch.isdigit())
+        nome = e(c.get("fornecedor") or "Fornecedor não informado na fonte")
+        if len(digitos) == 14 and (ROOT / "empresa" / digitos[:8] / "index.html").exists():
+            return f"<a href='/empresa/{digitos[:8]}/'>{nome}</a>"
+        return nome
+    lin = []
+    for c in vig:
+        alertas = "".join(f"<small><b>{e(a)}</b></small>" for a in c.get("alertas") or [])
+        det = (f"<details><summary>Detalhe do contrato {e(c['codigo'])}</summary>"
+               f"<p style='font-size:.82rem;margin:6px 0 0'>Objeto: {e(c.get('objeto') or 'não informado na fonte')}<br>"
+               f"Forma: {e(c.get('forma') or 'não informada na fonte')}"
+               + (f" · processo {e(c['processo'])}" if c.get("processo") else "")
+               + (f" · nº da modalidade {e(c['numeroModalidade'])}" if c.get("numeroModalidade") else "")
+               + f"<br>Assinatura: {data_br(c.get('assinatura'))} · vigência original: "
+                 f"{data_br(c.get('vigenciaInicial'))} a {data_br(c.get('vigenciaFinalOriginal'))} · "
+                 f"vencimento atual: {data_br(c.get('vencimentoAtual'))}<br>"
+                 f"Inicial {brl(c.get('valorInicial'))} + aditivos {brl(c.get('aditado'))} = {brl(c.get('valorTotal'))}. "
+                 f"Termos de aditivo um a um: <b>{e(c.get('termosAditivos') or 'não verificado')}</b>.</p></details>")
+        lin.append(f"<tr><td class='f'>{e(c['codigo'])}{det}</td>"
+                   f"<td class='f'>{link_empresa(c)}<small>CNPJ {e(c.get('cnpj') or 'não informado na fonte')}</small>{alertas}</td>"
+                   f"<td>{e((c.get('objeto') or '')[:180])}</td>"
+                   f"<td>{e(c.get('forma') or 'não informada')}</td>"
+                   f"<td>{data_br(c.get('vigenciaInicial'))} a {data_br(c.get('vencimentoAtual'))}</td>"
+                   f"<td class='num'>{brl(c.get('valorInicial'))}</td>"
+                   f"<td class='num'>{brl(c.get('aditado'))}</td>"
+                   f"<td class='num'>{brl(c.get('valorTotal'))}</td></tr>")
+    fora = [c for c in contratos if c.get("problemaNaFonte") or c.get("foraListagemExercicioAtual")]
+    fora_html = ""
+    if fora:
+        itens = "".join(
+            f"<li>Contrato {e(c['codigo'])} — {e(c.get('fornecedor') or '')}: "
+            + ("<b>problema na fonte</b> (total de aditivos implausível em exercício anterior da "
+               "própria fonte), fora das somas." if c.get("problemaNaFonte") else
+               "<b>sinal de atenção</b>: vencimento futuro, mas fora da listagem do exercício "
+               "corrente; não somado aos vigentes (não verificado se continua).")
+            + "</li>" for c in fora)
+        fora_html = f"<h3 style='font-size:1rem'>Fora das somas, visível</h3><ul>{itens}</ul>"
+    n_aditivo_alerta = sum(1 for c in vig if any("25%" in a for a in c.get("alertas") or []))
+    n_ceis = sum(1 for c in vig if any("CEIS" in a for a in c.get("alertas") or []))
+    return (f"<h2>Contratos da Câmara</h2><p>Listagem oficial de contratos do portal da Câmara "
+            f"(exercício de {e(ano)}: {milhar(linhas_ano)} linhas; <b>{milhar(r.get('vigentes') or len(vig))} vigentes de fato</b> "
+            f"em {data_br(r.get('referencia'))} — vencimento atual a partir de hoje, sem encerramento nem anulação; "
+            f"as demais linhas já venceram ou foram encerradas/anuladas). Os vigentes somam "
+            f"<b>{brl(r.get('valorTotalVigentes'))}</b> (inicial {brl(r.get('valorInicialVigentes'))} + "
+            f"aditivos {brl(r.get('aditadoVigentes'))}); {milhar(r.get('comAditivoVigentes') or 0)} têm aditivo e "
+            f"{milhar(r.get('dispensaInexigibilidadeVigentes') or 0)} são de dispensa ou inexigibilidade "
+            f"({brl(r.get('dispensaInexigibilidadeValor'))}). Clique no detalhe de cada contrato para objeto, "
+            f"forma, vigência e valores. Termos de aditivo um a um: <b>não verificado</b> — o portal publica "
+            f"só o total de aditivos, sem número, data e valor de cada termo.</p>"
+            f"<p class='aviso'><b>Sinais de atenção nossos</b> (critério objetivo, não é conclusão de "
+            f"irregularidade): {milhar(n_aditivo_alerta)} contratos vigentes com aditivos de 25% ou mais do "
+            f"inicial — o portal não separa acréscimo de prorrogação de serviço contínuo, que renova o valor "
+            f"do período; {milhar(r.get('dispensaInexigibilidadeVigentes') or 0)} por dispensa ou "
+            f"inexigibilidade; {milhar(n_ceis)} com fornecedor em CEIS/CNEP da CGU.</p>"
+            + tabela(["Contrato", "Fornecedor", "Objeto", "Forma", "Vigência (início a vencimento atual)",
+                      "#Inicial", "#Aditado", "#Total"], lin)
+            + fora_html
+            + "<p class='aviso' style='margin-top:12px'>Fonte: Portal da Transparência da Câmara Municipal "
+              "de Campo Grande (Fiorilli SCPI, listagem JSON de contratos). Nome de fiscal e CPF não são "
+              "publicados. Coletado em " + data_br((d.get("ultimaAtualizacao") or "")[:10]) + ".</p>")
+
 def bloco_pendur(p):
     itens = [i for i in p["itens"] if i["valor"] > 0][:15]
     if not itens:
@@ -180,7 +253,7 @@ def main():
         gente = sorted((p for p in ss.get("ranking", []) if p.get("orgaoId") == "camara-cg"), key=lambda p: -p["bruto"])[:20]
         o = cg[0]
         paginas.append({"slug": "camara-campo-grande", "nome": NOMES["camara-cg"], "sigla": "Câmara CG",
-                        "html": pagina("camara-campo-grande", NOMES["camara-cg"], "Câmara CG", [bloco_salarios(o, gente, teto, " Só os 60 maiores salários da folha entram na conta."), bloco_cargos_cg()],
+                        "html": pagina("camara-campo-grande", NOMES["camara-cg"], "Câmara CG", [bloco_salarios(o, gente, teto, " Só os 60 maiores salários da folha entram na conta."), bloco_cargos_cg(), bloco_contratos_cg()],
                                        f"Maiores salários da folha de {o['mes']}.", "Portal da Transparência da Câmara Municipal de Campo Grande"),
                         "pessoas": o["pessoas"], "acima": o.get("liquidoAcimaTeto", 0), "media": o["mediaBruta"], "grupo": "Legislativo"})
 

@@ -206,6 +206,9 @@ jobs:
       - name: Câmara CG — servidores por cargo (agregado fecha, sem nome)
         run: python3 tests/test_camara_cg_cargos.py
 
+      - name: Câmara CG — contratos clicáveis (vigentes fecham, problema na fonte fora)
+        run: python3 tests/test_contratos_camara_cg.py
+
       - name: Transição de mandatos — federais, ALEMS, Senado (fim de mandato) e histórico com todos que exerceram no ano (casos simulados)
         run: pip install -q requests && python3 tests/test_transicao_mandatos.py
 
