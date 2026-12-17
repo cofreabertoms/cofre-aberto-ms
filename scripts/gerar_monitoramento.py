@@ -98,7 +98,7 @@ FONTES = {
                      lambda: soma(c.get("valor") for c in J("prefeitura_contratos.json").get("contratos") or []), "nº do registro do contrato"),
     "governo-ms": ("Governo de MS (Poder Executivo) — despesas", ["governo_ms.json", "governo_ms_credores.json", "governo_ms_contratos.json"],
                    "gw.sgi.ms.gov.br (API pública do Portal da Transparência de MS, token anônimo)", "totais do portal por órgão; credores; contratos",
-                   "ano corrente até a data da coleta", 1, 7, lambda: len(J("governo_ms_credores.json").get("credores") or []),
+                   "ano corrente até a data da coleta", 1, 7, lambda: __import__("anonimizar_servidores").n_credores_governo(J("governo_ms_credores.json")),
                    lambda: (J("governo_ms.json").get("totais") or {}).get("pago"), "código do órgão / CPF-CNPJ do credor"),
     "emendas": ("Portal da Transparência (CGU) — emendas parlamentares pagas em MS", ["emendas_municipios.json"],
                 "portaldatransparencia.gov.br/download-de-dados/emendas-parlamentares/UNICO (tabela por favorecido)",

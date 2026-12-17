@@ -6407,10 +6407,13 @@ function renderGovernoMS(d) {
   const pt = d.credoresPorTipo;
   if (pt) document.getElementById("gov-credores-tipos").textContent =
     `Do total pago: ${formatCompact(pt.fornecedor)} a fornecedores e prestadores (${(d.totalFornecedores || 0).toLocaleString("pt-BR")}), ` +
-    `${formatCompact(pt.publico)} em repasses a órgãos públicos e municípios, ${formatCompact(pt.folha)} em folha e aposentadorias e ${formatCompact(pt.financeiro)} a bancos e dívida.`;
+    `${formatCompact(pt.publico)} em repasses a órgãos públicos e municípios, ${formatCompact(pt.folha)} em folha e aposentadorias e ${formatCompact(pt.financeiro)} a bancos e dívida.` +
+    (d.pessoasFisicas ? ` Os ${d.pessoasFisicas.credores.toLocaleString("pt-BR")} credores pessoa física aparecem numa linha só, "Pessoas físicas", com a soma; o nome deles não é publicado. Empresas continuam com nome e CNPJ.` +
+      (new Date() <= new Date("2027-03-17T23:59:59-04:00") ? " Correção em 17/12/2026: até esta data a lista mostrava o nome de cada pessoa física que recebeu do Estado, com o CPF mascarado; nenhum valor mudou." : "") : "");
   const desenhaCred = () => {
     const f = bc.value.trim().toLowerCase(), fd = f.replace(/\D/g, "");
-    const doTipo = cred.filter(c => !fc.value || (c.tipo || "fornecedor") === fc.value);
+    // pessoas físicas agregadas numa linha (16/12/2026) contam entre os fornecedores, como antes
+    const doTipo = cred.filter(c => !fc.value || (c.tipo || "fornecedor") === fc.value || (fc.value === "fornecedor" && c.tipo === "pessoas_fisicas"));
     const maxC = doTipo[0]?.pago || 1;
     const lista = doTipo.map((c, i) => ({ ...c, pos: i + 1, maxC })).filter(c => !f || c.credor.toLowerCase().includes(f) || (fd.length >= 4 && c.cnpj.replace(/\D/g, "").includes(fd)));
     paginarTabela(document.querySelector("#ranking-gov-credores tbody"), document.getElementById("gov-credores-mais"), lista, c => `

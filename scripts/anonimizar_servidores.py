@@ -13,6 +13,9 @@ DadosJusBr e pelo TCE-MS) ficam com o nome. O resto fica sem nome:
      diária/pagamento a servidor também (com o documento mascarado retirado).
   5. Supersalários: nome só de magistrado e membro do MP e do TCE; demais servidores sem nome (a matrícula,
      que a fonte oficial publica, continua para a conferência).
+  6. Credores do Governo de MS (decisão do dono de 16/12/2026): pessoa física (CPF mascarado pela fonte, ou
+     credor do exterior que não é empresa) sai da lista; no lugar fica uma linha agregada "Pessoas físicas: N
+     credores" com a soma do pago e do empenhado. Empresas continuam com nome e CNPJ.
 
 Os nomes que os cruzamentos precisam (folhas da ALEMS e da Câmara de CG: auditoria e acúmulo de cargos) vão só
 para o cofre cifrado: privado/cpf6/nomes/nomes.json (cifrado em cifrado/cpf6-nomes.tar.gpg pelo
@@ -415,13 +418,81 @@ def supersalarios():
     return n
 
 
+CPF_MASC = re.compile(r"^\*{3}\.\d{3}\.\d{3}-\*{2}$")
+EMPRESA_EXT = re.compile(r"\b(INC|LLC|LTD|LIMITED|GMBH|SAS|SA|S A|SL|SRL|SPA|BV|AG|AB|CORP|CORPORATION|COMPANY|CO|"
+                         r"ASSOCIATION|ORGANIZATION|ORGANIZACION|FOUNDATION|FUNDACION|UNIVERSITY|UNIVERSIDAD|INSTITUTE|"
+                         r"EMPRESA|PHARMACEUTICALS|ETABLISSEMENTS|INTERNATIONAL|TRADE|GROUP|HOLDING|CONSULTORES)\b")
+TIPO_PF = "pessoas_fisicas"
+
+
+def credor_pessoa_fisica(doc, nome):
+    """CPF mascarado pela fonte, ou credor do exterior (EX...) cujo nome não é de empresa/entidade."""
+    doc = str(doc or "")
+    if CPF_MASC.match(doc):
+        return True
+    return doc.upper().startswith("EX") and not EMPRESA_EXT.search(norm(nome))
+
+
+def rotulo_pf(n):
+    return f"Pessoas físicas: {n:,} credores (nomes não publicados)".replace(",", ".")
+
+
+def n_credores_governo(d):
+    """Contagem de credores do ano com as pessoas físicas agregadas contadas uma a uma (para monitor e variação)."""
+    lst = (d or {}).get("credores") or []
+    pf = (d or {}).get("pessoasFisicas") or {}
+    if not pf:
+        return len(lst)
+    return len(lst) - sum(1 for c in lst if len(c) > 4 and c[4] == TIPO_PF) + (pf.get("credores") or 0)
+
+
+def credores():
+    n = 0
+    f = DADOS / "governo_ms_credores.json"
+    d = _j(f)
+    agregado = None
+    if isinstance(d, dict) and isinstance(d.get("credores"), list):
+        lst = d["credores"]
+        pf = [c for c in lst if len(c) > 1 and credor_pessoa_fisica(c[0], c[1])]
+        if pf:
+            ant = [c for c in lst if len(c) > 4 and c[4] == TIPO_PF]
+            base = d.get("pessoasFisicas") if ant else None
+            qtd = len(pf) + ((base or {}).get("credores") or 0)
+            pago = round(sum(c[2] or 0 for c in pf) + ((base or {}).get("pago") or 0), 2)
+            emp = round(sum(c[3] or 0 for c in pf) + ((base or {}).get("empenhado") or 0), 2)
+            resto = [c for c in lst if not (len(c) > 1 and credor_pessoa_fisica(c[0], c[1])) and not (len(c) > 4 and c[4] == TIPO_PF)]
+            d["credores"] = resto + [["", rotulo_pf(qtd), pago, emp, TIPO_PF]]
+            d["pessoasFisicas"] = {"credores": qtd, "pago": pago, "empenhado": emp,
+                                   "nota": "Credores pessoa física agregados numa linha; nomes não publicados (16/12/2026)."}
+            _grava(f, d, _compacto(f))
+            n += 1
+        agregado = d.get("pessoasFisicas")
+    for f in (DADOS / "governo_ms.json", DADOS / "painel" / "governo_ms.json"):
+        g = _j(f)
+        if not isinstance(g, dict) or not isinstance(g.get("credores"), list):
+            continue
+        tem_pf = any(credor_pessoa_fisica(x.get("cnpj"), x.get("credor")) for x in g["credores"])
+        if not tem_pf and (not agregado or g.get("pessoasFisicas") == agregado):
+            continue
+        lst = [x for x in g["credores"] if not credor_pessoa_fisica(x.get("cnpj"), x.get("credor")) and x.get("tipo") != TIPO_PF]
+        if agregado:
+            lst.append({"cnpj": "", "credor": rotulo_pf(agregado["credores"]), "empenhado": agregado["empenhado"],
+                        "liquidado": None, "pago": agregado["pago"], "tipo": TIPO_PF})
+            lst.sort(key=lambda x: -(x.get("pago") or 0))
+            g["pessoasFisicas"] = agregado
+        g["credores"] = lst
+        _grava(f, g, _compacto(f))
+        n += 1
+    return n
+
+
 def main(args):
     usar_cofre = "--sem-cofre" not in args
     cofre = (_j(COFRE, {}) or {}) if usar_cofre else {}
     antes = json.dumps(cofre, sort_keys=True)
     agentes = agentes_politicos()
     cont = {"camara": camara_cg(cofre), "alems": alems(cofre), "governo": governo(), "supersalarios": supersalarios(),
-            "interior": interior(agentes)}
+            "interior": interior(agentes), "credores": credores()}
     if usar_cofre and json.dumps(cofre, sort_keys=True) != antes:
         COFRE.parent.mkdir(parents=True, exist_ok=True)
         _grava(COFRE, cofre, True)
