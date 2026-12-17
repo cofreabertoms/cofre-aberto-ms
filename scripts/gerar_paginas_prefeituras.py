@@ -27,6 +27,10 @@ import faq_municipal  # noqa: E402  perguntas frequentes (11/12/2026)
 import conferencia_pncp as cpncp  # noqa: E402  indicador PNCP × portal, à parte (13/12/2026, item 2)
 import caminho_dinheiro  # noqa: E402  protótipo Paranaíba + Aral Moreira (13/12/2026, item 9)
 import ranking_transparencia as rkt  # noqa: E402  ranking de transparência (aprovado pelo dono em 16/12/2026)
+
+NOTA_NOMES_16_12 = ("<p class='correcao' style='font-size:.82rem;color:var(--ink-soft,#9aa0a6);border-left:3px solid var(--border,#3a3f47);"
+                    "padding:4px 10px;margin:8px 0 14px'>Correção em 16/12/2026: {txt}</p>")
+NOTA_NOMES_ATE = "2027-03-16"  # nota de correção datada, 90 dias (decisão do dono de 16/12/2026)
 from gerar_paginas_municipios import slug as _slug_fq  # noqa: E402
 from gerar_paginas_parlamentares import (ANO, DADOS, HOJE, ROOT, RODAPE, SITE, brl, cabecalho, compacto, data_br, e,  # noqa: E402
                                          escreve_se_mudou, milhar)
@@ -393,6 +397,9 @@ não há empenho a empenho, folha nem diárias nesta página — não é zero, �
     org = {"@type": "GovernmentOrganization", "name": f"Prefeitura Municipal de {nome}", "url": SITE + url, "areaServed": {"@type": "City", "name": f"{nome} (MS)"}}
     jsonld = {"@context": "https://schema.org", "@graph": [org] + ([faq_ld] if faq_ld else [])}
     titulo = f"Prefeitura de {nome} (MS): " + (f"{compacto(tot)} de despesa em 2025" if tot else "dados básicos") + " | Cofre Aberto MS"
+    if "[servidor]" in corpo and str(HOJE) <= NOTA_NOMES_ATE:
+        corpo = corpo.replace("</article>", NOTA_NOMES_16_12.format(txt="nomes de servidores que apareciam na descrição de empenhos ou como "
+                              "favorecido de diárias foram trocados por [servidor]; valores e datas não mudaram.") + "</article>", 1)
     html = cabecalho(titulo, resumo[:300], url, None, jsonld, tipo="website").replace("</style>", CSS_EXTRA + CSS_VOLTAR + CSS + faq_municipal.CSS + "</style>", 1) + corpo + RODAPE
     return {"slug": sl, "nome": nome, "html": html, "basica": True}
 
@@ -548,6 +555,9 @@ def pagina(sl, d, conf, rpps, st, analises):
 </article>"""
     org = {"@type": "GovernmentOrganization", "name": f"Prefeitura Municipal de {nome}", "url": SITE + url, "areaServed": {"@type": "City", "name": f"{nome} (MS)"}}
     jsonld = {"@context": "https://schema.org", "@graph": [org] + ([faq_ld] if faq_ld else [])}
+    if "[servidor]" in corpo and str(HOJE) <= NOTA_NOMES_ATE:
+        corpo = corpo.replace("</article>", NOTA_NOMES_16_12.format(txt="nomes de servidores que apareciam na descrição de empenhos ou como "
+                              "favorecido de diárias foram trocados por [servidor]; valores e datas não mudaram.") + "</article>", 1)
     html = cabecalho(titulo, resumo[:300], url, None, jsonld, tipo="website").replace("</style>", CSS_EXTRA + CSS_VOLTAR + CSS + faq_municipal.CSS + "</style>", 1) + corpo + RODAPE
     return {"slug": sl, "nome": nome, "empenhado": de.get("totalEmpenhado") or 0, "conf": (conf or {}).get("resultado"),
             "soClasse": (conf or {}).get("resultado") == "diverge" and abs((conf or {}).get("diferencaTotal") or 0) < 0.005,

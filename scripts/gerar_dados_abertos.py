@@ -109,8 +109,8 @@ def gerar_csvs():
           (v.get("verbaIndenizatoria") or {}).get("notaColeta")] for v in cg])
     cmv = carregar("camara_municipal.json")
     contagem["vereadores_cg_gabinetes.csv"] = grava_csv("vereadores_cg_gabinetes.csv",
-        ["vereador", "partido", "servidor", "cargo", "bruto_mes", "referencia"],
-        [[v["nome"], v.get("partido"), x.get("nome"), x.get("cargo"), num(x.get("bruto")) if x.get("bruto") is not None else None, cmv.get("referenciaPessoal")]
+        ["vereador", "partido", "cargo", "bruto_mes", "referencia"],  # sem nome do servidor (decisão do dono de 16/12/2026)
+        [[v["nome"], v.get("partido"), x.get("cargo"), num(x.get("bruto")) if x.get("bruto") is not None else None, cmv.get("referenciaPessoal")]
          for v in cmv.get("vereadores", []) for x in (v.get("gabinete") or {}).get("equipe") or []])
     contagem["vereadores_cg_notas.csv"] = grava_csv("vereadores_cg_notas.csv",
         ["vereador", "data", "fornecedor", "cnpj_cpf", "valor", "ato", "descricao", "documento"],
@@ -201,8 +201,8 @@ def gerar_csvs():
 
     al = carregar("alems_servidores.json")
     contagem["alems_servidores.csv"] = grava_csv("alems_servidores.csv",
-        ["matricula", "nome", "cargo", "simbolo", "vencimento_base_tabela"],
-        [[x.get("matricula"), x.get("nome"), x.get("cargo"), x.get("simbolo"), num(x.get("vencimento"))] for x in al.get("servidores", [])])
+        ["cargo", "simbolo", "vencimento_base_tabela"],  # sem nome e matrícula (decisão do dono de 16/12/2026)
+        [[x.get("cargo"), x.get("simbolo"), num(x.get("vencimento"))] for x in al.get("servidores", [])])
     alc = carregar("alertas_contratos.json")
     contagem["alertas_contratos.csv"] = grava_csv("alertas_contratos.csv",
         ["visto_em", "tipo", "titulo", "descricao", "empresa", "cnpj", "valor", "data"],
@@ -277,8 +277,8 @@ def gerar_csvs():
         [[c[0], c[1], num(c[2]), num(c[3]), c[4] if len(c) > 4 else ""] for c in sorted(gcred.get("credores", []), key=lambda c: -(c[2] or 0))])
     di = gov.get("diarias") or {}
     contagem["governo_ms_diarias.csv"] = grava_csv("governo_ms_diarias.csv",
-        ["nome", "cpf_mascarado", "cargo", "orgao", "tipo_beneficiario", "trechos", "valor", "destinos_mais_frequentes"],
-        [[p.get("nome"), p.get("cpf"), p.get("cargo"), p.get("orgao"), p.get("tipo"), p.get("trechos"), num(p.get("valor")),
+        ["cargo", "orgao", "tipo_beneficiario", "trechos", "valor", "destinos_mais_frequentes"],  # sem nome e CPF mascarado (16/12/2026)
+        [[p.get("cargo"), p.get("orgao"), p.get("tipo"), p.get("trechos"), num(p.get("valor")),
           " | ".join(p.get("destinos") or [])] for p in di.get("maiores", [])])
     pe = gov.get("primeiroEscalao") or {}
     contagem["governo_ms_primeiro_escalao.csv"] = grava_csv("governo_ms_primeiro_escalao.csv",

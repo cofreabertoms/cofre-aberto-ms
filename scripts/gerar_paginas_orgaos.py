@@ -59,12 +59,15 @@ def tabela(cab, linhas):
 
 
 def bloco_salarios(o, pessoas, teto, nota=""):
-    lin = [f"<tr><td class='f'>{e(p['nome'])}<small>{e(p.get('cargo') or '')}{' · ' + e(p['situacao']) if p.get('situacao') and p['situacao'] != 'Ativo' else ''}</small></td>"
+    lin = [f"<tr><td class='f'>{e(p.get('nome') or 'Servidor(a) — nome não publicado')}<small>{e(p.get('cargo') or '')}{' · ' + e(p['situacao']) if p.get('situacao') and p['situacao'] != 'Ativo' else ''}</small></td>"
            f"<td class='num'>{brl(p['bruto'])}</td><td class='num'>{brl(p['liquido'])}</td></tr>" for p in pessoas]
     return (f"<h2>Remunerações</h2><p>Folha de <strong>{e(o['mes'])}</strong>: {milhar(o['pessoas'])} pessoas, média bruta de "
             f"<strong>{brl(o['mediaBruta'])}</strong>. <strong>{milhar(o.get('liquidoAcimaTeto', 0))}</strong> receberam líquido acima do teto "
             f"constitucional ({brl(teto)}) e {milhar(o['acimaTeto'])} tiveram bruto acima dele.{nota}</p>"
             + (f"<h2 style='font-size:1rem'>Maiores remunerações do mês</h2>" + tabela(["Nome", "#Bruto", "#Líquido"], lin) if lin else "")
+            + ("<p class='correcao' style='font-size:.82rem;color:var(--ink-soft,#9aa0a6);border-left:3px solid var(--border,#3a3f47);padding:4px 10px'>"
+               "Correção em 16/12/2026: a lista mostrava o nome de servidores; agora o nome aparece só para magistrados e membros do Ministério "
+               "Público e do Tribunal de Contas. As diárias deixaram de mostrar nome e CPF mascarado.</p>" if str(HOJE) <= "2027-03-16" and lin else "")
             + "<p class='aviso' style='margin-top:12px'>Acima do teto não é sinônimo de irregular: verbas indenizatórias (auxílios, diárias, "
               "indenização de férias) ficam fora do teto por lei, e pagamentos atrasados podem inflar um único mês.</p>")
 
@@ -174,7 +177,7 @@ def main():
         if d and d["valor"]:
             top = [p for p in diar_pessoas if p["orgao"] == sigla][:10]
             blocos.append(f"<h2>Diárias de viagem</h2><p><strong>{brl(d['valor'])}</strong> em {milhar(d['trechos'])} trechos de viagem pagos em {ANO}.</p>"
-                          + (tabela(["Quem recebeu", "#Trechos", "#Valor"], [f"<tr><td class='f'>{e(p['nome'])}<small>{e(p['cargo'])}</small></td><td class='num'>{p['trechos']}</td><td class='num'>{brl(p['valor'])}</td></tr>" for p in top]) if top else ""))
+                          + (tabela(["Cargo de quem recebeu (sem nome)", "#Trechos", "#Valor"], [f"<tr><td class='f'>{e(p.get('cargo') or '—')}<small>{e(p.get('tipo') or '')}</small></td><td class='num'>{p['trechos']}</td><td class='num'>{brl(p['valor'])}</td></tr>" for p in top]) if top else ""))
         desp = despesas.get(" ".join(norm(nome))) if nome else None
         if desp:
             blocos.append(f"<h2>Despesas</h2><p>{brl(desp['pago'])} pagos em {ANO}, com {brl(desp['empenhado'])} empenhados, segundo o Portal da Transparência do Estado. "

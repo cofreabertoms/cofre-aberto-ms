@@ -55,6 +55,7 @@ Gera dados/auditoria.json (guarda "vistoEm" de cada sinal, para o boletim).
 
 import sys as _sys_cg, pathlib as _pl_cg  # noqa: E401
 sys_path_cpf = __import__('sys').path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parent))
+import anonimizar_servidores as anon  # noqa: E402  nomes de servidores só no cofre (16/12/2026)
 import cpf_privado  # noqa: E402  dígitos de CPF só em memória (privado/cpf6, cifrado no repositório)
 _sys_cg.path.insert(0, str(_pl_cg.Path(__file__).resolve().parent))
 from datas_cg import hoje as _hoje_cg, agora as _agora_cg, agora_local as _agora_local_cg  # noqa: E402,F401 — datas em Campo Grande
@@ -626,9 +627,9 @@ def main():
     _ja_casa = set()
     # ALEMS e Câmara CG: o nome do servidor NÃO é publicado desde 16/12/2026 (decisão do dono de 16/12/2026); sem CPF — exige nome com 3+ palavras, único na folha, e pagamento da própria casa
     for arq, chave, grupo_pag, casa in (("alems_servidores.json", None, "estadual", "ALEMS"), ("camara_municipal.json", "servidoresNomes", "vereador", "Câmara de CG")):
-        j = carregar(arq) or {}
-        lst = [(x["nome"], x.get("cargo")) for x in j.get("servidores", [])] if chave is None else \
-              [(x[0], x[1]) for x in (j.get(chave) or {}).get("lista", [])]
+        # 16/12/2026: os nomes dessas folhas ficam só no cofre cifrado (scripts/anonimizar_servidores.py)
+        lst = [(x["nome"], x.get("cargo")) for x in anon.alems_nominal() if x.get("nome")] if chave is None else \
+              [(x[0], x[1]) for x in anon.camara_servidores_nomes()]
         cont = {}
         for nm, _ in lst:
             cont[norm(nm)] = cont.get(norm(nm), 0) + 1
@@ -1086,7 +1087,7 @@ def main():
     # ── Fonte que falhou nesta coleta: os sinais anteriores ficam, com a data original, marcados "não reconferido" ──
     # Nunca remove e recria: sinal só sai quando a fonte respondeu e o sinal deixou de existir nela.
     sem_licit = not licit
-    cruzamento_ok = bool(cpf_privado.servidores_socios())  # 16/12/2026: o cruzamento só existe no cofre aberto
+    cruzamento_ok = bool(cpf_privado.servidores_socios()) and bool(anon.alems_nominal()) and bool(anon.camara_servidores_nomes())  # 16/12/2026: nomes só no cofre aberto
     atuais = {x["id"] for x in sinais}
     for s_ant in anterior.values():
         if s_ant["id"] in atuais or s_ant.get("teste") not in ROTULO:

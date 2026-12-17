@@ -155,7 +155,7 @@ def servidores_socios():
 def main(args):
     if "--marcar" in args:
         PRIV.mkdir(parents=True, exist_ok=True)
-        for p in PARTES:
+        for p in list(PARTES) + ["nomes"]:  # "nomes": servidores das folhas da ALEMS e da Câmara de CG (16/12/2026)
             marca(p).write_text(_hash(p))
             print(f"🔐 cofre de CPF, parte {p}: {'decifrada' if arq(p).exists() else 'vazia (primeira vez ou sem a chave)'}")
         return 0
