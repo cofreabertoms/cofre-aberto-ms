@@ -853,7 +853,7 @@ def tema_pca():
              kpis([(compacto(d.get("totalPlanejado") or 0), f"planejados para {ano} nos planos localizados"),
                    (f"{milhar(d.get('orgaosComPlano') or 0)} de {milhar(d.get('orgaosConsultados') or 0)}",
                     "órgãos de MS com plano localizado no PNCP"),
-                   (milhar(d.get("totalItens") or 0), "itens planejados, um a um"),
+                   (milhar(d.get("totalItens") or 0), "itens planejados (a lista de cada órgão mostra os 100 de maior valor)"),
                    (milhar(d.get("itensComSinal") or 0), "itens com sinal de atenção de digitação")])]
     if com:
         corpo.append("<h2>Órgãos com plano publicado</h2><p>Total planejado por órgão, somando os itens do "
@@ -863,7 +863,7 @@ def tema_pca():
                      "declarado na tabela de itens.</p>" + tabela(
             ["Órgão", "Cidade", "#Itens", "#Total planejado", "#Itens com sinal"],
             [f"<tr><td>{e(o['nome'])}</td><td>{e(o.get('cidade') or '')}</td>"
-             f"<td class='num'>{milhar(len(o['itens']))}</td>"
+             f"<td class='num'>{milhar(o.get('itensNoPlano') or len(o['itens']))}</td>"
              f"<td class='num'>{brl(o.get('totalPlanejado'))}</td>"
              f"<td class='num'>{milhar(o.get('itensComSinal') or 0)}</td></tr>" for o in com[:60]]))
         maiores = sorted((dict(it, orgao=o["nome"]) for o in com for it in o["itens"]),
