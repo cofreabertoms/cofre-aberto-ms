@@ -148,7 +148,9 @@ def tema_governo():
     gov = next((p for p in pe if p["cargo"] == "GOVERNADOR"), None)
     forn = sorted((c for c in g.get("credores", []) if c.get("tipo") == "fornecedor"), key=lambda c: -(c.get("pago") or 0))[:15]
     cred = carregar("governo_ms_credores.json")
-    n_cred_lista = len(cred.get("credores") or [])
+    from anonimizar_servidores import n_credores_governo
+    n_cred_lista = n_credores_governo(cred)  # pessoas físicas agregadas numa linha contam uma a uma (16/12/2026)
+    pf_cred = cred.get("pessoasFisicas") or {}
     n_cred_total = g.get("totalCredores") or n_cred_lista
     lic = carregar("governo_ms_licitacoes.json")
     di = g.get("diarias") or {}
@@ -178,7 +180,14 @@ def tema_governo():
              "<h2>Quem recebeu — busca na lista completa de credores</h2>"
              f"<p>A busca cobre os <strong>{milhar(n_cred_lista)} credores</strong> com pago ou empenhado maior que zero "
              f"em {ano} (fornecedores, folha, repasses a órgãos públicos e bancos, separados pelo tipo). "
-             f"Documento de pessoa física só aparece mascarado.</p>"
+             + (f"Os <strong>{milhar(pf_cred.get('credores') or 0)} credores pessoa física</strong> aparecem numa linha só, "
+                f"\"Pessoas físicas\", com a soma ({brl(pf_cred.get('pago'))} pagos e {brl(pf_cred.get('empenhado'))} empenhados); "
+                f"o nome deles não é publicado. Empresas continuam com nome e CNPJ.</p>" if pf_cred else
+                "Documento de pessoa física só aparece mascarado.</p>")
+             + (f"<p class='aviso'><small><b>Correção em 17/12/2026:</b> até esta data a lista de credores mostrava o nome "
+                f"de cada pessoa física que recebeu do Estado, com o CPF mascarado. Agora as pessoas físicas aparecem só "
+                f"agregadas, numa linha com a quantidade e o total. Nenhum valor nem contagem mudou.</small></p>"
+                if pf_cred and _hoje_cg().isoformat() <= "2027-03-17" else "") +
              f"<p class='aviso'><strong>Nota de correção e divergência explicada (15/12/2026):</strong> a página dizia "
              f"<strong>{milhar(n_cred_total)} credores</strong> e a lista para baixar tinha <strong>{milhar(n_cred_lista)}</strong>. "
              f"A diferença de <strong>{milhar(n_cred_total - n_cred_lista)}</strong> são credores que o portal devolve com "
@@ -189,7 +198,7 @@ def tema_governo():
              "aria-label='Buscar credor'><select id='gv-cred-tipo' aria-label='Tipo de credor'>"
              "<option value=''>Todos os tipos</option><option value='fornecedor'>Fornecedor</option>"
              "<option value='folha'>Folha e previdência</option><option value='publico'>Órgão público</option>"
-             "<option value='financeiro'>Banco e dívida</option></select></div>"
+             "<option value='financeiro'>Banco e dívida</option><option value='pessoas_fisicas'>Pessoas físicas (agregado)</option></select></div>"
              "<p id='gv-cred-resumo'>Toque na busca para carregar a lista completa.</p>"
              "<div class='tabela-wrap'><table><thead><tr><th>Credor</th><th>Documento</th><th>Tipo</th>"
              "<th class='num'>Pago</th><th class='num'>Empenhado</th></tr></thead>"
@@ -305,14 +314,14 @@ _JS_GOVERNO = r"""<script>
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function brl(v){return (v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});}
 function norm(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();}
-var ROT={fornecedor:'Fornecedor',folha:'Folha e previdência',publico:'Órgão público',financeiro:'Banco e dívida'};
+var ROT={fornecedor:'Fornecedor',folha:'Folha e previdência',publico:'Órgão público',financeiro:'Banco e dívida',pessoas_fisicas:'Pessoas físicas (agregado)'};
 var credores=null,compras=null;
 function buscarCredores(){
  if(!credores)return;
  var q=norm(document.getElementById('gv-cred-q').value),qd=q.replace(/\D/g,''),
      tipo=document.getElementById('gv-cred-tipo').value;
  var achados=credores.filter(function(c){
-  if(tipo&&c[4]!==tipo)return false;
+  if(tipo&&c[4]!==tipo&&!(tipo==='fornecedor'&&c[4]==='pessoas_fisicas'))return false;
   if(!q)return true;
   return norm(c[1]).indexOf(q)>=0||(qd.length>=3&&String(c[0]).replace(/\D/g,'').indexOf(qd)>=0);
  });
@@ -320,7 +329,7 @@ function buscarCredores(){
  document.getElementById('gv-cred-resumo').textContent=achados.length.toLocaleString('pt-BR')+
   ' credor(es) · '+brl(pago)+' pagos no filtro (mostrando até 100, do maior pago para o menor).';
  document.getElementById('gv-cred-corpo').innerHTML=achados.slice(0,100).map(function(c){
-  return '<tr><td>'+esc(c[1])+'</td><td>'+esc(c[0])+'</td><td>'+esc(ROT[c[4]]||c[4])+'</td>'+
+  return '<tr><td>'+esc(c[1])+'</td><td>'+esc(c[0]||'—')+'</td><td>'+esc(ROT[c[4]]||c[4])+'</td>'+
    '<td class="num">'+brl(c[2])+'</td><td class="num">'+brl(c[3])+'</td></tr>';
  }).join('')||'<tr><td colspan="5">Nenhum credor neste filtro.</td></tr>';
 }

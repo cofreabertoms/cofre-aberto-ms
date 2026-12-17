@@ -197,7 +197,8 @@ def v_governo():
         f += [("TOTAL pago", s["totais"]["pago"], d["totalPago"]), ("TOTAL empenhado", s["totais"]["empenhado"], d["totalEmpenhado"])]
     except Exception:
         f = [("pago", 0, None)]
-    n_cred = len(J("governo_ms_credores.json").get("credores") or []) or None  # todos os credores do ano (governo_ms.json só traz os maiores)
+    from anonimizar_servidores import n_credores_governo  # pessoas físicas agregadas numa linha (16/12/2026) contam uma a uma
+    n_cred = n_credores_governo(J("governo_ms_credores.json")) or None  # todos os credores do ano (governo_ms.json só traz os maiores)
     res = resultado(f, "consulta nova ao portal do Estado (mesmo período da coleta): valor pago de cada órgão e totais do ano", "https://www.transparencia.ms.gov.br/",
                     granularidade="unidade", unidade="órgão (total pago no ano)", unidades_base=len(orgaos) + 2, registros_base=n_cred,
                     registros_por_unidade={"TOTAL pago": n_cred}, selecao="todos os órgãos publicados + totais do ano")

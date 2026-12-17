@@ -145,7 +145,7 @@ def main():
     registros = {"notas": len(atuais),
                  "contratos": len(gc.get("contratos") or []) + len(gc.get("obras") or []) + len(pc.get("contratos") or []),
                  "licitacoes": len(gl.get("compras") or []) + len(pc.get("licitacoes") or []),
-                 "despesas": len(pref.get("despesas") or []) + len(carregar("governo_ms_credores.json").get("credores") or [])}
+                 "despesas": len(pref.get("despesas") or []) + __import__("anonimizar_servidores").n_credores_governo(carregar("governo_ms_credores.json"))}
     status = carregar("status.json")
     SAIDA.write_text(json.dumps({
         "geradoEm": _agora_local_cg().strftime("%Y-%m-%dT%H:%M:%S"),

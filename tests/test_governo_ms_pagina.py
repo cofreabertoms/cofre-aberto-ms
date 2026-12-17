@@ -28,6 +28,26 @@ check(g["totalCredores"] >= len(cred), "contagem bruta do portal não é menor q
 txt = json.dumps(cred, ensure_ascii=False)
 check(not re.search(r"(?<!\d)\d{3}\.\d{3}\.\d{3}-\d{2}(?!\d)", txt), "sem CPF formatado nos credores")
 
+# 16/12/2026 (decisão do dono): pessoa física só agregada numa linha; empresas com nome e CNPJ
+sys.path.insert(0, str(ROOT / "scripts"))
+from anonimizar_servidores import credor_pessoa_fisica, TIPO_PF, n_credores_governo  # noqa: E402
+credj = json.load(open(ROOT / "dados" / "governo_ms_credores.json", encoding="utf-8"))
+check(not [c for c in cred if credor_pessoa_fisica(c[0], c[1])], "nenhum credor pessoa física com nome na lista completa")
+for arq in ("governo_ms.json", "painel/governo_ms.json"):
+    gg = json.load(open(ROOT / "dados" / arq, encoding="utf-8"))
+    check(not [x for x in gg.get("credores") or [] if credor_pessoa_fisica(x.get("cnpj"), x.get("credor"))],
+          f"nenhum credor pessoa física com nome em dados/{arq}")
+pfa = [c for c in cred if len(c) > 4 and c[4] == TIPO_PF]
+if credj.get("pessoasFisicas"):
+    pf = credj["pessoasFisicas"]
+    check(len(pfa) == 1 and abs(pfa[0][2] - pf["pago"]) < 0.01 and pf["credores"] > 0,
+          "uma linha agregada \"Pessoas físicas\" com a soma do pago")
+    check(n_credores_governo(credj) == len(cred) - 1 + pf["credores"], "contagem conta cada pessoa física")
+csvp = ROOT / "dados" / "csv" / "governo_ms_credores.csv"
+if csvp.exists():
+    check(not re.search(r"(?m)^\"?\*{3}\.\d{3}\.\d{3}-\*{2}", csvp.read_text(encoding="utf-8")),
+          "planilha de credores sem pessoa física com CPF mascarado")
+
 sic = json.load(open(ROOT / "dados" / "siconfi_estado.json", encoding="utf-8"))
 if sic.get("funcoes"):
     check(abs(sum(f["empenhado"] for f in sic["funcoes"]) - sic["totais"]["empenhado"]) < 0.05,

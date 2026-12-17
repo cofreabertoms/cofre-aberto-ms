@@ -65,6 +65,19 @@ def _rast(arq, lista, campo_lista, teste):
     return f
 
 
+def _rast_governo():
+    """Credores do Estado com documento. As pessoas físicas (CPF mascarado pela fonte) ficam agregadas numa linha desde
+    16/12/2026 e contam uma a uma, como antes (cada uma tinha o documento mascarado da fonte)."""
+    from anonimizar_servidores import TIPO_PF
+    d = gm.J("governo_ms_credores.json")
+    regs = d.get("credores") or []
+    if not regs:
+        return None
+    pf = (d.get("pessoasFisicas") or {}).get("credores") or 0
+    comuns = [r for r in regs if not (len(r) > 4 and r[4] == TIPO_PF)]
+    return (sum(1 for r in comuns if r and r[0]) + pf, len(comuns) + pf)
+
+
 def _rast_alugueis():
     lst = (gm.J("alugueis.json").get("pncp") or {}).get("lista") or []
     return (sum(1 for c in lst if c.get("link")), len(lst)) if lst else None
@@ -86,7 +99,7 @@ EXTRA = {
                    ["O SIG-Transparência não publica empenhos novos desde 02/10/2026; os pagos dos empenhos antigos são lidos empenho a empenho.",
                     "O total inclui despesas intraorçamentárias (ex.: contribuição patronal ao IMPCG)."]),
     "contratos-cg": ("Prefeitura de Campo Grande", 2, _rast("prefeitura_contratos.json", "contratos", None, lambda r: bool(r.get("registro"))), []),
-    "governo-ms": ("Governo do Estado de MS (Poder Executivo)", 3, _rast("governo_ms_credores.json", "credores", None, lambda r: bool(r and r[0])),
+    "governo-ms": ("Governo do Estado de MS (Poder Executivo)", 3, _rast_governo,
                    ["Só o Poder Executivo: TJ, Assembleia, MP e TCE têm portais próprios.", "O total inclui despesas intraorçamentárias (ex.: AGEPREV)."]),
     "emendas": ("Governo Federal (CGU)", 3, None, ["Arquivo completo da CGU; a conferência independente é manual (o arquivo tem 47 MB)."]),
     "supersalarios": ("Vários órgãos de MS", 2, _rast("supersalarios.json", "ranking", None, lambda r: bool(r.get("orgao") and r.get("mes"))),
