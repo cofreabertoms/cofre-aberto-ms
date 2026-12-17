@@ -143,7 +143,8 @@ agora = datetime.fromisoformat(icp["geradoEm"])
 _fontes_mon = json.load(open(ROOT / "dados" / "monitoramento.json", encoding="utf-8")).get("fontes") or {}
 _n_bases = 23 + (1 if any((ROOT / "dados" / "prefeituras").glob("*.json")) else 0) \
     + (1 if "camada-basica" in _fontes_mon else 0) \
-    + sum(1 for fid in ("emendas-vereadores-cg", "emendas-vereadores-interior") if fid in _fontes_mon)
+    + sum(1 for fid in ("emendas-vereadores-cg", "emendas-vereadores-interior") if fid in _fontes_mon) \
+    + sum(1 for fid in ("diogrande", "assomasul", "doems") if fid in icp["bases"])  # diários 17/12/2026
 # 10/12/2026: camada-basica (opção C, aprovada pelo dono) entra quando o monitoramento da mesma coleta a inclui
 # 16/12/2026: emendas de vereador (CG e interior) entram no monitoramento e na nota (27 bases)
 check(len(icp["bases"]) == _n_bases, f"{len(icp['bases'])} bases no ICP (esperado {_n_bases})")
