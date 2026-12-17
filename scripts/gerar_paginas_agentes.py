@@ -17,6 +17,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from gerar_paginas_parlamentares import ANO, DADOS, ROOT, RODAPE, SITE, brl, cabecalho, e  # noqa: E402
 from gerar_paginas_municipios import CSS_EXTRA, slug
+import bloco_diogrande  # decretos de crédito do DIOGRANDE na página da prefeita de CG (17/12/2026)  # noqa: E402
 import bloco_emendas_vereadores as bev  # emendas impositivas do interior (15/12/2026)  # noqa: E402
 
 MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"]
@@ -202,6 +203,7 @@ def individuais():
 ({e(v.get('partido') or '—')}). É o resultado da eleição, não necessariamente quem está no cargo hoje.</p>
 <p><b>Salário:</b> {e(s_txt)}.</p>
 {total}
+{bloco_diogrande.do_prefeito() if sl == 'campo-grande' else ''}
 <p>Veja também: <a href="{pag_pref}">Prefeitura de {e(cidade)}</a> ·
 <a href="{pag_cam}">Câmara de {e(cidade)}</a> ·
 <a href="/municipio/{sl}/">Município de {e(cidade)}</a>{f" · <a href='/perguntas/quanto-ganha-o-prefeito-de-{sl}/'>Quanto ganha o prefeito de {e(cidade)}</a>" if quanto.exists() else ""} ·
