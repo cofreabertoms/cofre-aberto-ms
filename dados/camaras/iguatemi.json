@@ -1,18 +1,26 @@
 {
   "cidade": "Iguatemi",
-  "ultimaAtualizacao": "2026-12-17T08:39:34",
-  "fonte": "Portal Transparência Fiorilli (181.191.195.90:5656) — Dados Abertos — 2026-12-17T08:39:34",
+  "ultimaAtualizacao": "2026-12-17T10:35:27",
+  "fonte": "Portal Transparência Fiorilli (181.191.195.90:5656) — Dados Abertos — 2026-12-17T10:35:27",
   "sistema": "Fiorilli SCPI 9.0",
   "portalOficial": "https://www.camaraiguatemi.ms.gov.br/",
   "temDadosFinanceiros": true,
-  "totalVereadores": 8,
+  "totalVereadores": 10,
   "vereadores": [
+    {
+      "nome": "ADEMILSON MARTINS AVILA",
+      "cargo": "Vereador(a)",
+      "subsidioMensal": 7000.0,
+      "descontos": 1431.98,
+      "referenciaFolha": "Folha Mensal - Dezembro",
+      "fonteVereador": "TSE 2024: eleito"
+    },
     {
       "nome": "AGNALDO DOS SANTOS SOUZA",
       "cargo": "Ex-vereador(a)",
-      "subsidioMensal": 10882.9,
-      "descontos": 7518.89,
-      "referenciaFolha": "Folha Mensal - Novembro",
+      "subsidioMensal": 6650.0,
+      "descontos": 4756.45,
+      "referenciaFolha": "Rescisão - Dezembro",
       "diarias": [
         {
           "data": "2026-11-03",
@@ -102,9 +110,9 @@
     {
       "nome": "CELSO APARECIDO DE LIMA",
       "cargo": "Vereador(a)",
-      "subsidioMensal": 12547.0,
-      "descontos": 10175.5,
-      "referenciaFolha": "Folha Mensal - Novembro",
+      "subsidioMensal": 11992.3,
+      "descontos": 9620.8,
+      "referenciaFolha": "Folha Mensal - Dezembro",
       "diarias": [
         {
           "data": "2026-12-04",
@@ -225,7 +233,7 @@
       "cargo": "Vereador(a)",
       "subsidioMensal": 7000.0,
       "descontos": 3633.98,
-      "referenciaFolha": "Folha Mensal - Novembro",
+      "referenciaFolha": "Folha Mensal - Dezembro",
       "fonteVereador": "TSE 2024: eleito"
     },
     {
@@ -233,7 +241,7 @@
       "cargo": "Vereador(a)",
       "subsidioMensal": 7000.0,
       "descontos": 802.69,
-      "referenciaFolha": "Folha Mensal - Novembro",
+      "referenciaFolha": "Folha Mensal - Dezembro",
       "diarias": [
         {
           "data": "2026-07-24",
@@ -357,9 +365,9 @@
     {
       "nome": "JOSÉ CARLOS DOS SANTOS",
       "cargo": "Ex-vereador(a)",
-      "subsidioMensal": 10882.9,
-      "descontos": 5419.16,
-      "referenciaFolha": "Folha Mensal - Novembro",
+      "subsidioMensal": 6650.0,
+      "descontos": 1256.45,
+      "referenciaFolha": "Rescisão - Dezembro",
       "diarias": [
         {
           "data": "2026-11-03",
@@ -436,7 +444,7 @@
       "cargo": "Vereador(a)",
       "subsidioMensal": 10882.9,
       "descontos": 4848.07,
-      "referenciaFolha": "Folha Mensal - Novembro",
+      "referenciaFolha": "Folha Mensal - Dezembro",
       "diarias": [
         {
           "data": "2026-12-01",
@@ -616,25 +624,33 @@
       "numDiarias2026": 10,
       "subsidioMensal": 10882.9,
       "descontos": 5419.16,
-      "referenciaFolha": "Folha Mensal - Novembro",
+      "referenciaFolha": "Folha Mensal - Dezembro",
+      "fonteVereador": "TSE 2024: eleito"
+    },
+    {
+      "nome": "SILVIO OLIVEIRA DOS SANTOS",
+      "cargo": "Vereador(a)",
+      "subsidioMensal": 7000.0,
+      "descontos": 1431.98,
+      "referenciaFolha": "Folha Mensal - Dezembro",
       "fonteVereador": "TSE 2024: eleito"
     }
   ],
   "despesasInstitucionais": {
-    "totalGeral": 4947207.62,
-    "totalNotas": 419,
+    "totalGeral": 5004877.98,
+    "totalNotas": 421,
     "entidadeNosRegistros": [
       "CÂMARA MUNICIPAL DE IGUATEMI"
     ],
     "porCategoria": {
       "Vencimentos e Vantagens Fixas — Pessoal Civil": 2186356.56,
       "Diárias — Civil": 675099.24,
-      "Serviços de Tecnologia da Informação": 463735.67,
-      "Serviços de Consultoria": 444203.01,
+      "Serviços de Tecnologia da Informação": 502781.45,
+      "Serviços de Consultoria": 458510.4,
       "Obrigações Patronais": 383253.23,
-      "Outros Serviços de Terceiros — Pessoa Jurídica": 291519.19,
+      "Outros Serviços de Terceiros — Pessoa Jurídica": 294410.85,
       "Despesas de Exercícios Anteriores": 186213.85,
-      "Material de Consumo": 158275.61,
+      "Material de Consumo": 159701.14,
       "Auxílio-Alimentação": 106092.26,
       "Equipamentos e Material Permanente": 45529.0,
       "Contribuições": 6930.0
@@ -684,13 +700,26 @@
         "fornecedor": "R3GED GESTAO DE DOCUMENTOS LTDA",
         "cnpj": "21.268.622/0001-75",
         "categoria": "Serviços de Tecnologia da Informação",
-        "valor": 187503.58,
+        "valor": 204549.36,
         "descricao": "VALOR EMPENHADO CORRESPONDENTE A PRESTAÇÃO DE SERVIÇOS DE TREINAMENTO E IMPLANTAÇÃO DE SOFTWARE DE GERENCIAMENTO ELETRÔNICO DE PROCESSOS DIGITAIS (ASSINATURA DIGITAL) PARA USO GOVERNAMENTAL EM PLATAFO",
         "empenho": "16",
         "elemento": "40",
         "natureza": "339040",
-        "pago": 187503.58,
+        "pago": 204549.36,
         "empenhado": 221595.14
+      },
+      {
+        "data": "2026-02-04",
+        "fornecedor": "LEDESMA ADVOCACIA S/S",
+        "cnpj": "27.062.854/0001-59",
+        "categoria": "Serviços de Consultoria",
+        "valor": 160560.4,
+        "descricao": "VALOR EMPENHADO CORRESPONDENTE A CONTRATAÇÃO DE EMPRESA ESPECIALIZADA EM PRESTAÇÃO DE SERVIÇOS DE ASSESSORIA E CONSULTORIA JURÍDICA, JUDICIAL E EXTRAJUDICIAL, A SER UTILIZADO PELO PODER LEGISLATIVO MU",
+        "empenho": "34",
+        "elemento": "35",
+        "natureza": "339035",
+        "pago": 160560.4,
+        "empenhado": 175156.8
       },
       {
         "data": "2026-02-10",
@@ -706,17 +735,17 @@
         "empenhado": 154000.0
       },
       {
-        "data": "2026-02-04",
-        "fornecedor": "LEDESMA ADVOCACIA S/S",
-        "cnpj": "27.062.854/0001-59",
-        "categoria": "Serviços de Consultoria",
-        "valor": 146253.01,
-        "descricao": "VALOR EMPENHADO CORRESPONDENTE A CONTRATAÇÃO DE EMPRESA ESPECIALIZADA EM PRESTAÇÃO DE SERVIÇOS DE ASSESSORIA E CONSULTORIA JURÍDICA, JUDICIAL E EXTRAJUDICIAL, A SER UTILIZADO PELO PODER LEGISLATIVO MU",
-        "empenho": "34",
-        "elemento": "35",
-        "natureza": "339035",
-        "pago": 146253.01,
-        "empenhado": 175156.8
+        "data": "2026-05-14",
+        "fornecedor": "R3GED GESTAO DE DOCUMENTOS LTDA",
+        "cnpj": "21.268.622/0001-75",
+        "categoria": "Serviços de Tecnologia da Informação",
+        "valor": 154000.0,
+        "descricao": "VALOR EMPENHADO CORRESPONDENTE A CONTRATAÇÃO DE EMPRESA ESPECIALIZADA EM PRESTAÇÃO DE SERVIÇOS DE LOCAÇÃO DE SOFTWARE INTEGRADO DE GESTÃO PÚBLICA E DIGITALIZAÇÃO DE DOCUMENTOS, A SEREM UTILIZADOS PELO",
+        "empenho": "140",
+        "elemento": "40",
+        "natureza": "339040",
+        "pago": 154000.0,
+        "empenhado": 264000.0
       },
       {
         "data": "2026-09-17",
@@ -730,19 +759,6 @@
         "natureza": "319013",
         "pago": 133253.23,
         "empenhado": 160000.0
-      },
-      {
-        "data": "2026-05-14",
-        "fornecedor": "R3GED GESTAO DE DOCUMENTOS LTDA",
-        "cnpj": "21.268.622/0001-75",
-        "categoria": "Serviços de Tecnologia da Informação",
-        "valor": 132000.0,
-        "descricao": "VALOR EMPENHADO CORRESPONDENTE A CONTRATAÇÃO DE EMPRESA ESPECIALIZADA EM PRESTAÇÃO DE SERVIÇOS DE LOCAÇÃO DE SOFTWARE INTEGRADO DE GESTÃO PÚBLICA E DIGITALIZAÇÃO DE DOCUMENTOS, A SEREM UTILIZADOS PELO",
-        "empenho": "140",
-        "elemento": "40",
-        "natureza": "339040",
-        "pago": 132000.0,
-        "empenhado": 264000.0
       },
       {
         "data": "2026-10-19",
@@ -918,12 +934,12 @@
         "fornecedor": "TROKAR POSTOS DE SERVICOS LTDA",
         "cnpj": "02.969.905/0001-08",
         "categoria": "Material de Consumo",
-        "valor": 16765.84,
+        "valor": 18191.37,
         "descricao": "VALOR EMPENHADO CORRESPONDENTE A CONTRATAÇÃO DE EMPRESA ESPECIALIZADA EM FORNECIMENTO DE COMBUSTÍVEL (GASOLINA ADITIVADA, ARLA E DIESEL S-10), A SER UTILIZADO PELO PODER LEGISLATIVO MUNICIPAL. CONTRAT",
         "empenho": "149",
         "elemento": "30",
         "natureza": "339030",
-        "pago": 16765.84,
+        "pago": 18191.37,
         "empenhado": 29559.0
       },
       {
@@ -1432,6 +1448,19 @@
         "natureza": "339039",
         "pago": 4868.5,
         "empenhado": 4868.5
+      },
+      {
+        "data": "2026-09-09",
+        "fornecedor": "60.082.467 RAFAEL BENITES TELES",
+        "cnpj": "60.082.467/0001-50",
+        "categoria": "Outros Serviços de Terceiros — Pessoa Jurídica",
+        "valor": 4800.0,
+        "descricao": "VALOR EMPENHADO CORRESPONDENTE A CONTRATAÇÃO DE EMPRESA ESPECIALIZADA EM PRESTAÇÃO DE SERVIÇOS DE JARDINAGEM, A SEREM UTILIZADOS PELO PODER LEGISLATIVO MUNICIPAL. CONTRATO Nº 011/2026",
+        "empenho": "271",
+        "elemento": "39",
+        "natureza": "339039",
+        "pago": 4800.0,
+        "empenhado": 14400.0
       },
       {
         "data": "2026-02-02",
@@ -2487,19 +2516,6 @@
         "empenhado": 3683.4
       },
       {
-        "data": "2026-09-09",
-        "fornecedor": "60.082.467 RAFAEL BENITES TELES",
-        "cnpj": "60.082.467/0001-50",
-        "categoria": "Outros Serviços de Terceiros — Pessoa Jurídica",
-        "valor": 3600.0,
-        "descricao": "VALOR EMPENHADO CORRESPONDENTE A CONTRATAÇÃO DE EMPRESA ESPECIALIZADA EM PRESTAÇÃO DE SERVIÇOS DE JARDINAGEM, A SEREM UTILIZADOS PELO PODER LEGISLATIVO MUNICIPAL. CONTRATO Nº 011/2026",
-        "empenho": "271",
-        "elemento": "39",
-        "natureza": "339039",
-        "pago": 3600.0,
-        "empenhado": 14400.0
-      },
-      {
         "data": "2026-10-26",
         "fornecedor": "ATHUALI CURSOS LTDA",
         "cnpj": "48.702.557/0001-09",
@@ -2589,6 +2605,19 @@
         "natureza": "339030",
         "pago": 3423.45,
         "empenhado": 3423.45
+      },
+      {
+        "data": "2026-11-19",
+        "fornecedor": "FUNDAÇÃO ART. E CULT.IMACULADA CONCEIÇÃO",
+        "cnpj": "02.175.978/0001-10",
+        "categoria": "Outros Serviços de Terceiros — Pessoa Jurídica",
+        "valor": 3383.32,
+        "descricao": "VALOR EMPENHADO CORRESPONDENTE A CONTRATAÇÃO DE EMPRESA ESPECIALIZADA EM PRESTAÇÃO DE SERVIÇOS RADIOFÔNICOS, PARA DIVULGAÇÃO DOS TRABALHOS DO PODER LEGISLATIVO MUNICIPAL.\r\n3º TERMO ADITIVO",
+        "empenho": "355",
+        "elemento": "39",
+        "natureza": "339039",
+        "pago": 3383.32,
+        "empenhado": 18608.26
       },
       {
         "data": "2026-06-23",
@@ -4266,19 +4295,6 @@
         "natureza": "339039",
         "pago": 1742.77,
         "empenhado": 1742.77
-      },
-      {
-        "data": "2026-11-19",
-        "fornecedor": "FUNDAÇÃO ART. E CULT.IMACULADA CONCEIÇÃO",
-        "cnpj": "02.175.978/0001-10",
-        "categoria": "Outros Serviços de Terceiros — Pessoa Jurídica",
-        "valor": 1691.66,
-        "descricao": "VALOR EMPENHADO CORRESPONDENTE A CONTRATAÇÃO DE EMPRESA ESPECIALIZADA EM PRESTAÇÃO DE SERVIÇOS RADIOFÔNICOS, PARA DIVULGAÇÃO DOS TRABALHOS DO PODER LEGISLATIVO MUNICIPAL.\r\n3º TERMO ADITIVO",
-        "empenho": "355",
-        "elemento": "39",
-        "natureza": "339039",
-        "pago": 1691.66,
-        "empenhado": 18608.26
       },
       {
         "data": "2026-08-12",
@@ -6086,6 +6102,32 @@
         "natureza": "449052",
         "pago": 0.0,
         "empenhado": 57188.0
+      },
+      {
+        "data": "2026-12-16",
+        "fornecedor": "A. DE OLIVEIRA - ME",
+        "cnpj": "02.967.165/0001-62",
+        "categoria": "Equipamentos e Material Permanente",
+        "valor": 0.0,
+        "descricao": "VALOR EMPENHADO CORRESPONDENTE A AQUISIÇÃO DE EQUIPAMENTOS ELÉTRICOS DE COPA E COZINHA E DE MANUTENÇÃO E LIMPEZA, A SEREM UTILIZADOS PELO PODER LEGISLATIVO MUNICIPAL.",
+        "empenho": "394",
+        "elemento": "52",
+        "natureza": "449052",
+        "pago": 0.0,
+        "empenhado": 2048.0
+      },
+      {
+        "data": "2026-12-16",
+        "fornecedor": "JOSE MOREIRA DOS SANTOS",
+        "cnpj": "41.222.971/0001-63",
+        "categoria": "Outros Serviços de Terceiros — Pessoa Jurídica",
+        "valor": 0.0,
+        "descricao": "VALOR EMPENHADO CORRESPONDENTE A PRESTAÇÃO DE SERVIÇOS DE MANUTENÇÃO E LIMPEZA DE ARES CONDICIONADOS, A SEREM UTILIZADOS PELO PDOER LEGISLATIVO MUNICIPAL.",
+        "empenho": "395",
+        "elemento": "39",
+        "natureza": "339039",
+        "pago": 0.0,
+        "empenhado": 6400.0
       }
     ]
   },

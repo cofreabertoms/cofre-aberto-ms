@@ -72,14 +72,14 @@
    "obs": "o portal voltou a responder; a coleta começa depois de confirmado o código da câmara"
   },
   {
-   "orgao": "Prefeitura Municipal de Sidrolândia",
+   "orgao": "Prefeitura Municipal de Rochedo",
    "dado": "despesas e diárias",
-   "ultimo": "2026-12-16",
+   "ultimo": "2026-12-17",
    "dias": 0,
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
    "nivel": "fora",
-   "obs": "o portal não respondeu (ConnectTimeout: HTTPSConnectionPool(host='srv.sidrolandia.ms.gov.br', port=443): Max retries exceeded with url: /transparencia/VersaoJso); o dado anterior foi mantido"
+   "obs": "o portal não respondeu (ValueError: a fonte devolveu 1287 empenhos, menos que os 1288 da coleta anterior — dado anterior mantido); o dado anterior foi mantido"
   },
   {
    "orgao": "Câmara Municipal de Campo Grande",
@@ -204,20 +204,10 @@
   {
    "orgao": "Prefeitura de Campo Grande",
    "dado": "despesas (empenhos)",
-   "ultimo": "2026-12-15",
-   "dias": 2,
+   "ultimo": "2026-12-16",
+   "dias": 1,
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
-   "nivel": "ok",
-   "obs": ""
-  },
-  {
-   "orgao": "Assembleia Legislativa (ALEMS)",
-   "dado": "notas da verba indenizatória",
-   "ultimo": "2026-12-15",
-   "dias": 2,
-   "prazo": 45,
-   "base": "dado mensal: até 45 dias depois do fim do mês",
    "nivel": "ok",
    "obs": ""
   },
@@ -228,6 +218,16 @@
    "dias": 0,
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
+   "nivel": "ok",
+   "obs": ""
+  },
+  {
+   "orgao": "Assembleia Legislativa (ALEMS)",
+   "dado": "notas da verba indenizatória",
+   "ultimo": "2026-12-17",
+   "dias": 0,
+   "prazo": 45,
+   "base": "dado mensal: até 45 dias depois do fim do mês",
    "nivel": "ok",
    "obs": ""
   },
@@ -704,7 +704,7 @@
   {
    "orgao": "Câmara Municipal de Nioaque",
    "dado": "despesas e diárias",
-   "ultimo": "2026-12-15",
+   "ultimo": "2026-12-17",
    "dias": 0,
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
