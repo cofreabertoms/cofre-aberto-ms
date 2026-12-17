@@ -355,7 +355,7 @@ ANTES_NAO_PESSOA = {
     "UNIDADES", "ESCOLAR", "ESCOLARES", "CENTRO", "INFANTIL", "EXTENSAO", "NUCLEO", "BAIRRO", "JARDIM", "JD", "VILA",
     "PARQUE", "LOTEAMENTO", "CONJUNTO", "RESIDENCIAL", "FAZENDA", "SITIO", "CHACARA", "ASSENTAMENTO", "DISTRITO", "GINASIO",
     "ESTADIO", "PONTE", "CRECHE", "MUNICIPAL", "MUNICIPAIS", "ESTADUAL", "ESTADUAIS", "PROFESSOR", "PROFESSORA", "PROF",
-    "DR", "DRA", "DOUTOR", "DOUTORA", "SANTA", "SANTO", "SAO", "IGREJA", "PAROQUIA", "CAPELA", "CEMITERIO", "FUNDACAO",
+    "SANTA", "SANTO", "SAO", "IGREJA", "PAROQUIA", "CAPELA", "CEMITERIO", "FUNDACAO",
     "INSTITUTO", "ASSOCIACAO", "CLUBE", "LAR", "CASA", "ABRIGO", "PROJETO", "PROGRAMA", "PREMIO", "TROFEU", "TORNEIO",
     "COPA", "TACA", "FESTIVAL", "EDITAL", "LEI", "DECRETO", "PORTARIA", "CONVENIO", "EF", "EDUCACAO", "CIVICO", "MILITAR",
     "VEREADOR", "VEREADORA", "VEREADORES", "PREFEITO", "PREFEITA", "VICE", "SENADOR", "SENADORA", "DEPUTADO", "DEPUTADA",
@@ -416,7 +416,12 @@ def _candidato_ok(out, k, f2, agentes, exige_primeiro=True):
         if tc[i] in SKIP_INICIO:
             tc = tc[i + 1:]
             break
-    if set(tc[-6:]) & ANTES_FORTE:
+    forte = ANTES_FORTE
+    if tc and tc[-1] in {"DR", "DRA", "DOUTOR", "DOUTORA", "SR", "SRA", "SENHOR", "SENHORA"}:
+        # "SECRETARIA DE GOVERNO ... DRA. FULANA": o título diz que é pessoa; secretário de verdade fica pela lista de
+        # agentes (_eh_agente); escola/hospital/lugar antes ("ESCOLA ... DR. FULANO") continuam barrando
+        forte = ANTES_FORTE - {"SECRETARIO", "SECRETARIA", "PRESIDENTE"}
+    if set(tc[-6:]) & forte:
         return False  # "SECRETÁRIA MUNICIPAL DE ASSISTÊNCIA SOCIAL X", "GINÁSIO DE ESPORTES X"
     if LISTA_LUGARES.search(out[max(0, k - 250):k]):
         return False
