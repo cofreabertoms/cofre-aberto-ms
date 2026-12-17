@@ -4,6 +4,7 @@ Site de transparência pública de MS (cofreabertoms.com.br). Responda sempre em
 
 ## Commits
 - **Nenhum commit/push com coleta rodando.** Faça o push com `bash scripts/push_seguro.sh` (recusa se "Atualizar dados diariamente" estiver rodando ou na fila).
+- **Disparo de coleta só depois de push confirmado** (regra do dono de 17/12/2026): use `bash scripts/push_seguro.sh --disparar-coleta`; nunca encadeie o disparo depois do push com `;` ou `| tail` (o pipe esconde a falha). Se o push falhar, a coleta não é disparada.
 - **Um commit por item** pedido. Autor: `git -c user.name="Cofre Aberto (Claude)" -c user.email="noreply@anthropic.com" commit`.
 - Nunca reescrever o histórico do Git. Arquivos `.jsonl` de histórico só recebem acréscimo.
 - Depois de um commit, só diga que está no ar quando a publicação do site (`publicar-site.yml`) tiver passado.
