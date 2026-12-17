@@ -26,6 +26,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from gerar_analises import cnpj_valido, fmt_cnpj, limpa_nome, parlamentares  # noqa: E402
 from coletar_cnpj import matriz  # noqa: E402
 import bloco_doacao  # noqa: E402
+import bloco_diogrande  # noqa: E402  atos do DIOGRANDE pela raiz do CNPJ (17/12/2026)
 from gerar_paginas_parlamentares import (ANO, CSS, DADOS, HOJE, ROOT, RODAPE, SITE, brl, cabecalho, compacto,  # noqa: E402
                                          data_br, e, escreve_se_mudou, milhar)
 
@@ -266,6 +267,8 @@ segundo o Portal da Transparência do Estado. <a href="/cofre-aberto-ms.html#aba
         corpo.append(f"""<h2>Emendas parlamentares</h2>
 <p>{brl(r['emendas'])} recebidos em {ANO} por emendas de: {aut}.</p>""")
 
+    if (bdg := bloco_diogrande.da_empresa(raiz)):
+        corpo.append(bdg)
     corpo.append(f"""<h2>Como citar</h2>
 <div class="citar">COFRE ABERTO MS. <i>{e(nome)} — pagamentos públicos em {ANO}</i>. Dados das fontes oficiais compilados em {data_br(HOJE.isoformat())}. Disponível em: {SITE}{url}.</div>
 </article>""")

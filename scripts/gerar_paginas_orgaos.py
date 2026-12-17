@@ -17,6 +17,7 @@ Roda depois de gerar_paginas_empresas.py.
 import json, re, unicodedata
 from pathlib import Path
 
+import bloco_diogrande  # noqa: E402  atos do DIOGRANDE pela sigla do órgão (17/12/2026)
 import anonimizar_servidores as an  # noqa: E402  (nome fora da aba Supersalários: só magistrado e membro)
 from cartoes import cartao  # noqa: E402
 from gerar_paginas_parlamentares import (ANO, DADOS, HOJE, ROOT, RODAPE, SITE, brl, cabecalho, compacto, data_br, e,  # noqa: E402
@@ -199,6 +200,7 @@ def pagina(sl, nome, sigla, blocos, resumo_txt, fonte):
 <article><h1>{e(nome)}</h1>
 <p class="cargo" style="margin-bottom:16px">{e(resumo_txt)}</p>
 {''.join(blocos)}
+{bloco_diogrande.do_orgao(sigla)}
 <div class="acoes" style="margin-top:18px"><a class="btn prim" href="/cofre-aberto-ms.html#aba=supersalarios">Supersalários no painel</a>
 <a class="btn" href="/dados/csv/supersalarios_ranking.csv" download>Baixar planilha (CSV)</a></div>
 <h2>Como citar</h2>
