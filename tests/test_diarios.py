@@ -83,6 +83,15 @@ for arquivo, slug in [("diogrande.json", "diario-oficial-campo-grande"),
     sem_outros = sum(1 for a in atos if a["tipo"] not in ui.PESSOAL and not a.get("valor"))
     if html.count("motivo: valor não rotulado") != sem_outros:
         falhas.append(f"{slug} contagem valor não verificado diverge")
+    com_sinal = sum(1 for a in atos if a.get("sinais"))
+    if html.count("<tr class='com-sinal'") != com_sinal:
+        falhas.append(f"{slug} linhas com sinal sem destaque de cor")
+    if html.count("Sinal de atenção — por quê:") != com_sinal:
+        falhas.append(f"{slug} sinal sem descrição do motivo")
+    for marca in ("tr.com-sinal td{background:rgba(244,200,65,.16)}",
+                  "tr.com-sinal{border:2px solid #d97706"):
+        if marca not in html:
+            falhas.append(f"{slug} sem CSS de destaque {marca}")
 
 
 if falhas:

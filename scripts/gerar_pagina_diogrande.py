@@ -40,7 +40,7 @@ def main():
                      f"{c['empenhosPrefeitura']} empenho(s) da Prefeitura CG nas bases do Cofre"
                      + (f" · <a href='{e(c['empresaUrl'])}'>página da empresa</a>" if c.get("empresaUrl") else "")
                      + "</small>")
-        linhas += (f"<tr data-busca=\"{e(busca)}\" data-tipo=\"{e(a['rotulo'])}\" "
+        linhas += (f"<tr{ui.classe_linha(a)} data-busca=\"{e(busca)}\" data-tipo=\"{e(a['rotulo'])}\" "
                    f"data-valor=\"{a.get('valor') or 0}\" data-grupos=\"{ui.grupos(a)}\">"
                    f"<td data-rotulo='Data / edição'>{bd.data_br(a['data'])}<br><small>n. {a['edicao']}, p. {a['pagina']}</small></td>"
                    f"<td data-rotulo='Tipo'>{e(a['rotulo'])}</td><td data-rotulo='Ato'>{e(a['titulo'])}"
@@ -54,7 +54,7 @@ def main():
                    + (f"<br><small>Processo: {e(a['processo'])}</small>" if a.get("processo") else "")
                    + (f"<br><small>Prazo: {e(a['prazo'])}</small>" if a.get("prazo") else "")
                    + cruz
-                   + "".join(f"<br><small>{e(s)}</small>" for s in a.get("sinais") or [])
+                   + ui.sinais_html(a)
                    + "".join(f"<br><small>não verificado: {e(s)}</small>" for s in a.get("naoVerificado") or [])
                    + f"</td><td data-rotulo='Órgão'>{e(a.get('orgao') or 'não verificado')}</td>"
                    f"<td class='valor' data-rotulo='Valor'>{ui.valor_html(a, brl)}</td>"
