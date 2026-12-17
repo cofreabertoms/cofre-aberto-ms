@@ -3550,9 +3550,10 @@ function renderSenadores(data) {
 }
 
 // ===================== RENDER CÂMARA MUNICIPAL =====================
-let DADOS_REF_PESSOAL_CG = "outubro/2026";
+let DADOS_REF_PESSOAL_CG = "outubro/2026", GABINETES_FONTE_CG = null;
 function renderCamaraMunicipal(data) {
   const vereadores = data.vereadores || [];
+  GABINETES_FONTE_CG = data.gabinetesFonte || null;
   if (data.referenciaPessoal) {
     DADOS_REF_PESSOAL_CG = data.referenciaPessoal;
     document.querySelectorAll(".ref-pessoal-cg").forEach(el => { el.textContent = data.referenciaPessoal; });
@@ -3718,6 +3719,7 @@ function renderCamaraMunicipal(data) {
       </div>
 
       <div class="subhead">Equipe do gabinete (${DADOS_REF_PESSOAL_CG})</div>
+      ${GABINETES_FONTE_CG && GABINETES_FONTE_CG.naoVerificado ? `<p class="section-note" style="color:var(--amber)">Não verificado: ${escHTML(GABINETES_FONTE_CG.naoVerificado)} (conferido em ${escHTML((GABINETES_FONTE_CG.conferidoEm || "").split("-").reverse().join("/"))}). Os números abaixo são da folha de ${escHTML(DADOS_REF_PESSOAL_CG)} como a Câmara publicava antes, com o gabinete de cada servidor.</p>` : ""}
       <div class="stat-grid">
         <div class="stat-card"${(gabinete.equipe || []).length ? ` style="cursor:pointer" title="Ver a lista" onclick="const d=this.closest('.detail-panel').querySelector('.equipe-gab');if(d){d.scrollIntoView({behavior:'smooth',block:'start'})}"` : ""}>
           <p class="stat-label">Funcionários</p>
