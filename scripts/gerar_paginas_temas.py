@@ -843,7 +843,8 @@ def tema_pca():
         return None
     ano = d.get("ano", ANO + 1)
     com = [o for o in d["orgaos"] if o.get("itens")]
-    sem = [o for o in d["orgaos"] if not o.get("itens")]
+    nao_pub = [o for o in d["orgaos"] if not o.get("itens") and o.get("naoPublicado")]
+    sem = [o for o in d["orgaos"] if not o.get("itens") and not o.get("naoPublicado")]
     corpo = [f"<p>O que os órgãos públicos de Mato Grosso do Sul <b>planejam comprar em {ano}</b>, segundo os "
              "Planos de Contratações Anuais publicados no Portal Nacional de Contratações Públicas (PNCP). "
              "<b>Plano não é gasto</b>: é a intenção de compra registrada antes do ano começar — o valor é "
@@ -880,6 +881,16 @@ def tema_pca():
                      "plano foi lido ainda. A consulta órgão a órgão entra no rodízio da coleta diária e esta "
                      "página passa a mostrar os itens assim que o PNCP responder. Órgão sem plano localizado "
                      "não significa que não planeja comprar nada.</p>")
+    if nao_pub:
+        def _dm(x):
+            return f"{x[8:10]}/{x[5:7]}" if x and len(x) >= 10 else "?"
+        corpo.append(f"<h2>Ainda não publicado pelo órgão ({milhar(len(nao_pub))})</h2><p>O PNCP responde, para estes "
+                     f"órgãos, que não há plano de contratações de {d.get('ano')} cadastrado. A data é a da nossa "
+                     "conferência na fonte.</p>" + tabela(
+            ["Órgão", "Cidade", "Situação"],
+            [f"<tr><td>{e(o['nome'])}</td><td>{e(o.get('cidade') or '')}</td>"
+             f"<td>Ainda não publicado pelo órgão (conferido em {_dm(o.get('consultadoEm'))})</td></tr>"
+             for o in sorted(nao_pub, key=lambda o: o['nome'])]))
     if sem:
         corpo.append(f"<h2>Órgãos sem plano localizado ({milhar(len(sem))})</h2><p>Estes órgãos ficam como "
                      "<b>não verificado</b>, com o motivo registrado na coleta — ausência de plano no PNCP não "

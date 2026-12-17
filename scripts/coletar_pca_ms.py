@@ -101,8 +101,9 @@ def normalizar_item(it, total_orgao=None):
     sinal = bool((total or 0) >= TETO_ITEM or (unit or 0) >= TETO_UNITARIO)
     return {"numero": _primeiro(it, ("numeroItem", "numero", "item")),
             "descricao": re.sub(r"\s+", " ", str(_primeiro(
-                it, ("descricao", "descricaoItem", "objeto", "nome")) or "")).strip()[:300],
-            "classificacao": _primeiro(it, ("nomeClassificacaoCatalogo", "classificacaoCatalogo",
+                it, ("descricao", "descricaoItem", "objeto", "nome", "pdmDescricao", "grupoContratacaoNome",
+                     "classificacaoSuperiorNome")) or "")).strip()[:300],
+            "classificacao": _primeiro(it, ("classificacaoSuperiorNome", "nomeClassificacaoCatalogo", "classificacaoCatalogo",
                                             "nomeClassificacaoSuperior", "classificacaoSuperior")),
             "quantidade": qtd, "unidade": _primeiro(it, ("unidadeFornecimento", "unidadeMedida", "unidade")),
             "valorUnitario": unit, "valorTotal": total,
@@ -111,56 +112,68 @@ def normalizar_item(it, total_orgao=None):
             "pesoNoOrgao": round(total / total_orgao * 100, 1) if sinal and total and total_orgao else None}
 
 
+API_ORGAO = "https://pncp.gov.br/api/pncp/v1/orgaos/{cnpj}/pca/{ano}"
+
+
 def consultar(cnpj, ano):
-    """Planos do órgão no ano: (lista de registros, erro). Erro != sem plano."""
-    registros, erro = [], None
-    for classif in ("01", "02"):  # 01 material, 02 serviço
-        pag = 1
-        while True:
+    """Plano do órgão no ano: (itens, erro, resumo). Erro != sem plano.
+
+    17/12/2026 (erro nosso corrigido): a consulta /api/consulta/v1/pca/usuario passou a responder HTTP 403 a todas as
+    consultas e a coleta gravou "não verificado" em todos os órgãos. Agora: (1) resumo consolidado do órgão
+    (/api/pncp/v1/orgaos/{cnpj}/pca/{ano}/consolidado) — 404 "Nenhum Plano de Contratações Anual cadastrado" quer
+    dizer que o órgão ainda não publicou (resumo = {"naoPublicado": True}); (2) itens de cada plano do órgão
+    (/pca/{ano}/{sequencial}/itens), sequencial 1, 2, ... até a fonte não devolver mais nada."""
+    base = API_ORGAO.format(cnpj=cnpj, ano=ano)
+    try:
+        r = pl.requisitar(base + "/consolidado", headers=H, timeout=60)
+    except Exception as e:
+        return [], f"a consulta ao PNCP não respondeu ({type(e).__name__})", None
+    if r.status_code == 404 and "Nenhum Plano" in r.text:
+        return [], None, {"naoPublicado": True}
+    if r.status_code == 429:
+        return [], "o PNCP limitou as consultas (429) nesta coleta", None
+    if r.status_code != 200:
+        return [], f"o PNCP respondeu HTTP {r.status_code} na consulta do plano", None
+    try:
+        resumo = r.json()
+    except ValueError:
+        return [], "o PNCP devolveu resposta ilegível na consulta do plano", None
+    itens, vazios = [], 0
+    for seq in range(1, 41):
+        achou = False
+        for pag in range(1, 200):
             try:
-                r = pl.requisitar(API, params={"anoPca": ano, "cnpjOrgao": cnpj,
-                                               "codigoClassificacaoSuperior": classif,
-                                               "pagina": pag, "tamanhoPagina": 500},
-                                  headers=H, timeout=60)
-            except Exception as e:  # rede/timeout: motivo registrado, dado anterior preservado
-                erro = f"a consulta ao PNCP não respondeu ({type(e).__name__})"
+                ri = pl.requisitar(f"{base}/{seq}/itens", params={"pagina": pag, "tamanhoPagina": 500}, headers=H, timeout=90)
+            except Exception as e:
+                return itens, f"a consulta dos itens no PNCP não respondeu ({type(e).__name__})", resumo
+            if ri.status_code in (204, 404):
                 break
-            if r.status_code == 204:
+            if ri.status_code == 429:
+                return itens, "o PNCP limitou as consultas (429) nesta coleta", resumo
+            if ri.status_code != 200:
+                return itens, f"o PNCP respondeu HTTP {ri.status_code} na consulta dos itens", resumo
+            lote = ri.json() if ri.text.strip() else []
+            if not lote:
                 break
-            if r.status_code == 429:
-                erro = "o PNCP limitou as consultas (429) nesta coleta"
+            itens += lote
+            achou = True
+            if len(lote) < 500:
                 break
-            if r.status_code != 200:
-                erro = f"o PNCP respondeu HTTP {r.status_code} na consulta do plano"
-                break
-            try:
-                d = r.json()
-            except ValueError:
-                erro = "o PNCP devolveu resposta ilegível na consulta do plano"
-                break
-            registros += d.get("data") or []
-            if pag >= (d.get("totalPaginas") or 1):
-                break
-            pag += 1
-        if erro:
+        vazios = 0 if achou else vazios + 1
+        if vazios >= 2:
             break
-    return registros, erro
+    return itens, None, resumo
 
-
-def montar_orgao(cnpj, info, registros, erro, anterior):
-    """Bloco gravado de um órgão. Sem plano confirmado = não verificado com motivo."""
-    itens, ids = [], []
-    for reg in registros or []:
-        ano_reg = _primeiro(reg, ("anoPca", "ano"))
-        if ano_reg is not None and int(ano_reg) != ANO_ALVO:
-            continue
-        idp = _primeiro(reg, ("idPcaPncp", "numeroControlePNCP", "id"))
-        if idp:
-            ids.append(str(idp))
-        for it in reg.get("itens") or []:
-            itens.append(it)
+def montar_orgao(cnpj, info, itens, erro, anterior, resumo=None):
+    """Bloco gravado de um órgão. Sem plano confirmado = não verificado com motivo; plano que o órgão ainda não
+    publicou no PNCP (a fonte diz "Nenhum Plano... cadastrado") = "ainda não publicado", com a data da conferência."""
+    ids = []
+    itens = [it for it in (itens or []) if _primeiro(it, ("anoPca", "ano")) in (None, ANO_ALVO, str(ANO_ALVO))]
     if erro and anterior and anterior.get("itens"):
         return {**anterior, "erro": erro, "consultadoEm": HOJE.isoformat()}
+    if not erro and (resumo or {}).get("naoPublicado"):
+        return {**info, "cnpj": cnpj, "ano": ANO_ALVO, "itens": [], "totalPlanejado": None, "naoPublicado": True,
+                "naoVerificado": None, "consultadoEm": HOJE.isoformat()}
     if not itens:
         return {**info, "cnpj": cnpj, "ano": ANO_ALVO, "itens": [], "totalPlanejado": None,
                 "naoVerificado": erro or "nenhum plano de contratações do órgão foi localizado no PNCP "
@@ -184,6 +197,9 @@ def montar_orgao(cnpj, info, registros, erro, anterior):
             "itensComSinal": sum(1 for it in unicos if it["sinalDigitacao"]),
             "valorComSinal": round(sum(it["valorTotal"] or 0 for it in unicos if it["sinalDigitacao"]), 2),
             "idsPncp": sorted(set(ids)), "link": "https://pncp.gov.br/",
+            "resumoFonte": {"quantidade": (resumo or {}).get("quantidade"), "valorTotal": (resumo or {}).get("valorTotal"),
+                            "publicadoEm": str((resumo or {}).get("dataPublicacaoPncp") or "")[:10] or None,
+                            "atualizadoEm": str((resumo or {}).get("dataAtualizacao") or "")[:10] or None} if resumo else None,
             "naoVerificado": None, "erro": erro, "consultadoEm": HOJE.isoformat()}
 
 
@@ -201,8 +217,8 @@ def main(args):
         if (time.time() - inicio) / 60 > minutos:
             print(f"⏸ tempo esgotado ({minutos:g} min): {len(ordem) - consultados} órgãos ficam para a próxima coleta")
             break
-        registros, erro = consultar(cnpj, ANO_ALVO)
-        bloco = montar_orgao(cnpj, orgaos[cnpj], registros, erro, anterior.get(cnpj))
+        itens, erro, resumo = consultar(cnpj, ANO_ALVO)
+        bloco = montar_orgao(cnpj, orgaos[cnpj], itens, erro, anterior.get(cnpj), resumo)
         cache[cnpj] = bloco
         consultados += 1
         com_plano += bool(bloco.get("itens"))
@@ -227,6 +243,7 @@ def main(args):
                       "dos órgãos de MS, consulta por órgão",
              "fonteUrl": "https://pncp.gov.br/",
              "orgaosConsultados": len(lista), "orgaosComPlano": len(com),
+             "orgaosNaoPublicaram": sum(1 for o in lista if o.get("naoPublicado")),
              "totalPlanejado": round(sum(o["totalPlanejado"] or 0 for o in com), 2),
              "totalItens": sum(len(o["itens"]) for o in com),
              "itensComSinal": sum(o.get("itensComSinal") or 0 for o in com),
