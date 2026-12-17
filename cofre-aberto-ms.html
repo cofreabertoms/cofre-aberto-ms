@@ -608,6 +608,16 @@ table.notes-table tr:hover td{background:var(--surface-2);}
 }
 
 .skeleton{background:linear-gradient(90deg,var(--surface-2) 25%,var(--surface-3) 50%,var(--surface-2) 75%);background-size:200% 100%;animation:skeleton-shimmer 1.4s ease-in-out infinite;border-radius:6px;display:block;} @keyframes skeleton-shimmer{0%{background-position:200% 0;}100%{background-position:-200% 0;}} .skeleton-row{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--border-soft);} .skeleton-avatar{width:34px;height:34px;border-radius:8px;flex-shrink:0;} .skeleton-text{flex:1;} .skeleton-line{height:10px;margin-bottom:6px;} .skeleton-line.short{width:40%;} .skeleton-line.long{width:75%;} .skeleton-val{width:80px;height:14px;border-radius:4px;} .badge-novo{display:inline-flex;align-items:center;gap:4px;background:rgba(45,212,160,.12);border:1px solid rgba(45,212,160,.3);border-radius:20px;padding:2px 8px;font-size:.62rem;font-weight:700;color:var(--positive);text-transform:uppercase;letter-spacing:.05em;margin-left:6px;vertical-align:middle;} .badge-novo::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--positive);animation:pulse 2s infinite;} .ranking tbody tr:nth-child(1) td{background:rgba(245,200,66,.04);} .ranking tbody tr:nth-child(2) td{background:rgba(180,190,210,.03);} .ranking tbody tr:nth-child(3) td{background:rgba(200,130,80,.04);} .ranking tbody tr:nth-child(1):hover td{background:rgba(245,200,66,.08)!important;} .tooltip-wrap{position:relative;display:inline-block;cursor:help;} .tooltip-wrap .tooltip-content{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%) translateY(4px);background:var(--surface-3);border:1px solid var(--border);border-radius:8px;padding:8px 12px;font-size:.75rem;color:var(--ink);white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .15s,transform .15s;z-index:100;} .tooltip-wrap .tooltip-content::after{content:"";position:absolute;top:100%;left:50%;transform:translateX(-50%);border:5px solid transparent;border-top-color:var(--border);} .tooltip-wrap:hover .tooltip-content{opacity:1;transform:translateX(-50%) translateY(0);} .hero-progress{height:3px;background:var(--surface-3);border-radius:2px;margin-top:16px;overflow:hidden;} .hero-progress-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--accent),var(--positive));transition:width 1.2s cubic-bezier(.25,.46,.45,.94);} .detail-panel{border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px;background:var(--surface);box-shadow:0 4px 30px rgba(0,0,0,.3);} .scroll-top{position:fixed;bottom:24px;right:24px;width:40px;height:40px;border-radius:50%;background:var(--surface-2);border:1px solid var(--border);color:var(--ink-soft);cursor:pointer;font-size:1.1rem;display:flex;align-items:center;justify-content:center;transition:all .2s;z-index:999;opacity:0;transform:translateY(10px);pointer-events:none;} .scroll-top.visible{opacity:1;transform:translateY(0);pointer-events:auto;} .scroll-top:hover{background:var(--accent);border-color:var(--accent);color:#fff;} .print-btn{background:none;border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--ink-soft);cursor:pointer;font-size:.75rem;padding:4px 10px;transition:all .15s;margin-left:8px;} .print-btn:hover{border-color:var(--ink-soft);color:var(--ink);} @media print{.sidebar,.search-box,.pager-btn,.share-btn,#busca-global,.rank-filter-btn{display:none!important;}.main{padding:0!important;}.layout{display:block!important;}.tabpanel{display:block!important;}.detail-panel{border:1px solid #ccc!important;box-shadow:none!important;}body{background:#fff!important;color:#000!important;}.ranking td,.ranking th{border:1px solid #ddd!important;}}
+/* 16/12/2026 (pedido do dono): tabelas largas da área Fiscalização — rolagem em cima e embaixo, cabeçalho e
+   primeira coluna fixos; no desktop a tabela usa toda a largura da página (scripts no fim: melhorarTabelasFx) */
+.fx-tab{max-height:78vh;overflow:auto!important;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.fx-tab table thead th{position:sticky;top:0;z-index:3;background:var(--surface-2)}
+.fx-tab table tbody td:first-child{position:sticky;left:0;z-index:2;background:var(--surface);box-shadow:1px 0 0 var(--border)}
+.fx-tab table thead th:first-child{left:0;z-index:4;box-shadow:1px 0 0 var(--border)}
+.fx-tab table tbody tr:hover td:first-child{background:var(--surface-2)}
+.fx-rolagem-topo{overflow-x:auto;overflow-y:hidden;height:14px;margin:0 0 4px;-webkit-overflow-scrolling:touch}
+.fx-rolagem-topo>div{height:1px}
+.fx-rolagem-topo[hidden]{display:none}
 </style>
 
 <!-- Structured data (JSON-LD) -->
@@ -8009,6 +8019,56 @@ init();
 
 
 function skeletonRows(n=8){return Array.from({length:n},()=>'<div class="skeleton-row"><div class="skeleton skeleton-avatar"></div><div class="skeleton-text"><div class="skeleton skeleton-line long"></div><div class="skeleton skeleton-line short"></div></div><div class="skeleton skeleton-val"></div></div>').join("");}  function addTooltips(){document.querySelectorAll(['deputados','senadores','camara','deputados-estaduais','deputados-brasil','senado-brasil'].map(t=>'#tab-'+t+' .ranking td.num').join(',')).forEach(td=>{const val=td.textContent.trim();if(val.startsWith('R$')&&!td.querySelector('.tooltip-wrap')){const num=parseFloat(val.replace('R$','').replace(/\./g,'').replace(',','.').trim());if(!isNaN(num)&&num>1000){const mensal=(num/12).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});const wrap=document.createElement('span');wrap.className='tooltip-wrap';wrap.innerHTML=td.innerHTML+'<span class="tooltip-content">\u2248 '+mensal+'/m\xeas</span>';td.innerHTML='';td.appendChild(wrap);}}});} function initScrollTop(){const btn=document.createElement('button');btn.className='scroll-top';btn.innerHTML='\u2191';btn.title='Voltar ao topo';btn.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});document.body.appendChild(btn);window.addEventListener('scroll',()=>{btn.classList.toggle('visible',window.scrollY>400);},{passive:true});} function addPrintBtn(panel){const ex=panel.querySelector('.print-btn');if(ex)ex.remove();const btn=document.createElement('button');btn.className='print-btn';btn.innerHTML='\uD83D\uDDA8\uFE0F Imprimir';btn.onclick=()=>window.print();panel.appendChild(btn);} document.querySelectorAll('.detail-panel').forEach(panel=>{new MutationObserver(()=>{if(panel.classList.contains('active')){setTimeout(()=>{addPrintBtn(panel);addTooltips();},200);}}).observe(panel,{attributes:true,attributeFilter:['class']});}); document.addEventListener('DOMContentLoaded',()=>{initScrollTop();['tab-deputados-brasil','tab-senado-brasil'].forEach(id=>{const tbody=document.querySelector('#'+id+' .ranking tbody');if(tbody&&!tbody.children.length)tbody.innerHTML=skeletonRows();});});
+</script>
+<script>
+/* 16/12/2026 (pedido do dono): tabelas da área Fiscalização — barra de rolagem em cima (sincronizada com a de baixo),
+   cabeçalho e 1ª coluna fixos (CSS .fx-tab) e, no desktop, largura até a borda da página. */
+(function(){
+  var ABAS=["auditoria","conexoes","obras","alugueis","shows","publicidade","entidades","votacoes","eleicoes","evolucao"];
+  function ajustar(w){
+    var tb=w.querySelector("table"); if(!tb) return;
+    var topo=w.previousElementSibling&&w.previousElementSibling.classList.contains("fx-rolagem-topo")?w.previousElementSibling:null;
+    if(!topo){
+      topo=document.createElement("div"); topo.className="fx-rolagem-topo"; topo.setAttribute("aria-hidden","true");
+      topo.appendChild(document.createElement("div")); w.parentNode.insertBefore(topo,w);
+      var trava=false;
+      topo.addEventListener("scroll",function(){ if(trava){trava=false;return;} trava=true; w.scrollLeft=topo.scrollLeft; });
+      w.addEventListener("scroll",function(){ if(trava){trava=false;return;} trava=true; topo.scrollLeft=w.scrollLeft; });
+    }
+    var painel=w.closest(".tabpanel");
+    // desktop: a tabela que ocupa a linha inteira do painel vai até a borda direita da janela
+    w.style.width=""; topo.style.width="";
+    if(innerWidth>=1100 && painel && Math.abs(w.getBoundingClientRect().width-painel.getBoundingClientRect().width)<4){
+      var larg=Math.max(painel.getBoundingClientRect().width, document.documentElement.clientWidth-w.getBoundingClientRect().left-24);
+      w.style.width=larg+"px"; topo.style.width=larg+"px";
+    }
+    topo.firstChild.style.width=w.scrollWidth+"px";
+    topo.hidden=w.scrollWidth<=w.clientWidth+2;
+  }
+  function melhorarTabelasFx(){
+    ABAS.forEach(function(a){
+      var p=document.getElementById("tab-"+a); if(!p||!p.offsetParent) return;
+      p.querySelectorAll("table").forEach(function(tb){
+        if(tb.closest(".detail-panel")) return;
+        var w=tb.parentElement.classList.contains("card")?tb.parentElement:tb.closest(".card-x-scroll,.card");
+        if(!w||tb.rows.length<4) return;
+        if(innerWidth<=640 && tb.hasAttribute("data-cartoes")){  // no celular esta tabela vira cartões: sem rolagem interna
+          w.classList.remove("fx-tab"); w.style.width="";
+          var tp=w.previousElementSibling; if(tp&&tp.classList.contains("fx-rolagem-topo")) tp.remove();
+          return;
+        }
+        w.classList.add("fx-tab"); ajustar(w);
+      });
+    });
+  }
+  window.melhorarTabelasFx=melhorarTabelasFx;
+  var t=null; function depois(){ clearTimeout(t); t=setTimeout(melhorarTabelasFx,150); }
+  addEventListener("resize",depois); addEventListener("hashchange",depois);
+  document.addEventListener("click",function(e){ if(e.target.closest("[data-tab]")) depois(); });
+  ABAS.forEach(function(a){ var p=document.getElementById("tab-"+a); if(p) new MutationObserver(function(ms){
+    if(ms.some(function(m){return !(m.target.classList&&(m.target.classList.contains("fx-rolagem-topo")));})) depois(); }).observe(p,{childList:true,subtree:true}); });
+  depois();
+})();
 </script>
 </body>
 </html>
