@@ -809,6 +809,19 @@ dl{display:grid;grid-template-columns:minmax(150px,240px) minmax(0,1fr);gap:6px 
         cor = "".join(f"<li><b>{dd(c['data'])}</b> — {e(c['texto'])}</li>" for c in b["correcoes"]) or "<li>Nenhuma correção registrada para esta base.</li>"
         div = "".join(f"<li>{dt(h['em'])}: {len(h.get('divergentes') or [])} item(ns) — {e(', '.join(str(x['item']) for x in (h.get('divergentes') or [])[:5]))}"
                       f"{('<br><b>Anotação:</b> ' + e(h['anotacao'])) if h.get('anotacao') else ''}</li>" for h in b["divergencias"]) or "<li>Nenhuma divergência registrada nas conferências.</li>"
+        # 17/12/2026: pedidos de esclarecimento à fonte (config/esclarecimentos_fonte.json) junto das divergências da base
+        try:
+            _pedidos = [x for x in json.load(open(ROOT / "config" / "esclarecimentos_fonte.json", encoding="utf-8")).get("pedidos") or []
+                        if x.get("base") == fid]
+        except (OSError, ValueError):
+            _pedidos = []
+        if _pedidos:
+            div += "".join(
+                f"<li><b>Pedido de esclarecimento à fonte</b> — {e(x.get('assunto') or x.get('item') or '')}. "
+                + (f"Enviado em {dd(x['enviadoEm'])} (protocolo {e(x['protocolo'])}" + (f", prazo {dd(x['prazo'])}" if x.get('prazo') else "") + ")"
+                   if x.get("protocolo") else "Pedido em preparação")
+                + (f"; resposta: {e(x['resposta'])}" if x.get("resposta") else "; sem resposta até agora") + ".</li>"
+                for x in _pedidos)
         pend = "".join(f"<li>{e(p)}</li>" for p in b["pendencias"]) or "<li>Nenhuma pendência.</li>"
         lim = "".join(f"<li>{e(x)}</li>" for x in b["limitacoes"]) or "<li>Nenhuma limitação específica registrada além das gerais da metodologia.</li>"
         verificado_txt = (f"Conferida em {dt(uv['em'])} ({e(uv.get('metodo') or '')}): resultado <b>{e(uv['resultado'])}</b>, {uv.get('conferidos', 0)} itens comparados."
