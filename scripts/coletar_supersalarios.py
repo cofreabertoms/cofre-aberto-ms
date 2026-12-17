@@ -188,7 +188,9 @@ def governo():
                         "situacao": (x.get("situacao") or "").strip().capitalize(), "mes": f"{mes:02d}/{ANO}",
                         "base": round(fixa, 2), "outras": round(ev, 2), "bruto": round(fixa + ev, 2),
                         "descontos": round(max(0, fixa + ev - (x.get("remuneracaoAposDeducoes") or 0)), 2),
-                        "liquido": round(x.get("remuneracaoAposDeducoes") or 0, 2), "itens": []})
+                        "liquido": round(x.get("remuneracaoAposDeducoes") or 0, 2), "itens": [],
+                        # 17/12/2026: data de desligamento publicada pelo portal (acerto de saída explica mês atípico)
+                        **({"desligamento": x["dataDesligamento"]} if x.get("dataDesligamento") else {})})
     siglas = {}
     try:
         for o in _gov().requisitar(folha + "/orgaos", {"anoexercicio": ANO}, 60).json().get("data") or []:
