@@ -4,7 +4,8 @@
 Extrai atos de fiscalização do Diário Oficial de Campo Grande
 (diogrande.campogrande.ms.gov.br): extrato de contrato, termo aditivo,
 dispensa/inexigibilidade, convênio/termo de fomento, decreto de crédito e
-nomeação/exoneração (agregado, sem nome de servidor comum e sem CPF).
+nomeação/exoneração com nome, cargo e órgão do ato oficial (aprovado pelo dono em
+17/12/2026), sem CPF e sem matrícula.
 
 O PDF original NÃO é gravado no repositório (0,3–5 MB por edição, todo dia
 incharia o repo): guardamos metadados, SHA-256, tamanho, nº de páginas e o
@@ -139,8 +140,88 @@ ROTULO = {"contrato": "Extrato de contrato", "aditivo": "Termo aditivo",
           "dispensa-inexigibilidade": "Dispensa / inexigibilidade",
           "convenio-fomento": "Convênio / termo de fomento",
           "ata-registro-precos": "Ata de registro de preços",
-          "decreto-credito": "Decreto de crédito", "nomeacao": "Nomeação/designação (agregado)",
-          "exoneracao": "Exoneração (agregado)"}
+          "decreto-credito": "Decreto de crédito", "nomeacao": "Nomeação/designação", "exoneracao": "Exoneração"}
+
+
+PALAVRAS_NAO_NOME = {"SERVIDOR", "SERVIDORA", "SERVIDORES", "MUNICIPAL", "SECRETARIA",
+                     "SECRETARIO", "CAMPO", "GRANDE", "RESOLVE", "MATRÍCULA", "MATRICULA"}
+
+
+def _nome_valido(nome):
+    nome = limpar(nome, 90).strip(" ,;:")
+    # tabela matrícula+nome+cargo/escola na mesma linha: corta no cargo/escola/órgão
+    nome = re.split(r"\s+(?:EM|T[ée]cnico|Tecnico|Assistente|Professor|Profissional|M[ée]dico|Medico|"
+                    r"Enfermeiro|Agente|Analista|Gerente|Diretor|Chefe|Fiscal|PROCESSO|"
+                    r"SESAU|SEMED|SEMADI|SAS|CGM|SISEP|AGETEC)\b", nome, flags=re.I)[0].strip(" ,;:-")
+    nome = re.sub(r"^(?:Fiscal|Gestor|Gestora|Suplente)\s+", "", nome)
+    palavras = [w for w in re.split(r"\s+", nome) if w]
+    if len(palavras) < 2 or len(nome) < 8:
+        return None
+    if any(norm(w) in PALAVRAS_NAO_NOME for w in palavras):
+        return None
+    if not all(re.fullmatch(r"[A-Za-zÀ-ÖØ-öø-ÿ'\.-]+", w) for w in palavras):
+        return None
+    return nome.title() if nome.isupper() else nome
+
+
+def _cargo_do_trecho(trecho):
+    t = re.sub(r"\s+", " ", trecho or "")
+    for padrao in (r"ocupante do cargo de ([^,.;]{3,70})",
+                   r"(?:para desempenhar a função de|para exercer a função de|função de) ([^,.;]{3,70})",
+                   r"para o cargo (?:comissionado )?de ([^,.;]{3,70})",
+                   r"como (fiscal(?: de contrato)?|gestor(?:a)?(?: de contrato)?|suplente|presidente da comissão[^,.;]{0,40})",
+                   r"\b(FISCAL DE CONTRATO|GESTOR DE CONTRATO)\b"):
+        m = re.search(padrao, t, re.I)
+        if m:
+            cargo = limpar(m.group(1), 80).strip(" ,;:")
+            cargo = re.sub(r"\s+(na|no|da|do|para|com|referente|firmado)\s+.*$", "", cargo, flags=re.I)
+            if len(cargo) >= 3:
+                return cargo[0].upper() + cargo[1:]
+    if re.search(r"comporem a Comissão|compor a Comissão|Comissão de", t, re.I):
+        return "Membro de comissão"
+    if re.search(r"cedência|cedencia", t, re.I):
+        return "Cedência autorizada"
+    return None
+
+
+def extrair_pessoas(corpo, orgao, data):
+    """Nome+cargo+órgão+data do ato de pessoal (aprovado pelo dono em 17/12/2026).
+    Sem CPF e sem matrícula: a matrícula só serve de âncora de leitura e não é gravada."""
+    texto = re.sub(r"[ \t]+", " ", corpo or "")
+    achados = []  # (posição, nome)
+    # 1) NOME, matrícula ... (padrão dominante, inclui listas com ; e "e NOME, matrícula")
+    for m in re.finditer(r"([A-ZÀ-ÖØ-Þ][A-Za-zÀ-ÖØ-öø-ÿ'\.-]+(?:\s+(?:de|da|do|das|dos|e|[A-ZÀ-ÖØ-Þ][A-Za-zÀ-ÖØ-öø-ÿ'\.-]+)){1,7})\s*,?\s*matr[íi]cula", texto):
+        nome = _nome_valido(m.group(1))
+        if nome:
+            achados.append((m.start(), m.end(), nome))
+    # 2) tabela "Matrícula Servidor/Nome ..." — linhas matrícula + nome (+ sigla/cargo)
+    if re.search(r"Matr[íi]cula\s+(Servidor|Nome)", texto):
+        for m in re.finditer(r"(?m)^\s*\d{5,7}(?:/\d{2})?\s+([A-ZÀ-ÖØ-Þ][A-Za-zÀ-ÖØ-öø-ÿ'\.-]+(?:\s+(?:de|da|do|das|dos|e|[A-ZÀ-ÖØ-Þ][A-Za-zÀ-ÖØ-öø-ÿ'\.-]+)){1,7})\s*([A-Z]{3,9})?\s*$", texto):
+            nome = _nome_valido(m.group(1))
+            if nome:
+                achados.append((m.start(), m.end(), nome))
+    # 3) EXONERAR/NOMEAR ... servidor(a) comissionado(a) NOME, ocupante (sem matrícula no ato)
+    for m in re.finditer(r"(?:EXONERAR|NOMEAR|DESIGNAR)[^.;]{0,120}?servidor\(a\)(?:\s+comissionado\(a\))?\s+([A-ZÀ-ÖØ-Þ][A-ZÀ-ÖØ-Þ'\.-]+(?:\s+(?:DE|DA|DO|DAS|DOS|E|[A-ZÀ-ÖØ-Þ][A-ZÀ-ÖØ-Þ'\.-]+)){1,7})\s*,", texto):
+        nome = _nome_valido(m.group(1))
+        if nome:
+            achados.append((m.start(1), m.end(1), nome))
+    achados.sort()
+    pessoas, vistos = [], set()
+    for i, (ini, fim, nome) in enumerate(achados):
+        if norm(nome) in vistos:
+            continue
+        vistos.add(norm(nome))
+        prox = achados[i + 1][0] if i + 1 < len(achados) else min(len(texto), fim + 700)
+        trecho = texto[fim:min(prox, fim + 700)]
+        # cargo pode vir antes do nome na mesma frase (ex.: "como fiscal, NOME")
+        antes = texto[max(0, ini - 160):ini]
+        cargo = _cargo_do_trecho(trecho) or _cargo_do_trecho(antes) or _cargo_do_trecho(texto[:600])
+        mv = re.search(r"(?:a contar de|a partir de|no período de|com efeitos? a contar de)\s+([^.;]{4,60})",
+                       trecho + " " + texto[:800], re.I)
+        pessoas.append({"nome": nome, "cargo": cargo, "orgao": orgao, "data": data,
+                        "vigencia": limpar(mv.group(1), 70) if mv else None})
+    return pessoas
+
 
 
 def extrair_atos(paginas, edicao, data, url):
@@ -194,9 +275,12 @@ def extrair_atos(paginas, edicao, data, url):
             "sinais": [], "naoVerificado": [],
         }
         if pessoal:
-            # regra atual: nome de servidor comum não publica sem aprovação — agregado
-            ato["pessoas"] = len(re.findall(r"matr[íi]cula", corpo, re.I)) or None
-            ato["naoVerificado"].append("nome de servidor comum não publicado (regra do Cofre); ato agregado, conferir no PDF oficial")
+            # nome+cargo+órgão+data do ato oficial (aprovado pelo dono em 17/12/2026), sem CPF/matrícula
+            ato["pessoas"] = extrair_pessoas(corpo, orgao, data)
+            if not ato["pessoas"]:
+                ato["naoVerificado"].append("nome/cargo não extraídos nesta leitura do ato; conferir no PDF oficial")
+            elif any(not p.get("cargo") for p in ato["pessoas"]):
+                ato["naoVerificado"].append("cargo de parte das pessoas não informado/extraído no ato; conferir no PDF oficial")
         else:
             if not cnpjs and tipo in ("contrato", "aditivo", "dispensa-inexigibilidade", "convenio-fomento"):
                 ato["naoVerificado"].append("CNPJ não informado no extrato publicado")
@@ -285,7 +369,7 @@ def coletar(codigos=None, ultimas=5):
     novas = 0
     vazios_seguidos = 0
     for cod in codigos:
-        if cod in edicoes:
+        if cod in edicoes and not globals().get("_REPROCESSAR"):
             continue
         pdf = baixar(cod, s)
         if pdf is None:
@@ -321,7 +405,7 @@ def coletar(codigos=None, ultimas=5):
         "fonte": "Diário Oficial de Campo Grande — DIOGRANDE (diogrande.campogrande.ms.gov.br)",
         "nota": ("Piloto aprovado pelo dono em 17/12/2026. PDF original não gravado no repositório "
                  "(tamanho por edição registrado); metadados, SHA-256 e link oficial com página exata. "
-                 "Nomeação/exoneração agregadas, sem nome de servidor comum e sem CPF."),
+                 "Nomeação/exoneração com nome, cargo e órgão do ato oficial (aprovado pelo dono em 17/12/2026), sem CPF e sem matrícula."),
         "edicoes": sorted(edicoes.values(), key=lambda e: e["numero"], reverse=True),
         "atos": lista_atos,
     }
@@ -334,6 +418,7 @@ if __name__ == "__main__":
     args = sys.argv[1:]
     if "--codigos" in args:
         i = args.index("--codigos")
+        globals()["_REPROCESSAR"] = True  # relê edições já gravadas (ex.: regra de nome mudou)
         coletar([int(x) for x in args[i + 1].split(",")])
     else:
         coletar()
