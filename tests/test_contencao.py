@@ -12,7 +12,7 @@ Cofre Aberto MS — testes da contenção de dados pessoais (Fase 1)
 Uso: python3 tests/test_contencao.py   (código 1 se algum teste falhar)
 """
 
-import hashlib, json, subprocess, sys, tempfile
+import hashlib, json, re, shlex, subprocess, sys, tempfile
 from pathlib import Path
 
 import yaml
@@ -48,20 +48,29 @@ for job, j in wf["jobs"].items():
                   f"{job} · {nome}: só a folha_completa/ CIFRADA (.gpg feito por cifrar_artefato.sh no passo anterior)")
         else:
             check(ret <= 30, f"{job} · {nome}: retenção {ret} dias (≤ 30)")
+        # 16/12/2026 (decisão do dono): todo artefato sai cifrado; o passo "Cifrar o artefato" (artefato_dados.py
+        # empacotar) fica entre a máscara/detector e o envio
+        cifra = passos[i - 1] if "artefato_dados.py empacotar" in str(passos[i - 1].get("run", "")) else None
         if nome.startswith("dados-"):
-            ant = passos[i - 1]
+            ant = passos[i - 2] if cifra else passos[i - 1]
             run = str(ant.get("run", ""))
             check("mascarar_cpf.py" in run and "tests/test_cpf.py" in run and "|| echo" not in run,
                   f"{job} · {nome}: logo antes do envio, máscara E detector de CPF, sem '|| echo'")
-            if "always()" in str(s.get("if", "")):
-                check(ant.get("id") and f"steps.{ant['id']}.outcome == 'success'" in str(s["if"]),
+            for passo_env in ([s, cifra] if cifra else [s]):
+              if "always()" in str(passo_env.get("if", "")):
+                check(ant.get("id") and f"steps.{ant['id']}.outcome == 'success'" in str(passo_env["if"]),
                       f"{job} · {nome}: envio com always() exige o passo de máscara/detector bem-sucedido")
         if nome.startswith("pdfs-camara-cg"):
             check("pdfs_novos.py" in str(passos[i - 2].get("run", "")) and "cifrar_artefato.sh pdfs_camara_cg" in str(passos[i - 1].get("run", ""))
                   and str(s["with"].get("path", "")).strip().endswith(".gpg"),
                   f"{job} · {nome}: só PDFs novos (pdfs_novos.py) e CIFRADOS (cifrar_artefato.sh) antes do envio")
         if nome.startswith("coleta-bloqueada"):
-            check("bloqueio/" in str(s["with"].get("path", "")), f"{job} · {nome}: evidências só da pasta bloqueio/")
+            if cifra:
+                pad = shlex.split(str(cifra.get("run", "")).split("empacotar", 1)[1])[1:]
+                ok = bool(pad) and all(x.startswith("bloqueio/") for x in pad)
+            else:
+                ok = "bloqueio/" in str(s["with"].get("path", ""))
+            check(ok, f"{job} · {nome}: evidências só da pasta bloqueio/")
 
 # ── PDFs: simulação ──
 with tempfile.TemporaryDirectory() as tmp:
