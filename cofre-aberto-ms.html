@@ -6270,10 +6270,19 @@ function renderSupersalarios(d) {
     const painel = document.getElementById("detail-ss"), tb = document.querySelector("#ranking-ss tbody");
     let filtrados = rk, limite = 50, divSS = {};
     const divDe = p => divSS[chaveSS(p.nome || (p.matricula ? "m:" + p.matricula : ""), p.orgaoId, p.mes)];
+    // composição na própria linha (pedido do dono de 16/12/2026): base, o resto e, quando a fonte separa, os itens
+    const composicaoSS = p => {
+      const rotOutras = p.poder === "Judiciário" ? "outras e benefícios" : p.orgaoId === "governo" ? "eventuais" : "outros pagamentos";
+      const itens = (p.itens || []).slice().sort((a, b) => b.valor - a.valor).slice(0, 3).map(i => `${escHTML(i.item)} ${formatBRL(i.valor)}`).join(" · ");
+      return `Contracheque de ${escHTML(p.mes)}: base ${formatBRL(p.base)} + ${rotOutras} ${formatBRL(p.outras)}` +
+        (itens ? ` (${itens}${(p.itens || []).length > 3 ? " …" : ""})` : p.orgaoId === "governo" ? " — indenizações, retroativos e férias: não verificado (o portal do Estado não separa)" : "") +
+        (p.desligamento ? ` · desligamento em ${escHTML(p.desligamento)} (o mês pode incluir verbas de saída)` : "");
+    };
     const nomeSS = p => p.nome || "Servidor(a) — nome não publicado";  // aba Supersalários: nome de todos os servidores, sem CPF (aprovado pelo dono em 16/12/2026)
     const linha = (p, i) => `
       <tr class="clickable" data-idx="${i}"><td class="rank-pos">${String(p.pos).padStart(2, "0")}</td>
         <td><div class="rank-name">${escHTML(nomeSS(p))}</div><div class="rank-meta">${escHTML(p.cargo)} · ${escHTML(p.orgao)}${p.situacao && p.situacao !== "Ativo" ? ` · ${escHTML(p.situacao)}` : ""} · ${escHTML(p.mes)}</div>
+          <div class="rank-meta">${composicaoSS(p)}</div>
           ${eventual(p) ? `<span class="cx-tag" style="border-color:var(--amber);color:var(--amber)" title="Sem remuneração base no mês: o valor é todo de pagamentos eventuais">pagamento eventual no mês</span>` : ""}
           ${divDe(p) ? `<span class="cx-tag" style="border-color:var(--amber);color:var(--amber)" title="${escHTML(fraseSS(divDe(p)))}">diverge da fonte original</span>` : ""}</td>
         <td class="num">${formatBRL(p.bruto)}</td><td class="num">${formatBRL(p.liquido)}</td>
@@ -6294,7 +6303,7 @@ function renderSupersalarios(d) {
       const itens = p.itens || [];
       painel.innerHTML = `
         <div class="detail-header"><div class="detail-header-text"><h3>${escHTML(nomeSS(p))}</h3>
-          <div class="detail-meta">${escHTML(p.cargo)} · ${escHTML(p.orgao)}${p.lotacao ? ` · ${escHTML(p.lotacao)}` : ""} · ${escHTML(p.situacao || "")} · contracheque de ${escHTML(p.mes)}</div></div></div>
+          <div class="detail-meta">${escHTML(p.cargo)} · ${escHTML(p.orgao)}${p.lotacao ? ` · ${escHTML(p.lotacao)}` : ""} · ${escHTML(p.situacao || "")} · contracheque de ${escHTML(p.mes)}${p.desligamento ? ` · desligamento em ${escHTML(p.desligamento)}` : ""}</div></div></div>
         <div class="stat-grid" style="margin-bottom:14px">
           <div class="stat-card"><p class="stat-label">Remuneração base</p><p class="stat-value">${formatBRL(p.base)}</p></div>
           <div class="stat-card alt"><p class="stat-label">${p.poder === "Judiciário" ? "Outras remunerações e benefícios" : p.orgaoId === "tce" ? (p.itens && p.itens.length ? "Outras rubricas" : "Outros pagamentos") : "Remunerações eventuais"}</p><p class="stat-value">${formatBRL(p.outras)}</p></div>

@@ -385,6 +385,20 @@ function carregarLic(){
 
 
 
+
+def _composicao_ss(p):
+    """Composição do contracheque na linha (pedido do dono de 16/12/2026): base + o resto, itens quando a fonte separa."""
+    rot = "outras e benefícios" if p.get("poder") == "Judiciário" else "eventuais" if p.get("orgaoId") == "governo" else "outros pagamentos"
+    itens = sorted(p.get("itens") or [], key=lambda i: -(i.get("valor") or 0))
+    txt = f"Contracheque de {e(p.get('mes') or '')}: base {brl(p.get('base'))} + {rot} {brl(p.get('outras'))}"
+    if itens:
+        txt += " (" + " · ".join(f"{e(i.get('item'))} {brl(i.get('valor'))}" for i in itens[:3]) + (" …" if len(itens) > 3 else "") + ")"
+    elif p.get("orgaoId") == "governo":
+        txt += " — indenizações, retroativos e férias: não verificado (o portal do Estado não separa)"
+    if p.get("desligamento"):
+        txt += f" · desligamento em {e(p['desligamento'])} (o mês pode incluir verbas de saída)"
+    return txt
+
 def bloco_pncp_cg(pc):
     """16/12/2026 (decisão do dono de 16/12/2026, item 2): contratos do PNCP × portal da Prefeitura, indicador à parte;
     as diferenças são sinal de atenção, sem mudar a nota do ICP."""
@@ -527,7 +541,8 @@ def tema_supersalarios():
                   "são magistrados nem membros do Ministério Público e do Tribunal de Contas saiu desta lista; voltou no mesmo dia "
                   "(aprovado pelo dono em 16/12/2026). Valores não mudaram.</small></p>")
     corpo += "<h2>Maiores contracheques líquidos</h2>" + tabela(["Nome", "Cargo e órgão", "#Líquido"], [
-        f"<tr><td>{e(p.get('nome') or 'Servidor(a) — nome não publicado')}</td><td>{e(p.get('cargo') or '')}<br><small>{e(p.get('orgao') or '')} · {e(p.get('mes') or '')}</small></td>"
+        f"<tr><td>{e(p.get('nome') or 'Servidor(a) — nome não publicado')}</td><td>{e(p.get('cargo') or '')}<br><small>{e(p.get('orgao') or '')} · {e(p.get('mes') or '')}</small>"
+        f"<br><small>{_composicao_ss(p)}</small></td>"
         f"<td class='num'>{brl(p.get('liquido'))}</td></tr>" for p in rk])
     corpo += "<h2>Por órgão</h2>" + tabela(["Órgão", "#Pessoas", "#Líquido acima do teto", "#Maior líquido"], [
         f"<tr><td>{e(o['orgao'])}<br><small>{e(o.get('mes') or '')}</small></td><td class='num'>{milhar(o.get('pessoas') or 0)}</td>"
