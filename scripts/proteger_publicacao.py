@@ -19,7 +19,7 @@ Se algum teste BLOQUEANTE falhar (e não der para segurar só a base):
   - a última versão publicada (o commit atual, HEAD) é mantida: os caminhos publicáveis voltam ao HEAD;
   - arquivos novos desta coleta (ainda não publicados) são retidos em bloqueio/novos/ — não vão para o site;
   - as evidências ficam em bloqueio/ (relatório dos testes, lista de arquivos, cópia dos dados rejeitados quando o
-    teste de CPF passou) e o robô as guarda como artefato por 30 dias;
+    teste de CPF passou) e o robô as guarda como artefato cifrado por 1 dia;
   - dados/icp_publicacao.json registra o bloqueio, qual teste falhou, em qual base e o que foi mantido;
   - os testes rodam de novo sobre a versão mantida, para o ICP descrever o que está de fato publicado.
 
@@ -247,7 +247,7 @@ def main():
             if not resto:
                 reg.update({"resultado": "publicado_parcial", "motivos": motivos[:50], "basesAfetadas": sorted(mantidas),
                             "basesMantidas": mantidas, "versaoMantida": head, "testes": resumo(res_p),
-                            "evidencias": f"artefato coleta-bloqueada-{os.environ.get('GITHUB_RUN_ID', 'local')} (30 dias)"})
+                            "evidencias": f"artefato coleta-bloqueada-{os.environ.get('GITHUB_RUN_ID', 'local')} (cifrado, 1 dia)"})
                 print(f"⚠️ publicação PARCIAL: {len(mantidas)} base(s) mantida(s) na versão anterior ({', '.join(sorted(mantidas))}); as outras publicam")
                 for b, v in mantidas.items():
                     print(f"   ⏸ {b}: {v['texto']}")
@@ -266,7 +266,7 @@ def main():
         resto = bloqueantes(res2)
         reg.update({"resultado": "bloqueado", "motivos": motivos[:50], "basesAfetadas": sorted({m["base"] for m in motivos}),
                     "versaoMantida": head, "arquivosRevertidos": len(mudados), "arquivosNovosRetidos": len(novos),
-                    "evidencias": f"artefato coleta-bloqueada-{os.environ.get('GITHUB_RUN_ID', 'local')} (30 dias)",
+                    "evidencias": f"artefato coleta-bloqueada-{os.environ.get('GITHUB_RUN_ID', 'local')} (cifrado, 1 dia)",
                     "versaoMantidaTambemFalha": [m for m in resto][:20], "testesDepoisDeReverter": resumo(res2)})
         print(f"⛔ publicação BLOQUEADA: {len(motivos)} erro(s) bloqueante(s) — mantida a versão publicada {head[:9]}; "
               f"{len(mudados)} arquivo(s) revertido(s), {len(novos)} novo(s) retido(s); evidências em bloqueio/")
