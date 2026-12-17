@@ -6,7 +6,7 @@
 - trava da consolidada: entidade com empenho e não lida → "não verificado" com o nome; consolidada indisponível → regra por código;
 - prefeitura sem resposta e sem dado anterior aparece no índice como "sem resposta desde".
 """
-import json, os, subprocess, sys, tempfile
+import json, os, re, subprocess, sys, tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -104,8 +104,9 @@ check("motivos dos faltantes datados do reteste de 16/12/2026",
 for _s in ("itaquirai", "bonito", "miranda", "anaurilandia", "douradina", "jatei", "vicentina"):
     _d = json.load(open(ROOT / "dados" / "prefeituras" / f"{_s}.json", encoding="utf-8"))
     _nv = (_d.get("naoVerificado") or {}).get("folha") or ""
-    check(f"folha de {_s} não verificada com motivo datado de 16/12/2026",
-          not (_d.get("folha") or {}).get("porMes") and ("16/12/2026" in _nv or "2026-12-16" in _nv), "")
+    # 17/12/2026 (erro nosso no teste): a coleta reescreve a data da tentativa a cada dia; o que vale é ter motivo datado
+    check(f"folha de {_s} não verificada com motivo datado",
+          not (_d.get("folha") or {}).get("porMes") and bool(re.search(r"\d{2}/\d{2}/\d{4}|\d{4}-\d{2}-\d{2}", _nv)), "")
 
 
 print(f"{'✅' if not erros else '❌'} prefeituras-ms: {erros} erro(s)")
