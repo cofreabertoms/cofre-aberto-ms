@@ -312,6 +312,12 @@ check([n["codDocumento"] for n in _novas] == ["300"] and _novas[0]["origem"] == 
 check(_dups == 1 and _arq[0]["possivelDuplicidade"]["codigos"] == ["100", "101"],
       "Câmara: a mesma nota com dois códigos na API = possível duplicidade na fonte (não soma em dobro, os dois códigos ficam na nota)")
 check(all(n["codDocumento"] != "200" for n in _novas), "Câmara: nota que está no arquivo com outro valor não entra (é diferença de valor, não nota faltando)")
+# 17/12/2026: fatura coletiva de telefonia repete o código entre meses; código igual com nº/data
+# diferentes é nota distinta e entra (o arquivo perdeu a telefonia de 4 deputados, R$ 15.829,36)
+_arq_tel = [{"codDocumento": "8185517", "valor": 466.24, "doc": "8185517", "data": "2026-11-01",
+             "cnpjCpfFornecedor": "02.558.157/0001-62", "categoria": "TELEFONIA"}]
+_n_tel, _ = cd.complemento_api(_arq_tel, [_api("8185517", 466.24, doc="8185517", data="2026-09-01", tipo="TELEFONIA")])
+check(len(_n_tel) == 1, "Câmara: telefonia com código coletivo repetido em outro mês entra pelo complemento")
 _sig = [{"codDocumento": "G1", "valorLiquido": 1431.04, "numDocumento": "957", "dataDocumento": "2026-01-21T00:00:00", "tipoDespesa": "PASSAGEM AÉREA - SIGEPA",
          "cnpjCpfFornecedor": "02012862000160", "nomeFornecedor": "LATAM", "mes": 1},
         {"codDocumento": "G1", "valorLiquido": -38.39, "numDocumento": "957", "dataDocumento": "2026-01-21T00:00:00", "tipoDespesa": "PASSAGEM AÉREA - SIGEPA",
