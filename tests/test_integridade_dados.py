@@ -55,7 +55,11 @@ for f in sorted(glob.glob(str(D / "**" / "*.json"), recursive=True)):
         continue
     if "cache" in n:
         continue
-    if re.search(r'(?<![\w])(NaN|Infinity)(?![\w])', t):
+    # 17/12/2026 (erro nosso): só valor numérico NaN/Infinity conta; texto como "malha PV Infinity" na descrição de um
+    # item do plano de compras não é número inválido
+    _nan = []
+    json.loads(t, parse_constant=lambda c: _nan.append(c))
+    if _nan:
         erros.append(f"{n}: contém NaN/Infinity")
     if re.search(r'(?<![\d*.])\d{3}\.\d{3}\.\d{3}-\d{2}(?!\d)', t):
         erros.append(f"{n}: CPF completo publicado")
