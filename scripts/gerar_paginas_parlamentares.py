@@ -834,7 +834,12 @@ def bloco_equipe(p):
     eq = (p.get("gabinete") or {}).get("equipe") or []
     if p.get("grupo") != "vereador" or not eq:
         return ""
-    ref = carregar("camara_municipal.json").get("referenciaPessoal") or ""
+    cm = carregar("camara_municipal.json")
+    ref = cm.get("referenciaPessoal") or ""
+    nv = (cm.get("gabinetesFonte") or {}).get("naoVerificado")
+    aviso_nv = (f"<p class='aviso'><small><b>Não verificado:</b> {e(nv)} (conferido em "
+                f"{e(data_br((cm.get('gabinetesFonte') or {}).get('conferidoEm') or ''))}). A lista abaixo é a da folha de {e(ref)} "
+                "como a Câmara publicava antes, com o gabinete de cada servidor.</small></p>") if nv else ""
     tem_v = any(x.get("bruto") is not None for x in eq)
     def vinc(x):
         return "".join(f"<br><small style='color:{'#777' if o.get('cessao') else '#c98500'};font-weight:600'>"
@@ -846,7 +851,7 @@ def bloco_equipe(p):
     # 16/12/2026 (decisão do dono de 16/12/2026): sem nome do servidor — cargo, salário e quantidade por gabinete
     lin = "".join(f"<tr><td>{e(x.get('cargo') or '—')}{vinc(x)}</td>" + (f"<td class='num'>{brl(x['bruto'])}</td>" if tem_v else "") + "</tr>" for x in eq)
     return (f"<h2>Equipe do gabinete ({len(eq)} servidores)</h2><p>Servidores lotados no gabinete de {e(p['nome'])} na folha de {e(ref)}, segundo o Portal da "
-            f"Transparência da Câmara Municipal de Campo Grande (campo \"local de trabalho\"). Se o vereador é da Mesa Diretora, parte da equipe pode atender à Mesa.{nota}</p>"
+            f"Transparência da Câmara Municipal de Campo Grande (campo \"local de trabalho\"). Se o vereador é da Mesa Diretora, parte da equipe pode atender à Mesa.{nota}</p>{aviso_nv}"
             f"<details open><summary>Cargo e salário de cada servidor (sem nome)</summary><div class='tabela-wrap' style='margin-top:8px'><table><thead><tr><th>Cargo</th>"
             + ("<th class='num'>Bruto no mês</th>" if tem_v else "") + f"</tr></thead><tbody>{lin}</tbody></table></div></details>")
 
