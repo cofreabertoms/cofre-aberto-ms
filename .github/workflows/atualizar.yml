@@ -124,17 +124,17 @@ jobs:
       - name: Mascarar CPF antes de entregar os dados deste robô (LGPD — o artefato é baixável)
         run: python3 scripts/mascarar_cpf.py && python3 tests/test_cpf.py  # LGPD: sem CPF, ou o pacote não é enviado
 
-      - name: Upload artifact — dados (portal transparência)
+      - name: Cifrar o artefato dados-portal (ARTEFATO_CHAVE; nome de servidor e dado de pessoa física nunca em texto aberto — 16/12/2026)
+        env:
+          ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
+        run: python3 scripts/artefato_dados.py empacotar dados-portal 'dados/**' '!dados/camara_municipal.json' '!dados/verba_cg_cache.json' '!dados/trt24_magistrados.json' '!dados/tre_ms_magistrados.json' '!dados/tjms_magistrados.json'
+
+      - name: Upload artifact cifrado — dados (portal transparência)
         uses: actions/upload-artifact@v4
         with:
           name: dados-portal
-          path: |
-            dados/**
-            !dados/camara_municipal.json
-            !dados/verba_cg_cache.json
-            !dados/trt24_magistrados.json
-            !dados/tre_ms_magistrados.json
-            !dados/tjms_magistrados.json
+          path: artefato_cifrado_dados-portal/dados-portal.tar.gpg
+          if-no-files-found: ignore
           retention-days: 1
 
   # Câmaras municipais do interior no sistema Fiorilli SCPI: job próprio (02/12/2026), com tempo máximo por câmara,
@@ -169,14 +169,17 @@ jobs:
       - name: Mascarar CPF antes de entregar os dados deste robô (LGPD — o artefato é baixável)
         run: python3 scripts/mascarar_cpf.py && python3 tests/test_cpf.py
 
-      - name: Upload artifact — câmaras do interior
+      - name: Cifrar o artefato dados-camaras-ms (ARTEFATO_CHAVE; nome de servidor e dado de pessoa física nunca em texto aberto — 16/12/2026)
+        env:
+          ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
+        run: python3 scripts/artefato_dados.py empacotar dados-camaras-ms 'dados/camaras/**' 'dados/camaras_status.json' 'dados/siconfi_conferencia.json'
+
+      - name: Upload artifact cifrado — câmaras do interior
         uses: actions/upload-artifact@v4
         with:
           name: dados-camaras-ms
-          path: |
-            dados/camaras/**
-            dados/camaras_status.json
-            dados/siconfi_conferencia.json
+          path: artefato_cifrado_dados-camaras-ms/dados-camaras-ms.tar.gpg
+          if-no-files-found: ignore
           retention-days: 1
 
   # Prefeituras do interior no sistema Fiorilli SCPI (base prefeituras-ms, aprovada pelo dono em 03/12/2026): job próprio,
@@ -216,15 +219,16 @@ jobs:
       - name: Mascarar CPF antes de entregar os dados deste robô (LGPD — o artefato é baixável)
         run: python3 scripts/mascarar_cpf.py && python3 tests/test_cpf.py
 
-      - name: Upload artifact — prefeituras do interior
+      - name: Cifrar o artefato dados-prefeituras-ms (ARTEFATO_CHAVE; nome de servidor e dado de pessoa física nunca em texto aberto — 16/12/2026)
+        env:
+          ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
+        run: python3 scripts/artefato_dados.py empacotar dados-prefeituras-ms 'dados/prefeituras/**' 'dados/prefeituras_status.json' 'dados/siconfi_conferencia_prefeituras.json' 'dados/emendas_ponta.json'
+
+      - name: Upload artifact cifrado — prefeituras do interior
         uses: actions/upload-artifact@v4
         with:
           name: dados-prefeituras-ms
-          path: |
-            dados/prefeituras/**
-            dados/prefeituras_status.json
-            dados/siconfi_conferencia_prefeituras.json
-            dados/emendas_ponta.json
+          path: artefato_cifrado_dados-prefeituras-ms/dados-prefeituras-ms.tar.gpg
           if-no-files-found: ignore
           retention-days: 1
 
@@ -256,18 +260,18 @@ jobs:
       - name: Mascarar CPF antes de entregar os dados deste robô (LGPD — o artefato é baixável)
         run: python3 scripts/mascarar_cpf.py && python3 tests/test_cpf.py  # LGPD: sem CPF, ou o pacote não é enviado
 
-      - name: Upload artifact — verba indenizatória (Câmara CG)
+      - name: Cifrar o artefato dados-verba-camara (ARTEFATO_CHAVE; nome de servidor e dado de pessoa física nunca em texto aberto — 16/12/2026)
+        env:
+          ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
+        run: python3 scripts/artefato_dados.py empacotar dados-verba-camara 'dados/camara_municipal.json' 'dados/verba_cg_cache.json' 'dados/camara_cg_pdfs.json' 'dados/camara_cg_correcoes.json' 'dados/historico_*_camara_cg.json'
+
+      - name: Upload artifact cifrado — verba indenizatória (Câmara CG)
         uses: actions/upload-artifact@v4
         with:
           name: dados-verba-camara
-          path: |
-            dados/camara_municipal.json
-            dados/verba_cg_cache.json
-            dados/camara_cg_pdfs.json
-            dados/camara_cg_correcoes.json
-            dados/historico_*_camara_cg.json
+          path: artefato_cifrado_dados-verba-camara/dados-verba-camara.tar.gpg
+          if-no-files-found: ignore
           retention-days: 1
-          if-no-files-found: warn
 
       # Os PDFs originais da Câmara CG (podem ter CPF impresso) só viram artefato CIFRADOS (AES-256, senha no secret
       # ARTEFATO_CHAVE): artefato de repositório público é baixável por qualquer usuário logado no GitHub. Se a
@@ -280,13 +284,13 @@ jobs:
           ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
         run: scripts/cifrar_artefato.sh pdfs_camara_cg artefato_cifrado/pdfs-camara-cg.tar.gpg
 
-      - name: Guardar os PDFs NOVOS CIFRADOS (30 dias)
+      - name: Guardar os PDFs NOVOS CIFRADOS (1 dia)
         if: hashFiles('artefato_cifrado/pdfs-camara-cg.tar.gpg') != ''
         uses: actions/upload-artifact@v4
         with:
           name: pdfs-camara-cg-${{ github.run_id }}
           path: artefato_cifrado/pdfs-camara-cg.tar.gpg
-          retention-days: 30
+          retention-days: 1
           if-no-files-found: error
 
   coletar_trt24:
@@ -314,11 +318,17 @@ jobs:
       - name: Mascarar CPF antes de entregar os dados deste robô (LGPD — o artefato é baixável)
         run: python3 scripts/mascarar_cpf.py && python3 tests/test_cpf.py  # LGPD: sem CPF, ou o pacote não é enviado
 
-      - name: Upload artifact — TRT24
+      - name: Cifrar o artefato dados-trt24 (ARTEFATO_CHAVE; nome de servidor e dado de pessoa física nunca em texto aberto — 16/12/2026)
+        env:
+          ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
+        run: python3 scripts/artefato_dados.py empacotar dados-trt24 'dados/trt24_magistrados.json'
+
+      - name: Upload artifact cifrado — TRT24
         uses: actions/upload-artifact@v4
         with:
           name: dados-trt24
-          path: dados/trt24_magistrados.json
+          path: artefato_cifrado_dados-trt24/dados-trt24.tar.gpg
+          if-no-files-found: ignore
           retention-days: 1
 
   coletar_tre_ms:
@@ -346,11 +356,17 @@ jobs:
       - name: Mascarar CPF antes de entregar os dados deste robô (LGPD — o artefato é baixável)
         run: python3 scripts/mascarar_cpf.py && python3 tests/test_cpf.py  # LGPD: sem CPF, ou o pacote não é enviado
 
-      - name: Upload artifact — TRE-MS
+      - name: Cifrar o artefato dados-tre-ms (ARTEFATO_CHAVE; nome de servidor e dado de pessoa física nunca em texto aberto — 16/12/2026)
+        env:
+          ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
+        run: python3 scripts/artefato_dados.py empacotar dados-tre-ms 'dados/tre_ms_magistrados.json'
+
+      - name: Upload artifact cifrado — TRE-MS
         uses: actions/upload-artifact@v4
         with:
           name: dados-tre-ms
-          path: dados/tre_ms_magistrados.json
+          path: artefato_cifrado_dados-tre-ms/dados-tre-ms.tar.gpg
+          if-no-files-found: ignore
           retention-days: 1
 
   coletar_tjms:
@@ -378,11 +394,17 @@ jobs:
       - name: Mascarar CPF antes de entregar os dados deste robô (LGPD — o artefato é baixável)
         run: python3 scripts/mascarar_cpf.py && python3 tests/test_cpf.py  # LGPD: sem CPF, ou o pacote não é enviado
 
-      - name: Upload artifact — TJMS
+      - name: Cifrar o artefato dados-tjms (ARTEFATO_CHAVE; nome de servidor e dado de pessoa física nunca em texto aberto — 16/12/2026)
+        env:
+          ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
+        run: python3 scripts/artefato_dados.py empacotar dados-tjms 'dados/tjms_magistrados.json'
+
+      - name: Upload artifact cifrado — TJMS
         uses: actions/upload-artifact@v4
         with:
           name: dados-tjms
-          path: dados/tjms_magistrados.json
+          path: artefato_cifrado_dados-tjms/dados-tjms.tar.gpg
+          if-no-files-found: ignore
           retention-days: 1
 
   coletar_governo_ms:
@@ -413,14 +435,17 @@ jobs:
       - name: Mascarar CPF antes de entregar os dados deste robô (LGPD — o artefato é baixável)
         run: python3 scripts/mascarar_cpf.py && python3 tests/test_cpf.py  # LGPD: sem CPF, ou o pacote não é enviado
 
-      - name: Upload artifact — Governo MS
+      - name: Cifrar o artefato dados-governo-ms (ARTEFATO_CHAVE; nome de servidor e dado de pessoa física nunca em texto aberto — 16/12/2026)
+        env:
+          ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
+        run: python3 scripts/artefato_dados.py empacotar dados-governo-ms 'dados/governo_ms.json' 'dados/governo_ms_credores.json' 'dados/agencias_estatais.json'
+
+      - name: Upload artifact cifrado — Governo MS
         uses: actions/upload-artifact@v4
         with:
           name: dados-governo-ms
-          path: |
-            dados/governo_ms.json
-            dados/governo_ms_credores.json
-            dados/agencias_estatais.json
+          path: artefato_cifrado_dados-governo-ms/dados-governo-ms.tar.gpg
+          if-no-files-found: ignore
           retention-days: 1
 
   coletar_contratos_cg:
@@ -475,20 +500,17 @@ jobs:
       - name: Mascarar CPF antes de entregar os dados deste robô (LGPD — o artefato é baixável)
         run: python3 scripts/mascarar_cpf.py && python3 tests/test_cpf.py  # LGPD: sem CPF, ou o pacote não é enviado
 
-      - name: Upload artifact — contratos CG
+      - name: Cifrar o artefato dados-contratos-cg (ARTEFATO_CHAVE; nome de servidor e dado de pessoa física nunca em texto aberto — 16/12/2026)
+        env:
+          ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
+        run: python3 scripts/artefato_dados.py empacotar dados-contratos-cg 'dados/prefeitura_contratos.json' 'dados/shows.json' 'dados/shows_cache.json' 'dados/pca_ms.json' 'dados/pca_ms_cache.json' 'dados/precos.json' 'dados/precos_cache.json' 'dados/alugueis.json' 'dados/alugueis_cache.json'
+
+      - name: Upload artifact cifrado — contratos CG
         uses: actions/upload-artifact@v4
         with:
           name: dados-contratos-cg
-          path: |
-            dados/prefeitura_contratos.json
-            dados/shows.json
-            dados/shows_cache.json
-            dados/pca_ms.json
-            dados/pca_ms_cache.json
-            dados/precos.json
-            dados/precos_cache.json
-            dados/alugueis.json
-            dados/alugueis_cache.json
+          path: artefato_cifrado_dados-contratos-cg/dados-contratos-cg.tar.gpg
+          if-no-files-found: ignore
           retention-days: 1
 
   coletar_emendas_alems:
@@ -526,15 +548,17 @@ jobs:
       - name: Mascarar CPF antes de entregar os dados deste robô (LGPD — o artefato é baixável)
         run: python3 scripts/mascarar_cpf.py && python3 tests/test_cpf.py  # LGPD: sem CPF, ou o pacote não é enviado
 
-      - name: Upload artifact — emendas e ALEMS
+      - name: Cifrar o artefato dados-emendas-alems (ARTEFATO_CHAVE; nome de servidor e dado de pessoa física nunca em texto aberto — 16/12/2026)
+        env:
+          ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
+        run: python3 scripts/artefato_dados.py empacotar dados-emendas-alems 'dados/emendas_municipios.json' 'dados/alems_servidores.json' 'dados/supersalarios.json' 'dados/verificacao/'
+
+      - name: Upload artifact cifrado — emendas e ALEMS
         uses: actions/upload-artifact@v4
         with:
           name: dados-emendas-alems
-          path: |
-            dados/emendas_municipios.json
-            dados/alems_servidores.json
-            dados/supersalarios.json
-            dados/verificacao/
+          path: artefato_cifrado_dados-emendas-alems/dados-emendas-alems.tar.gpg
+          if-no-files-found: ignore
           retention-days: 1
 
       # A folha completa de Supersalários (nomes e contracheques de todos os servidores, sem CPF) só vira artefato
@@ -547,13 +571,13 @@ jobs:
           ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
         run: scripts/cifrar_artefato.sh folha_completa artefato_cifrado/folha-supersalarios.tar.gpg
 
-      - name: Guardar a folha completa CIFRADA (90 dias)
+      - name: Guardar a folha completa CIFRADA (1 dia)
         if: steps.folha_lgpd.outcome == 'success' && hashFiles('artefato_cifrado/folha-supersalarios.tar.gpg') != ''
         uses: actions/upload-artifact@v4
         with:
           name: folha-supersalarios-${{ github.run_id }}
           path: artefato_cifrado/folha-supersalarios.tar.gpg
-          retention-days: 90
+          retention-days: 1
           if-no-files-found: error
 
   coletar_fontes_federais:
@@ -645,26 +669,16 @@ jobs:
       - name: Mascarar CPF antes de entregar os dados deste robô (LGPD — o artefato é baixável)
         run: python3 scripts/mascarar_cpf.py && python3 tests/test_cpf.py  # LGPD: sem CPF, ou o pacote não é enviado
 
-      - name: Upload artifact — fontes federais
+      - name: Cifrar o artefato dados-federais (ARTEFATO_CHAVE; nome de servidor e dado de pessoa física nunca em texto aberto — 16/12/2026)
+        env:
+          ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
+        run: python3 scripts/artefato_dados.py empacotar dados-federais 'dados/tse_campanhas.json' 'dados/camada_basica.json' 'dados/eleicoes.json' 'dados/sancoes.json' 'dados/transferencias_uniao_ms.json' 'dados/transferencias_uniao_ms_cache.json' 'dados/presidencia.json' 'dados/presidencia_cache.json' 'dados/stf.json' 'dados/stf_cache.json' 'dados/votacoes.json' 'dados/votacoes_cache.json' 'dados/producao_legislativa.json' 'dados/producao_cache.json' 'dados/receitas.json'
+
+      - name: Upload artifact cifrado — fontes federais
         uses: actions/upload-artifact@v4
         with:
           name: dados-federais
-          path: |
-            dados/tse_campanhas.json
-            dados/camada_basica.json
-            dados/eleicoes.json
-            dados/sancoes.json
-            dados/transferencias_uniao_ms.json
-            dados/transferencias_uniao_ms_cache.json
-            dados/presidencia.json
-            dados/presidencia_cache.json
-            dados/stf.json
-            dados/stf_cache.json
-            dados/votacoes.json
-            dados/votacoes_cache.json
-            dados/producao_legislativa.json
-            dados/producao_cache.json
-            dados/receitas.json
+          path: artefato_cifrado_dados-federais/dados-federais.tar.gpg
           if-no-files-found: ignore
           retention-days: 1
 
@@ -735,17 +749,18 @@ jobs:
         id: lgpd
         run: python3 scripts/mascarar_cpf.py && python3 tests/test_cpf.py  # LGPD: sem CPF, ou o pacote não é enviado
 
-      - name: Upload artifact — fontes da auditoria
+      - name: Cifrar o artefato dados-auditoria (ARTEFATO_CHAVE; nome de servidor e dado de pessoa física nunca em texto aberto — 16/12/2026)
+        if: always() && steps.lgpd.outcome == 'success'  # nunca envia se a máscara ou o detector de CPF falharam
+        env:
+          ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
+        run: python3 scripts/artefato_dados.py empacotar dados-auditoria 'dados/cnpj_cache.json' 'dados/governo_ms_contratos.json' 'dados/prefeitura_aditivos.json' 'dados/governo_ms_licitacoes.json' 'dados/licitacoes_governo_cache.json'
+
+      - name: Upload artifact cifrado — fontes da auditoria
         if: always() && steps.lgpd.outcome == 'success'  # nunca envia se a máscara ou o detector de CPF falharam
         uses: actions/upload-artifact@v4
         with:
           name: dados-auditoria
-          path: |
-            dados/cnpj_cache.json
-            dados/governo_ms_contratos.json
-            dados/prefeitura_aditivos.json
-            dados/governo_ms_licitacoes.json
-            dados/licitacoes_governo_cache.json
+          path: artefato_cifrado_dados-auditoria/dados-auditoria.tar.gpg
           if-no-files-found: ignore
           retention-days: 1
 
@@ -772,21 +787,39 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: dados-portal
-          path: dados/
+          path: artefato_baixado/dados-portal/
+
+      - name: Decifrar o artefato dados-portal (baixado cifrado)
+        if: needs.coletar_dados.result == 'success'
+        env:
+          ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
+        run: python3 scripts/artefato_dados.py abrir artefato_baixado/dados-portal
 
       - name: Baixar artifact — câmaras do interior (depois do portal, que traz a cópia antiga de dados/camaras)
         if: needs.coletar_camaras_ms.result == 'success'
         uses: actions/download-artifact@v4
         with:
           name: dados-camaras-ms
-          path: dados/
+          path: artefato_baixado/dados-camaras-ms/
+
+      - name: Decifrar o artefato dados-camaras-ms (baixado cifrado)
+        if: needs.coletar_camaras_ms.result == 'success'
+        env:
+          ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
+        run: python3 scripts/artefato_dados.py abrir artefato_baixado/dados-camaras-ms
 
       - name: Baixar artifact — prefeituras do interior
         if: needs.coletar_prefeituras_ms.result == 'success'
         uses: actions/download-artifact@v4
         with:
           name: dados-prefeituras-ms
-          path: dados/
+          path: artefato_baixado/dados-prefeituras-ms/
+
+      - name: Decifrar o artefato dados-prefeituras-ms (baixado cifrado)
+        if: needs.coletar_prefeituras_ms.result == 'success'
+        env:
+          ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
+        run: python3 scripts/artefato_dados.py abrir artefato_baixado/dados-prefeituras-ms
 
       - name: Baixar artifact — verba indenizatória (Câmara CG)
         if: needs.coletar_verba_camara.result != 'skipped'   # os dados são entregues antes da cifragem; se só ela falhar, eles valem
@@ -794,42 +827,78 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: dados-verba-camara
-          path: dados/
+          path: artefato_baixado/dados-verba-camara/
+
+      - name: Decifrar o artefato dados-verba-camara (baixado cifrado)
+        if: needs.coletar_verba_camara.result != 'skipped'   # os dados são entregues antes da cifragem; se só ela falhar, eles valem
+        env:
+          ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
+        run: python3 scripts/artefato_dados.py abrir artefato_baixado/dados-verba-camara
 
       - name: Baixar artifact — TRT24
         if: needs.coletar_trt24.result == 'success'
         uses: actions/download-artifact@v4
         with:
           name: dados-trt24
-          path: dados/
+          path: artefato_baixado/dados-trt24/
+
+      - name: Decifrar o artefato dados-trt24 (baixado cifrado)
+        if: needs.coletar_trt24.result == 'success'
+        env:
+          ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
+        run: python3 scripts/artefato_dados.py abrir artefato_baixado/dados-trt24
 
       - name: Baixar artifact — TRE-MS
         if: needs.coletar_tre_ms.result == 'success'
         uses: actions/download-artifact@v4
         with:
           name: dados-tre-ms
-          path: dados/
+          path: artefato_baixado/dados-tre-ms/
+
+      - name: Decifrar o artefato dados-tre-ms (baixado cifrado)
+        if: needs.coletar_tre_ms.result == 'success'
+        env:
+          ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
+        run: python3 scripts/artefato_dados.py abrir artefato_baixado/dados-tre-ms
 
       - name: Baixar artifact — TJMS
         if: needs.coletar_tjms.result == 'success'
         uses: actions/download-artifact@v4
         with:
           name: dados-tjms
-          path: dados/
+          path: artefato_baixado/dados-tjms/
+
+      - name: Decifrar o artefato dados-tjms (baixado cifrado)
+        if: needs.coletar_tjms.result == 'success'
+        env:
+          ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
+        run: python3 scripts/artefato_dados.py abrir artefato_baixado/dados-tjms
 
       - name: Baixar artifact — Governo MS
         if: needs.coletar_governo_ms.result == 'success'
         uses: actions/download-artifact@v4
         with:
           name: dados-governo-ms
-          path: dados/
+          path: artefato_baixado/dados-governo-ms/
+
+      - name: Decifrar o artefato dados-governo-ms (baixado cifrado)
+        if: needs.coletar_governo_ms.result == 'success'
+        env:
+          ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
+        run: python3 scripts/artefato_dados.py abrir artefato_baixado/dados-governo-ms
 
       - name: Baixar artifact — contratos CG
         if: needs.coletar_contratos_cg.result == 'success'
         uses: actions/download-artifact@v4
         with:
           name: dados-contratos-cg
-          path: dados/
+          path: artefato_baixado/dados-contratos-cg/
+
+      - name: Decifrar o artefato dados-contratos-cg (baixado cifrado)
+        if: needs.coletar_contratos_cg.result == 'success'
+        env:
+          ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
+        run: python3 scripts/artefato_dados.py abrir artefato_baixado/dados-contratos-cg
 
       - name: Baixar artifact — emendas e ALEMS
         if: needs.coletar_emendas_alems.result != 'skipped'   # os dados são entregues antes da cifragem; se só ela falhar, eles valem
@@ -837,14 +906,26 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: dados-emendas-alems
-          path: dados/
+          path: artefato_baixado/dados-emendas-alems/
+
+      - name: Decifrar o artefato dados-emendas-alems (baixado cifrado)
+        if: needs.coletar_emendas_alems.result != 'skipped'   # os dados são entregues antes da cifragem; se só ela falhar, eles valem
+        env:
+          ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
+        run: python3 scripts/artefato_dados.py abrir artefato_baixado/dados-emendas-alems
 
       - name: Baixar artifact — fontes federais (TSE, sanções, Presidência, STF)
         if: needs.coletar_fontes_federais.result == 'success'
         uses: actions/download-artifact@v4
         with:
           name: dados-federais
-          path: dados/
+          path: artefato_baixado/dados-federais/
+
+      - name: Decifrar o artefato dados-federais (baixado cifrado)
+        if: needs.coletar_fontes_federais.result == 'success'
+        env:
+          ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
+        run: python3 scripts/artefato_dados.py abrir artefato_baixado/dados-federais
 
       - name: Baixar artifact — fontes da auditoria (Receita, contratos do Estado, PNCP)
         if: needs.coletar_fontes_auditoria.result != 'skipped'
@@ -852,7 +933,13 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: dados-auditoria
-          path: dados/
+          path: artefato_baixado/dados-auditoria/
+
+      - name: Decifrar o artefato dados-auditoria (baixado cifrado)
+        if: needs.coletar_fontes_auditoria.result != 'skipped'
+        env:
+          ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
+        run: python3 scripts/artefato_dados.py abrir artefato_baixado/dados-auditoria
 
       - name: Baixar o cofre de CPF cifrado (partes que mudaram nesta coleta)
         continue-on-error: true
@@ -1038,13 +1125,20 @@ jobs:
           python3 scripts/mascarar_cpf.py --paginas
           python3 tests/test_cpf.py
 
+      - name: Cifrar o artefato coleta-bloqueada (ARTEFATO_CHAVE; nome de servidor e dado de pessoa física nunca em texto aberto — 16/12/2026)
+        if: hashFiles('bloqueio/relatorio.md') != ''
+        env:
+          ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
+        run: python3 scripts/artefato_dados.py empacotar coleta-bloqueada 'bloqueio/**'
+
       - name: Guardar as evidências da coleta bloqueada
         if: hashFiles('bloqueio/relatorio.md') != ''
         uses: actions/upload-artifact@v4
         with:
           name: coleta-bloqueada-${{ github.run_id }}
-          path: bloqueio/
-          retention-days: 30
+          path: artefato_cifrado_coleta-bloqueada/coleta-bloqueada.tar.gpg
+          if-no-files-found: ignore
+          retention-days: 1
 
       - name: Nenhum dígito de CPF nos arquivos públicos (o que sobrar vai para o cofre cifrado)
         env:
@@ -1315,8 +1409,13 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           pattern: dados-t*
-          path: dados/
+          path: artefato_baixado/dados-t/
           merge-multiple: true
+
+      - name: Decifrar o artefato dados-t (baixado cifrado)
+        env:
+          ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
+        run: python3 scripts/artefato_dados.py abrir artefato_baixado/dados-t
       - name: Conferência automática de cada contracheque (acima do teto, intermediários e amostra; sem fila manual)
         env:
           CONF_SS_PRAZO_MIN: "40"
@@ -1324,13 +1423,17 @@ jobs:
           inicio=$(date +%s)
           python3 -u scripts/verificacao/conferencia_supersalarios.py
           echo "⏱ conferência de Supersalários: $(( ($(date +%s) - inicio) / 60 )) min"
+      - name: Cifrar o artefato conferencia-supersalarios (ARTEFATO_CHAVE; nome de servidor e dado de pessoa física nunca em texto aberto — 16/12/2026)
+        env:
+          ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
+        run: python3 scripts/artefato_dados.py empacotar conferencia-supersalarios 'dados/verificacao/conferencia_supersalarios.json' 'dados/verificacao/conferencia_supersalarios.csv'
+
       - name: Entregar o resultado ao job que grava
         uses: actions/upload-artifact@v4
         with:
           name: conferencia-supersalarios
-          path: |
-            dados/verificacao/conferencia_supersalarios.json
-            dados/verificacao/conferencia_supersalarios.csv
+          path: artefato_cifrado_conferencia-supersalarios/conferencia-supersalarios.tar.gpg
+          if-no-files-found: ignore
           retention-days: 1
 
   # Conferência de Emendas em job próprio (28/11/2026): na conferência geral o teto de 300 s não cabia (4 coletas sem
@@ -1491,7 +1594,12 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: conferencia-supersalarios
-          path: /tmp/conferencia/
+          path: artefato_baixado/conferencia-supersalarios/
+
+      - name: Decifrar o artefato conferencia-supersalarios (baixado cifrado)
+        env:
+          ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
+        run: python3 scripts/artefato_dados.py abrir artefato_baixado/conferencia-supersalarios /tmp/conferencia
       - name: Gravar, recalcular o ICP e enviar
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -1501,7 +1609,7 @@ jobs:
           git config user.email "bot@cofreabertoms.com.br"
           for t in 1 2 3; do
             git fetch -q origin main && git reset -q --hard origin/main
-            cp /tmp/conferencia/conferencia_supersalarios.json /tmp/conferencia/conferencia_supersalarios.csv dados/verificacao/
+            cp /tmp/conferencia/dados/verificacao/conferencia_supersalarios.json /tmp/conferencia/dados/verificacao/conferencia_supersalarios.csv dados/verificacao/
             python3 scripts/anonimizar_servidores.py --sem-cofre  # supersalários: nome só de magistrado e membro (16/12/2026)
             python3 scripts/gerar_icp.py || echo "⚠️ gerar_icp.py falhou — índice anterior mantido"
             python3 scripts/mascarar_cpf.py --paginas && python3 tests/test_cpf.py || { echo "❌ CPF nas páginas — nada é gravado"; exit 1; }
