@@ -1,0 +1,126 @@
+#!/usr/bin/env python3
+"""Interface comum das páginas de diário oficial (decisão do dono em 17/12/2026):
+abas Sinais de atenção | Com valor | Pessoal | Todos, tabela dimensionada com
+cabeçalho grudado, rolagem horizontal em cima e embaixo sincronizada e cartão
+no celular. Nomeação/exoneração não tem valor no ato; contrato/aditivo/dispensa
+sem valor lido fica não verificado, com motivo e link da página oficial."""
+import html
+
+PESSOAL = ("nomeacao", "exoneracao")
+
+
+def e(x):
+    return html.escape(str(x or ""), quote=True)
+
+
+def grupos(a):
+    g = []
+    if a.get("sinais"):
+        g.append("sinais")
+    if a.get("valor"):
+        g.append("com-valor")
+    if a.get("tipo") in PESSOAL:
+        g.append("pessoal")
+    return " ".join(g)
+
+
+def contagens(atos):
+    return {
+        "sinais": sum(1 for a in atos if a.get("sinais")),
+        "com-valor": sum(1 for a in atos if a.get("valor")),
+        "pessoal": sum(1 for a in atos if a.get("tipo") in PESSOAL),
+        "todos": len(atos),
+    }
+
+
+def valor_html(a, brl):
+    if a.get("valor"):
+        return brl(a["valor"])
+    if a.get("tipo") in PESSOAL:
+        return "sem valor no ato"
+    return ("não verificado<br><small>motivo: valor não rotulado no extrato coletado · "
+            f"<a href='{e(a.get('link'))}' target='_blank' rel='noopener'>ver p. {a.get('pagina')}</a></small>")
+
+
+def abas_html(atos):
+    c = contagens(atos)
+    botoes = "".join(
+        f"<button type='button' class='diario-aba{' ativa' if chave == 'sinais' else ''}' "
+        f"data-aba='{chave}' aria-pressed='{'true' if chave == 'sinais' else 'false'}'>"
+        f"{rotulo} ({c[chave]})</button>"
+        for chave, rotulo in [("sinais", "Sinais de atenção"), ("com-valor", "Com valor"),
+                              ("pessoal", "Pessoal"), ("todos", "Todos")])
+    return f"<div class='diario-abas' role='group' aria-label='Filtrar atos'>{botoes}</div>"
+
+
+ESTILO = """
+<style>
+.diario-abas{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.diario-aba{padding:9px 14px;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--ink);cursor:pointer;font:inherit}
+.diario-aba.ativa{background:var(--accent,#f4c841);color:#111;border-color:transparent;font-weight:700}
+.diario-rolagem{overflow-x:auto;overflow-y:hidden;height:18px}
+.diario-rolagem>div{height:1px}
+.diario-tabela-wrap{overflow-x:auto}
+table.diario-tabela{min-width:980px;width:100%;table-layout:fixed;border-collapse:collapse}
+table.diario-tabela th{position:sticky;top:0;z-index:2;background:var(--surface)}
+table.diario-tabela td{overflow-wrap:anywhere;vertical-align:top}
+table.diario-tabela td.valor{text-align:right;white-space:nowrap}
+table.diario-tabela td.valor small{white-space:normal}
+@media (max-width:700px){
+ .diario-rolagem{display:none}
+ .diario-tabela-wrap{overflow-x:visible}
+ table.diario-tabela{min-width:0}
+ table.diario-tabela thead{display:none}
+ table.diario-tabela tr{display:block;border:1px solid var(--border);border-radius:12px;padding:10px;margin:0 0 12px;background:var(--surface)}
+ table.diario-tabela td{display:block;width:auto!important;padding:4px 0;border:0}
+ table.diario-tabela td::before{content:attr(data-rotulo);display:block;font-size:.78em;font-weight:700;opacity:.75;text-transform:uppercase}
+ table.diario-tabela td.valor{text-align:left}
+}
+</style>
+"""
+
+SCRIPT = """
+<script>
+document.querySelectorAll('.diario-wrap').forEach(function(wrap){
+ var topo=wrap.querySelector('.diario-rolagem-topo'), baixo=wrap.querySelector('.diario-tabela-wrap'), rodape=wrap.querySelector('.diario-rolagem-baixo');
+ var tabela=wrap.querySelector('table.diario-tabela'), aba='sinais';
+ function largura(){topo.firstElementChild.style.width=tabela.scrollWidth+'px';rodape.firstElementChild.style.width=tabela.scrollWidth+'px';}
+ var sincronizando=false;
+ [topo,baixo,rodape].forEach(function(origem){
+  origem.addEventListener('scroll',function(){
+   if(sincronizando)return; sincronizando=true;
+   [topo,baixo,rodape].forEach(function(d){if(d!==origem)d.scrollLeft=origem.scrollLeft;});
+   requestAnimationFrame(function(){sincronizando=false;});});});
+ function filtrar(){
+  var q=wrap.querySelector('.diario-busca').value.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toUpperCase();
+  var t=wrap.querySelector('.diario-tipo').value;
+  var v=parseFloat(wrap.querySelector('.diario-valor-min').value||'0');
+  tabela.querySelectorAll('tbody tr').forEach(function(tr){
+   var ok=(aba==='todos'||tr.dataset.grupos.split(' ').indexOf(aba)>-1)
+     &&tr.dataset.busca.indexOf(q)>-1&&(!t||tr.dataset.tipo===t)
+     &&(parseFloat(tr.dataset.valor)>=v);
+   tr.style.display=ok?'':'none';});
+  largura();}
+ wrap.querySelectorAll('.diario-aba').forEach(function(b){
+  b.addEventListener('click',function(){
+   aba=b.dataset.aba;
+   wrap.querySelectorAll('.diario-aba').forEach(function(x){
+    x.classList.toggle('ativa',x===b); x.setAttribute('aria-pressed',x===b?'true':'false');});
+   filtrar();});});
+ ['.diario-busca','.diario-tipo','.diario-valor-min'].forEach(function(s){
+  wrap.querySelector(s).addEventListener('input',filtrar);});
+ window.addEventListener('resize',largura);
+ filtrar();
+});
+</script>
+"""
+
+
+def tabela_html(cabecalhos, linhas, larguras=(110, 130, 430, 150, 150, 120)):
+    cols = "".join(f"<col style='width:{w}px'>" for w in larguras)
+    ths = "".join(f"<th>{e(c)}</th>" for c in cabecalhos)
+    return ("<div class='diario-rolagem diario-rolagem-topo' aria-hidden='true'><div></div></div>"
+            "<div class='diario-tabela-wrap'><table class='diario-tabela'>"
+            f"<colgroup>{cols}</colgroup><thead><tr>{ths}</tr></thead>"
+            f"<tbody>{linhas}</tbody></table></div>"
+            "<div class='diario-rolagem diario-rolagem-baixo' aria-hidden='true'><div></div></div>")

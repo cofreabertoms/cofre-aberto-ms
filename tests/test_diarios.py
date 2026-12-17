@@ -57,6 +57,34 @@ for chave in ("assomasul", "doems"):
     if chave not in gm.FONTES:
         falhas.append(f"base {chave} fora do monitoramento")
 
+# interface 17/12/2026: abas, rolagem cima/baixo, pessoal sem valor no ato
+import diario_ui as ui  # noqa: E402
+if ui.valor_html({"tipo": "nomeacao", "valor": None}, str) != "sem valor no ato":
+    falhas.append("nomeação sem valor não virou 'sem valor no ato'")
+if "motivo:" not in ui.valor_html({"tipo": "contrato", "valor": None, "link": "x", "pagina": 1}, str):
+    falhas.append("contrato sem valor sem motivo")
+for arquivo, slug in [("diogrande.json", "diario-oficial-campo-grande"),
+                      ("assomasul.json", "diario-oficial-assomasul"),
+                      ("doems.json", "diario-oficial-estado-ms")]:
+    atos = json.loads((ROOT / "dados" / arquivo).read_text(encoding="utf-8"))["atos"]
+    html = (ROOT / slug / "index.html").read_text(encoding="utf-8")
+    c = ui.contagens(atos)
+    for rotulo, chave in [("Sinais de atenção", "sinais"), ("Com valor", "com-valor"),
+                          ("Pessoal", "pessoal"), ("Todos", "todos")]:
+        if f"{rotulo} ({c[chave]})" not in html:
+            falhas.append(f"{slug} sem aba {rotulo} ({c[chave]})")
+    for marca in ("diario-rolagem-topo", "diario-rolagem-baixo", "position:sticky",
+                  "@media (max-width:700px)", "data-grupos="):
+        if marca not in html:
+            falhas.append(f"{slug} sem {marca}")
+    sem_pessoal = sum(1 for a in atos if a["tipo"] in ui.PESSOAL and not a.get("valor"))
+    if html.count("<td class='valor' data-rotulo='Valor'>sem valor no ato</td>") != sem_pessoal:
+        falhas.append(f"{slug} contagem 'sem valor no ato' diverge")
+    sem_outros = sum(1 for a in atos if a["tipo"] not in ui.PESSOAL and not a.get("valor"))
+    if html.count("motivo: valor não rotulado") != sem_outros:
+        falhas.append(f"{slug} contagem valor não verificado diverge")
+
+
 if falhas:
     print("❌ diarios:", "; ".join(falhas))
     sys.exit(1)

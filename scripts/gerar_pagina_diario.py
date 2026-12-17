@@ -11,6 +11,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from gerar_paginas_parlamentares import ROOT, brl, e, escreve_se_mudou, milhar  # noqa: E402
 from gerar_paginas_temas import pagina  # noqa: E402
 import bloco_diogrande as bd  # noqa: E402
+import diario_ui as ui  # noqa: E402
 
 FONTES = {
     "assomasul": ("dados/assomasul.json", "diario-oficial-assomasul",
@@ -46,9 +47,9 @@ def gerar(chave):
         cruz = "".join(f"<br><small>CNPJ {e(c['cnpj'])}"
                        + (f" · <a href='{e(c['empresaUrl'])}'>página da empresa</a>" if c.get("empresaUrl") else "")
                        + "</small>" for c in a.get("cruzamento") or [])
-        linhas += (f"<tr data-busca=\"{e(busca)}\" data-tipo=\"{e(a['rotulo'])}\" data-valor=\"{a.get('valor') or 0}\">"
-                   f"<td>{bd.data_br(a['data'])}<br><small>n. {a['edicao']}, p. {a['pagina']}</small></td>"
-                   f"<td>{e(a['rotulo'])}</td><td>{e(a['titulo'])}"
+        linhas += (f"<tr data-busca=\"{e(busca)}\" data-tipo=\"{e(a['rotulo'])}\" data-valor=\"{a.get('valor') or 0}\" data-grupos=\"{ui.grupos(a)}\">"
+                   f"<td data-rotulo='Data / edição'>{bd.data_br(a['data'])}<br><small>n. {a['edicao']}, p. {a['pagina']}</small></td>"
+                   f"<td data-rotulo='Tipo'>{e(a['rotulo'])}</td><td data-rotulo='Ato'>{e(a['titulo'])}"
                    + (f"<br><small>{e(a['resumo'][:240])}</small>" if a.get("resumo") else "")
                    + (f"<br><small>Nome: {e(a['nome'])}</small>" if a.get("nome") else "")
                    + (f"<br><small>Empresa: {e(a['empresa'])}</small>" if a.get("empresa") else "")
@@ -57,9 +58,9 @@ def gerar(chave):
                    + (f"<br><small>Prazo: {e(a['prazo'])}</small>" if a.get("prazo") else "")
                    + "".join(f"<br><small>{e(s)}</small>" for s in a.get("sinais") or [])
                    + "".join(f"<br><small>não verificado: {e(s)}</small>" for s in a.get("naoVerificado") or [])
-                   + f"</td><td>{e(a.get('secao') or 'não verificado')}</td>"
-                   f"<td style='text-align:right'>{brl(a['valor']) if a.get('valor') else 'não verificado'}</td>"
-                   f"<td><a href='{e(a['link'])}' target='_blank' rel='noopener'>PDF oficial, p. {a['pagina']}</a></td></tr>")
+                   + f"</td><td data-rotulo='Órgão / município'>{e(a.get('secao') or 'não verificado')}</td>"
+                   f"<td class='valor' data-rotulo='Valor'>{ui.valor_html(a, brl)}</td>"
+                   f"<td data-rotulo='Fonte'><a href='{e(a['link'])}' target='_blank' rel='noopener'>PDF oficial, p. {a['pagina']}</a></td></tr>")
     ed_linhas = "".join(
         f"<tr><td>n. {x['numero']}{' suplemento' if x.get('suplemento') else ''}</td><td>{bd.data_br(x['data'])}</td>"
         f"<td>{x['paginas']}</td><td>{milhar(x['bytes'])} bytes</td><td>{x['atos']}</td>"
@@ -72,7 +73,7 @@ convênio, decreto de crédito e nomeação/exoneração. Edição mais recente 
 <strong>n. {ultima.get('numero', 'não verificado')}</strong>, de {bd.data_br(ultima.get('data'))},
 com <strong>{len(do_dia)} atos</strong> extraídos. Janela móvel: {len(edicoes)} edições,
 {milhar(len(atos))} atos, {com_valor} com valor rotulado somando {brl(soma)}
-(soma só dos valores rotulados; o resto fica não verificado, com o motivo).</p>
+(soma só dos valores rotulados; nomeação/exoneração fica sem valor no ato e o resto sem valor lido fica não verificado, com o motivo).</p>
 <div class="kpis">
 <div class="kpi"><b>{milhar(len(atos))}</b><span>atos extraídos ({len(edicoes)} edições)</span></div>
 <div class="kpi"><b>{len(do_dia)}</b><span>atos na edição n. {ultima.get('numero', '—')}</span></div>
@@ -84,33 +85,22 @@ com <strong>{len(do_dia)} atos</strong> extraídos. Janela móvel: {len(edicoes)
 gravado no site: guardamos número, data, páginas, tamanho e o SHA-256 de cada edição.
 <strong>CPF é descartado na coleta, antes da extração</strong> — edital de processo seletivo e
 lista de candidatos ficam fora do recorte. Nome de nomeação/exoneração é publicado porque o ato
-já é oficial; sem CPF. Valor que o extrato não rotula fica <strong>não verificado</strong>.</p>
+já é oficial; sem CPF. Nomeação/exoneração fica <strong>sem valor no ato</strong>; contrato, aditivo ou dispensa sem valor lido fica <strong>não verificado</strong>, com o motivo e o link da página.</p>
 <h2>Buscar atos</h2>
-<p><input id="busca-diario" type="search" placeholder="Buscar por empresa, CNPJ, município, órgão, nome ou palavra do ato"
+{ui.ESTILO}<div class='diario-wrap'>{ui.abas_html(atos)}
+<p><input id="busca-diario" class="diario-busca" type="search" placeholder="Buscar por empresa, CNPJ, município, órgão, nome ou palavra do ato"
 style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--ink)"></p>
-<p><select id="tipo-diario" style="padding:10px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--ink)">
+<p><select id="tipo-diario" class="diario-tipo" style="padding:10px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--ink)">
 <option value="">Todos os tipos</option>{tipos}</select>
-<input id="valor-diario" type="number" min="0" placeholder="Valor mínimo (R$)"
+<input id="valor-diario" class="diario-valor-min" type="number" min="0" placeholder="Valor mínimo (R$)"
 style="padding:10px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--ink)"></p>
-<div style="overflow-x:auto"><table id="tabela-diario"><thead><tr><th>Data / edição</th><th>Tipo</th>
-<th>Ato</th><th>Órgão / município</th><th style="text-align:right">Valor</th><th>Fonte</th></tr></thead>
-<tbody>{linhas}</tbody></table></div>
+{ui.tabela_html(['Data / edição','Tipo','Ato','Órgão / município','Valor','Fonte'], linhas)}</div>
 <h2>Edições coletadas</h2>
 <div style="overflow-x:auto"><table><thead><tr><th>Edição</th><th>Data</th><th>Páginas</th>
 <th>Tamanho do PDF</th><th>Atos</th><th>SHA-256</th><th>Fonte</th></tr></thead>
 <tbody>{ed_linhas}</tbody></table></div>
 <p><small>Fonte: {e(d.get('fonte') or '')}. {e(d.get('nota') or '')}</small></p>
-<script>
-function filtrarDiario(){{
- var q=document.getElementById('busca-diario').value.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toUpperCase();
- var t=document.getElementById('tipo-diario').value;
- var v=parseFloat(document.getElementById('valor-diario').value||'0');
- document.querySelectorAll('#tabela-diario tbody tr').forEach(function(tr){{
-  var ok=tr.dataset.busca.indexOf(q)>-1&&(!t||tr.dataset.tipo===t)&&(parseFloat(tr.dataset.valor)>=v);
-  tr.style.display=ok?'':'none';}});}}
-['busca-diario','tipo-diario','valor-diario'].forEach(function(id){{
- document.getElementById(id).addEventListener('input',filtrarDiario);}});
-</script>"""
+{ui.SCRIPT}"""
     html = pagina(f"/{slug}/", f"{titulo}: contratos, dispensas e atos",
                   f"{milhar(len(atos))} atos extraídos com busca por empresa, CNPJ e órgão, "
                   f"link para a página exata do PDF oficial.", titulo, corpo)
