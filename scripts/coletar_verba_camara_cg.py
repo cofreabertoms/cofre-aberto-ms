@@ -1254,6 +1254,11 @@ def coletar_pessoal_gabinetes():
     for reg in registros:
         lotacoes[str(reg.get(campo_lot) or "").strip()] = lotacoes.get(str(reg.get(campo_lot) or "").strip(), 0) + 1
     log(f" lotações mais frequentes ({campo_lot}): {sorted(lotacoes.items(), key=lambda x: -x[1])[:40]}")
+    # 17/12/2026 (erro nosso corrigido): a folha 11/2026 republicada traz o mesmo valor de lotação para todos os
+    # servidores (DIVISAO = "CAMARA MUNICIPAL DE CAMPO GRANDE"); a fonte deixou de informar o gabinete. Isso não é falha
+    # de coleta: o pessoal por gabinete fica "não verificado" com o motivo e a data, e a composição já publicada continua
+    # com a referência dela (nunca recalculada com número do próprio site).
+    fonte_nao_separa = len(lotacoes) == 1 and len(registros) > 50
 
     atual = json.load(open(ARQUIVO_CAMARA, encoding="utf-8"))
     # Maiores salários da Câmara (vereadores e servidores) para a aba Supersalários
@@ -1304,9 +1309,21 @@ def coletar_pessoal_gabinetes():
         g["equipe"].append({"nome": str(reg.get("NOME") or "").strip().title(), "cargo": str(reg.get("CARGO") or "").strip().capitalize(),
                             "bruto": round(valor, 2)})
     log(f" gabinetes reconhecidos: {len(gab)}/29 — {[(k, v['n'], round(v['total'], 2)) for k, v in sorted(gab.items())]}")
+    if fonte_nao_separa and not gab:
+        unico = next(iter(lotacoes))
+        motivo = (f"a folha {mes:02d}/{ano} da Câmara não informa o gabinete de cada servidor ({campo_lot} = "
+                  f"\"{unico}\" para todos os {len(registros)}); o pessoal por gabinete fica não verificado")
+        atual = json.load(open(ARQUIVO_CAMARA, encoding="utf-8"))
+        ref_ant = (atual.get("gabinetesFonte") or {}).get("referenciaComposicao") or (atual.get("maioresSalarios") or {}).get("referencia")
+        atual["gabinetesFonte"] = {"naoVerificado": motivo, "conferidoEm": _hoje_cg().isoformat(),
+                                   "referenciaComposicao": ref_ant}
+        json.dump(atual, open(ARQUIVO_CAMARA, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+        log(f" ℹ️ [fonte não separa] {motivo}; mantida a composição já publicada (folha {ref_ant})")
+        return
     if len(gab) < 20:
         log(" ⚠️ Menos de 20 gabinetes reconhecidos pela lotação — mantendo dados anteriores (ver log acima para ajustar)")
         return
+    atual.pop("gabinetesFonte", None)  # a fonte voltou a separar o gabinete
     for v in atual["vereadores"]:
         g = gab.get(v["nome"])
         if not g:
