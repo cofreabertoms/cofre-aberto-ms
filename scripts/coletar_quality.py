@@ -23,6 +23,7 @@ import requests
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import coletar_betha as cb  # noqa: E402  (limpeza de CPF/nomes, trava TSE, gravação no mesmo esquema)
 import vereadores_tse as vtse  # noqa: E402
+import primeiro_escalao as pe  # noqa: E402
 from coletar_betha import (ANO, ELEMENTO, ELEMENTOS_SEM_DESCRICAO, MESES, _agora_local_cg,  # noqa: E402
                            anterior, documento, entidade_e_camara, gravar, limpa_nome, limpa_texto,
                            log, norm, valor)
@@ -591,7 +592,7 @@ def coletar_prefeitura(cfg):
     # mantém os meses já coletados antes (o histórico acumula na coleta diária)
     ant_folha = ant.get("folha") or {}
     folha = {"porMes": dict(ant_folha.get("porMes") or {}), "mesesSemPublicacao": [],
-             "prefeitoVice": dict(ant_folha.get("prefeitoVice") or {})}
+             "primeiroEscalao": dict(ant_folha.get("primeiroEscalao") or ant_folha.get("prefeitoVice") or {})}
     if ant_folha.get("porOrgao"):
         folha["porOrgao"] = ant_folha["porOrgao"]
         folha["competenciaMaisRecente"] = ant_folha.get("competenciaMaisRecente")
@@ -616,8 +617,8 @@ def coletar_prefeitura(cfg):
             for gr in grupos or []:
                 for s in gr.get("servidores") or []:
                     pessoas.append((orgao.get("descricao") or "", s))
-                    if cb.PREF_RE.match((s.get("cargo") or "").strip()):
-                        pv.append(s)
+                    if pe.eh_primeiro_escalao(s.get("cargo")):
+                        pv.append((orgao.get("descricao") or "", s))
         if len(pessoas) < 100:
             if str(mes) not in folha["porMes"]:
                 folha["mesesSemPublicacao"].append(mes)
@@ -630,12 +631,12 @@ def coletar_prefeitura(cfg):
         folha["porMes"][str(mes)] = {"servidores": len(pessoas), "proventos": bruto,
                                      "descontos": descontos, "liquido": liquido}
         if pv:
-            folha["prefeitoVice"][str(mes)] = [
-                {"nome": limpa_nome(s.get("nome")), "cargo": (s.get("cargo") or "").strip().upper(),
-                 "proventos": round(sum(valor(s.get(k)) or 0 for k in
-                                        ("salarioBase", "gratificacao", "outrosProventos", "beneficio")), 2),
-                 "descontos": valor(s.get("descontos")), "liquido": valor(s.get("salarioLiquido"))}
-                for s in pv]
+            folha["primeiroEscalao"][str(mes)] = pe.ordenar([
+                pe.item(limpa_nome(s.get("nome")), s.get("cargo"),
+                        round(sum(valor(s.get(k)) or 0 for k in
+                                  ("salarioBase", "gratificacao", "outrosProventos", "beneficio")), 2),
+                        valor(s.get("descontos")), valor(s.get("salarioLiquido")), org, s)
+                for org, s in pv if limpa_nome(s.get("nome"))])
         folha["competenciaMaisRecente"] = f"{ANO}-{mes:02d}"
         por_orgao = defaultdict(lambda: {"servidores": 0, "liquido": 0.0})
         for nome_orgao, s in pessoas:
@@ -680,6 +681,7 @@ def coletar_prefeitura(cfg):
                          "quantidade": len(diar), "lista": diar},
              "folha": folha, "outrasEntidadesExecutivo": outras_ent,
              "naoVerificado": nao_verificado, "avisos": avisos}
+    folha["prefeitoVice"] = pe.prefeito_vice(folha.get("primeiroEscalao"))
     if contr:
         dados["contratos"] = contr
     gravar("prefeitura", cidade, dados)

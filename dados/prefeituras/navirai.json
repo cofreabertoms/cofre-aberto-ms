@@ -54893,43 +54893,59 @@
     },
     "mesesSemPublicacao": [],
     "prefeitoVice": {
-      "11": [
-        {
-          "nome": "RODRIGO MASSUO SACUNO",
-          "cargo": "PREFEITO",
-          "proventos": 18000.0,
-          "descontos": null,
-          "liquido": null
-        },
-        {
-          "nome": "MARIA TELMA DE OLIVEIRA MINARI",
-          "cargo": "VICE PREFEITO",
-          "proventos": 9836.62,
-          "descontos": null,
-          "liquido": null
-        }
-      ],
       "12": [
         {
           "nome": "RODRIGO MASSUO SACUNO",
           "cargo": "PREFEITO",
+          "orgao": null,
           "proventos": 18000.0,
           "descontos": null,
-          "liquido": null
+          "liquido": null,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
         },
         {
           "nome": "MARIA TELMA DE OLIVEIRA MINARI",
           "cargo": "VICE PREFEITO",
+          "orgao": null,
           "proventos": 9836.62,
           "descontos": null,
-          "liquido": null
+          "liquido": null,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
         }
       ]
     },
-    "competenciaMaisRecente": "2026-12"
+    "competenciaMaisRecente": "2026-12",
+    "primeiroEscalao": {
+      "12": [
+        {
+          "nome": "RODRIGO MASSUO SACUNO",
+          "cargo": "PREFEITO",
+          "orgao": null,
+          "proventos": 18000.0,
+          "descontos": null,
+          "liquido": null,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "MARIA TELMA DE OLIVEIRA MINARI",
+          "cargo": "VICE PREFEITO",
+          "orgao": null,
+          "proventos": 9836.62,
+          "descontos": null,
+          "liquido": null,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        }
+      ]
+    }
   },
   "outrasEntidadesExecutivo": {},
-  "naoVerificado": {},
+  "naoVerificado": {
+    "primeiroEscalao": "não verificado: a folha separa prefeito/vice, mas não secretário titular identificável pelo cargo nesta coleta"
+  },
   "avisos": [
     "a folha do portal publica só a remuneração total por pessoa; descontos e líquido ficam sem valor nesta coleta"
   ],

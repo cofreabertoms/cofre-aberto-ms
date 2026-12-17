@@ -32612,6 +32612,52 @@
         "servidores": 1,
         "liquido": 555.0
       }
+    },
+    "primeiroEscalao": {
+      "10": [
+        {
+          "nome": "MANOEL APARECIDO DA SILVA",
+          "cargo": "PREFEITO",
+          "orgao": null,
+          "proventos": 24636.3,
+          "descontos": 8294.5,
+          "liquido": 16341.8,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "MARIA ALVES MELEIRO",
+          "cargo": "VICE-PREFEITO",
+          "orgao": null,
+          "proventos": 17245.41,
+          "descontos": 4550.11,
+          "liquido": 12695.3,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        }
+      ],
+      "11": [
+        {
+          "nome": "MANOEL APARECIDO DA SILVA",
+          "cargo": "PREFEITO",
+          "orgao": null,
+          "proventos": 24636.3,
+          "descontos": 6703.38,
+          "liquido": 17932.92,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "MARIA ALVES MELEIRO",
+          "cargo": "VICE-PREFEITO",
+          "orgao": null,
+          "proventos": 17245.41,
+          "descontos": 4550.11,
+          "liquido": 12695.3,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        }
+      ]
     }
   },
   "outrasEntidadesExecutivo": {
@@ -32774,7 +32820,9 @@
       }
     }
   },
-  "naoVerificado": {},
+  "naoVerificado": {
+    "primeiroEscalao": "não verificado: secretários não separados nesta coleta; prefeito/vice da folha anterior mantidos"
+  },
   "avisos": [],
   "contratos": {
     "ano": 2026,
