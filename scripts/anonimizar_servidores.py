@@ -510,6 +510,60 @@ def limpa_pessoas(desc, agentes=frozenset()):
                 pos = f2  # não é pessoa (lugar, empresa, agente): pula o trecho inteiro
                 continue
         pos = m.end()
+    return _junta_prenome(out, agentes, prim)
+
+
+_COMUNS = None
+ANTES_MARCA_FICA = {"SR", "SRA", "SRª", "SENHOR", "SENHORA", "DR", "DRA", "DOUTOR", "DOUTORA", "PROPONENTE", "VOVO",
+                    "ARQUITETA", "ARQUITETO", "REQUERE", "CASAL", "BENEFICARIA", "BENEFICARIO", "DEPUTADOFEDERAL", "EMEC",
+                    "FIES", "RECINTO", "PSICOLOGA", "PSICOLOGO", "ELETICISTA", "ELETRICISTA", "GOODYEAR", "BIOLOGIA",
+                    "PROFESORA", "PROFESOR", "AUTORA", "AUTOR", "FORMADORA", "FORMADOR", "RODEIOS", "CONSELHEREIRO",
+                    "TREINADOR", "TREINADORA", "INSTRUTOR", "INSTRUTORA", "PROFESSORA", "PROFESSOR", "ENFERMEIRA",
+                    "ENFERMEIRO", "MEDICA", "MEDICO", "ADVOGADA", "ADVOGADO", "MOTORISTA", "CANTORA", "CANTOR"}
+
+
+def palavras_comuns():
+    global _COMUNS
+    if _COMUNS is None:
+        _COMUNS = set((_j(ROOT / "config" / "palavras_comuns.json", {}) or {}).get("palavras") or [])
+    return _COMUNS
+
+
+def _eh_prenome(w, prim):
+    n = norm(w)
+    if w == "MARCO":  # sem Ç não é o mês: "PAGAMENTO DE MARCO [pessoa]"
+        return True
+    return len(n) >= 3 and n not in ANTES_MARCA_FICA and n not in PARA_PALAVRAS and n not in CONECTOR \
+        and not GATILHO_P.match(w + " X") and (n in prim or n not in palavras_comuns())
+
+
+def _junta_prenome(out, agentes, prim):
+    """(4) 17/12/2026: primeiro nome que não está na lista sobrava antes da marca ("JEZUEL [pessoa]"); e, em lista
+    de pacientes separada por ";", o item que começa por nome desconhecido ficava inteiro ("; JEZUEL GUERREIRO E
+    ACOMPANHANTE")."""
+    if MARCA_P not in out and not GATILHO_P.search(out):
+        return out
+    while True:
+        achou = False
+        for m in re.finditer(r"(?<![A-Za-zÀ-ÿ\[])([A-ZÀ-Ý][A-Za-zÀ-ÿ']+) " + re.escape(MARCA_P), out):
+            if _eh_prenome(m.group(1), prim) and not _eh_agente(m.group(1) + " X", agentes):
+                out = out[:m.start()] + MARCA_P + out[m.end():]
+                achou = True
+                break
+        if not achou:
+            break
+    for _ in range(6 if re.search(r"\bPACIENTES?\b", out) else 0):
+        antes = out
+        for m in reversed(list(re.finditer(r"([;:]\s*|\bPACIENTES?\s+|\[pessoa\]\s+E\s+)([A-ZÀ-Ý][A-ZÀ-Ý']+(?:\s+(?:D[AEO]S?\s+)?(?!(?:AO|AOS|À|A|AS|NO|NA|NOS|NAS|PARA|E|COM|EM|O|OS)\b)[A-ZÀ-Ý][A-ZÀ-Ý']+){1,4})"
+                                           r"(?=\s+(?:E|AO|À|A|NO|NA|PARA)\b|\s*[;.,]|\s*$)", out))):
+            toks = m.group(2).split()
+            # contexto de lista de pacientes: basta não ser agente, empresa, cidade ou lugar conhecido
+            if _eh_prenome(toks[0], prim) and not _eh_agente(m.group(2), agentes) \
+                    and not (set(norm(m.group(2)).split()) & EMPRESA_NO_NOME) and not LISTA_LUGARES.search(m.group(2)) \
+                    and norm(m.group(2)) not in _cidades():
+                out = out[:m.start(2)] + MARCA_P + out[m.end(2):]
+        if out == antes:
+            break
     return out
 
 
