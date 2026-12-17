@@ -187,6 +187,8 @@ jobs:
         run: python3 tests/test_nomes_servidores.py
       - name: Nenhum artefato do Actions em texto aberto (cifrado com ARTEFATO_CHAVE e retenção de 1 dia)
         run: python3 tests/test_artefatos_cifrados.py
+      - name: Data de nota de correção não passa do dia do commit em Campo Grande (erro de UTC digitado à mão, 16/12/2026)
+        run: python3 tests/test_datas_notas.py
       - name: ICP — bases de emendas de vereador no monitoramento e na nota
         run: python3 tests/test_icp_bases_emendas.py
       - name: Presidência — retomada por sub-faixa e cache mês+ETag (fonte simulada, sem rede)
