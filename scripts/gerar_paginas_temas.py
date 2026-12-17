@@ -451,6 +451,10 @@ def tema_prefeitura():
             f"<tr><td>{e(c['fornecedor'])}<br><small>{e((c.get('objeto') or '')[:140])}</small></td><td>{data_br(c.get('inicio'))}</td><td class='num'>{brl(c['valor'])}</td></tr>"
             for c in sorted(ct, key=lambda c: -float(c['valor'] or 0))[:12]])
     corpo += bloco_pncp_cg(pc)
+    corpo += ("<h2 id=\"primeiro-escalao\">Primeiro escalão — prefeita, vice e secretários</h2>"
+              "<p><a href='/prefeito/campo-grande/'>Prefeita e vice de Campo Grande: salário e atos →</a> "
+              "Secretários titulares na folha: <b>não verificado</b> nesta coleta — a folha da Prefeitura de Campo Grande "
+              "ainda não foi separada por cargo como nas prefeituras do interior.</p>")
     corpo += "<p>" + painel("prefeitura", "Empenhos, fornecedores e secretarias no painel") + " " + painel("contratos-cg", "Contratos, licitações e aditivos") + "</p>"
     return ("/prefeitura-campo-grande/", f"Gastos e contratos da Prefeitura de Campo Grande {ano} | Cofre Aberto MS",
             f"Quanto a Prefeitura de Campo Grande gastou em {ano} ({compacto(p['totalDespesas'])}), por secretaria, as empresas com mais contratos e os maiores contratos.",
