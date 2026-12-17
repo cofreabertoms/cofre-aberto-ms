@@ -524,6 +524,16 @@ def status_fontes():
         "https://cofreabertoms.com.br/diario-oficial-campo-grande/", dg.get("geradoEm"),
         f"{len(dg.get('atos') or [])} atos de {len(dg.get('edicoes') or [])} edições coletadas",
         bool(dg.get("atos")) and em_dia(dg.get("geradoEm"), 3))
+    am = carregar("assomasul.json")
+    add("assomasul", "Diário Oficial da ASSOMASUL — municípios de MS (atos de fiscalização)",
+        "https://cofreabertoms.com.br/diario-oficial-assomasul/", am.get("geradoEm"),
+        f"{len(am.get('atos') or [])} atos de {len(am.get('edicoes') or [])} edições coletadas",
+        bool(am.get("atos")) and em_dia(am.get("geradoEm"), 3))
+    de = carregar("doems.json")
+    add("doems", "Diário Oficial do Estado de MS — DOEMS (atos de fiscalização)",
+        "https://cofreabertoms.com.br/diario-oficial-estado-ms/", de.get("geradoEm"),
+        f"{len(de.get('atos') or [])} atos de {len(de.get('edicoes') or [])} edições coletadas",
+        bool(de.get("atos")) and em_dia(de.get("geradoEm"), 3))
     vt = carregar("votacoes.json")
     qc, qs = (vt.get("quadroCamara") or {}).get("votacoes") or [], (vt.get("quadroSenado") or {}).get("votacoes") or []
     add("votacoes", "Câmara dos Deputados e Senado Federal — dados abertos das votações nominais do plenário",
