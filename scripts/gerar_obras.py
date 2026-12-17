@@ -70,7 +70,74 @@ def obras_prefeitura():
             "comProblema": {"obras": len(com), "valor": round(sum(o["valorTotal"] for o in com), 2)}, "resumo": resumo, "obras": out}
 
 
-OBRA_RE = None
+def eh_obra_interior(objeto):
+    """O objeto do contrato PNCP é execução de obra? (correção de erro nosso,
+    17/12/2026: o filtro anterior aceitava qualquer objeto contendo OBRA,
+    CONSTRUCAO, ASFALT etc. em qualquer ponto — pegava assessoria tributária
+    que cita obra, aquisição de emulsão asfáltica, equipamento para a
+    Secretaria de Obras. Na auditoria, 58 dos 290 com sinal, R$ 69,24 mi,
+    não eram obra.)
+
+    Regra restrita, para o sinal não virar achado nosso contra o órgão:
+    - fora, mesmo citando obra: assessoria/consultoria, jurídico,
+      gerenciamento de insumos/frota, elaboração de projeto, aquisição de
+      bem/material, locação e serviço continuado (limpeza, coleta, transporte
+      escolar) — salvo contratação integrada ou obra cuja execução o objeto
+      afirma e a aquisição/projeto é acessório dela;
+    - dentro só com execução afirmada no objeto: execução de obra,
+      construção de, pavimentação, reforma/ampliação de, drenagem,
+      implantação de infraestrutura/iluminação, conclusão/término da obra.
+    Contrato de manutenção continuada, sinalização ou PPP de iluminação fica
+    fora: sem execução de obra afirmada, não entra nem no total."""
+    import re, unicodedata
+    o = unicodedata.normalize("NFKD", objeto or "").encode("ascii", "ignore").decode().upper()
+    execucao_obra = re.search(
+        r"EXECUCAO (DE|DA|DAS|DO|DOS) (OBRAS?|CONSTRUCAO|PAVIMENTACAO|REFORMA|"
+        r"DRENAGEM|RECAPEAMENTO|AMPLIACAO|INFRAESTRUTURA)", o)
+    # objeto principal é aquisição/locação: fora mesmo se cita a obra alheia
+    if re.match(r"\W*(AQUISICAO|COMPRA|LOCACAO DE)\b", o):
+        return False
+    # (padrão, acessório?) — acessório só exclui se a execução da obra não
+    # estiver afirmada: integrada (projeto + construção) e aquisição/
+    # fornecimento dentro da obra continuam obra. Assessoria de fiscalização
+    # da execução das obras, jurídico e limpeza excluem sempre.
+    exclui = (
+        (r"\bASSESSORIA\b|\bCONSULTORIA\b|AUDITORIA FISCAL|ASSESSORAMENTO|COMPLIANCE", False),
+        (r"SERVICOS JURIDICOS|ASSESSORIA JURIDICA|\bADVOCACIA\b", False),
+        (r"GERENCIAMENTO (INFORMATIZADO|DE DESPESA|DE INSUMOS|DE FROTA|E CONTROLE)|GESTAO DA FROTA", False),
+        (r"ELABORACAO (DE|DO|DOS) (PROJETOS?|ESTUDOS?)\b|ESTUDO DE VIABILIDADE|ANTEPROJETO", True),
+        (r"\bAQUISICAO\b", True),
+        (r"\bLOCACAO DE\b", True),
+        (r"MATERIA(IS|L) (DE|PARA) CONSTRUCAO|INSUMOS DE CONSTRUCAO|EMULSAO ASFALTICA|"
+         r"MASSA ASFALTICA|CONCRETO USINADO", True),
+        (r"SERVICOS (CONTINUADOS )?DE LIMPEZA|LIMPEZA URBANA|COLETA (E TRANSPORTE )?DE RESIDUOS|"
+         r"TRANSPORTE ESCOLAR|MANUTENCAO PREDIAL|MANUTENCAO (PREVENTIVA|CORRETIVA) EM EQUIPAMENTOS", False),
+        (r"FORNECIMENTO DE (COMBUSTIVEL|MATERIAIS|INSUMOS|MISTURA|ESTRUTURA|PLANTAS)", True),
+    )
+    for padrao, acessorio in exclui:
+        if re.search(padrao, o):
+            if acessorio and (execucao_obra or re.search(r"E CONSTRUCAO DE|CONTRATACAO INTEGRADA", o)):
+                continue
+            return False
+    return bool(re.search(
+        r"EXECUCAO (DE|DA|DAS|DO|DOS) (OBRAS?|PAVIMENTACAO|REFORMA|CONSTRUCAO|DRENAGEM|"
+        r"RECAPEAMENTO|AMPLIACAO|INFRAESTRUTURA|SERVICOS DE ENGENHARIA|SERVICOS DE ILUMINACAO)"
+        r"|\bCONSTRUCAO (DE|DA|DO|DAS|DOS)\b|\bRECONSTRUCAO (DE|DA|DO)\b"
+        r"|\bPAVIMENTACAO\b|\bRECAPEAMENTO\b|\bASFALTAMENTO\b|RESTAURACAO (DE|DO|DA) PAVIMENTO"
+        r"|\bREFORMA (DE|DA|DO|E)\b|\bAMPLIACAO (DE|DA|DO|E)\b|\bREVITALIZACAO (DE|DA|DO)\b"
+        r"|\bOBRAS? (DE|CIVIL)\b|TERMINO DA OBRA|SALDO REMANESCENTE DE OBRA|ETAPA DAS OBRAS|"
+        r"CONTINUIDADE NA EXECUCAO DA OBRA"
+        r"|\bDRENAGEM\b|\bTERRAPL[AE]NAGEM\b"
+        r"|CONCLUSAO (DA|DE) (OBRA|CONSTRUCAO)"
+        # implantação só física: sistema web, internet e monitoramento ficam fora
+        r"|\bIMPLANTACAO (DE|DA|DO) (INFRAESTRUTURA|SISTEMA DE ABASTECIMENTO|SISTEMAS DE GERACAO|"
+        r"CENTRAL|ORLA|PRACA|REDE|ILUMINACAO|UMA AREA|UM POSTO|REVESTIMENTO|NOVA PASSAGEM)\b"
+        r"|IMPLANTACAO E COMPLEMENTACAO|EXECUCAO DA IMPLANTACAO|IMPLANTACAO.*ILUMINACAO PUBLICA"
+        r"|\bEDIFICACAO\b|RECOMPOSICAO DE REVESTIMENTO|CASCALHAMENTO"
+        r"|SERVICOS DE ENGENHARIA (PARA (CONSTRUCAO|PAVIMENTACAO|REVITALIZACAO|RECOMPOSICAO)|VISANDO|-)"
+        r"|MODERNIZACAO (DA|DE) ILUMINACAO|EXECUCAO.*ILUMINACAO PUBLICA", o))
+
+
 def obras_interior():
     """Obras das prefeituras do interior a partir dos contratos PNCP já coletados
     (aprovado pelo dono em 17/12/2026). O PNCP coletado NÃO traz vigência,
@@ -79,11 +146,7 @@ def obras_interior():
       antiga-sem-empenho  contrato de obra assinado há mais de 365 dias e nenhum
                           empenho de 2026 ao fornecedor naquela prefeitura
                           (pode ter terminado, ser pago por fundo ou lacuna nossa)"""
-    import glob, re, unicodedata
-    def norm(s):
-        return unicodedata.normalize("NFKD", s or "").encode("ascii", "ignore").decode().upper()
-    obra = re.compile(r"CONSTRUCAO|PAVIMENTACAO|RECAPEAMENTO|REFORMA|AMPLIACAO|PONTE|DRENAGEM|"
-                      r"ESGOTO|EDIFICACAO|OBRA|ASFALT|TERRAPLANAGEM|ILUMINACAO PUBLICA")
+    import glob, re
     try:
         pncp = json.load(open(DADOS / "pncp_entes.json", encoding="utf-8"))
     except Exception:
@@ -105,7 +168,7 @@ def obras_interior():
             continue
         pref = m.get("prefeitura") or {}
         for c in pref.get("contratos") or []:
-            if not obra.search(norm(c.get("objeto"))):
+            if not eh_obra_interior(c.get("objeto")):
                 continue
             cidades.add(m.get("cidade"))
             ass = date.fromisoformat(c["assinatura"]) if c.get("assinatura") else None
@@ -128,6 +191,9 @@ def obras_interior():
     return {"coleta": pncp.get("geradoEm"),
             "fonte": "PNCP — contratos das prefeituras do interior já coletados, cruzados com empenhos de 2026 dos portais municipais",
             "nota": "Situação, vigência e % executado não vêm no PNCP coletado: não verificado, nunca afirmado obra parada. "
+                    "Só entra contrato cujo objeto é execução de obra (construção, pavimentação, reforma, drenagem); "
+                    "assessoria, aquisição de material, elaboração de projeto, locação e gerenciamento ficam fora, "
+                    "mesmo citando obra no objeto. "
                     "Sinal = contrato de obra com mais de 365 dias e nenhum empenho de 2026 ao fornecedor na cidade "
                     "(pode ter terminado, ser pago por fundo municipal ou ser lacuna nossa).",
             "total": {"obras": len(out), "valor": round(sum(o["valor"] for o in out), 2), "cidades": len(cidades)},
