@@ -33,10 +33,9 @@ check(ruim["sinalDigitacao"], "valor impossível vira sinal de atenção de digi
 
 info = {"nome": "Prefeitura de Teste", "tipo": "prefeitura", "cidade": "Teste", "ibge": "5000000"}
 bloco = montar_orgao("00000000000100", info,
-                     [{"anoPca": 2027, "itens": [
-                         {"numeroItem": 1, "descricao": "Papel", "valorTotalEstimado": 1000},
-                         {"numeroItem": 2, "descricao": "Caneta", "valorTotalEstimado": 500_000_000}]}],
-                     None, None)
+                     [{"anoPca": 2027, "numeroItem": 1, "descricao": "Papel", "valorTotal": 1000},
+                      {"anoPca": 2027, "numeroItem": 2, "descricao": "Caneta", "valorTotal": 500_000_000}],
+                     None, None)  # 17/12/2026: itens vêm direto da lista /pca/{ano}/{sequencial}/itens
 # o ano alvo depende da data da coleta; se não for 2027 o bloco fica não verificado, o que também é válido
 if bloco.get("itens"):
     check(bloco["totalPlanejado"] == 500_001_000, "item com sinal continua na soma (bate com o PNCP)")
@@ -47,8 +46,11 @@ check(sem["totalPlanejado"] is None and "não verificado" not in (sem["naoVerifi
 
 d = json.load(open(ROOT / "dados" / "pca_ms.json", encoding="utf-8"))
 check(all(str(o["ibge"]).startswith("50") for o in d["orgaos"]), "arquivo só com órgãos de MS")
-check(all(o.get("itens") or o.get("naoVerificado") for o in d["orgaos"]),
-      "órgão sem itens sempre com motivo de não verificado")
+check(all(o.get("itens") or o.get("naoVerificado") or o.get("naoPublicado") for o in d["orgaos"]),
+      "órgão sem itens sempre com motivo de não verificado ou \"ainda não publicado\" (a fonte diz que não há plano)")
+np_ = montar_orgao("00000000000100", info, [], None, None, {"naoPublicado": True})
+check(np_.get("naoPublicado") and np_["totalPlanejado"] is None and not np_["itens"],
+      "PNCP sem plano cadastrado = ainda não publicado, nunca zero")
 txt = json.dumps(d, ensure_ascii=False)
 check(not re.search(r"\d{3}\.\d{3}\.\d{3}-\d{2}", txt), "sem CPF formatado")
 html = (ROOT / "planos-de-compras-ms" / "index.html").read_text(encoding="utf-8")
