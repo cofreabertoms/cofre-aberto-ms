@@ -158,6 +158,13 @@ EXTRA = {
                               ["Leva 1: Corumbá e Sidrolândia com itens; Dourados e Ponta Porã não verificadas com motivo e LAI pronta; Três Lagoas estreia em 2027.",
                                "Pago só onde termo ou empenho identificado fecha o vínculo; resto não verificado.",
                                "Cobertura parcial: as demais câmaras entram em levas, declaradas na página."]),
+    # 17/12/2026 (dono): piloto DIOGRANDE; peso 1 = complementar (mede atos, não gasto);
+    # teto de teste interno até conferência independente ato a ato no PDF.
+    "diogrande": ("Prefeitura de Campo Grande — Diário Oficial (DIOGRANDE)", 1,
+                  _rast("diogrande.json", "atos", None, lambda r: bool(r.get("link"))),
+                  ["Atos extraídos do PDF oficial com link para a página exata; PDF não gravado no repo, SHA-256 por edição.",
+                   "Nomeação/exoneração agregadas, sem nome de servidor comum e sem CPF.",
+                   "Valor que o extrato não rotula fica não verificado; cruzamento com contratos/empenhos da Prefeitura CG."]),
     "auditoria": ("Cofre Aberto MS (cruzamentos)", 1, None, ["Sinais de atenção calculados pelo site; não são dados oficiais.",
                                                              "Sem conferência independente registro a registro: os sinais são cruzamentos de várias bases e não há fonte oficial única para reconferir cada sinal — a base mantém o teto de teste interno (plano ICP de 15/12/2026)."]),
 }
