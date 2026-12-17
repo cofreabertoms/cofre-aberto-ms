@@ -6409,7 +6409,7 @@ function renderGovernoMS(d) {
     `Do total pago: ${formatCompact(pt.fornecedor)} a fornecedores e prestadores (${(d.totalFornecedores || 0).toLocaleString("pt-BR")}), ` +
     `${formatCompact(pt.publico)} em repasses a órgãos públicos e municípios, ${formatCompact(pt.folha)} em folha e aposentadorias e ${formatCompact(pt.financeiro)} a bancos e dívida.` +
     (d.pessoasFisicas ? ` Os ${d.pessoasFisicas.credores.toLocaleString("pt-BR")} credores pessoa física aparecem numa linha só, "Pessoas físicas", com a soma; o nome deles não é publicado. Empresas continuam com nome e CNPJ.` +
-      (new Date() <= new Date("2027-03-17T23:59:59-04:00") ? " Correção em 17/12/2026: até esta data a lista mostrava o nome de cada pessoa física que recebeu do Estado, com o CPF mascarado; nenhum valor mudou." : "") : "");
+      (new Date() <= new Date("2027-03-16T23:59:59-04:00") ? " Correção em 16/12/2026: até esta data a lista mostrava o nome de cada pessoa física que recebeu do Estado, com o CPF mascarado; nenhum valor mudou." : "") : "");
   const desenhaCred = () => {
     const f = bc.value.trim().toLowerCase(), fd = f.replace(/\D/g, "");
     // pessoas físicas agregadas numa linha (16/12/2026) contam entre os fornecedores, como antes

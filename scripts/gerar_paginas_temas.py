@@ -184,10 +184,10 @@ def tema_governo():
                 f"\"Pessoas físicas\", com a soma ({brl(pf_cred.get('pago'))} pagos e {brl(pf_cred.get('empenhado'))} empenhados); "
                 f"o nome deles não é publicado. Empresas continuam com nome e CNPJ.</p>" if pf_cred else
                 "Documento de pessoa física só aparece mascarado.</p>")
-             + (f"<p class='aviso'><small><b>Correção em 17/12/2026:</b> até esta data a lista de credores mostrava o nome "
+             + (f"<p class='aviso'><small><b>Correção em 16/12/2026:</b> até esta data a lista de credores mostrava o nome "
                 f"de cada pessoa física que recebeu do Estado, com o CPF mascarado. Agora as pessoas físicas aparecem só "
                 f"agregadas, numa linha com a quantidade e o total. Nenhum valor nem contagem mudou.</small></p>"
-                if pf_cred and _hoje_cg().isoformat() <= "2027-03-17" else "") +
+                if pf_cred and _hoje_cg().isoformat() <= "2027-03-16" else "") +
              f"<p class='aviso'><strong>Nota de correção e divergência explicada (15/12/2026):</strong> a página dizia "
              f"<strong>{milhar(n_cred_total)} credores</strong> e a lista para baixar tinha <strong>{milhar(n_cred_lista)}</strong>. "
              f"A diferença de <strong>{milhar(n_cred_total - n_cred_lista)}</strong> são credores que o portal devolve com "
@@ -2014,10 +2014,10 @@ def perguntas():
         r = (f"Em {ANO}, um deputado federal recebe salário bruto de {brl(sal)} por mês (fonte: Câmara dos Deputados, Decreto Legislativo 172/2022; "
              f"dados de {quando()}). Além disso, tem a cota parlamentar (CEAP) para despesas "
              f"do mandato; os {len(dfs)} deputados federais de MS usaram em média {brl(media)} da cota em {ANO}.")
-        # nota de correção por 90 dias (28/11/2026 a 26/02/2027)
+        # nota de correção por 90 dias (27/11/2026 a 25/02/2027; corrigida em 16/12/2026: estava 28/11, dia de UTC)
         nota = ("<p class='correcao' style='font-size:.82rem;color:var(--ink-soft,#9aa0a6);border-left:3px solid var(--border,#3a3f47);padding:4px 10px;margin:8px 0 14px'>"
-                "Correção em 28/11/2026: esta página publicava R$ 41.650,92, valor de 2023. O salário correto em 2026 é R$ 46.366,19 "
-                "(Decreto Legislativo nº 172/2022, em vigor desde fevereiro de 2025).</p>") if HOJE.isoformat() <= "2027-02-26" else ""
+                "Correção em 27/11/2026: esta página publicava R$ 41.650,92, valor de 2023. O salário correto em 2026 é R$ 46.366,19 "
+                "(Decreto Legislativo nº 172/2022, em vigor desde fevereiro de 2025).</p>") if HOJE.isoformat() <= "2027-02-25" else ""
         corpo = (f"<div class='resposta'>{e(r)}</div>{nota}<h2>Os {len(dfs)} deputados federais de MS e a cota usada em {ANO}</h2>" + lista_parl("federal", dfs)
                  + "<p><a href='/deputado-federal/'>Veja quanto cada deputado federal gastou →</a></p>")
         out.append(("quanto-ganha-um-deputado-federal", "Quanto ganha um deputado federal?", r, corpo, "deputados",
