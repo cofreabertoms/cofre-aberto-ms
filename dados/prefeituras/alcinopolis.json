@@ -1,7 +1,7 @@
 {
   "cidade": "Alcinópolis",
   "ibge": "5000252",
-  "ultimaAtualizacao": "2026-12-16T01:02:38",
+  "ultimaAtualizacao": "2026-12-16T21:28:05",
   "sistema": "Fiorilli SCPI",
   "fonte": "Portal de transparência da prefeitura (Fiorilli, pmalcinopolis.rcmsuporte.com.br:8079) — Dados Abertos (VersaoJson) — 2026-12-16",
   "portalOficial": "http://www.alcinopolis.ms.gov.br/",
@@ -10,10 +10,10 @@
     "PREFEITURA MUNICIPAL DE ALCINOPOLIS"
   ],
   "despesas": {
-    "totalEmpenhado": 50809090.09,
-    "totalLiquidado": 41103716.5,
-    "totalPago": 39684435.74,
-    "empenhos": 2397,
+    "totalEmpenhado": 52812828.95,
+    "totalLiquidado": 41337429.88,
+    "totalPago": 40486167.05,
+    "empenhos": 2401,
     "empenhadoPorNaturezaMes": {
       "319004": {
         "02": 49500.0,
@@ -84,7 +84,7 @@
         "09": 13760.0,
         "10": 16345.0,
         "11": 24975.0,
-        "12": 8120.0
+        "12": 8335.0
       },
       "339018": {
         "01": 12400.0,
@@ -166,7 +166,7 @@
         "09": 101421.22,
         "10": 602387.56,
         "11": 814294.05,
-        "12": 761642.72
+        "12": 767117.72
       },
       "339040": {
         "01": 32824.84,
@@ -262,7 +262,8 @@
         "02": 487392.88,
         "04": 1343442.85,
         "08": 978305.58,
-        "11": 2198000.0
+        "11": 2198000.0,
+        "12": 1998048.86
       },
       "449052": {
         "01": 3900.0,
@@ -277,6 +278,39 @@
       }
     },
     "lista": [
+      {
+        "data": "2026-12-15",
+        "empenho": "2214",
+        "natureza": "339039",
+        "fornecedor": "PRONTO AMBIENTAL COLETA E INCINERACAO LTDA",
+        "documento": "21.921.660/0002-66",
+        "empenhado": 3750.0,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "VALOR QUE SE EMPENHA REF. A PRESTAÇÃO DE SERVIÇOS DE COLETA, TRANSPORTE, TRATAMENTO E INCINERAÇÃO E DESTINAÇÃO FINAL DE RESIDUOS SOLIDOS DE SAUDE, GERADOS PELAS UNIDADES DE SAUDE."
+      },
+      {
+        "data": "2026-12-14",
+        "empenho": "2204",
+        "natureza": "339014",
+        "fornecedor": "[servidor]",
+        "documento": null,
+        "empenhado": 215.0,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "VALOR QUE SE EMPENHA REF. A DIARIA PARA DESLOCAMENTO A CAMPO GRANDE PARA LEVAR A SERVIDORA [servidor] PARA RECEBER UMA MOÇÃO DE AGRADECIMENTO POR SEUS 25 ANOS DE SERVIÇO PRESTADOS A JUSTIÇA ELITORAL"
+      },
+      {
+        "data": "2026-12-14",
+        "empenho": "2203",
+        "natureza": "339039",
+        "fornecedor": "33.047.066 ELIZEU DE SOUZA BARBOSA",
+        "documento": "33.047.066/0001-96",
+        "empenhado": 1725.0,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 001674/25 - Ano Mod.: 2025 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 5 - Mod. Formatada: 5 - Contratação de empresa para presta"
+      },
       {
         "data": "2026-12-14",
         "empenho": "2201",
@@ -884,6 +918,17 @@
       },
       {
         "data": "2026-12-08",
+        "empenho": "2206",
+        "natureza": "449051",
+        "fornecedor": "SOUZA DOS SANTOS CONSTRUTORA LTDA",
+        "documento": "44.445.224/0001-82",
+        "empenhado": 1998048.86,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "Pedido gerado a partir do resultado da Licitação: 000073/26 - Ano Mod.: 2026 - Modalidade: CONCORRÊNCIA ELETRÔNICA - Nº Mod.: 3 - Mod. Formatada: 3 - Contratação de empresa especializada, em regime de"
+      },
+      {
+        "data": "2026-12-08",
         "empenho": "2168",
         "natureza": "339030",
         "fornecedor": "CHURRASCARIA BONATTO LTDA",
@@ -966,8 +1011,8 @@
         "fornecedor": "PASEP - FUNCIONARIOS",
         "documento": "00.394.460/0066-97",
         "empenhado": 80000.0,
-        "liquidado": 52570.38,
-        "pago": 0.0,
+        "liquidado": 71070.28,
+        "pago": 18499.9,
         "descricao": "VALOR QUE SE EMPENHA REF. CONTRIBUIÇÃO  PARA O PIS/PASEP"
       },
       {
@@ -1219,8 +1264,8 @@
         "fornecedor": "VILSON FERREIRA DOS SANTOS",
         "documento": "15.179.300/0001-57",
         "empenhado": 23454.36,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 23454.36,
+        "pago": 23454.36,
         "descricao": "Pedido gerado a partir do resultado da Licitação: 004961/22 - Ano Mod.: 2022 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 55 - Mod. Formatada: 0055/22 - CONTRATAÇÃO DE EMPRESA PARA PRESTAÇÃO DE SERVIÇOS"
       },
       {
@@ -1230,8 +1275,8 @@
         "fornecedor": "JANAINA MALAQUIAS DA SILVA LTDA",
         "documento": "32.391.079/0001-15",
         "empenhado": 90526.45,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 90526.45,
+        "pago": 90526.45,
         "descricao": "Pedido gerado a partir do resultado da Licitação: 004961/22 - Ano Mod.: 2022 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 55 - Mod. Formatada: 0055/22 - CONTRATAÇÃO DE EMPRESA PARA PRESTAÇÃO DE SERVIÇOS"
       },
       {
@@ -1241,8 +1286,8 @@
         "fornecedor": "EDER CARLOS CHIARETI",
         "documento": "07.780.995/0001-08",
         "empenhado": 30620.4,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 30620.4,
+        "pago": 30620.4,
         "descricao": "Pedido gerado a partir do resultado da Licitação: 004961/22 - Ano Mod.: 2022 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 55 - Mod. Formatada: 0055/22 - CONTRATAÇÃO DE EMPRESA PARA PRESTAÇÃO DE SERVIÇOS"
       },
       {
@@ -3034,8 +3079,8 @@
         "fornecedor": "ROSE APARECIDA VIDAL LTDA",
         "documento": "33.249.948/0001-34",
         "empenhado": 2903.6,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 2903.6,
+        "pago": 2903.6,
         "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 002929/25 - Ano Mod.: 2025 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 36 - Mod. Formatada: 36 - Contratação de empresa para a pr"
       },
       {
@@ -3650,8 +3695,8 @@
         "fornecedor": "CONSTRUMAX CONSTRUCOES LTDA",
         "documento": "04.109.075/0001-66",
         "empenhado": 1699383.05,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 45906.5,
+        "pago": 45906.5,
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000071/26 - Ano Mod.: 2026 - Modalidade: CONCORRÊNCIA ELETRÔNICA - Nº Mod.: 2 - Mod. Formatada: 2 - Execução de obras de ampliação da Escola Municipal"
       },
       {
@@ -4288,8 +4333,8 @@
         "fornecedor": "INSS - PARTE EMPREGADOR",
         "documento": "29.979.036/0001-40",
         "empenhado": 200000.0,
-        "liquidado": 186283.46,
-        "pago": 0.0,
+        "liquidado": 186283.45,
+        "pago": 64407.43,
         "descricao": "VALOR QUE SE EMPENHA REF. A ESTIMATIVA INSS - PARTE EMPREGADOR"
       },
       {
@@ -4300,7 +4345,7 @@
         "documento": "29.979.036/0001-40",
         "empenhado": 95000.0,
         "liquidado": 69027.69,
-        "pago": 0.0,
+        "pago": 23093.18,
         "descricao": "VALOR QUE SE EMPENHA REF. A ESTIMATIVA INSS - PARTE EMPREGADOR"
       },
       {
@@ -4311,7 +4356,7 @@
         "documento": "29.979.036/0001-40",
         "empenhado": 37546.03,
         "liquidado": 37546.03,
-        "pago": 0.0,
+        "pago": 37546.03,
         "descricao": "VALOR QUE SE EMPENHA REF. A INSS - PARTE EMPREGADOR"
       },
       {
@@ -4322,7 +4367,7 @@
         "documento": "29.979.036/0001-40",
         "empenhado": 157000.0,
         "liquidado": 104786.55,
-        "pago": 0.0,
+        "pago": 12373.89,
         "descricao": "VALOR QUE SE EMPENHA REF. A ESTIMATIVA INSS - PARTE EMPREGADOR"
       },
       {
@@ -4333,7 +4378,7 @@
         "documento": "29.979.036/0001-40",
         "empenhado": 45000.0,
         "liquidado": 40045.63,
-        "pago": 0.0,
+        "pago": 20571.47,
         "descricao": "VALOR QUE SE EMPENHA REF. A INSS - PARTE EMPREGADOR"
       },
       {
@@ -6730,8 +6775,8 @@
         "fornecedor": "BANCO DO BRASIL SA",
         "documento": "***.***.***-**",
         "empenhado": 5000.0,
-        "liquidado": 4815.87,
-        "pago": 4815.87,
+        "liquidado": 4841.51,
+        "pago": 4841.51,
         "descricao": "VALOR QUE SE EMPENHA REF. A ESTIMATIVA TARIFAS"
       },
       {
@@ -6819,7 +6864,7 @@
         "documento": "29.979.036/0001-40",
         "empenhado": 16000.0,
         "liquidado": 15113.75,
-        "pago": 0.0,
+        "pago": 7728.78,
         "descricao": "VALOR QUE SE EMPENHA REF. A INSS - PARTE EMPREGADOR"
       },
       {
@@ -6830,7 +6875,7 @@
         "documento": "29.979.036/0001-40",
         "empenhado": 64751.86,
         "liquidado": 64751.86,
-        "pago": 0.0,
+        "pago": 64751.86,
         "descricao": "VALOR QUE SE EMPENHA REF. A INSS - PARTE EMPREGADOR"
       },
       {
@@ -6841,7 +6886,7 @@
         "documento": "29.979.036/0001-40",
         "empenhado": 23318.17,
         "liquidado": 23318.17,
-        "pago": 0.0,
+        "pago": 23318.17,
         "descricao": "VALOR QUE SE EMPENHA REF. A INSS - PARTE EMPREGADOR"
       },
       {
@@ -6907,7 +6952,7 @@
         "documento": "29.979.036/0001-40",
         "empenhado": 40539.39,
         "liquidado": 40539.39,
-        "pago": 0.0,
+        "pago": 40539.39,
         "descricao": "VALOR QUE SE EMPENHA REF. A INSS - PARTE EMPREGADOR"
       },
       {
@@ -6918,7 +6963,7 @@
         "documento": "29.979.036/0001-40",
         "empenhado": 110000.0,
         "liquidado": 102768.69,
-        "pago": 0.0,
+        "pago": 53287.77,
         "descricao": "VALOR QUE SE EMPENHA REF. A ESTIMATIVA INSS - PARTE EMPREGADOR"
       },
       {
@@ -9041,7 +9086,7 @@
         "documento": "29.979.036/0001-40",
         "empenhado": 96075.0,
         "liquidado": 92969.79,
-        "pago": 20633.74,
+        "pago": 72761.04,
         "descricao": "VALOR QUE SE EMPENHA REF. A INSS - PARTE EMPREGADOR"
       },
       {
@@ -10129,8 +10174,8 @@
         "fornecedor": "ANDREIA OLIVEIRA MARTINS",
         "documento": "***.***.***-**",
         "empenhado": 60000.0,
-        "liquidado": 41700.0,
-        "pago": 41700.0,
+        "liquidado": 52300.0,
+        "pago": 52300.0,
         "descricao": "VALOR QUE SE EMPENHA REF. A AUXILIO FINANCEIRO ESTUDANTIL"
       },
       {
@@ -11406,7 +11451,7 @@
         "documento": "29.979.036/0001-40",
         "empenhado": 65000.0,
         "liquidado": 55546.32,
-        "pago": 21392.97,
+        "pago": 44238.39,
         "descricao": "VALOR QUE SE EMPENHA REF. A INSS - PARTE EMPREGADOR"
       },
       {
@@ -11428,7 +11473,7 @@
         "documento": "29.979.036/0001-40",
         "empenhado": 30000.0,
         "liquidado": 26845.04,
-        "pago": 10889.45,
+        "pago": 21425.34,
         "descricao": "VALOR QUE SE EMPENHA REF. A ESTIMATIVA INSS - PARTE EMPREGADOR"
       },
       {
@@ -11439,7 +11484,7 @@
         "documento": "29.979.036/0001-40",
         "empenhado": 187000.0,
         "liquidado": 176723.44,
-        "pago": 92761.81,
+        "pago": 176723.44,
         "descricao": "VALOR QUE SE EMPENHA REF. A ESTIMATIVA INSS - PARTE EMPREGADOR"
       },
       {
@@ -11450,7 +11495,7 @@
         "documento": "29.979.036/0001-40",
         "empenhado": 64000.0,
         "liquidado": 57383.49,
-        "pago": 38693.44,
+        "pago": 57383.49,
         "descricao": "VALOR QUE SE EMPENHA REF. A INSS - PARTE EMPREGADOR"
       },
       {
@@ -13661,7 +13706,7 @@
         "documento": "29.979.036/0001-40",
         "empenhado": 43500.0,
         "liquidado": 39066.1,
-        "pago": 18155.2,
+        "pago": 29340.1,
         "descricao": "VALOR QUE SE EMPENHA REF. A ESTIMATIVA INSS - PARTE EMPREGADOR"
       },
       {
@@ -13672,7 +13717,7 @@
         "documento": "29.979.036/0001-40",
         "empenhado": 16500.0,
         "liquidado": 15035.5,
-        "pago": 9752.94,
+        "pago": 15035.5,
         "descricao": "VALOR QUE SE EMPENHA REF. A ESTIMATIVA INSS - PARTE EMPREGADOR"
       },
       {
@@ -13683,7 +13728,7 @@
         "documento": "29.979.036/0001-40",
         "empenhado": 20000.0,
         "liquidado": 17968.88,
-        "pago": 7780.18,
+        "pago": 12665.78,
         "descricao": "VALOR QUE SE EMPENHA REF. A ESTIMATIVA INSS - PARTE EMPREGADOR"
       },
       {
@@ -21185,7 +21230,7 @@
         "documento": "36.367.034/0001-66",
         "empenhado": 94508.6,
         "liquidado": 85057.65,
-        "pago": 75606.8,
+        "pago": 85057.65,
         "descricao": "Pedido gerado a partir do resultado da Licitação: 005622/22 - Ano Mod.: 2022 - Modalidade: INEXIGIBILIDADE DE LICITAÇÃO - Nº Mod.: 22 - Mod. Formatada: 0022/22 - CONTRATAÇÃO DE EMPRESA ESPECIALIZADA E"
       },
       {
@@ -21800,8 +21845,8 @@
         "fornecedor": "L.V. RODRIGUES",
         "documento": "40.487.627/0001-33",
         "empenhado": 111743.3,
-        "liquidado": 67045.98,
-        "pago": 67045.98,
+        "liquidado": 78220.31,
+        "pago": 78220.31,
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000696/25 - Ano Mod.: 2025 - Modalidade: INEXIGIBILIDADE DE LICITAÇÃO - Nº Mod.: 10 - Mod. Formatada: 10 - CONTRATAÇÃO DE EMPRESA ESPECIALIZADA EM ASS"
       },
       {
@@ -22813,7 +22858,7 @@
         "documento": "29.979.036/0001-40",
         "empenhado": 20500.0,
         "liquidado": 11158.17,
-        "pago": 8308.68,
+        "pago": 9744.43,
         "descricao": "VALOR QUE SE EMPENHA REF. A ESTIMATIVA INSS-PARTE EMPREGADOR."
       },
       {
@@ -26618,8 +26663,8 @@
         "fornecedor": "BANCO BRADESCO S. A.",
         "documento": "60.746.948/3990-23",
         "empenhado": 8000.0,
-        "liquidado": 1141.67,
-        "pago": 1141.67,
+        "liquidado": 1143.88,
+        "pago": 1143.88,
         "descricao": "VALOR QUE SE EMPENHA REF. ESTIMATIVA DE TARIFA BANCÁRIA."
       },
       {
@@ -28895,7 +28940,7 @@
   "outrasEntidadesExecutivo": {
     "2": {
       "nome": "FUNDO MUN DE SAÚDE DE ALCINÓPOLIS-MS",
-      "empenhos": 1768,
+      "empenhos": 1766,
       "empenhadoPorNaturezaMes": {
         "319011": {
           "01": 4681700.0,
@@ -28974,7 +29019,7 @@
           "09": 2447.88,
           "10": 2447.88,
           "11": 6447.88,
-          "12": 4000.0
+          "12": 5500.0
         },
         "339039": {
           "01": 810396.27,
@@ -28988,7 +29033,7 @@
           "09": 387064.08,
           "10": 536165.44,
           "11": 312827.74,
-          "12": 347358.39
+          "12": 360358.39
         },
         "339040": {
           "01": 5004.44,
@@ -29022,7 +29067,7 @@
           "09": 20453.15,
           "10": 12105.0,
           "11": 17831.0,
-          "12": 34527.3
+          "12": 21559.3
         },
         "339091": {
           "08": 22287.76,
@@ -29037,7 +29082,7 @@
           "08": 8105.0,
           "10": 89053.55,
           "11": -38.7,
-          "12": 50945.83
+          "12": 51893.71
         },
         "339093": {
           "01": 3538.27,
@@ -29070,7 +29115,7 @@
     },
     "3": {
       "nome": "FUNDO MUN DE ASSISTÊNCIA SOCIAL",
-      "empenhos": 1043,
+      "empenhos": 1044,
       "empenhadoPorNaturezaMes": {
         "319011": {
           "01": 951421.31,
@@ -29151,7 +29196,7 @@
           "09": 5500.0,
           "10": 3728.38,
           "11": 6024.4,
-          "12": 7924.4
+          "12": 10024.4
         },
         "339039": {
           "01": 125162.31,

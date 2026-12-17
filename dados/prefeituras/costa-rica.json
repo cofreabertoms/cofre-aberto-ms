@@ -1,7 +1,7 @@
 {
   "cidade": "Costa Rica",
   "ibge": "5003256",
-  "ultimaAtualizacao": "2026-12-16T01:04:54",
+  "ultimaAtualizacao": "2026-12-16T21:31:12",
   "sistema": "Fiorilli SCPI",
   "fonte": "Portal de transparência da prefeitura (Fiorilli, pmcostarica.rcmsuporte.com.br:8079) — Dados Abertos (VersaoJson) — 2026-12-16",
   "portalOficial": "https://www.costarica.ms.gov.br/",
@@ -10,10 +10,10 @@
     "PREFEITURA MUNICIPAL DE COSTA RICA"
   ],
   "despesas": {
-    "totalEmpenhado": 110331591.23,
-    "totalLiquidado": 100179863.76,
-    "totalPago": 100178821.42,
-    "empenhos": 8335,
+    "totalEmpenhado": 110511666.5,
+    "totalLiquidado": 100937725.35,
+    "totalPago": 100930024.32,
+    "empenhos": 8352,
     "empenhadoPorNaturezaMes": {
       "319011": {
         "01": 1486920.5,
@@ -41,7 +41,7 @@
         "09": 341789.58,
         "10": 333572.34,
         "11": 331127.86,
-        "12": 345530.7
+        "12": 495930.47
       },
       "319113": {
         "01": 128887.83,
@@ -82,7 +82,7 @@
         "09": 938526.81,
         "10": 161156.81,
         "11": 1071807.34,
-        "12": 1017307.76
+        "12": 1035307.76
       },
       "335043": {
         "06": 7500.0,
@@ -117,7 +117,7 @@
         "09": 81107.24,
         "10": 69553.1,
         "11": 105600.16,
-        "12": 34640.76
+        "12": 41299.45
       },
       "339030": {
         "01": 303553.6,
@@ -131,7 +131,7 @@
         "09": 1009452.76,
         "10": 1309640.55,
         "11": 1710321.37,
-        "12": 663651.67
+        "12": 663663.42
       },
       "339032": {
         "01": 663905.53,
@@ -196,7 +196,7 @@
         "09": 3250224.92,
         "10": 1251344.65,
         "11": 877191.87,
-        "12": 497670.09
+        "12": 502675.15
       },
       "339040": {
         "01": 453160.0,
@@ -322,13 +322,200 @@
     "lista": [
       {
         "data": "2026-12-15",
+        "empenho": "8080",
+        "natureza": "335041",
+        "fornecedor": "ASSOCIACAO COR E VOZ COSTA RICA",
+        "documento": "07.683.768/0001-56",
+        "empenhado": 18000.0,
+        "liquidado": 18000.0,
+        "pago": 18000.0,
+        "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM REPASSE FINANCEIRO, CONFORME O TERMO DE FOMENTO N. 417/2026 (EMENDA PARLAMENTAR)"
+      },
+      {
+        "data": "2026-12-15",
+        "empenho": "8079",
+        "natureza": "319013",
+        "fornecedor": "INSTITUTO NACIONAL DO SEGURO SOCIAL",
+        "documento": "29.979.036/0001-40",
+        "empenhado": 572.86,
+        "liquidado": 572.86,
+        "pago": 572.86,
+        "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM PARTE PATRONAL CONTRIBUICAO AO INSS, REFERENTE 13° SALARIOS DOS SERVIDORES, NO ANO DE 2026. ENSINO FUNDAMENTAL."
+      },
+      {
+        "data": "2026-12-15",
+        "empenho": "8078",
+        "natureza": "319013",
+        "fornecedor": "INSTITUTO NACIONAL DO SEGURO SOCIAL",
+        "documento": "29.979.036/0001-40",
+        "empenhado": 3430.31,
+        "liquidado": 3430.31,
+        "pago": 3430.31,
+        "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM PARTE PATRONAL CONTRIBUICAO AO INSS, REFERENTE 13° SALARIOS DOS SERVIDORES, NO ANO DE 2026. CRECHE"
+      },
+      {
+        "data": "2026-12-15",
+        "empenho": "8077",
+        "natureza": "319013",
+        "fornecedor": "INSTITUTO NACIONAL DO SEGURO SOCIAL",
+        "documento": "29.979.036/0001-40",
+        "empenhado": 3739.19,
+        "liquidado": 3739.19,
+        "pago": 3739.19,
+        "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM CONTRIBUICAO AO INSS, REFERENTE 13° SALARIOS DOS SERVIDORES, NO ANO DE 2026."
+      },
+      {
+        "data": "2026-12-15",
+        "empenho": "8076",
+        "natureza": "319013",
+        "fornecedor": "INSTITUTO NACIONAL DO SEGURO SOCIAL",
+        "documento": "29.979.036/0001-40",
+        "empenhado": 142657.41,
+        "liquidado": 142657.41,
+        "pago": 142657.41,
+        "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM PARTE PATRONAL CONTRIBUICAO AO INSS, REFERENTE 13° SALARIOS DOS SERVIDORES, NO ANO DE 2026."
+      },
+      {
+        "data": "2026-12-15",
+        "empenho": "8075",
+        "natureza": "339030",
+        "fornecedor": "MINISTERIO DA FAZENDA",
+        "documento": "38.061.495/0001-31",
+        "empenhado": 11.75,
+        "liquidado": 11.75,
+        "pago": 11.75,
+        "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM CONTRIBUICAO AO PASEP (CFM)"
+      },
+      {
+        "data": "2026-12-15",
+        "empenho": "8074",
+        "natureza": "339039",
+        "fornecedor": "DIARIO SERVICOS DE INTERMEDIACAO EM PUBLICACOES LT",
+        "documento": "10.867.871/0001-60",
+        "empenhado": 4312.94,
+        "liquidado": 4312.94,
+        "pago": 4312.94,
+        "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM REFERENTE AO PAGAMENTO DO BOLETO PARA O DIÁRIO DA UNIÃO."
+      },
+      {
+        "data": "2026-12-15",
+        "empenho": "8073",
+        "natureza": "339039",
+        "fornecedor": "AGENCIA EST DE IMPR OFICIAL DE MS",
+        "documento": "03.501.558/0001-49",
+        "empenhado": 692.12,
+        "liquidado": 692.12,
+        "pago": 692.12,
+        "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM REFERENTE AO PAGAMENTO DO BOLETO PARA O DIÁRIO DO ESTADO DO MATO GROSSO DO SUL."
+      },
+      {
+        "data": "2026-12-15",
+        "empenho": "8072",
+        "natureza": "339014",
+        "fornecedor": "CLEVERSON ALVES DOS SANTOS",
+        "documento": "***.***.***-**",
+        "empenhado": 1007.46,
+        "liquidado": 1007.46,
+        "pago": 0.0,
+        "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM 01 DIARIA PARTICIPAR DE REUNIÃO NA SEDE DA ASSOMASUL, COM O GOVERNADOR DO ESTADO EDUARDO RIEDEL, PARA TRATAR DE MEDIDAS DE APOIO AOS MUNICÍPIOS ATINGIDOS"
+      },
+      {
+        "data": "2026-12-15",
+        "empenho": "8071",
+        "natureza": "339014",
+        "fornecedor": "[servidor]",
+        "documento": null,
+        "empenhado": 376.09,
+        "liquidado": 376.09,
+        "pago": 0.0,
+        "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM 01 DIARIA A SERVIDORA [servidor] NA CAMARA MUNICIPAL DE VERADORES DE CAMPO GRANDE -MS, ONDE RECEBERA UMA MOÇÃO DE CONGRATULAÇÕES EM RE"
+      },
+      {
+        "data": "2026-12-15",
+        "empenho": "8070",
+        "natureza": "339014",
+        "fornecedor": "[servidor]",
+        "documento": null,
+        "empenhado": 1003.72,
+        "liquidado": 1003.72,
+        "pago": 0.0,
+        "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM 02 DIARIAS PARA PARTICIPAR DO 1º SEMINARIO ESTADUAL DE BOAS PRATICAS DO PROGRAMA MS ALFABETIZA E PREMIAÇÃO DA ESCOLA DESTAQUE DO ESTADO DE MATO GROSSO DO"
+      },
+      {
+        "data": "2026-12-15",
+        "empenho": "8069",
+        "natureza": "339014",
+        "fornecedor": "[servidor]",
+        "documento": null,
+        "empenhado": 1003.72,
+        "liquidado": 1003.72,
+        "pago": 0.0,
+        "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM 02 DIARIAS PARA PARTICIPAR DO 1º SEMINARIO ESTADUAL DE BOAS PRATICAS DO PROGRAMA MS ALFABETIZA E PREMIAÇÃO DA ESCOLA DESTAQUE DO ESTADO DE MATO GROSSO DO"
+      },
+      {
+        "data": "2026-12-15",
+        "empenho": "8068",
+        "natureza": "339014",
+        "fornecedor": "[servidor]",
+        "documento": null,
+        "empenhado": 1003.72,
+        "liquidado": 1003.72,
+        "pago": 0.0,
+        "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM 02 DIARIAS PARA PARTICIPAR DO 1º SEMINARIO ESTADUAL DE BOAS PRATICAS DO PROGRAMA MS ALFABETIZA E PREMIAÇÃO DA ESCOLA DESTAQUE DO ESTADO DE MATO GROSSO DO"
+      },
+      {
+        "data": "2026-12-15",
+        "empenho": "8067",
+        "natureza": "339014",
+        "fornecedor": "[servidor]",
+        "documento": null,
+        "empenhado": 501.86,
+        "liquidado": 501.86,
+        "pago": 0.0,
+        "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM 01 DIARIA PARA PARTICIPAR E RECEBER O PREMIO BAND CIDADES ESCELENTES, NA ATEGORIA EDUCAÇÃO NA CIDADE DE CAMPO GRANDE - MS."
+      },
+      {
+        "data": "2026-12-15",
+        "empenho": "8066",
+        "natureza": "339014",
+        "fornecedor": "[servidor]",
+        "documento": null,
+        "empenhado": 501.86,
+        "liquidado": 501.86,
+        "pago": 0.0,
+        "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM 01 DIARIA PARA CAMPO GRANDE-MS PARA BUSCAR LEMBRANCINHAS DA FORMATURA DOS ALUNOS DAS ESCOLAS DAS REDES MUNICIPAIS DE ENSINO DO MINICIPIO DE COSTA RICA -"
+      },
+      {
+        "data": "2026-12-15",
+        "empenho": "8065",
+        "natureza": "339014",
+        "fornecedor": "[servidor]",
+        "documento": null,
+        "empenhado": 758.4,
+        "liquidado": 758.4,
+        "pago": 0.0,
+        "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM 01 DIARIA PARA PARTICIPAR E RECEBER O PREMIO BAND CIDADES ESCELENTES, NA ATEGORIA EDUCAÇÃO NA CIDADE DE CAMPO GRANDE - MS."
+      },
+      {
+        "data": "2026-12-15",
+        "empenho": "8064",
+        "natureza": "339014",
+        "fornecedor": "[servidor]",
+        "documento": null,
+        "empenhado": 501.86,
+        "liquidado": 501.86,
+        "pago": 0.0,
+        "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM 01 DIÁRIA AO SERVIDOR [servidor], OCUPANTE DO CARGO DE ENGENHEIRO CIVIL, LOTEADO NA SECRETARIA DE OBRAS PÚBLICAS, PARA DESLOCAMENTO A CIDADE DE"
+      },
+      {
+        "data": "2026-12-15",
         "empenho": "8063",
         "natureza": "319113",
         "fornecedor": "SERVICO DE PREVIDENCIA MUNICIPAL DE COSTA RICA MS",
         "documento": "37.541.885/0001-46",
         "empenhado": 8749.64,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 8749.64,
+        "pago": 8749.64,
         "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM CONTRIBUICAO SPM PARTE PATRONAL DECIMO TERCEIRO SALARIO. REFERENTE ANO 2026."
       },
       {
@@ -349,8 +536,8 @@
         "fornecedor": "JOAO MIGUEL SILVA CARVALHO",
         "documento": "***.***.***-**",
         "empenhado": 150.0,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 150.0,
+        "pago": 150.0,
         "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM MENSALIDADE DOS INTEGRANTES DA BANDA MUNICIPAL LAERTE SOUZA DA COSTA, REFERENTE AOS MESES DE NOVEMBRO E DEZEMBRO NO EXERCÍCIO DE 2026. CONFORME DECRETO N"
       },
       {
@@ -382,8 +569,8 @@
         "fornecedor": "ARTHUR ALVES NUNES",
         "documento": "***.***.***-**",
         "empenhado": 150.0,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 150.0,
+        "pago": 150.0,
         "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM MENSALIDADE DOS INTEGRANTES DA BANDA MUNICIPAL LAERTE SOUZA DA COSTA, REFERENTE AOS MESES DE NOVEMBRO E DEZEMBRO NO EXERCÍCIO DE 2026. CONFORME DECRETO N"
       },
       {
@@ -393,8 +580,8 @@
         "fornecedor": "HUMBERTO CESAR OLIVEIRA LIMA",
         "documento": "***.***.***-**",
         "empenhado": 150.0,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 150.0,
+        "pago": 150.0,
         "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM MENSALIDADE DOS INTEGRANTES DA BANDA MUNICIPAL LAERTE SOUZA DA COSTA, REFERENTE AOS MESES DE NOVEMBRO E DEZEMBRO NO EXERCÍCIO DE 2026. CONFORME DECRETO N"
       },
       {
@@ -404,8 +591,8 @@
         "fornecedor": "THAYNA  VITORIA DE SOUZA ALVES",
         "documento": "***.***.***-**",
         "empenhado": 150.0,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 150.0,
+        "pago": 150.0,
         "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM MENSALIDADE DOS INTEGRANTES DA BANDA MUNICIPAL LAERTE SOUZA DA COSTA, REFERENTE AOS MESES DE NOVEMBRO E DEZEMBRO NO EXERCÍCIO DE 2026. CONFORME DECRETO N"
       },
       {
@@ -415,8 +602,8 @@
         "fornecedor": "JOENDER APARECIDO ARAUJO DOS SANTOS",
         "documento": "***.***.***-**",
         "empenhado": 150.0,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 150.0,
+        "pago": 150.0,
         "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM MENSALIDADE DOS INTEGRANTES DA BANDA MUNICIPAL LAERTE SOUZA DA COSTA, REFERENTE AOS MESES DE NOVEMBRO E DEZEMBRO NO EXERCÍCIO DE 2026. CONFORME DECRETO N"
       },
       {
@@ -426,8 +613,8 @@
         "fornecedor": "ANTONIO HENRIQUE CLAUS COSTA",
         "documento": "***.***.***-**",
         "empenhado": 150.0,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 150.0,
+        "pago": 150.0,
         "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM MENSALIDADE DOS INTEGRANTES DA BANDA MUNICIPAL LAERTE SOUZA DA COSTA, REFERENTE AOS MESES DE NOVEMBRO E DEZEMBRO NO EXERCÍCIO DE 2026. CONFORME DECRETO N"
       },
       {
@@ -448,8 +635,8 @@
         "fornecedor": "SERVICO DE PREVIDENCIA MUNICIPAL DE COSTA RICA MS",
         "documento": "37.541.885/0001-46",
         "empenhado": 8.19,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 8.19,
+        "pago": 8.19,
         "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM DIFERENCA CONTRIBUICAO SPM PARTE PATRONAL DECIMO TERCEIRO SALARIO DOS SERVIDORES, REFERENTE ANO 2026."
       },
       {
@@ -459,8 +646,8 @@
         "fornecedor": "SERVICO DE PREVIDENCIA MUNICIPAL DE COSTA RICA MS",
         "documento": "37.541.885/0001-46",
         "empenhado": 2497.23,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 2497.23,
+        "pago": 2497.23,
         "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM PARTE PATRONAL DO SPM, (ANA PAULA GARCIA LOPES) REFERENTE AO DÉCIMO TERCEIRO SALÁRIO DE 2026 CONFORME A LEI COMPLEMENTAR N.133 DE 21 DE OUTUBRO DE 2025."
       },
       {
@@ -470,8 +657,8 @@
         "fornecedor": "SERVICO DE PREVIDENCIA MUNICIPAL DE COSTA RICA MS",
         "documento": "37.541.885/0001-46",
         "empenhado": 1542.34,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 1542.34,
+        "pago": 1542.34,
         "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM PARTE PATRONAL DO SPM, (EUNICE DA SILVA ROSA) REFERENTE DÉCIMO TERCEIRO SALÁRIO DE 2026CONFORME A LEI COMPLEMENTAR N.133 DE 21 DE OUTUBRO DE 2025."
       },
       {
@@ -481,8 +668,8 @@
         "fornecedor": "SERVICO DE PREVIDENCIA MUNICIPAL DE COSTA RICA MS",
         "documento": "37.541.885/0001-46",
         "empenhado": 1220.71,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 1220.71,
+        "pago": 1220.71,
         "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM PARTE PATRONAL DO SPM, (LILIANE DE CAMPOS) REFERENTE AO DÉCIMO TERCEIRO SALÁRIODE 2026 CONFORME A LEI COMPLEMENTAR N.133 DE 21 DE OUTUBRO DE 2025."
       },
       {
@@ -492,8 +679,8 @@
         "fornecedor": "SERVICO DE PREVIDENCIA MUNICIPAL DE COSTA RICA MS",
         "documento": "37.541.885/0001-46",
         "empenhado": 728.38,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 728.38,
+        "pago": 728.38,
         "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM PARTE PATRONAL DO SPM, (SANDRA REGINA M. MORAES) REFERENTE AO DÉCIMO TERCEIRO SALÁRIO DE 2026 CONFORME A LEI COMPLEMENTAR N.133 DE 21 DE OUTUBRO DE 2025."
       },
       {
@@ -503,8 +690,8 @@
         "fornecedor": "DIARIO SERVICOS DE INTERMEDIACAO EM PUBLICACOES LT",
         "documento": "10.867.871/0001-60",
         "empenhado": 1624.57,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 1624.57,
+        "pago": 1624.57,
         "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM PUBLICAÇÃO DE MATÉRIA NO DIÁRIO OFICIAL DA UNIÃO"
       },
       {
@@ -514,8 +701,8 @@
         "fornecedor": "AGENCIA EST DE IMPR OFICIAL DE MS",
         "documento": "03.501.558/0001-49",
         "empenhado": 188.76,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 188.76,
+        "pago": 188.76,
         "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM PUBLICAÇÃO DE MATÉRIA NO DIÁRIO OFICIAL DO ESTADO"
       },
       {
@@ -591,8 +778,8 @@
         "fornecedor": "APM ASS DE PAIS E MESTRE DO CEI. SONHO DA VOVO",
         "documento": "37.120.432/0001-46",
         "empenhado": 20000.0,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 20000.0,
+        "pago": 20000.0,
         "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM REPASSE FINANCEIROP CONFORME O TERMO DE FOMENTO N. 414/2026"
       },
       {
@@ -1462,7 +1649,7 @@
         "empenhado": 4413.7,
         "liquidado": 0.0,
         "pago": 0.0,
-        "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM AUXILIAR DE MECANICO II,PARA ATENDER A SECRETARIA MUNICIPAL DE EDUCAÇÃO REFERENTE A,PROPORCIONAL DE DÉCIMO TERCEIRO E O MÊS DE DEZEMBRO/2026."
+        "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM AUXILIAR DE MECANICO II,PARA ATENDER A SECRETARIA MUNICIPAL DE EDUCAÇÃO REFERENTE AO MÊS DE DEZEMBRO/2026."
       },
       {
         "data": "2026-12-11",
@@ -2516,8 +2703,8 @@
         "fornecedor": "SH INFORMATICA LTDA",
         "documento": "06.048.539/0001-05",
         "empenhado": 1500.0,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 1268.72,
+        "pago": 1268.72,
         "descricao": "Pedido gerado a partir do resultado da Licitação: 002039/22 - Ano Mod.: 2022 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 154 - Mod. Formatada: 154 - Contratação de pessoa jurídica para prestação de ser"
       },
       {
@@ -3616,8 +3803,8 @@
         "fornecedor": "MEM PRODUTOS E VARIEDADES LTDA",
         "documento": "36.208.680/0001-80",
         "empenhado": 59901.3,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 59901.3,
+        "pago": 59901.3,
         "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 002497/25 - Ano Mod.: 2025 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 73 - Mod. Formatada: 73 - Registro de Preços para futura e"
       },
       {
@@ -3627,8 +3814,8 @@
         "fornecedor": "SERVICO MUNICIPAL DE AGUA E ESGOTO",
         "documento": "00.202.770/0001-17",
         "empenhado": 25212.14,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 25212.14,
+        "pago": 25212.14,
         "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM TARIFAS DE ÁGUA"
       },
       {
@@ -3638,8 +3825,8 @@
         "fornecedor": "SERVICO MUNICIPAL DE AGUA E ESGOTO",
         "documento": "00.202.770/0001-17",
         "empenhado": 6249.88,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 6249.88,
+        "pago": 6249.88,
         "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM TARIFAS DE ÁGUA"
       },
       {
@@ -3649,8 +3836,8 @@
         "fornecedor": "SERVICO MUNICIPAL DE AGUA E ESGOTO",
         "documento": "00.202.770/0001-17",
         "empenhado": 3385.93,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 3385.93,
+        "pago": 3385.93,
         "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM TARIFAS DE ÁGUA"
       },
       {
@@ -4034,8 +4221,8 @@
         "fornecedor": "GRAFICA E EDITORA POSIGRAF LTDA",
         "documento": "75.104.422/0008-82",
         "empenhado": 26800.83,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 26800.83,
+        "pago": 26800.83,
         "descricao": "Pedido gerado a partir do resultado da Licitação: 002524/25 - Ano Mod.: 2025 - Modalidade: INEXIGIBILIDADE - Nº Mod.: 31 - Mod. Formatada: 31 - Contratação de Empresa para Fornecimento do Sistema de A"
       },
       {
@@ -4045,8 +4232,8 @@
         "fornecedor": "MEM PRODUTOS E VARIEDADES LTDA",
         "documento": "36.208.680/0001-80",
         "empenhado": 58548.69,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 58548.69,
+        "pago": 58548.69,
         "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 002497/25 - Ano Mod.: 2025 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 73 - Mod. Formatada: 73 - Registro de Preços para futura e"
       },
       {
@@ -4056,8 +4243,8 @@
         "fornecedor": "MEM PRODUTOS E VARIEDADES LTDA",
         "documento": "36.208.680/0001-80",
         "empenhado": 22801.14,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 22801.14,
+        "pago": 22801.14,
         "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 002497/25 - Ano Mod.: 2025 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 73 - Mod. Formatada: 73 - Registro de Preços para futura e"
       },
       {
@@ -4166,8 +4353,8 @@
         "fornecedor": "A R S MATERIAIS PARA CONSTRUCAO LTDA",
         "documento": "11.673.931/0001-77",
         "empenhado": 115720.77,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 115720.77,
+        "pago": 115720.77,
         "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 002519/25 - Ano Mod.: 2025 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 78 - Mod. Formatada: 78 - Registro de preço visando a futu"
       },
       {
@@ -4529,8 +4716,8 @@
         "fornecedor": "HENRI SMITH PEREIRA DA SILVA",
         "documento": "***.***.***-**",
         "empenhado": 150.0,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 150.0,
+        "pago": 150.0,
         "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM  MENSALIDADE DOS INTEGRANTES DA BANDA MUNICIPAL LAERTE SOUZA DA COSTA, REFERENTE AOS MESES DE NOVEMBRO E DEZEMBRO DE 2026,NO EXERCÍCIO DE 2026. CONFORME"
       },
       {
@@ -4540,8 +4727,8 @@
         "fornecedor": "IGOR BARBOSA DE ALMEIDA",
         "documento": "***.***.***-**",
         "empenhado": 150.0,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 150.0,
+        "pago": 150.0,
         "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM  MENSALIDADE DOS INTEGRANTES DA BANDA MUNICIPAL LAERTE SOUZA DA COSTA, REFERENTE AOS MESES DE NOVEMBRO E DEZEMBRO DE 2026,NO EXERCÍCIO DE 2026. CONFORME"
       },
       {
@@ -4551,8 +4738,8 @@
         "fornecedor": "INGRIDI VITORIA SILVA SANTOS",
         "documento": "***.***.***-**",
         "empenhado": 150.0,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 150.0,
+        "pago": 150.0,
         "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM  MENSALIDADE DOS INTEGRANTES DA BANDA MUNICIPAL LAERTE SOUZA DA COSTA, REFERENTE AOS MESES DE NOVEMBRO E DEZEMBRO DE 2026,NO EXERCÍCIO DE 2026. CONFORME"
       },
       {
@@ -4562,8 +4749,8 @@
         "fornecedor": "ISABELA LEANDRA FERREIRA",
         "documento": "***.***.***-**",
         "empenhado": 150.0,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 150.0,
+        "pago": 150.0,
         "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM MENSALIDADE DOS INTEGRANTES DA BANDA MUNICIPAL LAERTE SOUZA DA COSTA, REFERENTE AOS MESES DE NOVEMBRO E DEZEMBRO NO EXERCÍCIO DE 2026. CONFORME DECRETO N"
       },
       {
@@ -4573,8 +4760,8 @@
         "fornecedor": "ISABELLY SOPHIA DOS SANTOS MENDONÇA",
         "documento": "***.***.***-**",
         "empenhado": 150.0,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 150.0,
+        "pago": 150.0,
         "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM  MENSALIDADE DOS INTEGRANTES DA BANDA MUNICIPAL LAERTE SOUZA DA COSTA, REFERENTE AOS MESES DE NOVEMBRO E DEZEMBRO DE 2026,NO EXERCÍCIO DE 2026. CONFORME"
       },
       {
@@ -4584,8 +4771,8 @@
         "fornecedor": "ISABELLA SANTOS KEENER",
         "documento": "***.***.***-**",
         "empenhado": 150.0,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 150.0,
+        "pago": 150.0,
         "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM MENSALIDADE DOS INTEGRANTES DA BANDA MUNICIPAL LAERTE SOUZA DA COSTA, REFERENTE AOS MESES DE NOVEMBRO E DEZEMBRO NO EXERCÍCIO DE 2026. CONFORME DECRETO N"
       },
       {
@@ -4595,8 +4782,8 @@
         "fornecedor": "JEAN BERNARDO DA SILVA VALENTE",
         "documento": "***.***.***-**",
         "empenhado": 150.0,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 150.0,
+        "pago": 150.0,
         "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM  MENSALIDADE DOS INTEGRANTES DA BANDA MUNICIPAL LAERTE SOUZA DA COSTA, REFERENTE AOS MESES DE NOVEMBRO E DEZEMBRO DE 2026,NO EXERCÍCIO DE 2026. CONFORME"
       },
       {
@@ -4606,8 +4793,8 @@
         "fornecedor": "JAMILY MIKAELE VILAR DE MOURA",
         "documento": "***.***.***-**",
         "empenhado": 150.0,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 150.0,
+        "pago": 150.0,
         "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM MENSALIDADE DOS INTEGRANTES DA BANDA MUNICIPAL LAERTE SOUZA DA COSTA, REFERENTE AOS MESES DE NOVEMBRO E DEZEMBRO NO EXERCÍCIO DE 2026. CONFORME DECRETO N"
       },
       {
@@ -4617,8 +4804,8 @@
         "fornecedor": "JHON ENDEW RODRIGUES DE SOUZA",
         "documento": "***.***.***-**",
         "empenhado": 150.0,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 150.0,
+        "pago": 150.0,
         "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM MENSALIDADE DOS INTEGRANTES DA BANDA MUNICIPAL LAERTE SOUZA DA COSTA, REFERENTE AOS MESES DE NOVEMBRO E DEZEMBRO NO EXERCÍCIO DE 2026. CONFORME DECRETO N"
       },
       {
@@ -4628,8 +4815,8 @@
         "fornecedor": "LORRANE VITORIA ROSA MENDES",
         "documento": "***.***.***-**",
         "empenhado": 150.0,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 150.0,
+        "pago": 150.0,
         "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM  MENSALIDADE DOS INTEGRANTES DA BANDA MUNICIPAL LAERTE SOUZA DA COSTA, REFERENTE AOS MESES DE NOVEMBRO E DEZEMBRO DE 2026,NO EXERCÍCIO DE 2026. CONFORME"
       },
       {
@@ -4639,8 +4826,8 @@
         "fornecedor": "KAYNAN VITOR DA SILVA OLIVEIRA",
         "documento": "***.***.***-**",
         "empenhado": 150.0,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 150.0,
+        "pago": 150.0,
         "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM MENSALIDADE DOS INTEGRANTES DA BANDA MUNICIPAL LAERTE SOUZA DA COSTA, REFERENTE AOS MESES DE NOVEMBRO E DEZEMBRO NO EXERCÍCIO DE 2026. CONFORME DECRETO N"
       },
       {
@@ -4650,8 +4837,8 @@
         "fornecedor": "LUCAS FAUSTINO DE ASSIS",
         "documento": "***.***.***-**",
         "empenhado": 150.0,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 150.0,
+        "pago": 150.0,
         "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM  MENSALIDADE DOS INTEGRANTES DA BANDA MUNICIPAL LAERTE SOUZA DA COSTA, REFERENTE AOS MESES DE NOVEMBRO E DEZEMBRO DE 2026,NO EXERCÍCIO DE 2026. CONFORME"
       },
       {
@@ -4661,8 +4848,8 @@
         "fornecedor": "NOAH SANTOS KEENER",
         "documento": "***.***.***-**",
         "empenhado": 150.0,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 150.0,
+        "pago": 150.0,
         "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM MENSALIDADE DOS INTEGRANTES DA BANDA MUNICIPAL LAERTE SOUZA DA COSTA, REFERENTE AOS MESES DE NOVEMBRO E DEZEMBRO NO EXERCÍCIO DE 2026. CONFORME DECRETO N"
       },
       {
@@ -4672,8 +4859,8 @@
         "fornecedor": "ARTHUR  FREITAS REIS",
         "documento": "***.***.***-**",
         "empenhado": 150.0,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 150.0,
+        "pago": 150.0,
         "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM  MENSALIDADE DOS INTEGRANTES DA BANDA MUNICIPAL LAERTE SOUZA DA COSTA, REFERENTE AOS MESES DE NOVEMBRO E DEZEMBRO DE 2026,NO EXERCÍCIO DE 2026. CONFORME"
       },
       {
@@ -4683,8 +4870,8 @@
         "fornecedor": "MARIA YASMIM VILAR DE MOURA",
         "documento": "***.***.***-**",
         "empenhado": 150.0,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 150.0,
+        "pago": 150.0,
         "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM MENSALIDADE DOS INTEGRANTES DA BANDA MUNICIPAL LAERTE SOUZA DA COSTA, REFERENTE AOS MESES DE NOVEMBRO E DEZEMBRO NO EXERCÍCIO DE 2026. CONFORME DECRETO N"
       },
       {
@@ -4694,8 +4881,8 @@
         "fornecedor": "MURILO FAUSTINO DE ALMEIDA",
         "documento": "***.***.***-**",
         "empenhado": 150.0,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 150.0,
+        "pago": 150.0,
         "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM MENSALIDADE DOS INTEGRANTES DA BANDA MUNICIPAL LAERTE SOUZA DA COSTA, REFERENTE AOS MESES DE NOVEMBRO E DEZEMBRO NO EXERCÍCIO DE 2026. CONFORME DECRETO N"
       },
       {
@@ -4705,8 +4892,8 @@
         "fornecedor": "RAQUEL LIZ CAMARGO NOGUEIRA",
         "documento": "***.***.***-**",
         "empenhado": 150.0,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 150.0,
+        "pago": 150.0,
         "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM MENSALIDADE DOS INTEGRANTES DA BANDA MUNICIPAL LAERTE SOUZA DA COSTA, REFERENTE AOS MESES DE NOVEMBRO E DEZEMBRO NO EXERCÍCIO DE 2026. CONFORME DECRETO N"
       },
       {
@@ -4716,8 +4903,8 @@
         "fornecedor": "RHAYSLLA EDUARDA CAMARGO REZENDE DE MORAES",
         "documento": "***.***.***-**",
         "empenhado": 150.0,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 150.0,
+        "pago": 150.0,
         "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM MENSALIDADE DOS INTEGRANTES DA BANDA MUNICIPAL LAERTE SOUZA DA COSTA, REFERENTE AOS MESES DE NOVEMBRO E DEZEMBRO NO EXERCÍCIO DE 2026. CONFORME DECRETO N"
       },
       {
@@ -4727,8 +4914,8 @@
         "fornecedor": "SAMARA CRISTINA SILVA DE OLIVEIRA",
         "documento": "***.***.***-**",
         "empenhado": 150.0,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 150.0,
+        "pago": 150.0,
         "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM MENSALIDADE DOS INTEGRANTES DA BANDA MUNICIPAL LAERTE SOUZA DA COSTA, REFERENTE AOS MESES DE NOVEMBRO E DEZEMBRO NO EXERCÍCIO DE 2026. CONFORME DECRETO N"
       },
       {
@@ -4738,8 +4925,8 @@
         "fornecedor": "PABLO HENRIQUE ARAUJO BARROS",
         "documento": "***.***.***-**",
         "empenhado": 150.0,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 150.0,
+        "pago": 150.0,
         "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM MENSALIDADE DOS INTEGRANTES DA BANDA MUNICIPAL LAERTE SOUZA DA COSTA, REFERENTE AOS MESES DE NOVEMBRO E DEZEMBRO NO EXERCÍCIO DE 2026. CONFORME DECRETO N"
       },
       {
@@ -4749,8 +4936,8 @@
         "fornecedor": "SAMARA JANAINA BARBOSA OLIVEIRA",
         "documento": "***.***.***-**",
         "empenhado": 150.0,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 150.0,
+        "pago": 150.0,
         "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM MENSALIDADE DOS INTEGRANTES DA BANDA MUNICIPAL LAERTE SOUZA DA COSTA, REFERENTE AOS MESES DE NOVEMBRO E DEZEMBRO NO EXERCÍCIO DE 2026. CONFORME DECRETO N"
       },
       {
@@ -4760,8 +4947,8 @@
         "fornecedor": "SAMUEL NETO AZEVEDO",
         "documento": "***.***.***-**",
         "empenhado": 150.0,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 150.0,
+        "pago": 150.0,
         "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM MENSALIDADE DOS INTEGRANTES DA BANDA MUNICIPAL LAERTE SOUZA DA COSTA, REFERENTE AOS MESES DE NOVEMBRO E DEZEMBRO NO EXERCÍCIO DE 2026. CONFORME DECRETO N"
       },
       {
@@ -4771,8 +4958,8 @@
         "fornecedor": "SARAH REGINA MIRANDA DE BRITO",
         "documento": "***.***.***-**",
         "empenhado": 150.0,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 150.0,
+        "pago": 150.0,
         "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM MENSALIDADE DOS INTEGRANTES DA BANDA MUNICIPAL LAERTE SOUZA DA COSTA, REFERENTE AOS MESES DE NOVEMBRO E DEZEMBRO NO EXERCÍCIO DE 2026. CONFORME DECRETO N"
       },
       {
@@ -4782,8 +4969,8 @@
         "fornecedor": "MARTA FERREIRA OLIVEIRA",
         "documento": "***.***.***-**",
         "empenhado": 150.0,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 150.0,
+        "pago": 150.0,
         "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM  MENSALIDADE DOS INTEGRANTES DA BANDA MUNICIPAL LAERTE SOUZA DA COSTA, REFERENTE AOS MESES DE NOVEMBRO E DEZEMBRO DE 2026,NO EXERCÍCIO DE 2026. CONFORME"
       },
       {
@@ -4793,8 +4980,8 @@
         "fornecedor": "TAINARA BATISTA FREITAS",
         "documento": "***.***.***-**",
         "empenhado": 150.0,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 150.0,
+        "pago": 150.0,
         "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM  MENSALIDADE DOS INTEGRANTES DA BANDA MUNICIPAL LAERTE SOUZA DA COSTA, REFERENTE AOS MESES DE NOVEMBRO E DEZEMBRO DE 2026,NO EXERCÍCIO DE 2026. CONFORME"
       },
       {
@@ -4804,8 +4991,8 @@
         "fornecedor": "RAYANE NAIARA DA SILVA SANTOS",
         "documento": "***.***.***-**",
         "empenhado": 150.0,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 150.0,
+        "pago": 150.0,
         "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM  MENSALIDADE DOS INTEGRANTES DA BANDA MUNICIPAL LAERTE SOUZA DA COSTA, REFERENTE AOS MESES DE NOVEMBRO E DEZEMBRO DE 2026,NO EXERCÍCIO DE 2026. CONFORME"
       },
       {
@@ -4815,8 +5002,8 @@
         "fornecedor": "GRAZIELLE DOS SANTOS SOUZA",
         "documento": "***.***.***-**",
         "empenhado": 150.0,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 150.0,
+        "pago": 150.0,
         "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM  MENSALIDADE DOS INTEGRANTES DA BANDA MUNICIPAL LAERTE SOUZA DA COSTA, REFERENTE AOS MESES DE NOVEMBRO E DEZEMBRO DE 2026,NO EXERCÍCIO DE 2026. CONFORME"
       },
       {
@@ -4826,8 +5013,8 @@
         "fornecedor": "MORYÁ SAMAY EUGENIA DA SILVA",
         "documento": "***.***.***-**",
         "empenhado": 150.0,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 150.0,
+        "pago": 150.0,
         "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM  MENSALIDADE DOS INTEGRANTES DA BANDA MUNICIPAL LAERTE SOUZA DA COSTA, REFERENTE AOS MESES DE NOVEMBRO E DEZEMBRO DE 2026,NO EXERCÍCIO DE 2026. CONFORME"
       },
       {
@@ -4837,8 +5024,8 @@
         "fornecedor": "HELOISA SOUZA ABREU",
         "documento": "***.***.***-**",
         "empenhado": 150.0,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 150.0,
+        "pago": 150.0,
         "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM   MENSALIDADE DOS INTEGRANTES DA BANDA MUNICIPAL LAERTE SOUZA DA COSTA, REFERENTE AOS MESES DE NOVEMBRO E DEZEMBRO DE 2026,NO EXERCÍCIO DE 2026. CONFORME"
       },
       {
@@ -4848,8 +5035,8 @@
         "fornecedor": "DAVID YURI SOARES ROBERTO",
         "documento": "***.***.***-**",
         "empenhado": 150.0,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 150.0,
+        "pago": 150.0,
         "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM  MENSALIDADE DOS INTEGRANTES DA BANDA MUNICIPAL LAERTE SOUZA DA COSTA, REFERENTE AOS MESES DE NOVEMBRO E DEZEMBRO DE 2026,NO EXERCÍCIO DE 2026. CONFORME"
       },
       {
@@ -4859,8 +5046,8 @@
         "fornecedor": "BRUNO KAUÃ ANJOS DA SILVA",
         "documento": "***.***.***-**",
         "empenhado": 150.0,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 150.0,
+        "pago": 150.0,
         "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM  MENSALIDADE DOS INTEGRANTES DA BANDA MUNICIPAL LAERTE SOUZA DA COSTA, REFERENTE AOS MESES DE NOVEMBRO E DEZEMBRO DE 2026,NO EXERCÍCIO DE 2026. CONFORME"
       },
       {
@@ -4870,8 +5057,8 @@
         "fornecedor": "ANTHONY MIGUEL DA SILVA OLIVEIRA",
         "documento": "***.***.***-**",
         "empenhado": 150.0,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 150.0,
+        "pago": 150.0,
         "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM  MENSALIDADE DOS INTEGRANTES DA BANDA MUNICIPAL LAERTE SOUZA DA COSTA, REFERENTE AOS MESES DE NOVEMBRO E DEZEMBRO DE 2026,NO EXERCÍCIO DE 2026. CONFORME"
       },
       {
@@ -4881,8 +5068,8 @@
         "fornecedor": "DAVY APARECIDO ROSA",
         "documento": "***.***.***-**",
         "empenhado": 150.0,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 150.0,
+        "pago": 150.0,
         "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM  MENSALIDADE DOS INTEGRANTES DA BANDA MUNICIPAL LAERTE SOUZA DA COSTA, REFERENTE AOS MESES DE NOVEMBRO E DEZEMBRO DE 2026,NO EXERCÍCIO DE 2026. CONFORME"
       },
       {
@@ -4892,8 +5079,8 @@
         "fornecedor": "EMANOELLY RODRYGUES GONÇALVES",
         "documento": "***.***.***-**",
         "empenhado": 150.0,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 150.0,
+        "pago": 150.0,
         "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM  MENSALIDADE DOS INTEGRANTES DA BANDA MUNICIPAL LAERTE SOUZA DA COSTA, REFERENTE AOS MESES DE NOVEMBRO E DEZEMBRO DE 2026,NO EXERCÍCIO DE 2026. CONFORME"
       },
       {
@@ -4903,8 +5090,8 @@
         "fornecedor": "SOPHIA RODRIGUES GONÇALVES",
         "documento": "***.***.***-**",
         "empenhado": 150.0,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 150.0,
+        "pago": 150.0,
         "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM MENSALIDADE DOS INTEGRANTES DA BANDA MUNICIPAL LAERTE SOUZA DA COSTA, REFERENTE AOS MESES DE NOVEMBRO E DEZEMBRO NO EXERCÍCIO DE 2026. CONFORME DECRETO N"
       },
       {
@@ -4914,8 +5101,8 @@
         "fornecedor": "EVILLY LETICIA DO NASCIMENTO SOARES",
         "documento": "***.***.***-**",
         "empenhado": 150.0,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 150.0,
+        "pago": 150.0,
         "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM  MENSALIDADE DOS INTEGRANTES DA BANDA MUNICIPAL LAERTE SOUZA DA COSTA, REFERENTE AOS MESES DE NOVEMBRO E DEZEMBRO DE 2026,NO EXERCÍCIO DE 2026. CONFORME"
       },
       {
@@ -4925,8 +5112,8 @@
         "fornecedor": "YARA EUGENIO DE SOUZA",
         "documento": "***.***.***-**",
         "empenhado": 150.0,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 150.0,
+        "pago": 150.0,
         "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM MENSALIDADE DOS INTEGRANTES DA BANDA MUNICIPAL LAERTE SOUZA DA COSTA, REFERENTE AOS MESES DE NOVEMBRO E DEZEMBRO NO EXERCÍCIO DE 2026. CONFORME DECRETO N"
       },
       {
@@ -4936,8 +5123,8 @@
         "fornecedor": "HELENA URBANO CORREA PINHEIRO",
         "documento": "***.***.***-**",
         "empenhado": 150.0,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 150.0,
+        "pago": 150.0,
         "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM  MENSALIDADE DOS INTEGRANTES DA BANDA MUNICIPAL LAERTE SOUZA DA COSTA, REFERENTE AOS MESES DE NOVEMBRO E DEZEMBRO DE 2026,NO EXERCÍCIO DE 2026. CONFORME"
       },
       {
@@ -4947,8 +5134,8 @@
         "fornecedor": "VYCTTOR HUGO GREGORIO DOS SANTOS",
         "documento": "***.***.***-**",
         "empenhado": 150.0,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 150.0,
+        "pago": 150.0,
         "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM MENSALIDADE DOS INTEGRANTES DA BANDA MUNICIPAL LAERTE SOUZA DA COSTA, REFERENTE AOS MESES DE NOVEMBRO E DEZEMBRO NO EXERCÍCIO DE 2026. CONFORME DECRETO N"
       },
       {
@@ -4958,8 +5145,8 @@
         "fornecedor": "HELOISA URBANO CORREA PINHEIRO",
         "documento": "***.***.***-**",
         "empenhado": 150.0,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 150.0,
+        "pago": 150.0,
         "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM  MENSALIDADE DOS INTEGRANTES DA BANDA MUNICIPAL LAERTE SOUZA DA COSTA, REFERENTE AOS MESES DE NOVEMBRO E DEZEMBRO DE 2026,NO EXERCÍCIO DE 2026. CONFORME"
       },
       {
@@ -4969,8 +5156,8 @@
         "fornecedor": "LYA LEAL OLIVEIRA ABREU",
         "documento": "***.***.***-**",
         "empenhado": 150.0,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 150.0,
+        "pago": 150.0,
         "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM MENSALIDADE DOS INTEGRANTES DA BANDA MUNICIPAL LAERTE SOUZA DA COSTA, REFERENTE AOS MESES DE NOVEMBRO E DEZEMBRO NO EXERCÍCIO DE 2026. CONFORME DECRETO N"
       },
       {
@@ -4980,8 +5167,8 @@
         "fornecedor": "EMANUELLY CRISTINA ALVES DA SILVA",
         "documento": "***.***.***-**",
         "empenhado": 150.0,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 150.0,
+        "pago": 150.0,
         "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM MENSALIDADE DOS INTEGRANTES DA BANDA MUNICIPAL LAERTE SOUZA DA COSTA, REFERENTE AOS MESES DE NOVEMBRO E DEZEMBRO NO EXERCÍCIO DE 2026. CONFORME DECRETO N"
       },
       {
@@ -4991,8 +5178,8 @@
         "fornecedor": "CAIO RIBEIRO DE OLIVEIRA DA SILVA",
         "documento": "***.***.***-**",
         "empenhado": 150.0,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 150.0,
+        "pago": 150.0,
         "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM  MENSALIDADE DOS INTEGRANTES DA BANDA MUNICIPAL LAERTE SOUZA DA COSTA, REFERENTE AOS MESES DE NOVEMBRO E DEZEMBRO DE 2026,NO EXERCÍCIO DE 2026. CONFORME"
       },
       {
@@ -5002,8 +5189,8 @@
         "fornecedor": "EMILLY RAFAELLA DO NASCIMENTO SOARES",
         "documento": "***.***.***-**",
         "empenhado": 150.0,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 150.0,
+        "pago": 150.0,
         "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM MENSALIDADE DOS INTEGRANTES DA BANDA MUNICIPAL LAERTE SOUZA DA COSTA, REFERENTE AOS MESES DE NOVEMBRO E DEZEMBRO NO EXERCÍCIO DE 2026. CONFORME DECRETO N"
       },
       {
@@ -5013,8 +5200,8 @@
         "fornecedor": "CLARA FERNANDA PEREIRA FEITOSA",
         "documento": "***.***.***-**",
         "empenhado": 150.0,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 150.0,
+        "pago": 150.0,
         "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM MENSALIDADE DOS INTEGRANTES DA BANDA MUNICIPAL LAERTE SOUZA DA COSTA, REFERENTE AOS MESES DE NOVEMBRO E DEZEMBRO NO EXERCÍCIO DE 2026. CONFORME DECRETO N"
       },
       {
@@ -5024,8 +5211,8 @@
         "fornecedor": "EDUARDO MATEUS SILVA DOS SANTOS",
         "documento": "***.***.***-**",
         "empenhado": 150.0,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 150.0,
+        "pago": 150.0,
         "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM MENSALIDADE DOS INTEGRANTES DA BANDA MUNICIPAL LAERTE SOUZA DA COSTA, REFERENTE AOS MESES DE NOVEMBRO E DEZEMBRO NO EXERCÍCIO DE 2026. CONFORME DECRETO N"
       },
       {
@@ -5035,8 +5222,8 @@
         "fornecedor": "DANIEL BENJAMIM SOARES RODRIGUES",
         "documento": "***.***.***-**",
         "empenhado": 150.0,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 150.0,
+        "pago": 150.0,
         "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM  MENSALIDADE DOS INTEGRANTES DA BANDA MUNICIPAL LAERTE SOUZA DA COSTA, REFERENTE AOS MESES DE NOVEMBRO E DEZEMBRO DE 2026,NO EXERCÍCIO DE 2026. CONFORME"
       },
       {
@@ -5046,8 +5233,8 @@
         "fornecedor": "SAYRUS BARBOSA DE OLIVEIRA",
         "documento": "***.***.***-**",
         "empenhado": 150.0,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 150.0,
+        "pago": 150.0,
         "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM MENSALIDADE DOS INTEGRANTES DA BANDA MUNICIPAL LAERTE SOUZA DA COSTA, REFERENTE AOS MESES DE NOVEMBRO E DEZEMBRO NO EXERCÍCIO DE 2026. CONFORME DECRETO N"
       },
       {
@@ -5068,8 +5255,8 @@
         "fornecedor": "EMILLY VITORIA DA SILVA ARAUJO",
         "documento": "***.***.***-**",
         "empenhado": 150.0,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 150.0,
+        "pago": 150.0,
         "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM MENSALIDADE DOS INTEGRANTES DA BANDA MUNICIPAL LAERTE SOUZA DA COSTA, REFERENTE AOS MESES DE NOVEMBRO E DEZEMBRO NO EXERCÍCIO DE 2026. CONFORME DECRETO N"
       },
       {
@@ -5079,8 +5266,8 @@
         "fornecedor": "EMANUELLY DA CUNHA",
         "documento": "***.***.***-**",
         "empenhado": 150.0,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 150.0,
+        "pago": 150.0,
         "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM  MENSALIDADE DOS INTEGRANTES DA BANDA MUNICIPAL LAERTE SOUZA DA COSTA, REFERENTE AOS MESES DE NOVEMBRO E DEZEMBRO DE 2026,NO EXERCÍCIO DE 2026. CONFORME"
       },
       {
@@ -5090,8 +5277,8 @@
         "fornecedor": "EMILLY FERREIRA CONCEIÇÃO",
         "documento": "***.***.***-**",
         "empenhado": 150.0,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 150.0,
+        "pago": 150.0,
         "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM MENSALIDADE DOS INTEGRANTES DA BANDA MUNICIPAL LAERTE SOUZA DA COSTA, REFERENTE AOS MESES DE NOVEMBRO E DEZEMBRO NO EXERCÍCIO DE 2026. CONFORME DECRETO N"
       },
       {
@@ -5101,8 +5288,8 @@
         "fornecedor": "EMILY FERNANDES DE ANDRADE",
         "documento": "***.***.***-**",
         "empenhado": 150.0,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 150.0,
+        "pago": 150.0,
         "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM MENSALIDADE DOS INTEGRANTES DA BANDA MUNICIPAL LAERTE SOUZA DA COSTA, REFERENTE AOS MESES DE NOVEMBRO E DEZEMBRO NO EXERCÍCIO DE 2026. CONFORME DECRETO N"
       },
       {
@@ -5112,8 +5299,8 @@
         "fornecedor": "ANDRESSA FREIRE LOPES",
         "documento": "***.***.***-**",
         "empenhado": 150.0,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 150.0,
+        "pago": 150.0,
         "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM MENSALIDADE DOS INTEGRANTES DA BANDA MUNICIPAL LAERTE SOUZA DA COSTA, REFERENTE AOS MESES DE NOVEMBRO E DEZEMBRO NO EXERCÍCIO DE 2026. CONFORME DECRETO N"
       },
       {
@@ -5123,8 +5310,8 @@
         "fornecedor": "ANA VITÓRIA CAMILA DE CASTRO",
         "documento": "***.***.***-**",
         "empenhado": 150.0,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 150.0,
+        "pago": 150.0,
         "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM MENSALIDADE DOS INTEGRANTES DA BANDA MUNICIPAL LAERTE SOUZA DA COSTA, REFERENTE AOS MESES DE NOVEMBRO E DEZEMBRO NO EXERCÍCIO DE 2026. CONFORME DECRETO N"
       },
       {
@@ -5134,8 +5321,8 @@
         "fornecedor": "ANA PAULA DE MORAES CABREIRA",
         "documento": "***.***.***-**",
         "empenhado": 150.0,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 150.0,
+        "pago": 150.0,
         "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM MENSALIDADE DOS INTEGRANTES DA BANDA MUNICIPAL LAERTE SOUZA DA COSTA, REFERENTE AOS MESES DE NOVEMBRO E DEZEMBRO NO EXERCÍCIO DE 2026. CONFORME DECRETO N"
       },
       {
@@ -5145,8 +5332,8 @@
         "fornecedor": "ANA CECILIA SOUZA DA SILVA",
         "documento": "***.***.***-**",
         "empenhado": 150.0,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 150.0,
+        "pago": 150.0,
         "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM MENSALIDADE DOS INTEGRANTES DA BANDA MUNICIPAL LAERTE SOUZA DA COSTA, REFERENTE AOS MESES DE NOVEMBRO E DEZEMBRO NO EXERCÍCIO DE 2026. CONFORME DECRETO N"
       },
       {
@@ -5156,8 +5343,8 @@
         "fornecedor": "JONH ALAN FERREIRA",
         "documento": "***.***.***-**",
         "empenhado": 150.0,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 150.0,
+        "pago": 150.0,
         "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM  MENSALIDADE DOS INTEGRANTES DA BANDA MUNICIPAL LAERTE SOUZA DA COSTA, REFERENTE AOS MESES DE NOVEMBRO E DEZEMBRO DE 2026,NO EXERCÍCIO DE 2026. CONFORME"
       },
       {
@@ -5167,8 +5354,8 @@
         "fornecedor": "AMANDA APARECIDA FERREIRA DOS SANTOS",
         "documento": "***.***.***-**",
         "empenhado": 150.0,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 150.0,
+        "pago": 150.0,
         "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM MENSALIDADE DOS INTEGRANTES DA BANDA MUNICIPAL LAERTE SOUZA DA COSTA, REFERENTE AOS MESES DE NOVEMBRO E DEZEMBRO NO EXERCÍCIO DE 2026. CONFORME DECRETO N"
       },
       {
@@ -5178,8 +5365,8 @@
         "fornecedor": "ALYCE FARIA PASCHOAL BULHOÕES",
         "documento": "***.***.***-**",
         "empenhado": 150.0,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 150.0,
+        "pago": 150.0,
         "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM MENSALIDADE DOS INTEGRANTES DA BANDA MUNICIPAL LAERTE SOUZA DA COSTA, REFERENTE AOS MESES DE NOVEMBRO E DEZEMBRO NO EXERCÍCIO DE 2026. CONFORME DECRETO N"
       },
       {
@@ -5189,8 +5376,8 @@
         "fornecedor": "ALAN DA SILVA VALENTE",
         "documento": "***.***.***-**",
         "empenhado": 150.0,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 150.0,
+        "pago": 150.0,
         "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM MENSALIDADE DOS INTEGRANTES DA BANDA MUNICIPAL LAERTE SOUZA DA COSTA, REFERENTE AOS MESES DE NOVEMBRO E DEZEMBRO NO EXERCÍCIO DE 2026. CONFORME DECRETO N"
       },
       {
@@ -5200,8 +5387,8 @@
         "fornecedor": "JEAN MARCOS DE ALMEIDA SILVA",
         "documento": "***.***.***-**",
         "empenhado": 150.0,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 150.0,
+        "pago": 150.0,
         "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM MENSALIDADE DOS INTEGRANTES DA BANDA MUNICIPAL LAERTE SOUZA DA COSTA, REFERENTE AOS MESES DE NOVEMBRO E DEZEMBRO NO EXERCÍCIO DE 2026. CONFORME DECRETO N"
       },
       {
@@ -5211,8 +5398,8 @@
         "fornecedor": "MATHEUS HENRIQUE PEREIRA DA SILVA",
         "documento": "***.***.***-**",
         "empenhado": 150.0,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 150.0,
+        "pago": 150.0,
         "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM MENSALIDADE DOS INTEGRANTES DA BANDA MUNICIPAL LAERTE SOUZA DA COSTA, REFERENTE AOS MESES DE NOVEMBRO E DEZEMBRO NO EXERCÍCIO DE 2026. CONFORME DECRETO N"
       },
       {
@@ -5222,8 +5409,8 @@
         "fornecedor": "VIVIAN BARCELOS DE OLIVEIRA",
         "documento": "***.***.***-**",
         "empenhado": 150.0,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 150.0,
+        "pago": 150.0,
         "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM   MENSALIDADE DOS INTEGRANTES DA BANDA MUNICIPAL LAERTE SOUZA DA COSTA, REFERENTE AOS MESES DE NOVEMBRO E DEZEMBRO DE 2026,NO EXERCÍCIO DE 2026. CONFORME"
       },
       {
@@ -5233,8 +5420,8 @@
         "fornecedor": "EMANUELLY FERNANDES DE ANDRADE",
         "documento": "***.***.***-**",
         "empenhado": 150.0,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 150.0,
+        "pago": 150.0,
         "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM MENSALIDADE DOS INTEGRANTES DA BANDA MUNICIPAL LAERTE SOUZA DA COSTA, REFERENTE AOS MESES DE NOVEMBRO E DEZEMBRO NO EXERCÍCIO DE 2026. CONFORME DECRETO N"
       },
       {
@@ -5244,8 +5431,8 @@
         "fornecedor": "MATHEUS SALOMÃO FERREIRA DE ANDRADE",
         "documento": "***.***.***-**",
         "empenhado": 150.0,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 150.0,
+        "pago": 150.0,
         "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM MENSALIDADE DOS INTEGRANTES DA BANDA MUNICIPAL LAERTE SOUZA DA COSTA, REFERENTE AOS MESES DE NOVEMBRO E DEZEMBRO NO EXERCÍCIO DE 2026. CONFORME DECRETO N"
       },
       {
@@ -5255,8 +5442,8 @@
         "fornecedor": "ANA SOPHIA LEAL DE ABREU",
         "documento": "***.***.***-**",
         "empenhado": 150.0,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 150.0,
+        "pago": 150.0,
         "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM  MENSALIDADE DOS INTEGRANTES DA BANDA MUNICIPAL LAERTE SOUZA DA COSTA, REFERENTE AOS MESES DE NOVEMBRO E DEZEMBRO DE 2026,NO EXERCÍCIO DE 2026. CONFORME"
       },
       {
@@ -5387,8 +5574,8 @@
         "fornecedor": "JJ IMPRESSORAS EIRELI-EPP",
         "documento": "04.126.931/0001-91",
         "empenhado": 7486.6,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 7486.6,
+        "pago": 7486.6,
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000705/23 - Ano Mod.: 2023 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 31 - Mod. Formatada: 31 - Contratação de empresa especializada para locação de e"
       },
       {
@@ -5486,8 +5673,8 @@
         "fornecedor": "CONSTRUFORT MATERIAIS DE CONSTRUCAO LTDA",
         "documento": "45.693.737/0001-75",
         "empenhado": 6677.94,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 6677.94,
+        "pago": 6677.94,
         "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 002519/25 - Ano Mod.: 2025 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 78 - Mod. Formatada: 78 - Registro de preço visando a futu"
       },
       {
@@ -6047,8 +6234,8 @@
         "fornecedor": "04.325.444 DULCE REGINA DE SOUZA",
         "documento": "04.325.444/0001-58",
         "empenhado": 2783.35,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 2783.35,
+        "pago": 2783.35,
         "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000063/26 - Ano Mod.: 2026 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 13 - Mod. Formatada: 13 - Registro de Preços para futura e"
       },
       {
@@ -6245,8 +6432,8 @@
         "fornecedor": "GENTE SEGURADORA S.A",
         "documento": "90.180.605/0001-02",
         "empenhado": 11843.56,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 11843.56,
+        "pago": 11843.56,
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000146/24 - Ano Mod.: 2024 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 1 - Mod. Formatada: 1 - Contratação de empresa especializada no ramo de seguros"
       },
       {
@@ -6355,8 +6542,8 @@
         "fornecedor": "65.598.539 RENATO DA SILVA",
         "documento": "65.598.539/0001-30",
         "empenhado": 107.13,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 107.13,
+        "pago": 107.13,
         "descricao": "Pedido gerado a partir do resultado da Licitação: 002529/25 - Ano Mod.: 2025 - Modalidade: CREDENCIAMENTO Chamamento Público - Nº Mod.: 2 - Mod. Formatada: 2 - Credenciamento de Pessoas Jurídicas para"
       },
       {
@@ -6366,8 +6553,8 @@
         "fornecedor": "55.175.114 WESLEY AUGUSTO RODRIGUES BARBOSA",
         "documento": "55.175.114/0001-64",
         "empenhado": 285.68,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 285.68,
+        "pago": 285.68,
         "descricao": "Pedido gerado a partir do resultado da Licitação: 002529/25 - Ano Mod.: 2025 - Modalidade: CREDENCIAMENTO Chamamento Público - Nº Mod.: 2 - Mod. Formatada: 2 - Credenciamento de Pessoas Jurídicas para"
       },
       {
@@ -6465,8 +6652,8 @@
         "fornecedor": "ANA CAROLINA DE OLIVEIRA TRINDADE",
         "documento": "37.455.344/0001-03",
         "empenhado": 7868.3,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 7868.3,
+        "pago": 7868.3,
         "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 002421/25 - Ano Mod.: 2025 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 53 - Mod. Formatada: 53 - Sistema Registro de Preços para"
       },
       {
@@ -6575,8 +6762,8 @@
         "fornecedor": "MEM PRODUTOS E VARIEDADES LTDA",
         "documento": "36.208.680/0001-80",
         "empenhado": 10936.02,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 10936.02,
+        "pago": 10936.02,
         "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 002497/25 - Ano Mod.: 2025 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 73 - Mod. Formatada: 73 - Registro de Preços para futura e"
       },
       {
@@ -7059,8 +7246,8 @@
         "fornecedor": "TONHAO CONSTRUCOES E EMPREENDIMENTOS LTDA",
         "documento": "34.753.902/0001-10",
         "empenhado": 15007.42,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 15007.42,
+        "pago": 15007.42,
         "descricao": "Pedido gerado a partir do resultado da Licitação: 002529/25 - Ano Mod.: 2025 - Modalidade: CREDENCIAMENTO Chamamento Público - Nº Mod.: 2 - Mod. Formatada: 2 - Credenciamento de Pessoas Jurídicas para"
       },
       {
@@ -8115,8 +8302,8 @@
         "fornecedor": "CENTRO AMERICA COMERCIO, SERVIÇO, GESTÃO TECNOLOGI",
         "documento": "09.179.444/0001-00",
         "empenhado": 100000.0,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 85895.58,
+        "pago": 85895.58,
         "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 002493/25 - Ano Mod.: 2025 - Modalidade: PREGÃO ELETRÔNICO Carona - Nº Mod.: 71 - Mod. Formatada: 71 - SERVIÇOS DE GESTÃO INTEGR"
       },
       {
@@ -8940,8 +9127,8 @@
         "fornecedor": "ENCAP BOLSAS E CAPAS LTDA",
         "documento": "32.876.614/0001-28",
         "empenhado": 7191.0,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 7191.0,
+        "pago": 7191.0,
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000198/26 - Ano Mod.: 2026 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 41 - Mod. Formatada: 41 - Aquisição de itens de premiação para reconhecimento de"
       },
       {
@@ -9336,8 +9523,8 @@
         "fornecedor": "CASA DO NEUROPSICOPEDAGOGO LTDA",
         "documento": "33.776.397/0001-67",
         "empenhado": 11280.18,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 11280.18,
+        "pago": 11280.18,
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000201/26 - Ano Mod.: 2026 - Modalidade: DISPENSA ELETRÔNICA - Nº Mod.: 69 - Mod. Formatada: 69 - Aquisição de testes psicopedagógicos para avaliação"
       },
       {
@@ -24505,8 +24692,8 @@
         "fornecedor": "CENTRO AMERICA COMERCIO, SERVIÇO, GESTÃO TECNOLOGI",
         "documento": "09.179.444/0001-00",
         "empenhado": 60000.0,
-        "liquidado": 39642.31,
-        "pago": 39642.31,
+        "liquidado": 41047.31,
+        "pago": 41047.31,
         "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 002493/25 - Ano Mod.: 2025 - Modalidade: PREGÃO ELETRÔNICO Carona - Nº Mod.: 71 - Mod. Formatada: 71 - SERVIÇOS DE GESTÃO INTEGR"
       },
       {
@@ -24736,8 +24923,8 @@
         "fornecedor": "CENTRO AMERICA COMERCIO, SERVIÇO, GESTÃO TECNOLOGI",
         "documento": "09.179.444/0001-00",
         "empenhado": 18000.0,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 4013.0,
+        "pago": 4013.0,
         "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 002493/25 - Ano Mod.: 2025 - Modalidade: PREGÃO ELETRÔNICO Carona - Nº Mod.: 71 - Mod. Formatada: 71 - SERVIÇOS DE GESTÃO INTEGR"
       },
       {
@@ -25066,8 +25253,8 @@
         "fornecedor": "CENTRO AMERICA COMERCIO, SERVIÇO, GESTÃO TECNOLOGI",
         "documento": "09.179.444/0001-00",
         "empenhado": 562500.0,
-        "liquidado": 547699.08,
-        "pago": 547699.08,
+        "liquidado": 562225.62,
+        "pago": 562225.62,
         "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 002493/25 - Ano Mod.: 2025 - Modalidade: PREGÃO ELETRÔNICO Carona - Nº Mod.: 71 - Mod. Formatada: 71 - SERVIÇOS DE GESTÃO INTEGR"
       },
       {
@@ -34097,8 +34284,8 @@
         "fornecedor": "JJ IMPRESSORAS EIRELI-EPP",
         "documento": "04.126.931/0001-91",
         "empenhado": 14280.0,
-        "liquidado": 5584.0,
-        "pago": 5584.0,
+        "liquidado": 6774.0,
+        "pago": 6774.0,
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000705/23 - Ano Mod.: 2023 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 31 - Mod. Formatada: 31 - Contratação de empresa especializada para locação de e"
       },
       {
@@ -42457,8 +42644,8 @@
         "fornecedor": "ODIRCE PLATERO DE SOUZA",
         "documento": "***.***.***-**",
         "empenhado": 39274.5,
-        "liquidado": 37364.9,
-        "pago": 37364.9,
+        "liquidado": 39265.82,
+        "pago": 39265.82,
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000031/26 - Ano Mod.: 2026 - Modalidade: INEXIGIBILIDADE Chamamento Público - Nº Mod.: 11 - Mod. Formatada: 11 - Aquisição de gêneros alimentícios da"
       },
       {
@@ -46604,8 +46791,8 @@
         "fornecedor": "MATHEUS PLATERO LAR DIAS",
         "documento": "***.***.***-**",
         "empenhado": 32991.2,
-        "liquidado": 31433.0,
-        "pago": 31433.0,
+        "liquidado": 32991.2,
+        "pago": 32991.2,
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000031/26 - Ano Mod.: 2026 - Modalidade: INEXIGIBILIDADE Chamamento Público - Nº Mod.: 11 - Mod. Formatada: 11 - Aquisição de gêneros alimentícios da"
       },
       {
@@ -51631,8 +51818,8 @@
         "fornecedor": "JJ IMPRESSORAS EIRELI-EPP",
         "documento": "04.126.931/0001-91",
         "empenhado": 23390.4,
-        "liquidado": 15593.6,
-        "pago": 15593.6,
+        "liquidado": 19492.0,
+        "pago": 19492.0,
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000705/23 - Ano Mod.: 2023 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 31 - Mod. Formatada: 31 - Contratação de empresa especializada para locação de e"
       },
       {
@@ -51642,8 +51829,8 @@
         "fornecedor": "JJ IMPRESSORAS EIRELI-EPP",
         "documento": "04.126.931/0001-91",
         "empenhado": 47353.2,
-        "liquidado": 31568.8,
-        "pago": 31568.8,
+        "liquidado": 39461.0,
+        "pago": 39461.0,
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000705/23 - Ano Mod.: 2023 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 31 - Mod. Formatada: 31 - Contratação de empresa especializada para locação de e"
       },
       {
@@ -51653,8 +51840,8 @@
         "fornecedor": "JJ IMPRESSORAS EIRELI-EPP",
         "documento": "04.126.931/0001-91",
         "empenhado": 30604.8,
-        "liquidado": 20403.2,
-        "pago": 20403.2,
+        "liquidado": 25504.0,
+        "pago": 25504.0,
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000705/23 - Ano Mod.: 2023 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 31 - Mod. Formatada: 31 - Contratação de empresa especializada para locação de e"
       },
       {
@@ -89988,8 +90175,8 @@
         "fornecedor": "SH INFORMATICA LTDA",
         "documento": "06.048.539/0001-05",
         "empenhado": 39380.0,
-        "liquidado": 8646.95,
-        "pago": 8646.95,
+        "liquidado": 9867.53,
+        "pago": 9867.53,
         "descricao": "Pedido gerado a partir do resultado da Licitação: 002039/22 - Ano Mod.: 2022 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 154 - Mod. Formatada: 154 - Contratação de pessoa jurídica para prestação de ser"
       },
       {
@@ -90329,8 +90516,8 @@
         "fornecedor": "SH INFORMATICA LTDA",
         "documento": "06.048.539/0001-05",
         "empenhado": 47345.0,
-        "liquidado": 2110.29,
-        "pago": 2110.29,
+        "liquidado": 2578.99,
+        "pago": 2578.99,
         "descricao": "Pedido gerado a partir do resultado da Licitação: 002039/22 - Ano Mod.: 2022 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 154 - Mod. Formatada: 154 - Contratação de pessoa jurídica para prestação de ser"
       },
       {
@@ -92008,8 +92195,8 @@
     ]
   },
   "diarias": {
-    "total": 1024138.48,
-    "quantidade": 855,
+    "total": 1037364.97,
+    "quantidade": 875,
     "lista": [
       {
         "data": "2026-02-24",
@@ -96824,6 +97011,60 @@
         "valor": 540.48
       },
       {
+        "data": "2026-12-15",
+        "favorecido": null,
+        "cargo": null,
+        "valor": 501.86
+      },
+      {
+        "data": "2026-12-15",
+        "favorecido": null,
+        "cargo": null,
+        "valor": 758.4
+      },
+      {
+        "data": "2026-12-15",
+        "favorecido": null,
+        "cargo": null,
+        "valor": 501.86
+      },
+      {
+        "data": "2026-12-15",
+        "favorecido": null,
+        "cargo": null,
+        "valor": 501.86
+      },
+      {
+        "data": "2026-12-15",
+        "favorecido": null,
+        "cargo": null,
+        "valor": 1003.72
+      },
+      {
+        "data": "2026-12-15",
+        "favorecido": null,
+        "cargo": null,
+        "valor": 1003.72
+      },
+      {
+        "data": "2026-12-15",
+        "favorecido": null,
+        "cargo": null,
+        "valor": 1003.72
+      },
+      {
+        "data": "2026-12-15",
+        "favorecido": null,
+        "cargo": null,
+        "valor": 376.09
+      },
+      {
+        "data": "2026-12-15",
+        "favorecido": null,
+        "cargo": null,
+        "valor": 1007.46
+      },
+      {
         "data": "2026-11-23",
         "favorecido": null,
         "cargo": null,
@@ -96930,6 +97171,72 @@
         "favorecido": null,
         "cargo": null,
         "valor": 1505.58
+      },
+      {
+        "data": "2026-12-16",
+        "favorecido": null,
+        "cargo": null,
+        "valor": 540.48
+      },
+      {
+        "data": "2026-12-16",
+        "favorecido": null,
+        "cargo": null,
+        "valor": 376.09
+      },
+      {
+        "data": "2026-12-16",
+        "favorecido": null,
+        "cargo": null,
+        "valor": 758.4
+      },
+      {
+        "data": "2026-12-16",
+        "favorecido": null,
+        "cargo": null,
+        "valor": 501.86
+      },
+      {
+        "data": "2026-12-16",
+        "favorecido": null,
+        "cargo": null,
+        "valor": 501.86
+      },
+      {
+        "data": "2026-12-16",
+        "favorecido": null,
+        "cargo": null,
+        "valor": 501.86
+      },
+      {
+        "data": "2026-12-16",
+        "favorecido": null,
+        "cargo": null,
+        "valor": 501.86
+      },
+      {
+        "data": "2026-12-16",
+        "favorecido": null,
+        "cargo": null,
+        "valor": 376.09
+      },
+      {
+        "data": "2026-12-16",
+        "favorecido": null,
+        "cargo": null,
+        "valor": 501.86
+      },
+      {
+        "data": "2026-12-16",
+        "favorecido": null,
+        "cargo": null,
+        "valor": 1003.72
+      },
+      {
+        "data": "2026-12-16",
+        "favorecido": null,
+        "cargo": null,
+        "valor": 1003.72
       },
       {
         "data": "2026-11-26",
@@ -97942,7 +98249,7 @@
   "outrasEntidadesExecutivo": {
     "3": {
       "nome": "FUNDO MUN. DES. EDUC. BASIC - FUNDEB / C",
-      "empenhos": 196,
+      "empenhos": 214,
       "empenhadoPorNaturezaMes": {
         "319011": {
           "01": 1959203.74,
@@ -97955,7 +98262,8 @@
           "08": 3244220.42,
           "09": 3325369.76,
           "10": 3331603.54,
-          "11": 3366509.43
+          "11": 3366509.43,
+          "12": 1720920.82
         },
         "319013": {
           "02": 75146.32,
@@ -97968,7 +98276,7 @@
           "09": 272115.97,
           "10": 286353.09,
           "11": 286218.81,
-          "12": 291438.47
+          "12": 506431.1
         },
         "319113": {
           "01": 440652.17,
@@ -97981,7 +98289,8 @@
           "08": 489964.63,
           "09": 490960.85,
           "10": 495036.82,
-          "11": 496588.48
+          "11": 496588.48,
+          "12": 486404.51
         },
         "335041": {
           "03": 80182.2,
@@ -98013,7 +98322,7 @@
     },
     "4": {
       "nome": "FUNDO MUNICIPAL DE SAÚDE",
-      "empenhos": 5428,
+      "empenhos": 5445,
       "empenhadoPorNaturezaMes": {
         "319011": {
           "01": 1266181.24,
@@ -98040,7 +98349,7 @@
           "09": 149518.92,
           "10": 153580.35,
           "11": 151734.23,
-          "12": 163762.72
+          "12": 266162.76
         },
         "319113": {
           "01": 142113.67,
@@ -98081,7 +98390,7 @@
           "09": 204014.82,
           "10": 128126.24,
           "11": 156626.24,
-          "12": 184126.24
+          "12": 221126.24
         },
         "339008": {
           "03": 1040.91
@@ -98098,7 +98407,7 @@
           "09": 68858.03,
           "10": 59853.97,
           "11": 60760.53,
-          "12": 27158.04
+          "12": 32576.44
         },
         "339030": {
           "01": 6960.06,
@@ -98163,7 +98472,7 @@
           "09": 896902.16,
           "10": 734201.21,
           "11": 1105711.22,
-          "12": 627231.35
+          "12": 627707.54
         },
         "339040": {
           "05": 84000.0,
@@ -98215,7 +98524,7 @@
     },
     "5": {
       "nome": "FUNDO MUNICIPAL DE ASSISTÊNCIA SOCIAL",
-      "empenhos": 5633,
+      "empenhos": 5636,
       "empenhadoPorNaturezaMes": {
         "319011": {
           "01": 241736.99,
@@ -98242,7 +98551,7 @@
           "09": 47825.25,
           "10": 47885.75,
           "11": 48752.76,
-          "12": 52390.59
+          "12": 81060.56
         },
         "319113": {
           "01": 20155.1,
@@ -98295,7 +98604,7 @@
           "09": 44060.93,
           "10": 7543.46,
           "11": 163593.23,
-          "12": 47241.31
+          "12": 49932.08
         },
         "339032": {
           "02": 22052.0,

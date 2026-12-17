@@ -12,56 +12,6 @@
    "obs": "o portal não responde desde 27/10/2026"
   },
   {
-   "orgao": "Câmara Municipal de Juti",
-   "dado": "despesas e diárias",
-   "ultimo": null,
-   "dias": 14,
-   "prazo": 3,
-   "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
-   "nivel": "fora",
-   "obs": "o portal de transparência da câmara não respondeu (ConnectionError)"
-  },
-  {
-   "orgao": "Prefeitura Municipal de Guia Lopes da Laguna",
-   "dado": "despesas e diárias",
-   "ultimo": "2026-12-15",
-   "dias": 1,
-   "prazo": 3,
-   "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
-   "nivel": "fora",
-   "obs": "o portal não respondeu (ConnectTimeout: HTTPConnectionPool(host='45.171.204.95', port=8079): Max retries exceeded with url: /transparencia/VersaoJson/Despesas/?); o dado anterior foi mantido"
-  },
-  {
-   "orgao": "Prefeitura Municipal de Terenos",
-   "dado": "despesas e diárias",
-   "ultimo": "2026-12-15",
-   "dias": 1,
-   "prazo": 3,
-   "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
-   "nivel": "fora",
-   "obs": "o portal não respondeu (ValueError: a fonte devolveu 1909 empenhos, menos que os 1910 da coleta anterior — dado anterior mantido); o dado anterior foi mantido"
-  },
-  {
-   "orgao": "Prefeitura Municipal de Antônio João",
-   "dado": "despesas e diárias",
-   "ultimo": "2026-12-15",
-   "dias": 1,
-   "prazo": 3,
-   "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
-   "nivel": "fora",
-   "obs": "o portal não respondeu (ValueError: a fonte devolveu 4793 empenhos, menos que os 4795 da coleta anterior — dado anterior mantido); o dado anterior foi mantido"
-  },
-  {
-   "orgao": "Prefeitura Municipal de Nioaque",
-   "dado": "despesas e diárias",
-   "ultimo": "2026-12-15",
-   "dias": 1,
-   "prazo": 3,
-   "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
-   "nivel": "fora",
-   "obs": "o portal não respondeu (ValueError: unidade gestora principal não confirmada (0 candidatas) — nada gravado); o dado anterior foi mantido"
-  },
-  {
    "orgao": "Câmara Municipal de Angélica",
    "dado": "despesas e diárias",
    "ultimo": null,
@@ -92,14 +42,64 @@
    "obs": "o portal não publica dados financeiros em formato aberto"
   },
   {
-   "orgao": "Câmara Municipal de Rio Verde de Mato Grosso",
+   "orgao": "Câmara Municipal de Juti",
    "dado": "despesas e diárias",
    "ultimo": null,
+   "dias": null,
+   "prazo": 3,
+   "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
+   "nivel": "fora",
+   "obs": "o portal voltou a responder; a coleta começa depois de confirmado o código da câmara"
+  },
+  {
+   "orgao": "Câmara Municipal de Rio Verde de Mato Grosso",
+   "dado": "despesas e diárias",
+   "ultimo": "2026-12-16",
    "dias": 0,
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
    "nivel": "fora",
    "obs": "o portal Betha Cloud não devolveu dados nesta coleta (ValueError: o portal não tem a consulta de execução detalhada de despesas — nada gravado); o dado anterior foi mantido"
+  },
+  {
+   "orgao": "Prefeitura Municipal de Itaporã",
+   "dado": "despesas e diárias",
+   "ultimo": "2026-12-16",
+   "dias": 0,
+   "prazo": 3,
+   "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
+   "nivel": "fora",
+   "obs": "o portal não respondeu (ConnectionError: HTTPSConnectionPool(host='transparencia.itapora.ms.gov.br', port=443): Max retries exceeded with url: /transparencia/Ver); o dado anterior foi mantido"
+  },
+  {
+   "orgao": "Prefeitura Municipal de Ivinhema",
+   "dado": "despesas e diárias",
+   "ultimo": "2026-12-16",
+   "dias": 0,
+   "prazo": 3,
+   "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
+   "nivel": "fora",
+   "obs": "o portal não respondeu (ConnectionError: HTTPConnectionPool(host='transparencia.ivinhema.ms.gov.br', port=8079): Max retries exceeded with url: /transparencia/Ve); o dado anterior foi mantido"
+  },
+  {
+   "orgao": "Prefeitura Municipal de Tacuru",
+   "dado": "despesas e diárias",
+   "ultimo": "2026-12-16",
+   "dias": 0,
+   "prazo": 3,
+   "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
+   "nivel": "fora",
+   "obs": "o portal não respondeu (ValueError: a fonte devolveu 3538 empenhos, menos que os 3546 da coleta anterior — dado anterior mantido); o dado anterior foi mantido"
+  },
+  {
+   "orgao": "Prefeitura Municipal de Anastácio",
+   "dado": "despesas e diárias",
+   "ultimo": "2026-12-16",
+   "dias": 0,
+   "prazo": 3,
+   "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
+   "nivel": "fora",
+   "obs": "o portal não respondeu (ValueError: a fonte devolveu 2142 empenhos, menos que os 2153 da coleta anterior — dado anterior mantido); o dado anterior foi mantido"
   },
   {
    "orgao": "Câmara Municipal de Campo Grande",
@@ -584,7 +584,7 @@
   {
    "orgao": "Câmara Municipal de Guia Lopes da Laguna",
    "dado": "despesas e diárias",
-   "ultimo": "2026-12-15",
+   "ultimo": "2026-12-16",
    "dias": 0,
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
