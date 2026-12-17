@@ -474,7 +474,7 @@ def pagina(sl, d, conf, rpps, st, analises):
         tem_sec = any(not (a.get("cargo") or "").upper().startswith(("PREFEIT", "VICE")) for a in pv)
         nota_sec = "" if tem_sec else ("<p class='nota-p'>Secretários: <b>não verificado</b> nesta coleta — a folha gravada ainda só "
                                         "separava prefeito e vice; a coleta do primeiro escalão entra na próxima rodada.</p>")
-        blocos.append(f"<h2>Primeiro escalão — prefeito, vice e secretários</h2><p>Valores da folha de {mes_nome(ult_esc)} de {ANO}, "
+        blocos.append(f"<h2 id='primeiro-escalao'>Primeiro escalão — prefeito, vice e secretários</h2><p>Valores da folha de {mes_nome(ult_esc)} de {ANO}, "
                       "como o portal oficial publica, no mesmo padrão do Governo de MS. Nome só de agente político, sem CPF.</p>" + tabela(
             ["Nome", "Cargo", "#Bruto", "#Descontos", "#Líquido", "Fonte"],
             [f"<tr><td class='f'>{e(a['nome'])}</td><td>{e(a.get('cargo') or '')}"
@@ -484,7 +484,7 @@ def pagina(sl, d, conf, rpps, st, analises):
              f"<td class='num'>{brl(a.get('liquido') if a.get('liquido') is not None else ((a['proventos'] - a['descontos']) if a.get('descontos') is not None else None))}{_div_esc(a)}</td>"
              f"<td>{_fonte_esc(a)}</td></tr>" for a in pv]) + nota_sec)
     elif pm:
-        blocos.append("<h2>Primeiro escalão — prefeito, vice e secretários</h2><p><b>Não verificado:</b> a folha publicada não "
+        blocos.append("<h2 id='primeiro-escalao'>Primeiro escalão — prefeito, vice e secretários</h2><p><b>Não verificado:</b> a folha publicada não "
                       "separou prefeito, vice ou secretário titular identificável pelo cargo nesta coleta.</p>")
     if pm:
         blocos.append(f"<h2>Folha de pagamento em {ANO}</h2><p>Só totais por mês: o site não publica nome nem salário de servidor.</p>" + tabela(

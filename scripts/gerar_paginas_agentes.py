@@ -79,7 +79,7 @@ def prefeitos():
         else:
             s_txt = "<small>folha ainda não coletada pelo site</small>"
         quanto = perguntas / f"quanto-ganha-o-prefeito-de-{sl}" / "index.html"
-        links = f"<a href='{pag}'>Prefeitura</a>" + (f" · <a href='/perguntas/quanto-ganha-o-prefeito-de-{sl}/'>Quanto ganha</a>" if quanto.exists() else "")
+        links = f"<a href='{pag}'>Prefeitura</a> · <a href='{pag}#primeiro-escalao'>Primeiro escalão</a>" + (f" · <a href='/perguntas/quanto-ganha-o-prefeito-de-{sl}/'>Quanto ganha</a>" if quanto.exists() else "")
         n = norm(f"{cidade} {p.get('nome')} {p.get('urna')} {v.get('nome')} {v.get('urna')}")
         linhas.append(f"<tr data-n='{e(n)}'><td><a href='{pag}'>{e(cidade)}</a></td>"
                       f"<td><a href='/prefeito/{sl}/'>{e(titulo(p.get('urna') or p.get('nome')))}</a><small>{e(titulo(p.get('nome')))}</small></td><td>{e(p.get('partido') or '—')}</td>"
@@ -99,6 +99,8 @@ def prefeitos():
 <p>Prefeito e vice eleitos em 2024 nas {len(linhas)} cidades de Mato Grosso do Sul, segundo o TSE (em cidades com eleição suplementar, vale a
 mais recente). O salário bruto mensal aparece quando a folha publicada pela prefeitura traz o prefeito ({com} cidades); o mês é o da folha mais
 recente. É o resultado da eleição, não necessariamente quem está no cargo hoje.</p>
+<h2 id="primeiro-escalao">Primeiro escalão das prefeituras</h2>
+<p>Prefeito, vice e secretários na folha de cada prefeitura, no mesmo padrão do Governo de MS: na tabela abaixo, o link <b>Primeiro escalão</b> de cada cidade abre direto esse bloco na página da prefeitura. Onde a folha não separa, consta não verificado com o motivo.</p>
 {BUSCA}
 <div class='tabela-wrap'><table class='lst'><thead><tr><th>Cidade</th><th>Prefeito(a)</th><th>Partido</th><th>Vice</th><th class='num'>Salário bruto mensal</th><th>Páginas</th></tr></thead>
 <tbody>{''.join(linhas)}</tbody></table></div>
