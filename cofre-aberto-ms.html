@@ -1442,7 +1442,7 @@ table.notes-table tr:hover td{background:var(--surface-2);}
         <label class="cx-check"><input type="checkbox" id="ss-so-liquido"> só quem recebeu líquido acima do teto</label>
       </div>
       <div class="card card-x-scroll">
-        <p class="section-note" style="margin:4px 0 8px">Correção em 16/12/2026: o nome aparece só para magistrados e membros do Ministério Público e do Tribunal de Contas; dos demais servidores, ficam o cargo, o órgão e os valores.</p>
+        <p class="section-note" style="margin:4px 0 8px">Como nos portais oficiais, a lista traz o nome de cada servidor (sem CPF). Correção em 16/12/2026: nesta data, por algumas horas, o nome dos servidores que não são magistrados nem membros saiu da lista; voltou no mesmo dia. Valores não mudaram.</p>
         <table class="ranking" id="ranking-ss">
           <thead><tr><th class="num">#</th><th>Nome</th><th class="num">Bruto</th><th class="num">Líquido</th><th class="num">Acima do teto (bruto)</th></tr></thead>
           <tbody></tbody>
@@ -6270,7 +6270,7 @@ function renderSupersalarios(d) {
     const painel = document.getElementById("detail-ss"), tb = document.querySelector("#ranking-ss tbody");
     let filtrados = rk, limite = 50, divSS = {};
     const divDe = p => divSS[chaveSS(p.nome || (p.matricula ? "m:" + p.matricula : ""), p.orgaoId, p.mes)];
-    const nomeSS = p => p.nome || "Servidor(a) — nome não publicado";  // 16/12/2026: nome só de magistrado e membro do MP e do TCE
+    const nomeSS = p => p.nome || "Servidor(a) — nome não publicado";  // aba Supersalários: nome de todos os servidores, sem CPF (aprovado pelo dono em 16/12/2026)
     const linha = (p, i) => `
       <tr class="clickable" data-idx="${i}"><td class="rank-pos">${String(p.pos).padStart(2, "0")}</td>
         <td><div class="rank-name">${escHTML(nomeSS(p))}</div><div class="rank-meta">${escHTML(p.cargo)} · ${escHTML(p.orgao)}${p.situacao && p.situacao !== "Ativo" ? ` · ${escHTML(p.situacao)}` : ""} · ${escHTML(p.mes)}</div>

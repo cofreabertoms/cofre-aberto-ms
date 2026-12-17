@@ -521,10 +521,11 @@ def tema_supersalarios():
                   (milhar(ss.get("acimaTeto") or 0), "com bruto acima do teto"), (milhar(ss.get("totalPessoas") or 0), "contracheques analisados")])
     corpo += ("<p>O teto do funcionalismo é o subsídio de ministro do STF. Mesmo assim, verbas indenizatórias e outros "
               "\"penduricalhos\" fazem muita gente receber mais. Abaixo, os maiores contracheques líquidos do último mês publicado em MS. "
-              "O nome aparece só para magistrados e membros do Ministério Público e do Tribunal de Contas; dos demais servidores, ficam o cargo e o órgão.</p>")
+              "Como nos portais oficiais de transparência, a lista traz o nome de cada servidor, com cargo e órgão; CPF não é publicado, nem mascarado.</p>")
     if _hoje_cg().isoformat() <= "2027-03-16":
-        corpo += ("<p class='aviso'><small><b>Correção em 16/12/2026:</b> esta página mostrava o nome de todos os servidores da lista; "
-                  "agora o nome fica só para magistrados e membros do Ministério Público e do Tribunal de Contas.</small></p>")
+        corpo += ("<p class='aviso'><small><b>Correção em 16/12/2026:</b> nesta data, por algumas horas, o nome dos servidores que não "
+                  "são magistrados nem membros do Ministério Público e do Tribunal de Contas saiu desta lista; voltou no mesmo dia "
+                  "(aprovado pelo dono em 16/12/2026). Valores não mudaram.</small></p>")
     corpo += "<h2>Maiores contracheques líquidos</h2>" + tabela(["Nome", "Cargo e órgão", "#Líquido"], [
         f"<tr><td>{e(p.get('nome') or 'Servidor(a) — nome não publicado')}</td><td>{e(p.get('cargo') or '')}<br><small>{e(p.get('orgao') or '')} · {e(p.get('mes') or '')}</small></td>"
         f"<td class='num'>{brl(p.get('liquido'))}</td></tr>" for p in rk])
