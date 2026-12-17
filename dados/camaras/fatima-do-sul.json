@@ -1,9 +1,9 @@
 {
   "cidade": "Fátima do Sul",
   "ibge": "5003801",
-  "ultimaAtualizacao": "2026-12-16T21:39:48",
+  "ultimaAtualizacao": "2026-12-17T01:53:45",
   "sistema": "Betha Cloud",
-  "fonte": "Portal de transparência da câmara (Betha Cloud) — 2026-12-16",
+  "fonte": "Portal de transparência da câmara (Betha Cloud) — 2026-12-17",
   "portalOficial": "https://transparencia.betha.cloud/#/_2LvJM-2VsnvoGXexjryDA==",
   "portalTransparencia": "https://transparencia.betha.cloud/#/_2LvJM-2VsnvoGXexjryDA==",
   "temDadosFinanceiros": true,
@@ -2963,6 +2963,19 @@
       },
       {
         "data": "2026-06-17",
+        "fornecedor": "[servidor]",
+        "cnpj": null,
+        "categoria": "Diárias",
+        "valor": 5032.59,
+        "descricao": null,
+        "empenho": "270",
+        "elemento": "14",
+        "natureza": "339014",
+        "pago": 5032.59,
+        "empenhado": 5032.59
+      },
+      {
+        "data": "2026-06-17",
         "fornecedor": "FABIO SOUZA GOMES",
         "cnpj": null,
         "categoria": "Diárias",
@@ -3073,19 +3086,6 @@
         "valor": 5032.59,
         "descricao": null,
         "empenho": "280",
-        "elemento": "14",
-        "natureza": "339014",
-        "pago": 5032.59,
-        "empenhado": 5032.59
-      },
-      {
-        "data": "2026-06-17",
-        "fornecedor": "[servidor]",
-        "cnpj": null,
-        "categoria": "Diárias",
-        "valor": 5032.59,
-        "descricao": null,
-        "empenho": "270",
         "elemento": "14",
         "natureza": "339014",
         "pago": 5032.59,
@@ -7146,10 +7146,6 @@
     "servidores": 33,
     "proventos": 0,
     "porCargo": {
-      "CONTÍNUO-COPEIRA": {
-        "servidores": 2,
-        "proventos": 0.0
-      },
       "VIGIA": {
         "servidores": 2,
         "proventos": 0.0
@@ -7178,6 +7174,10 @@
         "servidores": 2,
         "proventos": 0.0
       },
+      "CONTÍNUO-COPEIRA": {
+        "servidores": 2,
+        "proventos": 0.0
+      },
       "AUXILIAR DE SERVIÇOS GERAIS": {
         "servidores": 1,
         "proventos": 0.0
@@ -7187,6 +7187,14 @@
         "proventos": 0.0
       },
       "MOTORISTA": {
+        "servidores": 1,
+        "proventos": 0.0
+      },
+      "GESTOR (A) DE PROJETOS": {
+        "servidores": 1,
+        "proventos": 0.0
+      },
+      "TELEFONISTA": {
         "servidores": 1,
         "proventos": 0.0
       },
@@ -7203,14 +7211,6 @@
         "proventos": 0.0
       },
       "CONTROLADOR (A) INTERNO.": {
-        "servidores": 1,
-        "proventos": 0.0
-      },
-      "GESTOR (A) DE PROJETOS": {
-        "servidores": 1,
-        "proventos": 0.0
-      },
-      "TELEFONISTA": {
         "servidores": 1,
         "proventos": 0.0
       }
