@@ -1,7 +1,7 @@
 {
   "cidade": "Guia Lopes da Laguna",
   "ibge": "5004106",
-  "ultimaAtualizacao": "2026-12-17T08:43:33",
+  "ultimaAtualizacao": "2026-12-17T10:39:28",
   "sistema": "Fiorilli SCPI",
   "fonte": "Portal de transparência da prefeitura (Fiorilli, 45.171.204.95:8079) — Dados Abertos (VersaoJson) — 2026-12-17",
   "portalOficial": "http://www.guialopesdalaguna.ms.gov.br/site/",
@@ -11,8 +11,8 @@
   ],
   "despesas": {
     "totalEmpenhado": 36587788.19,
-    "totalLiquidado": 31343368.23,
-    "totalPago": 29554103.59,
+    "totalLiquidado": 31345768.23,
+    "totalPago": 29558467.69,
     "empenhos": 1969,
     "empenhadoPorNaturezaMes": {
       "319001": {
@@ -507,7 +507,7 @@
         "documento": "10.464.578/0001-52",
         "empenhado": 1800.0,
         "liquidado": 1800.0,
-        "pago": 0.0,
+        "pago": 1800.0,
         "descricao": "VALOR QUE SE EMPENHA REFERENTE A ANUIDADE DO CONFAZ"
       },
       {
@@ -518,7 +518,7 @@
         "documento": null,
         "empenhado": 2564.1,
         "liquidado": 2564.1,
-        "pago": 0.0,
+        "pago": 2564.1,
         "descricao": "VALOR QUE SE EMPENHA REFERENTE A CUSTEIO COM DIARIA"
       },
       {
@@ -10890,7 +10890,7 @@
         "fornecedor": "JORGE ALARCON CENTURION",
         "documento": "14.211.227/0001-90",
         "empenhado": 16800.0,
-        "liquidado": 14400.0,
+        "liquidado": 16800.0,
         "pago": 14400.0,
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000050/23 - Ano Mod.: 2023 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 21 - Mod. Formatada: 21 - CONTRATAÇÃO DE EMPRESA DE SONORIZAÇÃO (INSTRUMENTOS MU"
       },
@@ -21930,9 +21930,15 @@
     ]
   },
   "diarias": {
-    "total": 409375.88,
-    "quantidade": 437,
+    "total": 411939.98,
+    "quantidade": 438,
     "lista": [
+      {
+        "data": "2026-12-15",
+        "favorecido": null,
+        "cargo": null,
+        "valor": 2564.1
+      },
       {
         "data": "2026-12-10",
         "favorecido": null,
