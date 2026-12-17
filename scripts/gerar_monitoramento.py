@@ -173,6 +173,13 @@ FONTES = {
                lambda: sum(len(c.get("itens") or []) for c in J("emendas_vereadores_interior.json").get("cidades") or []),
                lambda: soma(i.get("valor") for c in J("emendas_vereadores_interior.json").get("cidades") or [] for i in c.get("itens") or []),
                "cidade + nº da emenda + fonte de cada item"),
+    "diogrande": ("Campo Grande — atos do Diário Oficial (DIOGRANDE)", ["diogrande.json"],
+               "Diário Oficial de Campo Grande (diogrande.campogrande.ms.gov.br), PDF oficial por edição",
+               "extrato de contrato, aditivo, dispensa/inexigibilidade, convênio, decreto de crédito e nomeação/exoneração agregada",
+               "edições coletadas desde 14/12/2026 (piloto), coleta diária", 1, 3,
+               lambda: len(J("diogrande.json").get("atos") or []),
+               lambda: soma(a.get("valor") for a in J("diogrande.json").get("atos") or []),
+               "edição + página + título do ato"),
     "auditoria": ("Sinais de atenção (gerados pelo site)", ["auditoria.json"], "cruzamento das fontes acima + Receita, CEIS/CNEP, TSE", "~30 testes automáticos",
                   "dados mais recentes de cada fonte", 1, 3, lambda: len(J("auditoria.json").get("sinais") or []), lambda: None, "id do sinal"),
 }
