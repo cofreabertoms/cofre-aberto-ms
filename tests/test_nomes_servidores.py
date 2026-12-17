@@ -9,7 +9,10 @@ Como funciona, sem rede e sem segredo:
   agentes políticos — sócios no cadastro da Receita (dados/cnpj_cache.json), servidores da ALEMS e da Câmara de CG
   (folhas coletadas) e, quando o cofre cifrado está aberto (coleta), o cruzamento folha do Estado × sócios
   (privado/cpf6/socios/servidores_socios.json). Só nomes com 3 palavras ou mais (reduz coincidência).
-- Agentes políticos (podem aparecer): vereadores, deputados, senadores, prefeitos e vices das listas do site.
+- Agentes políticos (podem aparecer): vereadores, deputados, senadores, prefeitos, vices e secretários das listas do site;
+  nos supersalários, magistrados e membros do MP e do TCE (regra do dono de 16/12/2026). Sem exceções por arquivo.
+- Checagens estruturais: equipe de gabinete, folha da ALEMS, diárias do Governo e supersalários não podem voltar a
+  ter o campo de nome (scripts/anonimizar_servidores.py).
 - Janela: 300 caracteres antes e depois (HTML conta as tags) de cada "servidor".
 - Não conta: nome seguido de sufixo de empresa (LTDA, ME, EIRELI, EPP, S/A...) — é razão social — nem nome que também
   é razão social no cadastro da Receita (sócio pessoa jurídica). Razão social é dado público da empresa.
@@ -30,25 +33,10 @@ EXT = {".html", ".json", ".csv", ".xml", ".txt", ".js"}
 JANELA = 300
 PAL = re.compile(r"servidor(?:a|es|as)?", re.I)
 INSTITUICAO = re.compile(r"(ASSIST|PREVID|SAUDE|INSTITUTO|CAIXA|SINDICATO|FEDERACAO|ASSOCIACAO|FUNDO|CASSEMS|SERVIMED|UNISAUDE|IPA|IMPCG)[A-Z ]{0,40}$")
-# Publicações antigas com nome de servidor que dependem de decisão do dono (registradas em 16/12/2026). Cada linha é
-# um recurso já no ar antes desta regra; tirar uma linha daqui faz o teste cobrir aquele arquivo de novo.
-EXCECOES_PENDENTES = {
-    "dados/alems_servidores.json": "folha de servidores da ALEMS (nome, cargo, vencimento)",
-    "dados/painel/alems_servidores.json": "folha de servidores da ALEMS (nome, cargo, vencimento)",
-    "dados/camara_municipal.json": "equipe dos gabinetes e maiores salários da Câmara de CG",
-    "dados/painel/camara_municipal.json": "equipe dos gabinetes e maiores salários da Câmara de CG",
-    "dados/csv/vereadores_cg_gabinetes.csv": "equipe dos gabinetes da Câmara de CG",
-    "vereador/": "equipe do gabinete na página de cada vereador de CG",
-    "dados/governo_ms.json": "diárias do Governo de MS (nome e CPF mascarado, como no Portal da Transparência)",
-    "dados/painel/governo_ms.json": "diárias do Governo de MS (nome e CPF mascarado, como no Portal da Transparência)",
-    "dados/csv/governo_ms_diarias.csv": "diárias do Governo de MS (nome e CPF mascarado, como no Portal da Transparência)",
-    "dados/prefeituras/": "descrição do empenho copiada do portal da prefeitura (ex.: diária à servidora X)",
-    "dados/camaras/": "descrição do empenho copiada do portal da câmara (ex.: diária ao servidor X)",
-    "dados/csv/prefeituras_interior_empenhos.csv": "descrição do empenho copiada do portal da prefeitura",
-    "dados/emendas_ponta.json": "descrição do empenho copiada do portal (emenda até a ponta)",
-    "dados/verificacao/conferencia_supersalarios.csv": "conferência dos supersalários (nome e órgão de quem recebe acima do teto)",
-}
-SUFIXO = re.compile(r"\b(LTDA|ME|EIRELI|EPP|S A|SA|SS|S S|SOCIEDADE|SOCIEDADE INDIVIDUAL|MEI|LIMITADA|CIA|COMPANHIA)\b")
+MEI = re.compile(r"\b\d{2}\.\d{3}\.\d{3}(?:/\d{4}-\d{2})?\s+[^|,;\n\"]+")
+DIRIGENTE = {"PRESIDENTE", "DIRETOR PRESIDENTE", "DIRETORA PRESIDENTE", "SECRETARIO", "SECRETARIA", "PREFEITO", "PREFEITA",
+             "GOVERNADOR", "DEPUTADO", "DEPUTADA", "VEREADOR", "VEREADORA", "SENADOR", "SENADORA"}
+SUFIXO = re.compile(r"\b(LTDA|ME|EIRELI|EPP|S A|SA|SS|S S|SOC|SOCIEDADE|SOCIEDADE INDIVIDUAL|MEI|LIMITADA|CIA|COMPANHIA)\b")
 
 
 def norm(t):
@@ -85,6 +73,21 @@ def nomes_protegidos():
 
 
 def agentes_politicos():
+    """Agentes políticos (scripts/anonimizar_servidores.py) + magistrados e membros do MP e do TCE nos supersalários
+    (regra do dono de 16/12/2026: só eles ficam com o nome)."""
+    import anonimizar_servidores as an
+    a = an.agentes_politicos()
+    for f in (DADOS / "supersalarios.json", DADOS / "painel" / "supersalarios_ranking.json"):
+        for x in _j(f).get("ranking") or []:
+            if x.get("nome") and an.eh_membro(x):
+                a.add(norm(x["nome"]))
+    for arq in ("tjms_magistrados.json", "trt24_magistrados.json", "tre_ms_magistrados.json"):
+        for m in _j(DADOS / arq).get("magistrados") or []:
+            a.add(norm(m.get("nome")))
+    return a
+
+
+def _agentes_antigo():
     a = set()
 
     def add(*vs):
@@ -126,7 +129,8 @@ def achados(texto, proibidos, maxn, csv=False):
             ini = max(ini, texto.rfind("\n", 0, m.start()) + 1)
             q = texto.find("\n", m.end())
             fim = min(fim, q if q >= 0 else len(texto))
-        janela = norm(texto[ini:fim]).split()
+        # razão social de MEI ("12.345.678 FULANO DE TAL"): é a empresa, dado público do CNPJ
+        janela = norm(MEI.sub(" ", texto[ini:fim])).split()
         hit = False
         for i in range(len(janela)):
             for k in range(3, maxn + 1):
@@ -134,6 +138,8 @@ def achados(texto, proibidos, maxn, csv=False):
                     seguinte = " ".join(janela[i + k:i + k + 2])
                     if SUFIXO.match(seguinte or ""):
                         continue  # razão social de empresa com o nome do titular (dado público da empresa)
+                    if " ".join(janela[max(0, i - 2):i]) in DIRIGENTE or (i and janela[i - 1] in DIRIGENTE):
+                        continue  # cargo de direção citado (diretor-presidente, presidente): não é servidor comum
                     hit = True
                     break
             if hit:
@@ -143,6 +149,33 @@ def achados(texto, proibidos, maxn, csv=False):
             hit = False  # "servidor" no nome de uma instituição (caixa de assistência, previdência, SERVIMED...)
         if hit:
             out.append(m.start())
+    return out
+
+
+def checagens_estruturais():
+    """Os campos de nome que a regra de 16/12/2026 retirou não podem voltar aos dados publicados."""
+    import anonimizar_servidores as an
+    out = []
+    for f in (DADOS / "camara_municipal.json", DADOS / "painel" / "camara_municipal.json"):
+        d = _j(f)
+        if any(p.get("nome") for v in d.get("vereadores") or [] for p in (v.get("gabinete") or {}).get("equipe") or []):
+            out.append(f"{f.relative_to(ROOT)}: equipe de gabinete com nome de servidor")
+        if d.get("servidoresNomes"):
+            out.append(f"{f.relative_to(ROOT)}: lista servidoresNomes publicada")
+        if any(x.get("nome") and "VEREADOR" not in str(x.get("cargo") or "").upper() for x in (d.get("maioresSalarios") or {}).get("lista") or []):
+            out.append(f"{f.relative_to(ROOT)}: maiores salários com nome de servidor")
+    for f in (DADOS / "alems_servidores.json", DADOS / "painel" / "alems_servidores.json"):
+        if any(x.get("nome") or x.get("matricula") for x in _j(f).get("servidores") or []):
+            out.append(f"{f.relative_to(ROOT)}: folha da ALEMS com nome ou matrícula")
+    for f in (DADOS / "governo_ms.json", DADOS / "painel" / "governo_ms.json"):
+        if any(x.get("nome") or x.get("cpf") for x in (_j(f).get("diarias") or {}).get("maiores") or []):
+            out.append(f"{f.relative_to(ROOT)}: diárias do Governo com nome ou CPF mascarado")
+    for f in (DADOS / "supersalarios.json", DADOS / "painel" / "supersalarios.json", DADOS / "painel" / "supersalarios_ranking.json"):
+        d = _j(f)
+        n = sum(1 for x in d.get("ranking") or [] if x.get("nome") and not an.eh_membro(x))
+        n += sum(1 for o in d.get("orgaosGoverno") or [] for x in o.get("maiores") or [] if x.get("nome"))
+        if n:
+            out.append(f"{f.relative_to(ROOT)}: {n} nome(s) de servidor que não é magistrado nem membro")
     return out
 
 
@@ -212,12 +245,9 @@ def main():
     if publicado_cruzamento:
         print(f"❌ cruzamento de servidores publicado: {publicado_cruzamento}")
         erros += 1
-    pend = {f: pos for f, pos in ruins.items() if any(f == k or (k.endswith("/") and f.startswith(k)) for k in EXCECOES_PENDENTES)}
-    for f in pend:
-        ruins.pop(f)
-    if pend:
-        print(f"ℹ️ {len(pend)} arquivo(s) em exceção pendente de decisão do dono (ver EXCECOES_PENDENTES): "
-              + ", ".join(sorted({next(v for k, v in EXCECOES_PENDENTES.items() if f == k or (k.endswith('/') and f.startswith(k))) for f in pend})))
+    for msg in checagens_estruturais():
+        print(f"❌ {msg}")
+        erros += 1
     for f, pos in sorted(ruins.items()):
         print(f"❌ {f}: nome de pessoa ao lado de \"servidor\" em {len(pos)} ponto(s)"
               + (f" (posições {pos[:5]})" if "--detalhe" in sys.argv else ""))
