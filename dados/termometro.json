@@ -22,6 +22,16 @@
    "obs": "o portal Betha Cloud não devolveu dados nesta coleta (ValueError: o portal não tem a consulta de execução detalhada de despesas — nada gravado); o dado anterior foi mantido"
   },
   {
+   "orgao": "Prefeitura Municipal de Anastácio",
+   "dado": "despesas e diárias",
+   "ultimo": "2026-12-16",
+   "dias": 1,
+   "prazo": 3,
+   "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
+   "nivel": "fora",
+   "obs": "o portal não respondeu (ValueError: a fonte devolveu 2150 empenhos, menos que os 2153 da coleta anterior — dado anterior mantido); o dado anterior foi mantido"
+  },
+  {
    "orgao": "Câmara Municipal de Angélica",
    "dado": "despesas e diárias",
    "ultimo": null,
@@ -62,44 +72,14 @@
    "obs": "o portal voltou a responder; a coleta começa depois de confirmado o código da câmara"
   },
   {
-   "orgao": "Prefeitura Municipal de Itaporã",
+   "orgao": "Prefeitura Municipal de Sidrolândia",
    "dado": "despesas e diárias",
    "ultimo": "2026-12-16",
    "dias": 0,
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
    "nivel": "fora",
-   "obs": "o portal não respondeu (ConnectionError: HTTPSConnectionPool(host='transparencia.itapora.ms.gov.br', port=443): Max retries exceeded with url: /transparencia/Ver); o dado anterior foi mantido"
-  },
-  {
-   "orgao": "Prefeitura Municipal de Ivinhema",
-   "dado": "despesas e diárias",
-   "ultimo": "2026-12-16",
-   "dias": 0,
-   "prazo": 3,
-   "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
-   "nivel": "fora",
-   "obs": "o portal não respondeu (ConnectionError: HTTPConnectionPool(host='transparencia.ivinhema.ms.gov.br', port=8079): Max retries exceeded with url: /transparencia/Ve); o dado anterior foi mantido"
-  },
-  {
-   "orgao": "Prefeitura Municipal de Tacuru",
-   "dado": "despesas e diárias",
-   "ultimo": "2026-12-16",
-   "dias": 0,
-   "prazo": 3,
-   "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
-   "nivel": "fora",
-   "obs": "o portal não respondeu (ValueError: a fonte devolveu 3538 empenhos, menos que os 3546 da coleta anterior — dado anterior mantido); o dado anterior foi mantido"
-  },
-  {
-   "orgao": "Prefeitura Municipal de Anastácio",
-   "dado": "despesas e diárias",
-   "ultimo": "2026-12-16",
-   "dias": 0,
-   "prazo": 3,
-   "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
-   "nivel": "fora",
-   "obs": "o portal não respondeu (ValueError: a fonte devolveu 2142 empenhos, menos que os 2153 da coleta anterior — dado anterior mantido); o dado anterior foi mantido"
+   "obs": "o portal não respondeu (ConnectTimeout: HTTPSConnectionPool(host='srv.sidrolandia.ms.gov.br', port=443): Max retries exceeded with url: /transparencia/VersaoJso); o dado anterior foi mantido"
   },
   {
    "orgao": "Câmara Municipal de Campo Grande",

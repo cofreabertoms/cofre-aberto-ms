@@ -1,19 +1,19 @@
 {
   "cidade": "Paranhos",
   "ibge": "5006358",
-  "ultimaAtualizacao": "2026-12-16T21:34:26",
+  "ultimaAtualizacao": "2026-12-17T08:45:37",
   "sistema": "Fiorilli SCPI",
-  "fonte": "Portal de transparência da prefeitura (Fiorilli, 45.179.174.190:8079) — Dados Abertos (VersaoJson) — 2026-12-16",
+  "fonte": "Portal de transparência da prefeitura (Fiorilli, 45.179.174.190:8079) — Dados Abertos (VersaoJson) — 2026-12-17",
   "portalOficial": "http://www.paranhos.ms.gov.br/",
   "codigoEntidade": "1",
   "entidadeNosRegistros": [
     "PREFEITURA MUNICIPAL DE PARANHOS"
   ],
   "despesas": {
-    "totalEmpenhado": 29232349.34,
+    "totalEmpenhado": 29253312.59,
     "totalLiquidado": 26716978.69,
     "totalPago": 25689376.82,
-    "empenhos": 2481,
+    "empenhos": 2482,
     "empenhadoPorNaturezaMes": {
       "319004": {
         "01": 3661.02,
@@ -133,7 +133,8 @@
       },
       "339035": {
         "05": 120000.0,
-        "11": 73619.76
+        "11": 73619.76,
+        "12": 20963.25
       },
       "339036": {
         "01": 8700.0,
@@ -223,6 +224,17 @@
       }
     },
     "lista": [
+      {
+        "data": "2026-12-16",
+        "empenho": "2451",
+        "natureza": "339035",
+        "fornecedor": "SIGMA ASSESSORIA EM GESTAO PUBLICA LTDA",
+        "documento": "09.307.578/0001-60",
+        "empenhado": 20963.25,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "Valor que se empenha referente Pedido gerado a partir do resultado da Licitação: 000211/25 - Ano Mod.: 2025 - Modalidade: INEXIGIBILIDADE - Nº Mod.: 33 - Mod. Formatada: 33 - Contratação da empresa pa"
+      },
       {
         "data": "2026-12-15",
         "empenho": "2450",
@@ -29562,7 +29574,7 @@
   "outrasEntidadesExecutivo": {
     "4": {
       "nome": "FUNDO MUN.ASSISTÊNCIA SOCIAL DE PARANHOS",
-      "empenhos": 1134,
+      "empenhos": 1135,
       "empenhadoPorNaturezaMes": {
         "319004": {
           "01": 73753.35,
@@ -29654,7 +29666,7 @@
           "09": 47620.14,
           "10": 42274.86,
           "11": 34701.0,
-          "12": 38269.37
+          "12": 61040.87
         },
         "339036": {
           "02": 1200.0,
@@ -29687,7 +29699,7 @@
     },
     "5": {
       "nome": "FUNDO MUNICIPAL DE SAÚDE PARANHOS",
-      "empenhos": 2373,
+      "empenhos": 2375,
       "empenhadoPorNaturezaMes": {
         "319004": {
           "01": 74149.47,
@@ -29778,7 +29790,7 @@
           "09": 275654.82,
           "10": 264397.17,
           "11": 295241.06,
-          "12": 363419.63
+          "12": 425248.63
         },
         "339032": {
           "01": 497.4,
@@ -30044,7 +30056,7 @@
     },
     "10": {
       "nome": "FUNDEB DE PARANHOS",
-      "empenhos": 1174,
+      "empenhos": 1176,
       "empenhadoPorNaturezaMes": {
         "319004": {
           "01": 58391.85,
@@ -30157,10 +30169,13 @@
           "09": 91278.8,
           "10": 112209.14,
           "11": 159486.73,
-          "12": 58464.2
+          "12": 170964.2
         },
         "449039": {
           "10": 2685.45
+        },
+        "449051": {
+          "12": 862708.81
         },
         "449052": {
           "01": 19350.0,
