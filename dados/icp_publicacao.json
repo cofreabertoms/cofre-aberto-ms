@@ -1,7 +1,45 @@
 {
- "em": "2026-12-17T02:39:15",
- "runId": "49977090737",
+ "em": "2026-12-17T05:29:30",
+ "runId": "50011611992",
  "testes": {
+  "json": {
+   "codigo": 0,
+   "erros": 0
+  },
+  "contencao": {
+   "codigo": 0,
+   "erros": 0
+  },
+  "cpf": {
+   "codigo": 0,
+   "erros": 0
+  },
+  "integridade": {
+   "codigo": 1,
+   "erros": 1
+  },
+  "variacoes": {
+   "codigo": 0,
+   "erros": 0
+  }
+ },
+ "resultado": "bloqueado",
+ "motivos": [
+  {
+   "teste": "integridade",
+   "base": "geral",
+   "texto": "pca_ms.json: contém NaN/Infinity"
+  }
+ ],
+ "basesAfetadas": [
+  "geral"
+ ],
+ "versaoMantida": "dd085b3cd50cec3f1797504de5d82afc40285f4c",
+ "arquivosRevertidos": 996,
+ "arquivosNovosRetidos": 9,
+ "evidencias": "artefato coleta-bloqueada-50011611992 (cifrado, 1 dia)",
+ "versaoMantidaTambemFalha": [],
+ "testesDepoisDeReverter": {
   "json": {
    "codigo": 0,
    "erros": 0
@@ -22,7 +60,5 @@
    "codigo": 0,
    "erros": 0
   }
- },
- "resultado": "publicado",
- "motivos": []
+ }
 }
