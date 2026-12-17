@@ -519,6 +519,11 @@ def status_fontes():
         "https://cofreabertoms.com.br/emendas-vereadores-interior/", evi.get("geradoEm"),
         f"{sum(len(c.get('itens') or []) for c in evi.get('cidades') or [])} emendas coletadas em levas",
         bool(evi.get("cidades")))
+    dg = carregar("diogrande.json")
+    add("diogrande", "Diário Oficial de Campo Grande — DIOGRANDE (atos de fiscalização)",
+        "https://cofreabertoms.com.br/diario-oficial-campo-grande/", dg.get("geradoEm"),
+        f"{len(dg.get('atos') or [])} atos de {len(dg.get('edicoes') or [])} edições coletadas",
+        bool(dg.get("atos")) and em_dia(dg.get("geradoEm"), 3))
     vt = carregar("votacoes.json")
     qc, qs = (vt.get("quadroCamara") or {}).get("votacoes") or [], (vt.get("quadroSenado") or {}).get("votacoes") or []
     add("votacoes", "Câmara dos Deputados e Senado Federal — dados abertos das votações nominais do plenário",
