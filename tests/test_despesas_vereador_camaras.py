@@ -63,8 +63,32 @@ def test_aral_moreira_dados_reais():
     assert "Lei de Acesso à Informação" in cvb.TEXTO_NOTAS
 
 
+def test_pago_puro_e_trava_de_nome():
+    # 16/12/2026 (Dourados, erro nosso): empenho não pago não entra pelo empenhado;
+    # favorecido truncado casa com 3+ palavras únicas; "ANA PAULA" + outro sobrenome não casa
+    dados = {"vereadores": [{"nome": "LIANDRA ANA BRAMBILLA DA SILVA"},
+                            {"nome": "ANA PAULA BENITEZ FERNANDES"},
+                            {"nome": "LAUDIR ANTONIO MUNARETTO"}],
+             "despesasInstitucionais": {"despesas": [
+                 {"data": "2026-02-04", "fornecedor": "LIANDRA ANA BRAMBILLA", "elemento": "93",
+                  "categoria": "Indenizações", "valor": 1000.0, "pago": 1000.0, "empenhado": 1000.0},
+                 {"data": "2026-03-01", "fornecedor": "ANA PAULA OUTRA PESSOA", "elemento": "14",
+                  "categoria": "Diárias", "valor": 8750.0, "pago": 8750.0, "empenhado": 8750.0},
+                 {"data": "2026-04-01", "fornecedor": "LAUDIR ANTONIO MUNARETTO", "elemento": "14",
+                  "categoria": "Diárias", "valor": 6650.0, "pago": None, "empenhado": 6650.0},
+                 {"data": "2026-05-01", "fornecedor": "LAUDIR ANTONIO MUNARETTO", "elemento": "14",
+                  "categoria": "Diárias", "valor": 29450.0, "pago": 29450.0, "empenhado": 29450.0},
+             ]}}
+    d = cvb.despesas_por_vereador(dados)
+    assert d["LIANDRA ANA BRAMBILLA DA SILVA"]["total"] == 1000.0, "favorecido truncado tem de casar"
+    assert "ANA PAULA BENITEZ FERNANDES" not in d, "alias curto não casa outra pessoa"
+    assert d["LAUDIR ANTONIO MUNARETTO"]["porCategoria"]["Diárias"] == 29450.0, "diária é pago puro"
+    assert d["LAUDIR ANTONIO MUNARETTO"]["totalEmpenhado"] == 36100.0
+
+
 if __name__ == "__main__":
     test_atribui_so_favorecido_vereador()
     test_folha_agregada_sem_atribuicao()
     test_aral_moreira_dados_reais()
-    print("✅ despesas por vereador (câmaras do interior): 3 testes OK")
+    test_pago_puro_e_trava_de_nome()
+    print("✅ despesas por vereador (câmaras do interior): 4 testes OK")
