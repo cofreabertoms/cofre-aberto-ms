@@ -1,9 +1,9 @@
 {
- "geradoEm": "2026-12-17T09:34:37",
+ "geradoEm": "2026-12-17T11:33:05",
  "fontes": {
   "governo-ms": {
    "resultado": "confere",
-   "em": "2026-12-17T09:34:37",
+   "em": "2026-12-17T11:33:05",
    "metodo": "consulta nova ao portal do Estado (mesmo período da coleta): valor pago de cada órgão e totais do ano",
    "fonteUrl": "https://www.transparencia.ms.gov.br/",
    "conferidos": 68,
@@ -500,7 +500,7 @@
    ],
    "registrosAbrangidos": 25281,
    "independencia": "reconsulta na mesma fonte (portal da Transparência do Estado) — confirma a leitura, não é fonte independente",
-   "coletaRunId": "50054803938",
+   "coletaRunId": "50077303403",
    "duracaoSeg": 5
   },
   "deputados-estaduais": {
@@ -702,25 +702,18 @@
    "registrosAbrangidos": 6163,
    "coletaRunId": "49213552417",
    "duracaoSeg": 2,
-   "ultimaTentativa": "2026-12-17T09:34:37",
+   "ultimaTentativa": "2026-12-17T11:33:05",
    "ultimaTentativaResultado": "não conferida nesta coleta (tempo esgotado: teto da base, 60 s)",
-   "coletasSemConferencia": 5,
+   "coletasSemConferencia": 6,
    "duracaoUltimaTentativaSeg": 61
   },
   "senadores": {
-   "resultado": "diverge",
-   "em": "2026-12-17T09:34:37",
+   "resultado": "confere",
+   "em": "2026-12-17T11:33:05",
    "metodo": "dados abertos do Senado (despesas_ceaps): soma do ano de cada senador de MS e cada reembolso",
    "fonteUrl": "https://adm.senado.gov.br/adm-dadosabertos/",
    "conferidos": 3,
-   "divergentes": [
-    {
-     "item": "Soraya Thronicke",
-     "site": 529806.58,
-     "fonte": 530741.08,
-     "diferenca": -934.5
-    }
-   ],
+   "divergentes": [],
    "comparados": [
     {
      "item": "Nelsinho Trad",
@@ -730,9 +723,9 @@
     },
     {
      "item": "Soraya Thronicke",
-     "site": 529806.58,
+     "site": 530741.08,
      "fonte": 530741.08,
-     "diferenca": -934.5
+     "diferenca": 0.0
     },
     {
      "item": "Tereza Cristina",
@@ -746,7 +739,7 @@
    "granularidade": "unidade",
    "unidade": "senador (total da CEAPS no ano)",
    "unidadesBase": 3,
-   "registrosBase": 538,
+   "registrosBase": 539,
    "selecao": "todas as unidades publicadas",
    "responsavel": "validar_fontes.py — conferência automática do robô diário (consulta própria à fonte, independente da coleta)",
    "metodologia": "ICP 2.0",
@@ -756,17 +749,17 @@
     "Soraya Thronicke",
     "Tereza Cristina"
    ],
-   "registrosAbrangidos": 538,
-   "registrosPorTotais": 538,
-   "registrosConferidosUmAUm": 538,
+   "registrosAbrangidos": 539,
+   "registrosPorTotais": 539,
+   "registrosConferidosUmAUm": 539,
    "digestsUmAUm": {
     "Nelsinho Trad": {
      "n": 114,
      "hash": "53e323bcdf4c630d"
     },
     "Soraya Thronicke": {
-     "n": 249,
-     "hash": "a3b7f9a01bbb2080"
+     "n": 250,
+     "hash": "6c638472bd5fcf2e"
     },
     "Tereza Cristina": {
      "n": 175,
@@ -774,9 +767,9 @@
     }
    },
    "naoAchadosNaFonte": 0,
-   "casadosHoje": 538,
-   "coletaRunId": "50054803938",
-   "duracaoSeg": 5
+   "casadosHoje": 539,
+   "coletaRunId": "50077303403",
+   "duracaoSeg": 4
   },
   "deputados": {
    "resultado": "confere",
@@ -979,7 +972,7 @@
   },
   "arrecadacao": {
    "resultado": "confere",
-   "em": "2026-12-17T09:34:37",
+   "em": "2026-12-17T11:33:05",
    "metodo": "Siconfi RREO Anexo 3 (2026/5º bim, 2025/6º bim): ICMS mês a mês",
    "fonteUrl": "https://siconfi.tesouro.gov.br/",
    "conferidos": 22,
@@ -1155,8 +1148,8 @@
    "registrosAbrangidos": 22,
    "registrosConferidosUmAUm": 22,
    "registrosPorTotais": 0,
-   "coletaRunId": "50054803938",
-   "duracaoSeg": 2
+   "coletaRunId": "50077303403",
+   "duracaoSeg": 1
   },
   "supersalarios": {
    "resultado": "confere",
@@ -2243,7 +2236,7 @@
    },
    "coletaRunId": "49950771174",
    "duracaoSeg": 100,
-   "ultimaTentativa": "2026-12-17T09:34:37",
+   "ultimaTentativa": "2026-12-17T11:33:05",
    "ultimaTentativaResultado": "versão: conferência não aplicada (a base foi mantida na versão anterior e esta conferência compara os dados da coleta)"
   },
   "shows": {
@@ -3682,7 +3675,7 @@
   },
   "votacoes": {
    "resultado": "confere",
-   "em": "2026-12-17T09:34:37",
+   "em": "2026-12-17T11:33:05",
    "metodo": "API da Câmara (/votacoes/{id}/votos): todas as votações nominais do ano; item = voto de um deputado de MS (100 = igual ao site, 0 = diferente)",
    "fonteUrl": "https://dadosabertos.camara.leg.br/",
    "conferidos": 1376,
@@ -4596,12 +4589,12 @@
    "registrosAbrangidos": 172,
    "registrosConferidosUmAUm": 172,
    "registrosPorTotais": 0,
-   "coletaRunId": "50054803938",
-   "duracaoSeg": 68
+   "coletaRunId": "50077303403",
+   "duracaoSeg": 60
   },
   "producao": {
    "resultado": "confere",
-   "em": "2026-12-17T09:34:37",
+   "em": "2026-12-17T11:33:05",
    "metodo": "Câmara (/proposicoes, filtro de tipo na API) e Senado (/processo do autor): nº de projetos de cada parlamentar de MS desde 01/02/2023",
    "fonteUrl": "https://dadosabertos.camara.leg.br/",
    "conferidos": 11,
@@ -4615,8 +4608,8 @@
     },
     {
      "item": "Camila Jara",
-     "site": 141,
-     "fonte": 141.0,
+     "site": 144,
+     "fonte": 144.0,
      "diferenca": 0.0
     },
     {
@@ -4651,8 +4644,8 @@
     },
     {
      "item": "Vander Loubet",
-     "site": 57,
-     "fonte": 57.0,
+     "site": 60,
+     "fonte": 60.0,
      "diferenca": 0.0
     },
     {
@@ -4679,7 +4672,7 @@
    "granularidade": "unidade",
    "unidade": "parlamentar (nº de projetos na legislatura)",
    "unidadesBase": 11,
-   "registrosBase": 1163,
+   "registrosBase": 1169,
    "selecao": "todos os deputados federais e senadores de MS",
    "responsavel": "validar_fontes.py — conferência automática do robô diário (consulta própria à fonte, independente da coleta)",
    "metodologia": "ICP 2.0",
@@ -4697,17 +4690,17 @@
     "Tereza Cristina",
     "Vander Loubet"
    ],
-   "registrosAbrangidos": 1163,
-   "registrosPorTotais": 1163,
-   "registrosConferidosUmAUm": 1163,
+   "registrosAbrangidos": 1169,
+   "registrosPorTotais": 1169,
+   "registrosConferidosUmAUm": 1169,
    "digestsUmAUm": {
     "Beto Pereira": {
      "n": 42,
      "hash": "56ecf3cea6df033c"
     },
     "Camila Jara": {
-     "n": 141,
-     "hash": "42418fcb74f78891"
+     "n": 144,
+     "hash": "3b3c5ca3f2bba358"
     },
     "Dagoberto Nogueira": {
      "n": 49,
@@ -4730,8 +4723,8 @@
      "hash": "c24caf55e9b71d78"
     },
     "Vander Loubet": {
-     "n": 57,
-     "hash": "e368971f2f3e18d5"
+     "n": 60,
+     "hash": "3308f10ebc0bf523"
     },
     "Nelsinho Trad": {
      "n": 64,
@@ -4747,13 +4740,13 @@
     }
    },
    "naoAchadosNaFonte": 0,
-   "casadosHoje": 1163,
-   "coletaRunId": "50054803938",
-   "duracaoSeg": 16
+   "casadosHoje": 1169,
+   "coletaRunId": "50077303403",
+   "duracaoSeg": 18
   },
   "judiciario": {
    "resultado": "confere",
-   "em": "2026-12-17T09:34:37",
+   "em": "2026-12-17T11:33:05",
    "metodo": "DadosJusBr (contracheques do TJMS enviados ao CNJ, 09/2026): nº de magistrados ativos, soma do subsídio, dos descontos, do líquido+diárias e das diárias. TRT24 e TRE-MS não conferidos: o DadosJusBr não publica o mês/órgão do site (não verificado)",
    "fonteUrl": "https://dadosjusbr.org/",
    "conferidos": 5,
@@ -4808,12 +4801,12 @@
     "soma dos descontos"
    ],
    "registrosAbrangidos": 227,
-   "coletaRunId": "50054803938",
+   "coletaRunId": "50077303403",
    "duracaoSeg": 0
   },
   "entidades": {
    "resultado": "confere",
-   "em": "2026-12-17T09:34:37",
+   "em": "2026-12-17T11:33:05",
    "metodo": "cadastro CNPJ (minhareceita.org): todas as entidades; item = abertura, município ou situação cadastral (100 = igual ao site, 0 = diferente)",
    "fonteUrl": "https://minhareceita.org/",
    "conferidos": 2931,
@@ -5540,12 +5533,12 @@
      "diferenca": 0.0
     }
    ],
-   "naoObtidos": 7,
-   "nota": " 7 entidade(s) sem dados cadastrais no site (a coleta do cadastro não as alcança): não conferidas.",
+   "naoObtidos": 6,
+   "nota": " 6 entidade(s) sem dados cadastrais no site (a coleta do cadastro não as alcança): não conferidas.",
    "granularidade": "registro",
    "unidade": "entidade (abertura, município e situação cadastral)",
-   "unidadesBase": 984,
-   "registrosBase": 984,
+   "unidadesBase": 983,
+   "registrosBase": 983,
    "selecao": "todas as entidades da base (reconsulta total)",
    "responsavel": "validar_fontes.py — conferência automática do robô diário (consulta própria à fonte, independente da coleta)",
    "metodologia": "ICP 2.0",
@@ -7510,7 +7503,6 @@
     "97519714000142": "782b67f70c73"
    },
    "lacunas": [
-    "27631527000170",
     "09444280000100",
     "11067031000186",
     "07860116000140",
@@ -7518,16 +7510,23 @@
     "44056192000123",
     "70366828000143"
    ],
-   "coletaRunId": "50054803938",
-   "duracaoSeg": 21
+   "coletaRunId": "50077303403",
+   "duracaoSeg": 86
   },
   "obras": {
-   "resultado": "confere",
-   "em": "2026-12-17T09:34:37",
+   "resultado": "diverge",
+   "em": "2026-12-17T11:33:05",
    "metodo": "portal do Estado (contratos de obras, ContratosEkronos): reconsulta de todas as obras do site; item = valor, situação, empresa, datas, % executado e dias aditados/paralisados (100 = igual, 0 = diferente)",
    "fonteUrl": "https://www.transparencia.ms.gov.br/",
    "conferidos": 2187,
-   "divergentes": [],
+   "divergentes": [
+    {
+     "item": "064/2025|79/015.278/2024|02947216000194 · executado",
+     "site": 100.0,
+     "fonte": 0.0,
+     "diferenca": 100.0
+    }
+   ],
    "comparados": [
     {
      "item": "243/2020|57/101.416/2020|08594032000174 · valor",
@@ -8618,7 +8617,6 @@
     "062/2026|79/004.863/2025|65342843000111": "18665abefed1",
     "063/2025|79/018.065/2024|07095509000104": "01ce14a5fbe8",
     "063/2026|27/038.253/2025|20501854000169": "e6367b5562b0",
-    "064/2025|79/015.278/2024|02947216000194": "774dbaf96a24",
     "064/2026|27/014.834/2025|74019472000122": "645d6545fa7b",
     "065/2025|79/015.297/2024|02947216000194": "39a1e1297da3",
     "065/2026|79/000.323/2026|15417025000162": "3cef138ee043",
@@ -8751,15 +8749,15 @@
     "CONCESSÃO SES 001/2026|27/009.945/2025|65330274000194": "5263e4e03845",
     "EX 007/2023 - SEILOG|79/002.650/2023|05684254000190": "a44f9e216a63"
    },
-   "registrosConferidosUmAUm": 243,
+   "registrosConferidosUmAUm": 242,
    "registrosPorTotais": 0,
    "independencia": "reconsulta na mesma fonte (portal do Estado) — confirma a leitura, não é fonte independente",
-   "coletaRunId": "50054803938",
-   "duracaoSeg": 81
+   "coletaRunId": "50077303403",
+   "duracaoSeg": 38
   },
   "publicidade": {
    "resultado": "confere",
-   "em": "2026-12-17T09:34:37",
+   "em": "2026-12-17T11:33:05",
    "metodo": "portal do Estado (pagamentos do ano por credor) e SIG-Transparência da Prefeitura (empenhos de publicidade): pago e empenhado de cada agência no Estado; empenhado de cada empenho na Prefeitura",
    "fonteUrl": "https://www.transparencia.ms.gov.br/",
    "conferidos": 40,
@@ -9045,12 +9043,12 @@
     "SIG-Transparência da Prefeitura de Campo Grande"
    ],
    "independencia": "reconsulta na mesma fonte (portal do Estado e SIG da Prefeitura) — confirma a leitura, não é fonte independente",
-   "coletaRunId": "50054803938",
-   "duracaoSeg": 26
+   "coletaRunId": "50077303403",
+   "duracaoSeg": 25
   },
   "eleicoes": {
    "resultado": "confere",
-   "em": "2026-12-17T09:34:37",
+   "em": "2026-12-17T11:33:05",
    "metodo": "DivulgaCand do TSE: cada eleito de MS em 2026 — nome completo, partido, cargo, situação e total de bens (100 = igual, 0 = diferente)",
    "fonteUrl": "https://divulgacandcontas.tse.jus.br/",
    "conferidos": 175,
@@ -9872,7 +9870,7 @@
     }
    },
    "independencia": "DivulgaCand do TSE: outro serviço do mesmo órgão (a coleta usa os arquivos de dados abertos do TSE) — confirma os dados da candidatura, não é fonte independente do TSE",
-   "coletaRunId": "50054803938",
+   "coletaRunId": "50077303403",
    "duracaoSeg": 12
   },
   "emendas": {
@@ -11039,7 +11037,7 @@
   },
   "contratos-cg": {
    "resultado": "confere",
-   "em": "2026-12-17T09:34:37",
+   "em": "2026-12-17T11:33:05",
    "metodo": "SIG-Transparência da Prefeitura (consulta de contratos do ano): contrato a contrato — valor, situação, fornecedor e objeto (100 = igual, 0 = diferente)",
    "fonteUrl": "https://sig-transparencia.campogrande.ms.gov.br/contratos/consulta",
    "conferidos": 1592,
@@ -12635,12 +12633,12 @@
      }
     ]
    },
-   "coletaRunId": "50054803938",
+   "coletaRunId": "50077303403",
    "duracaoSeg": 2
   },
   "camada-basica": {
    "resultado": "confere",
-   "em": "2026-12-17T09:34:37",
+   "em": "2026-12-17T11:33:05",
    "metodo": "SICONFI MSC orçamentária dez/2025 relida: total liquidado da prefeitura e da câmara de cada município",
    "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria",
    "conferidos": 157,
@@ -13537,12 +13535,12 @@
     "Água Clara · prefeitura 2025"
    ],
    "registrosAbrangidos": 157,
-   "coletaRunId": "50054803938",
-   "duracaoSeg": 15
+   "coletaRunId": "50077303403",
+   "duracaoSeg": 16
   },
   "prefeituras-ms": {
    "resultado": "confere",
-   "em": "2026-12-17T09:34:37",
+   "em": "2026-12-17T11:33:05",
    "metodo": "PNCP × portal, registro por registro (critérios da seção 3.0, sem tolerância): 1097 de 2767 contratos conferíveis conferem; 663 empenhado parcial, 614 acima, 367 sem empenho, 23 ambíguos",
    "fonteUrl": "https://pncp.gov.br/",
    "conferidos": 46,
@@ -13830,7 +13828,7 @@
    "granularidade": "unidade",
    "unidade": "contrato do PNCP conferível",
    "unidadesBase": 2767,
-   "registrosBase": 264472,
+   "registrosBase": 264719,
    "selecao": "todos os contratos conferíveis (assinados no ano dos empenhos, fornecedor com CNPJ, valor > 0, portal atual)",
    "responsavel": "validar_fontes.py — conferência automática do robô diário (consulta própria à fonte, independente da coleta)",
    "metodologia": "ICP 2.0",
@@ -13930,12 +13928,12 @@
      "classificacao": "problema na fonte"
     }
    ],
-   "coletaRunId": "50054803938",
+   "coletaRunId": "50077303403",
    "duracaoSeg": 3
   },
   "camaras-ms": {
    "resultado": "confere",
-   "em": "2026-12-17T09:34:37",
+   "em": "2026-12-17T11:33:05",
    "metodo": "PNCP × portal, registro por registro (critérios da seção 3.0, sem tolerância): 229 de 382 contratos conferíveis conferem; 96 empenhado parcial, 52 acima, 2 sem empenho, 3 ambíguos",
    "fonteUrl": "https://pncp.gov.br/",
    "conferidos": 25,
@@ -14097,7 +14095,7 @@
    "granularidade": "unidade",
    "unidade": "contrato do PNCP conferível",
    "unidadesBase": 382,
-   "registrosBase": 35859,
+   "registrosBase": 35885,
    "selecao": "todos os contratos conferíveis (assinados no ano dos empenhos, fornecedor com CNPJ, valor > 0, portal atual)",
    "responsavel": "validar_fontes.py — conferência automática do robô diário (consulta própria à fonte, independente da coleta)",
    "metodologia": "ICP 2.0",
@@ -14132,12 +14130,12 @@
    "registrosAbrangidos": 229,
    "registrosConferidosUmAUm": 229,
    "registrosPorTotais": 0,
-   "coletaRunId": "50054803938",
+   "coletaRunId": "50077303403",
    "duracaoSeg": 2
   },
   "stf": {
    "resultado": "confere",
-   "em": "2026-12-17T09:34:37",
+   "em": "2026-12-17T11:33:05",
    "metodo": "DadosJusBr (contracheques do STF, 2026-08, ministro a ministro: base, outras verbas, descontos e líquido) e SICONFI RGF-Anexo 01 (despesa com pessoal do último quadrimestre)",
    "fonteUrl": "https://dadosjusbr.org/",
    "conferidos": 42,
@@ -14452,72 +14450,299 @@
    ],
    "registrosAbrangidos": 42,
    "independencia": "reconsulta nas mesmas fontes da coleta (DadosJusBr e SICONFI) — confirma a leitura, não é fonte independente",
-   "coletaRunId": "50054803938",
+   "coletaRunId": "50077303403",
    "duracaoSeg": 5
   },
   "prefeitura": {
-   "resultado": "diverge",
-   "em": "2026-12-17T09:34:37",
+   "resultado": "confere",
+   "em": "2026-12-17T11:33:05",
    "metodo": "SIG-Transparência da Prefeitura (reexportação das despesas do ano): empenho a empenho — valor empenhado, CNPJ do fornecedor e data (100 = igual, 0 = diferente). Valor pago não conferido: a exportação congelou os pagos em 02/10/2026 (não verificado)",
    "fonteUrl": "https://sig-transparencia.campogrande.ms.gov.br/despesas/consulta",
-   "conferidos": 42405,
-   "divergentes": [
-    {
-     "item": "2026/2021F/163 · empenhado",
-     "site": 100.0,
-     "fonte": 0.0,
-     "diferenca": 100.0
-    },
-    {
-     "item": "2026/0246F/485 · empenhado",
-     "site": 100.0,
-     "fonte": 0.0,
-     "diferenca": 100.0
-    },
-    {
-     "item": "2026/0246F/486 · empenhado",
-     "site": 100.0,
-     "fonte": 0.0,
-     "diferenca": 100.0
-    },
-    {
-     "item": "2026/0246F/413 · empenhado",
-     "site": 100.0,
-     "fonte": 0.0,
-     "diferenca": 100.0
-    },
-    {
-     "item": "2026/0246F/414 · empenhado",
-     "site": 100.0,
-     "fonte": 0.0,
-     "diferenca": 100.0
-    },
-    {
-     "item": "2026/0246F/415 · empenhado",
-     "site": 100.0,
-     "fonte": 0.0,
-     "diferenca": 100.0
-    },
-    {
-     "item": "2026/0246F/386 · empenhado",
-     "site": 100.0,
-     "fonte": 0.0,
-     "diferenca": 100.0
-    },
-    {
-     "item": "2026/0246F/385 · empenhado",
-     "site": 100.0,
-     "fonte": 0.0,
-     "diferenca": 100.0
-    },
-    {
-     "item": "2026/0246F/281 · empenhado",
-     "site": 100.0,
-     "fonte": 0.0,
-     "diferenca": 100.0
-    }
-   ],
+   "conferidos": 42930,
+   "divergentes": [],
    "comparados": [
+    {
+     "item": "2026/0245S/5553 · empenhado",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5553 · cnpj",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5553 · data",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5552 · empenhado",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5552 · cnpj",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5552 · data",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5551 · empenhado",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5551 · cnpj",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5551 · data",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5550 · empenhado",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5550 · cnpj",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5550 · data",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5549 · empenhado",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5549 · cnpj",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5549 · data",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5548 · empenhado",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5548 · cnpj",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5548 · data",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5547 · empenhado",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5547 · cnpj",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5547 · data",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5544 · empenhado",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5544 · cnpj",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5544 · data",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5541 · empenhado",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5541 · cnpj",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5541 · data",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5540 · empenhado",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5540 · cnpj",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5540 · data",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5539 · empenhado",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5539 · cnpj",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5539 · data",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5538 · empenhado",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5538 · cnpj",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5538 · data",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5534 · empenhado",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5534 · cnpj",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5534 · data",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5537 · empenhado",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5537 · cnpj",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5537 · data",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0249F/151 · empenhado",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0249F/151 · data",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5526 · empenhado",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5526 · cnpj",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5526 · data",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
     {
      "item": "2026/0245S/5527 · empenhado",
      "site": 100.0,
@@ -14537,6 +14762,24 @@
      "diferenca": 0.0
     },
     {
+     "item": "2026/0245S/5528 · empenhado",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5528 · cnpj",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5528 · data",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
      "item": "2026/0245S/5529 · empenhado",
      "site": 100.0,
      "fonte": 100.0,
@@ -14550,6 +14793,174 @@
     },
     {
      "item": "2026/0245S/5529 · data",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/1035S/3038 · empenhado",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/1035S/3038 · data",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/1035S/3034 · empenhado",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/1035S/3034 · data",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/1035S/3036 · empenhado",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/1035S/3036 · data",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/1035S/3035 · empenhado",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/1035S/3035 · data",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/1035S/3041 · empenhado",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/1035S/3041 · data",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/1035S/3040 · empenhado",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/1035S/3040 · data",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/1035S/3039 · empenhado",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/1035S/3039 · data",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/1035S/3037 · empenhado",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/1035S/3037 · data",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5516 · empenhado",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5516 · cnpj",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5516 · data",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5517 · empenhado",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5517 · cnpj",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5517 · data",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5518 · empenhado",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5518 · cnpj",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5518 · data",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5519 · empenhado",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5519 · cnpj",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5519 · data",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
@@ -14663,361 +15074,19 @@
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5519 · empenhado",
+     "item": "2026/0909F/1243 · empenhado",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5519 · cnpj",
+     "item": "2026/0909F/1243 · cnpj",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5519 · data",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5518 · empenhado",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5518 · cnpj",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5518 · data",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5517 · empenhado",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5517 · cnpj",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5517 · data",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5516 · empenhado",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5516 · cnpj",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5516 · data",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/1035S/3041 · empenhado",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/1035S/3041 · data",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/1035S/3040 · empenhado",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/1035S/3040 · data",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/1035S/3039 · empenhado",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/1035S/3039 · data",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/1035S/3038 · empenhado",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/1035S/3038 · data",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/1035S/3037 · empenhado",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/1035S/3037 · data",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/1035S/3036 · empenhado",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/1035S/3036 · data",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/1035S/3035 · empenhado",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/1035S/3035 · data",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/1035S/3034 · empenhado",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/1035S/3034 · data",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/1035S/3020 · empenhado",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/1035S/3020 · cnpj",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/1035S/3020 · data",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/1035S/3021 · empenhado",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/1035S/3021 · data",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/1035S/3022 · empenhado",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/1035S/3022 · cnpj",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/1035S/3022 · data",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0246F/643 · empenhado",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0246F/643 · data",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0246F/644 · empenhado",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0246F/644 · data",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0246F/645 · empenhado",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0246F/645 · data",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5515 · empenhado",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5515 · cnpj",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5515 · data",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5514 · empenhado",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5514 · cnpj",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5514 · data",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5513 · empenhado",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5513 · cnpj",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5513 · data",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5512 · empenhado",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5512 · cnpj",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5512 · data",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5511 · empenhado",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5511 · cnpj",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5511 · data",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5510 · empenhado",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5510 · cnpj",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5510 · data",
+     "item": "2026/0909F/1243 · data",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
@@ -15111,144 +15180,18 @@
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5504 · empenhado",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5504 · cnpj",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5504 · data",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5503 · empenhado",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5503 · cnpj",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5503 · data",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5502 · empenhado",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5502 · cnpj",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5502 · data",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5501 · empenhado",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5501 · cnpj",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5501 · data",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5500 · empenhado",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5500 · cnpj",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5500 · data",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5498 · empenhado",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5498 · cnpj",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5498 · data",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5497 · empenhado",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5497 · cnpj",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5497 · data",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
     }
    ],
-   "naoObtidos": 5706,
+   "naoObtidos": 5841,
    "nota": "",
    "granularidade": "registro",
    "unidade": "empenho",
-   "unidadesBase": 16037,
-   "registrosBase": 16037,
+   "unidadesBase": 16257,
+   "registrosBase": 16257,
    "selecao": "todos os empenhos publicados (reexportação total: uma consulta)",
    "responsavel": "validar_fontes.py — conferência automática do robô diário (consulta própria à fonte, independente da coleta)",
    "metodologia": "ICP 2.0",
-   "unidadesConferidas": 10331,
+   "unidadesConferidas": 10416,
    "idsConferidos": [
     "2026/0233S/1",
     "2026/0233S/10",
@@ -15289,7 +15232,10 @@
     "2026/0241F/133",
     "2026/0241F/134",
     "2026/0241F/14",
+    "2026/0241F/142",
     "2026/0241F/143",
+    "2026/0241F/144",
+    "2026/0241F/145",
     "2026/0241F/146",
     "2026/0241F/147",
     "2026/0241F/148",
@@ -17628,8 +17574,13 @@
     "2026/0245S/543",
     "2026/0245S/544",
     "2026/0245S/5440",
+    "2026/0245S/5441",
+    "2026/0245S/5445",
+    "2026/0245S/5446",
     "2026/0245S/5448",
     "2026/0245S/545",
+    "2026/0245S/5455",
+    "2026/0245S/5456",
     "2026/0245S/546",
     "2026/0245S/547",
     "2026/0245S/548",
@@ -17667,11 +17618,27 @@
     "2026/0245S/5523",
     "2026/0245S/5524",
     "2026/0245S/5525",
+    "2026/0245S/5526",
     "2026/0245S/5527",
+    "2026/0245S/5528",
     "2026/0245S/5529",
     "2026/0245S/553",
+    "2026/0245S/5534",
+    "2026/0245S/5537",
+    "2026/0245S/5538",
+    "2026/0245S/5539",
     "2026/0245S/554",
+    "2026/0245S/5540",
+    "2026/0245S/5541",
+    "2026/0245S/5544",
+    "2026/0245S/5547",
+    "2026/0245S/5548",
+    "2026/0245S/5549",
     "2026/0245S/555",
+    "2026/0245S/5550",
+    "2026/0245S/5551",
+    "2026/0245S/5552",
+    "2026/0245S/5553",
     "2026/0245S/556",
     "2026/0245S/557",
     "2026/0245S/558",
@@ -18381,6 +18348,7 @@
     "2026/0246F/99",
     "2026/0247F/1",
     "2026/0247F/3",
+    "2026/0247F/5",
     "2026/0249F/1",
     "2026/0249F/10",
     "2026/0249F/100",
@@ -18401,7 +18369,10 @@
     "2026/0249F/13",
     "2026/0249F/131",
     "2026/0249F/133",
+    "2026/0249F/135",
     "2026/0249F/137",
+    "2026/0249F/138",
+    "2026/0249F/139",
     "2026/0249F/14",
     "2026/0249F/141",
     "2026/0249F/142",
@@ -18801,6 +18772,7 @@
     "2026/0505F/144",
     "2026/0505F/145",
     "2026/0505F/1450",
+    "2026/0505F/1452",
     "2026/0505F/146",
     "2026/0505F/1468",
     "2026/0505F/147",
@@ -18895,6 +18867,10 @@
     "2026/0505F/1656",
     "2026/0505F/166",
     "2026/0505F/1661",
+    "2026/0505F/1663",
+    "2026/0505F/1664",
+    "2026/0505F/1665",
+    "2026/0505F/1666",
     "2026/0505F/1667",
     "2026/0505F/167",
     "2026/0505F/1670",
@@ -19124,6 +19100,7 @@
     "2026/0505F/46",
     "2026/0505F/460",
     "2026/0505F/461",
+    "2026/0505F/47",
     "2026/0505F/49",
     "2026/0505F/5",
     "2026/0505F/50",
@@ -19561,6 +19538,7 @@
     "2026/0524S/113",
     "2026/0524S/118",
     "2026/0524S/119",
+    "2026/0524S/12",
     "2026/0524S/121",
     "2026/0524S/125",
     "2026/0524S/126",
@@ -19705,6 +19683,8 @@
     "2026/0524S/337",
     "2026/0524S/34",
     "2026/0524S/344",
+    "2026/0524S/346",
+    "2026/0524S/349",
     "2026/0524S/35",
     "2026/0524S/36",
     "2026/0524S/37",
@@ -19848,13 +19828,17 @@
     "2026/0909F/116",
     "2026/0909F/1176",
     "2026/0909F/118",
+    "2026/0909F/1183",
     "2026/0909F/119",
     "2026/0909F/1198",
     "2026/0909F/1199",
     "2026/0909F/12",
+    "2026/0909F/1205",
+    "2026/0909F/1206",
     "2026/0909F/121",
     "2026/0909F/122",
     "2026/0909F/124",
+    "2026/0909F/1243",
     "2026/0909F/13",
     "2026/0909F/14",
     "2026/0909F/15",
@@ -20769,6 +20753,7 @@
     "2026/1035S/130",
     "2026/1035S/1300",
     "2026/1035S/1301",
+    "2026/1035S/1302",
     "2026/1035S/1304",
     "2026/1035S/1305",
     "2026/1035S/131",
@@ -20790,6 +20775,7 @@
     "2026/1035S/1331",
     "2026/1035S/1337",
     "2026/1035S/1338",
+    "2026/1035S/1339",
     "2026/1035S/134",
     "2026/1035S/1341",
     "2026/1035S/1342",
@@ -21034,6 +21020,7 @@
     "2026/1035S/1664",
     "2026/1035S/1666",
     "2026/1035S/1667",
+    "2026/1035S/1668",
     "2026/1035S/1669",
     "2026/1035S/167",
     "2026/1035S/1670",
@@ -21048,6 +21035,7 @@
     "2026/1035S/1682",
     "2026/1035S/1684",
     "2026/1035S/1686",
+    "2026/1035S/1687",
     "2026/1035S/1688",
     "2026/1035S/1689",
     "2026/1035S/169",
@@ -21492,6 +21480,7 @@
     "2026/1035S/2284",
     "2026/1035S/2285",
     "2026/1035S/2286",
+    "2026/1035S/2287",
     "2026/1035S/2288",
     "2026/1035S/2289",
     "2026/1035S/229",
@@ -21571,6 +21560,8 @@
     "2026/1035S/2403",
     "2026/1035S/2404",
     "2026/1035S/241",
+    "2026/1035S/2411",
+    "2026/1035S/2412",
     "2026/1035S/2419",
     "2026/1035S/242",
     "2026/1035S/2421",
@@ -21636,11 +21627,14 @@
     "2026/1035S/2531",
     "2026/1035S/2533",
     "2026/1035S/2535",
+    "2026/1035S/2536",
     "2026/1035S/254",
     "2026/1035S/2541",
     "2026/1035S/2543",
+    "2026/1035S/2545",
     "2026/1035S/2547",
     "2026/1035S/2548",
+    "2026/1035S/2549",
     "2026/1035S/255",
     "2026/1035S/2550",
     "2026/1035S/2552",
@@ -21666,8 +21660,10 @@
     "2026/1035S/2596",
     "2026/1035S/2597",
     "2026/1035S/2598",
+    "2026/1035S/2599",
     "2026/1035S/2600",
     "2026/1035S/2601",
+    "2026/1035S/2604",
     "2026/1035S/2605",
     "2026/1035S/2606",
     "2026/1035S/2609",
@@ -21690,9 +21686,12 @@
     "2026/1035S/2637",
     "2026/1035S/264",
     "2026/1035S/2641",
+    "2026/1035S/2645",
+    "2026/1035S/2646",
     "2026/1035S/2648",
     "2026/1035S/2649",
     "2026/1035S/265",
+    "2026/1035S/2651",
     "2026/1035S/2653",
     "2026/1035S/2655",
     "2026/1035S/2658",
@@ -21700,6 +21699,7 @@
     "2026/1035S/2661",
     "2026/1035S/2662",
     "2026/1035S/2663",
+    "2026/1035S/2664",
     "2026/1035S/2665",
     "2026/1035S/2666",
     "2026/1035S/2667",
@@ -21715,6 +21715,7 @@
     "2026/1035S/2682",
     "2026/1035S/2684",
     "2026/1035S/2685",
+    "2026/1035S/2686",
     "2026/1035S/2687",
     "2026/1035S/2688",
     "2026/1035S/2689",
@@ -21724,11 +21725,13 @@
     "2026/1035S/2692",
     "2026/1035S/2694",
     "2026/1035S/2695",
+    "2026/1035S/2696",
     "2026/1035S/2697",
     "2026/1035S/2698",
     "2026/1035S/27",
     "2026/1035S/270",
     "2026/1035S/2700",
+    "2026/1035S/2702",
     "2026/1035S/2704",
     "2026/1035S/271",
     "2026/1035S/2716",
@@ -21738,6 +21741,7 @@
     "2026/1035S/2723",
     "2026/1035S/2724",
     "2026/1035S/2725",
+    "2026/1035S/2728",
     "2026/1035S/273",
     "2026/1035S/2731",
     "2026/1035S/2732",
@@ -21761,6 +21765,7 @@
     "2026/1035S/2758",
     "2026/1035S/2761",
     "2026/1035S/2762",
+    "2026/1035S/2763",
     "2026/1035S/2765",
     "2026/1035S/2767",
     "2026/1035S/277",
@@ -21777,12 +21782,17 @@
     "2026/1035S/2802",
     "2026/1035S/2803",
     "2026/1035S/281",
+    "2026/1035S/2812",
+    "2026/1035S/2814",
     "2026/1035S/2815",
     "2026/1035S/2816",
     "2026/1035S/2817",
     "2026/1035S/2819",
     "2026/1035S/282",
     "2026/1035S/2820",
+    "2026/1035S/2821",
+    "2026/1035S/2823",
+    "2026/1035S/2824",
     "2026/1035S/2828",
     "2026/1035S/2829",
     "2026/1035S/283",
@@ -21834,6 +21844,7 @@
     "2026/1035S/3000",
     "2026/1035S/3002",
     "2026/1035S/3012",
+    "2026/1035S/3015",
     "2026/1035S/3017",
     "2026/1035S/3018",
     "2026/1035S/302",
@@ -21981,7 +21992,9 @@
     "2026/1035S/459",
     "2026/1035S/46",
     "2026/1035S/461",
+    "2026/1035S/462",
     "2026/1035S/463",
+    "2026/1035S/464",
     "2026/1035S/465",
     "2026/1035S/466",
     "2026/1035S/467",
@@ -22039,6 +22052,7 @@
     "2026/1035S/520",
     "2026/1035S/521",
     "2026/1035S/522",
+    "2026/1035S/523",
     "2026/1035S/524",
     "2026/1035S/525",
     "2026/1035S/526",
@@ -22183,6 +22197,7 @@
     "2026/1035S/728",
     "2026/1035S/729",
     "2026/1035S/73",
+    "2026/1035S/734",
     "2026/1035S/74",
     "2026/1035S/742",
     "2026/1035S/745",
@@ -22256,6 +22271,7 @@
     "2026/1035S/827",
     "2026/1035S/828",
     "2026/1035S/83",
+    "2026/1035S/834",
     "2026/1035S/835",
     "2026/1035S/836",
     "2026/1035S/838",
@@ -22674,6 +22690,7 @@
     "2026/1132F/3594",
     "2026/1132F/3595",
     "2026/1132F/3596",
+    "2026/1132F/3598",
     "2026/1132F/3599",
     "2026/1132F/3701",
     "2026/1132F/3702",
@@ -23223,8 +23240,11 @@
     "2026/1630S/794",
     "2026/1630S/795",
     "2026/1630S/796",
+    "2026/1630S/799",
     "2026/1630S/8",
     "2026/1630S/80",
+    "2026/1630S/800",
+    "2026/1630S/801",
     "2026/1630S/81",
     "2026/1630S/83",
     "2026/1630S/84",
@@ -23695,6 +23715,7 @@
     "2026/2026F/449",
     "2026/2026F/45",
     "2026/2026F/452",
+    "2026/2026F/458",
     "2026/2026F/48",
     "2026/2026F/49",
     "2026/2026F/5",
@@ -24302,6 +24323,7 @@
     "2026/2801F/142",
     "2026/2801F/145",
     "2026/2801F/146",
+    "2026/2801F/147",
     "2026/2801F/149",
     "2026/2801F/150",
     "2026/2801F/151",
@@ -24591,6 +24613,7 @@
     "2026/2901S/43",
     "2026/2901S/44",
     "2026/2901S/45",
+    "2026/2901S/47",
     "2026/2901S/48",
     "2026/2901S/7",
     "2026/2901S/8",
@@ -24624,6 +24647,7 @@
     "2026/3000F/107",
     "2026/3000F/1071",
     "2026/3000F/1079",
+    "2026/3000F/1094",
     "2026/3000F/11",
     "2026/3000F/1122",
     "2026/3000F/118",
@@ -24654,8 +24678,11 @@
     "2026/3000F/1238",
     "2026/3000F/1240",
     "2026/3000F/1242",
+    "2026/3000F/1244",
+    "2026/3000F/1245",
     "2026/3000F/1248",
     "2026/3000F/125",
+    "2026/3000F/1253",
     "2026/3000F/1254",
     "2026/3000F/126",
     "2026/3000F/1262",
@@ -24673,6 +24700,7 @@
     "2026/3000F/131",
     "2026/3000F/132",
     "2026/3000F/1321",
+    "2026/3000F/1325",
     "2026/3000F/1329",
     "2026/3000F/133",
     "2026/3000F/1332",
@@ -25582,7 +25610,7 @@
     "2026/4000F/8",
     "2026/4000F/9"
    ],
-   "registrosAbrangidos": 10331,
+   "registrosAbrangidos": 10416,
    "hashes": {
     "2026/0233S/1": "46e18071085b",
     "2026/0233S/10": "b19e35906a66",
@@ -25623,7 +25651,10 @@
     "2026/0241F/133": "010f390a2a30",
     "2026/0241F/134": "150096d050cd",
     "2026/0241F/14": "f16d7853c3de",
+    "2026/0241F/142": "83241d40fbd8",
     "2026/0241F/143": "8c79ed8af80a",
+    "2026/0241F/144": "8c4718fb154a",
+    "2026/0241F/145": "ef8da646bb78",
     "2026/0241F/146": "370cbf70a61d",
     "2026/0241F/147": "a0ab9b02be60",
     "2026/0241F/148": "0d83a68d7d26",
@@ -27962,8 +27993,13 @@
     "2026/0245S/543": "fce9828aed03",
     "2026/0245S/544": "eeb4d5196324",
     "2026/0245S/5440": "b2ee62ebe119",
+    "2026/0245S/5441": "fefd35ce0075",
+    "2026/0245S/5445": "41f9a70e23ca",
+    "2026/0245S/5446": "5f1f5c7e0740",
     "2026/0245S/5448": "f2681c7f2b8d",
     "2026/0245S/545": "9d92549505aa",
+    "2026/0245S/5455": "3a4f8390c2be",
+    "2026/0245S/5456": "8f00661d6de6",
     "2026/0245S/546": "68a7c17188d9",
     "2026/0245S/547": "37e864f64a12",
     "2026/0245S/548": "30edad691380",
@@ -28001,11 +28037,27 @@
     "2026/0245S/5523": "4b4d6aa88a75",
     "2026/0245S/5524": "634e9807dbf8",
     "2026/0245S/5525": "87a151eeb1f5",
+    "2026/0245S/5526": "b8daa576cc51",
     "2026/0245S/5527": "0bfd41c88c6a",
+    "2026/0245S/5528": "649adadd5dca",
     "2026/0245S/5529": "2bd2ebceedb3",
     "2026/0245S/553": "0e0175c8f8c8",
+    "2026/0245S/5534": "6f58dcd21677",
+    "2026/0245S/5537": "b4776cbde04e",
+    "2026/0245S/5538": "8be8ed1a5a8d",
+    "2026/0245S/5539": "9b30369091da",
     "2026/0245S/554": "980a00e3d88d",
+    "2026/0245S/5540": "6142f6086ca8",
+    "2026/0245S/5541": "c1f22d779ab5",
+    "2026/0245S/5544": "894dd5dc7238",
+    "2026/0245S/5547": "7889308ec8cb",
+    "2026/0245S/5548": "5e4ada793b1c",
+    "2026/0245S/5549": "35f74eb112ac",
     "2026/0245S/555": "79c3f0dc4cb6",
+    "2026/0245S/5550": "9b4ca9b74aa2",
+    "2026/0245S/5551": "8ba71ce1209b",
+    "2026/0245S/5552": "0748c38f584e",
+    "2026/0245S/5553": "024845f09ef3",
     "2026/0245S/556": "3e1a42ff1c35",
     "2026/0245S/557": "104d8a887b0c",
     "2026/0245S/558": "093cd5e775bf",
@@ -28715,6 +28767,7 @@
     "2026/0246F/99": "83a8e7947dfe",
     "2026/0247F/1": "5aa20daff8db",
     "2026/0247F/3": "adabb7a94bb7",
+    "2026/0247F/5": "dc2e74753ead",
     "2026/0249F/1": "6759cf341d8e",
     "2026/0249F/10": "d1b45c125a71",
     "2026/0249F/100": "a286b12accc3",
@@ -28735,7 +28788,10 @@
     "2026/0249F/13": "3f579f0b7d44",
     "2026/0249F/131": "516525543e62",
     "2026/0249F/133": "3177ebfa17b8",
+    "2026/0249F/135": "d4cd587297dc",
     "2026/0249F/137": "c19212e34e61",
+    "2026/0249F/138": "bbe45c5fbe51",
+    "2026/0249F/139": "72ce94d951f2",
     "2026/0249F/14": "53d07647fea0",
     "2026/0249F/141": "4ec626a09e54",
     "2026/0249F/142": "af773999bea5",
@@ -29135,6 +29191,7 @@
     "2026/0505F/144": "2e9dc9c6fcac",
     "2026/0505F/145": "aad5d601cadc",
     "2026/0505F/1450": "bb861d5bcf60",
+    "2026/0505F/1452": "dd20fddcc992",
     "2026/0505F/146": "04f17fd389d5",
     "2026/0505F/1468": "5243499059ca",
     "2026/0505F/147": "20d7db6bbce1",
@@ -29229,6 +29286,10 @@
     "2026/0505F/1656": "e6a9152a1f23",
     "2026/0505F/166": "613520afa08d",
     "2026/0505F/1661": "1567eafe685c",
+    "2026/0505F/1663": "a44ab80b31d9",
+    "2026/0505F/1664": "66d2fceca880",
+    "2026/0505F/1665": "8b95eb7ffc53",
+    "2026/0505F/1666": "1a73f02ade75",
     "2026/0505F/1667": "c1154a9038ad",
     "2026/0505F/167": "c492e48742b8",
     "2026/0505F/1670": "3b82a1c10471",
@@ -29458,6 +29519,7 @@
     "2026/0505F/46": "077d7762124d",
     "2026/0505F/460": "971f9f55fa67",
     "2026/0505F/461": "bffca6c8997e",
+    "2026/0505F/47": "9e2485d3084d",
     "2026/0505F/49": "3ff026711f1c",
     "2026/0505F/5": "bfe57c278af3",
     "2026/0505F/50": "1fc97f98a9d6",
@@ -29895,6 +29957,7 @@
     "2026/0524S/113": "ccce3b18a366",
     "2026/0524S/118": "fd4b00a374b4",
     "2026/0524S/119": "8f991ddeb719",
+    "2026/0524S/12": "498ad9e5066c",
     "2026/0524S/121": "7c8119c75697",
     "2026/0524S/125": "9e5fba8d568b",
     "2026/0524S/126": "5a7830735d9d",
@@ -30039,6 +30102,8 @@
     "2026/0524S/337": "def2cd010d49",
     "2026/0524S/34": "84a7b3185a2a",
     "2026/0524S/344": "370f1bc7b573",
+    "2026/0524S/346": "3471b7adc270",
+    "2026/0524S/349": "a7a79e248ee2",
     "2026/0524S/35": "bcbea84f08f3",
     "2026/0524S/36": "6ec9e082abf2",
     "2026/0524S/37": "c208e35806a3",
@@ -30182,13 +30247,17 @@
     "2026/0909F/116": "fd7d7f924a9d",
     "2026/0909F/1176": "1592852b1df1",
     "2026/0909F/118": "877bb9510ef4",
+    "2026/0909F/1183": "6b67c24282d1",
     "2026/0909F/119": "b689bb260df0",
     "2026/0909F/1198": "d1c26531b7da",
     "2026/0909F/1199": "10228a9671bc",
     "2026/0909F/12": "1e24262b48b2",
+    "2026/0909F/1205": "46a766724908",
+    "2026/0909F/1206": "a81254e8e94f",
     "2026/0909F/121": "0344ec2fe4c5",
     "2026/0909F/122": "84de7453d1f9",
     "2026/0909F/124": "c2ebad957f6a",
+    "2026/0909F/1243": "f602bd68439c",
     "2026/0909F/13": "8a3663bca546",
     "2026/0909F/14": "967fcf6f14cb",
     "2026/0909F/15": "b592b76b2c0d",
@@ -31103,6 +31172,7 @@
     "2026/1035S/130": "e8d1c36fc68b",
     "2026/1035S/1300": "170156249552",
     "2026/1035S/1301": "f3b9cffba0a5",
+    "2026/1035S/1302": "97eb4341aee0",
     "2026/1035S/1304": "5ba76eb91d58",
     "2026/1035S/1305": "062f3f96c97f",
     "2026/1035S/131": "7e9d7508755e",
@@ -31124,6 +31194,7 @@
     "2026/1035S/1331": "c761f14e77b5",
     "2026/1035S/1337": "cd8a6a43dad5",
     "2026/1035S/1338": "7cb4c04d8820",
+    "2026/1035S/1339": "f97727d1bc10",
     "2026/1035S/134": "bff24f7aca06",
     "2026/1035S/1341": "278e97f4c02f",
     "2026/1035S/1342": "fc7a96f57f3d",
@@ -31368,6 +31439,7 @@
     "2026/1035S/1664": "02d1240a3837",
     "2026/1035S/1666": "f362150e9e44",
     "2026/1035S/1667": "03fbaf5916de",
+    "2026/1035S/1668": "1d8f7b934ffd",
     "2026/1035S/1669": "e691007cc429",
     "2026/1035S/167": "8f88ec3053a1",
     "2026/1035S/1670": "12a43082b2fd",
@@ -31382,6 +31454,7 @@
     "2026/1035S/1682": "358ae72f8037",
     "2026/1035S/1684": "f3b371e9d502",
     "2026/1035S/1686": "d91cab0cce64",
+    "2026/1035S/1687": "1434eee1dfd3",
     "2026/1035S/1688": "a492b679a8d1",
     "2026/1035S/1689": "092308d9b497",
     "2026/1035S/169": "2041c5388ebf",
@@ -31826,6 +31899,7 @@
     "2026/1035S/2284": "36c6f873941e",
     "2026/1035S/2285": "679099c359c0",
     "2026/1035S/2286": "472c5bfcab00",
+    "2026/1035S/2287": "3d8f7447103c",
     "2026/1035S/2288": "38873c43f9c8",
     "2026/1035S/2289": "c53033d5e0c8",
     "2026/1035S/229": "082539619d81",
@@ -31905,6 +31979,8 @@
     "2026/1035S/2403": "6de7ab55df89",
     "2026/1035S/2404": "68c2540bf9dc",
     "2026/1035S/241": "41cef7108390",
+    "2026/1035S/2411": "f8eec7b82571",
+    "2026/1035S/2412": "f60c6293bd57",
     "2026/1035S/2419": "39c0195812dc",
     "2026/1035S/242": "1cc3e79687ce",
     "2026/1035S/2421": "9056b978d556",
@@ -31970,11 +32046,14 @@
     "2026/1035S/2531": "455fa4691a9c",
     "2026/1035S/2533": "94fd51483721",
     "2026/1035S/2535": "095594153455",
+    "2026/1035S/2536": "ec11f471be3b",
     "2026/1035S/254": "2515abf5f54b",
     "2026/1035S/2541": "a79b7568d576",
     "2026/1035S/2543": "19bb7591c4f6",
+    "2026/1035S/2545": "d18e2f5eb675",
     "2026/1035S/2547": "e6f9a0aa9e17",
     "2026/1035S/2548": "a67dbe99a398",
+    "2026/1035S/2549": "281243d1216d",
     "2026/1035S/255": "647718b1da4e",
     "2026/1035S/2550": "779c2a8f39d6",
     "2026/1035S/2552": "4be36d5357fe",
@@ -32000,8 +32079,10 @@
     "2026/1035S/2596": "109677a3ddb4",
     "2026/1035S/2597": "a681566d36da",
     "2026/1035S/2598": "13fe18eb8731",
+    "2026/1035S/2599": "6fc800b3fae3",
     "2026/1035S/2600": "843e272cc3d3",
     "2026/1035S/2601": "dd20eb47f558",
+    "2026/1035S/2604": "319bf506066d",
     "2026/1035S/2605": "09d39d92d136",
     "2026/1035S/2606": "a4485cbfa04f",
     "2026/1035S/2609": "75b51868852e",
@@ -32024,9 +32105,12 @@
     "2026/1035S/2637": "832454ac1457",
     "2026/1035S/264": "208672e55184",
     "2026/1035S/2641": "0c95d5b8d7d5",
+    "2026/1035S/2645": "ce7de94d2eb4",
+    "2026/1035S/2646": "1c0dc850672f",
     "2026/1035S/2648": "8eb46799b845",
     "2026/1035S/2649": "d05b5389908f",
     "2026/1035S/265": "c0a16d47d998",
+    "2026/1035S/2651": "b69b54283f85",
     "2026/1035S/2653": "8558e3664460",
     "2026/1035S/2655": "077947f2d2a7",
     "2026/1035S/2658": "f383c8ced0ca",
@@ -32034,6 +32118,7 @@
     "2026/1035S/2661": "0aef2159dcf3",
     "2026/1035S/2662": "9084f36058a6",
     "2026/1035S/2663": "92b2f55432e3",
+    "2026/1035S/2664": "b7dc8684b8cb",
     "2026/1035S/2665": "8e9adabd4bf9",
     "2026/1035S/2666": "af9d9d8b5031",
     "2026/1035S/2667": "6de5b0b133bc",
@@ -32049,6 +32134,7 @@
     "2026/1035S/2682": "54be7a2766d7",
     "2026/1035S/2684": "ba254be52474",
     "2026/1035S/2685": "3b55cc451c44",
+    "2026/1035S/2686": "f82ec29c4e5e",
     "2026/1035S/2687": "eeae85cd60e1",
     "2026/1035S/2688": "7fb5b88b9d86",
     "2026/1035S/2689": "0a04c7b17a62",
@@ -32058,11 +32144,13 @@
     "2026/1035S/2692": "810df7e546cd",
     "2026/1035S/2694": "5d65c31688df",
     "2026/1035S/2695": "5112bfdd7f72",
+    "2026/1035S/2696": "d96771483660",
     "2026/1035S/2697": "9298e332d9cb",
     "2026/1035S/2698": "b9fc2f3dffaa",
     "2026/1035S/27": "6b99aba69584",
     "2026/1035S/270": "8045c0aa76a6",
     "2026/1035S/2700": "329f7c29fa78",
+    "2026/1035S/2702": "a66130a4d07b",
     "2026/1035S/2704": "a5b613b97c0f",
     "2026/1035S/271": "deb7641d6ba1",
     "2026/1035S/2716": "d78184fa925d",
@@ -32072,6 +32160,7 @@
     "2026/1035S/2723": "565902f64159",
     "2026/1035S/2724": "b34afa772620",
     "2026/1035S/2725": "ed4c20c3fc69",
+    "2026/1035S/2728": "55c34963ba36",
     "2026/1035S/273": "90f2bf5c421e",
     "2026/1035S/2731": "73bc742cb554",
     "2026/1035S/2732": "6d8fe36b1da8",
@@ -32095,6 +32184,7 @@
     "2026/1035S/2758": "64243dcae049",
     "2026/1035S/2761": "c9f750ad14d1",
     "2026/1035S/2762": "249b507c7095",
+    "2026/1035S/2763": "00f111e1c1e3",
     "2026/1035S/2765": "78489d424af9",
     "2026/1035S/2767": "c4e2770f20cd",
     "2026/1035S/277": "5986757a90ca",
@@ -32111,12 +32201,17 @@
     "2026/1035S/2802": "bc5f85dfde02",
     "2026/1035S/2803": "2c8004dd31f8",
     "2026/1035S/281": "daff7ec0b70c",
+    "2026/1035S/2812": "e822c03e11e0",
+    "2026/1035S/2814": "b6e5629b9f1b",
     "2026/1035S/2815": "ca1ae38b9c75",
     "2026/1035S/2816": "336049851b10",
     "2026/1035S/2817": "1969e2588909",
     "2026/1035S/2819": "9d449afc93d1",
     "2026/1035S/282": "0dfd6ca1cb42",
     "2026/1035S/2820": "02e3a0850de5",
+    "2026/1035S/2821": "315f396196cf",
+    "2026/1035S/2823": "192e565c7a08",
+    "2026/1035S/2824": "ea7b084e4e42",
     "2026/1035S/2828": "4ddc34eb6ee3",
     "2026/1035S/2829": "de4a81258386",
     "2026/1035S/283": "f6d5fc8c6b77",
@@ -32168,6 +32263,7 @@
     "2026/1035S/3000": "627c67e9cfff",
     "2026/1035S/3002": "31bb12a8c6b1",
     "2026/1035S/3012": "bba7bc9e4909",
+    "2026/1035S/3015": "fbda29c76b55",
     "2026/1035S/3017": "6804be66c6c3",
     "2026/1035S/3018": "323757eb112f",
     "2026/1035S/302": "e6985bb74c70",
@@ -32315,7 +32411,9 @@
     "2026/1035S/459": "8ff6272b59b0",
     "2026/1035S/46": "fc60b96b6af9",
     "2026/1035S/461": "8b5a1a8390f9",
+    "2026/1035S/462": "1c86b4169189",
     "2026/1035S/463": "d18a33ad6414",
+    "2026/1035S/464": "ec069340bd4e",
     "2026/1035S/465": "6499bdc98826",
     "2026/1035S/466": "4147c6c2a997",
     "2026/1035S/467": "350c55e03b02",
@@ -32373,6 +32471,7 @@
     "2026/1035S/520": "3b61005f44f5",
     "2026/1035S/521": "144909e5cdb8",
     "2026/1035S/522": "6f4afa7a8abf",
+    "2026/1035S/523": "18c05820ef00",
     "2026/1035S/524": "a9d1b3ab3dc8",
     "2026/1035S/525": "5e724684fd13",
     "2026/1035S/526": "bf570e3e0d24",
@@ -32517,6 +32616,7 @@
     "2026/1035S/728": "b5b06a377491",
     "2026/1035S/729": "bc1a705ba2d4",
     "2026/1035S/73": "67e62b8bbc83",
+    "2026/1035S/734": "6512188a2330",
     "2026/1035S/74": "716002e1b0fd",
     "2026/1035S/742": "b406528b9687",
     "2026/1035S/745": "5aa9e70a8ee3",
@@ -32590,6 +32690,7 @@
     "2026/1035S/827": "4c970df1ac43",
     "2026/1035S/828": "b700906c9951",
     "2026/1035S/83": "c77cfd38c72b",
+    "2026/1035S/834": "5f9c43a27b9d",
     "2026/1035S/835": "be7319ec3a30",
     "2026/1035S/836": "503f4a7c531f",
     "2026/1035S/838": "7621183b79c8",
@@ -33008,6 +33109,7 @@
     "2026/1132F/3594": "833a32e99830",
     "2026/1132F/3595": "72d558c831cd",
     "2026/1132F/3596": "1fd1f19ee38c",
+    "2026/1132F/3598": "5a2e0c8a26d0",
     "2026/1132F/3599": "f66b1a859f2c",
     "2026/1132F/3701": "6794ec0069b5",
     "2026/1132F/3702": "5c99e576b659",
@@ -33557,8 +33659,11 @@
     "2026/1630S/794": "110caecfd42e",
     "2026/1630S/795": "202d040bbcb2",
     "2026/1630S/796": "8542969f1882",
+    "2026/1630S/799": "d4c0811dc6e2",
     "2026/1630S/8": "8c4524535876",
     "2026/1630S/80": "e9ab07a1cf2e",
+    "2026/1630S/800": "f395d6777714",
+    "2026/1630S/801": "8ca09eb611de",
     "2026/1630S/81": "4dac33c1b3a5",
     "2026/1630S/83": "0cc058f3fa17",
     "2026/1630S/84": "9868f27cebea",
@@ -33641,6 +33746,7 @@
     "2026/2021F/16": "b08689b687cd",
     "2026/2021F/160": "f244f0ccae89",
     "2026/2021F/161": "6a8fb9633cf7",
+    "2026/2021F/163": "589da2f441ec",
     "2026/2021F/165": "fb0ba37755b8",
     "2026/2021F/166": "147ae7ad74f5",
     "2026/2021F/167": "dfe819469862",
@@ -34028,6 +34134,7 @@
     "2026/2026F/449": "a28f9ba876e5",
     "2026/2026F/45": "16f844a23f38",
     "2026/2026F/452": "0865dc5cbe8c",
+    "2026/2026F/458": "5769bcaa4139",
     "2026/2026F/48": "6c7bbeb8693b",
     "2026/2026F/49": "1dfe0f2166e6",
     "2026/2026F/5": "031a20b08f71",
@@ -34635,6 +34742,7 @@
     "2026/2801F/142": "f4cbc92275f6",
     "2026/2801F/145": "5bcf7c4bd08e",
     "2026/2801F/146": "4cad0c714559",
+    "2026/2801F/147": "575e47f90876",
     "2026/2801F/149": "e29259a7bee6",
     "2026/2801F/150": "addf8930fedb",
     "2026/2801F/151": "41f54e288083",
@@ -34924,6 +35032,7 @@
     "2026/2901S/43": "2efde71fdb0c",
     "2026/2901S/44": "f631a513edd8",
     "2026/2901S/45": "c189519b482b",
+    "2026/2901S/47": "cb7f7959df8e",
     "2026/2901S/48": "9c707712bf16",
     "2026/2901S/7": "f0c39616cd47",
     "2026/2901S/8": "d95b7b7acea6",
@@ -34957,6 +35066,7 @@
     "2026/3000F/107": "89221f529342",
     "2026/3000F/1071": "80782dc15d1d",
     "2026/3000F/1079": "f4dfd48e8e7e",
+    "2026/3000F/1094": "fc4bb5b2b43b",
     "2026/3000F/11": "a491873ea8de",
     "2026/3000F/1122": "89e77f9191e0",
     "2026/3000F/118": "9d6dd9ef81e2",
@@ -34987,8 +35097,11 @@
     "2026/3000F/1238": "a9f45225a865",
     "2026/3000F/1240": "b3baeb3449b3",
     "2026/3000F/1242": "53240f895b0c",
+    "2026/3000F/1244": "37010544a1a7",
+    "2026/3000F/1245": "9e8fae4cd7d7",
     "2026/3000F/1248": "bf19f90c9db3",
     "2026/3000F/125": "e84eccf022ab",
+    "2026/3000F/1253": "9eb59e1767d1",
     "2026/3000F/1254": "ac5a6cd6fe88",
     "2026/3000F/126": "180c2d6240af",
     "2026/3000F/1262": "3a9062ed4a90",
@@ -35006,6 +35119,7 @@
     "2026/3000F/131": "e721ce0ae312",
     "2026/3000F/132": "4b354adc001f",
     "2026/3000F/1321": "beb83378f8f8",
+    "2026/3000F/1325": "779e335f3725",
     "2026/3000F/1329": "03e3d3be5302",
     "2026/3000F/133": "26027fb3beda",
     "2026/3000F/1332": "d14dae3578e2",
@@ -35915,9 +36029,9 @@
     "2026/4000F/8": "44972184c7f6",
     "2026/4000F/9": "3e3e73e0e9b4"
    },
-   "registrosConferidosUmAUm": 10330,
+   "registrosConferidosUmAUm": 10416,
    "registrosPorTotais": 0,
-   "naoVerificadoCnpj": 5706,
+   "naoVerificadoCnpj": 5841,
    "motivosRegistros": {
     "2026/0241F/107": "CNPJ não publicado no site (a fonte traz número que começa com 000: pode ser CPF completado com zeros, que o site nunca publica) ou vazio na fonte — não verificado",
     "2026/0241F/108": "CNPJ não publicado no site (a fonte traz número que começa com 000: pode ser CPF completado com zeros, que o site nunca publica) ou vazio na fonte — não verificado",
@@ -35971,12 +36085,12 @@
     "2026/0245S/1201": "CNPJ não publicado no site (a fonte traz número que começa com 000: pode ser CPF completado com zeros, que o site nunca publica) ou vazio na fonte — não verificado"
    },
    "independencia": "reconsulta na mesma fonte (SIG-Transparência da Prefeitura) — confirma a leitura, não é fonte independente",
-   "coletaRunId": "50054803938",
-   "duracaoSeg": 10
+   "coletaRunId": "50077303403",
+   "duracaoSeg": 15
   },
   "camara": {
    "resultado": "nao_verificado",
-   "em": "2026-12-17T09:34:37",
+   "em": "2026-12-17T11:33:05",
    "metodo": "Fiorilli da Câmara CG (folha 11/2026 reconsultada): só totais por gabinete — indicador à parte, não conta como conferido. Notas da verba (PDF/OCR) não conferidas: a fonte não publica dado estruturado",
    "fonteUrl": "http://45.225.6.93:8079/transparencia",
    "conferidos": 0,
@@ -35997,8 +36111,8 @@
     "exemplos": []
    },
    "independencia": "reconsulta na mesma fonte (Fiorilli da Câmara CG) — confirma a leitura, não é fonte independente",
-   "coletaRunId": "50054803938",
-   "duracaoSeg": 10
+   "coletaRunId": "50077303403",
+   "duracaoSeg": 5
   }
  }
 }

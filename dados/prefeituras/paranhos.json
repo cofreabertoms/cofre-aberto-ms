@@ -1,7 +1,7 @@
 {
   "cidade": "Paranhos",
   "ibge": "5006358",
-  "ultimaAtualizacao": "2026-12-17T08:45:37",
+  "ultimaAtualizacao": "2026-12-17T10:41:52",
   "sistema": "Fiorilli SCPI",
   "fonte": "Portal de transparência da prefeitura (Fiorilli, 45.179.174.190:8079) — Dados Abertos (VersaoJson) — 2026-12-17",
   "portalOficial": "http://www.paranhos.ms.gov.br/",
@@ -10,10 +10,10 @@
     "PREFEITURA MUNICIPAL DE PARANHOS"
   ],
   "despesas": {
-    "totalEmpenhado": 29253312.59,
-    "totalLiquidado": 26716978.69,
+    "totalEmpenhado": 29254495.22,
+    "totalLiquidado": 26718161.32,
     "totalPago": 25689376.82,
-    "empenhos": 2482,
+    "empenhos": 2484,
     "empenhadoPorNaturezaMes": {
       "319004": {
         "01": 3661.02,
@@ -125,7 +125,7 @@
         "09": 866175.18,
         "10": 747188.05,
         "11": 1001508.69,
-        "12": 721657.89
+        "12": 722540.52
       },
       "339032": {
         "07": 990.88,
@@ -157,7 +157,7 @@
         "09": 185325.3,
         "10": 84437.28,
         "11": 527815.49,
-        "12": 134773.81
+        "12": 135073.81
       },
       "339040": {
         "01": 82587.6,
@@ -224,6 +224,28 @@
       }
     },
     "lista": [
+      {
+        "data": "2026-12-16",
+        "empenho": "2453",
+        "natureza": "339039",
+        "fornecedor": "SERTAO COMERCIAL DE EQUIPAMENTOS LTDA",
+        "documento": "15.459.431/0001-98",
+        "empenhado": 300.0,
+        "liquidado": 300.0,
+        "pago": 0.0,
+        "descricao": "VALOR QUE SE EMPENHA REFERENTE SERVIÇOS DE MANUTENÇÃO E REPARAÇÃO DE MAQUINAS FERRAMENTAS."
+      },
+      {
+        "data": "2026-12-16",
+        "empenho": "2452",
+        "natureza": "339030",
+        "fornecedor": "SERTAO COMERCIAL DE EQUIPAMENTOS LTDA",
+        "documento": "15.459.431/0001-98",
+        "empenhado": 882.63,
+        "liquidado": 882.63,
+        "pago": 0.0,
+        "descricao": "VALOR QUE SE EMPENHA REFERENTE AQUISIÇÃO DE PEÇAS PARA MANUTENÇÃO DE VEÍCULOS PARA ATENDER ADEMANDA DA SECRETARIA"
+      },
       {
         "data": "2026-12-16",
         "empenho": "2451",
@@ -4135,10 +4157,10 @@
         "natureza": "339030",
         "fornecedor": "SANAREPRO GESTAO E SERVICOS MEDICOS LTDA",
         "documento": "59.556.520/0001-28",
-        "empenhado": 5681.0,
+        "empenhado": -5681.0,
         "liquidado": 0.0,
         "pago": 0.0,
-        "descricao": "Valor que se empenha referente Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000102/26 - Ano Mod.: 2026 - Modalidade: DISPENSA - Nº Mod.: 47 - Mod. Formatada: 47 - Registro d"
+        "descricao": "Valor que se anula referente Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000102/26 - Ano Mod.: 2026 - Modalidade: DISPENSA - Nº Mod.: 47 - Mod. Formatada: 47 - Registro de"
       },
       {
         "data": "2026-11-10",
@@ -4146,10 +4168,10 @@
         "natureza": "339030",
         "fornecedor": "SANAREPRO GESTAO E SERVICOS MEDICOS LTDA",
         "documento": "59.556.520/0001-28",
-        "empenhado": -5681.0,
+        "empenhado": 5681.0,
         "liquidado": 0.0,
         "pago": 0.0,
-        "descricao": "Valor que se anula referente Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000102/26 - Ano Mod.: 2026 - Modalidade: DISPENSA - Nº Mod.: 47 - Mod. Formatada: 47 - Registro de"
+        "descricao": "Valor que se empenha referente Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000102/26 - Ano Mod.: 2026 - Modalidade: DISPENSA - Nº Mod.: 47 - Mod. Formatada: 47 - Registro d"
       },
       {
         "data": "2026-11-09",
@@ -29574,7 +29596,7 @@
   "outrasEntidadesExecutivo": {
     "4": {
       "nome": "FUNDO MUN.ASSISTÊNCIA SOCIAL DE PARANHOS",
-      "empenhos": 1135,
+      "empenhos": 1136,
       "empenhadoPorNaturezaMes": {
         "319004": {
           "01": 73753.35,
@@ -29685,7 +29707,7 @@
           "09": 46629.39,
           "10": 138414.48,
           "11": 23637.27,
-          "12": 25827.56
+          "12": 25939.73
         },
         "449052": {
           "05": 38262.0,
@@ -29699,7 +29721,7 @@
     },
     "5": {
       "nome": "FUNDO MUNICIPAL DE SAÚDE PARANHOS",
-      "empenhos": 2375,
+      "empenhos": 2376,
       "empenhadoPorNaturezaMes": {
         "319004": {
           "01": 74149.47,
@@ -29790,7 +29812,7 @@
           "09": 275654.82,
           "10": 264397.17,
           "11": 295241.06,
-          "12": 425248.63
+          "12": 428088.63
         },
         "339032": {
           "01": 497.4,
