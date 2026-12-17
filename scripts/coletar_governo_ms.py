@@ -53,9 +53,22 @@ sess.headers.update(UA)
 
 
 def token():
-    r = sess.get(PORTAL + "/Auth/Token", timeout=30)
-    r.raise_for_status()
-    return r.text.strip().strip('"')
+    """Token anônimo do portal. 17/12/2026 (erro nosso): o /Auth/Token deixou de responder por instantes (tempo esgotado
+    na conexão às 01h47 e 04h40) e o cruzamento servidores × sócios e o Governo MS falharam na primeira tentativa; agora
+    são até 4 tentativas, com espera de 20, 40 e 80 s, só para falha de conexão/tempo esgotado e 5xx."""
+    for t in range(4):
+        try:
+            r = sess.get(PORTAL + "/Auth/Token", timeout=30)
+            if r.status_code < 500:
+                r.raise_for_status()
+                return r.text.strip().strip('"')
+            erro = f"HTTP {r.status_code}"
+        except (requests.ConnectionError, requests.Timeout) as e:
+            erro = type(e).__name__
+        if t == 3:
+            raise RuntimeError(f"portal do Estado sem token depois de 4 tentativas ({erro})")
+        print(f"  ↻ /Auth/Token: {erro} às {datetime.now(timezone.utc).replace(tzinfo=None).strftime('%H:%M:%S')} UTC — nova tentativa em {20 * 2 ** t} s")
+        time.sleep(20 * 2 ** t)
 
 
 REPETIVEIS = {401, 429} | set(range(500, 600))  # 401 passageiro do gateway, limite de taxa e erro do servidor
