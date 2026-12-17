@@ -1526,6 +1526,20 @@ def tema_obras():
                   + tabela(["Obra paralisada", "Empresa", "#Valor", "#Pago"], [
                       f"<tr><td>{e((o.get('objeto') or '')[:140])}</td><td>{e(o.get('fornecedor') or '—')}</td><td class='num'>{brl(o['valorTotal'])}</td>"
                       f"<td class='num'>{o.get('pctPago') or 0:.0f}%</td></tr>" for o in par[:15]]))
+    inter = d.get("interior") or {}
+    if inter.get("total"):
+        sinais = [o for o in inter["obras"] if o["marcas"]]
+        corpo += (f"<h2>Prefeituras do interior</h2><p>Nos contratos de obra das prefeituras do interior "
+                  f"publicados no PNCP ({inter['total']['obras']} contratos em {inter['total']['cidades']} cidades, "
+                  f"{brl(inter['total']['valor'])}), <strong>{inter['comProblema']['obras']} têm sinal de atenção</strong> "
+                  f"({brl(inter['comProblema']['valor'])}): contrato assinado há mais de um ano e nenhum empenho de "
+                  f"2026 ao fornecedor naquela prefeitura. O PNCP coletado não traz situação, vigência nem percentual "
+                  f"executado — isso fica <strong>não verificado</strong> e não afirmamos obra parada: pode ter "
+                  f"terminado, ser paga por fundo municipal ou ser lacuna nossa.</p>"
+                  + tabela(["Cidade", "Obra (contrato PNCP)", "Empresa", "#Valor"], [
+                      f"<tr><td>{e(o['cidade'])}</td><td>{e((o.get('objeto') or '')[:130])}<br><small>assinado em {e(o.get('assinatura') or 'não verificado')}</small></td>"
+                      f"<td>{e(o.get('fornecedor') or '—')}</td><td class='num'>{brl(o['valor'])}</td></tr>" for o in sinais[:20]])
+                  + barras_n([(c["nome"], c["obras"]) for c in inter["porCidade"][:12]]))
     corpo += "<h2>Cidades com mais obras atrasadas</h2>" + barras_n([(c["nome"], c["obras"]) for c in d["porCidade"][:12]])
     corpo += "<h2>Empresas com mais obras atrasadas</h2>" + barras_n([(c["nome"], c["obras"]) for c in d["porEmpresa"][:12]])
     corpo += "<p>" + painel("obras", "Todas as obras, com filtros e busca") + "</p>"

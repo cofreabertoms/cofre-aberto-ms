@@ -70,6 +70,74 @@ def obras_prefeitura():
             "comProblema": {"obras": len(com), "valor": round(sum(o["valorTotal"] for o in com), 2)}, "resumo": resumo, "obras": out}
 
 
+OBRA_RE = None
+def obras_interior():
+    """Obras das prefeituras do interior a partir dos contratos PNCP já coletados
+    (aprovado pelo dono em 17/12/2026). O PNCP coletado NÃO traz vigência,
+    situação nem % executado: situação da obra é "não verificado" e nunca se
+    afirma obra parada. Sinal único, com o que a fonte sustenta:
+      antiga-sem-empenho  contrato de obra assinado há mais de 365 dias e nenhum
+                          empenho de 2026 ao fornecedor naquela prefeitura
+                          (pode ter terminado, ser pago por fundo ou lacuna nossa)"""
+    import glob, re, unicodedata
+    def norm(s):
+        return unicodedata.normalize("NFKD", s or "").encode("ascii", "ignore").decode().upper()
+    obra = re.compile(r"CONSTRUCAO|PAVIMENTACAO|RECAPEAMENTO|REFORMA|AMPLIACAO|PONTE|DRENAGEM|"
+                      r"ESGOTO|EDIFICACAO|OBRA|ASFALT|TERRAPLANAGEM|ILUMINACAO PUBLICA")
+    try:
+        pncp = json.load(open(DADOS / "pncp_entes.json", encoding="utf-8"))
+    except Exception:
+        return None
+    empenhos = {}  # (cidade, cnpj) -> [datas 2026]
+    cidades_com_lista = set()
+    for f in glob.glob(str(DADOS / "prefeituras" / "*.json")):
+        d = json.load(open(f, encoding="utf-8"))
+        lista = (d.get("despesas") or {}).get("lista") or []
+        if lista:
+            cidades_com_lista.add(d.get("cidade"))
+        for e in lista:
+            doc = re.sub(r"\D", "", e.get("documento") or e.get("cnpj") or "")
+            if len(doc) == 14 and str(e.get("data") or "").startswith("2026"):
+                empenhos.setdefault((d.get("cidade"), doc), []).append(e.get("data"))
+    out, cidades = [], set()
+    for ibge, m in (pncp.get("municipios") or {}).items():
+        if not str(ibge).startswith("50") or ibge == "5002704":
+            continue
+        pref = m.get("prefeitura") or {}
+        for c in pref.get("contratos") or []:
+            if not obra.search(norm(c.get("objeto"))):
+                continue
+            cidades.add(m.get("cidade"))
+            ass = date.fromisoformat(c["assinatura"]) if c.get("assinatura") else None
+            marcas = []
+            if ass and (HOJE - ass).days > 365 and m.get("cidade") in cidades_com_lista \
+                    and not empenhos.get((m.get("cidade"), c.get("cnpjFornecedor"))):
+                marcas.append("antiga-sem-empenho")
+            out.append({"cidade": m.get("cidade"), "ibge": ibge, "numero": c.get("numero"),
+                        "objeto": (c.get("objeto") or "")[:300], "fornecedor": c.get("fornecedor"),
+                        "cnpj": c.get("cnpjFornecedor"), "valor": round(c.get("valor") or 0, 2),
+                        "assinatura": c.get("assinatura"), "tipo": c.get("tipo"),
+                        "link": c.get("link"), "marcas": marcas,
+                        "naoVerificado": "situação, vigência e % executado não vêm no contrato PNCP coletado"})
+    out.sort(key=lambda o: (not o["marcas"], -(o["valor"] or 0)))
+    com = [o for o in out if o["marcas"]]
+    por_cidade = {}
+    for o in com:
+        a = por_cidade.setdefault(o["cidade"], {"nome": o["cidade"], "obras": 0, "valor": 0.0})
+        a["obras"] += 1; a["valor"] += o["valor"]
+    return {"coleta": pncp.get("geradoEm"),
+            "fonte": "PNCP — contratos das prefeituras do interior já coletados, cruzados com empenhos de 2026 dos portais municipais",
+            "nota": "Situação, vigência e % executado não vêm no PNCP coletado: não verificado, nunca afirmado obra parada. "
+                    "Sinal = contrato de obra com mais de 365 dias e nenhum empenho de 2026 ao fornecedor na cidade "
+                    "(pode ter terminado, ser pago por fundo municipal ou ser lacuna nossa).",
+            "total": {"obras": len(out), "valor": round(sum(o["valor"] for o in out), 2), "cidades": len(cidades)},
+            "comProblema": {"obras": len(com), "valor": round(sum(o["valor"] for o in com), 2)},
+            "cobertura": {"prefeiturasComContratoPncp": len(cidades),
+                          "prefeiturasComEmpenhos": len(cidades_com_lista)},
+            "porCidade": sorted(por_cidade.values(), key=lambda a: -a["obras"])[:30],
+            "obras": out[:400]}
+
+
 def main():
     try:
         g = json.load(open(DADOS / "governo_ms_contratos.json", encoding="utf-8"))
@@ -135,7 +203,7 @@ def main():
         "resumo": {m: soma([o for o in abertas if m in o["marcas"]]) for m in ("vencida", "lenta", "paralisada", "dobrada")},
         "comProblema": soma(probl),
         "porEmpresa": agrupa("fornecedor")[:60], "porOrgao": agrupa("orgao"), "porCidade": agrupa("municipios")[:60],
-        "obras": sorted(abertas, key=lambda o: (not o["marcas"], -(o["valor"] or 0))), "prefeitura": pref}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        "obras": sorted(abertas, key=lambda o: (not o["marcas"], -(o["valor"] or 0))), "prefeitura": pref, "interior": obras_interior()}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     r = {m: sum(1 for o in abertas if m in o["marcas"]) for m in ("vencida", "lenta", "paralisada", "dobrada")}
     print(f"✅ obras.json — {len(obras)} obras, {len(abertas)} em andamento, {len(probl)} com sinal: {r}")
 
