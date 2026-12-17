@@ -72,10 +72,22 @@ Campo Grande</a>.</p>
 <tbody>{linhas}</tbody></table></div>"""
 
 
+def _atos_arquivo(nome):
+    try:
+        return json.loads((ROOT / "dados" / nome).read_text(encoding="utf-8")).get("atos") or []
+    except Exception:
+        return []
+
+
 def da_empresa(raiz_cnpj):
     raiz = re.sub(r"\D", "", str(raiz_cnpj or ""))[:8]
-    return bloco([a for a in dados().get("atos") or []
-                  if any(re.sub(r"\D", "", c)[:8] == raiz for c in a.get("cnpjs") or [])])
+    def casa(a):
+        return any(re.sub(r"\D", "", c)[:8] == raiz for c in a.get("cnpjs") or [])
+    partes = [bloco([a for a in dados().get("atos") or [] if casa(a)])]
+    for arquivo, titulo in [("assomasul.json", "Atos no Diário Oficial dos Municípios (ASSOMASUL)"),
+                            ("doems.json", "Atos no Diário Oficial do Estado (DOEMS)")]:
+        partes.append(bloco([a for a in _atos_arquivo(arquivo) if casa(a)], titulo))
+    return "".join(partes)
 
 
 def do_orgao(sigla):
