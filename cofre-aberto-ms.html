@@ -6254,9 +6254,17 @@ function renderSupersalarios(d) {
   botoes("ss-ev-orgaos", Object.keys(ev), k => ev[k].orgao.split(" — ")[0], desenhaEv);
 
   const FONTE_SS = {
-    governo: `Portal da Transparência do Estado de MS. <a href="https://www.transparencia.ms.gov.br/" target="_blank" rel="noopener">Consultar a folha ↗</a>`,
+    governo: `Portal da Transparência do Estado de MS. <a href="https://www.transparencia.ms.gov.br/#/Servidores" target="_blank" rel="noopener">Abrir o portal ↗</a> <span style="opacity:.8">Caminho: Pessoal → Servidores → Exercício, Mês e Órgão → buscar pelo nome.</span>`,
     tce: `Portal da Transparência do TCE-MS (rendimentos; membros pela exportação da página "Membros"). <a href="https://transparencia.tce.ms.gov.br/pessoal/rendimentos" target="_blank" rel="noopener">Consultar ↗</a>`,
     "camara-cg": `Portal da Transparência da Câmara Municipal de Campo Grande (folha de servidores).`,
+  };
+  // 16/12/2026: o portal do Estado não aceita link direto para o contracheque (a página de servidores só abre o
+  // formulário de filtros); o botão abre o portal e o caminho fica escrito ao lado, em uma linha
+  const MESES_SS = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
+  const fonteGovSS = p => {
+    const [m, a] = String(p.mes || "").split("/");
+    return `Portal da Transparência do Estado de MS. <a href="https://www.transparencia.ms.gov.br/#/Servidores" target="_blank" rel="noopener">Abrir o portal ↗</a>` +
+      ` <span style="opacity:.8">Caminho: Pessoal → Servidores → Exercício ${escHTML(a || "")}, Mês ${escHTML(MESES_SS[(+m || 1) - 1])}, Órgão ${escHTML(p.orgaoSigla || "")} → buscar pelo nome.</span>`;
   };
   ["tjms", "trt24", "trems"].forEach(o => { FONTE_SS[o] = `DadosJusBr / Transparência Brasil (contracheque enviado ao CNJ). <a href="https://dadosjusbr.org/orgao/${o}" target="_blank" rel="noopener">Ver o órgão no DadosJusBr ↗</a>`; });
   // ranking nominal (o maior pedaço do arquivo): só baixa quando a pessoa rola até ele
@@ -6316,7 +6324,7 @@ function renderSupersalarios(d) {
           `<p class="section-note">${p.orgaoId === "governo" ? "A folha do Estado publica só o total fixo e o total eventual, sem o detalhe de cada item. Valores muito altos num único mês costumam ser pagamentos retroativos." : p.orgaoId === "tce" ? "Para os servidores, o TCE-MS publica a remuneração e os outros pagamentos (indenizações, auxílios) em totais, sem cada item." : ""}</p>`}
         ${divDe(p) ? `<p class="aviso" style="margin-top:8px;font-size:.8rem"><b>Diverge da fonte original:</b> ${valoresSS(divDe(p))}. ${escHTML(fraseSS(divDe(p)))} O valor mostrado nesta página é o do painel do CNJ.</p>` : ""}
         ${eventual(p) ? `<p class="aviso" style="margin-top:8px;font-size:.8rem">⚠️ Não houve remuneração base neste mês: todo o valor veio de pagamentos eventuais. Isso costuma ser um pagamento único — atrasados (retroativos), rescisão, férias ou licença-prêmio indenizadas — e não um salário mensal.</p>` : ""}
-        <p class="section-note" style="margin-top:8px">Fonte: ${FONTE_SS[p.orgaoId] || FONTE_SS.governo}</p>`;
+        <p class="section-note" style="margin-top:8px">Fonte: ${p.orgaoId === "governo" ? fonteGovSS(p) : (FONTE_SS[p.orgaoId] || FONTE_SS.governo)}</p>`;
       painel.classList.add("active");
       painel.scrollIntoView({ behavior: "smooth", block: "nearest" });
     };
