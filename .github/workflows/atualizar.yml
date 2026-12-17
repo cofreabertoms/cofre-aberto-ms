@@ -873,6 +873,9 @@ jobs:
       - name: Mascarar CPF completo de pessoa física nos dados (LGPD)
         run: python3 scripts/mascarar_cpf.py && python3 tests/test_cpf.py  # LGPD: sem CPF, ou o pacote não é enviado
 
+      - name: Retirar o nome de servidor dos dados (nomes dos cruzamentos só no cofre cifrado; decisão do dono de 16/12/2026)
+        run: python3 scripts/anonimizar_servidores.py
+
       - name: Limpar o texto (OCR) das notas da verba dos vereadores de CG
         run: python3 scripts/limpar_notas_camara_cg.py || echo "⚠️ limpar_notas_camara_cg.py falhou"
 
@@ -1048,7 +1051,9 @@ jobs:
           ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
         run: |
           python3 scripts/cpf_privado.py --retirar
-          for p in tse socios; do bash scripts/cofre_cpf.sh fechar $p; done
+          python3 scripts/anonimizar_servidores.py  # de novo, depois de todos os geradores (idempotente)
+          python3 tests/test_nomes_servidores.py || echo "⚠️ test_nomes_servidores: nome de servidor nos arquivos — ver o log (o Testar site reprova)"
+          for p in tse socios nomes; do bash scripts/cofre_cpf.sh fechar $p; done
           if ls cofre_novo/*.gpg >/dev/null 2>&1; then mkdir -p cifrado && mv cofre_novo/*.gpg cifrado/; fi
 
       - name: Commit e push
@@ -1497,6 +1502,7 @@ jobs:
           for t in 1 2 3; do
             git fetch -q origin main && git reset -q --hard origin/main
             cp /tmp/conferencia/conferencia_supersalarios.json /tmp/conferencia/conferencia_supersalarios.csv dados/verificacao/
+            python3 scripts/anonimizar_servidores.py --sem-cofre  # supersalários: nome só de magistrado e membro (16/12/2026)
             python3 scripts/gerar_icp.py || echo "⚠️ gerar_icp.py falhou — índice anterior mantido"
             python3 scripts/mascarar_cpf.py --paginas && python3 tests/test_cpf.py || { echo "❌ CPF nas páginas — nada é gravado"; exit 1; }
             python3 scripts/gerar_sitemap.py

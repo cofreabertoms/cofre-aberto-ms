@@ -15,6 +15,7 @@ livremente). Gera o cruzamento no cofre cifrado (privado/cpf6/socios/servidores_
 
 import sys as _sys_cg, pathlib as _pl_cg  # noqa: E401
 sys_path_cpf = __import__('sys').path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parent))
+import anonimizar_servidores as anon  # noqa: E402
 import cpf_privado  # noqa: E402  dígitos de CPF só em memória (privado/cpf6, cifrado no repositório)
 _sys_cg.path.insert(0, str(_pl_cg.Path(__file__).resolve().parent))
 from datas_cg import hoje as _hoje_cg, agora as _agora_cg, agora_local as _agora_local_cg  # noqa: E402,F401 — datas em Campo Grande
@@ -88,12 +89,12 @@ def acumulos_de_cargos(linhas, mes):
         ativos.setdefault(norm(x.get("nome")), []).append(x)
     outros = []
     try:
-        for s_ in json.load(open(DADOS / "alems_servidores.json", encoding="utf-8")).get("servidores") or []:
+        for s_ in anon.alems_nominal():  # nomes só no cofre desde 16/12/2026
             outros.append(("ALEMS (Assembleia Legislativa)", s_.get("nome"), (s_.get("cargo") or "").capitalize(), s_.get("vencimento")))
     except Exception as e:
         print(f"  ⚠️ ALEMS: {e}")
     try:
-        for nome, cargo, lot in (json.load(open(DADOS / "camara_municipal.json", encoding="utf-8")).get("servidoresNomes") or {}).get("lista") or []:
+        for nome, cargo, lot in anon.camara_servidores_nomes():  # nomes só no cofre desde 16/12/2026
             if (cargo or "").lower() == "vereador":
                 continue
             outros.append(("Câmara Municipal de Campo Grande", nome, f"{cargo} — {lot}", None))

@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Cofre dos dígitos de CPF usados nos cruzamentos (scripts/cpf_privado.py). Nunca imprime o conteúdo.
+# Cofre dos dígitos de CPF usados nos cruzamentos (scripts/cpf_privado.py) e, desde 16/12/2026, dos nomes de servidores
+# que os cruzamentos usam (parte "nomes", scripts/anonimizar_servidores.py). Nunca imprime o conteúdo.
 #   scripts/cofre_cpf.sh abrir           decifra cifrado/cpf6-*.tar.gpg em privado/cpf6/ (fora do Git) e marca o estado
 #   scripts/cofre_cpf.sh fechar PARTE    se a parte mudou, cifra de novo em cofre_novo/cpf6-PARTE.tar.gpg (vira artefato do
 #                                        job ou é copiada para cifrado/ no job que faz o commit)
@@ -9,7 +10,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 case "${1:-}" in
   abrir)
-    for p in tse socios; do
+    for p in tse socios nomes; do
       f="cifrado/cpf6-$p.tar.gpg"
       rm -rf "privado/cpf6/$p"
       if [ -f "$f" ] && [ -n "${ARTEFATO_CHAVE:-}" ]; then
@@ -18,7 +19,7 @@ case "${1:-}" in
     done
     python3 scripts/cpf_privado.py --marcar ;;
   fechar)
-    p="${2:?parte: tse ou socios}"
+    p="${2:?parte: tse, socios ou nomes}"
     if python3 scripts/cpf_privado.py --mudou "$p"; then
       rm -rf artefato_cpf6
       scripts/cifrar_artefato.sh "privado/cpf6/$p" "artefato_cpf6/cpf6-$p.tar.gpg"
@@ -27,5 +28,5 @@ case "${1:-}" in
     else
       echo "ℹ️ cofre $p sem mudança"
     fi ;;
-  *) echo "uso: scripts/cofre_cpf.sh abrir | fechar tse|socios"; exit 1 ;;
+  *) echo "uso: scripts/cofre_cpf.sh abrir | fechar tse|socios|nomes"; exit 1 ;;
 esac

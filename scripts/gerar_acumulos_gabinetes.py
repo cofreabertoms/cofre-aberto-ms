@@ -15,6 +15,7 @@ Grava em cada servidor da equipe o campo "outroVinculo": [{orgao, cargo, vinculo
 """
 
 import json, re, unicodedata
+import anonimizar_servidores as anon  # noqa: E402
 import cpf_privado  # noqa: E402  cruzamento servidores × sócios só no cofre (16/12/2026)
 from collections import Counter
 from pathlib import Path
@@ -38,18 +39,23 @@ def main():
     if not cm.get("vereadores"):
         print("⚠️ sem camara_municipal.json")
         return
-    alems = carregar("alems_servidores.json").get("servidores") or []
+    alems = anon.alems_nominal()  # nomes só no cofre desde 16/12/2026
     n_alems = Counter(norm(s.get("nome")) for s in alems)
     alems_por = {norm(s.get("nome")): s for s in alems}
     estado = {}
     for x in cpf_privado.servidores_socios().get("acumulos") or []:
         if "Câmara" in (x.get("outroOrgao") or ""):
             estado[norm(x["nome"])] = x
-    todos = [x for v in cm["vereadores"] for x in (v.get("gabinete") or {}).get("equipe") or []]
-    n_cam = Counter(norm(x.get("nome")) for x in todos)
+    todos, nomes = [], {}
+    for v in cm["vereadores"]:
+        eq = (v.get("gabinete") or {}).get("equipe") or []
+        for x, nm in zip(eq, anon.equipe_nominal(v.get("nome"), eq)):
+            todos.append(x)
+            nomes[id(x)] = nm
+    n_cam = Counter(norm(nomes[id(x)]) for x in todos)
     marcados = 0
     for x in todos:
-        k = norm(x.get("nome"))
+        k = norm(nomes[id(x)])
         x.pop("outroVinculo", None)
         if len(k.split()) < 3 or n_cam[k] != 1:
             continue

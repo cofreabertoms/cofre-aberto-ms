@@ -485,7 +485,7 @@ def main():
             if cl and cl.get("campos"):
                 campos = campos_txt(cl["campos"])
             if cl and cl.get("divergencia"):
-                div_fonte.append({"nome": p.get("nome"), "orgaoId": p.get("orgaoId"), "orgao": unidade(p), "mes": p.get("mes"),
+                div_fonte.append({"nome": p.get("nome"), "matricula": p.get("matricula"), "orgaoId": p.get("orgaoId"), "orgao": unidade(p), "mes": p.get("mes"),
                                   "grupo": grupo, **cl["divergencia"]})
             if cl:
                 rem, ind, abate = f"{cl['remuneratorio']:.2f}", f"{cl['indenizatorio']:.2f}", cl["abateTeto"]
