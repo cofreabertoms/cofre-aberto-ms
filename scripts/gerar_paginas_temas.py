@@ -1535,7 +1535,8 @@ def tema_obras():
                   f"({brl(inter['comProblema']['valor'])}): contrato assinado há mais de um ano e nenhum empenho de "
                   f"2026 ao fornecedor naquela prefeitura. O PNCP coletado não traz situação, vigência nem percentual "
                   f"executado — isso fica <strong>não verificado</strong> e não afirmamos obra parada: pode ter "
-                  f"terminado, ser paga por fundo municipal ou ser lacuna nossa.</p>"
+                  f"terminado, ser paga por fundo municipal ou ser lacuna nossa. Só entra contrato cujo objeto é "
+                  f"execução de obra; assessoria, aquisição de material, elaboração de projeto e locação ficam fora.</p>"
                   + tabela(["Cidade", "Obra (contrato PNCP)", "Empresa", "#Valor"], [
                       f"<tr><td>{e(o['cidade'])}</td><td>{e((o.get('objeto') or '')[:130])}<br><small>assinado em {e(o.get('assinatura') or 'não verificado')}</small></td>"
                       f"<td>{e(o.get('fornecedor') or '—')}</td><td class='num'>{brl(o['valor'])}</td></tr>" for o in sinais[:20]])
