@@ -9,6 +9,7 @@ on:
       - '*.html'
       - 'tests/**'
       - 'scripts/**'
+      - '.github/workflows/**'
       - 'sitemap.xml'
   workflow_dispatch:
 
@@ -32,6 +33,8 @@ jobs:
             sleep 30; sudo apt-get update -q || true
           done
           npx playwright install chromium
+      - name: Workflows — YAML válido, sem chave repetida (erro de 17/12/2026 derrubou a coleta na largada)
+        run: pip install -q pyyaml && python3 tests/test_workflows_yaml.py
       - name: Conferir as contas dos dados (somas, totais, CPF mascarado)
         run: python3 tests/test_integridade_dados.py
 
