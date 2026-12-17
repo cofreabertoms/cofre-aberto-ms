@@ -73,6 +73,32 @@ def bloco_salarios(o, pessoas, teto, nota=""):
               "indenização de férias) ficam fora do teto por lei, e pagamentos atrasados podem inflar um único mês.</p>")
 
 
+def bloco_cargos_cg():
+    """Servidores da Câmara CG por cargo (16/12/2026): agregado da folha já coletada,
+    sem nome de servidor. Sem dado agregado, o bloco não aparece."""
+    d = (carregar("camara_municipal.json").get("servidoresPorCargo") or {})
+    lista = d.get("lista") or []
+    if not lista:
+        return ""
+    total = d.get("servidores") or sum(x["quantidade"] for x in lista)
+    lin = []
+    for x in lista:
+        pct = x["quantidade"] / total * 100 if total else 0
+        lin.append(f"<tr><td class='f'>{e(x['cargo'])}</td><td class='num'>{milhar(x['quantidade'])}</td>"
+                   f"<td class='num'>{pct:.1f}%</td><td class='num'>{brl(x['totalBruto'])}</td>"
+                   f"<td class='num'>{brl(x['mediaBruta'])}</td></tr>")
+    sem = sum(x.get("semProventos") or 0 for x in lista)
+    nota_sem = (f" {milhar(sem)} registros da folha vieram sem proventos informados na fonte e entram na contagem "
+                f"com valor zero na soma." if sem else "")
+    return (f"<h2>Servidores por cargo</h2><p>Folha de <strong>{e(d.get('referencia') or '')}</strong>: "
+            f"<strong>{milhar(total)} servidores</strong> em <strong>{milhar(d.get('cargos') or len(lista))} cargos</strong>, "
+            f"com proventos brutos somando <strong>{brl(d.get('totalBruto') or 0)}</strong> no mês. "
+            f"A tabela é o agregado por cargo da folha do portal da Câmara, sem nome de servidor.{nota_sem}</p>"
+            + tabela(["Cargo", "#Servidores", "#% da folha", "#Custo mensal (bruto)", "#Média bruta"], lin)
+            + "<p class='aviso' style='margin-top:12px'>Fonte: Portal da Transparência da Câmara Municipal de "
+              "Campo Grande (Fiorilli SCPI, folha de servidores). A lotação publicada na folha não separa os "
+              "gabinetes neste mês, por isso o recorte é só por cargo.</p>")
+
 def bloco_pendur(p):
     itens = [i for i in p["itens"] if i["valor"] > 0][:15]
     if not itens:
@@ -154,7 +180,7 @@ def main():
         gente = sorted((p for p in ss.get("ranking", []) if p.get("orgaoId") == "camara-cg"), key=lambda p: -p["bruto"])[:20]
         o = cg[0]
         paginas.append({"slug": "camara-campo-grande", "nome": NOMES["camara-cg"], "sigla": "Câmara CG",
-                        "html": pagina("camara-campo-grande", NOMES["camara-cg"], "Câmara CG", [bloco_salarios(o, gente, teto, " Só os 60 maiores salários da folha entram na conta.")],
+                        "html": pagina("camara-campo-grande", NOMES["camara-cg"], "Câmara CG", [bloco_salarios(o, gente, teto, " Só os 60 maiores salários da folha entram na conta."), bloco_cargos_cg()],
                                        f"Maiores salários da folha de {o['mes']}.", "Portal da Transparência da Câmara Municipal de Campo Grande"),
                         "pessoas": o["pessoas"], "acima": o.get("liquidoAcimaTeto", 0), "media": o["mediaBruta"], "grupo": "Legislativo"})
 

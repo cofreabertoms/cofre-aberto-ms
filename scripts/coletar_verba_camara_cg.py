@@ -1202,6 +1202,41 @@ def baixar_folha_servidores():
                 log(f"   folha {mes:02d}/{ano}: sem campo de lotação/proventos (campos: {chaves}) — tentando mês anterior")
     return None, None, None
 
+def _cargo_legivel(cargo):
+    # "ASSISTENTE PARLAMENTAR VI" -> "Assistente parlamentar VI" (numeral romano fica)
+    romanos = {"I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"}
+    minusculas = {"DE", "DA", "DO", "DAS", "DOS", "E", "EM", "C/"}
+    palavras = str(cargo or "").strip().upper().split()
+    return " ".join(w if w in romanos else (w.lower() if w in minusculas and i else w.capitalize())
+                    for i, w in enumerate(palavras))
+
+def agregar_servidores_por_cargo(registros, campo_cargo, campo_lot, campo_val, mes, ano):
+    """Folha inteira agregada por cargo (16/12/2026): quantidade, soma e média dos
+    proventos brutos e contagem por lotação. Sem nenhum nome — só o agregado vai ao ar."""
+    por = {}
+    for reg in registros:
+        cargo = _cargo_legivel(reg.get(campo_cargo)) or "Cargo não informado na fonte"
+        bruto = _valor_fiorilli(reg.get(campo_val))
+        g = por.setdefault(cargo, {"cargo": cargo, "quantidade": 0, "totalBruto": 0.0,
+                                   "semProventos": 0, "lotacoes": {}})
+        g["quantidade"] += 1
+        g["totalBruto"] += bruto
+        if not str(reg.get(campo_val) or "").strip():
+            g["semProventos"] += 1
+        lot = str(reg.get(campo_lot) or "").strip().title() or "Lotação não informada na fonte"
+        g["lotacoes"][lot] = g["lotacoes"].get(lot, 0) + 1
+    lista = []
+    for g in sorted(por.values(), key=lambda x: (-x["quantidade"], x["cargo"])):
+        lista.append({"cargo": g["cargo"], "quantidade": g["quantidade"],
+                      "totalBruto": round(g["totalBruto"], 2),
+                      "mediaBruta": round(g["totalBruto"] / g["quantidade"], 2) if g["quantidade"] else 0,
+                      "semProventos": g["semProventos"],
+                      "lotacoes": dict(sorted(g["lotacoes"].items(), key=lambda x: -x[1]))})
+    return {"referencia": f"{mes:02d}/{ano}", "servidores": len(registros), "cargos": len(lista),
+            "totalBruto": round(sum(x["totalBruto"] for x in lista), 2),
+            "fonte": "Portal da Transparência da Câmara Municipal de Campo Grande (Fiorilli SCPI, folha de servidores)",
+            "lista": lista}
+
 def coletar_pessoal_gabinetes():
     log("Coletando folha de pessoal dos gabinetes — Câmara Municipal de Campo Grande...")
     registros, mes, ano = baixar_folha_servidores()
@@ -1238,6 +1273,7 @@ def coletar_pessoal_gabinetes():
         # nomes e cargos de todos (sem valores), para a Auditoria cruzar com os sócios das empresas pagas pelos vereadores
         atual["servidoresNomes"] = {"referencia": f"{mes:02d}/{ano}",
                                     "lista": sorted({(x["nome"], x["cargo"], x["lotacao"]) for x in lst if x["nome"]})}
+        atual["servidoresPorCargo"] = agregar_servidores_por_cargo(registros, campo_cargo, campo_lot, campo_val, mes, ano)
         atual["maioresSalarios"] = {"referencia": f"{mes:02d}/{ano}", "servidores": len(lst), "lista": lst[:60],
                                     "campos": {"bruto": campo_val, "descontos": campo_desc, "liquido": campo_liq}}
         json.dump(atual, open(ARQUIVO_CAMARA, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
