@@ -1,12 +1,12 @@
 {
  "ano": 2026,
- "ultimaAtualizacao": "2026-12-17T01:43:02",
+ "ultimaAtualizacao": "2026-12-17T08:39:42",
  "fonte": "https://sig-transparencia.campogrande.ms.gov.br/contratos/consulta",
  "fonteLicitacoes": "https://sig-transparencia.campogrande.ms.gov.br/licitacoes/consulta",
  "resumo": {
-  "contratos": 397,
-  "contratosCompras": 339,
-  "valorCompras": 651139712.53,
+  "contratos": 398,
+  "contratosCompras": 340,
+  "valorCompras": 651183754.45,
   "valorNaoCompras": 2624791264.21,
   "porTipo": {
    "DIVIDA": {
@@ -25,8 +25,8 @@
     "compra": true
    },
    "AQUISIÇÃO": {
-    "quantidade": 164,
-    "valor": 140368475.65,
+    "quantidade": 165,
+    "valor": 140412517.57,
     "compra": true
    },
    "LOCAÇÃO": {
@@ -71,16 +71,16 @@
   },
   "porStatus": {
    "FINALIZADO": 389,
-   "ABERTO": 146,
+   "ABERTO": 145,
    "DESERTO": 50,
    "EM ANDAMENTO": 19,
-   "SUSPENSO": 9,
+   "SUSPENSO": 10,
    "FRACASSADO": 5,
    "REVOGADO": 2
   },
   "valorEstimadoLicitacoes": 1120947290.4,
   "comVencedor": 224,
-  "contratosComCnpj": 370
+  "contratosComCnpj": 371
  },
  "fornecedores": [
   {
@@ -455,6 +455,13 @@
    "licitacoesVencidas": 8
   },
   {
+   "nome": "CAMPOS COMÉRCIO E SERVIÇOS LTDA",
+   "cnpj": "50562927000274",
+   "contratos": 3,
+   "valorContratos": 1567737.82,
+   "licitacoesVencidas": 0
+  },
+  {
    "nome": "GOLTEX INDÚSTRIA E COMÉRCIO LTDA",
    "cnpj": null,
    "contratos": 1,
@@ -474,13 +481,6 @@
    "contratos": 1,
    "valorContratos": 1544807.0,
    "licitacoesVencidas": 1
-  },
-  {
-   "nome": "CAMPOS COMÉRCIO E SERVIÇOS LTDA",
-   "cnpj": "50562927000274",
-   "contratos": 2,
-   "valorContratos": 1523695.9,
-   "licitacoesVencidas": 0
   },
   {
    "nome": "EASYCRED SERVICOS DE CREDITO E TURISMO EIRELI",
@@ -5856,6 +5856,18 @@
   {
    "tipo": "AQUISIÇÃO",
    "compra": true,
+   "objeto": "AQUISIÇÃO DE GÊNEROS ALIMENTÍCIOS - CARGA SECA - I",
+   "fornecedor": "CAMPOS COMERCIO E SERVICOS LTDA",
+   "cnpj": "50562927000274",
+   "inicio": "2026-10-02",
+   "fim": "2027-10-01",
+   "valor": 44041.92,
+   "situacao": "ATIVO",
+   "registro": 214116
+  },
+  {
+   "tipo": "AQUISIÇÃO",
+   "compra": true,
    "objeto": "AQUISIÇÃO DE COPO DESCARTÁVEL.",
    "fornecedor": "SAO JOSE ENGENHARIA E COMERCIO LTDA",
    "cnpj": "40854427000171",
@@ -7047,7 +7059,7 @@
    "modalidade": "Pregão Eletrônico",
    "numero": "211/2026",
    "edital": 211,
-   "status": "ABERTO",
+   "status": "SUSPENSO",
    "objeto": "AQUISIÇÃO DE INSUMOS PARA ATENDER DETERMINAÇÃO JUDICIAL (INSUMOS PARA SISTEMA DE INFUSÃO DE INSULINA, SENSOR DE GLICOSE, FILTRO HOSPITALAR, KIT CÂNULA, CATETER)",
    "gestor": "PMCG - GRUPO DE LICITACOES",
    "valorEstimado": 380203.52,
