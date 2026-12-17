@@ -123,6 +123,11 @@ def agentes_politicos():
             add(v.get("nome"), v.get("nomeCompleto"))
     for p in ((_j(DADOS / "governo_ms.json", {}) or {}).get("primeiroEscalao") or {}).get("pessoas") or []:
         add(p.get("nome"))
+    for f in (DADOS / "prefeituras").glob("*.json"):
+        esc = ((_j(f, {}) or {}).get("folha") or {}).get("primeiroEscalao") or {}
+        for lista in esc.values():
+            for p in lista or []:
+                add(p.get("nome"))
     for arq in ("prefeitos_tse_2024_ms.json", "vereadores_tse_2024_ms.json"):
         def walk(o):
             if isinstance(o, dict):

@@ -22,6 +22,7 @@ import requests
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import coletar_betha as cb  # noqa: E402
 import vereadores_tse as vtse  # noqa: E402
+import primeiro_escalao as pe  # noqa: E402
 from coletar_betha import (ANO, ELEMENTO, ELEMENTOS_SEM_DESCRICAO, _agora_local_cg,  # noqa: E402
                            anterior, documento, gravar, limpa_nome, limpa_texto, log, norm, valor)
 
@@ -111,7 +112,7 @@ def folha_prefeitura(a, avisos, nao_verificado):
     coleta — nas 4 prefeituras Ágili ela devolveu vazio em todas as competências de 2026
     testadas, com o portal no ar; o motivo sai datado. CPF e nome de servidor comum nunca
     são gravados."""
-    por_mes, prefeito_vice, sem = {}, {}, []
+    por_mes, primeiro_escalao, sem = {}, {}, []
     for mes in range(1, _agora_local_cg().month + 1):
         try:
             regs = a.servidores(mes)
@@ -130,13 +131,12 @@ def folha_prefeitura(a, avisos, nao_verificado):
             o["proventos"] = round(o["proventos"] + (valor(r.get("salarioBruto")) or 0), 2)
             o["descontos"] = round(o["descontos"] + (valor(r.get("descontos")) or 0), 2)
             cargo = (r.get("cargoDescricao") or "").strip()
-            if cb.PREF_RE.match(cargo):
+            if pe.eh_primeiro_escalao(cargo):
                 nome = limpa_nome(r.get("nomeRazaoSocial"))
                 if nome:
-                    pv.append({"nome": nome, "cargo": cargo.upper(),
-                               "proventos": valor(r.get("salarioBruto")),
-                               "descontos": valor(r.get("descontos")),
-                               "liquido": valor(r.get("salarioLiquido"))})
+                    pv.append(pe.item(nome, cargo, valor(r.get("salarioBruto")),
+                                      valor(r.get("descontos")), valor(r.get("salarioLiquido")),
+                                      r.get("secretaria") or r.get("lotacao"), r))
         por_mes[f"{mes:02d}"] = {
             "servidores": len(regs),
             "proventos": round(sum(o["proventos"] for o in orgs.values()), 2),
@@ -144,13 +144,13 @@ def folha_prefeitura(a, avisos, nao_verificado):
             "liquido": round(sum(valor(r.get("salarioLiquido")) or 0 for r in regs), 2),
             "porOrgao": dict(sorted(orgs.items(), key=lambda kv: -kv[1]["proventos"]))}
         if pv:
-            prefeito_vice[f"{mes:02d}"] = sorted(pv, key=lambda x: x["cargo"])
+            primeiro_escalao[f"{mes:02d}"] = pe.ordenar(pv)
     if not por_mes:
         hoje = _agora_local_cg().strftime("%d/%m/%Y")
         nao_verificado["folha"] = (f"não verificado: em {hoje} o portal de transparência estava "
                                    f"no ar, mas a consulta de servidores devolveu vazio nas "
                                    f"competências de {ANO} testadas nesta coleta")
-    return {"porMes": por_mes, "mesesSemPublicacao": sem, "prefeitoVice": prefeito_vice}
+    return {"porMes": por_mes, "mesesSemPublicacao": sem, "primeiroEscalao": primeiro_escalao, "prefeitoVice": pe.prefeito_vice(primeiro_escalao)}
 
 
 def coletar_prefeitura(cfg):

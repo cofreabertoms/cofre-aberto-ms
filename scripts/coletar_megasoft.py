@@ -19,6 +19,7 @@ import requests
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import coletar_betha as cb  # noqa: E402
 import vereadores_tse as vtse  # noqa: E402
+import primeiro_escalao as pe  # noqa: E402
 from coletar_betha import (ANO, ELEMENTO, ELEMENTOS_SEM_DESCRICAO, MESES, _agora_local_cg,  # noqa: E402
                            anterior, documento, gravar, limpa_nome, limpa_texto, log, norm, valor)
 
@@ -172,7 +173,7 @@ def coletar_prefeitura(cfg):
         nao_verificado["diarias"] = (f"não verificado: a consulta de diárias do portal não "
                                      f"devolveu diárias de {ANO} nesta coleta")
 
-    folha = {"porMes": {}, "mesesSemPublicacao": [], "prefeitoVice": {}}
+    folha = {"porMes": {}, "mesesSemPublicacao": [], "primeiroEscalao": {}}
     agora = _agora_local_cg()
     for mes in range(1, agora.month + 1):
         try:
@@ -188,12 +189,13 @@ def coletar_prefeitura(cfg):
             "proventos": round(sum(valor(s.get("proventos")) or 0 for s in pessoas), 2),
             "descontos": round(sum(valor(s.get("descontos")) or 0 for s in pessoas), 2),
             "liquido": round(sum(valor(s.get("totalLiquido")) or 0 for s in pessoas), 2)}
-        pv = [s for s in pessoas if cb.PREF_RE.match((s.get("cargo") or "").strip())]
+        pv = [s for s in pessoas if pe.eh_primeiro_escalao(s.get("cargo"))]
         if pv:
-            folha["prefeitoVice"][str(mes)] = [
-                {"nome": limpa_nome(s.get("nome")), "cargo": (s.get("cargo") or "").strip().upper(),
-                 "proventos": valor(s.get("proventos")), "descontos": valor(s.get("descontos")),
-                 "liquido": valor(s.get("totalLiquido"))} for s in pv]
+            folha["primeiroEscalao"][str(mes)] = pe.ordenar([
+                pe.item(limpa_nome(s.get("nome")), s.get("cargo"), valor(s.get("proventos")),
+                        valor(s.get("descontos")), valor(s.get("totalLiquido")),
+                        s.get("departamento") or s.get("orgao"), s)
+                for s in pv if limpa_nome(s.get("nome"))])
         folha["competenciaMaisRecente"] = f"{ANO}-{mes:02d}"
         por_orgao = defaultdict(lambda: {"servidores": 0, "liquido": 0.0})
         for s in pessoas:
@@ -212,6 +214,7 @@ def coletar_prefeitura(cfg):
         avisos.append(f"contratos: a consulta não respondeu ({type(e).__name__})")
 
     agora_s = _agora_local_cg().strftime("%Y-%m-%dT%H:%M:%S")
+    folha["prefeitoVice"] = pe.prefeito_vice(folha.get("primeiroEscalao"))
     dados = {"cidade": cidade, "ibge": str(cfg["ibge"]), "ultimaAtualizacao": agora_s,
              "sistema": "Megasoft",
              "fonte": f"Portal de transparência da prefeitura (Megasoft) — {agora_s[:10]}",
