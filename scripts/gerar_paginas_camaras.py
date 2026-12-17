@@ -669,9 +669,10 @@ def pagina(nome, sl, c, d, st=None):
 </article>"""
     org = {"@type": "GovernmentOrganization", "name": f"Câmara Municipal de {nome}", "url": SITE + url, "areaServed": {"@type": "City", "name": f"{nome} (MS)"}}
     jsonld = {"@context": "https://schema.org", "@graph": [org] + ([faq_ld] if faq_ld else [])}
-    if "[servidor]" in corpo and str(HOJE) <= NOTA_NOMES_ATE:
+    if ("[servidor]" in corpo or "[pessoa]" in corpo) and str(HOJE) <= NOTA_NOMES_ATE:
         corpo = corpo.replace("</article>", NOTA_NOMES_16_12.format(txt="nomes de servidores que apareciam na descrição de empenhos ou como "
-                              "favorecido de diárias foram trocados por [servidor]; valores e datas não mudaram.") + "</article>", 1)
+                              "favorecido de diárias foram trocados por [servidor] e, nas descrições, nomes de outras pessoas físicas (pacientes, "
+                              "beneficiários, alunos, requerentes) por [pessoa]; valores e datas não mudaram.") + "</article>", 1)
     html = cabecalho(titulo, resumo[:300], url, None, jsonld, tipo="website").replace("</style>", CSS_EXTRA + CSS_VOLTAR + CSS + faq_municipal.CSS + "</style>", 1) + corpo + RODAPE
     sistema = (d or {}).get("sistema") or (c or {}).get("sistema") or ""
     partes = {"folha": bool(sub), "diárias": bool(dia_n), "despesas": bool(inst.get("totalGeral"))}

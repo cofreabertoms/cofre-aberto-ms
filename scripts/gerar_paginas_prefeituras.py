@@ -397,9 +397,10 @@ não há empenho a empenho, folha nem diárias nesta página — não é zero, �
     org = {"@type": "GovernmentOrganization", "name": f"Prefeitura Municipal de {nome}", "url": SITE + url, "areaServed": {"@type": "City", "name": f"{nome} (MS)"}}
     jsonld = {"@context": "https://schema.org", "@graph": [org] + ([faq_ld] if faq_ld else [])}
     titulo = f"Prefeitura de {nome} (MS): " + (f"{compacto(tot)} de despesa em 2025" if tot else "dados básicos") + " | Cofre Aberto MS"
-    if "[servidor]" in corpo and str(HOJE) <= NOTA_NOMES_ATE:
+    if ("[servidor]" in corpo or "[pessoa]" in corpo) and str(HOJE) <= NOTA_NOMES_ATE:
         corpo = corpo.replace("</article>", NOTA_NOMES_16_12.format(txt="nomes de servidores que apareciam na descrição de empenhos ou como "
-                              "favorecido de diárias foram trocados por [servidor]; valores e datas não mudaram.") + "</article>", 1)
+                              "favorecido de diárias foram trocados por [servidor] e, nas descrições, nomes de outras pessoas físicas (pacientes, "
+                              "beneficiários, alunos, requerentes) por [pessoa]; valores e datas não mudaram.") + "</article>", 1)
     html = cabecalho(titulo, resumo[:300], url, None, jsonld, tipo="website").replace("</style>", CSS_EXTRA + CSS_VOLTAR + CSS + faq_municipal.CSS + "</style>", 1) + corpo + RODAPE
     return {"slug": sl, "nome": nome, "html": html, "basica": True}
 
@@ -555,9 +556,10 @@ def pagina(sl, d, conf, rpps, st, analises):
 </article>"""
     org = {"@type": "GovernmentOrganization", "name": f"Prefeitura Municipal de {nome}", "url": SITE + url, "areaServed": {"@type": "City", "name": f"{nome} (MS)"}}
     jsonld = {"@context": "https://schema.org", "@graph": [org] + ([faq_ld] if faq_ld else [])}
-    if "[servidor]" in corpo and str(HOJE) <= NOTA_NOMES_ATE:
+    if ("[servidor]" in corpo or "[pessoa]" in corpo) and str(HOJE) <= NOTA_NOMES_ATE:
         corpo = corpo.replace("</article>", NOTA_NOMES_16_12.format(txt="nomes de servidores que apareciam na descrição de empenhos ou como "
-                              "favorecido de diárias foram trocados por [servidor]; valores e datas não mudaram.") + "</article>", 1)
+                              "favorecido de diárias foram trocados por [servidor] e, nas descrições, nomes de outras pessoas físicas (pacientes, "
+                              "beneficiários, alunos, requerentes) por [pessoa]; valores e datas não mudaram.") + "</article>", 1)
     html = cabecalho(titulo, resumo[:300], url, None, jsonld, tipo="website").replace("</style>", CSS_EXTRA + CSS_VOLTAR + CSS + faq_municipal.CSS + "</style>", 1) + corpo + RODAPE
     return {"slug": sl, "nome": nome, "empenhado": de.get("totalEmpenhado") or 0, "conf": (conf or {}).get("resultado"),
             "soClasse": (conf or {}).get("resultado") == "diverge" and abs((conf or {}).get("diferencaTotal") or 0) < 0.005,

@@ -138,6 +138,10 @@ def achados(texto, proibidos, maxn, csv=False):
             ini = max(ini, texto.rfind("\n", 0, m.start()) + 1)
             q = texto.find("\n", m.end())
             fim = min(fim, q if q >= 0 else len(texto))
+        else:  # tabela HTML: só a própria linha <tr> (a linha vizinha é outro registro)
+            a_tr, f_tr = texto.rfind("<tr", 0, m.start()), texto.find("</tr>", m.end())
+            if a_tr >= 0 and f_tr >= 0 and texto.rfind("</tr>", a_tr, m.start()) < 0:
+                ini, fim = max(ini, a_tr), min(fim, f_tr)
         # razão social de MEI ("12.345.678 FULANO DE TAL"): é a empresa, dado público do CNPJ
         janela = norm(FORNECEDOR_PF.sub(" ", MEI.sub(" ", texto[ini:fim]))).split()
         hit = False
@@ -244,7 +248,12 @@ def problemas(f, t, proibidos, maxn):
 
 
 def main():
-    proibidos = (nomes_protegidos() | nomes_supersalarios_fora_da_aba()) - agentes_politicos()
+    ag = agentes_politicos()
+
+    def contem_agente(n):  # nome completo que contém o nome de um agente (3+ palavras seguidas): é o próprio agente
+        t = n.split()
+        return any(" ".join(t[i:i + k]) in ag for i in range(len(t)) for k in range(3, len(t)) if i + k <= len(t))
+    proibidos = {n for n in (nomes_protegidos() | nomes_supersalarios_fora_da_aba()) - ag if not contem_agente(n)}
     maxn = max((len(x.split()) for x in proibidos), default=3)
     arquivos = [f for f in montar_site.selecionados() if Path(f).suffix.lower() in EXT]
     ruins = {}
