@@ -3,8 +3,9 @@
 
 Piloto aprovado pelo dono em 17/12/2026: busca por empresa/CNPJ/órgão/
 valor/tipo, atos da edição mais recente, link para a página exata do PDF
-oficial, sinal de atenção no padrão do Cofre, sem CPF e sem nome de
-servidor comum (nomeação/exoneração agregadas).
+oficial, sinal de atenção no padrão do Cofre, sem CPF;
+nomeação/exoneração com nome, cargo e órgão do ato oficial (aprovado pelo
+dono em 17/12/2026).
 """
 import collections
 import sys
@@ -28,7 +29,8 @@ def main():
     tipos = "".join(f"<option value='{e(t)}'>{e(t)} ({n})</option>" for t, n in por_tipo.most_common())
     linhas = ""
     for a in atos:
-        busca = bd._norm(" ".join([a["titulo"], a.get("resumo") or "", a.get("empresa") or "",
+        pessoas_txt = " ".join(f"{x.get('nome') or ''} {x.get('cargo') or ''}" for x in a.get("pessoas") or [] if isinstance(x, dict))
+        busca = bd._norm(" ".join([a["titulo"], a.get("resumo") or "", a.get("empresa") or "", pessoas_txt,
                                    " ".join(a.get("cnpjs") or []), a.get("orgao") or "",
                                    a.get("orgaoNome") or "", a["rotulo"], str(a.get("valor") or "")]))
         cruz = ""
@@ -42,6 +44,10 @@ def main():
                    f"<td>{bd.data_br(a['data'])}<br><small>n. {a['edicao']}, p. {a['pagina']}</small></td>"
                    f"<td>{e(a['rotulo'])}</td><td>{e(a['titulo'])}"
                    + (f"<br><small>{e(a['resumo'][:240])}</small>" if a.get("resumo") else "")
+                   + "".join(f"<br><small>{e(x['nome'])} — {e(x.get('cargo') or 'cargo não verificado')}"
+                             + (f" · {e(x['orgao'])}" if x.get("orgao") else "")
+                             + (f" · {e(x['vigencia'])}" if x.get("vigencia") else "") + "</small>"
+                             for x in a.get("pessoas") or [] if isinstance(x, dict))
                    + (f"<br><small>Empresa: {e(a['empresa'])}</small>" if a.get("empresa") else "")
                    + (f"<br><small>CNPJ: {e(', '.join(a['cnpjs']))}</small>" if a.get("cnpjs") else "")
                    + (f"<br><small>Processo: {e(a['processo'])}</small>" if a.get("processo") else "")
@@ -61,7 +67,7 @@ def main():
     corpo = f"""
 <p class="resposta">Atos de fiscalização do <strong>Diário Oficial de Campo Grande
 (DIOGRANDE)</strong> — contrato, aditivo, dispensa/inexigibilidade, convênio, decreto de
-crédito e nomeação/exoneração agregada. Edição mais recente coletada:
+crédito e nomeação/exoneração com nome e cargo. Edição mais recente coletada:
 <strong>n. {ultima.get('numero', 'não verificado')}</strong>, de {bd.data_br(ultima.get('data'))},
 com <strong>{len(do_dia)} atos</strong> extraídos. Piloto: {len(edicoes)} edições,
 {milhar(len(atos))} atos, {com_valor} com valor rotulado no extrato somando {brl(soma)}
@@ -75,12 +81,13 @@ com <strong>{len(do_dia)} atos</strong> extraídos. Piloto: {len(edicoes)} ediç
 <h2>Como ler</h2>
 <p>Cada ato liga para a <strong>página exata do PDF oficial</strong>. O PDF original não fica
 gravado no site (0,3–5 MB por edição): guardamos número, data, páginas, tamanho e o
-SHA-256 de cada edição. Nomeação e exoneração entram <strong>agregadas, sem nome de
-servidor comum e sem CPF</strong> (regra do Cofre). CNPJ do ato é cruzado com contratos e
+SHA-256 de cada edição. Nomeação e exoneração mostram <strong>nome, cargo, órgão e
+data do ato oficial</strong>, sem CPF e sem matrícula; nomeação por si só não é sinal de
+atenção. CNPJ do ato é cruzado com contratos e
 empenhos da Prefeitura de Campo Grande já coletados; quando não casa, vira sinal de
 atenção — pode ser contrato novo, de outro órgão ou lacuna nossa, sem dizer qual.</p>
 <h2>Buscar atos</h2>
-<p><input id="busca-diogrande" type="search" placeholder="Buscar por empresa, CNPJ, órgão ou palavra do ato"
+<p><input id="busca-diogrande" type="search" placeholder="Buscar por nome, cargo, empresa, CNPJ, órgão ou palavra do ato"
 style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--ink)"></p>
 <p><select id="tipo-diogrande" style="padding:10px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--ink)">
 <option value="">Todos os tipos</option>{tipos}</select>

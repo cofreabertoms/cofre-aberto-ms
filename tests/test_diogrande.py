@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """17/12/2026 (dono): piloto DIOGRANDE — atos com link para a página exata do
-PDF oficial, sem CPF, nomeação/exoneração agregadas sem nome de servidor
-comum, base no ICP (peso 1, teto de teste interno) e no monitoramento."""
+PDF oficial, sem CPF, nomeação/exoneração com nome/cargo do ato oficial
+(aprovado pelo dono em 17/12/2026), base no ICP (peso 1, teto de teste interno) e no monitoramento."""
 import json
 import re
 import sys
@@ -22,16 +22,30 @@ for e in edicoes:
 for a in atos:
     if not a["link"].endswith(f"#page={a['pagina']}"):
         falhas.append(f"{a['id']}: link sem página exata")
-    if a["tipo"] in ("nomeacao", "exoneracao") and a.get("resumo"):
-        falhas.append(f"{a['id']}: ato de pessoal com resumo (risco de nome de servidor)")
+    if a["tipo"] in ("nomeacao", "exoneracao"):
+        if a.get("resumo"):
+            falhas.append(f"{a['id']}: ato de pessoal com resumo livre")
+        if a.get("sinais"):
+            falhas.append(f"{a['id']}: nomeação/exoneração com sinal só pelo ato")
+        for x in a.get("pessoas") or []:
+            if not isinstance(x, dict) or not x.get("nome") or "matricula" in x or "cpf" in x:
+                falhas.append(f"{a['id']}: pessoa sem nome ou com matrícula/CPF")
     if a.get("valor") is not None and a["valor"] < 100:
         falhas.append(f"{a['id']}: valor {a['valor']} parece preço unitário, não valor do ato")
 texto = json.dumps(d, ensure_ascii=False)
 if re.search(r"\b\d{3}\.\d{3}\.\d{3}-\d{2}\b", texto):
     falhas.append("CPF formatado em diogrande.json")
 pagina = ROOT / "diario-oficial-campo-grande" / "index.html"
-if not pagina.exists() or "busca-diogrande" not in pagina.read_text(encoding="utf-8"):
+html = pagina.read_text(encoding="utf-8") if pagina.exists() else ""
+if "busca-diogrande" not in html:
     falhas.append("página /diario-oficial-campo-grande/ sem busca")
+nomes = [x["nome"] for a in atos for x in a.get("pessoas") or [] if isinstance(x, dict)]
+if len(nomes) < 50:
+    falhas.append(f"só {len(nomes)} nomes de nomeação/exoneração extraídos")
+if nomes and nomes[0] not in html:
+    falhas.append("nome de nomeação fora da página/busca")
+if "nome de servidor comum não publicado" in texto or "agregado" in texto:
+    falhas.append("texto antigo de ato agregado ainda nos dados")
 import gerar_icp as gi  # noqa: E402
 import gerar_monitoramento as gm  # noqa: E402
 import mapa_site  # noqa: E402

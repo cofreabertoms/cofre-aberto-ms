@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Bloco do DIOGRANDE nas páginas de empresa, órgão, prefeito e vereador.
 
-Piloto aprovado pelo dono em 17/12/2026. Ato de pessoal entra agregado,
-sem nome de servidor comum e sem CPF. Empresa casa pela raiz do CNPJ;
+Piloto aprovado pelo dono em 17/12/2026. Ato de pessoal mostra nome, cargo
+e órgão do ato oficial (aprovado pelo dono em 17/12/2026), sem CPF. Empresa casa pela raiz do CNPJ;
 órgão, pela sigla; prefeito, pelos decretos de crédito (assinados pela
 prefeita); vereador, só se o nome aparecer no título/resumo do ato —
 sem vínculo inventado.
@@ -49,6 +49,8 @@ def linha(a):
             f"<td>{html.escape(a['rotulo'])}</td>"
             f"<td>{html.escape(a['titulo'])}"
             + (f"<br><small>{html.escape(a['resumo'][:200])}</small>" if a.get("resumo") else "")
+            + "".join(f"<br><small>{html.escape(x['nome'])} — {html.escape(x.get('cargo') or 'cargo não verificado')}</small>"
+                      for x in a.get("pessoas") or [] if isinstance(x, dict))
             + sinais + nv + "</td>"
             f"<td>{html.escape(a.get('orgao') or 'não verificado')}</td>"
             f"<td style='text-align:right'>{valor}</td>"
@@ -62,8 +64,8 @@ def bloco(atos, titulo="Atos no Diário Oficial de Campo Grande (DIOGRANDE)", li
     linhas = "".join(linha(a) for a in atos[:limite])
     return f"""<h2 id="diogrande">{html.escape(titulo)}</h2>
 <p>{len(atos)} ato(s) localizado(s) nas edições coletadas do DIOGRANDE. Valor que o extrato
-não rotula fica <strong>não verificado</strong>; nomeação/exoneração entra agregada, sem nome
-de servidor comum. Veja todos em <a href="/diario-oficial-campo-grande/">Diário Oficial de
+não rotula fica <strong>não verificado</strong>; nomeação/exoneração mostra nome e cargo
+do ato oficial, sem CPF. Veja todos em <a href="/diario-oficial-campo-grande/">Diário Oficial de
 Campo Grande</a>.</p>
 <div style="overflow-x:auto"><table><thead><tr><th>Data / edição</th><th>Tipo</th><th>Ato</th>
 <th>Órgão</th><th style="text-align:right">Valor</th><th>Fonte</th></tr></thead>
