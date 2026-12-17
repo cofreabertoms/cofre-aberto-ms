@@ -174,9 +174,45 @@ def _nome_apos_servidor(texto, inicio, minimo=2):
     return fim if n >= minimo else -1
 
 
-def limpa_descricao(desc, nomes_extra=()):
+EMPRESA_LISTA = re.compile(r"^\s*(?:-\s*)?(?:LTDA|ME|EIRELI|EPP|S\s*/\s*A|S\.\s*A\.?)\b", re.I)
+EMPRESA_TOKENS = {"LTDA", "ME", "EIRELI", "EPP", "SA", "MEI"}
+# item de lista que é cargo, sigla ou documento, não nome (16/12/2026): "NOME, GESTOR DE ...", "PORTADORA DO CPF"
+CARGO_LISTA = re.compile(r"^(GESTOR|GESTORA|OCUPANTE|PORTADOR|PORTADORA|SUPERINTENDENTE|CONDUTOR|CONDUTORA|SUPERVISOR|SUPERVISORA|"
+                         r"PRESIDENTE|VICE|ASSESSOR|ASSESSORA|ASSESOR|ASSESORA|DIRETOR|DIRETORA|COORDENADOR|COORDENADORA|"
+                         r"SECRETARIO|SECRETARIA|MOTORISTA|AUXILIAR|AGENTE|TECNICO|TECNICA|PROFESSOR|PROFESSORA|ENFERMEIRO|"
+                         r"ENFERMEIRA|CHEFE|ANALISTA|FISCAL|OPERADOR|OPERADORA|ASSISTENTE|MEDICO|MEDICA|GERENTE|ADVOGADO|"
+                         r"ADVOGADA|CONTADOR|CONTADORA|PROCURADOR|PROCURADORA|CONTROLADOR|CONTROLADORA|OFICIAL|ESCRITURARIO|"
+                         r"VEREADOR|VEREADORA|VEREADORES|VEREADORAS|PREFEITO|PREFEITA|DEPUTADO|DEPUTADA|CARGO|FUNCAO|"
+                         r"MATRICULA|CPF|RG|CRM|CRMV|CREA|COREN|OAB|MS|PROGRAMA|CONSELHO|CONSELHEIRO|CONSELHEIRA|MEMBRO|"
+                         r"INTEGRANTE|SERVIDOR|SERVIDORA|SERVIDORES|LOTADO|LOTADA|ESTAGIARIO|ESTAGIARIA|ZELADOR|ZELADORA|"
+                         r"VIGIA|VIGILANTE|COZINHEIRA|MERENDEIRA|PSICOLOGO|PSICOLOGA|NUTRICIONISTA|FISIOTERAPEUTA|DENTISTA|"
+                         r"ODONTOLOGO|FARMACEUTICO|FARMACEUTICA|BIOQUIMICO|ELETRICISTA|PEDREIRO|MECANICO|ENGENHEIRO|"
+                         r"ENGENHEIRA|ARQUITETO|ARQUITETA|INSPETOR|INSPETORA|ORIENTADOR|ORIENTADORA|EDUCADOR|EDUCADORA|"
+                         r"MONITOR|MONITORA|CUIDADOR|CUIDADORA|ATENDENTE|RECEPCIONISTA|DIGITADOR|TESOUREIRO|TESOUREIRA|"
+                         r"AGENTES|PERIODO|PERIODOS|AQUISITIVO|AQUISITIVOS|ESTEVE|ESTEVEM|PRESENTE|PRESENTES|CONSELHERIA|CONSELHARIA|"
+                         r"TUTELAR|CONTRATACAO|LICITACAO|COMISSAO|EQUIPE|SETOR|DEPARTAMENTO|ESCOLA|UNIDADE|CENTRO|CURSO|"
+                         r"I|II|III|IV|V|VI|VII|VIII|IX|X|[A-Z]{1,3}\d*)$")
+
+
+def _item_lista_ok(out, k, f2, agentes):
+    """Item da lista "SERVIDORES [servidor], NOME SOBRENOME, ..." que pode virar [servidor]: não é agente político
+    nem razão social de empresa (LTDA, ME, EIRELI, S/A logo depois ou no meio do nome) — decisão do dono de 16/12/2026."""
+    cand = norm(out[k:f2])
+    if cand in agentes or any(a in cand for a in agentes if len(a.split()) >= 2 and len(a) >= 8):
+        return False
+    if EMPRESA_TOKENS & set(cand.split()) or EMPRESA_LISTA.match(out[f2:]):
+        return False
+    toks = [t for t in cand.split() if t not in CONECTOR]
+    if not toks or any(CARGO_LISTA.match(t) and t not in CONECTOR for t in toks) or len(toks[0]) < 3:
+        return False
+    return True
+
+
+def limpa_descricao(desc, nomes_extra=(), agentes=frozenset()):
     """Troca por [servidor] o nome que vem logo depois de "servidor(a)/servidores" (com cargo e "público",
-    "municipal" etc. no meio) e qualquer nome de `nomes_extra` (o favorecido pessoa física do registro)."""
+    "municipal" etc. no meio) e qualquer nome de `nomes_extra` (o favorecido pessoa física do registro).
+    Lista: "SERVIDORES X, Y e Z" troca também Y e Z, com 2 palavras ou mais (desde 16/12/2026, decisão do dono;
+    antes, depois de vírgula, só 3+), menos agente político e razão social de empresa."""
     if not desc or not isinstance(desc, str):
         return desc
     out = desc
@@ -199,9 +235,11 @@ def limpa_descricao(desc, nomes_extra=()):
                 continue
             break
         j = i + len(out[i:]) - len(out[i:].lstrip(" :"))
-        fim = _nome_apos_servidor(out, j)
+        ja = out.startswith(MARCA, j)  # rodada anterior já trocou o primeiro nome: segue a lista
+        fim = j + len(MARCA) if ja else _nome_apos_servidor(out, j)
         if fim > 0:
-            out = out[:j] + MARCA + out[fim:]
+            if not ja:
+                out = out[:j] + MARCA + out[fim:]
             pos = j + len(MARCA)
             # lista: "servidores X e Y" → também Y
             while True:
@@ -209,9 +247,16 @@ def limpa_descricao(desc, nomes_extra=()):
                 if not e_:
                     break
                 k = pos + e_.end()
-                f2 = _nome_apos_servidor(out, k, 3 if "," in e_.group() else 2)  # depois de vírgula, só nome de 3+ palavras
+                if out.startswith(MARCA, k):
+                    pos = k + len(MARCA)
+                    continue
+                f2 = _nome_apos_servidor(out, k, 2)
                 if f2 <= 0:
                     break
+                if not _item_lista_ok(out, k, f2, agentes):
+                    em = EMPRESA_LISTA.match(out[f2:])
+                    pos = f2 + (em.end() if em else 0)  # agente político ou empresa: fica com o nome, a lista segue
+                    continue
                 out = out[:k] + MARCA + out[f2:]
                 pos = k + len(MARCA)
         else:
@@ -237,12 +282,12 @@ def _registro_interior(x, agentes, chave_forn="fornecedor", chave_doc="documento
         or str(x.get("natureza") or "").startswith("339014") or str(x.get("elemento") or "") == "14"
     eh_agente = norm(forn) in agentes or bool(AGENTE_NO_TEXTO.search(str(desc or "")) and not SERV.search(str(desc or "")))
     if pf and de_servidor and not eh_agente and forn != MARCA:
-        x["descricao"] = limpa_descricao(desc, (forn,))
+        x["descricao"] = limpa_descricao(desc, (forn,), agentes)
         x[chave_forn] = MARCA
         if x.get(chave_doc):
             x[chave_doc] = None
     elif desc and SERV.search(str(desc)):
-        x["descricao"] = limpa_descricao(desc)
+        x["descricao"] = limpa_descricao(desc, (), agentes)
     return json.dumps(x, ensure_ascii=False, sort_keys=True) != antes
 
 
@@ -263,7 +308,7 @@ def interior(agentes):
                 x["favorecido"] = MARCA
                 mud = True
             if x.get("descricao") and SERV.search(str(x["descricao"])):
-                novo = limpa_descricao(x["descricao"], (fav,))
+                novo = limpa_descricao(x["descricao"], (fav,), agentes)
                 mud |= novo != x["descricao"]
                 x["descricao"] = novo
         if mud:
