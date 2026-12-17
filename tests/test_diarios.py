@@ -88,8 +88,13 @@ for arquivo, slug in [("diogrande.json", "diario-oficial-campo-grande"),
         falhas.append(f"{slug} linhas com sinal sem destaque de cor")
     if html.count("Sinal de atenção — por quê:") != com_sinal:
         falhas.append(f"{slug} sinal sem descrição do motivo")
-    for marca in ("tr.com-sinal td{background:rgba(244,200,65,.16)}",
-                  "tr.com-sinal{border:2px solid #d97706"):
+    # Fundo normal na linha com sinal (pedido do dono em 17/12/2026): sem
+    # fundo amarelo/âmbar; ficam a borda laranja e a caixa com o motivo.
+    if "rgba(244,200,65,.16)" in html:
+        falhas.append(f"{slug} linha com sinal ainda tem fundo amarelo")
+    for marca in ("tr.com-sinal td:first-child{box-shadow:inset 5px 0 0 #d97706}",
+                  "tr.com-sinal{border:2px solid #d97706}",
+                  ".sinal-desc{"):
         if marca not in html:
             falhas.append(f"{slug} sem CSS de destaque {marca}")
 
