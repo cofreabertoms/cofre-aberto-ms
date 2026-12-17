@@ -67,7 +67,9 @@ def _parecido(a, b):
             i += 1
         else:
             extra = len(longo) - len(curto)
-            if extra <= 2 and (len(curto) >= 3 or _palavra(curto[-1], longo[-1]) or (extra == 1 and i == len(longo) - 1)):
+            # 16/12/2026 (erro nosso): nome curto de 2 palavras só casa se a 2ª for o último
+            # sobrenome do nome longo; "ANA PAULA" + outro sobrenome é outra pessoa.
+            if extra <= 2 and (len(curto) >= 3 or _palavra(curto[-1], longo[-1])):
                 return True
     return difflib.SequenceMatcher(None, a.replace(" ", ""), b.replace(" ", "")).ratio() >= 0.92
 

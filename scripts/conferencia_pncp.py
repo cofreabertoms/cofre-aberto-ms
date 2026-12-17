@@ -165,6 +165,15 @@ def indicador_cidade(ente, registro_pncp, empenhos, atualizacao, hoje):
         return ind
     ano = max((x["data"] or "")[:4] for x in empenhos if x.get("data")) if empenhos else str(hoje.year)
     ind["anoEmpenhos"] = ano
+    # 16/12/2026 (erro nosso, Betha): portal que não publica CNPJ do fornecedor nos
+    # empenhos não sustenta a ligação contrato×empenho. Os contratos saem do universo
+    # como não verificados — nunca como "contrato sem empenho" — sem afrouxar o ICP.
+    if empenhos and not any(x.get("cnpj") for x in empenhos):
+        ind["motivoNaoVerificado"] = ("o portal de transparência não publica o CNPJ do fornecedor nos "
+                                      "empenhos (portal Betha), então nenhum contrato pode ser ligado ao "
+                                      "empenho pelo CNPJ")
+        ind["naoVerificado"]["empenhos_sem_cnpj_no_portal"] = len(contratos)
+        return ind
     por_cnpj = collections.defaultdict(list)
     for x in empenhos:
         if x["cnpj"]:

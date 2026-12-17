@@ -34,6 +34,12 @@ check(cb.limpa_nome("EMPRESA LTDA 12.345.678/0001-90") == "EMPRESA LTDA", "CNPJ 
 check(cb.documento("12345678901") == "***.***.***-**", "documento de pessoa física mascarado sem dígito")
 check(cb.documento("12345678000190") == "12.345.678/0001-90", "CNPJ formatado fica")
 check(cb.documento("123456") is None, "documento parcial da fonte não é publicado")
+check(cb.documento_credor({"credor": {"nomeCredor": "EMPRESA LTDA", "cnpjCredor": "12345678000190"}})
+      == "12.345.678/0001-90", "CNPJ do credor capturado se a consulta trouxer")
+check(cb.documento_credor({"credor": {"nomeCredor": "PESSOA", "cpfCredor": "12345678901"}}) is None,
+      "CPF do credor nunca é capturado")
+check(cb.documento_credor({"credor": {"nomeCredor": "EMPRESA LTDA"}}) is None,
+      "sem documento na consulta, fica sem CNPJ (não verificado)")
 check("123.456.789-01" not in (cb.limpa_texto("pagamento ao CPF 123.456.789-01") or ""),
       "CPF no texto livre é mascarado")
 
