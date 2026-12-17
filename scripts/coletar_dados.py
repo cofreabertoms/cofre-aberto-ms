@@ -402,13 +402,19 @@ def _nota_api(it, invertida):
 def complemento_api(notas_arquivo, itens_api, incluir_sigepa=True):
     """Notas da API que ainda não estão no arquivo anual: (novas, n_duplicidades).
     Casa pelo código do documento + valor (a API usa o mesmo código para bilhete e reembolso parcial, então só o
-    código não basta); nota comum cujo código já está no arquivo com outro valor não entra (é diferença de valor). Nota da API igual a uma do arquivo (CNPJ/CPF, nº, valor e data) mas com outro código = possível
+    código não basta); nota comum cujo código + nº + data já estão no arquivo com outro valor não entra (é diferença
+    de valor). Código igual com nº/data diferentes é nota distinta — fatura coletiva de telefonia repete o código
+    entre meses e deputados (17/12/2026: o arquivo perdeu a telefonia de 4 deputados e o complemento descartou
+    R$ 15.829,36 por esse código repetido). Nota da API igual a uma do arquivo (CNPJ/CPF, nº, valor e data) mas com outro código = possível
     duplicidade na fonte: não entra no total; a nota do arquivo fica marcada com os dois códigos."""
     import re as _r
     dig = lambda t: _r.sub(r"\D", "", str(t or ""))
     inv = api_invertida(itens_api)
-    no_arquivo = {(str(n.get("codDocumento") or ""), round(n["valor"], 2)) for n in notas_arquivo}
-    cod_arquivo = {str(n["codDocumento"]) for n in notas_arquivo if n.get("codDocumento")}
+    chave_nota = lambda n: (str(n.get("codDocumento") or ""), round(n["valor"], 2),
+                            str(n.get("doc") or "").strip(), (n.get("data") or "")[:10])
+    no_arquivo = {chave_nota(n) for n in notas_arquivo}
+    cod_arquivo = {(str(n["codDocumento"]), str(n.get("doc") or "").strip(), (n.get("data") or "")[:10])
+                   for n in notas_arquivo if n.get("codDocumento")}
     por_conteudo = {}
     for n in notas_arquivo:
         por_conteudo.setdefault((dig(n.get("cnpjCpfFornecedor")), n.get("doc"), round(n["valor"], 2), (n.get("data") or "")[:10]), n)
@@ -418,10 +424,10 @@ def complemento_api(notas_arquivo, itens_api, incluir_sigepa=True):
         if sig and not incluir_sigepa:
             continue
         n = _nota_api(it, inv)
-        if not n["valor"] or (n["codDocumento"] or "", n["valor"]) in no_arquivo:
+        if not n["valor"] or chave_nota(n) in no_arquivo:
             continue
-        if not sig and n["codDocumento"] in cod_arquivo:
-            continue  # a nota está no arquivo com outro valor: é diferença de valor (o conferidor mostra), não nota faltando
+        if not sig and (n["codDocumento"], str(n.get("doc") or "").strip(), (n.get("data") or "")[:10]) in cod_arquivo:
+            continue  # a mesma nota está no arquivo com outro valor: diferença de valor (o conferidor mostra)
         igual = por_conteudo.get((dig(n["cnpjCpfFornecedor"]), n["doc"], n["valor"], (n["data"] or "")[:10]))
         if igual is not None and igual.get("codDocumento") and igual.get("codDocumento") != n["codDocumento"]:
             pd = igual.setdefault("possivelDuplicidade", {"texto": "problema na fonte (Câmara): a mesma nota aparece com dois códigos de documento",
@@ -432,7 +438,7 @@ def complemento_api(notas_arquivo, itens_api, incluir_sigepa=True):
             continue
         n["origem"] = ORIGEM_API
         novas.append(n)
-        no_arquivo.add((n["codDocumento"] or "", n["valor"]))
+        no_arquivo.add(chave_nota(n))
     return novas, dups
 
 
