@@ -165,6 +165,17 @@ EXTRA = {
                   ["Atos extraídos do PDF oficial com link para a página exata; PDF não gravado no repo, SHA-256 por edição.",
                    "Nomeação/exoneração agregadas, sem nome de servidor comum e sem CPF.",
                    "Valor que o extrato não rotula fica não verificado; cruzamento com contratos/empenhos da Prefeitura CG."]),
+    # 17/12/2026 (dono): ASSOMASUL e DOEMS depois do DIOGRANDE; peso 1, teto teste interno.
+    "assomasul": ("Municípios de MS — Diário Oficial da ASSOMASUL", 1,
+                  _rast("assomasul.json", "atos", None, lambda r: bool(r.get("link"))),
+                  ["CPF descartado na entrada, antes da extração; edital de seletivo fora do recorte.",
+                   "Nome de nomeação/exoneração publicado por autorização de 17/12/2026, sem CPF.",
+                   "Janela móvel das últimas edições; PDF não gravado, SHA-256 por edição."]),
+    "doems": ("Estado de MS — Diário Oficial (DOEMS)", 1,
+              _rast("doems.json", "atos", None, lambda r: bool(r.get("link"))),
+              ["Governo, ALEMS, TCE-MS e MP nos atos que o diário publica.",
+               "CPF descartado na entrada; nome de nomeação/exoneração sem CPF.",
+               "PDF não gravado no repo, SHA-256 por edição."]),
     "auditoria": ("Cofre Aberto MS (cruzamentos)", 1, None, ["Sinais de atenção calculados pelo site; não são dados oficiais.",
                                                              "Sem conferência independente registro a registro: os sinais são cruzamentos de várias bases e não há fonte oficial única para reconferir cada sinal — a base mantém o teto de teste interno (plano ICP de 15/12/2026)."]),
 }

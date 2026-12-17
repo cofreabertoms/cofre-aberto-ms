@@ -480,6 +480,8 @@ jobs:
         timeout-minutes: 10
         continue-on-error: true
         run: python3 -u scripts/coletar_diogrande.py || echo "⚠️ coletar_diogrande.py falhou — dados anteriores mantidos"
+        run: python3 -u scripts/coletar_assomasul.py 2 || echo "⚠️ coletar_assomasul.py falhou — dados anteriores mantidos"
+        run: python3 -u scripts/coletar_doems.py 2 || echo "⚠️ coletar_doems.py falhou — dados anteriores mantidos"
 
       - name: Shows pagos pelo Estado e pelas prefeituras de MS (PNCP)
         timeout-minutes: 15
@@ -1079,6 +1081,7 @@ jobs:
         run: |
           python3 scripts/gerar_pagina_emendas_vereadores.py || echo "⚠️ gerar_pagina_emendas_vereadores.py falhou — página anterior mantida"
           python3 scripts/gerar_pagina_diogrande.py || echo "⚠️ gerar_pagina_diogrande.py falhou — página anterior mantida"
+          python3 scripts/gerar_pagina_diario.py || echo "⚠️ gerar_pagina_diario.py falhou — páginas anteriores mantidas"
           python3 scripts/gerar_pagina_emendas_interior.py || echo "⚠️ gerar_pagina_emendas_interior.py falhou — página anterior mantida"
           python3 scripts/gerar_paginas_temas.py || echo "⚠️ gerar_paginas_temas.py falhou — páginas anteriores mantidas"
       - name: Metodologia — tabela de mudanças de regra do ICP (a partir de ICP_DOCUMENTACAO.md, seção 3.0)
