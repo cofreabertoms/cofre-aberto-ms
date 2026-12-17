@@ -468,10 +468,16 @@ jobs:
           python-version: '3.11'
 
       - name: Instalar dependências
-        run: pip install requests
+        run: pip install requests pypdf
 
       - name: Coletar contratos e licitações (Prefeitura de CG)
         run: python3 scripts/coletar_contratos_cg.py
+
+      # 17/12/2026 (dono): piloto DIOGRANDE — atos do Diário Oficial de CG, PDF não gravado (hash+link)
+      - name: Diário Oficial de Campo Grande (DIOGRANDE — atos de fiscalização)
+        timeout-minutes: 10
+        continue-on-error: true
+        run: python3 -u scripts/coletar_diogrande.py || echo "⚠️ coletar_diogrande.py falhou — dados anteriores mantidos"
 
       - name: Shows pagos pelo Estado e pelas prefeituras de MS (PNCP)
         timeout-minutes: 15
@@ -1070,6 +1076,7 @@ jobs:
       - name: Páginas por tema e perguntas frequentes (para as buscas) (+ sitemap)
         run: |
           python3 scripts/gerar_pagina_emendas_vereadores.py || echo "⚠️ gerar_pagina_emendas_vereadores.py falhou — página anterior mantida"
+          python3 scripts/gerar_pagina_diogrande.py || echo "⚠️ gerar_pagina_diogrande.py falhou — página anterior mantida"
           python3 scripts/gerar_pagina_emendas_interior.py || echo "⚠️ gerar_pagina_emendas_interior.py falhou — página anterior mantida"
           python3 scripts/gerar_paginas_temas.py || echo "⚠️ gerar_paginas_temas.py falhou — páginas anteriores mantidas"
       - name: Metodologia — tabela de mudanças de regra do ICP (a partir de ICP_DOCUMENTACAO.md, seção 3.0)
