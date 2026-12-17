@@ -11,8 +11,8 @@ DadosJusBr e pelo TCE-MS) ficam com o nome. O resto fica sem nome:
   3. Diárias do Governo de MS: sem nome e sem CPF mascarado; fica cargo, órgão, destino e valor.
   4. Interior: nome de servidor na descrição do empenho vira "[servidor]"; o favorecido pessoa física de
      diária/pagamento a servidor também (com o documento mascarado retirado).
-  5. Supersalários: nome só de magistrado e membro do MP e do TCE; demais servidores sem nome (a matrícula,
-     que a fonte oficial publica, continua para a conferência).
+  5. Supersalários: a aba Supersalários e os dados dela publicam o nome de todos os servidores, sem CPF (aprovado
+     pelo dono em 16/12/2026); fora da aba, nome só de magistrado e membro do MP e do TCE (nome_fora_da_aba).
   6. Credores do Governo de MS (decisão do dono de 16/12/2026): pessoa física (CPF mascarado pela fonte, ou
      credor do exterior que não é empresa) sai da lista; no lugar fica uma linha agregada "Pessoas físicas: N
      credores" com a soma do pago e do empenhado. Empresas continuam com nome e CNPJ.
@@ -409,58 +409,38 @@ def governo():
 
 
 def supersalarios():
+    """Aba Supersalários: nome de todos os servidores, como nos portais oficiais (aprovado pelo dono em 16/12/2026).
+    Aqui só se garante que nenhum CPF (nem mascarado) vá para os dados da aba. Fora da aba (páginas de órgão etc.), o
+    nome de quem não é magistrado nem membro não aparece: use nome_fora_da_aba()."""
     n = 0
     for f in (DADOS / "supersalarios.json", DADOS / "painel" / "supersalarios.json", DADOS / "supersalarios_ranking.json",
-              DADOS / "painel" / "supersalarios_ranking.json"):
+              DADOS / "painel" / "supersalarios_ranking.json", DADOS / "verificacao" / "conferencia_supersalarios.json"):
         d = _j(f)
-        if not isinstance(d, dict):
+        if not isinstance(d, (dict, list)):
             continue
         mud = False
-        for x in d.get("ranking") or []:
-            if x.get("nome") and not eh_membro(x):
-                x["nome"] = None
-                mud = True
-        for o in d.get("orgaosGoverno") or []:
-            for x in o.get("maiores") or []:
-                if x.get("nome"):
-                    x["nome"] = None
+
+        def tira(o):
+            nonlocal mud
+            if isinstance(o, dict):
+                for k in [k for k in o if k.lower() in ("cpf", "cpfmascarado", "cpf_mascarado")]:
+                    o.pop(k)
                     mud = True
+                for v in o.values():
+                    tira(v)
+            elif isinstance(o, list):
+                for v in o:
+                    tira(v)
+        tira(d)
         if mud:
             _grava(f, d, _compacto(f))
-            n += 1
-    f = DADOS / "verificacao" / "conferencia_supersalarios.json"
-    d = _j(f)
-    if isinstance(d, dict):
-        mud = False
-        for k in ("divergenciasFonte", "sinaisAbateTeto"):
-            for x in d.get(k) or []:
-                if x.get("nome") and not eh_membro(x):
-                    x["nome"] = None
-                    mud = True
-        if mud:
-            _grava(f, d, _compacto(f))
-            n += 1
-    for f in [DADOS / "verificacao" / "conferencia_supersalarios.csv"] + sorted((DADOS / "verificacao").glob("alertas_*.csv")):
-        if not f.exists():
-            continue
-        txt = f.read_text(encoding="utf-8")
-        linhas = list(csv.reader(io.StringIO(txt)))
-        if not linhas or "nome" not in linhas[0]:
-            continue
-        i_n, cab = linhas[0].index("nome"), linhas[0]
-        mud = False
-        for row in linhas[1:]:
-            if len(row) > i_n and row[i_n]:
-                reg = dict(zip(cab, row))
-                if not eh_membro(reg):
-                    row[i_n] = ""
-                    mud = True
-        if mud:
-            buf = io.StringIO()
-            csv.writer(buf, lineterminator="\n").writerows(linhas)
-            f.write_text(buf.getvalue(), encoding="utf-8")
             n += 1
     return n
+
+
+def nome_fora_da_aba(p):
+    """Nome de uma pessoa dos supersalários para publicação FORA da aba Supersalários: só magistrado e membro."""
+    return p.get("nome") if p.get("nome") and eh_membro(p) else None
 
 
 CPF_MASC = re.compile(r"^\*{3}\.\d{3}\.\d{3}-\*{2}$")

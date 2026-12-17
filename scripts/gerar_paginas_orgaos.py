@@ -17,6 +17,7 @@ Roda depois de gerar_paginas_empresas.py.
 import json, re, unicodedata
 from pathlib import Path
 
+import anonimizar_servidores as an  # noqa: E402  (nome fora da aba Supersalários: só magistrado e membro)
 from cartoes import cartao  # noqa: E402
 from gerar_paginas_parlamentares import (ANO, DADOS, HOJE, ROOT, RODAPE, SITE, brl, cabecalho, compacto, data_br, e,  # noqa: E402
                                          escreve_se_mudou, milhar)
@@ -59,7 +60,7 @@ def tabela(cab, linhas):
 
 
 def bloco_salarios(o, pessoas, teto, nota=""):
-    lin = [f"<tr><td class='f'>{e(p.get('nome') or 'Servidor(a) — nome não publicado')}<small>{e(p.get('cargo') or '')}{' · ' + e(p['situacao']) if p.get('situacao') and p['situacao'] != 'Ativo' else ''}</small></td>"
+    lin = [f"<tr><td class='f'>{e(an.nome_fora_da_aba(p) or 'Servidor(a) — nome não publicado')}<small>{e(p.get('cargo') or '')}{' · ' + e(p['situacao']) if p.get('situacao') and p['situacao'] != 'Ativo' else ''}</small></td>"
            f"<td class='num'>{brl(p['bruto'])}</td><td class='num'>{brl(p['liquido'])}</td></tr>" for p in pessoas]
     return (f"<h2>Remunerações</h2><p>Folha de <strong>{e(o['mes'])}</strong>: {milhar(o['pessoas'])} pessoas, média bruta de "
             f"<strong>{brl(o['mediaBruta'])}</strong>. <strong>{milhar(o.get('liquidoAcimaTeto', 0))}</strong> receberam líquido acima do teto "
