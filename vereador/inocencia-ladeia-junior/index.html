@@ -63,7 +63,12 @@ p{font-size:.93rem;color:var(--ink-soft);line-height:1.7;margin-bottom:12px;max-
 .bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;font-size:.82rem;color:var(--ink-soft)}
 .bar .t{height:6px;border-radius:3px;background:var(--surface-2);grid-column:1/-1;overflow:hidden}.bar .t i{display:block;height:100%;background:var(--amber);border-radius:3px}
 .bar b{color:var(--ink);font-weight:600;white-space:nowrap}
-.tabela-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+.tabela-wrap{overflow-x:auto;max-width:100%;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+/* tabela larga não pode comer coluna (foto do dono, 16/12/2026): detalhe longo da célula quebra
+   linha em vez de empurrar as colunas da direita para fora; valor continua inteiro */
+.tabela-wrap td{overflow-wrap:break-word}
+.tabela-wrap td small{white-space:normal;overflow-wrap:anywhere}
+.tabela-wrap th{white-space:normal}
 @media(max-width:640px){
 .tabela-wrap.cartoes-m{overflow:visible;border:0;background:none}
 .tabela-wrap.cartoes-m table,.tabela-wrap.cartoes-m tbody{display:block;width:100%}
@@ -121,14 +126,14 @@ table.lst td small{display:block;color:var(--ink-soft,#9aa3b2);font-size:.78rem}
 <p><b>Joao Maria Aparecido Ladeia</b> (PSD) foi eleito(a) vereador(a) de
 <a href="/municipio/inocencia/">Inocência</a> na eleição de 2024, segundo o TSE. É o resultado da eleição; quem assumiu
 depois (suplente) aparece na página da câmara.</p>
-<p><b>Subsídio:</b> R$ 7.336,06 brutos por mês (folha da câmara, dezembro/2026).</p><h2 id="emendas-impositivas">Emendas impositivas municipais de 2026</h2>
+<p><b>Subsídio:</b> R$ 7.336,06 brutos por mês (folha da câmara, novembro/2026).</p><h2 id="emendas-impositivas">Emendas impositivas municipais de 2026</h2>
 <p>JOAO MARIA APARECIDO LADEIA tem 4 emendas impositivas registradas em Inocência em 2026,
-somando <strong>R$ 0,00</strong> nos itens com valor localizado (0 de 4),
-sendo R$ 0,00 para a saúde pela classificação da fonte. Item sem valor/entidade localizado e o
+somando <strong>R$ 359.481,06</strong> nos itens com valor localizado (4 de 4),
+sendo R$ 238.041,06 para a saúde pela classificação da fonte. Item sem valor/entidade localizado e o
 pago que não fecha por termo ou empenho identificado ficam <strong>não verificados</strong>, com o motivo
 na página de cobertura. Veja todas em <a href="/emendas-vereadores-interior/">Emendas dos vereadores
 do interior</a>.</p>
-<div style='overflow-x:auto'><table><thead><tr><th>Nº</th><th>Entidade / texto da emenda</th><th>Área</th><th style='text-align:right'>Indicado</th><th>Pago</th></tr></thead><tbody><tr><td>001/2025</td><td>não verificado — entidade não localizada na fonte<br><small>EDUCAÇÃO - EMENDA 001-2025 (título no portal da Câmara; objeto/entidade completa e valor estão no PDF da emenda, não expostos na listagem)</small></td><td>Educação</td><td style='text-align:right'>não verificado</td><td>não verificado</td></tr><tr><td>002/2025</td><td>não verificado — entidade não localizada na fonte<br><small>SAÚDE - EMENDA 002-2025 (título no portal da Câmara; objeto/entidade completa e valor estão no PDF da emenda, não expostos na listagem)</small></td><td>Saúde</td><td style='text-align:right'>não verificado</td><td>não verificado</td></tr><tr><td>003/2025</td><td>não verificado — entidade não localizada na fonte<br><small>SAÚDE - EMENDA 003-2025 (título no portal da Câmara; objeto/entidade completa e valor estão no PDF da emenda, não expostos na listagem)</small></td><td>Saúde</td><td style='text-align:right'>não verificado</td><td>não verificado</td></tr><tr><td>004/2025</td><td>APAIN<br><small>SAÚDE - APAIN - EMENDA 004-2025 (título no portal da Câmara; objeto/entidade completa e valor estão no PDF da emenda, não expostos na listagem)</small></td><td>Saúde</td><td style='text-align:right'>não verificado</td><td>não verificado</td></tr></tbody></table></div>
+<div style='overflow-x:auto'><table><thead><tr><th>Nº</th><th>Entidade / texto da emenda</th><th>Área</th><th style='text-align:right'>Indicado</th><th>Pago</th></tr></thead><tbody><tr><td>001/2025</td><td>Secretaria Municipal de Educação<br><small>Aquisição de veículo novo 1.3 flex para a Escola Cirilo Anoena da Costa - Polo e Extensão Francisco Aprígio do Nascimento</small></td><td>educação</td><td style='text-align:right'>R$ 121.440,00</td><td>não verificado</td></tr><tr><td>002/2025</td><td>Fundo Municipal de Saúde / Secretaria Municipal de Saúde<br><small>Contratação de empresa para aproximadamente 1.774 exames de ultrassonografia</small></td><td>saúde</td><td style='text-align:right'>R$ 93.041,06</td><td>não verificado</td></tr><tr><td>003/2025</td><td>Fundo Municipal de Saúde / Secretaria Municipal de Saúde<br><small>Aquisição de 22 bicicletas elétricas para agentes comunitários de saúde</small></td><td>saúde</td><td style='text-align:right'>R$ 120.000,00</td><td>não verificado</td></tr><tr><td>004/2025</td><td>Associação Protetora dos Animais de Inocência - APAIN<br><small>Aquisição de medicamentos veterinários e materiais para cirurgias</small></td><td>saúde</td><td style='text-align:right'>R$ 25.000,00</td><td>não verificado</td></tr></tbody></table></div>
 <p>Veja também: <a href="/camara-municipal/inocencia/">Câmara de Inocência</a> ·
 <a href="/prefeitura-municipal/inocencia/">Prefeitura de Inocência</a> ·
 <a href="/municipio/inocencia/">Município de Inocência</a> ·

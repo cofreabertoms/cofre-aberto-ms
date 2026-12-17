@@ -1,7 +1,7 @@
 {
   "cidade": "Eldorado",
   "ibge": "5003751",
-  "ultimaAtualizacao": "2026-12-16T01:06:02",
+  "ultimaAtualizacao": "2026-12-16T21:32:16",
   "sistema": "Fiorilli SCPI",
   "fonte": "Portal de transparência da prefeitura (Fiorilli, scpi.eldorado.rcmsuporte.com.br) — Dados Abertos (VersaoJson) — 2026-12-16",
   "portalOficial": "https://eldorado.ms.gov.br/",
@@ -10,10 +10,10 @@
     "MUNICIPIO DE ELDORADO"
   ],
   "despesas": {
-    "totalEmpenhado": 51846721.47,
-    "totalLiquidado": 41336859.41,
-    "totalPago": 39827909.5,
-    "empenhos": 2622,
+    "totalEmpenhado": 51902299.5,
+    "totalLiquidado": 41396865.81,
+    "totalPago": 39887915.9,
+    "empenhos": 2628,
     "empenhadoPorNaturezaMes": {
       "319004": {
         "04": 427789.87,
@@ -130,7 +130,7 @@
         "08": 764385.03,
         "09": -438084.01,
         "10": -102355.55,
-        "11": 11062.28,
+        "11": 66640.31,
         "12": -65217.07
       },
       "339040": {
@@ -264,6 +264,61 @@
         "liquidado": 0.0,
         "pago": 0.0,
         "descricao": "ANULAÇÃO DO EMPENHO POR INSUFICIÊNCIA DE SALDO NA DATA, PARA POSTERIOR REEMPENHO EM DATA COM DISPONIBILIDADE ORÇAMENTÁRIA."
+      },
+      {
+        "data": "2026-11-30",
+        "empenho": "610",
+        "natureza": "339039",
+        "fornecedor": "OPCAO TELECOM TELECOMUNICACOES S/A",
+        "documento": "05.236.051/0008-07",
+        "empenhado": -1744.96,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "DESPESA NÃO PROCESSADA."
+      },
+      {
+        "data": "2026-11-30",
+        "empenho": "609",
+        "natureza": "339039",
+        "fornecedor": "OPCAO TELECOM TELECOMUNICACOES S/A",
+        "documento": "05.236.051/0008-07",
+        "empenhado": -4564.75,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "DESPESA NÃO PROCESSADA."
+      },
+      {
+        "data": "2026-11-30",
+        "empenho": "2445",
+        "natureza": "339039",
+        "fornecedor": "ENERGISA MATO GROSSO DO SUL - DISTRIBUIDORA DE ENE",
+        "documento": "15.413.826/0001-50",
+        "empenhado": 59933.46,
+        "liquidado": 59933.4,
+        "pago": 59933.4,
+        "descricao": "VALOR QUE SE EMPENHA NESTA DATA, REFERENTE AO PAGAMENTO DE DÉBITOS DE ENERGIA ELÉTRICA VINCULADOS À MANUTENÇÃO DA ILUMINAÇÃO PÚBLICA (COSIP), JUNTO À ENERGISA MS, COMPETÊNCIA NOVEMBRO/2026."
+      },
+      {
+        "data": "2026-11-30",
+        "empenho": "2444",
+        "natureza": "339039",
+        "fornecedor": "OPCAO TELECOM TELECOMUNICACOES S/A",
+        "documento": "05.236.051/0008-07",
+        "empenhado": 1822.2,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "O VALOR QUE SE EMPENHA NESTA DATA, REFERENTE A PAGAMENTO DE FATURA DE TELEFONE."
+      },
+      {
+        "data": "2026-11-30",
+        "empenho": "2443",
+        "natureza": "339039",
+        "fornecedor": "BANCO DO BRASIL SA",
+        "documento": "000.XXX.XXX-97",
+        "empenhado": 146.0,
+        "liquidado": 73.0,
+        "pago": 73.0,
+        "descricao": "VALOR QUE SE EMPENHA NESTA DATA, REFERENTE AO PAGAMENTO DE TARIFAS E SERVIÇOS BANCÁRIOS INCIDENTES SOBRE CONTAS VINCULADAS À ILUMINAÇÃO PÚBLICA (COSIP)."
       },
       {
         "data": "2026-11-30",
@@ -866,6 +921,17 @@
         "fornecedor": "FOLHA DE PAGAMENTO - ADMINISTRAÇÃO",
         "documento": "03.741.675/0001-80",
         "empenhado": -49930.07,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "DESPESA NÃO PROCESSADA"
+      },
+      {
+        "data": "2026-11-30",
+        "empenho": "218",
+        "natureza": "339039",
+        "fornecedor": "BANCO DO BRASIL SA",
+        "documento": "000.XXX.XXX-97",
+        "empenhado": -13.92,
         "liquidado": 0.0,
         "pago": 0.0,
         "descricao": "DESPESA NÃO PROCESSADA"
@@ -31461,7 +31527,7 @@
   "outrasEntidadesExecutivo": {
     "3": {
       "nome": "FUNDO MUNICIPAL DE SAÚDE - ELDORADO",
-      "empenhos": 1474,
+      "empenhos": 1475,
       "empenhadoPorNaturezaMes": {
         "319004": {
           "02": 397252.2,
@@ -31500,7 +31566,7 @@
           "09": 19050.0,
           "10": 33930.0,
           "11": 47545.0,
-          "12": 15690.0
+          "12": 18340.0
         },
         "339030": {
           "01": 583495.75,
@@ -31556,7 +31622,7 @@
           "09": 384125.66,
           "10": 200833.35,
           "11": 45642.61,
-          "12": 42036.09
+          "12": 43116.09
         },
         "339040": {
           "01": 67376.3,
@@ -31605,7 +31671,7 @@
     },
     "5": {
       "nome": "FUNDO MUNICIPAL DE ASSISTÊNCIA SOCIAL - ELDORADO",
-      "empenhos": 661,
+      "empenhos": 664,
       "empenhadoPorNaturezaMes": {
         "319004": {
           "04": 8342.79,
@@ -31702,7 +31768,11 @@
           "08": 38596.87,
           "09": 41639.18,
           "10": 47011.64,
-          "11": -35058.62
+          "11": -35058.62,
+          "12": -1857.36
+        },
+        "339093": {
+          "12": 2835.57
         },
         "449052": {
           "01": 3475.0,
