@@ -730,6 +730,14 @@ def n_credores_governo(d):
     return len(lst) - sum(1 for c in lst if len(c) > 4 and c[4] == TIPO_PF) + (pf.get("credores") or 0)
 
 
+CPF_MASCARADO = re.compile(r"\s*\*{3}\.\d{3}\.\d{3}-\*{2}")
+
+
+def _sem_cpf_mascarado(nome):
+    """MEI: a razão social traz o CPF mascarado do dono — sai do nome (credores, 17/12/2026)."""
+    return CPF_MASCARADO.sub("", nome).strip() if isinstance(nome, str) else nome
+
+
 def credores():
     n = 0
     f = DADOS / "governo_ms_credores.json"
@@ -737,6 +745,12 @@ def credores():
     agregado = None
     if isinstance(d, dict) and isinstance(d.get("credores"), list):
         lst = d["credores"]
+        if any(len(c) > 1 and isinstance(c[1], str) and CPF_MASCARADO.search(c[1]) for c in lst):
+            for c in lst:
+                if len(c) > 1:
+                    c[1] = _sem_cpf_mascarado(c[1])
+            _grava(f, d, _compacto(f))
+            n += 1
         pf = [c for c in lst if len(c) > 1 and credor_pessoa_fisica(c[0], c[1])]
         if pf:
             ant = [c for c in lst if len(c) > 4 and c[4] == TIPO_PF]
@@ -756,7 +770,10 @@ def credores():
         if not isinstance(g, dict) or not isinstance(g.get("credores"), list):
             continue
         tem_pf = any(credor_pessoa_fisica(x.get("cnpj"), x.get("credor")) for x in g["credores"])
-        if not tem_pf and (not agregado or g.get("pessoasFisicas") == agregado):
+        tem_masc = any(isinstance(x.get("credor"), str) and CPF_MASCARADO.search(x["credor"]) for x in g["credores"])
+        for x in g["credores"]:
+            x["credor"] = _sem_cpf_mascarado(x.get("credor"))
+        if not tem_pf and not tem_masc and (not agregado or g.get("pessoasFisicas") == agregado):
             continue
         lst = [x for x in g["credores"] if not credor_pessoa_fisica(x.get("cnpj"), x.get("credor")) and x.get("tipo") != TIPO_PF]
         if agregado:
