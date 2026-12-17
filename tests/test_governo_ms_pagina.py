@@ -27,6 +27,7 @@ check(all(c[2] or c[3] for c in cred), "lista de credores só com pago ou empenh
 check(g["totalCredores"] >= len(cred), "contagem bruta do portal não é menor que a lista")
 txt = json.dumps(cred, ensure_ascii=False)
 check(not re.search(r"(?<!\d)\d{3}\.\d{3}\.\d{3}-\d{2}(?!\d)", txt), "sem CPF formatado nos credores")
+check(not re.search(r"\*{3}\.\d{3}\.\d{3}-\*{2}", txt), "sem CPF mascarado no nome dos credores (MEI, 17/12/2026)")
 
 # 16/12/2026 (decisão do dono): pessoa física só agregada numa linha; empresas com nome e CNPJ
 sys.path.insert(0, str(ROOT / "scripts"))
