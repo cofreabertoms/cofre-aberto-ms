@@ -447,7 +447,8 @@ def pagina(sl, d, conf, rpps, st, analises):
                             "básicos, com a cobertura do rodízio declarada")
     if nv:
         rot = {"folha": "Folha de pagamento", "diarias": "Diárias", "despesas": "Despesas", "notasFiscais": "Notas fiscais",
-               "contratos": "Contratos no portal", "licitacoes": "Licitações no portal"}
+               "contratos": "Contratos no portal", "licitacoes": "Licitações no portal",
+               "primeiroEscalao": "Primeiro escalão", "prefeitoVice": "Primeiro escalão"}
         blocos.append("<p class='aviso'><b>Não verificado</b><br>" + "<br>".join(
             f"{e(rot.get(k, k))}: {e(str(v).removeprefix('não verificado: '))}." for k, v in nv.items()) + "</p>")
     basico = bloco_basico_pref(sl)
@@ -456,14 +457,35 @@ def pagina(sl, d, conf, rpps, st, analises):
     blocos.append(bloco_conf(conf, "Conferência com o Tesouro Nacional", "da prefeitura", analises.get(f"prefeitura:{sl}")))
     if rpps:
         blocos.append(bloco_conf(rpps, "Previdência própria × Tesouro Nacional", "da previdência municipal", analises.get(f"rpps:{sl}")))
-    pv = (fo.get("prefeitoVice") or {}).get(ult) if ult else None
+    esc_meses = fo.get("primeiroEscalao") or fo.get("prefeitoVice") or {}
+    ult_esc = max(esc_meses) if esc_meses else ult
+    pv = esc_meses.get(ult_esc) if ult_esc else None
     if pv:
-        blocos.append(f"<h2>Prefeito e vice-prefeito</h2><p>Valores da folha de {mes_nome(ult)} de {ANO}, como o portal publica.</p>" + tabela(
-            ["Nome", "Cargo", "#Bruto", "#Descontos", "#Líquido"],
-            [f"<tr><td class='f'>{e(a['nome'])}</td><td>{e(a.get('cargo') or '')}</td>"
+        def _fonte_esc(a):
+            if a.get("linkFonte"):
+                return f"<a href='{e(a['linkFonte'])}' target='_blank' rel='noopener'>ficha/contracheque oficial ↗</a>"
+            portal = f" <a href='{e(d['portalOficial'])}' target='_blank' rel='noopener'>portal oficial ↗</a>" if d.get("portalOficial") else ""
+            return f"não verificado: sem link individual de ficha/contracheque nesta coleta; valor da folha do portal.{portal}"
+        def _div_esc(a):
+            if None in (a.get("proventos"), a.get("descontos"), a.get("liquido")):
+                return ""
+            dif = round(a["proventos"] - a["descontos"] - a["liquido"], 2)
+            return f"<br><small>divergência visível: bruto − descontos difere do líquido publicado em {brl(abs(dif))}</small>" if dif else ""
+        tem_sec = any(not (a.get("cargo") or "").upper().startswith(("PREFEIT", "VICE")) for a in pv)
+        nota_sec = "" if tem_sec else ("<p class='nota-p'>Secretários: <b>não verificado</b> nesta coleta — a folha gravada ainda só "
+                                        "separava prefeito e vice; a coleta do primeiro escalão entra na próxima rodada.</p>")
+        blocos.append(f"<h2>Primeiro escalão — prefeito, vice e secretários</h2><p>Valores da folha de {mes_nome(ult_esc)} de {ANO}, "
+                      "como o portal oficial publica, no mesmo padrão do Governo de MS. Nome só de agente político, sem CPF.</p>" + tabela(
+            ["Nome", "Cargo", "#Bruto", "#Descontos", "#Líquido", "Fonte"],
+            [f"<tr><td class='f'>{e(a['nome'])}</td><td>{e(a.get('cargo') or '')}"
+             f"{('<br><small>' + e(a['orgao']) + '</small>') if a.get('orgao') else ''}</td>"
              f"<td class='num'>{brl(a.get('proventos')) if a.get('proventos') is not None else 'não verificado'}</td>"
-             f"<td class='num'>{brl(a.get('descontos')) if a.get('descontos') is not None else '—'}</td>"
-             f"<td class='num'>{brl(a.get('liquido') if a.get('liquido') is not None else ((a['proventos'] - a['descontos']) if a.get('descontos') is not None else None))}</td></tr>" for a in pv]))
+             f"<td class='num'>{brl(a.get('descontos')) if a.get('descontos') is not None else 'não verificado'}</td>"
+             f"<td class='num'>{brl(a.get('liquido') if a.get('liquido') is not None else ((a['proventos'] - a['descontos']) if a.get('descontos') is not None else None))}{_div_esc(a)}</td>"
+             f"<td>{_fonte_esc(a)}</td></tr>" for a in pv]) + nota_sec)
+    elif pm:
+        blocos.append("<h2>Primeiro escalão — prefeito, vice e secretários</h2><p><b>Não verificado:</b> a folha publicada não "
+                      "separou prefeito, vice ou secretário titular identificável pelo cargo nesta coleta.</p>")
     if pm:
         blocos.append(f"<h2>Folha de pagamento em {ANO}</h2><p>Só totais por mês: o site não publica nome nem salário de servidor.</p>" + tabela(
             ["Mês", "#Pessoas", "#Bruto", "#Descontos"],

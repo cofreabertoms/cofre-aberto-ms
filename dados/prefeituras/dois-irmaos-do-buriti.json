@@ -66094,92 +66094,30 @@
       "12"
     ],
     "prefeitoVice": {
-      "01": [
-        {
-          "nome": "WLADEMIR DE SOUZA VOLK",
-          "cargo": "PREFEITO",
-          "proventos": 24000.0,
-          "descontos": 6535.04
-        }
-      ],
-      "02": [
-        {
-          "nome": "WLADEMIR DE SOUZA VOLK",
-          "cargo": "PREFEITO",
-          "proventos": 24000.0,
-          "descontos": 6535.04
-        }
-      ],
-      "03": [
-        {
-          "nome": "WLADEMIR DE SOUZA VOLK",
-          "cargo": "PREFEITO",
-          "proventos": 24000.0,
-          "descontos": 6574.83
-        }
-      ],
-      "04": [
-        {
-          "nome": "WLADEMIR DE SOUZA VOLK",
-          "cargo": "PREFEITO",
-          "proventos": 24000.0,
-          "descontos": 6574.83
-        }
-      ],
-      "05": [
-        {
-          "nome": "WLADEMIR DE SOUZA VOLK",
-          "cargo": "PREFEITO",
-          "proventos": 24000.0,
-          "descontos": 6574.83
-        }
-      ],
-      "06": [
-        {
-          "nome": "WLADEMIR DE SOUZA VOLK",
-          "cargo": "PREFEITO",
-          "proventos": 24000.0,
-          "descontos": 6574.83
-        }
-      ],
-      "07": [
-        {
-          "nome": "WLADEMIR DE SOUZA VOLK",
-          "cargo": "PREFEITO",
-          "proventos": 24000.0,
-          "descontos": 6499.4
-        }
-      ],
-      "08": [
-        {
-          "nome": "WLADEMIR DE SOUZA VOLK",
-          "cargo": "PREFEITO",
-          "proventos": 24000.0,
-          "descontos": 6499.4
-        }
-      ],
-      "09": [
-        {
-          "nome": "WLADEMIR DE SOUZA VOLK",
-          "cargo": "PREFEITO",
-          "proventos": 24000.0,
-          "descontos": 6499.4
-        }
-      ],
-      "10": [
-        {
-          "nome": "WLADEMIR DE SOUZA VOLK",
-          "cargo": "PREFEITO",
-          "proventos": 24000.0,
-          "descontos": 6499.4
-        }
-      ],
       "11": [
         {
           "nome": "WLADEMIR DE SOUZA VOLK",
           "cargo": "PREFEITO",
+          "orgao": "GABINETE",
           "proventos": 24000.0,
-          "descontos": 6499.4
+          "descontos": 6499.4,
+          "liquido": 17500.6,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        }
+      ]
+    },
+    "primeiroEscalao": {
+      "11": [
+        {
+          "nome": "WLADEMIR DE SOUZA VOLK",
+          "cargo": "PREFEITO",
+          "orgao": "GABINETE",
+          "proventos": 24000.0,
+          "descontos": 6499.4,
+          "liquido": 17500.6,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
         }
       ]
     }
@@ -66514,6 +66452,8 @@
       }
     }
   },
-  "naoVerificado": {},
+  "naoVerificado": {
+    "primeiroEscalao": "não verificado: a folha separa prefeito/vice, mas não secretário titular identificável pelo cargo nesta coleta"
+  },
   "avisos": []
 }

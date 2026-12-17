@@ -25195,7 +25195,31 @@
         "liquido": 8102.11
       }
     },
-    "competenciaMaisRecente": "2026-11"
+    "competenciaMaisRecente": "2026-11",
+    "primeiroEscalao": {
+      "11": [
+        {
+          "nome": null,
+          "cargo": "PREFEITO MUNICIPAL",
+          "orgao": null,
+          "proventos": 21239.1,
+          "descontos": 5648.37,
+          "liquido": 15590.73,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": null,
+          "cargo": "VICE-PREFEITO MUNICIPAL",
+          "orgao": null,
+          "proventos": 16375.54,
+          "descontos": 10190.41,
+          "liquido": 6185.13,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        }
+      ]
+    }
   },
   "outrasEntidadesExecutivo": {
     "outras": {
@@ -25377,7 +25401,9 @@
       }
     }
   },
-  "naoVerificado": {},
+  "naoVerificado": {
+    "primeiroEscalao": "não verificado: secretários não separados nesta coleta; prefeito/vice da folha anterior mantidos"
+  },
   "avisos": [],
   "contratos": {
     "ano": 2026,

@@ -42,6 +42,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from betha_transparencia import Betha, PORTAL  # noqa: E402
 import vereadores_tse as vtse  # noqa: E402
+import primeiro_escalao as pe  # noqa: E402
 
 RAIZ = Path(__file__).resolve().parent.parent
 DADOS = RAIZ / "dados"
@@ -399,7 +400,7 @@ def folha_prefeitura(b, cs, entidade, ant, avisos, nao_verificado):
                                    "pagamento mensal no menu"
                                    + ("; o quadro ativo com a remuneração contratual está publicado "
                                       "à parte e não é a folha do mês" if qa else ""))
-        folha = {"porMes": {}, "mesesSemPublicacao": [], "prefeitoVice": {}}
+        folha = {"porMes": {}, "mesesSemPublicacao": [], "prefeitoVice": {}, "primeiroEscalao": {}}
         if qa:
             folha["quadroAtivo"] = qa
         return folha
@@ -445,7 +446,7 @@ def folha_prefeitura(b, cs, entidade, ant, avisos, nao_verificado):
         nao_verificado["folha"] = ("não verificado: a folha publicada no portal tem menos de "
                                    f"{MIN_SERVIDORES_PREF} pessoas em {', '.join(MESES[int(m) - 1] for m in incompletos)} "
                                    f"de {ANO} (publicação incompleta); esses meses ficam fora dos totais")
-    prefeito_vice = dict((ant.get("folha") or {}).get("prefeitoVice") or {})
+    primeiro_escalao = dict((ant.get("folha") or {}).get("primeiroEscalao") or (ant.get("folha") or {}).get("prefeitoVice") or {})
     if por_mes:
         ult = max(por_mes)
         comp = comp_de(int(ult))
@@ -482,27 +483,32 @@ def folha_prefeitura(b, cs, entidade, ant, avisos, nao_verificado):
         except Exception as e:
             avisos.append(f"folha por órgão de {MESES[int(ult) - 1]}: a consulta não respondeu ({type(e).__name__})")
         try:  # prefeito e vice: agentes políticos, com nome e valores do mês
-            cargos = [c for c in b.valores_filtro(cid, "cargoAtual") if c and PREF_RE.match(str(c))]
+            cargos = [c for c in b.valores_filtro(cid, "cargoAtual") if c and pe.eh_primeiro_escalao(str(c))]
             pv = []
             for cargo in cargos:
-                f = {"competencia": [comp], "cargoAtual": [cargo]}
+                f = {"competencia": [comp], "cargoAtual": [cargo], "nomeEntidade": entidade if isinstance(entidade, list) else [entidade]}
                 regs, _ = b.registros_filtro(cid, f)
+                if not regs:
+                    f = {"competencia": [comp], "cargoAtual": [cargo]}
+                    regs, _ = b.registros_filtro(cid, f)
+                    ents = entidade if isinstance(entidade, list) else [entidade]
+                    regs = [r for r in regs if not r.get("nomeEntidade") or r.get("nomeEntidade") in ents]
                 tot = {x.get("campo"): x.get("valor") for x in b.totalizadores(cid, f)}
                 bruto = valor(tot.get("valorRemuneracaoBruta"))
                 liquido = valor(tot.get("valorRemuneracaoLiquida"))
                 for r in regs:
                     nome = limpa_nome(r.get("nomeServidor"))
                     if nome:
-                        pv.append({"nome": nome, "cargo": str(cargo).strip().upper(),
-                                   "proventos": bruto if len(regs) == 1 else None,
-                                   "descontos": round(bruto - liquido, 2)
-                                   if len(regs) == 1 and bruto is not None and liquido is not None else None,
-                                   "liquido": valor(r.get("valorRemuneracaoLiquida"))})
+                        bruto_r = valor(r.get("valorRemuneracaoBruta")) if valor(r.get("valorRemuneracaoBruta")) is not None else (bruto if len(regs) == 1 else None)
+                        liq_r = valor(r.get("valorRemuneracaoLiquida"))
+                        pv.append(pe.item(nome, str(cargo), bruto_r,
+                                          round(bruto_r - liq_r, 2) if bruto_r is not None and liq_r is not None else None,
+                                          liq_r, r.get("orgao") or r.get("organograma"), r))
             if pv:
-                prefeito_vice[ult] = sorted(pv, key=lambda x: x["cargo"])
+                primeiro_escalao[ult] = pe.ordenar(pv)
         except Exception as e:
-            avisos.append(f"prefeito e vice na folha: a consulta não respondeu ({type(e).__name__})")
-    folha = {"porMes": por_mes, "mesesSemPublicacao": sem, "prefeitoVice": prefeito_vice}
+            avisos.append(f"primeiro escalão na folha: a consulta não respondeu ({type(e).__name__})")
+    folha = {"porMes": por_mes, "mesesSemPublicacao": sem, "primeiroEscalao": primeiro_escalao, "prefeitoVice": pe.prefeito_vice(primeiro_escalao)}
     if qa:
         folha["quadroAtivo"] = qa
     return folha

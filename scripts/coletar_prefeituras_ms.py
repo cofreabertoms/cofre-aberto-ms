@@ -39,6 +39,8 @@ from datetime import datetime
 from pathlib import Path
 
 import requests
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import primeiro_escalao as pe  # noqa: E402
 
 RAIZ = Path(__file__).resolve().parent.parent
 DADOS = RAIZ / "dados"
@@ -164,7 +166,7 @@ def gravar(cfg, cidade, cod, base, hoje, nomes, despesas, por_nat_mes, tot, diar
                      "empenhadoPorNaturezaMes": {k: {m: round(v, 2) for m, v in sorted(ms.items())} for k, ms in sorted(por_nat_mes.items())},
                      "lista": despesas},
         "diarias": {"total": round(sum(x["valor"] for x in diarias), 2), "quantidade": len(diarias), "lista": diarias},
-        "folha": {"porMes": folha, "mesesSemPublicacao": meses_vazios, "prefeitoVice": agentes},
+        "folha": {"porMes": folha, "mesesSemPublicacao": meses_vazios, "primeiroEscalao": agentes, "prefeitoVice": pe.prefeito_vice(agentes)},
         "outrasEntidadesExecutivo": outras,
         **({"entidadesSomadas": entidades_somadas} if entidades_somadas else {}),
         **({"notasFiscais": notas} if notas is not None else {}),
@@ -298,10 +300,10 @@ def coletar_prefeitura(cfg):
             orgaos[o]["servidores"] += 1
             orgaos[o]["proventos"] += valor(r.get("PROVENTOS"))
             orgaos[o]["descontos"] += valor(r.get("DESCONTOS"))
-            cargo = norm(r.get("CARGO"))
-            if re.fullmatch(r"(VICE )?PREFEITO( MUNICIPAL)?|(VICE )?PREFEITA( MUNICIPAL)?", cargo):
-                agentes.setdefault(f"{m:02d}", []).append({"nome": (r.get("NOME") or "").strip(), "cargo": (r.get("CARGO") or "").strip(),
-                                                           "proventos": round(valor(r.get("PROVENTOS")), 2), "descontos": round(valor(r.get("DESCONTOS")), 2)})
+            if pe.eh_primeiro_escalao(r.get("CARGO")) and (r.get("NOME") or "").strip():
+                prov, desc = round(valor(r.get("PROVENTOS")), 2), round(valor(r.get("DESCONTOS")), 2)
+                agentes.setdefault(f"{m:02d}", []).append(pe.item((r.get("NOME") or "").strip(), r.get("CARGO"), prov, desc,
+                                                                  round(prov - desc, 2), r.get("DIVISAO") or r.get("LOCALDETRABALHO"), r))
         folha[f"{m:02d}"] = {"servidores": len(fol), "proventos": round(sum(o["proventos"] for o in orgaos.values()), 2),
                              "descontos": round(sum(o["descontos"] for o in orgaos.values()), 2),
                              "porOrgao": {k: {"servidores": v["servidores"], "proventos": round(v["proventos"], 2), "descontos": round(v["descontos"], 2)}
@@ -315,7 +317,7 @@ def coletar_prefeitura(cfg):
         nv["folha"] = (f"não verificado: a folha publicada no portal está incompleta em {', '.join(meses_pequenos)} — menos de "
                        f"{MIN_SERVIDORES} servidores, abaixo do quadro de qualquer prefeitura de MS; os totais desses meses não são do quadro inteiro")
     if folha and not agentes:
-        nv["prefeitoVice"] = "não verificado: a folha publicada não traz servidor com o cargo de prefeito ou vice-prefeito"
+        nv["primeiroEscalao"] = "não verificado: a folha publicada não traz prefeito, vice ou secretário titular identificável pelo cargo"
 
     # 4) outras entidades do Executivo no mesmo portal: só totais por natureza (para a conferência com o SICONFI). Só com
     # tempo de sobra: o arquivo da prefeitura já está gravado antes (abaixo, gravar()).
