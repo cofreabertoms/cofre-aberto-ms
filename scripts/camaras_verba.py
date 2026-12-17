@@ -35,17 +35,38 @@ def e_indenizacao(x):
 
 def vereador_do_favorecido(fornecedor, vereadores, aliases=None):
     f = set(_norm(fornecedor))
+    # 16/12/2026 (Dourados, erro nosso): favorecido truncado sem o último sobrenome
+    # ("LIANDRA ANA BRAMBILLA" x folha "...DA SILVA") não casava e a vereadora aparecia
+    # sem despesa. Casa com 3+ palavras em comum (primeira igual) só se um único vereador
+    # da casa tiver essa combinação; 2 palavras em comum não bastam ("ANA PAULA" + outro
+    # sobrenome é outra pessoa e não pode somar na vereadora Ana Paula).
+    candidatos = []
     for v in vereadores:
         p = _norm(v)
         if len(p) >= 2 and p[0] in f and p[-1] in f:
             return v
-    # 14/12/2026 (Dourados/Betha): o favorecido às vezes vem com nome mais curto que o da folha
-    # (sem o último sobrenome); o alias é o nome do candidato no TSE 2024, casado na coleta da página
+        if len(p) >= 3 and p[0] in f and len(set(p) & f) >= 3:
+            candidatos.append(v)
+    if len(candidatos) == 1:
+        return candidatos[0]
+    # Alias do TSE 2024 (nome civil/urna): só casa se todas as palavras do alias estão no
+    # favorecido E (o favorecido é exatamente o alias, ou traz o último sobrenome do
+    # vereador, ou o alias tem 3+ palavras). Alias curto de 2 palavras ("ANA PAULA")
+    # nunca casa favorecido com sobrenome diferente.
     for alias, v in (aliases or {}).items():
         p = _norm(alias)
-        if len(p) >= 2 and p[0] in f and p[-1] in f:
+        pv = _norm(v)
+        if len(p) >= 2 and set(p) <= f and (f == set(p) or (pv and pv[-1] in f) or len(p) >= 3):
             return v
     return None
+
+
+def valor_pago(x):
+    """Pago puro (16/12/2026, erro nosso): empenho ainda não pago entra com pago zero,
+    nunca com o empenhado no lugar. Sem campo pago na fonte, vale o valor publicado."""
+    if "pago" in x:
+        return x.get("pago") or 0
+    return x.get("valor") or 0
 
 
 def _aliases_tse(dados):
@@ -76,7 +97,7 @@ def verba_por_vereador(dados):
         v = vereador_do_favorecido(x.get("fornecedor"), ver, aliases)
         if v:
             d = out.setdefault(v, {"total": 0.0, "empenhos": []})
-            d["total"] = round(d["total"] + (x.get("valor") or 0), 2)
+            d["total"] = round(d["total"] + valor_pago(x), 2)
             d["empenhos"].append(x)
     for d in out.values():
         d["empenhos"].sort(key=lambda x: x.get("data") or "", reverse=True)
@@ -108,9 +129,10 @@ def despesas_por_vereador(dados):
         v = vereador_do_favorecido(x.get("fornecedor"), ver, aliases)
         if not v:
             continue
-        d = out.setdefault(v, {"total": 0.0, "porCategoria": {}, "porMes": {}, "empenhos": []})
-        valor = x.get("valor") or 0
+        d = out.setdefault(v, {"total": 0.0, "totalEmpenhado": 0.0, "porCategoria": {}, "porMes": {}, "empenhos": []})
+        valor = valor_pago(x)
         d["total"] = round(d["total"] + valor, 2)
+        d["totalEmpenhado"] = round(d["totalEmpenhado"] + (x.get("empenhado") or 0), 2)
         rot = rotulo_categoria(x)
         d["porCategoria"][rot] = round(d["porCategoria"].get(rot, 0.0) + valor, 2)
         mes = str(x.get("data") or "")[:7]

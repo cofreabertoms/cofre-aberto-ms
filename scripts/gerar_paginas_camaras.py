@@ -380,7 +380,9 @@ def bloco_despesas_vereador(nome, sl, c, d, ver, nv, vb, ano):
         x = desp_v.get(v["nome"])
         det = ""
         if x:
-            emps = "".join(f"<li>{data_br(em.get('data'))} · {e(cvb.rotulo_categoria(em))} · {brl(em.get('valor'))}"
+            emps = "".join(f"<li>{data_br(em.get('data'))} · {e(cvb.rotulo_categoria(em))} · pago {brl(cvb.valor_pago(em))}"
+                           + (f" (empenhado {brl(em.get('empenhado'))})" if em.get("empenhado") is not None
+                              and abs((em.get("empenhado") or 0) - cvb.valor_pago(em)) > 0.005 else "")
                            + (f" · empenho {e(em['empenho'])}" if em.get("empenho") else "")
                            + f" — {e(sem_cpf((em.get('descricao') or '')[:160]))}</li>" for em in x["empenhos"][:120])
             meses = " · ".join(f"{m[5:]}/{m[:4]} {brl(v_)}" for m, v_ in x["porMes"].items())
@@ -401,8 +403,9 @@ def bloco_despesas_vereador(nome, sl, c, d, ver, nv, vb, ano):
     if tem_emp:
         intro = ("Como na Câmara de Campo Grande: o que o portal de transparência atribui a cada vereador — empenhos em que o "
                  "favorecido é o próprio vereador, separados em diárias, verba indenizatória (elemento 3.3.90.93) e outras "
-                 "despesas atribuíveis (passagens, vencimentos e demais elementos, detalhados em cada linha). O valor é o pago "
-                 "informado pelo portal ou, quando ele não traz o pago, o empenhado. <b>Não entra aqui</b> o que o portal não "
+                 "despesas atribuíveis (passagens, vencimentos e demais elementos, detalhados em cada linha). O valor das colunas é o "
+                 "<b>pago</b> informado pelo portal: empenho ainda não pago entra com pago zero, e o empenhado aparece no detalhe de "
+                 "cada linha. <b>Não entra aqui</b> o que o portal não "
                  "separa por vereador: a folha agregada, os servidores e os gastos da câmara como instituição. Vereador com "
                  "\"—\" não teve empenho em seu nome no portal neste ano.")
         if vb:
@@ -423,8 +426,8 @@ def bloco_despesas_vereador(nome, sl, c, d, ver, nv, vb, ano):
                  "quando a folha publicada traz o valor de cada vereador. Quem quiser os gastos de cada vereador pode pedir "
                  "à câmara pela Lei de Acesso à Informação (e-SIC).")
     return (f"<h2>Despesas de cada vereador em {ano}</h2><p>{intro}</p>"
-            + tabela(["Vereador(a)", "#Subsídio mensal", f"#Diárias {ano}", f"#Verba indenizatória {ano}",
-                      f"#Outras despesas {ano}", f"#Total {ano}"], linhas))
+            + tabela(["Vereador(a)", "#Subsídio mensal", f"#Diárias {ano} (pago)", f"#Verba indenizatória {ano} (pago)",
+                      f"#Outras despesas {ano} (pago)", f"#Total {ano} (pago)"], linhas))
 
 
 def pagina(nome, sl, c, d, st=None):

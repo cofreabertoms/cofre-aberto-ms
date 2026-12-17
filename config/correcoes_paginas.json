@@ -468,6 +468,13 @@
    "data": "2026-12-16",
    "ate": "2027-03-16",
    "texto": "A equipe do gabinete mostrava o nome de cada servidor; agora ficam o cargo, o salário e a quantidade de servidores do gabinete."
+  },
+  {
+   "grupo": "camara-municipal",
+   "nome": "Dourados",
+   "data": "2026-12-16",
+   "ate": "2027-03-16",
+   "texto": "Erro nosso corrigido: a tabela de despesas de cada vereador somava empenho ainda não pago pelo valor empenhado, chamando de pago (ex.: diárias de Laudir Antonio Munaretto apareciam como R$ 36.100,00 e o pago é R$ 29.450,00, igual à listagem de diárias do portal). Agora as colunas são o pago puro e o empenhado aparece no detalhe. A vereadora Liandra Ana Brambilla da Silva também não casava com o favorecido truncado do portal (sem o último sobrenome) e aparecia sem despesa; agora casa, sem somar diária de outra pessoa em nome parecido. Divergências restantes entre a listagem de diárias e os empenhos pagos continuam visíveis como sinal de atenção."
   }
  ]
 }

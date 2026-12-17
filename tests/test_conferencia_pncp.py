@@ -38,6 +38,12 @@ check(ind["categorias"].get("divergencia_provada") == 1 and ind["divergenciasPro
 check(ind["naoVerificado"].get("empenho_de_outra_entidade") == 1,
       "número igual com objeto diferente (outra entidade/fundo) = não verificado, nunca divergência")
 check(ind["confere"] == 1 and ind["universo"] == 2, "soma ao fornecedor igual ao contrato confere; universo sem o não verificado")
+EMP_SEM_CNPJ = [{**x, "cnpj": None} for x in EMP]
+ind_betha = cp.indicador_cidade("prefeitura", REG, EMP_SEM_CNPJ, "2026-12-13", HOJE)
+check(ind_betha["universo"] == 0 and not ind_betha["categorias"]
+      and ind_betha["naoVerificado"].get("empenhos_sem_cnpj_no_portal") == 3
+      and "CNPJ do fornecedor" in ind_betha.get("motivoNaoVerificado", ""),
+      "portal sem CNPJ nos empenhos (Betha): fora do universo, não verificado, nunca sem empenho")
 ind2 = cp.indicador_cidade("prefeitura", REG, EMP, "2026-01-01", HOJE)
 check(ind2.get("motivoNaoVerificado") and ind2["universo"] == 0, "portal desatualizado = não verificado com motivo")
 

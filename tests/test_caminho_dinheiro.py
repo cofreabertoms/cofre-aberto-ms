@@ -53,6 +53,23 @@ check(meta2["orgaoSemPncp"] and all(not f["contratos"] for f in ls2),
 check(cd.bloco_html("prefeitura", "cidade-teste", None, str, str, str, lambda *a: "", str) == "",
       "sem dados detalhados o bloco não aparece")
 
+# Betha sem CNPJ nos empenhos: não verificado, nunca pago zero (16/12/2026)
+DADOS_BETHA = {"cidade": "Cidade Betha", "sistema": "Betha Cloud", "despesas": {"lista": [
+    {"data": "2026-03-01", "empenho": "1", "natureza": "339039", "fornecedor": "EMPRESA LTDA",
+     "documento": None, "empenhado": 1000.0, "liquidado": 900.0, "pago": 800.0, "descricao": "serviço"}]}}
+PNCP_BETHA = {"cidade": "Cidade Betha", "consultadoEm": "2026-12-16", "prefeitura": {
+    "cnpj": "99999999000199", "totalContratos": 1, "contratos": [
+        {"numero": "012026", "fornecedor": "EMPRESA LTDA", "cnpjFornecedor": "11111111000111",
+         "valor": 1000.0, "assinatura": "2026-02-01", "link": None}]}}
+ls3, meta3 = cd.linhas("prefeitura", DADOS_BETHA, PNCP_BETHA)
+check(meta3["semCnpjNoPortal"] and meta3["empenhosSemCnpj"] == 1 and ls3[0]["percentualPago"] is None,
+      "Betha: sem CNPJ no portal, sem percentual")
+html3 = cd.bloco_html("prefeitura", "cidade-betha", DADOS_BETHA, lambda x: str(x), lambda v: f"R$ {v}",
+                      str, lambda cab, lin: "".join(lin), lambda d: str(d))
+# bloco usa registro_pncp(cidade) real; sem registro, ls pode vir vazio mas o rótulo tem de aparecer
+check("não verificado" in html3 and "CNPJ do fornecedor" in html3 and "R$ 0" not in html3,
+      "Betha: bloco rotula não verificado, sem pago zero")
+
 if erros:
     print(f"\n❌ {len(erros)} falha(s)")
     sys.exit(1)

@@ -150,6 +150,23 @@ def nome_credor(r):
     return c.get("nomeCredor") if isinstance(c, dict) else c
 
 
+def documento_credor(r):
+    """CNPJ do credor SE a consulta trouxer (16/12/2026): a listagem Betha conhecida só
+    traz nomeCredor, e sem CNPJ a ligação contrato×empenho fica não verificada. Se um
+    campo de documento aparecer no objeto credor ou no registro, captura só CNPJ
+    (14 dígitos, sem zeros de CPF completado); CPF nunca é gravado."""
+    fontes = []
+    c = r.get("credor")
+    if isinstance(c, dict):
+        fontes += [v for k, v in c.items() if re.search(r"cnpj|documento|cpf", k, re.I)]
+    fontes += [r.get(k) for k in ("cnpjCredor", "documentoCredor", "cnpjCpfCredor", "cpfCnpjCredor")]
+    for doc in fontes:
+        d = re.sub(r"\D", "", str(doc or ""))
+        if len(d) == 14 and not d.startswith("000"):
+            return f"{d[:2]}.{d[2:5]}.{d[5:8]}/{d[8:12]}-{d[12:]}"
+    return None
+
+
 def valor(x):
     return round(float(x), 2) if isinstance(x, (int, float)) else None
 
@@ -260,7 +277,7 @@ def item_prefeitura(r, nat):
     el = nat[4:6] if nat else None
     return {"data": data10(r.get("dataEmpenho")), "empenho": str(r.get("numeroEmpenho") or "") or None,
             "natureza": nat, "fornecedor": limpa_nome(nome_credor(r)),
-            "documento": None,  # a listagem da Betha não traz o documento do credor
+            "documento": documento_credor(r),  # CNPJ se a consulta trouxer; sem ele, ligação não verificada
             "empenhado": valor(r.get("valorEmpenho")), "liquidado": valor(r.get("valorLiquidadoEmpenho")),
             "pago": valor(r.get("valorPagoEmpenho")),
             "descricao": None if el in ELEMENTOS_SEM_DESCRICAO else limpa_texto(r.get("historicoEmpenho"))}
@@ -632,7 +649,7 @@ def coletar_camara(cfg):
         pago, empenhado = valor(r.get("valorPagoEmpenho")), valor(r.get("valorEmpenho"))
         despesas.append({"data": data10(r.get("dataEmpenho")),
                          "fornecedor": limpa_nome(nome_credor(r)),
-                         "cnpj": None, "categoria": ELEMENTO.get(el, f"Elemento {el}" if el else "Outros"),
+                         "cnpj": documento_credor(r), "categoria": ELEMENTO.get(el, f"Elemento {el}" if el else "Outros"),
                          "valor": pago if pago else empenhado,
                          "descricao": None if el in ELEMENTOS_SEM_DESCRICAO
                          else limpa_texto(r.get("historicoEmpenho")),

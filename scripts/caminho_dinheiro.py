@@ -104,8 +104,11 @@ def linhas(ente, dados_cidade, pncp_reg):
         if c.get("cnpjFornecedor"):
             forn(c["cnpjFornecedor"], c.get("fornecedor"))["contratos"].append(c)
     n_emp_recorte = 0
+    n_emp_sem_cnpj = 0  # 16/12/2026: Betha não publica CNPJ do fornecedor nos empenhos
     for x in empenhos:
         doc = _dig(x.get("documento") or x.get("cnpj"))
+        if str(x.get("natureza") or "") in NATUREZAS and len(doc) != 14:
+            n_emp_sem_cnpj += 1
         if len(doc) != 14 or str(x.get("natureza") or "") not in NATUREZAS:
             continue
         f = forn(doc, x.get("fornecedor"))
@@ -134,18 +137,20 @@ def linhas(ente, dados_cidade, pncp_reg):
         # percentual só com um contrato do ano E empenhado que cabe nele: empenhado acima do
         # contrato indica outros contratos/anos somados ao fornecedor (risco do alerta A2)
         um = len(f["contratos"]) == 1 and (f["contratos"][0].get("assinatura") or "")[:4] == ano \
-            and f["totalContratos"] > 0 and f["empenhado"] <= f["totalContratos"] + 0.005
+            and f["totalContratos"] > 0 and f["empenhos"] > 0 and f["empenhado"] <= f["totalContratos"] + 0.005
         f["percentualPago"] = round(f["pago"] / f["totalContratos"] * 100, 1) if um else None
         f["pagoAcimaEmpenhado"] = f["pago"] > f["empenhado"] + 0.005 and f["empenhos"] > 0
         f["notaDivergeLiquidado"] = bool(tem_notas and f["liquidado"] is not None and f["notas"]
                                          and abs(f["totalNotas"] - f["liquidado"]) > 0.005)
         out.append(f)
-    out.sort(key=lambda f: (-f["pago"], -f["totalContratos"], sa(f["nome"])))
+    out.sort(key=lambda f: (-f["pago"], -f["totalContratos"], sa(f["nome"])))  # sem CNPJ: pago é 0 p/ todos, ordena pelo contrato
     meta = {"ano": ano, "contratosGuardados": len(contratos),
             "totalContratosPncp": bloco_pncp.get("totalContratos"),
             "orgaoSemPncp": not bloco_pncp.get("cnpj") or (bloco_pncp.get("totalContratos") or 0) == 0,
             "erroPncp": bloco_pncp.get("erro"), "motivoPncp": bloco_pncp.get("motivo"),
-            "empenhosRecorte": n_emp_recorte, "temNotas": tem_notas,
+            "empenhosRecorte": n_emp_recorte, "empenhosSemCnpj": n_emp_sem_cnpj,
+            "semCnpjNoPortal": n_emp_sem_cnpj > 0 and n_emp_recorte == 0,
+            "sistema": dados_cidade.get("sistema"), "temNotas": tem_notas,
             "fornecedores": len(out), "consultadoEm": (pncp_reg or {}).get("consultadoEm")}
     return out, meta
 
@@ -156,7 +161,7 @@ def bloco_html(ente, slug, dados_cidade, e, brl, milhar, tabela, data_br):
         return ""
     cidade = dados_cidade.get("cidade") or ""
     ls, meta = linhas(ente, dados_cidade, registro_pncp(cidade))
-    if not ls:
+    if not ls and not meta.get("semCnpjNoPortal"):
         return ""
     orgao = "da prefeitura" if ente == "prefeitura" else "da câmara"
     ano = meta["ano"] or ""
@@ -168,8 +173,17 @@ def bloco_html(ente, slug, dados_cidade, e, brl, milhar, tabela, data_br):
          "Etapa que a fonte não publica aparece como <b>não verificado</b>, nunca como zero. "
          f"Os empenhos são os de compras, serviços e obras {orgao} (entidade principal"
          + (", sem os fundos" if ente == "prefeitura" else "") + f") em {e(ano)}: "
-         f"{milhar(meta['empenhosRecorte'])} empenhos de {milhar(meta['fornecedores'])} fornecedores com CNPJ. "
-         "Mostrando os 20 maiores pelo pago.</p>"]
+         + (f"{milhar(meta['empenhosSemCnpj'])} empenhos no recorte, <b>sem CNPJ do fornecedor publicado "
+            "pelo portal</b> (não verificado: o portal Betha não publica o CNPJ do fornecedor nos empenhos), "
+            "por isso empenhado, liquidado e pago por fornecedor não são ligados ao contrato e aparecem como "
+            "não verificado, nunca como zero.</p>" if meta.get("semCnpjNoPortal") else
+            f"{milhar(meta['empenhosRecorte'])} empenhos de {milhar(meta['fornecedores'])} fornecedores com CNPJ. "
+            "Mostrando os 20 maiores pelo pago.</p>")]
+    if not ls:
+        h.append("<p class='aviso'><b>Não verificado:</b> sem CNPJ do fornecedor nos empenhos do portal, "
+                 "nenhuma linha fornecedor × contrato pode ser montada. Isso não é pago zero: é falta do "
+                 "documento na fonte.</p>")
+        return "".join(h)
     if meta["orgaoSemPncp"]:
         h.append("<p class='aviso'><b>Sinal de atenção — primeira etapa não verificada:</b> "
                  + (f"{e(meta['motivoPncp'])}." if meta.get("motivoPncp") else
@@ -199,6 +213,8 @@ def bloco_html(ente, slug, dados_cidade, e, brl, milhar, tabela, data_br):
         return f"{brl(f['totalContratos'])}<small>{milhar(len(cs))} contrato(s): {det}</small>{lig}"
 
     def cel_liquidado(f):
+        if meta.get("semCnpjNoPortal"):
+            return "<span class='nota-p'>não verificado: portal sem CNPJ do fornecedor nos empenhos</span>"
         partes = []
         partes.append(brl(f["liquidado"]) if f["liquidado"] is not None
                       else "<span class='nota-p'>liquidado não verificado</span>")
@@ -212,6 +228,8 @@ def bloco_html(ente, slug, dados_cidade, e, brl, milhar, tabela, data_br):
         return "".join(partes)
 
     def cel_pago(f):
+        if meta.get("semCnpjNoPortal"):
+            return "<span class='nota-p'>não verificado: portal sem CNPJ do fornecedor nos empenhos</span>"
         s = brl(f["pago"])
         if f["percentualPago"] is not None:
             s += f"<small>{str(f['percentualPago']).replace('.', ',')}% do contrato*</small>"
@@ -223,8 +241,8 @@ def bloco_html(ente, slug, dados_cidade, e, brl, milhar, tabela, data_br):
         f"<tr><td class='f'>{e(sem_cpf(f['nome']))}<small>CNPJ {e(f['cnpj'][:2])}.{e(f['cnpj'][2:5])}."
         f"{e(f['cnpj'][5:8])}/{e(f['cnpj'][8:12])}-{e(f['cnpj'][12:])}</small></td>"
         f"<td class='num'>{cel_contrato(f)}</td>"
-        f"<td class='num'>{brl(f['empenhado']) if f['empenhos'] else '<span class=nota-p>sem empenho no recorte</span>'}"
-        f"<small>{milhar(f['empenhos'])} empenho(s)</small></td>"
+        f"<td class='num'>{'<span class=nota-p>não verificado: portal sem CNPJ do fornecedor nos empenhos</span>' if meta.get('semCnpjNoPortal') else (brl(f['empenhado']) if f['empenhos'] else '<span class=nota-p>sem empenho no recorte</span>')}"
+        + ("" if meta.get("semCnpjNoPortal") else f"<small>{milhar(f['empenhos'])} empenho(s)</small>") + "</td>"
         f"<td class='num'>{cel_liquidado(f)}</td>"
         f"<td class='num'>{cel_pago(f)}</td></tr>"
         for f in ls[:TOP]]
