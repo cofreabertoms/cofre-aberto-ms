@@ -11,6 +11,8 @@ Como funciona, sem rede e sem segredo:
   (privado/cpf6/socios/servidores_socios.json). Só nomes com 3 palavras ou mais (reduz coincidência).
 - Agentes políticos (podem aparecer): vereadores, deputados, senadores, prefeitos, vices e secretários das listas do site;
   magistrados e membros do MP e do TCE.
+- Exceção DIOGRANDE: dados/diogrande.json e a página do Diário Oficial publicam nome+cargo de
+  nomeação/exoneração do ato oficial (aprovado pelo dono em 17/12/2026), sem CPF/matrícula.
 - Única exceção por arquivo: a aba Supersalários e os dados dela (ABA_SUPERSALARIOS) publicam o nome de todos os
   servidores, sem CPF (aprovado pelo dono em 16/12/2026). Fora dela, o nome de servidor dos supersalários que não é
   magistrado nem membro entra na lista de nomes protegidos (não pode aparecer perto de "servidor"). A mesma pessoa
@@ -42,6 +44,7 @@ FORNECEDOR_PF = re.compile(r"[^|;:,\"\n]+\(\*{3}\.\d{3}\.\d{3}-\*{2}\)")
 MEI = re.compile(r"\b\d{2}\.\d{3}\.\d{3}(?:/\d{4}-\d{2})?\s+[^|,;\n\"]+")
 DIRIGENTE = {"PRESIDENTE", "DIRETOR PRESIDENTE", "DIRETORA PRESIDENTE", "SECRETARIO", "SECRETARIA", "PREFEITO", "PREFEITA",
              "GOVERNADOR", "DEPUTADO", "DEPUTADA", "VEREADOR", "VEREADORA", "SENADOR", "SENADORA"}
+ABA_DIOGRANDE = re.compile(r"^(dados/diogrande\.json|diario-oficial-campo-grande/index\.html)$")
 ABA_SUPERSALARIOS = re.compile(r"^(dados/supersalarios\.json|dados/painel/supersalarios(_ranking)?\.json|"
                                r"dados/csv/supersalarios_[a-z_]+\.csv|dados/verificacao/(conferencia_supersalarios\.(json|csv)|"
                                r"alertas_\d{4}-\d{2}\.csv|checagem_[\w-]+\.json)|supersalarios-ms/index\.html)$")
@@ -258,6 +261,8 @@ def main():
     arquivos = [f for f in montar_site.selecionados() if Path(f).suffix.lower() in EXT]
     ruins = {}
     for f in arquivos:
+        if ABA_DIOGRANDE.match(str(f)):
+            continue  # DIOGRANDE: nome+cargo de nomeação/exoneração (aprovado pelo dono em 17/12/2026)
         if ABA_SUPERSALARIOS.match(str(f)):
             continue  # aba Supersalários e dados dela: nome de todos os servidores (aprovado pelo dono em 16/12/2026)
         try:
