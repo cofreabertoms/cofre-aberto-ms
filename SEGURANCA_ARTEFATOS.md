@@ -9,15 +9,22 @@ O teste `tests/test_artefatos.py`, no "Testar site", falha se algum workflow fiz
 marcado como sensível em `config/artefatos_sensiveis.json` sem que o arquivo enviado seja `.gpg`/`.age`
 criptografado no mesmo job.
 
-## Inventário (19/11/2026)
+Desde 16/12/2026 a regra vale para **todo** artefato do `atualizar.yml`: cada um sai cifrado (`scripts/artefato_dados.py
+empacotar`, que chama `cifrar_artefato.sh`), com validade de **1 dia**, e o job que baixa decifra logo em seguida
+(`scripts/artefato_dados.py abrir`). O teste `tests/test_artefatos_cifrados.py`, no "Testar site", reprova workflow que
+suba artefato que não seja `.gpg`, com validade diferente de 1 dia, ou que baixe artefato sem decifrar. Motivo: os dados
+de trabalho entre jobs ainda levam nome de servidor (antes da anonimização) e, às vezes, campos de CPF. Os artefatos
+antigos sem cifra foram apagados em 16-17/12/2026.
+
+## Inventário (19/11/2026; atualizado em 16/12/2026)
 
 | Artefato | Workflow / job | Validade | Conteúdo | Dado pessoal? | Situação |
 |---|---|---|---|---|---|
-| `pdfs-camara-cg-<run>` | atualizar · coletar_verba_camara | 30 dias | PDFs originais NOVOS da Câmara CG, num `pdfs-camara-cg.tar.gpg` | **sim: CPF impresso** | só **cifrado** (AES-256); nenhum existia sem cifra quando a regra mudou |
-| `folha-supersalarios-<run>` | atualizar · coletar_emendas_alems | 90 dias | folha completa de Supersalários (nomes e contracheques; sem CPF), num `folha-supersalarios.tar.gpg` | **sim: nome + remuneração; decidido que é privada** | só **cifrado** (AES-256); os 4 sem cifra foram apagados |
+| `pdfs-camara-cg-<run>` | atualizar · coletar_verba_camara | 1 dia (era 30) | PDFs originais NOVOS da Câmara CG, num `pdfs-camara-cg.tar.gpg` | **sim: CPF impresso** | só **cifrado** (AES-256); nenhum existia sem cifra quando a regra mudou |
+| `folha-supersalarios-<run>` | atualizar · coletar_emendas_alems | 1 dia (era 90) | folha completa de Supersalários (nomes e contracheques; sem CPF), num `folha-supersalarios.tar.gpg` | **sim: nome + remuneração; decidido que é privada** | só **cifrado** (AES-256); os 4 sem cifra foram apagados |
 | `camara-cg-dupla-extracao-<run>` | teste-camara-cg | 1 dia | imagens de páginas + notas não resolvidas | **sim: CPF impresso nas imagens** | envio removido; 5 apagados |
-| `coleta-bloqueada-<run>` | atualizar · commit_e_push | 30 dias | relatório dos testes e cópia dos dados rejeitados (só quando o teste de CPF passou) | não (mesmo tipo de dado já publicado no Git, com CPF mascarado) | continua |
-| `dados-portal`, `dados-verba-camara`, `dados-trt24`, `dados-tre-ms`, `dados-tjms`, `dados-governo-ms`, `dados-contratos-cg`, `dados-emendas-alems`, `dados-federais`, `dados-auditoria` | atualizar · coletar_* | 1 dia | JSON de `dados/` passados de um job para o outro, depois de `mascarar_cpf.py && tests/test_cpf.py` | não (os mesmos arquivos são publicados no Git; contracheques de magistrados são públicos pela Res. CNJ 102/2009) | continuam |
+| `coleta-bloqueada-<run>` | atualizar · commit_e_push | 1 dia (era 30) | relatório dos testes e cópia dos dados rejeitados (só quando o teste de CPF passou) | pode ter nome de servidor | só **cifrado** desde 16/12/2026 |
+| `dados-portal`, `dados-verba-camara`, `dados-trt24`, `dados-tre-ms`, `dados-tjms`, `dados-governo-ms`, `dados-contratos-cg`, `dados-emendas-alems`, `dados-federais`, `dados-auditoria` | atualizar · coletar_* | 1 dia | JSON de `dados/` passados de um job para o outro, depois de `mascarar_cpf.py && tests/test_cpf.py` | **sim: nome de servidor antes da anonimização** | só **cifrado** desde 16/12/2026 (também `dados-prefeituras-ms`, `dados-camaras-ms`, `conferencia-supersalarios` e os demais `dados-*`) |
 | `github-pages` | publicar-site | — | o site | público por definição | continua |
 
 Workflows sem artefato: `releitura-camara-cg.yml`, `leitura-camara-cg.yml` (entrega só ao repositório privado
