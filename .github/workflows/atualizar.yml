@@ -476,12 +476,13 @@ jobs:
         run: python3 scripts/coletar_contratos_cg.py
 
       # 17/12/2026 (dono): piloto DIOGRANDE — atos do Diário Oficial de CG, PDF não gravado (hash+link)
-      - name: Diário Oficial de Campo Grande (DIOGRANDE — atos de fiscalização)
+      - name: Diários oficiais (DIOGRANDE, ASSOMASUL e DOEMS — atos de fiscalização)
         timeout-minutes: 10
         continue-on-error: true
-        run: python3 -u scripts/coletar_diogrande.py || echo "⚠️ coletar_diogrande.py falhou — dados anteriores mantidos"
-        run: python3 -u scripts/coletar_assomasul.py 2 || echo "⚠️ coletar_assomasul.py falhou — dados anteriores mantidos"
-        run: python3 -u scripts/coletar_doems.py 2 || echo "⚠️ coletar_doems.py falhou — dados anteriores mantidos"
+        run: |
+          python3 -u scripts/coletar_diogrande.py || echo "⚠️ coletar_diogrande.py falhou — dados anteriores mantidos"
+          python3 -u scripts/coletar_assomasul.py 2 || echo "⚠️ coletar_assomasul.py falhou — dados anteriores mantidos"
+          python3 -u scripts/coletar_doems.py 2 || echo "⚠️ coletar_doems.py falhou — dados anteriores mantidos"
 
       - name: Shows pagos pelo Estado e pelas prefeituras de MS (PNCP)
         timeout-minutes: 15
