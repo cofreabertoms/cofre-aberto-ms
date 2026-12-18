@@ -1,0 +1,91 @@
+name: Pente-fino — varredura mensal
+# Pente-fino (aprovado pelo dono em 17/12/2026, decisões 1–3 da Fase 0): uma vez por mês, lê a Receita Federal
+# completa (dados abertos do CNPJ) EM FLUXO, filtra o que é de MS ou ligado às bases do site, cruza sócios com
+# eleitos e doadores de 2024 (dígitos de CPF só em memória), roda as trilhas de config/pente_fino_trilhas.json e
+# entrega os casos à fila interna (repositório PRIVADO cofreabertoms/pente-fino-fila). Nada daqui vai para o site:
+# o dono decide caso a caso. O log mostra só contagens; nenhum dado de pessoa é impresso.
+run-name: "Pente-fino — varredura mensal — ${{ github.event_name == 'schedule' && 'agendada' || 'manual' }}"
+
+on:
+  schedule:
+    # dia 22 de cada mês, 06:41 UTC (madrugada em MS): a Receita publica o mês novo na 2ª quinzena
+    - cron: '41 6 22 * *'
+  workflow_dispatch:
+    inputs:
+      mes:
+        description: "Mês da Receita (AAAA-MM); vazio = o mais recente publicado"
+        required: false
+        default: ""
+
+concurrency:
+  group: pente-fino
+  cancel-in-progress: false
+
+env:
+  TZ: America/Campo_Grande
+  PF_RECEITA_DIR: pente_fino_tmp/receita
+  PF_TSE_DIR: pente_fino_tmp/tse
+
+permissions:
+  contents: read
+
+jobs:
+  varredura:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Abrir o cofre do TSE (dígitos só em memória; ARTEFATO_CHAVE)
+        env:
+          ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
+        run: bash scripts/cofre_cpf.sh abrir
+      - name: Mês da Receita e CNPJs ligados às bases do site
+        run: |
+          MES="${{ inputs.mes }}"
+          [ -n "$MES" ] || MES=$(python3 scripts/pf_receita.py meses | tail -1)
+          echo "MES=$MES" >> "$GITHUB_ENV"
+          echo "Receita: mês $MES"
+          python3 scripts/pf_receita.py ligados
+          python3 scripts/pf_receita.py tabelas --mes "$MES"
+      - name: Estabelecimentos (10 arquivos em paralelo, em fluxo)
+        run: seq 0 9 | xargs -P 10 -I{} python3 scripts/pf_receita.py estab {} --mes "$MES"
+      - name: Eleitos municipais de 2024 (TSE)
+        run: python3 scripts/pf_eleitos.py "$PF_TSE_DIR/eleitos_2024_ms.json"
+      - name: Sócios (10 arquivos em paralelo; CPF nunca gravado)
+        run: |
+          python3 -c "import sys; sys.path.insert(0, 'scripts'); import pf_receita; pf_receita._guardadas()"
+          seq 0 9 | xargs -P 10 -I{} python3 scripts/pf_receita.py socios {} --mes "$MES"
+      - name: Empresas e Simples/MEI
+        run: |
+          (seq 0 9; echo S) | xargs -P 11 -I{} sh -c 'if [ "{}" = S ]; then python3 scripts/pf_receita.py simples --mes "$MES"; else python3 scripts/pf_receita.py empresas {} --mes "$MES"; fi'
+      - name: Base SQLite da Receita (MS) — fica só neste job
+        run: python3 scripts/pf_receita.py juntar pente_fino_tmp/receita_ms.sqlite --mes "$MES"
+      - name: Trilhas do Pente-fino → fila interna
+        run: |
+          mkdir -p pente_fino_tmp/fila
+          python3 scripts/pf_motor.py --receita pente_fino_tmp/receita_ms.sqlite --fila pente_fino_tmp/fila --tse "$PF_TSE_DIR"
+      - name: Entregar à fila privada (cofreabertoms/pente-fino-fila)
+        env:
+          FILA_DEPLOY_KEY: ${{ secrets.FILA_DEPLOY_KEY }}
+        run: |
+          if [ -z "$FILA_DEPLOY_KEY" ]; then
+            echo "⚠️ secret FILA_DEPLOY_KEY ausente: a fila não foi entregue (o dono cria a chave de escrita do repositório privado)"
+            exit 1
+          fi
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "$FILA_DEPLOY_KEY" > ~/.ssh/fila && chmod 600 ~/.ssh/fila
+          ssh-keyscan -t ed25519 github.com >> ~/.ssh/known_hosts 2>/dev/null
+          export GIT_SSH_COMMAND="ssh -i ~/.ssh/fila -o IdentitiesOnly=yes"
+          git clone -q --depth 1 git@github.com:cofreabertoms/pente-fino-fila.git fila_repo || { mkdir fila_repo && git -C fila_repo init -q -b main && git -C fila_repo remote add origin git@github.com:cofreabertoms/pente-fino-fila.git; }
+          mkdir -p "fila_repo/varreduras/$MES"
+          cp -r pente_fino_tmp/fila/. "fila_repo/varreduras/$MES/"
+          cp pente_fino_tmp/receita/receita_ms_resumo.json "fila_repo/varreduras/$MES/" 2>/dev/null || true
+          cd fila_repo
+          git add -A
+          git -c user.name="Cofre Aberto (Claude)" -c user.email="noreply@anthropic.com" commit -q -m "Pente-fino: varredura $MES" || echo "sem mudança"
+          git push -q origin HEAD:main
+          rm -f ~/.ssh/fila
+          echo "✅ fila entregue: varreduras/$MES"
