@@ -632,9 +632,10 @@ def main():
     cont = {k: sum(1 for p in paginas if r_conf(p).startswith(k)) for k in ("confere", "diverge", "não verificado")}
     # 18/12/2026 (prévia aprovada pelo dono): "Prefeituras MS" reúne as 79 numa lista só, Campo Grande
     # incluída; prefeito e vice são a identificação da gestão e o centro são os dados da prefeitura.
-    tse = (jload(ROOT / "config" / "prefeitos_tse_2024_ms.json").get("municipios") or {})
+    tse = {chave(k).lower(): v for k, v in
+           (jload(ROOT / "config" / "prefeitos_tse_2024_ms.json").get("municipios") or {}).items()}
     def gestao(nome):
-        t = tse.get(nome) or {}
+        t = tse.get(chave(nome).lower()) or {}
         pf, vc = t.get("prefeito") or {}, t.get("vice") or {}
         if not pf:
             return ""
@@ -646,7 +647,7 @@ def main():
             txt += f" · vice {_tit(vc.get('urna') or vc.get('nome'))}"
         return f"<small>{e(txt)}</small>"
     def linha(nome, slug_, url, valores, dados, conf_txt):
-        t = tse.get(nome) or {}
+        t = tse.get(chave(nome).lower()) or {}
         busca = chave(nome + " " + " ".join(str((t.get(k) or {}).get(c) or "") for k in ("prefeito", "vice") for c in ("nome", "urna"))).lower()
         return (f"<tr data-n='{e(busca)}'><td><a href='{url}'>{e(nome)}</a>{gestao(nome)}</td>"
                 f"<td class='num'>{valores}</td><td>{dados}</td><td>{conf_txt}</td></tr>")
