@@ -102,6 +102,10 @@ check([c for c, _, _ in lote] == ["1"*14, "2"*14] and not pend,
       "TCU/CNJ só novo ≥10 mil ou ≥250 mil com cache vencido")
 check("pf-checkpoint-" in (ROOT / "scripts/pf_checkpoint.py").read_text(encoding="utf-8"),
       "checkpoint em ramo próprio da fila privada, cifrado")
+check('if [ -s ../pente_fino_tmp/fila/casos.json ]' in wf_txt and 'DEST="execucoes/${{ github.run_id }}"' in wf_txt,
+      "entrega sem casos não apaga a varredura boa do mês (só relatório em execucoes/)")
+check("--exclude='relatorio-execucao.*'" in wf_txt,
+      "trava de CPF ignora o id da execução (11 dígitos) no relatório")
 
 for e in erros:
     print(f"❌ {e}")
