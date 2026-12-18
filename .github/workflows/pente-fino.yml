@@ -16,6 +16,10 @@ on:
         description: "Mês da Receita (AAAA-MM); vazio = o mais recente publicado"
         required: false
         default: ""
+      so_teste_fila:
+        description: "Só testar a escrita na fila privada (não roda a varredura)"
+        type: boolean
+        default: false
 
 concurrency:
   group: pente-fino
@@ -39,10 +43,12 @@ jobs:
         with:
           python-version: '3.11'
       - name: Abrir o cofre do TSE (dígitos só em memória; ARTEFATO_CHAVE)
+        if: ${{ !inputs.so_teste_fila }}
         env:
           ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
         run: bash scripts/cofre_cpf.sh abrir
       - name: Mês da Receita e CNPJs ligados às bases do site
+        if: ${{ !inputs.so_teste_fila }}
         run: |
           MES="${{ inputs.mes }}"
           [ -n "$MES" ] || MES=$(python3 scripts/pf_receita.py meses | tail -1)
@@ -51,52 +57,71 @@ jobs:
           python3 scripts/pf_receita.py ligados
           python3 scripts/pf_receita.py tabelas --mes "$MES"
       - name: Estabelecimentos (10 arquivos em paralelo, em fluxo)
+        if: ${{ !inputs.so_teste_fila }}
         run: seq 0 9 | xargs -P 10 -I{} python3 scripts/pf_receita.py estab {} --mes "$MES"
       - name: Eleitos municipais de 2024 (TSE)
+        if: ${{ !inputs.so_teste_fila }}
         run: python3 scripts/pf_eleitos.py "$PF_TSE_DIR/eleitos_2024_ms.json"
       - name: Sócios (10 arquivos em paralelo; CPF nunca gravado)
+        if: ${{ !inputs.so_teste_fila }}
         run: |
           python3 -c "import sys; sys.path.insert(0, 'scripts'); import pf_receita; pf_receita._guardadas()"
           seq 0 9 | xargs -P 10 -I{} python3 scripts/pf_receita.py socios {} --mes "$MES"
       - name: Empresas e Simples/MEI
+        if: ${{ !inputs.so_teste_fila }}
         run: |
           (seq 0 9; echo S) | xargs -P 11 -I{} sh -c 'if [ "{}" = S ]; then python3 scripts/pf_receita.py simples --mes "$MES"; else python3 scripts/pf_receita.py empresas {} --mes "$MES"; fi'
       - name: Base SQLite da Receita (MS) — fica só neste job
+        if: ${{ !inputs.so_teste_fila }}
         run: python3 scripts/pf_receita.py juntar pente_fino_tmp/receita_ms.sqlite --mes "$MES"
       - name: Sanções além de CEIS/CNEP (CEPIM, leniência, TCU e CNJ por CNPJ)
+        if: ${{ !inputs.so_teste_fila }}
         env:
           PF_SANCOES_DIR: pente_fino_tmp/sancoes
         run: python3 scripts/pf_sancoes.py
       - name: Compras do PNCP (modalidade e amparo legal) e itens/vencedores das maiores
+        if: ${{ !inputs.so_teste_fila }}
         env:
           PF_PNCP_DIR: pente_fino_tmp/pncp
         run: |
           python3 scripts/pf_pncp_compras.py compras
           timeout 60m python3 scripts/pf_pncp_compras.py itens --max 600 --threads 6 || echo "⚠️ itens do PNCP: parada por tempo — a varredura usa o que foi lido"
       - name: Trilhas do Pente-fino → fila interna
+        if: ${{ !inputs.so_teste_fila }}
         run: |
           mkdir -p pente_fino_tmp/fila
           python3 scripts/pf_motor.py --receita pente_fino_tmp/receita_ms.sqlite --fila pente_fino_tmp/fila --tse "$PF_TSE_DIR" \
             --pncp pente_fino_tmp/pncp --sancoes pente_fino_tmp/sancoes
-      - name: Entregar à fila privada (cofreabertoms/pente-fino-fila)
+      - name: Entregar à fila privada (cofreabertoms/pente-fino-fila, por HTTPS com o FILA_TOKEN)
         env:
-          FILA_DEPLOY_KEY: ${{ secrets.FILA_DEPLOY_KEY }}
+          FILA_TOKEN: ${{ secrets.FILA_TOKEN }}
+          SO_TESTE: ${{ inputs.so_teste_fila && '1' || '' }}
         run: |
-          if [ -z "$FILA_DEPLOY_KEY" ]; then
-            echo "⚠️ secret FILA_DEPLOY_KEY ausente: a fila não foi entregue (o dono cria a chave de escrita do repositório privado)"
+          if [ -z "$FILA_TOKEN" ]; then
+            echo "❌ secret FILA_TOKEN ausente: a fila não foi entregue"
             exit 1
           fi
-          mkdir -p ~/.ssh && chmod 700 ~/.ssh
-          printf '%s\n' "$FILA_DEPLOY_KEY" > ~/.ssh/fila && chmod 600 ~/.ssh/fila
-          ssh-keyscan -t ed25519 github.com >> ~/.ssh/known_hosts 2>/dev/null
-          export GIT_SSH_COMMAND="ssh -i ~/.ssh/fila -o IdentitiesOnly=yes"
-          git clone -q --depth 1 git@github.com:cofreabertoms/pente-fino-fila.git fila_repo || { mkdir fila_repo && git -C fila_repo init -q -b main && git -C fila_repo remote add origin git@github.com:cofreabertoms/pente-fino-fila.git; }
-          mkdir -p "fila_repo/varreduras/$MES"
-          cp -r pente_fino_tmp/fila/. "fila_repo/varreduras/$MES/"
-          cp pente_fino_tmp/receita/receita_ms_resumo.json "fila_repo/varreduras/$MES/" 2>/dev/null || true
+          # o token entra só pelo cabeçalho do git (nunca na URL nem no log)
+          AUTH=$(printf 'x-access-token:%s' "$FILA_TOKEN" | base64 -w0)
+          echo "::add-mask::$AUTH"
+          g() { git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $AUTH" "$@"; }
+          g clone -q --depth 1 https://github.com/cofreabertoms/pente-fino-fila.git fila_repo
           cd fila_repo
+          if [ -n "$SO_TESTE" ]; then
+            mkdir -p testes
+            echo "teste de escrita do workflow pente-fino.yml — execução ${{ github.run_id }} em $(date -Iseconds)" > "testes/escrita-${{ github.run_id }}.txt"
+            DEST="testes/escrita-${{ github.run_id }}.txt"
+          else
+            MES="${MES:-$(date +%Y-%m)}"
+            rm -rf "varreduras/$MES" && mkdir -p "varreduras/$MES"
+            cp -r ../pente_fino_tmp/fila/. "varreduras/$MES/"
+            cp ../pente_fino_tmp/receita_ms_resumo.json "varreduras/$MES/" 2>/dev/null || true
+            if grep -rlE '(^|[^0-9./-])[0-9]{3}\.?[0-9]{3}\.?[0-9]{3}-?[0-9]{2}([^0-9./-]|$)' "varreduras/$MES" >/dev/null; then
+              echo "❌ número com formato de CPF na fila — nada é entregue"; exit 1
+            fi
+            DEST="varreduras/$MES"
+          fi
           git add -A
-          git -c user.name="Cofre Aberto (Claude)" -c user.email="noreply@anthropic.com" commit -q -m "Pente-fino: varredura $MES" || echo "sem mudança"
-          git push -q origin HEAD:main
-          rm -f ~/.ssh/fila
-          echo "✅ fila entregue: varreduras/$MES"
+          git -c user.name="Cofre Aberto (Claude)" -c user.email="noreply@anthropic.com" commit -q -m "Pente-fino: $DEST" || echo "sem mudança"
+          cd .. && g -C fila_repo push -q origin HEAD:main
+          echo "✅ fila entregue: $DEST"
