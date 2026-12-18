@@ -46,6 +46,14 @@ def _d(s):
             return None
 
 
+CPF_NO_NOME = re.compile(r"\s*\d{3}\.?\d{3}\.?\d{3}-?\d{2}\s*$")
+
+
+def sem_cpf(nome):
+    """Nome de MEI vem com o CPF do dono no fim (Receita e portais): nunca sai do motor."""
+    return CPF_NO_NOME.sub("", nome or "").strip()
+
+
 def brl(v):
     return "R$ " + f"{v:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
 
@@ -84,7 +92,7 @@ def pagamentos():
                 pago = x.get("pago")
                 pago = float(pago) if isinstance(pago, (int, float)) else float(x.get("valor") or 0)
                 out.append({"ente": ente, "slug": f.stem, "cidade": d.get("cidade") or f.stem, "cnpj": doc, "raiz": doc[:8],
-                            "fornecedor": x.get("fornecedor") or "", "pago": pago,
+                            "fornecedor": sem_cpf(x.get("fornecedor") or ""), "pago": pago,
                             "empenhado": float(x.get("empenhado") or 0) if isinstance(x.get("empenhado"), (int, float)) else 0.0,
                             "data": x.get("data") or "", "empenho": str(x.get("empenho") or ""),
                             "descricao": (x.get("descricao") or "")[:160], "portal": portal if isinstance(portal, str) else ""})
@@ -164,7 +172,7 @@ def rodar(rec, tse_dir=None):
         if not (emp or mat):
             stats["semReceita"] += 1
             continue
-        razao = (emp["razao"] if emp else a["fornecedor"]) or a["fornecedor"]
+        razao = sem_cpf((emp["razao"] if emp else a["fornecedor"]) or a["fornecedor"])
         orgao = f"{'Prefeitura' if ente == 'prefeitura' else 'Câmara'} de {a['cidade']}"
         base = {"tipo": "fornecedor×órgão", "ente": ente, "slug": slug, "cidade": a["cidade"], "orgao": orgao,
                 "cnpj": a["cnpj"], "raiz": raiz, "empresa": razao, "pago": round(a["pago"], 2), "empenhos": a["n"],
@@ -311,7 +319,7 @@ def rodar(rec, tse_dir=None):
                 fator_r = 0.5 if (nat_r.startswith("3") or nat_r == "2143") else 1.0  # associação/fundação: sede partilhada é comum
                 orgao = f"{'Prefeitura' if ente == 'prefeitura' else 'Câmara'} de {a['cidade']}"
                 base = {"tipo": "fornecedor×órgão", "ente": ente, "slug": slug, "cidade": a["cidade"], "orgao": orgao,
-                        "cnpj": a["cnpj"], "raiz": r, "empresa": (rec.empresa(r) or {"razao": a["fornecedor"]})["razao"],
+                        "cnpj": a["cnpj"], "raiz": r, "empresa": sem_cpf((rec.empresa(r) or {"razao": a["fornecedor"]})["razao"]),
                         "pago": round(a["pago"], 2), "empenhos": a["n"], "portal": a["portal"],
                         "primeiro": min(a["datas"]).isoformat() if a["datas"] else None,
                         "ultimo": max(a["datas"]).isoformat() if a["datas"] else None}
@@ -347,7 +355,7 @@ def rodar(rec, tse_dir=None):
                 a = por_forn.get((ente, slug, raiz)) or {}
                 S.add(f"{ente}|{slug}|{raiz}",
                       {"tipo": "fornecedor×órgão", "ente": ente, "slug": slug, "cidade": m.get("cidade"), "orgao": orgao,
-                       "cnpj": cs[0]["cnpjFornecedor"], "raiz": raiz, "empresa": (emp["razao"] if emp else cs[0].get("fornecedor")),
+                       "cnpj": cs[0]["cnpjFornecedor"], "raiz": raiz, "empresa": sem_cpf(emp["razao"] if emp else cs[0].get("fornecedor")),
                        "pago": round(a.get("pago", 0.0), 2), "empenhos": a.get("n", 0), "portal": a.get("portal", ""),
                        "primeiro": min(a["datas"]).isoformat() if a.get("datas") else None,
                        "ultimo": max(a["datas"]).isoformat() if a.get("datas") else None},
@@ -445,7 +453,7 @@ def rodar_pncp(S, stats, rec, pncp_dir):
         orgao = f"{'Prefeitura' if c['_ente'] == 'prefeitura' else 'Câmara'} de {c['_cidade']}"
         emp = rec.empresa(cnpj[:8])
         return orgao, {"tipo": "fornecedor×órgão", "ente": c["_ente"], "slug": c["_slug"], "cidade": c["_cidade"], "orgao": orgao,
-                       "cnpj": cnpj, "raiz": cnpj[:8], "empresa": (emp["razao"] if emp else nome), "pago": round(valor or 0, 2),
+                       "cnpj": cnpj, "raiz": cnpj[:8], "empresa": sem_cpf(emp["razao"] if emp else nome), "pago": round(valor or 0, 2),
                        "empenhos": None, "portal": url_compra(c), "primeiro": None, "ultimo": None}
 
     # PRE-03 pelo amparo legal: dispensa por emergência (Lei 14.133, art. 75, VIII), 2+ com o mesmo objeto/órgão
@@ -578,14 +586,16 @@ def main(a):
         rodar_pncp(S, stats, rec, a[a.index("--pncp") + 1])
     casos = pontuar(S)
     (fila / "dossies").mkdir(parents=True, exist_ok=True)
+    cpf_solto = re.compile(r"(?<![\d/.-])\d{3}\.?\d{3}\.?\d{3}-?\d{2}(?![\d/.-])")
     for c in casos:
-        (fila / "dossies" / f"{c['id']}.md").write_text(dossie(c), encoding="utf-8")
+        (fila / "dossies" / f"{c['id']}.md").write_text(cpf_solto.sub("[número retirado]", dossie(c)), encoding="utf-8")
     niveis = defaultdict(int)
     for c in casos:
         niveis[c["nivel"]] += 1
     resumo = {"geradoEm": datas_cg.agora().isoformat(timespec="seconds"), "baseReceita": rec.mes, "casos": len(casos),
               "niveis": dict(niveis), "sinaisPorTrilha": dict(sorted(stats.items()))}
-    (fila / "casos.json").write_text(json.dumps({"resumo": resumo, "casos": casos}, ensure_ascii=False, indent=1), encoding="utf-8")
+    (fila / "casos.json").write_text(cpf_solto.sub("[número retirado]", json.dumps({"resumo": resumo, "casos": casos}, ensure_ascii=False, indent=1)),
+                                     encoding="utf-8")
     print(json.dumps(resumo, ensure_ascii=False, indent=1))
     return 0
 

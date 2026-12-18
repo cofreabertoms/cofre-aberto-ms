@@ -53,6 +53,9 @@ check(next(r for r in rows if r["nome"].startswith("MARIA"))["tse"] == "eleito20
 check(pf_eleitos.faixa_compativel("5", 1980) and not pf_eleitos.faixa_compativel("3", 1950), "faixa etária da Receita × nascimento")
 check(pf_receita._cpf6("***123456**") == "123456" and pf_receita._cpf6("12345678901") == "456789", "6 dígitos do meio (só memória)")
 
+check(pf_receita.sem_cpf("FULANA DE TAL 12345678901") == "FULANA DE TAL" and pf_receita.sem_cpf("ACME LTDA") == "ACME LTDA",
+      "CPF do dono sai da razão social de MEI (Receita)")
+
 cfg = json.loads((ROOT / "config" / "pente_fino_trilhas.json").read_text(encoding="utf-8"))
 cods = [t["codigo"] for t in cfg["trilhas"]]
 check(len(cods) == len(set(cods)), "códigos de trilha únicos")
@@ -70,6 +73,7 @@ c = pf_motor.pontuar(S)[0]
 esperado = round(pf_motor.PESO["POL-01"] * 1.0 * pf_motor.FATOR + pf_motor.PESO["EMP-06"] * 0.5 * pf_motor.FATOR)
 check(c["pontuacao"] == min(100, esperado) and c["nivel"] == "alto", f"pontuação pela config ({c['pontuacao']} × {esperado})")
 check("não acusa" in pf_motor.dossie(c), "dossiê traz a frase fixa do Pente-fino")
+check(pf_motor.sem_cpf("FULANO 123.456.789-01") == "FULANO", "motor tira CPF do nome do fornecedor MEI")
 
 for e in erros:
     print(f"❌ {e}")

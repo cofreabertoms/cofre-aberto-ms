@@ -320,10 +320,18 @@ def _guardadas_e_extra():
     return s
 
 
+CPF_NO_NOME = re.compile(r"\s*\d{3}\.?\d{3}\.?\d{3}-?\d{2}\s*$")
+
+
+def sem_cpf(nome):
+    """A razão social de MEI/empresário individual na Receita termina com o CPF do dono: o número sai aqui."""
+    return CPF_NO_NOME.sub("", nome or "").strip()
+
+
 def empresas(n, mes=None):
     alvo = _guardadas_e_extra()
     tot = _grava(DIR / f"empresas_{n}.csv.gz", COL_EMPRESA,
-                 (r[:7] for r in linhas(f"Empresas{n}.zip", mes) if len(r) >= 7 and r[0] in alvo))
+                 ([r[0], sem_cpf(r[1])] + r[2:7] for r in linhas(f"Empresas{n}.zip", mes) if len(r) >= 7 and r[0] in alvo))
     log(f"✅ Empresas{n}: {tot:,} guardadas")
 
 
@@ -363,7 +371,7 @@ def juntar(saida, mes=None):
         db.execute(f"CREATE TABLE {nome} ({', '.join(c + ' TEXT' for c in cols)})")
         n = 0
         for f in sorted(DIR.glob(padrao)):
-            rows = [[r.get(c, "") for c in cols] for r in _ler(f)]
+            rows = [[sem_cpf(r.get(c, "")) if c in ("razao", "nome", "fantasia") else r.get(c, "") for c in cols] for r in _ler(f)]
             db.executemany(f"INSERT INTO {nome} VALUES ({','.join('?' * len(cols))})", rows)
             n += len(rows)
         log(f"  {nome}: {n:,} linhas")
