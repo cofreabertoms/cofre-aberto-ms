@@ -808,17 +808,17 @@
    "codigo": "COT-01",
    "grupo": "cota",
    "nome": "Refeição acima do padrão",
-   "status": "planejada",
+   "status": "ativa",
    "ambito": "MS: Estado, 79 prefeituras, 79 câmaras, ALEMS e parlamentares de MS",
    "fontes": [
     "CEAP (Câmara e Senado), verba da ALEMS e verba indenizatória da Câmara de CG"
    ],
-   "calculo": "valor por refeição muito acima do padrão do mesmo parlamentar e dos colegas (desvio robusto)",
+   "calculo": "nota de fornecedor com CNAE de restaurante (5611) acima de 4 vezes a mediana das refeições da mesma casa e de R$ 300",
    "peso": 3,
    "falsosPositivosConhecidos": [
     "refeição de comitiva paga numa nota só"
    ],
-   "origem": "adaptado da Rosie/Serenata de Amor (MIT) — aguarda o dono"
+   "origem": "adaptado da Rosie/Serenata de Amor (Open Knowledge Brasil, licença MIT) — aprovado pelo dono em 17/12/2026"
   },
   {
    "codigo": "COT-02",
@@ -834,30 +834,31 @@
    "falsosPositivosConhecidos": [
     "ressarcimento de meses anteriores lançado no mês"
    ],
-   "origem": "adaptado da Rosie/Serenata de Amor (MIT) — aguarda o dono"
+   "origem": "adaptado da Rosie/Serenata de Amor (Open Knowledge Brasil, licença MIT) — aprovado pelo dono em 17/12/2026",
+   "situacaoAtual": "falta guardar o limite oficial mensal de cada casa (atos da Câmara, do Senado, da ALEMS e da Câmara de CG)"
   },
   {
    "codigo": "COT-03",
    "grupo": "cota",
    "nome": "Deslocamento impossível no mesmo dia",
-   "status": "planejada",
+   "status": "ativa",
    "ambito": "MS: Estado, 79 prefeituras, 79 câmaras, ALEMS e parlamentares de MS",
    "fontes": [
     "CEAP (Câmara e Senado), verba da ALEMS e verba indenizatória da Câmara de CG",
     "Receita Federal — dados abertos do CNPJ (mensal)"
    ],
-   "calculo": "notas do mesmo dia em cidades cuja distância não cabe no dia (cidade do fornecedor pela Receita)",
+   "calculo": "no mesmo dia, notas presenciais (combustível, alimentação, hospedagem) de fornecedores em estados sem divisa entre si (endereço da Receita); para mandato federal, o DF não conta",
    "peso": 4,
    "falsosPositivosConhecidos": [
     "compra online com fornecedor de outra cidade"
    ],
-   "origem": "adaptado da Rosie/Serenata de Amor (MIT) — aguarda o dono"
+   "origem": "adaptado da Rosie/Serenata de Amor (Open Knowledge Brasil, licença MIT) — aprovado pelo dono em 17/12/2026"
   },
   {
    "codigo": "COT-04",
    "grupo": "cota",
    "nome": "Nota emitida por CNPJ de campanha eleitoral",
-   "status": "planejada",
+   "status": "ativa",
    "ambito": "MS: Estado, 79 prefeituras, 79 câmaras, ALEMS e parlamentares de MS",
    "fontes": [
     "CEAP (Câmara e Senado), verba da ALEMS e verba indenizatória da Câmara de CG",
@@ -868,13 +869,13 @@
    "falsosPositivosConhecidos": [
     "erro de digitação do CNPJ"
    ],
-   "origem": "adaptado da Rosie/Serenata de Amor (MIT) — aguarda o dono"
+   "origem": "adaptado da Rosie/Serenata de Amor (Open Knowledge Brasil, licença MIT) — aprovado pelo dono em 17/12/2026"
   },
   {
    "codigo": "COT-05",
    "grupo": "cota",
    "nome": "CNPJ/CPF inválido ou empresa irregular na data da nota",
-   "status": "planejada",
+   "status": "ativa",
    "ambito": "MS: Estado, 79 prefeituras, 79 câmaras, ALEMS e parlamentares de MS",
    "fontes": [
     "CEAP (Câmara e Senado), verba da ALEMS e verba indenizatória da Câmara de CG",
@@ -885,7 +886,8 @@
    "falsosPositivosConhecidos": [
     "nota de pessoa física sem documento informado"
    ],
-   "origem": "adaptado da Rosie/Serenata de Amor (MIT) — aguarda o dono"
+   "origem": "adaptado da Rosie/Serenata de Amor (Open Knowledge Brasil, licença MIT) — aprovado pelo dono em 17/12/2026",
+   "situacaoAtual": "na Câmara de CG o CNPJ vem de OCR dos PDFs: lá só vale a checagem de situação cadastral, não a de dígito"
   }
  ],
  "creditos": [
