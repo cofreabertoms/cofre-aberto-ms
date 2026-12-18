@@ -109,15 +109,19 @@ def tcu(alvo, cache, threads=12, minutos=12, checkpoint=None):
     hoje = datas_cg.hoje()
     print(f"TCU/CNJ: {len(alvo)} CNPJs a consultar nesta execução (lote incremental)")
 
+    erros = {}
+
     def um(c):
-        for t in range(2):
+        for t in range(3):
             try:
                 d = json.loads(urllib.request.urlopen(urllib.request.Request(TCU.format(c), headers=UA), timeout=25).read())
                 return c, {"em": hoje.isoformat(), "certidoes": [{k: x.get(k) for k in ("tipo", "emissor", "situacao", "linkConsultaManual")}
                                                                 for x in d.get("certidoes") or []]}
-            except Exception:
-                if t == 0:
-                    time.sleep(2)
+            except Exception as e:
+                chave = f"{type(e).__name__} {getattr(e, 'code', '')}".strip()
+                erros[chave] = erros.get(chave, 0) + 1
+                if t < 2:
+                    time.sleep(5 * (t + 1) ** 2)
         return c, None
     prazo = time.monotonic() + minutos * 60
     feitos = 0
@@ -138,6 +142,8 @@ def tcu(alvo, cache, threads=12, minutos=12, checkpoint=None):
         ex.shutdown(wait=False, cancel_futures=True)
         if checkpoint:
             checkpoint(cache)
+    if erros:
+        print(f"⚠️ TCU/CNJ: erros por tipo {erros} — quem falhou fica pendente p/ próximo lote")
     return cache
 
 
