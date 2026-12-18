@@ -146,16 +146,12 @@ const falha = (msg) => { problemas.push(msg); console.log("  ❌ " + msg); };
     if (BAD.test(al.tx)) falha(`[${nome}] servidores da ALEMS mostram ${al.tx.match(BAD)}`);
     if (al.ovX > 1) falha(`[${nome}] servidores da ALEMS: rolagem horizontal (${al.ovX}px)`);
     console.log(`  ✅ pontos de atenção: ${nAlertas} · servidores ALEMS: ${al.n} linhas`);
-    onde = "auditoria";
-    await page.locator('button[data-tab="auditoria"]').evaluate((e) => e.click());
-    await page.waitForTimeout(1500);
-    const au = await page.evaluate(() => ({ n: document.querySelectorAll("#au-sinais .alerta-card").length,
-      p: document.querySelectorAll("#tabela-au-placar tbody tr").length,
-      tx: document.getElementById("tab-auditoria").innerText, ovX: document.documentElement.scrollWidth - innerWidth }));
-    if (au.n < 1) falha(`[${nome}] Auditoria: nenhum sinal na lista`);
-    if (BAD.test(au.tx)) falha(`[${nome}] Auditoria mostra ${au.tx.match(BAD)}`);
-    if (au.ovX > 1) falha(`[${nome}] Auditoria: rolagem horizontal (${au.ovX}px)`);
-    console.log(`  ✅ auditoria: ${au.n} sinais na tela · placar com ${au.p} linhas`);
+    onde = "pente-fino";
+    const pf = await page.evaluate(() => ({ n: document.querySelectorAll('a[href="/pente-fino/"]').length,
+      antiga: document.querySelectorAll('button[data-tab="auditoria"]').length }));
+    if (pf.n < 1) falha(`[${nome}] Pente-fino: link ausente no menu`);
+    if (pf.antiga) falha(`[${nome}] Auditoria antiga ainda no menu`);
+    console.log(`  ✅ pente-fino: ${pf.n} links no painel`);
     // abas sem lista clicável: conferem se as tabelas principais têm linhas e se não há NaN/undefined
     const tabelasPorAba = { presidencia: ["tabela-pr-cartao", "tabela-pr-unidades", "tabela-pr-orc", "tabela-pr-rem"],
       stf: ["tabela-stf-min", "tabela-stf-ult", "tabela-stf-comp"], "governo-ms": ["tabela-gov-contratos", "tabela-gov-lic"] };
