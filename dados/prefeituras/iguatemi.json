@@ -1,19 +1,19 @@
 {
   "cidade": "Iguatemi",
   "ibge": "5004304",
-  "ultimaAtualizacao": "2026-12-17T10:40:00",
+  "ultimaAtualizacao": "2026-12-18T00:41:26",
   "sistema": "Fiorilli SCPI",
-  "fonte": "Portal de transparência da prefeitura (Fiorilli, 181.191.195.90:5656) — Dados Abertos (VersaoJson) — 2026-12-17",
+  "fonte": "Portal de transparência da prefeitura (Fiorilli, 181.191.195.90:5656) — Dados Abertos (VersaoJson) — 2026-12-18",
   "portalOficial": "https://iguatemi.ms.gov.br/",
   "codigoEntidade": "1",
   "entidadeNosRegistros": [
     "PREFEITURA MUNICIPAL DE IGUATEMI"
   ],
   "despesas": {
-    "totalEmpenhado": 67694161.37,
+    "totalEmpenhado": 67642509.17,
     "totalLiquidado": 63858168.93,
     "totalPago": 63025454.11,
-    "empenhos": 1621,
+    "empenhos": 1626,
     "empenhadoPorNaturezaMes": {
       "319003": {
         "01": 152000.0,
@@ -81,7 +81,8 @@
         "08": 104400.0,
         "09": 29400.0,
         "10": 147200.0,
-        "11": 111000.0
+        "11": 111000.0,
+        "12": 7200.0
       },
       "335043": {
         "02": 565000.0,
@@ -138,7 +139,7 @@
         "09": 20650.0,
         "10": 16093.5,
         "11": -70182.0,
-        "12": 7947.96
+        "12": 101097.96
       },
       "339033": {
         "05": 3000.0
@@ -168,7 +169,7 @@
         "09": 411119.15,
         "10": -91821.35,
         "11": 1097976.94,
-        "12": -36601.83
+        "12": -134876.83
       },
       "339040": {
         "01": 447218.73,
@@ -230,7 +231,7 @@
         "09": 497958.83,
         "10": 192844.4,
         "11": 79346.03,
-        "12": 351727.74
+        "12": 298000.54
       },
       "449061": {
         "06": 1850100.0
@@ -250,6 +251,61 @@
       }
     },
     "lista": [
+      {
+        "data": "2026-12-17",
+        "empenho": "839",
+        "natureza": "449052",
+        "fornecedor": "COMERCIAL USUAL LTDA - EPP",
+        "documento": "14.050.075/0001-91",
+        "empenhado": -30127.2,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "REF- EQUIPAMENTOS COZINHA INDUSTRIAL CONTRATO 0396 PROCESSO 0104/26 ."
+      },
+      {
+        "data": "2026-12-17",
+        "empenho": "838",
+        "natureza": "449052",
+        "fornecedor": "COMERCIAL USUAL LTDA - EPP",
+        "documento": "14.050.075/0001-91",
+        "empenhado": -23600.0,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "REF- AQUISIÇÃO EQUIPAMENTO COZINHA INDUSTRIAL CONTRATO 0396 PROCESSO 0104/26 ."
+      },
+      {
+        "data": "2026-12-17",
+        "empenho": "1462",
+        "natureza": "335041",
+        "fornecedor": "LOJA MACONICA SILO VARGAS BATISTA 17",
+        "documento": "15.513.799/0001-97",
+        "empenhado": 7200.0,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "REF- FOMENTO 058/2026 ."
+      },
+      {
+        "data": "2026-12-17",
+        "empenho": "1461",
+        "natureza": "339032",
+        "fornecedor": "ARENA ESPORTES LTDA",
+        "documento": "48.348.052/0001-80",
+        "empenhado": 93150.0,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "REF- BRINQUEDOS PARA DISTRIBUIÇÃO GRATUITA NATAL FELIZ 2026 ."
+      },
+      {
+        "data": "2026-12-17",
+        "empenho": "1346",
+        "natureza": "339039",
+        "fornecedor": "GUIMARAES BARBOSA",
+        "documento": "10.437.368/0001-75",
+        "empenhado": -98275.0,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "REF- ITENS PARA FESTIVIDADES CONTRATO 0735 PROCESSO 062/26 ."
+      },
       {
         "data": "2026-12-16",
         "empenho": "908",
@@ -991,8 +1047,8 @@
         "data": "2026-12-09",
         "empenho": "1421",
         "natureza": "339014",
-        "fornecedor": "[servidor]",
-        "documento": null,
+        "fornecedor": "DELSIO ADELFO SOVERNIGO",
+        "documento": "810.XXX.XXX-68",
         "empenhado": 1478.65,
         "liquidado": 1478.65,
         "pago": 1478.65,
@@ -1552,8 +1608,8 @@
         "data": "2026-12-01",
         "empenho": "1370",
         "natureza": "339014",
-        "fornecedor": "[servidor]",
-        "documento": null,
+        "fornecedor": "DIOGO POMBALINO ARCOVERDE",
+        "documento": "023.XXX.XXX-16",
         "empenhado": 1478.65,
         "liquidado": 1478.65,
         "pago": 1478.65,
@@ -1618,8 +1674,8 @@
         "data": "2026-12-01",
         "empenho": "1364",
         "natureza": "339014",
-        "fornecedor": "[servidor]",
-        "documento": null,
+        "fornecedor": "ROSANGELA SOCOVOSKI FERRAGEM",
+        "documento": "001.XXX.XXX-14",
         "empenhado": 887.19,
         "liquidado": 887.19,
         "pago": 887.19,
@@ -2443,8 +2499,8 @@
         "data": "2026-11-23",
         "empenho": "1322",
         "natureza": "339014",
-        "fornecedor": "[servidor]",
-        "documento": null,
+        "fornecedor": "JONAS FERREIRA DOS SANTOS",
+        "documento": "033.XXX.XXX-96",
         "empenhado": 887.19,
         "liquidado": 887.19,
         "pago": 887.19,
@@ -2465,8 +2521,8 @@
         "data": "2026-11-23",
         "empenho": "1320",
         "natureza": "339014",
-        "fornecedor": "[servidor]",
-        "documento": null,
+        "fornecedor": "JONAS FERREIRA DOS SANTOS",
+        "documento": "033.XXX.XXX-96",
         "empenhado": 1478.65,
         "liquidado": 1478.65,
         "pago": 1478.65,
@@ -2729,8 +2785,8 @@
         "data": "2026-11-16",
         "empenho": "1299",
         "natureza": "339014",
-        "fornecedor": "[servidor]",
-        "documento": null,
+        "fornecedor": "DIOGO POMBALINO ARCOVERDE",
+        "documento": "023.XXX.XXX-16",
         "empenhado": 2039.62,
         "liquidado": 2039.62,
         "pago": 2039.62,
@@ -5050,8 +5106,8 @@
         "data": "2026-09-30",
         "empenho": "1105",
         "natureza": "339014",
-        "fornecedor": "[servidor]",
-        "documento": null,
+        "fornecedor": "DELSIO ADELFO SOVERNIGO",
+        "documento": "810.XXX.XXX-68",
         "empenhado": 873.64,
         "liquidado": 873.64,
         "pago": 873.64,
@@ -7613,8 +7669,8 @@
         "data": "2026-07-24",
         "empenho": "883",
         "natureza": "339014",
-        "fornecedor": "[servidor]",
-        "documento": null,
+        "fornecedor": "DELSIO ADELFO SOVERNIGO",
+        "documento": "810.XXX.XXX-68",
         "empenhado": 2309.6,
         "liquidado": 2309.6,
         "pago": 2309.6,
@@ -8669,8 +8725,8 @@
         "data": "2026-07-02",
         "empenho": "791",
         "natureza": "339014",
-        "fornecedor": "[servidor]",
-        "documento": null,
+        "fornecedor": "DIOGO POMBALINO ARCOVERDE",
+        "documento": "023.XXX.XXX-16",
         "empenhado": 1393.63,
         "liquidado": 1393.63,
         "pago": 1393.63,
@@ -9516,8 +9572,8 @@
         "data": "2026-06-03",
         "empenho": "724",
         "natureza": "339014",
-        "fornecedor": "[servidor]",
-        "documento": null,
+        "fornecedor": "SANDRA APARECIDA POMBALINO ARCOVERDE",
+        "documento": "120.XXX.XXX-51",
         "empenhado": 1393.63,
         "liquidado": 1393.63,
         "pago": 1393.63,
@@ -9527,8 +9583,8 @@
         "data": "2026-06-03",
         "empenho": "723",
         "natureza": "339014",
-        "fornecedor": "[servidor]",
-        "documento": null,
+        "fornecedor": "DELSIO ADELFO SOVERNIGO",
+        "documento": "810.XXX.XXX-68",
         "empenhado": 1393.63,
         "liquidado": 1393.63,
         "pago": 1393.63,
@@ -11287,8 +11343,8 @@
         "data": "2026-05-11",
         "empenho": "579",
         "natureza": "339014",
-        "fornecedor": "[servidor]",
-        "documento": null,
+        "fornecedor": "JONAS FERREIRA DOS SANTOS",
+        "documento": "033.XXX.XXX-96",
         "empenhado": 836.18,
         "liquidado": 836.18,
         "pago": 836.18,
@@ -11903,8 +11959,8 @@
         "data": "2026-04-24",
         "empenho": "524",
         "natureza": "339014",
-        "fornecedor": "[servidor]",
-        "documento": null,
+        "fornecedor": "DELSIO ADELFO SOVERNIGO",
+        "documento": "810.XXX.XXX-68",
         "empenhado": 4180.86,
         "liquidado": 4180.86,
         "pago": 4180.86,
@@ -12167,8 +12223,8 @@
         "data": "2026-04-17",
         "empenho": "500",
         "natureza": "339014",
-        "fornecedor": "[servidor]",
-        "documento": null,
+        "fornecedor": "DIOGO POMBALINO ARCOVERDE",
+        "documento": "023.XXX.XXX-16",
         "empenhado": 4598.93,
         "liquidado": 4598.93,
         "pago": 4598.93,
@@ -13718,8 +13774,8 @@
         "data": "2026-04-01",
         "empenho": "367",
         "natureza": "339014",
-        "fornecedor": "[servidor]",
-        "documento": null,
+        "fornecedor": "ROSANGELA SOCOVOSKI FERRAGEM",
+        "documento": "001.XXX.XXX-14",
         "empenhado": 3481.15,
         "liquidado": 3481.15,
         "pago": 3481.15,
@@ -14092,8 +14148,8 @@
         "data": "2026-03-23",
         "empenho": "347",
         "natureza": "339014",
-        "fornecedor": "[servidor]",
-        "documento": null,
+        "fornecedor": "DIOGO POMBALINO ARCOVERDE",
+        "documento": "023.XXX.XXX-16",
         "empenhado": 1390.73,
         "liquidado": 1390.73,
         "pago": 1390.73,
@@ -14191,8 +14247,8 @@
         "data": "2026-03-19",
         "empenho": "339",
         "natureza": "339014",
-        "fornecedor": "[servidor]",
-        "documento": null,
+        "fornecedor": "DELSIO ADELFO SOVERNIGO",
+        "documento": "810.XXX.XXX-68",
         "empenhado": 2986.33,
         "liquidado": 2986.33,
         "pago": 2986.33,
@@ -14790,7 +14846,7 @@
         "empenhado": 3300.0,
         "liquidado": 3300.0,
         "pago": 3300.0,
-        "descricao": "REF. PASSAGENS AÉREAS PARA PARTICIPANTE DA CERIMÔNIA DE CONDECORAÇÃO DA 2ª EDIÇÃO DO SELO NACIONAL COMPROMISSO COM A ALFABETIZAÇÃO : [pessoa].\r\nSAÍDA:  DIA 23/03/2026 DE CAMPO GRAN"
+        "descricao": "REF. PASSAGENS AÉREAS PARA PARTICIPANTE DA CERIMÔNIA DE CONDECORAÇÃO DA 2ª EDIÇÃO DO SELO NACIONAL COMPROMISSO COM A ALFABETIZAÇÃO : ROSANGELA SOCOVOSKI FERRAGEM.\r\nSAÍDA:  DIA 23/03/2026 DE CAMPO GRAN"
       },
       {
         "data": "2026-03-05",
@@ -15225,8 +15281,8 @@
         "data": "2026-02-13",
         "empenho": "252",
         "natureza": "339014",
-        "fornecedor": "[servidor]",
-        "documento": null,
+        "fornecedor": "DELSIO ADELFO SOVERNIGO",
+        "documento": "810.XXX.XXX-68",
         "empenhado": 834.44,
         "liquidado": 834.44,
         "pago": 834.44,
@@ -15544,8 +15600,8 @@
         "data": "2026-02-06",
         "empenho": "223",
         "natureza": "339014",
-        "fornecedor": "[servidor]",
-        "documento": null,
+        "fornecedor": "DELSIO ADELFO SOVERNIGO",
+        "documento": "810.XXX.XXX-68",
         "empenhado": 1112.58,
         "liquidado": 1112.58,
         "pago": 1112.58,
@@ -16061,8 +16117,8 @@
         "data": "2026-01-30",
         "empenho": "181",
         "natureza": "339014",
-        "fornecedor": "[servidor]",
-        "documento": null,
+        "fornecedor": "DELSIO ADELFO SOVERNIGO",
+        "documento": "810.XXX.XXX-68",
         "empenhado": 833.49,
         "liquidado": 833.49,
         "pago": 833.49,
@@ -16325,8 +16381,8 @@
         "data": "2026-01-28",
         "empenho": "158",
         "natureza": "339014",
-        "fornecedor": "[servidor]",
-        "documento": null,
+        "fornecedor": "ROSANGELA SOCOVOSKI FERRAGEM",
+        "documento": "001.XXX.XXX-14",
         "empenhado": 1389.15,
         "liquidado": 1389.15,
         "pago": 1389.15,
@@ -21101,8 +21157,88 @@
     "mesesSemPublicacao": [
       "12"
     ],
-    "prefeitoVice": {
-      "11": [
+    "primeiroEscalao": {
+      "01": [
+        {
+          "nome": "CECILIA WELTER LEDESMA",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "ASSISTENCIA SOCIAL",
+          "proventos": 9000.0,
+          "descontos": 2282.62,
+          "liquido": 6717.38,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "CLOVIS GOMES DOS SANTOS",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 9806.14,
+          "descontos": 2586.38,
+          "liquido": 7219.76,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "CRISTYANO DE MATTOS",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 9000.0,
+          "descontos": 2282.62,
+          "liquido": 6717.38,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "DELSIO ADELFO SOVERNIGO",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 10536.19,
+          "descontos": 2803.02,
+          "liquido": 7733.17,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "DIOGO POMBALINO ARCOVERDE",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 9000.0,
+          "descontos": 2282.62,
+          "liquido": 6717.38,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "EDSON BARBOSA DE SOUZA",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 9000.0,
+          "descontos": 3728.79,
+          "liquido": 5271.21,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "JANSSEN PORTELA GALHARDO",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "PRONTO ATENDIMENTO MUNICIPAL",
+          "proventos": 9000.0,
+          "descontos": 5308.31,
+          "liquido": 3691.69,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "JONAS FERREIRA DOS SANTOS",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 10583.52,
+          "descontos": 4105.49,
+          "liquido": 6478.03,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
         {
           "nome": "LIDIO LEDESMA",
           "cargo": "PREFEITO",
@@ -21117,16 +21253,114 @@
           "nome": "PATRICIA DERENUSSON NELLI MARGATTO NUNES",
           "cargo": "VICE-PREFEITO",
           "orgao": "PAÇO MUNICIPAL",
-          "proventos": 21066.67,
-          "descontos": 6554.98,
-          "liquido": 14511.69,
+          "proventos": 15800.0,
+          "descontos": 5106.64,
+          "liquido": 10693.36,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "ROSANGELA SOCOVOSKI FERRAGEM",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "SECRETARIA MUNICIPAL DE EDUCAÇÃO",
+          "proventos": 9331.54,
+          "descontos": 2488.45,
+          "liquido": 6843.09,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "SANDRA APARECIDA POMBALINO ARCOVERDE",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 9000.0,
+          "descontos": 2282.62,
+          "liquido": 6717.38,
           "linkFonte": null,
           "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
         }
-      ]
-    },
-    "primeiroEscalao": {
-      "11": [
+      ],
+      "02": [
+        {
+          "nome": "CECILIA WELTER LEDESMA",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "ASSISTENCIA SOCIAL",
+          "proventos": 9000.0,
+          "descontos": 2282.62,
+          "liquido": 6717.38,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "CLOVIS GOMES DOS SANTOS",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 9806.14,
+          "descontos": 2586.38,
+          "liquido": 7219.76,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "CRISTYANO DE MATTOS",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 9000.0,
+          "descontos": 2282.62,
+          "liquido": 6717.38,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "DELSIO ADELFO SOVERNIGO",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 10536.19,
+          "descontos": 2678.02,
+          "liquido": 7858.17,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "DIOGO POMBALINO ARCOVERDE",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 9000.0,
+          "descontos": 2282.62,
+          "liquido": 6717.38,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "EDSON BARBOSA DE SOUZA",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 9000.0,
+          "descontos": 2282.62,
+          "liquido": 6717.38,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "JANSSEN PORTELA GALHARDO",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "PRONTO ATENDIMENTO MUNICIPAL",
+          "proventos": 9000.0,
+          "descontos": 5308.31,
+          "liquido": 3691.69,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "JONAS FERREIRA DOS SANTOS",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 10583.52,
+          "descontos": 4105.49,
+          "liquido": 6478.03,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
         {
           "nome": "LIDIO LEDESMA",
           "cargo": "PREFEITO",
@@ -21141,12 +21375,1010 @@
           "nome": "PATRICIA DERENUSSON NELLI MARGATTO NUNES",
           "cargo": "VICE-PREFEITO",
           "orgao": "PAÇO MUNICIPAL",
-          "proventos": 21066.67,
-          "descontos": 6554.98,
-          "liquido": 14511.69,
+          "proventos": 15800.0,
+          "descontos": 5106.64,
+          "liquido": 10693.36,
           "linkFonte": null,
           "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
         },
+        {
+          "nome": "ROSANGELA SOCOVOSKI FERRAGEM",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "SECRETARIA MUNICIPAL DE EDUCAÇÃO",
+          "proventos": 9331.54,
+          "descontos": 2488.45,
+          "liquido": 6843.09,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "SANDRA APARECIDA POMBALINO ARCOVERDE",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 9000.0,
+          "descontos": 2282.62,
+          "liquido": 6717.38,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        }
+      ],
+      "03": [
+        {
+          "nome": "CECILIA WELTER LEDESMA",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "ASSISTENCIA SOCIAL",
+          "proventos": 9000.0,
+          "descontos": 2282.62,
+          "liquido": 6717.38,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "CLOVIS GOMES DOS SANTOS",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 10016.6,
+          "descontos": 2644.26,
+          "liquido": 7372.34,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "CRISTYANO DE MATTOS",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 9000.0,
+          "descontos": 2282.62,
+          "liquido": 6717.38,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "DELSIO ADELFO SOVERNIGO",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 10643.73,
+          "descontos": 2707.59,
+          "liquido": 7936.14,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "DIOGO POMBALINO ARCOVERDE",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 9000.0,
+          "descontos": 2282.62,
+          "liquido": 6717.38,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "EDSON BARBOSA DE SOUZA",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 9000.0,
+          "descontos": 2282.62,
+          "liquido": 6717.38,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "JANSSEN PORTELA GALHARDO",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "PRONTO ATENDIMENTO MUNICIPAL",
+          "proventos": 9000.0,
+          "descontos": 5308.31,
+          "liquido": 3691.69,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "JONAS FERREIRA DOS SANTOS",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 10694.36,
+          "descontos": 4135.97,
+          "liquido": 6558.39,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "LIDIO LEDESMA",
+          "cargo": "PREFEITO",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 25400.0,
+          "descontos": 6792.62,
+          "liquido": 18607.38,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "PATRICIA DERENUSSON NELLI MARGATTO NUNES",
+          "cargo": "VICE-PREFEITO",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 15800.0,
+          "descontos": 5106.64,
+          "liquido": 10693.36,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "ROSANGELA SOCOVOSKI FERRAGEM",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "SECRETARIA MUNICIPAL DE EDUCAÇÃO",
+          "proventos": 9331.54,
+          "descontos": 2613.45,
+          "liquido": 6718.09,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "SANDRA APARECIDA POMBALINO ARCOVERDE",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 9000.0,
+          "descontos": 2282.62,
+          "liquido": 6717.38,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        }
+      ],
+      "04": [
+        {
+          "nome": "CECILIA WELTER LEDESMA",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "ASSISTENCIA SOCIAL",
+          "proventos": 9000.0,
+          "descontos": 2282.62,
+          "liquido": 6717.38,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "CLOVIS GOMES DOS SANTOS",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 10016.6,
+          "descontos": 2644.26,
+          "liquido": 7372.34,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "CRISTYANO DE MATTOS",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 9000.0,
+          "descontos": 2282.62,
+          "liquido": 6717.38,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "DELSIO ADELFO SOVERNIGO",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 10643.73,
+          "descontos": 2707.59,
+          "liquido": 7936.14,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "DIOGO POMBALINO ARCOVERDE",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 9000.0,
+          "descontos": 2282.62,
+          "liquido": 6717.38,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "EDSON BARBOSA DE SOUZA",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 9000.0,
+          "descontos": 2282.62,
+          "liquido": 6717.38,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "JANSSEN PORTELA GALHARDO",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "PRONTO ATENDIMENTO MUNICIPAL",
+          "proventos": 9000.0,
+          "descontos": 5308.31,
+          "liquido": 3691.69,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "JONAS FERREIRA DOS SANTOS",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 10694.36,
+          "descontos": 4135.97,
+          "liquido": 6558.39,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "LIDIO LEDESMA",
+          "cargo": "PREFEITO",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 25400.0,
+          "descontos": 6792.62,
+          "liquido": 18607.38,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "PATRICIA DERENUSSON NELLI MARGATTO NUNES",
+          "cargo": "VICE-PREFEITO",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 15800.0,
+          "descontos": 5106.64,
+          "liquido": 10693.36,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "ROSANGELA SOCOVOSKI FERRAGEM",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "SECRETARIA MUNICIPAL DE EDUCAÇÃO",
+          "proventos": 9538.72,
+          "descontos": 2545.43,
+          "liquido": 6993.29,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "SANDRA APARECIDA POMBALINO ARCOVERDE",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 9000.0,
+          "descontos": 2282.62,
+          "liquido": 6717.38,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        }
+      ],
+      "05": [
+        {
+          "nome": "CECILIA WELTER LEDESMA",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "ASSISTENCIA SOCIAL",
+          "proventos": 9000.0,
+          "descontos": 2282.62,
+          "liquido": 6717.38,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "CLOVIS GOMES DOS SANTOS",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 10016.6,
+          "descontos": 2644.26,
+          "liquido": 7372.34,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "CRISTYANO DE MATTOS",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 9000.0,
+          "descontos": 2282.62,
+          "liquido": 6717.38,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "DELSIO ADELFO SOVERNIGO",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 10643.73,
+          "descontos": 2707.59,
+          "liquido": 7936.14,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "DIOGO POMBALINO ARCOVERDE",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 9000.0,
+          "descontos": 2282.62,
+          "liquido": 6717.38,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "EDSON BARBOSA DE SOUZA",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 9000.0,
+          "descontos": 2282.62,
+          "liquido": 6717.38,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "JANSSEN PORTELA GALHARDO",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "PRONTO ATENDIMENTO MUNICIPAL",
+          "proventos": 9000.0,
+          "descontos": 5308.31,
+          "liquido": 3691.69,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "JONAS FERREIRA DOS SANTOS",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 11541.54,
+          "descontos": 4368.94,
+          "liquido": 7172.6,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "LIDIO LEDESMA",
+          "cargo": "PREFEITO",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 25400.0,
+          "descontos": 6792.62,
+          "liquido": 18607.38,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "PATRICIA DERENUSSON NELLI MARGATTO NUNES",
+          "cargo": "VICE-PREFEITO",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 15800.0,
+          "descontos": 5106.64,
+          "liquido": 10693.36,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "ROSANGELA SOCOVOSKI FERRAGEM",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "SECRETARIA MUNICIPAL DE EDUCAÇÃO",
+          "proventos": 9538.72,
+          "descontos": 2545.43,
+          "liquido": 6993.29,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "SANDRA APARECIDA POMBALINO ARCOVERDE",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 9000.0,
+          "descontos": 2282.62,
+          "liquido": 6717.38,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        }
+      ],
+      "06": [
+        {
+          "nome": "CECILIA WELTER LEDESMA",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "ASSISTENCIA SOCIAL",
+          "proventos": 9000.0,
+          "descontos": 2282.62,
+          "liquido": 6717.38,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "CLOVIS GOMES DOS SANTOS",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 10016.6,
+          "descontos": 2644.26,
+          "liquido": 7372.34,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "CRISTYANO DE MATTOS",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 11250.0,
+          "descontos": 2901.37,
+          "liquido": 8348.63,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "DELSIO ADELFO SOVERNIGO",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 10643.73,
+          "descontos": 2707.59,
+          "liquido": 7936.14,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "DIOGO POMBALINO ARCOVERDE",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 11250.0,
+          "descontos": 2901.37,
+          "liquido": 8348.63,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "EDSON BARBOSA DE SOUZA",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 9000.0,
+          "descontos": 2282.62,
+          "liquido": 6717.38,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "JANSSEN PORTELA GALHARDO",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "PRONTO ATENDIMENTO MUNICIPAL",
+          "proventos": 9000.0,
+          "descontos": 5308.31,
+          "liquido": 3691.69,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "JONAS FERREIRA DOS SANTOS",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 11541.54,
+          "descontos": 4368.94,
+          "liquido": 7172.6,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "LIDIO LEDESMA",
+          "cargo": "PREFEITO",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 25400.0,
+          "descontos": 6792.62,
+          "liquido": 18607.38,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "PATRICIA DERENUSSON NELLI MARGATTO NUNES",
+          "cargo": "VICE-PREFEITO",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 15800.0,
+          "descontos": 5106.64,
+          "liquido": 10693.36,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "ROSANGELA SOCOVOSKI FERRAGEM",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "SECRETARIA MUNICIPAL DE EDUCAÇÃO",
+          "proventos": 9538.72,
+          "descontos": 2590.73,
+          "liquido": 6947.99,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "SANDRA APARECIDA POMBALINO ARCOVERDE",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 13500.0,
+          "descontos": 3520.12,
+          "liquido": 9979.88,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        }
+      ],
+      "07": [
+        {
+          "nome": "CECILIA WELTER LEDESMA",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "ASSISTENCIA SOCIAL",
+          "proventos": 9000.0,
+          "descontos": 2282.62,
+          "liquido": 6717.38,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "CLOVIS GOMES DOS SANTOS",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 10016.6,
+          "descontos": 2644.26,
+          "liquido": 7372.34,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "CRISTYANO DE MATTOS",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 9000.0,
+          "descontos": 2282.62,
+          "liquido": 6717.38,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "DELSIO ADELFO SOVERNIGO",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 10643.73,
+          "descontos": 2707.59,
+          "liquido": 7936.14,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "DIOGO POMBALINO ARCOVERDE",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 9000.0,
+          "descontos": 2282.62,
+          "liquido": 6717.38,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "EDSON BARBOSA DE SOUZA",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 9000.0,
+          "descontos": 2282.62,
+          "liquido": 6717.38,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "JANSSEN PORTELA GALHARDO",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "PRONTO ATENDIMENTO MUNICIPAL",
+          "proventos": 9000.0,
+          "descontos": 5308.31,
+          "liquido": 3691.69,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "JONAS FERREIRA DOS SANTOS",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 11541.54,
+          "descontos": 4368.94,
+          "liquido": 7172.6,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "LIDIO LEDESMA",
+          "cargo": "PREFEITO",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 25400.0,
+          "descontos": 6792.62,
+          "liquido": 18607.38,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "PATRICIA DERENUSSON NELLI MARGATTO NUNES",
+          "cargo": "VICE-PREFEITO",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 15800.0,
+          "descontos": 5106.64,
+          "liquido": 10693.36,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "ROSANGELA SOCOVOSKI FERRAGEM",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "SECRETARIA MUNICIPAL DE EDUCAÇÃO",
+          "proventos": 9538.72,
+          "descontos": 2590.73,
+          "liquido": 6947.99,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "SANDRA APARECIDA POMBALINO ARCOVERDE",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 9000.0,
+          "descontos": 2282.62,
+          "liquido": 6717.38,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        }
+      ],
+      "08": [
+        {
+          "nome": "CECILIA WELTER LEDESMA",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "ASSISTENCIA SOCIAL",
+          "proventos": 9000.0,
+          "descontos": 2282.62,
+          "liquido": 6717.38,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "CLOVIS GOMES DOS SANTOS",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 10016.6,
+          "descontos": 2644.26,
+          "liquido": 7372.34,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "CRISTYANO DE MATTOS",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 9000.0,
+          "descontos": 2432.52,
+          "liquido": 6567.48,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "DELSIO ADELFO SOVERNIGO",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 10643.73,
+          "descontos": 2707.59,
+          "liquido": 7936.14,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "DIOGO POMBALINO ARCOVERDE",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 9000.0,
+          "descontos": 2282.62,
+          "liquido": 6717.38,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "EDSON BARBOSA DE SOUZA",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 9000.0,
+          "descontos": 2282.62,
+          "liquido": 6717.38,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "JANSSEN PORTELA GALHARDO",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "PRONTO ATENDIMENTO MUNICIPAL",
+          "proventos": 9000.0,
+          "descontos": 5308.31,
+          "liquido": 3691.69,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "JONAS FERREIRA DOS SANTOS",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 11541.54,
+          "descontos": 4355.72,
+          "liquido": 7185.82,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "LIDIO LEDESMA",
+          "cargo": "PREFEITO",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 25400.0,
+          "descontos": 6792.62,
+          "liquido": 18607.38,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "PATRICIA DERENUSSON NELLI MARGATTO NUNES",
+          "cargo": "VICE-PREFEITO",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 15800.0,
+          "descontos": 5106.64,
+          "liquido": 10693.36,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "ROSANGELA SOCOVOSKI FERRAGEM",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "SECRETARIA MUNICIPAL DE EDUCAÇÃO",
+          "proventos": 9538.72,
+          "descontos": 2740.63,
+          "liquido": 6798.09,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "SANDRA APARECIDA POMBALINO ARCOVERDE",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 9000.0,
+          "descontos": 2282.62,
+          "liquido": 6717.38,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        }
+      ],
+      "09": [
+        {
+          "nome": "CECILIA WELTER LEDESMA",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "ASSISTENCIA SOCIAL",
+          "proventos": 9000.0,
+          "descontos": 2282.62,
+          "liquido": 6717.38,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "CLOVIS GOMES DOS SANTOS",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 10016.6,
+          "descontos": 2645.34,
+          "liquido": 7371.26,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "CRISTYANO DE MATTOS",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 9000.0,
+          "descontos": 2432.52,
+          "liquido": 6567.48,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "DELSIO ADELFO SOVERNIGO",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 10643.73,
+          "descontos": 2708.67,
+          "liquido": 7935.06,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "DIOGO POMBALINO ARCOVERDE",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 9000.0,
+          "descontos": 2432.52,
+          "liquido": 6567.48,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "EDSON BARBOSA DE SOUZA",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 9000.0,
+          "descontos": 2282.62,
+          "liquido": 6717.38,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "JANSSEN PORTELA GALHARDO",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "PRONTO ATENDIMENTO MUNICIPAL",
+          "proventos": 9000.0,
+          "descontos": 5308.31,
+          "liquido": 3691.69,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "JONAS FERREIRA DOS SANTOS",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 11541.54,
+          "descontos": 4356.8,
+          "liquido": 7184.74,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "LIDIO LEDESMA",
+          "cargo": "PREFEITO",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 25400.0,
+          "descontos": 6792.62,
+          "liquido": 18607.38,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "PATRICIA DERENUSSON NELLI MARGATTO NUNES",
+          "cargo": "VICE-PREFEITO",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 15800.0,
+          "descontos": 5106.64,
+          "liquido": 10693.36,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "ROSANGELA SOCOVOSKI FERRAGEM",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "SECRETARIA MUNICIPAL DE EDUCAÇÃO",
+          "proventos": 9538.72,
+          "descontos": 2741.71,
+          "liquido": 6797.01,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "SANDRA APARECIDA POMBALINO ARCOVERDE",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 9000.0,
+          "descontos": 2282.62,
+          "liquido": 6717.38,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        }
+      ],
+      "10": [
+        {
+          "nome": "CECILIA WELTER LEDESMA",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "ASSISTENCIA SOCIAL",
+          "proventos": 10500.0,
+          "descontos": 2695.12,
+          "liquido": 7804.88,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "CLOVIS GOMES DOS SANTOS",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 10016.6,
+          "descontos": 2645.34,
+          "liquido": 7371.26,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "CRISTYANO DE MATTOS",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 9000.0,
+          "descontos": 2432.52,
+          "liquido": 6567.48,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "DELSIO ADELFO SOVERNIGO",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 10643.73,
+          "descontos": 2708.67,
+          "liquido": 7935.06,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "DIOGO POMBALINO ARCOVERDE",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 9000.0,
+          "descontos": 2432.52,
+          "liquido": 6567.48,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "EDSON BARBOSA DE SOUZA",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 27075.0,
+          "descontos": 5998.84,
+          "liquido": 21076.16,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "JANSSEN PORTELA GALHARDO",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "PRONTO ATENDIMENTO MUNICIPAL",
+          "proventos": 9000.0,
+          "descontos": 5525.81,
+          "liquido": 3474.19,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "JONAS FERREIRA DOS SANTOS",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 11541.54,
+          "descontos": 4356.8,
+          "liquido": 7184.74,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "LIDIO LEDESMA",
+          "cargo": "PREFEITO",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 25400.0,
+          "descontos": 6792.62,
+          "liquido": 18607.38,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "PATRICIA DERENUSSON NELLI MARGATTO NUNES",
+          "cargo": "VICE-PREFEITO",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 15800.0,
+          "descontos": 5106.64,
+          "liquido": 10693.36,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "ROSANGELA SOCOVOSKI FERRAGEM",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "SECRETARIA MUNICIPAL DE EDUCAÇÃO",
+          "proventos": 9538.72,
+          "descontos": 2741.71,
+          "liquido": 6797.01,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "SANDRA APARECIDA POMBALINO ARCOVERDE",
+          "cargo": "SECRETÁRIO MUNICIPAL",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 9000.0,
+          "descontos": 2282.62,
+          "liquido": 6717.38,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        }
+      ],
+      "11": [
         {
           "nome": "CECILIA WELTER LEDESMA",
           "cargo": "SECRETÁRIO MUNICIPAL",
@@ -21218,6 +22450,26 @@
           "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
         },
         {
+          "nome": "LIDIO LEDESMA",
+          "cargo": "PREFEITO",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 25400.0,
+          "descontos": 6792.62,
+          "liquido": 18607.38,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "PATRICIA DERENUSSON NELLI MARGATTO NUNES",
+          "cargo": "VICE-PREFEITO",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 21066.67,
+          "descontos": 6554.98,
+          "liquido": 14511.69,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
           "nome": "ROSANGELA SOCOVOSKI FERRAGEM",
           "cargo": "SECRETÁRIO MUNICIPAL",
           "orgao": "SECRETARIA MUNICIPAL DE EDUCAÇÃO",
@@ -21234,6 +22486,250 @@
           "proventos": 9000.0,
           "descontos": 2282.62,
           "liquido": 6717.38,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        }
+      ]
+    },
+    "prefeitoVice": {
+      "01": [
+        {
+          "nome": "LIDIO LEDESMA",
+          "cargo": "PREFEITO",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 25400.0,
+          "descontos": 6792.62,
+          "liquido": 18607.38,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "PATRICIA DERENUSSON NELLI MARGATTO NUNES",
+          "cargo": "VICE-PREFEITO",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 15800.0,
+          "descontos": 5106.64,
+          "liquido": 10693.36,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        }
+      ],
+      "02": [
+        {
+          "nome": "LIDIO LEDESMA",
+          "cargo": "PREFEITO",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 25400.0,
+          "descontos": 6792.62,
+          "liquido": 18607.38,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "PATRICIA DERENUSSON NELLI MARGATTO NUNES",
+          "cargo": "VICE-PREFEITO",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 15800.0,
+          "descontos": 5106.64,
+          "liquido": 10693.36,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        }
+      ],
+      "03": [
+        {
+          "nome": "LIDIO LEDESMA",
+          "cargo": "PREFEITO",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 25400.0,
+          "descontos": 6792.62,
+          "liquido": 18607.38,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "PATRICIA DERENUSSON NELLI MARGATTO NUNES",
+          "cargo": "VICE-PREFEITO",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 15800.0,
+          "descontos": 5106.64,
+          "liquido": 10693.36,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        }
+      ],
+      "04": [
+        {
+          "nome": "LIDIO LEDESMA",
+          "cargo": "PREFEITO",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 25400.0,
+          "descontos": 6792.62,
+          "liquido": 18607.38,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "PATRICIA DERENUSSON NELLI MARGATTO NUNES",
+          "cargo": "VICE-PREFEITO",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 15800.0,
+          "descontos": 5106.64,
+          "liquido": 10693.36,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        }
+      ],
+      "05": [
+        {
+          "nome": "LIDIO LEDESMA",
+          "cargo": "PREFEITO",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 25400.0,
+          "descontos": 6792.62,
+          "liquido": 18607.38,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "PATRICIA DERENUSSON NELLI MARGATTO NUNES",
+          "cargo": "VICE-PREFEITO",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 15800.0,
+          "descontos": 5106.64,
+          "liquido": 10693.36,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        }
+      ],
+      "06": [
+        {
+          "nome": "LIDIO LEDESMA",
+          "cargo": "PREFEITO",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 25400.0,
+          "descontos": 6792.62,
+          "liquido": 18607.38,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "PATRICIA DERENUSSON NELLI MARGATTO NUNES",
+          "cargo": "VICE-PREFEITO",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 15800.0,
+          "descontos": 5106.64,
+          "liquido": 10693.36,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        }
+      ],
+      "07": [
+        {
+          "nome": "LIDIO LEDESMA",
+          "cargo": "PREFEITO",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 25400.0,
+          "descontos": 6792.62,
+          "liquido": 18607.38,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "PATRICIA DERENUSSON NELLI MARGATTO NUNES",
+          "cargo": "VICE-PREFEITO",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 15800.0,
+          "descontos": 5106.64,
+          "liquido": 10693.36,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        }
+      ],
+      "08": [
+        {
+          "nome": "LIDIO LEDESMA",
+          "cargo": "PREFEITO",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 25400.0,
+          "descontos": 6792.62,
+          "liquido": 18607.38,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "PATRICIA DERENUSSON NELLI MARGATTO NUNES",
+          "cargo": "VICE-PREFEITO",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 15800.0,
+          "descontos": 5106.64,
+          "liquido": 10693.36,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        }
+      ],
+      "09": [
+        {
+          "nome": "LIDIO LEDESMA",
+          "cargo": "PREFEITO",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 25400.0,
+          "descontos": 6792.62,
+          "liquido": 18607.38,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "PATRICIA DERENUSSON NELLI MARGATTO NUNES",
+          "cargo": "VICE-PREFEITO",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 15800.0,
+          "descontos": 5106.64,
+          "liquido": 10693.36,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        }
+      ],
+      "10": [
+        {
+          "nome": "LIDIO LEDESMA",
+          "cargo": "PREFEITO",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 25400.0,
+          "descontos": 6792.62,
+          "liquido": 18607.38,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "PATRICIA DERENUSSON NELLI MARGATTO NUNES",
+          "cargo": "VICE-PREFEITO",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 15800.0,
+          "descontos": 5106.64,
+          "liquido": 10693.36,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        }
+      ],
+      "11": [
+        {
+          "nome": "LIDIO LEDESMA",
+          "cargo": "PREFEITO",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 25400.0,
+          "descontos": 6792.62,
+          "liquido": 18607.38,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "PATRICIA DERENUSSON NELLI MARGATTO NUNES",
+          "cargo": "VICE-PREFEITO",
+          "orgao": "PAÇO MUNICIPAL",
+          "proventos": 21066.67,
+          "descontos": 6554.98,
+          "liquido": 14511.69,
           "linkFonte": null,
           "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
         }
@@ -21290,7 +22786,7 @@
     },
     "4": {
       "nome": "FUNDO MUNICIPAL DE SAUDE",
-      "empenhos": 1395,
+      "empenhos": 1427,
       "empenhadoPorNaturezaMes": {
         "319004": {
           "01": 1594290.3,
@@ -21363,7 +22859,7 @@
           "09": 418855.48,
           "10": 111230.11,
           "11": 521511.15,
-          "12": 44435.35
+          "12": 75309.07
         },
         "339032": {
           "03": 357681.99,
@@ -21374,7 +22870,7 @@
           "08": 28920.0,
           "09": 105655.6,
           "10": 18680.7,
-          "12": 1457.0
+          "12": -7332.57
         },
         "339033": {
           "09": 25000.0
@@ -21397,7 +22893,7 @@
           "09": 467436.48,
           "10": 185774.29,
           "11": 211483.28,
-          "12": -95425.65
+          "12": -118766.47
         },
         "339040": {
           "01": 112704.84,
@@ -21439,7 +22935,7 @@
     },
     "5": {
       "nome": "FUNDO MUNICIPAL DE ASSISTENCIA SOCIAL",
-      "empenhos": 801,
+      "empenhos": 816,
       "empenhadoPorNaturezaMes": {
         "319004": {
           "01": 565346.38,
@@ -21507,7 +23003,7 @@
           "08": 10503.42,
           "09": 47723.53,
           "11": 33925.09,
-          "12": -7569.12
+          "12": -7835.15
         },
         "339032": {
           "01": 137300.0,
@@ -21534,7 +23030,7 @@
           "09": 34801.12,
           "10": 10130.0,
           "11": 243239.98,
-          "12": 4082.78
+          "12": 2567.78
         },
         "339040": {
           "01": 13070.84,
@@ -21560,7 +23056,7 @@
           "09": 24001.92,
           "10": 8751.12,
           "11": -28384.85,
-          "12": 6068.88
+          "12": 6818.88
         },
         "339092": {
           "01": 4763.34,

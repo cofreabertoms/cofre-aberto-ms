@@ -1,19 +1,19 @@
 {
   "cidade": "Chapadão do Sul",
   "ibge": "5002951",
-  "ultimaAtualizacao": "2026-12-17T10:37:35",
+  "ultimaAtualizacao": "2026-12-18T00:39:11",
   "sistema": "Fiorilli SCPI",
-  "fonte": "Portal de transparência da prefeitura (Fiorilli, pmchapadao.rcmsuporte.com.br:8079) — Dados Abertos (VersaoJson) — 2026-12-17",
+  "fonte": "Portal de transparência da prefeitura (Fiorilli, pmchapadao.rcmsuporte.com.br:8079) — Dados Abertos (VersaoJson) — 2026-12-18",
   "portalOficial": "https://www.chapadaodosul.ms.gov.br/",
   "codigoEntidade": "2",
   "entidadeNosRegistros": [
     "MUNICIPIO DE CHAPADAO DO SUL"
   ],
   "despesas": {
-    "totalEmpenhado": 177861424.33,
-    "totalLiquidado": 154615482.76,
-    "totalPago": 148595510.85,
-    "empenhos": 4091,
+    "totalEmpenhado": 178054572.25,
+    "totalLiquidado": 154846680.35,
+    "totalPago": 151503161.71,
+    "empenhos": 4109,
     "empenhadoPorNaturezaMes": {
       "319004": {
         "01": 7867258.08,
@@ -82,14 +82,15 @@
         "07": -65.3,
         "10": 17412.93,
         "11": 286.08,
-        "12": 349615.37
+        "12": 366835.88
       },
       "319113": {
         "02": 4597265.0,
         "08": 100017.57
       },
       "319192": {
-        "08": 41346.98
+        "08": 41346.98,
+        "12": 10071.1
       },
       "329021": {
         "01": 730000.0,
@@ -203,7 +204,7 @@
         "09": 1413840.22,
         "10": 1019270.78,
         "11": -911983.72,
-        "12": -282790.5
+        "12": -309966.15
       },
       "339040": {
         "01": 167778.4,
@@ -276,6 +277,9 @@
       "339139": {
         "01": 2300000.0
       },
+      "339192": {
+        "12": 194645.86
+      },
       "339197": {
         "01": 5924458.4
       },
@@ -308,7 +312,7 @@
         "09": 1001899.06,
         "10": 26185.55,
         "11": 34357.22,
-        "12": 872500.0
+        "12": 870886.1
       },
       "449061": {
         "02": 1084500.0,
@@ -319,6 +323,204 @@
       }
     },
     "lista": [
+      {
+        "data": "2026-12-17",
+        "empenho": "835",
+        "natureza": "339039",
+        "fornecedor": "MARCIANE DE FATIMA FUCILINI",
+        "documento": "15.528.629/0001-86",
+        "empenhado": -702.72,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "REFERENTE ANULAÇÃO DEVIDO AO ENCERRAMENTO DA VIGENCIA DO CONTRATO. PROC. ADM 1DOC. 1.094/2026."
+      },
+      {
+        "data": "2026-12-17",
+        "empenho": "553",
+        "natureza": "319094",
+        "fornecedor": "FUNDACAO UNIVERSIDADE FEDERAL DE MATO GROSSO DO SU",
+        "documento": "15.461.510/0001-33",
+        "empenhado": -2753.41,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "REFERENTE ANULAÇÃO DEVIDO A NÃO EXECUÇÃO DO VALOR."
+      },
+      {
+        "data": "2026-12-17",
+        "empenho": "552",
+        "natureza": "319094",
+        "fornecedor": "FUNDACAO UNIVERSIDADE FEDERAL DE MATO GROSSO DO SU",
+        "documento": "15.461.510/0001-33",
+        "empenhado": -898.84,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "REFERENTE ANULAÇÃO DEVIDO A NÃO EXECUÇÃO DO VALOR."
+      },
+      {
+        "data": "2026-12-17",
+        "empenho": "3461",
+        "natureza": "339192",
+        "fornecedor": "IPMCS - INST. PREV. SOC. SERV. MUN. CHS",
+        "documento": "04.680.541/0001-69",
+        "empenhado": 194645.86,
+        "liquidado": 194645.86,
+        "pago": 0.0,
+        "descricao": "REFERENTE A DESPESA COM TAXA DE ADMINISTRAÇÃO PARA O CUSTEIO DAS DESPESAS DA UNIDADE GESTORA DO RPPS E COM BASE NO ISP - ÍNDICE DE SITUAÇÃO PREVIDENCIÁRIA DO MUNICÍPIO DE CHAPADÃO DO SUL - MS, CONFORM"
+      },
+      {
+        "data": "2026-12-17",
+        "empenho": "3460",
+        "natureza": "319192",
+        "fornecedor": "IPMCS - INST. PREV. SOC. SERV. MUN. CHS",
+        "documento": "04.680.541/0001-69",
+        "empenhado": 3168.16,
+        "liquidado": 3168.16,
+        "pago": 0.0,
+        "descricao": "REFERENTE A GUIA DE RECOLHIMENTO DA CONTRIBUIÇÃO PREVIDENCIÁRIA SOBRE A CORREÇÃO DA PROMOÇAO VERTICAL DO SERVIDOR: [servidor], [servidor] 1% AO MÊS COMPETÊNCIA 01/2021"
+      },
+      {
+        "data": "2026-12-17",
+        "empenho": "3459",
+        "natureza": "319192",
+        "fornecedor": "IPMCS - INST. PREV. SOC. SERV. MUN. CHS",
+        "documento": "04.680.541/0001-69",
+        "empenhado": 2348.31,
+        "liquidado": 2348.31,
+        "pago": 0.0,
+        "descricao": "GUIA DE RECOLHIMENTO DA CONTRIBUIÇÃO PREVIDENCIÁRIA SOBRE A\r\nCORREÇÃO DO ADICIONAL SOBRE O TEMPO DE SERVIÇO DO SERVIDOR: [servidor], PARTE PATRONAL COMPETÊNCIA - 01/2021 a 12/2025. Pro"
+      },
+      {
+        "data": "2026-12-17",
+        "empenho": "3458",
+        "natureza": "319192",
+        "fornecedor": "IPMCS - INST. PREV. SOC. SERV. MUN. CHS",
+        "documento": "04.680.541/0001-69",
+        "empenhado": 2116.82,
+        "liquidado": 2116.82,
+        "pago": 0.0,
+        "descricao": "REFERENTE A GUIA DE RECOLHIMENTO DA CONTRIBUIÇÃO PREVIDENCIÁRIA SOBRE A CORREÇÃO DA PROMOÇAO VERTICAL DO SERVIDOR: [servidor], [servidor] 1% AO MÊS COMPETÊNCIA 07/2023 a 12/2"
+      },
+      {
+        "data": "2026-12-17",
+        "empenho": "3457",
+        "natureza": "319192",
+        "fornecedor": "IPMCS - INST. PREV. SOC. SERV. MUN. CHS",
+        "documento": "04.680.541/0001-69",
+        "empenhado": 2437.81,
+        "liquidado": 2437.81,
+        "pago": 0.0,
+        "descricao": "REFERENTE A GUIA DE RECOLHIMENTO DA CONTRIBUIÇÃO PREVIDENCIÁRIA SOBRE A CORREÇÃO DA PROMOÇAO VERTICAL DO SERVIDOR: [servidor], PARTE PATRONAL COMPETÊNCIA - 07/2023 a 12/2025. Protocolo 5.554"
+      },
+      {
+        "data": "2026-12-17",
+        "empenho": "3456",
+        "natureza": "319004",
+        "fornecedor": "MUNICIPIO DE CHAPADAO DO SUL",
+        "documento": "24.651.200/0001-72",
+        "empenhado": 3072.02,
+        "liquidado": 3072.02,
+        "pago": 3072.02,
+        "descricao": "REFERENTE A FOLHA DE PAGAMENTO DE FECHAMENTO DO 13º SALÁRIO. PM - CONTRATADOS. MEMORANDO 27.662/2026."
+      },
+      {
+        "data": "2026-12-17",
+        "empenho": "3455",
+        "natureza": "319094",
+        "fornecedor": "FUNDACAO UNIVERSIDADE FEDERAL DE MATO GROSSO DO SU",
+        "documento": "15.461.510/0001-33",
+        "empenhado": 16139.42,
+        "liquidado": 16139.42,
+        "pago": 0.0,
+        "descricao": "REFERENTE A DESPESA COM PAGAMENTO DE GUIA GRU PARA REEMBOLSO DE SALÁRIO PAGO PELA UFMS AO SERVIDOR [servidor] - NOVEMBRO/2026. MEMORANDO 3.565/2026."
+      },
+      {
+        "data": "2026-12-17",
+        "empenho": "3454",
+        "natureza": "319094",
+        "fornecedor": "FUNDACAO UNIVERSIDADE FEDERAL DE MATO GROSSO DO SU",
+        "documento": "15.461.510/0001-33",
+        "empenhado": 4733.34,
+        "liquidado": 4733.34,
+        "pago": 0.0,
+        "descricao": "REFERENTE A DESPESA COM PAGAMENTO DE GUIA GRU PARA REEMBOLSO DE SALÁRIO (PATRONAL) PAGO PELA UFMS AO SERVIDOR [servidor] - NOVEMBRO/2026. MEMORANDO 3.565/2026."
+      },
+      {
+        "data": "2026-12-17",
+        "empenho": "3442",
+        "natureza": "319004",
+        "fornecedor": "MUNICIPIO DE CHAPADAO DO SUL",
+        "documento": "24.651.200/0001-72",
+        "empenhado": -3072.02,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "REFERENTE A FOLHA DE PAGAMENTO DE FECHAMENTO DO 13º SALÁRIO. PM - CONTRATADOS. MEMORANDO 27.662/2026."
+      },
+      {
+        "data": "2026-12-17",
+        "empenho": "3374",
+        "natureza": "339039",
+        "fornecedor": "MULTI EXTINTORES LTDA",
+        "documento": "30.605.972/0001-70",
+        "empenhado": -300.0,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "REFERENTE ANULAÇÃO DEVIDO A NÃO REALIZAÇÃO DOS SERVIÇOS PELO O FORNECEDOR. PROC. ADM 1DOC. 5.865/2026."
+      },
+      {
+        "data": "2026-12-17",
+        "empenho": "3188",
+        "natureza": "339039",
+        "fornecedor": "MULTI EXTINTORES LTDA",
+        "documento": "30.605.972/0001-70",
+        "empenhado": -4000.0,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "REFERENTE ANULAÇÃO DEVIDO A NÃO REALIZAÇÃO DOS SERVIÇOS PELO O FORNECEDOR. PROC. ADM 1DOC. 5.158/2026."
+      },
+      {
+        "data": "2026-12-17",
+        "empenho": "3099",
+        "natureza": "449052",
+        "fornecedor": "VERTYS SOLAR LTDA",
+        "documento": "04.116.210/0001-09",
+        "empenhado": -1613.9,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "REFERENTE ANULAÇÃO DEVIDO AO ENCERRAMENTO DO EXERCICIO. PROC. ADM 1DOC. 4.965/2026."
+      },
+      {
+        "data": "2026-12-17",
+        "empenho": "2714",
+        "natureza": "339039",
+        "fornecedor": "A & T PUBLICIDADE E ASSESSORIA LTDA",
+        "documento": "15.427.958/0001-30",
+        "empenhado": -11039.11,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "REFERENTE ANULAÇÃO DEVIDO A NÃO EXECUÇÃO DOS SERVIÇOS NESTE EXERCICIO. MEMORANDO 27.850/2026."
+      },
+      {
+        "data": "2026-12-17",
+        "empenho": "2647",
+        "natureza": "339039",
+        "fornecedor": "A & T PUBLICIDADE E ASSESSORIA LTDA",
+        "documento": "15.427.958/0001-30",
+        "empenhado": -136.47,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "REFERENTE ANULAÇÃO DEVIDO A NÃO EXECUÇÃO DOS SERVIÇOS NESTE EXERCICIO. MEMORANDO 27.852/2026."
+      },
+      {
+        "data": "2026-12-17",
+        "empenho": "2136",
+        "natureza": "339039",
+        "fornecedor": "ST IN CLOUD SOLUÇÕES EM TECNOLOGIA E INOVAÇÃO LTDA",
+        "documento": "18.304.781/0001-73",
+        "empenhado": -10997.35,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "REFERENTE ANULAÇÃO DEVIDO AO ENCERAMENTO DO EXERCICIO FINANCEIRO. PROC. ADM 1DOC. 3.362/2026."
+      },
       {
         "data": "2026-12-16",
         "empenho": "3453",
@@ -360,7 +562,7 @@
         "documento": "24.651.200/0001-72",
         "empenhado": 7065.99,
         "liquidado": 7065.99,
-        "pago": 1932.84,
+        "pago": 7065.99,
         "descricao": "REFERENTE A FOLHA DE PAGAMENTO DE FECHAMENTO DO 13º SALÁRIO - EJA. EFETIVO. MEMORANDO 27.662/2026."
       },
       {
@@ -371,7 +573,7 @@
         "documento": "24.651.200/0001-72",
         "empenhado": 86570.35,
         "liquidado": 86570.35,
-        "pago": 22677.9,
+        "pago": 86570.35,
         "descricao": "REFERENTE A FOLHA DE PAGAMENTO DE FECHAMENTO DO 13º SALÁRIO - PRE ESCOLA. EFETIVO. MEMORANDO 27.662/2026."
       },
       {
@@ -382,7 +584,7 @@
         "documento": "24.651.200/0001-72",
         "empenhado": 334823.63,
         "liquidado": 334823.63,
-        "pago": 82621.51,
+        "pago": 334823.63,
         "descricao": "REFERENTE A FOLHA DE PAGAMENTO DE FECHAMENTO DO 13º SALÁRIO - CRECHE. EFETIVO. MEMORANDO 27.662/2026."
       },
       {
@@ -393,7 +595,7 @@
         "documento": "24.651.200/0001-72",
         "empenhado": 83418.82,
         "liquidado": 83418.82,
-        "pago": 0.0,
+        "pago": 83418.82,
         "descricao": "REFERENTE A FOLHA DE PAGAMENTO DE FECHAMENTO DO 13º SALÁRIO - ENS. FUND. EFETIVO. MEMORANDO 27.662/2026."
       },
       {
@@ -404,7 +606,7 @@
         "documento": "24.651.200/0001-72",
         "empenhado": 921710.25,
         "liquidado": 921710.25,
-        "pago": 220356.83,
+        "pago": 921710.25,
         "descricao": "REFERENTE A FOLHA DE PAGAMENTO DE FECHAMENTO DO 13º SALÁRIO - ENS. FUND. EFETIVO. MEMORANDO 27.662/2026."
       },
       {
@@ -415,7 +617,7 @@
         "documento": "24.651.200/0001-72",
         "empenhado": 2215.37,
         "liquidado": 2215.37,
-        "pago": 0.0,
+        "pago": 2215.37,
         "descricao": "REFERENTE A FOLHA DE PAGAMENTO DO 13° SALÁRIO. \r\nSENTENÇA JUDICIAL - AUTOS 0801334-63.2015.8.12.0046, CONFORME MEMORANDO 14.172/2023 - ASSIS DOS SANTOS. AUTOS 0804780-10.2018.8.12.0001, CONFORME MEMOR"
       },
       {
@@ -426,7 +628,7 @@
         "documento": "24.651.200/0001-72",
         "empenhado": 784.63,
         "liquidado": 784.63,
-        "pago": 0.0,
+        "pago": 784.63,
         "descricao": "REFERENTE A FOLHA DE PAGAMENTO DE FECHAMENTO DO 13º SALÁRIO. PM - EFETIVOS. MEMORANDO 27.662/2026."
       },
       {
@@ -437,7 +639,7 @@
         "documento": "24.651.200/0001-72",
         "empenhado": 9358.32,
         "liquidado": 9358.32,
-        "pago": 1447.3,
+        "pago": 9358.32,
         "descricao": "REFERENTE A FOLHA DE PAGAMENTO DE FECHAMENTO DO 13º SALÁRIO - EJA. CONTRATADOS. MEMORANDO 27.662/2026."
       },
       {
@@ -448,7 +650,7 @@
         "documento": "24.651.200/0001-72",
         "empenhado": 236794.33,
         "liquidado": 233722.31,
-        "pago": 27313.3,
+        "pago": 233722.31,
         "descricao": "REFERENTE A FOLHA DE PAGAMENTO DE FECHAMENTO DO 13º SALÁRIO. PM - CONTRATADOS. MEMORANDO 27.662/2026."
       },
       {
@@ -459,7 +661,7 @@
         "documento": "24.651.200/0001-72",
         "empenhado": 98284.89,
         "liquidado": 98284.89,
-        "pago": 14215.21,
+        "pago": 98284.89,
         "descricao": "REFERENTE A FOLHA DE PAGAMENTO DE FECHAMENTO DO 13º SALÁRIO - PRE ESCOLA. CONTRATADOS. MEMORANDO 27.662/2026."
       },
       {
@@ -470,7 +672,7 @@
         "documento": "24.651.200/0001-72",
         "empenhado": 197438.5,
         "liquidado": 197438.5,
-        "pago": 0.0,
+        "pago": 197438.5,
         "descricao": "REFERENTE A FOLHA DE PAGAMENTO DE FECHAMENTO DO 13º SALÁRIO. PM - EFETIVOS. MEMORANDO 27.662/2026."
       },
       {
@@ -492,7 +694,7 @@
         "documento": "24.651.200/0001-72",
         "empenhado": 388967.64,
         "liquidado": 388967.64,
-        "pago": 56091.42,
+        "pago": 388967.64,
         "descricao": "REFERENTE A FOLHA DE PAGAMENTO DE FECHAMENTO DO 13º SALÁRIO - CRECHE. CONTRATADOS. MEMORANDO 27.662/2026."
       },
       {
@@ -503,7 +705,7 @@
         "documento": "24.651.200/0001-72",
         "empenhado": 801823.76,
         "liquidado": 801823.76,
-        "pago": 124277.33,
+        "pago": 801823.76,
         "descricao": "REFERENTE A FOLHA DE PAGAMENTO DE FECHAMENTO DO 13º SALÁRIO - ENS. FUND. CONTRATADOS. MEMORANDO 27.662/2026."
       },
       {
@@ -514,7 +716,7 @@
         "documento": "24.651.200/0001-72",
         "empenhado": 580000.0,
         "liquidado": 580000.0,
-        "pago": 297100.55,
+        "pago": 580000.0,
         "descricao": "REFERENTE A FOLHA DE PAGAMENTO DE FECHAMENTO DO 13º SALÁRIO. PM - EFETIVOS. MEMORANDO 27.662/2026."
       },
       {
@@ -1577,8 +1779,8 @@
         "data": "2026-12-10",
         "empenho": "3347",
         "natureza": "339014",
-        "fornecedor": "[servidor]",
-        "documento": null,
+        "fornecedor": "MANUELINA MARTINS DA SILVA ARANTES CABRAL",
+        "documento": "437.XXX.XXX-34",
         "empenhado": 1309.67,
         "liquidado": 1309.67,
         "pago": 1309.67,
@@ -1764,8 +1966,8 @@
         "data": "2026-12-10",
         "empenho": "2775",
         "natureza": "339014",
-        "fornecedor": "[servidor]",
-        "documento": null,
+        "fornecedor": "WESLEY CARLOS DA SILVA",
+        "documento": "562.XXX.XXX-00",
         "empenhado": -4301.25,
         "liquidado": 0.0,
         "pago": 0.0,
@@ -2138,8 +2340,8 @@
         "data": "2026-12-07",
         "empenho": "3024",
         "natureza": "339014",
-        "fornecedor": "[servidor]",
-        "documento": null,
+        "fornecedor": "MAIQUEL DE GASPERI",
+        "documento": "716.XXX.XXX-72",
         "empenhado": -860.25,
         "liquidado": 0.0,
         "pago": 0.0,
@@ -2274,7 +2476,7 @@
         "documento": "706.XXX.XXX-20",
         "empenhado": 3571.43,
         "liquidado": 3571.43,
-        "pago": 0.0,
+        "pago": 3571.43,
         "descricao": "REFERENTE A PREMIAÇÃO DO IPTU, EM VALE CRÉDITO, NO QUAL O SR. [pessoa], FOI SORTEADO EM 10º LUGAR COM O PRÊMIO NO VALOR DE R$ 3.571,43, INSTITUÍDO PELA CAMPANHA DE PREMIAÇÃO IPTU 2026, CO"
       },
       {
@@ -2318,7 +2520,7 @@
         "documento": "308.XXX.XXX-68",
         "empenhado": 2857.14,
         "liquidado": 2857.14,
-        "pago": 0.0,
+        "pago": 2857.14,
         "descricao": "REFERENTE A PREMIAÇÃO DO IPTU, EM VALE CRÉDITO, NO QUAL O SR. [pessoa], FOI SORTEADO EM 49º LUGAR COM O PRÊMIO NO VALOR DE R$ 2.857,14, INSTITUÍDO PELA CAMPANHA DE PREMIAÇÃO IPTU 202"
       },
       {
@@ -6395,8 +6597,8 @@
         "data": "2026-11-17",
         "empenho": "3046",
         "natureza": "339014",
-        "fornecedor": "[servidor]",
-        "documento": null,
+        "fornecedor": "MARCELO BALEN",
+        "documento": "808.XXX.XXX-53",
         "empenhado": 1746.23,
         "liquidado": 1746.23,
         "pago": 1746.23,
@@ -6670,8 +6872,8 @@
         "data": "2026-11-16",
         "empenho": "3024",
         "natureza": "339014",
-        "fornecedor": "[servidor]",
-        "documento": null,
+        "fornecedor": "MAIQUEL DE GASPERI",
+        "documento": "716.XXX.XXX-72",
         "empenhado": 1720.5,
         "liquidado": 860.25,
         "pago": 860.25,
@@ -6802,8 +7004,8 @@
         "data": "2026-11-13",
         "empenho": "3017",
         "natureza": "339014",
-        "fornecedor": "[servidor]",
-        "documento": null,
+        "fornecedor": "FELIPE AUGUSTO SCORSATTO BATISTA",
+        "documento": "010.XXX.XXX-40",
         "empenhado": 860.25,
         "liquidado": 860.25,
         "pago": 860.25,
@@ -10971,8 +11173,8 @@
         "data": "2026-10-15",
         "empenho": "2775",
         "natureza": "339014",
-        "fornecedor": "[servidor]",
-        "documento": null,
+        "fornecedor": "WESLEY CARLOS DA SILVA",
+        "documento": "562.XXX.XXX-00",
         "empenhado": 4301.25,
         "liquidado": 0.0,
         "pago": 0.0,
@@ -11323,8 +11525,8 @@
         "data": "2026-10-13",
         "empenho": "2745",
         "natureza": "339014",
-        "fornecedor": "[servidor]",
-        "documento": null,
+        "fornecedor": "PAULO RICARDO WIECZOREK",
+        "documento": "002.XXX.XXX-94",
         "empenhado": 1720.0,
         "liquidado": 1720.0,
         "pago": 1720.0,
@@ -11986,7 +12188,7 @@
         "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
         "documento": "09.179.444/0001-00",
         "empenhado": 365839.52,
-        "liquidado": 276156.61,
+        "liquidado": 278439.61,
         "pago": 276156.61,
         "descricao": "REFERENTE AO TERMO DE APOSTILAMENTO Nº 005, QUE TEM POR FINALIDADE A PERMUTAÇÃO DE DOTAÇÃO ORÇAMENTÁRIA, SOB A CONTRATAÇÃO PÚBLICA Nº 064/2026, QUE TEM COMO OBJETO A CONTRATAÇÃO DE EMPRESA ESPECIALIZA"
       },
@@ -13039,8 +13241,8 @@
         "data": "2026-09-23",
         "empenho": "2552",
         "natureza": "339014",
-        "fornecedor": "[servidor]",
-        "documento": null,
+        "fornecedor": "FELIPE AUGUSTO SCORSATTO BATISTA",
+        "documento": "010.XXX.XXX-40",
         "empenhado": -3009.25,
         "liquidado": 0.0,
         "pago": 0.0,
@@ -13941,8 +14143,8 @@
         "data": "2026-09-15",
         "empenho": "2555",
         "natureza": "339014",
-        "fornecedor": "[servidor]",
-        "documento": null,
+        "fornecedor": "PAULO RICARDO WIECZOREK",
+        "documento": "002.XXX.XXX-94",
         "empenhado": 1719.57,
         "liquidado": 1719.57,
         "pago": 1719.57,
@@ -13974,8 +14176,8 @@
         "data": "2026-09-15",
         "empenho": "2552",
         "natureza": "339014",
-        "fornecedor": "[servidor]",
-        "documento": null,
+        "fornecedor": "FELIPE AUGUSTO SCORSATTO BATISTA",
+        "documento": "010.XXX.XXX-40",
         "empenhado": 3009.25,
         "liquidado": 0.0,
         "pago": 0.0,
@@ -14117,8 +14319,8 @@
         "data": "2026-09-14",
         "empenho": "2542",
         "natureza": "339014",
-        "fornecedor": "[servidor]",
-        "documento": null,
+        "fornecedor": "WESLEY CARLOS DA SILVA",
+        "documento": "562.XXX.XXX-00",
         "empenhado": 1289.68,
         "liquidado": 1289.68,
         "pago": 1289.68,
@@ -15250,8 +15452,8 @@
         "data": "2026-09-04",
         "empenho": "2472",
         "natureza": "339014",
-        "fornecedor": "[servidor]",
-        "documento": null,
+        "fornecedor": "PAULO RICARDO WIECZOREK",
+        "documento": "002.XXX.XXX-94",
         "empenhado": 1289.68,
         "liquidado": 1289.68,
         "pago": 1289.68,
@@ -17263,8 +17465,8 @@
         "data": "2026-08-12",
         "empenho": "2311",
         "natureza": "339014",
-        "fornecedor": "[servidor]",
-        "documento": null,
+        "fornecedor": "FELIPE AUGUSTO SCORSATTO BATISTA",
+        "documento": "010.XXX.XXX-40",
         "empenhado": 1289.68,
         "liquidado": 1289.68,
         "pago": 1289.68,
@@ -17505,8 +17707,8 @@
         "data": "2026-08-11",
         "empenho": "2024",
         "natureza": "339014",
-        "fornecedor": "[servidor]",
-        "documento": null,
+        "fornecedor": "PAULO RICARDO WIECZOREK",
+        "documento": "002.XXX.XXX-94",
         "empenhado": -1289.68,
         "liquidado": 0.0,
         "pago": 0.0,
@@ -18352,8 +18554,8 @@
         "data": "2026-08-05",
         "empenho": "2259",
         "natureza": "339014",
-        "fornecedor": "[servidor]",
-        "documento": null,
+        "fornecedor": "WESLEY CARLOS DA SILVA",
+        "documento": "562.XXX.XXX-00",
         "empenhado": 3009.23,
         "liquidado": 3009.23,
         "pago": 3009.23,
@@ -18506,8 +18708,8 @@
         "data": "2026-08-05",
         "empenho": "2245",
         "natureza": "339014",
-        "fornecedor": "[servidor]",
-        "documento": null,
+        "fornecedor": "MARCELO BALEN",
+        "documento": "808.XXX.XXX-53",
         "empenhado": 859.79,
         "liquidado": 859.79,
         "pago": 859.79,
@@ -18517,8 +18719,8 @@
         "data": "2026-08-05",
         "empenho": "2244",
         "natureza": "339014",
-        "fornecedor": "[servidor]",
-        "documento": null,
+        "fornecedor": "MAIQUEL DE GASPERI",
+        "documento": "716.XXX.XXX-72",
         "empenhado": 832.05,
         "liquidado": 832.05,
         "pago": 832.05,
@@ -20706,8 +20908,8 @@
         "data": "2026-07-22",
         "empenho": "2061",
         "natureza": "339014",
-        "fornecedor": "[servidor]",
-        "documento": null,
+        "fornecedor": "PAULO RICARDO WIECZOREK",
+        "documento": "002.XXX.XXX-94",
         "empenhado": 429.89,
         "liquidado": 429.89,
         "pago": 429.89,
@@ -21113,8 +21315,8 @@
         "data": "2026-07-20",
         "empenho": "2024",
         "natureza": "339014",
-        "fornecedor": "[servidor]",
-        "documento": null,
+        "fornecedor": "PAULO RICARDO WIECZOREK",
+        "documento": "002.XXX.XXX-94",
         "empenhado": 4298.93,
         "liquidado": 3009.25,
         "pago": 3009.25,
@@ -25623,8 +25825,8 @@
         "data": "2026-06-17",
         "empenho": "1670",
         "natureza": "339014",
-        "fornecedor": "[servidor]",
-        "documento": null,
+        "fornecedor": "MAIQUEL DE GASPERI",
+        "documento": "716.XXX.XXX-72",
         "empenhado": 2130.86,
         "liquidado": 2130.86,
         "pago": 2130.86,
@@ -26261,8 +26463,8 @@
         "data": "2026-06-09",
         "empenho": "1613",
         "natureza": "339014",
-        "fornecedor": "[servidor]",
-        "documento": null,
+        "fornecedor": "PAULO RICARDO WIECZOREK",
+        "documento": "002.XXX.XXX-94",
         "empenhado": 2557.04,
         "liquidado": 2557.04,
         "pago": 2557.04,
@@ -26316,8 +26518,8 @@
         "data": "2026-06-09",
         "empenho": "1608",
         "natureza": "339014",
-        "fornecedor": "[servidor]",
-        "documento": null,
+        "fornecedor": "FELIPE AUGUSTO SCORSATTO BATISTA",
+        "documento": "010.XXX.XXX-40",
         "empenhado": 2130.86,
         "liquidado": 2130.86,
         "pago": 2130.86,
@@ -26338,8 +26540,8 @@
         "data": "2026-06-09",
         "empenho": "1606",
         "natureza": "339014",
-        "fornecedor": "[servidor]",
-        "documento": null,
+        "fornecedor": "ALTAIR ANTONIO TRENTIN",
+        "documento": "394.XXX.XXX-97",
         "empenhado": 1278.52,
         "liquidado": 1278.52,
         "pago": 1278.52,
@@ -27273,8 +27475,8 @@
         "data": "2026-06-01",
         "empenho": "1532",
         "natureza": "339014",
-        "fornecedor": "[servidor]",
-        "documento": null,
+        "fornecedor": "ANDERSON ABREU DE JESUS",
+        "documento": "835.XXX.XXX-20",
         "empenhado": 69.98,
         "liquidado": 69.98,
         "pago": 69.98,
@@ -27507,7 +27709,7 @@
         "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
         "documento": "09.179.444/0001-00",
         "empenhado": 810604.76,
-        "liquidado": 368201.6,
+        "liquidado": 368454.45,
         "pago": 339355.32,
         "descricao": "REFERENTE A CONTRATAÇÃO PÚBLICA Nº 064/2026, QUE TEM COMO OBJETO A CONTRATAÇÃO DE EMPRESA ESPECIALIZADA PARA GESTÃO DA FROTA MUNICIPAL, ATRAVÉS DE ADESÃO À ATA DE REGISTRO DE PREÇOS, PROCESSO ADMINIST"
       },
@@ -28956,8 +29158,8 @@
         "data": "2026-05-20",
         "empenho": "1390",
         "natureza": "339014",
-        "fornecedor": "[servidor]",
-        "documento": null,
+        "fornecedor": "ANDERSON ABREU DE JESUS",
+        "documento": "835.XXX.XXX-20",
         "empenhado": 2913.23,
         "liquidado": 2913.23,
         "pago": 2913.23,
@@ -29176,8 +29378,8 @@
         "data": "2026-05-19",
         "empenho": "1371",
         "natureza": "339014",
-        "fornecedor": "[servidor]",
-        "documento": null,
+        "fornecedor": "MARCELO BALEN",
+        "documento": "808.XXX.XXX-53",
         "empenhado": 832.35,
         "liquidado": 832.35,
         "pago": 832.35,
@@ -29231,8 +29433,8 @@
         "data": "2026-05-19",
         "empenho": "1366",
         "natureza": "339014",
-        "fornecedor": "[servidor]",
-        "documento": null,
+        "fornecedor": "FELIPE AUGUSTO SCORSATTO BATISTA",
+        "documento": "010.XXX.XXX-40",
         "empenhado": 832.35,
         "liquidado": 832.35,
         "pago": 832.35,
@@ -30221,8 +30423,8 @@
         "data": "2026-05-12",
         "empenho": "1279",
         "natureza": "339014",
-        "fornecedor": "[servidor]",
-        "documento": null,
+        "fornecedor": "MARCELO BALEN",
+        "documento": "808.XXX.XXX-53",
         "empenhado": 1664.7,
         "liquidado": 1664.7,
         "pago": 1664.7,
@@ -31497,8 +31699,8 @@
         "data": "2026-05-05",
         "empenho": "1177",
         "natureza": "339014",
-        "fornecedor": "[servidor]",
-        "documento": null,
+        "fornecedor": "MARCELO BALEN",
+        "documento": "808.XXX.XXX-53",
         "empenhado": 1234.33,
         "liquidado": 1234.33,
         "pago": 1234.33,
@@ -31541,8 +31743,8 @@
         "data": "2026-05-05",
         "empenho": "1173",
         "natureza": "339014",
-        "fornecedor": "[servidor]",
-        "documento": null,
+        "fornecedor": "FELIPE AUGUSTO SCORSATTO BATISTA",
+        "documento": "010.XXX.XXX-40",
         "empenhado": 1234.34,
         "liquidado": 1234.34,
         "pago": 1234.34,
@@ -34456,8 +34658,8 @@
         "data": "2026-04-06",
         "empenho": "943",
         "natureza": "339014",
-        "fornecedor": "[servidor]",
-        "documento": null,
+        "fornecedor": "MAIQUEL DE GASPERI",
+        "documento": "716.XXX.XXX-72",
         "empenhado": 1645.79,
         "liquidado": 1645.79,
         "pago": 1645.79,
@@ -34489,8 +34691,8 @@
         "data": "2026-04-06",
         "empenho": "940",
         "natureza": "339014",
-        "fornecedor": "[servidor]",
-        "documento": null,
+        "fornecedor": "GUILHERME ALVES DINIZ NETO",
+        "documento": "899.XXX.XXX-49",
         "empenhado": 2468.69,
         "liquidado": 2468.69,
         "pago": 2468.69,
@@ -35248,8 +35450,8 @@
         "data": "2026-03-31",
         "empenho": "872",
         "natureza": "339014",
-        "fornecedor": "[servidor]",
-        "documento": null,
+        "fornecedor": "MAIQUEL DE GASPERI",
+        "documento": "716.XXX.XXX-72",
         "empenhado": 1234.34,
         "liquidado": 1234.34,
         "pago": 1234.34,
@@ -35578,8 +35780,8 @@
         "data": "2026-03-27",
         "empenho": "842",
         "natureza": "339014",
-        "fornecedor": "[servidor]",
-        "documento": null,
+        "fornecedor": "WESLEY CARLOS DA SILVA",
+        "documento": "562.XXX.XXX-00",
         "empenhado": 1645.79,
         "liquidado": 1645.79,
         "pago": 1645.79,
@@ -36524,8 +36726,8 @@
         "data": "2026-03-20",
         "empenho": "775",
         "natureza": "339014",
-        "fornecedor": "[servidor]",
-        "documento": null,
+        "fornecedor": "FELIPE AUGUSTO SCORSATTO BATISTA",
+        "documento": "010.XXX.XXX-40",
         "empenhado": 822.9,
         "liquidado": 822.9,
         "pago": 822.9,
@@ -37844,8 +38046,8 @@
         "data": "2026-03-09",
         "empenho": "667",
         "natureza": "339014",
-        "fornecedor": "[servidor]",
-        "documento": null,
+        "fornecedor": "PAULO RICARDO WIECZOREK",
+        "documento": "002.XXX.XXX-94",
         "empenhado": 2468.67,
         "liquidado": 2468.67,
         "pago": 2468.67,
@@ -40198,8 +40400,8 @@
         "data": "2026-02-20",
         "empenho": "459",
         "natureza": "339014",
-        "fornecedor": "[servidor]",
-        "documento": null,
+        "fornecedor": "PAULO RICARDO WIECZOREK",
+        "documento": "002.XXX.XXX-94",
         "empenhado": 1642.38,
         "liquidado": 1642.38,
         "pago": 1642.38,
@@ -40220,8 +40422,8 @@
         "data": "2026-02-20",
         "empenho": "457",
         "natureza": "339014",
-        "fornecedor": "[servidor]",
-        "documento": null,
+        "fornecedor": "MAIQUEL DE GASPERI",
+        "documento": "716.XXX.XXX-72",
         "empenhado": 821.19,
         "liquidado": 821.19,
         "pago": 821.19,
@@ -40638,8 +40840,8 @@
         "data": "2026-02-18",
         "empenho": "422",
         "natureza": "339014",
-        "fornecedor": "[servidor]",
-        "documento": null,
+        "fornecedor": "WESLEY CARLOS DA SILVA",
+        "documento": "562.XXX.XXX-00",
         "empenhado": 2461.24,
         "liquidado": 2461.24,
         "pago": 2461.24,
@@ -43542,8 +43744,8 @@
         "data": "2026-02-02",
         "empenho": "160",
         "natureza": "339014",
-        "fornecedor": "[servidor]",
-        "documento": null,
+        "fornecedor": "ANDERSON ABREU DE JESUS",
+        "documento": "835.XXX.XXX-20",
         "empenhado": 1230.62,
         "liquidado": 1230.62,
         "pago": 1230.62,
@@ -48936,8 +49138,108 @@
     "mesesSemPublicacao": [
       "12"
     ],
-    "prefeitoVice": {
-      "11": [
+    "primeiroEscalao": {
+      "01": [
+        {
+          "nome": "ADRIANA MAURA MASET TOBAL",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "SAÚDE",
+          "proventos": 18300.0,
+          "descontos": 4840.12,
+          "liquido": 13459.88,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "ALTAIR ANTONIO TRENTIN",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "OBRAS",
+          "proventos": 18300.0,
+          "descontos": 4840.12,
+          "liquido": 13459.88,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "ANDERSON ABREU DE JESUS",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "SEC. DE ADMINISTRAÇÃO",
+          "proventos": 18300.0,
+          "descontos": 11851.97,
+          "liquido": 6448.03,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "ERNANY ANDRADE MACHADO",
+          "cargo": "VICE PREFEITO",
+          "orgao": "GABINETE",
+          "proventos": 0.0,
+          "descontos": 0.0,
+          "liquido": 0.0,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "FELIPE AUGUSTO SCORSATTO BATISTA",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "INFRAESTRUTURA",
+          "proventos": 18300.0,
+          "descontos": 4840.12,
+          "liquido": 13459.88,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "GUILHERME ALVES DINIZ NETO",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "GOVERNO",
+          "proventos": 18300.0,
+          "descontos": 8674.96,
+          "liquido": 9625.04,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "GUSTAVO MALUF BATISTA",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "SEC. DE EDUCAÇÃO",
+          "proventos": 18300.0,
+          "descontos": 9302.46,
+          "liquido": 8997.54,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "MARCELO BALEN",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "SEDEMA",
+          "proventos": 18300.0,
+          "descontos": 4840.12,
+          "liquido": 13459.88,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "PAULO RICARDO WIECZOREK",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "FINANÇAS",
+          "proventos": 18300.0,
+          "descontos": 4840.12,
+          "liquido": 13459.88,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "RENATA LESSIE MACHADO GIMENES",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "ASSISTENCIA",
+          "proventos": 18300.0,
+          "descontos": 8298.43,
+          "liquido": 10001.57,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
         {
           "nome": "WALTER SCHLATTER",
           "cargo": "PREFEITO",
@@ -48949,26 +49251,44 @@
           "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
         },
         {
-          "nome": "ERNANY ANDRADE MACHADO",
-          "cargo": "VICE PREFEITO",
-          "orgao": "GABINETE",
-          "proventos": 0.0,
-          "descontos": 0.0,
-          "liquido": 0.0,
+          "nome": "WESLEY CARLOS DA SILVA",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "ESPORTE",
+          "proventos": 18300.0,
+          "descontos": 4787.98,
+          "liquido": 13512.02,
           "linkFonte": null,
           "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
         }
-      ]
-    },
-    "primeiroEscalao": {
-      "11": [
+      ],
+      "02": [
         {
-          "nome": "WALTER SCHLATTER",
-          "cargo": "PREFEITO",
-          "orgao": "GABINETE",
-          "proventos": 36330.0,
-          "descontos": 9829.37,
-          "liquido": 26500.63,
+          "nome": "ADRIANA MAURA MASET TOBAL",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "SAÚDE",
+          "proventos": 18300.0,
+          "descontos": 4840.12,
+          "liquido": 13459.88,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "ALTAIR ANTONIO TRENTIN",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "OBRAS",
+          "proventos": 18300.0,
+          "descontos": 4840.12,
+          "liquido": 13459.88,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "ANDERSON ABREU DE JESUS",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "SEC. DE ADMINISTRAÇÃO",
+          "proventos": 18300.0,
+          "descontos": 11851.97,
+          "liquido": 6448.03,
           "linkFonte": null,
           "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
         },
@@ -48982,6 +49302,332 @@
           "linkFonte": null,
           "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
         },
+        {
+          "nome": "FELIPE AUGUSTO SCORSATTO BATISTA",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "INFRAESTRUTURA",
+          "proventos": 18300.0,
+          "descontos": 4840.12,
+          "liquido": 13459.88,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "GUILHERME ALVES DINIZ NETO",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "GOVERNO",
+          "proventos": 18300.0,
+          "descontos": 8674.96,
+          "liquido": 9625.04,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "GUSTAVO MALUF BATISTA",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "SEC. DE EDUCAÇÃO",
+          "proventos": 18300.0,
+          "descontos": 9302.46,
+          "liquido": 8997.54,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "MARCELO BALEN",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "SEDEMA",
+          "proventos": 18300.0,
+          "descontos": 4840.12,
+          "liquido": 13459.88,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "PAULO RICARDO WIECZOREK",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "FINANÇAS",
+          "proventos": 18300.0,
+          "descontos": 4840.12,
+          "liquido": 13459.88,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "RENATA LESSIE MACHADO GIMENES",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "ASSISTENCIA",
+          "proventos": 18300.0,
+          "descontos": 8897.13,
+          "liquido": 9402.87,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "WALTER SCHLATTER",
+          "cargo": "PREFEITO",
+          "orgao": "GABINETE",
+          "proventos": 24220.0,
+          "descontos": 6499.12,
+          "liquido": 17720.88,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "WESLEY CARLOS DA SILVA",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "ESPORTE",
+          "proventos": 18300.0,
+          "descontos": 4787.98,
+          "liquido": 13512.02,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        }
+      ],
+      "03": [
+        {
+          "nome": "ADRIANA MAURA MASET TOBAL",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "SAÚDE",
+          "proventos": 18300.0,
+          "descontos": 4840.12,
+          "liquido": 13459.88,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "ALTAIR ANTONIO TRENTIN",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "OBRAS",
+          "proventos": 18300.0,
+          "descontos": 4840.12,
+          "liquido": 13459.88,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "ANDERSON ABREU DE JESUS",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "SEC. DE ADMINISTRAÇÃO",
+          "proventos": 18300.0,
+          "descontos": 11851.97,
+          "liquido": 6448.03,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "ERNANY ANDRADE MACHADO",
+          "cargo": "VICE PREFEITO",
+          "orgao": "GABINETE",
+          "proventos": 0.0,
+          "descontos": 0.0,
+          "liquido": 0.0,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "FELIPE AUGUSTO SCORSATTO BATISTA",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "INFRAESTRUTURA",
+          "proventos": 18300.0,
+          "descontos": 6609.12,
+          "liquido": 11690.88,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "GUILHERME ALVES DINIZ NETO",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "GOVERNO",
+          "proventos": 18300.0,
+          "descontos": 8674.96,
+          "liquido": 9625.04,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "GUSTAVO MALUF BATISTA",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "SEC. DE EDUCAÇÃO",
+          "proventos": 18300.0,
+          "descontos": 9302.46,
+          "liquido": 8997.54,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "MARCELO BALEN",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "SEDEMA",
+          "proventos": 18300.0,
+          "descontos": 4840.12,
+          "liquido": 13459.88,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "PAULO RICARDO WIECZOREK",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "FINANÇAS",
+          "proventos": 18300.0,
+          "descontos": 4840.12,
+          "liquido": 13459.88,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "RENATA LESSIE MACHADO GIMENES",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "ASSISTENCIA",
+          "proventos": 18300.0,
+          "descontos": 8897.13,
+          "liquido": 9402.87,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "WALTER SCHLATTER",
+          "cargo": "PREFEITO",
+          "orgao": "GABINETE",
+          "proventos": 36330.0,
+          "descontos": 31996.66,
+          "liquido": 4333.34,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "WESLEY CARLOS DA SILVA",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "ESPORTE",
+          "proventos": 18300.0,
+          "descontos": 5198.58,
+          "liquido": 13101.42,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        }
+      ],
+      "04": [
+        {
+          "nome": "ADRIANA MAURA MASET TOBAL",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "SAÚDE",
+          "proventos": 18300.0,
+          "descontos": 4840.12,
+          "liquido": 13459.88,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "ALTAIR ANTONIO TRENTIN",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "OBRAS",
+          "proventos": 18300.0,
+          "descontos": 4840.12,
+          "liquido": 13459.88,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "ANDERSON ABREU DE JESUS",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "SEC. DE ADMINISTRAÇÃO",
+          "proventos": 18300.0,
+          "descontos": 12201.45,
+          "liquido": 6098.55,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "ERNANY ANDRADE MACHADO",
+          "cargo": "VICE PREFEITO",
+          "orgao": "GABINETE",
+          "proventos": 0.0,
+          "descontos": 0.0,
+          "liquido": 0.0,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "FELIPE AUGUSTO SCORSATTO BATISTA",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "INFRAESTRUTURA",
+          "proventos": 18300.0,
+          "descontos": 4840.12,
+          "liquido": 13459.88,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "GUILHERME ALVES DINIZ NETO",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "GOVERNO",
+          "proventos": 18300.0,
+          "descontos": 8674.96,
+          "liquido": 9625.04,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "GUSTAVO MALUF BATISTA",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "SEC. DE EDUCAÇÃO",
+          "proventos": 18300.0,
+          "descontos": 9302.46,
+          "liquido": 8997.54,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "MARCELO BALEN",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "SEDEMA",
+          "proventos": 18300.0,
+          "descontos": 4840.12,
+          "liquido": 13459.88,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "PAULO RICARDO WIECZOREK",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "FINANÇAS",
+          "proventos": 18300.0,
+          "descontos": 4840.12,
+          "liquido": 13459.88,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "RENATA LESSIE MACHADO GIMENES",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "ASSISTENCIA",
+          "proventos": 18300.0,
+          "descontos": 8952.15,
+          "liquido": 9347.85,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "WALTER SCHLATTER",
+          "cargo": "PREFEITO",
+          "orgao": "GABINETE",
+          "proventos": 36330.0,
+          "descontos": 9829.37,
+          "liquido": 26500.63,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "WESLEY CARLOS DA SILVA",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "ESPORTE",
+          "proventos": 18300.0,
+          "descontos": 4787.98,
+          "liquido": 13512.02,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        }
+      ],
+      "05": [
         {
           "nome": "ADRIANA MAURA MASET TOBAL",
           "cargo": "SECRETARIO MUNICIPAL",
@@ -49009,6 +49655,758 @@
           "proventos": 18300.0,
           "descontos": 12133.52,
           "liquido": 6166.48,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "ERNANY ANDRADE MACHADO",
+          "cargo": "VICE PREFEITO",
+          "orgao": "GABINETE",
+          "proventos": 0.0,
+          "descontos": 0.0,
+          "liquido": 0.0,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "FELIPE AUGUSTO SCORSATTO BATISTA",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "INFRAESTRUTURA",
+          "proventos": 18300.0,
+          "descontos": 4840.12,
+          "liquido": 13459.88,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "GUILHERME ALVES DINIZ NETO",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "GOVERNO",
+          "proventos": 18300.0,
+          "descontos": 8674.96,
+          "liquido": 9625.04,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "GUSTAVO MALUF BATISTA",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "SEC. DE EDUCAÇÃO",
+          "proventos": 18300.0,
+          "descontos": 9344.69,
+          "liquido": 8955.31,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "MARCELO BALEN",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "SEDEMA",
+          "proventos": 18300.0,
+          "descontos": 4840.12,
+          "liquido": 13459.88,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "PAULO RICARDO WIECZOREK",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "FINANÇAS",
+          "proventos": 18300.0,
+          "descontos": 4840.12,
+          "liquido": 13459.88,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "RENATA LESSIE MACHADO GIMENES",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "ASSISTENCIA",
+          "proventos": 18300.0,
+          "descontos": 8952.15,
+          "liquido": 9347.85,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "WALTER SCHLATTER",
+          "cargo": "PREFEITO",
+          "orgao": "GABINETE",
+          "proventos": 36330.0,
+          "descontos": 9829.37,
+          "liquido": 26500.63,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "WESLEY CARLOS DA SILVA",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "ESPORTE",
+          "proventos": 18300.0,
+          "descontos": 4787.98,
+          "liquido": 13512.02,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        }
+      ],
+      "06": [
+        {
+          "nome": "ADRIANA MAURA MASET TOBAL",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "SAÚDE",
+          "proventos": 18300.0,
+          "descontos": 4840.12,
+          "liquido": 13459.88,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "ALTAIR ANTONIO TRENTIN",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "OBRAS",
+          "proventos": 18300.0,
+          "descontos": 4840.12,
+          "liquido": 13459.88,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "ANDERSON ABREU DE JESUS",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "SEC. DE ADMINISTRAÇÃO",
+          "proventos": 18300.0,
+          "descontos": 12133.52,
+          "liquido": 6166.48,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "ERNANY ANDRADE MACHADO",
+          "cargo": "VICE PREFEITO",
+          "orgao": "GABINETE",
+          "proventos": 0.0,
+          "descontos": 0.0,
+          "liquido": 0.0,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "FELIPE AUGUSTO SCORSATTO BATISTA",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "INFRAESTRUTURA",
+          "proventos": 18300.0,
+          "descontos": 4840.12,
+          "liquido": 13459.88,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "GUILHERME ALVES DINIZ NETO",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "GOVERNO",
+          "proventos": 18300.0,
+          "descontos": 8674.96,
+          "liquido": 9625.04,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "GUSTAVO MALUF BATISTA",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "SEC. DE EDUCAÇÃO",
+          "proventos": 18300.0,
+          "descontos": 9344.69,
+          "liquido": 8955.31,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "MARCELO BALEN",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "SEDEMA",
+          "proventos": 18300.0,
+          "descontos": 4840.12,
+          "liquido": 13459.88,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "PAULO RICARDO WIECZOREK",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "FINANÇAS",
+          "proventos": 18300.0,
+          "descontos": 4840.12,
+          "liquido": 13459.88,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "RENATA LESSIE MACHADO GIMENES",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "ASSISTENCIA",
+          "proventos": 18300.0,
+          "descontos": 8952.15,
+          "liquido": 9347.85,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "WALTER SCHLATTER",
+          "cargo": "PREFEITO",
+          "orgao": "GABINETE",
+          "proventos": 36330.0,
+          "descontos": 9829.37,
+          "liquido": 26500.63,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "WESLEY CARLOS DA SILVA",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "ESPORTE",
+          "proventos": 18300.0,
+          "descontos": 4787.98,
+          "liquido": 13512.02,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        }
+      ],
+      "07": [
+        {
+          "nome": "ADRIANA MAURA MASET TOBAL",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "SAÚDE",
+          "proventos": 18300.0,
+          "descontos": 4840.12,
+          "liquido": 13459.88,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "ALTAIR ANTONIO TRENTIN",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "OBRAS",
+          "proventos": 18300.0,
+          "descontos": 4840.12,
+          "liquido": 13459.88,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "ANDERSON ABREU DE JESUS",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "SEC. DE ADMINISTRAÇÃO",
+          "proventos": 18300.0,
+          "descontos": 12133.52,
+          "liquido": 6166.48,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "ERNANY ANDRADE MACHADO",
+          "cargo": "VICE PREFEITO",
+          "orgao": "GABINETE",
+          "proventos": 0.0,
+          "descontos": 0.0,
+          "liquido": 0.0,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "FELIPE AUGUSTO SCORSATTO BATISTA",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "INFRAESTRUTURA",
+          "proventos": 18300.0,
+          "descontos": 4840.12,
+          "liquido": 13459.88,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "GUILHERME ALVES DINIZ NETO",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "GOVERNO",
+          "proventos": 18300.0,
+          "descontos": 8674.96,
+          "liquido": 9625.04,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "GUSTAVO MALUF BATISTA",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "SEC. DE EDUCAÇÃO",
+          "proventos": 18300.0,
+          "descontos": 9344.69,
+          "liquido": 8955.31,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "MARCELO BALEN",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "SEDEMA",
+          "proventos": 18300.0,
+          "descontos": 4840.12,
+          "liquido": 13459.88,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "PAULO RICARDO WIECZOREK",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "FINANÇAS",
+          "proventos": 18300.0,
+          "descontos": 4840.12,
+          "liquido": 13459.88,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "RENATA LESSIE MACHADO GIMENES",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "ASSISTENCIA",
+          "proventos": 18300.0,
+          "descontos": 8952.15,
+          "liquido": 9347.85,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "WALTER SCHLATTER",
+          "cargo": "PREFEITO",
+          "orgao": "GABINETE",
+          "proventos": 36330.0,
+          "descontos": 9829.37,
+          "liquido": 26500.63,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "WESLEY CARLOS DA SILVA",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "ESPORTE",
+          "proventos": 18300.0,
+          "descontos": 4787.98,
+          "liquido": 13512.02,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        }
+      ],
+      "08": [
+        {
+          "nome": "ADRIANA MAURA MASET TOBAL",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "SAÚDE",
+          "proventos": 18300.0,
+          "descontos": 4840.12,
+          "liquido": 13459.88,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "ALTAIR ANTONIO TRENTIN",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "OBRAS",
+          "proventos": 18300.0,
+          "descontos": 4840.12,
+          "liquido": 13459.88,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "ANDERSON ABREU DE JESUS",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "SEC. DE ADMINISTRAÇÃO",
+          "proventos": 18300.0,
+          "descontos": 12133.52,
+          "liquido": 6166.48,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "ERNANY ANDRADE MACHADO",
+          "cargo": "VICE PREFEITO",
+          "orgao": "GABINETE",
+          "proventos": 0.0,
+          "descontos": 0.0,
+          "liquido": 0.0,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "FELIPE AUGUSTO SCORSATTO BATISTA",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "INFRAESTRUTURA",
+          "proventos": 18300.0,
+          "descontos": 4840.12,
+          "liquido": 13459.88,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "GUILHERME ALVES DINIZ NETO",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "GOVERNO",
+          "proventos": 50528.24,
+          "descontos": 15819.59,
+          "liquido": 34708.65,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "GUSTAVO MALUF BATISTA",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "SEC. DE EDUCAÇÃO",
+          "proventos": 18300.0,
+          "descontos": 9858.64,
+          "liquido": 8441.36,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "MAIQUEL DE GASPERI",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "GOVERNO",
+          "proventos": 16470.0,
+          "descontos": 4534.56,
+          "liquido": 11935.44,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "MARCELO BALEN",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "SEDEMA",
+          "proventos": 18300.0,
+          "descontos": 4840.12,
+          "liquido": 13459.88,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "PAULO RICARDO WIECZOREK",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "FINANÇAS",
+          "proventos": 18300.0,
+          "descontos": 4840.12,
+          "liquido": 13459.88,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "RENATA LESSIE MACHADO GIMENES",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "ASSISTENCIA",
+          "proventos": 18300.0,
+          "descontos": 8952.15,
+          "liquido": 9347.85,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "WALTER SCHLATTER",
+          "cargo": "PREFEITO",
+          "orgao": "GABINETE",
+          "proventos": 36330.0,
+          "descontos": 9829.37,
+          "liquido": 26500.63,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "WESLEY CARLOS DA SILVA",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "ESPORTE",
+          "proventos": 18300.0,
+          "descontos": 4787.98,
+          "liquido": 13512.02,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        }
+      ],
+      "09": [
+        {
+          "nome": "ADRIANA MAURA MASET TOBAL",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "SAÚDE",
+          "proventos": 18300.0,
+          "descontos": 4840.12,
+          "liquido": 13459.88,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "ALTAIR ANTONIO TRENTIN",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "OBRAS",
+          "proventos": 18300.0,
+          "descontos": 4840.12,
+          "liquido": 13459.88,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "ANDERSON ABREU DE JESUS",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "SEC. DE ADMINISTRAÇÃO",
+          "proventos": 18300.0,
+          "descontos": 12133.52,
+          "liquido": 6166.48,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "ERNANY ANDRADE MACHADO",
+          "cargo": "VICE PREFEITO",
+          "orgao": "GABINETE",
+          "proventos": 0.0,
+          "descontos": 0.0,
+          "liquido": 0.0,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "FELIPE AUGUSTO SCORSATTO BATISTA",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "INFRAESTRUTURA",
+          "proventos": 18300.0,
+          "descontos": 4840.12,
+          "liquido": 13459.88,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "GUSTAVO MALUF BATISTA",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "SEC. DE EDUCAÇÃO",
+          "proventos": 18300.0,
+          "descontos": 10083.66,
+          "liquido": 8216.34,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "MAIQUEL DE GASPERI",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "GOVERNO",
+          "proventos": 18300.0,
+          "descontos": 4766.85,
+          "liquido": 13533.15,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "MARCELO BALEN",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "SEDEMA",
+          "proventos": 18300.0,
+          "descontos": 4840.12,
+          "liquido": 13459.88,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "PAULO RICARDO WIECZOREK",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "FINANÇAS",
+          "proventos": 18300.0,
+          "descontos": 4840.12,
+          "liquido": 13459.88,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "RENATA LESSIE MACHADO GIMENES",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "ASSISTENCIA",
+          "proventos": 18300.0,
+          "descontos": 8952.15,
+          "liquido": 9347.85,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "WALTER SCHLATTER",
+          "cargo": "PREFEITO",
+          "orgao": "GABINETE",
+          "proventos": 36330.0,
+          "descontos": 9829.37,
+          "liquido": 26500.63,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "WESLEY CARLOS DA SILVA",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "ESPORTE",
+          "proventos": 18300.0,
+          "descontos": 4787.98,
+          "liquido": 13512.02,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        }
+      ],
+      "10": [
+        {
+          "nome": "ADRIANA MAURA MASET TOBAL",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "SAÚDE",
+          "proventos": 18300.0,
+          "descontos": 4840.12,
+          "liquido": 13459.88,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "ALTAIR ANTONIO TRENTIN",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "OBRAS",
+          "proventos": 18300.0,
+          "descontos": 4840.12,
+          "liquido": 13459.88,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "ANDERSON ABREU DE JESUS",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "SEC. DE ADMINISTRAÇÃO",
+          "proventos": 18300.0,
+          "descontos": 12133.52,
+          "liquido": 6166.48,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "ERNANY ANDRADE MACHADO",
+          "cargo": "VICE PREFEITO",
+          "orgao": "GABINETE",
+          "proventos": 0.0,
+          "descontos": 0.0,
+          "liquido": 0.0,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "FELIPE AUGUSTO SCORSATTO BATISTA",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "INFRAESTRUTURA",
+          "proventos": 18300.0,
+          "descontos": 4840.12,
+          "liquido": 13459.88,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "GUSTAVO MALUF BATISTA",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "SEC. DE EDUCAÇÃO",
+          "proventos": 18300.0,
+          "descontos": 9912.63,
+          "liquido": 8387.37,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "MAIQUEL DE GASPERI",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "GOVERNO",
+          "proventos": 18300.0,
+          "descontos": 4766.85,
+          "liquido": 13533.15,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "MARCELO BALEN",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "SEDEMA",
+          "proventos": 18300.0,
+          "descontos": 4840.12,
+          "liquido": 13459.88,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "PAULO RICARDO WIECZOREK",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "FINANÇAS",
+          "proventos": 18300.0,
+          "descontos": 4840.12,
+          "liquido": 13459.88,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "RENATA LESSIE MACHADO GIMENES",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "ASSISTENCIA",
+          "proventos": 18300.0,
+          "descontos": 8982.15,
+          "liquido": 9317.85,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "WALTER SCHLATTER",
+          "cargo": "PREFEITO",
+          "orgao": "GABINETE",
+          "proventos": 36330.0,
+          "descontos": 9829.37,
+          "liquido": 26500.63,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "WESLEY CARLOS DA SILVA",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "ESPORTE",
+          "proventos": 18300.0,
+          "descontos": 4787.98,
+          "liquido": 13512.02,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        }
+      ],
+      "11": [
+        {
+          "nome": "ADRIANA MAURA MASET TOBAL",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "SAÚDE",
+          "proventos": 18300.0,
+          "descontos": 4840.12,
+          "liquido": 13459.88,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "ALTAIR ANTONIO TRENTIN",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "OBRAS",
+          "proventos": 18300.0,
+          "descontos": 4840.12,
+          "liquido": 13459.88,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "ANDERSON ABREU DE JESUS",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "SEC. DE ADMINISTRAÇÃO",
+          "proventos": 18300.0,
+          "descontos": 12133.52,
+          "liquido": 6166.48,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "ERNANY ANDRADE MACHADO",
+          "cargo": "VICE PREFEITO",
+          "orgao": "GABINETE",
+          "proventos": 0.0,
+          "descontos": 0.0,
+          "liquido": 0.0,
           "linkFonte": null,
           "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
         },
@@ -49083,12 +50481,266 @@
           "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
         },
         {
+          "nome": "WALTER SCHLATTER",
+          "cargo": "PREFEITO",
+          "orgao": "GABINETE",
+          "proventos": 36330.0,
+          "descontos": 9829.37,
+          "liquido": 26500.63,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
           "nome": "WESLEY CARLOS DA SILVA",
           "cargo": "SECRETARIO MUNICIPAL",
           "orgao": "ESPORTE",
           "proventos": 18300.0,
           "descontos": 4787.98,
           "liquido": 13512.02,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        }
+      ]
+    },
+    "prefeitoVice": {
+      "01": [
+        {
+          "nome": "ERNANY ANDRADE MACHADO",
+          "cargo": "VICE PREFEITO",
+          "orgao": "GABINETE",
+          "proventos": 0.0,
+          "descontos": 0.0,
+          "liquido": 0.0,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "WALTER SCHLATTER",
+          "cargo": "PREFEITO",
+          "orgao": "GABINETE",
+          "proventos": 36330.0,
+          "descontos": 9829.37,
+          "liquido": 26500.63,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        }
+      ],
+      "02": [
+        {
+          "nome": "ERNANY ANDRADE MACHADO",
+          "cargo": "VICE PREFEITO",
+          "orgao": "GABINETE",
+          "proventos": 0.0,
+          "descontos": 0.0,
+          "liquido": 0.0,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "WALTER SCHLATTER",
+          "cargo": "PREFEITO",
+          "orgao": "GABINETE",
+          "proventos": 24220.0,
+          "descontos": 6499.12,
+          "liquido": 17720.88,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        }
+      ],
+      "03": [
+        {
+          "nome": "ERNANY ANDRADE MACHADO",
+          "cargo": "VICE PREFEITO",
+          "orgao": "GABINETE",
+          "proventos": 0.0,
+          "descontos": 0.0,
+          "liquido": 0.0,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "WALTER SCHLATTER",
+          "cargo": "PREFEITO",
+          "orgao": "GABINETE",
+          "proventos": 36330.0,
+          "descontos": 31996.66,
+          "liquido": 4333.34,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        }
+      ],
+      "04": [
+        {
+          "nome": "ERNANY ANDRADE MACHADO",
+          "cargo": "VICE PREFEITO",
+          "orgao": "GABINETE",
+          "proventos": 0.0,
+          "descontos": 0.0,
+          "liquido": 0.0,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "WALTER SCHLATTER",
+          "cargo": "PREFEITO",
+          "orgao": "GABINETE",
+          "proventos": 36330.0,
+          "descontos": 9829.37,
+          "liquido": 26500.63,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        }
+      ],
+      "05": [
+        {
+          "nome": "ERNANY ANDRADE MACHADO",
+          "cargo": "VICE PREFEITO",
+          "orgao": "GABINETE",
+          "proventos": 0.0,
+          "descontos": 0.0,
+          "liquido": 0.0,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "WALTER SCHLATTER",
+          "cargo": "PREFEITO",
+          "orgao": "GABINETE",
+          "proventos": 36330.0,
+          "descontos": 9829.37,
+          "liquido": 26500.63,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        }
+      ],
+      "06": [
+        {
+          "nome": "ERNANY ANDRADE MACHADO",
+          "cargo": "VICE PREFEITO",
+          "orgao": "GABINETE",
+          "proventos": 0.0,
+          "descontos": 0.0,
+          "liquido": 0.0,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "WALTER SCHLATTER",
+          "cargo": "PREFEITO",
+          "orgao": "GABINETE",
+          "proventos": 36330.0,
+          "descontos": 9829.37,
+          "liquido": 26500.63,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        }
+      ],
+      "07": [
+        {
+          "nome": "ERNANY ANDRADE MACHADO",
+          "cargo": "VICE PREFEITO",
+          "orgao": "GABINETE",
+          "proventos": 0.0,
+          "descontos": 0.0,
+          "liquido": 0.0,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "WALTER SCHLATTER",
+          "cargo": "PREFEITO",
+          "orgao": "GABINETE",
+          "proventos": 36330.0,
+          "descontos": 9829.37,
+          "liquido": 26500.63,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        }
+      ],
+      "08": [
+        {
+          "nome": "ERNANY ANDRADE MACHADO",
+          "cargo": "VICE PREFEITO",
+          "orgao": "GABINETE",
+          "proventos": 0.0,
+          "descontos": 0.0,
+          "liquido": 0.0,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "WALTER SCHLATTER",
+          "cargo": "PREFEITO",
+          "orgao": "GABINETE",
+          "proventos": 36330.0,
+          "descontos": 9829.37,
+          "liquido": 26500.63,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        }
+      ],
+      "09": [
+        {
+          "nome": "ERNANY ANDRADE MACHADO",
+          "cargo": "VICE PREFEITO",
+          "orgao": "GABINETE",
+          "proventos": 0.0,
+          "descontos": 0.0,
+          "liquido": 0.0,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "WALTER SCHLATTER",
+          "cargo": "PREFEITO",
+          "orgao": "GABINETE",
+          "proventos": 36330.0,
+          "descontos": 9829.37,
+          "liquido": 26500.63,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        }
+      ],
+      "10": [
+        {
+          "nome": "ERNANY ANDRADE MACHADO",
+          "cargo": "VICE PREFEITO",
+          "orgao": "GABINETE",
+          "proventos": 0.0,
+          "descontos": 0.0,
+          "liquido": 0.0,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "WALTER SCHLATTER",
+          "cargo": "PREFEITO",
+          "orgao": "GABINETE",
+          "proventos": 36330.0,
+          "descontos": 9829.37,
+          "liquido": 26500.63,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        }
+      ],
+      "11": [
+        {
+          "nome": "ERNANY ANDRADE MACHADO",
+          "cargo": "VICE PREFEITO",
+          "orgao": "GABINETE",
+          "proventos": 0.0,
+          "descontos": 0.0,
+          "liquido": 0.0,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "WALTER SCHLATTER",
+          "cargo": "PREFEITO",
+          "orgao": "GABINETE",
+          "proventos": 36330.0,
+          "descontos": 9829.37,
+          "liquido": 26500.63,
           "linkFonte": null,
           "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
         }
@@ -49243,7 +50895,7 @@
     },
     "8": {
       "nome": "FMS - Fundo Municipal de Saúde de Chapadão do Sul",
-      "empenhos": 3268,
+      "empenhos": 3272,
       "empenhadoPorNaturezaMes": {
         "319004": {
           "01": 6911167.6,
@@ -49394,7 +51046,7 @@
           "09": 2525141.95,
           "10": 567280.8,
           "11": -195399.71,
-          "12": -1683452.94
+          "12": -1650637.88
         },
         "339040": {
           "02": 35570.34,
@@ -49485,7 +51137,7 @@
     },
     "10": {
       "nome": "FMAS - Fundo Municipal de Assistência Social",
-      "empenhos": 2049,
+      "empenhos": 2059,
       "empenhadoPorNaturezaMes": {
         "319004": {
           "01": 1761336.0,
@@ -49575,7 +51227,7 @@
           "09": 91244.25,
           "10": 4869.52,
           "11": 53102.95,
-          "12": -942.0
+          "12": -1794.84
         },
         "339032": {
           "01": 104375.0,
@@ -49589,7 +51241,7 @@
           "09": -77508.98,
           "10": 189864.47,
           "11": -361796.85,
-          "12": -193507.56
+          "12": -194489.16
         },
         "339033": {
           "05": 236.67,
@@ -49606,7 +51258,7 @@
           "08": 6621.24,
           "09": 685.68,
           "11": 5200.0,
-          "12": 54495.33
+          "12": 47177.93
         },
         "339047": {
           "09": 1.08,
@@ -49645,13 +51297,14 @@
     },
     "11": {
       "nome": "FMCA - Fundo Municipal da Criança e do Adolescente",
-      "empenhos": 13,
+      "empenhos": 15,
       "empenhadoPorNaturezaMes": {
         "335043": {
           "04": 145000.0,
           "05": 96000.0,
           "07": 420000.0,
-          "10": 260000.0
+          "10": 260000.0,
+          "12": 115160.0
         },
         "339014": {
           "04": 3981.75,
@@ -49817,7 +51470,7 @@
     },
     "16": {
       "nome": "FMDI - Fundo Mun de Direitos do Idoso de Chapadão do Sul",
-      "empenhos": 241,
+      "empenhos": 244,
       "empenhadoPorNaturezaMes": {
         "335043": {
           "03": 274308.0,
@@ -49846,7 +51499,7 @@
           "09": 1973.09,
           "10": 4972.0,
           "11": 5042.53,
-          "12": -1265.95
+          "12": -1706.75
         },
         "339032": {
           "05": 33908.75,
@@ -49864,7 +51517,7 @@
           "09": 4831.2,
           "10": 75372.8,
           "11": 117436.4,
-          "12": -57520.0
+          "12": -59547.37
         },
         "449052": {
           "08": 59060.56,
