@@ -580,6 +580,133 @@ def rodar_pncp(S, stats, rec, pncp_dir):
                 stats["LIC-08"] += 1
 
 
+# ---------------- cota parlamentar e verbas (COT-01, 03, 04, 05 — regras adaptadas da Rosie/Serenata de Amor,
+# Open Knowledge Brasil, licença MIT; aprovado pelo dono em 17/12/2026) ----------------
+VIZINHOS = {"AC": "AM RO", "AL": "BA PE SE", "AM": "AC MT PA RO RR", "AP": "PA", "BA": "AL ES GO MG PE PI SE TO",
+            "CE": "PB PE PI RN", "DF": "GO MG", "ES": "BA MG RJ", "GO": "BA DF MG MS MT TO", "MA": "PA PI TO",
+            "MG": "BA DF ES GO MS RJ SP", "MS": "GO MG MT PR SP", "MT": "AM GO MS PA RO TO", "PA": "AM AP MA MT RR TO",
+            "PB": "CE PE RN", "PE": "AL BA CE PB PI", "PI": "BA CE MA PE TO", "PR": "MS SC SP", "RJ": "ES MG SP",
+            "RN": "CE PB", "RO": "AC AM MT", "RR": "AM PA", "RS": "SC", "SC": "PR RS", "SE": "AL BA",
+            "SP": "MG MS PR RJ", "TO": "BA GO MA MT PA PI"}
+PRESENCIAL = re.compile(r"combust|aliment|refei|hosped|restaur|locomo", re.I)
+
+
+def _cnpj_ok(c):
+    if len(c) != 14 or len(set(c)) == 1:
+        return False
+    p1 = [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2]
+    def dv(b, p):
+        x = sum(int(i) * j for i, j in zip(b, p)) % 11
+        return "0" if x < 2 else str(11 - x)
+    return c[12] == dv(c[:12], p1) and c[13] == dv(c[:13], [6] + p1)
+
+
+def notas_cota():
+    """Notas de CEAP (deputados federais e senadores de MS), verba da ALEMS e verba indenizatória da Câmara de CG."""
+    out = []
+    def j(n):
+        try:
+            return json.loads((DADOS / n).read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            return {}
+    nomes_fed = {str(d.get("id")): d.get("nome") for d in (j("deputados_federais_ms.json").get("deputados") or [])}
+    for pid, lst in (j("ceap_federal/MS.json").get("parlamentares") or {}).items():
+        for n in lst:
+            out.append(("Câmara dos Deputados — CEAP", f"Dep. federal {nomes_fed.get(str(pid), pid)}", n.get("data"), n.get("categoria"),
+                        n.get("fornecedor"), n.get("cnpjCpfFornecedor"), n.get("valor"), n.get("urlNotaFiscal") or "https://www.camara.leg.br/cota-parlamentar/"))
+    sen = j("senadores_ms.json")
+    nomes_sen = {str(x.get("id") or x.get("codigo")): x.get("nome") for x in (sen.get("senadores") or sen.get("parlamentares") or []) if isinstance(x, dict)}
+    for pid, lst in (j("ceaps_senado/MS.json").get("parlamentares") or {}).items():
+        for n in lst:
+            out.append(("Senado — CEAPS", f"Senador(a) {nomes_sen.get(str(pid), pid)}", n.get("data"), n.get("categoria"), n.get("fornecedor"),
+                        n.get("cnpjCpf"), n.get("valor"), "https://www12.senado.leg.br/transparencia/sen/"))
+    for casa, arq, rot in (("ALEMS — verba indenizatória", "deputados_estaduais_ms.json", "Dep. estadual"),
+                           ("Câmara de Campo Grande — verba indenizatória", "camara_municipal.json", "Vereador(a)")):
+        for v in (j(arq).get("vereadores") or []):
+            for n in v.get("despesas") or []:
+                out.append((casa, f"{rot} {v.get('nome')}", n.get("data"), n.get("categoria") or n.get("descricao"), n.get("fornecedor"),
+                            n.get("cnpj"), n.get("valor"), n.get("urlPdf") or ""))
+    return [dict(zip(("casa", "parlamentar", "data", "categoria", "fornecedor", "doc", "valor", "url"), x)) for x in out
+            if isinstance(x[6], (int, float)) and x[6] > 0]
+
+
+def rodar_cota(S, stats, rec):
+    notas = notas_cota()
+    if not notas:
+        return
+    info = {}
+    for n in notas:
+        c = re.sub(r"\D", "", n["doc"] or "")
+        n["cnpj"] = c if len(c) == 14 else None
+        if n["cnpj"] and n["cnpj"] not in info:
+            e = rec.estab(n["cnpj"])
+            emp = rec.empresa(n["cnpj"][:8])
+            info[n["cnpj"]] = (e, emp)
+    refeicoes = defaultdict(list)
+    for n in notas:
+        e, emp = info.get(n["cnpj"], (None, None)) if n["cnpj"] else (None, None)
+        if e and (e["cnae"] or "").startswith("561"):
+            refeicoes[n["casa"]].append(n)
+    base = lambda n: {"tipo": "parlamentar", "ente": "casa", "slug": norm(n["casa"]).lower().replace(" ", "-")[:40], "cidade": "",
+                      "orgao": n["casa"], "vereador": n["parlamentar"], "pago": 0.0, "empenhos": None, "portal": n["url"]}
+    # COT-01 refeição muito acima do padrão da mesma casa (fornecedor com CNAE de restaurante, 5611)
+    for casa, lst in refeicoes.items():
+        if len(lst) < 20:
+            continue
+        med = statistics.median(x["valor"] for x in lst)
+        for n in lst:
+            if n["valor"] >= max(300, 4 * med):
+                S.add(f"parl|{casa}|{n['parlamentar']}", base(n), "COT-01", 1.0 if n["valor"] >= 8 * med else 0.6,
+                      f"Nota de restaurante de {brl(n['valor'])} em {n['data']} ({n['fornecedor']}), {n['valor'] / med:.0f} vezes a mediana das refeições da casa ({brl(med)})",
+                      {"valor": n["valor"], "data": n["data"], "fornecedor": n["fornecedor"], "medianaCasa": round(med, 2), "notasComparadas": len(lst)},
+                      [{"nome": f"{casa} — nota", "url": n["url"]}])
+                stats["COT-01"] += 1
+    # COT-03 deslocamento impossível: no mesmo dia, notas presenciais em UFs que não fazem divisa
+    por_dia = defaultdict(list)
+    for n in notas:
+        e = info.get(n["cnpj"], (None, None))[0] if n["cnpj"] else None
+        if e and PRESENCIAL.search(n["categoria"] or "") and n["data"]:
+            por_dia[(n["casa"], n["parlamentar"], n["data"][:10])].append((e["uf"], n))
+    for (casa, parl, dia), lst in por_dia.items():
+        ufs = {u for u, _ in lst if u}
+        if casa.startswith(("Câmara dos Deputados", "Senado")):
+            ufs.discard("DF")  # mandato federal: Brasília e MS no mesmo dia é a viagem normal de trabalho
+        longe = [(a, b) for a in ufs for b in ufs if a < b and b not in VIZINHOS.get(a, "").split()]
+        if longe:
+            n0 = lst[0][1]
+            S.add(f"parl|{casa}|{parl}", base(n0), "COT-03", 0.6,
+                  f"Em {dia}, notas de combustível/alimentação/hospedagem em {', '.join(sorted(ufs))} (estados sem divisa) — conferir se houve viagem aérea ou nota de outra pessoa",
+                  {"dia": dia, "notas": [{"uf": u, "fornecedor": n["fornecedor"], "valor": n["valor"], "categoria": n["categoria"]} for u, n in lst]},
+                  [{"nome": f"{casa} — notas", "url": n0["url"]}])
+            stats["COT-03"] += 1
+    # COT-04 CNPJ de campanha eleitoral (natureza jurídica 409-0) e COT-05 CNPJ inválido ou não ativo na data
+    for n in notas:
+        doc = re.sub(r"\D", "", n["doc"] or "")
+        # Câmara de CG: o CNPJ vem da leitura por OCR dos PDFs; dígito errado ali é erro de leitura, não sinal
+        if len(doc) == 14 and not _cnpj_ok(doc) and n["data"] and not n["casa"].startswith("Câmara de Campo Grande") \
+                and not re.search(r"CELULAR FUNCIONAL|TELEFONIA FUNCIONAL", n["fornecedor"] or "", re.I):
+            S.add(f"parl|{n['casa']}|{n['parlamentar']}", base(n), "COT-05", 1.0,
+                  f"CNPJ com dígito verificador inválido na nota de {brl(n['valor'])} de {n['data']} ({n['fornecedor']})",
+                  {"valor": n["valor"], "data": n["data"]}, [{"nome": f"{n['casa']} — nota", "url": n["url"]}])
+            stats["COT-05"] += 1
+            continue
+        if not n["cnpj"]:
+            continue
+        e, emp = info[n["cnpj"]]
+        if emp and emp["natureza"] == "4090":
+            S.add(f"parl|{n['casa']}|{n['parlamentar']}", base(n), "COT-04", 1.0,
+                  f"Nota de {brl(n['valor'])} de {n['data']} emitida por CNPJ de campanha eleitoral ({sem_cpf(emp['razao'])})",
+                  {"valor": n["valor"], "data": n["data"], "natureza": "Candidato a cargo político eletivo"},
+                  [{"nome": f"{n['casa']} — nota", "url": n["url"]}, {"nome": "Receita Federal — CNPJ", "url": LINK_RECEITA}])
+            stats["COT-04"] += 1
+        if e and e["situacao"] and e["situacao"] != "02" and _d(e["dataSituacao"]) and _d(n["data"]) and _d(n["data"]) > _d(e["dataSituacao"]):
+            S.add(f"parl|{n['casa']}|{n['parlamentar']}", base(n), "COT-05", 1.0,
+                  f"Nota de {brl(n['valor'])} de {n['data']} de CNPJ {SITUACAO.get(e['situacao'], e['situacao'])} na Receita desde {_d(e['dataSituacao']).strftime('%d/%m/%Y')} ({n['fornecedor']})",
+                  {"valor": n["valor"], "data": n["data"], "situacao": SITUACAO.get(e["situacao"]), "desde": e["dataSituacao"]},
+                  [{"nome": f"{n['casa']} — nota", "url": n["url"]}, {"nome": "Receita Federal — CNPJ", "url": LINK_RECEITA}])
+            stats["COT-05"] += 1
+
+
 def pontuar(S):
     casos = []
     for chave, c in S.casos.items():
@@ -619,6 +746,7 @@ def main(a):
     fila = Path(a[a.index("--fila") + 1])
     tse = a[a.index("--tse") + 1] if "--tse" in a else ""
     S, stats = rodar(rec, tse, a[a.index("--sancoes") + 1] if "--sancoes" in a else None)
+    rodar_cota(S, stats, rec)
     if "--pncp" in a:
         rodar_pncp(S, stats, rec, a[a.index("--pncp") + 1])
     casos = pontuar(S)
