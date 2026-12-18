@@ -312,12 +312,25 @@ check([n["codDocumento"] for n in _novas] == ["300"] and _novas[0]["origem"] == 
 check(_dups == 1 and _arq[0]["possivelDuplicidade"]["codigos"] == ["100", "101"],
       "Câmara: a mesma nota com dois códigos na API = possível duplicidade na fonte (não soma em dobro, os dois códigos ficam na nota)")
 check(all(n["codDocumento"] != "200" for n in _novas), "Câmara: nota que está no arquivo com outro valor não entra (é diferença de valor, não nota faltando)")
-# 17/12/2026: fatura coletiva de telefonia repete o código entre meses; código igual com nº/data
-# diferentes é nota distinta e entra (o arquivo perdeu a telefonia de 4 deputados, R$ 15.829,36)
-_arq_tel = [{"codDocumento": "8185517", "valor": 466.24, "doc": "8185517", "data": "2026-11-01",
-             "cnpjCpfFornecedor": "02.558.157/0001-62", "categoria": "TELEFONIA"}]
-_n_tel, _ = cd.complemento_api(_arq_tel, [_api("8185517", 466.24, doc="8185517", data="2026-09-01", tipo="TELEFONIA")])
-check(len(_n_tel) == 1, "Câmara: telefonia com código coletivo repetido em outro mês entra pelo complemento")
+# Dado real (17–18/12/2026): fatura coletiva de telefonia tem codDocumento 0, o nº da fatura
+# vai no doc e a API não informa dataDocumento; o arquivo anual grava dia 01 do mês.
+def _api_sem_data(cod, valor, doc, mes, tipo="TELEFONIA"):
+    return {"codDocumento": cod, "valorLiquido": -valor, "valorDocumento": valor, "numDocumento": doc,
+            "dataDocumento": None, "tipoDespesa": tipo, "cnpjCpfFornecedor": "",
+            "nomeFornecedor": "CELULAR FUNCIONAL", "ano": 2026, "mes": mes}
+_arq_tel = [{"codDocumento": "0", "valor": 466.24, "doc": "8194401", "data": "2026-10-01",
+             "cnpjCpfFornecedor": "", "categoria": "TELEFONIA"}]
+_n_tel, _ = cd.complemento_api(_arq_tel, [_api_sem_data(0, 466.24, "8194401", 10)])
+check(_n_tel == [], "Câmara: telefonia sem data na API não duplica a nota do arquivo (dia 01)")
+_n_tel2, _ = cd.complemento_api([], [_api_sem_data(0, 466.24, "8194401", 10),
+                                     _api_sem_data(0, 466.24, "8185517", 9)])
+check([n["data"] for n in _n_tel2] == ["2026-10-01", "2026-09-01"],
+      "Câmara: arquivo sem a telefonia, entra uma fatura por mês com data dia 01")
+_arq_aux = [{"codDocumento": "5107", "valor": -2347.0, "doc": "", "data": "2026-01-01",
+             "cnpjCpfFornecedor": "", "categoria": "COMPLEMENTAÇÃO DO AUXÍLIO-MORADIA"}]
+_n_aux, _ = cd.complemento_api(_arq_aux, [_api_sem_data(5107, -2347.0, "", 1,
+                                                        "COMPLEMENTAÇÃO DO AUXÍLIO-MORADIA")])
+check(_n_aux == [], "Câmara: auxílio-moradia sem doc e sem data na API não duplica")
 _sig = [{"codDocumento": "G1", "valorLiquido": 1431.04, "numDocumento": "957", "dataDocumento": "2026-01-21T00:00:00", "tipoDespesa": "PASSAGEM AÉREA - SIGEPA",
          "cnpjCpfFornecedor": "02012862000160", "nomeFornecedor": "LATAM", "mes": 1},
         {"codDocumento": "G1", "valorLiquido": -38.39, "numDocumento": "957", "dataDocumento": "2026-01-21T00:00:00", "tipoDespesa": "PASSAGEM AÉREA - SIGEPA",

@@ -39,7 +39,7 @@ def despesas_api_por_mes(dep_id, ano, timeout=30, get=None):
             r = get({"ano": ano, "mes": mes, "itens": 100, "pagina": pagina, **ORDEM_API})
             r.raise_for_status()
             j = r.json()
-            out += j.get("dados") or []
+            out += [{**it, "ano": it.get("ano") or ano, "mes": it.get("mes") or mes} for it in (j.get("dados") or [])]
             if not any(l.get("rel") == "next" for l in j.get("links") or []):
                 break
             pagina += 1
@@ -350,7 +350,7 @@ def despesas_api_meses(dep_id, ano, meses, tentativas=4, espera=time.sleep, get=
                     espera(3 * t)
             if not ok:
                 break
-            itens += j.get("dados") or []
+            itens += [{**it, "ano": it.get("ano") or ano, "mes": it.get("mes") or mes} for it in (j.get("dados") or [])]
             if not any(l.get("rel") == "next" for l in j.get("links") or []):
                 break
             pagina += 1
@@ -404,7 +404,13 @@ def _notas_publicadas(ano):
 
 
 def _nota_api(it, invertida):
-    return {"data": (it.get("dataDocumento") or "")[:10] or None, "categoria": it.get("tipoDespesa"),
+    # 18/12/2026 (erro nosso): a API não informa dataDocumento na telefonia coletiva nem na
+    # complementação do auxílio-moradia; o arquivo anual grava essas notas no dia 01 do mês.
+    # Sem normalizar, a mesma nota entrava duas vezes (dia 01 × data nula na chave do complemento).
+    data = (it.get("dataDocumento") or "")[:10] or None
+    if not data and it.get("ano") and it.get("mes"):
+        data = f"{int(it['ano']):04d}-{int(it['mes']):02d}-01"
+    return {"data": data, "categoria": it.get("tipoDespesa"),
             "fornecedor": (it.get("nomeFornecedor") or "").strip(), "cnpjCpfFornecedor": _formata_cnpj_cpf(it.get("cnpjCpfFornecedor")),
             "valor": round(_valor_api(it, invertida), 2), "doc": (it.get("numDocumento") or "").strip(),
             "urlNotaFiscal": it.get("urlDocumento") or None, "mes": it.get("mes"), "codDocumento": str(it.get("codDocumento") or "") or None}
