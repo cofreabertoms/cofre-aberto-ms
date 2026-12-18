@@ -76,6 +76,13 @@ def ibge_slug():
     return m
 
 
+def cnpj_placeholder(doc):
+    return doc[8:12] == "0000" or len(set(doc)) <= 2 or doc.startswith("01010101")
+
+def credor_publico(nome):
+    n = norm(nome)
+    return any(x in n for x in ("INSS", "PASEP", "FOLHA DE PAG", "MINISTERIO DA FAZENDA", "RECEITA FEDERAL", "TESOURO NACIONAL"))
+
 def pagamentos():
     """Empenhos/pagamentos com CNPJ das prefeituras e câmaras do interior e de CG."""
     out = []
@@ -90,8 +97,8 @@ def pagamentos():
             portal = d.get("portalOficial") or d.get("portalTransparencia") or d.get("fonte") or ""
             for x in lst:
                 doc = re.sub(r"\D", "", str(x.get("documento") or x.get("cnpj") or ""))
-                if len(doc) != 14:
-                    continue
+                if len(doc) != 14 or cnpj_placeholder(doc) or credor_publico(x.get("fornecedor") or ""):
+                    continue  # placeholder/encargo: problema na fonte, nunca sinal contra terceiro (18/12/2026)
                 pago = x.get("pago")
                 pago = float(pago) if isinstance(pago, (int, float)) else float(x.get("valor") or 0)
                 out.append({"ente": ente, "slug": f.stem, "cidade": d.get("cidade") or f.stem, "cnpj": doc, "raiz": doc[:8],
@@ -261,7 +268,7 @@ def rodar(rec, tse_dir=None, sancoes_dir=None):
             stats["EMP-01"] += 1
 
         # EMP-02 situação cadastral do CNPJ que recebeu (filial ativa de matriz baixada não é sinal)
-        est = rec.estab(a["cnpj"]) or mat
+        est = rec.estab(a["cnpj"])  # exato, sem fallback para matriz da raiz (erro nosso 18/12/2026)
         if est and est["situacao"] and est["situacao"] != "02":
             ds = _d(est["dataSituacao"])
             depois = [p for p in a["itens"] if ds and _d(p["data"]) and _d(p["data"]) > ds]
