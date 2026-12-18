@@ -302,12 +302,23 @@ jobs:
               f"- Incompleto: {', '.join(incompleto) if incompleto else 'nada'}\n", encoding="utf-8")
           print(json.dumps(rel, ensure_ascii=False))
           PY
-            rm -rf "varreduras/$MES" && mkdir -p "varreduras/$MES"
-            cp -r ../pente_fino_tmp/fila/. "varreduras/$MES/"
-            if grep -rlE '(^|[^0-9./-])[0-9]{3}\.?[0-9]{3}\.?[0-9]{3}-?[0-9]{2}([^0-9./-]|$)' "varreduras/$MES" >/dev/null; then
+            if [ -s ../pente_fino_tmp/fila/casos.json ]; then
+              rm -rf "varreduras/$MES" && mkdir -p "varreduras/$MES"
+              cp -r ../pente_fino_tmp/fila/. "varreduras/$MES/"
+              DEST="varreduras/$MES"
+            else
+              # Sem casos (ex.: Receita caiu): entrega só o relatório, sem apagar a
+              # varredura boa do mês que já está na fila.
+              DEST="execucoes/${{ github.run_id }}"
+              mkdir -p "$DEST"
+              cp ../pente_fino_tmp/fila/relatorio-*.json ../pente_fino_tmp/fila/relatorio-*.md "$DEST/" 2>/dev/null || true
+              echo "⚠️ sem casos.json — relatório incompleto em $DEST; varreduras/$MES intacta"
+            fi
+            # O relatório traz o id da execução (11 dígitos): fora da trava de CPF,
+            # que vale para casos e dossiês.
+            if grep -rlE --exclude='relatorio-execucao.*' '(^|[^0-9./-])[0-9]{3}\.?[0-9]{3}\.?[0-9]{3}-?[0-9]{2}([^0-9./-]|$)' "$DEST" >/dev/null; then
               echo "❌ número com formato de CPF na fila — nada é entregue"; exit 1
             fi
-            DEST="varreduras/$MES"
           fi
           git add -A
           git -c user.name="Cofre Aberto (Claude)" -c user.email="noreply@anthropic.com" commit -q -m "Pente-fino: $DEST" || echo "sem mudança"
