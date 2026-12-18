@@ -152,8 +152,8 @@ def achados(texto, proibidos, maxn, csv=False):
         for i in range(len(janela)):
             for k in range(3, maxn + 1):
                 if i + k <= len(janela) and " ".join(janela[i:i + k]) in proibidos:
-                    seguinte = " ".join(janela[i + k:i + k + 2])
-                    if SUFIXO.match(seguinte or ""):
+                    seguinte = " ".join(janela[i + k:i + k + 4])  # "FULANO E ADVOGADOS": sufixo pode vir 2 palavras depois
+                    if SUFIXO.search(seguinte or ""):
                         continue  # razão social de empresa com o nome do titular (dado público da empresa)
                     if " ".join(janela[max(0, i - 2):i]) in DIRIGENTE or (i and janela[i - 1] in DIRIGENTE):
                         continue  # cargo de direção citado (diretor-presidente, presidente): não é servidor comum
@@ -256,6 +256,18 @@ def problemas(f, t, proibidos, maxn):
             cab = linhas[1]
         if PAL.search(cab):
             return linhas_com_nome(t, proibidos, maxn)
+        # CSV com fornecedor+cnpj: razão social (inclusive empresário individual) não é nome de servidor
+        cols = cab.lstrip("\ufeff").split(";")
+        if "fornecedor" in cols and "cnpj" in cols:
+            fi, ci = cols.index("fornecedor"), cols.index("cnpj")
+            linhas2 = []
+            for linha in linhas:
+                campos = linha.split(";")
+                if len(campos) > max(fi, ci) and len(re.sub(r"\D", "", campos[ci])) == 14:
+                    campos[fi] = ""
+                    linha = ";".join(campos)
+                linhas2.append(linha)
+            t = "\n".join(linhas2)
         return achados(t, proibidos, maxn, csv=True)
     return achados(t, proibidos, maxn)
 
@@ -263,9 +275,12 @@ def problemas(f, t, proibidos, maxn):
 def main():
     ag = agentes_politicos()
 
-    def contem_agente(n):  # nome completo que contém o nome de um agente (3+ palavras seguidas): é o próprio agente
+    trechos_agente = {" ".join(a.split()[i:i + k]) for a in ag for i in range(len(a.split()))
+                      for k in range(3, len(a.split()) - i + 1)}
+    def contem_agente(n):  # nome que contém agente, ou trecho do nome de um agente: é o próprio agente
         t = n.split()
-        return any(" ".join(t[i:i + k]) in ag for i in range(len(t)) for k in range(3, len(t)) if i + k <= len(t))
+        return n in trechos_agente or any(" ".join(t[i:i + k]) in ag for i in range(len(t))
+                                           for k in range(3, len(t) + 1) if i + k <= len(t))
     proibidos = {n for n in (nomes_protegidos() | nomes_supersalarios_fora_da_aba()) - ag if not contem_agente(n)}
     maxn = max((len(x.split()) for x in proibidos), default=3)
     arquivos = [f for f in montar_site.selecionados() if Path(f).suffix.lower() in EXT]
