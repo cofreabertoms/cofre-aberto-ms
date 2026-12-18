@@ -18,7 +18,7 @@ for fid in ("emendas-vereadores-cg", "emendas-vereadores-interior"):
     if fid not in gm.FONTES:
         falhas.append(f"{fid}: fora de FONTES")
 # série histórica conta bases calculadas, não definidas
-s = gi.serie_historica(79, "2026-12-16T10:00:00", 27)
+s = gi.serie_historica(-1, "2026-12-16T10:00:00", 27)  # nota impossível: força a geração atual na série
 if s[-1]["bases"] != 27:
     falhas.append(f"série bases={s[-1]['bases']}")
 # campo vazio na fonte não é divergência (Prefeitura CG, CNPJ vazio na exportação)
