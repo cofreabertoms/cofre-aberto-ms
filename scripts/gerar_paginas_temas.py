@@ -455,13 +455,22 @@ def tema_prefeitura():
     corpo += "<h2 id=\"primeiro-escalao\">Primeiro escalão — prefeita, vice e secretários</h2>"
     corpo += "<p><a href='/prefeito/campo-grande/'>Prefeita e vice de Campo Grande: salário e atos →</a></p>"
     if esc.get("itens"):
-        corpo += (f"<p>Folha de {e(esc.get('competencia') or '')} da consulta oficial de remuneração dos servidores. "
-                  "Só prefeita, vice e secretários titulares; sem CPF nem matrícula.</p>"
-                  + tabela(["Nome", "Cargo", "#Bruto no mês", "#Líquido"], [
-                      f"<tr><td>{e(x.get('nome'))}</td><td>{e(x.get('cargo'))}</td>"
+        comp = esc.get('competencia') or ''
+        comp_txt = f"{comp[5:]}/{comp[:4]}" if len(comp) == 7 else comp
+        corpo += (f"<p>Folha de {e(comp_txt)} da <a href='{e(esc.get('fonte') or '')}' target='_blank' rel='noopener'>"
+                  "consulta oficial de remuneração dos servidores ↗</a>, a competência mais recente publicada. "
+                  "Prefeita, vice e cargos AGP-1 (secretários municipais, diretores-presidentes e "
+                  "procuradora-geral); sem CPF nem matrícula. Líquido é a remuneração após deduções "
+                  "obrigatórias, sem descontos pessoais.</p>"
+                  + tabela(["Nome", "Cargo e órgão", "#Bruto no mês", "#Deduções obrigatórias", "#Após deduções"], [
+                      f"<tr><td>{e(x.get('nome'))}</td><td>{e(x.get('cargo'))}"
+                      f"{('<br><small>' + e(x['orgao']) + '</small>') if x.get('orgao') else ''}</td>"
                       f"<td class='num'>{brl(x['proventos']) if x.get('proventos') is not None else 'não verificado'}</td>"
+                      f"<td class='num'>{brl(x['descontos']) if x.get('descontos') is not None else 'não verificado'}</td>"
                       f"<td class='num'>{brl(x['liquido']) if x.get('liquido') is not None else 'não verificado'}</td></tr>"
-                      for x in esc["itens"]]))
+                      for x in esc["itens"]])
+                  + "".join(f"<p class='nota-p'><b>Não verificado:</b> {e(x)}</p>"
+                            for x in esc.get("naoVerificado") or []))
     else:
         lai = esc.get("laiPronta") or {}
         corpo += (f"<p>Secretários titulares na folha: <b>não verificado</b> — {e(esc.get('motivo') or 'a folha separável por cargo não foi entregue pela fonte oficial nesta coleta')} "
