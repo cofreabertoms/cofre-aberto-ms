@@ -1,0 +1,89 @@
+# Pente-fino — estado em 18/12/2026 (passagem do Claude Code para a sessão Muse)
+
+O Pente-fino é o motor de detecção de risco nos gastos públicos de MS que vai substituir a aba "Auditoria". Ele **aponta onde olhar, não acusa**: só "sinal de atenção", cada sinal com prova e link da fonte oficial, sem CPF, e nada vai ao ar sem aprovação do dono. A prioridade é prefeituras, câmaras e vereadores das 79 cidades; só entra o que serve para MS.
+
+**Hoje nada do Pente-fino está publicado no site.** As fases 0, 1 e 2 estão prontas ou em andamento; as fases 3 a 6 ainda não começaram.
+
+## 1. Onde fica cada coisa
+
+| O quê | Onde |
+|---|---|
+| Método público (50 trilhas: código, fontes, cálculo, peso, falsos positivos, situação atual, regras de publicação, créditos) | `config/pente_fino_trilhas.json` |
+| Referência (Alice/CGU, LabContas/TCU, Serenata, Querido Diário, Brasil.IO) | `docs/pente-fino/trilhas-referencia.md` |
+| Leitor da Receita completa (em fluxo, só MS e ligados; CPF nunca gravado; razão social de MEI sem o CPF) | `scripts/pf_receita.py` |
+| Eleitos municipais e doadores de 2024 (TSE; 6 dígitos do CPF só em memória, recuperados de candidaturas de 2016 a 2022) | `scripts/pf_eleitos.py`, `scripts/pf_zip_remoto.py` (lê só o CSV de MS dentro dos zips nacionais do TSE) |
+| Sanções além de CEIS/CNEP: CEPIM, leniência, TCU (inidôneos) e CNJ (improbidade), consultados por CNPJ | `scripts/pf_sancoes.py` |
+| Compras do PNCP das prefeituras e câmaras (modalidade, amparo legal; itens e vencedores) | `scripts/pf_pncp_compras.py` |
+| Atas das sessões no PNCP (piloto de 5 cidades; número de licitantes; o PDF é lido e apagado) | `scripts/pf_atas.py` |
+| Motor (trilhas, pontuação, dossiê, fila) | `scripts/pf_motor.py` |
+| Testes (CPF nunca gravado, trilhas completas, pontuação, regras de publicação) | `tests/test_pente_fino.py`, que roda no "Testar site" |
+| Varredura mensal | `.github/workflows/pente-fino.yml` |
+| Fila interna (casos e dossiês não aprovados) | repositório **privado** `cofreabertoms/pente-fino-fila`: `varreduras/AAAA-MM/casos.json`, `varreduras/AAAA-MM/dossies/<id>.md`, `decisoes/decisoes.json` |
+| Credencial da fila | secret `FILA_TOKEN` do `cofre-aberto-ms`: token fine-grained só para o `pente-fino-fila`, Contents read/write, válido até 18/12/2027. O workflow o usa por HTTPS, no cabeçalho do git, nunca na URL. Teste de escrita feito em 18/12/2026 (execução 50212555400, arquivo `testes/escrita-50212555400.txt`) |
+| Trabalho temporário (base SQLite, TSE, PNCP, atas, sanções) | `pente_fino_tmp/` (no `.gitignore`; nunca no Git público) |
+
+## 2. O que está pronto
+
+**Fase 0 — Inventário:** entregue ao dono em 18/12/2026. A Auditoria tem 29 regras e 379 sinais, mas quase nada no interior. O interior tem 12 critérios na Fiscalização do interior (a1–a12). Os Diários têm 3 sinais. Os Limites das câmaras usam o art. 29.
+
+**Fase 1 — Base de dados:**
+- **Receita 2026-12:** 1.130.571 estabelecimentos (1.008.204 em MS), 976.509 empresas, 383.973 sócios e 688.372 registros do Simples/MEI. São 4.857 sócios casados com o TSE, sem CPF gravado.
+- **TSE:** 1.009 eleitos municipais de 2024 (720 confirmáveis por CPF de candidatura anterior) e 2.935 doações de pessoa física a eleitos.
+- **PNCP:** 15.077 compras desde 2025. Itens e vencedores lidos em 590 das 7.665 compras competitivas, as maiores primeiro.
+- **Sanções:** CEPIM (1.924 CNPJs), leniência (120) e CEIS/CNEP (`dados/sancoes.json`). A consulta TCU/CNJ dos 6.158 fornecedores estava rodando localmente e ficou incompleta; a varredura mensal refaz.
+- **Sem fonte:** não há lista pública de impedidos do TCE-MS. O Painel de Preços não serve para compras municipais, que quase nunca trazem o código CATMAT; por isso a referência de preço é a mediana de MS no PNCP.
+
+**Fase 2 — Trilhas** (contagem em `config/pente_fino_trilhas.json`):
+- **Ativas (17):** EMP-01, 02, 03, 05, 06, 07 e 08; PRE-03; POL-01, 03 e 04; CAM-02; COT-01, 03, 04 e 05. A PRE-04 (fracionamento) está marcada como ativa, mas roda na Auditoria e na Fiscalização do interior, não no motor.
+- **Parciais (20):** LIC-01 (piloto), LIC-02, LIC-05, LIC-08 e PRE-01 (dependem dos itens do PNCP já lidos); EXE-04 (só roda com o ano fechado, a partir de 10/01/2027); e as que existem só na Auditoria ou na Fiscalização do interior (EMP-04, PRE-02, PRE-05, EXE-01 a EXE-03, POL-02, POL-05, POL-06, CAM-01, CAM-03 a CAM-05).
+- **Planejadas (13):** LIC-04, 06, 07, 09 e 10; MUN-01 a MUN-05; CAM-06; EMP-09 (bloqueada: não há fonte pública do número de empregados por CNPJ); COT-02 (falta o limite oficial mensal de cada casa).
+
+**Fila:** varredura 2026-12 com 3.654 casos (49 altos, 793 médios, 2.813 baixos), entregue no `pente-fino-fila`.
+
+**Pontuação:** pontos = peso × força × 6. Cada trilha conta uma vez por caso (o sinal mais forte). O total vai até 100: alto a partir de 60, médio a partir de 30.
+
+## 3. Decisões do dono (não reabrir)
+
+- **17/12/2026, Fase 0:**
+  - (1) Receita completa processada uma vez por mês no Actions, em fluxo, só ligados a MS, sem arquivo bruto e sem CPF de sócio.
+  - (2) Fontes novas para uso interno: TCU, TCE-MS, CEPIM, leniência e Painel de Preços.
+  - (3) Fila em repositório privado, `pente-fino-fila`; os 20 casos de maior pontuação só no chat.
+- **Prioridade da Fase 1 e 2:** Receita, depois sócio agente político, doador municipal, licitação, diárias de vereador, emergencial e fim de ano/mandato.
+- **18/12/2026 (mensagem datada de 17/12/2026):**
+  - (1) **Regras da Rosie (COT-01 a COT-05) aprovadas** para a CEAP de MS, a ALEMS e a verba da Câmara de CG, com crédito à Open Knowledge Brasil (licença MIT) no "Como funciona".
+  - (2) **Atas em PDF do PNCP aprovadas** no piloto de 5 cidades: Naviraí, Três Lagoas, São Gabriel do Oeste, Sidrolândia e Inocência; reserva, Ponta Porã.
+  - (3) Fila por HTTPS com o `FILA_TOKEN`.
+  - (4) **Antes de publicar:** caso de CNPJ baixado ou inapto (EMP-02) só vai ao ar depois de conferir o CNPJ no documento de pagamento, porque pode ser erro do portal. Todo "sócio doou" (POL-03) leva a frase: "Doação a campanha é legal; o sinal é a coincidência entre doação e contrato, que merece verificação."
+  - (5) **MEI é tratado como empresa:** nome do MEI + CNPJ, nunca CPF.
+- **Foco só em MS** (dono, 18/12/2026): Estado, 79 prefeituras, 79 câmaras, ALEMS e parlamentares de MS.
+
+As regras 4 e 5 já estão no método (`regrasPublicacao`, `fraseObrigatoria`, `antesDePublicar`), no motor e no teste.
+
+## 4. O que falta
+
+1. **Fase 2, restante:**
+   - **COT-02:** buscar os limites oficiais da CEAP, da CEAPS, da ALEMS e da verba da Câmara de CG.
+   - **LIC-03 e LIC-04:** a ata do Compras.gov.br mostra os concorrentes só como "Licitante 01, 02...". A identidade só aparece em atas de outras plataformas; avaliar quais plataformas usam as 5 cidades.
+   - **LIC-07, 09 e 10:** leitura do texto do edital (PDF no PNCP).
+   - **MUN-01 a MUN-05 e CAM-06.**
+   - **EXE-04:** passa a rodar sozinha em janeiro.
+2. **Fases 3 a 6:**
+   - Fase 3: grafo empresa–sócio–endereço–político.
+   - Fase 4: estatística por pares, Benford, ano eleitoral.
+   - Fase 5: pontuação por órgão, cidade e vereador; decisões do dono em `decisoes/decisoes.json`; taxa de acerto por trilha.
+   - Fase 6: renomear "Auditoria" para "Pente-fino", com redirecionamentos, páginas e selo. Qualquer página precisa de prévia em print e da aprovação do dono.
+3. **Execução agendada de 22/12/2026** (`pente-fino.yml`, cron `41 6 22 * *`): primeira varredura completa no Actions. Conferir se terminou em até 5 h, se a entrega na fila passou e se não apareceu CPF; o passo de entrega recusa a entrega se achar número no formato de CPF. Se o disco ou o tempo não bastarem, avisar o dono antes de buscar outra solução (decisão 1).
+4. **Câmara de CG:** 19 das 2.397 notas de verba têm CNPJ com dígito inválido, por erro do OCR dos PDFs. Isso é dado publicado; é correção nossa.
+5. **TCC da Enap sobre a Alice** (Gottselig, 2022): o servidor recusou a conexão em 18/12/2026; ler quando abrir.
+6. **Querido Diário:** confirmar quais cidades de MS ele cobre (a API recusou a conexão segura em 18/12/2026).
+
+## 5. Cuidados para quem continuar
+
+- **CPF:** a razão social de MEI vem da Receita com o CPF completo do dono no fim. `sem_cpf()` tira o número no leitor e no motor, e o passo de entrega recusa qualquer número com formato de CPF. Não afrouxar.
+- **Nomes de pessoas** nos dossiês (sócios, doadores) ficam **só na fila privada**. Publicar exige a aprovação do dono, caso a caso, e as regras de publicação acima.
+- **Homônimos:** sócio casado só pelo nome e pela faixa etária aparece como ":nome" e com força 0,5, marcado "NÃO confirmado por CPF". Nunca publicar sem conferência manual.
+- **Associação ou fundação:** o "sócio" da Receita é dirigente, e o motor reduz o peso do sinal.
+- **PNCP:** a cidade vem pelo código do IBGE. O motor converte para o nome curto (`ibge_slug()`).
+- **Artefatos:** o repositório público só aceita artefato cifrado, com retenção de 1 dia (teste `test_artefatos_cifrados`). Por isso a base da Receita não é guardada entre execuções; a varredura mensal refaz tudo, em mais ou menos 1 a 2 h de leitura em fluxo.
+- **Rede:** o ambiente da sessão precisa liberar `arquivos.receitafederal.gov.br` (compartilhamento WebDAV público da Receita), `certidoes-apf.apps.tcu.gov.br` e `cdn.tse.jus.br` para rodar localmente.
+- **Commits:** um commit por item, push só pelo `bash scripts/push_seguro.sh`, testes passando, sem coleta rodando.
