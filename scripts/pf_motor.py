@@ -10,7 +10,7 @@ decide publicar, pedir LAI ou descartar.
 Pontuação (config "pontuacao"): pontos = peso × força × 6, somados por caso e limitados a 100; alto ≥ 60, médio ≥ 30.
 Força 1 = confirmado; 0,5 = não confirmado (ex.: sócio só por nome) ou parcial.
 
-Uso: pf_motor.py --receita BASE.sqlite --fila DIR_DA_FILA [--tse DIR_TSE] [--pncp DIR_PNCP]
+Uso: pf_motor.py --receita BASE.sqlite --fila DIR_DA_FILA [--tse DIR_TSE] [--pncp DIR_PNCP] [--sancoes DIR_SANCOES]
 """
 import hashlib, json, re, sqlite3, statistics, sys, unicodedata
 from collections import defaultdict
@@ -141,7 +141,7 @@ class Sinais:
                             "pontos": round(PESO[trilha] * forca * FATOR, 1), "texto": texto, "prova": prova, "fontes": fontes})
 
 
-def rodar(rec, tse_dir=None):
+def rodar(rec, tse_dir=None, sancoes_dir=None):
     pg = pagamentos()
     por_forn = defaultdict(lambda: {"pago": 0.0, "n": 0, "datas": [], "itens": []})
     total_raiz, por_raiz_ente = defaultdict(float), defaultdict(lambda: defaultdict(float))
@@ -162,6 +162,21 @@ def rodar(rec, tse_dir=None):
         sys.path.insert(0, str(ROOT / "scripts"))
         import pf_eleitos
         eleitos = {e["id"]: e for e in pf_eleitos.eleitos()}
+
+    # sanções: CEIS/CNEP (dados/sancoes.json, empresas pagas em MS) + CEPIM, leniência, TCU e CNJ (pf_sancoes.py)
+    sanc = defaultdict(list)
+    try:
+        for x in json.loads((DADOS / "sancoes.json").read_text(encoding="utf-8")).get("empresas") or []:
+            sanc[re.sub(r"\D", "", x.get("cnpj") or "")].append(
+                {"fonte": f"{x.get('cadastro')} (CGU)", "situacao": x.get("categoria"), "inicio": x.get("inicio"), "fim": x.get("fim"),
+                 "detalhe": f"{x.get('orgao')} ({x.get('uf') or ''}, {x.get('esfera') or ''}) — abrangência: {x.get('abrangencia')}",
+                 "link": f"https://portaldatransparencia.gov.br/sancoes/{(x.get('cadastro') or 'ceis').lower()}"})
+    except (OSError, ValueError):
+        pass
+    sx = Path(sancoes_dir or "") / "sancoes_extra.json"
+    if sancoes_dir and sx.exists():
+        for c, v in json.loads(sx.read_text(encoding="utf-8")).items():
+            sanc[c].extend(v)
 
     S = Sinais()
     stats = defaultdict(int)
@@ -225,6 +240,20 @@ def rodar(rec, tse_dir=None):
                            "confirmacao": "nome + 6 dígitos do CPF (em memória)", "pagoPeloOrgao": round(a["pago"], 2)},
                           [f_receita, {"nome": "TSE — prestação de contas 2024 (receitas)", "url": LINK_TSE}, f_portal])
                     stats["POL-03"] += 1
+
+        # EMP-01 empresa sancionada recebendo (pagamento dentro da vigência da sanção, quando a fonte dá as datas)
+        for x in sanc.get(a["cnpj"], []) + sanc.get(raiz, []):
+            ini, fim = _d(x.get("inicio")), _d(x.get("fim"))
+            dentro = [p for p in a["itens"] if _d(p["data"]) and (not ini or _d(p["data"]) >= ini) and (not fim or _d(p["data"]) <= fim)]
+            if not dentro or sum(p["pago"] for p in dentro) < 1000:
+                continue
+            restrita = "órgão sancionador" in (x.get("detalhe") or "").lower() or "CEPIM" in x["fonte"] or "leniência" in x["fonte"]
+            S.add(chave, base, "EMP-01", 0.5 if restrita else 1.0,
+                  f"{x['fonte']}: {x.get('situacao')} — {brl(sum(p['pago'] for p in dentro))} pagos por {orgao} durante a vigência"
+                  + (" (sanção com efeito restrito ao órgão que puniu ou de outro tipo: conferir se alcança este órgão)" if restrita else ""),
+                  {k: x.get(k) for k in ("fonte", "situacao", "inicio", "fim", "detalhe")} | {"pagamentosNaVigencia": len(dentro)},
+                  [{"nome": x["fonte"], "url": x.get("link")}, f_portal])
+            stats["EMP-01"] += 1
 
         # EMP-02 situação cadastral
         if mat and mat["situacao"] and mat["situacao"] != "02":
@@ -581,7 +610,7 @@ def main(a):
     rec = Receita(a[a.index("--receita") + 1])
     fila = Path(a[a.index("--fila") + 1])
     tse = a[a.index("--tse") + 1] if "--tse" in a else ""
-    S, stats = rodar(rec, tse)
+    S, stats = rodar(rec, tse, a[a.index("--sancoes") + 1] if "--sancoes" in a else None)
     if "--pncp" in a:
         rodar_pncp(S, stats, rec, a[a.index("--pncp") + 1])
     casos = pontuar(S)
