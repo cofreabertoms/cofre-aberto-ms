@@ -63,10 +63,21 @@ jobs:
           (seq 0 9; echo S) | xargs -P 11 -I{} sh -c 'if [ "{}" = S ]; then python3 scripts/pf_receita.py simples --mes "$MES"; else python3 scripts/pf_receita.py empresas {} --mes "$MES"; fi'
       - name: Base SQLite da Receita (MS) — fica só neste job
         run: python3 scripts/pf_receita.py juntar pente_fino_tmp/receita_ms.sqlite --mes "$MES"
+      - name: Sanções além de CEIS/CNEP (CEPIM, leniência, TCU e CNJ por CNPJ)
+        env:
+          PF_SANCOES_DIR: pente_fino_tmp/sancoes
+        run: python3 scripts/pf_sancoes.py
+      - name: Compras do PNCP (modalidade e amparo legal) e itens/vencedores das maiores
+        env:
+          PF_PNCP_DIR: pente_fino_tmp/pncp
+        run: |
+          python3 scripts/pf_pncp_compras.py compras
+          timeout 60m python3 scripts/pf_pncp_compras.py itens --max 600 --threads 6 || echo "⚠️ itens do PNCP: parada por tempo — a varredura usa o que foi lido"
       - name: Trilhas do Pente-fino → fila interna
         run: |
           mkdir -p pente_fino_tmp/fila
-          python3 scripts/pf_motor.py --receita pente_fino_tmp/receita_ms.sqlite --fila pente_fino_tmp/fila --tse "$PF_TSE_DIR"
+          python3 scripts/pf_motor.py --receita pente_fino_tmp/receita_ms.sqlite --fila pente_fino_tmp/fila --tse "$PF_TSE_DIR" \
+            --pncp pente_fino_tmp/pncp --sancoes pente_fino_tmp/sancoes
       - name: Entregar à fila privada (cofreabertoms/pente-fino-fila)
         env:
           FILA_DEPLOY_KEY: ${{ secrets.FILA_DEPLOY_KEY }}
