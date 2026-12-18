@@ -29,6 +29,22 @@ CPF_ROTULADO = re.compile(r"(?i)\bCPF\b[^0-9]{0,12}\d[\d.\-\s]{9,16}\d")
 CPF_COLADO = re.compile(r"\b\d{11}\b")  # MEI: CPF colado no nome da empresa
 CNPJ = re.compile(r"\b\d{2}\.\d{3}\.\d{3}/\d{4}-\d{2}\b")
 
+
+def cnpj_valido(c):
+    n = re.sub(r"\D", "", str(c or ""))
+    if len(n) != 14 or len(set(n)) == 1:
+        return False
+    def dv(s, w):
+        r = sum(int(x) * y for x, y in zip(s, w)) % 11
+        return "0" if r < 2 else str(11 - r)
+    return dv(n[:12], [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2]) == n[12] and \
+        dv(n[:13], [6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2]) == n[13]
+
+
+def limpar_cnpj_invalido(texto):
+    """CNPJ com dígito verificador inválido não é publicado como número."""
+    return CNPJ.sub(lambda m: m.group(0) if cnpj_valido(m.group(0)) else "CNPJ não verificado", str(texto or ""))
+
 CABECALHO = re.compile(
     r"(?m)^[ \t]*(EXTRATO[^\n]{0,110}|DECRETO[^\n]{0,90}|PORTARIA[^\n]{0,90}"
     r"|RESOLUÇÃO[^\n]{0,90}|CONTRATAÇÃO DIRETA[^\n]{0,80}"
@@ -159,7 +175,8 @@ def extrair_atos(paginas, edicao, data, url, secoes=None):
             continue
         pessoal = tipo in ("nomeacao", "exoneracao")
         pg = pagina_de(m.start())
-        cnpjs = sorted(set(CNPJ.findall(corpo))) if not pessoal else []
+        cnpjs_brutos = sorted(set(CNPJ.findall(corpo))) if not pessoal else []
+        cnpjs = [c for c in cnpjs_brutos if cnpj_valido(c)]
         mv = re.search(r"(?:VALOR|NO VALOR DE)[^R]{0,80}R\$\s*[\d.]+,\d{2}", corpo, re.I | re.S)
         valor = valor_brl(mv.group(0)) if mv else None
         if valor is not None and valor < 100 and tipo in ("aditivo", "ata-registro-precos"):
@@ -172,17 +189,19 @@ def extrair_atos(paginas, edicao, data, url, secoes=None):
             "id": f"{edicao}-{pg}-{k}", "edicao": edicao, "data": data, "pagina": pg,
             "tipo": tipo, "rotulo": ROTULO[tipo], "titulo": titulo,
             "secao": secao_de(pg), "orgao": secao_de(pg),
-            "empresa": limpar(me.group(1), 120) if me and not pessoal else None,
+            "empresa": limpar_cnpj_invalido(limpar(me.group(1), 120)) if me and not pessoal else None,
             "cnpjs": cnpjs, "valor": valor,
             "processo": limpar(mp.group(1), 40) if mp else None,
             "prazo": limpar(mpr.group(2), 120) if mpr else None,
             "nome": nome_pessoal(corpo) if pessoal else None,
-            "resumo": limpar(mo.group(1) if mo else corpo[:300]),
+            "resumo": limpar_cnpj_invalido(limpar(mo.group(1) if mo else corpo[:300])),
             "link": f"{url}#page={pg}", "sinais": [], "naoVerificado": [],
         }
         if pessoal and not ato["nome"]:
             ato["naoVerificado"].append("nome não extraído com segurança do ato; conferir no PDF oficial")
         if not pessoal:
+            if len(cnpjs) < len(cnpjs_brutos):
+                ato["naoVerificado"].append("CNPJ não verificado — o ato traz número com dígito verificador inválido")
             if not cnpjs and tipo in ("contrato", "aditivo", "dispensa-inexigibilidade", "convenio-fomento"):
                 ato["naoVerificado"].append("CNPJ não informado no extrato publicado")
             if valor is None:
