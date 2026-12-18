@@ -337,7 +337,7 @@
           },
           "itensRevisar": 3,
           "itensAtencao": 8,
-          "em": "2026-12-18T01:30:46"
+          "em": "2026-12-18T03:57:17"
         },
         "leituraDescartada": [
           {
@@ -1542,8 +1542,8 @@
           "atos": {
             "027": {
               "declarado": 59971.68,
-              "notasLidas": 42188.95,
-              "cobertura": 70.3
+              "notasLidas": 43188.95,
+              "cobertura": 72.0
             },
             "028": {
               "declarado": 112500.0,
@@ -1551,9 +1551,9 @@
               "cobertura": 32.0
             }
           },
-          "itensRevisar": 22,
+          "itensRevisar": 18,
           "itensAtencao": 8,
-          "em": "2026-12-18T01:30:46"
+          "em": "2026-12-18T03:57:17"
         },
         "leituraDescartada": [
           {
@@ -1960,12 +1960,12 @@
           "descricao": "Divulgação – 80 publicações Fevereiro/2026",
           "ato": "ATO 027",
           "revisar": [
-            "CNPJ com dígito verificador inválido (lido com erro)"
+            "CNPJ não verificado — o número lido tem dígito verificador inválido"
           ],
           "statusLeitura": {
             "status": "nao_verificado",
             "motivos": [
-              "CNPJ com dígito verificador inválido (lido com erro)",
+              "CNPJ não verificado — o número lido tem dígito verificador inválido",
               "PDF de origem não disponível"
             ]
           }
@@ -2013,19 +2013,26 @@
         {
           "data": "2026-02-27",
           "fornecedor": "Tavares & Penedro Gráfica e Editora Ltda EPP",
-          "cnpj": "07.070.172/0001-71",
+          "cnpj": "07.070.172/0001-80",
           "valor": 7000.0,
           "nf": "1931",
           "descricao": "Divulgação Fevereiro/2026",
           "ato": "ATO 027",
-          "revisar": [
-            "CNPJ com dígito verificador inválido (lido com erro)"
-          ],
+          "origem": {
+            "pdf": "8525b446ae3a68f5",
+            "pagina": 11
+          },
+          "correcaoCnpj": {
+            "em": "2026-12-18",
+            "resultado": "corrigido",
+            "pdf": "8525b446ae3a68f5",
+            "pagina": 11,
+            "chaveAnterior": "ff1014bbd5e9"
+          },
           "statusLeitura": {
             "status": "nao_verificado",
             "motivos": [
-              "CNPJ com dígito verificador inválido (lido com erro)",
-              "PDF de origem não disponível"
+              "ainda sem dupla extração (PDF não relido desde a mudança)"
             ]
           }
         },
@@ -2641,12 +2648,12 @@
           "descricao": "Divulgação Março/2026",
           "ato": "ATO 027",
           "revisar": [
-            "CNPJ com dígito verificador inválido (lido com erro)"
+            "CNPJ não verificado — o número lido tem dígito verificador inválido"
           ],
           "statusLeitura": {
             "status": "nao_verificado",
             "motivos": [
-              "CNPJ com dígito verificador inválido (lido com erro)",
+              "CNPJ não verificado — o número lido tem dígito verificador inválido",
               "PDF de origem não disponível"
             ]
           }
@@ -3108,7 +3115,7 @@
         {
           "data": "2026-04-21",
           "fornecedor": "206 POSTO NELCI MARIA",
-          "cnpj": "14.967.981/0001-61",
+          "cnpj": null,
           "valor": 100.0,
           "nf": null,
           "descricao": "CUPOM ETANOL ' 22,78 REY LOCATELLI E CIA LTDA FISCAL COMUM 7133 001503738 & O",
@@ -3117,20 +3124,28 @@
           "origem": {
             "pdf": "8525b446ae3a68f5",
             "pagina": 30,
-            "trecho": "21/04/206 POSTO NELCI MARIA 14.967.981/0001-61 | 100,00 | CUPOM ETANOL ' 22,78 REY LOCATELLI E CIA LTDA FISCAL COMUM 7133 001503738 & O"
+            "trecho": "21/04/206 POSTO NELCI MARIA CNPJ não verificado | 100,00 | CUPOM ETANOL ' 22,78 REY LOCATELLI E CIA LTDA FISCAL COMUM 7133 001503738 & O"
           },
           "competencia": "04/2026",
           "extracao": {
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
           },
+          "cnpjNaoVerificado": "CNPJ não verificado — o documento original da Câmara traz um número com dígito verificador inválido",
+          "correcaoCnpj": {
+            "em": "2026-12-18",
+            "resultado": "nao_verificado",
+            "pdf": "8525b446ae3a68f5",
+            "pagina": 30,
+            "chaveAnterior": "aeaf39d9a640"
+          },
           "revisar": [
-            "CNPJ com dígito verificador inválido (lido com erro)"
+            "CNPJ não verificado — o documento original da Câmara traz um número com dígito verificador inválido"
           ],
           "statusLeitura": {
             "status": "nao_verificado",
             "motivos": [
-              "CNPJ com dígito verificador inválido (lido com erro)"
+              "CNPJ não verificado — o documento original da Câmara traz um número com dígito verificador inválido"
             ]
           }
         },
@@ -3493,32 +3508,33 @@
         },
         {
           "data": "2026-05-27",
-          "fornecedor": "NOVA LIMA NEWS LTDA CNPJ R$ NOTA FISCAL DIVULGAÇÃO DO MANDATO i ' >",
-          "cnpj": "45.855.302/0001-21",
-          "valor": 0.0,
-          "nf": null,
-          "descricao": "N PARLAMENTAR, COM 80 X & PUBLICAÇÕES REFERENTE A MATERIAS DO MES MAIOk DE 2026. )",
+          "fornecedor": "Nova Lima News Ltda",
+          "cnpj": "45.855.302/0001-80",
+          "valor": 1000.0,
+          "nf": "316",
+          "descricao": "Divulgação do mandato parlamentar, matérias de maio de 2026",
           "ato": "ATO 027",
           "descricaoOCR": "316 N PARLAMENTAR, COM 80 X & PUBLICAÇÕES REFERENTE A MATERIAS DO MES MAIOk DE 2026. )",
           "origem": {
             "pdf": "8525b446ae3a68f5",
             "pagina": 29,
-            "trecho": "27/05/2026 NOVA LIMA NEWS LTDA CNPJ R$ NOTA FISCAL DIVULGAÇÃO DO MANDATO i ' > 45.855.302/0001- 21.000,00 316 N PARLAMENTAR, COM 80 X & PUBLICAÇÕES REFERENTE A MATERIAS DO MES MAIOk DE 2026. )Fonte: Gabinete do Vereador (a) Carlão PSB ( Transporte ( X) Total R$ 3.000,00 Atesto a veracidade e autenticidade da documentaç"
+            "trecho": "27/05/2026 NOVA LIMA NEWS LTDA CNPJ R$ NOTA FISCAL DIVULGAÇÃO DO MANDATO i ' > 45.855.302/0001-80.000,00 316 N PARLAMENTAR, COM 80 X & PUBLICAÇÕES REFERENTE A MATERIAS DO MES MAIOk DE 2026. )Fonte: Gabinete do Vereador (a) Carlão PSB ( Transporte ( X) Total R$ 3.000,00 Atesto a veracidade e autenticidade da documentaç"
           },
           "competencia": "04/2026",
           "extracao": {
             "status": "nao_verificado",
             "metodo": "os dois extratores discordam e a conta de fechamento não decide"
           },
-          "revisar": [
-            "CNPJ com dígito verificador inválido (lido com erro)",
-            "valor zero ou ilegível"
-          ],
+          "correcaoCnpj": {
+            "em": "2026-12-18",
+            "resultado": "corrigido",
+            "pdf": "8525b446ae3a68f5",
+            "pagina": 29,
+            "chaveAnterior": "8dbf47f60a86"
+          },
           "statusLeitura": {
             "status": "nao_verificado",
             "motivos": [
-              "CNPJ com dígito verificador inválido (lido com erro)",
-              "valor zero ou ilegível",
               "os dois extratores discordam e a conta de fechamento não decide"
             ]
           }
@@ -3900,7 +3916,7 @@
         {
           "data": "2026-06-25",
           "fornecedor": "POSTO FIGUEIRA 3 LTDA",
-          "cnpj": "91.749.810/0001-62",
+          "cnpj": "57.749.810/0001-62",
           "valor": 308.79,
           "nf": null,
           "descricao": "CUPOM r FISCAL 000473776 GASOLINA COMUM 47,58 PRH 3C96 FONTE: GABINETE DO VEREADOR(A) (X) TRANSPORTE ( )",
@@ -3908,20 +3924,23 @@
           "origem": {
             "pdf": "8525b446ae3a68f5",
             "pagina": 44,
-            "trecho": "25/06/2026 POSTO FIGUEIRA 3 LTDA 91.749.810/0001-62 308,79 | CUPOM r FISCAL 000473776 GASOLINA COMUM 47,58 PRH 3C96 FONTE: GABINETE DO VEREADOR (A) (X) TRANSPORTE ( ) TOTAL R$ 2.080,61 ATESTO A VERACIDADE E AUTENTICIDADE DA DOCUMENTAÇÃO ANEXADA E DECLARO QUE OS REFERIDOSMATERIAIS E/OU SERVIÇOS FORAM, RESPECTIVAMENTE, E"
+            "trecho": "25/06/2026 POSTO FIGUEIRA 3 LTDA 57.749.810/0001-62 308,79 | CUPOM r FISCAL 000473776 GASOLINA COMUM 47,58 PRH 3C96 FONTE: GABINETE DO VEREADOR (A) (X) TRANSPORTE ( ) TOTAL R$ 2.080,61 ATESTO A VERACIDADE E AUTENTICIDADE DA DOCUMENTAÇÃO ANEXADA E DECLARO QUE OS REFERIDOSMATERIAIS E/OU SERVIÇOS FORAM, RESPECTIVAMENTE, E"
           },
           "competencia": "06/2026",
           "extracao": {
             "status": "nao_verificado",
             "metodo": "os dois extratores discordam e a conta de fechamento não decide"
           },
-          "revisar": [
-            "CNPJ com dígito verificador inválido (lido com erro)"
-          ],
+          "correcaoCnpj": {
+            "em": "2026-12-18",
+            "resultado": "corrigido",
+            "pdf": "8525b446ae3a68f5",
+            "pagina": 44,
+            "chaveAnterior": "d81107093744"
+          },
           "statusLeitura": {
             "status": "nao_verificado",
             "motivos": [
-              "CNPJ com dígito verificador inválido (lido com erro)",
               "os dois extratores discordam e a conta de fechamento não decide"
             ]
           }
@@ -4029,7 +4048,7 @@
         {
           "data": "2026-07-07",
           "fornecedor": "POSTO INDEPENDENCIA",
-          "cnpj": "07.409.300/0001-76",
+          "cnpj": null,
           "valor": 267.71,
           "nf": null,
           "descricao": "CUPOM FISCAL GASOLINA TOA 002571637 OROGINAL 3006",
@@ -4038,20 +4057,28 @@
           "origem": {
             "pdf": "8525b446ae3a68f5",
             "pagina": 52,
-            "trecho": "07/07/2026 POSTO INDEPENDENCIA — | 07.409.300/0001-76 267,71 | CUPOM FISCAL | GASOLINA TOA 002571637 OROGINAL 3006"
+            "trecho": "07/07/2026 POSTO INDEPENDENCIA — | CNPJ não verificado 267,71 | CUPOM FISCAL | GASOLINA TOA 002571637 OROGINAL 3006"
           },
           "competencia": "07/2026",
           "extracao": {
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
           },
+          "cnpjNaoVerificado": "CNPJ não verificado — o documento original da Câmara traz um número com dígito verificador inválido",
+          "correcaoCnpj": {
+            "em": "2026-12-18",
+            "resultado": "nao_verificado",
+            "pdf": "8525b446ae3a68f5",
+            "pagina": 52,
+            "chaveAnterior": "a00d2efd7eaa"
+          },
           "revisar": [
-            "CNPJ com dígito verificador inválido (lido com erro)"
+            "CNPJ não verificado — o documento original da Câmara traz um número com dígito verificador inválido"
           ],
           "statusLeitura": {
             "status": "nao_verificado",
             "motivos": [
-              "CNPJ com dígito verificador inválido (lido com erro)"
+              "CNPJ não verificado — o documento original da Câmara traz um número com dígito verificador inválido"
             ]
           }
         },
@@ -4306,7 +4333,7 @@
         {
           "data": "2026-08-14",
           "fornecedor": "POSTO INDEPENDENCIA",
-          "cnpj": "07.409.300/0001-76",
+          "cnpj": null,
           "valor": 154.65,
           "nf": null,
           "descricao": "CUPOM FISCAL ORIGINAL ETANOLLTDA 002621459 3C96",
@@ -4315,20 +4342,28 @@
           "origem": {
             "pdf": "8525b446ae3a68f5",
             "pagina": 53,
-            "trecho": "14/08/2026 POSTO INDEPENDENCIA — | 07.409.300/0001-76 154,65 — | CUPOM FISCAL | ORIGINAL ETANOLLTDA 002621459 3C96"
+            "trecho": "14/08/2026 POSTO INDEPENDENCIA — | CNPJ não verificado 154,65 — | CUPOM FISCAL | ORIGINAL ETANOLLTDA 002621459 3C96"
           },
           "competencia": "07/2026",
           "extracao": {
             "status": "nao_verificado",
             "metodo": "os dois extratores discordam e a conta de fechamento não decide"
           },
+          "cnpjNaoVerificado": "CNPJ não verificado — o documento original da Câmara traz um número com dígito verificador inválido",
+          "correcaoCnpj": {
+            "em": "2026-12-18",
+            "resultado": "nao_verificado",
+            "pdf": "8525b446ae3a68f5",
+            "pagina": 53,
+            "chaveAnterior": "bf5643fde1ff"
+          },
           "revisar": [
-            "CNPJ com dígito verificador inválido (lido com erro)"
+            "CNPJ não verificado — o documento original da Câmara traz um número com dígito verificador inválido"
           ],
           "statusLeitura": {
             "status": "nao_verificado",
             "motivos": [
-              "CNPJ com dígito verificador inválido (lido com erro)",
+              "CNPJ não verificado — o documento original da Câmara traz um número com dígito verificador inválido",
               "os dois extratores discordam e a conta de fechamento não decide"
             ]
           }
@@ -4877,9 +4912,9 @@
               "cobertura": 72.0
             }
           },
-          "itensRevisar": 6,
-          "itensAtencao": 32,
-          "em": "2026-12-18T01:30:46"
+          "itensRevisar": 4,
+          "itensAtencao": 22,
+          "em": "2026-12-18T03:57:17"
         }
       },
       "gastosExtras": {
@@ -4971,8 +5006,7 @@
             "metodo": "resolvido automaticamente (2 extratores)"
           },
           "revisar": [
-            "o nome lido não confere com o CNPJ na Receita (ROTA LIVRE LOCACOES COMPRA, VENDA DE VEICULOS E EQUIPAMENTOS) — CNPJ pode ter sido lido errado",
-            "mesma data, fornecedor e valor, mas nº de documento diferente (29 e 30) — não verificado, conferir na fonte"
+            "o nome lido não confere com o CNPJ na Receita (ROTA LIVRE LOCACOES COMPRA, VENDA DE VEICULOS E EQUIPAMENTOS) — CNPJ pode ter sido lido errado"
           ],
           "statusLeitura": {
             "status": "confere",
@@ -4998,8 +5032,7 @@
             "metodo": "os dois extratores discordam e a conta de fechamento não decide (página sem total impresso)"
           },
           "revisar": [
-            "o nome lido não confere com o CNPJ na Receita (ROTA LIVRE LOCACOES COMPRA, VENDA DE VEICULOS E EQUIPAMENTOS) — CNPJ pode ter sido lido errado",
-            "mesma data, fornecedor e valor, mas nº de documento diferente (29 e 30) — não verificado, conferir na fonte"
+            "o nome lido não confere com o CNPJ na Receita (ROTA LIVRE LOCACOES COMPRA, VENDA DE VEICULOS E EQUIPAMENTOS) — CNPJ pode ter sido lido errado"
           ],
           "statusLeitura": {
             "status": "nao_verificado",
@@ -5360,9 +5393,6 @@
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
           },
-          "revisar": [
-            "mesma data, fornecedor e valor, mas nº de documento diferente (34 e 35) — não verificado, conferir na fonte"
-          ],
           "statusLeitura": {
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
@@ -5388,8 +5418,7 @@
             "metodo": "os dois extratores discordam e a conta de fechamento não decide (página sem total impresso)"
           },
           "revisar": [
-            "o nome lido não confere com o CNPJ na Receita (ROTA LIVRE LOCACOES COMPRA, VENDA DE VEICULOS E EQUIPAMENTOS) — CNPJ pode ter sido lido errado",
-            "mesma data, fornecedor e valor, mas nº de documento diferente (34 e 35) — não verificado, conferir na fonte"
+            "o nome lido não confere com o CNPJ na Receita (ROTA LIVRE LOCACOES COMPRA, VENDA DE VEICULOS E EQUIPAMENTOS) — CNPJ pode ter sido lido errado"
           ],
           "statusLeitura": {
             "status": "nao_verificado",
@@ -5451,7 +5480,7 @@
         {
           "data": "2026-03-02",
           "fornecedor": "DANIELY LINHARES DE MOURA",
-          "cnpj": "59.102.399/0001-80",
+          "cnpj": "59.402.399/0001-80",
           "valor": 7000.0,
           "nf": null,
           "descricao": "DÊ & 1 TEDcomunicação",
@@ -5460,20 +5489,23 @@
           "origem": {
             "pdf": "0eebd216d0aad1e3",
             "pagina": 4,
-            "trecho": "02/03/2026 | DANIELY LINHARES DE MOURA 59.102.399/0001-80 | 7.000,00 05 DÊ & 1 TEDcomunicação. Fonte: Gabinete do Vereador Silvio Pitu ( ) Transporte ( X )Total De conformidade com a regulamentação constante do Ato da Mesa Diretora nº 028/2017, solicito o ressarcimento das despesas realizadas acima especificadas. Atest"
+            "trecho": "02/03/2026 | DANIELY LINHARES DE MOURA 59.402.399/0001-80 | 7.000,00 05 DÊ & 1 TEDcomunicação. Fonte: Gabinete do Vereador Silvio Pitu ( ) Transporte ( X )Total De conformidade com a regulamentação constante do Ato da Mesa Diretora nº 028/2017, solicito o ressarcimento das despesas realizadas acima especificadas. Atest"
           },
           "competencia": "02/2026",
           "extracao": {
             "status": "nao_verificado",
             "metodo": "os dois extratores discordam e a conta de fechamento não decide (página sem total impresso)"
           },
-          "revisar": [
-            "CNPJ com dígito verificador inválido (lido com erro)"
-          ],
+          "correcaoCnpj": {
+            "em": "2026-12-18",
+            "resultado": "corrigido",
+            "pdf": "0eebd216d0aad1e3",
+            "pagina": 4,
+            "chaveAnterior": "74668246ffea"
+          },
           "statusLeitura": {
             "status": "nao_verificado",
             "motivos": [
-              "CNPJ com dígito verificador inválido (lido com erro)",
               "os dois extratores discordam e a conta de fechamento não decide (página sem total impresso)"
             ]
           }
@@ -5579,7 +5611,7 @@
         {
           "data": "2026-03-16",
           "fornecedor": "POSTO NELCI MARIA LOCATELLI E CIA LTDA",
-          "cnpj": "14.967.981/0001-61",
+          "cnpj": null,
           "valor": 250.0,
           "nf": null,
           "descricao": "NFC-e nº ind 40.388 RWE5B23SS ' 001476151 COMUM N",
@@ -5587,20 +5619,28 @@
           "origem": {
             "pdf": "3ee8aa58d136ae2c",
             "pagina": 10,
-            "trecho": "16/03/2026| POSTO NELCI MARIA LOCATELLI ECIA LTDA 14.967.981/0001-61 250,00 NFC-enº ind 40.388 RWE5B23SS ' 001476151 COMUM N"
+            "trecho": "16/03/2026| POSTO NELCI MARIA LOCATELLI ECIA LTDA CNPJ não verificado 250,00 NFC-enº ind 40.388 RWE5B23SS ' 001476151 COMUM N"
           },
           "competencia": "03/2026",
           "extracao": {
             "status": "nao_verificado",
             "metodo": "os dois extratores discordam e a conta de fechamento não decide (página sem total impresso)"
           },
+          "cnpjNaoVerificado": "CNPJ não verificado — o documento original da Câmara traz um número com dígito verificador inválido",
+          "correcaoCnpj": {
+            "em": "2026-12-18",
+            "resultado": "nao_verificado",
+            "pdf": "3ee8aa58d136ae2c",
+            "pagina": 10,
+            "chaveAnterior": "99bbe2e540b2"
+          },
           "revisar": [
-            "CNPJ com dígito verificador inválido (lido com erro)"
+            "CNPJ não verificado — o documento original da Câmara traz um número com dígito verificador inválido"
           ],
           "statusLeitura": {
             "status": "nao_verificado",
             "motivos": [
-              "CNPJ com dígito verificador inválido (lido com erro)",
+              "CNPJ não verificado — o documento original da Câmara traz um número com dígito verificador inválido",
               "os dois extratores discordam e a conta de fechamento não decide (página sem total impresso)"
             ]
           }
@@ -5656,7 +5696,7 @@
         {
           "data": "2026-03-24",
           "fornecedor": "AUTO POSTO CASTELO LTDA +",
-          "cnpj": "04.742.740/0001-66",
+          "cnpj": "01.742.740/0001-66",
           "valor": 60.0,
           "nf": null,
           "descricao": "NFCent Q GASOLINA 8.837 RWE5B23SW O NE 000135556. — ADITIVADA",
@@ -5666,21 +5706,23 @@
           "origem": {
             "pdf": "3ee8aa58d136ae2c",
             "pagina": 10,
-            "trecho": "24/03/2026 | AUTO POSTO CASTELO LTDA “+| 04742.740/0001-66 «.| 60,00 NFCent Q| GASOLINA 8.837 RWE5B23SW O NE \"|000135556. — | ADITIVADA"
+            "trecho": "24/03/2026 | AUTO POSTO CASTELO LTDA “+| 01.742.740/0001-66 «.| 60,00 NFCent Q| GASOLINA 8.837 RWE5B23SW O NE \"|000135556. — | ADITIVADA"
           },
           "competencia": "03/2026",
           "extracao": {
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
           },
-          "revisar": [
-            "CNPJ com dígito verificador inválido (lido com erro)"
-          ],
+          "correcaoCnpj": {
+            "em": "2026-12-18",
+            "resultado": "corrigido",
+            "pdf": "3ee8aa58d136ae2c",
+            "pagina": 10,
+            "chaveAnterior": "626cc4ee9886"
+          },
           "statusLeitura": {
-            "status": "nao_verificado",
-            "motivos": [
-              "CNPJ com dígito verificador inválido (lido com erro)"
-            ]
+            "status": "confere",
+            "metodo": "resolvido automaticamente (2 extratores)"
           }
         },
         {
@@ -5778,9 +5820,6 @@
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
           },
-          "revisar": [
-            "possível nota repetida sem nº de documento confirmado dos dois lados — não verificado, conferir na fonte"
-          ],
           "statusLeitura": {
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
@@ -5807,8 +5846,7 @@
             "metodo": "resolvido automaticamente (2 extratores)"
           },
           "revisar": [
-            "o nome lido não confere com o CNPJ na Receita (ROTA LIVRE LOCACOES COMPRA, VENDA DE VEICULOS E EQUIPAMENTOS) — CNPJ pode ter sido lido errado",
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
+            "o nome lido não confere com o CNPJ na Receita (ROTA LIVRE LOCACOES COMPRA, VENDA DE VEICULOS E EQUIPAMENTOS) — CNPJ pode ter sido lido errado"
           ],
           "statusLeitura": {
             "status": "confere",
@@ -6704,7 +6742,7 @@
         {
           "data": "2026-07-14",
           "fornecedor": "RIBEIRO DE MENDONÇA BASTON E CIALTDA",
-          "cnpj": "16.045.015/0001-86",
+          "cnpj": null,
           "valor": 100.0,
           "nf": null,
           "descricao": "COMUM 15,504 RWE5B23. > NFC-e nº GASOLINA",
@@ -6712,20 +6750,28 @@
           "origem": {
             "pdf": "3ee8aa58d136ae2c",
             "pagina": 25,
-            "trecho": "14/07/2026 | RIBEIRO DE MENDONÇA BASTON E CIA LTDA 16.045.015/0001-86 / | 100,00 COMUM 15,504 RWE5B23.> NFC-e nº GASOLINA"
+            "trecho": "14/07/2026 | RIBEIRO DE MENDONÇA BASTON E CIA LTDA CNPJ não verificado / | 100,00 COMUM 15,504 RWE5B23.> NFC-e nº GASOLINA"
           },
           "competencia": "07/2026",
           "extracao": {
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
           },
+          "cnpjNaoVerificado": "CNPJ não verificado — o documento original da Câmara traz um número com dígito verificador inválido",
+          "correcaoCnpj": {
+            "em": "2026-12-18",
+            "resultado": "nao_verificado",
+            "pdf": "3ee8aa58d136ae2c",
+            "pagina": 25,
+            "chaveAnterior": "c776ad2d7d9c"
+          },
           "revisar": [
-            "CNPJ com dígito verificador inválido (lido com erro)"
+            "CNPJ não verificado — o documento original da Câmara traz um número com dígito verificador inválido"
           ],
           "statusLeitura": {
             "status": "nao_verificado",
             "motivos": [
-              "CNPJ com dígito verificador inválido (lido com erro)"
+              "CNPJ não verificado — o documento original da Câmara traz um número com dígito verificador inválido"
             ]
           }
         },
@@ -6825,8 +6871,7 @@
             "metodo": "resolvido automaticamente (2 extratores)"
           },
           "revisar": [
-            "o nome lido não confere com o CNPJ na Receita (ROTA LIVRE LOCACOES COMPRA, VENDA DE VEICULOS E EQUIPAMENTOS) — CNPJ pode ter sido lido errado",
-            "mesma data, fornecedor e valor, mas nº de documento diferente (51 e 52) — não verificado, conferir na fonte"
+            "o nome lido não confere com o CNPJ na Receita (ROTA LIVRE LOCACOES COMPRA, VENDA DE VEICULOS E EQUIPAMENTOS) — CNPJ pode ter sido lido errado"
           ],
           "statusLeitura": {
             "status": "confere",
@@ -6853,9 +6898,6 @@
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
           },
-          "revisar": [
-            "mesma data, fornecedor e valor, mas nº de documento diferente (51 e 52) — não verificado, conferir na fonte"
-          ],
           "statusLeitura": {
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
@@ -7054,8 +7096,7 @@
             "metodo": "resolvido automaticamente (2 extratores)"
           },
           "revisar": [
-            "o nome lido não confere com o CNPJ na Receita (ROTA LIVRE LOCACOES COMPRA, VENDA DE VEICULOS E EQUIPAMENTOS) — CNPJ pode ter sido lido errado",
-            "possível nota repetida sem nº de documento confirmado dos dois lados — não verificado, conferir na fonte"
+            "o nome lido não confere com o CNPJ na Receita (ROTA LIVRE LOCACOES COMPRA, VENDA DE VEICULOS E EQUIPAMENTOS) — CNPJ pode ter sido lido errado"
           ],
           "statusLeitura": {
             "status": "confere",
@@ -7081,8 +7122,7 @@
             "metodo": "resolvido automaticamente (2 extratores)"
           },
           "revisar": [
-            "o nome lido não confere com o CNPJ na Receita (ROTA LIVRE LOCACOES COMPRA, VENDA DE VEICULOS E EQUIPAMENTOS) — CNPJ pode ter sido lido errado",
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
+            "o nome lido não confere com o CNPJ na Receita (ROTA LIVRE LOCACOES COMPRA, VENDA DE VEICULOS E EQUIPAMENTOS) — CNPJ pode ter sido lido errado"
           ],
           "statusLeitura": {
             "status": "confere",
@@ -7306,7 +7346,7 @@
           },
           "itensRevisar": 1,
           "itensAtencao": 4,
-          "em": "2026-12-18T01:30:46"
+          "em": "2026-12-18T03:57:17"
         }
       },
       "gastosExtras": {
@@ -8397,7 +8437,7 @@
           },
           "itensRevisar": 9,
           "itensAtencao": 24,
-          "em": "2026-12-18T01:30:46"
+          "em": "2026-12-18T03:57:17"
         },
         "leituraDescartada": [
           {
@@ -9348,7 +9388,7 @@
         {
           "data": "2026-04-07",
           "fornecedor": "POSTO LR PETRÓLEO LTDA",
-          "cnpj": "15.715.389/0001-28",
+          "cnpj": null,
           "valor": 168.81,
           "nf": null,
           "descricao": "NFE 2714962 ETANOL 39,72 RWD8I62",
@@ -9356,27 +9396,35 @@
           "origem": {
             "pdf": "f95f895a75f2c142",
             "pagina": 20,
-            "trecho": "07/04/2026 POSTO LR PETRÓLEO LTDA 15.715.389/000128 168,81 NFE 2714962 ETANOL 39,72 RWD8I62"
+            "trecho": "07/04/2026 POSTO LR PETRÓLEO LTDA CNPJ não verificado 168,81 NFE 2714962 ETANOL 39,72 RWD8I62"
           },
           "competencia": "04/2026",
           "extracao": {
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
           },
+          "cnpjNaoVerificado": "CNPJ não verificado — o documento original da Câmara traz um número com dígito verificador inválido",
+          "correcaoCnpj": {
+            "em": "2026-12-18",
+            "resultado": "nao_verificado",
+            "pdf": "f95f895a75f2c142",
+            "pagina": 20,
+            "chaveAnterior": "2f1ee302414e"
+          },
           "revisar": [
-            "CNPJ com dígito verificador inválido (lido com erro)"
+            "CNPJ não verificado — o documento original da Câmara traz um número com dígito verificador inválido"
           ],
           "statusLeitura": {
             "status": "nao_verificado",
             "motivos": [
-              "CNPJ com dígito verificador inválido (lido com erro)"
+              "CNPJ não verificado — o documento original da Câmara traz um número com dígito verificador inválido"
             ]
           }
         },
         {
           "data": "2026-04-07",
           "fornecedor": "POSTO LR LTDA",
-          "cnpj": "52.212.876/0001-94",
+          "cnpj": null,
           "valor": 180.0,
           "nf": null,
           "descricao": "NFE 000.008.784 ETANOL 40,00 RWD8I62",
@@ -9384,27 +9432,35 @@
           "origem": {
             "pdf": "f95f895a75f2c142",
             "pagina": 20,
-            "trecho": "07/04/2026 | POSTO LR LTDA 52.212.876/0001-94 180,00 NFE 000.008.784 ETANOL 40,00 RWD8I62 Fonte: Gabinete do Vereador (a) ( ) Transporte ( X )Total Atesto a veracidade e autenticidade da documentação anexada e declaro que os referidos materiais e/ou serviços foram, respectivamente, efetivamente entregues e/ou prestados"
+            "trecho": "07/04/2026 | POSTO LR LTDA CNPJ não verificado 180,00 NFE 000.008.784 ETANOL 40,00 RWD8I62 Fonte: Gabinete do Vereador (a) ( ) Transporte ( X )Total Atesto a veracidade e autenticidade da documentação anexada e declaro que os referidos materiais e/ou serviços foram, respectivamente, efetivamente entregues e/ou prestados"
           },
           "competencia": "04/2026",
           "extracao": {
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
           },
+          "cnpjNaoVerificado": "CNPJ não verificado — o documento original da Câmara traz um número com dígito verificador inválido",
+          "correcaoCnpj": {
+            "em": "2026-12-18",
+            "resultado": "nao_verificado",
+            "pdf": "f95f895a75f2c142",
+            "pagina": 20,
+            "chaveAnterior": "ea748301c947"
+          },
           "revisar": [
-            "CNPJ com dígito verificador inválido (lido com erro)"
+            "CNPJ não verificado — o documento original da Câmara traz um número com dígito verificador inválido"
           ],
           "statusLeitura": {
             "status": "nao_verificado",
             "motivos": [
-              "CNPJ com dígito verificador inválido (lido com erro)"
+              "CNPJ não verificado — o documento original da Câmara traz um número com dígito verificador inválido"
             ]
           }
         },
         {
           "data": "2026-04-10",
           "fornecedor": "POSTO LR LTDA",
-          "cnpj": "52.212.876/0001-94",
+          "cnpj": null,
           "valor": 180.0,
           "nf": null,
           "descricao": "NFE 000824979 ETANOL 40,00 RWD8I62",
@@ -9412,20 +9468,28 @@
           "origem": {
             "pdf": "f95f895a75f2c142",
             "pagina": 20,
-            "trecho": "10/04/2026 | POSTO LR LTDA 52.212.876/0001-94 180,00 NFE 000824979 ETANOL 40,00 RWD8I62"
+            "trecho": "10/04/2026 | POSTO LR LTDA CNPJ não verificado 180,00 NFE 000824979 ETANOL 40,00 RWD8I62"
           },
           "competencia": "04/2026",
           "extracao": {
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
           },
+          "cnpjNaoVerificado": "CNPJ não verificado — o documento original da Câmara traz um número com dígito verificador inválido",
+          "correcaoCnpj": {
+            "em": "2026-12-18",
+            "resultado": "nao_verificado",
+            "pdf": "f95f895a75f2c142",
+            "pagina": 20,
+            "chaveAnterior": "e38662fe8880"
+          },
           "revisar": [
-            "CNPJ com dígito verificador inválido (lido com erro)"
+            "CNPJ não verificado — o documento original da Câmara traz um número com dígito verificador inválido"
           ],
           "statusLeitura": {
             "status": "nao_verificado",
             "motivos": [
-              "CNPJ com dígito verificador inválido (lido com erro)"
+              "CNPJ não verificado — o documento original da Câmara traz um número com dígito verificador inválido"
             ]
           }
         },
@@ -9508,7 +9572,7 @@
         {
           "data": "2026-04-28",
           "fornecedor": "POSTO LR LTDA",
-          "cnpj": "52.212.876/0001-94",
+          "cnpj": null,
           "valor": 150.01,
           "nf": null,
           "descricao": "NFE 000845243 ETANOL 33.41 RWDB8I62",
@@ -9516,20 +9580,28 @@
           "origem": {
             "pdf": "f95f895a75f2c142",
             "pagina": 20,
-            "trecho": "28/04/2026 POSTO LR LTDA 52.212.876/0001-94 150,01 NFE 000845243 ETANOL 33.41 RWDB8I62"
+            "trecho": "28/04/2026 POSTO LR LTDA CNPJ não verificado 150,01 NFE 000845243 ETANOL 33.41 RWDB8I62"
           },
           "competencia": "04/2026",
           "extracao": {
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
           },
+          "cnpjNaoVerificado": "CNPJ não verificado — o documento original da Câmara traz um número com dígito verificador inválido",
+          "correcaoCnpj": {
+            "em": "2026-12-18",
+            "resultado": "nao_verificado",
+            "pdf": "f95f895a75f2c142",
+            "pagina": 20,
+            "chaveAnterior": "990c24a2674e"
+          },
           "revisar": [
-            "CNPJ com dígito verificador inválido (lido com erro)"
+            "CNPJ não verificado — o documento original da Câmara traz um número com dígito verificador inválido"
           ],
           "statusLeitura": {
             "status": "nao_verificado",
             "motivos": [
-              "CNPJ com dígito verificador inválido (lido com erro)"
+              "CNPJ não verificado — o documento original da Câmara traz um número com dígito verificador inválido"
             ]
           }
         },
@@ -10167,7 +10239,7 @@
         {
           "data": "2026-06-25",
           "fornecedor": "2026 POSTO KATIA LOCATELLILTDA",
-          "cnpj": "06.234.288/0001-30",
+          "cnpj": null,
           "valor": 160.0,
           "nf": null,
           "descricao": "NFCE 0002186056 ETANOL 40,101 RWD38I62",
@@ -10176,20 +10248,28 @@
           "origem": {
             "pdf": "f95f895a75f2c142",
             "pagina": 32,
-            "trecho": "25/6/2026 POSTO KATIA LOCATELLI LTDA 06.234.288/0001-30 160,00 NFCE 0002186056 ETANOL 40,101 RWD38I62"
+            "trecho": "25/6/2026 POSTO KATIA LOCATELLI LTDA CNPJ não verificado 160,00 NFCE 0002186056 ETANOL 40,101 RWD38I62"
           },
           "competencia": "06/2026",
           "extracao": {
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
           },
+          "cnpjNaoVerificado": "CNPJ não verificado — o documento original da Câmara traz um número com dígito verificador inválido",
+          "correcaoCnpj": {
+            "em": "2026-12-18",
+            "resultado": "nao_verificado",
+            "pdf": "f95f895a75f2c142",
+            "pagina": 32,
+            "chaveAnterior": "c5fa4e008387"
+          },
           "revisar": [
-            "CNPJ com dígito verificador inválido (lido com erro)"
+            "CNPJ não verificado — o documento original da Câmara traz um número com dígito verificador inválido"
           ],
           "statusLeitura": {
             "status": "nao_verificado",
             "motivos": [
-              "CNPJ com dígito verificador inválido (lido com erro)"
+              "CNPJ não verificado — o documento original da Câmara traz um número com dígito verificador inválido"
             ]
           }
         },
@@ -10770,8 +10850,8 @@
             }
           },
           "itensRevisar": 3,
-          "itensAtencao": 21,
-          "em": "2026-12-18T01:30:46"
+          "itensAtencao": 18,
+          "em": "2026-12-18T03:57:17"
         },
         "leituraDescartada": [
           {
@@ -10906,9 +10986,6 @@
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
           },
-          "revisar": [
-            "possível nota repetida sem nº de documento confirmado dos dois lados — não verificado, conferir na fonte"
-          ],
           "statusLeitura": {
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
@@ -11051,9 +11128,6 @@
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
           },
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
           "statusLeitura": {
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
@@ -11172,9 +11246,6 @@
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
           },
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
           "statusLeitura": {
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
@@ -12494,7 +12565,7 @@
           },
           "itensRevisar": 3,
           "itensAtencao": 11,
-          "em": "2026-12-18T01:30:46"
+          "em": "2026-12-18T03:57:17"
         },
         "leituraDescartada": [
           {
@@ -14738,7 +14809,7 @@
           },
           "itensRevisar": 3,
           "itensAtencao": 1,
-          "em": "2026-12-18T01:30:46"
+          "em": "2026-12-18T03:57:17"
         },
         "leituraDescartada": [
           {
@@ -16492,7 +16563,7 @@
           },
           "itensRevisar": 2,
           "itensAtencao": 8,
-          "em": "2026-12-18T01:30:46"
+          "em": "2026-12-18T03:57:17"
         }
       },
       "gastosExtras": {
@@ -19110,7 +19181,7 @@
           },
           "itensRevisar": 1,
           "itensAtencao": 2,
-          "em": "2026-12-18T01:30:46"
+          "em": "2026-12-18T03:57:17"
         }
       },
       "gastosExtras": {
@@ -21894,7 +21965,7 @@
           },
           "itensRevisar": 3,
           "itensAtencao": 1,
-          "em": "2026-12-18T01:30:46"
+          "em": "2026-12-18T03:57:17"
         },
         "leituraDescartada": [
           {
@@ -22932,7 +23003,7 @@
           },
           "itensRevisar": 6,
           "itensAtencao": 8,
-          "em": "2026-12-18T01:30:46"
+          "em": "2026-12-18T03:57:17"
         },
         "leituraDescartada": [
           {
@@ -24115,7 +24186,7 @@
           },
           "itensRevisar": 7,
           "itensAtencao": 4,
-          "em": "2026-12-18T01:30:46"
+          "em": "2026-12-18T03:57:17"
         },
         "leituraDescartada": [
           {
@@ -25466,7 +25537,7 @@
         {
           "data": "2026-05-25",
           "fornecedor": "Bonatto e Cia Ltda (AL)",
-          "cnpj": "33.149.263/0005-04",
+          "cnpj": null,
           "valor": 200.0,
           "nf": null,
           "descricao": "NFC-e nº 001896441 Gasolina comum 31,497 SML7FO5",
@@ -25474,20 +25545,28 @@
           "origem": {
             "pdf": "81d91aac57e65c3c",
             "pagina": 29,
-            "trecho": "25/05/2026 | Bonatto e Cia Ltda (AL) 33.149.263/0005-04 R$ 200,00 | NFC-e nº 001896441 Gasolina comum 31,497 SML7FO5"
+            "trecho": "25/05/2026 | Bonatto e Cia Ltda (AL) CNPJ não verificado R$ 200,00 | NFC-e nº 001896441 Gasolina comum 31,497 SML7FO5"
           },
           "competencia": "06/2026",
           "extracao": {
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
           },
+          "cnpjNaoVerificado": "CNPJ não verificado — o documento original da Câmara traz um número com dígito verificador inválido",
+          "correcaoCnpj": {
+            "em": "2026-12-18",
+            "resultado": "nao_verificado",
+            "pdf": "81d91aac57e65c3c",
+            "pagina": 29,
+            "chaveAnterior": "bff19b765fe4"
+          },
           "revisar": [
-            "CNPJ com dígito verificador inválido (lido com erro)"
+            "CNPJ não verificado — o documento original da Câmara traz um número com dígito verificador inválido"
           ],
           "statusLeitura": {
             "status": "nao_verificado",
             "motivos": [
-              "CNPJ com dígito verificador inválido (lido com erro)"
+              "CNPJ não verificado — o documento original da Câmara traz um número com dígito verificador inválido"
             ]
           }
         },
@@ -26500,8 +26579,8 @@
             }
           },
           "itensRevisar": 2,
-          "itensAtencao": 8,
-          "em": "2026-12-18T01:30:46"
+          "itensAtencao": 6,
+          "em": "2026-12-18T03:57:17"
         }
       },
       "gastosExtras": {
@@ -26760,8 +26839,7 @@
           "descricao": "Serviços de divulgação",
           "ato": "ATO 027",
           "revisar": [
-            "o nome lido não confere com o CNPJ na Receita (44.629.929 ALEXANDRE OMEDO DA SILVA) — CNPJ pode ter sido lido errado",
-            "possível nota repetida sem nº de documento confirmado dos dois lados — não verificado, conferir na fonte"
+            "o nome lido não confere com o CNPJ na Receita (44.629.929 ALEXANDRE OMEDO DA SILVA) — CNPJ pode ter sido lido errado"
           ],
           "statusLeitura": {
             "status": "nao_verificado",
@@ -26780,9 +26858,6 @@
           "ato": "ATO 027",
           "fornecedorOCR": "Alexandre Omedo da Silva",
           "descricaoOCR": "/U x | Impressão de material gráfico para divulgação N de atividade parlamentar",
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
           "statusLeitura": {
             "status": "nao_verificado",
             "motivos": [
@@ -29213,7 +29288,7 @@
           },
           "itensRevisar": 7,
           "itensAtencao": 1,
-          "em": "2026-12-18T01:30:46"
+          "em": "2026-12-18T03:57:17"
         },
         "leituraDescartada": [
           {
@@ -32091,8 +32166,8 @@
             }
           },
           "itensRevisar": 2,
-          "itensAtencao": 16,
-          "em": "2026-12-18T01:30:46"
+          "itensAtencao": 9,
+          "em": "2026-12-18T03:57:17"
         }
       },
       "gastosExtras": {
@@ -32140,9 +32215,6 @@
           "descricao": "Software",
           "ato": "ATO 027",
           "fornecedorOCR": "João Carlos Souza Ormond",
-          "revisar": [
-            "possível nota repetida sem nº de documento confirmado dos dois lados — não verificado, conferir na fonte"
-          ],
           "statusLeitura": {
             "status": "nao_verificado",
             "motivos": [
@@ -32775,8 +32847,7 @@
           "descricao": "Divulgação parlamentar – Maio",
           "ato": "ATO 027",
           "revisar": [
-            "o nome lido não confere com o CNPJ na Receita (50.173.968 VITORIA DOS ANJOS CENTURION) — CNPJ pode ter sido lido errado",
-            "possível nota repetida sem nº de documento confirmado dos dois lados — não verificado, conferir na fonte"
+            "o nome lido não confere com o CNPJ na Receita (50.173.968 VITORIA DOS ANJOS CENTURION) — CNPJ pode ter sido lido errado"
           ],
           "statusLeitura": {
             "status": "nao_verificado",
@@ -32794,8 +32865,7 @@
           "descricao": "Software – Maio",
           "ato": "ATO 027",
           "revisar": [
-            "o nome lido não confere com o CNPJ na Receita (JOAO CARLOS SOUZA ORMOND ***44161***) — CNPJ pode ter sido lido errado",
-            "possível nota repetida sem nº de documento confirmado dos dois lados — não verificado, conferir na fonte"
+            "o nome lido não confere com o CNPJ na Receita (JOAO CARLOS SOUZA ORMOND ***44161***) — CNPJ pode ter sido lido errado"
           ],
           "statusLeitura": {
             "status": "nao_verificado",
@@ -32843,9 +32913,6 @@
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
           },
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
           "statusLeitura": {
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
@@ -32870,9 +32937,6 @@
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
           },
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
           "statusLeitura": {
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
@@ -32914,8 +32978,7 @@
           "descricao": "Divulgação – Maio",
           "ato": "ATO 027",
           "revisar": [
-            "o nome lido não confere com o CNPJ na Receita (CRISTIANE ELIAS FARIAS DA SILVA LTDA) — CNPJ pode ter sido lido errado",
-            "possível nota repetida sem nº de documento confirmado dos dois lados — não verificado, conferir na fonte"
+            "o nome lido não confere com o CNPJ na Receita (CRISTIANE ELIAS FARIAS DA SILVA LTDA) — CNPJ pode ter sido lido errado"
           ],
           "statusLeitura": {
             "status": "nao_verificado",
@@ -32944,9 +33007,6 @@
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
           },
-          "revisar": [
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
-          ],
           "statusLeitura": {
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
@@ -33287,7 +33347,7 @@
           },
           "itensRevisar": 10,
           "itensAtencao": 3,
-          "em": "2026-12-18T01:30:46"
+          "em": "2026-12-18T03:57:17"
         },
         "leituraDescartada": [
           {
@@ -34079,7 +34139,7 @@
         {
           "data": "2026-04-13",
           "fornecedor": "Taveirópolis Comercial de Petróleo LTDA",
-          "cnpj": "28.895.916/0001-22",
+          "cnpj": null,
           "valor": 200.0,
           "nf": "192510",
           "descricao": "GASOLINA COMUM 31,209 — SMG9F68 — : Ne is * à",
@@ -34088,20 +34148,28 @@
           "origem": {
             "pdf": "c8748b117e297073",
             "pagina": 12,
-            "trecho": "13.04.2026 Taveirópolis Comercial de Petróleo LTDA 28.895.916/0001-22 R$ 200,00 NFC 192510 GASOLINA COMUM 31,209 — | SMG9F68 — : Ne is * à"
+            "trecho": "13.04.2026 Taveirópolis Comercial de Petróleo LTDA CNPJ não verificado R$ 200,00 NFC 192510 GASOLINA COMUM 31,209 — | SMG9F68 — : Ne is * à"
           },
           "competencia": "04/2026",
           "extracao": {
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
           },
+          "cnpjNaoVerificado": "CNPJ não verificado — o documento original da Câmara traz um número com dígito verificador inválido",
+          "correcaoCnpj": {
+            "em": "2026-12-18",
+            "resultado": "nao_verificado",
+            "pdf": "c8748b117e297073",
+            "pagina": 12,
+            "chaveAnterior": "f844125c06dc"
+          },
           "revisar": [
-            "CNPJ com dígito verificador inválido (lido com erro)"
+            "CNPJ não verificado — o documento original da Câmara traz um número com dígito verificador inválido"
           ],
           "statusLeitura": {
             "status": "nao_verificado",
             "motivos": [
-              "CNPJ com dígito verificador inválido (lido com erro)"
+              "CNPJ não verificado — o documento original da Câmara traz um número com dígito verificador inválido"
             ]
           }
         },
@@ -34869,7 +34937,7 @@
           },
           "itensRevisar": 10,
           "itensAtencao": 15,
-          "em": "2026-12-18T01:30:46"
+          "em": "2026-12-18T03:57:17"
         },
         "leituraDescartada": [
           {
@@ -36803,9 +36871,9 @@
               "cobertura": 67.2
             }
           },
-          "itensRevisar": 5,
+          "itensRevisar": 4,
           "itensAtencao": 3,
-          "em": "2026-12-18T01:30:46"
+          "em": "2026-12-18T03:57:17"
         },
         "leituraDescartada": [
           {
@@ -38012,7 +38080,7 @@
         {
           "data": "2026-05-29",
           "fornecedor": "Ancelmo e Paulino Ltda",
-          "cnpj": "04.990.440/0001-24",
+          "cnpj": "04.990.440/0001-94",
           "valor": 100.0,
           "nf": null,
           "descricao": "NFE n. 000.042.883 * Gasolina Comum — 1540 OOU-6BO8",
@@ -38021,20 +38089,23 @@
           "origem": {
             "pdf": "52bf1f5726d493a2",
             "pagina": 19,
-            "trecho": "29/05/2026 Ancelmo e Paulino Ltda. 04.990.440/0001-24 — À R$100,00 NFE n. 000.042.883 * Gasolina Comum — 1540 | OOU-6BO8"
+            "trecho": "29/05/2026 Ancelmo e Paulino Ltda. 04.990.440/0001-94 — À R$100,00 NFE n. 000.042.883 * Gasolina Comum — 1540 | OOU-6BO8"
           },
           "competencia": "05/2026",
           "extracao": {
             "status": "nao_verificado",
             "metodo": "os dois extratores discordam e a conta de fechamento não decide (página sem total impresso)"
           },
-          "revisar": [
-            "CNPJ com dígito verificador inválido (lido com erro)"
-          ],
+          "correcaoCnpj": {
+            "em": "2026-12-18",
+            "resultado": "corrigido",
+            "pdf": "52bf1f5726d493a2",
+            "pagina": 19,
+            "chaveAnterior": "1ebbe0384d88"
+          },
           "statusLeitura": {
             "status": "nao_verificado",
             "motivos": [
-              "CNPJ com dígito verificador inválido (lido com erro)",
               "os dois extratores discordam e a conta de fechamento não decide (página sem total impresso)"
             ]
           }
@@ -38948,8 +39019,8 @@
             }
           },
           "itensRevisar": 11,
-          "itensAtencao": 15,
-          "em": "2026-12-18T01:30:46"
+          "itensAtencao": 13,
+          "em": "2026-12-18T03:57:17"
         },
         "leituraDescartada": [
           {
@@ -39224,8 +39295,7 @@
           "ato": "ATO 027",
           "descricaoOCR": "Gasolina 70,69L | RWF-3CO2",
           "revisar": [
-            "o nome lido não confere com o CNPJ na Receita (POSTO LR LTDA) — CNPJ pode ter sido lido errado",
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
+            "o nome lido não confere com o CNPJ na Receita (POSTO LR LTDA) — CNPJ pode ter sido lido errado"
           ],
           "statusLeitura": {
             "status": "nao_verificado",
@@ -39254,8 +39324,7 @@
             "metodo": "resolvido automaticamente (2 extratores)"
           },
           "revisar": [
-            "o nome lido não confere com o CNPJ na Receita (POSTO LR LTDA) — CNPJ pode ter sido lido errado",
-            "possível nota repetida (mesmo fornecedor e valor, mesma data ou mesmo nº de documento)"
+            "o nome lido não confere com o CNPJ na Receita (POSTO LR LTDA) — CNPJ pode ter sido lido errado"
           ],
           "statusLeitura": {
             "status": "confere",
@@ -40532,7 +40601,7 @@
           },
           "itensRevisar": 10,
           "itensAtencao": 7,
-          "em": "2026-12-18T01:30:46"
+          "em": "2026-12-18T03:57:17"
         },
         "leituraDescartada": [
           {
@@ -47419,7 +47488,7 @@
           },
           "itensRevisar": 0,
           "itensAtencao": 0,
-          "em": "2026-12-18T01:30:46"
+          "em": "2026-12-18T03:57:17"
         }
       },
       "gastosExtras": {
@@ -49064,7 +49133,7 @@
           },
           "itensRevisar": 10,
           "itensAtencao": 7,
-          "em": "2026-12-18T01:30:46"
+          "em": "2026-12-18T03:57:17"
         },
         "leituraDescartada": [
           {
@@ -53534,7 +53603,7 @@
         {
           "data": "2026-10-19",
           "fornecedor": "NOVA LIMA NEWS LTDA >",
-          "cnpj": "48.855.302/0001-80",
+          "cnpj": null,
           "valor": 490.0,
           "nf": "S-e 381",
           "descricao": "Divulgação de atividade parlamentar",
@@ -53544,20 +53613,28 @@
           "origem": {
             "pdf": "f8134bf609ac5233",
             "pagina": 37,
-            "trecho": "19/10/2026 ] NOVA LIMA NEWS LTDA >| 48.855.302/0001-80 x R$490,00 NFS-e 381 / U Divulgação de atividade parlamentar Fonte: Gabinete do Vereador (a) ( ) Transporte ( X )Total Atesto a veracidade e autenticidade da documentação anexada e declaro que os referidos materiais eprestados, e que todos os objetos dos gastos obe"
+            "trecho": "19/10/2026 ] NOVA LIMA NEWS LTDA >| CNPJ não verificado x R$490,00 NFS-e 381 / U Divulgação de atividade parlamentar Fonte: Gabinete do Vereador (a) ( ) Transporte ( X )Total Atesto a veracidade e autenticidade da documentação anexada e declaro que os referidos materiais eprestados, e que todos os objetos dos gastos obe"
           },
           "competencia": "09/2026",
           "extracao": {
             "status": "confere",
             "metodo": "resolvido automaticamente (2 extratores)"
           },
+          "cnpjNaoVerificado": "CNPJ não verificado — o documento original da Câmara traz um número com dígito verificador inválido",
+          "correcaoCnpj": {
+            "em": "2026-12-18",
+            "resultado": "nao_verificado",
+            "pdf": "f8134bf609ac5233",
+            "pagina": 37,
+            "chaveAnterior": "bc30195504d8"
+          },
           "revisar": [
-            "CNPJ com dígito verificador inválido (lido com erro)"
+            "CNPJ não verificado — o documento original da Câmara traz um número com dígito verificador inválido"
           ],
           "statusLeitura": {
             "status": "nao_verificado",
             "motivos": [
-              "CNPJ com dígito verificador inválido (lido com erro)"
+              "CNPJ não verificado — o documento original da Câmara traz um número com dígito verificador inválido"
             ]
           }
         }
@@ -53708,7 +53785,7 @@
           },
           "itensRevisar": 4,
           "itensAtencao": 6,
-          "em": "2026-12-18T01:30:46"
+          "em": "2026-12-18T03:57:17"
         },
         "leituraDescartada": [
           {
@@ -58676,7 +58753,7 @@
           },
           "itensRevisar": 5,
           "itensAtencao": 6,
-          "em": "2026-12-18T01:30:46"
+          "em": "2026-12-18T03:57:17"
         }
       },
       "gastosExtras": {
@@ -60343,7 +60420,7 @@
           },
           "itensRevisar": 10,
           "itensAtencao": 9,
-          "em": "2026-12-18T01:30:46"
+          "em": "2026-12-18T03:57:17"
         },
         "leituraDescartada": [
           {
@@ -62212,7 +62289,7 @@
           },
           "itensRevisar": 0,
           "itensAtencao": 3,
-          "em": "2026-12-18T01:30:46"
+          "em": "2026-12-18T03:57:17"
         }
       },
       "gastosExtras": {
@@ -63429,7 +63506,7 @@
           },
           "itensRevisar": 2,
           "itensAtencao": 6,
-          "em": "2026-12-18T01:30:46"
+          "em": "2026-12-18T03:57:17"
         },
         "leituraDescartada": [
           {
@@ -64723,7 +64800,7 @@
           },
           "itensRevisar": 0,
           "itensAtencao": 2,
-          "em": "2026-12-18T01:30:46"
+          "em": "2026-12-18T03:57:17"
         }
       },
       "gastosExtras": {

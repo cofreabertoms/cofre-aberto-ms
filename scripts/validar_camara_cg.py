@@ -32,6 +32,7 @@ from datetime import date, datetime
 from pathlib import Path
 
 DADOS = Path(__file__).parent.parent / "dados"
+CONFIG = Path(__file__).parent.parent / "config"
 M = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"]
 LIMITE_NOTA = 12500.0
 GENERICAS = {"LTDA", "COMERCIO", "SERVICOS", "EIRELI", "EMPRESA", "BRASIL", "GRANDE", "CAMPO", "POSTO", "AUTO", "DISTRIBUIDORA", "COMUNICACAO", "PUBLICIDADE"}
@@ -66,7 +67,72 @@ def nome_confere(lido, razao, fantasia=None):
 
 
 def chave_nota(d):
+    anterior = (d.get("correcaoCnpj") or {}).get("chaveAnterior")
+    if anterior:
+        return anterior
     return hashlib.sha1(f"{d.get('data')}|{d.get('valor')}|{d.get('nf') or ''}|{dig(d.get('cnpj'))}".encode()).hexdigest()[:12]
+
+
+MOTIVO_CNPJ_ORIGINAL = "CNPJ não verificado — o documento original da Câmara traz um número com dígito verificador inválido"
+MOTIVO_CNPJ_LIDO = "CNPJ não verificado — o número lido tem dígito verificador inválido"
+
+
+def _limpar_trecho_cnpj(d, substituto, cnpj_lido=None):
+    """O trecho publicado da origem não pode continuar mostrando CNPJ inválido."""
+    origem = d.get("origem")
+    if not isinstance(origem, dict) or not origem.get("trecho"):
+        return
+    trecho = str(origem["trecho"])
+    if cnpj_lido:
+        # também a forma quebrada pelo OCR (sem hífen, com espaço ou grudada no valor)
+        padrao = r"[\s.\-/]*".join(re.escape(ch) for ch in dig(cnpj_lido))
+        trecho = re.sub(padrao, substituto, trecho)
+    def troca(m):
+        return m.group(0) if cnpj_valido(dig(m.group(0))) else substituto
+    origem["trecho"] = re.sub(r"\b\d{2}\.\d{3}\.\d{3}/\d{4}-\d{2}\b", troca, trecho)
+
+
+def aplicar_correcoes_cnpj(nome, ds):
+    """Correções conferidas no PDF original (config/camara_cg_cnpj_correcoes.json).
+
+    Corrigido só quando o documento mostra o CNPJ válido. Quando o próprio
+    documento traz dígito inválido, publica-se 'CNPJ não verificado', sem o
+    número errado e sem afirmar candidato vindo de outra nota. CNPJ inválido
+    novo, fora do registro, também não é publicado como número.
+    """
+    try:
+        registro = json.load(open(CONFIG / "camara_cg_cnpj_correcoes.json", encoding="utf-8")).get("correcoes", [])
+    except Exception:
+        registro = []
+    por_chave = {(c.get("vereador"), c.get("data"), c.get("cnpjLidoHash")): c for c in registro}
+    aplicadas = []
+    for d in ds:
+        c = por_chave.get((nome, d.get("data"), hashlib.sha1(dig(d.get("cnpj")).encode()).hexdigest()[:16]))
+        if c:
+            chave_anterior = hashlib.sha1(
+                f"{d.get('data')}|{d.get('valor')}|{d.get('nf') or ''}|{dig(d.get('cnpj'))}".encode()).hexdigest()[:12]
+            d["_cnpjLido"] = d.get("cnpj")
+            for campo, valor in (c.get("campos") or {}).items():
+                d[campo] = valor
+            d["cnpj"] = c.get("cnpj")
+            if c.get("resultado") == "nao_verificado":
+                d["cnpjNaoVerificado"] = MOTIVO_CNPJ_ORIGINAL
+            else:
+                d.pop("cnpjNaoVerificado", None)
+            origem = d.setdefault("origem", {})
+            if isinstance(origem, dict):
+                origem.setdefault("pdf", c.get("pdf"))
+                origem.setdefault("pagina", c.get("pagina"))
+            d["correcaoCnpj"] = {"em": "2026-12-18", "resultado": c.get("resultado"),
+                                 "pdf": c.get("pdf"), "pagina": c.get("pagina"),
+                                 "chaveAnterior": chave_anterior}
+            _limpar_trecho_cnpj(d, c.get("cnpj") or "CNPJ não verificado", d.pop("_cnpjLido", None))
+            aplicadas.append((d, c))
+        elif len(dig(d.get("cnpj"))) == 14 and not cnpj_valido(dig(d.get("cnpj"))):
+            d["cnpj"] = None
+            d["cnpjNaoVerificado"] = MOTIVO_CNPJ_LIDO
+            _limpar_trecho_cnpj(d, "CNPJ não verificado")
+    return aplicadas
 
 
 # ── duplicidade da nossa leitura ─────────────────────────────────────────────
@@ -172,7 +238,7 @@ def main():
     ano = int(cm.get("ano") or _hoje_cg().year)
     hoje = _agora_local_cg().strftime("%Y-%m-%dT%H:%M:%S")
     itens, snap, mudancas = [], {}, list(rev_ant.get("mudancas") or [])
-    resumo_v, correcoes_dedup = [], []
+    resumo_v, correcoes_dedup, correcoes_cnpj_hist = [], [], []
 
     for v in cm["vereadores"]:
         nome, vi = v["nome"], v.get("verbaIndenizatoria") or {}
@@ -192,6 +258,18 @@ def main():
                                                   "(mesma data, fornecedor, valor e nº de documento) — uma cópia foi retirada; "
                                                   "o total declarado pela Câmara não muda"})
 
+        for _d, _c in aplicar_correcoes_cnpj(nome, ds):
+            correcoes_cnpj_hist.append({
+                "em": "2026-12-18", "vereador": nome, "ato": _d.get("ato"),
+                "competencia": _d.get("competencia"), "pdf": _c.get("pdf"), "pagina": _c.get("pagina"),
+                "antes": {"data": _d.get("data"), "valor": _d.get("valor"), "fornecedor": _d.get("fornecedor"),
+                          "documento": numero_documento(_d)},
+                "motivo": ("CNPJ corrigido pelo documento original da Câmara: a leitura tinha trocado dígito e o "
+                           "número publicado tinha dígito verificador inválido"
+                           if _c.get("resultado") == "corrigido" else
+                           "CNPJ não verificado: o documento original da Câmara traz número com dígito verificador "
+                           "inválido; o número errado foi retirado e nenhum candidato de outra nota foi afirmado")})
+
         def marca(d, motivo, gravidade="revisar"):
             d.setdefault("revisar", [])
             if motivo not in d["revisar"]:
@@ -206,14 +284,16 @@ def main():
             d.pop("revisar", None)
             d.pop("statusLeitura", None)
         # ── notas ──
-        dup = Counter((d.get("data"), d.get("valor"), dig(d.get("cnpj"))) for d in ds)
-        dup_nf = Counter((d.get("valor"), d.get("nf"), dig(d.get("cnpj"))) for d in ds if d.get("nf"))
+        dup = Counter((d.get("data"), d.get("valor"), dig(d.get("cnpj")), d.get("fornecedor")) for d in ds)
+        dup_nf = Counter((d.get("valor"), d.get("nf"), dig(d.get("cnpj")), d.get("fornecedor")) for d in ds if d.get("nf"))
         for d in ds:
             c = dig(d.get("cnpj"))
-            if not c:
+            if d.get("cnpjNaoVerificado"):
+                marca(d, d["cnpjNaoVerificado"])
+            elif not c:
                 marca(d, "sem CNPJ legível")
             elif not cnpj_valido(c):
-                marca(d, "CNPJ com dígito verificador inválido (lido com erro)")
+                marca(d, MOTIVO_CNPJ_LIDO)
             elif c in cad:
                 k = cad[c]
                 if not nome_confere(d.get("fornecedorOCR") or d.get("fornecedor"), k.get("razao"), k.get("fantasia")):
@@ -225,9 +305,9 @@ def main():
                 marca(d, f"valor de uma nota acima de R$ {LIMITE_NOTA:,.0f}, o limite do mês inteiro".replace(",", "."))
             if not str(d.get("data") or "").startswith(str(ano)):
                 marca(d, f"data fora de {ano} ({d.get('data')})")
-            if dup[(d.get("data"), d.get("valor"), c)] > 1 or (d.get("nf") and dup_nf[(d.get("valor"), d.get("nf"), c)] > 1):
+            if dup[(d.get("data"), d.get("valor"), c, d.get("fornecedor"))] > 1 or (d.get("nf") and dup_nf[(d.get("valor"), d.get("nf"), c, d.get("fornecedor"))] > 1):
                 docs_grupo = {numero_documento(x) for x in ds
-                              if (x.get("data"), x.get("valor"), dig(x.get("cnpj"))) == (d.get("data"), d.get("valor"), c)}
+                              if (x.get("data"), x.get("valor"), dig(x.get("cnpj")), x.get("fornecedor")) == (d.get("data"), d.get("valor"), c, d.get("fornecedor"))}
                 docs_grupo.discard(None)
                 if len(docs_grupo) > 1:
                     motivo_dup = ("mesma data, fornecedor e valor, mas nº de documento diferente "
@@ -303,9 +383,12 @@ def main():
         resumo_v.append({"vereador": nome, "status": status, "itensRevisar": n_rev, "itensAtencao": n_at, **{f"cobertura{a}": c["cobertura"] for a, c in conf.items()}})
 
     mudancas = [m for m in mudancas if m.get("em")][-300:]
-    if correcoes_dedup:  # histórico público da correção (só acrescenta)
+    novas_hist = correcoes_dedup + correcoes_cnpj_hist
+    if novas_hist:  # histórico público da correção (só acrescenta, sem repetir a cada coleta)
         hist = carregar("camara_cg_correcoes.json", {"correcoes": []})
-        hist["correcoes"] = (hist.get("correcoes") or []) + correcoes_dedup
+        existentes = {json.dumps(x, ensure_ascii=False, sort_keys=True) for x in hist.get("correcoes") or []}
+        hist["correcoes"] = (hist.get("correcoes") or []) + [
+            x for x in novas_hist if json.dumps(x, ensure_ascii=False, sort_keys=True) not in existentes]
         hist["ultimaAtualizacao"] = hoje
         (DADOS / "camara_cg_correcoes.json").write_text(json.dumps(hist, ensure_ascii=False, indent=1), encoding="utf-8")
     (DADOS / "camara_municipal.json").write_text(json.dumps(cm, ensure_ascii=False, indent=2), encoding="utf-8")
