@@ -48,7 +48,8 @@ ABA_DIOGRANDE = re.compile(r"^(dados/diogrande\.json|diario-oficial-campo-grande
 ABA_SUPERSALARIOS = re.compile(r"^(dados/supersalarios\.json|dados/painel/supersalarios(_ranking)?\.json|"
                                r"dados/csv/supersalarios_[a-z_]+\.csv|dados/verificacao/(conferencia_supersalarios\.(json|csv)|"
                                r"alertas_\d{4}-\d{2}\.csv|checagem_[\w-]+\.json)|supersalarios-ms/index\.html)$")
-SUFIXO = re.compile(r"\b(LTDA|ME|EIRELI|EPP|S A|SA|SS|S S|SOC|SOCIEDADE|SOCIEDADE INDIVIDUAL|MEI|LIMITADA|CIA|COMPANHIA)\b")
+# 18/12/2026: sociedade de advogados ("FULANO E ADVOGADOS ASSOCIADOS SS") também é razão social de empresa
+SUFIXO = re.compile(r"\b(LTDA|ME|EIRELI|EPP|S A|SA|SS|S S|SOC|SOCIEDADE|SOCIEDADE INDIVIDUAL|MEI|LIMITADA|CIA|COMPANHIA|ADVOGADOS|ASSOCIADOS|ADVOCACIA)\b")
 
 
 def norm(t):
@@ -204,11 +205,20 @@ def nomes_supersalarios_fora_da_aba():
     return n - agentes_politicos()
 
 
+CAMPO_EMPRESA = {"fornecedor", "contratado", "credor", "razaoSocial", "nomeFornecedor", "favorecido"}
+
+
+def _tem_cnpj(o):
+    return any(re.sub(r"\D", "", str(v)).__len__() == 14 for k, v in o.items() if "cnpj" in k.lower() and not isinstance(v, (dict, list)))
+
+
 def registros_json(o):
     """Texto de cada registro do JSON (os valores simples de um mesmo objeto, sem os aninhados): a janela não
-    atravessa para o registro vizinho."""
+    atravessa para o registro vizinho. 18/12/2026 (decisão do dono de 17/12/2026, item 5): em registro com CNPJ de 14
+    dígitos, o nome do fornecedor é a razão social da empresa (inclusive MEI/empresário individual) — fica fora."""
     if isinstance(o, dict):
-        simples = [f"{k}: {v}" for k, v in o.items() if not isinstance(v, (dict, list))]
+        cnpj = _tem_cnpj(o)
+        simples = [f"{k}: {v}" for k, v in o.items() if not isinstance(v, (dict, list)) and not (cnpj and k in CAMPO_EMPRESA)]
         simples += [str(x) for v in o.values() if isinstance(v, list) for x in v if not isinstance(x, (dict, list))]
         if simples:
             yield " | ".join(simples)
