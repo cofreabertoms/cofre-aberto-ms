@@ -349,7 +349,16 @@ TABELAS = {"Cnaes.zip": "cnae", "Municipios.zip": "municipio", "Naturezas.zip": 
 def tabelas(mes=None):
     out = {}
     for arq, nome in TABELAS.items():
-        out[nome] = {r[0]: r[1] for r in linhas(arq, mes) if len(r) >= 2}
+        for tentativa in range(3):
+            try:
+                out[nome] = {r[0]: r[1] for r in linhas(arq, mes) if len(r) >= 2}
+                break
+            except Exception as e:
+                print(f"  ⚠️ {arq}: {type(e).__name__} (tentativa {tentativa + 1}/3)")
+                if tentativa == 2:
+                    out[nome] = {}
+                else:
+                    time.sleep(5 * (tentativa + 1))
     (DIR / "tabelas.json").write_text(json.dumps(out, ensure_ascii=False))
     log("✅ tabelas: " + ", ".join(f"{k} {len(v)}" for k, v in out.items()))
 
