@@ -567,6 +567,37 @@ def rodar_pncp(S, stats, rec, pncp_dir):
                        "comprasComparadas": len(lst), "quantidade": qtd}, [{"nome": "PNCP — resultado do item", "url": url_compra(c)}])
                 stats["PRE-01"] += 1
 
+    # LIC-01 concorrente único (atas do piloto, scripts/pf_atas.py): a ata registra um só licitante
+    venc = defaultdict(set)
+    for nc, r in itens.items():
+        for it in r.get("itens") or []:
+            for v in it.get("resultados") or []:
+                cn = re.sub(r"\D", "", v.get("niFornecedor") or "")
+                if len(cn) == 14:
+                    venc[nc].add((cn, v.get("nomeRazaoSocialFornecedor")))
+    for a in _jsonl(Path(pncp_dir) / "atas.jsonl"):
+        c = compras.get(a["numeroControlePNCP"])
+        if not c or a.get("licitantes") != 1:
+            continue
+        valor = c.get("valorTotalHomologado") or c.get("valorTotalEstimado") or 0
+        if valor < 20000:
+            continue
+        link = next((x["url"] for x in a.get("atas") or []), url_compra(c))
+        alvos = venc.get(a["numeroControlePNCP"]) or {(None, None)}
+        for cn, nome in alvos:
+            if cn:
+                orgao, b = base_forn(c, cn, nome, valor)
+                chave = f"{c['_ente']}|{c['_slug']}|{cn[:8]}"
+            else:
+                orgao = f"{'Prefeitura' if c['_ente'] == 'prefeitura' else 'Câmara'} de {c['_cidade']}"
+                b = {"tipo": "órgão", "ente": c["_ente"], "slug": c["_slug"], "cidade": c["_cidade"], "orgao": orgao,
+                     "pago": 0.0, "portal": url_compra(c)}
+                chave = f"orgao|{c['_ente']}|{c['_slug']}"
+            S.add(chave, b, "LIC-01", 1.0 if valor >= 200000 else 0.6,
+                  f"{c.get('modalidadeNome')} com um só licitante na ata da sessão ({brl(valor)}): '{(c.get('objetoCompra') or '')[:90]}'",
+                  {"compra": c["numeroControlePNCP"], "licitantes": 1, "valor": valor}, [{"nome": "PNCP — ata da sessão", "url": link}])
+            stats["LIC-01"] += 1
+
     # LIC-08 licitação de prateleira: mesmo objeto (texto) e mesmo vencedor em 3+ cidades
     for (obj, raiz), cidades in venc_por_obj.items():
         if len(cidades) >= 3:

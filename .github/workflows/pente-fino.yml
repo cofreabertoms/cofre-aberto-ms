@@ -86,6 +86,13 @@ jobs:
         run: |
           python3 scripts/pf_pncp_compras.py compras
           timeout 60m python3 scripts/pf_pncp_compras.py itens --max 600 --threads 6 || echo "⚠️ itens do PNCP: parada por tempo — a varredura usa o que foi lido"
+      - name: Atas das licitações no PNCP — piloto de 5 cidades (concorrentes; PDF lido e apagado)
+        if: ${{ !inputs.so_teste_fila }}
+        env:
+          PF_PNCP_DIR: pente_fino_tmp/pncp
+        run: |
+          sudo apt-get install -y -qq poppler-utils >/dev/null
+          timeout 60m python3 scripts/pf_atas.py --threads 4 || echo "⚠️ atas: parada por tempo — a varredura usa o que foi lido"
       - name: Trilhas do Pente-fino → fila interna
         if: ${{ !inputs.so_teste_fila }}
         run: |
