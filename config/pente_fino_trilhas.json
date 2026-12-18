@@ -59,7 +59,8 @@
     "baixa posterior ao pagamento",
     "pagamento de resto a pagar antigo"
    ],
-   "origem": "auditoria: situacao_irregular (só cotas)"
+   "origem": "auditoria: situacao_irregular (só cotas)",
+   "antesDePublicar": "conferir o CNPJ no documento de pagamento (pode ser erro do portal)"
   },
   {
    "codigo": "EMP-03",
@@ -516,7 +517,8 @@
     "doação pequena (< R$ 1.000) pesa menos",
     "fornecedor anterior à eleição"
    ],
-   "origem": "auditoria: socio_doador, fornecedor_campanha, doador_executivo"
+   "origem": "auditoria: socio_doador, fornecedor_campanha, doador_executivo",
+   "fraseObrigatoria": "Doação a campanha é legal; o sinal é a coincidência entre doação e contrato, que merece verificação."
   },
   {
    "codigo": "POL-04",
@@ -891,5 +893,23 @@
   "TCU — Acórdãos 2093/2021-Plenário, 2668/2022-2ª Câmara e 993/2022-Plenário",
   "Operação Serenata de Amor / Rosie — Open Knowledge Brasil e Data Science Brigade, licença MIT (regras da cota parlamentar)"
  ],
- "referencia": "docs/pente-fino/trilhas-referencia.md"
+ "referencia": "docs/pente-fino/trilhas-referencia.md",
+ "regrasPublicacao": [
+  {
+   "regra": "CNPJ baixado ou inapto (EMP-02) só vai ao ar depois de conferir o CNPJ no documento de pagamento (nota de empenho/ordem de pagamento): pode ser erro de digitação do portal",
+   "decidido": "dono, 17/12/2026"
+  },
+  {
+   "regra": "Todo sinal de 'sócio doou' (POL-03) leva a frase: \"Doação a campanha é legal; o sinal é a coincidência entre doação e contrato, que merece verificação.\"",
+   "decidido": "dono, 17/12/2026"
+  },
+  {
+   "regra": "MEI é tratado como empresa: nome do MEI + CNPJ, nunca CPF (nem o que vem no fim da razão social)",
+   "decidido": "dono, 17/12/2026"
+  },
+  {
+   "regra": "Nada vai ao ar sem aprovação do dono, caso a caso",
+   "decidido": "dono, 17/12/2026"
+  }
+ ]
 }

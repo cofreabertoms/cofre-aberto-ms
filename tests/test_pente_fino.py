@@ -73,6 +73,8 @@ c = pf_motor.pontuar(S)[0]
 esperado = round(pf_motor.PESO["POL-01"] * 1.0 * pf_motor.FATOR + pf_motor.PESO["EMP-06"] * 0.5 * pf_motor.FATOR)
 check(c["pontuacao"] == min(100, esperado) and c["nivel"] == "alto", f"pontuação pela config ({c['pontuacao']} × {esperado})")
 check("não acusa" in pf_motor.dossie(c), "dossiê traz a frase fixa do Pente-fino")
+check(pf_motor.FRASE_DOACAO.startswith("Doação a campanha é legal"), "frase obrigatória do sinal de doação (dono, 17/12/2026)")
+check("EMP-02" in pf_motor.CONFERIR_DOC, "CNPJ baixado/inapto exige conferir o documento de pagamento antes de publicar")
 check(pf_motor.sem_cpf("FULANO 123.456.789-01") == "FULANO", "motor tira CPF do nome do fornecedor MEI")
 
 for e in erros:
