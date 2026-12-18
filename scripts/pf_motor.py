@@ -18,12 +18,14 @@ from datetime import date, datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+import datas_cg  # noqa: E402
 DADOS = ROOT / "dados"
 CFG = json.loads((ROOT / "config" / "pente_fino_trilhas.json").read_text(encoding="utf-8"))
 PESO = {t["codigo"]: t["peso"] for t in CFG["trilhas"]}
 NOME_TRILHA = {t["codigo"]: t["nome"] for t in CFG["trilhas"]}
 FATOR = 6
-HOJE = date.today()
+HOJE = datas_cg.hoje()
 SITUACAO = {"01": "NULA", "02": "ATIVA", "03": "SUSPENSA", "04": "INAPTA", "08": "BAIXADA"}
 LINK_RECEITA = "https://solucoes.receita.fazenda.gov.br/servicos/cnpjreva/cnpjreva_solicitacao.asp"
 LINK_TSE = "https://divulgacandcontas.tse.jus.br/divulga/#/home"
@@ -430,7 +432,7 @@ def main(a):
     niveis = defaultdict(int)
     for c in casos:
         niveis[c["nivel"]] += 1
-    resumo = {"geradoEm": datetime.now().isoformat(timespec="seconds"), "baseReceita": rec.mes, "casos": len(casos),
+    resumo = {"geradoEm": datas_cg.agora().isoformat(timespec="seconds"), "baseReceita": rec.mes, "casos": len(casos),
               "niveis": dict(niveis), "sinaisPorTrilha": dict(sorted(stats.items()))}
     (fila / "casos.json").write_text(json.dumps({"resumo": resumo, "casos": casos}, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps(resumo, ensure_ascii=False, indent=1))
