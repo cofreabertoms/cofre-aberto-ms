@@ -119,11 +119,22 @@ def _cnpj_publico(txt):
         return (txt or "").strip() if isinstance(txt, str) else n
     return None
 
+def _cnpj_valido(n):
+    if len(n) != 14 or len(set(n)) == 1:
+        return False
+    def dv(s, w):
+        r = sum(int(x) * y for x, y in zip(s, w)) % 11
+        return "0" if r < 2 else str(11 - r)
+    return dv(n[:12], [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2]) == n[12] and \
+        dv(n[:13], [6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2]) == n[13]
+
+
 def _formata_cnpj_cpf(txt):
     # O CSV da Câmara traz a máscara deslocada (ex.: "049.904.400/0019-4")
     n = "".join(ch for ch in (txt or "") if ch.isdigit())
     if len(n) == 14:
-        return f"{n[:2]}.{n[2:5]}.{n[5:8]}/{n[8:12]}-{n[12:]}"
+        # placeholder/inválido da fonte (ex.: telefonia) não é CNPJ: não publicar como número
+        return f"{n[:2]}.{n[2:5]}.{n[5:8]}/{n[8:12]}-{n[12:]}" if _cnpj_valido(n) else None
     if len(n) == 11:
         return f"{n[:3]}.{n[3:6]}.{n[6:9]}-{n[9:]}"
     return (txt or "").strip()
