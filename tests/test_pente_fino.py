@@ -1,0 +1,77 @@
+#!/usr/bin/env python3
+"""Pente-fino (17/12/2026): privacidade e método.
+- o leitor de sócios da Receita nunca grava CPF (nem os 6 dígitos), só nome; sócio PJ leva só a raiz do CNPJ;
+- o cruzamento com eleitos/doadores sai como chave pública (eleito2024:...:cpf|nome, doador2024:...);
+- fora de MS, sócio só por nome (sem dígitos) não entra;
+- faixa etária da Receita × ano de nascimento;
+- todas as trilhas do arquivo de método têm código, fontes, cálculo, peso e falsos positivos; a pontuação segue a config.
+"""
+import csv, gzip, json, os, re, sys, tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+erros, oks = [], 0
+
+
+def check(c, m):
+    global oks
+    if c:
+        oks += 1
+    else:
+        erros.append(m)
+
+
+tmp = Path(tempfile.mkdtemp())
+os.environ["PF_RECEITA_DIR"] = str(tmp)
+import pf_receita  # noqa: E402
+import pf_eleitos  # noqa: E402
+
+(tmp / "basicos.txt").write_text("11111111\n22222222")
+CPF_A, CPF_B = "***123456**", "***654321**"
+linhas_falsas = [
+    ["11111111", "2", "MARIA FULANA DE TAL", CPF_A, "49", "20200101", "", "***000000**", "", "00", "5"],
+    ["11111111", "1", "EMPRESA SOCIA LTDA", "33333333", "22", "20190101", "", "", "", "00", "0"],
+    ["99999999", "2", "JOAO CICLANO", CPF_B, "49", "20200101", "", "", "", "00", "6"],      # fora de MS, cruza por CPF
+    ["88888888", "2", "PEDRO HOMONIMO", "***777777**", "49", "20200101", "", "", "", "00", "6"],  # fora de MS, só nome
+    ["77777777", "2", "ANA SEM LIGACAO", "***111111**", "49", "20200101", "", "", "", "00", "4"],  # fora de MS, nada
+]
+pf_receita.linhas = lambda nome, mes=None: iter(linhas_falsas)
+pf_receita._cofre_tse = lambda: {}
+pf_receita._eleitos_municipais = lambda: ({("JOAO CICLANO", "654321"): ["tse2024:1"]},
+                                          {"PEDRO HOMONIMO": [("tse2024:2", 1975)], "MARIA FULANA DE TAL": [("tse2024:3", 1980)]},
+                                          pf_eleitos.faixa_compativel)
+pf_receita.socios("0")
+txt = gzip.open(tmp / "socios_0.csv.gz", "rt").read()
+rows = list(csv.DictReader(gzip.open(tmp / "socios_0.csv.gz", "rt")))
+check(not re.search(r"123456|654321|777777|000000|\*\*\*", txt), "nenhum dígito de CPF (nem mascarado) no arquivo de sócios")
+check({r["basico"] for r in rows} == {"11111111", "99999999"}, f"guarda MS + fora de MS confirmado por CPF: {[r['basico'] for r in rows]}")
+check(next(r for r in rows if r["tipo"] == "1")["cnpjSocio"] == "33333333", "sócio PJ leva só a raiz do CNPJ")
+check(all(r["cnpjSocio"] == "" for r in rows if r["tipo"] == "2"), "sócio PF sem documento")
+check(next(r for r in rows if r["basico"] == "99999999")["tse"] == "eleito2024:tse2024:1:cpf", "cruzamento por CPF vira chave pública :cpf")
+check(next(r for r in rows if r["nome"].startswith("MARIA"))["tse"] == "eleito2024:tse2024:3:nome", "nome único + faixa compatível vira :nome")
+check(pf_eleitos.faixa_compativel("5", 1980) and not pf_eleitos.faixa_compativel("3", 1950), "faixa etária da Receita × nascimento")
+check(pf_receita._cpf6("***123456**") == "123456" and pf_receita._cpf6("12345678901") == "456789", "6 dígitos do meio (só memória)")
+
+cfg = json.loads((ROOT / "config" / "pente_fino_trilhas.json").read_text(encoding="utf-8"))
+cods = [t["codigo"] for t in cfg["trilhas"]]
+check(len(cods) == len(set(cods)), "códigos de trilha únicos")
+for t in cfg["trilhas"]:
+    check(all(t.get(k) for k in ("codigo", "nome", "status", "fontes", "calculo", "peso")) and isinstance(t.get("falsosPositivosConhecidos"), list),
+          f"trilha {t.get('codigo')} completa (fontes, cálculo, peso, falsos positivos)")
+    check(t["status"] in cfg["status"], f"trilha {t['codigo']}: status conhecido")
+    check(not re.search(r"\bfraude\b", json.dumps(t, ensure_ascii=False), re.I), f"trilha {t['codigo']}: sem a palavra 'fraude'")
+
+import pf_motor  # noqa: E402
+S = pf_motor.Sinais()
+S.add("k", {"orgao": "Prefeitura de X", "pago": 1.0}, "POL-01", 1.0, "t", {}, [])
+S.add("k", {"orgao": "Prefeitura de X", "pago": 1.0}, "EMP-06", 0.5, "u", {}, [])
+c = pf_motor.pontuar(S)[0]
+esperado = round(pf_motor.PESO["POL-01"] * 1.0 * pf_motor.FATOR + pf_motor.PESO["EMP-06"] * 0.5 * pf_motor.FATOR)
+check(c["pontuacao"] == min(100, esperado) and c["nivel"] == "alto", f"pontuação pela config ({c['pontuacao']} × {esperado})")
+check("não acusa" in pf_motor.dossie(c), "dossiê traz a frase fixa do Pente-fino")
+
+for e in erros:
+    print(f"❌ {e}")
+print(f"{'✅' if not erros else '❌'} Pente-fino: {oks} checagens OK, {len(erros)} erro(s)")
+sys.exit(1 if erros else 0)
