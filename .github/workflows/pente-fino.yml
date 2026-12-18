@@ -122,7 +122,7 @@ jobs:
           ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
         run: python3 scripts/pf_checkpoint.py baixar sancoes || echo "⚠️ sem checkpoint de sanções"
       - name: Arquivos completos CEIS/CNEP/CEPIM/leniência + lote TCU/CNJ
-        run: python3 scripts/pf_sancoes.py --max-tcu 1200 --valor-tcu 250000 --threads 12 --minutos 12
+        run: python3 scripts/pf_sancoes.py --max-tcu 1200 --valor-tcu 250000 --threads 4 --minutos 12
       - name: Guardar checkpoint cifrado das sanções
         if: always()
         env:
@@ -160,15 +160,15 @@ jobs:
         run: python3 scripts/pf_checkpoint.py baixar pncp || echo "⚠️ sem checkpoint do PNCP"
       - name: Compras incrementais do PNCP
         continue-on-error: true
-        run: timeout 18m python3 scripts/pf_pncp_compras.py compras --minutos 15
+        run: timeout 23m python3 scripts/pf_pncp_compras.py compras --threads 4 --minutos 20
       - name: Itens e vencedores em lote (800 por execução)
         continue-on-error: true
-        run: timeout 23m python3 scripts/pf_pncp_compras.py itens --max 800 --threads 12 --minutos 20
+        run: timeout 15m python3 scripts/pf_pncp_compras.py itens --max 800 --threads 8 --minutos 12
       - name: Atas do piloto em lote
         continue-on-error: true
         run: |
           sudo apt-get install -y -qq poppler-utils >/dev/null
-          timeout 13m python3 scripts/pf_atas.py --threads 8 --minutos 10
+          timeout 11m python3 scripts/pf_atas.py --threads 8 --minutos 8
       - name: Guardar checkpoint cifrado do PNCP
         if: always()
         env:

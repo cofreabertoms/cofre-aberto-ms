@@ -106,6 +106,10 @@ check('if [ -s ../pente_fino_tmp/fila/casos.json ]' in wf_txt and 'DEST="execuco
       "entrega sem casos não apaga a varredura boa do mês (só relatório em execucoes/)")
 check("--exclude='relatorio-execucao.*'" in wf_txt,
       "trava de CPF ignora o id da execução (11 dígitos) no relatório")
+check(pf_motor.incompleto_env("receita:success,sancoes:failure,pncp:skipped") == ["sancoes"],
+      "incompleto só lista job que não passou (success não é incompleto)")
+check("--threads 4" in wf_txt and "Retry-After" in (ROOT / "scripts/pf_pncp_compras.py").read_text(encoding="utf-8"),
+      "PNCP/TCU com menos threads e espera maior no 429 (lote não queima em erro)")
 
 for e in erros:
     print(f"❌ {e}")
