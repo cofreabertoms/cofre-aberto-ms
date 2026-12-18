@@ -8,10 +8,10 @@
 - TCE-MS (impedidos): não há lista pública localizada em 18/12/2026 — fica como lacuna registrada.
 
 Saída (fora do Git): DIR/sancoes_extra.json  {cnpj14 ou raiz8: [ {fonte, situacao, detalhe, link} ]}
-Uso: pf_sancoes.py [--tcu N]   (N = máximo de CNPJs consultados no TCU nesta execução)
+Uso: pf_sancoes.py [--tcu N] [--threads 12] [--minutos 50]  (prazo interno: para de consultar e grava o que já voltou)
 """
 import csv, io, json, os, re, sys, time, urllib.request, zipfile
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, as_completed, TimeoutError as FuturoTimeout
 from datetime import timedelta
 from pathlib import Path
 
@@ -67,7 +67,7 @@ def leniencia():
     return out
 
 
-def tcu(cnpjs, cache, maximo=None):
+def tcu(cnpjs, cache, maximo=None, threads=12, minutos=50, checkpoint=None):
     hoje = datas_cg.hoje()
     alvo = [c for c in cnpjs if not (cache.get(c) and (hoje - hoje.fromisoformat(cache[c]["em"])).days < 30)]
     no_cache = len(cnpjs) - len(alvo)
@@ -76,18 +76,34 @@ def tcu(cnpjs, cache, maximo=None):
     print(f"TCU/CNJ: {len(alvo)} CNPJs a consultar nesta execução ({no_cache} já no cache de 30 dias, {len(cnpjs)} fornecedores)")
 
     def um(c):
-        for t in range(3):
+        for t in range(2):
             try:
-                d = json.loads(urllib.request.urlopen(urllib.request.Request(TCU.format(c), headers=UA), timeout=60).read())
+                d = json.loads(urllib.request.urlopen(urllib.request.Request(TCU.format(c), headers=UA), timeout=25).read())
                 return c, {"em": hoje.isoformat(), "certidoes": [{k: x.get(k) for k in ("tipo", "emissor", "situacao", "linkConsultaManual")}
                                                                 for x in d.get("certidoes") or []]}
             except Exception:
-                time.sleep(3 * (t + 1))
+                if t == 0:
+                    time.sleep(2)
         return c, None
-    with ThreadPoolExecutor(3) as ex:
-        for c, r in ex.map(um, alvo):
+    prazo = time.monotonic() + minutos * 60
+    feitos = 0
+    ex = ThreadPoolExecutor(max(1, threads))
+    futuros = [ex.submit(um, c) for c in alvo]
+    try:
+        for fut in as_completed(futuros, timeout=max(1, prazo - time.monotonic())):
+            c, r = fut.result()
+            feitos += 1
             if r:
                 cache[c] = r
+            if checkpoint and feitos % 250 == 0:
+                checkpoint(cache)
+                print(f"TCU/CNJ: {feitos}/{len(alvo)} respostas; cache gravado")
+    except FuturoTimeout:
+        print(f"⚠️ TCU/CNJ: prazo de {minutos} min atingido com {feitos}/{len(alvo)} respostas — segue com o que voltou")
+    finally:
+        ex.shutdown(wait=False, cancel_futures=True)
+        if checkpoint:
+            checkpoint(cache)
     return cache
 
 
@@ -114,7 +130,10 @@ def main(a):
     cpath = DIR / "tcu_cache.json"
     cache = json.loads(cpath.read_text()) if cpath.exists() else {}
     maximo = int(a[a.index("--tcu") + 1]) if "--tcu" in a else None
-    cache = tcu(fornecedores_ms(), cache, maximo)
+    threads = int(a[a.index("--threads") + 1]) if "--threads" in a else 12
+    minutos = float(a[a.index("--minutos") + 1]) if "--minutos" in a else 50
+    cache = tcu(fornecedores_ms(), cache, maximo, threads, minutos,
+                checkpoint=lambda c: cpath.write_text(json.dumps(c)))
     cpath.write_text(json.dumps(cache))
     n = 0
     for c, r in cache.items():

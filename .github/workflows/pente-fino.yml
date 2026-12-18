@@ -74,25 +74,33 @@ jobs:
       - name: Base SQLite da Receita (MS) — fica só neste job
         if: ${{ !inputs.so_teste_fila }}
         run: python3 scripts/pf_receita.py juntar pente_fino_tmp/receita_ms.sqlite --mes "$MES"
-      - name: Sanções além de CEIS/CNEP (CEPIM, leniência, TCU e CNJ por CNPJ)
+      - name: Sanções, PNCP e atas em paralelo, com orçamento de tempo (reserva para motor e entrega)
         if: ${{ !inputs.so_teste_fila }}
+        timeout-minutes: 80
         env:
           PF_SANCOES_DIR: pente_fino_tmp/sancoes
-        run: python3 scripts/pf_sancoes.py
-      - name: Compras do PNCP (modalidade e amparo legal) e itens/vencedores das maiores
-        if: ${{ !inputs.so_teste_fila }}
-        env:
-          PF_PNCP_DIR: pente_fino_tmp/pncp
-        run: |
-          python3 scripts/pf_pncp_compras.py compras
-          timeout 60m python3 scripts/pf_pncp_compras.py itens --max 600 --threads 6 || echo "⚠️ itens do PNCP: parada por tempo — a varredura usa o que foi lido"
-      - name: Atas das licitações no PNCP — piloto de 5 cidades (concorrentes; PDF lido e apagado)
-        if: ${{ !inputs.so_teste_fila }}
-        env:
           PF_PNCP_DIR: pente_fino_tmp/pncp
         run: |
           sudo apt-get install -y -qq poppler-utils >/dev/null
-          timeout 60m python3 scripts/pf_atas.py --threads 4 || echo "⚠️ atas: parada por tempo — a varredura usa o que foi lido"
+          # Orçamento: Receita ~1h + esta etapa até 75 min + motor/entrega. Cada fonte grava o que
+          # conseguiu (checkpoint/cache) e a cobertura parcial fica nos logs e nos arquivos da fila.
+          timeout 55m python3 scripts/pf_sancoes.py --threads 12 --minutos 50 > /tmp/pf-sancoes.log 2>&1 &
+          pid_sancoes=$!
+          timeout 25m python3 scripts/pf_pncp_compras.py compras --minutos 20 || echo "⚠️ compras do PNCP: parada por tempo — segue com o que foi lido"
+          timeout 40m python3 scripts/pf_pncp_compras.py itens --max 600 --threads 12 --minutos 35 > /tmp/pf-itens.log 2>&1 &
+          pid_itens=$!
+          timeout 40m python3 scripts/pf_atas.py --threads 8 --minutos 35 > /tmp/pf-atas.log 2>&1 &
+          pid_atas=$!
+          status=0
+          wait $pid_sancoes || status=1
+          wait $pid_itens || true
+          wait $pid_atas || true
+          echo "--- sanções ---"; cat /tmp/pf-sancoes.log
+          echo "--- itens/vencedores PNCP ---"; cat /tmp/pf-itens.log
+          echo "--- atas PNCP ---"; cat /tmp/pf-atas.log
+          # Sanções são fonte central: se nem o arquivo de saída existe, a varredura não entrega fila incompleta em silêncio.
+          test -s pente_fino_tmp/sancoes/sancoes_extra.json || { echo "❌ sanções sem arquivo de saída"; exit 1; }
+          exit $status
       - name: Trilhas do Pente-fino → fila interna
         if: ${{ !inputs.so_teste_fila }}
         run: |

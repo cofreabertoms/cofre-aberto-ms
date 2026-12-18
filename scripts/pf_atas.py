@@ -10,10 +10,10 @@ Cidades piloto (18/12/2026): Naviraí, Três Lagoas, São Gabriel do Oeste, Sidr
 Limitações: a ata do Compras.gov.br identifica os concorrentes só como "Licitante 01, 02..." (sem nome nem CNPJ):
 dela sai o NÚMERO de concorrentes e quem deu lance (LIC-01), não a identidade (LIC-03/04 só onde a ata traz CNPJ).
 
-Uso: pf_atas.py [--cidades slug,slug] [--threads 4]   (PF_PNCP_DIR com compras.jsonl; saída PF_PNCP_DIR/atas.jsonl)
+Uso: pf_atas.py [--cidades slug,slug] [--threads 8] [--minutos 35]   (PF_PNCP_DIR com compras.jsonl; saída PF_PNCP_DIR/atas.jsonl)
 """
-import json, os, re, subprocess, sys, tempfile, threading, urllib.request
-from concurrent.futures import ThreadPoolExecutor
+import json, os, re, subprocess, sys, tempfile, threading, time, urllib.request
+from concurrent.futures import ThreadPoolExecutor, as_completed, TimeoutError as FuturoTimeout
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -30,7 +30,7 @@ _lock = threading.Lock()
 
 
 def _get(url, binario=False):
-    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=120) as r:
+    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
         b = r.read()
     return b if binario else json.loads(b or b"null")
 
@@ -59,7 +59,7 @@ def ler_compra(c):
             if b[:4] != b"%PDF":
                 continue  # zip/doc: fica para uma próxima versão
             pdf.write_bytes(b)
-            r = subprocess.run(["pdftotext", "-q", str(pdf), "-"], capture_output=True, timeout=120)
+            r = subprocess.run(["pdftotext", "-q", str(pdf), "-"], capture_output=True, timeout=60)
             txt = r.stdout.decode("utf-8", "ignore")
         # atas do Compras.gov.br: concorrentes anônimos ("Licitante 01") — conta participantes e quem deu lance
         lic = set(re.findall(r"Licitante\s+(\d{1,3})\b", txt))
@@ -81,7 +81,8 @@ def ler_compra(c):
 
 def main(a):
     cidades = a[a.index("--cidades") + 1].split(",") if "--cidades" in a else PILOTO
-    threads = int(a[a.index("--threads") + 1]) if "--threads" in a else 4
+    threads = int(a[a.index("--threads") + 1]) if "--threads" in a else 8
+    minutos = float(a[a.index("--minutos") + 1]) if "--minutos" in a else 35
     i2s = pf_motor.ibge_slug()
     compras = [json.loads(l) for l in (DIR / "compras.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
     for c in compras:
@@ -102,8 +103,15 @@ def main(a):
             with open(saida, "a", encoding="utf-8") as f:
                 f.write(json.dumps(r, ensure_ascii=False) + "\n")
             n["ok"] += 1
-    with ThreadPoolExecutor(threads) as ex:
-        list(ex.map(um, alvo))
+    ex = ThreadPoolExecutor(threads)
+    futuros = [ex.submit(um, c) for c in alvo]
+    try:
+        for _ in as_completed(futuros, timeout=minutos * 60):
+            pass
+    except FuturoTimeout:
+        print(f"⚠️ atas: prazo de {minutos} min atingido — segue com o que foi lido")
+    finally:
+        ex.shutdown(wait=False, cancel_futures=True)
     print(f"✅ atas: {n['ok']} licitações lidas, {n['erro']} com erro (tenta de novo na próxima execução)")
     return 0
 
