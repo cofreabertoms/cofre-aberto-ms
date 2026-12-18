@@ -19,7 +19,7 @@ WHATS = "https://wa.me/5567982095384?text=Ol%C3%A1!%20Vim%20pelo%20Cofre%20Abert
 GRUPOS = [
     ("Parlamentares", "#3987e5", [("Senado MS", P + "senadores"), ("Dep. Federais MS", P + "deputados"), ("Dep. Estaduais MS", P + "deputados-estaduais"),
                                   ("Câmara CG", P + "camara"), ("Câmaras MS", P + "camaras-ms"), ("Vereadores MS", "/vereadores/"), ("Todas as notas MS", "/todas-as-notas-da-cota-ms/")]),
-    ("Executivo", "#199e70", [("Governo MS", P + "governo-ms"), ("Governo MS completo", "/governo-ms/"), ("Agências e estatais", "/agencias-e-estatais/"), ("Prefeitura CG", P + "prefeitura"), ("Prefeitos MS", "/prefeitos/"), ("Primeiro escalão prefeituras", "/prefeitos/#primeiro-escalao"), ("Contratos CG", P + "contratos-cg"), ("Arrecadação", P + "arrecadacao"), ("Contador da arrecadação", "/contador-da-arrecadacao-ms/")]),
+    ("Executivo", "#199e70", [("Governo MS", P + "governo-ms"), ("Governo MS completo", "/governo-ms/"), ("Agências e estatais", "/agencias-e-estatais/"), ("Prefeitura CG", P + "prefeitura"), ("Prefeituras MS", "/prefeitura-municipal/"), ("Primeiro escalão prefeituras", "/primeiro-escalao-prefeituras/"), ("Contratos CG", P + "contratos-cg"), ("Arrecadação", P + "arrecadacao"), ("Contador da arrecadação", "/contador-da-arrecadacao-ms/")]),
     ("Emendas", "#d95926", [("Emendas Parlamentares", P + "emendas"), ("Emendas Municípios", P + "pg-municipios"), ("Emendas vereadores CG", "/emendas-vereadores-campo-grande/"), ("Emendas vereadores interior", "/emendas-vereadores-interior/")]),
     ("Justiça e salários", "#9085e9", [("Judiciário MS", P + "judiciario"), ("Supersalários", P + "supersalarios")]),
     ("Fiscalização", "#c98500", [("Auditoria", P + "auditoria"), ("Conexões", P + "conexoes"), ("Obras atrasadas", P + "obras"), ("Shows", P + "shows"), ("Aluguéis", P + "alugueis"), ("Publicidade", P + "publicidade"), ("ONGs e entidades", P + "entidades"), ("Votos e projetos", P + "votacoes"),
@@ -53,7 +53,7 @@ ICONES = {
     "Agências e estatais": "<path d=\"M3 21h18\"/><path d=\"M5 21V10l7-5 7 5v11\"/><path d=\"M9 21v-6h6v6\"/>",
     "Prefeitura CG": "<rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"2\"/><path d=\"M8 7h8M8 11h8M8 15h5\"/>",
     "Primeiro escalão prefeituras": "<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21v-1a8 8 0 0 1 16 0v1\"/>",
-    "Prefeitos MS": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/><path d=\"M16 3.13a4 4 0 0 1 0 7.75\"/>",
+    "Prefeituras MS": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/><path d=\"M16 3.13a4 4 0 0 1 0 7.75\"/>",
     "Contratos CG": "<path d=\"M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z\"/><path d=\"M14 3v6h6\"/>",
     "Arrecadação": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6v2M12 16v2\"/>",
     "Contador da arrecadação": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 3\"/>",

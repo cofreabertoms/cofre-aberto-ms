@@ -13,7 +13,7 @@ Uso: pf_pncp_compras.py compras [--desde AAAAMMDD] [--minutos 20] | itens [--max
 """
 import json, os, re, sys, threading, time, urllib.error, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed, TimeoutError as FuturoTimeout
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -74,19 +74,29 @@ def _janelas(desde, ate):
         yield (desde if ano == a else f"{ano}0101"), (ate if ano == b else f"{ano}1231")
 
 
-def compras(desde="20250101", threads=12, minutos=20):
+def compras(desde="20250101", threads=12, minutos=15):
+    """Incremental: cada órgão×modalidade retoma da última data lida (sobreposição de 7 dias, sem duplicar)."""
     DIR.mkdir(parents=True, exist_ok=True)
-    feitos = {(r["_orgao"], r["_modalidade"]) for r in _jsonl("compras_feitos.jsonl")}
-    hoje = datas_cg.hoje().strftime("%Y%m%d")
-    tarefas = [(o, mod) for o in orgaos() for mod in MODALIDADES if (o[3], mod) not in feitos]
-    print(f"compras do PNCP: {len(tarefas)} consultas (órgão × modalidade) a fazer")
-    n_novas = [0]
+    feitos = {}
+    for r in _jsonl("compras_feitos.jsonl"):
+        if r.get("ate"):
+            k = (r["_orgao"], r["_modalidade"])
+            feitos[k] = max(feitos.get(k, ""), r["ate"])
+    conhecidos = {r["numeroControlePNCP"] for r in _jsonl("compras.jsonl")}
+    hoje_d = datas_cg.hoje(); hoje = hoje_d.strftime("%Y%m%d")
+    tarefas = [(o, mod) for o in orgaos() for mod in MODALIDADES]
+    print(f"compras do PNCP: {len(tarefas)} consultas incrementais (órgão × modalidade), {len(conhecidos)} já no checkpoint")
+    n_novas = [0]; concluidas = [0]
 
     def uma(t):
         (slug, cidade, ente, cnpj), mod = t
         regs = []
+        ate_ant = feitos.get((cnpj, mod))
+        ini0 = desde
+        if ate_ant:
+            ini0 = max(desde, (date.fromisoformat(ate_ant) - timedelta(days=7)).strftime("%Y%m%d"))
         try:
-            for ini, fim in _janelas(desde, hoje):  # a API recusa (422) período acima de 1 ano
+            for ini, fim in _janelas(ini0, hoje):  # a API recusa (422) período acima de 1 ano
                 pag = 1
                 while True:
                     q = urllib.parse.urlencode({"dataInicial": ini, "dataFinal": fim, "codigoModalidadeContratacao": mod,
@@ -106,12 +116,14 @@ def compras(desde="20250101", threads=12, minutos=20):
             print(f"  ⚠️ {cidade} {ente} modalidade {mod}: {type(e).__name__} — tenta de novo na próxima execução")
             return
         with _lock:
+            novas = [r for r in regs if r["numeroControlePNCP"] not in conhecidos]
+            conhecidos.update(r["numeroControlePNCP"] for r in novas)
             with open(DIR / "compras.jsonl", "a", encoding="utf-8") as fc:
-                for r in regs:
+                for r in novas:
                     fc.write(json.dumps(r, ensure_ascii=False) + "\n")
             with open(DIR / "compras_feitos.jsonl", "a", encoding="utf-8") as ff:
-                ff.write(json.dumps({"_orgao": cnpj, "_modalidade": mod}) + "\n")
-            n_novas[0] += len(regs)
+                ff.write(json.dumps({"_orgao": cnpj, "_modalidade": mod, "ate": hoje_d.isoformat()}) + "\n")
+            n_novas[0] += len(novas); concluidas[0] += 1
     ex = ThreadPoolExecutor(threads)
     futuros = [ex.submit(uma, t) for t in tarefas]
     try:
@@ -121,7 +133,11 @@ def compras(desde="20250101", threads=12, minutos=20):
         print(f"⚠️ compras do PNCP: prazo de {minutos} min atingido — segue com o que foi lido")
     finally:
         ex.shutdown(wait=False, cancel_futures=True)
-    print(f"✅ compras do PNCP: {n_novas[0]} novas; total no cache {len(_jsonl('compras.jsonl'))}")
+    total = len(_jsonl("compras.jsonl"))
+    status = {"compras": total, "novas": n_novas[0], "consultasConcluidas": concluidas[0],
+              "consultasTotal": len(tarefas), "incompleto": concluidas[0] < len(tarefas)}
+    (DIR / "compras_status.json").write_text(json.dumps(status, ensure_ascii=False, indent=1))
+    print(f"✅ compras do PNCP: {n_novas[0]} novas; total no checkpoint {total}; consultas {concluidas[0]}/{len(tarefas)}")
 
 
 def _itens_da_compra(c):
@@ -153,9 +169,10 @@ def _itens_da_compra(c):
     return {"numeroControlePNCP": c["numeroControlePNCP"], "itens": out, "atas": atas}
 
 
-def itens(maximo=None, threads=12, minutos=30):
+def itens(maximo=800, threads=12, minutos=20):
     feitos = {r["numeroControlePNCP"] for r in _jsonl("itens.jsonl")}
-    alvo = [c for c in _jsonl("compras.jsonl") if c.get("modalidadeId") in COMPETITIVAS and c["numeroControlePNCP"] not in feitos]
+    todas = [c for c in _jsonl("compras.jsonl") if c.get("modalidadeId") in COMPETITIVAS]
+    alvo = [c for c in todas if c["numeroControlePNCP"] not in feitos]
     alvo.sort(key=lambda c: -(c.get("valorTotalHomologado") or c.get("valorTotalEstimado") or 0))
     if maximo:
         alvo = alvo[:maximo]
@@ -183,7 +200,11 @@ def itens(maximo=None, threads=12, minutos=30):
         print(f"⚠️ itens/vencedores: prazo de {minutos} min atingido — segue com o que foi lido")
     finally:
         ex.shutdown(wait=False, cancel_futures=True)
-    print(f"✅ itens/vencedores: {n[0]} compras lidas nesta execução")
+    lidos = len(_jsonl("itens.jsonl"))
+    status = {"competitivas": len(todas), "lidos": lidos, "nesteLote": n[0],
+              "pendentes": max(0, len(todas) - lidos), "incompleto": lidos < len(todas)}
+    (DIR / "itens_status.json").write_text(json.dumps(status, ensure_ascii=False, indent=1))
+    print(f"✅ itens/vencedores: {n[0]} neste lote; {lidos}/{len(todas)} competitivas lidas")
 
 
 def main(a):
@@ -192,11 +213,11 @@ def main(a):
         return 1
     if a[0] == "compras":
         compras(a[a.index("--desde") + 1] if "--desde" in a else "20250101",
-                minutos=float(a[a.index("--minutos") + 1]) if "--minutos" in a else 20)
+                minutos=float(a[a.index("--minutos") + 1]) if "--minutos" in a else 15)
     elif a[0] == "itens":
-        itens(int(a[a.index("--max") + 1]) if "--max" in a else None,
+        itens(int(a[a.index("--max") + 1]) if "--max" in a else 800,
               int(a[a.index("--threads") + 1]) if "--threads" in a else 12,
-              float(a[a.index("--minutos") + 1]) if "--minutos" in a else 30)
+              float(a[a.index("--minutos") + 1]) if "--minutos" in a else 20)
     return 0
 
 

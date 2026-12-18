@@ -82,7 +82,7 @@ def ler_compra(c):
 def main(a):
     cidades = a[a.index("--cidades") + 1].split(",") if "--cidades" in a else PILOTO
     threads = int(a[a.index("--threads") + 1]) if "--threads" in a else 8
-    minutos = float(a[a.index("--minutos") + 1]) if "--minutos" in a else 35
+    minutos = float(a[a.index("--minutos") + 1]) if "--minutos" in a else 10
     i2s = pf_motor.ibge_slug()
     compras = [json.loads(l) for l in (DIR / "compras.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
     for c in compras:
