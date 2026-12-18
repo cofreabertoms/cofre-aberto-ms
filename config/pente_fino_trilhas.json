@@ -174,7 +174,7 @@
    "codigo": "LIC-01",
    "grupo": "licitacao",
    "nome": "Concorrente único",
-   "status": "planejada",
+   "status": "parcial",
    "ambito": "prefeituras, câmaras e vereadores das 79 cidades",
    "fontes": [
     "PNCP — contratações, itens, resultados e contratos"
@@ -184,7 +184,7 @@
    "falsosPositivosConhecidos": [
     "objeto muito específico ou mercado local pequeno"
    ],
-   "situacaoAtual": "a API do PNCP publica só os vencedores; a lista de concorrentes está na ata da sessão (PDF) — depende da leitura das atas"
+   "situacaoAtual": "piloto em 5 cidades (Naviraí, Três Lagoas, São Gabriel do Oeste, Sidrolândia, Inocência — aprovado pelo dono em 17/12/2026): número de licitantes lido na ata da sessão; a ata do Compras.gov.br não identifica os concorrentes (só 'Licitante 01')"
   },
   {
    "codigo": "LIC-02",
@@ -221,7 +221,7 @@
     "consórcio"
    ],
    "origem": "auditoria: socios_licitacao (Prefeitura de CG)",
-   "situacaoAtual": "depende da lista de concorrentes (atas em PDF); hoje só sócios em comum na Prefeitura de CG"
+   "situacaoAtual": "depende da identidade dos concorrentes: a ata do Compras.gov.br os mostra só como 'Licitante 01, 02...'; roda apenas onde a ata traz CNPJ (minoria)"
   },
   {
    "codigo": "LIC-04",
@@ -237,7 +237,7 @@
    "falsosPositivosConhecidos": [
     "mercado com poucas empresas habilitadas"
    ],
-   "situacaoAtual": "depende da lista de concorrentes (atas em PDF)"
+   "situacaoAtual": "depende da identidade dos concorrentes: a ata do Compras.gov.br os mostra só como 'Licitante 01, 02...'; roda apenas onde a ata traz CNPJ (minoria)"
   },
   {
    "codigo": "LIC-05",
