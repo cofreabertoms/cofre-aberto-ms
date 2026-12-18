@@ -1,0 +1,748 @@
+{
+ "versao": "2026-12-18",
+ "titulo": "Pente-fino — trilhas de detecção",
+ "principios": [
+  "Aponta onde olhar, nunca acusa: cada achado é um sinal de atenção, nunca 'fraude'.",
+  "Cada sinal tem a prova e o link da fonte oficial.",
+  "Sem CPF; dígitos de CPF só em memória para separar homônimos.",
+  "Sem nome de servidor (exceções aprovadas: prefeito, vice, secretário e vereador).",
+  "Nada vai ao ar sem aprovação do dono; o método é público (este arquivo)."
+ ],
+ "pontuacao": {
+  "escala": "0–100 por contrato, empresa, órgão, cidade, câmara e vereador",
+  "calculo": "soma de peso × força de cada sinal (força 0–1: 1 = confirmado; 0,5 = parcial ou não confirmado por CPF), limitada a 100; cada motivo e fonte aparecem no caso",
+  "niveis": {
+   "alto": 60,
+   "medio": 30,
+   "baixo": 0
+  },
+  "recalibracao": "taxa de acerto por trilha (desfecho registrado de cada caso) ajusta os pesos; mudança de peso fica registrada aqui com data"
+ },
+ "status": {
+  "ativa": "já roda e gera sinais",
+  "parcial": "existe em parte (outra fonte, outro ente ou sem confirmação)",
+  "planejada": "ainda não roda"
+ },
+ "trilhas": [
+  {
+   "codigo": "EMP-01",
+   "grupo": "empresa",
+   "nome": "Empresa sancionada recebendo",
+   "status": "parcial",
+   "ambito": "prefeituras, câmaras e vereadores das 79 cidades",
+   "fontes": [
+    "CGU (CEIS, CNEP, CEPIM, leniência), TCU (inidôneos e inabilitados), TCE-MS (impedidos)",
+    "portais de transparência das prefeituras e câmaras (empenhos e pagamentos)"
+   ],
+   "calculo": "CNPJ pago no ano consta em lista de sanções vigente na data do pagamento (CEIS/CNEP hoje; CEPIM, leniência, TCU e TCE-MS em implantação)",
+   "peso": 9,
+   "falsosPositivosConhecidos": [
+    "sanção com efeito restrito a outro ente ou esfera",
+    "pagamento de contrato anterior à sanção"
+   ],
+   "origem": "auditoria: empresa_sancionada, sancionada_outro_ente, socio_sancionado"
+  },
+  {
+   "codigo": "EMP-02",
+   "grupo": "empresa",
+   "nome": "Empresa inapta, baixada ou suspensa recebendo",
+   "status": "planejada",
+   "ambito": "prefeituras, câmaras e vereadores das 79 cidades",
+   "fontes": [
+    "Receita Federal — dados abertos do CNPJ (mensal)",
+    "portais de transparência das prefeituras e câmaras (empenhos e pagamentos)"
+   ],
+   "calculo": "situação cadastral diferente de ATIVA na data do pagamento (data e motivo da situação na Receita)",
+   "peso": 7,
+   "falsosPositivosConhecidos": [
+    "baixa posterior ao pagamento",
+    "pagamento de resto a pagar antigo"
+   ],
+   "origem": "auditoria: situacao_irregular (só cotas)"
+  },
+  {
+   "codigo": "EMP-03",
+   "grupo": "empresa",
+   "nome": "Empresa aberta pouco antes do primeiro contrato/pagamento",
+   "status": "parcial",
+   "ambito": "prefeituras, câmaras e vereadores das 79 cidades",
+   "fontes": [
+    "Receita Federal — dados abertos do CNPJ (mensal)",
+    "portais de transparência das prefeituras e câmaras (empenhos e pagamentos)",
+    "PNCP — contratações, itens, resultados e contratos"
+   ],
+   "calculo": "data de abertura até 180 dias antes do primeiro empenho ou contrato com o órgão",
+   "peso": 6,
+   "falsosPositivosConhecidos": [
+    "filial nova de empresa antiga (usar a matriz)",
+    "empresa criada para consórcio ou SPE"
+   ],
+   "origem": "auditoria: empresa_nova; interior: a10 (12 meses)"
+  },
+  {
+   "codigo": "EMP-04",
+   "grupo": "empresa",
+   "nome": "Atividade (CNAE) sem relação com o objeto",
+   "status": "parcial",
+   "ambito": "prefeituras, câmaras e vereadores das 79 cidades",
+   "fontes": [
+    "Receita Federal — dados abertos do CNPJ (mensal)",
+    "portais de transparência das prefeituras e câmaras (empenhos e pagamentos)",
+    "PNCP — contratações, itens, resultados e contratos"
+   ],
+   "calculo": "nenhum CNAE (principal ou secundário) compatível com o grupo de despesa do objeto/elemento, por tabela pública CNAE × objeto",
+   "peso": 5,
+   "falsosPositivosConhecidos": [
+    "CNAE desatualizado",
+    "objeto genérico na descrição"
+   ],
+   "origem": "auditoria: atividade_incompativel (só cotas)"
+  },
+  {
+   "codigo": "EMP-05",
+   "grupo": "empresa",
+   "nome": "MEI, ME ou EPP recebendo acima do limite de faturamento",
+   "status": "parcial",
+   "ambito": "prefeituras, câmaras e vereadores das 79 cidades",
+   "fontes": [
+    "Receita Federal — dados abertos do CNPJ (mensal)",
+    "portais de transparência das prefeituras e câmaras (empenhos e pagamentos)"
+   ],
+   "calculo": "soma recebida no ano de órgãos públicos de MS acima do teto do porte/opção (MEI R$ 81 mil; ME R$ 360 mil; EPP R$ 4,8 milhões)",
+   "peso": 5,
+   "falsosPositivosConhecidos": [
+    "teto pode ser ultrapassado em até 20% sem desenquadramento imediato",
+    "receita de vários anos somada num ano"
+   ],
+   "origem": "auditoria: mei_acima_limite (só MEI)"
+  },
+  {
+   "codigo": "EMP-06",
+   "grupo": "empresa",
+   "nome": "Capital social muito menor que o contrato",
+   "status": "ativa",
+   "ambito": "prefeituras, câmaras e vereadores das 79 cidades",
+   "fontes": [
+    "Receita Federal — dados abertos do CNPJ (mensal)",
+    "portais de transparência das prefeituras e câmaras (empenhos e pagamentos)",
+    "PNCP — contratações, itens, resultados e contratos"
+   ],
+   "calculo": "valor recebido ou contratado ≥ 50 × capital social",
+   "peso": 4,
+   "falsosPositivosConhecidos": [
+    "capital antigo não atualizado",
+    "prestação de serviço sem necessidade de capital"
+   ],
+   "origem": "auditoria: capital_baixo"
+  },
+  {
+   "codigo": "EMP-07",
+   "grupo": "empresa",
+   "nome": "Endereço residencial ou compartilhado",
+   "status": "planejada",
+   "ambito": "prefeituras, câmaras e vereadores das 79 cidades",
+   "fontes": [
+    "Receita Federal — dados abertos do CNPJ (mensal)"
+   ],
+   "calculo": "mesmo endereço normalizado (logradouro, número, complemento, CEP) entre fornecedores diferentes do mesmo órgão; endereço com complemento de casa/apartamento",
+   "peso": 4,
+   "falsosPositivosConhecidos": [
+    "salas de um mesmo prédio comercial",
+    "escritório de contabilidade usado como sede"
+   ],
+   "origem": "auditoria: endereco_comum (só cotas)"
+  },
+  {
+   "codigo": "EMP-08",
+   "grupo": "empresa",
+   "nome": "Telefone ou e-mail compartilhado",
+   "status": "planejada",
+   "ambito": "prefeituras, câmaras e vereadores das 79 cidades",
+   "fontes": [
+    "Receita Federal — dados abertos do CNPJ (mensal)"
+   ],
+   "calculo": "mesmo telefone (DDD+número) ou mesmo e-mail entre fornecedores diferentes; e-mail ou telefone de contador comum é marcado à parte",
+   "peso": 5,
+   "falsosPositivosConhecidos": [
+    "contador que cadastra o próprio telefone/e-mail para vários clientes"
+   ],
+   "origem": "auditoria: endereco_comum (telefone, só cotas)"
+  },
+  {
+   "codigo": "LIC-01",
+   "grupo": "licitacao",
+   "nome": "Concorrente único",
+   "status": "planejada",
+   "ambito": "prefeituras, câmaras e vereadores das 79 cidades",
+   "fontes": [
+    "PNCP — contratações, itens, resultados e contratos"
+   ],
+   "calculo": "licitação (não dispensa) com uma só proposta ou um só participante habilitado",
+   "peso": 5,
+   "falsosPositivosConhecidos": [
+    "objeto muito específico ou mercado local pequeno"
+   ]
+  },
+  {
+   "codigo": "LIC-02",
+   "grupo": "licitacao",
+   "nome": "Desconto mínimo",
+   "status": "planejada",
+   "ambito": "prefeituras, câmaras e vereadores das 79 cidades",
+   "fontes": [
+    "PNCP — contratações, itens, resultados e contratos"
+   ],
+   "calculo": "valor homologado ≥ 98% do estimado em licitação competitiva",
+   "peso": 3,
+   "falsosPositivosConhecidos": [
+    "estimativa bem feita",
+    "preço tabelado"
+   ],
+   "origem": "auditoria: preco_acima_estimado (Estado)"
+  },
+  {
+   "codigo": "LIC-03",
+   "grupo": "licitacao",
+   "nome": "Concorrentes ligados",
+   "status": "parcial",
+   "ambito": "prefeituras, câmaras e vereadores das 79 cidades",
+   "fontes": [
+    "PNCP — contratações, itens, resultados e contratos",
+    "Receita Federal — dados abertos do CNPJ (mensal)"
+   ],
+   "calculo": "dois ou mais participantes da mesma licitação com sócio, endereço, telefone, e-mail ou contador em comum",
+   "peso": 8,
+   "falsosPositivosConhecidos": [
+    "grupo econômico declarado",
+    "consórcio"
+   ],
+   "origem": "auditoria: socios_licitacao (Prefeitura de CG)"
+  },
+  {
+   "codigo": "LIC-04",
+   "grupo": "licitacao",
+   "nome": "Rodízio de vencedores",
+   "status": "planejada",
+   "ambito": "prefeituras, câmaras e vereadores das 79 cidades",
+   "fontes": [
+    "PNCP — contratações, itens, resultados e contratos"
+   ],
+   "calculo": "o mesmo grupo de 2–5 empresas disputa as mesmas licitações e os vencedores se alternam com padrão (cada um vence quando os outros perdem)",
+   "peso": 6,
+   "falsosPositivosConhecidos": [
+    "mercado com poucas empresas habilitadas"
+   ]
+  },
+  {
+   "codigo": "LIC-05",
+   "grupo": "licitacao",
+   "nome": "Perdedor que vira subcontratado ou sócio",
+   "status": "planejada",
+   "ambito": "prefeituras, câmaras e vereadores das 79 cidades",
+   "fontes": [
+    "PNCP — contratações, itens, resultados e contratos",
+    "Receita Federal — dados abertos do CNPJ (mensal)",
+    "portais de transparência das prefeituras e câmaras (empenhos e pagamentos)"
+   ],
+   "calculo": "empresa que perdeu a licitação recebe do vencedor ou do órgão no mesmo objeto, ou entra no quadro societário do vencedor depois",
+   "peso": 7,
+   "falsosPositivosConhecidos": [
+    "subcontratação prevista no edital"
+   ]
+  },
+  {
+   "codigo": "LIC-06",
+   "grupo": "licitacao",
+   "nome": "Prazo curto",
+   "status": "planejada",
+   "ambito": "prefeituras, câmaras e vereadores das 79 cidades",
+   "fontes": [
+    "PNCP — contratações, itens, resultados e contratos"
+   ],
+   "calculo": "publicação até a abertura das propostas abaixo do mínimo legal da modalidade (Lei 14.133, art. 55)",
+   "peso": 4,
+   "falsosPositivosConhecidos": [
+    "republicação de edital com prazo já cumprido antes"
+   ]
+  },
+  {
+   "codigo": "LIC-07",
+   "grupo": "licitacao",
+   "nome": "Edital restritivo (análise do texto)",
+   "status": "planejada",
+   "ambito": "prefeituras, câmaras e vereadores das 79 cidades",
+   "fontes": [
+    "PNCP — contratações, itens, resultados e contratos"
+   ],
+   "calculo": "cláusulas conhecidas de restrição no texto do edital (marca sem 'ou similar', visita técnica obrigatória, atestado com quantitativo excessivo)",
+   "peso": 4,
+   "falsosPositivosConhecidos": [
+    "exigência justificada no processo"
+   ]
+  },
+  {
+   "codigo": "LIC-08",
+   "grupo": "licitacao",
+   "nome": "Licitação de prateleira",
+   "status": "parcial",
+   "ambito": "prefeituras, câmaras e vereadores das 79 cidades",
+   "fontes": [
+    "PNCP — contratações, itens, resultados e contratos"
+   ],
+   "calculo": "mesmo objeto/edital (texto quase igual) com o mesmo vencedor ou grupo em várias cidades",
+   "peso": 6,
+   "falsosPositivosConhecidos": [
+    "ata de registro de preço de consórcio intermunicipal"
+   ],
+   "origem": "interior: a5 (mesmo CNPJ em 4+ cidades)"
+  },
+  {
+   "codigo": "PRE-01",
+   "grupo": "preco",
+   "nome": "Sobrepreço por item",
+   "status": "parcial",
+   "ambito": "prefeituras, câmaras e vereadores das 79 cidades",
+   "fontes": [
+    "Painel de Preços",
+    "PNCP — contratações, itens, resultados e contratos"
+   ],
+   "calculo": "preço unitário ≥ 1,5 × mediana do mesmo item (CATMAT/CATSER e unidade) em compras públicas do mesmo período",
+   "peso": 7,
+   "falsosPositivosConhecidos": [
+    "frete/logística em cidade pequena",
+    "item com especificação diferente sob o mesmo código"
+   ],
+   "origem": "auditoria: cache_acima_artista, preco_acima_estimado"
+  },
+  {
+   "codigo": "PRE-02",
+   "grupo": "preco",
+   "nome": "Aditivos acima de 25% (50% em reforma) ou em série",
+   "status": "parcial",
+   "ambito": "prefeituras, câmaras e vereadores das 79 cidades",
+   "fontes": [
+    "PNCP — contratações, itens, resultados e contratos",
+    "portais de transparência das prefeituras e câmaras (empenhos e pagamentos)"
+   ],
+   "calculo": "soma dos aditivos de valor ÷ valor original acima do limite do art. 125 da Lei 14.133; ou 3+ aditivos de valor no mesmo contrato",
+   "peso": 6,
+   "falsosPositivosConhecidos": [
+    "reequilíbrio econômico (não conta no limite)",
+    "texto do empenho cita o aditivo sem o valor"
+   ],
+   "origem": "auditoria: aditivo_acima_limite; interior: a4, a12"
+  },
+  {
+   "codigo": "PRE-03",
+   "grupo": "preco",
+   "nome": "Emergencial prorrogado ou repetido",
+   "status": "planejada",
+   "ambito": "prefeituras, câmaras e vereadores das 79 cidades",
+   "fontes": [
+    "PNCP — contratações, itens, resultados e contratos",
+    "portais de transparência das prefeituras e câmaras (empenhos e pagamentos)"
+   ],
+   "calculo": "contratação emergencial (art. 75, VIII) com o mesmo fornecedor/objeto por mais de 1 ano ou renovada em sequência",
+   "peso": 7,
+   "falsosPositivosConhecidos": [
+    "calamidade reconhecida por decreto"
+   ]
+  },
+  {
+   "codigo": "PRE-04",
+   "grupo": "preco",
+   "nome": "Fracionamento de despesa",
+   "status": "ativa",
+   "ambito": "prefeituras, câmaras e vereadores das 79 cidades",
+   "fontes": [
+    "portais de transparência das prefeituras e câmaras (empenhos e pagamentos)",
+    "PNCP — contratações, itens, resultados e contratos"
+   ],
+   "calculo": "compras do mesmo objeto/fornecedor no mesmo órgão em 30 dias que, somadas, passam do limite de dispensa (art. 75, I e II)",
+   "peso": 6,
+   "falsosPositivosConhecidos": [
+    "compra recorrente de consumo com contrato guarda-chuva"
+   ],
+   "origem": "auditoria: fracionamento_fornecedor, dispensa_acima_limite; interior: a8"
+  },
+  {
+   "codigo": "PRE-05",
+   "grupo": "preco",
+   "nome": "Dispensa/inexigibilidade recorrente para o mesmo fornecedor",
+   "status": "parcial",
+   "ambito": "prefeituras, câmaras e vereadores das 79 cidades",
+   "fontes": [
+    "portais de transparência das prefeituras e câmaras (empenhos e pagamentos)",
+    "PNCP — contratações, itens, resultados e contratos",
+    "Diários oficiais"
+   ],
+   "calculo": "3+ contratações diretas do mesmo órgão ao mesmo fornecedor no ano somando acima do limite de dispensa",
+   "peso": 5,
+   "falsosPositivosConhecidos": [
+    "fornecedor exclusivo (inexigibilidade legítima)",
+    "concessionária de serviço público"
+   ],
+   "origem": "interior: a3, a7; diários: sem licitação"
+  },
+  {
+   "codigo": "EXE-01",
+   "grupo": "execucao",
+   "nome": "Pagamento sem contrato ou empenho correspondente",
+   "status": "parcial",
+   "ambito": "prefeituras, câmaras e vereadores das 79 cidades",
+   "fontes": [
+    "portais de transparência das prefeituras e câmaras (empenhos e pagamentos)",
+    "PNCP — contratações, itens, resultados e contratos",
+    "Diários oficiais"
+   ],
+   "calculo": "pago ao fornecedor sem contrato no PNCP nem empenho com o mesmo CNPJ (onde a coleta de contratos é completa)",
+   "peso": 5,
+   "falsosPositivosConhecidos": [
+    "contrato anterior a 2023 fora do PNCP",
+    "despesa que dispensa contrato"
+   ],
+   "origem": "interior: a1, a2; diários: CNPJ sem contrato"
+  },
+  {
+   "codigo": "EXE-02",
+   "grupo": "execucao",
+   "nome": "Pagamento acima do contratado",
+   "status": "parcial",
+   "ambito": "prefeituras, câmaras e vereadores das 79 cidades",
+   "fontes": [
+    "portais de transparência das prefeituras e câmaras (empenhos e pagamentos)",
+    "PNCP — contratações, itens, resultados e contratos"
+   ],
+   "calculo": "pago ao fornecedor no contrato acima do valor final do contrato com aditivos",
+   "peso": 6,
+   "falsosPositivosConhecidos": [
+    "pago inclui outros contratos do mesmo CNPJ"
+   ],
+   "origem": "interior: a2"
+  },
+  {
+   "codigo": "EXE-03",
+   "grupo": "execucao",
+   "nome": "Obra paga e parada",
+   "status": "parcial",
+   "ambito": "prefeituras, câmaras e vereadores das 79 cidades",
+   "fontes": [
+    "portais de transparência das prefeituras e câmaras (empenhos e pagamentos)",
+    "obras do Estado",
+    "PNCP — contratações, itens, resultados e contratos"
+   ],
+   "calculo": "obra com 80%+ pago e execução física parada ou prazo vencido há 180+ dias",
+   "peso": 6,
+   "falsosPositivosConhecidos": [
+    "medição atrasada no portal"
+   ],
+   "origem": "auditoria: obra_prazo_estourado, obra_vencida; interior: a6"
+  },
+  {
+   "codigo": "EXE-04",
+   "grupo": "execucao",
+   "nome": "Concentração no fim do ano ou do mandato",
+   "status": "planejada",
+   "ambito": "prefeituras, câmaras e vereadores das 79 cidades",
+   "fontes": [
+    "portais de transparência das prefeituras e câmaras (empenhos e pagamentos)"
+   ],
+   "calculo": "participação de dezembro (ou do último trimestre do mandato) no empenhado do órgão acima de 2 × a média dos pares do mesmo porte",
+   "peso": 4,
+   "falsosPositivosConhecidos": [
+    "13º e folha de dezembro (excluídos)",
+    "convênio recebido no fim do ano"
+   ]
+  },
+  {
+   "codigo": "POL-01",
+   "grupo": "politica",
+   "nome": "Sócio é agente político",
+   "status": "parcial",
+   "ambito": "prefeituras, câmaras e vereadores das 79 cidades",
+   "fontes": [
+    "Receita Federal — dados abertos do CNPJ (mensal)",
+    "TSE — candidaturas, eleitos e prestação de contas",
+    "portais de transparência das prefeituras e câmaras (empenhos e pagamentos)"
+   ],
+   "calculo": "sócio do fornecedor confirmado (nome + 6 dígitos do CPF, só em memória) como prefeito, vice ou vereador eleito em 2024, deputado ou senador; secretário municipal por nome no Diário (não confirmado). Peso dobra se for da mesma cidade que paga",
+   "peso": 10,
+   "falsosPositivosConhecidos": [
+    "homônimo (por isso só nome + dígitos confirma)",
+    "sócio que saiu da empresa antes do mandato"
+   ],
+   "origem": "auditoria: socio_parlamentar, entidade_parlamentar"
+  },
+  {
+   "codigo": "POL-02",
+   "grupo": "politica",
+   "nome": "Sócio é servidor (só cálculo) ou parente declarado",
+   "status": "parcial",
+   "ambito": "prefeituras, câmaras e vereadores das 79 cidades",
+   "fontes": [
+    "Receita Federal — dados abertos do CNPJ (mensal)",
+    "folhas de pagamento"
+   ],
+   "calculo": "sócio confirmado como servidor ativo do órgão que paga (nome + 6 dígitos); parente só quando declarado em fonte oficial. Servidor nunca é nomeado",
+   "peso": 6,
+   "falsosPositivosConhecidos": [
+    "servidor sem poder de decisão sobre a compra"
+   ],
+   "origem": "auditoria: servidor_socio, servidor_socio_pagador; interior: a11"
+  },
+  {
+   "codigo": "POL-03",
+   "grupo": "politica",
+   "nome": "Doador de campanha que virou fornecedor",
+   "status": "parcial",
+   "ambito": "prefeituras, câmaras e vereadores das 79 cidades",
+   "fontes": [
+    "TSE — candidaturas, eleitos e prestação de contas",
+    "Receita Federal — dados abertos do CNPJ (mensal)",
+    "portais de transparência das prefeituras e câmaras (empenhos e pagamentos)"
+   ],
+   "calculo": "sócio do fornecedor doou (nome + 6 dígitos) à campanha de 2024 do prefeito/vice/vereador eleito da cidade que paga",
+   "peso": 8,
+   "falsosPositivosConhecidos": [
+    "doação pequena (< R$ 1.000) pesa menos",
+    "fornecedor anterior à eleição"
+   ],
+   "origem": "auditoria: socio_doador, fornecedor_campanha, doador_executivo"
+  },
+  {
+   "codigo": "POL-04",
+   "grupo": "politica",
+   "nome": "Fornecedor de um órgão só",
+   "status": "parcial",
+   "ambito": "prefeituras, câmaras e vereadores das 79 cidades",
+   "fontes": [
+    "portais de transparência das prefeituras e câmaras (empenhos e pagamentos)",
+    "PNCP — contratações, itens, resultados e contratos",
+    "Receita Federal — dados abertos do CNPJ (mensal)"
+   ],
+   "calculo": "90%+ do que a empresa recebe de órgãos públicos de MS vem de um único órgão, com R$ 100 mil+ no ano",
+   "peso": 3,
+   "falsosPositivosConhecidos": [
+    "empresa local de cidade pequena"
+   ],
+   "origem": "auditoria: cliente_unico"
+  },
+  {
+   "codigo": "POL-05",
+   "grupo": "politica",
+   "nome": "Acúmulo de cargos",
+   "status": "parcial",
+   "ambito": "prefeituras, câmaras e vereadores das 79 cidades",
+   "fontes": [
+    "folhas de pagamento"
+   ],
+   "calculo": "mesma pessoa (nome + 6 dígitos) em duas folhas públicas com carga incompatível (só cálculo, sem nome)",
+   "peso": 5,
+   "falsosPositivosConhecidos": [
+    "acumulação permitida (professor, saúde)"
+   ],
+   "origem": "auditoria: acumulo_cargos"
+  },
+  {
+   "codigo": "POL-06",
+   "grupo": "politica",
+   "nome": "Folha acima do limite",
+   "status": "parcial",
+   "ambito": "prefeituras, câmaras e vereadores das 79 cidades",
+   "fontes": [
+    "SICONFI/RGF",
+    "folhas de pagamento"
+   ],
+   "calculo": "despesa com pessoal acima do limite da LRF (prefeitura 54% da RCL) ou folha da câmara acima de 70% do repasse",
+   "peso": 5,
+   "falsosPositivosConhecidos": [
+    "despesa reclassificada no RGF"
+   ],
+   "origem": "câmaras: art. 29-A §1º; supersalários"
+  },
+  {
+   "codigo": "MUN-01",
+   "grupo": "prefeitura",
+   "nome": "Empresa que só vende para prefeituras de MS e foi aberta perto da eleição ou da posse",
+   "status": "planejada",
+   "ambito": "prefeituras, câmaras e vereadores das 79 cidades",
+   "fontes": [
+    "Receita Federal — dados abertos do CNPJ (mensal)",
+    "portais de transparência das prefeituras e câmaras (empenhos e pagamentos)"
+   ],
+   "calculo": "80%+ da receita pública em prefeituras de MS e abertura entre 6 meses antes da eleição e 6 meses depois da posse",
+   "peso": 6,
+   "falsosPositivosConhecidos": [
+    "empresa de serviço municipal típico (coleta, transporte escolar)"
+   ]
+  },
+  {
+   "codigo": "MUN-02",
+   "grupo": "prefeitura",
+   "nome": "Gasto por habitante e preço por item fora do padrão dos pares",
+   "status": "planejada",
+   "ambito": "prefeituras, câmaras e vereadores das 79 cidades",
+   "fontes": [
+    "portais de transparência das prefeituras e câmaras (empenhos e pagamentos)",
+    "IBGE",
+    "PNCP — contratações, itens, resultados e contratos"
+   ],
+   "calculo": "gasto por habitante em combustível, merenda, transporte escolar, medicamentos, locação de veículos/máquinas, limpeza urbana, coleta de lixo, eventos/shows, assessoria jurídica/contábil e obras ≥ 2 × a mediana das cidades do mesmo porte",
+   "peso": 5,
+   "falsosPositivosConhecidos": [
+    "cidade-polo regional atende vizinhos",
+    "área rural extensa (transporte escolar)"
+   ],
+   "origem": "interior: advocacia e consultoria (só esse grupo)"
+  },
+  {
+   "codigo": "MUN-03",
+   "grupo": "prefeitura",
+   "nome": "Emergenciais repetidos e dispensas no fim do mandato",
+   "status": "planejada",
+   "ambito": "prefeituras, câmaras e vereadores das 79 cidades",
+   "fontes": [
+    "portais de transparência das prefeituras e câmaras (empenhos e pagamentos)",
+    "PNCP — contratações, itens, resultados e contratos"
+   ],
+   "calculo": "contratações emergenciais/dispensas no último semestre do mandato acima de 2 × a média dos semestres anteriores",
+   "peso": 5,
+   "falsosPositivosConhecidos": [
+    "calamidade"
+   ]
+  },
+  {
+   "codigo": "MUN-04",
+   "grupo": "prefeitura",
+   "nome": "Convênio/emenda recebido × obra ou serviço entregue",
+   "status": "planejada",
+   "ambito": "prefeituras, câmaras e vereadores das 79 cidades",
+   "fontes": [
+    "Transferegov",
+    "Portal da Transparência (CGU)",
+    "portais de transparência das prefeituras e câmaras (empenhos e pagamentos)"
+   ],
+   "calculo": "repasse recebido há 12+ meses sem empenho correspondente ou com obra sem execução",
+   "peso": 5,
+   "falsosPositivosConhecidos": [
+    "obra licitada e em andamento"
+   ]
+  },
+  {
+   "codigo": "MUN-05",
+   "grupo": "prefeitura",
+   "nome": "Folha: comissionados e temporários em ano eleitoral",
+   "status": "planejada",
+   "ambito": "prefeituras, câmaras e vereadores das 79 cidades",
+   "fontes": [
+    "folhas de pagamento",
+    "SICONFI/RGF"
+   ],
+   "calculo": "crescimento de comissionados ou temporários no ano eleitoral acima de 20% sobre o ano anterior",
+   "peso": 4,
+   "falsosPositivosConhecidos": [
+    "concurso homologado, nova unidade de saúde"
+   ]
+  },
+  {
+   "codigo": "CAM-01",
+   "grupo": "camara",
+   "nome": "Verba de gabinete: mesmo fornecedor para muitos vereadores, empresa recém-aberta ou ligada",
+   "status": "parcial",
+   "ambito": "prefeituras, câmaras e vereadores das 79 cidades",
+   "fontes": [
+    "verba indenizatória das câmaras",
+    "Receita Federal — dados abertos do CNPJ (mensal)"
+   ],
+   "calculo": "mesmo CNPJ atende 1/3+ dos vereadores; ou empresa aberta < 6 meses; ou sócio ligado ao vereador",
+   "peso": 6,
+   "falsosPositivosConhecidos": [
+    "fornecedor único na cidade (posto, gráfica)"
+   ],
+   "origem": "auditoria: fornecedor_concentrado, cliente_unico (Câmara de CG)"
+  },
+  {
+   "codigo": "CAM-02",
+   "grupo": "camara",
+   "nome": "Diárias e viagens fora do padrão",
+   "status": "planejada",
+   "ambito": "prefeituras, câmaras e vereadores das 79 cidades",
+   "fontes": [
+    "portais das câmaras"
+   ],
+   "calculo": "por vereador: número de diárias, valor total ou destinos no ano ≥ 2 × a mediana dos vereadores de câmaras do mesmo porte; destino repetido",
+   "peso": 5,
+   "falsosPositivosConhecidos": [
+    "presidente da câmara viaja mais (representação)",
+    "cursos obrigatórios"
+   ]
+  },
+  {
+   "codigo": "CAM-03",
+   "grupo": "camara",
+   "nome": "Folha da câmara acima de 70% do repasse e comissionados por vereador",
+   "status": "parcial",
+   "ambito": "prefeituras, câmaras e vereadores das 79 cidades",
+   "fontes": [
+    "SICONFI",
+    "folha da câmara"
+   ],
+   "calculo": "art. 29-A, §1º da Constituição; comissionados por vereador ≥ 2 × a mediana dos pares",
+   "peso": 6,
+   "falsosPositivosConhecidos": [
+    "repasse informado diferente do efetivo"
+   ],
+   "origem": "câmaras: art. 29-A §1º"
+  },
+  {
+   "codigo": "CAM-04",
+   "grupo": "camara",
+   "nome": "Contratos da câmara fora do padrão dos pares",
+   "status": "parcial",
+   "ambito": "prefeituras, câmaras e vereadores das 79 cidades",
+   "fontes": [
+    "PNCP — contratações, itens, resultados e contratos",
+    "portais de transparência das prefeituras e câmaras (empenhos e pagamentos)"
+   ],
+   "calculo": "publicidade, TI/sistemas, consultoria e reforma por habitante ≥ 2 × a mediana das câmaras do mesmo porte",
+   "peso": 4,
+   "falsosPositivosConhecidos": [
+    "reforma pontual do prédio"
+   ],
+   "origem": "interior: a3 câmara, a5"
+  },
+  {
+   "codigo": "CAM-05",
+   "grupo": "camara",
+   "nome": "Subsídio do vereador acima do limite constitucional",
+   "status": "parcial",
+   "ambito": "prefeituras, câmaras e vereadores das 79 cidades",
+   "fontes": [
+    "folha da câmara",
+    "IBGE"
+   ],
+   "calculo": "subsídio mensal acima do % do subsídio do deputado estadual pela faixa de população (art. 29, VI)",
+   "peso": 7,
+   "falsosPositivosConhecidos": [
+    "população de referência diferente (censo × estimativa)"
+   ],
+   "origem": "câmaras: art. 29, VI"
+  },
+  {
+   "codigo": "CAM-06",
+   "grupo": "camara",
+   "nome": "Presença e votação × uso de verba",
+   "status": "planejada",
+   "ambito": "prefeituras, câmaras e vereadores das 79 cidades",
+   "fontes": [
+    "atas e votações das câmaras",
+    "verba e diárias"
+   ],
+   "calculo": "vereadores no quartil mais alto de gasto e no mais baixo de presença",
+   "peso": 3,
+   "falsosPositivosConhecidos": [
+    "licença médica"
+   ]
+  }
+ ]
+}
