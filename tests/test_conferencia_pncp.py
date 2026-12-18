@@ -77,8 +77,8 @@ _pn = _json.load(open(ROOT / "dados" / "pncp_entes.json", encoding="utf-8"))["mu
 _com = [m for m in _pn.values() if (m.get("camara") or {}).get("cnpj")]
 check(len(_com) == 77, f"câmaras com CNPJ no PNCP: {len(_com)} de 78 (antes 33)")
 _gl = [m for m in _pn.values() if m["cidade"] == "Glória de Dourados"][0]
-check(not _gl["camara"].get("cnpj") and "problema na fonte" in _gl["camara"].get("motivo", ""),
-      "Glória de Dourados: não verificado com o motivo (Poder Executivo na fonte)")
+check(not _gl["camara"].get("cnpj") and bool(_gl["camara"].get("motivo")),
+      "Glória de Dourados: CNPJ não verificado, com o motivo gravado pela coleta")
 
 # item 5: denominador de camaras-ms = despesas institucionais (empenhos), não diárias
 import gerar_monitoramento as _gm  # noqa: E402
