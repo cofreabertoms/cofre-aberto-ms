@@ -3,7 +3,7 @@
 Site de transparência pública de MS (cofreabertoms.com.br). Responda sempre em **português**.
 
 ## Commits
-- **Nenhum commit/push com coleta rodando.** Faça o push com `bash scripts/push_seguro.sh` (recusa se "Atualizar dados diariamente" estiver rodando ou na fila).
+- **Nenhum commit/push com coleta rodando.** Faça o push com `bash scripts/push_seguro.sh` (recusa se "Atualizar dados diariamente" estiver rodando ou na fila). **O `push_seguro.sh` é obrigatório: nenhuma outra rota de publicação sem aprovação do dono** (regra reforçada pelo dono em 17/12/2026).
 - **Disparo de coleta só depois de push confirmado** (regra do dono de 17/12/2026): use `bash scripts/push_seguro.sh --disparar-coleta`; nunca encadeie o disparo depois do push com `;` ou `| tail` (o pipe esconde a falha). Se o push falhar, a coleta não é disparada.
 - **Um commit por item** pedido. Autor: `git -c user.name="Cofre Aberto (Claude)" -c user.email="noreply@anthropic.com" commit`.
 - Nunca reescrever o histórico do Git. Arquivos `.jsonl` de histórico só recebem acréscimo.
@@ -44,6 +44,8 @@ Decisões que mudam **metodologia, dados publicados, dados pessoais ou custo** (
 - O repositório é **público**: artefatos do Actions são baixáveis por qualquer pessoa logada. Arquivo sensível só vai como artefato **cifrado** (`scripts/cifrar_artefato.sh`, senha no secret `ARTEFATO_CHAVE`).
 - Nunca ler, imprimir ou pedir tokens e senhas; segredos só nos Secrets do GitHub ou da Cloudflare.
 - Linguagem da auditoria: "sinal de atenção", nunca "fraude".
+- **Nome/cargo de nomeação e exoneração do Diário Oficial: autorizado pelo dono em 17/12/2026**, só nos atos do Diário, sem CPF nem matrícula; o teste de nomes libera só essa página e os dados dela (registro na seção 3.0 do `ICP_DOCUMENTACAO.md`). Fora dos atos do Diário, nome de servidor comum continua proibido, salvo exceções já aprovadas e registradas.
+- **Honrarias: fora.** Recusadas expressamente pelo dono em 16/12/2026 e confirmadas em 17/12/2026: não implementar, não manter no backlog e não reoferecer.
 
 ## Correções de valor publicado
 Quando um valor já publicado muda por correção, a página mostra uma **nota de correção datada por 90 dias** (de quanto para quanto e por quê). Registre também no "Registro de correções" da Metodologia.
@@ -58,6 +60,12 @@ Quando um valor já publicado muda por correção, a página mostra uma **nota d
 - Conteúdo: só bases com o ICP "confere"; nome em sinal de atenção ou com divergência sem resposta não entra; texto neutro, com fonte.
 - **Rodízio** base + ângulo (`scripts/instagram_pautas.py`): nada repetido em 7 dias (nem a combinação, nem o número principal, também os números das legendas); número fraco pula o ângulo; sem combinação nova, não há post nem story.
 - Publicação só com o contêiner pronto (FINISHED), até 3 tentativas; falha fica registrada e a base sai do horário seguinte.
+
+## Estado em 17/12/2026 (noite)
+- **Clone de trabalho:** `cofre-aberto-ms-novo2` (clone limpo feito em 17/12/2026, após o histórico ter sido reescrito em 11/12 e 16/12/2026). O clone antigo foi apagado em 17/12/2026; não usar clone antigo, que pode trazer de volta dado já removido do histórico. Conferir diariamente que o commit `44a5a67982` não voltou ao `main`; se voltar, só avisar o dono.
+- **Pausa e Pente-fino (dono, 17/12/2026 às 20h23):** o trabalho da sessão Muse no repositório está pausado e o Claude Code assume o projeto **Pente-fino**. A sessão Muse só terminou o que estava em andamento (teste estrito de YAML dos workflows e correção da telefonia dos deputados federais, já publicados em 17/12/2026) e esta atualização do `CLAUDE.md`. Depois disso, **nenhum commit da sessão Muse sem o dono pedir**.
+- **Primeiro escalão da Prefeitura de Campo Grande:** a fonte oficial de remuneração respondeu HTTP 404 em outubro, novembro e dezembro de 2026 (conferido em 17/12/2026). Coleta diária ligada em `scripts/coletar_primeiro_escalao_cg.py` (CPF, matrícula e vínculo descartados na leitura; só prefeita, vice e secretários titulares podem ser gravados). Enquanto a fonte não entregar a folha separável por cargo, o bloco fica **"não verificado"** com motivo datado, link oficial e LAI pronta.
+- **LAIs de publicidade (só 2026, texto longo detalhado itens 1 a 10), protocoladas em 17/12/2026:** Estado/SEGOV-MS, protocolo `03542.202600/0084-80`, prazo até 11/01/2027; Prefeitura de Campo Grande via CGM, protocolo `SIC2026377`, prazo 06/01/2027; Câmara de Campo Grande enviada (chave de acompanhamento fora do repositório, nunca publicar código/chave de LAI). **ALEMS sem protocolo:** o formulário oficial retornou erro ("Whoops!") nas tentativas de 17/12/2026; tentar de novo mais tarde ou por outro canal oficial, sem duplicar sem confirmação. Cobrar as respostas nos prazos.
 
 ## Sessões
 A sessão que criou as **vistorias diárias e os lembretes agendados** continua responsável por eles. Outras sessões não criam, alteram nem apagam agendamentos.
