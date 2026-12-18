@@ -77,12 +77,31 @@ check(pf_motor.FRASE_DOACAO.startswith("Doação a campanha é legal"), "frase o
 check("EMP-02" in pf_motor.CONFERIR_DOC, "CNPJ baixado/inapto exige conferir o documento de pagamento antes de publicar")
 check(pf_motor.sem_cpf("FULANO 123.456.789-01") == "FULANO", "motor tira CPF do nome do fornecedor MEI")
 
-wf = (ROOT / ".github/workflows/pente-fino.yml").read_text(encoding="utf-8")
-check("timeout-minutes: 80" in wf and "--minutos 50" in wf and "--minutos 20" in wf and "--minutos 35" in wf,
-      "varredura tem orçamento de tempo por fonte, com reserva para motor e entrega")
+import yaml
+wf_txt = (ROOT / ".github/workflows/pente-fino.yml").read_text(encoding="utf-8")
+wf = yaml.safe_load(wf_txt)
+jobs = wf["jobs"]
+check(list(jobs) == ["receita", "sancoes", "pncp", "trilhas", "entrega"], "varredura dividida em 5 jobs")
+check([jobs[j]["timeout-minutes"] for j in jobs] == [75, 25, 50, 25, 15], "timeout próprio por job, nenhum perto de 5h")
+check("always()" in str(jobs["entrega"].get("if")) and "always()" in str(jobs["trilhas"].get("if")),
+      "trilhas e entrega rodam com o que ficou pronto")
+check(wf_txt.count("pf_checkpoint.py baixar") == 3 and wf_txt.count("pf_checkpoint.py guardar") == 3,
+      "checkpoint cifrado restaurado/guardado nas 3 fontes")
+check("--valor-tcu 250000" in wf_txt and "--max 800" in wf_txt, "lotes TCU/CNJ e itens PNCP com teto")
 for nome in ("pf_sancoes.py", "pf_pncp_compras.py", "pf_atas.py"):
     txt = (ROOT / "scripts" / nome).read_text(encoding="utf-8")
     check("--minutos" in txt and "cancel_futures=True" in txt, f"{nome} para no prazo interno e grava o que voltou")
+import pf_sancoes
+check(all(x in Path(pf_sancoes.__file__).read_text(encoding="utf-8") for x in ('ceis_cnep("ceis")', 'ceis_cnep("cnep")', "cepim", "leniencia")),
+      "CEIS/CNEP/CEPIM/leniência por arquivo completo")
+lote, pend = pf_sancoes.selecionar_tcu(
+    {"1"*14: 300000, "2"*14: 20000, "3"*14: 9000, "4"*14: 100000},
+    {"1"*14: {"em": "2026-01-01", "certidoes": []}, "4"*14: {"em": "2026-01-01", "certidoes": []}},
+    valor_minimo=250000, maximo=10)
+check([c for c, _, _ in lote] == ["1"*14, "2"*14] and not pend,
+      "TCU/CNJ só novo ≥10 mil ou ≥250 mil com cache vencido")
+check("pf-checkpoint-" in (ROOT / "scripts/pf_checkpoint.py").read_text(encoding="utf-8"),
+      "checkpoint em ramo próprio da fila privada, cifrado")
 
 for e in erros:
     print(f"❌ {e}")

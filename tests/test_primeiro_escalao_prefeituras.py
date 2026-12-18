@@ -40,3 +40,16 @@ linhas = cg._linhas_lista(
     "<td>NOMEACAO</td><td>10/2026</td><td><a href=\"https://exemplo/servidores/detalhe/x\">Detalhar</a></td></tr></table>")
 assert linhas[0]["nome"] == "Nome Politico" and "123456" not in str({k: v for k, v in linhas[0].items() if k != "_ficha"})
 print("primeiro escalão CG OK")
+
+# 18/12/2026 (prévia aprovada pelo dono): Prefeituras MS (79) × Primeiro escalão (só secretários)
+ROOT = Path(__file__).resolve().parent.parent
+idx = (ROOT / "prefeitura-municipal/index.html").read_text(encoding="utf-8")
+assert idx.count("<tr data-n") == 79 and "Campo Grande" in idx and "As 79 prefeituras" in idx
+esc = (ROOT / "primeiro-escalao-prefeituras/index.html").read_text(encoding="utf-8")
+assert "468 cargos identificados" in esc and "60 das 79" in esc and "19 restantes" in esc
+assert esc.count("<tr data-n") == 468 + 19
+redir = (ROOT / "prefeitos/index.html").read_text(encoding="utf-8")
+assert 'url=/prefeitura-municipal/' in redir
+mapa = (ROOT / "mapa-site.json").read_text(encoding="utf-8")
+assert '"Prefeituras MS"' in mapa and "/primeiro-escalao-prefeituras/" in mapa and '"Prefeitos MS"' not in mapa
+print("prefeituras × primeiro escalão OK")

@@ -179,7 +179,8 @@ def rodar(rec, tse_dir=None, sancoes_dir=None):
     sx = Path(sancoes_dir or "") / "sancoes_extra.json"
     if sancoes_dir and sx.exists():
         for c, v in json.loads(sx.read_text(encoding="utf-8")).items():
-            sanc[c].extend(v)
+            vistos = {(x.get("fonte"), x.get("situacao"), x.get("inicio"), x.get("fim")) for x in sanc[c]}
+            sanc[c].extend(x for x in v if (x.get("fonte"), x.get("situacao"), x.get("inicio"), x.get("fim")) not in vistos)
 
     S = Sinais()
     stats = defaultdict(int)
@@ -788,8 +789,27 @@ def main(a):
     niveis = defaultdict(int)
     for c in casos:
         niveis[c["nivel"]] += 1
+    import os
+    cobertura = {}
+    for nome, caminho in (("sancoes", Path(a[a.index("--sancoes") + 1]) / "sancoes_status.json" if "--sancoes" in a else None),
+                          ("pncpCompras", Path(a[a.index("--pncp") + 1]) / "compras_status.json" if "--pncp" in a else None),
+                          ("pncpItens", Path(a[a.index("--pncp") + 1]) / "itens_status.json" if "--pncp" in a else None),
+                          ("pncpAtas", Path(a[a.index("--pncp") + 1]) / "atas_status.json" if "--pncp" in a else None)):
+        if caminho and caminho.exists():
+            try:
+                cobertura[nome] = json.loads(caminho.read_text(encoding="utf-8"))
+            except ValueError:
+                cobertura[nome] = {"incompleto": True, "motivo": "status ilegível"}
+    incompleto = [x for x in os.environ.get("PF_INCOMPLETO", "").split(",") if x]
+    for nome, st in cobertura.items():
+        inc = st.get("incompleto")
+        if isinstance(inc, list):
+            incompleto.extend(inc)
+        elif inc:
+            incompleto.append(nome)
     resumo = {"geradoEm": datas_cg.agora().isoformat(timespec="seconds"), "baseReceita": rec.mes, "casos": len(casos),
-              "niveis": dict(niveis), "sinaisPorTrilha": dict(sorted(stats.items()))}
+              "niveis": dict(niveis), "sinaisPorTrilha": dict(sorted(stats.items())),
+              "cobertura": cobertura, "incompleto": sorted(set(incompleto))}
     (fila / "casos.json").write_text(cpf_solto.sub("[número retirado]", json.dumps({"resumo": resumo, "casos": casos}, ensure_ascii=False, indent=1)),
                                      encoding="utf-8")
     print(json.dumps(resumo, ensure_ascii=False, indent=1))

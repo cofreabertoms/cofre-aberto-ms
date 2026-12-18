@@ -12,7 +12,8 @@ O Pente-fino é o motor de detecção de risco nos gastos públicos de MS que va
 | Referência (Alice/CGU, LabContas/TCU, Serenata, Querido Diário, Brasil.IO) | `docs/pente-fino/trilhas-referencia.md` |
 | Leitor da Receita completa (em fluxo, só MS e ligados; CPF nunca gravado; razão social de MEI sem o CPF) | `scripts/pf_receita.py` |
 | Eleitos municipais e doadores de 2024 (TSE; 6 dígitos do CPF só em memória, recuperados de candidaturas de 2016 a 2022) | `scripts/pf_eleitos.py`, `scripts/pf_zip_remoto.py` (lê só o CSV de MS dentro dos zips nacionais do TSE) |
-| Sanções além de CEIS/CNEP: CEPIM, leniência, TCU (inidôneos) e CNJ (improbidade), consultados por CNPJ | `scripts/pf_sancoes.py` |
+| Sanções: CEIS, CNEP, CEPIM e leniência por arquivo completo; TCU/CNJ por CNPJ só em lote incremental | `scripts/pf_sancoes.py` |
+| Checkpoint cifrado das fontes (retomada entre execuções) | `scripts/pf_checkpoint.py`, ramos `pf-checkpoint-*` da fila privada |
 | Compras do PNCP das prefeituras e câmaras (modalidade, amparo legal; itens e vencedores) | `scripts/pf_pncp_compras.py` |
 | Atas das sessões no PNCP (piloto de 5 cidades; número de licitantes; o PDF é lido e apagado) | `scripts/pf_atas.py` |
 | Motor (trilhas, pontuação, dossiê, fila) | `scripts/pf_motor.py` |
@@ -72,7 +73,7 @@ As regras 4 e 5 já estão no método (`regrasPublicacao`, `fraseObrigatoria`, `
    - Fase 4: estatística por pares, Benford, ano eleitoral.
    - Fase 5: pontuação por órgão, cidade e vereador; decisões do dono em `decisoes/decisoes.json`; taxa de acerto por trilha.
    - Fase 6: renomear "Auditoria" para "Pente-fino", com redirecionamentos, páginas e selo. Qualquer página precisa de prévia em print e da aprovação do dono.
-3. **Varredura no Actions:** a manual de 18/12/2026 foi cancelada no teto de 5 h (sanções TCU/CNJ levaram 3h26 com 3 threads e o PNCP entrou sem teto próprio), sem entrega à fila. Correção em 18/12/2026: sanções, itens do PNCP e atas rodam em paralelo com prazos internos (50/35/35 min; compras do PNCP 20 min), checkpoints e reserva para motor/entrega. Cobertura parcial por prazo fica registrada no log; não chamar de completa a fonte que parou por tempo. A agendada segue no dia 22 (`41 6 22 * *`).
+3. **Varredura no Actions:** a manual de 18/12/2026 (autorizado pelo dono via WhatsApp em 18/12 07h27; disparada manualmente pela sessão Muse, tentativa 2 = reexecução da mesma run) foi cancelada no teto de 5 h, sem entrega à fila. Ajuste em 18/12/2026, antes de rodar de novo: 5 jobs separados (Receita/cruzamentos 75 min, sanções 25, PNCP 50, trilhas+pontuação 25, entrega 15), fontes em paralelo, entrega sempre (`if: always()`) com relatório do incompleto. CEIS/CNEP/CEPIM/leniência por arquivo completo cruzado localmente; TCU/CNJ só fornecedor novo ≥ R$ 10 mil ou ≥ R$ 250 mil com cache vencido, lote de até 1.200. Checkpoint cifrado por fonte na fila privada (cache do Actions expira entre meses); PNCP incremental por data e itens em lotes de 800. Meta: mensal completa em menos de 2 h de parede. A agendada segue no dia 22 (`41 6 22 * *`) só se os ajustes estiverem publicados e testados antes; senão, pausar o agendamento e avisar o dono.
 4. **Câmara de CG:** 19 das 2.397 notas de verba têm CNPJ com dígito inválido, por erro do OCR dos PDFs. Isso é dado publicado; é correção nossa.
 5. **TCC da Enap sobre a Alice** (Gottselig, 2022): o servidor recusou a conexão em 18/12/2026; ler quando abrir.
 6. **Querido Diário:** confirmar quais cidades de MS ele cobre (a API recusou a conexão segura em 18/12/2026).

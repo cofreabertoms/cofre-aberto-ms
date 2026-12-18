@@ -385,7 +385,7 @@ def pagina_basica(sl, r):
     resumo = (f"Prefeitura de {nome} (MS): " + (f"{compacto(tot)} de despesa em 2025 (SICONFI), " if tot else "") +
               "prefeito e vice eleitos (TSE) e contratos no PNCP.")
     corpo = f"""{voltar("/prefeitura-municipal/")}
-<p class="breadcrumb"><a href="/">Início</a> / <a href="/prefeitura-municipal/">Prefeituras de MS</a> / {e(nome)} · <a href="/prefeitos/">Ver todos os prefeitos de MS</a></p>
+<p class="breadcrumb"><a href="/">Início</a> / <a href="/prefeitura-municipal/">Prefeituras de MS</a> / {e(nome)} · <a href="/primeiro-escalao-prefeituras/">Primeiro escalão</a></p>
 <article><h1>Prefeitura de {e(nome)}</h1>
 <p class="cargo" style="margin-bottom:16px">{e(resumo)}</p>
 {bloco_basico_pref(sl)}
@@ -569,7 +569,7 @@ def pagina(sl, d, conf, rpps, st, analises):
     selo = {"confere": ("ok", "confere com o Tesouro"), "diverge": ("div", "diverge do Tesouro"), "nao_verificado": ("nao", "não verificado")}
     cls, txt = selo.get((conf or {}).get("resultado"), ("nao", "sem conferência"))
     corpo = f"""{voltar("/prefeitura-municipal/")}
-<p class="breadcrumb"><a href="/">Início</a> / <a href="/prefeitura-municipal/">Prefeituras de MS</a> / {e(nome)} · <a href="/prefeitos/">Ver todos os prefeitos de MS</a></p>
+<p class="breadcrumb"><a href="/">Início</a> / <a href="/prefeitura-municipal/">Prefeituras de MS</a> / {e(nome)} · <a href="/primeiro-escalao-prefeituras/">Primeiro escalão</a></p>
 <article><h1>Prefeitura de {e(nome)}<span class="status {cls}">{txt}</span></h1>
 <p class="cargo" style="margin-bottom:16px">{e(resumo)}</p>
 {rkt.bloco_html("prefeitura", sl, esc=e)}{''.join(blocos)}
@@ -583,7 +583,18 @@ def pagina(sl, d, conf, rpps, st, analises):
                               "favorecido de diárias foram trocados por [servidor] e, nas descrições, nomes de outras pessoas físicas (pacientes, "
                               "beneficiários, alunos, requerentes) por [pessoa]; valores e datas não mudaram.") + "</article>", 1)
     html = cabecalho(titulo, resumo[:300], url, None, jsonld, tipo="website").replace("</style>", CSS_EXTRA + CSS_VOLTAR + CSS + faq_municipal.CSS + "</style>", 1) + corpo + RODAPE
-    return {"slug": sl, "nome": nome, "empenhado": de.get("totalEmpenhado") or 0, "conf": (conf or {}).get("resultado"),
+    _fo = d.get("folha") or {}
+    _meses = sorted([m for m in (_fo.get("porMes") or {}) if str(m)[:2].isdigit()], key=lambda m: int(str(m)[:2]))
+    _dados = [f"{milhar(de.get('empenhos') or 0)} empenhos"] if de.get("empenhos") else []
+    if _meses:
+        _dados.append(f"folha até {mes_nome(str(_meses[-1])[:2])}")
+    if (d.get("diarias") or {}).get("quantidade"):
+        _dados.append(f"{milhar(d['diarias']['quantidade'])} diárias")
+    if (d.get("contratos") or {}).get("quantidade"):
+        _dados.append(f"{milhar(d['contratos']['quantidade'])} contratos do portal")
+    _dados.append("receita, limites e conferência com o Tesouro")
+    return {"slug": sl, "nome": nome, "empenhado": de.get("totalEmpenhado") or 0, "pago": de.get("totalPago") or 0,
+            "dados": ", ".join(_dados), "conf": (conf or {}).get("resultado"),
             "soClasse": (conf or {}).get("resultado") == "diverge" and abs((conf or {}).get("diferencaTotal") or 0) < 0.005,
             "rpps": (rpps or {}).get("resultado"), "html": html}
 
@@ -619,11 +630,41 @@ def main():
     def r_conf(p):
         return ("diverge (só classificação; total bate)" if p["soClasse"] else "diverge") if p["conf"] == "diverge" else rot.get(p["conf"], p["conf"])
     cont = {k: sum(1 for p in paginas if r_conf(p).startswith(k)) for k in ("confere", "diverge", "não verificado")}
-    linhas = "".join(f"<tr data-n='{e(chave(p['nome']).lower())}'><td><a href='/prefeitura-municipal/{p['slug']}/'>{e(p['nome'])}</a></td>"
-                     f"<td class='num'>{brl(p['empenhado'])}</td><td>{e(r_conf(p))}</td><td>{e(rot.get(p['rpps'], p['rpps']) if p['rpps'] else '—')}</td></tr>"
+    # 18/12/2026 (prévia aprovada pelo dono): "Prefeituras MS" reúne as 79 numa lista só, Campo Grande
+    # incluída; prefeito e vice são a identificação da gestão e o centro são os dados da prefeitura.
+    tse = (jload(ROOT / "config" / "prefeitos_tse_2024_ms.json").get("municipios") or {})
+    def gestao(nome):
+        t = tse.get(nome) or {}
+        pf, vc = t.get("prefeito") or {}, t.get("vice") or {}
+        if not pf:
+            return ""
+        def _tit(n):
+            return " ".join(w if w.lower() in ("da", "de", "do", "das", "dos", "e") else w.capitalize()
+                            for w in (n or "").lower().split())
+        txt = f"{_tit(pf.get('urna') or pf.get('nome'))} ({pf.get('partido') or '—'})"
+        if vc:
+            txt += f" · vice {_tit(vc.get('urna') or vc.get('nome'))}"
+        return f"<small>{e(txt)}</small>"
+    def linha(nome, slug_, url, valores, dados, conf_txt):
+        t = tse.get(nome) or {}
+        busca = chave(nome + " " + " ".join(str((t.get(k) or {}).get(c) or "") for k in ("prefeito", "vice") for c in ("nome", "urna"))).lower()
+        return (f"<tr data-n='{e(busca)}'><td><a href='{url}'>{e(nome)}</a>{gestao(nome)}</td>"
+                f"<td class='num'>{valores}</td><td>{dados}</td><td>{conf_txt}</td></tr>")
+    cg = jload(DADOS_P / "prefeitura.json")
+    cg_contr = jload(DADOS_P / "prefeitura_contratos.json")
+    n_contr = len(cg_contr.get("contratos") or [])
+    linhas_cg = linha("Campo Grande", "campo-grande", "/prefeitura-campo-grande/",
+                      f"{brl(cg.get('totalEmpenhado') or 0)} empenhados<small>{brl(cg.get('totalDespesas') or 0)} pagos · "
+                      f"{milhar(cg.get('totalNotasFiscais') or 0)} notas/empenhos</small>",
+                      "Secretarias, fornecedores, contratos, licitações, PNCP e folha do primeiro escalão"
+                      + (f" ({milhar(n_contr)} contratos)" if n_contr else ""),
+                      "página própria")
+    linhas = "".join(linha(p["nome"], p["slug"], f"/prefeitura-municipal/{p['slug']}/",
+                           f"{brl(p['empenhado'])} empenhados<small>{brl(p['pago'])} pagos</small>",
+                           e(p["dados"]),
+                           e(r_conf(p)) + (f"<small>previdência própria: {e(rot.get(p['rpps'], p['rpps']))}</small>" if p["rpps"] else ""))
                      for p in paginas)
-    feitas = {p["slug"] for p in paginas}
-    # 10/12/2026: grupo "Só dados básicos" com o motivo de ainda não haver o detalhado (como no índice das câmaras)
+    feitas = {p["slug"] for p in paginas} | {"campo-grande"}
     from gerar_paginas_municipios import slug as _slug
     cfg_sl = {_slug(c["cidade"]): c for c in cfg}
     try:
@@ -645,36 +686,37 @@ def main():
     linhas_b = ""
     for b in basicas:
         feitas.add(b["slug"])
-        linhas_b += (f"<tr data-n='{e(chave(b['nome']).lower())}'><td><a href='/prefeitura-municipal/{b['slug']}/'>{e(b['nome'])}</a></td>"
-                     f"<td>TSE, SICONFI e PNCP</td><td>{e(motivo_pref(b['slug']))}</td></tr>")
+        linhas_b += linha(b["nome"], b["slug"], f"/prefeitura-municipal/{b['slug']}/",
+                          "dados básicos<small>TSE, SICONFI e PNCP</small>",
+                          f"<b>não verificado:</b> {e(motivo_pref(b['slug']))}", "básico")
     for c in sorted(cfg, key=lambda c: chave(c["cidade"])):
         sl = _slug(c["cidade"])
         if sl in feitas:
             continue
-        s = status.get(sl) or {}
-        mot = ({"fora_do_ar": "fonte fora do ar desde ", "sem_resposta": "sem resposta desde "}.get(s.get("situacao"), "")
-               + data_br((s.get("semRespostaDesde") or "")[:10])) if s.get("situacao") in ("fora_do_ar", "sem_resposta") else "aguardando a primeira coleta"
-        linhas_b += (f"<tr data-n='{e(chave(c['cidade']).lower())}'><td>{e(c['cidade'])}</td><td>—</td>"
-                     f"<td>{e(mot)}; os dados entram quando o portal responder</td></tr>")
-    idx = cabecalho(f"Prefeituras de MS: {len(paginas)} prefeituras do interior com gastos coletados em {ANO} | Cofre Aberto MS",
-                    f"Empenhos, folha, diárias e a conferência com o Tesouro Nacional de {len(paginas)} prefeituras do interior de MS.",
+        s_ = status.get(sl) or {}
+        mot = ({"fora_do_ar": "fonte fora do ar desde ", "sem_resposta": "sem resposta desde "}.get(s_.get("situacao"), "")
+               + data_br((s_.get("semRespostaDesde") or "")[:10])) if s_.get("situacao") in ("fora_do_ar", "sem_resposta") else "aguardando a primeira coleta"
+        linhas_b += linha(c["cidade"], sl, f"/prefeitura-municipal/{sl}/", "dados básicos<small>TSE, SICONFI e PNCP</small>",
+                          f"<b>não verificado:</b> {e(mot)}; os dados entram quando o portal responder", "básico")
+    total79 = 1 + len(paginas) + linhas_b.count("<tr ")
+    idx = cabecalho(f"Prefeituras de MS: as {total79} prefeituras e todos os dados de cada cidade em {ANO} | Cofre Aberto MS",
+                    f"Empenhos, pagos, folha, diárias, contratos e a conferência com o Tesouro Nacional das {total79} "
+                    f"prefeituras de Mato Grosso do Sul, incluindo Campo Grande.",
                     "/prefeitura-municipal/", None, {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Prefeituras de MS",
-                                                     "url": SITE + "/prefeitura-municipal/"}, tipo="website").replace("</style>", CSS_EXTRA + CSS + "</style>", 1) + f"""<p class="breadcrumb"><a href="/">Início</a> / <a href="/prefeitos/">Ver todos os prefeitos de MS</a> · Prefeituras de MS</p>
-<article><h1>Prefeituras de MS</h1><p class="cargo" style="margin-bottom:12px">{len(paginas)} prefeituras do interior com gastos coletados do portal de transparência
-(sistemas Fiorilli e Betha Cloud). A Prefeitura de Campo Grande tem <a href="/prefeitura-campo-grande/">página própria</a>.</p>
+                                                     "url": SITE + "/prefeitura-municipal/"}, tipo="website").replace("</style>", CSS_EXTRA + CSS + "</style>", 1) + f"""<p class="breadcrumb"><a href="/">Início</a> / Prefeituras de MS</p>
+<article><h1>Prefeituras de MS: todos os dados de cada cidade</h1>
+<p>As {total79} prefeituras numa página só, incluindo Campo Grande. Prefeito e vice eleitos em 2024 (TSE) aparecem como
+identificação da gestão; o centro são os dados da prefeitura — empenhos e pagos, folha, diárias, contratos e PNCP,
+receita e limites e a conferência com o Tesouro. Clicar na cidade abre todos os blocos disponíveis dela. Os secretários
+ficam separados em <a href="/primeiro-escalao-prefeituras/">Primeiro escalão prefeituras</a>.</p>
+<p><b>{total79} prefeituras</b> · <b>{len(paginas) + 1}</b> com dados detalhados do portal · <b>{linhas_b.count("<tr ")}</b> só com dados
+básicos (TSE, SICONFI e PNCP), com o motivo visível na tabela.</p>
 <p><b>Conferência com o Tesouro Nacional:</b> os totais empenhados por tipo de despesa são comparados com a declaração mensal de cada
 prefeitura ao Tesouro (SICONFI). É uma conferência de totais, não de cada empenho. Confere: {cont['confere']} · diverge: {cont['diverge']} ·
 não verificado: {cont['não verificado']}. Quando diverge, o site mostra os dois números e reproduz o portal.</p>
-<input class="busca" type="search" placeholder="buscar cidade…" oninput="var q=this.value.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z]/g,'');document.querySelectorAll('.lst tbody tr').forEach(function(t){{t.style.display=t.dataset.n.indexOf(q)>-1?'':'none'}})">
-<section class="grupo-pref" id="detalhados"><h2>Dados detalhados ({len(paginas)})</h2>
-<p>Portal da prefeitura coletado (empenhos, folha em totais e diárias), mais os dados básicos das fontes nacionais.</p>
-<div class='tabela-wrap'><table class='lst'><thead><tr><th>Prefeitura</th><th class='num'>Empenhado em {ANO}</th><th>Tesouro (Executivo)</th><th>Previdência própria</th></tr></thead>
-<tbody>{linhas}</tbody></table></div></section>
-<section class="grupo-pref" id="so-basicos"><h2>Só dados básicos ({linhas_b.count("<tr ")})</h2>
-<p>Prefeito eleito (TSE), despesa e pessoal (Tesouro Nacional, SICONFI) e contratos no PNCP. Clique no nome para ver. Ao lado, o motivo de
-ainda não haver os dados detalhados do portal da prefeitura.</p>
-<div class='tabela-wrap'><table class='lst'><thead><tr><th>Prefeitura</th><th>Dados básicos</th><th>Por que ainda não há o detalhado</th></tr></thead>
-<tbody>{linhas_b}</tbody></table></div></section></article>""" + RODAPE
+<input class="busca" type="search" placeholder="buscar cidade, prefeito ou vice…" oninput="var q=this.value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z]/g,'');document.querySelectorAll('.lst tbody tr').forEach(function(t){{t.style.display=t.dataset.n.indexOf(q)>-1?'':'none'}})">
+<div class='tabela-wrap'><table class='lst'><thead><tr><th>Prefeitura</th><th class='num'>Empenhado / pago em {ANO}</th><th>Dados disponíveis</th><th>Conferência</th></tr></thead>
+<tbody>{linhas_cg}{linhas}{linhas_b}</tbody></table></div></article>""" + RODAPE
     escreve_se_mudou(PASTA / "index.html", idx)
     print(f"✅ {len(paginas)} páginas de prefeitura com dados detalhados + {len(basicas)} só com dados básicos + índice /prefeitura-municipal/ — confere {cont['confere']}, diverge {cont['diverge']}, "
           f"não verificado {cont['não verificado']}")

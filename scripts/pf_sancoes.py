@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
 """Pente-fino — sanções além de CEIS/CNEP (fontes aprovadas pelo dono em 17/12/2026, uso interno até nova aprovação).
 
-- CEPIM (CGU): entidades sem fins lucrativos impedidas de receber transferências — arquivo diário do Portal da Transparência.
-- Acordos de leniência (CGU) — arquivo diário do Portal da Transparência.
+- CEIS, CNEP, CEPIM e acordos de leniência (CGU): arquivos completos diários do Portal da Transparência,
+  baixados e cruzados localmente (só CNPJ; CPF de sancionado nunca é gravado).
 - TCU (licitantes inidôneos) e CNJ (CNIA — condenações por improbidade): certidão consolidada por CNPJ, API pública
-  certidoes-apf.apps.tcu.gov.br; consultada só para fornecedores pagos por órgãos de MS (cache de 30 dias por CNPJ).
+  certidoes-apf.apps.tcu.gov.br; consultada só para fornecedor novo (≥ R$ 10 mil pagos) ou com pagamento
+  ≥ R$ 250 mil e cache vencido (>30 dias), em lote com teto por execução (checkpoint na fila privada).
 - TCE-MS (impedidos): não há lista pública localizada em 18/12/2026 — fica como lacuna registrada.
 
 Saída (fora do Git): DIR/sancoes_extra.json  {cnpj14 ou raiz8: [ {fonte, situacao, detalhe, link} ]}
-Uso: pf_sancoes.py [--tcu N] [--threads 12] [--minutos 50]  (prazo interno: para de consultar e grava o que já voltou)
+Uso: pf_sancoes.py [--max-tcu 1200] [--valor-tcu 250000] [--threads 12] [--minutos 12]
 """
 import csv, io, json, os, re, sys, time, urllib.request, zipfile
 from concurrent.futures import ThreadPoolExecutor, as_completed, TimeoutError as FuturoTimeout
@@ -42,6 +43,30 @@ def _csv(z, sufixo):
     return list(csv.DictReader(io.TextIOWrapper(z.open(n), encoding="latin-1"), delimiter=";"))
 
 
+def _iso(br):
+    m = re.match(r"(\d{2})/(\d{2})/(\d{4})", br or "")
+    return f"{m[3]}-{m[2]}-{m[1]}" if m else None
+
+
+def ceis_cnep(cadastro):
+    """Arquivo completo do CEIS/CNEP; guarda só sanção de CNPJ (CPF nunca sai daqui)."""
+    d, z = _baixar_cgu(cadastro)
+    out = {}
+    for r in _csv(z, ".csv"):
+        c = re.sub(r"\D", "", r.get("CPF OU CNPJ DO SANCIONADO") or "")
+        if len(c) != 14:
+            continue
+        out.setdefault(c, []).append({
+            "fonte": f"{cadastro.upper()} (CGU)", "situacao": (r.get("CATEGORIA DA SANÇÃO") or "").strip(),
+            "inicio": _iso(r.get("DATA INÍCIO SANÇÃO")), "fim": _iso(r.get("DATA FINAL SANÇÃO")),
+            "detalhe": f"{(r.get('ÓRGÃO SANCIONADOR') or '').strip()} ({(r.get('UF ÓRGÃO SANCIONADOR') or '').strip()}, "
+                       f"{(r.get('ESFERA ÓRGÃO SANCIONADOR') or '').strip()}) — abrangência: "
+                       f"{(r.get('ABRANGÊNCIA DA SANÇÃO') or r.get('ABRAGÊNCIA DA SANÇÃO') or '').strip()}; "
+                       f"processo {(r.get('NÚMERO DO PROCESSO') or '').strip()}",
+            "link": f"https://portaldatransparencia.gov.br/sancoes/{cadastro}", "arquivo": d})
+    return out
+
+
 def cepim():
     d, z = _baixar_cgu("cepim")
     out = {}
@@ -67,13 +92,22 @@ def leniencia():
     return out
 
 
-def tcu(cnpjs, cache, maximo=None, threads=12, minutos=50, checkpoint=None):
+def selecionar_tcu(totais, cache, valor_minimo=250000, maximo=1200, minimo_novo=10000):
+    """Novo (sem cache, ≥ R$ 10 mil) ou grande (≥ valor_minimo) com cache vencido; maiores primeiro."""
     hoje = datas_cg.hoje()
-    alvo = [c for c in cnpjs if not (cache.get(c) and (hoje - hoje.fromisoformat(cache[c]["em"])).days < 30)]
-    no_cache = len(cnpjs) - len(alvo)
-    if maximo:
-        alvo = alvo[:maximo]
-    print(f"TCU/CNJ: {len(alvo)} CNPJs a consultar nesta execução ({no_cache} já no cache de 30 dias, {len(cnpjs)} fornecedores)")
+    cand = []
+    for c, v in totais.items():
+        reg = cache.get(c)
+        vencido = not reg or (hoje - hoje.fromisoformat(reg["em"])).days >= 30
+        if (not reg and v >= minimo_novo) or (vencido and v >= valor_minimo):
+            cand.append((c, v, not reg))
+    cand.sort(key=lambda x: -x[1])
+    return cand[:maximo], cand[maximo:]
+
+
+def tcu(alvo, cache, threads=12, minutos=12, checkpoint=None):
+    hoje = datas_cg.hoje()
+    print(f"TCU/CNJ: {len(alvo)} CNPJs a consultar nesta execução (lote incremental)")
 
     def um(c):
         for t in range(2):
@@ -107,34 +141,51 @@ def tcu(cnpjs, cache, maximo=None, threads=12, minutos=50, checkpoint=None):
     return cache
 
 
-def fornecedores_ms(minimo=10000):
-    """CNPJs pagos por prefeituras e câmaras de MS (≥ R$ 10 mil no ano), maiores primeiro."""
+def fornecedores_ms():
+    """Total pago por CNPJ por prefeituras e câmaras de MS."""
     import pf_motor
     tot = {}
     for p in pf_motor.pagamentos():
-        tot[p["cnpj"]] = tot.get(p["cnpj"], 0) + p["pago"]
-    return [c for c, v in sorted(tot.items(), key=lambda x: -x[1]) if v >= minimo]
+        if len(p.get("cnpj") or "") == 14:
+            tot[p["cnpj"]] = tot.get(p["cnpj"], 0) + p["pago"]
+    return tot
 
 
 def main(a):
     DIR.mkdir(parents=True, exist_ok=True)
-    saida = {}
-    for nome, f in (("CEPIM", cepim), ("leniência", leniencia)):
-        try:
-            r = f()
-            for k, v in r.items():
-                saida.setdefault(k, []).extend(v)
-            print(f"✅ {nome}: {len(r)} CNPJs")
-        except Exception as e:
-            print(f"⚠️ {nome}: {type(e).__name__} — fica para a próxima execução")
+    saida, status = {}, {"arquivos": {}, "incompleto": []}
+    fontes = (("CEIS", lambda: ceis_cnep("ceis")), ("CNEP", lambda: ceis_cnep("cnep")),
+              ("CEPIM", cepim), ("leniência", leniencia))
+    with ThreadPoolExecutor(4) as ex:
+        futuros = {ex.submit(f): nome for nome, f in fontes}
+        for fut in as_completed(futuros):
+            nome = futuros[fut]
+            try:
+                r = fut.result()
+                for k, v in r.items():
+                    saida.setdefault(k, []).extend(v)
+                status["arquivos"][nome] = len(r)
+                print(f"✅ {nome}: arquivo completo cruzado localmente, {len(r)} CNPJs sancionados")
+            except Exception as e:
+                status["incompleto"].append(nome)
+                print(f"⚠️ {nome}: {type(e).__name__} — fica para a próxima execução")
     cpath = DIR / "tcu_cache.json"
     cache = json.loads(cpath.read_text()) if cpath.exists() else {}
-    maximo = int(a[a.index("--tcu") + 1]) if "--tcu" in a else None
+    maximo = int(a[a.index("--max-tcu") + 1]) if "--max-tcu" in a else 1200
+    valor = float(a[a.index("--valor-tcu") + 1]) if "--valor-tcu" in a else 250000
     threads = int(a[a.index("--threads") + 1]) if "--threads" in a else 12
-    minutos = float(a[a.index("--minutos") + 1]) if "--minutos" in a else 50
-    cache = tcu(fornecedores_ms(), cache, maximo, threads, minutos,
+    minutos = float(a[a.index("--minutos") + 1]) if "--minutos" in a else 12
+    totais = fornecedores_ms()
+    lote, pendentes = selecionar_tcu(totais, cache, valor, maximo)
+    print(f"TCU/CNJ: corte ≥ R$ {valor:,.0f} p/ reconsulta; {len(lote)} no lote, {len(pendentes)} pendentes p/ próximos lotes")
+    cache = tcu([c for c, _, _ in lote], cache, threads, minutos,
                 checkpoint=lambda c: cpath.write_text(json.dumps(c)))
     cpath.write_text(json.dumps(cache))
+    ainda = [c for c, _, _ in lote if c not in cache]
+    status["tcu"] = {"valorCorte": valor, "lote": len(lote), "pendentes": len(pendentes) + len(ainda),
+                     "cache": len(cache), "fornecedores": len(totais)}
+    if pendentes or ainda:
+        status["incompleto"].append("TCU/CNJ (lote incremental)")
     n = 0
     for c, r in cache.items():
         for x in r["certidoes"]:
@@ -142,9 +193,10 @@ def main(a):
                 saida.setdefault(c, []).append({"fonte": f"{x['emissor']} — {x['tipo']}", "situacao": x["situacao"],
                                                 "detalhe": "certidão consolidada do TCU", "link": x.get("linkConsultaManual")})
                 n += 1
-    print(f"✅ TCU/CNJ: {len(cache)} CNPJs consultados, {n} com registro em inidôneos (TCU) ou improbidade (CNJ)")
+    print(f"✅ TCU/CNJ: {len(cache)} CNPJs no cache, {n} com registro em inidôneos (TCU) ou improbidade (CNJ)")
     (DIR / "sancoes_extra.json").write_text(json.dumps(saida, ensure_ascii=False))
-    print(f"✅ sanções extras: {len(saida)} CNPJs com algum registro")
+    (DIR / "sancoes_status.json").write_text(json.dumps(status, ensure_ascii=False, indent=1))
+    print(f"✅ sanções: {len(saida)} CNPJs com algum registro; incompleto: {status['incompleto'] or 'nada'}")
     return 0
 
 
