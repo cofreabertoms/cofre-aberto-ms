@@ -1,14 +1,12 @@
 name: Pente-fino — varredura mensal
-# Pente-fino (aprovado pelo dono em 17/12/2026, decisões 1–3 da Fase 0): uma vez por mês, lê a Receita Federal
-# completa (dados abertos do CNPJ) EM FLUXO, filtra o que é de MS ou ligado às bases do site, cruza sócios com
-# eleitos e doadores de 2024 (dígitos de CPF só em memória), roda as trilhas de config/pente_fino_trilhas.json e
-# entrega os casos à fila interna (repositório PRIVADO cofreabertoms/pente-fino-fila). Nada daqui vai para o site:
-# o dono decide caso a caso. O log mostra só contagens; nenhum dado de pessoa é impresso.
+# Jobs separados em paralelo (dono, 18/12/2026): sanções, PNCP e Receita/cruzamentos têm timeout próprio;
+# trilhas+pontuação usam o que ficou pronto e a entrega à fila privada roda sempre (if: always()), marcando
+# no relatório o que ficou incompleto. Checkpoint cifrado na fila privada (scripts/pf_checkpoint.py) permite
+# retomar de onde parou; artefatos entre jobs sempre cifrados e com retenção de 1 dia. Nada vai para o site.
 run-name: "Pente-fino — varredura mensal — ${{ github.event_name == 'schedule' && 'agendada' || 'manual' }}"
 
 on:
   schedule:
-    # dia 22 de cada mês, 06:41 UTC (madrugada em MS): a Receita publica o mês novo na 2ª quinzena
     - cron: '41 6 22 * *'
   workflow_dispatch:
     inputs:
@@ -29,96 +27,250 @@ env:
   TZ: America/Campo_Grande
   PF_RECEITA_DIR: pente_fino_tmp/receita
   PF_TSE_DIR: pente_fino_tmp/tse
+  PF_SANCOES_DIR: pente_fino_tmp/sancoes
+  PF_PNCP_DIR: pente_fino_tmp/pncp
 
 permissions:
   contents: read
 
 jobs:
-  varredura:
+  receita:
+    name: Receita e cruzamentos
+    if: ${{ !inputs.so_teste_fila }}
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    timeout-minutes: 75
+    outputs:
+      mes: ${{ steps.mes.outputs.mes }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Abrir o cofre do TSE (dígitos só em memória; ARTEFATO_CHAVE)
-        if: ${{ !inputs.so_teste_fila }}
-        env:
-          ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
-        run: bash scripts/cofre_cpf.sh abrir
-      - name: Mês da Receita e CNPJs ligados às bases do site
-        if: ${{ !inputs.so_teste_fila }}
+      - name: Mês da Receita
+        id: mes
         run: |
           MES="${{ inputs.mes }}"
           [ -n "$MES" ] || MES=$(python3 scripts/pf_receita.py meses | tail -1)
-          echo "MES=$MES" >> "$GITHUB_ENV"
+          echo "MES=$MES" >> "$GITHUB_ENV"; echo "mes=$MES" >> "$GITHUB_OUTPUT"
           echo "Receita: mês $MES"
-          python3 scripts/pf_receita.py ligados
-          python3 scripts/pf_receita.py tabelas --mes "$MES"
-      - name: Estabelecimentos (10 arquivos em paralelo, em fluxo)
-        if: ${{ !inputs.so_teste_fila }}
-        run: seq 0 9 | xargs -P 10 -I{} python3 scripts/pf_receita.py estab {} --mes "$MES"
-      - name: Eleitos municipais de 2024 (TSE)
-        if: ${{ !inputs.so_teste_fila }}
-        run: python3 scripts/pf_eleitos.py "$PF_TSE_DIR/eleitos_2024_ms.json"
-      - name: Sócios (10 arquivos em paralelo; CPF nunca gravado)
-        if: ${{ !inputs.so_teste_fila }}
-        run: |
-          python3 -c "import sys; sys.path.insert(0, 'scripts'); import pf_receita; pf_receita._guardadas()"
-          seq 0 9 | xargs -P 10 -I{} python3 scripts/pf_receita.py socios {} --mes "$MES"
-      - name: Empresas e Simples/MEI
-        if: ${{ !inputs.so_teste_fila }}
-        run: |
-          (seq 0 9; echo S) | xargs -P 11 -I{} sh -c 'if [ "{}" = S ]; then python3 scripts/pf_receita.py simples --mes "$MES"; else python3 scripts/pf_receita.py empresas {} --mes "$MES"; fi'
-      - name: Base SQLite da Receita (MS) — fica só neste job
-        if: ${{ !inputs.so_teste_fila }}
-        run: python3 scripts/pf_receita.py juntar pente_fino_tmp/receita_ms.sqlite --mes "$MES"
-      - name: Sanções, PNCP e atas em paralelo, com orçamento de tempo (reserva para motor e entrega)
-        if: ${{ !inputs.so_teste_fila }}
-        timeout-minutes: 80
+      - name: Restaurar checkpoint cifrado da Receita (mesmo mês)
         env:
-          PF_SANCOES_DIR: pente_fino_tmp/sancoes
-          PF_PNCP_DIR: pente_fino_tmp/pncp
+          FILA_TOKEN: ${{ secrets.FILA_TOKEN }}
+          ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
+        run: python3 scripts/pf_checkpoint.py baixar receita --mes "$MES" || echo "⚠️ sem checkpoint da Receita — leitura completa"
+      - name: Abrir o cofre do TSE (dígitos só em memória)
+        run: bash scripts/cofre_cpf.sh abrir
+        env:
+          ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
+      - name: Ligados e tabelas (se a base do mês ainda não existe)
+        run: |
+          if [ ! -s pente_fino_tmp/receita_ms.sqlite ]; then
+            python3 scripts/pf_receita.py ligados
+            [ -s "$PF_RECEITA_DIR/tabelas.json" ] || python3 scripts/pf_receita.py tabelas --mes "$MES"
+          else echo "♻️ base SQLite do mês restaurada do checkpoint"; fi
+      - name: Estabelecimentos que faltam (10 arquivos em paralelo, em fluxo)
+        run: |
+          [ -s pente_fino_tmp/receita_ms.sqlite ] || seq 0 9 | xargs -P 10 -I{} sh -c '[ -s "$PF_RECEITA_DIR/estab_{}.csv.gz" ] || python3 scripts/pf_receita.py estab {} --mes "$MES"'
+      - name: Eleitos municipais de 2024 (TSE)
+        run: '[ -s "$PF_TSE_DIR/eleitos_2024_ms.json" ] || python3 scripts/pf_eleitos.py "$PF_TSE_DIR/eleitos_2024_ms.json"'
+      - name: Sócios que faltam (CPF nunca gravado)
+        run: |
+          if [ ! -s pente_fino_tmp/receita_ms.sqlite ]; then
+            python3 -c "import sys; sys.path.insert(0, 'scripts'); import pf_receita; pf_receita._guardadas()"
+            seq 0 9 | xargs -P 10 -I{} sh -c '[ -s "$PF_RECEITA_DIR/socios_{}.csv.gz" ] || python3 scripts/pf_receita.py socios {} --mes "$MES"'
+          fi
+      - name: Empresas e Simples/MEI que faltam
+        run: |
+          if [ ! -s pente_fino_tmp/receita_ms.sqlite ]; then
+            (seq 0 9; echo S) | xargs -P 11 -I{} sh -c 'if [ "{}" = S ]; then [ -s "$PF_RECEITA_DIR/simples.csv.gz" ] || python3 scripts/pf_receita.py simples --mes "$MES"; else [ -s "$PF_RECEITA_DIR/empresas_{}.csv.gz" ] || python3 scripts/pf_receita.py empresas {} --mes "$MES"; fi'
+          fi
+      - name: Base SQLite da Receita (MS)
+        run: '[ -s pente_fino_tmp/receita_ms.sqlite ] || python3 scripts/pf_receita.py juntar pente_fino_tmp/receita_ms.sqlite --mes "$MES"'
+      - name: Guardar checkpoint cifrado da Receita
+        if: always()
+        env:
+          FILA_TOKEN: ${{ secrets.FILA_TOKEN }}
+          ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
+        run: '[ -n "${MES:-}" ] && python3 scripts/pf_checkpoint.py guardar receita pente_fino_tmp/receita pente_fino_tmp/tse pente_fino_tmp/receita_ms.sqlite pente_fino_tmp/receita_ms_resumo.json --mes "$MES" || true'
+      - name: Cifrar artefato da Receita para o job de trilhas
+        if: always()
+        env:
+          ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
+        run: python3 scripts/artefato_dados.py empacotar pf-receita 'pente_fino_tmp/receita_ms.sqlite' 'pente_fino_tmp/receita_ms_resumo.json' 'pente_fino_tmp/tse/**'
+      - name: Upload artefato cifrado da Receita
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pf-receita
+          path: artefato_cifrado_pf-receita/pf-receita.tar.gpg
+          if-no-files-found: ignore
+          retention-days: 1
+
+  sancoes:
+    name: Sanções
+    if: ${{ !inputs.so_teste_fila }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Restaurar checkpoint cifrado das sanções (cache TCU/CNJ)
+        env:
+          FILA_TOKEN: ${{ secrets.FILA_TOKEN }}
+          ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
+        run: python3 scripts/pf_checkpoint.py baixar sancoes || echo "⚠️ sem checkpoint de sanções"
+      - name: Arquivos completos CEIS/CNEP/CEPIM/leniência + lote TCU/CNJ
+        run: python3 scripts/pf_sancoes.py --max-tcu 1200 --valor-tcu 250000 --threads 12 --minutos 12
+      - name: Guardar checkpoint cifrado das sanções
+        if: always()
+        env:
+          FILA_TOKEN: ${{ secrets.FILA_TOKEN }}
+          ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
+        run: python3 scripts/pf_checkpoint.py guardar sancoes pente_fino_tmp/sancoes || true
+      - name: Cifrar artefato das sanções
+        if: always()
+        env:
+          ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
+        run: python3 scripts/artefato_dados.py empacotar pf-sancoes 'pente_fino_tmp/sancoes/**'
+      - name: Upload artefato cifrado das sanções
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pf-sancoes
+          path: artefato_cifrado_pf-sancoes/pf-sancoes.tar.gpg
+          if-no-files-found: ignore
+          retention-days: 1
+
+  pncp:
+    name: PNCP (compras, itens e atas)
+    if: ${{ !inputs.so_teste_fila }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Restaurar checkpoint cifrado do PNCP
+        env:
+          FILA_TOKEN: ${{ secrets.FILA_TOKEN }}
+          ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
+        run: python3 scripts/pf_checkpoint.py baixar pncp || echo "⚠️ sem checkpoint do PNCP"
+      - name: Compras incrementais do PNCP
+        continue-on-error: true
+        run: timeout 18m python3 scripts/pf_pncp_compras.py compras --minutos 15
+      - name: Itens e vencedores em lote (800 por execução)
+        continue-on-error: true
+        run: timeout 23m python3 scripts/pf_pncp_compras.py itens --max 800 --threads 12 --minutos 20
+      - name: Atas do piloto em lote
+        continue-on-error: true
         run: |
           sudo apt-get install -y -qq poppler-utils >/dev/null
-          # Orçamento: Receita ~1h + esta etapa até 75 min + motor/entrega. Cada fonte grava o que
-          # conseguiu (checkpoint/cache) e a cobertura parcial fica nos logs e nos arquivos da fila.
-          timeout 55m python3 scripts/pf_sancoes.py --threads 12 --minutos 50 > /tmp/pf-sancoes.log 2>&1 &
-          pid_sancoes=$!
-          timeout 25m python3 scripts/pf_pncp_compras.py compras --minutos 20 || echo "⚠️ compras do PNCP: parada por tempo — segue com o que foi lido"
-          timeout 40m python3 scripts/pf_pncp_compras.py itens --max 600 --threads 12 --minutos 35 > /tmp/pf-itens.log 2>&1 &
-          pid_itens=$!
-          timeout 40m python3 scripts/pf_atas.py --threads 8 --minutos 35 > /tmp/pf-atas.log 2>&1 &
-          pid_atas=$!
-          status=0
-          wait $pid_sancoes || status=1
-          wait $pid_itens || true
-          wait $pid_atas || true
-          echo "--- sanções ---"; cat /tmp/pf-sancoes.log
-          echo "--- itens/vencedores PNCP ---"; cat /tmp/pf-itens.log
-          echo "--- atas PNCP ---"; cat /tmp/pf-atas.log
-          # Sanções são fonte central: se nem o arquivo de saída existe, a varredura não entrega fila incompleta em silêncio.
-          test -s pente_fino_tmp/sancoes/sancoes_extra.json || { echo "❌ sanções sem arquivo de saída"; exit 1; }
-          exit $status
-      - name: Trilhas do Pente-fino → fila interna
-        if: ${{ !inputs.so_teste_fila }}
+          timeout 13m python3 scripts/pf_atas.py --threads 8 --minutos 10
+      - name: Guardar checkpoint cifrado do PNCP
+        if: always()
+        env:
+          FILA_TOKEN: ${{ secrets.FILA_TOKEN }}
+          ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
+        run: python3 scripts/pf_checkpoint.py guardar pncp pente_fino_tmp/pncp || true
+      - name: Cifrar artefato do PNCP
+        if: always()
+        env:
+          ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
+        run: python3 scripts/artefato_dados.py empacotar pf-pncp 'pente_fino_tmp/pncp/**'
+      - name: Upload artefato cifrado do PNCP
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pf-pncp
+          path: artefato_cifrado_pf-pncp/pf-pncp.tar.gpg
+          if-no-files-found: ignore
+          retention-days: 1
+
+  trilhas:
+    name: Trilhas e pontuação
+    needs: [receita, sancoes, pncp]
+    if: ${{ always() && !inputs.so_teste_fila }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Baixar artefatos cifrados das fontes
+        uses: actions/download-artifact@v4
+        with:
+          pattern: pf-*
+          path: artefato_baixado
+      - name: Decifrar artefatos das fontes
+        env:
+          ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
+        run: |
+          for d in artefato_baixado/pf-*; do [ -d "$d" ] && python3 scripts/artefato_dados.py abrir "$d"; done
+      - name: Rodar trilhas com o que ficou pronto
+        env:
+          PF_INCOMPLETO: "receita:${{ needs.receita.result }},sancoes:${{ needs.sancoes.result }},pncp:${{ needs.pncp.result }}"
         run: |
           mkdir -p pente_fino_tmp/fila
-          python3 scripts/pf_motor.py --receita pente_fino_tmp/receita_ms.sqlite --fila pente_fino_tmp/fila --tse "$PF_TSE_DIR" \
-            --pncp pente_fino_tmp/pncp --sancoes pente_fino_tmp/sancoes
-      - name: Entregar à fila privada (cofreabertoms/pente-fino-fila, por HTTPS com o FILA_TOKEN)
+          if [ -s pente_fino_tmp/receita_ms.sqlite ]; then
+            python3 scripts/pf_motor.py --receita pente_fino_tmp/receita_ms.sqlite --fila pente_fino_tmp/fila \
+              --tse "$PF_TSE_DIR" --pncp "$PF_PNCP_DIR" --sancoes "$PF_SANCOES_DIR"
+            cp pente_fino_tmp/receita_ms_resumo.json pente_fino_tmp/fila/ 2>/dev/null || true
+          else
+            echo "⚠️ Receita sem base SQLite — trilhas não rodaram; entrega leva o relatório incompleto"
+            printf '{"incompleto":["receita sem base SQLite"],"jobs":{"receita":"%s","sancoes":"%s","pncp":"%s"}}\n' \
+              "${{ needs.receita.result }}" "${{ needs.sancoes.result }}" "${{ needs.pncp.result }}" \
+              > pente_fino_tmp/fila/relatorio-incompleto.json
+          fi
+      - name: Cifrar artefato da fila
+        if: always()
+        env:
+          ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
+        run: python3 scripts/artefato_dados.py empacotar pf-fila 'pente_fino_tmp/fila/**'
+      - name: Upload artefato cifrado da fila
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pf-fila
+          path: artefato_cifrado_pf-fila/pf-fila.tar.gpg
+          if-no-files-found: ignore
+          retention-days: 1
+
+  entrega:
+    name: Entrega à fila privada
+    needs: [receita, sancoes, pncp, trilhas]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Baixar artefato cifrado da fila
+        if: ${{ !inputs.so_teste_fila }}
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: pf-fila
+          path: artefato_baixado/pf-fila
+      - name: Decifrar artefato da fila
+        if: ${{ !inputs.so_teste_fila }}
+        env:
+          ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
+        run: python3 scripts/artefato_dados.py abrir artefato_baixado/pf-fila || true
+      - name: Entregar o que ficou pronto, com relatório do incompleto
         env:
           FILA_TOKEN: ${{ secrets.FILA_TOKEN }}
           SO_TESTE: ${{ inputs.so_teste_fila && '1' || '' }}
+          MES: ${{ needs.receita.outputs.mes }}
+          JOBS: "receita=${{ needs.receita.result }} sancoes=${{ needs.sancoes.result }} pncp=${{ needs.pncp.result }} trilhas=${{ needs.trilhas.result }}"
         run: |
-          if [ -z "$FILA_TOKEN" ]; then
-            echo "❌ secret FILA_TOKEN ausente: a fila não foi entregue"
-            exit 1
-          fi
-          # o token entra só pelo cabeçalho do git (nunca na URL nem no log)
-          AUTH=$(printf 'x-access-token:%s' "$FILA_TOKEN" | base64 -w0)
-          echo "::add-mask::$AUTH"
+          if [ -z "$FILA_TOKEN" ]; then echo "❌ secret FILA_TOKEN ausente"; exit 1; fi
+          AUTH=$(printf 'x-access-token:%s' "$FILA_TOKEN" | base64 -w0); echo "::add-mask::$AUTH"
           g() { git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $AUTH" "$@"; }
           g clone -q --depth 1 https://github.com/cofreabertoms/pente-fino-fila.git fila_repo
           cd fila_repo
@@ -128,9 +280,30 @@ jobs:
             DEST="testes/escrita-${{ github.run_id }}.txt"
           else
             MES="${MES:-$(date +%Y-%m)}"
+            mkdir -p ../pente_fino_tmp/fila
+            python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          fila = Path("../pente_fino_tmp/fila")
+          resumo = {}
+          casos = fila / "casos.json"
+          if casos.exists():
+              resumo = json.loads(casos.read_text(encoding="utf-8")).get("resumo") or {}
+          jobs = dict(x.split("=", 1) for x in os.environ["JOBS"].split())
+          incompleto = sorted(set(resumo.get("incompleto") or []) |
+                              {k for k, v in jobs.items() if v not in ("success", "skipped")})
+          rel = {"execucao": "${{ github.run_id }}", "jobs": jobs, "casos": resumo.get("casos"),
+                 "niveis": resumo.get("niveis"), "cobertura": resumo.get("cobertura"),
+                 "incompleto": incompleto}
+          (fila / "relatorio-execucao.json").write_text(json.dumps(rel, ensure_ascii=False, indent=1), encoding="utf-8")
+          (fila / "relatorio-execucao.md").write_text(
+              "# Pente-fino — relatório da execução\n\n"
+              f"- Jobs: {jobs}\n- Casos: {rel['casos']} · níveis: {rel['niveis']}\n"
+              f"- Incompleto: {', '.join(incompleto) if incompleto else 'nada'}\n", encoding="utf-8")
+          print(json.dumps(rel, ensure_ascii=False))
+          PY
             rm -rf "varreduras/$MES" && mkdir -p "varreduras/$MES"
             cp -r ../pente_fino_tmp/fila/. "varreduras/$MES/"
-            cp ../pente_fino_tmp/receita_ms_resumo.json "varreduras/$MES/" 2>/dev/null || true
             if grep -rlE '(^|[^0-9./-])[0-9]{3}\.?[0-9]{3}\.?[0-9]{3}-?[0-9]{2}([^0-9./-]|$)' "varreduras/$MES" >/dev/null; then
               echo "❌ número com formato de CPF na fila — nada é entregue"; exit 1
             fi

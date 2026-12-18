@@ -63,50 +63,85 @@ def breadcrumb(nome, url):
 
 
 def prefeitos():
+    """18/12/2026 (prévia aprovada pelo dono): /prefeitos/ redireciona para /prefeitura-municipal/
+    ("Prefeituras MS", as 79 com todos os dados); o primeiro escalão tem página própria."""
+    html = ("<!doctype html><html lang=\"pt-BR\"><head><meta charset=\"utf-8\">"
+            "<title>Prefeituras de MS | Cofre Aberto MS</title>"
+            f"<link rel=\"canonical\" href=\"{SITE}/prefeitura-municipal/\">"
+            "<meta http-equiv=\"refresh\" content=\"0; url=/prefeitura-municipal/\"></head>"
+            "<body><p>Esta página mudou para <a href=\"/prefeitura-municipal/\">Prefeituras de MS</a>.</p>"
+            "<script>location.replace('/prefeitura-municipal/')</script></body></html>")
+    return "/prefeitos/", html, 0
+
+
+def _secretarios(sl):
+    """(mês, [secretários]) da folha mais recente; prefeito e vice fora (página só do escalão)."""
+    esc = ((J(f"prefeituras/{sl}.json").get("folha") or {}).get("primeiroEscalao") or {})
+    meses = [m for m in esc if str(m)[:2].isdigit()]
+    if not meses:
+        return None, []
+    ult = max(meses, key=lambda m: int(str(m)[:2]))
+    sec = [x for x in esc[ult] if "PREFEIT" not in str(x.get("cargo") or "").upper()]
+    return ult, sec
+
+
+def primeiro_escalao():
+    """18/12/2026 (prévia aprovada pelo dono): só secretários titulares das 79 prefeituras
+    (Campo Grande: os 17 cargos AGP-1); cidade sem secretário na folha fica não verificada, com motivo."""
     tse = (json.load(open(ROOT / "config" / "prefeitos_tse_2024_ms.json", encoding="utf-8")).get("municipios") or {})
-    perguntas = ROOT / "perguntas"
-    linhas, itens = [], []
+    linhas, faltam, total, com = [], [], 0, 0
     for cidade in sorted(tse, key=norm):
-        t = tse[cidade]
         sl = slug(cidade)
-        p, v = t.get("prefeito") or {}, t.get("vice") or {}
         pag = "/prefeitura-campo-grande/" if sl == "campo-grande" else f"/prefeitura-municipal/{sl}/"
-        sal = salario_prefeito(sl)
-        if sal:
-            s_txt = f"{brl(sal[0])}<small>folha de {sal[1]} de {ANO}</small>"
-        elif sal == "":
-            s_txt = "<small>não publicado pela prefeitura</small>"
+        if sl == "campo-grande":
+            cg = J("prefeitura_primeiro_escalao.json")
+            sec = [x for x in cg.get("itens") or [] if "PREFEIT" not in str(x.get("cargo") or "").upper()]
+            mes = (cg.get("competencia") or "").split("-")[-1]
+            mes_txt = f"{MESES[int(mes) - 1]} de {ANO} · AGP-1" if mes.isdigit() else "AGP-1"
         else:
-            s_txt = "<small>folha ainda não coletada pelo site</small>"
-        quanto = perguntas / f"quanto-ganha-o-prefeito-de-{sl}" / "index.html"
-        links = f"<a href='{pag}'>Prefeitura</a> · <a href='{pag}#primeiro-escalao'>Primeiro escalão</a>" + (f" · <a href='/perguntas/quanto-ganha-o-prefeito-de-{sl}/'>Quanto ganha</a>" if quanto.exists() else "")
-        n = norm(f"{cidade} {p.get('nome')} {p.get('urna')} {v.get('nome')} {v.get('urna')}")
-        linhas.append(f"<tr data-n='{e(n)}'><td><a href='{pag}'>{e(cidade)}</a></td>"
-                      f"<td><a href='/prefeito/{sl}/'>{e(titulo(p.get('urna') or p.get('nome')))}</a><small>{e(titulo(p.get('nome')))}</small></td><td>{e(p.get('partido') or '—')}</td>"
-                      f"<td>{e(titulo(v.get('urna') or v.get('nome')))}<small>{e(v.get('partido') or '')}</small></td>"
-                      f"<td class='num'>{s_txt}</td><td>{links}</td></tr>")
-        itens.append({"@type": "ListItem", "position": len(itens) + 1, "name": f"Prefeito(a) de {cidade}: {titulo(p.get('urna') or p.get('nome'))}",
-                      "url": SITE + pag})
-    url = "/prefeitos/"
+            ult, sec = _secretarios(sl)
+            mes_txt = f"folha de {MESES[int(str(ult)[:2]) - 1]} de {ANO}" if ult else ""
+        if not sec:
+            faltam.append(cidade)
+            linhas.append(f"<tr data-n='{e(norm(cidade))}'><td><a href='{pag}'>{e(cidade)}</a></td>"
+                          "<td colspan='3'><small>não verificado — a folha publicada pela prefeitura não traz "
+                          "os secretários separados (ou o portal ainda não foi coletado em detalhe)</small></td></tr>")
+            continue
+        com += 1
+        total += len(sec)
+        for x in sorted(sec, key=lambda x: norm(x.get("nome"))):
+            if x.get("proventos"):
+                bruto = f"{brl(x['proventos'])}<small>líquido {brl(x['liquido'])}</small>" if x.get("liquido") else brl(x["proventos"])
+            elif x.get("liquido"):
+                bruto = f"<small>não verificado</small><small>líquido publicado {brl(x['liquido'])}</small>"
+            else:
+                bruto = "<small>não verificado</small>"
+            n = norm(f"{cidade} {x.get('nome')} {x.get('cargo')} {x.get('orgao')}")
+            linhas.append(f"<tr data-n='{e(n)}'><td><a href='{pag}#primeiro-escalao'>{e(cidade)}</a><small>{e(mes_txt)}</small></td>"
+                          f"<td>{e(titulo(x.get('nome')))}</td><td>{e(titulo(x.get('cargo')))}<small>{e(titulo(x.get('orgao')))}</small></td>"
+                          f"<td class='num'>{bruto}</td></tr>")
+    url = "/primeiro-escalao-prefeituras/"
     jsonld = {"@context": "https://schema.org", "@graph": [
-        {"@type": "ItemList", "name": "Prefeitos de MS", "numberOfItems": len(itens), "itemListElement": itens}, breadcrumb("Prefeitos de MS", url)]}
-    com = sum(1 for l in linhas if "folha de " in l)
-    html = cabecalho(f"Prefeitos de MS em {ANO}: quem são e quanto ganham | Cofre Aberto MS",
-                     f"Os prefeitos e vices das {len(linhas)} cidades de Mato Grosso do Sul (eleição de 2024, TSE), com o partido e o salário bruto "
-                     f"quando a folha da prefeitura publica.", url, None, jsonld, tipo="website").replace("</style>", CSS_EXTRA + CSS + "</style>", 1) + f"""
-<p class="breadcrumb"><a href="/">Início</a> / Prefeitos de MS</p>
-<article><h1>Prefeitos de MS em {ANO}: quem são e quanto ganham</h1>
-<p>Prefeito e vice eleitos em 2024 nas {len(linhas)} cidades de Mato Grosso do Sul, segundo o TSE (em cidades com eleição suplementar, vale a
-mais recente). O salário bruto mensal aparece quando a folha publicada pela prefeitura traz o prefeito ({com} cidades); o mês é o da folha mais
-recente. É o resultado da eleição, não necessariamente quem está no cargo hoje.</p>
-<h2 id="primeiro-escalao">Primeiro escalão das prefeituras</h2>
-<p>Prefeito, vice e secretários na folha de cada prefeitura, no mesmo padrão do Governo de MS: na tabela abaixo, o link <b>Primeiro escalão</b> de cada cidade abre direto esse bloco na página da prefeitura. Onde a folha não separa, consta não verificado com o motivo.</p>
+        {"@type": "CollectionPage", "name": "Primeiro escalão das prefeituras de MS", "url": SITE + url},
+        breadcrumb("Primeiro escalão prefeituras", url)]}
+    html = cabecalho(f"Primeiro escalão das prefeituras de MS em {ANO}: secretários e salários | Cofre Aberto MS",
+                     f"Os secretários titulares das prefeituras de Mato Grosso do Sul na folha mais recente de cada uma "
+                     f"({total} cargos em {com} cidades; {len(faltam)} não verificadas, com o motivo).",
+                     url, None, jsonld, tipo="website").replace("</style>", CSS_EXTRA + CSS + "</style>", 1) + f"""
+<p class="breadcrumb"><a href="/">Início</a> / Primeiro escalão prefeituras</p>
+<article><h1>Primeiro escalão das prefeituras: secretários</h1>
+<p>Só secretários titulares, na folha mais recente publicada por cada prefeitura. Em Campo Grande, os 17 cargos AGP-1
+(secretários, diretores-presidentes e procuradora-geral). Prefeito e vice não se repetem aqui: ficam em
+<a href="/prefeitura-municipal/">Prefeituras MS</a>, com todos os dados de cada cidade.</p>
+<p><b>{total} cargos identificados</b> em {com} das {len(tse)} cidades. Nas {len(faltam)} restantes
+({e(", ".join(faltam))}), o primeiro escalão fica <b>não verificado</b>, com o motivo na tabela. Onde a folha só
+publica o líquido, o bruto consta não verificado e o líquido aparece como publicado.</p>
 {BUSCA}
-<div class='tabela-wrap'><table class='lst'><thead><tr><th>Cidade</th><th>Prefeito(a)</th><th>Partido</th><th>Vice</th><th class='num'>Salário bruto mensal</th><th>Páginas</th></tr></thead>
+<div class='tabela-wrap'><table class='lst'><thead><tr><th>Cidade</th><th>Secretário(a)</th><th>Cargo / pasta</th><th class='num'>Bruto mensal</th></tr></thead>
 <tbody>{''.join(linhas)}</tbody></table></div>
-<p class="aviso">Fontes: TSE (resultado da eleição de 2024) e folha de pagamento do portal de transparência de cada prefeitura. Veja também os
-<a href="/vereadores/">vereadores de MS</a>.</p></article>""" + RODAPE
-    return url, html, len(linhas)
+<p class="aviso">Fonte: folha de pagamento do portal de transparência de cada prefeitura (Campo Grande: consulta
+oficial SIG). Veja também <a href="/prefeitura-municipal/">todos os dados de cada prefeitura</a>.</p></article>""" + RODAPE
+    return url, html, total
 
 
 def vereadores():
@@ -148,7 +183,7 @@ A Câmara de Campo Grande tem <a href="/vereadores-campo-grande.html">página pr
 <div class='tabela-wrap'><table class='lst'><thead><tr><th>Câmara</th><th class='num'>Vagas</th><th>Eleitos em 2024 (TSE)</th><th class='num'>Subsídio mensal</th></tr></thead>
 <tbody>{''.join(linhas)}</tbody></table></div>
 <p class="aviso">Fontes: TSE (resultado da eleição de 2024) e folha de pagamento do portal de transparência de cada câmara. Veja também os
-<a href="/prefeitos/">prefeitos de MS</a>.</p></article>""" + RODAPE
+<a href="/prefeitura-municipal/">prefeituras de MS</a>.</p></article>""" + RODAPE
     return url, html, len(linhas)
 
 
@@ -198,7 +233,7 @@ def individuais():
                  "básica oficial.</p>")
         quanto = ROOT / "perguntas" / f"quanto-ganha-o-prefeito-de-{sl}" / "index.html"
         corpo = f"""
-<p class="breadcrumb"><a href="/">Início</a> / <a href="/prefeitos/">Prefeitos de MS</a> / {e(cidade)}</p>
+<p class="breadcrumb"><a href="/">Início</a> / <a href="/prefeitura-municipal/">Prefeituras de MS</a> / {e(cidade)}</p>
 <article><h1>{e(nome)}, prefeito(a) de {e(cidade)} (MS)</h1>
 <p><b>{e(titulo(p.get('nome')))}</b> ({e(p.get('partido') or 'partido não verificado')}) foi eleito(a) prefeito(a) de
 <a href="/municipio/{sl}/">{e(cidade)}</a> na eleição de 2024, segundo o TSE. Vice: {e(titulo(v.get('urna') or v.get('nome')))}
@@ -209,7 +244,7 @@ def individuais():
 <p>Veja também: <a href="{pag_pref}">Prefeitura de {e(cidade)}</a> ·
 <a href="{pag_cam}">Câmara de {e(cidade)}</a> ·
 <a href="/municipio/{sl}/">Município de {e(cidade)}</a>{f" · <a href='/perguntas/quanto-ganha-o-prefeito-de-{sl}/'>Quanto ganha o prefeito de {e(cidade)}</a>" if quanto.exists() else ""} ·
-<a href="/prefeitos/">Todos os prefeitos de MS</a></p>
+<a href="/prefeitura-municipal/">Todas as prefeituras de MS</a></p>
 <p class="aviso">Fontes: TSE (eleição de 2024) e portal de transparência da prefeitura. Valor que a fonte não
 publica fica como não verificado, com o motivo.</p></article>"""
         _pagina_agente(f"/prefeito/{sl}/",
@@ -274,7 +309,7 @@ publica fica como não verificado, com o motivo.</p></article>"""
 
 def main():
     individuais()
-    for f in (prefeitos, vereadores):
+    for f in (prefeitos, primeiro_escalao, vereadores):
         url, html, n = f()
         arq = ROOT / url.strip("/") / "index.html"
         arq.parent.mkdir(exist_ok=True)
