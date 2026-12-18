@@ -10,7 +10,7 @@ decide publicar, pedir LAI ou descartar.
 Pontuação (config "pontuacao"): pontos = peso × força × 6, somados por caso e limitados a 100; alto ≥ 60, médio ≥ 30.
 Força 1 = confirmado; 0,5 = não confirmado (ex.: sócio só por nome) ou parcial.
 
-Uso: pf_motor.py --receita BASE.sqlite --fila DIR_DA_FILA [--tse DIR_TSE]
+Uso: pf_motor.py --receita BASE.sqlite --fila DIR_DA_FILA [--tse DIR_TSE] [--pncp DIR_PNCP]
 """
 import hashlib, json, re, sqlite3, statistics, sys, unicodedata
 from collections import defaultdict
@@ -51,6 +51,20 @@ def brl(v):
 
 
 # ---------------- carga ----------------
+def ibge_slug():
+    """Código IBGE → nome curto da cidade (o mesmo dos arquivos dados/prefeituras/<slug>.json)."""
+    m = {}
+    for pasta in ("prefeituras", "camaras"):
+        for f in (DADOS / pasta).glob("*.json"):
+            try:
+                i = str(json.loads(f.read_text(encoding="utf-8")).get("ibge") or "")
+            except ValueError:
+                continue
+            if i:
+                m[i] = f.stem
+    return m
+
+
 def pagamentos():
     """Empenhos/pagamentos com CNPJ das prefeituras e câmaras do interior e de CG."""
     out = []
@@ -160,7 +174,12 @@ def rodar(rec, tse_dir=None):
         f_portal = {"nome": f"Portal de transparência — {orgao}", "url": a["portal"]}
         f_receita = {"nome": f"Receita Federal — dados abertos do CNPJ ({rec.mes})", "url": LINK_RECEITA}
 
-        # POL-01 sócio agente político / POL-03 doador
+        # POL-01 sócio agente político / POL-03 doador. Em associação, fundação ou cooperativa (natureza 3xx e 2143)
+        # o "sócio" da Receita é dirigente, sem participação no lucro: o sinal vale metade e o texto diz isso.
+        nat = (emp["natureza"] if emp else "") or ""
+        sem_fins = nat.startswith("3") or nat == "2143"
+        fator_nat = 0.5 if sem_fins else 1.0
+        nota_nat = f" (dirigente de {rec.cod['natureza'].get(nat, 'entidade sem fins lucrativos').lower()}, não sócio com lucro)" if sem_fins else ""
         for s in soc:
             for k in filter(None, (s["tse"] or "").split("|")):
                 if k.startswith("eleito2024:"):
@@ -170,9 +189,9 @@ def rodar(rec, tse_dir=None):
                     if not e:
                         continue
                     mesma = norm(e["cidade"]) == norm(a["cidade"])
-                    forca = (1.0 if conf == "cpf" else 0.5) * (1.0 if mesma else 0.6)
+                    forca = (1.0 if conf == "cpf" else 0.5) * (1.0 if mesma else 0.6) * fator_nat
                     S.add(chave, base, "POL-01", forca,
-                          f"Sócio da empresa ({s['nome'].title()}) é {e['cargo'].lower()} eleito(a) em 2024 em {e['cidade']}"
+                          f"Sócio da empresa ({s['nome'].title()}){nota_nat} é {e['cargo'].lower()} eleito(a) em 2024 em {e['cidade']}"
                           + ("" if mesma else f" — a empresa recebe de {orgao}")
                           + ("" if conf == "cpf" else " — NÃO confirmado por CPF (nome igual e faixa etária compatível; conferir homônimo)"),
                           {"socio": s["nome"].title(), "qualificacao": rec.cod["qualificacao"].get(s["qualificacao"], s["qualificacao"]),
@@ -192,8 +211,8 @@ def rodar(rec, tse_dir=None):
                     e = eleitos.get(eid)
                     if not e or norm(e["cidade"]) != norm(a["cidade"]):
                         continue
-                    S.add(chave, base, "POL-03", 1.0,
-                          f"Sócio da empresa ({s['nome'].title()}) doou à campanha de 2024 de {e['urna']} ({e['cargo'].lower()} eleito(a) em {e['cidade']}); a empresa recebe de {orgao}",
+                    S.add(chave, base, "POL-03", fator_nat,
+                          f"Sócio da empresa ({s['nome'].title()}){nota_nat} doou à campanha de 2024 de {e['urna']} ({e['cargo'].lower()} eleito(a) em {e['cidade']}); a empresa recebe de {orgao}",
                           {"socio": s["nome"].title(), "eleito": {x: e[x] for x in ("nome", "urna", "cargo", "cidade", "partido")},
                            "confirmacao": "nome + 6 dígitos do CPF (em memória)", "pagoPeloOrgao": round(a["pago"], 2)},
                           [f_receita, {"nome": "TSE — prestação de contas 2024 (receitas)", "url": LINK_TSE}, f_portal])
@@ -203,7 +222,7 @@ def rodar(rec, tse_dir=None):
         if mat and mat["situacao"] and mat["situacao"] != "02":
             ds = _d(mat["dataSituacao"])
             depois = [p for p in a["itens"] if ds and _d(p["data"]) and _d(p["data"]) > ds]
-            if depois:
+            if depois and sum(p["pago"] for p in depois) >= 5000:
                 S.add(chave, base, "EMP-02", 1.0,
                       f"Empresa {SITUACAO.get(mat['situacao'], mat['situacao'])} na Receita desde {ds.strftime('%d/%m/%Y')} e recebeu {brl(sum(p['pago'] for p in depois))} depois disso",
                       {"situacao": SITUACAO.get(mat["situacao"], mat["situacao"]), "desde": ds.isoformat(),
@@ -260,6 +279,9 @@ def rodar(rec, tse_dir=None):
     tel_freq = defaultdict(int)
     for r in rec.db.execute("SELECT ddd1, tel1, COUNT(DISTINCT basico) n FROM estab WHERE tel1<>'' AND uf='MS' GROUP BY ddd1, tel1 HAVING n>1"):
         tel_freq[(r["ddd1"], r["tel1"])] = r["n"]
+    email_freq = defaultdict(int)
+    for r in rec.db.execute("SELECT lower(trim(email)) e, COUNT(DISTINCT basico) n FROM estab WHERE email LIKE '%@%' AND uf='MS' GROUP BY e HAVING n>1"):
+        email_freq[r["e"]] = r["n"]
     for (ente, slug), lst in por_ente.items():
         grupos = defaultdict(set)
         info = {}
@@ -279,19 +301,23 @@ def rodar(rec, tse_dir=None):
             if len(raizes) < 2:
                 continue
             trilha = "EMP-07" if tipo == "endereço" else "EMP-08"
-            muitos = tipo == "telefone" and tel_freq.get(tuple(valor.strip("(").split(") ")), 0) > 5
+            muitos = (tipo == "telefone" and tel_freq.get(tuple(valor.strip("(").split(") ")), 0) > 5) or \
+                     (tipo == "e-mail" and email_freq.get(valor, 0) > 5)
             nomes = [info[r][0]["fornecedor"] or r for r in sorted(raizes)]
             for r in raizes:
                 a, m = info[r]
+                e_r = rec.empresa(r)
+                nat_r = (e_r["natureza"] if e_r else "") or ""
+                fator_r = 0.5 if (nat_r.startswith("3") or nat_r == "2143") else 1.0  # associação/fundação: sede partilhada é comum
                 orgao = f"{'Prefeitura' if ente == 'prefeitura' else 'Câmara'} de {a['cidade']}"
                 base = {"tipo": "fornecedor×órgão", "ente": ente, "slug": slug, "cidade": a["cidade"], "orgao": orgao,
                         "cnpj": a["cnpj"], "raiz": r, "empresa": (rec.empresa(r) or {"razao": a["fornecedor"]})["razao"],
                         "pago": round(a["pago"], 2), "empenhos": a["n"], "portal": a["portal"],
                         "primeiro": min(a["datas"]).isoformat() if a["datas"] else None,
                         "ultimo": max(a["datas"]).isoformat() if a["datas"] else None}
-                S.add(f"{ente}|{slug}|{r}", base, trilha, 0.3 if muitos else 1.0,
+                S.add(f"{ente}|{slug}|{r}", base, trilha, (0.3 if muitos else 1.0) * fator_r,
                       f"Mesmo {tipo} de outro(s) {len(raizes) - 1} fornecedor(es) de {orgao}: " + ", ".join(n for n in nomes if n != (a['fornecedor'] or r))[:300]
-                      + (" — telefone usado por mais de 5 empresas em MS (provável escritório de contabilidade)" if muitos else ""),
+                      + (f" — {tipo} usado por mais de 5 empresas em MS (provável escritório de contabilidade)" if muitos else ""),
                       {"tipo": tipo, "valor": valor if tipo != "endereço" else "(endereço no cadastro da Receita)",
                        "empresas": sorted(raizes)}, [{"nome": f"Receita Federal — dados abertos do CNPJ ({rec.mes})", "url": LINK_RECEITA},
                                                       {"nome": f"Portal de transparência — {orgao}", "url": a["portal"]}])
@@ -302,7 +328,9 @@ def rodar(rec, tse_dir=None):
         pn = json.loads((DADOS / "pncp_entes.json").read_text(encoding="utf-8")).get("municipios") or {}
     except (OSError, ValueError):
         pn = {}
-    for slug, m in pn.items():
+    i2s = ibge_slug()
+    for ibge, m in pn.items():
+        slug = i2s.get(str(ibge), str(ibge))
         for ente in ("prefeitura", "camara"):
             grupos = defaultdict(list)
             for c in ((m.get(ente) or {}).get("contratos") or []):
@@ -393,10 +421,131 @@ def rodar(rec, tse_dir=None):
     return S, stats
 
 
+def _jsonl(p):
+    p = Path(p)
+    return [json.loads(l) for l in p.read_text(encoding="utf-8").splitlines() if l.strip()] if p.exists() else []
+
+
+def rodar_pncp(S, stats, rec, pncp_dir):
+    """Trilhas com as compras do PNCP (scripts/pf_pncp_compras.py): LIC-02, LIC-05, LIC-08, PRE-01, PRE-03."""
+    i2s = ibge_slug()
+    compras = {}
+    for c in _jsonl(Path(pncp_dir) / "compras.jsonl"):
+        c["_slug"] = i2s.get(str(c.get("_slug")), c.get("_slug"))  # o PNCP guarda a cidade pelo código IBGE
+        compras[c["numeroControlePNCP"]] = c
+    itens = {r["numeroControlePNCP"]: r for r in _jsonl(Path(pncp_dir) / "itens.jsonl")}
+    if not compras:
+        stats["PNCP (sem compras coletadas)"] = 0
+        return
+
+    def url_compra(c):
+        return f"https://pncp.gov.br/app/editais/{c['_orgao']}/{c['anoCompra']}/{c['sequencialCompra']}"
+
+    def base_forn(c, cnpj, nome, valor):
+        orgao = f"{'Prefeitura' if c['_ente'] == 'prefeitura' else 'Câmara'} de {c['_cidade']}"
+        emp = rec.empresa(cnpj[:8])
+        return orgao, {"tipo": "fornecedor×órgão", "ente": c["_ente"], "slug": c["_slug"], "cidade": c["_cidade"], "orgao": orgao,
+                       "cnpj": cnpj, "raiz": cnpj[:8], "empresa": (emp["razao"] if emp else nome), "pago": round(valor or 0, 2),
+                       "empenhos": None, "portal": url_compra(c), "primeiro": None, "ultimo": None}
+
+    # PRE-03 pelo amparo legal: dispensa por emergência (Lei 14.133, art. 75, VIII), 2+ com o mesmo objeto/órgão
+    emerg = defaultdict(list)
+    for c in compras.values():
+        al = json.dumps(c.get("amparoLegal") or {}, ensure_ascii=False)
+        if c.get("modalidadeId") == 8 and re.search(r"75, VIII|emerg", al, re.I):
+            emerg[(c["_ente"], c["_slug"])].append(c)
+    for (ente, slug), cs in emerg.items():
+        if len(cs) >= 3:
+            c0 = cs[0]
+            orgao = f"{'Prefeitura' if ente == 'prefeitura' else 'Câmara'} de {c0['_cidade']}"
+            S.add(f"orgao|{ente}|{slug}", {"tipo": "órgão", "ente": ente, "slug": slug, "cidade": c0["_cidade"], "orgao": orgao,
+                                           "pago": round(sum(c.get("valorTotalHomologado") or c.get("valorTotalEstimado") or 0 for c in cs), 2),
+                                           "portal": url_compra(c0)},
+                  "PRE-03", 1.0 if len(cs) >= 6 else 0.6,
+                  f"{len(cs)} dispensas por emergência (art. 75, VIII da Lei 14.133) publicadas no PNCP desde 2025",
+                  {"compras": [{"numero": c["numeroControlePNCP"], "objeto": (c.get("objetoCompra") or "")[:140],
+                                "valor": c.get("valorTotalHomologado") or c.get("valorTotalEstimado"), "publicacao": c.get("dataPublicacaoPncp"),
+                                "link": url_compra(c)} for c in cs[:20]]},
+                  [{"nome": f"PNCP — contratações de {orgao}", "url": url_compra(c0)}])
+            stats["PRE-03"] += 1
+
+    # vencedores por item (só PJ)
+    precos = defaultdict(list)   # (descrição normalizada, unidade) -> [(preço, compra, item, cnpj)]
+    venc_por_obj = defaultdict(lambda: defaultdict(set))
+    for nc, r in itens.items():
+        c = compras.get(nc)
+        if not c:
+            continue
+        for it in r.get("itens") or []:
+            for v in it.get("resultados") or []:
+                cnpj = re.sub(r"\D", "", v.get("niFornecedor") or "")
+                if len(cnpj) != 14:
+                    continue
+                # LIC-02 desconto mínimo em item competitivo de valor relevante
+                desc = v.get("percentualDesconto")
+                total = v.get("valorTotalHomologado") or 0
+                if isinstance(desc, (int, float)) and 0 <= desc < 0.02 and total >= 50000:
+                    orgao, b = base_forn(c, cnpj, v.get("nomeRazaoSocialFornecedor"), total)
+                    S.add(f"{c['_ente']}|{c['_slug']}|{cnpj[:8]}", b, "LIC-02", 0.6,
+                          f"Item '{(it.get('descricao') or '')[:80]}' homologado com desconto de {desc:.1%} sobre o estimado ({brl(total)})",
+                          {"compra": nc, "item": it.get("numeroItem"), "estimadoUnit": it.get("valorUnitarioEstimado"),
+                           "homologadoUnit": v.get("valorUnitarioHomologado"), "desconto": desc}, [{"nome": "PNCP — resultado do item", "url": url_compra(c)}])
+                    stats["LIC-02"] += 1
+                # LIC-05 subcontratação declarada
+                if v.get("indicadorSubcontratacao") and total >= 50000:
+                    orgao, b = base_forn(c, cnpj, v.get("nomeRazaoSocialFornecedor"), total)
+                    S.add(f"{c['_ente']}|{c['_slug']}|{cnpj[:8]}", b, "LIC-05", 0.3,
+                          f"Vencedor declarou subcontratação no item '{(it.get('descricao') or '')[:80]}' ({brl(total)}) — conferir quem foi subcontratado",
+                          {"compra": nc, "item": it.get("numeroItem")}, [{"nome": "PNCP — resultado do item", "url": url_compra(c)}])
+                    stats["LIC-05"] += 1
+                pu = v.get("valorUnitarioHomologado")
+                if isinstance(pu, (int, float)) and pu > 0 and it.get("descricao"):
+                    chave = (norm(it["descricao"])[:120], norm(it.get("unidadeMedida") or ""))
+                    precos[chave].append((pu, c, it, cnpj, v))
+            obj = norm(c.get("objetoCompra") or "")[:90]
+            for it in r.get("itens") or []:
+                for v in it.get("resultados") or []:
+                    cnpj = re.sub(r"\D", "", v.get("niFornecedor") or "")
+                    if len(cnpj) == 14 and obj:
+                        venc_por_obj[(obj, cnpj[:8])][c["_slug"]].add(nc)
+
+    # PRE-01 sobrepreço: preço unitário ≥ 1,5 × mediana do mesmo item/unidade em 5+ compras de MS
+    for (desc, un), lst in precos.items():
+        if len({x[1]["numeroControlePNCP"] for x in lst}) < 5:
+            continue
+        med = statistics.median(x[0] for x in lst)
+        for pu, c, it, cnpj, v in lst:
+            qtd = v.get("quantidadeHomologada") or it.get("quantidade") or 0
+            excesso = (pu - med) * (qtd or 0)
+            if pu >= 1.5 * med and excesso >= 5000:
+                orgao, b = base_forn(c, cnpj, v.get("nomeRazaoSocialFornecedor"), v.get("valorTotalHomologado"))
+                S.add(f"{c['_ente']}|{c['_slug']}|{cnpj[:8]}", b, "PRE-01", 1.0 if pu >= 2 * med else 0.6,
+                      f"'{(it.get('descricao') or '')[:80]}' a {brl(pu)} por {it.get('unidadeMedida') or 'unidade'}, {pu / med:.1f} vezes a mediana de {len(lst)} compras de MS no PNCP ({brl(med)}); diferença estimada {brl(excesso)}",
+                      {"compra": c["numeroControlePNCP"], "item": it.get("numeroItem"), "precoUnitario": pu, "medianaMS": round(med, 2),
+                       "comprasComparadas": len(lst), "quantidade": qtd}, [{"nome": "PNCP — resultado do item", "url": url_compra(c)}])
+                stats["PRE-01"] += 1
+
+    # LIC-08 licitação de prateleira: mesmo objeto (texto) e mesmo vencedor em 3+ cidades
+    for (obj, raiz), cidades in venc_por_obj.items():
+        if len(cidades) >= 3:
+            for slug, ncs in cidades.items():
+                c = compras[next(iter(ncs))]
+                orgao, b = base_forn(c, raiz + "000100", "", 0)
+                b["cnpj"] = None
+                S.add(f"{c['_ente']}|{slug}|{raiz}", b, "LIC-08", 0.6,
+                      f"O mesmo objeto ('{obj[:80].title()}') foi vencido pela mesma empresa em {len(cidades)} cidades de MS",
+                      {"cidades": sorted(cidades), "compras": sorted(ncs)}, [{"nome": "PNCP — contratação", "url": url_compra(c)}])
+                stats["LIC-08"] += 1
+
+
 def pontuar(S):
     casos = []
     for chave, c in S.casos.items():
-        pts = min(100, round(sum(s["pontos"] for s in c["sinais"])))
+        # cada trilha conta uma vez por caso (o sinal mais forte dela); as outras ocorrências ficam como prova
+        por_trilha = {}
+        for s in c["sinais"]:
+            por_trilha[s["trilha"]] = max(por_trilha.get(s["trilha"], 0), s["pontos"])
+        pts = min(100, round(sum(por_trilha.values())))
         nivel = "alto" if pts >= CFG["pontuacao"]["niveis"]["alto"] else "medio" if pts >= CFG["pontuacao"]["niveis"]["medio"] else "baixo"
         cid = hashlib.sha1(chave.encode()).hexdigest()[:10]
         casos.append({"id": cid, "chave": chave, "pontuacao": pts, "nivel": nivel, **c,
@@ -425,6 +574,8 @@ def main(a):
     fila = Path(a[a.index("--fila") + 1])
     tse = a[a.index("--tse") + 1] if "--tse" in a else ""
     S, stats = rodar(rec, tse)
+    if "--pncp" in a:
+        rodar_pncp(S, stats, rec, a[a.index("--pncp") + 1])
     casos = pontuar(S)
     (fila / "dossies").mkdir(parents=True, exist_ok=True)
     for c in casos:
