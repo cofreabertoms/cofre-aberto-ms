@@ -1,5 +1,5 @@
 {
- "versao": "2026-12-18b",
+ "versao": "2026-12-18c",
  "titulo": "Pente-fino — trilhas de detecção",
  "principios": [
   "Aponta onde olhar, nunca acusa: cada achado é um sinal de atenção, nunca 'fraude'.",
@@ -752,6 +752,144 @@
    "falsosPositivosConhecidos": [
     "licença médica"
    ]
+  },
+  {
+   "codigo": "EMP-09",
+   "grupo": "empresa",
+   "nome": "Quadro de funcionários incompatível com o contrato",
+   "status": "planejada",
+   "ambito": "MS: Estado, 79 prefeituras, 79 câmaras, ALEMS e parlamentares de MS",
+   "fontes": [
+    "número de empregados por CNPJ (RAIS/eSocial)"
+   ],
+   "calculo": "empresa com nenhum ou quase nenhum empregado vencendo contrato de serviço de alto valor (TCU, Acórdãos 2668/2022-2ªC e 993/2022-P)",
+   "peso": 5,
+   "falsosPositivosConhecidos": [
+    "serviço terceirizado por subcontratação permitida"
+   ],
+   "origem": "referência: Alice/CGU (manual 2025)",
+   "situacaoAtual": "bloqueada: o número de empregados por CNPJ não é público"
+  },
+  {
+   "codigo": "LIC-09",
+   "grupo": "licitacao",
+   "nome": "Edital exige certidão de quitação",
+   "status": "planejada",
+   "ambito": "MS: Estado, 79 prefeituras, 79 câmaras, ALEMS e parlamentares de MS",
+   "fontes": [
+    "PNCP — editais (PDF) e contratações"
+   ],
+   "calculo": "texto do edital pede certidão de quitação ou negativa de quitação, exigência fora da Lei 14.133",
+   "peso": 3,
+   "falsosPositivosConhecidos": [
+    "exigência citada só como exemplo ou revogada no próprio edital"
+   ],
+   "origem": "referência: Alice/CGU (manual 2025)"
+  },
+  {
+   "codigo": "LIC-10",
+   "grupo": "licitacao",
+   "nome": "Contrato de TI por homem-hora ou disponibilidade",
+   "status": "planejada",
+   "ambito": "MS: Estado, 79 prefeituras, 79 câmaras, ALEMS e parlamentares de MS",
+   "fontes": [
+    "PNCP — editais (PDF) e contratações"
+   ],
+   "calculo": "edital ou termo de referência de suporte/sistemas com pagamento por hora trabalhada ou por disponibilidade, sem entrega mensurável (IN SGD/ME 94/2022 como referência de boa prática)",
+   "peso": 4,
+   "falsosPositivosConhecidos": [
+    "contratação de horas para treinamento com produto definido"
+   ],
+   "origem": "referência: Alice/CGU (manual 2025); prioridade: câmaras"
+  },
+  {
+   "codigo": "COT-01",
+   "grupo": "cota",
+   "nome": "Refeição acima do padrão",
+   "status": "planejada",
+   "ambito": "MS: Estado, 79 prefeituras, 79 câmaras, ALEMS e parlamentares de MS",
+   "fontes": [
+    "CEAP (Câmara e Senado), verba da ALEMS e verba indenizatória da Câmara de CG"
+   ],
+   "calculo": "valor por refeição muito acima do padrão do mesmo parlamentar e dos colegas (desvio robusto)",
+   "peso": 3,
+   "falsosPositivosConhecidos": [
+    "refeição de comitiva paga numa nota só"
+   ],
+   "origem": "adaptado da Rosie/Serenata de Amor (MIT) — aguarda o dono"
+  },
+  {
+   "codigo": "COT-02",
+   "grupo": "cota",
+   "nome": "Acima do limite mensal da subcota ou verba",
+   "status": "planejada",
+   "ambito": "MS: Estado, 79 prefeituras, 79 câmaras, ALEMS e parlamentares de MS",
+   "fontes": [
+    "CEAP (Câmara e Senado), verba da ALEMS e verba indenizatória da Câmara de CG"
+   ],
+   "calculo": "soma do mês por subcota/rubrica acima do limite do ato da casa",
+   "peso": 4,
+   "falsosPositivosConhecidos": [
+    "ressarcimento de meses anteriores lançado no mês"
+   ],
+   "origem": "adaptado da Rosie/Serenata de Amor (MIT) — aguarda o dono"
+  },
+  {
+   "codigo": "COT-03",
+   "grupo": "cota",
+   "nome": "Deslocamento impossível no mesmo dia",
+   "status": "planejada",
+   "ambito": "MS: Estado, 79 prefeituras, 79 câmaras, ALEMS e parlamentares de MS",
+   "fontes": [
+    "CEAP (Câmara e Senado), verba da ALEMS e verba indenizatória da Câmara de CG",
+    "Receita Federal — dados abertos do CNPJ (mensal)"
+   ],
+   "calculo": "notas do mesmo dia em cidades cuja distância não cabe no dia (cidade do fornecedor pela Receita)",
+   "peso": 4,
+   "falsosPositivosConhecidos": [
+    "compra online com fornecedor de outra cidade"
+   ],
+   "origem": "adaptado da Rosie/Serenata de Amor (MIT) — aguarda o dono"
+  },
+  {
+   "codigo": "COT-04",
+   "grupo": "cota",
+   "nome": "Nota emitida por CNPJ de campanha eleitoral",
+   "status": "planejada",
+   "ambito": "MS: Estado, 79 prefeituras, 79 câmaras, ALEMS e parlamentares de MS",
+   "fontes": [
+    "CEAP (Câmara e Senado), verba da ALEMS e verba indenizatória da Câmara de CG",
+    "Receita Federal — dados abertos do CNPJ (mensal)"
+   ],
+   "calculo": "fornecedor com natureza jurídica 'candidato a cargo político eletivo'",
+   "peso": 6,
+   "falsosPositivosConhecidos": [
+    "erro de digitação do CNPJ"
+   ],
+   "origem": "adaptado da Rosie/Serenata de Amor (MIT) — aguarda o dono"
+  },
+  {
+   "codigo": "COT-05",
+   "grupo": "cota",
+   "nome": "CNPJ/CPF inválido ou empresa irregular na data da nota",
+   "status": "planejada",
+   "ambito": "MS: Estado, 79 prefeituras, 79 câmaras, ALEMS e parlamentares de MS",
+   "fontes": [
+    "CEAP (Câmara e Senado), verba da ALEMS e verba indenizatória da Câmara de CG",
+    "Receita Federal — dados abertos do CNPJ (mensal)"
+   ],
+   "calculo": "dígito verificador inválido ou situação cadastral não ativa na data da nota",
+   "peso": 4,
+   "falsosPositivosConhecidos": [
+    "nota de pessoa física sem documento informado"
+   ],
+   "origem": "adaptado da Rosie/Serenata de Amor (MIT) — aguarda o dono"
   }
- ]
+ ],
+ "creditos": [
+  "CGU — Alice: Manual prático (SFC, 2025) e artigos dos Cadernos Técnicos da CGU (ideias de trilha, sem código)",
+  "TCU — Acórdãos 2093/2021-Plenário, 2668/2022-2ª Câmara e 993/2022-Plenário",
+  "Operação Serenata de Amor / Rosie — Open Knowledge Brasil e Data Science Brigade, licença MIT (regras da cota parlamentar)"
+ ],
+ "referencia": "docs/pente-fino/trilhas-referencia.md"
 }
