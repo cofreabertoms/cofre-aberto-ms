@@ -40,7 +40,12 @@ def get(url, tent=3):
             if e.code in (204, 404):
                 return None
             if e.code in (429, 500, 502, 503, 504) and t < tent - 1:
-                time.sleep(3 * (t + 1))
+                espera = 15 * (t + 1) ** 2
+                try:
+                    espera = max(espera, min(90, int(e.headers.get("Retry-After") or 0)))
+                except (TypeError, ValueError):
+                    pass
+                time.sleep(espera)
                 continue
             raise
         except (OSError, ValueError):
@@ -213,6 +218,7 @@ def main(a):
         return 1
     if a[0] == "compras":
         compras(a[a.index("--desde") + 1] if "--desde" in a else "20250101",
+                threads=int(a[a.index("--threads") + 1]) if "--threads" in a else 4,
                 minutos=float(a[a.index("--minutos") + 1]) if "--minutos" in a else 15)
     elif a[0] == "itens":
         itens(int(a[a.index("--max") + 1]) if "--max" in a else 800,

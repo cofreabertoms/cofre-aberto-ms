@@ -773,6 +773,16 @@ def dossie(c):
     return "\n".join(L)
 
 
+def incompleto_env(valor):
+    """PF_INCOMPLETO vem como 'receita:success,sancoes:failure': só entra quem não passou."""
+    out = []
+    for x in (valor or "").split(","):
+        nome, _, resultado = x.partition(":")
+        if nome and resultado not in ("success", "skipped"):
+            out.append(nome)
+    return out
+
+
 def main(a):
     rec = Receita(a[a.index("--receita") + 1])
     fila = Path(a[a.index("--fila") + 1])
@@ -800,7 +810,7 @@ def main(a):
                 cobertura[nome] = json.loads(caminho.read_text(encoding="utf-8"))
             except ValueError:
                 cobertura[nome] = {"incompleto": True, "motivo": "status ilegível"}
-    incompleto = [x for x in os.environ.get("PF_INCOMPLETO", "").split(",") if x]
+    incompleto = incompleto_env(os.environ.get("PF_INCOMPLETO", ""))
     for nome, st in cobertura.items():
         inc = st.get("incompleto")
         if isinstance(inc, list):
