@@ -9,10 +9,10 @@ sessão (PDF, em /arquivos) — ela é registrada aqui (link) para a leitura das
 Fonte: https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao e /api/pncp/v1/orgaos/{cnpj}/compras/...
 Cache incremental (retoma de onde parou): DIR/compras.jsonl, DIR/itens.jsonl (um registro por compra).
 
-Uso: pf_pncp_compras.py compras [--desde AAAAMMDD]   |   pf_pncp_compras.py itens [--max N] [--threads 4]
+Uso: pf_pncp_compras.py compras [--desde AAAAMMDD] [--minutos 20] | itens [--max N] [--threads 12] [--minutos 30]
 """
 import json, os, re, sys, threading, time, urllib.error, urllib.parse, urllib.request
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, as_completed, TimeoutError as FuturoTimeout
 from datetime import date
 from pathlib import Path
 
@@ -28,10 +28,10 @@ COMPETITIVAS = {4, 5, 6, 7}
 _lock = threading.Lock()
 
 
-def get(url, tent=5):
+def get(url, tent=3):
     for t in range(tent):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "cofre-aberto-ms (dados abertos)"}), timeout=90) as r:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "cofre-aberto-ms (dados abertos)"}), timeout=45) as r:
                 if r.status == 204:
                     return None
                 b = r.read()
@@ -40,12 +40,12 @@ def get(url, tent=5):
             if e.code in (204, 404):
                 return None
             if e.code in (429, 500, 502, 503, 504) and t < tent - 1:
-                time.sleep(5 * (t + 1))
+                time.sleep(3 * (t + 1))
                 continue
             raise
         except (OSError, ValueError):
             if t < tent - 1:
-                time.sleep(5 * (t + 1))
+                time.sleep(3 * (t + 1))
                 continue
             raise
 
@@ -74,7 +74,7 @@ def _janelas(desde, ate):
         yield (desde if ano == a else f"{ano}0101"), (ate if ano == b else f"{ano}1231")
 
 
-def compras(desde="20250101", threads=8):
+def compras(desde="20250101", threads=12, minutos=20):
     DIR.mkdir(parents=True, exist_ok=True)
     feitos = {(r["_orgao"], r["_modalidade"]) for r in _jsonl("compras_feitos.jsonl")}
     hoje = datas_cg.hoje().strftime("%Y%m%d")
@@ -112,8 +112,15 @@ def compras(desde="20250101", threads=8):
             with open(DIR / "compras_feitos.jsonl", "a", encoding="utf-8") as ff:
                 ff.write(json.dumps({"_orgao": cnpj, "_modalidade": mod}) + "\n")
             n_novas[0] += len(regs)
-    with ThreadPoolExecutor(threads) as ex:
-        list(ex.map(uma, tarefas))
+    ex = ThreadPoolExecutor(threads)
+    futuros = [ex.submit(uma, t) for t in tarefas]
+    try:
+        for _ in as_completed(futuros, timeout=minutos * 60):
+            pass
+    except FuturoTimeout:
+        print(f"⚠️ compras do PNCP: prazo de {minutos} min atingido — segue com o que foi lido")
+    finally:
+        ex.shutdown(wait=False, cancel_futures=True)
     print(f"✅ compras do PNCP: {n_novas[0]} novas; total no cache {len(_jsonl('compras.jsonl'))}")
 
 
@@ -146,7 +153,7 @@ def _itens_da_compra(c):
     return {"numeroControlePNCP": c["numeroControlePNCP"], "itens": out, "atas": atas}
 
 
-def itens(maximo=None, threads=4):
+def itens(maximo=None, threads=12, minutos=30):
     feitos = {r["numeroControlePNCP"] for r in _jsonl("itens.jsonl")}
     alvo = [c for c in _jsonl("compras.jsonl") if c.get("modalidadeId") in COMPETITIVAS and c["numeroControlePNCP"] not in feitos]
     alvo.sort(key=lambda c: -(c.get("valorTotalHomologado") or c.get("valorTotalEstimado") or 0))
@@ -167,8 +174,15 @@ def itens(maximo=None, threads=4):
             n[0] += 1
             if n[0] % 200 == 0:
                 print(f"  {n[0]} compras lidas")
-    with ThreadPoolExecutor(threads) as ex:
-        list(ex.map(um, alvo))
+    ex = ThreadPoolExecutor(threads)
+    futuros = [ex.submit(um, c) for c in alvo]
+    try:
+        for _ in as_completed(futuros, timeout=minutos * 60):
+            pass
+    except FuturoTimeout:
+        print(f"⚠️ itens/vencedores: prazo de {minutos} min atingido — segue com o que foi lido")
+    finally:
+        ex.shutdown(wait=False, cancel_futures=True)
     print(f"✅ itens/vencedores: {n[0]} compras lidas nesta execução")
 
 
@@ -177,9 +191,12 @@ def main(a):
         print(__doc__)
         return 1
     if a[0] == "compras":
-        compras(a[a.index("--desde") + 1] if "--desde" in a else "20250101")
+        compras(a[a.index("--desde") + 1] if "--desde" in a else "20250101",
+                minutos=float(a[a.index("--minutos") + 1]) if "--minutos" in a else 20)
     elif a[0] == "itens":
-        itens(int(a[a.index("--max") + 1]) if "--max" in a else None, int(a[a.index("--threads") + 1]) if "--threads" in a else 4)
+        itens(int(a[a.index("--max") + 1]) if "--max" in a else None,
+              int(a[a.index("--threads") + 1]) if "--threads" in a else 12,
+              float(a[a.index("--minutos") + 1]) if "--minutos" in a else 30)
     return 0
 
 

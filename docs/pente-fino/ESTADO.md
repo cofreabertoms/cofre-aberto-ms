@@ -72,7 +72,7 @@ As regras 4 e 5 já estão no método (`regrasPublicacao`, `fraseObrigatoria`, `
    - Fase 4: estatística por pares, Benford, ano eleitoral.
    - Fase 5: pontuação por órgão, cidade e vereador; decisões do dono em `decisoes/decisoes.json`; taxa de acerto por trilha.
    - Fase 6: renomear "Auditoria" para "Pente-fino", com redirecionamentos, páginas e selo. Qualquer página precisa de prévia em print e da aprovação do dono.
-3. **Execução agendada de 22/12/2026** (`pente-fino.yml`, cron `41 6 22 * *`): primeira varredura completa no Actions. Conferir se terminou em até 5 h, se a entrega na fila passou e se não apareceu CPF; o passo de entrega recusa a entrega se achar número no formato de CPF. Se o disco ou o tempo não bastarem, avisar o dono antes de buscar outra solução (decisão 1).
+3. **Varredura no Actions:** a manual de 18/12/2026 foi cancelada no teto de 5 h (sanções TCU/CNJ levaram 3h26 com 3 threads e o PNCP entrou sem teto próprio), sem entrega à fila. Correção em 18/12/2026: sanções, itens do PNCP e atas rodam em paralelo com prazos internos (50/35/35 min; compras do PNCP 20 min), checkpoints e reserva para motor/entrega. Cobertura parcial por prazo fica registrada no log; não chamar de completa a fonte que parou por tempo. A agendada segue no dia 22 (`41 6 22 * *`).
 4. **Câmara de CG:** 19 das 2.397 notas de verba têm CNPJ com dígito inválido, por erro do OCR dos PDFs. Isso é dado publicado; é correção nossa.
 5. **TCC da Enap sobre a Alice** (Gottselig, 2022): o servidor recusou a conexão em 18/12/2026; ler quando abrir.
 6. **Querido Diário:** confirmar quais cidades de MS ele cobre (a API recusou a conexão segura em 18/12/2026).

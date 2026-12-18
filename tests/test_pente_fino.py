@@ -77,6 +77,13 @@ check(pf_motor.FRASE_DOACAO.startswith("Doação a campanha é legal"), "frase o
 check("EMP-02" in pf_motor.CONFERIR_DOC, "CNPJ baixado/inapto exige conferir o documento de pagamento antes de publicar")
 check(pf_motor.sem_cpf("FULANO 123.456.789-01") == "FULANO", "motor tira CPF do nome do fornecedor MEI")
 
+wf = (ROOT / ".github/workflows/pente-fino.yml").read_text(encoding="utf-8")
+check("timeout-minutes: 80" in wf and "--minutos 50" in wf and "--minutos 20" in wf and "--minutos 35" in wf,
+      "varredura tem orçamento de tempo por fonte, com reserva para motor e entrega")
+for nome in ("pf_sancoes.py", "pf_pncp_compras.py", "pf_atas.py"):
+    txt = (ROOT / "scripts" / nome).read_text(encoding="utf-8")
+    check("--minutos" in txt and "cancel_futures=True" in txt, f"{nome} para no prazo interno e grava o que voltou")
+
 for e in erros:
     print(f"❌ {e}")
 print(f"{'✅' if not erros else '❌'} Pente-fino: {oks} checagens OK, {len(erros)} erro(s)")
