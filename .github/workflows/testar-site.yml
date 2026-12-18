@@ -86,6 +86,9 @@ jobs:
       - name: LGPD — nenhum CPF completo nos arquivos publicados (com e sem pontuação, em qualquer campo)
         run: python3 tests/test_cpf.py
 
+      - name: CNPJ — nenhum dígito verificador inválido em dado publicado (Câmara CG, federais, diários)
+        run: python3 tests/test_cnpj_digito.py
+
       - name: LGPD — contenção (máscara e detector antes de cada artefato, só PDFs novos, privado/ fora do Git)
         run: python3 tests/test_contencao.py
 
