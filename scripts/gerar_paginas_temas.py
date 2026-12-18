@@ -451,10 +451,26 @@ def tema_prefeitura():
             f"<tr><td>{e(c['fornecedor'])}<br><small>{e((c.get('objeto') or '')[:140])}</small></td><td>{data_br(c.get('inicio'))}</td><td class='num'>{brl(c['valor'])}</td></tr>"
             for c in sorted(ct, key=lambda c: -float(c['valor'] or 0))[:12]])
     corpo += bloco_pncp_cg(pc)
-    corpo += ("<h2 id=\"primeiro-escalao\">Primeiro escalão — prefeita, vice e secretários</h2>"
-              "<p><a href='/prefeito/campo-grande/'>Prefeita e vice de Campo Grande: salário e atos →</a> "
-              "Secretários titulares na folha: <b>não verificado</b> nesta coleta — a folha da Prefeitura de Campo Grande "
-              "ainda não foi separada por cargo como nas prefeituras do interior.</p>")
+    esc = carregar("prefeitura_primeiro_escalao.json")
+    corpo += "<h2 id=\"primeiro-escalao\">Primeiro escalão — prefeita, vice e secretários</h2>"
+    corpo += "<p><a href='/prefeito/campo-grande/'>Prefeita e vice de Campo Grande: salário e atos →</a></p>"
+    if esc.get("itens"):
+        corpo += (f"<p>Folha de {e(esc.get('competencia') or '')} da consulta oficial de remuneração dos servidores. "
+                  "Só prefeita, vice e secretários titulares; sem CPF nem matrícula.</p>"
+                  + tabela(["Nome", "Cargo", "#Bruto no mês", "#Líquido"], [
+                      f"<tr><td>{e(x.get('nome'))}</td><td>{e(x.get('cargo'))}</td>"
+                      f"<td class='num'>{brl(x['proventos']) if x.get('proventos') is not None else 'não verificado'}</td>"
+                      f"<td class='num'>{brl(x['liquido']) if x.get('liquido') is not None else 'não verificado'}</td></tr>"
+                      for x in esc["itens"]]))
+    else:
+        lai = esc.get("laiPronta") or {}
+        corpo += (f"<p>Secretários titulares na folha: <b>não verificado</b> — {e(esc.get('motivo') or 'a folha separável por cargo não foi entregue pela fonte oficial nesta coleta')} "
+                  f"(conferido em {data_br(esc.get('atualizadoEm') or HOJE.isoformat())}). "
+                  f"Fonte oficial: <a href='{e(esc.get('fonte') or 'https://transparencia.campogrande.ms.gov.br/servidores/')}' target='_blank' rel='noopener'>consulta de remuneração dos servidores ↗</a>.</p>")
+        if lai.get("texto"):
+            corpo += (f"<details><summary><b>LAI pronta</b> para pedir a folha do primeiro escalão</summary>"
+                      f"<p>{e(lai['texto'])}</p><p><a href='{e(lai.get('canal') or 'https://sic.campogrande.ms.gov.br/')}' "
+                      "target='_blank' rel='noopener'>Protocolar no e-SIC de Campo Grande ↗</a></p></details>")
     corpo += "<p>" + painel("prefeitura", "Empenhos, fornecedores e secretarias no painel") + " " + painel("contratos-cg", "Contratos, licitações e aditivos") + "</p>"
     return ("/prefeitura-campo-grande/", f"Gastos e contratos da Prefeitura de Campo Grande {ano} | Cofre Aberto MS",
             f"Quanto a Prefeitura de Campo Grande gastou em {ano} ({compacto(p['totalDespesas'])}), por secretaria, as empresas com mais contratos e os maiores contratos.",
