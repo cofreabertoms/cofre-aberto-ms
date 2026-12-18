@@ -1,0 +1,441 @@
+#!/usr/bin/env python3
+"""Pente-fino — motor de trilhas (Fases 2 e 5), prioridade: prefeituras, câmaras e vereadores das 79 cidades de MS.
+
+Lê os pagamentos já coletados (dados/prefeituras/*.json, dados/camaras/*.json), a base mensal da Receita
+(scripts/pf_receita.py, SQLite fora do Git) e os eleitos/doadores de 2024 (scripts/pf_eleitos.py) e roda as trilhas de
+config/pente_fino_trilhas.json que já estão implementadas. Cada sinal leva prova (valores e campos da fonte) e link da
+fonte oficial. A saída NÃO vai para o site: vai para a fila interna (repositório privado pente-fino-fila), onde o dono
+decide publicar, pedir LAI ou descartar.
+
+Pontuação (config "pontuacao"): pontos = peso × força × 6, somados por caso e limitados a 100; alto ≥ 60, médio ≥ 30.
+Força 1 = confirmado; 0,5 = não confirmado (ex.: sócio só por nome) ou parcial.
+
+Uso: pf_motor.py --receita BASE.sqlite --fila DIR_DA_FILA [--tse DIR_TSE]
+"""
+import hashlib, json, re, sqlite3, statistics, sys, unicodedata
+from collections import defaultdict
+from datetime import date, datetime
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DADOS = ROOT / "dados"
+CFG = json.loads((ROOT / "config" / "pente_fino_trilhas.json").read_text(encoding="utf-8"))
+PESO = {t["codigo"]: t["peso"] for t in CFG["trilhas"]}
+NOME_TRILHA = {t["codigo"]: t["nome"] for t in CFG["trilhas"]}
+FATOR = 6
+HOJE = date.today()
+SITUACAO = {"01": "NULA", "02": "ATIVA", "03": "SUSPENSA", "04": "INAPTA", "08": "BAIXADA"}
+LINK_RECEITA = "https://solucoes.receita.fazenda.gov.br/servicos/cnpjreva/cnpjreva_solicitacao.asp"
+LINK_TSE = "https://divulgacandcontas.tse.jus.br/divulga/#/home"
+
+
+def norm(s):
+    s = unicodedata.normalize("NFKD", s or "").encode("ascii", "ignore").decode().upper()
+    return re.sub(r"\s+", " ", re.sub(r"[^A-Z0-9 ]", " ", s)).strip()
+
+
+def _d(s):
+    try:
+        return datetime.strptime(str(s)[:10], "%Y-%m-%d").date()
+    except ValueError:
+        try:
+            return datetime.strptime(str(s)[:8], "%Y%m%d").date()
+        except ValueError:
+            return None
+
+
+def brl(v):
+    return "R$ " + f"{v:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
+
+
+# ---------------- carga ----------------
+def pagamentos():
+    """Empenhos/pagamentos com CNPJ das prefeituras e câmaras do interior e de CG."""
+    out = []
+    for ente, pasta in (("prefeitura", "prefeituras"), ("camara", "camaras")):
+        for f in sorted((DADOS / pasta).glob("*.json")):
+            try:
+                d = json.loads(f.read_text(encoding="utf-8"))
+            except ValueError:
+                continue
+            lst = ((d.get("despesas") or {}).get("lista") if ente == "prefeitura" else
+                   (d.get("despesasInstitucionais") or {}).get("despesas")) or []
+            portal = d.get("portalOficial") or d.get("portalTransparencia") or d.get("fonte") or ""
+            for x in lst:
+                doc = re.sub(r"\D", "", str(x.get("documento") or x.get("cnpj") or ""))
+                if len(doc) != 14:
+                    continue
+                pago = x.get("pago")
+                pago = float(pago) if isinstance(pago, (int, float)) else float(x.get("valor") or 0)
+                out.append({"ente": ente, "slug": f.stem, "cidade": d.get("cidade") or f.stem, "cnpj": doc, "raiz": doc[:8],
+                            "fornecedor": x.get("fornecedor") or "", "pago": pago,
+                            "empenhado": float(x.get("empenhado") or 0) if isinstance(x.get("empenhado"), (int, float)) else 0.0,
+                            "data": x.get("data") or "", "empenho": str(x.get("empenho") or ""),
+                            "descricao": (x.get("descricao") or "")[:160], "portal": portal if isinstance(portal, str) else ""})
+    return out
+
+
+class Receita:
+    def __init__(self, caminho):
+        self.db = sqlite3.connect(f"file:{caminho}?mode=ro", uri=True)
+        self.db.row_factory = sqlite3.Row
+        self.cod = defaultdict(dict)
+        for r in self.db.execute("SELECT tabela, codigo, descricao FROM codigo"):
+            self.cod[r["tabela"]][r["codigo"]] = r["descricao"]
+        self.mes = (self.db.execute("SELECT valor FROM meta WHERE chave='mes'").fetchone() or [""])[0]
+
+    def empresa(self, raiz):
+        return self.db.execute("SELECT * FROM empresa WHERE basico=?", (raiz,)).fetchone()
+
+    def matriz(self, raiz):
+        r = self.db.execute("SELECT * FROM estab WHERE basico=? ORDER BY matriz='1' DESC, uf='MS' DESC LIMIT 1", (raiz,)).fetchone()
+        return r
+
+    def estab(self, cnpj):
+        return self.db.execute("SELECT * FROM estab WHERE basico=? AND ordem=? AND dv=?", (cnpj[:8], cnpj[8:12], cnpj[12:])).fetchone()
+
+    def socios(self, raiz):
+        return self.db.execute("SELECT * FROM socio WHERE basico=?", (raiz,)).fetchall()
+
+    def simples(self, raiz):
+        return self.db.execute("SELECT * FROM simples WHERE basico=?", (raiz,)).fetchone()
+
+    def municipio(self, cod):
+        return (self.cod["municipio"].get(cod) or cod or "").title()
+
+
+# ---------------- sinais ----------------
+class Sinais:
+    def __init__(self):
+        self.casos = {}
+
+    def add(self, chave, base, trilha, forca, texto, prova, fontes):
+        c = self.casos.setdefault(chave, {**base, "sinais": []})
+        if any(s["trilha"] == trilha and s["texto"] == texto for s in c["sinais"]):
+            return
+        c["sinais"].append({"trilha": trilha, "nome": NOME_TRILHA[trilha], "forca": forca,
+                            "pontos": round(PESO[trilha] * forca * FATOR, 1), "texto": texto, "prova": prova, "fontes": fontes})
+
+
+def rodar(rec, tse_dir=None):
+    pg = pagamentos()
+    por_forn = defaultdict(lambda: {"pago": 0.0, "n": 0, "datas": [], "itens": []})
+    total_raiz, por_raiz_ente = defaultdict(float), defaultdict(lambda: defaultdict(float))
+    for p in pg:
+        k = (p["ente"], p["slug"], p["raiz"])
+        a = por_forn[k]
+        a["pago"] += p["pago"]
+        a["n"] += 1
+        a["cidade"], a["fornecedor"], a["cnpj"], a["portal"] = p["cidade"], p["fornecedor"], p["cnpj"], p["portal"]
+        if _d(p["data"]):
+            a["datas"].append(_d(p["data"]))
+        a["itens"].append(p)
+        total_raiz[p["raiz"]] += p["pago"]
+        por_raiz_ente[p["raiz"]][(p["ente"], p["slug"])] += p["pago"]
+
+    eleitos = {}
+    if tse_dir is not None:
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import pf_eleitos
+        eleitos = {e["id"]: e for e in pf_eleitos.eleitos()}
+
+    S = Sinais()
+    stats = defaultdict(int)
+    for (ente, slug, raiz), a in por_forn.items():
+        if a["pago"] <= 0:
+            continue
+        emp, mat, soc, sim = rec.empresa(raiz), rec.matriz(raiz), rec.socios(raiz), rec.simples(raiz)
+        if not (emp or mat):
+            stats["semReceita"] += 1
+            continue
+        razao = (emp["razao"] if emp else a["fornecedor"]) or a["fornecedor"]
+        orgao = f"{'Prefeitura' if ente == 'prefeitura' else 'Câmara'} de {a['cidade']}"
+        base = {"tipo": "fornecedor×órgão", "ente": ente, "slug": slug, "cidade": a["cidade"], "orgao": orgao,
+                "cnpj": a["cnpj"], "raiz": raiz, "empresa": razao, "pago": round(a["pago"], 2), "empenhos": a["n"],
+                "primeiro": min(a["datas"]).isoformat() if a["datas"] else None,
+                "ultimo": max(a["datas"]).isoformat() if a["datas"] else None, "portal": a["portal"]}
+        chave = f"{ente}|{slug}|{raiz}"
+        f_portal = {"nome": f"Portal de transparência — {orgao}", "url": a["portal"]}
+        f_receita = {"nome": f"Receita Federal — dados abertos do CNPJ ({rec.mes})", "url": LINK_RECEITA}
+
+        # POL-01 sócio agente político / POL-03 doador
+        for s in soc:
+            for k in filter(None, (s["tse"] or "").split("|")):
+                if k.startswith("eleito2024:"):
+                    partes = k.split(":")  # eleito2024:tse2024:<sq>:cpf|nome
+                    eid, conf = ":".join(partes[1:3]), partes[3]
+                    e = eleitos.get(eid)
+                    if not e:
+                        continue
+                    mesma = norm(e["cidade"]) == norm(a["cidade"])
+                    forca = (1.0 if conf == "cpf" else 0.5) * (1.0 if mesma else 0.6)
+                    S.add(chave, base, "POL-01", forca,
+                          f"Sócio da empresa ({s['nome'].title()}) é {e['cargo'].lower()} eleito(a) em 2024 em {e['cidade']}"
+                          + ("" if mesma else f" — a empresa recebe de {orgao}")
+                          + ("" if conf == "cpf" else " — NÃO confirmado por CPF (nome igual e faixa etária compatível; conferir homônimo)"),
+                          {"socio": s["nome"].title(), "qualificacao": rec.cod["qualificacao"].get(s["qualificacao"], s["qualificacao"]),
+                           "entradaNaSociedade": s["entrada"], "eleito": {x: e[x] for x in ("nome", "urna", "cargo", "cidade", "partido")},
+                           "confirmacao": "nome + 6 dígitos do CPF (em memória)" if conf == "cpf" else "nome + faixa etária",
+                           "pagoPeloOrgao": round(a["pago"], 2)},
+                          [f_receita, {"nome": "TSE — candidaturas 2024", "url": LINK_TSE}, f_portal])
+                    stats["POL-01"] += 1
+                elif k.startswith("candidatos:"):
+                    S.add(chave, base, "POL-01", 1.0,
+                          f"Sócio da empresa ({s['nome'].title()}) é agente político estadual/federal de MS ({k.split(':', 1)[1].split('|')[-1]})",
+                          {"socio": s["nome"].title(), "chaveTSE": k.split(":", 1)[1], "pagoPeloOrgao": round(a["pago"], 2),
+                           "confirmacao": "nome + 6 dígitos do CPF (em memória)"}, [f_receita, {"nome": "TSE", "url": LINK_TSE}, f_portal])
+                    stats["POL-01"] += 1
+                elif k.startswith("doador2024:"):
+                    eid = k.split(":", 1)[1]
+                    e = eleitos.get(eid)
+                    if not e or norm(e["cidade"]) != norm(a["cidade"]):
+                        continue
+                    S.add(chave, base, "POL-03", 1.0,
+                          f"Sócio da empresa ({s['nome'].title()}) doou à campanha de 2024 de {e['urna']} ({e['cargo'].lower()} eleito(a) em {e['cidade']}); a empresa recebe de {orgao}",
+                          {"socio": s["nome"].title(), "eleito": {x: e[x] for x in ("nome", "urna", "cargo", "cidade", "partido")},
+                           "confirmacao": "nome + 6 dígitos do CPF (em memória)", "pagoPeloOrgao": round(a["pago"], 2)},
+                          [f_receita, {"nome": "TSE — prestação de contas 2024 (receitas)", "url": LINK_TSE}, f_portal])
+                    stats["POL-03"] += 1
+
+        # EMP-02 situação cadastral
+        if mat and mat["situacao"] and mat["situacao"] != "02":
+            ds = _d(mat["dataSituacao"])
+            depois = [p for p in a["itens"] if ds and _d(p["data"]) and _d(p["data"]) > ds]
+            if depois:
+                S.add(chave, base, "EMP-02", 1.0,
+                      f"Empresa {SITUACAO.get(mat['situacao'], mat['situacao'])} na Receita desde {ds.strftime('%d/%m/%Y')} e recebeu {brl(sum(p['pago'] for p in depois))} depois disso",
+                      {"situacao": SITUACAO.get(mat["situacao"], mat["situacao"]), "desde": ds.isoformat(),
+                       "motivo": rec.cod["motivo"].get(mat["motivo"], mat["motivo"]), "pagamentosDepois": len(depois)},
+                      [f_receita, f_portal])
+                stats["EMP-02"] += 1
+
+        # EMP-03 aberta pouco antes do primeiro pagamento
+        ab = _d(mat["inicio"]) if mat else None
+        if ab and a["datas"]:
+            dias = (min(a["datas"]) - ab).days
+            if 0 <= dias <= 180 and a["pago"] >= 20000:
+                S.add(chave, base, "EMP-03", 1.0 if dias <= 90 else 0.7,
+                      f"Empresa aberta em {ab.strftime('%d/%m/%Y')}, {dias} dias antes do primeiro pagamento de {orgao} no ano; recebeu {brl(a['pago'])}",
+                      {"abertura": ab.isoformat(), "primeiroPagamento": min(a["datas"]).isoformat(), "dias": dias}, [f_receita, f_portal])
+                stats["EMP-03"] += 1
+
+        # EMP-05 MEI / ME acima do limite (soma de tudo que recebe de órgãos de MS nas nossas bases)
+        if sim and sim["mei"] == "S" and not sim["exclusaoMei"].strip("0") and total_raiz[raiz] > 81000 * 1.2:
+            S.add(chave, base, "EMP-05", min(1.0, total_raiz[raiz] / (81000 * 3)),
+                  f"MEI recebeu {brl(total_raiz[raiz])} de órgãos de MS em 2026 (limite anual do MEI: R$ 81.000,00)",
+                  {"mei": True, "opcaoMei": sim["dataMei"], "recebidoMS": round(total_raiz[raiz], 2)}, [f_receita, f_portal])
+            stats["EMP-05"] += 1
+        elif emp and emp["porte"] == "01" and total_raiz[raiz] > 360000 * 1.2:
+            S.add(chave, base, "EMP-05", 0.5,
+                  f"Microempresa recebeu {brl(total_raiz[raiz])} de órgãos de MS em 2026 (limite anual da ME: R$ 360.000,00)",
+                  {"porte": "ME", "recebidoMS": round(total_raiz[raiz], 2)}, [f_receita, f_portal])
+            stats["EMP-05"] += 1
+
+        # EMP-06 capital social muito menor
+        try:
+            cap = float((emp["capital"] if emp else "0").replace(",", "."))
+        except ValueError:
+            cap = 0.0
+        if cap > 0 and a["pago"] >= 100000 and a["pago"] >= 50 * cap:
+            S.add(chave, base, "EMP-06", 1.0 if a["pago"] >= 200 * cap else 0.6,
+                  f"Capital social de {brl(cap)} e {brl(a['pago'])} recebidos de {orgao} em 2026 ({a['pago'] / cap:,.0f} vezes o capital)".replace(",", "."),
+                  {"capitalSocial": cap, "pago": round(a["pago"], 2)}, [f_receita, f_portal])
+            stats["EMP-06"] += 1
+
+        # POL-04 fornecedor de um órgão só
+        tot = total_raiz[raiz]
+        if tot >= 100000 and a["pago"] / tot >= 0.9 and len(por_raiz_ente[raiz]) >= 1 and (emp and emp["porte"] in ("01", "03")):
+            S.add(chave, base, "POL-04", 1.0,
+                  f"{a['pago'] / tot:.0%} do que a empresa recebe de órgãos de MS nas bases do site vem de {orgao}",
+                  {"pagoPeloOrgao": round(a["pago"], 2), "totalMS": round(tot, 2)}, [f_portal])
+            stats["POL-04"] += 1
+
+    # EMP-07 / EMP-08 contato compartilhado entre fornecedores do mesmo órgão
+    por_ente = defaultdict(list)
+    for (ente, slug, raiz), a in por_forn.items():
+        if a["pago"] > 0:
+            por_ente[(ente, slug)].append((raiz, a))
+    tel_freq = defaultdict(int)
+    for r in rec.db.execute("SELECT ddd1, tel1, COUNT(DISTINCT basico) n FROM estab WHERE tel1<>'' AND uf='MS' GROUP BY ddd1, tel1 HAVING n>1"):
+        tel_freq[(r["ddd1"], r["tel1"])] = r["n"]
+    for (ente, slug), lst in por_ente.items():
+        grupos = defaultdict(set)
+        info = {}
+        for raiz, a in lst:
+            m = rec.matriz(raiz)
+            if not m:
+                continue
+            info[raiz] = (a, m)
+            if m["tel1"]:
+                grupos[("telefone", f"({m['ddd1']}) {m['tel1']}")].add(raiz)
+            if m["email"] and "@" in m["email"]:
+                grupos[("e-mail", m["email"].lower().strip())].add(raiz)
+            end = norm(" ".join([m["logradouro"], m["numero"], m["complemento"], m["cep"]]))
+            if m["logradouro"] and m["numero"] not in ("", "SN", "S/N", "0"):
+                grupos[("endereço", end)].add(raiz)
+        for (tipo, valor), raizes in grupos.items():
+            if len(raizes) < 2:
+                continue
+            trilha = "EMP-07" if tipo == "endereço" else "EMP-08"
+            muitos = tipo == "telefone" and tel_freq.get(tuple(valor.strip("(").split(") ")), 0) > 5
+            nomes = [info[r][0]["fornecedor"] or r for r in sorted(raizes)]
+            for r in raizes:
+                a, m = info[r]
+                orgao = f"{'Prefeitura' if ente == 'prefeitura' else 'Câmara'} de {a['cidade']}"
+                base = {"tipo": "fornecedor×órgão", "ente": ente, "slug": slug, "cidade": a["cidade"], "orgao": orgao,
+                        "cnpj": a["cnpj"], "raiz": r, "empresa": (rec.empresa(r) or {"razao": a["fornecedor"]})["razao"],
+                        "pago": round(a["pago"], 2), "empenhos": a["n"], "portal": a["portal"],
+                        "primeiro": min(a["datas"]).isoformat() if a["datas"] else None,
+                        "ultimo": max(a["datas"]).isoformat() if a["datas"] else None}
+                S.add(f"{ente}|{slug}|{r}", base, trilha, 0.3 if muitos else 1.0,
+                      f"Mesmo {tipo} de outro(s) {len(raizes) - 1} fornecedor(es) de {orgao}: " + ", ".join(n for n in nomes if n != (a['fornecedor'] or r))[:300]
+                      + (" — telefone usado por mais de 5 empresas em MS (provável escritório de contabilidade)" if muitos else ""),
+                      {"tipo": tipo, "valor": valor if tipo != "endereço" else "(endereço no cadastro da Receita)",
+                       "empresas": sorted(raizes)}, [{"nome": f"Receita Federal — dados abertos do CNPJ ({rec.mes})", "url": LINK_RECEITA},
+                                                      {"nome": f"Portal de transparência — {orgao}", "url": a["portal"]}])
+                stats[trilha] += 1
+
+    # PRE-03 emergencial repetido/prorrogado: 2+ contratos emergenciais no PNCP do mesmo órgão ao mesmo fornecedor
+    try:
+        pn = json.loads((DADOS / "pncp_entes.json").read_text(encoding="utf-8")).get("municipios") or {}
+    except (OSError, ValueError):
+        pn = {}
+    for slug, m in pn.items():
+        for ente in ("prefeitura", "camara"):
+            grupos = defaultdict(list)
+            for c in ((m.get(ente) or {}).get("contratos") or []):
+                if re.search(r"EMERG", (c.get("objeto") or "").upper()) and len(re.sub(r"\D", "", c.get("cnpjFornecedor") or "")) == 14:
+                    grupos[c["cnpjFornecedor"][:8]].append(c)
+            for raiz, cs in grupos.items():
+                datas = sorted(_d(c.get("assinatura")) for c in cs if _d(c.get("assinatura")))
+                if len(cs) < 2 or not datas:
+                    continue
+                vao = (datas[-1] - datas[0]).days
+                orgao = f"{'Prefeitura' if ente == 'prefeitura' else 'Câmara'} de {m.get('cidade')}"
+                emp = rec.empresa(raiz)
+                tot = sum(float(c.get("valor") or 0) for c in cs)
+                a = por_forn.get((ente, slug, raiz)) or {}
+                S.add(f"{ente}|{slug}|{raiz}",
+                      {"tipo": "fornecedor×órgão", "ente": ente, "slug": slug, "cidade": m.get("cidade"), "orgao": orgao,
+                       "cnpj": cs[0]["cnpjFornecedor"], "raiz": raiz, "empresa": (emp["razao"] if emp else cs[0].get("fornecedor")),
+                       "pago": round(a.get("pago", 0.0), 2), "empenhos": a.get("n", 0), "portal": a.get("portal", ""),
+                       "primeiro": min(a["datas"]).isoformat() if a.get("datas") else None,
+                       "ultimo": max(a["datas"]).isoformat() if a.get("datas") else None},
+                      "PRE-03", 1.0 if vao >= 365 or len(cs) >= 3 else 0.6,
+                      f"{len(cs)} contratos emergenciais com o mesmo fornecedor no PNCP entre {datas[0].strftime('%d/%m/%Y')} e {datas[-1].strftime('%d/%m/%Y')} ({vao} dias), somando {brl(tot)}",
+                      {"contratos": [{"numero": c.get("numero"), "assinatura": c.get("assinatura"), "valor": c.get("valor"),
+                                      "objeto": (c.get("objeto") or "")[:140], "link": c.get("link")} for c in cs]},
+                      [{"nome": f"PNCP — contratos de {orgao}", "url": cs[0].get("link")}])
+                stats["PRE-03"] += 1
+
+    # EXE-04 concentração no fim do ano: só roda com o ano fechado (dezembro completo no portal, a partir de 10/01).
+    # Último ano de mandato (2028) e troca de gestão entram com o mesmo cálculo no trimestre final do mandato.
+    ano_fechado = HOJE.year - 1 if HOJE >= date(HOJE.year, 1, 10) else HOJE.year - 2
+    por_mes = defaultdict(lambda: defaultdict(float))
+    for p in pg:
+        dt = _d(p["data"])
+        if dt and dt.year == ano_fechado:
+            por_mes[(p["ente"], p["slug"], p["cidade"], p["portal"])][dt.month] += p["empenhado"] or p["pago"]
+    razoes = {}
+    for k, m in por_mes.items():
+        media = sum(m.get(i, 0) for i in range(1, 12)) / 11
+        if len(m) >= 10 and media > 0:
+            razoes[k] = m.get(12, 0) / media
+    med_pares = statistics.median(razoes.values()) if razoes else 0
+    for (ente, slug, cidade, portal), r in razoes.items():
+        if r >= max(2.0, 2 * med_pares):
+            orgao = f"{'Prefeitura' if ente == 'prefeitura' else 'Câmara'} de {cidade}"
+            S.add(f"orgao|{ente}|{slug}", {"tipo": "órgão", "ente": ente, "slug": slug, "cidade": cidade, "orgao": orgao,
+                                           "pago": round(por_mes[(ente, slug, cidade, portal)].get(12, 0), 2), "portal": portal},
+                  "EXE-04", 1.0 if r >= 3 * max(med_pares, 1) else 0.6,
+                  f"Dezembro de {ano_fechado} concentrou {r:.1f} vezes a média mensal de janeiro a novembro (mediana dos órgãos: {med_pares:.1f})",
+                  {"razaoDezembro": round(r, 2), "medianaOrgaos": round(med_pares, 2), "ano": ano_fechado},
+                  [{"nome": f"Portal de transparência — {orgao}", "url": portal}])
+            stats["EXE-04"] += 1
+    if not razoes:
+        stats["EXE-04 (sem ano fechado nas bases)"] = 0
+
+    # CAM-02 diárias de vereador fora do padrão (pares do mesmo porte)
+    pop = {}
+    try:
+        for m in (json.loads((DADOS / "camaras_limites.json").read_text(encoding="utf-8")).get("camaras") or []):
+            if isinstance(m, dict):
+                pop[norm(m.get("cidade"))] = (m.get("populacao") or {}).get("censo2022") or 0
+    except (OSError, ValueError):
+        pass
+    porte = lambda p: 0 if p < 10000 else 1 if p < 20000 else 2 if p < 50000 else 3 if p < 100000 else 4
+    vers = []
+    for f in sorted((DADOS / "camaras").glob("*.json")):
+        d = json.loads(f.read_text(encoding="utf-8"))
+        for v in d.get("vereadores") or []:
+            if isinstance(v.get("totalDiarias2026"), (int, float)):
+                vers.append((f.stem, d.get("cidade") or f.stem, d.get("portalOficial") or d.get("portalTransparencia") or "", v,
+                             porte(pop.get(norm(d.get("cidade") or f.stem), 0))))
+    por_porte = defaultdict(list)
+    for x in vers:
+        por_porte[x[4]].append(x[3]["totalDiarias2026"])
+    for slug, cidade, portal, v, pt in vers:
+        med = statistics.median(por_porte[pt]) if por_porte[pt] else 0
+        tot = v["totalDiarias2026"]
+        if tot >= 10000 and med >= 0 and tot >= 3 * max(med, 1000):
+            orgao = f"Câmara de {cidade}"
+            S.add(f"vereador|{slug}|{norm(v['nome'])}",
+                  {"tipo": "vereador", "ente": "camara", "slug": slug, "cidade": cidade, "orgao": orgao, "vereador": v["nome"].title(),
+                   "pago": round(tot, 2), "empenhos": v.get("numDiarias2026"), "portal": portal if isinstance(portal, str) else ""},
+                  "CAM-02", 1.0 if tot >= 5 * max(med, 1000) else 0.6,
+                  f"Vereador(a) {v['nome'].title()} recebeu {brl(tot)} em {v.get('numDiarias2026')} diárias em 2026; a mediana dos vereadores de câmaras do mesmo porte é {brl(med)}",
+                  {"totalDiarias": tot, "numDiarias": v.get("numDiarias2026"), "medianaPares": round(med, 2),
+                   "paresComparados": len(por_porte[pt]), "faixaPopulacao": ["<10 mil", "10–20 mil", "20–50 mil", "50–100 mil", "100 mil+"][pt]},
+                  [{"nome": f"Portal de transparência — {orgao}", "url": portal if isinstance(portal, str) else ""}])
+            stats["CAM-02"] += 1
+    return S, stats
+
+
+def pontuar(S):
+    casos = []
+    for chave, c in S.casos.items():
+        pts = min(100, round(sum(s["pontos"] for s in c["sinais"])))
+        nivel = "alto" if pts >= CFG["pontuacao"]["niveis"]["alto"] else "medio" if pts >= CFG["pontuacao"]["niveis"]["medio"] else "baixo"
+        cid = hashlib.sha1(chave.encode()).hexdigest()[:10]
+        casos.append({"id": cid, "chave": chave, "pontuacao": pts, "nivel": nivel, **c,
+                      "situacao": "em análise (interno)", "decisao": None})
+    casos.sort(key=lambda c: (-c["pontuacao"], -c.get("pago", 0)))
+    return casos
+
+
+def dossie(c):
+    L = [f"# Caso {c['id']} — {c.get('empresa') or c.get('vereador')} · {c['orgao']}", "",
+         f"**Pontuação:** {c['pontuacao']} ({c['nivel']}) · **Situação:** {c['situacao']}", "",
+         "> O Pente-fino aponta onde olhar, não acusa ninguém. Cada sinal tem a prova e o link da fonte oficial.", ""]
+    if c.get("cnpj"):
+        L += [f"- Empresa: {c['empresa']} (CNPJ {c['cnpj'][:2]}.{c['cnpj'][2:5]}.{c['cnpj'][5:8]}/{c['cnpj'][8:12]}-{c['cnpj'][12:]})",
+              f"- Recebido de {c['orgao']} em 2026: {brl(c['pago'])} em {c['empenhos']} empenho(s), de {c.get('primeiro')} a {c.get('ultimo')}"]
+    L += ["", "## Sinais"]
+    for s in sorted(c["sinais"], key=lambda s: -s["pontos"]):
+        L += [f"### {s['trilha']} — {s['nome']} (+{s['pontos']})", s["texto"], "", "Prova: `" + json.dumps(s["prova"], ensure_ascii=False) + "`",
+              "Fontes: " + "; ".join(f"[{f['nome']}]({f['url']})" if f.get("url") else f["nome"] for f in s["fontes"]), ""]
+    L += ["## Decisão do dono", "- [ ] publicar  - [ ] pedir LAI  - [ ] descartar (motivo: )", ""]
+    return "\n".join(L)
+
+
+def main(a):
+    rec = Receita(a[a.index("--receita") + 1])
+    fila = Path(a[a.index("--fila") + 1])
+    tse = a[a.index("--tse") + 1] if "--tse" in a else ""
+    S, stats = rodar(rec, tse)
+    casos = pontuar(S)
+    (fila / "dossies").mkdir(parents=True, exist_ok=True)
+    for c in casos:
+        (fila / "dossies" / f"{c['id']}.md").write_text(dossie(c), encoding="utf-8")
+    niveis = defaultdict(int)
+    for c in casos:
+        niveis[c["nivel"]] += 1
+    resumo = {"geradoEm": datetime.now().isoformat(timespec="seconds"), "baseReceita": rec.mes, "casos": len(casos),
+              "niveis": dict(niveis), "sinaisPorTrilha": dict(sorted(stats.items()))}
+    (fila / "casos.json").write_text(json.dumps({"resumo": resumo, "casos": casos}, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(json.dumps(resumo, ensure_ascii=False, indent=1))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
