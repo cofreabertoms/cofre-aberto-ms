@@ -88,3 +88,8 @@ As regras 4 e 5 já estão no método (`regrasPublicacao`, `fraseObrigatoria`, `
 - **Artefatos:** o repositório público só aceita artefato cifrado, com retenção de 1 dia (teste `test_artefatos_cifrados`). Por isso a base da Receita não é guardada entre execuções; a varredura mensal refaz tudo, em mais ou menos 1 a 2 h de leitura em fluxo.
 - **Rede:** o ambiente da sessão precisa liberar `arquivos.receitafederal.gov.br` (compartilhamento WebDAV público da Receita), `certidoes-apf.apps.tcu.gov.br` e `cdn.tse.jus.br` para rodar localmente.
 - **Commits:** um commit por item, push só pelo `bash scripts/push_seguro.sh`, testes passando, sem coleta rodando.
+
+## Fase 6 em 18/12/2026
+- Dono aprovou os 20 casos mais fortes em 18/12/2026. Casos EMP-02 só publicam após conferir CNPJ no documento de pagamento; placeholder/erro da fonte vira problema na fonte/não verificado.
+- Aba preparada localmente: principal, caso e Como funciona com 17 trilhas ativas; menu Pente-fino; redirects de Auditoria e Alertas de contratos. Publicação só após prévia desktop/celular aprovada, meta até 23/12/2026.
+- Depois, semanal sem tirar a aba do ar: 29/12 trilhas PNCP/LIC-01; 05/01/2027 EXE-04/COT-02/LIC-03-04; 12/01 grafo; 19/01 estatística com simulação; 26/01 pontuação por órgão/cidade/vereador e taxa de acerto.
