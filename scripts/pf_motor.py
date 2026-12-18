@@ -25,6 +25,9 @@ CFG = json.loads((ROOT / "config" / "pente_fino_trilhas.json").read_text(encodin
 PESO = {t["codigo"]: t["peso"] for t in CFG["trilhas"]}
 NOME_TRILHA = {t["codigo"]: t["nome"] for t in CFG["trilhas"]}
 FATOR = 6
+# regras de publicação do dono (17/12/2026), também em config/pente_fino_trilhas.json → regrasPublicacao
+FRASE_DOACAO = next(t["fraseObrigatoria"] for t in CFG["trilhas"] if t["codigo"] == "POL-03")
+CONFERIR_DOC = {t["codigo"]: t["antesDePublicar"] for t in CFG["trilhas"] if t.get("antesDePublicar")}
 HOJE = datas_cg.hoje()
 SITUACAO = {"01": "NULA", "02": "ATIVA", "03": "SUSPENSA", "04": "INAPTA", "08": "BAIXADA"}
 LINK_RECEITA = "https://solucoes.receita.fazenda.gov.br/servicos/cnpjreva/cnpjreva_solicitacao.asp"
@@ -235,7 +238,8 @@ def rodar(rec, tse_dir=None, sancoes_dir=None):
                     if not e or norm(e["cidade"]) != norm(a["cidade"]):
                         continue
                     S.add(chave, base, "POL-03", fator_nat,
-                          f"Sócio da empresa ({s['nome'].title()}){nota_nat} doou à campanha de 2024 de {e['urna']} ({e['cargo'].lower()} eleito(a) em {e['cidade']}); a empresa recebe de {orgao}",
+                          f"Sócio da empresa ({s['nome'].title()}){nota_nat} doou à campanha de 2024 de {e['urna']} ({e['cargo'].lower()} eleito(a) em {e['cidade']}); a empresa recebe de {orgao}. "
+                          + FRASE_DOACAO,
                           {"socio": s["nome"].title(), "eleito": {x: e[x] for x in ("nome", "urna", "cargo", "cidade", "partido")},
                            "confirmacao": "nome + 6 dígitos do CPF (em memória)", "pagoPeloOrgao": round(a["pago"], 2)},
                           [f_receita, {"nome": "TSE — prestação de contas 2024 (receitas)", "url": LINK_TSE}, f_portal])
@@ -586,8 +590,9 @@ def pontuar(S):
         pts = min(100, round(sum(por_trilha.values())))
         nivel = "alto" if pts >= CFG["pontuacao"]["niveis"]["alto"] else "medio" if pts >= CFG["pontuacao"]["niveis"]["medio"] else "baixo"
         cid = hashlib.sha1(chave.encode()).hexdigest()[:10]
+        antes = sorted({CONFERIR_DOC[s["trilha"]] for s in c["sinais"] if s["trilha"] in CONFERIR_DOC})
         casos.append({"id": cid, "chave": chave, "pontuacao": pts, "nivel": nivel, **c,
-                      "situacao": "em análise (interno)", "decisao": None})
+                      "situacao": "em análise (interno)", "decisao": None, "antesDePublicar": antes})
     casos.sort(key=lambda c: (-c["pontuacao"], -c.get("pago", 0)))
     return casos
 
@@ -603,6 +608,8 @@ def dossie(c):
     for s in sorted(c["sinais"], key=lambda s: -s["pontos"]):
         L += [f"### {s['trilha']} — {s['nome']} (+{s['pontos']})", s["texto"], "", "Prova: `" + json.dumps(s["prova"], ensure_ascii=False) + "`",
               "Fontes: " + "; ".join(f"[{f['nome']}]({f['url']})" if f.get("url") else f["nome"] for f in s["fontes"]), ""]
+    if c.get("antesDePublicar"):
+        L += ["## Antes de publicar"] + [f"- [ ] {x}" for x in c["antesDePublicar"]] + [""]
     L += ["## Decisão do dono", "- [ ] publicar  - [ ] pedir LAI  - [ ] descartar (motivo: )", ""]
     return "\n".join(L)
 
