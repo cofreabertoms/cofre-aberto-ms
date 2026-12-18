@@ -1,5 +1,5 @@
 {
- "versao": "2026-12-18",
+ "versao": "2026-12-18b",
  "titulo": "Pente-fino — trilhas de detecção",
  "principios": [
   "Aponta onde olhar, nunca acusa: cada achado é um sinal de atenção, nunca 'fraude'.",
@@ -28,7 +28,7 @@
    "codigo": "EMP-01",
    "grupo": "empresa",
    "nome": "Empresa sancionada recebendo",
-   "status": "parcial",
+   "status": "ativa",
    "ambito": "prefeituras, câmaras e vereadores das 79 cidades",
    "fontes": [
     "CGU (CEIS, CNEP, CEPIM, leniência), TCU (inidôneos e inabilitados), TCE-MS (impedidos)",
@@ -40,13 +40,14 @@
     "sanção com efeito restrito a outro ente ou esfera",
     "pagamento de contrato anterior à sanção"
    ],
-   "origem": "auditoria: empresa_sancionada, sancionada_outro_ente, socio_sancionado"
+   "origem": "auditoria: empresa_sancionada, sancionada_outro_ente, socio_sancionado",
+   "situacaoAtual": "CEIS, CNEP, CEPIM, leniência, TCU (inidôneos) e CNJ (improbidade); TCE-MS sem lista pública localizada em 18/12/2026"
   },
   {
    "codigo": "EMP-02",
    "grupo": "empresa",
    "nome": "Empresa inapta, baixada ou suspensa recebendo",
-   "status": "planejada",
+   "status": "ativa",
    "ambito": "prefeituras, câmaras e vereadores das 79 cidades",
    "fontes": [
     "Receita Federal — dados abertos do CNPJ (mensal)",
@@ -64,7 +65,7 @@
    "codigo": "EMP-03",
    "grupo": "empresa",
    "nome": "Empresa aberta pouco antes do primeiro contrato/pagamento",
-   "status": "parcial",
+   "status": "ativa",
    "ambito": "prefeituras, câmaras e vereadores das 79 cidades",
    "fontes": [
     "Receita Federal — dados abertos do CNPJ (mensal)",
@@ -102,7 +103,7 @@
    "codigo": "EMP-05",
    "grupo": "empresa",
    "nome": "MEI, ME ou EPP recebendo acima do limite de faturamento",
-   "status": "parcial",
+   "status": "ativa",
    "ambito": "prefeituras, câmaras e vereadores das 79 cidades",
    "fontes": [
     "Receita Federal — dados abertos do CNPJ (mensal)",
@@ -139,7 +140,7 @@
    "codigo": "EMP-07",
    "grupo": "empresa",
    "nome": "Endereço residencial ou compartilhado",
-   "status": "planejada",
+   "status": "ativa",
    "ambito": "prefeituras, câmaras e vereadores das 79 cidades",
    "fontes": [
     "Receita Federal — dados abertos do CNPJ (mensal)"
@@ -156,7 +157,7 @@
    "codigo": "EMP-08",
    "grupo": "empresa",
    "nome": "Telefone ou e-mail compartilhado",
-   "status": "planejada",
+   "status": "ativa",
    "ambito": "prefeituras, câmaras e vereadores das 79 cidades",
    "fontes": [
     "Receita Federal — dados abertos do CNPJ (mensal)"
@@ -181,13 +182,14 @@
    "peso": 5,
    "falsosPositivosConhecidos": [
     "objeto muito específico ou mercado local pequeno"
-   ]
+   ],
+   "situacaoAtual": "a API do PNCP publica só os vencedores; a lista de concorrentes está na ata da sessão (PDF) — depende da leitura das atas"
   },
   {
    "codigo": "LIC-02",
    "grupo": "licitacao",
    "nome": "Desconto mínimo",
-   "status": "planejada",
+   "status": "parcial",
    "ambito": "prefeituras, câmaras e vereadores das 79 cidades",
    "fontes": [
     "PNCP — contratações, itens, resultados e contratos"
@@ -198,7 +200,8 @@
     "estimativa bem feita",
     "preço tabelado"
    ],
-   "origem": "auditoria: preco_acima_estimado (Estado)"
+   "origem": "auditoria: preco_acima_estimado (Estado)",
+   "situacaoAtual": "roda com os itens do PNCP já lidos"
   },
   {
    "codigo": "LIC-03",
@@ -216,7 +219,8 @@
     "grupo econômico declarado",
     "consórcio"
    ],
-   "origem": "auditoria: socios_licitacao (Prefeitura de CG)"
+   "origem": "auditoria: socios_licitacao (Prefeitura de CG)",
+   "situacaoAtual": "depende da lista de concorrentes (atas em PDF); hoje só sócios em comum na Prefeitura de CG"
   },
   {
    "codigo": "LIC-04",
@@ -231,13 +235,14 @@
    "peso": 6,
    "falsosPositivosConhecidos": [
     "mercado com poucas empresas habilitadas"
-   ]
+   ],
+   "situacaoAtual": "depende da lista de concorrentes (atas em PDF)"
   },
   {
    "codigo": "LIC-05",
    "grupo": "licitacao",
    "nome": "Perdedor que vira subcontratado ou sócio",
-   "status": "planejada",
+   "status": "parcial",
    "ambito": "prefeituras, câmaras e vereadores das 79 cidades",
    "fontes": [
     "PNCP — contratações, itens, resultados e contratos",
@@ -248,7 +253,8 @@
    "peso": 7,
    "falsosPositivosConhecidos": [
     "subcontratação prevista no edital"
-   ]
+   ],
+   "situacaoAtual": "roda com os itens do PNCP já lidos (indicador de subcontratação do resultado)"
   },
   {
    "codigo": "LIC-06",
@@ -294,7 +300,8 @@
    "falsosPositivosConhecidos": [
     "ata de registro de preço de consórcio intermunicipal"
    ],
-   "origem": "interior: a5 (mesmo CNPJ em 4+ cidades)"
+   "origem": "interior: a5 (mesmo CNPJ em 4+ cidades)",
+   "situacaoAtual": "roda com os itens do PNCP já lidos (mesmo objeto e mesmo vencedor em 3+ cidades)"
   },
   {
    "codigo": "PRE-01",
@@ -312,7 +319,8 @@
     "frete/logística em cidade pequena",
     "item com especificação diferente sob o mesmo código"
    ],
-   "origem": "auditoria: cache_acima_artista, preco_acima_estimado"
+   "origem": "auditoria: cache_acima_artista, preco_acima_estimado",
+   "situacaoAtual": "roda com os itens do PNCP já lidos (leitura de itens/vencedores em andamento, maiores compras primeiro); mediana de MS no lugar do Painel de Preços, porque compras municipais quase nunca trazem o código CATMAT/CATSER"
   },
   {
    "codigo": "PRE-02",
@@ -336,7 +344,7 @@
    "codigo": "PRE-03",
    "grupo": "preco",
    "nome": "Emergencial prorrogado ou repetido",
-   "status": "planejada",
+   "status": "ativa",
    "ambito": "prefeituras, câmaras e vereadores das 79 cidades",
    "fontes": [
     "PNCP — contratações, itens, resultados e contratos",
@@ -442,7 +450,7 @@
    "codigo": "EXE-04",
    "grupo": "execucao",
    "nome": "Concentração no fim do ano ou do mandato",
-   "status": "planejada",
+   "status": "parcial",
    "ambito": "prefeituras, câmaras e vereadores das 79 cidades",
    "fontes": [
     "portais de transparência das prefeituras e câmaras (empenhos e pagamentos)"
@@ -452,13 +460,14 @@
    "falsosPositivosConhecidos": [
     "13º e folha de dezembro (excluídos)",
     "convênio recebido no fim do ano"
-   ]
+   ],
+   "situacaoAtual": "implementada; só roda com o ano fechado (a partir de 10/01/2027 para 2026)"
   },
   {
    "codigo": "POL-01",
    "grupo": "politica",
    "nome": "Sócio é agente político",
-   "status": "parcial",
+   "status": "ativa",
    "ambito": "prefeituras, câmaras e vereadores das 79 cidades",
    "fontes": [
     "Receita Federal — dados abertos do CNPJ (mensal)",
@@ -494,7 +503,7 @@
    "codigo": "POL-03",
    "grupo": "politica",
    "nome": "Doador de campanha que virou fornecedor",
-   "status": "parcial",
+   "status": "ativa",
    "ambito": "prefeituras, câmaras e vereadores das 79 cidades",
    "fontes": [
     "TSE — candidaturas, eleitos e prestação de contas",
@@ -513,7 +522,7 @@
    "codigo": "POL-04",
    "grupo": "politica",
    "nome": "Fornecedor de um órgão só",
-   "status": "parcial",
+   "status": "ativa",
    "ambito": "prefeituras, câmaras e vereadores das 79 cidades",
    "fontes": [
     "portais de transparência das prefeituras e câmaras (empenhos e pagamentos)",
@@ -665,7 +674,7 @@
    "codigo": "CAM-02",
    "grupo": "camara",
    "nome": "Diárias e viagens fora do padrão",
-   "status": "planejada",
+   "status": "ativa",
    "ambito": "prefeituras, câmaras e vereadores das 79 cidades",
    "fontes": [
     "portais das câmaras"
