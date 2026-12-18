@@ -255,15 +255,16 @@ def rodar(rec, tse_dir=None, sancoes_dir=None):
                   [{"nome": x["fonte"], "url": x.get("link")}, f_portal])
             stats["EMP-01"] += 1
 
-        # EMP-02 situação cadastral
-        if mat and mat["situacao"] and mat["situacao"] != "02":
-            ds = _d(mat["dataSituacao"])
+        # EMP-02 situação cadastral do CNPJ que recebeu (filial ativa de matriz baixada não é sinal)
+        est = rec.estab(a["cnpj"]) or mat
+        if est and est["situacao"] and est["situacao"] != "02":
+            ds = _d(est["dataSituacao"])
             depois = [p for p in a["itens"] if ds and _d(p["data"]) and _d(p["data"]) > ds]
             if depois and sum(p["pago"] for p in depois) >= 5000:
                 S.add(chave, base, "EMP-02", 1.0,
-                      f"Empresa {SITUACAO.get(mat['situacao'], mat['situacao'])} na Receita desde {ds.strftime('%d/%m/%Y')} e recebeu {brl(sum(p['pago'] for p in depois))} depois disso",
-                      {"situacao": SITUACAO.get(mat["situacao"], mat["situacao"]), "desde": ds.isoformat(),
-                       "motivo": rec.cod["motivo"].get(mat["motivo"], mat["motivo"]), "pagamentosDepois": len(depois)},
+                      f"CNPJ {SITUACAO.get(est['situacao'], est['situacao'])} na Receita desde {ds.strftime('%d/%m/%Y')} e recebeu {brl(sum(p['pago'] for p in depois))} depois disso",
+                      {"situacao": SITUACAO.get(est["situacao"], est["situacao"]), "desde": ds.isoformat(),
+                       "motivo": rec.cod["motivo"].get(est["motivo"], est["motivo"]), "pagamentosDepois": len(depois)},
                       [f_receita, f_portal])
                 stats["EMP-02"] += 1
 
