@@ -113,6 +113,7 @@ p{margin:0;}
 .sidebar nav button:hover:not(.active),.sidebar nav a.nav-link:hover{background:var(--surface-2);color:var(--ink);}
 .sidebar nav [style*="--cor"] .dot{background:var(--cor)!important;opacity:.6}
 .sidebar nav button.active[style*="--cor"]{background:color-mix(in srgb,var(--cor) 18%,transparent);color:var(--ink);box-shadow:inset 3px 0 0 var(--cor)}
+.sidebar nav a.nav-link.active[style*="--cor"]{background:color-mix(in srgb,var(--cor) 18%,transparent);color:var(--ink);box-shadow:inset 3px 0 0 var(--cor);font-weight:600}
 .sidebar nav button.active[style*="--cor"] .dot{opacity:1;box-shadow:0 0 6px var(--cor)}
 .sidebar nav button[style*="--cor"]:hover:not(.active),.sidebar nav a.nav-link[style*="--cor"]:hover{background:color-mix(in srgb,var(--cor) 10%,transparent)}
 .sidebar nav .ico{width:16px;height:16px;flex-shrink:0;color:var(--ink-caption,#6b7387);transition:color .15s}
@@ -7243,7 +7244,12 @@ function abrirPaginaNaAba(tab) {
     // a altura do quadro segue a da página por inteiro: a página de dentro nunca mostra barra de rolagem própria
     // (antes, uma diferença de até 4 px — ao abrir um item da Metodologia, por exemplo — deixava uma 2ª barra)
     const ajustar = () => { try { const d = f.contentDocument.documentElement; d.style.overflowY = "hidden"; const h = d.scrollHeight; if (h && h !== f.offsetHeight) f.style.height = h + "px"; } catch (e) {} };
-    f.addEventListener("load", () => { ajustar(); try { f.contentDocument.addEventListener("toggle", ajustar, true); } catch (e) {} try { f.contentWindow.scrollTo(0, 0); } catch (e) {} window.scrollTo({ top: 0 }); });
+    f.addEventListener("load", () => {
+      ajustar(); try { f.contentDocument.addEventListener("toggle", ajustar, true); } catch (e) {}
+      let h = ""; try { h = f.contentWindow.location.hash; } catch (e) {}
+      if (h && irParaAncora(f, h)) return;
+      try { f.contentWindow.scrollTo(0, 0); } catch (e) {} window.scrollTo({ top: 0 });
+    });
     setInterval(() => { if (tab.classList.contains("active")) ajustar(); }, 700);
   }
 }
@@ -7252,7 +7258,20 @@ function abrirPaginaNaAba(tab) {
 const PAG_ABA = [[/^\/empresa\//, "pg-empresas"], [/^\/orgao\//, "pg-orgaos"], [/^\/municipio\//, "pg-municipios"], [/^\/boletim\//, "pg-boletim"],
                  [/^\/metodologia\.html/, "pg-metodologia"], [/^\/apoie\//, "pg-apoie"],
                  [/^\/camara-municipal\//, "camaras-ms"], [/^\/prefeitos\//, "pg-prefeitos"], [/^\/agencias-e-estatais\//, "pg-agencias"], [/^\/vereadores\//, "pg-vereadores"]];
-function abrirPaginaDentro(url) {
+// 18/12/2026 (bug do "Primeiro escalão"): link com âncora (/prefeitos/#primeiro-escalao) abre a aba E rola até a
+// seção. O quadro cresce até a altura da página de dentro (sem rolagem própria), então quem rola é a janela do painel.
+function irParaAncora(f, hash, tentativas) {
+  let el = null;
+  try { el = f.contentDocument.getElementById(decodeURIComponent(hash.replace(/^#/, ""))); } catch (e) {}
+  if (!el) {
+    if ((tentativas || 0) < 30) setTimeout(() => irParaAncora(f, hash, (tentativas || 0) + 1), 150);
+    return false;
+  }
+  const y = f.getBoundingClientRect().top + window.scrollY + el.getBoundingClientRect().top - 12;
+  window.scrollTo({ top: Math.max(0, y), behavior: "instant" });
+  return true;
+}
+function abrirPaginaDentro(url, origem) {
   const u = new URL(url, location.href);
   if (u.origin !== location.origin) return false;
   const par = PAG_ABA.find(([re]) => re.test(u.pathname));
@@ -7263,15 +7282,24 @@ function abrirPaginaDentro(url) {
   if (!f) return false;
   if (!f.src) abrirPaginaNaAba(f.closest(".tabpanel"));
   const alvo = u.pathname + u.search + u.hash;
+  let mesmaPagina = false;
+  try { mesmaPagina = f.contentWindow.location.pathname === u.pathname && f.contentDocument.readyState === "complete"; } catch (e) {}
   try { if (f.contentWindow.location.pathname + f.contentWindow.location.hash !== u.pathname + u.hash) f.src = alvo; } catch (e) { f.src = alvo; }
   window.scrollTo({ top: 0, behavior: "instant" });
+  // só a âncora mudou (mesma página já carregada): não há "load" — rola aqui; senão o "load" do quadro rola
+  if (u.hash && mesmaPagina) setTimeout(() => irParaAncora(f, u.hash), 50);
+  // o item do menu que foi clicado fica destacado (antes ficava "Prefeitos MS")
+  if (origem && origem.closest(".sidebar nav")) {
+    document.querySelectorAll(".sidebar nav .active").forEach(x => x.classList.remove("active"));
+    origem.classList.add("active");
+  }
   return true;
 }
 document.addEventListener("click", ev => {
   const a = ev.target.closest && ev.target.closest("a[href]");
   if (!a || ev.defaultPrevented || ev.button !== 0 || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
   if (a.target && a.target !== "_self") return;  // "abrir em página própria" e links externos continuam como estão
-  if (abrirPaginaDentro(a.href)) ev.preventDefault();
+  if (abrirPaginaDentro(a.href, a)) ev.preventDefault();
 });
 // clicar de novo no item do menu volta para o início da página (ex.: da página de uma empresa para a lista)
 document.querySelectorAll('.sidebar nav button[data-tab^="pg-"], .sidebar nav button[data-tab="camaras-ms"]').forEach(b => b.addEventListener("click", () => {
@@ -7772,7 +7800,7 @@ function montarMenuCelular() {
   bt.className = "nav-toggle";
   bt.setAttribute("aria-expanded", "false");
   const rotulo = () => {
-    const at = nav.querySelector("button.active");
+    const at = nav.querySelector("button.active, a.nav-link.active");
     bt.innerHTML = `<span>${sidebar.classList.contains("nav-aberto") ? "✕ Fechar seções" : "☰ Todas as seções"}</span><span>${at ? escHTML(at.textContent.trim()) : ""}</span>`;
   };
   bt.addEventListener("click", () => {

@@ -259,3 +259,4 @@ jobs:
           sleep 2
           node tests/smoke.js http://localhost:8000/
           node tests/icp_pagina.js http://localhost:8000/
+          node tests/menu_destino.js http://localhost:8000/
