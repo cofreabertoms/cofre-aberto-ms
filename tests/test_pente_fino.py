@@ -111,6 +111,19 @@ check(pf_motor.incompleto_env("receita:success,sancoes:failure,pncp:skipped") ==
 check("--threads 4" in wf_txt and "Retry-After" in (ROOT / "scripts/pf_pncp_compras.py").read_text(encoding="utf-8"),
       "PNCP/TCU com menos threads e espera maior no 429 (lote não queima em erro)")
 
+aprovados = json.loads((ROOT / "config/pente_fino_casos_aprovados.json").read_text(encoding="utf-8"))["casos"]
+check(len(aprovados) == 20 and all(c["aprovadoEm"] == "2026-12-18" for c in aprovados), "20 casos aprovados pelo dono em 18/12/2026")
+check(all(c["verificacaoDocumento"] != "pendente" for c in aprovados if "EMP-02" not in c["trilhas"]), "só EMP-02 aguarda documento")
+check(sum(t["status"] == "ativa" for t in cfg["trilhas"]) == 17, "17 trilhas ativas na Fase 6")
+gen = (ROOT / "scripts/gerar_pente_fino.py").read_text(encoding="utf-8")
+check('"problema-na-fonte"' in gen and "Problema na fonte" in gen, "EMP-02 pendente não publica; placeholder vira problema na fonte")
+check('"/auditoria/"' in gen and '"/alertas-de-contratos-ms/"' in gen, "redirects Auditoria e Alertas para Pente-fino")
+check('("Pente-fino", "/pente-fino/")' in (ROOT / "scripts/mapa_site.py").read_text(encoding="utf-8"), "menu aponta Pente-fino")
+check(not re.search(r"\b\d{3}\.\d{3}\.\d{3}-\d{2}\b", json.dumps(aprovados)), "casos aprovados sem CPF formatado")
+
+check(pf_motor.cnpj_placeholder("33333333000000") and pf_motor.cnpj_placeholder("01010101010179"), "placeholder de CNPJ fora do motor")
+check(pf_motor.credor_publico("INSS - PARCELAMENTO") and pf_motor.credor_publico("FOLHA DE PAGTO"), "credor público/folha fora do motor")
+check('est = rec.estab(a["cnpj"])  # exato' in (ROOT / "scripts/pf_motor.py").read_text(encoding="utf-8"), "EMP-02 sem fallback para matriz da raiz")
 for e in erros:
     print(f"❌ {e}")
 print(f"{'✅' if not erros else '❌'} Pente-fino: {oks} checagens OK, {len(erros)} erro(s)")

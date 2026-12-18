@@ -65,7 +65,7 @@ function menuSite() {
     [/^\/vereador\/|vereadores-campo-grande/, "camara"], [/^\/deputado-estadual\/|deputados-estaduais-ms/, "deputados-estaduais"],
     [/^\/deputado-federal\//, "deputados"], [/^\/senador\/|senadores-ms/, "senadores"], [/^\/cache\/|^\/shows-pagos/, "shows"],
     [/^\/boletim\//, "pg-boletim"], [/^\/governo-ms\//, "governo-ms"], [/^\/prefeitura-campo-grande\//, "prefeitura"], [/^\/supersalarios-ms\//, "supersalarios"],
-    [/^\/auditoria\//, "auditoria"], [/^\/obras-atrasadas/, "obras"], [/^\/publicidade-/, "publicidade"], [/^\/ongs-/, "entidades"],
+    [/^\/obras-atrasadas/, "obras"], [/^\/publicidade-/, "publicidade"], [/^\/ongs-/, "entidades"],
     [/^\/emendas-parlamentares/, "emendas"], [/^\/contador-da-arrecadacao|^\/impostometro/, "arrecadacao"], [/^\/cartao-corporativo-presidente/, "presidencia"],
     [/^\/salario-ministros-stf/, "stf"], [/^\/confiabilidade\//, "confiabilidade"], [/^\/presenca-votacoes/, "votacoes"], [/metodologia\.html/, "pg-metodologia"]];
   var aba = (ABA.find(function (x) { return x[0].test(p); }) || [])[1];

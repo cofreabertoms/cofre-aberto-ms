@@ -1930,7 +1930,7 @@ def tema_fiscalizacao_interior():
 
 # Endereços antigos que mudaram: a página antiga continua existindo e manda o visitante para a nova (links antigos não
 # quebram). Saem do sitemap e do índice dos buscadores (noindex + canonical para a nova).
-REDIRECIONA = {"/impostometro-ms/": ("/contador-da-arrecadacao-ms/", "Contador da arrecadação MS"),
+REDIRECIONA = {"/auditoria/": ("/pente-fino/", "Pente-fino"), "/alertas-de-contratos-ms/": ("/pente-fino/", "Pente-fino"), "/impostometro-ms/": ("/contador-da-arrecadacao-ms/", "Contador da arrecadação MS"),
                # 28/11/2026 (SEO): a pergunta do salário de vereador foi juntada à página principal dos vereadores de CG
                "/perguntas/quanto-ganha-um-vereador-de-campo-grande/": ("/vereadores-campo-grande.html", "Salário e gastos dos vereadores de Campo Grande")}
 # /cartao-corporativo-presidente/ redirecionou para /governo-ms/ de 28/11 a 02/12/2026; voltou a ser a página da Presidência
@@ -2305,7 +2305,7 @@ def perguntas_cidades():
 
 
 def main():
-    temas = [t for t in (tema_apoie(), tema_termometro(), tema_votacoes(), tema_governo(), tema_prefeitura(), tema_supersalarios(), tema_teto_stf(), tema_presidencia(), tema_auditoria(), tema_emendas(), tema_alertas_interior(), tema_advocacia_consultoria(), tema_ranking_cidades(), tema_shows(), tema_obras(), tema_publicidade(), tema_entidades(), tema_arrecadacao(), tema_receita_municipios(), tema_fiscalizacao_interior(), tema_pca(), tema_gastos_tema(), tema_todas_notas()) if t]
+    temas = [t for t in (tema_apoie(), tema_termometro(), tema_votacoes(), tema_governo(), tema_prefeitura(), tema_supersalarios(), tema_teto_stf(), tema_presidencia(), tema_emendas(), tema_advocacia_consultoria(), tema_ranking_cidades(), tema_shows(), tema_obras(), tema_publicidade(), tema_entidades(), tema_arrecadacao(), tema_receita_municipios(), tema_fiscalizacao_interior(), tema_pca(), tema_gastos_tema(), tema_todas_notas()) if t]
     pergs = perguntas()
     cidades = perguntas_cidades()  # 04/12/2026: vereador de cada cidade (só subsídio confirmado na folha)
     prefeitos = perguntas_prefeitos()  # 10/12/2026: prefeito de cada cidade do interior (folha da prefeitura)

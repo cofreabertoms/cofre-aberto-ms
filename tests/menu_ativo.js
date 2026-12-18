@@ -21,7 +21,9 @@ const amostras = [
   ["/vereador/exemplo/", "Câmara CG"],
   ["/empresa/123/", "Empresas"],
   ["/supersalarios-ms/", "Supersalários"],
-  ["/auditoria/", "Auditoria"],
+  ["/pente-fino/", "Pente-fino"],
+  ["/pente-fino/caso/exemplo/", "Pente-fino"],
+  ["/pente-fino/como-funciona/", "Pente-fino"],
   ["/deputado-estadual/exemplo/", "Dep. Estaduais MS"],
   ["/apoie/", "Apoie"],
   ["/", null], // capa: menu lateral não aparece

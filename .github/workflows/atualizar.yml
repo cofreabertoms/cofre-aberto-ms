@@ -1089,6 +1089,7 @@ jobs:
           python3 scripts/gerar_pagina_diario.py || echo "⚠️ gerar_pagina_diario.py falhou — páginas anteriores mantidas"
           python3 scripts/gerar_pagina_emendas_interior.py || echo "⚠️ gerar_pagina_emendas_interior.py falhou — página anterior mantida"
           python3 scripts/gerar_paginas_temas.py || echo "⚠️ gerar_paginas_temas.py falhou — páginas anteriores mantidas"
+          python3 scripts/gerar_pente_fino.py || echo "⚠️ gerar_pente_fino.py falhou — páginas anteriores mantidas"
       - name: Metodologia — tabela de mudanças de regra do ICP (a partir de ICP_DOCUMENTACAO.md, seção 3.0)
         run: python3 scripts/gerar_mudancas_metodologia.py || echo "⚠️ tabela de mudanças de regra não atualizada"
 

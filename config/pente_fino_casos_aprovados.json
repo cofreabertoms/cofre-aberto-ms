@@ -1,0 +1,531 @@
+{
+ "versao": "2026-12-18",
+ "aprovacao": "20 casos aprovados pelo dono em 18/12/2026",
+ "regra": "EMP-02 só publica após conferir CNPJ no documento de pagamento; placeholder/erro da fonte vira problema na fonte/não verificado, sem afirmar irregularidade",
+ "casos": [
+  {
+   "numero": 1,
+   "id": "9d384ded46",
+   "pontuacao": 100,
+   "nivel": "alto",
+   "empresa": "33.333.333 HELIO GONCALVES DE FIGUEIREDO",
+   "orgao": "Prefeitura de Nioaque",
+   "cnpj": "33.333.333/0000-00",
+   "pago": 262434.53,
+   "empenhos": 1,
+   "inicio": "2026-01-05",
+   "fim": "2026-01-05",
+   "trilhas": [
+    "EMP-02",
+    "EMP-05",
+    "EMP-06",
+    "POL-04"
+   ],
+   "texto": "CNPJ INAPTA na Receita desde 07/01/2022 e recebeu R$ 262.434,53 depois disso MEI recebeu R$ 262.434,53 de órgãos de MS em 2026 (limite anual do MEI: R$ 81.000,00) Capital social de R$ 1.000.00 e R$ 262.434.53 recebidos de Prefeitura de Nioaque em 2026 (262 vezes o capital) 100% do que a empresa recebe de órgãos de MS nas bases do site vem de Prefeitura de Nioaque **Alerta: CNPJ com padrão de placeholder no portal — provável erro da fonte; não publicar sem o documento de pagamento.** Explicação inocente possível: pode ser erro de CNPJ no portal (inclusive placeholder), filial diversa ou pagamento de contrato anterior à baixa/inaptidão — conferir o CNPJ no documento de pagamento antes de publicar; o desenquadramento pode ser retroativo e o limite considera faturamento total, não só o recebido de MS; capital social baixo é comum em prestadoras de serviço e não mede capacidade; em cidade pequena pode haver um único fornecedor local do ramo.",
+   "fontes": [
+    "https://solucoes.receita.fazenda.gov.br/servicos/cnpjreva/cnpjreva_solicitacao.asp",
+    "https://web.qualitysistemas.com.br/portal/transparencia_publica/prefeitura_municipal_de_nioaque"
+   ],
+   "aprovadoEm": "2026-12-18",
+   "verificacaoDocumento": "problema-na-fonte",
+   "verificadoEm": "2026-12-18",
+   "credorDocumento": "INSS - PARCELAMENTO",
+   "verificacaoNota": "empenho 144/2026, natureza 4.6.90.71, CNPJ placeholder no portal"
+  },
+  {
+   "numero": 2,
+   "id": "9439f33bac",
+   "pontuacao": 100,
+   "nivel": "alto",
+   "empresa": "QUADRO ACABAMENTOS LTDA",
+   "orgao": "Prefeitura de Naviraí",
+   "cnpj": "21.878.433/0001-14",
+   "pago": 17899.61,
+   "empenhos": 5,
+   "inicio": "2026-02-20",
+   "fim": "2026-05-27",
+   "trilhas": [
+    "POL-01",
+    "POL-03"
+   ],
+   "texto": "Sócio da empresa (Mario Francisco Nelvo) é vereador eleito(a) em 2024 em Naviraí Sócio da empresa (Mario Francisco Nelvo) doou à campanha de 2024 de Mario Do Gesso (vereador eleito(a) em Naviraí); a empresa recebe de Prefeitura de Naviraí. Doação a campanha é legal; o sinal é a coincidência entre doação e contrato, que merece verificação. Explicação inocente possível: sócio vereador pode ter contrato anterior ao mandato ou com órgão diverso do seu mandato; verificar vedação aplicável e datas; doação a campanha é legal; o sinal é só a coincidência entre doação e contrato.",
+   "fontes": [
+    "https://solucoes.receita.fazenda.gov.br/servicos/cnpjreva/cnpjreva_solicitacao.asp",
+    "https://divulgacandcontas.tse.jus.br/divulga/#/home",
+    "https://navirai.oxy.elotech.com.br/portaltransparencia/1/"
+   ],
+   "aprovadoEm": "2026-12-18",
+   "verificacaoDocumento": "nao-aplicavel"
+  },
+  {
+   "numero": 3,
+   "id": "304dc9e3f6",
+   "pontuacao": 99,
+   "nivel": "alto",
+   "empresa": "SILVANICE LEIRO SAO PEDRO",
+   "orgao": "Prefeitura de Jaraguari",
+   "cnpj": "31.055.089/0001-17",
+   "pago": 2919261.13,
+   "empenhos": 1,
+   "inicio": "2026-01-27",
+   "fim": "2026-01-27",
+   "trilhas": [
+    "EMP-02",
+    "EMP-05",
+    "EMP-06",
+    "POL-04"
+   ],
+   "texto": "CNPJ BAIXADA na Receita desde 26/08/2024 e recebeu R$ 2.919.261,13 depois disso Microempresa recebeu R$ 2.919.261,13 de órgãos de MS em 2026 (limite anual da ME: R$ 360.000,00) Capital social de R$ 1.00 e R$ 2.919.261.13 recebidos de Prefeitura de Jaraguari em 2026 (2.919.261 vezes o capital) 100% do que a empresa recebe de órgãos de MS nas bases do site vem de Prefeitura de Jaraguari Explicação inocente possível: pode ser erro de CNPJ no portal (inclusive placeholder), filial diversa ou pagamento de contrato anterior à baixa/inaptidão — conferir o CNPJ no documento de pagamento antes de publicar; o desenquadramento pode ser retroativo e o limite considera faturamento total, não só o recebido de MS; capital social baixo é comum em prestadoras de serviço e não mede capacidade; em cidade pequena pode haver um único fornecedor local do ramo.",
+   "fontes": [
+    "https://solucoes.receita.fazenda.gov.br/servicos/cnpjreva/cnpjreva_solicitacao.asp",
+    "https://www.jaraguari.ms.gov.br/site/"
+   ],
+   "aprovadoEm": "2026-12-18",
+   "verificacaoDocumento": "problema-na-fonte",
+   "verificadoEm": "2026-12-18",
+   "credorDocumento": "FOLHA DE PAGTO DA SEC. DE GOVERNO",
+   "verificacaoNota": "empenho 70/2026, natureza 3.1.90.11, CNPJ de terceiro gravado em folha"
+  },
+  {
+   "numero": 4,
+   "id": "eea40af87e",
+   "pontuacao": 90,
+   "nivel": "alto",
+   "empresa": "B & N COMERCIO DE COMBUSTIVEIS LTDA",
+   "orgao": "Prefeitura de Sidrolândia",
+   "cnpj": "13.133.504/0001-21",
+   "pago": 4760244.44,
+   "empenhos": 361,
+   "inicio": "2026-01-15",
+   "fim": "2026-11-11",
+   "trilhas": [
+    "POL-03",
+    "PRE-03"
+   ],
+   "texto": "Sócio da empresa (Jacob Meeuwis Breure) doou à campanha de 2024 de Rodrigo Basso (prefeito eleito(a) em Sidrolândia); a empresa recebe de Prefeitura de Sidrolândia. Doação a campanha é legal; o sinal é a coincidência entre doação e contrato, que merece verificação. Sócio da empresa (Joslei Novosad) doou à campanha de 2024 de Rodrigo Basso (prefeito eleito(a) em Sidrolândia); a empresa recebe de Prefeitura de Sidrolândia. Doação a campanha é legal; o sinal é a coincidência entre doação e contrato, que merece verificação. 6 contratos emergenciais com o mesmo fornecedor no PNCP entre 23/01/2025 e 23/01/2025 (0 dias), somando R$ 4.072.606,55 Explicação inocente possível: doação a campanha é legal; o sinal é só a coincidência entre doação e contrato; contratação emergencial pode ter justificativa legal e urgência real documentada.",
+   "fontes": [
+    "https://solucoes.receita.fazenda.gov.br/servicos/cnpjreva/cnpjreva_solicitacao.asp",
+    "https://divulgacandcontas.tse.jus.br/divulga/#/home",
+    "https://www.sidrolandia.ms.gov.br/",
+    "https://pncp.gov.br/app/contratos/03501574000131/2025/7"
+   ],
+   "aprovadoEm": "2026-12-18",
+   "verificacaoDocumento": "nao-aplicavel"
+  },
+  {
+   "numero": 5,
+   "id": "12223e8286",
+   "pontuacao": 88,
+   "nivel": "alto",
+   "empresa": "CONSTRUTORA SS LTDA",
+   "orgao": "Prefeitura de Cassilândia",
+   "cnpj": "25.044.957/0001-60",
+   "pago": 1546324.04,
+   "empenhos": 35,
+   "inicio": "2026-01-15",
+   "fim": "2026-12-02",
+   "trilhas": [
+    "EMP-05",
+    "EMP-08",
+    "POL-04",
+    "PRE-03"
+   ],
+   "texto": "Microempresa recebeu R$ 1.546.324,04 de órgãos de MS em 2026 (limite anual da ME: R$ 360.000,00) 100% do que a empresa recebe de órgãos de MS nas bases do site vem de Prefeitura de Cassilândia Mesmo telefone de outro(s) 1 fornecedor(es) de Prefeitura de Cassilândia: CONSTRUTORA CH LTDA Mesmo e-mail de outro(s) 1 fornecedor(es) de Prefeitura de Cassilândia: CONSTRUTORA CH LTDA 2 contratos emergenciais com o mesmo fornecedor no PNCP entre 03/10/2025 e 16/04/2026 (195 dias), somando R$ 66.300,00 Explicação inocente possível: o desenquadramento pode ser retroativo e o limite considera faturamento total, não só o recebido de MS; telefone/e-mail compartilhado pode ser da contabilidade ou de grupo empresarial declarado; em cidade pequena pode haver um único fornecedor local do ramo; contratação emergencial pode ter justificativa legal e urgência real documentada.",
+   "fontes": [
+    "https://solucoes.receita.fazenda.gov.br/servicos/cnpjreva/cnpjreva_solicitacao.asp",
+    "https://pncp.gov.br/app/contratos/03342920000186/2026/53"
+   ],
+   "aprovadoEm": "2026-12-18",
+   "verificacaoDocumento": "nao-aplicavel"
+  },
+  {
+   "numero": 6,
+   "id": "b82943a35d",
+   "pontuacao": 85,
+   "nivel": "alto",
+   "empresa": "26.637.567 ADENILSON TEIXEIRA SANTANA",
+   "orgao": "Prefeitura de Costa Rica",
+   "cnpj": "26.637.567/0001-67",
+   "pago": 103465.4,
+   "empenhos": 4,
+   "inicio": "2026-08-28",
+   "fim": "2026-11-30",
+   "trilhas": [
+    "EMP-05",
+    "EMP-07",
+    "EMP-08",
+    "POL-04"
+   ],
+   "texto": "MEI recebeu R$ 103.465,40 de órgãos de MS em 2026 (limite anual do MEI: R$ 81.000,00) 100% do que a empresa recebe de órgãos de MS nas bases do site vem de Prefeitura de Costa Rica Mesmo e-mail de outro(s) 1 fornecedor(es) de Prefeitura de Costa Rica: 50.395.558 ANDERSON APARECIDO SANTANA Mesmo endereço de outro(s) 1 fornecedor(es) de Prefeitura de Costa Rica: 50.395.558 ANDERSON APARECIDO SANTANA Explicação inocente possível: o desenquadramento pode ser retroativo e o limite considera faturamento total, não só o recebido de MS; endereço compartilhado pode ser prédio comercial ou escritório de contabilidade; telefone/e-mail compartilhado pode ser da contabilidade ou de grupo empresarial declarado; em cidade pequena pode haver um único fornecedor local do ramo.",
+   "fontes": [
+    "https://solucoes.receita.fazenda.gov.br/servicos/cnpjreva/cnpjreva_solicitacao.asp",
+    "https://www.costarica.ms.gov.br/"
+   ],
+   "aprovadoEm": "2026-12-18",
+   "verificacaoDocumento": "nao-aplicavel"
+  },
+  {
+   "numero": 7,
+   "id": "6cd429895a",
+   "pontuacao": 84,
+   "nivel": "alto",
+   "empresa": "DANIEL DOS SANTOS PEREIRA",
+   "orgao": "Câmara de Nioaque",
+   "cnpj": "44.444.444/0000-00",
+   "pago": 387391.78,
+   "empenhos": 12,
+   "inicio": "2026-02-09",
+   "fim": "2026-11-11",
+   "trilhas": [
+    "EMP-02",
+    "EMP-06",
+    "POL-04"
+   ],
+   "texto": "CNPJ BAIXADA na Receita desde 21/03/2023 e recebeu R$ 387.391,78 depois disso Capital social de R$ 1.000.00 e R$ 387.391.78 recebidos de Câmara de Nioaque em 2026 (387 vezes o capital) 100% do que a empresa recebe de órgãos de MS nas bases do site vem de Câmara de Nioaque **Alerta: CNPJ com padrão de placeholder no portal — provável erro da fonte; não publicar sem o documento de pagamento.** Explicação inocente possível: pode ser erro de CNPJ no portal (inclusive placeholder), filial diversa ou pagamento de contrato anterior à baixa/inaptidão — conferir o CNPJ no documento de pagamento antes de publicar; capital social baixo é comum em prestadoras de serviço e não mede capacidade; em cidade pequena pode haver um único fornecedor local do ramo.",
+   "fontes": [
+    "https://solucoes.receita.fazenda.gov.br/servicos/cnpjreva/cnpjreva_solicitacao.asp",
+    "https://web.qualitysistemas.com.br/portal/transparencia_publica/camara_municipal_de_nioaque"
+   ],
+   "aprovadoEm": "2026-12-18",
+   "verificacaoDocumento": "problema-na-fonte",
+   "verificadoEm": "2026-12-18",
+   "credorDocumento": "INSS - INSTITUTO NACIONAL SEGURO SOCIAL",
+   "verificacaoNota": "12 empenhos de obrigações patronais, CNPJ placeholder; total atual não verificado por regressão do portal"
+  },
+  {
+   "numero": 8,
+   "id": "8f6398f402",
+   "pontuacao": 81,
+   "nivel": "alto",
+   "empresa": "AUTO POSTO MONTE CARLO LTDA",
+   "orgao": "Prefeitura de Sete Quedas",
+   "cnpj": "00.324.084/0001-19",
+   "pago": 1305149.44,
+   "empenhos": 100,
+   "inicio": "2026-01-27",
+   "fim": "2026-12-17",
+   "trilhas": [
+    "EMP-05",
+    "POL-03",
+    "POL-04"
+   ],
+   "texto": "Sócio da empresa (Laerte Ernesto Barbizan) doou à campanha de 2024 de Ronaldo Neves (vereador eleito(a) em Sete Quedas); a empresa recebe de Prefeitura de Sete Quedas. Doação a campanha é legal; o sinal é a coincidência entre doação e contrato, que merece verificação. Microempresa recebeu R$ 1.318.336,77 de órgãos de MS em 2026 (limite anual da ME: R$ 360.000,00) 99% do que a empresa recebe de órgãos de MS nas bases do site vem de Prefeitura de Sete Quedas Explicação inocente possível: o desenquadramento pode ser retroativo e o limite considera faturamento total, não só o recebido de MS; doação a campanha é legal; o sinal é só a coincidência entre doação e contrato; em cidade pequena pode haver um único fornecedor local do ramo.",
+   "fontes": [
+    "https://solucoes.receita.fazenda.gov.br/servicos/cnpjreva/cnpjreva_solicitacao.asp",
+    "https://divulgacandcontas.tse.jus.br/divulga/#/home",
+    "https://www.setequedas.ms.gov.br/"
+   ],
+   "aprovadoEm": "2026-12-18",
+   "verificacaoDocumento": "nao-aplicavel"
+  },
+  {
+   "numero": 9,
+   "id": "de2c96835b",
+   "pontuacao": 81,
+   "nivel": "alto",
+   "empresa": "IPD - INSTITUTO PARANAENSE DE DIREITO LTDA",
+   "orgao": "Câmara de Nioaque",
+   "cnpj": "64.024.252/0001-33",
+   "pago": 111700.0,
+   "empenhos": 15,
+   "inicio": "2026-02-09",
+   "fim": "2026-11-10",
+   "trilhas": [
+    "EMP-03",
+    "EMP-05",
+    "EMP-08"
+   ],
+   "texto": "Empresa aberta em 11/12/2025, 60 dias antes do primeiro pagamento de Câmara de Nioaque no ano; recebeu R$ 111.700,00 Microempresa recebeu R$ 1.304.720,00 de órgãos de MS em 2026 (limite anual da ME: R$ 360.000,00) Mesmo telefone de outro(s) 1 fornecedor(es) de Câmara de Nioaque: BRUNO MOREIRA MOTA SOCIEDADE INDIVIDUAL DE ADVOCACIA Mesmo e-mail de outro(s) 1 fornecedor(es) de Câmara de Nioaque: BRUNO MOREIRA MOTA SOCIEDADE INDIVIDUAL DE ADVOCACIA — e-mail usado por mais de 5 empresas em MS (provável escritório de contabilidade) Explicação inocente possível: empresa nova pode ter sócios experientes e vencer disputa regular; o desenquadramento pode ser retroativo e o limite considera faturamento total, não só o recebido de MS; telefone/e-mail compartilhado pode ser da contabilidade ou de grupo empresarial declarado.",
+   "fontes": [
+    "https://solucoes.receita.fazenda.gov.br/servicos/cnpjreva/cnpjreva_solicitacao.asp",
+    "https://web.qualitysistemas.com.br/portal/transparencia_publica/camara_municipal_de_nioaque"
+   ],
+   "aprovadoEm": "2026-12-18",
+   "verificacaoDocumento": "nao-aplicavel"
+  },
+  {
+   "numero": 10,
+   "id": "0611321848",
+   "pontuacao": 81,
+   "nivel": "alto",
+   "empresa": "IPD - INSTITUTO PARANAENSE DE DIREITO LTDA",
+   "orgao": "Câmara de Rio Negro",
+   "cnpj": "64.024.252/0001-33",
+   "pago": 63410.0,
+   "empenhos": 13,
+   "inicio": "2026-02-04",
+   "fim": "2026-12-01",
+   "trilhas": [
+    "EMP-03",
+    "EMP-05",
+    "EMP-08"
+   ],
+   "texto": "Empresa aberta em 11/12/2025, 55 dias antes do primeiro pagamento de Câmara de Rio Negro no ano; recebeu R$ 63.410,00 Microempresa recebeu R$ 1.304.720,00 de órgãos de MS em 2026 (limite anual da ME: R$ 360.000,00) Mesmo telefone de outro(s) 1 fornecedor(es) de Câmara de Rio Negro: BRUNO MOREIRA MOTA SOCIEDADE INDIVIDUAL DE ADVOCACIA Mesmo e-mail de outro(s) 1 fornecedor(es) de Câmara de Rio Negro: BRUNO MOREIRA MOTA SOCIEDADE INDIVIDUAL DE ADVOCACIA — e-mail usado por mais de 5 empresas em MS (provável escritório de contabilidade) Explicação inocente possível: empresa nova pode ter sócios experientes e vencer disputa regular; o desenquadramento pode ser retroativo e o limite considera faturamento total, não só o recebido de MS; telefone/e-mail compartilhado pode ser da contabilidade ou de grupo empresarial declarado.",
+   "fontes": [
+    "https://solucoes.receita.fazenda.gov.br/servicos/cnpjreva/cnpjreva_solicitacao.asp",
+    "https://web.qualitysistemas.com.br/portal/transparencia_publica/camara_municipal_de_rio_negro"
+   ],
+   "aprovadoEm": "2026-12-18",
+   "verificacaoDocumento": "nao-aplicavel"
+  },
+  {
+   "numero": 11,
+   "id": "6830bf3616",
+   "pontuacao": 81,
+   "nivel": "alto",
+   "empresa": "IPD - INSTITUTO PARANAENSE DE DIREITO LTDA",
+   "orgao": "Câmara de Aparecida do Taboado",
+   "cnpj": "64.024.252/0001-33",
+   "pago": 62030.0,
+   "empenhos": 7,
+   "inicio": "2026-02-24",
+   "fim": "2026-11-04",
+   "trilhas": [
+    "EMP-03",
+    "EMP-05",
+    "EMP-08"
+   ],
+   "texto": "Empresa aberta em 11/12/2025, 75 dias antes do primeiro pagamento de Câmara de Aparecida do Taboado no ano; recebeu R$ 62.030,00 Microempresa recebeu R$ 1.304.720,00 de órgãos de MS em 2026 (limite anual da ME: R$ 360.000,00) Mesmo telefone de outro(s) 2 fornecedor(es) de Câmara de Aparecida do Taboado: ESGP ESCOLA SUL MATO GROSSENSE DE GESTÃO PUBLICA L, BRUNO MOREIRA MOTA SOCIEDADE INDIVIDUAL DE ADVOCAC Mesmo e-mail de outro(s) 1 fornecedor(es) de Câmara de Aparecida do Taboado: BRUNO MOREIRA MOTA SOCIEDADE INDIVIDUAL DE ADVOCAC — e-mail usado por mais de 5 empresas em MS (provável escritório de contabilidade) Explicação inocente possível: empresa nova pode ter sócios experientes e vencer disputa regular; o desenquadramento pode ser retroativo e o limite considera faturamento total, não só o recebido de MS; telefone/e-mail compartilhado pode ser da contabilidade ou de grupo empresarial declarado.",
+   "fontes": [
+    "https://solucoes.receita.fazenda.gov.br/servicos/cnpjreva/cnpjreva_solicitacao.asp",
+    "https://camaraaparecidadotaboado.ms.gov.br/"
+   ],
+   "aprovadoEm": "2026-12-18",
+   "verificacaoDocumento": "nao-aplicavel"
+  },
+  {
+   "numero": 12,
+   "id": "e9243a91ab",
+   "pontuacao": 78,
+   "nivel": "alto",
+   "empresa": "PORTAL GESTAO DE IMOVEIS LTDA",
+   "orgao": "Prefeitura de Naviraí",
+   "cnpj": "07.903.274/0001-30",
+   "pago": 98433.31,
+   "empenhos": 8,
+   "inicio": "2026-01-14",
+   "fim": "2026-09-21",
+   "trilhas": [
+    "EMP-08",
+    "POL-03"
+   ],
+   "texto": "Sócio da empresa (Joao Marques Da Silva) doou à campanha de 2024 de Josias (vereador eleito(a) em Naviraí); a empresa recebe de Prefeitura de Naviraí. Doação a campanha é legal; o sinal é a coincidência entre doação e contrato, que merece verificação. Mesmo telefone de outro(s) 1 fornecedor(es) de Prefeitura de Naviraí: JVD AGRO LTDA Mesmo e-mail de outro(s) 1 fornecedor(es) de Prefeitura de Naviraí: JVD AGRO LTDA — e-mail usado por mais de 5 empresas em MS (provável escritório de contabilidade) Explicação inocente possível: telefone/e-mail compartilhado pode ser da contabilidade ou de grupo empresarial declarado; doação a campanha é legal; o sinal é só a coincidência entre doação e contrato.",
+   "fontes": [
+    "https://solucoes.receita.fazenda.gov.br/servicos/cnpjreva/cnpjreva_solicitacao.asp",
+    "https://divulgacandcontas.tse.jus.br/divulga/#/home",
+    "https://navirai.oxy.elotech.com.br/portaltransparencia/1/"
+   ],
+   "aprovadoEm": "2026-12-18",
+   "verificacaoDocumento": "nao-aplicavel"
+  },
+  {
+   "numero": 13,
+   "id": "df22f50d26",
+   "pontuacao": 78,
+   "nivel": "alto",
+   "empresa": "LINDOMAR MARTINS SOCIEDADE INDIVIDUAL DE ADVOCACIA",
+   "orgao": "Câmara de Rio Negro",
+   "cnpj": "04.043.082/0001-02",
+   "pago": 548.0,
+   "empenhos": 1,
+   "inicio": "2026-07-22",
+   "fim": "2026-07-22",
+   "trilhas": [
+    "EMP-08",
+    "POL-03"
+   ],
+   "texto": "Sócio da empresa (Lindomar Araujo Martins) doou à campanha de 2024 de Evaldo Paes (vereador eleito(a) em Rio Negro); a empresa recebe de Câmara de Rio Negro. Doação a campanha é legal; o sinal é a coincidência entre doação e contrato, que merece verificação. Mesmo telefone de outro(s) 1 fornecedor(es) de Câmara de Rio Negro: ASSOCIAÇÃO COMUNIT. DE RIO NEGRO- RÁDIA FM Explicação inocente possível: telefone/e-mail compartilhado pode ser da contabilidade ou de grupo empresarial declarado; doação a campanha é legal; o sinal é só a coincidência entre doação e contrato.",
+   "fontes": [
+    "https://solucoes.receita.fazenda.gov.br/servicos/cnpjreva/cnpjreva_solicitacao.asp",
+    "https://divulgacandcontas.tse.jus.br/divulga/#/home",
+    "https://web.qualitysistemas.com.br/portal/transparencia_publica/camara_municipal_de_rio_negro"
+   ],
+   "aprovadoEm": "2026-12-18",
+   "verificacaoDocumento": "nao-aplicavel"
+  },
+  {
+   "numero": 14,
+   "id": "0ee6bd7865",
+   "pontuacao": 75,
+   "nivel": "alto",
+   "empresa": "CENTAURO AUTO POSTO LTDA",
+   "orgao": "Prefeitura de Paranhos",
+   "cnpj": "15.520.240/0001-94",
+   "pago": 1290825.3,
+   "empenhos": 84,
+   "inicio": "2026-02-20",
+   "fim": "2026-12-15",
+   "trilhas": [
+    "EMP-08",
+    "POL-03",
+    "POL-04"
+   ],
+   "texto": "Sócio da empresa (Maikon Martins Pereira Wachsmann) doou à campanha de 2024 de Hélio Acosta (prefeito eleito(a) em Paranhos); a empresa recebe de Prefeitura de Paranhos. Doação a campanha é legal; o sinal é a coincidência entre doação e contrato, que merece verificação. 100% do que a empresa recebe de órgãos de MS nas bases do site vem de Prefeitura de Paranhos Mesmo e-mail de outro(s) 8 fornecedor(es) de Prefeitura de Paranhos: MULTIPECAS COMERCIO DE PECAS LTDA, SINDICATO DOS SERVIDORES E FUNCIONARIOS PUBLICOS D, MAURICIO RODRIGUES DOS SANTOS, A.R CONTABIL LTDA, LUCAS GUEDES ARAUJO LTDA, EDUARDO BATISTA DE ARAUJO LTDA, ANDERSON LUSITANI, CARLOS RAMAO ARAUJO GONCALVES LTDA — e-mail usado por mais de 5 empresas em MS (provável escritório de contabilidade) Explicação inocente possível: telefone/e-mail compartilhado pode ser da contabilidade ou de grupo empresarial declarado; doação a campanha é legal; o sinal é só a coincidência entre doação e contrato; em cidade pequena pode haver um único fornecedor local do ramo.",
+   "fontes": [
+    "https://solucoes.receita.fazenda.gov.br/servicos/cnpjreva/cnpjreva_solicitacao.asp",
+    "https://divulgacandcontas.tse.jus.br/divulga/#/home",
+    "http://www.paranhos.ms.gov.br/"
+   ],
+   "aprovadoEm": "2026-12-18",
+   "verificacaoDocumento": "nao-aplicavel"
+  },
+  {
+   "numero": 15,
+   "id": "f081bbb826",
+   "pontuacao": 75,
+   "nivel": "alto",
+   "empresa": "BASTOS & CAMPOS LTDA",
+   "orgao": "Prefeitura de Anaurilândia",
+   "cnpj": "01.010.101/0101-79",
+   "pago": 940435.31,
+   "empenhos": 7,
+   "inicio": "2026-01-05",
+   "fim": "2026-12-02",
+   "trilhas": [
+    "EMP-02",
+    "EMP-05",
+    "POL-04"
+   ],
+   "texto": "CNPJ BAIXADA na Receita desde 07/02/2008 e recebeu R$ 940.435,31 depois disso Microempresa recebeu R$ 940.435,31 de órgãos de MS em 2026 (limite anual da ME: R$ 360.000,00) 100% do que a empresa recebe de órgãos de MS nas bases do site vem de Prefeitura de Anaurilândia **Alerta: CNPJ com padrão de placeholder no portal — provável erro da fonte; não publicar sem o documento de pagamento.** Explicação inocente possível: pode ser erro de CNPJ no portal (inclusive placeholder), filial diversa ou pagamento de contrato anterior à baixa/inaptidão — conferir o CNPJ no documento de pagamento antes de publicar; o desenquadramento pode ser retroativo e o limite considera faturamento total, não só o recebido de MS; em cidade pequena pode haver um único fornecedor local do ramo.",
+   "fontes": [
+    "https://solucoes.receita.fazenda.gov.br/servicos/cnpjreva/cnpjreva_solicitacao.asp",
+    "https://transparencia-ocmblue.com.br/anaurilandia"
+   ],
+   "aprovadoEm": "2026-12-18",
+   "verificacaoDocumento": "problema-na-fonte",
+   "verificadoEm": "2026-12-18",
+   "credorDocumento": "PASEP CONTRIBUICAO PATRONAL",
+   "verificacaoNota": "7 empenhos, natureza 3.3.90.47.12, CNPJ placeholder"
+  },
+  {
+   "numero": 16,
+   "id": "72b7e9ffd5",
+   "pontuacao": 75,
+   "nivel": "alto",
+   "empresa": "AM CAMINHOES LTDA",
+   "orgao": "Prefeitura de Bandeirantes",
+   "cnpj": "09.188.995/0001-30",
+   "pago": 635886.71,
+   "empenhos": 13,
+   "inicio": "2026-01-12",
+   "fim": "2026-12-10",
+   "trilhas": [
+    "EMP-02",
+    "EMP-05",
+    "POL-04"
+   ],
+   "texto": "CNPJ INAPTA na Receita desde 19/04/2021 e recebeu R$ 635.886,71 depois disso Microempresa recebeu R$ 635.886,71 de órgãos de MS em 2026 (limite anual da ME: R$ 360.000,00) 100% do que a empresa recebe de órgãos de MS nas bases do site vem de Prefeitura de Bandeirantes Explicação inocente possível: pode ser erro de CNPJ no portal (inclusive placeholder), filial diversa ou pagamento de contrato anterior à baixa/inaptidão — conferir o CNPJ no documento de pagamento antes de publicar; o desenquadramento pode ser retroativo e o limite considera faturamento total, não só o recebido de MS; em cidade pequena pode haver um único fornecedor local do ramo.",
+   "fontes": [
+    "https://solucoes.receita.fazenda.gov.br/servicos/cnpjreva/cnpjreva_solicitacao.asp",
+    "https://web.qualitysistemas.com.br/portal/transparencia_publica/prefeitura_municipal_de_bandeirantes"
+   ],
+   "aprovadoEm": "2026-12-18",
+   "verificacaoDocumento": "problema-na-fonte",
+   "verificadoEm": "2026-12-18",
+   "credorDocumento": "MINISTERIO DA FAZENDA",
+   "verificacaoNota": "13 empenhos de dívida/indenização, CNPJ de terceiro gravado no portal"
+  },
+  {
+   "numero": 17,
+   "id": "b426076b69",
+   "pontuacao": 75,
+   "nivel": "alto",
+   "empresa": "CONSTRULIGHT LTDA",
+   "orgao": "Prefeitura de Terenos",
+   "cnpj": "46.830.198/0001-31",
+   "pago": 415499.95,
+   "empenhos": 2,
+   "inicio": "2026-01-05",
+   "fim": "2026-04-13",
+   "trilhas": [
+    "EMP-08",
+    "POL-03",
+    "POL-04"
+   ],
+   "texto": "Sócio da empresa (Mychell Christian Schuinn Welter) doou à campanha de 2024 de Henrique (prefeito eleito(a) em Terenos); a empresa recebe de Prefeitura de Terenos. Doação a campanha é legal; o sinal é a coincidência entre doação e contrato, que merece verificação. 100% do que a empresa recebe de órgãos de MS nas bases do site vem de Prefeitura de Terenos Mesmo e-mail de outro(s) 3 fornecedor(es) de Prefeitura de Terenos: PANTANAL HOME CENTER MATERIAIS DE CONSTRUCAO LTDA, SPOTNET TELECOMUNICAÇÕES LTDA, 48.159.977 LUCAS ORTIZ NOVAES — e-mail usado por mais de 5 empresas em MS (provável escritório de contabilidade) Explicação inocente possível: telefone/e-mail compartilhado pode ser da contabilidade ou de grupo empresarial declarado; doação a campanha é legal; o sinal é só a coincidência entre doação e contrato; em cidade pequena pode haver um único fornecedor local do ramo.",
+   "fontes": [
+    "https://solucoes.receita.fazenda.gov.br/servicos/cnpjreva/cnpjreva_solicitacao.asp",
+    "https://divulgacandcontas.tse.jus.br/divulga/#/home",
+    "https://web.qualitysistemas.com.br/portal/transparencia_publica/prefeitura_municipal_de_terenos"
+   ],
+   "aprovadoEm": "2026-12-18",
+   "verificacaoDocumento": "nao-aplicavel"
+  },
+  {
+   "numero": 18,
+   "id": "f5b4a69638",
+   "pontuacao": 75,
+   "nivel": "alto",
+   "empresa": "TRANS ROCHA - SERVICOS E TRANSPORTE DE CARGAS LTDA",
+   "orgao": "Prefeitura de Ribas do Rio Pardo",
+   "cnpj": "17.888.633/0001-80",
+   "pago": 238585.38,
+   "empenhos": 10,
+   "inicio": "2026-05-06",
+   "fim": "2026-12-11",
+   "trilhas": [
+    "EMP-08",
+    "POL-03",
+    "POL-04"
+   ],
+   "texto": "Sócio da empresa (Sergio Rocha De Souza) doou à campanha de 2024 de Roberson (prefeito eleito(a) em Ribas Do Rio Pardo); a empresa recebe de Prefeitura de Ribas do Rio Pardo. Doação a campanha é legal; o sinal é a coincidência entre doação e contrato, que merece verificação. 100% do que a empresa recebe de órgãos de MS nas bases do site vem de Prefeitura de Ribas do Rio Pardo Mesmo telefone de outro(s) 3 fornecedor(es) de Prefeitura de Ribas do Rio Pardo: PLANETA - TRANSPORTES & SERVICOS DE ELEVACAO LTDA, A.C.O. TRANSPORTES E LOCAÇÕES LTDA. - ME, MARCELO ALVES DE OLIVEIRA-TRANSPORTES-ME — telefone usado por mais de 5 empresas em MS (provável escritório de contabilidade) Mesmo e-mail de outro(s) 3 fornecedor(es) de Prefeitura de Ribas do Rio Pardo: PLANETA - TRANSPORTES & SERVICOS DE ELEVACAO LTDA, MARCELO ALVES DE OLIVEIRA-TRANSPORTES-ME, BIM CONVENIENCIA LTDA — e-mail usado por mais de 5 empresas em MS (provável escritório de contabilidade) Explicação inocente possível: telefone/e-mail compartilhado pode ser da contabilidade ou de grupo empresarial declarado; doação a campanha é legal; o sinal é só a coincidência entre doação e contrato; em cidade pequena pode haver um único fornecedor local do ramo.",
+   "fontes": [
+    "https://solucoes.receita.fazenda.gov.br/servicos/cnpjreva/cnpjreva_solicitacao.asp",
+    "https://divulgacandcontas.tse.jus.br/divulga/#/home"
+   ],
+   "aprovadoEm": "2026-12-18",
+   "verificacaoDocumento": "nao-aplicavel"
+  },
+  {
+   "numero": 19,
+   "id": "b384588989",
+   "pontuacao": 73,
+   "nivel": "alto",
+   "empresa": "SATURNO TRANSPORTE E LOCACAO LTDA",
+   "orgao": "Prefeitura de Bela Vista",
+   "cnpj": "14.539.378/0001-72",
+   "pago": 245075.98,
+   "empenhos": 3,
+   "inicio": "2026-03-16",
+   "fim": "2026-08-17",
+   "trilhas": [
+    "EMP-08",
+    "POL-04",
+    "PRE-03"
+   ],
+   "texto": "100% do que a empresa recebe de órgãos de MS nas bases do site vem de Prefeitura de Bela Vista Mesmo e-mail de outro(s) 1 fornecedor(es) de Prefeitura de Bela Vista: 60.661.739 ALISON PROENCA DE TOLEDO 2 contratos emergenciais com o mesmo fornecedor no PNCP entre 14/04/2025 e 05/09/2025 (144 dias), somando R$ 364.694,40 Explicação inocente possível: telefone/e-mail compartilhado pode ser da contabilidade ou de grupo empresarial declarado; em cidade pequena pode haver um único fornecedor local do ramo; contratação emergencial pode ter justificativa legal e urgência real documentada.",
+   "fontes": [
+    "https://www.belavista.ms.gov.br/",
+    "https://solucoes.receita.fazenda.gov.br/servicos/cnpjreva/cnpjreva_solicitacao.asp",
+    "https://pncp.gov.br/app/contratos/03217916000196/2025/78"
+   ],
+   "aprovadoEm": "2026-12-18",
+   "verificacaoDocumento": "nao-aplicavel"
+  },
+  {
+   "numero": 20,
+   "id": "d7695a4fef",
+   "pontuacao": 72,
+   "nivel": "alto",
+   "empresa": "RODRIGO CAMPOS SOCIEDADE INDIVIDUAL DE ADVOCACIA",
+   "orgao": "Prefeitura de Antônio João",
+   "cnpj": "44.429.061/0001-44",
+   "pago": 239400.0,
+   "empenhos": 2,
+   "inicio": "2026-01-09",
+   "fim": "2026-03-27",
+   "trilhas": [
+    "EMP-06",
+    "POL-03"
+   ],
+   "texto": "Sócio da empresa (Rodrigo Fabian Fernandes De Campos) doou à campanha de 2024 de Professora Cris (vereador eleito(a) em Antônio João); a empresa recebe de Prefeitura de Antônio João. Doação a campanha é legal; o sinal é a coincidência entre doação e contrato, que merece verificação. Sócio da empresa (Rodrigo Fabian Fernandes De Campos) doou à campanha de 2024 de Matheus Albuquerque (vereador eleito(a) em Antônio João); a empresa recebe de Prefeitura de Antônio João. Doação a campanha é legal; o sinal é a coincidência entre doação e contrato, que merece verificação. Sócio da empresa (Rodrigo Fabian Fernandes De Campos) doou à campanha de 2024 de Binho Do Salão (vereador eleito(a) em Antônio João); a empresa recebe de Prefeitura de Antônio João. Doação a campanha é legal; o sinal é a coincidência entre doação e contrato, que merece verificação. Capital social de R$ 1.000.00 e R$ 239.400.00 recebidos de Prefeitura de Antônio João em 2026 (239 vezes o capital) Explicação inocente possível: capital social baixo é comum em prestadoras de serviço e não mede capacidade; doação a campanha é legal; o sinal é só a coincidência entre doação e contrato.",
+   "fontes": [
+    "https://solucoes.receita.fazenda.gov.br/servicos/cnpjreva/cnpjreva_solicitacao.asp",
+    "https://divulgacandcontas.tse.jus.br/divulga/#/home",
+    "https://web.qualitysistemas.com.br/portal/transparencia_publica/prefeitura_municipal_de_antonio_joao"
+   ],
+   "aprovadoEm": "2026-12-18",
+   "verificacaoDocumento": "nao-aplicavel"
+  }
+ ]
+}
