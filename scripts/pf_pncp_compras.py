@@ -17,6 +17,8 @@ from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+import datas_cg  # noqa: E402
 DIR = Path(os.environ.get("PF_PNCP_DIR", ROOT / "pente_fino_tmp" / "pncp"))
 API_C = "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao"
 API_P = "https://pncp.gov.br/api/pncp/v1/orgaos"
@@ -75,7 +77,7 @@ def _janelas(desde, ate):
 def compras(desde="20250101", threads=8):
     DIR.mkdir(parents=True, exist_ok=True)
     feitos = {(r["_orgao"], r["_modalidade"]) for r in _jsonl("compras_feitos.jsonl")}
-    hoje = date.today().strftime("%Y%m%d")
+    hoje = datas_cg.hoje().strftime("%Y%m%d")
     tarefas = [(o, mod) for o in orgaos() for mod in MODALIDADES if (o[3], mod) not in feitos]
     print(f"compras do PNCP: {len(tarefas)} consultas (órgão × modalidade) a fazer")
     n_novas = [0]
