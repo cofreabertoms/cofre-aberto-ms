@@ -1,7 +1,7 @@
 {
   "cidade": "Corumbá",
-  "ultimaAtualizacao": "2026-12-18T00:37:48",
-  "fonte": "Portal Transparência Fiorilli (swb.corumba.ms.gov.br:8079) — Dados Abertos — 2026-12-18T00:37:48",
+  "ultimaAtualizacao": "2026-12-19T00:37:40",
+  "fonte": "Portal Transparência Fiorilli (swb.corumba.ms.gov.br:8079) — Dados Abertos — 2026-12-19T00:37:40",
   "sistema": "Fiorilli SCPI 9.0",
   "portalOficial": "https://camaracorumba.ms.gov.br/",
   "temDadosFinanceiros": true,
@@ -778,15 +778,15 @@
     }
   ],
   "despesasInstitucionais": {
-    "totalGeral": 31770046.75,
-    "totalNotas": 320,
+    "totalGeral": 31871915.15,
+    "totalNotas": 321,
     "entidadeNosRegistros": [
       "CÂMARA MUNICIPAL DE CORUMBÁ"
     ],
     "porCategoria": {
       "Vencimentos e Vantagens Fixas — Pessoal Civil": 20329894.12,
       "Obrigações Patronais": 3731081.08,
-      "Outros Serviços de Terceiros — Pessoa Jurídica": 3370818.86,
+      "Outros Serviços de Terceiros — Pessoa Jurídica": 3472687.26,
       "Serviços de Consultoria": 1701678.52,
       "Indenizações e Restituições": 1394199.76,
       "Diárias — Civil": 512000.0,
@@ -1186,6 +1186,19 @@
         "natureza": "319011",
         "pago": 113893.33,
         "empenhado": 113893.33
+      },
+      {
+        "data": "2026-12-02",
+        "fornecedor": "CARVALHO & IMADA LTDA",
+        "cnpj": "08.187.164/0001-81",
+        "categoria": "Outros Serviços de Terceiros — Pessoa Jurídica",
+        "valor": 101868.4,
+        "descricao": "VALOR QUE SE EMPENHA REFERENTE A PRESTAÇÃO DE SERVIÇOS DE FORNECIMENTO DE BUFFET (CAFÉ EXECUTIVO/COQUETEL/BUFFET COMPLETO) PARA ATENDER AS NECESSIDADES DESTE LEGISLATIVO.",
+        "empenho": "247",
+        "elemento": "39",
+        "natureza": "339039",
+        "pago": 101868.4,
+        "empenhado": 107787.0
       },
       {
         "data": "2026-01-05",
@@ -4893,19 +4906,6 @@
         "empenhado": 13494.08
       },
       {
-        "data": "2026-12-02",
-        "fornecedor": "CARVALHO & IMADA LTDA",
-        "cnpj": "08.187.164/0001-81",
-        "categoria": "Outros Serviços de Terceiros — Pessoa Jurídica",
-        "valor": 0.0,
-        "descricao": "VALOR QUE SE EMPENHA REFERENTE A PRESTAÇÃO DE SERVIÇOS DE FORNECIMENTO DE BUFFET (CAFÉ EXECUTIVO/COQUETEL/BUFFET COMPLETO) PARA ATENDER AS NECESSIDADES DESTE LEGISLATIVO.",
-        "empenho": "247",
-        "elemento": "39",
-        "natureza": "339039",
-        "pago": 0.0,
-        "empenhado": 107787.0
-      },
-      {
         "data": "2026-12-17",
         "fornecedor": "P.G.A. COMERCIO E SERVICOS LTDA",
         "cnpj": "53.012.937/0001-43",
@@ -4956,6 +4956,19 @@
         "natureza": "339039",
         "pago": 0.0,
         "empenhado": 6000.0
+      },
+      {
+        "data": "2026-12-18",
+        "fornecedor": "COMERCIAL DOM BOSCO LTDA",
+        "cnpj": "46.313.832/0001-69",
+        "categoria": "Material de Consumo",
+        "valor": 0.0,
+        "descricao": "VALOR QUE SE EMPENHA, PARA AQUISIÇÃO DE 50 (CINQUENTA) CESTAS NATALINAS E 171 (CENTO E SETENTA E UM) PANETONES DESTINADOS AOS SERVIDORES DESTE LEGISLATIVO.",
+        "empenho": "290",
+        "elemento": "30",
+        "natureza": "339030",
+        "pago": 0.0,
+        "empenhado": 34852.0
       }
     ]
   },
@@ -4967,6 +4980,6 @@
   "notaFinanceiro": "O endpoint de folha de pagamento (subsídio) está indisponível nesta câmara no momento (erro do lado deles). Os valores mostrados são apenas diárias pagas.",
   "naoVerificado": {
     "notasFiscais": "não verificado: o portal mostra o valor pago a cada vereador, mas não publica as notas fiscais nem a prestação de contas de cada um; quem quiser as notas pode pedir à câmara pela Lei de Acesso à Informação (e-SIC)",
-    "subsidio": "não verificado: a folha de pagamento (subsídio) não respondeu no portal de transparência da câmara (tentativa em 2026-12-18)"
+    "subsidio": "não verificado: a folha de pagamento (subsídio) não respondeu no portal de transparência da câmara (tentativa em 2026-12-19)"
   }
 }
