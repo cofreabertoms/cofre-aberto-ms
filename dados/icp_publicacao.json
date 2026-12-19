@@ -1,6 +1,6 @@
 {
- "em": "2026-12-19T11:48:48",
- "runId": "50501763432",
+ "em": "2026-12-19T13:57:01",
+ "runId": "50515245193",
  "testes": {
   "json": {
    "codigo": 0,
@@ -23,108 +23,6 @@
    "erros": 0
   }
  },
- "resultado": "publicado_parcial",
- "motivos": [
-  {
-   "teste": "integridade",
-   "base": "prefeituras-ms",
-   "texto": "prefeituras-ms: nenhuma data de empenho no futuro: com data futura: ['laguna-carapa']"
-  }
- ],
- "basesAfetadas": [
-  "prefeituras-ms"
- ],
- "basesMantidas": {
-  "prefeituras-ms": {
-   "dadosDe": "18/12",
-   "arquivos": [
-    "dados/prefeituras/agua-clara.json",
-    "dados/prefeituras/alcinopolis.json",
-    "dados/prefeituras/amambai.json",
-    "dados/prefeituras/anastacio.json",
-    "dados/prefeituras/anaurilandia.json",
-    "dados/prefeituras/angelica.json",
-    "dados/prefeituras/antonio-joao.json",
-    "dados/prefeituras/aparecida-do-taboado.json",
-    "dados/prefeituras/aquidauana.json",
-    "dados/prefeituras/aral-moreira.json",
-    "dados/prefeituras/bandeirantes.json",
-    "dados/prefeituras/bataguassu.json",
-    "dados/prefeituras/bela-vista.json",
-    "dados/prefeituras/bodoquena.json",
-    "dados/prefeituras/bonito.json",
-    "dados/prefeituras/brasilandia.json",
-    "dados/prefeituras/caarapo.json",
-    "dados/prefeituras/camapua.json",
-    "dados/prefeituras/caracol.json",
-    "dados/prefeituras/cassilandia.json",
-    "dados/prefeituras/chapadao-do-sul.json",
-    "dados/prefeituras/corguinho.json",
-    "dados/prefeituras/coronel-sapucaia.json",
-    "dados/prefeituras/corumba.json",
-    "dados/prefeituras/costa-rica.json",
-    "dados/prefeituras/coxim.json",
-    "dados/prefeituras/deodapolis.json",
-    "dados/prefeituras/dois-irmaos-do-buriti.json",
-    "dados/prefeituras/douradina.json",
-    "dados/prefeituras/dourados.json",
-    "dados/prefeituras/eldorado.json",
-    "dados/prefeituras/fatima-do-sul.json",
-    "dados/prefeituras/figueirao.json",
-    "dados/prefeituras/gloria-de-dourados.json",
-    "dados/prefeituras/guia-lopes-da-laguna.json",
-    "dados/prefeituras/iguatemi.json",
-    "dados/prefeituras/inocencia.json",
-    "dados/prefeituras/itapora.json",
-    "dados/prefeituras/itaquirai.json",
-    "dados/prefeituras/ivinhema.json",
-    "dados/prefeituras/japora.json",
-    "dados/prefeituras/jaraguari.json",
-    "dados/prefeituras/jardim.json",
-    "dados/prefeituras/jatei.json",
-    "dados/prefeituras/ladario.json",
-    "dados/prefeituras/laguna-carapa.json",
-    "dados/prefeituras/maracaju.json",
-    "dados/prefeituras/miranda.json",
-    "dados/prefeituras/mundo-novo.json",
-    "dados/prefeituras/navirai.json",
-    "dados/prefeituras/nioaque.json",
-    "dados/prefeituras/nova-alvorada-do-sul.json",
-    "dados/prefeituras/nova-andradina.json",
-    "dados/prefeituras/novo-horizonte-do-sul.json",
-    "dados/prefeituras/paraiso-das-aguas.json",
-    "dados/prefeituras/paranaiba.json",
-    "dados/prefeituras/paranhos.json",
-    "dados/prefeituras/pedro-gomes.json",
-    "dados/prefeituras/ponta-pora.json",
-    "dados/prefeituras/porto-murtinho.json",
-    "dados/prefeituras/ribas-do-rio-pardo.json",
-    "dados/prefeituras/rio-brilhante.json",
-    "dados/prefeituras/rio-negro.json",
-    "dados/prefeituras/rio-verde-de-mato-grosso.json",
-    "dados/prefeituras/rochedo.json",
-    "dados/prefeituras/santa-rita-do-pardo.json",
-    "dados/prefeituras/sao-gabriel-do-oeste.json",
-    "dados/prefeituras/selviria.json",
-    "dados/prefeituras/sete-quedas.json",
-    "dados/prefeituras/sidrolandia.json",
-    "dados/prefeituras/sonora.json",
-    "dados/prefeituras/tacuru.json",
-    "dados/prefeituras/taquarussu.json",
-    "dados/prefeituras/terenos.json",
-    "dados/prefeituras/tres-lagoas.json",
-    "dados/prefeituras/vicentina.json"
-   ],
-   "motivos": [
-    {
-     "teste": "integridade",
-     "base": "prefeituras-ms",
-     "texto": "prefeituras-ms: nenhuma data de empenho no futuro: com data futura: ['laguna-carapa']"
-    }
-   ],
-   "texto": "dados de 18/12: a coleta de hoje não passou no teste de integridade"
-  }
- },
- "versaoMantida": "1be194a2f06123578a44f0d4672e562c5f166865",
- "evidencias": "artefato coleta-bloqueada-50501763432 (cifrado, 1 dia)"
+ "resultado": "publicado",
+ "motivos": []
 }
