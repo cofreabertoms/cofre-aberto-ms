@@ -12,34 +12,24 @@
    "obs": "o portal não responde desde 27/10/2026"
   },
   {
+   "orgao": "Câmara Municipal de Juti",
+   "dado": "despesas e diárias",
+   "ultimo": null,
+   "dias": 17,
+   "prazo": 3,
+   "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
+   "nivel": "fora",
+   "obs": "o portal de transparência da câmara não respondeu (ConnectTimeout)"
+  },
+  {
    "orgao": "Câmara Municipal de Rio Verde de Mato Grosso",
    "dado": "despesas e diárias",
    "ultimo": "2026-12-16",
-   "dias": 2,
+   "dias": 3,
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
    "nivel": "fora",
    "obs": "o portal Betha Cloud não devolveu dados nesta coleta (ValueError: o portal não tem a consulta de execução detalhada de despesas — nada gravado); o dado anterior foi mantido"
-  },
-  {
-   "orgao": "Prefeitura Municipal de Aparecida do Taboado",
-   "dado": "despesas e diárias",
-   "ultimo": "2026-12-18",
-   "dias": 1,
-   "prazo": 3,
-   "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
-   "nivel": "fora",
-   "obs": "o portal não respondeu (ConnectTimeout: HTTPConnectionPool(host='143.0.127.202', port=8079): Max retries exceeded with url: /transparencia/VersaoJson/Despesas/?); o dado anterior foi mantido"
-  },
-  {
-   "orgao": "Prefeitura Municipal de Pedro Gomes",
-   "dado": "despesas e diárias",
-   "ultimo": "2026-12-18",
-   "dias": 1,
-   "prazo": 3,
-   "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
-   "nivel": "fora",
-   "obs": "o portal não respondeu (ConnectionError: HTTPConnectionPool(host='45.6.108.122', port=5656): Max retries exceeded with url: /transparencia/VersaoJson/Despesas/?L); o dado anterior foi mantido"
   },
   {
    "orgao": "Prefeitura Municipal de Ladário",
@@ -82,16 +72,6 @@
    "obs": "o portal não publica dados financeiros em formato aberto"
   },
   {
-   "orgao": "Câmara Municipal de Juti",
-   "dado": "despesas e diárias",
-   "ultimo": null,
-   "dias": null,
-   "prazo": 3,
-   "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
-   "nivel": "fora",
-   "obs": "o portal voltou a responder; a coleta começa depois de confirmado o código da câmara"
-  },
-  {
    "orgao": "Prefeitura Municipal de Bataguassu",
    "dado": "despesas e diárias",
    "ultimo": "2026-12-19",
@@ -110,6 +90,26 @@
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
    "nivel": "fora",
    "obs": "o portal não respondeu (ConnectTimeout: HTTPConnectionPool(host='45.179.174.190', port=8079): Max retries exceeded with url: /transparencia/VersaoJson/Despesas/); o dado anterior foi mantido"
+  },
+  {
+   "orgao": "Prefeitura Municipal de Aral Moreira",
+   "dado": "despesas e diárias",
+   "ultimo": "2026-12-19",
+   "dias": 0,
+   "prazo": 3,
+   "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
+   "nivel": "fora",
+   "obs": "passou de 900 s; o dado anterior foi mantido"
+  },
+  {
+   "orgao": "Prefeitura Municipal de Corguinho",
+   "dado": "despesas e diárias",
+   "ultimo": "2026-12-19",
+   "dias": 0,
+   "prazo": 3,
+   "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
+   "nivel": "fora",
+   "obs": "o portal não respondeu (HTTPError: 503 Server Error: Service Unavailable for url: https://web.qualitysistemas.com.br/api/v1/despesas/prefeitura_municipal_d); o dado anterior foi mantido"
   },
   {
    "orgao": "Prefeitura Municipal de Rochedo",
@@ -204,8 +204,8 @@
   {
    "orgao": "Senado Federal",
    "dado": "notas da cota parlamentar (CEAPS)",
-   "ultimo": "2026-12-07",
-   "dias": 12,
+   "ultimo": "2026-12-14",
+   "dias": 5,
    "prazo": 45,
    "base": "o Senado aceita notas até 90 dias depois da despesa",
    "nivel": "ok",
@@ -314,7 +314,7 @@
   {
    "orgao": "Câmara Municipal de Aparecida do Taboado",
    "dado": "despesas e diárias",
-   "ultimo": "2026-12-18",
+   "ultimo": "2026-12-19",
    "dias": 0,
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
@@ -724,7 +724,7 @@
   {
    "orgao": "Câmara Municipal de Nioaque",
    "dado": "despesas e diárias",
-   "ultimo": "2026-12-17",
+   "ultimo": "2026-12-19",
    "dias": 0,
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
@@ -794,7 +794,7 @@
   {
    "orgao": "Câmara Municipal de Pedro Gomes",
    "dado": "despesas e diárias",
-   "ultimo": "2026-12-18",
+   "ultimo": "2026-12-19",
    "dias": 0,
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
