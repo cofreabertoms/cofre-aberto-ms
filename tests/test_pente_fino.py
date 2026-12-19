@@ -120,6 +120,27 @@ check('"problema-na-fonte"' in gen and "Problema na fonte" in gen, "EMP-02 pende
 check('"/auditoria/"' in gen and '"/alertas-de-contratos-ms/"' in gen, "redirects Auditoria e Alertas para Pente-fino")
 check('("Pente-fino", "/pente-fino/")' in (ROOT / "scripts/mapa_site.py").read_text(encoding="utf-8"), "menu aponta Pente-fino")
 check(not re.search(r"\b\d{3}\.\d{3}\.\d{3}-\d{2}\b", json.dumps(aprovados)), "casos aprovados sem CPF formatado")
+check(all(isinstance(f, dict) and f.get("nome") and f.get("detalhe") for c in aprovados for f in c["fontes"]),
+      "fontes dos casos nomeadas, com destino/limitação (nunca só 'fonte oficial')")
+urls_fontes = [f.get("url") or "" for c in aprovados for f in c["fontes"]]
+check(not any(u.endswith("cnpjreva_solicitacao.asp") or u.endswith("/divulga/#/home") for u in urls_fontes),
+      "sem link genérico pedindo CNPJ nem página inicial do TSE")
+check(all("?cnpj=" + re.sub(r"\D", "", c["cnpj"]) in f["url"] for c in aprovados
+          if c["verificacaoDocumento"] != "problema-na-fonte" for f in c["fontes"] if f["nome"].startswith("Receita Federal")),
+      "Receita abre preenchida com o CNPJ do caso")
+check(not any(f["nome"].startswith("Receita Federal") for c in aprovados
+              if c["verificacaoDocumento"] == "problema-na-fonte" for f in c["fontes"]),
+      "problema na fonte não linka CNPJ placeholder/de terceiro na Receita")
+ipd = next(c for c in aprovados if c["id"] == "de2c96835b")
+check(any("cnpj=64024252000133" in (f.get("url") or "") for f in ipd["fontes"])
+      and any("/despesas/camara_municipal_de_nioaque/" in (f.get("url") or "") for f in ipd["fontes"]),
+      "IPD Nioaque: Receita preenchida e despesas 2026 da câmara")
+check(pf_motor.link_receita("64.024.252/0001-33").endswith("?cnpj=64024252000133")
+      and "/2045202024/120002183318/2024/91138" in pf_motor.fonte_tse(
+          {"id": "tse2024:120002183318", "urna": "Mario Do Gesso", "codigoUE": "91138", "codigoEleicao": "619"})["url"]
+      and "url" not in pf_motor.fonte_tse(
+          {"id": "tse2024:120002482460", "urna": "Hélio Acosta", "codigoUE": "91847", "codigoEleicao": "6120"}),
+      "motor: Receita/TSE diretos; eleição suplementar sem direto vira não verificado")
 
 check(pf_motor.cnpj_placeholder("33333333000000") and pf_motor.cnpj_placeholder("01010101010179"), "placeholder de CNPJ fora do motor")
 check(pf_motor.credor_publico("INSS - PARCELAMENTO") and pf_motor.credor_publico("FOLHA DE PAGTO"), "credor público/folha fora do motor")

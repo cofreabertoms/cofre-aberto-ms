@@ -30,8 +30,41 @@ FRASE_DOACAO = next(t["fraseObrigatoria"] for t in CFG["trilhas"] if t["codigo"]
 CONFERIR_DOC = {t["codigo"]: t["antesDePublicar"] for t in CFG["trilhas"] if t.get("antesDePublicar")}
 HOJE = datas_cg.hoje()
 SITUACAO = {"01": "NULA", "02": "ATIVA", "03": "SUSPENSA", "04": "INAPTA", "08": "BAIXADA"}
-LINK_RECEITA = "https://solucoes.receita.fazenda.gov.br/servicos/cnpjreva/cnpjreva_solicitacao.asp"
-LINK_TSE = "https://divulgacandcontas.tse.jus.br/divulga/#/home"
+def link_receita(cnpj):
+    d = re.sub(r"\D", "", cnpj or "")
+    return f"https://solucoes.receita.fazenda.gov.br/Servicos/cnpjreva/Cnpjreva_Solicitacao.asp?cnpj={d}" if len(d) == 14 else None
+
+
+def fonte_receita(cnpj, mes=None):
+    return {"nome": f"Receita Federal — consulta do CNPJ ({mes})" if mes else "Receita Federal — consulta do CNPJ",
+            "url": link_receita(cnpj),
+            "detalhe": "Abre preenchida com o CNPJ; o comprovante abre após a verificação “Sou humano” da Receita."}
+
+
+def fonte_tse(eleito, rotulo="TSE DivulgaCandContas"):
+    sq = str(eleito.get("id") or "").split(":")[-1]
+    ue, eleicao = eleito.get("codigoUE"), str(eleito.get("codigoEleicao") or "")
+    nome = f"{rotulo} — {eleito.get('urna') or eleito.get('nome')}"
+    if sq.isdigit() and ue and eleicao in ("619", "620"):
+        return {"nome": nome,
+                "url": f"https://divulgacandcontas.tse.jus.br/divulga/#/candidato/CENTROOESTE/MS/2045202024/{sq}/2024/{ue}",
+                "detalhe": "Abre direto na página da candidatura de 2024; receitas e prestação de contas ficam nessa página."}
+    return {"nome": nome, "detalhe": "Link direto não verificado para esta eleição; não usar a página inicial genérica do TSE como prova."}
+
+
+def fonte_portal(orgao, url, cnpj=None):
+    u, detalhe = url or "", "Filtre pelo CNPJ do caso; o portal não oferece link direto ao credor/empenho."
+    m = re.search(r"qualitysistemas\.com\.br/portal/transparencia_publica/([^/?#]+)", u)
+    if m:
+        u = f"https://web.qualitysistemas.com.br/despesas/{m.group(1)}/?ano=2026&tp=5&abrir=1&undGestora=-1"
+        detalhe = "Abre na consulta de despesas de 2026. " + detalhe
+    elif "elotech.com.br/portaltransparencia/" in u and "/empenhos/" not in u:
+        u = u.rstrip("/") + "/empenhos/cf"
+        detalhe = "Abre na lista de empenhos. " + detalhe
+    elif "/transparencia" in u and "AcessoIndividual=" not in u:
+        u = u.rstrip("/") + "/?AcessoIndividual=lnkDespesasPor_NotaEmpenho"
+        detalhe = "Abre no módulo de despesas por nota de empenho; informe exercício 2026. " + detalhe
+    return {"nome": f"Portal de transparência — {orgao}", "url": u or None, "detalhe": detalhe}
 
 
 def norm(s):
@@ -205,8 +238,8 @@ def rodar(rec, tse_dir=None, sancoes_dir=None):
                 "primeiro": min(a["datas"]).isoformat() if a["datas"] else None,
                 "ultimo": max(a["datas"]).isoformat() if a["datas"] else None, "portal": a["portal"]}
         chave = f"{ente}|{slug}|{raiz}"
-        f_portal = {"nome": f"Portal de transparência — {orgao}", "url": a["portal"]}
-        f_receita = {"nome": f"Receita Federal — dados abertos do CNPJ ({rec.mes})", "url": LINK_RECEITA}
+        f_portal = fonte_portal(orgao, a["portal"], a["cnpj"])
+        f_receita = fonte_receita(a["cnpj"], rec.mes)
 
         # POL-01 sócio agente político / POL-03 doador. Em associação, fundação ou cooperativa (natureza 3xx e 2143)
         # o "sócio" da Receita é dirigente, sem participação no lucro: o sinal vale metade e o texto diz isso.
@@ -232,13 +265,13 @@ def rodar(rec, tse_dir=None, sancoes_dir=None):
                            "entradaNaSociedade": s["entrada"], "eleito": {x: e[x] for x in ("nome", "urna", "cargo", "cidade", "partido")},
                            "confirmacao": "nome + 6 dígitos do CPF (em memória)" if conf == "cpf" else "nome + faixa etária",
                            "pagoPeloOrgao": round(a["pago"], 2)},
-                          [f_receita, {"nome": "TSE — candidaturas 2024", "url": LINK_TSE}, f_portal])
+                          [f_receita, fonte_tse(e), f_portal])
                     stats["POL-01"] += 1
                 elif k.startswith("candidatos:"):
                     S.add(chave, base, "POL-01", 1.0,
                           f"Sócio da empresa ({s['nome'].title()}) é agente político estadual/federal de MS ({k.split(':', 1)[1].split('|')[-1]})",
                           {"socio": s["nome"].title(), "chaveTSE": k.split(":", 1)[1], "pagoPeloOrgao": round(a["pago"], 2),
-                           "confirmacao": "nome + 6 dígitos do CPF (em memória)"}, [f_receita, {"nome": "TSE", "url": LINK_TSE}, f_portal])
+                           "confirmacao": "nome + 6 dígitos do CPF (em memória)"}, [f_receita, {"nome": "TSE — agente político estadual/federal", "detalhe": "Link direto não verificado neste cruzamento; não usar a página inicial genérica do TSE como prova."}, f_portal])
                     stats["POL-01"] += 1
                 elif k.startswith("doador2024:"):
                     eid = k.split(":", 1)[1]
@@ -250,7 +283,7 @@ def rodar(rec, tse_dir=None, sancoes_dir=None):
                           + FRASE_DOACAO,
                           {"socio": s["nome"].title(), "eleito": {x: e[x] for x in ("nome", "urna", "cargo", "cidade", "partido")},
                            "confirmacao": "nome + 6 dígitos do CPF (em memória)", "pagoPeloOrgao": round(a["pago"], 2)},
-                          [f_receita, {"nome": "TSE — prestação de contas 2024 (receitas)", "url": LINK_TSE}, f_portal])
+                          [f_receita, fonte_tse(e, "TSE DivulgaCandContas — prestação de contas"), f_portal])
                     stats["POL-03"] += 1
 
         # EMP-01 empresa sancionada recebendo (pagamento dentro da vigência da sanção, quando a fonte dá as datas)
@@ -369,8 +402,7 @@ def rodar(rec, tse_dir=None, sancoes_dir=None):
                       f"Mesmo {tipo} de outro(s) {len(raizes) - 1} fornecedor(es) de {orgao}: " + ", ".join(n for n in nomes if n != (a['fornecedor'] or r))[:300]
                       + (f" — {tipo} usado por mais de 5 empresas em MS (provável escritório de contabilidade)" if muitos else ""),
                       {"tipo": tipo, "valor": valor if tipo != "endereço" else "(endereço no cadastro da Receita)",
-                       "empresas": sorted(raizes)}, [{"nome": f"Receita Federal — dados abertos do CNPJ ({rec.mes})", "url": LINK_RECEITA},
-                                                      {"nome": f"Portal de transparência — {orgao}", "url": a["portal"]}])
+                       "empresas": sorted(raizes)}, [fonte_receita(a["cnpj"], rec.mes), fonte_portal(orgao, a["portal"], a["cnpj"])])
                 stats[trilha] += 1
 
     # PRE-03 emergencial repetido/prorrogado: 2+ contratos emergenciais no PNCP do mesmo órgão ao mesmo fornecedor
@@ -430,7 +462,7 @@ def rodar(rec, tse_dir=None, sancoes_dir=None):
                   "EXE-04", 1.0 if r >= 3 * max(med_pares, 1) else 0.6,
                   f"Dezembro de {ano_fechado} concentrou {r:.1f} vezes a média mensal de janeiro a novembro (mediana dos órgãos: {med_pares:.1f})",
                   {"razaoDezembro": round(r, 2), "medianaOrgaos": round(med_pares, 2), "ano": ano_fechado},
-                  [{"nome": f"Portal de transparência — {orgao}", "url": portal}])
+                  [fonte_portal(orgao, portal)])
             stats["EXE-04"] += 1
     if not razoes:
         stats["EXE-04 (sem ano fechado nas bases)"] = 0
@@ -466,7 +498,7 @@ def rodar(rec, tse_dir=None, sancoes_dir=None):
                   f"Vereador(a) {v['nome'].title()} recebeu {brl(tot)} em {v.get('numDiarias2026')} diárias em 2026; a mediana dos vereadores de câmaras do mesmo porte é {brl(med)}",
                   {"totalDiarias": tot, "numDiarias": v.get("numDiarias2026"), "medianaPares": round(med, 2),
                    "paresComparados": len(por_porte[pt]), "faixaPopulacao": ["<10 mil", "10–20 mil", "20–50 mil", "50–100 mil", "100 mil+"][pt]},
-                  [{"nome": f"Portal de transparência — {orgao}", "url": portal if isinstance(portal, str) else ""}])
+                  [fonte_portal(orgao, portal if isinstance(portal, str) else "")])
             stats["CAM-02"] += 1
     return S, stats
 
@@ -736,13 +768,13 @@ def rodar_cota(S, stats, rec):
             S.add(f"parl|{n['casa']}|{n['parlamentar']}", base(n), "COT-04", 1.0,
                   f"Nota de {brl(n['valor'])} de {n['data']} emitida por CNPJ de campanha eleitoral ({sem_cpf(emp['razao'])})",
                   {"valor": n["valor"], "data": n["data"], "natureza": "Candidato a cargo político eletivo"},
-                  [{"nome": f"{n['casa']} — nota", "url": n["url"]}, {"nome": "Receita Federal — CNPJ", "url": LINK_RECEITA}])
+                  [{"nome": f"{n['casa']} — nota", "url": n["url"]}, fonte_receita(doc)])
             stats["COT-04"] += 1
         if e and e["situacao"] and e["situacao"] != "02" and _d(e["dataSituacao"]) and _d(n["data"]) and _d(n["data"]) > _d(e["dataSituacao"]):
             S.add(f"parl|{n['casa']}|{n['parlamentar']}", base(n), "COT-05", 1.0,
                   f"Nota de {brl(n['valor'])} de {n['data']} de CNPJ {SITUACAO.get(e['situacao'], e['situacao'])} na Receita desde {_d(e['dataSituacao']).strftime('%d/%m/%Y')} ({n['fornecedor']})",
                   {"valor": n["valor"], "data": n["data"], "situacao": SITUACAO.get(e["situacao"]), "desde": e["dataSituacao"]},
-                  [{"nome": f"{n['casa']} — nota", "url": n["url"]}, {"nome": "Receita Federal — CNPJ", "url": LINK_RECEITA}])
+                  [{"nome": f"{n['casa']} — nota", "url": n["url"]}, fonte_receita(doc)])
             stats["COT-05"] += 1
 
 

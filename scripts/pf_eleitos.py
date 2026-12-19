@@ -78,6 +78,7 @@ def eleitos(com_digitos=False):
              "cargo": CARGOS[cargo], "cidade": c["NM_UE"].title(), "partido": c.get("SG_PARTIDO"),
              "anoNascimento": int(nasc[-4:]) if re.match(r"\d\d/\d\d/\d{4}$", nasc) else None,
              "nomeUnicoMS": freq.get(norm(c["NM_CANDIDATO"]), 0) == 1, "confirmavelPorCpf": bool(c6 and len(c6) == 1),
+             "codigoUE": c.get("SG_UE"), "codigoEleicao": c.get("CD_ELEICAO"),
              "fonte": "TSE — consulta_cand_2024 (MS)"}
         if com_digitos and c6 and len(c6) == 1:
             e["_cpf6"] = next(iter(c6))

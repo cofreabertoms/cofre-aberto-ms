@@ -93,3 +93,10 @@ As regras 4 e 5 já estão no método (`regrasPublicacao`, `fraseObrigatoria`, `
 - Dono aprovou os 20 casos mais fortes em 18/12/2026. Casos EMP-02 só publicam após conferir CNPJ no documento de pagamento; placeholder/erro da fonte vira problema na fonte/não verificado.
 - Aba preparada localmente: principal, caso e Como funciona com 17 trilhas ativas; menu Pente-fino; redirects de Auditoria e Alertas de contratos. Publicação só após prévia desktop/celular aprovada, meta até 23/12/2026.
 - Depois, semanal sem tirar a aba do ar: 29/12 trilhas PNCP/LIC-01; 05/01/2027 EXE-04/COT-02/LIC-03-04; 12/01 grafo; 19/01 estatística com simulação; 26/01 pontuação por órgão/cidade/vereador e taxa de acerto.
+
+
+## Correção das fontes — 19/12/2026
+
+- Autorizado pelo dono via WhatsApp em 19/12 16h25: fontes oficiais não podem abrir página genérica pedindo CNPJ.
+- Casos aprovados guardam fonte nomeada, URL e detalhe/limitação. Receita abre preenchida com o CNPJ (comprovante após verificação da Receita); TSE abre direto na candidatura quando o endereço foi confirmado; Quality/Elotech/Fiorilli abrem na consulta de despesas/empenhos, com filtro manual pelo CNPJ/empenho quando o portal não oferece link direto. Sem direto confirmado, fica “não verificado” com motivo, sem link genérico disfarçado de prova.
+- Motor futuro: `pf_eleitos.py` preserva código da unidade eleitoral e da eleição; `pf_motor.py` monta Receita/TSE/portal pela mesma regra.
