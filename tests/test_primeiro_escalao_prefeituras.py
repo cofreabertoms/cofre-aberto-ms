@@ -46,8 +46,10 @@ ROOT = Path(__file__).resolve().parent.parent
 idx = (ROOT / "prefeitura-municipal/index.html").read_text(encoding="utf-8")
 assert idx.count("<tr data-n") == 79 and "Campo Grande" in idx and "As 79 prefeituras" in idx
 esc = (ROOT / "primeiro-escalao-prefeituras/index.html").read_text(encoding="utf-8")
-assert "468 cargos identificados" in esc and "60 das 79" in esc and "19 restantes" in esc
-assert esc.count("<tr data-n") == 468 + 19
+assert ">468<" in esc and ">60 de 79<" in esc and ">19<" in esc
+assert esc.count('<details class="esc-cidade"') == 79
+assert esc.count("<tr data-n") == 468
+assert esc.count("não verificado</span>") == 19 and "Clique numa cidade" in esc and 'id="esc-busca"' in esc
 redir = (ROOT / "prefeitos/index.html").read_text(encoding="utf-8")
 assert 'url=/prefeitura-municipal/' in redir
 mapa = (ROOT / "mapa-site.json").read_text(encoding="utf-8")
