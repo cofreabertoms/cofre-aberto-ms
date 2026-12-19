@@ -5,8 +5,10 @@ Só agentes políticos (vereadores, deputados, senadores, prefeitos, vices, secr
 supersalários, magistrados e membros do Ministério Público e do Tribunal de Contas (como publicados pelo CNJ /
 DadosJusBr e pelo TCE-MS) ficam com o nome. O resto fica sem nome:
 
-  1. Gabinetes da Câmara de CG: fica cargo, salário e quantidade por gabinete (equipe sem "nome"; a lista
-     servidoresNomes sai do arquivo publicado). Maiores salários da Câmara: nome só de vereador.
+  1. Gabinetes da Câmara de CG: nome, cargo e salário da equipe só na página do vereador (autorizado pelo dono
+     via WhatsApp em 19/12/2026 às 16h58 e 18h55, usando a composição de 11/2026 preservada no cofre quando a
+     folha republicada não separa o gabinete); a lista servidoresNomes sai do arquivo publicado e a cópia do
+     painel fica sem nome. Maiores salários da Câmara: nome só de vereador.
   2. Folha da ALEMS: fica cargo, símbolo (nível/lotação da tabela) e salário (sem nome e sem matrícula).
   3. Diárias do Governo de MS: sem nome e sem CPF mascarado; fica cargo, órgão, destino e valor.
   4. Interior: nome de servidor na descrição do empenho vira "[servidor]"; o favorecido pessoa física de
@@ -668,9 +670,19 @@ def camara_cg(cofre):
             eq = (v.get("gabinete") or {}).get("equipe") or []
             if any(p.get("nome") for p in eq):
                 equipes[v.get("nome")] = [{k: p.get(k) for k in ("nome", "cargo", "bruto")} for p in eq]
-                for p in eq:
-                    p.pop("nome", None)
-                mud = True
+                if f.parent != DADOS:  # exceção é só a página do vereador; a cópia do painel fica sem nome
+                    for p in eq:
+                        p.pop("nome", None)
+                    mud = True
+            elif f.parent == DADOS:
+                # 19/12/2026 18h55: restaurar os nomes de 11/2026 do cofre, só casando a lista inteira
+                # (mesma ordem, cargo e bruto). Se a composição mudou, não inventa casamento.
+                cof = ((cofre.get("camara") or {}).get("equipes") or {}).get(v.get("nome")) or []
+                if eq and len(cof) == len(eq) and all(a.get("nome") and (a.get("cargo"), a.get("bruto")) == (b.get("cargo"), b.get("bruto"))
+                                                      for a, b in zip(cof, eq)):
+                    for a, b in zip(cof, eq):
+                        b["nome"] = a["nome"]
+                    mud = True
         sn = d.get("servidoresNomes")
         if sn is not None:
             if (sn.get("lista") if isinstance(sn, dict) else sn):

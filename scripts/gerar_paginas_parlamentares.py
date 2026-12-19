@@ -920,16 +920,17 @@ def bloco_equipe(p):
     cm = carregar("camara_municipal.json")
     ref = cm.get("referenciaPessoal") or ""
     nv = (cm.get("gabinetesFonte") or {}).get("naoVerificado")
-    aviso_nv = (f"<p class='aviso'><small><b>Não verificado:</b> {e(nv)} (conferido em "
-                f"{e(data_br((cm.get('gabinetesFonte') or {}).get('conferidoEm') or ''))}). A lista abaixo é a da folha de {e(ref)} "
-                "como a Câmara publicava antes, com o gabinete de cada servidor.</small></p>") if nv else ""
+    aviso_nv = (f"<p class='aviso'><small><b>Divergência na fonte / composição atual não verificada:</b> {e(nv)} (conferido em "
+                f"{e(data_br((cm.get('gabinetesFonte') or {}).get('conferidoEm') or ''))}). Nome, cargo e salário da equipe conforme a folha de "
+                f"{e(ref)} como a Câmara publicava então, com o gabinete de cada servidor. A folha republicada não informa mais o gabinete "
+                "(conferido em 19/12/2026); a composição atual fica não verificada até a fonte voltar a separar. Nota de 19/12/2026.</small></p>") if nv else ""
     tem_v = any(x.get("bruto") is not None for x in eq)
     def vinc(x):
         return "".join(f"<br><small style='color:{'#777' if o.get('cessao') else '#c98500'};font-weight:600'>"
                        + ("Também na folha (provável cessão)" if o.get("cessao") else "⚠ Outro vínculo público")
                        + f": {e(o.get('orgao') or '')} — {e(o.get('cargo') or '')}</small>" for o in x.get("outroVinculo") or [])
     nota = (" <b>Outro vínculo público</b>: o mesmo nome completo (único em cada folha) aparece também na folha do Governo de MS ou da "
-            "Assembleia (o site não publica o nome). As folhas não publicam CPF, então pode ser homônimo; acumular cargos é permitido em alguns casos (CF, art. 37, XVI) "
+            "Assembleia As folhas não publicam CPF, então pode ser homônimo; acumular cargos é permitido em alguns casos (CF, art. 37, XVI) "
             "e servidor cedido à Câmara é cessão, não acúmulo. É sinal de atenção, não acusação.") if any(x.get("outroVinculo") for x in eq) else ""
     # Nome do servidor do gabinete: autorizado pelo dono via WhatsApp em 19/12 16h58, só nesta página,
     # sem CPF nem matrícula. Sem nome na folha coletada, fica "não verificado" com o motivo.

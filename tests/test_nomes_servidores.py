@@ -11,14 +11,18 @@ Como funciona, sem rede e sem segredo:
   (privado/cpf6/socios/servidores_socios.json). Só nomes com 3 palavras ou mais (reduz coincidência).
 - Agentes políticos (podem aparecer): vereadores, deputados, senadores, prefeitos, vices e secretários das listas do site;
   magistrados e membros do MP e do TCE.
+- Exceção gabinete Câmara CG: dados/camara_municipal.json (equipe) e a página do vereador publicam nome, cargo e
+  salário da equipe (autorizado pelo dono via WhatsApp em 19/12/2026 às 16h58 e 18h55), sem CPF/matrícula;
+  servidoresNomes, painel, CSV e maiores salários continuam sem nome de servidor comum.
 - Exceção DIOGRANDE: dados/diogrande.json e a página do Diário Oficial publicam nome+cargo de
   nomeação/exoneração do ato oficial (aprovado pelo dono em 17/12/2026), sem CPF/matrícula.
 - Única exceção por arquivo: a aba Supersalários e os dados dela (ABA_SUPERSALARIOS) publicam o nome de todos os
   servidores, sem CPF (aprovado pelo dono em 16/12/2026). Fora dela, o nome de servidor dos supersalários que não é
   magistrado nem membro entra na lista de nomes protegidos (não pode aparecer perto de "servidor"). A mesma pessoa
   pode aparecer em outro papel público (candidato, sócio de empresa, fornecedor) — isso não é publicação como servidor.
-- Checagens estruturais: equipe de gabinete, folha da ALEMS e diárias do Governo não podem voltar a ter o campo de
-  nome (scripts/anonimizar_servidores.py); supersalários não podem ter CPF, nem mascarado.
+- Checagens estruturais: folha da ALEMS e diárias do Governo não podem voltar a ter o campo de nome; no gabinete
+  da Câmara CG, nome só na equipe de dados/camara_municipal.json (scripts/anonimizar_servidores.py); supersalários
+  não podem ter CPF, nem mascarado.
 - Janela: 300 caracteres antes e depois (HTML conta as tags) de cada "servidor".
 - Não conta: nome seguido de sufixo de empresa (LTDA, ME, EIRELI, EPP, S/A...) — é razão social — nem nome que também
   é razão social no cadastro da Receita (sócio pessoa jurídica). Razão social é dado público da empresa.
@@ -175,8 +179,11 @@ def checagens_estruturais():
     out = []
     for f in (DADOS / "camara_municipal.json", DADOS / "painel" / "camara_municipal.json"):
         d = _j(f)
-        if any(p.get("nome") for v in d.get("vereadores") or [] for p in (v.get("gabinete") or {}).get("equipe") or []):
-            out.append(f"{f.relative_to(ROOT)}: equipe de gabinete com nome de servidor")
+        equipe = [p for v in d.get("vereadores") or [] for p in (v.get("gabinete") or {}).get("equipe") or []]
+        if f.parent != DADOS and any(p.get("nome") for p in equipe):
+            out.append(f"{f.relative_to(ROOT)}: equipe de gabinete com nome de servidor fora da página do vereador")
+        if any(any(k in p for k in ("cpf", "matricula", "matrícula")) for p in equipe):
+            out.append(f"{f.relative_to(ROOT)}: equipe de gabinete com CPF ou matrícula")
         if d.get("servidoresNomes"):
             out.append(f"{f.relative_to(ROOT)}: lista servidoresNomes publicada")
         if any(x.get("nome") and "VEREADOR" not in str(x.get("cargo") or "").upper() for x in (d.get("maioresSalarios") or {}).get("lista") or []):
@@ -284,8 +291,15 @@ def main():
     proibidos = {n for n in (nomes_protegidos() | nomes_supersalarios_fora_da_aba()) - ag if not contem_agente(n)}
     maxn = max((len(x.split()) for x in proibidos), default=3)
     arquivos = [f for f in montar_site.selecionados() if Path(f).suffix.lower() in EXT]
+    def _slug(t):
+        t = unicodedata.normalize("NFKD", str(t or "")).encode("ascii", "ignore").decode().lower()
+        return re.sub(r"[^a-z0-9]+", "-", t).strip("-")
+    paginas_gabinete_cg = {"dados/camara_municipal.json"} | {
+        f"vereador/{_slug(v.get('nome'))}/index.html" for v in _j(DADOS / "camara_municipal.json").get("vereadores") or []}
     ruins = {}
     for f in arquivos:
+        if str(f) in paginas_gabinete_cg:
+            continue  # gabinete Câmara CG: nome+cargo+salário na página do vereador (19/12/2026)
         if ABA_DIOGRANDE.match(str(f)):
             continue  # DIOGRANDE: nome+cargo de nomeação/exoneração (aprovado pelo dono em 17/12/2026)
         if ABA_SUPERSALARIOS.match(str(f)):

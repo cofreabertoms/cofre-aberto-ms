@@ -45,7 +45,7 @@ Decisões que mudam **metodologia, dados publicados, dados pessoais ou custo** (
 - Nunca ler, imprimir ou pedir tokens e senhas; segredos só nos Secrets do GitHub ou da Cloudflare.
 - Linguagem da auditoria: "sinal de atenção", nunca "fraude".
 - **Nome/cargo de nomeação e exoneração do Diário Oficial: autorizado pelo dono em 17/12/2026**, só nos atos do Diário, sem CPF nem matrícula; o teste de nomes libera só essa página e os dados dela (registro na seção 3.0 do `ICP_DOCUMENTACAO.md`). Fora dos atos do Diário, nome de servidor comum continua proibido, salvo exceções já aprovadas e registradas.
-- **Equipe do gabinete dos vereadores de CG com nome, cargo e salário: autorizado pelo dono via WhatsApp em 19/12/2026 às 16h58**, só na página do vereador, sem CPF nem matrícula; sem nome ligado ao gabinete na folha, "não verificado" com motivo (registro na seção 3.0 do `ICP_DOCUMENTACAO.md`).
+- **Equipe do gabinete dos vereadores de CG com nome, cargo e salário: autorizado pelo dono via WhatsApp em 19/12/2026 às 16h58**, só na página do vereador, sem CPF nem matrícula; em 19/12/2026 às 18h55 o dono mandou usar os nomes da composição de 11/2026 preservada no cofre, com nota datada e divergência visível porque a folha republicada não separa o gabinete; composição atual não verificada (registro na seção 3.0 do `ICP_DOCUMENTACAO.md`).
 - **Honrarias: fora.** Recusadas expressamente pelo dono em 16/12/2026 e confirmadas em 17/12/2026: não implementar, não manter no backlog e não reoferecer.
 
 ## Correções de valor publicado
