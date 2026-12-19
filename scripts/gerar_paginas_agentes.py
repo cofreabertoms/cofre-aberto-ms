@@ -21,6 +21,14 @@ import bloco_diogrande  # decretos de crédito do DIOGRANDE na página da prefei
 import bloco_emendas_vereadores as bev  # emendas impositivas do interior (15/12/2026)  # noqa: E402
 
 MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"]
+CSS_ESC = """
+.esc-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}.esc-kpi{background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:16px}.esc-kpi b{display:block;font-size:1.65rem}.esc-kpi span{color:var(--ink-soft);font-size:.82rem}
+.esc-busca{width:100%;padding:13px 14px;border-radius:11px;border:1px solid var(--border);background:var(--surface-2);color:var(--ink);font-size:1rem;margin:8px 0 6px}.esc-hint{font-size:.82rem;color:var(--ink-soft);margin:0 0 16px}
+.esc-cidade{background:var(--surface-2);border:1px solid var(--border);border-radius:13px;margin:9px 0;overflow:hidden}.esc-cidade summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:16px 18px}.esc-cidade summary::-webkit-details-marker{display:none}.esc-cidade summary:hover{background:var(--surface)}
+.esc-nome{font-weight:750;font-size:1.05rem}.esc-meta{margin-left:auto;color:var(--ink-soft);font-size:.82rem;text-align:right}.esc-warn{color:#b8860b;font-weight:700}.esc-chev{color:var(--ink-soft);font-size:1.2rem;transition:.15s}.esc-cidade[open] .esc-chev{transform:rotate(180deg)}
+.esc-painel{border-top:1px solid var(--border);padding:6px 18px 18px}.esc-painel>a{display:inline-block;margin-top:14px;font-weight:650}.esc-painel td small{display:block;color:var(--ink-soft);font-size:.78rem}
+@media(max-width:680px){.esc-kpis{gap:8px}.esc-kpi{padding:12px 10px}.esc-kpi b{font-size:1.25rem}.esc-kpi span{font-size:.7rem}.esc-cidade summary{padding:15px 14px;gap:9px}.esc-nome{font-size:1rem}.esc-meta{font-size:.75rem}.esc-painel{padding:4px 12px 15px}.esc-painel table,.esc-painel tbody,.esc-painel tr,.esc-painel td{display:block;width:100%}.esc-painel thead{display:none}.esc-painel tr{padding:11px 2px;border-bottom:1px solid var(--border)}.esc-painel td{border:0;padding:2px 4px}.esc-painel td.num{text-align:left;font-weight:750;margin-top:5px}.esc-painel td.num small{display:inline;margin-left:8px;font-weight:400}}
+"""
 CSS = """.busca{width:100%;max-width:420px;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--card,transparent);color:inherit;margin:6px 0 14px}
 table.lst td small{display:block;color:var(--ink-soft,#9aa3b2);font-size:.78rem}"""
 BUSCA = ("<input class=\"busca\" type=\"search\" placeholder=\"buscar por nome ou cidade…\" oninput=\"var q=this.value.normalize('NFD')"
@@ -86,10 +94,10 @@ def _secretarios(sl):
 
 
 def primeiro_escalao():
-    """18/12/2026 (prévia aprovada pelo dono): só secretários titulares das 79 prefeituras
-    (Campo Grande: os 17 cargos AGP-1); cidade sem secretário na folha fica não verificada, com motivo."""
+    """19/12/2026 (prévia aprovada pelo dono via WhatsApp às 16h57): 79 cidades clicáveis;
+    clicar abre secretários da cidade, busca mantém secretário/pasta, 19 não verificadas com motivo."""
     tse = (json.load(open(ROOT / "config" / "prefeitos_tse_2024_ms.json", encoding="utf-8")).get("municipios") or {})
-    linhas, faltam, total, com = [], [], 0, 0
+    cards, faltam, total, com = [], [], 0, 0
     for cidade in sorted(tse, key=norm):
         sl = slug(cidade)
         pag = "/prefeitura-campo-grande/" if sl == "campo-grande" else f"/prefeitura-municipal/{sl}/"
@@ -103,23 +111,26 @@ def primeiro_escalao():
             mes_txt = f"folha de {MESES[int(str(ult)[:2]) - 1]} de {ANO}" if ult else ""
         if not sec:
             faltam.append(cidade)
-            linhas.append(f"<tr data-n='{e(norm(cidade))}'><td><a href='{pag}'>{e(cidade)}</a></td>"
-                          "<td colspan='3'><small>não verificado — a folha publicada pela prefeitura não traz "
-                          "os secretários separados (ou o portal ainda não foi coletado em detalhe)</small></td></tr>")
+            cards.append(f"""<details class="esc-cidade" data-n="{e(norm(cidade + ' nao verificado'))}">
+<summary><span class="esc-nome">{e(cidade)}</span><span class="esc-meta esc-warn">não verificado</span><span class="esc-chev">⌄</span></summary>
+<div class="esc-painel"><p><b>Não verificado:</b> a folha publicada pela prefeitura não traz os secretários separados, ou o portal ainda não foi coletado em detalhe.</p>
+<a href="{pag}">Ver todos os dados da prefeitura →</a></div></details>""")
             continue
-        com += 1
-        total += len(sec)
+        com += 1; total += len(sec); rows = []
         for x in sorted(sec, key=lambda x: norm(x.get("nome"))):
             if x.get("proventos"):
-                bruto = f"{brl(x['proventos'])}<small>líquido {brl(x['liquido'])}</small>" if x.get("liquido") else brl(x["proventos"])
+                valor = brl(x["proventos"]) + (f"<small>líquido {brl(x['liquido'])}</small>" if x.get("liquido") else "")
             elif x.get("liquido"):
-                bruto = f"<small>não verificado</small><small>líquido publicado {brl(x['liquido'])}</small>"
+                valor = f"<small>não verificado</small><small>líquido publicado {brl(x['liquido'])}</small>"
             else:
-                bruto = "<small>não verificado</small>"
+                valor = "<small>não verificado</small>"
             n = norm(f"{cidade} {x.get('nome')} {x.get('cargo')} {x.get('orgao')}")
-            linhas.append(f"<tr data-n='{e(n)}'><td><a href='{pag}#primeiro-escalao'>{e(cidade)}</a><small>{e(mes_txt)}</small></td>"
-                          f"<td>{e(titulo(x.get('nome')))}</td><td>{e(titulo(x.get('cargo')))}<small>{e(titulo(x.get('orgao')))}</small></td>"
-                          f"<td class='num'>{bruto}</td></tr>")
+            rows.append(f"<tr data-n='{e(n)}'><td><b>{e(titulo(x.get('nome')))}</b></td><td>{e(titulo(x.get('cargo')))}<small>{e(titulo(x.get('orgao')))}</small></td><td class='num'>{valor}</td></tr>")
+        busca = norm(cidade + " " + " ".join(str(x.get(k) or "") for x in sec for k in ("nome", "cargo", "orgao")))
+        cards.append(f"""<details class="esc-cidade" data-n="{e(busca)}">
+<summary><span class="esc-nome">{e(cidade)}</span><span class="esc-meta">{len(sec)} cargos · {e(mes_txt)}</span><span class="esc-chev">⌄</span></summary>
+<div class="esc-painel"><div class="tabela-wrap"><table class="lst"><thead><tr><th>Secretário(a)</th><th>Cargo / pasta</th><th class="num">Bruto mensal</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div>
+<a href="{pag}#primeiro-escalao">Ver todos os dados da prefeitura →</a></div></details>""")
     url = "/primeiro-escalao-prefeituras/"
     jsonld = {"@context": "https://schema.org", "@graph": [
         {"@type": "CollectionPage", "name": "Primeiro escalão das prefeituras de MS", "url": SITE + url},
@@ -127,22 +138,30 @@ def primeiro_escalao():
     html = cabecalho(f"Primeiro escalão das prefeituras de MS em {ANO}: secretários e salários | Cofre Aberto MS",
                      f"Os secretários titulares das prefeituras de Mato Grosso do Sul na folha mais recente de cada uma "
                      f"({total} cargos em {com} cidades; {len(faltam)} não verificadas, com o motivo).",
-                     url, None, jsonld, tipo="website").replace("</style>", CSS_EXTRA + CSS + "</style>", 1) + f"""
+                     url, None, jsonld, tipo="website").replace("</style>", CSS_EXTRA + CSS + CSS_ESC + "</style>", 1) + f"""
 <p class="breadcrumb"><a href="/">Início</a> / Primeiro escalão prefeituras</p>
 <article><h1>Primeiro escalão das prefeituras: secretários</h1>
-<p>Só secretários titulares, na folha mais recente publicada por cada prefeitura. Em Campo Grande, os 17 cargos AGP-1
-(secretários, diretores-presidentes e procuradora-geral). Prefeito e vice não se repetem aqui: ficam em
-<a href="/prefeitura-municipal/">Prefeituras MS</a>, com todos os dados de cada cidade.</p>
-<p><b>{total} cargos identificados</b> em {com} das {len(tse)} cidades. Nas {len(faltam)} restantes
-({e(", ".join(faltam))}), o primeiro escalão fica <b>não verificado</b>, com o motivo na tabela. Onde a folha só
-publica o líquido, o bruto consta não verificado e o líquido aparece como publicado.</p>
-{BUSCA}
-<div class='tabela-wrap'><table class='lst'><thead><tr><th>Cidade</th><th>Secretário(a)</th><th>Cargo / pasta</th><th class='num'>Bruto mensal</th></tr></thead>
-<tbody>{''.join(linhas)}</tbody></table></div>
-<p class="aviso">Fonte: folha de pagamento do portal de transparência de cada prefeitura (Campo Grande: consulta
-oficial SIG). Veja também <a href="/prefeitura-municipal/">todos os dados de cada prefeitura</a>.</p></article>""" + RODAPE
+<p>Só as cidades aparecem na lista. <b>Clique numa cidade para abrir o primeiro escalão dela.</b> Em Campo Grande, são os 17 cargos AGP-1
+(secretários, diretores-presidentes e procuradora-geral). Prefeito e vice ficam em <a href="/prefeitura-municipal/">Prefeituras MS</a>.</p>
+<section class="esc-kpis"><div class="esc-kpi"><b>{total}</b><span>cargos identificados</span></div><div class="esc-kpi"><b>{com} de {len(tse)}</b><span>cidades com secretários na folha</span></div><div class="esc-kpi"><b>{len(faltam)}</b><span>não verificadas, com motivo ao abrir</span></div></section>
+<input id="esc-busca" class="esc-busca" type="search" placeholder="Buscar cidade, secretário ou pasta…" aria-label="Buscar cidade, secretário ou pasta">
+<p class="esc-hint" id="esc-resultado">{len(tse)} cidades. A busca mantém secretário e pasta: a cidade correspondente abre com o resultado.</p>
+<section id="esc-cidades">{''.join(cards)}</section>
+<p class="aviso">Fonte: folha de pagamento do portal de transparência de cada prefeitura (Campo Grande: consulta oficial SIG).
+Onde a folha só publica o líquido, o bruto consta não verificado e o líquido aparece como publicado.
+Veja também <a href="/prefeitura-municipal/">todos os dados de cada prefeitura</a>.</p></article>
+<script>
+(function(){{var input=document.getElementById('esc-busca'),cities=[].slice.call(document.querySelectorAll('.esc-cidade')),result=document.getElementById('esc-resultado');
+function norm(s){{return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();}}
+input.addEventListener('input',function(){{var q=norm(input.value.trim()),visible=0;
+cities.forEach(function(city){{var match=!q||city.dataset.n.indexOf(q)>-1;city.style.display=match?'':'none';if(match)visible++;
+city.querySelectorAll('tbody tr').forEach(function(row){{row.style.display=(!q||row.dataset.n.indexOf(q)>-1||norm(city.querySelector('.esc-nome').textContent).indexOf(q)>-1)?'':'none';}});
+if(q&&match)city.open=true;if(!q)city.open=false;}});
+result.textContent=q?visible+' cidade(s) encontrada(s).':'{len(tse)} cidades. A busca mantém secretário e pasta: a cidade correspondente abre com o resultado.';}});
+var abrir=new URLSearchParams(location.search).get('abrir');
+if(abrir){{var alvo=cities.find(function(c){{return norm(c.querySelector('.esc-nome').textContent)===norm(abrir);}});if(alvo){{alvo.open=true;alvo.scrollIntoView();}}}}}})();
+</script>""" + RODAPE
     return url, html, total
-
 
 def vereadores():
     cb = J("camada_basica.json").get("municipios") or {}
