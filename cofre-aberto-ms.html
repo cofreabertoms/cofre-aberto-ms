@@ -916,6 +916,7 @@ table.notes-table tr:hover td{background:var(--surface-2);}
         <h2 class="section-title">Todos os vereadores: verba indenizatória — % usado da cota anual</h2>
       </div>
       <div class="section-note">Cada vereador tem cota de R$ 300.000/ano (Atos da Mesa nº 27 e 28/2017). Valores acima refletem o que já foi pago até <span class="ref-verba-cg">set/2026</span>.</div>
+      <div class="section-note" id="verba-faltante-cg"></div>
       <div class="card">
         <table class="ranking" id="ranking-verba-camara">
           <thead><tr><th class="num">#</th><th>Vereador(a)</th><th class="num">Cota anual</th><th class="num">Pago até <span class="ref-verba-cg">set/2026</span></th><th>% usado</th></tr></thead>
@@ -3573,6 +3574,12 @@ function renderCamaraMunicipal(data) {
   if (ultMes >= 0) {
     const ano = (data.ultimaAtualizacao || "").slice(0, 4) || ANO_REFERENCIA;
     document.querySelectorAll(".ref-verba-cg").forEach(el => { el.textContent = `${MESES_ABREV[ultMes]}/${ano}`; });
+    const faltam = MESES_ABREV.slice(ultMes + 1);
+    const aviso = document.getElementById("verba-faltante-cg");
+    if (aviso && faltam.length) {
+      const conferido = (data.ultimaVerificacao || "").slice(0, 10).split("-").reverse().join("/");
+      aviso.innerHTML = `<b>${faltam.join(", ")}/${ano}: não verificado.</b> Os PDFs de prestação de contas publicados pela Câmara vão só até ${MESES_ABREV[ultMes]}/${ano} (conferido em ${conferido}); outubro a dezembro ainda não foram publicados na fonte. <details><summary><b>LAI pronta</b> para pedir a publicação</summary><p>Com fundamento no art. 5º, XXXIII, da Constituição e nos arts. 7º, 8º, 10 e 11 da Lei nº 12.527/2011, solicito: 1) os PDFs de prestação de contas da verba indenizatória (Atos 027 e 028) de cada vereador referentes a outubro, novembro e dezembro de ${ano}, com notas, fornecedores, CNPJs, datas e valores; 2) o total declarado por vereador, ato e mês; 3) se algum mês ainda não foi prestado ou publicado, a informação expressa do motivo e da data prevista de publicação; 4) os arquivos em formato aberto ou link direto para download. Prazo legal: 20 dias, prorrogável por 10.</p></details>`;
+    }
   }
   const resumo = data.resumo || {};
 
@@ -3651,7 +3658,10 @@ function renderCamaraMunicipal(data) {
     const MESES_LABEL = {jan:"Jan",fev:"Fev",mar:"Mar",abr:"Abr",mai:"Mai",jun:"Jun",jul:"Jul",ago:"Ago",set:"Set",out:"Out",nov:"Nov",dez:"Dez"};
     const meses27 = verba.mesesAto027 || {};
     const meses28 = verba.mesesAto028 || {};
-    const todosMeses = [...new Set([...Object.keys(meses27), ...Object.keys(meses28)])];
+    const ORDEM_MESES = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+    const todosMeses = [...new Set([...Object.keys(meses27), ...Object.keys(meses28)])]
+      .sort((a, b) => ORDEM_MESES.indexOf(a) - ORDEM_MESES.indexOf(b));
+    const mesesFaltantes = ORDEM_MESES.slice(ultMes + 1);
 
     const mesesHTML = todosMeses.length ? `
       <table class="notes-table" style="margin-top:10px">
@@ -3667,6 +3677,7 @@ function renderCamaraMunicipal(data) {
               <td class="num" style="font-weight:600">${formatBRL(v27+v28)}</td>
             </tr>`;
           }).join("")}
+          ${mesesFaltantes.map(m => `<tr><td>${MESES_LABEL[m]}/${ANO_VERBA}</td><td class="num" colspan="3"><b>não verificado</b> — prestação ainda não publicada pela Câmara na fonte</td></tr>`).join("")}
         </tbody>
       </table>` : "";
 

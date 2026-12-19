@@ -625,6 +625,29 @@ def nota_correcao(p, hoje=None):
     return "".join(out)
 
 
+def bloco_verba_faltante_cg(p, ev):
+    """Câmara CG: meses do ano ainda sem prestação publicada na fonte ficam visíveis como
+    'não verificado', com motivo datado e LAI pronta — nunca somem da tabela em silêncio."""
+    if p["grupo"] != "vereador" or not ev or not ev.get("m"):
+        return ""
+    ult = max([i for i, v in enumerate(ev["m"]) if v > 0], default=-1)
+    if ult < 0 or ult >= 11:
+        return ""
+    faltam = MESES[ult + 1:]
+    cg = carregar("camara_municipal.json")
+    conferido = data_br(str(cg.get("ultimaVerificacao") or "")[:10])
+    return (f"<p class='aviso'><b>{', '.join(faltam)}/{ANO}: não verificado.</b> Os PDFs de prestação de contas "
+            f"publicados pela Câmara vão só até {MESES[ult]}/{ANO} (conferido em {conferido}); "
+            f"outubro a dezembro ainda não foram publicados na fonte.</p>"
+            f"<details><summary><b>LAI pronta</b> para pedir a publicação</summary>"
+            f"<p>Com fundamento no art. 5º, XXXIII, da Constituição e nos arts. 7º, 8º, 10 e 11 da Lei nº 12.527/2011, "
+            f"solicito: 1) os PDFs de prestação de contas da verba indenizatória (Atos 027 e 028) de cada vereador "
+            f"referentes a outubro, novembro e dezembro de {ANO}, com notas, fornecedores, CNPJs, datas e valores; "
+            f"2) o total declarado por vereador, ato e mês; 3) se algum mês ainda não foi prestado ou publicado, "
+            f"a informação expressa do motivo e da data prevista de publicação; 4) os arquivos em formato aberto "
+            f"ou link direto para download. Prazo legal: 20 dias, prorrogável por 10.</p></details>")
+
+
 def pagina(p, irmaos):
     g = GRUPOS[p["grupo"]]
     cargo = g["cargo"] if p["grupo"] in ("vereador", "estadual") else f"{g['cargo']} por {p['uf']}"
@@ -759,7 +782,7 @@ def pagina(p, irmaos):
 {f'<a class="btn" href="{e(p["urlOficial"])}" target="_blank" rel="noopener">Fonte oficial ↗</a>' if p.get('urlOficial') else ''}
 </div>
 {quanto_ganha(p['grupo'])}
-{grafico(ev, ANO)}
+{grafico(ev, ANO)}{bloco_verba_faltante_cg(p, ev)}
 {bloco_cat}
 {bloco_equipe(p)}
 {bloco_producao(p)}
