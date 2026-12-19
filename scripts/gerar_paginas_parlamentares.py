@@ -935,6 +935,11 @@ def bloco_equipe(p):
     # Nome do servidor do gabinete: autorizado pelo dono via WhatsApp em 19/12 16h58, só nesta página,
     # sem CPF nem matrícula. Sem nome na folha coletada, fica "não verificado" com o motivo.
     tem_nome = any(x.get("nome") for x in eq)
+    if nv and tem_nome:
+        cm_todos = [x for v in cm.get("vereadores") or [] for x in (v.get("gabinete") or {}).get("equipe") or []]
+        aviso_nv = aviso_nv.replace("</small></p>", f" Nome restaurado só onde o casamento cargo/bruto/gabinete é único "
+                                    f"({sum(1 for x in cm_todos if x.get('nome'))} de {len(cm_todos)}); o restante fica nome não verificado, "
+                                    "sem gabinete inventado.</small></p>")
     lin = "".join((f"<tr><td>{e(x.get('nome') or 'não verificado')}</td>" if tem_nome else "<tr>")
                   + f"<td>{e(x.get('cargo') or '—')}{vinc(x)}</td>"
                   + (f"<td class='num'>{brl(x['bruto'])}</td>" if tem_v else "") + "</tr>" for x in eq)
