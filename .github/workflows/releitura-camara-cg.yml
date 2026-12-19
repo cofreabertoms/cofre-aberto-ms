@@ -67,6 +67,13 @@ jobs:
           git add $(grep -v "^#" .github/publicar.txt)
           if git diff --staged --quiet; then echo "Sem mudanças"; exit 0; fi
           git commit -q -m "🤖 Câmara CG: releitura com OCR (dupla extração) — $(date +'%d/%m/%Y %H:%M') BRT"
+          # Arquivo rastreado gerado fora da lista de publicação não pode travar o rebase:
+          # registra os nomes no log e volta esses arquivos à versão da base.
+          if [ -n "$(git diff --name-only)" ]; then
+            echo "ℹ️ arquivos gerados fora da lista de publicação (descartados antes do rebase):"
+            git diff --name-only
+            git checkout -- .
+          fi
           for t in 1 2 3; do
             git fetch -q origin main
             if git diff --name-only "$(cat /tmp/base_releitura)" origin/main -- dados/camara_municipal.json dados/verba_cg_cache.json | grep -q .; then
