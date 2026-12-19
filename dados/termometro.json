@@ -92,6 +92,26 @@
    "obs": "o portal voltou a responder; a coleta começa depois de confirmado o código da câmara"
   },
   {
+   "orgao": "Prefeitura Municipal de Bataguassu",
+   "dado": "despesas e diárias",
+   "ultimo": "2026-12-19",
+   "dias": 0,
+   "prazo": 3,
+   "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
+   "nivel": "fora",
+   "obs": "o portal não respondeu (ReadTimeout: HTTPConnectionPool(host='bataguassums.biosnet.com.br', port=8079): Read timed out. (read timeout=150)); o dado anterior foi mantido"
+  },
+  {
+   "orgao": "Prefeitura Municipal de Paranhos",
+   "dado": "despesas e diárias",
+   "ultimo": "2026-12-19",
+   "dias": 0,
+   "prazo": 3,
+   "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
+   "nivel": "fora",
+   "obs": "o portal não respondeu (ConnectTimeout: HTTPConnectionPool(host='45.179.174.190', port=8079): Max retries exceeded with url: /transparencia/VersaoJson/Despesas/); o dado anterior foi mantido"
+  },
+  {
    "orgao": "Prefeitura Municipal de Rochedo",
    "dado": "despesas e diárias",
    "ultimo": "2026-12-18",
@@ -224,8 +244,8 @@
   {
    "orgao": "Governo do Estado de MS",
    "dado": "despesas",
-   "ultimo": "2026-12-18",
-   "dias": 1,
+   "ultimo": "2026-12-19",
+   "dias": 0,
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
    "nivel": "ok",
