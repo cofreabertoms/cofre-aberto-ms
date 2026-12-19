@@ -1,0 +1,69 @@
+name: Câmara CG — restaurar nomes do gabinete de 11/2026
+
+# Uso pontual (disparo manual): restaura nome, cargo e salário dos 690 servidores da composição
+# de 11/2026 preservada no cofre cifrado, só na página do vereador, sem CPF nem matrícula
+# (autorizado pelo dono em 19/12/2026 às 18h55). A folha republicada não separa o gabinete;
+# a página mostra a divergência e a composição atual como não verificada.
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: coleta-diaria
+  cancel-in-progress: false
+
+jobs:
+  restaurar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Abrir o cofre e restaurar os nomes de 11/2026
+        env:
+          ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
+        run: |
+          [ -n "$ARTEFATO_CHAVE" ] || { echo "❌ sem ARTEFATO_CHAVE: nada é feito"; exit 1; }
+          bash scripts/cofre_cpf.sh abrir
+          python3 scripts/anonimizar_servidores.py
+          python3 - <<'PY'
+          import json, sys
+          d = json.load(open("dados/camara_municipal.json", encoding="utf-8"))
+          eq = [p for v in d.get("vereadores") or [] for p in (v.get("gabinete") or {}).get("equipe") or []]
+          com_nome = sum(1 for p in eq if p.get("nome"))
+          print(f"equipe do gabinete: {com_nome}/{len(eq)} com nome")
+          sys.exit(0 if len(eq) == 690 and com_nome == 690 else 1)
+          PY
+          python3 scripts/gerar_paginas_parlamentares.py
+          rm -rf privado
+      - name: Testes de nomes e CPF
+        run: |
+          python3 tests/test_camara_cg_blocos.py
+          python3 tests/test_nomes_servidores.py
+          python3 tests/test_cpf.py
+      - name: Gravar só dados e páginas dos vereadores de CG
+        run: |
+          git config user.name "Cofre Aberto Bot"
+          git config user.email "bot@cofreabertoms.com.br"
+          python3 - <<'PY' > /tmp/paginas-gabinete-cg.txt
+          import json, re, unicodedata
+          d = json.load(open("dados/camara_municipal.json", encoding="utf-8"))
+          def slug(t):
+              t = unicodedata.normalize("NFD", t or "").encode("ascii", "ignore").decode().lower()
+              return re.sub(r"[^a-z0-9]+", "-", t).strip("-")
+          for v in d.get("vereadores") or []:
+              print(f"vereador/{slug(v.get('nome'))}/index.html")
+          PY
+          git add dados/camara_municipal.json
+          git add --pathspec-from-file=/tmp/paginas-gabinete-cg.txt
+          git checkout -- . ':!dados/camara_municipal.json' ':!vereador/*/index.html' || true
+          git diff --staged --quiet && { echo "Sem mudanças"; exit 0; }
+          git commit -m "Câmara CG: nomes do gabinete de 11/2026 restaurados, com divergência visível"
+          for i in 1 2 3 4; do
+            git pull --rebase -q && git push && exit 0
+            sleep $((i*10))
+          done
+          exit 1
