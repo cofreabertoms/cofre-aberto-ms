@@ -1197,8 +1197,10 @@ def baixar_folha_servidores():
                 chaves = list(dados[0].keys())
                 tem_lot = any(any(x in c.upper() for x in ("LOTA", "SETOR", "LOCAL", "DIVISAO", "DEPARTAMENTO", "SECRETARIA", "UNIDADE", "ORGAO", "CENTRO")) for c in chaves)
                 tem_val = any("PROVENTO" in c.upper() or "BRUTO" in c.upper() for c in chaves)
-                if tem_lot and tem_val:
+                if tem_lot and tem_val and len(dados) >= 100:
                     return dados, mes, ano
+                if tem_lot and tem_val:
+                    log(f"   folha {mes:02d}/{ano}: só {len(dados)} registros (mês parcial) — tentando mês anterior")
                 log(f"   folha {mes:02d}/{ano}: sem campo de lotação/proventos (campos: {chaves}) — tentando mês anterior")
     return None, None, None
 
@@ -1368,9 +1370,14 @@ def coletar_diarias_camara():
     if not respondeu:
         log(" ⚠️ Endpoint de diárias não respondeu — registro anterior mantido")
         return
+    # Atribuição: só vereador entra com nome; servidor comum vira agregado sem nome.
+    atual0 = json.load(open(ARQUIVO_CAMARA, encoding="utf-8"))
+    vereadores = {normaliza_nome(v["nome"]): v["nome"] for v in atual0["vereadores"]}
+    vereadores.update({normaliza_nome(v.get("nomeCompleto") or ""): v["nome"] for v in atual0["vereadores"]})
     por = {}
     for d in registros:
-        nome = (d.get("FAVORECIDO") or "").strip() or "—"
+        bruto = (d.get("FAVORECIDO") or "").strip()
+        nome = vereadores.get(normaliza_nome(bruto), "[servidor]")
         f = por.setdefault(nome, {"nome": nome, "cargo": (d.get("CARGO") or "").strip(), "valor": 0.0, "quantidade": 0})
         f["valor"] += _valor_fiorilli(d.get("VALOR"))
         f["quantidade"] += 1
