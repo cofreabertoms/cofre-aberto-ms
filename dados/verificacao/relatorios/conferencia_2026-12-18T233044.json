@@ -1,0 +1,252 @@
+{
+ "em": "2026-12-18T23:30:44",
+ "motivo": "2.1 h depois do início da coleta 50425033531 (limite 2 h)",
+ "aviso": "relatório de conferência fora da janela da coleta — não entra no ICP",
+ "bases": {
+  "governo-ms": {
+   "resultado": "diverge",
+   "metodo": "consulta nova ao portal do Estado (mesmo período da coleta): valor pago de cada órgão e totais do ano",
+   "fonteUrl": "https://www.transparencia.ms.gov.br/",
+   "conferidos": 68,
+   "divergentes": [
+    {
+     "item": "770202 AGÊNCIA DE PREVIDÊNCIA SOCIAL DE MATO GROSSO DO SU",
+     "site": 5053585414.02,
+     "fonte": 5053583264.31,
+     "diferenca": 2149.71
+    },
+    {
+     "item": "290101 SECRETARIA DE ESTADO DE EDUCACAO",
+     "site": 4200174894.79,
+     "fonte": 4270212152.55,
+     "diferenca": -70037257.76
+    },
+    {
+     "item": "270901 FUNDO ESPECIAL DE SAUDE DE MS",
+     "site": 2397537028.96,
+     "fonte": 2409232163.67,
+     "diferenca": -11695134.71
+    },
+    {
+     "item": "790201 AGÊNCIA ESTADUAL DE GESTÃO DE EMPREENDIMENTOS",
+     "site": 2312193686.79,
+     "fonte": 2319002210.87,
+     "diferenca": -6808524.08
+    },
+    {
+     "item": "310101 SECRETARIA DE ESTADO DE JUST.SEGUR.PUBLICA",
+     "site": 2124985961.85,
+     "fonte": 2137731417.68,
+     "diferenca": -12745455.83
+    },
+    {
+     "item": "350101 ENCARGOS GERAIS FINANCEIROS DO ESTADO",
+     "site": 1946464611.75,
+     "fonte": 2015478054.42,
+     "diferenca": -69013442.67
+    },
+    {
+     "item": "770902 FUNDO DO SISTEMA DE PROTEÇÃO SOCIAL DOS MILITARES ",
+     "site": 1026739850.99,
+     "fonte": 1026737253.34,
+     "diferenca": 2597.65
+    },
+    {
+     "item": "110101 SECRETARIA DE ESTADO DE FAZENDA",
+     "site": 960829301.44,
+     "fonte": 965343143.98,
+     "diferenca": -4513842.54
+    },
+    {
+     "item": "310202 AGENCIA ESTADUAL DE ADM.DO SIST.PENITENCIARIO",
+     "site": 555029405.05,
+     "fonte": 555134508.72,
+     "diferenca": -105103.67
+    },
+    {
+     "item": "810101 SECRETARIA DE ESTADO DE DIREITOS HUMANOS E ASSISTÊ",
+     "site": 444175127.79,
+     "fonte": 471004232.35,
+     "diferenca": -26829104.56
+    },
+    {
+     "item": "290204 FUNDAÇÃO UNIVERSIDADE ESTADUAL DE MATO GROSSO DO S",
+     "site": 428471047.27,
+     "fonte": 428488134.26,
+     "diferenca": -17086.99
+    },
+    {
+     "item": "330101 DEFENSORIA PUBLICA DO ESTADO DE MS",
+     "site": 350991278.03,
+     "fonte": 352635395.18,
+     "diferenca": -1644117.15
+    },
+    {
+     "item": "310201 DEPARTAMENTO ESTADUAL DE TRANSITO DE MS",
+     "site": 286895722.98,
+     "fonte": 298944394.14,
+     "diferenca": -12048671.16
+    },
+    {
+     "item": "510101 SECRETARIA DE ESTADO DE GOVERNO E GESTAO ESTRATEGI",
+     "site": 255720775.93,
+     "fonte": 257089896.58,
+     "diferenca": -1369120.65
+    },
+    {
+     "item": "770101 SECRETARIA DE ESTADO DE ADMINISTRAÇÃO",
+     "site": 198460460.48,
+     "fonte": 198596943.72,
+     "diferenca": -136483.24
+    },
+    {
+     "item": "790203 AGÊNCIA DE HABITAÇÃO POPULAR DE MATO GROSSO DO SUL",
+     "site": 156835665.21,
+     "fonte": 156849861.13,
+     "diferenca": -14195.92
+    },
+    {
+     "item": "830205 AGÊNCIA ESTADUAL DE DEFESA SANITÁRIA, ANIMAL E VEG",
+     "site": 137540529.06,
+     "fonte": 137704877.18,
+     "diferenca": -164348.12
+    },
+    {
+     "item": "150101 PROCURADORIA-GERAL DO ESTADO",
+     "site": 135666534.56,
+     "fonte": 135686412.16,
+     "diferenca": -19877.6
+    },
+    {
+     "item": "790101 SECRETARIA DE ESTADO DE INFRAESTRUTURA E LOGÍSTICA",
+     "site": 121352715.16,
+     "fonte": 121349785.38,
+     "diferenca": 2929.78
+    },
+    {
+     "item": "110901 FUNDO ESP DESENV APERF DAS ATIVID FAZENDARIA",
+     "site": 118839696.78,
+     "fonte": 118842304.86,
+     "diferenca": -2608.08
+    }
+   ],
+   "unidadesConferidas": 68,
+   "unidadesBase": 68,
+   "registrosConferidosUmAUm": null,
+   "registrosPorTotais": null,
+   "registrosBase": 25278,
+   "nota": "",
+   "fonteIndependente": null
+  },
+  "deputados-estaduais": {
+   "resultado": "confere",
+   "metodo": "portal da ALEMS (/ceap/data e /ceap/notas): total do ano de cada deputado e cada nota",
+   "fonteUrl": "https://transparencia2.al.ms.gov.br/ceap",
+   "conferidos": 25,
+   "divergentes": [],
+   "unidadesConferidas": 25,
+   "unidadesBase": 25,
+   "registrosConferidosUmAUm": 6011,
+   "registrosPorTotais": 6602,
+   "registrosBase": 6602,
+   "nota": "",
+   "fonteIndependente": null
+  },
+  "senadores": {
+   "resultado": "confere",
+   "metodo": "dados abertos do Senado (despesas_ceaps): soma do ano de cada senador de MS e cada reembolso",
+   "fonteUrl": "https://adm.senado.gov.br/adm-dadosabertos/",
+   "conferidos": 3,
+   "divergentes": [],
+   "unidadesConferidas": 3,
+   "unidadesBase": 3,
+   "registrosConferidosUmAUm": 543,
+   "registrosPorTotais": 543,
+   "registrosBase": 543,
+   "nota": "",
+   "fonteIndependente": null
+  },
+  "deputados": {
+   "resultado": "confere",
+   "metodo": "API da Câmara: soma do valor líquido do ano de cada deputado federal de MS e cada nota",
+   "fonteUrl": "https://dadosabertos.camara.leg.br/",
+   "conferidos": 8,
+   "divergentes": [],
+   "unidadesConferidas": 8,
+   "unidadesBase": 8,
+   "registrosConferidosUmAUm": 2763,
+   "registrosPorTotais": 2875,
+   "registrosBase": 2875,
+   "nota": " 8 nota(s) com problema na fonte (a Câmara repete a mesma nota com outro código): não conferidas.",
+   "fonteIndependente": null
+  },
+  "arrecadacao": {
+   "resultado": "confere",
+   "metodo": "Siconfi RREO Anexo 3 (2026/5º bim, 2025/6º bim): ICMS mês a mês",
+   "fonteUrl": "https://siconfi.tesouro.gov.br/",
+   "conferidos": 22,
+   "divergentes": [],
+   "unidadesConferidas": 22,
+   "unidadesBase": 22,
+   "registrosConferidosUmAUm": 22,
+   "registrosPorTotais": 0,
+   "registrosBase": 22,
+   "nota": "",
+   "fonteIndependente": null
+  },
+  "supersalarios": {
+   "resultado": "confere",
+   "metodo": "órgão por órgão no mês publicado: TJMS e TRT24 no DadosJusBr; os 39 órgãos do Governo numa consulta nova à folha do Estado filtrada por órgão (pessoas e total bruto); TCE-MS (servidores) numa consulta nova ao portal do TCE; mais 100 contracheques do Governo sorteados por dia (semente = data), um a um",
+   "fonteUrl": "https://www.transparencia.ms.gov.br/",
+   "conferidos": 285,
+   "divergentes": [],
+   "unidadesConferidas": 42,
+   "unidadesBase": 44,
+   "registrosConferidosUmAUm": 92538,
+   "registrosPorTotais": 92845,
+   "registrosBase": 92919,
+   "nota": "",
+   "fonteIndependente": {
+    "resultado": "confere",
+    "em": "2026-12-18T23:30:44",
+    "periodo": "2º quadrimestre de 2026",
+    "mesFolha": "11/2026",
+    "tolerancia": 10,
+    "linhas": [
+     {
+      "grupo": "ativos",
+      "site": 525950113.85,
+      "rgfMediaMensal": 553756823.18,
+      "diferencaPct": -5.0,
+      "resultado": "confere"
+     },
+     {
+      "grupo": "aposentados e pensionistas",
+      "site": 428062442.51,
+      "rgfMediaMensal": 422125240.87,
+      "diferencaPct": 1.4,
+      "resultado": "confere"
+     }
+    ],
+    "agregado": true,
+    "fonte": "Tesouro Nacional — Siconfi, RGF Anexo 1 (Poder Executivo de MS)",
+    "fonteUrl": "https://siconfi.tesouro.gov.br/",
+    "nota": "fonte independente, só no agregado do Poder Executivo; não conta contracheque conferido"
+   }
+  },
+  "shows": {
+   "resultado": "confere",
+   "metodo": "PNCP: 150 contratações de show sorteadas, valor de cada uma na consulta pública",
+   "fonteUrl": "https://pncp.gov.br/",
+   "conferidos": 143,
+   "divergentes": [],
+   "unidadesConferidas": 143,
+   "unidadesBase": 1119,
+   "registrosConferidosUmAUm": null,
+   "registrosPorTotais": null,
+   "registrosBase": 1119,
+   "nota": "",
+   "fonteIndependente": null
+  }
+ }
+}

@@ -62,24 +62,34 @@
    "obs": "o portal voltou a responder; a coleta começa depois de confirmado o código da câmara"
   },
   {
-   "orgao": "Prefeitura Municipal de Cassilândia",
+   "orgao": "Prefeitura Municipal de Aparecida do Taboado",
    "dado": "despesas e diárias",
-   "ultimo": "2026-12-17",
+   "ultimo": "2026-12-18",
    "dias": 0,
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
    "nivel": "fora",
-   "obs": "o portal não respondeu (ConnectTimeout: HTTPConnectionPool(host='45.189.53.3', port=8076): Max retries exceeded with url: /transparencia/VersaoJson/Despesas/?Li); o dado anterior foi mantido"
+   "obs": "o portal não respondeu (ConnectTimeout: HTTPConnectionPool(host='143.0.127.202', port=8079): Max retries exceeded with url: /transparencia/VersaoJson/Despesas/?); o dado anterior foi mantido"
   },
   {
-   "orgao": "Prefeitura Municipal de Rochedo",
+   "orgao": "Prefeitura Municipal de Pedro Gomes",
    "dado": "despesas e diárias",
-   "ultimo": "2026-12-17",
+   "ultimo": "2026-12-18",
    "dias": 0,
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
    "nivel": "fora",
-   "obs": "o portal não respondeu (ValueError: a fonte devolveu 1287 empenhos, menos que os 1288 da coleta anterior — dado anterior mantido); o dado anterior foi mantido"
+   "obs": "o portal não respondeu (ConnectionError: HTTPConnectionPool(host='45.6.108.122', port=5656): Max retries exceeded with url: /transparencia/VersaoJson/Despesas/?L); o dado anterior foi mantido"
+  },
+  {
+   "orgao": "Prefeitura Municipal de Ladário",
+   "dado": "despesas e diárias",
+   "ultimo": "2026-12-18",
+   "dias": 0,
+   "prazo": 3,
+   "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
+   "nivel": "fora",
+   "obs": "o portal não respondeu (ValueError: a fonte devolveu 2784 empenhos, menos que os 2788 da coleta anterior — dado anterior mantido); o dado anterior foi mantido"
   },
   {
    "orgao": "Câmara Municipal de Campo Grande",
@@ -162,26 +172,6 @@
    "obs": ""
   },
   {
-   "orgao": "Câmara Municipal de Campo Grande",
-   "dado": "folha de pagamento",
-   "ultimo": "2026-11-30",
-   "dias": 18,
-   "prazo": 45,
-   "base": "dado mensal: até 45 dias depois do fim do mês",
-   "nivel": "ok",
-   "obs": ""
-  },
-  {
-   "orgao": "Presidência da República (CGU)",
-   "dado": "cartão corporativo",
-   "ultimo": "2026-11-30",
-   "dias": 18,
-   "prazo": 45,
-   "base": "dado mensal: até 45 dias depois do fim do mês",
-   "nivel": "ok",
-   "obs": "a CGU publica o cartão com cerca de um mês de atraso"
-  },
-  {
    "orgao": "Senado Federal",
    "dado": "notas da cota parlamentar (CEAPS)",
    "ultimo": "2026-12-07",
@@ -202,22 +192,22 @@
    "obs": "o atraso aqui é dos deputados, que apresentam as notas depois"
   },
   {
-   "orgao": "Prefeitura de Campo Grande",
-   "dado": "despesas (empenhos)",
-   "ultimo": "2026-12-17",
-   "dias": 1,
-   "prazo": 3,
-   "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
-   "nivel": "ok",
-   "obs": ""
-  },
-  {
    "orgao": "Assembleia Legislativa (ALEMS)",
    "dado": "notas da verba indenizatória",
    "ultimo": "2026-12-17",
    "dias": 1,
    "prazo": 45,
    "base": "dado mensal: até 45 dias depois do fim do mês",
+   "nivel": "ok",
+   "obs": ""
+  },
+  {
+   "orgao": "Prefeitura de Campo Grande",
+   "dado": "despesas (empenhos)",
+   "ultimo": "2026-12-18",
+   "dias": 0,
+   "prazo": 3,
+   "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
    "nivel": "ok",
    "obs": ""
   },
@@ -940,6 +930,26 @@
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
    "nivel": "ok",
    "obs": "portal no ar e atualizado"
+  },
+  {
+   "orgao": "Câmara Municipal de Campo Grande",
+   "dado": "folha de pagamento",
+   "ultimo": "2026-12-31",
+   "dias": -13,
+   "prazo": 45,
+   "base": "dado mensal: até 45 dias depois do fim do mês",
+   "nivel": "ok",
+   "obs": ""
+  },
+  {
+   "orgao": "Presidência da República (CGU)",
+   "dado": "cartão corporativo",
+   "ultimo": "2026-12-31",
+   "dias": -13,
+   "prazo": 45,
+   "base": "dado mensal: até 45 dias depois do fim do mês",
+   "nivel": "ok",
+   "obs": "a CGU publica o cartão com cerca de um mês de atraso"
   }
  ]
 }
