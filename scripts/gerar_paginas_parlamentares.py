@@ -106,6 +106,11 @@ def data_br(iso):
         return "—"
 
 
+def norm_nome(t):
+    t = unicodedata.normalize("NFKD", str(t or "").upper())
+    return re.sub(r"\s+", " ", "".join(c for c in t if not unicodedata.combining(c))).strip()
+
+
 def limpa_nome(t):
     t = re.sub(r"^[^\w/]*", "", (t or "").strip())
     t = re.sub(r"^/\d+\s+", "", t)
@@ -565,13 +570,18 @@ def bloco_patrimonio(p):
     mx = max(s_["patrimonio"] for s_ in serie) or 1
     barras = "".join(f"<div class='bar'><span>{s_['ano']} · {e(s_['cargo'])}</span><b>{brl(s_['patrimonio'])}</b>"
                      f"<div class='t'><i style='width:{s_['patrimonio'] / mx * 100:.1f}%'></i></div></div>" for s_ in serie)
+    itens = "".join(
+        f"<details><summary>Bens declarados em {s_['ano']} ({len(s_.get('bens') or [])} itens)</summary><div class='tabela-wrap'><table>"
+        "<thead><tr><th>Tipo de bem</th><th class='num'>Valor declarado</th></tr></thead><tbody>"
+        + "".join(f"<tr><td>{e(b.get('tipo') or '—')}</td><td class='num'>{brl(b.get('valor'))}</td></tr>" for b in s_.get("bens") or [])
+        + "</tbody></table></div></details>" for s_ in serie if s_.get("bens"))
     var = ""
     if len(serie) > 1:
         d = serie[-1]["patrimonio"] - serie[0]["patrimonio"]
         var = (f" De {serie[0]['ano']} a {serie[-1]['ano']}, o patrimônio declarado {'subiu' if d >= 0 else 'caiu'} "
                f"<strong>{brl(abs(d))}</strong>.")
     return (f"<h2 id='patrimonio'>Patrimônio declarado ao TSE</h2>"
-            f"<p>O que {e(p['nome'])} declarou em cada candidatura desde 2018.{var}</p><div class='bars'>{barras}</div>"
+            f"<p>O que {e(p['nome'])} declarou em cada candidatura desde 2018.{var}</p><div class='bars'>{barras}</div>{itens}"
             f"<p style='margin-top:10px;font-size:.8rem'>Fonte: TSE, bens declarados no registro de candidatura — em geral pelo valor de compra, "
             f"em valores nominais. Crescer ou diminuir não indica irregularidade (herança, venda de bens, forma de declarar). "
             f"<a href='/cofre-aberto-ms.html#aba=eleicoes'>Ver todos no painel →</a></p>")
@@ -692,11 +702,27 @@ def pagina(p, irmaos):
         for nt in p["notas"]:
             k = (nt.get("categoria") or "Outros")[:70]
             cats[k] = cats.get(k, 0) + float(nt.get("valor") or 0)
-    cats = sorted(((k, v) for k, v in cats.items() if v), key=lambda x: -x[1])[:8]
+    cats_todas = sorted(((k, v) for k, v in cats.items() if v), key=lambda x: -x[1])
+    cats = cats_todas[:8]
     mx = cats[0][1] if cats else 1
+    soma_cat = sum(v for _, v in cats_todas) or 1
     bloco_cat = ("<h2>Onde o dinheiro foi gasto</h2><div class='bars'>" + "".join(
-        f"<div class='bar'><span>{e(k)}</span><b>{brl(v)}</b><div class='t'><i style='width:{v / mx * 100:.1f}%'></i></div></div>"
+        f"<div class='bar'><span>{e(k)}</span><b>{brl(v)}"
+        + (f" · {str(round(v / soma_cat * 100, 1)).replace('.', ',')}%" if p["grupo"] == "vereador" else "")
+        + f"</b><div class='t'><i style='width:{v / mx * 100:.1f}%'></i></div></div>"
         for k, v in cats) + "</div>") if cats else ""
+    bloco_conc = ""
+    if p["grupo"] == "vereador" and p["notas"] and total:
+        por_f = {}
+        for nt in p["notas"]:
+            f = limpa_nome(nt.get("fornecedor")) or "—"
+            por_f[f] = por_f.get(f, 0) + float(nt.get("valor") or 0)
+        soma_notas = sum(por_f.values()) or 1
+        top = sorted(por_f.items(), key=lambda x: -x[1])[:3]
+        if top:
+            bloco_conc = ("<h2>Concentração da verba</h2><p>" + "; ".join(
+                f"<b>{e(f)}</b>: {brl(v)} ({str(round(v / soma_notas * 100, 1)).replace('.', ',')}% das notas lidas)" for f, v in top)
+                + f". Notas lidas somam {brl(soma_notas)} contra {brl(total)} declarados; percentual sobre as notas lidas. Concentração alta é sinal de atenção, não prova de irregularidade: fornecedor único pode ser o único do ramo ou o mais barato.</p>")
 
     # últimas notas
     notas = sorted((x for x in p["notas"] if x.get("data")), key=lambda x: x["data"], reverse=True)[:15]
@@ -707,8 +733,8 @@ def pagina(p, irmaos):
         sub = e((x.get("categoria") or x.get("descricao") or "")[:90])
         if x.get("legislatura"):  # ALEMS (transição de mandatos): a legislatura de cada nota
             sub += f" · {e(str(x['legislatura']).split(' ')[0])} legislatura"
-        if x.get("origem"):
-            sub += f" · <i>{e(x['origem'])}</i>"
+        if isinstance(x.get("origem"), dict) and x["origem"].get("pagina"):
+            sub += f" · <i>PDF p. {e(x['origem']['pagina'])}</i>"
         if x.get("possivelDuplicidade"):
             pd = x["possivelDuplicidade"]
             sub += f" · <b>{e(pd.get('texto') or 'problema na fonte')}</b> (códigos {e(', '.join(pd.get('codigos') or []))}); somada uma vez"
@@ -783,8 +809,8 @@ def pagina(p, irmaos):
 </div>
 {quanto_ganha(p['grupo'])}
 {grafico(ev, ANO)}{bloco_verba_faltante_cg(p, ev)}
-{bloco_cat}
-{bloco_equipe(p)}
+{bloco_cat}{bloco_conc}
+{bloco_camara_cg(p)}{bloco_equipe(p)}
 {bloco_producao(p)}
 {bloco_emendas(p)}{bloco_emendas_vereadores.bloco(p["nome"]) if p["grupo"]=="vereador" else ""}{bloco_diogrande.do_vereador(p["nome"]) if p["grupo"]=="vereador" else ""}
 {tm.bloco_mandatos(_mandatos_de(p), _TRANS["reeleitos"].get((p["grupo"], p["nome"])), e) if p.get("ms") and p["grupo"] in ("federal", "senador", "estadual") else ""}
@@ -852,6 +878,40 @@ def bloco_producao(p):
             + (f"<details><summary>Todos os {x['projetosPrincipal']} projetos como autor principal</summary><ul>{rec}</ul></details>" if rec else ""))
 
 
+def bloco_camara_cg(p):
+    """Câmara CG: diárias, trabalho legislativo, Mesa/comissões/licenças, presença/votos e pago das emendas.
+    O que a fonte não publica fica 'não verificado' com motivo e LAI pronta — nunca zero nem inferência."""
+    if p["grupo"] != "vereador":
+        return ""
+    cm = carregar("camara_municipal.json")
+    d = cm.get("diarias") or {}
+    if d.get("registros"):
+        fav = [f for f in d.get("favorecidos") or [] if norm_nome(f.get("nome")) == norm_nome(p["nome"])]
+        diarias = (f"<p>Diárias pagas a {e(p['nome'])} em {d.get('ano')}: <b>{brl(sum(f['valor'] for f in fav))}</b> "
+                   f"em {sum(f['quantidade'] for f in fav)} registro(s) do portal.</p>") if fav else \
+            f"<p>Nenhuma diária em nome de {e(p['nome'])} nos {d.get('registros')} registros de {d.get('ano')} do portal.</p>"
+    else:
+        diarias = (f"<p><b>Diárias: não verificado.</b> O portal da Câmara devolveu lista vazia de diárias de "
+                   f"{d.get('ano')} (conferido em {e(data_br(str(d.get('verificadoEm') or '')[:10]))}); lista vazia não prova "
+                   f"que não houve pagamento. <a href='{e(d.get('fonte') or '')}' target='_blank' rel='noopener'>Fonte oficial ↗</a></p>")
+    lai = ("<details><summary><b>LAI pronta</b> — presença, votos, diárias e pago das emendas</summary><p>Com fundamento no art. 5º, XXXIII, "
+           "da Constituição e nos arts. 7º, 8º, 10 e 11 da Lei nº 12.527/2011, solicito: 1) atas e listas de presença das sessões de 2025 e 2026; "
+           "2) registros do painel de votação nominal por matéria, indicando as votações simbólicas; 3) diárias pagas por vereador em 2025 e 2026, "
+           "com destino, motivo e valor; 4) composição vigente da Mesa Diretora e das comissões, com os atos de designação; 5) licenças e afastamentos "
+           "de vereadores em 2025 e 2026, com período e suplente convocado; 6) o valor pago de cada emenda de vereador de 2026, item a item; "
+           "7) exportação ou API pública do Legis com proposições, autores, tramitação e situação. Formato aberto ou link direto. "
+           "Prazo legal: 20 dias, prorrogável por 10.</p></details>")
+    return ("<h2>Diárias, presença e votos</h2>" + diarias +
+            "<p><b>Presença e votos: não verificado.</b> Não há ata, lista de presença nem painel de votação nominal publicados em formato "
+            "coletável; pauta e notícia da sessão não dizem quem estava nem como votou.</p>"
+            "<h2>Trabalho legislativo</h2><p><b>Projetos, leis e indicações: não verificado</b> nesta página — a coleta do "
+            "<a href='https://legis.camara.ms.gov.br/' target='_blank' rel='noopener'>Legis da Câmara ↗</a> ainda não fecha autor, situação e "
+            "tramitação um a um, e indicação não é obra executada nem resposta da Prefeitura.</p>"
+            "<p><b>Mesa Diretora, comissões e licenças: não verificado</b> — dependem dos atos da Parte II do DIOGRANDE, ainda sem classificação "
+            "completa; sem ato localizado, nada é copiado de notícia ou Wikipédia.</p>"
+            "<p><b>Pago das emendas: não verificado</b> — a fonte publica o indicado, não o pago item a item.</p>" + lai)
+
+
 def bloco_equipe(p):
     """Vereadores de CG: servidores lotados no gabinete (folha da Câmara)."""
     eq = (p.get("gabinete") or {}).get("equipe") or []
@@ -871,11 +931,16 @@ def bloco_equipe(p):
     nota = (" <b>Outro vínculo público</b>: o mesmo nome completo (único em cada folha) aparece também na folha do Governo de MS ou da "
             "Assembleia (o site não publica o nome). As folhas não publicam CPF, então pode ser homônimo; acumular cargos é permitido em alguns casos (CF, art. 37, XVI) "
             "e servidor cedido à Câmara é cessão, não acúmulo. É sinal de atenção, não acusação.") if any(x.get("outroVinculo") for x in eq) else ""
-    # 16/12/2026 (decisão do dono de 16/12/2026): sem nome do servidor — cargo, salário e quantidade por gabinete
-    lin = "".join(f"<tr><td>{e(x.get('cargo') or '—')}{vinc(x)}</td>" + (f"<td class='num'>{brl(x['bruto'])}</td>" if tem_v else "") + "</tr>" for x in eq)
+    # Nome do servidor do gabinete: autorizado pelo dono via WhatsApp em 19/12 16h58, só nesta página,
+    # sem CPF nem matrícula. Sem nome na folha coletada, fica "não verificado" com o motivo.
+    tem_nome = any(x.get("nome") for x in eq)
+    lin = "".join((f"<tr><td>{e(x.get('nome') or 'não verificado')}</td>" if tem_nome else "<tr>")
+                  + f"<td>{e(x.get('cargo') or '—')}{vinc(x)}</td>"
+                  + (f"<td class='num'>{brl(x['bruto'])}</td>" if tem_v else "") + "</tr>" for x in eq)
     return (f"<h2>Equipe do gabinete ({len(eq)} servidores)</h2><p>Servidores lotados no gabinete de {e(p['nome'])} na folha de {e(ref)}, segundo o Portal da "
             f"Transparência da Câmara Municipal de Campo Grande (campo \"local de trabalho\"). Se o vereador é da Mesa Diretora, parte da equipe pode atender à Mesa.{nota}</p>{aviso_nv}"
-            f"<details open><summary>Cargo e salário de cada servidor (sem nome)</summary><div class='tabela-wrap' style='margin-top:8px'><table><thead><tr><th>Cargo</th>"
+            f"<details open><summary>{'Nome, cargo e salário de cada servidor' if tem_nome else 'Cargo e salário de cada servidor — nome não verificado: a folha coletada não traz nome ligado ao gabinete'}</summary><div class='tabela-wrap' style='margin-top:8px'><table><thead><tr>"
+            + ("<th>Nome</th>" if tem_nome else "") + "<th>Cargo</th>"
             + ("<th class='num'>Bruto no mês</th>" if tem_v else "") + f"</tr></thead><tbody>{lin}</tbody></table></div></details>")
 
 
