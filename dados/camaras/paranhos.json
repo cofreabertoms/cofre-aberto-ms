@@ -1,7 +1,7 @@
 {
   "cidade": "Paranhos",
-  "ultimaAtualizacao": "2026-12-18T00:37:48",
-  "fonte": "Portal Transparência Fiorilli (45.179.174.190:8079) — Dados Abertos — 2026-12-18T00:37:48",
+  "ultimaAtualizacao": "2026-12-19T00:37:40",
+  "fonte": "Portal Transparência Fiorilli (45.179.174.190:8079) — Dados Abertos — 2026-12-19T00:37:40",
   "sistema": "Fiorilli SCPI 9.0",
   "portalOficial": "https://www.camaraparanhos.ms.gov.br/",
   "temDadosFinanceiros": true,
@@ -715,8 +715,8 @@
     }
   ],
   "despesasInstitucionais": {
-    "totalGeral": 3013332.38,
-    "totalNotas": 286,
+    "totalGeral": 3167941.68,
+    "totalNotas": 291,
     "entidadeNosRegistros": [
       "CÂMARA MUNICIPAL DE PARANHOS, 1854"
     ],
@@ -725,13 +725,14 @@
       "Diárias — Civil": 312154.67,
       "Obrigações Patronais": 283653.68,
       "Equipamentos e Material Permanente": 229470.0,
-      "Outros Serviços de Terceiros — Pessoa Jurídica": 220442.52,
+      "Outros Serviços de Terceiros — Pessoa Jurídica": 227092.65,
       "Serviços de Consultoria": 203967.6,
+      "Elemento 94": 135809.17,
       "Material de Consumo": 58800.23,
       "Serviços de Tecnologia da Informação": 48000.0,
       "Contribuições": 9389.52,
-      "Obras e Instalações": 0.0,
-      "Outros Serviços de Terceiros — Pessoa Física": 0.0
+      "Obras e Instalações": 7900.0,
+      "Outros Serviços de Terceiros — Pessoa Física": 4250.0
     },
     "despesas": [
       {
@@ -785,6 +786,19 @@
         "natureza": "449052",
         "pago": 207000.0,
         "empenhado": 207000.0
+      },
+      {
+        "data": "2026-12-17",
+        "fornecedor": "FOLHA DE PAGAMENTO",
+        "cnpj": "01.998.368/0001-53",
+        "categoria": "Elemento 94",
+        "valor": 135809.17,
+        "descricao": "VALOR QUE SE EMPENHA REF A RESCISAO DOS SERVIDORES COMISSIONADOS/RGPS  NA FOLHA DE PAGAMENTO DE 2026.",
+        "empenho": "271",
+        "elemento": "94",
+        "natureza": "319094",
+        "pago": 135809.17,
+        "empenhado": 135809.17
       },
       {
         "data": "2026-01-02",
@@ -1012,6 +1026,19 @@
         "fornecedor": "DIOGO RODRIGO PREZOTO LTDA",
         "cnpj": "12.431.215/0001-46",
         "categoria": "Outros Serviços de Terceiros — Pessoa Jurídica",
+        "valor": 11500.0,
+        "descricao": "VALOR QUE SE EMPENHA REF. AO 1º TERMO ADITIVO DO CTO ADM Nº 249/2025 S/ CONTRATAÇÃO DE EMPRESA P/ PRESTAÇÃO DE SERVIÇOS DE FORMA CONTÍNUA DE ASSISTENCIA/SUPORTE DE INFORMÁTICA, TANTO DE HARDWARE COMO",
+        "empenho": "195",
+        "elemento": "39",
+        "natureza": "339039",
+        "pago": 11500.0,
+        "empenhado": 11500.0
+      },
+      {
+        "data": "2026-09-28",
+        "fornecedor": "DIOGO RODRIGO PREZOTO LTDA",
+        "cnpj": "12.431.215/0001-46",
+        "categoria": "Outros Serviços de Terceiros — Pessoa Jurídica",
         "valor": 11240.0,
         "descricao": "VALOR QUE SE EMPENHA REF. AO 1º TERMO ADITIVO DO PROC. ADM. Nº 250/2025 S/ CONTRATAÇÃO DE EMPRESA P/ PRESTAÇÃO DE SERVIÇOS DE FORMA CONTINUA EM MANUTENÇÃO PREVENTIVA E CORRETIVA DA REDE ELÉTRICA DA SE",
         "empenho": "194",
@@ -1060,19 +1087,6 @@
         "empenhado": 9389.52
       },
       {
-        "data": "2026-09-28",
-        "fornecedor": "DIOGO RODRIGO PREZOTO LTDA",
-        "cnpj": "12.431.215/0001-46",
-        "categoria": "Outros Serviços de Terceiros — Pessoa Jurídica",
-        "valor": 8625.0,
-        "descricao": "VALOR QUE SE EMPENHA REF. AO 1º TERMO ADITIVO DO CTO ADM Nº 249/2025 S/ CONTRATAÇÃO DE EMPRESA P/ PRESTAÇÃO DE SERVIÇOS DE FORMA CONTÍNUA DE ASSISTENCIA/SUPORTE DE INFORMÁTICA, TANTO DE HARDWARE COMO",
-        "empenho": "195",
-        "elemento": "39",
-        "natureza": "339039",
-        "pago": 8625.0,
-        "empenhado": 11500.0
-      },
-      {
         "data": "2026-11-11",
         "fornecedor": "UNECTA EVENTOS LTDA",
         "cnpj": "51.777.038/0001-06",
@@ -1084,6 +1098,19 @@
         "natureza": "339039",
         "pago": 7920.0,
         "empenhado": 7920.0
+      },
+      {
+        "data": "2026-11-23",
+        "fornecedor": "W. M. SEIZER",
+        "cnpj": "53.986.705/0001-96",
+        "categoria": "Obras e Instalações",
+        "valor": 7900.0,
+        "descricao": "VALOR QUE SE EMPENHA REF. A CONTRATAÇÃO DE EMPRESA ESPECIALIZADA P/ IMPLANTAÇÃO DE SIST. DE GERAÇÃO DE ENERGIA SOLAR FOTOVOLTAICA DO TIPO CARPORT SOLAR NO ESTACIONAMENTO INTERNO DESTA CASA DE LEIS",
+        "empenho": "226",
+        "elemento": "51",
+        "natureza": "449051",
+        "pago": 7900.0,
+        "empenhado": 79000.0
       },
       {
         "data": "2026-08-31",
@@ -1253,6 +1280,19 @@
         "natureza": "449052",
         "pago": 4300.0,
         "empenhado": 4300.0
+      },
+      {
+        "data": "2026-11-25",
+        "fornecedor": "FRANCISCO MIGUEL LESMO GONZALEZ",
+        "cnpj": null,
+        "categoria": "Outros Serviços de Terceiros — Pessoa Física",
+        "valor": 4250.0,
+        "descricao": "DESPESA REF. A CONTRATAÇÃO DE PROFISSIONAL DE ENGENHARIA DEVIDAMENTE CREDENCIADO P/ PRESTAÇÃO DE SERVIÇOS TÉCNICOS ESPECIALIZADOS DE ACOMPANHAMENTO, FISCALIZAÇÃO E SUPERVISÃO NA IMPLANTAÇÃO DO SISTEMA",
+        "empenho": "228",
+        "elemento": "36",
+        "natureza": "339036",
+        "pago": 4250.0,
+        "empenhado": 4250.0
       },
       {
         "data": "2026-07-06",
@@ -1574,6 +1614,19 @@
         "valor": 2400.0,
         "descricao": "DESPESA REF. A TAXA DE INSCRIÇÃO DO SEMINARIO DE CAPACITAÇÃO DO PODER LEGISLATIVO MUNICIPAL DO DIA 01 À 04 DE SETEMBRO DE 2026 EM CAMPO GRANDE/MS.",
         "empenho": "193",
+        "elemento": "39",
+        "natureza": "339039",
+        "pago": 2400.0,
+        "empenhado": 2400.0
+      },
+      {
+        "data": "2026-12-16",
+        "fornecedor": "IPD - INSTITUTO PARANAENSE DE DIREITOO LTDA",
+        "cnpj": "64.024.252/0001-33",
+        "categoria": "Outros Serviços de Terceiros — Pessoa Jurídica",
+        "valor": 2400.0,
+        "descricao": "DESPESA REF. A TAXA DE INSCRIÇÃO PARA WORKSHOP DO LEGISLATIVO E DO EXECUTIVO MUNCIPAL DOS DIAS 15 A 18 DE DEZEMBRO DE 2026 EM CAMPO GRANDE/MS.",
+        "empenho": "268",
         "elemento": "39",
         "natureza": "339039",
         "pago": 2400.0,
@@ -3582,6 +3635,19 @@
         "empenhado": 2200.0
       },
       {
+        "data": "2026-12-09",
+        "fornecedor": "ROSALINA RIBEIRO",
+        "cnpj": "61.260.693/0001-46",
+        "categoria": "Outros Serviços de Terceiros — Pessoa Jurídica",
+        "valor": 1350.0,
+        "descricao": "DESPESA REF. A CONTRATAÇÃO DE EMPRESA ESPECIALIZADA EM SEGURANÇA DO TRABALHO P/ ENVIOS DE EVENTOS OBRIGATORIOS PP/ O E-SOACIAL.",
+        "empenho": "257",
+        "elemento": "39",
+        "natureza": "339039",
+        "pago": 1350.0,
+        "empenhado": 1350.0
+      },
+      {
         "data": "2026-07-29",
         "fornecedor": "FABIO COZER BEVILACQUA",
         "cnpj": "09.491.725/0001-02",
@@ -3768,12 +3834,12 @@
         "fornecedor": "BANCO DO BRASIL.",
         "cnpj": null,
         "categoria": "Outros Serviços de Terceiros — Pessoa Jurídica",
-        "valor": 946.62,
+        "valor": 971.75,
         "descricao": "VVALOR QUE SE EMPENHA REF. A DESPESAS BANCÁRIAS PARA ESTA CASA DE LEIS N O EXERCÍCIO DE 2026.",
         "empenho": "3",
         "elemento": "39",
         "natureza": "339039",
-        "pago": 946.62,
+        "pago": 971.75,
         "empenhado": 1300.0
       },
       {
@@ -4141,6 +4207,19 @@
         "empenhado": -8362.58
       },
       {
+        "data": "2026-12-18",
+        "fornecedor": "FOLHA DE PAGAMENTO",
+        "cnpj": "01.998.368/0001-53",
+        "categoria": "Vencimentos e Vantagens Fixas — Pessoal Civil",
+        "valor": 0.0,
+        "descricao": "VALAOR QUE SE ANULA REF. A FOLHA DE PAGAMENTO DA SERVIDORA EFETIVA/RPPS NO EXERCICIO DE 2026 DESTA CASA DE LEIS.",
+        "empenho": "7",
+        "elemento": "11",
+        "natureza": "319011",
+        "pago": 0.0,
+        "empenhado": -1105.61
+      },
+      {
         "data": "2026-11-16",
         "fornecedor": "FOLHA DE PAGAMENTO",
         "cnpj": "01.998.368/0001-53",
@@ -4180,19 +4259,6 @@
         "empenhado": -977.47
       },
       {
-        "data": "2026-04-23",
-        "fornecedor": "UBALDO FERNANDES",
-        "cnpj": null,
-        "categoria": "Diárias — Civil",
-        "valor": 0.0,
-        "descricao": "ANULAÇÃO DE EMPENHO POR CANCELAMENTO DE VIAGEM.",
-        "empenho": "63",
-        "elemento": "14",
-        "natureza": "339014",
-        "pago": 0.0,
-        "empenhado": -2117.2
-      },
-      {
         "data": "2026-04-22",
         "fornecedor": "UBALDO FERNANDES",
         "cnpj": null,
@@ -4204,6 +4270,19 @@
         "natureza": "339014",
         "pago": 0.0,
         "empenhado": 2117.2
+      },
+      {
+        "data": "2026-04-23",
+        "fornecedor": "UBALDO FERNANDES",
+        "cnpj": null,
+        "categoria": "Diárias — Civil",
+        "valor": 0.0,
+        "descricao": "ANULAÇÃO DE EMPENHO POR CANCELAMENTO DE VIAGEM.",
+        "empenho": "63",
+        "elemento": "14",
+        "natureza": "339014",
+        "pago": 0.0,
+        "empenhado": -2117.2
       },
       {
         "data": "2026-04-22",
@@ -4349,32 +4428,6 @@
         "empenhado": 17980.0
       },
       {
-        "data": "2026-11-23",
-        "fornecedor": "W. M. SEIZER",
-        "cnpj": "53.986.705/0001-96",
-        "categoria": "Obras e Instalações",
-        "valor": 0.0,
-        "descricao": "VALOR QUE SE EMPENHA REF. A CONTRATAÇÃO DE EMPRESA ESPECIALIZADA P/ IMPLANTAÇÃO DE SIST. DE GERAÇÃO DE ENERGIA SOLAR FOTOVOLTAICA DO TIPO CARPORT SOLAR NO ESTACIONAMENTO INTERNO DESTA CASA DE LEIS",
-        "empenho": "226",
-        "elemento": "51",
-        "natureza": "449051",
-        "pago": 0.0,
-        "empenhado": 79000.0
-      },
-      {
-        "data": "2026-11-25",
-        "fornecedor": "FRANCISCO MIGUEL LESMO GONZALEZ",
-        "cnpj": null,
-        "categoria": "Outros Serviços de Terceiros — Pessoa Física",
-        "valor": 0.0,
-        "descricao": "DESPESA REF. A CONTRATAÇÃO DE PROFISSIONAL DE ENGENHARIA DEVIDAMENTE CREDENCIADO P/ PRESTAÇÃO DE SERVIÇOS TÉCNICOS ESPECIALIZADOS DE ACOMPANHAMENTO, FISCALIZAÇÃO E SUPERVISÃO NA IMPLANTAÇÃO DO SISTEMA",
-        "empenho": "228",
-        "elemento": "36",
-        "natureza": "339036",
-        "pago": 0.0,
-        "empenhado": 4250.0
-      },
-      {
         "data": "2026-11-26",
         "fornecedor": "CLEBER VALIENTE",
         "cnpj": null,
@@ -4414,32 +4467,6 @@
         "empenhado": -400.0
       },
       {
-        "data": "2026-12-09",
-        "fornecedor": "ROSALINA RIBEIRO",
-        "cnpj": "61.260.693/0001-46",
-        "categoria": "Outros Serviços de Terceiros — Pessoa Jurídica",
-        "valor": 0.0,
-        "descricao": "DESPESA REF. A CONTRATAÇÃO DE EMPRESA ESPECIALIZADA EM SEGURANÇA DO TRABALHO P/ ENVIOS DE EVENTOS OBRIGATORIOS PP/ O E-SOACIAL.",
-        "empenho": "257",
-        "elemento": "39",
-        "natureza": "339039",
-        "pago": 0.0,
-        "empenhado": 1350.0
-      },
-      {
-        "data": "2026-12-16",
-        "fornecedor": "IPD - INSTITUTO PARANAENSE DE DIREITOO LTDA",
-        "cnpj": "64.024.252/0001-33",
-        "categoria": "Outros Serviços de Terceiros — Pessoa Jurídica",
-        "valor": 0.0,
-        "descricao": "DESPESA REF. A TAXA DE INSCRIÇÃO PARA WORKSHOP DO LEGISLATIVO E DO EXECUTIVO MUNCIPAL DOS DIAS 15 A 18 DE DEZEMBRO DE 2026 EM CAMPO GRANDE/MS.",
-        "empenho": "268",
-        "elemento": "39",
-        "natureza": "339039",
-        "pago": 0.0,
-        "empenhado": 2400.0
-      },
-      {
         "data": "2026-12-17",
         "fornecedor": "ASSOCIACAO DE INCENTIVO A PESQUISA E ENSINO PLINIO",
         "cnpj": "46.440.953/0001-71",
@@ -4451,6 +4478,45 @@
         "natureza": "339039",
         "pago": 0.0,
         "empenhado": 67500.0
+      },
+      {
+        "data": "2026-12-17",
+        "fornecedor": "INSS PATRONAL",
+        "cnpj": null,
+        "categoria": "Obrigações Patronais",
+        "valor": 0.0,
+        "descricao": "VALORO QUE SE EMPENHA REF. A OBRIGAÇÃO PATRONAL DO INSS S/ NFSe Nº 01 REF. A PREST. DE SERVIÇOS DO SR. [pessoa] L. GONZALEZ EMPENHO Nº 228/2026.",
+        "empenho": "270",
+        "elemento": "13",
+        "natureza": "319013",
+        "pago": 0.0,
+        "empenhado": 850.0
+      },
+      {
+        "data": "2026-12-18",
+        "fornecedor": "EDUARDO BATISTA DE ARAUJO LTDA",
+        "cnpj": "40.945.319/0001-04",
+        "categoria": "Material de Consumo",
+        "valor": 0.0,
+        "descricao": "DESPESA REF. A CONFECÇÃO DE PLACA DE PVC 1,00X0,5 MTS P/ ESTA CASA DE LEIS.",
+        "empenho": "272",
+        "elemento": "30",
+        "natureza": "339030",
+        "pago": 0.0,
+        "empenhado": 120.0
+      },
+      {
+        "data": "2026-12-18",
+        "fornecedor": "FOLHA DE PAGAMENTO",
+        "cnpj": "01.998.368/0001-53",
+        "categoria": "Vencimentos e Vantagens Fixas — Pessoal Civil",
+        "valor": 0.0,
+        "descricao": "VALOR QUE SE EMPENHA REF. A FOLHA DE PAGAMENTO DE DEZEMBRO DE 2026 DA SERVIDORA EFEITVA/RPPS.",
+        "empenho": "273",
+        "elemento": "11",
+        "natureza": "319011",
+        "pago": 0.0,
+        "empenhado": 8368.45
       }
     ]
   },
@@ -4458,7 +4524,7 @@
   "naoVerificado": {
     "verbaIndenizatoria": "não verificado: no portal desta câmara não há empenho de indenização (elemento 3.3.90.93) pago a vereador; se a câmara paga verba indenizatória, ela não aparece separada por vereador",
     "notasFiscais": "não verificado: o portal da câmara não publica verba indenizatória nem notas fiscais separadas por vereador, e não há prestação de contas de cada vereador no portal; quem quiser as notas pode pedir à câmara pela Lei de Acesso à Informação (e-SIC)",
-    "subsidio": "não verificado: a folha de pagamento da câmara não responde no portal de transparência (erro do sistema da câmara) (tentativa em 2026-12-18)"
+    "subsidio": "não verificado: a folha de pagamento da câmara não responde no portal de transparência (erro do sistema da câmara) (tentativa em 2026-12-19)"
   },
   "entidadeConfirmada": "Câmara Municipal de Paranhos; 9 de 9 vereadores no site"
 }

@@ -1,9 +1,9 @@
 {
  "cidade": "Jateí",
  "ibge": "5005103",
- "ultimaAtualizacao": "2026-12-18T01:02:01",
+ "ultimaAtualizacao": "2026-12-19T01:04:47",
  "sistema": "Ágili",
- "fonte": "Portal de transparência da câmara (Ágili) — 2026-12-18",
+ "fonte": "Portal de transparência da câmara (Ágili) — 2026-12-19",
  "portalOficial": "https://transparencia-ocmblue.com.br/cam_jatei",
  "portalTransparencia": "https://transparencia-ocmblue.com.br/cam_jatei",
  "temDadosFinanceiros": true,
@@ -632,19 +632,19 @@
   }
  ],
  "despesasInstitucionais": {
-  "totalGeral": 3478920.09,
-  "totalNotas": 245,
+  "totalGeral": 3490862.85,
+  "totalNotas": 247,
   "entidadeNosRegistros": [
    "JATEI CAMARA MUNICIPAL"
   ],
   "porCategoria": {
    "Vencimentos e vantagens fixas": 1473988.87,
-   "Serviços de terceiros — pessoa jurídica": 839785.21,
+   "Serviços de terceiros — pessoa jurídica": 841327.97,
    "Diárias": 385580.0,
    "Obrigações patronais": 268581.15,
    "Material de consumo": 143242.94,
+   "Serviços de consultoria": 131733.34,
    "Serviços de tecnologia da informação": 129744.0,
-   "Serviços de consultoria": 121333.34,
    "Aporte para déficit atuarial do RPPS": 101737.92,
    "Equipamentos e material permanente": 11460.0,
    "Despesas de exercícios anteriores": 3466.66
@@ -1078,6 +1078,19 @@
     "natureza": "339039",
     "pago": 0.0,
     "empenhado": 11000.0
+   },
+   {
+    "data": "2026-12-18",
+    "fornecedor": "SIMPA ASSESSORIA & PLANEJAMENTO LTDA",
+    "cnpj": "97.408.090/0001-96",
+    "categoria": "Serviços de consultoria",
+    "valor": 10400.0,
+    "descricao": null,
+    "empenho": "251",
+    "elemento": "35",
+    "natureza": "339035",
+    "pago": 0.0,
+    "empenhado": 10400.0
    },
    {
     "data": "2026-04-04",
@@ -2874,6 +2887,19 @@
     "empenhado": 1611.94
    },
    {
+    "data": "2026-12-18",
+    "fornecedor": "SEGUROS SURA S.A.",
+    "cnpj": "33.065.699/0001-27",
+    "categoria": "Serviços de terceiros — pessoa jurídica",
+    "valor": 1542.76,
+    "descricao": null,
+    "empenho": "250",
+    "elemento": "39",
+    "natureza": "339039",
+    "pago": 0.0,
+    "empenhado": 1542.76
+   },
+   {
     "data": "2026-11-27",
     "fornecedor": "FUNILARIA E MECANICA JATEI LTDA",
     "cnpj": "26.831.592/0001-87",
@@ -3838,7 +3864,7 @@
   ]
  },
  "naoVerificado": {
-  "subsidio": "não verificado: em 18/12/2026 a consulta de servidores do portal devolveu vazio nas competências recentes; o subsídio dos vereadores não é publicado nesta consulta",
+  "subsidio": "não verificado: em 19/12/2026 a consulta de servidores do portal devolveu vazio nas competências recentes; o subsídio dos vereadores não é publicado nesta consulta",
   "verbaIndenizatoria": "não verificado: no portal desta câmara não há empenho de indenização (elemento 3.3.90.93) pago a vereador; se a câmara paga verba indenizatória, ela não aparece separada por vereador",
   "notasFiscais": "não verificado: o portal da câmara não publica verba indenizatória nem notas fiscais separadas por vereador, e não há prestação de contas de cada vereador no portal; quem quiser as notas pode pedir à câmara pela Lei de Acesso à Informação (e-SIC)",
   "contratos": "não verificado: a consulta de contratos do portal devolve erro do servidor com os filtros da própria página"

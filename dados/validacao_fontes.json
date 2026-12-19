@@ -1,97 +1,218 @@
 {
- "geradoEm": "2026-12-18T18:14:56",
+ "geradoEm": "2026-12-19T01:37:52",
  "fontes": {
   "governo-ms": {
-   "resultado": "confere",
-   "em": "2026-12-18T01:36:22",
+   "resultado": "diverge",
+   "em": "2026-12-19T01:37:52",
    "metodo": "consulta nova ao portal do Estado (mesmo período da coleta): valor pago de cada órgão e totais do ano",
    "fonteUrl": "https://www.transparencia.ms.gov.br/",
    "conferidos": 68,
-   "divergentes": [],
-   "comparados": [
+   "divergentes": [
     {
      "item": "770202 AGÊNCIA DE PREVIDÊNCIA SOCIAL DE MATO GROSSO DO SU",
      "site": 5053585414.02,
-     "fonte": 5053585414.02,
-     "diferenca": 0.0
+     "fonte": 5053583264.31,
+     "diferenca": 2149.71
     },
     {
      "item": "290101 SECRETARIA DE ESTADO DE EDUCACAO",
      "site": 4200174894.79,
-     "fonte": 4200174894.79,
-     "diferenca": 0.0
+     "fonte": 4270212152.55,
+     "diferenca": -70037257.76
     },
     {
      "item": "270901 FUNDO ESPECIAL DE SAUDE DE MS",
      "site": 2397537028.96,
-     "fonte": 2397537028.96,
-     "diferenca": 0.0
+     "fonte": 2409232163.67,
+     "diferenca": -11695134.71
     },
     {
      "item": "790201 AGÊNCIA ESTADUAL DE GESTÃO DE EMPREENDIMENTOS",
      "site": 2312193686.79,
-     "fonte": 2312193686.79,
-     "diferenca": 0.0
+     "fonte": 2319002210.87,
+     "diferenca": -6808524.08
     },
     {
      "item": "310101 SECRETARIA DE ESTADO DE JUST.SEGUR.PUBLICA",
      "site": 2124985961.85,
-     "fonte": 2124985961.85,
-     "diferenca": 0.0
+     "fonte": 2137731417.68,
+     "diferenca": -12745455.83
     },
     {
      "item": "350101 ENCARGOS GERAIS FINANCEIROS DO ESTADO",
      "site": 1946464611.75,
-     "fonte": 1946464611.75,
-     "diferenca": 0.0
+     "fonte": 2015478054.42,
+     "diferenca": -69013442.67
     },
     {
      "item": "770902 FUNDO DO SISTEMA DE PROTEÇÃO SOCIAL DOS MILITARES ",
      "site": 1026739850.99,
-     "fonte": 1026739850.99,
-     "diferenca": 0.0
+     "fonte": 1026737253.34,
+     "diferenca": 2597.65
     },
     {
      "item": "110101 SECRETARIA DE ESTADO DE FAZENDA",
      "site": 960829301.44,
-     "fonte": 960829301.44,
-     "diferenca": 0.0
+     "fonte": 965343143.98,
+     "diferenca": -4513842.54
     },
     {
      "item": "310202 AGENCIA ESTADUAL DE ADM.DO SIST.PENITENCIARIO",
      "site": 555029405.05,
-     "fonte": 555029405.05,
-     "diferenca": 0.0
+     "fonte": 555134508.72,
+     "diferenca": -105103.67
     },
     {
      "item": "810101 SECRETARIA DE ESTADO DE DIREITOS HUMANOS E ASSISTÊ",
      "site": 444175127.79,
-     "fonte": 444175127.79,
-     "diferenca": 0.0
+     "fonte": 471004232.35,
+     "diferenca": -26829104.56
     },
     {
      "item": "290204 FUNDAÇÃO UNIVERSIDADE ESTADUAL DE MATO GROSSO DO S",
      "site": 428471047.27,
-     "fonte": 428471047.27,
-     "diferenca": 0.0
+     "fonte": 428488134.26,
+     "diferenca": -17086.99
     },
     {
      "item": "330101 DEFENSORIA PUBLICA DO ESTADO DE MS",
      "site": 350991278.03,
-     "fonte": 350991278.03,
-     "diferenca": 0.0
+     "fonte": 352635395.18,
+     "diferenca": -1644117.15
     },
     {
      "item": "310201 DEPARTAMENTO ESTADUAL DE TRANSITO DE MS",
      "site": 286895722.98,
-     "fonte": 286895722.98,
-     "diferenca": 0.0
+     "fonte": 298944394.14,
+     "diferenca": -12048671.16
     },
     {
      "item": "510101 SECRETARIA DE ESTADO DE GOVERNO E GESTAO ESTRATEGI",
      "site": 255720775.93,
-     "fonte": 255720775.93,
-     "diferenca": 0.0
+     "fonte": 257089896.58,
+     "diferenca": -1369120.65
+    },
+    {
+     "item": "770101 SECRETARIA DE ESTADO DE ADMINISTRAÇÃO",
+     "site": 198460460.48,
+     "fonte": 198596943.72,
+     "diferenca": -136483.24
+    },
+    {
+     "item": "790203 AGÊNCIA DE HABITAÇÃO POPULAR DE MATO GROSSO DO SUL",
+     "site": 156835665.21,
+     "fonte": 156849861.13,
+     "diferenca": -14195.92
+    },
+    {
+     "item": "830205 AGÊNCIA ESTADUAL DE DEFESA SANITÁRIA, ANIMAL E VEG",
+     "site": 137540529.06,
+     "fonte": 137704877.18,
+     "diferenca": -164348.12
+    },
+    {
+     "item": "150101 PROCURADORIA-GERAL DO ESTADO",
+     "site": 135666534.56,
+     "fonte": 135686412.16,
+     "diferenca": -19877.6
+    },
+    {
+     "item": "790101 SECRETARIA DE ESTADO DE INFRAESTRUTURA E LOGÍSTICA",
+     "site": 121352715.16,
+     "fonte": 121349785.38,
+     "diferenca": 2929.78
+    },
+    {
+     "item": "110901 FUNDO ESP DESENV APERF DAS ATIVID FAZENDARIA",
+     "site": 118839696.78,
+     "fonte": 118842304.86,
+     "diferenca": -2608.08
+    }
+   ],
+   "comparados": [
+    {
+     "item": "770202 AGÊNCIA DE PREVIDÊNCIA SOCIAL DE MATO GROSSO DO SU",
+     "site": 5053585414.02,
+     "fonte": 5053583264.31,
+     "diferenca": 2149.71
+    },
+    {
+     "item": "290101 SECRETARIA DE ESTADO DE EDUCACAO",
+     "site": 4200174894.79,
+     "fonte": 4270212152.55,
+     "diferenca": -70037257.76
+    },
+    {
+     "item": "270901 FUNDO ESPECIAL DE SAUDE DE MS",
+     "site": 2397537028.96,
+     "fonte": 2409232163.67,
+     "diferenca": -11695134.71
+    },
+    {
+     "item": "790201 AGÊNCIA ESTADUAL DE GESTÃO DE EMPREENDIMENTOS",
+     "site": 2312193686.79,
+     "fonte": 2319002210.87,
+     "diferenca": -6808524.08
+    },
+    {
+     "item": "310101 SECRETARIA DE ESTADO DE JUST.SEGUR.PUBLICA",
+     "site": 2124985961.85,
+     "fonte": 2137731417.68,
+     "diferenca": -12745455.83
+    },
+    {
+     "item": "350101 ENCARGOS GERAIS FINANCEIROS DO ESTADO",
+     "site": 1946464611.75,
+     "fonte": 2015478054.42,
+     "diferenca": -69013442.67
+    },
+    {
+     "item": "770902 FUNDO DO SISTEMA DE PROTEÇÃO SOCIAL DOS MILITARES ",
+     "site": 1026739850.99,
+     "fonte": 1026737253.34,
+     "diferenca": 2597.65
+    },
+    {
+     "item": "110101 SECRETARIA DE ESTADO DE FAZENDA",
+     "site": 960829301.44,
+     "fonte": 965343143.98,
+     "diferenca": -4513842.54
+    },
+    {
+     "item": "310202 AGENCIA ESTADUAL DE ADM.DO SIST.PENITENCIARIO",
+     "site": 555029405.05,
+     "fonte": 555134508.72,
+     "diferenca": -105103.67
+    },
+    {
+     "item": "810101 SECRETARIA DE ESTADO DE DIREITOS HUMANOS E ASSISTÊ",
+     "site": 444175127.79,
+     "fonte": 471004232.35,
+     "diferenca": -26829104.56
+    },
+    {
+     "item": "290204 FUNDAÇÃO UNIVERSIDADE ESTADUAL DE MATO GROSSO DO S",
+     "site": 428471047.27,
+     "fonte": 428488134.26,
+     "diferenca": -17086.99
+    },
+    {
+     "item": "330101 DEFENSORIA PUBLICA DO ESTADO DE MS",
+     "site": 350991278.03,
+     "fonte": 352635395.18,
+     "diferenca": -1644117.15
+    },
+    {
+     "item": "310201 DEPARTAMENTO ESTADUAL DE TRANSITO DE MS",
+     "site": 286895722.98,
+     "fonte": 298944394.14,
+     "diferenca": -12048671.16
+    },
+    {
+     "item": "510101 SECRETARIA DE ESTADO DE GOVERNO E GESTAO ESTRATEGI",
+     "site": 255720775.93,
+     "fonte": 257089896.58,
+     "diferenca": -1369120.65
     },
     {
      "item": "350102 ENCARGOS GERAIS DE RH E PATRIMONIO DO ESTADO",
@@ -102,92 +223,92 @@
     {
      "item": "770101 SECRETARIA DE ESTADO DE ADMINISTRAÇÃO",
      "site": 198460460.48,
-     "fonte": 198460460.48,
-     "diferenca": 0.0
+     "fonte": 198596943.72,
+     "diferenca": -136483.24
     },
     {
      "item": "790203 AGÊNCIA DE HABITAÇÃO POPULAR DE MATO GROSSO DO SUL",
      "site": 156835665.21,
-     "fonte": 156835665.21,
-     "diferenca": 0.0
+     "fonte": 156849861.13,
+     "diferenca": -14195.92
     },
     {
      "item": "830205 AGÊNCIA ESTADUAL DE DEFESA SANITÁRIA, ANIMAL E VEG",
      "site": 137540529.06,
-     "fonte": 137540529.06,
-     "diferenca": 0.0
+     "fonte": 137704877.18,
+     "diferenca": -164348.12
     },
     {
      "item": "150101 PROCURADORIA-GERAL DO ESTADO",
      "site": 135666534.56,
-     "fonte": 135666534.56,
-     "diferenca": 0.0
+     "fonte": 135686412.16,
+     "diferenca": -19877.6
     },
     {
      "item": "790101 SECRETARIA DE ESTADO DE INFRAESTRUTURA E LOGÍSTICA",
      "site": 121352715.16,
-     "fonte": 121352715.16,
-     "diferenca": 0.0
+     "fonte": 121349785.38,
+     "diferenca": 2929.78
     },
     {
      "item": "110901 FUNDO ESP DESENV APERF DAS ATIVID FAZENDARIA",
      "site": 118839696.78,
-     "fonte": 118839696.78,
-     "diferenca": 0.0
+     "fonte": 118842304.86,
+     "diferenca": -2608.08
     },
     {
      "item": "830206 AGÊNCIA DE DESENVOLVIMENTO AGRÁRIO E EXTENSÃO RURA",
      "site": 118628532.41,
-     "fonte": 118628532.41,
-     "diferenca": 0.0
+     "fonte": 118710313.47,
+     "diferenca": -81781.06
     },
     {
      "item": "850201 FUNDAÇÃO DE CULTURA DE MATO GROSSO DO SUL",
      "site": 111555123.14,
-     "fonte": 111555123.14,
-     "diferenca": 0.0
+     "fonte": 111960290.44,
+     "diferenca": -405167.3
     },
     {
      "item": "310901 FUNDO ESPECIAL DE REEQUIPAMENTO DA SSP DE MS",
      "site": 103676579.38,
-     "fonte": 103676579.38,
-     "diferenca": 0.0
+     "fonte": 111785380.86,
+     "diferenca": -8108801.48
     },
     {
      "item": "830204 INSTITUTO DE MEIO AMBIENTE DE MATO GROSSO DO SUL",
      "site": 99402254.62,
-     "fonte": 99402254.62,
-     "diferenca": 0.0
+     "fonte": 99702825.11,
+     "diferenca": -300570.49
     },
     {
      "item": "270201 FUNDACAO SERVICOS DE SAUDE DE MS",
      "site": 65662042.82,
-     "fonte": 65662042.82,
-     "diferenca": 0.0
+     "fonte": 66260795.35,
+     "diferenca": -598752.53
     },
     {
      "item": "830207 FUNDAÇÃO DE APOIO AO DESENVOLVIMENTO DO ENSINO, CI",
      "site": 60233651.43,
-     "fonte": 60233651.43,
-     "diferenca": 0.0
+     "fonte": 60235751.77,
+     "diferenca": -2100.34
     },
     {
      "item": "830101 SECRETARIA DE ESTADO DE MEIO AMBIENTE, DESENVOLVIM",
      "site": 55891768.99,
-     "fonte": 55891768.99,
-     "diferenca": 0.0
+     "fonte": 55898967.79,
+     "diferenca": -7198.8
     },
     {
      "item": "510906 FUNDO ESTADUAL GARANTIDOR DE PARCERIAS",
      "site": 48339472.63,
-     "fonte": 48339472.63,
-     "diferenca": 0.0
+     "fonte": 53707750.91,
+     "diferenca": -5368278.28
     },
     {
      "item": "850903 FUNDO DE INVESTIMENTOS ESPORTIVOS",
      "site": 45264113.68,
-     "fonte": 45264113.68,
-     "diferenca": 0.0
+     "fonte": 45292851.18,
+     "diferenca": -28737.5
     },
     {
      "item": "810902 FUNDO ESTADUAL DE ASSISTÊNCIA SOCIAL",
@@ -198,26 +319,26 @@
     {
      "item": "510201 AGENCIA ESTADUAL DE REGULACAO DE SERVICOS PUBLICOS",
      "site": 41796684.93,
-     "fonte": 41796684.93,
-     "diferenca": 0.0
+     "fonte": 41847613.9,
+     "diferenca": -50928.97
     },
     {
      "item": "530101 CONTROLADORIA GERAL DO ESTADO",
      "site": 32280969.57,
-     "fonte": 32280969.57,
-     "diferenca": 0.0
+     "fonte": 32321894.22,
+     "diferenca": -40924.65
     },
     {
      "item": "730101 SECRETARIA DE ESTADO DA CASA CIVIL",
      "site": 31819016.13,
-     "fonte": 31819016.13,
-     "diferenca": 0.0
+     "fonte": 31833237.23,
+     "diferenca": -14221.1
     },
     {
      "item": "330901 FUNDO ESP P APERF DESENV ATIV DEFENSORIA PUB",
      "site": 30632743.79,
-     "fonte": 30632743.79,
-     "diferenca": 0.0
+     "fonte": 30632948.19,
+     "diferenca": -204.4
     },
     {
      "item": "310904 FUNDO ESTADUAL DE SEGURANÇA PÚBLICA",
@@ -228,8 +349,8 @@
     {
      "item": "510204 FUNDAÇÃO ESTADUAL JORNALISTA LUIZ CHAGAS DE RÁDIO ",
      "site": 27786860.92,
-     "fonte": 27786860.92,
-     "diferenca": 0.0
+     "fonte": 27831030.56,
+     "diferenca": -44169.64
     },
     {
      "item": "830201 AGÊNCIA ESTADUAL DE METROLOGIA",
@@ -240,38 +361,38 @@
     {
      "item": "870101 SECRETARIA DE ESTADO DA CIDADANIA",
      "site": 19709510.39,
-     "fonte": 19709510.39,
-     "diferenca": 0.0
+     "fonte": 22296581.59,
+     "diferenca": -2587071.2
     },
     {
      "item": "830208 FUNDAÇÃO DO TRABALHO DE MATO GROSSO DO SUL",
      "site": 17004906.11,
-     "fonte": 17004906.11,
-     "diferenca": 0.0
+     "fonte": 16981562.12,
+     "diferenca": 23343.99
     },
     {
      "item": "850203 FUNDAÇÃO DE DESPORTO E LAZER DE MS",
      "site": 16956228.1,
-     "fonte": 16956228.1,
-     "diferenca": 0.0
+     "fonte": 17028179.71,
+     "diferenca": -71951.61
     },
     {
      "item": "850101 SECRETARIA DE ESTADO DE TURISMO, ESPORTE E CULTURA",
      "site": 14161228.06,
-     "fonte": 14161228.06,
-     "diferenca": 0.0
+     "fonte": 14252392.22,
+     "diferenca": -91164.16
     },
     {
      "item": "850202 FUNDAÇÃO DE TURIMO DE MS",
      "site": 13129212.86,
-     "fonte": 13129212.86,
-     "diferenca": 0.0
+     "fonte": 13134494.11,
+     "diferenca": -5281.25
     },
     {
      "item": "830202 JUNTA COMERCIAL DO ESTADO DE MATO GROSSO DO SUL",
      "site": 11348256.2,
-     "fonte": 11348256.2,
-     "diferenca": 0.0
+     "fonte": 11471786.03,
+     "diferenca": -123529.83
     },
     {
      "item": "850904 FUNDO PARA O DESENVOLVIMENTO DO TURISMO DE MATO GR",
@@ -318,8 +439,8 @@
     {
      "item": "770201 FUNDAÇÃO ESCOLA DE GOVERNO DE MATO GROSSO DO SUL",
      "site": 5689259.84,
-     "fonte": 5689259.84,
-     "diferenca": 0.0
+     "fonte": 5697690.33,
+     "diferenca": -8430.49
     },
     {
      "item": "850901 FUNDO DE INVESTIMENTOS CULTURAIS DO ESTADO DE MS",
@@ -378,8 +499,8 @@
     {
      "item": "510902 FUNDO ESTADUAL DE DEFESA CIVIL DO ESTADO DE MS",
      "site": 566060.0,
-     "fonte": 566060.0,
-     "diferenca": 0.0
+     "fonte": 914060.0,
+     "diferenca": -348000.0
     },
     {
      "item": "830203 EMPRESA DE GESTÃO DE RECURSOS MINERAIS",
@@ -408,14 +529,14 @@
     {
      "item": "TOTAL pago",
      "site": 24571098241.98,
-     "fonte": 24571098241.98,
-     "diferenca": 0.0
+     "fonte": 24806518860.66,
+     "diferenca": -235420618.68
     },
     {
      "item": "TOTAL empenhado",
      "site": 26041588081.39,
-     "fonte": 26041588081.39,
-     "diferenca": 0.0
+     "fonte": 26163803646.36,
+     "diferenca": -122215564.97
     }
    ],
    "naoObtidos": 0,
@@ -500,8 +621,8 @@
    ],
    "registrosAbrangidos": 25278,
    "independencia": "reconsulta na mesma fonte (portal da Transparência do Estado) — confirma a leitura, não é fonte independente",
-   "coletaRunId": "50225998895",
-   "duracaoSeg": 3
+   "coletaRunId": "50444254692",
+   "duracaoSeg": 24
   },
   "deputados-estaduais": {
    "resultado": "confere",
@@ -702,14 +823,14 @@
    "registrosAbrangidos": 6163,
    "coletaRunId": "49213552417",
    "duracaoSeg": 2,
-   "ultimaTentativa": "2026-12-18T01:36:22",
+   "ultimaTentativa": "2026-12-19T01:37:52",
    "ultimaTentativaResultado": "não conferida nesta coleta (tempo esgotado: teto da base, 60 s)",
-   "coletasSemConferencia": 7,
+   "coletasSemConferencia": 8,
    "duracaoUltimaTentativaSeg": 61
   },
   "senadores": {
    "resultado": "confere",
-   "em": "2026-12-18T01:36:22",
+   "em": "2026-12-19T01:37:52",
    "metodo": "dados abertos do Senado (despesas_ceaps): soma do ano de cada senador de MS e cada reembolso",
    "fonteUrl": "https://adm.senado.gov.br/adm-dadosabertos/",
    "conferidos": 3,
@@ -729,8 +850,8 @@
     },
     {
      "item": "Tereza Cristina",
-     "site": 327289.49,
-     "fonte": 327289.49,
+     "site": 336269.3,
+     "fonte": 336269.3,
      "diferenca": 0.0
     }
    ],
@@ -739,7 +860,7 @@
    "granularidade": "unidade",
    "unidade": "senador (total da CEAPS no ano)",
    "unidadesBase": 3,
-   "registrosBase": 539,
+   "registrosBase": 543,
    "selecao": "todas as unidades publicadas",
    "responsavel": "validar_fontes.py — conferência automática do robô diário (consulta própria à fonte, independente da coleta)",
    "metodologia": "ICP 2.0",
@@ -749,9 +870,9 @@
     "Soraya Thronicke",
     "Tereza Cristina"
    ],
-   "registrosAbrangidos": 539,
-   "registrosPorTotais": 539,
-   "registrosConferidosUmAUm": 539,
+   "registrosAbrangidos": 543,
+   "registrosPorTotais": 543,
+   "registrosConferidosUmAUm": 543,
    "digestsUmAUm": {
     "Nelsinho Trad": {
      "n": 114,
@@ -762,14 +883,14 @@
      "hash": "6c638472bd5fcf2e"
     },
     "Tereza Cristina": {
-     "n": 175,
-     "hash": "6a3bbc975eb1e6dc"
+     "n": 179,
+     "hash": "0387f826bf3a276b"
     }
    },
    "naoAchadosNaFonte": 0,
-   "casadosHoje": 539,
-   "coletaRunId": "50225998895",
-   "duracaoSeg": 5
+   "casadosHoje": 543,
+   "coletaRunId": "50444254692",
+   "duracaoSeg": 7
   },
   "deputados": {
    "resultado": "confere",
@@ -968,7 +1089,7 @@
   },
   "arrecadacao": {
    "resultado": "confere",
-   "em": "2026-12-18T01:36:22",
+   "em": "2026-12-19T01:37:52",
    "metodo": "Siconfi RREO Anexo 3 (2026/5º bim, 2025/6º bim): ICMS mês a mês",
    "fonteUrl": "https://siconfi.tesouro.gov.br/",
    "conferidos": 22,
@@ -1144,15 +1265,15 @@
    "registrosAbrangidos": 22,
    "registrosConferidosUmAUm": 22,
    "registrosPorTotais": 0,
-   "coletaRunId": "50225998895",
-   "duracaoSeg": 2
+   "coletaRunId": "50444254692",
+   "duracaoSeg": 3
   },
   "supersalarios": {
    "resultado": "confere",
-   "em": "2026-12-18T01:36:22",
+   "em": "2026-12-19T01:37:52",
    "metodo": "órgão por órgão no mês publicado: TJMS e TRT24 no DadosJusBr; os 39 órgãos do Governo numa consulta nova à folha do Estado filtrada por órgão (pessoas e total bruto); TCE-MS (servidores) numa consulta nova ao portal do TCE; mais 100 contracheques do Governo sorteados por dia (semente = data), um a um",
    "fonteUrl": "https://www.transparencia.ms.gov.br/",
-   "conferidos": 285,
+   "conferidos": 283,
    "divergentes": [],
    "comparados": [
     {
@@ -1666,222 +1787,222 @@
      "diferenca": 0.0
     },
     {
-     "item": "contracheque AGEPEN:477043023: bruto",
-     "site": 13805.58,
-     "fonte": 13805.58,
+     "item": "contracheque AGEPEN:324899022: bruto",
+     "site": 7172.95,
+     "fonte": 7172.95,
      "diferenca": 0.0
     },
     {
-     "item": "contracheque AGEPEN:477043023: líquido",
-     "site": 11531.86,
-     "fonte": 11531.86,
+     "item": "contracheque AGEPEN:324899022: líquido",
+     "site": 5657.73,
+     "fonte": 5657.73,
      "diferenca": 0.0
     },
     {
-     "item": "contracheque AGEPEN:132897028: bruto",
-     "site": 7651.15,
-     "fonte": 7651.15,
+     "item": "contracheque AGEPEN:108006022: bruto",
+     "site": 11413.66,
+     "fonte": 11413.66,
      "diferenca": 0.0
     },
     {
-     "item": "contracheque AGEPEN:132897028: líquido",
-     "site": 6271.28,
-     "fonte": 6271.28,
+     "item": "contracheque AGEPEN:108006022: líquido",
+     "site": 8347.04,
+     "fonte": 8347.04,
      "diferenca": 0.0
     },
     {
-     "item": "contracheque AGEPREV:47842022: bruto",
-     "site": 5521.01,
-     "fonte": 5521.01,
+     "item": "contracheque AGEPREV:90181021: bruto",
+     "site": 22919.09,
+     "fonte": 22919.09,
      "diferenca": 0.0
     },
     {
-     "item": "contracheque AGEPREV:47842022: líquido",
-     "site": 5053.59,
-     "fonte": 5053.59,
+     "item": "contracheque AGEPREV:90181021: líquido",
+     "site": 15915.24,
+     "fonte": 15915.24,
      "diferenca": 0.0
     },
     {
-     "item": "contracheque AGEPREV:478454021: bruto",
-     "site": 2998.98,
-     "fonte": 2998.98,
-     "diferenca": 0.0
-    },
-    {
-     "item": "contracheque AGEPREV:478454021: líquido",
-     "site": 2684.09,
-     "fonte": 2684.09,
-     "diferenca": 0.0
-    },
-    {
-     "item": "contracheque AGEPREV:19449022: bruto",
+     "item": "contracheque AGEPREV:38031022: bruto",
      "site": 12451.62,
      "fonte": 12451.62,
      "diferenca": 0.0
     },
     {
-     "item": "contracheque AGEPREV:19449022: líquido",
-     "site": 9360.44,
-     "fonte": 9360.44,
+     "item": "contracheque AGEPREV:38031022: líquido",
+     "site": 8836.84,
+     "fonte": 8836.84,
      "diferenca": 0.0
     },
     {
-     "item": "contracheque AGEPREV:456332021: bruto",
-     "site": 6804.84,
-     "fonte": 6804.84,
-     "diferenca": 0.0
-    },
-    {
-     "item": "contracheque AGEPREV:456332021: líquido",
-     "site": 5396.81,
-     "fonte": 5396.81,
-     "diferenca": 0.0
-    },
-    {
-     "item": "contracheque AGEPREV:73601023: bruto",
-     "site": 11972.71,
-     "fonte": 11972.71,
-     "diferenca": 0.0
-    },
-    {
-     "item": "contracheque AGEPREV:73601023: líquido",
-     "site": 8538.25,
-     "fonte": 8538.25,
-     "diferenca": 0.0
-    },
-    {
-     "item": "contracheque AGEPREV:118192024: bruto",
-     "site": 20373.44,
-     "fonte": 20373.44,
-     "diferenca": 0.0
-    },
-    {
-     "item": "contracheque AGEPREV:118192024: líquido",
-     "site": 14299.7,
-     "fonte": 14299.7,
-     "diferenca": 0.0
-    },
-    {
-     "item": "contracheque AGEPREV:76134022: bruto",
-     "site": 41001.12,
-     "fonte": 41001.12,
-     "diferenca": 0.0
-    },
-    {
-     "item": "contracheque AGEPREV:76134022: líquido",
-     "site": 27814.92,
-     "fonte": 27814.92,
-     "diferenca": 0.0
-    },
-    {
-     "item": "contracheque AGEPREV:78381022: bruto",
-     "site": 9860.31,
-     "fonte": 9860.31,
-     "diferenca": 0.0
-    },
-    {
-     "item": "contracheque AGEPREV:78381022: líquido",
-     "site": 7411.11,
-     "fonte": 7411.11,
-     "diferenca": 0.0
-    },
-    {
-     "item": "contracheque AGEPREV:36343027: bruto",
-     "site": 11522.62,
-     "fonte": 11522.62,
-     "diferenca": 0.0
-    },
-    {
-     "item": "contracheque AGEPREV:36343027: líquido",
-     "site": 7348.88,
-     "fonte": 7348.88,
-     "diferenca": 0.0
-    },
-    {
-     "item": "contracheque AGEPREV:123096021: bruto",
+     "item": "contracheque AGEPREV:72426021: bruto",
      "site": 10186.71,
      "fonte": 10186.71,
      "diferenca": 0.0
     },
     {
-     "item": "contracheque AGEPREV:123096021: líquido",
+     "item": "contracheque AGEPREV:72426021: líquido",
      "site": 7948.27,
      "fonte": 7948.27,
      "diferenca": 0.0
     },
     {
-     "item": "contracheque AGEPREV:92661022: bruto",
-     "site": 12194.02,
-     "fonte": 12194.02,
+     "item": "contracheque AGEPREV:80535021: bruto",
+     "site": 21720.22,
+     "fonte": 21720.22,
      "diferenca": 0.0
     },
     {
-     "item": "contracheque AGEPREV:92661022: líquido",
-     "site": 9251.97,
-     "fonte": 9251.97,
+     "item": "contracheque AGEPREV:80535021: líquido",
+     "site": 19360.21,
+     "fonte": 19360.21,
      "diferenca": 0.0
     },
     {
-     "item": "contracheque AGEPREV:8905026: bruto",
-     "site": 8978.44,
-     "fonte": 8978.44,
+     "item": "contracheque AGEPREV:75895023: bruto",
+     "site": 12451.62,
+     "fonte": 12451.62,
      "diferenca": 0.0
     },
     {
-     "item": "contracheque AGEPREV:8905026: líquido",
-     "site": 7690.38,
-     "fonte": 7690.38,
+     "item": "contracheque AGEPREV:75895023: líquido",
+     "site": 8836.84,
+     "fonte": 8836.84,
      "diferenca": 0.0
     },
     {
-     "item": "contracheque AGEPREV:44004023: bruto",
-     "site": 15202.08,
-     "fonte": 15202.08,
+     "item": "contracheque AGEPREV:124428023: bruto",
+     "site": 12451.62,
+     "fonte": 12451.62,
      "diferenca": 0.0
     },
     {
-     "item": "contracheque AGEPREV:44004023: líquido",
-     "site": 10603.9,
-     "fonte": 10603.9,
+     "item": "contracheque AGEPREV:124428023: líquido",
+     "site": 7928.12,
+     "fonte": 7928.12,
      "diferenca": 0.0
     },
     {
-     "item": "contracheque AGEPREV:436370021: bruto",
-     "site": 5683.17,
-     "fonte": 5683.17,
+     "item": "contracheque AGEPREV:302791021: bruto",
+     "site": 1921.0,
+     "fonte": 1921.0,
      "diferenca": 0.0
     },
     {
-     "item": "contracheque AGEPREV:436370021: líquido",
-     "site": 4821.21,
-     "fonte": 4821.21,
+     "item": "contracheque AGEPREV:302791021: líquido",
+     "site": 1921.0,
+     "fonte": 1921.0,
      "diferenca": 0.0
     },
     {
-     "item": "contracheque AGEPREV:308060021: bruto",
-     "site": 8957.87,
-     "fonte": 8957.87,
+     "item": "contracheque AGEPREV:115741021: bruto",
+     "site": 7829.96,
+     "fonte": 7829.96,
      "diferenca": 0.0
     },
     {
-     "item": "contracheque AGEPREV:308060021: líquido",
-     "site": 7182.09,
-     "fonte": 7182.09,
+     "item": "contracheque AGEPREV:115741021: líquido",
+     "site": 5989.39,
+     "fonte": 5989.39,
      "diferenca": 0.0
     },
     {
-     "item": "contracheque AGEPREV:25280023: bruto",
-     "site": 3896.34,
-     "fonte": 3896.34,
+     "item": "contracheque AGEPREV:53068021: bruto",
+     "site": 11061.72,
+     "fonte": 11061.72,
+     "diferenca": 0.0
+    },
+    {
+     "item": "contracheque AGEPREV:53068021: líquido",
+     "site": 8493.84,
+     "fonte": 8493.84,
+     "diferenca": 0.0
+    },
+    {
+     "item": "contracheque AGEPREV:90036022: bruto",
+     "site": 3522.76,
+     "fonte": 3522.76,
+     "diferenca": 0.0
+    },
+    {
+     "item": "contracheque AGEPREV:90036022: líquido",
+     "site": 3298.51,
+     "fonte": 3298.51,
+     "diferenca": 0.0
+    },
+    {
+     "item": "contracheque AGEPREV:444209021: bruto",
+     "site": 2838.94,
+     "fonte": 2838.94,
+     "diferenca": 0.0
+    },
+    {
+     "item": "contracheque AGEPREV:444209021: líquido",
+     "site": 2710.43,
+     "fonte": 2710.43,
+     "diferenca": 0.0
+    },
+    {
+     "item": "contracheque AGEPREV:103477021: bruto",
+     "site": 12057.98,
+     "fonte": 12057.98,
+     "diferenca": 0.0
+    },
+    {
+     "item": "contracheque AGEPREV:103477021: líquido",
+     "site": 9115.0,
+     "fonte": 9115.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "contracheque AGEPREV:110371023: bruto",
+     "site": 23967.06,
+     "fonte": 23967.06,
+     "diferenca": 0.0
+    },
+    {
+     "item": "contracheque AGEPREV:110371023: líquido",
+     "site": 15107.99,
+     "fonte": 15107.99,
+     "diferenca": 0.0
+    },
+    {
+     "item": "contracheque AGEPREV:17707022: bruto",
+     "site": 8540.42,
+     "fonte": 8540.42,
+     "diferenca": 0.0
+    },
+    {
+     "item": "contracheque AGEPREV:17707022: líquido",
+     "site": 8025.58,
+     "fonte": 8025.58,
+     "diferenca": 0.0
+    },
+    {
+     "item": "contracheque AGEPREV:13736022: bruto",
+     "site": 10230.66,
+     "fonte": 10230.66,
+     "diferenca": 0.0
+    },
+    {
+     "item": "contracheque AGEPREV:13736022: líquido",
+     "site": 8175.02,
+     "fonte": 8175.02,
+     "diferenca": 0.0
+    },
+    {
+     "item": "contracheque AGEPREV:107161021: bruto",
+     "site": 11739.2,
+     "fonte": 11739.2,
      "diferenca": 0.0
     }
    ],
-   "naoObtidos": 0,
+   "naoObtidos": 2,
    "nota": "",
    "granularidade": "unidade",
    "unidade": "órgão no mês publicado (pessoas e totais da folha)",
    "unidadesBase": 44,
-   "registrosBase": 92919,
+   "registrosBase": 92862,
    "selecao": "todos os órgãos da folha (PMMS, DGPC e CBMMS pelo filtro do órgão-pai SEJUSP; Governadoria pelo SEGOV), menos TCE-MS conselheiros e procuradores (contracheque só em PDF) e Câmara de CG (60 maiores); amostra diária de 100 contracheques do Governo (os 4 órgãos sem filtro próprio buscados pelo nome)",
    "responsavel": "validar_fontes.py — conferência automática do robô diário (consulta própria à fonte, independente da coleta)",
    "metodologia": "ICP 2.0",
@@ -2098,114 +2219,113 @@
    "soNaFonte": 0,
    "amostraContracheques": {
     "sorteados": 100,
-    "conferidos": 100,
+    "conferidos": 99,
     "hashes": {
-     "AGEPEN:477043023": "9090b52fad92",
-     "AGEPEN:132897028": "0a78354f437d",
-     "AGEPREV:47842022": "1f8395ef5303",
-     "AGEPREV:478454021": "8dc5fcb5fb8d",
-     "AGEPREV:19449022": "e050c37514c9",
-     "AGEPREV:456332021": "1672f008351b",
-     "AGEPREV:73601023": "738583e3c841",
-     "AGEPREV:118192024": "8701e839e735",
-     "AGEPREV:76134022": "262b05bc5889",
-     "AGEPREV:78381022": "16bdf706da33",
-     "AGEPREV:36343027": "3ae0b89ac8d2",
-     "AGEPREV:123096021": "f58341b8e211",
-     "AGEPREV:92661022": "7f343a85c248",
-     "AGEPREV:8905026": "187a1d717503",
-     "AGEPREV:44004023": "05314a6f1764",
-     "AGEPREV:436370021": "dffd3456916e",
-     "AGEPREV:308060021": "0a4e286d4cf1",
-     "AGEPREV:25280023": "6644cd482900",
-     "AGEPREV:13991022": "89940a3eca6a",
-     "AGEPREV:12178022": "b6a01584d51f",
-     "AGEPREV:16813022": "d2f56091754a",
-     "AGEPREV:64835022": "d84742a5c9c7",
-     "AGEPREV:69967022": "93b7c11061b0",
-     "AGEPREV:22936021": "ac496f899fb7",
-     "AGEPREV:100517022": "8c2922c223aa",
-     "AGEPREV:54260022": "716309bef222",
-     "AGEPREV:120787022": "04b8bdc7156f",
-     "AGEPREV:27426024": "7e384975b295",
-     "AGEPREV:23074022": "6606be6de8d8",
-     "AGEPREV:40697021": "14c6f2baa5e4",
-     "AGEPREV:102993025": "44c31ba00a6a",
-     "AGEPREV:37997025": "933c429be136",
-     "AGEPREV:61281022": "5d2130c70761",
-     "AGEPREV:53436022": "ae5094cce5e3",
-     "AGEPREV:435070021": "c57c7099472c",
-     "AGEPREV:8109022": "563f241ae55d",
-     "AGEPREV:28509022": "ce99a3fcafc2",
-     "AGEPREV:116022021": "fc67c7eea81c",
-     "AGEPREV:17636026": "e57551472235",
-     "AGESUL:61715021": "a8735b45e5ec",
-     "AGRAER:816050021": "62ee620fb1ec",
-     "CBMMS:82509021": "200585275493",
-     "CBMMS:490092021": "7b434abe54d0",
-     "DETRAN:42503021": "acd48da83970",
-     "DGPC:120228023": "e6460f56d6a8",
-     "DGPC:7017024": "4e3f7d8442f9",
-     "FUNDECT:826116021": "f9955e089d35",
-     "FUNDECT:825361021": "f29387a81011",
-     "FUNDECT:828881021": "1dd60ca962f2",
-     "FUNDESPORTE:819333022": "554be5f69103",
-     "FUNSAU:820091021": "7b47ef64ac03",
-     "FUNSAU:319599021": "1400bba57687",
-     "IAGRO:84696021": "30268973382e",
-     "PMMS:17448025": "a4b91bd4f765",
-     "PMMS:48037021": "e7ff19f07bd3",
-     "PMMS:98233021": "72b3fc81e41c",
-     "PMMS:484023021": "40853ff6feeb",
-     "PMMS:84457028": "95507ba456d4",
-     "PMMS:427031022": "02a60220cdcb",
-     "SAD:512453021": "e86691e140d4",
-     "SEAD:88449021": "53a9bde1cd96",
-     "SED:110731039": "4da0de6fca93",
-     "SED:484480026": "6db7260dea42",
-     "SED:86528028": "b4aa81fdef43",
-     "SED:469263027": "ed183ab22833",
-     "SED:130577022": "e14e8998da2f",
-     "SED:438583034": "20d05af9406a",
-     "SED:488946034": "6e9608f48cf5",
-     "SED:497882024": "a554d1cc25ca",
-     "SED:370249021": "02c5c93e893a",
-     "SED:482347027": "e3b95908975c",
-     "SED:29990021": "d88f595e441f",
-     "SED:80044023": "654e08c3d319",
-     "SED:24388030": "81fe56c241d2",
-     "SED:828810021": "a14c68bc204a",
-     "SED:66362021": "9285ba665613",
-     "SED:481058028": "07d8fc1779f9",
-     "SED:24720022": "968c0765ee17",
-     "SED:255642055": "469b8e463d4a",
-     "SED:119341028": "9f3518a2025b",
-     "SED:96007021": "97703ead93da",
-     "SED:69289021": "178843f37b58",
-     "SED:15410021": "df2ef8b8b673",
-     "SED:818960023": "ea67eadbe210",
-     "SED:826494026": "eafaffdce50d",
-     "SED:46029021": "4df438151385",
-     "SED:469513033": "9fc134b7d139",
-     "SED:70566021": "abc44c804a1a",
-     "SED:15333036": "8e7dad51c601",
-     "SED:429880033": "a2883f0a33ea",
-     "SED:461850028": "412364db68e8",
-     "SED:20970029": "2abc7d0e9502",
-     "SED:479181030": "a17228ce4305",
-     "SED:827567026": "629882a63b00",
-     "SED:108445058": "028e65fbfadd",
-     "SEFAZ:467310021": "05d1d038c6f1",
-     "SEJUSP:495671022": "85fd4f01a1ae",
-     "SES:56768023": "d4c4b482ad45",
-     "UEMS:502749029": "bc5776e11cf2",
-     "UEMS:502787023": "33937fd8c61f"
+     "AGEPEN:324899022": "42700bd84514",
+     "AGEPEN:108006022": "9ea2045587de",
+     "AGEPREV:90181021": "5be91732ddba",
+     "AGEPREV:38031022": "4f7fb9c315a2",
+     "AGEPREV:72426021": "fe5777f8db5e",
+     "AGEPREV:80535021": "5df8fa89c83a",
+     "AGEPREV:75895023": "b1039e3a107b",
+     "AGEPREV:124428023": "a17c5c76d5e5",
+     "AGEPREV:302791021": "1b27fbdda614",
+     "AGEPREV:115741021": "88b437e6445f",
+     "AGEPREV:53068021": "d45011f8f4b1",
+     "AGEPREV:90036022": "d3eebe52e2c9",
+     "AGEPREV:444209021": "996d8a8c2394",
+     "AGEPREV:103477021": "32f5bc544691",
+     "AGEPREV:110371023": "277a9a4347a8",
+     "AGEPREV:17707022": "a6864c888e48",
+     "AGEPREV:13736022": "ab3d6077713c",
+     "AGEPREV:107161021": "bb908cfdf088",
+     "AGEPREV:66589023": "567021dd31fd",
+     "AGEPREV:45776022": "09f579f10a74",
+     "AGEPREV:100512022": "012b77b75c91",
+     "AGEPREV:109747023": "9dd7d28e7260",
+     "AGEPREV:46572022": "ea510dc0a7d9",
+     "AGEPREV:85515022": "597322d3e626",
+     "AGEPREV:44582021": "11fdea35b48e",
+     "AGEPREV:92716022": "a5886bf425d7",
+     "AGEPREV:26481025": "e1ba3e182564",
+     "AGEPREV:22198023": "b3404d35046f",
+     "AGEPREV:40078021": "47f8d0e3d367",
+     "AGEPREV:18941022": "8717d9e6cc22",
+     "AGEPREV:449575021": "690f41d424ff",
+     "AGEPREV:76864022": "871b7a1c8855",
+     "AGEPREV:70988022": "69e025226369",
+     "AGEPREV:47972021": "a7b546b13e5e",
+     "AGEPREV:67090022": "def16036985c",
+     "AGEPREV:28272022": "86804e0cd471",
+     "AGEPREV:69227022": "ae41496a8f89",
+     "AGEPREV:18485022": "c9e5102bb58e",
+     "AGESUL:42582027": "550aad6704c6",
+     "AGRAER:501722021": "5b5a198a8039",
+     "CBMMS:484490021": "c89ffb3fa4eb",
+     "CBMMS:484851021": "e9648695d921",
+     "DETRAN:95720022": "ce2be273bade",
+     "DGPC:424379022": "75cdd6abf206",
+     "DGPC:424483023": "7e2ca0a3f19f",
+     "FUNDECT:826064021": "f7ab06408ac1",
+     "FUNDECT:825988021": "f378a1b080f2",
+     "FUNDECT:829625021": "083906690d8f",
+     "FUNDESPORTE:828000021": "f8ca020034e8",
+     "FUNSAU:24129021": "912ac14d0fe4",
+     "FUNSAU:89593022": "b18c3cbe7ce0",
+     "IAGRO:500370021": "c4c17918f00a",
+     "PMMS:86571022": "b747c1c865aa",
+     "PMMS:106397021": "01fef760631a",
+     "PMMS:77589021": "7ef992b88c82",
+     "PMMS:472173027": "a430d9d2034c",
+     "PMMS:814468021": "57e1ab608df6",
+     "PMMS:7812021": "b4d21e3b8653",
+     "SAD:57847024": "cacd274ddaaa",
+     "SEAD:498653022": "1928c7e2f143",
+     "SED:815513021": "0679afa65f1a",
+     "SED:85355022": "156b3ec20cae",
+     "SED:827253021": "507dc01ce577",
+     "SED:495172025": "8fc800aa3a79",
+     "SED:425666021": "4bfc972ba92f",
+     "SED:488738027": "f53ccc52bec9",
+     "SED:24650027": "761b03430b77",
+     "SED:828516021": "d7c3f589f80a",
+     "SED:512342024": "8ed66915e337",
+     "SED:30291028": "9bdf2b698291",
+     "SED:127843022": "c65c10b589fb",
+     "SED:823822021": "837b99235bf7",
+     "SED:828254021": "d1e2d841e3ac",
+     "SED:489847054": "51f940063188",
+     "SED:510060023": "f9590eecafa8",
+     "SED:98437022": "3bb0d1f9724b",
+     "SED:509939023": "8473a2661578",
+     "SED:825836021": "96169d15527d",
+     "SED:493408023": "0f1236a1fd52",
+     "SED:499848024": "98dbf8189af4",
+     "SED:42152025": "7c2d36379547",
+     "SED:131607021": "c036ba7b20a2",
+     "SED:59391023": "0849273bfaac",
+     "SED:824753021": "b80ec9d98c9a",
+     "SED:110119022": "04ba4026dd0d",
+     "SED:84246021": "b213d3e46c7d",
+     "SED:499907021": "e22e4ce7165a",
+     "SED:115194031": "6160857cc1b6",
+     "SED:106158021": "1f47e90dda20",
+     "SED:120058021": "75d060fa2050",
+     "SED:129022022": "8149fe9fa308",
+     "SED:24106021": "29146f247734",
+     "SED:477824030": "46125d89fba1",
+     "SED:512788028": "d75c67603fdc",
+     "SEFAZ:85268021": "6fa6526c12c5",
+     "SEJUSP:485249024": "b63fc2489fca",
+     "SES:51038021": "50115d6837b5",
+     "UEMS:104100021": "0b26227c5a4b",
+     "UEMS:428237027": "8f02b2fa930d"
     }
    },
    "independencia": "mesma fonte da coleta (folha do Estado, portal do TCE-MS e DadosJusBr), por outra consulta: confirma a leitura, não é fonte independente",
    "fonteIndependente": {
     "resultado": "confere",
-    "em": "2026-12-18T01:36:22",
+    "em": "2026-12-19T01:37:52",
     "periodo": "2º quadrimestre de 2026",
     "mesFolha": "11/2026",
     "tolerancia": 10,
@@ -2230,8 +2350,8 @@
     "fonteUrl": "https://siconfi.tesouro.gov.br/",
     "nota": "fonte independente, só no agregado do Poder Executivo; não conta contracheque conferido"
    },
-   "coletaRunId": "50225998895",
-   "duracaoSeg": 116
+   "coletaRunId": "50444254692",
+   "duracaoSeg": 126
   },
   "shows": {
    "resultado": "confere",
@@ -3679,7 +3799,7 @@
   },
   "votacoes": {
    "resultado": "confere",
-   "em": "2026-12-18T01:36:22",
+   "em": "2026-12-19T01:37:52",
    "metodo": "API da Câmara (/votacoes/{id}/votos): todas as votações nominais do ano; item = voto de um deputado de MS (100 = igual ao site, 0 = diferente)",
    "fonteUrl": "https://dadosabertos.camara.leg.br/",
    "conferidos": 1376,
@@ -4593,12 +4713,12 @@
    "registrosAbrangidos": 172,
    "registrosConferidosUmAUm": 172,
    "registrosPorTotais": 0,
-   "coletaRunId": "50225998895",
-   "duracaoSeg": 64
+   "coletaRunId": "50444254692",
+   "duracaoSeg": 49
   },
   "producao": {
    "resultado": "confere",
-   "em": "2026-12-18T01:36:22",
+   "em": "2026-12-19T01:37:52",
    "metodo": "Câmara (/proposicoes, filtro de tipo na API) e Senado (/processo do autor): nº de projetos de cada parlamentar de MS desde 01/02/2023",
    "fonteUrl": "https://dadosabertos.camara.leg.br/",
    "conferidos": 11,
@@ -4612,8 +4732,8 @@
     },
     {
      "item": "Camila Jara",
-     "site": 144,
-     "fonte": 144.0,
+     "site": 145,
+     "fonte": 145.0,
      "diferenca": 0.0
     },
     {
@@ -4676,7 +4796,7 @@
    "granularidade": "unidade",
    "unidade": "parlamentar (nº de projetos na legislatura)",
    "unidadesBase": 11,
-   "registrosBase": 1169,
+   "registrosBase": 1170,
    "selecao": "todos os deputados federais e senadores de MS",
    "responsavel": "validar_fontes.py — conferência automática do robô diário (consulta própria à fonte, independente da coleta)",
    "metodologia": "ICP 2.0",
@@ -4694,17 +4814,17 @@
     "Tereza Cristina",
     "Vander Loubet"
    ],
-   "registrosAbrangidos": 1169,
-   "registrosPorTotais": 1169,
-   "registrosConferidosUmAUm": 1169,
+   "registrosAbrangidos": 1170,
+   "registrosPorTotais": 1170,
+   "registrosConferidosUmAUm": 1170,
    "digestsUmAUm": {
     "Beto Pereira": {
      "n": 42,
      "hash": "56ecf3cea6df033c"
     },
     "Camila Jara": {
-     "n": 144,
-     "hash": "3b3c5ca3f2bba358"
+     "n": 145,
+     "hash": "7c44f9ec0a9a360b"
     },
     "Dagoberto Nogueira": {
      "n": 49,
@@ -4744,13 +4864,13 @@
     }
    },
    "naoAchadosNaFonte": 0,
-   "casadosHoje": 1169,
-   "coletaRunId": "50225998895",
-   "duracaoSeg": 18
+   "casadosHoje": 1170,
+   "coletaRunId": "50444254692",
+   "duracaoSeg": 15
   },
   "judiciario": {
    "resultado": "confere",
-   "em": "2026-12-18T01:36:22",
+   "em": "2026-12-19T01:37:52",
    "metodo": "DadosJusBr (contracheques do TJMS enviados ao CNJ, 09/2026): nº de magistrados ativos, soma do subsídio, dos descontos, do líquido+diárias e das diárias. TRT24 e TRE-MS não conferidos: o DadosJusBr não publica o mês/órgão do site (não verificado)",
    "fonteUrl": "https://dadosjusbr.org/",
    "conferidos": 5,
@@ -4805,12 +4925,12 @@
     "soma dos descontos"
    ],
    "registrosAbrangidos": 227,
-   "coletaRunId": "50225998895",
+   "coletaRunId": "50444254692",
    "duracaoSeg": 0
   },
   "entidades": {
    "resultado": "confere",
-   "em": "2026-12-18T01:36:22",
+   "em": "2026-12-19T01:37:52",
    "metodo": "cadastro CNPJ (minhareceita.org): todas as entidades; item = abertura, município ou situação cadastral (100 = igual ao site, 0 = diferente)",
    "fonteUrl": "https://minhareceita.org/",
    "conferidos": 2931,
@@ -7514,15 +7634,15 @@
     "44056192000123",
     "70366828000143"
    ],
-   "coletaRunId": "50225998895",
-   "duracaoSeg": 90
+   "coletaRunId": "50444254692",
+   "duracaoSeg": 63
   },
   "obras": {
    "resultado": "confere",
-   "em": "2026-12-18T01:36:22",
+   "em": "2026-12-19T01:37:52",
    "metodo": "portal do Estado (contratos de obras, ContratosEkronos): reconsulta de todas as obras do site; item = valor, situação, empresa, datas, % executado e dias aditados/paralisados (100 = igual, 0 = diferente)",
    "fonteUrl": "https://www.transparencia.ms.gov.br/",
-   "conferidos": 2187,
+   "conferidos": 2178,
    "divergentes": [],
    "comparados": [
     {
@@ -8250,12 +8370,12 @@
    "nota": "",
    "granularidade": "registro",
    "unidade": "obra (contrato)",
-   "unidadesBase": 243,
-   "registrosBase": 243,
+   "unidadesBase": 242,
+   "registrosBase": 242,
    "selecao": "todas as obras da base (reconsulta total)",
    "responsavel": "validar_fontes.py — conferência automática do robô diário (consulta própria à fonte, independente da coleta)",
    "metodologia": "ICP 2.0",
-   "unidadesConferidas": 243,
+   "unidadesConferidas": 242,
    "idsConferidos": [
     "001/2024/SEILOG|79/007.517/2023|09493058000199",
     "001/2025/SEILOG|79/010.167/2024|18418424000136",
@@ -8317,7 +8437,6 @@
     "029/2026|79/011.906/2025|22787548000166",
     "030/2024|29/028.227/2023|39743030000123",
     "030/2026|79/013.508/2025|07725339000102",
-    "031/2024|29/027.692/2023|26855791000125",
     "031/2025|79/015.195/2024|59598029000160",
     "031/2026|79/012.719/2025|11388737000140",
     "032/2021|57/100.759/2020|46486650000190",
@@ -8501,7 +8620,7 @@
     "CONCESSÃO SES 001/2026|27/009.945/2025|65330274000194",
     "EX 007/2023 - SEILOG|79/002.650/2023|05684254000190"
    ],
-   "registrosAbrangidos": 243,
+   "registrosAbrangidos": 242,
    "hashes": {
     "001/2024/SEILOG|79/007.517/2023|09493058000199": "02bef50c6070",
     "001/2025/SEILOG|79/010.167/2024|18418424000136": "b2f28222b9af",
@@ -8563,7 +8682,6 @@
     "029/2026|79/011.906/2025|22787548000166": "4a228208639f",
     "030/2024|29/028.227/2023|39743030000123": "272939d78cb9",
     "030/2026|79/013.508/2025|07725339000102": "95bcfcd95cb8",
-    "031/2024|29/027.692/2023|26855791000125": "68797fc3db74",
     "031/2025|79/015.195/2024|59598029000160": "fd8258014303",
     "031/2026|79/012.719/2025|11388737000140": "c14b6d744ff6",
     "032/2021|57/100.759/2020|46486650000190": "c0af363cf9e7",
@@ -8614,9 +8732,9 @@
     "062/2026|79/004.863/2025|65342843000111": "18665abefed1",
     "063/2025|79/018.065/2024|07095509000104": "01ce14a5fbe8",
     "063/2026|27/038.253/2025|20501854000169": "e6367b5562b0",
-    "064/2025|79/015.278/2024|02947216000194": "da6bd7a86b64",
+    "064/2025|79/015.278/2024|02947216000194": "f38e9ab5d5e0",
     "064/2026|27/014.834/2025|74019472000122": "645d6545fa7b",
-    "065/2025|79/015.297/2024|02947216000194": "39a1e1297da3",
+    "065/2025|79/015.297/2024|02947216000194": "0c0ad40fe51e",
     "065/2026|79/000.323/2026|15417025000162": "3cef138ee043",
     "066/2025|79/003.492/2025|05269841000112": "98769b31e40b",
     "066/2026|79/000.585/2026|19431243000102": "f6945afebebb",
@@ -8636,10 +8754,10 @@
     "077/2021|57/002.000/2021|01105661000144": "d2054ffd56f3",
     "077/2026|79/014.144/2025|31998187000198": "e351b065018c",
     "078/2021|57/002.085/2021|12023805000130": "ee368c886dc8",
-    "078/2022|57/009.695/2021|24610826000130": "9b07ab44d0f0",
+    "078/2022|57/009.695/2021|24610826000130": "902e4918890e",
     "078/2025|79/005.879/2025|04879275000106": "3bb97cc3da21",
     "078/2026|79/014.087/2025|43599871000186": "6d9f101b3815",
-    "079/2021|57/001.999/2021|05873572000107": "e4cc0d5a93e8",
+    "079/2021|57/001.999/2021|05873572000107": "6f44ab1b5c3a",
     "079/2025|79/001.588/2025|20501854000169": "824c1bf43e59",
     "079/2026|85/013.500/2024|07725339000102": "6416f42b8bea",
     "080/2026|79/008.522/2025|04769095000163": "dbcf9328929e",
@@ -8687,7 +8805,7 @@
     "112/2025|79/005.667/2025|02011044000142": "d919be7603ab",
     "113/2021|57/004.588/2021|07725339000102": "0324cf6cc617",
     "113/2025|79/004.849/2025|59598029000160": "62805107127d",
-    "113/2026|79/003.204/2026|24610826000130": "865e54908631",
+    "113/2026|79/003.204/2026|24610826000130": "fa24bbf14d2f",
     "114/2026|79/003.564/2026|36810042000135": "4ebf725f645a",
     "115/2021|57/004.001/2021|24617458000152": "b664b109237d",
     "115/2025|79/000.751/2025|23191400000127": "1d27c0ec2083",
@@ -8735,7 +8853,7 @@
     "166/2022|57/001.235/2022|49670524000189": "74688b5ab105",
     "174/2022|57/001.409/2022|55996615000101": "a2d48c7d059f",
     "190/2022|57/002.086/2022|26472911000105": "a274e024d4fb",
-    "236/2020|57/100.462/2020|36798718000112": "fab0a091fe8d",
+    "236/2020|57/100.462/2020|36798718000112": "ecbfd30ac198",
     "237/2020|57/100.528/2020|07649405000102": "dd928a972256",
     "242/2020|57/100.517/2020|01156039000165": "2ac09d33d5a8",
     "243/2020|57/101.416/2020|08594032000174": "6c3cb2051f88",
@@ -8747,19 +8865,50 @@
     "CONCESSÃO SES 001/2026|27/009.945/2025|65330274000194": "5263e4e03845",
     "EX 007/2023 - SEILOG|79/002.650/2023|05684254000190": "a44f9e216a63"
    },
-   "registrosConferidosUmAUm": 243,
+   "registrosConferidosUmAUm": 242,
    "registrosPorTotais": 0,
    "independencia": "reconsulta na mesma fonte (portal do Estado) — confirma a leitura, não é fonte independente",
-   "coletaRunId": "50225998895",
-   "duracaoSeg": 72
+   "coletaRunId": "50444254692",
+   "duracaoSeg": 51
   },
   "publicidade": {
-   "resultado": "confere",
-   "em": "2026-12-18T01:36:22",
+   "resultado": "diverge",
+   "em": "2026-12-19T01:37:52",
    "metodo": "portal do Estado (pagamentos do ano por credor) e SIG-Transparência da Prefeitura (empenhos de publicidade): pago e empenhado de cada agência no Estado; empenhado de cada empenho na Prefeitura",
    "fonteUrl": "https://www.transparencia.ms.gov.br/",
    "conferidos": 40,
-   "divergentes": [],
+   "divergentes": [
+    {
+     "item": "08935828 OITENTA VINTE MARKETING LTDA · empenhado",
+     "site": 16129953.35,
+     "fonte": 16806964.16,
+     "diferenca": -677010.81
+    },
+    {
+     "item": "02033066 RAMAL PROPAGANDA LTDA · empenhado",
+     "site": 11661851.68,
+     "fonte": 11653096.92,
+     "diferenca": 8754.76
+    },
+    {
+     "item": "01962760 MV COMUNICACAO E PLANEJAMENTO LTDA · empenhado",
+     "site": 13409363.7,
+     "fonte": 13405044.0,
+     "diferenca": 4319.7
+    },
+    {
+     "item": "37204476 B & W TRES PROPAGANDA LTDA - EPP · pago",
+     "site": 6139694.5,
+     "fonte": 6148118.5,
+     "diferenca": -8424.0
+    },
+    {
+     "item": "08329433 GIBBOR BRASILPUBLICIDADE E PROPAGANDA LT · pago",
+     "site": 36379.58,
+     "fonte": 35516.86,
+     "diferenca": 862.72
+    }
+   ],
    "comparados": [
     {
      "item": "00974843 AGILITA PROPAGANDA E MARKETING LTDA · pago",
@@ -8794,8 +8943,8 @@
     {
      "item": "08935828 OITENTA VINTE MARKETING LTDA · empenhado",
      "site": 16129953.35,
-     "fonte": 16129953.35,
-     "diferenca": 0.0
+     "fonte": 16806964.16,
+     "diferenca": -677010.81
     },
     {
      "item": "02033066 RAMAL PROPAGANDA LTDA · pago",
@@ -8806,8 +8955,8 @@
     {
      "item": "02033066 RAMAL PROPAGANDA LTDA · empenhado",
      "site": 11661851.68,
-     "fonte": 11661851.68,
-     "diferenca": 0.0
+     "fonte": 11653096.92,
+     "diferenca": 8754.76
     },
     {
      "item": "06301987 NOVO ENGENHO COMUNICAÇÃO INTEGRADA LTDA. · pago",
@@ -8830,8 +8979,8 @@
     {
      "item": "01962760 MV COMUNICACAO E PLANEJAMENTO LTDA · empenhado",
      "site": 13409363.7,
-     "fonte": 13409363.7,
-     "diferenca": 0.0
+     "fonte": 13405044.0,
+     "diferenca": 4319.7
     },
     {
      "item": "03196366 COMUNIART COMUNICAÇÃO & MARKETING LTDA. · pago",
@@ -8848,8 +8997,8 @@
     {
      "item": "37204476 B & W TRES PROPAGANDA LTDA - EPP · pago",
      "site": 6139694.5,
-     "fonte": 6139694.5,
-     "diferenca": 0.0
+     "fonte": 6148118.5,
+     "diferenca": -8424.0
     },
     {
      "item": "37204476 B & W TRES PROPAGANDA LTDA - EPP · empenhado",
@@ -8956,8 +9105,8 @@
     {
      "item": "08329433 GIBBOR BRASILPUBLICIDADE E PROPAGANDA LT · pago",
      "site": 36379.58,
-     "fonte": 36379.58,
-     "diferenca": 0.0
+     "fonte": 35516.86,
+     "diferenca": 862.72
     },
     {
      "item": "08329433 GIBBOR BRASILPUBLICIDADE E PROPAGANDA LT · empenhado",
@@ -9035,18 +9184,18 @@
     "59087182 WALKER COMUNICACAO ESTRATEGICA LTDA"
    ],
    "registrosAbrangidos": 20,
-   "registrosConferidosUmAUm": 20,
+   "registrosConferidosUmAUm": 15,
    "registrosPorTotais": 0,
    "fonteInacessivel": [
     "SIG-Transparência da Prefeitura de Campo Grande"
    ],
    "independencia": "reconsulta na mesma fonte (portal do Estado e SIG da Prefeitura) — confirma a leitura, não é fonte independente",
-   "coletaRunId": "50225998895",
-   "duracaoSeg": 28
+   "coletaRunId": "50444254692",
+   "duracaoSeg": 35
   },
   "eleicoes": {
    "resultado": "confere",
-   "em": "2026-12-18T01:36:22",
+   "em": "2026-12-19T01:37:52",
    "metodo": "DivulgaCand do TSE: cada eleito de MS em 2026 — nome completo, partido, cargo, situação e total de bens (100 = igual, 0 = diferente)",
    "fonteUrl": "https://divulgacandcontas.tse.jus.br/",
    "conferidos": 175,
@@ -9868,8 +10017,8 @@
     }
    },
    "independencia": "DivulgaCand do TSE: outro serviço do mesmo órgão (a coleta usa os arquivos de dados abertos do TSE) — confirma os dados da candidatura, não é fonte independente do TSE",
-   "coletaRunId": "50225998895",
-   "duracaoSeg": 14
+   "coletaRunId": "50444254692",
+   "duracaoSeg": 12
   },
   "emendas": {
    "resultado": "diverge",
@@ -10477,10 +10626,10 @@
   },
   "contratos-cg": {
    "resultado": "confere",
-   "em": "2026-12-18T01:36:22",
+   "em": "2026-12-19T01:37:52",
    "metodo": "SIG-Transparência da Prefeitura (consulta de contratos do ano): contrato a contrato — valor, situação, fornecedor e objeto (100 = igual, 0 = diferente)",
    "fonteUrl": "https://sig-transparencia.campogrande.ms.gov.br/contratos/consulta",
-   "conferidos": 1596,
+   "conferidos": 1612,
    "divergentes": [],
    "comparados": [
     {
@@ -11208,12 +11357,12 @@
    "nota": "",
    "granularidade": "registro",
    "unidade": "contrato",
-   "unidadesBase": 399,
-   "registrosBase": 399,
+   "unidadesBase": 403,
+   "registrosBase": 403,
    "selecao": "todos os contratos do ano (reconsulta total: uma consulta)",
    "responsavel": "validar_fontes.py — conferência automática do robô diário (consulta própria à fonte, independente da coleta)",
    "metodologia": "ICP 2.0",
-   "unidadesConferidas": 399,
+   "unidadesConferidas": 403,
    "idsConferidos": [
     "204943|2026-06-17|2027-06-11|SERVIÇO",
     "206679|2026-01-07|2027-01-06|SERVIÇO",
@@ -11505,6 +11654,8 @@
     "213969|2026-09-18|2027-06-15|OBRAS",
     "213977|2026-09-22|2027-05-20|OBRAS",
     "213985|2026-09-16|2027-09-15|SERVIÇO",
+    "214060|2026-12-11|2027-12-10|DEMANDA JUDICIAL",
+    "214086|2026-12-11|2027-12-10|DEMANDA JUDICIAL",
     "214108|2026-09-23|2027-09-22|AQUISIÇÃO",
     "214116|2026-10-02|2027-10-01|AQUISIÇÃO",
     "214124|2026-09-23|2027-09-22|AQUISIÇÃO",
@@ -11546,6 +11697,8 @@
     "214507|2026-09-22|2027-12-16|OBRAS",
     "214515|2026-09-24|2027-08-19|OBRAS",
     "214523|2026-09-25|2027-09-24|AQUISIÇÃO",
+    "214558|2026-12-11|2027-12-10|SERVIÇO",
+    "214566|2026-12-11|2027-12-10|SERVIÇO",
     "214574|2026-10-05|2027-10-04|AQUISIÇÃO",
     "214604|2026-10-27|2031-10-26|SERVIÇO",
     "214612|2026-10-01|2027-09-30|AQUISIÇÃO",
@@ -11615,7 +11768,7 @@
     "216879|2026-12-16|2028-12-31|DIVIDA",
     "216887|2026-12-16|2028-12-31|DIVIDA"
    ],
-   "registrosAbrangidos": 399,
+   "registrosAbrangidos": 403,
    "hashes": {
     "204943|2026-06-17|2027-06-11|SERVIÇO": "b10daf0fd40d",
     "206679|2026-01-07|2027-01-06|SERVIÇO": "49755f33e83a",
@@ -11907,6 +12060,8 @@
     "213969|2026-09-18|2027-06-15|OBRAS": "9cc1e08da026",
     "213977|2026-09-22|2027-05-20|OBRAS": "03df5abc4718",
     "213985|2026-09-16|2027-09-15|SERVIÇO": "39aa122ad303",
+    "214060|2026-12-11|2027-12-10|DEMANDA JUDICIAL": "e5442e1ee29a",
+    "214086|2026-12-11|2027-12-10|DEMANDA JUDICIAL": "2ba68eeccdeb",
     "214108|2026-09-23|2027-09-22|AQUISIÇÃO": "b3eff5fc99ad",
     "214116|2026-10-02|2027-10-01|AQUISIÇÃO": "19479fed025c",
     "214124|2026-09-23|2027-09-22|AQUISIÇÃO": "2b4ecdf69960",
@@ -11948,6 +12103,8 @@
     "214507|2026-09-22|2027-12-16|OBRAS": "bc6f28367822",
     "214515|2026-09-24|2027-08-19|OBRAS": "5ecc1c92aada",
     "214523|2026-09-25|2027-09-24|AQUISIÇÃO": "08f956ac06b5",
+    "214558|2026-12-11|2027-12-10|SERVIÇO": "fb4641550eae",
+    "214566|2026-12-11|2027-12-10|SERVIÇO": "708c2f02ea09",
     "214574|2026-10-05|2027-10-04|AQUISIÇÃO": "c3c724f50c64",
     "214604|2026-10-27|2031-10-26|SERVIÇO": "c585f469614e",
     "214612|2026-10-01|2027-09-30|AQUISIÇÃO": "81f1009828a4",
@@ -12017,11 +12174,11 @@
     "216879|2026-12-16|2028-12-31|DIVIDA": "dd7a29e5bafb",
     "216887|2026-12-16|2028-12-31|DIVIDA": "ad5cc715491e"
    },
-   "registrosConferidosUmAUm": 399,
+   "registrosConferidosUmAUm": 403,
    "registrosPorTotais": 0,
    "independencia": "reconsulta na mesma fonte (SIG-Transparência da Prefeitura) — confirma a leitura, não é fonte independente",
    "indicadorPncp": {
-    "texto": "8 de 14 contratos de 2026 publicados no PNCP iguais ao portal da Prefeitura (CNPJ, valor e data); 3 sem CNPJ no portal; 2 com valor diferente; 1 não encontrado(s) no portal (PNCP lido em 17/12/2026)",
+    "texto": "8 de 14 contratos de 2026 publicados no PNCP iguais ao portal da Prefeitura (CNPJ, valor e data); 3 sem CNPJ no portal; 2 com valor diferente; 1 não encontrado(s) no portal (PNCP lido em 18/12/2026)",
     "comparados": 14,
     "contagem": {
      "confere": 8,
@@ -12029,7 +12186,7 @@
      "valor_diferente": 2,
      "ausente_no_site": 1
     },
-    "consultadoEm": "2026-12-17",
+    "consultadoEm": "2026-12-18",
     "sinaisAtencao": [
      {
       "assinatura": "2026-07-20",
@@ -12075,12 +12232,12 @@
      }
     ]
    },
-   "coletaRunId": "50225998895",
+   "coletaRunId": "50444254692",
    "duracaoSeg": 3
   },
   "camada-basica": {
    "resultado": "confere",
-   "em": "2026-12-18T01:36:22",
+   "em": "2026-12-19T01:37:52",
    "metodo": "SICONFI MSC orçamentária dez/2025 relida: total liquidado da prefeitura e da câmara de cada município",
    "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria",
    "conferidos": 157,
@@ -12977,12 +13134,12 @@
     "Água Clara · prefeitura 2025"
    ],
    "registrosAbrangidos": 157,
-   "coletaRunId": "50225998895",
-   "duracaoSeg": 17
+   "coletaRunId": "50444254692",
+   "duracaoSeg": 20
   },
   "prefeituras-ms": {
    "resultado": "confere",
-   "em": "2026-12-18T01:36:22",
+   "em": "2026-12-19T01:37:52",
    "metodo": "PNCP × portal, registro por registro (critérios da seção 3.0, sem tolerância): 1088 de 2777 contratos conferíveis conferem; 673 empenhado parcial, 618 acima, 372 sem empenho, 23 ambíguos",
    "fonteUrl": "https://pncp.gov.br/",
    "conferidos": 46,
@@ -13370,13 +13527,13 @@
      "classificacao": "problema na fonte"
     }
    ],
-   "coletaRunId": "50225998895",
-   "duracaoSeg": 4
+   "coletaRunId": "50444254692",
+   "duracaoSeg": 3
   },
   "camaras-ms": {
    "resultado": "confere",
-   "em": "2026-12-18T01:36:22",
-   "metodo": "PNCP × portal, registro por registro (critérios da seção 3.0, sem tolerância): 227 de 385 contratos conferíveis conferem; 98 empenhado parcial, 54 acima, 3 sem empenho, 3 ambíguos",
+   "em": "2026-12-19T01:37:52",
+   "metodo": "PNCP × portal, registro por registro (critérios da seção 3.0, sem tolerância): 221 de 385 contratos conferíveis conferem; 105 empenhado parcial, 53 acima, 3 sem empenho, 3 ambíguos",
    "fonteUrl": "https://pncp.gov.br/",
    "conferidos": 25,
    "divergentes": [],
@@ -13443,8 +13600,8 @@
     },
     {
      "item": "Coronel Sapucaia",
-     "site": 5,
-     "fonte": 5,
+     "site": 6,
+     "fonte": 6,
      "diferenca": 0
     },
     {
@@ -13515,8 +13672,8 @@
     },
     {
      "item": "Ribas do Rio Pardo",
-     "site": 9,
-     "fonte": 9,
+     "site": 6,
+     "fonte": 6,
      "diferenca": 0
     },
     {
@@ -13527,8 +13684,8 @@
     },
     {
      "item": "Três Lagoas",
-     "site": 47,
-     "fonte": 47,
+     "site": 43,
+     "fonte": 43,
      "diferenca": 0
     }
    ],
@@ -13537,7 +13694,7 @@
    "granularidade": "unidade",
    "unidade": "contrato do PNCP conferível",
    "unidadesBase": 385,
-   "registrosBase": 36080,
+   "registrosBase": 36257,
    "selecao": "todos os contratos conferíveis (assinados no ano dos empenhos, fornecedor com CNPJ, valor > 0, portal atual)",
    "responsavel": "validar_fontes.py — conferência automática do robô diário (consulta própria à fonte, independente da coleta)",
    "metodologia": "ICP 2.0",
@@ -13569,15 +13726,15 @@
     "São Gabriel do Oeste",
     "Três Lagoas"
    ],
-   "registrosAbrangidos": 227,
-   "registrosConferidosUmAUm": 227,
+   "registrosAbrangidos": 221,
+   "registrosConferidosUmAUm": 221,
    "registrosPorTotais": 0,
-   "coletaRunId": "50225998895",
+   "coletaRunId": "50444254692",
    "duracaoSeg": 2
   },
   "stf": {
    "resultado": "confere",
-   "em": "2026-12-18T01:36:22",
+   "em": "2026-12-19T01:37:52",
    "metodo": "DadosJusBr (contracheques do STF, 2026-08, ministro a ministro: base, outras verbas, descontos e líquido) e SICONFI RGF-Anexo 01 (despesa com pessoal do último quadrimestre)",
    "fonteUrl": "https://dadosjusbr.org/",
    "conferidos": 42,
@@ -13892,748 +14049,748 @@
    ],
    "registrosAbrangidos": 42,
    "independencia": "reconsulta nas mesmas fontes da coleta (DadosJusBr e SICONFI) — confirma a leitura, não é fonte independente",
-   "coletaRunId": "50225998895",
-   "duracaoSeg": 5
+   "coletaRunId": "50444254692",
+   "duracaoSeg": 6
   },
   "prefeitura": {
    "resultado": "confere",
-   "em": "2026-12-18T01:36:22",
+   "em": "2026-12-19T01:37:52",
    "metodo": "SIG-Transparência da Prefeitura (reexportação das despesas do ano): empenho a empenho — valor empenhado, CNPJ do fornecedor e data (100 = igual, 0 = diferente). Valor pago não conferido: a exportação congelou os pagos em 02/10/2026 (não verificado)",
    "fonteUrl": "https://sig-transparencia.campogrande.ms.gov.br/despesas/consulta",
-   "conferidos": 43358,
+   "conferidos": 43904,
    "divergentes": [],
    "comparados": [
     {
-     "item": "2026/1035S/3056 · empenhado",
+     "item": "2026/0245S/5628 · empenhado",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/1035S/3056 · cnpj",
+     "item": "2026/0245S/5628 · cnpj",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/1035S/3056 · data",
+     "item": "2026/0245S/5628 · data",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/1035S/3057 · empenhado",
+     "item": "2026/0245S/5629 · empenhado",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/1035S/3057 · cnpj",
+     "item": "2026/0245S/5629 · cnpj",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/1035S/3057 · data",
+     "item": "2026/0245S/5629 · data",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5558 · empenhado",
+     "item": "2026/0245S/5630 · empenhado",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5558 · cnpj",
+     "item": "2026/0245S/5630 · cnpj",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5558 · data",
+     "item": "2026/0245S/5630 · data",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5536 · empenhado",
+     "item": "2026/0245S/5631 · empenhado",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5536 · cnpj",
+     "item": "2026/0245S/5631 · cnpj",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5536 · data",
+     "item": "2026/0245S/5631 · data",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5537 · empenhado",
+     "item": "2026/0245S/5632 · empenhado",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5537 · cnpj",
+     "item": "2026/0245S/5632 · cnpj",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5537 · data",
+     "item": "2026/0245S/5632 · data",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5538 · empenhado",
+     "item": "2026/0245S/5633 · empenhado",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5538 · cnpj",
+     "item": "2026/0245S/5633 · cnpj",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5538 · data",
+     "item": "2026/0245S/5633 · data",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5539 · empenhado",
+     "item": "2026/0245S/5634 · empenhado",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5539 · cnpj",
+     "item": "2026/0245S/5634 · cnpj",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5539 · data",
+     "item": "2026/0245S/5634 · data",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5540 · empenhado",
+     "item": "2026/0245S/5625 · empenhado",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5540 · cnpj",
+     "item": "2026/0245S/5625 · cnpj",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5540 · data",
+     "item": "2026/0245S/5625 · data",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5541 · empenhado",
+     "item": "2026/0245S/5627 · empenhado",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5541 · cnpj",
+     "item": "2026/0245S/5627 · cnpj",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5541 · data",
+     "item": "2026/0245S/5627 · data",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5543 · empenhado",
+     "item": "2026/0245S/5624 · empenhado",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5543 · cnpj",
+     "item": "2026/0245S/5624 · cnpj",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5543 · data",
+     "item": "2026/0245S/5624 · data",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5544 · empenhado",
+     "item": "2026/0245S/5623 · empenhado",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5544 · cnpj",
+     "item": "2026/0245S/5623 · cnpj",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5544 · data",
+     "item": "2026/0245S/5623 · data",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5534 · empenhado",
+     "item": "2026/0245S/5635 · empenhado",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5534 · cnpj",
+     "item": "2026/0245S/5635 · cnpj",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5534 · data",
+     "item": "2026/0245S/5635 · data",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5535 · empenhado",
+     "item": "2026/0245S/5626 · empenhado",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5535 · cnpj",
+     "item": "2026/0245S/5626 · cnpj",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5535 · data",
+     "item": "2026/0245S/5626 · data",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5545 · empenhado",
+     "item": "2026/0245S/5649 · empenhado",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5545 · cnpj",
+     "item": "2026/0245S/5649 · cnpj",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5545 · data",
+     "item": "2026/0245S/5649 · data",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5556 · empenhado",
+     "item": "2026/0245S/5622 · empenhado",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5556 · cnpj",
+     "item": "2026/0245S/5622 · cnpj",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5556 · data",
+     "item": "2026/0245S/5622 · data",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5554 · empenhado",
+     "item": "2026/0245S/5621 · empenhado",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5554 · cnpj",
+     "item": "2026/0245S/5621 · cnpj",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5554 · data",
+     "item": "2026/0245S/5621 · data",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5553 · empenhado",
+     "item": "2026/0245S/5639 · empenhado",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5553 · cnpj",
+     "item": "2026/0245S/5639 · cnpj",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5553 · data",
+     "item": "2026/0245S/5639 · data",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5552 · empenhado",
+     "item": "2026/0245S/5677 · empenhado",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5552 · cnpj",
+     "item": "2026/0245S/5677 · cnpj",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5552 · data",
+     "item": "2026/0245S/5677 · data",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5551 · empenhado",
+     "item": "2026/0245S/5672 · empenhado",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5551 · cnpj",
+     "item": "2026/0245S/5672 · cnpj",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5551 · data",
+     "item": "2026/0245S/5672 · data",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5550 · empenhado",
+     "item": "2026/0245S/5673 · empenhado",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5550 · cnpj",
+     "item": "2026/0245S/5673 · cnpj",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5550 · data",
+     "item": "2026/0245S/5673 · data",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5549 · empenhado",
+     "item": "2026/0245S/5674 · empenhado",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5549 · cnpj",
+     "item": "2026/0245S/5674 · cnpj",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5549 · data",
+     "item": "2026/0245S/5674 · data",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5548 · empenhado",
+     "item": "2026/0245S/5675 · empenhado",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5548 · cnpj",
+     "item": "2026/0245S/5675 · cnpj",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5548 · data",
+     "item": "2026/0245S/5675 · data",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5547 · empenhado",
+     "item": "2026/0245S/5676 · empenhado",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5547 · cnpj",
+     "item": "2026/0245S/5676 · cnpj",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5547 · data",
+     "item": "2026/0245S/5676 · data",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5546 · empenhado",
+     "item": "2026/0245S/5678 · empenhado",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5546 · cnpj",
+     "item": "2026/0245S/5678 · cnpj",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5546 · data",
+     "item": "2026/0245S/5678 · data",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5529 · empenhado",
+     "item": "2026/0245S/5662 · empenhado",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5529 · cnpj",
+     "item": "2026/0245S/5662 · cnpj",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5529 · data",
+     "item": "2026/0245S/5662 · data",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5528 · empenhado",
+     "item": "2026/0245S/5681 · empenhado",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5528 · cnpj",
+     "item": "2026/0245S/5681 · cnpj",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5528 · data",
+     "item": "2026/0245S/5681 · data",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5527 · empenhado",
+     "item": "2026/0245S/5680 · empenhado",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5527 · cnpj",
+     "item": "2026/0245S/5680 · cnpj",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5527 · data",
+     "item": "2026/0245S/5680 · data",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5526 · empenhado",
+     "item": "2026/0245S/5669 · empenhado",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5526 · cnpj",
+     "item": "2026/0245S/5669 · cnpj",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5526 · data",
+     "item": "2026/0245S/5669 · data",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0249F/151 · empenhado",
+     "item": "2026/0245S/5679 · empenhado",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0249F/151 · data",
+     "item": "2026/0245S/5679 · cnpj",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/2801F/258 · empenhado",
+     "item": "2026/0245S/5679 · data",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/2801F/258 · cnpj",
+     "item": "2026/0245S/5670 · empenhado",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/2801F/258 · data",
+     "item": "2026/0245S/5670 · cnpj",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/2801F/259 · empenhado",
+     "item": "2026/0245S/5670 · data",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/2801F/259 · cnpj",
+     "item": "2026/0245S/5671 · empenhado",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/2801F/259 · data",
+     "item": "2026/0245S/5671 · cnpj",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/2801F/260 · empenhado",
+     "item": "2026/0245S/5671 · data",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/2801F/260 · cnpj",
+     "item": "2026/0245S/5613 · empenhado",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/2801F/260 · data",
+     "item": "2026/0245S/5613 · cnpj",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5524 · empenhado",
+     "item": "2026/0245S/5613 · data",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5524 · cnpj",
+     "item": "2026/0245S/5615 · empenhado",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5524 · data",
+     "item": "2026/0245S/5615 · cnpj",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5523 · empenhado",
+     "item": "2026/0245S/5615 · data",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5523 · cnpj",
+     "item": "2026/0245S/5616 · empenhado",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5523 · data",
+     "item": "2026/0245S/5616 · cnpj",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5522 · empenhado",
+     "item": "2026/0245S/5616 · data",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5522 · cnpj",
+     "item": "2026/0245S/5617 · empenhado",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5522 · data",
+     "item": "2026/0245S/5617 · cnpj",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5525 · empenhado",
+     "item": "2026/0245S/5617 · data",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5525 · cnpj",
+     "item": "2026/0245S/5618 · empenhado",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5525 · data",
+     "item": "2026/0245S/5618 · cnpj",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5521 · empenhado",
+     "item": "2026/0245S/5618 · data",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5521 · cnpj",
+     "item": "2026/0245S/5619 · empenhado",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5521 · data",
+     "item": "2026/0245S/5619 · cnpj",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5519 · empenhado",
+     "item": "2026/0245S/5619 · data",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5519 · cnpj",
+     "item": "2026/0245S/5620 · empenhado",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5519 · data",
+     "item": "2026/0245S/5620 · cnpj",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5520 · empenhado",
+     "item": "2026/0245S/5620 · data",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5520 · cnpj",
+     "item": "2026/0245S/5573 · empenhado",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5520 · data",
+     "item": "2026/0245S/5573 · cnpj",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5516 · empenhado",
+     "item": "2026/0245S/5573 · data",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5516 · cnpj",
+     "item": "2026/0245S/5572 · empenhado",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5516 · data",
+     "item": "2026/0245S/5572 · cnpj",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5517 · empenhado",
+     "item": "2026/0245S/5572 · data",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     }
    ],
-   "naoObtidos": 5926,
+   "naoObtidos": 6016,
    "nota": "",
    "granularidade": "registro",
    "unidade": "empenho",
-   "unidadesBase": 16428,
-   "registrosBase": 16428,
+   "unidadesBase": 16640,
+   "registrosBase": 16640,
    "selecao": "todos os empenhos publicados (reexportação total: uma consulta)",
    "responsavel": "validar_fontes.py — conferência automática do robô diário (consulta própria à fonte, independente da coleta)",
    "metodologia": "ICP 2.0",
-   "unidadesConferidas": 10502,
+   "unidadesConferidas": 10624,
    "idsConferidos": [
     "2026/0233S/1",
     "2026/0233S/10",
@@ -16385,6 +16542,7 @@
     "2026/0245S/395",
     "2026/0245S/396",
     "2026/0245S/397",
+    "2026/0245S/4",
     "2026/0245S/400",
     "2026/0245S/401",
     "2026/0245S/402",
@@ -16930,6 +17088,9 @@
     "2026/0245S/511",
     "2026/0245S/512",
     "2026/0245S/513",
+    "2026/0245S/5132",
+    "2026/0245S/5135",
+    "2026/0245S/5137",
     "2026/0245S/514",
     "2026/0245S/5146",
     "2026/0245S/5148",
@@ -17024,11 +17185,22 @@
     "2026/0245S/5358",
     "2026/0245S/5359",
     "2026/0245S/536",
+    "2026/0245S/5360",
     "2026/0245S/5361",
+    "2026/0245S/5362",
+    "2026/0245S/5364",
+    "2026/0245S/5365",
+    "2026/0245S/5366",
     "2026/0245S/5367",
+    "2026/0245S/5368",
+    "2026/0245S/5369",
     "2026/0245S/537",
     "2026/0245S/5370",
+    "2026/0245S/5371",
+    "2026/0245S/5373",
     "2026/0245S/538",
+    "2026/0245S/5383",
+    "2026/0245S/5384",
     "2026/0245S/539",
     "2026/0245S/540",
     "2026/0245S/5409",
@@ -17049,6 +17221,7 @@
     "2026/0245S/5448",
     "2026/0245S/545",
     "2026/0245S/5450",
+    "2026/0245S/5453",
     "2026/0245S/5455",
     "2026/0245S/5456",
     "2026/0245S/5459",
@@ -17066,9 +17239,13 @@
     "2026/0245S/5490",
     "2026/0245S/5491",
     "2026/0245S/5492",
+    "2026/0245S/5493",
+    "2026/0245S/5494",
     "2026/0245S/5495",
+    "2026/0245S/5496",
     "2026/0245S/5497",
     "2026/0245S/5498",
+    "2026/0245S/5499",
     "2026/0245S/550",
     "2026/0245S/5500",
     "2026/0245S/5501",
@@ -17126,20 +17303,78 @@
     "2026/0245S/5554",
     "2026/0245S/5556",
     "2026/0245S/5558",
+    "2026/0245S/5559",
     "2026/0245S/556",
+    "2026/0245S/5560",
+    "2026/0245S/5561",
+    "2026/0245S/5562",
+    "2026/0245S/5563",
+    "2026/0245S/5564",
+    "2026/0245S/5565",
+    "2026/0245S/5566",
+    "2026/0245S/5567",
+    "2026/0245S/5568",
     "2026/0245S/557",
+    "2026/0245S/5570",
+    "2026/0245S/5571",
+    "2026/0245S/5572",
+    "2026/0245S/5573",
+    "2026/0245S/5575",
+    "2026/0245S/5577",
+    "2026/0245S/5578",
+    "2026/0245S/5579",
     "2026/0245S/558",
+    "2026/0245S/5582",
+    "2026/0245S/5583",
     "2026/0245S/559",
     "2026/0245S/56",
     "2026/0245S/560",
     "2026/0245S/561",
+    "2026/0245S/5613",
+    "2026/0245S/5615",
+    "2026/0245S/5616",
+    "2026/0245S/5617",
+    "2026/0245S/5618",
+    "2026/0245S/5619",
     "2026/0245S/562",
+    "2026/0245S/5620",
+    "2026/0245S/5621",
+    "2026/0245S/5622",
+    "2026/0245S/5623",
+    "2026/0245S/5624",
+    "2026/0245S/5625",
+    "2026/0245S/5626",
+    "2026/0245S/5627",
+    "2026/0245S/5628",
+    "2026/0245S/5629",
     "2026/0245S/563",
+    "2026/0245S/5630",
+    "2026/0245S/5631",
+    "2026/0245S/5632",
+    "2026/0245S/5633",
+    "2026/0245S/5634",
+    "2026/0245S/5635",
+    "2026/0245S/5639",
     "2026/0245S/564",
+    "2026/0245S/5649",
     "2026/0245S/565",
     "2026/0245S/566",
+    "2026/0245S/5662",
+    "2026/0245S/5669",
     "2026/0245S/567",
+    "2026/0245S/5670",
+    "2026/0245S/5671",
+    "2026/0245S/5672",
+    "2026/0245S/5673",
+    "2026/0245S/5674",
+    "2026/0245S/5675",
+    "2026/0245S/5676",
+    "2026/0245S/5677",
+    "2026/0245S/5678",
+    "2026/0245S/5679",
     "2026/0245S/568",
+    "2026/0245S/5680",
+    "2026/0245S/5681",
     "2026/0245S/569",
     "2026/0245S/570",
     "2026/0245S/571",
@@ -17270,6 +17505,7 @@
     "2026/0245S/697",
     "2026/0245S/698",
     "2026/0245S/699",
+    "2026/0245S/7",
     "2026/0245S/700",
     "2026/0245S/701",
     "2026/0245S/702",
@@ -17699,6 +17935,7 @@
     "2026/0246F/447",
     "2026/0246F/448",
     "2026/0246F/449",
+    "2026/0246F/450",
     "2026/0246F/451",
     "2026/0246F/452",
     "2026/0246F/459",
@@ -17856,6 +18093,7 @@
     "2026/0249F/122",
     "2026/0249F/123",
     "2026/0249F/125",
+    "2026/0249F/128",
     "2026/0249F/13",
     "2026/0249F/131",
     "2026/0249F/133",
@@ -17963,7 +18201,12 @@
     "2026/0252F/4",
     "2026/0252F/40",
     "2026/0252F/42",
+    "2026/0252F/45",
+    "2026/0252F/47",
+    "2026/0252F/49",
     "2026/0252F/5",
+    "2026/0252F/51",
+    "2026/0252F/53",
     "2026/0252F/54",
     "2026/0252F/55",
     "2026/0252F/56",
@@ -17974,6 +18217,8 @@
     "2026/0253F/10",
     "2026/0253F/15",
     "2026/0253F/17",
+    "2026/0253F/20",
+    "2026/0253F/21",
     "2026/0253F/3",
     "2026/0253F/4",
     "2026/0253F/5",
@@ -18365,6 +18610,8 @@
     "2026/0505F/1665",
     "2026/0505F/1666",
     "2026/0505F/1667",
+    "2026/0505F/1668",
+    "2026/0505F/1669",
     "2026/0505F/167",
     "2026/0505F/1670",
     "2026/0505F/1671",
@@ -19086,6 +19333,7 @@
     "2026/0524S/197",
     "2026/0524S/198",
     "2026/0524S/199",
+    "2026/0524S/2",
     "2026/0524S/20",
     "2026/0524S/200",
     "2026/0524S/201",
@@ -19167,6 +19415,7 @@
     "2026/0524S/300",
     "2026/0524S/303",
     "2026/0524S/304",
+    "2026/0524S/305",
     "2026/0524S/306",
     "2026/0524S/307",
     "2026/0524S/308",
@@ -19212,6 +19461,7 @@
     "2026/0524S/67",
     "2026/0524S/68",
     "2026/0524S/69",
+    "2026/0524S/7",
     "2026/0524S/70",
     "2026/0524S/71",
     "2026/0524S/72",
@@ -19941,6 +20191,7 @@
     "2026/0909F/843",
     "2026/0909F/844",
     "2026/0909F/845",
+    "2026/0909F/851",
     "2026/0909F/852",
     "2026/0909F/853",
     "2026/0909F/854",
@@ -19962,6 +20213,8 @@
     "2026/0909F/876",
     "2026/0909F/877",
     "2026/0909F/878",
+    "2026/0909F/879",
+    "2026/0909F/880",
     "2026/0909F/881",
     "2026/0909F/882",
     "2026/0909F/883",
@@ -20508,6 +20761,7 @@
     "2026/1035S/1643",
     "2026/1035S/1646",
     "2026/1035S/1649",
+    "2026/1035S/1651",
     "2026/1035S/1653",
     "2026/1035S/1656",
     "2026/1035S/1657",
@@ -20716,6 +20970,7 @@
     "2026/1035S/1912",
     "2026/1035S/1913",
     "2026/1035S/1915",
+    "2026/1035S/1916",
     "2026/1035S/1917",
     "2026/1035S/1918",
     "2026/1035S/1919",
@@ -21194,6 +21449,7 @@
     "2026/1035S/2653",
     "2026/1035S/2655",
     "2026/1035S/2658",
+    "2026/1035S/2659",
     "2026/1035S/2660",
     "2026/1035S/2661",
     "2026/1035S/2662",
@@ -21245,6 +21501,7 @@
     "2026/1035S/2731",
     "2026/1035S/2732",
     "2026/1035S/2734",
+    "2026/1035S/2735",
     "2026/1035S/2736",
     "2026/1035S/2737",
     "2026/1035S/274",
@@ -21276,6 +21533,7 @@
     "2026/1035S/279",
     "2026/1035S/2793",
     "2026/1035S/2794",
+    "2026/1035S/2798",
     "2026/1035S/28",
     "2026/1035S/280",
     "2026/1035S/2802",
@@ -21717,6 +21975,7 @@
     "2026/1035S/759",
     "2026/1035S/76",
     "2026/1035S/760",
+    "2026/1035S/761",
     "2026/1035S/762",
     "2026/1035S/763",
     "2026/1035S/764",
@@ -22187,6 +22446,7 @@
     "2026/1132F/3387",
     "2026/1132F/3388",
     "2026/1132F/3389",
+    "2026/1132F/3390",
     "2026/1132F/3391",
     "2026/1132F/3591",
     "2026/1132F/3592",
@@ -22208,6 +22468,7 @@
     "2026/1132F/3740",
     "2026/1132F/4",
     "2026/1132F/5",
+    "2026/1132F/5033",
     "2026/1132F/6",
     "2026/1132F/7",
     "2026/1132F/8",
@@ -22852,6 +23113,7 @@
     "2026/2021F/185",
     "2026/2021F/188",
     "2026/2021F/189",
+    "2026/2021F/190",
     "2026/2021F/191",
     "2026/2021F/2",
     "2026/2021F/20",
@@ -23188,6 +23450,7 @@
     "2026/2026F/36",
     "2026/2026F/37",
     "2026/2026F/374",
+    "2026/2026F/375",
     "2026/2026F/376",
     "2026/2026F/377",
     "2026/2026F/378",
@@ -23466,6 +23729,8 @@
     "2026/2600F/393",
     "2026/2600F/4",
     "2026/2600F/40",
+    "2026/2600F/403",
+    "2026/2600F/404",
     "2026/2600F/41",
     "2026/2600F/42",
     "2026/2600F/43",
@@ -23882,6 +24147,7 @@
     "2026/2801F/231",
     "2026/2801F/232",
     "2026/2801F/233",
+    "2026/2801F/234",
     "2026/2801F/239",
     "2026/2801F/24",
     "2026/2801F/240",
@@ -24143,6 +24409,8 @@
     "2026/3000F/1025",
     "2026/3000F/1029",
     "2026/3000F/103",
+    "2026/3000F/1032",
+    "2026/3000F/1039",
     "2026/3000F/104",
     "2026/3000F/1047",
     "2026/3000F/1049",
@@ -24159,6 +24427,8 @@
     "2026/3000F/1079",
     "2026/3000F/1087",
     "2026/3000F/1094",
+    "2026/3000F/1098",
+    "2026/3000F/1099",
     "2026/3000F/11",
     "2026/3000F/1122",
     "2026/3000F/118",
@@ -24197,11 +24467,14 @@
     "2026/3000F/1245",
     "2026/3000F/1248",
     "2026/3000F/125",
+    "2026/3000F/1250",
     "2026/3000F/1253",
     "2026/3000F/1254",
+    "2026/3000F/1256",
     "2026/3000F/126",
     "2026/3000F/1262",
     "2026/3000F/1265",
+    "2026/3000F/1266",
     "2026/3000F/1267",
     "2026/3000F/1268",
     "2026/3000F/1279",
@@ -24219,6 +24492,7 @@
     "2026/3000F/1325",
     "2026/3000F/1329",
     "2026/3000F/133",
+    "2026/3000F/1330",
     "2026/3000F/1331",
     "2026/3000F/1332",
     "2026/3000F/1336",
@@ -24308,6 +24582,7 @@
     "2026/3000F/223",
     "2026/3000F/224",
     "2026/3000F/227",
+    "2026/3000F/229",
     "2026/3000F/23",
     "2026/3000F/230",
     "2026/3000F/231",
@@ -24422,6 +24697,7 @@
     "2026/3000F/370",
     "2026/3000F/371",
     "2026/3000F/372",
+    "2026/3000F/373",
     "2026/3000F/374",
     "2026/3000F/375",
     "2026/3000F/376",
@@ -24721,6 +24997,7 @@
     "2026/3000F/795",
     "2026/3000F/796",
     "2026/3000F/797",
+    "2026/3000F/798",
     "2026/3000F/799",
     "2026/3000F/8",
     "2026/3000F/80",
@@ -24754,6 +25031,7 @@
     "2026/3000F/835",
     "2026/3000F/836",
     "2026/3000F/837",
+    "2026/3000F/838",
     "2026/3000F/84",
     "2026/3000F/841",
     "2026/3000F/842",
@@ -24816,6 +25094,7 @@
     "2026/3000F/935",
     "2026/3000F/94",
     "2026/3000F/941",
+    "2026/3000F/946",
     "2026/3000F/949",
     "2026/3000F/95",
     "2026/3000F/952",
@@ -25138,7 +25417,7 @@
     "2026/4000F/8",
     "2026/4000F/9"
    ],
-   "registrosAbrangidos": 10502,
+   "registrosAbrangidos": 10624,
    "hashes": {
     "2026/0233S/1": "46e18071085b",
     "2026/0233S/10": "b19e35906a66",
@@ -26890,6 +27169,7 @@
     "2026/0245S/395": "43ea7ecfc008",
     "2026/0245S/396": "fbdbc40cf4a3",
     "2026/0245S/397": "3144146fe5c1",
+    "2026/0245S/4": "27abe64bc5c1",
     "2026/0245S/400": "31611c082f62",
     "2026/0245S/401": "80891ea9c2b0",
     "2026/0245S/402": "4ad6d5d5cb89",
@@ -27435,6 +27715,9 @@
     "2026/0245S/511": "14988f8393e7",
     "2026/0245S/512": "481f85955371",
     "2026/0245S/513": "d40f519b1fd1",
+    "2026/0245S/5132": "2dfc1b9a4ab7",
+    "2026/0245S/5135": "1370b5b056a5",
+    "2026/0245S/5137": "eaa473f9a5de",
     "2026/0245S/514": "da65330734db",
     "2026/0245S/5146": "6c1f0c34e722",
     "2026/0245S/5148": "10416fbcb9cc",
@@ -27529,11 +27812,22 @@
     "2026/0245S/5358": "90c6f279bd56",
     "2026/0245S/5359": "67819f7bdbff",
     "2026/0245S/536": "f6edf94aec1c",
+    "2026/0245S/5360": "b2f2b15d2052",
     "2026/0245S/5361": "136c874fc2c6",
+    "2026/0245S/5362": "be8ef45115c2",
+    "2026/0245S/5364": "938fc5f8b11f",
+    "2026/0245S/5365": "d647ff8a8343",
+    "2026/0245S/5366": "2068a1d3fade",
     "2026/0245S/5367": "9209355f3987",
+    "2026/0245S/5368": "36451812ca8b",
+    "2026/0245S/5369": "6db0646b82e0",
     "2026/0245S/537": "94ea5cb373a2",
     "2026/0245S/5370": "3b1fc3dea8c6",
+    "2026/0245S/5371": "b7f98fe9dae8",
+    "2026/0245S/5373": "25c93d2cf15c",
     "2026/0245S/538": "9cc09e27481d",
+    "2026/0245S/5383": "94a29e8b8fe9",
+    "2026/0245S/5384": "a9506dfc2dc9",
     "2026/0245S/539": "dd4531c3e101",
     "2026/0245S/540": "aa1d3ab77cc4",
     "2026/0245S/5409": "78da12a5dfe6",
@@ -27554,6 +27848,7 @@
     "2026/0245S/5448": "f2681c7f2b8d",
     "2026/0245S/545": "9d92549505aa",
     "2026/0245S/5450": "922af235d246",
+    "2026/0245S/5453": "57a16447dec3",
     "2026/0245S/5455": "3a4f8390c2be",
     "2026/0245S/5456": "8f00661d6de6",
     "2026/0245S/5459": "b9fc39b156ce",
@@ -27571,9 +27866,13 @@
     "2026/0245S/5490": "11be9925719a",
     "2026/0245S/5491": "733c377730f6",
     "2026/0245S/5492": "6df237b039dc",
+    "2026/0245S/5493": "aae43e0636f5",
+    "2026/0245S/5494": "160f2816f989",
     "2026/0245S/5495": "f426a51b7d12",
+    "2026/0245S/5496": "1fe5d9063d51",
     "2026/0245S/5497": "6e676a2b7f67",
     "2026/0245S/5498": "0de209fdcedc",
+    "2026/0245S/5499": "2c13c5fc5735",
     "2026/0245S/550": "b2f0ff2c7289",
     "2026/0245S/5500": "e2a795b2c63f",
     "2026/0245S/5501": "ffd261f1f893",
@@ -27631,20 +27930,78 @@
     "2026/0245S/5554": "33cc68c785b5",
     "2026/0245S/5556": "4b2a189f24fc",
     "2026/0245S/5558": "6027574e41e2",
+    "2026/0245S/5559": "0289ad30fba4",
     "2026/0245S/556": "3e1a42ff1c35",
+    "2026/0245S/5560": "12b28facf6b9",
+    "2026/0245S/5561": "ffb603646b14",
+    "2026/0245S/5562": "73e5b4d267e7",
+    "2026/0245S/5563": "f94d56bdbb08",
+    "2026/0245S/5564": "1507903eaa48",
+    "2026/0245S/5565": "bee8a50d90d9",
+    "2026/0245S/5566": "0dce73e2daf4",
+    "2026/0245S/5567": "9d38240e0803",
+    "2026/0245S/5568": "e32f71b3ba81",
     "2026/0245S/557": "104d8a887b0c",
+    "2026/0245S/5570": "1e23428d47a2",
+    "2026/0245S/5571": "752fe1c42267",
+    "2026/0245S/5572": "86df4ff8b52a",
+    "2026/0245S/5573": "7d384059fb99",
+    "2026/0245S/5575": "eaecd1e9c7f2",
+    "2026/0245S/5577": "ea72c97786a8",
+    "2026/0245S/5578": "a1aa9a863c08",
+    "2026/0245S/5579": "d4f8cd21f236",
     "2026/0245S/558": "093cd5e775bf",
+    "2026/0245S/5582": "7e2c51a8add0",
+    "2026/0245S/5583": "e4de6ff3a01d",
     "2026/0245S/559": "c0ae2d339b53",
     "2026/0245S/56": "1bae019c1644",
     "2026/0245S/560": "e96f4429d7d1",
     "2026/0245S/561": "04e11b3c07a5",
+    "2026/0245S/5613": "87f826b37cc9",
+    "2026/0245S/5615": "613e9d333233",
+    "2026/0245S/5616": "70593d2eb8c8",
+    "2026/0245S/5617": "2c8908321847",
+    "2026/0245S/5618": "a214142c0462",
+    "2026/0245S/5619": "fe7808182d31",
     "2026/0245S/562": "413760a6e3c4",
+    "2026/0245S/5620": "baad9efa7150",
+    "2026/0245S/5621": "3ca2470005d1",
+    "2026/0245S/5622": "93ab26b3ee93",
+    "2026/0245S/5623": "99ccb2bd55a1",
+    "2026/0245S/5624": "ff0bb24bef60",
+    "2026/0245S/5625": "40f5205d722e",
+    "2026/0245S/5626": "239775f89860",
+    "2026/0245S/5627": "48348683376c",
+    "2026/0245S/5628": "436a86cdd316",
+    "2026/0245S/5629": "bcbfff95dffc",
     "2026/0245S/563": "127144e5b7bf",
+    "2026/0245S/5630": "df14540c0be2",
+    "2026/0245S/5631": "1e33277b77d4",
+    "2026/0245S/5632": "cceb995df602",
+    "2026/0245S/5633": "1f979ec1e644",
+    "2026/0245S/5634": "0bad071f537e",
+    "2026/0245S/5635": "25ec89037cae",
+    "2026/0245S/5639": "0004dd0bac68",
     "2026/0245S/564": "7217e1f97646",
+    "2026/0245S/5649": "5f4bf9ab31ec",
     "2026/0245S/565": "abe9ca3530c7",
     "2026/0245S/566": "58f29db5c3c9",
+    "2026/0245S/5662": "8444886a1506",
+    "2026/0245S/5669": "f2f7ad646bdb",
     "2026/0245S/567": "569daf9ea73b",
+    "2026/0245S/5670": "2e31a4df7510",
+    "2026/0245S/5671": "660c781dd37c",
+    "2026/0245S/5672": "c2f3379d53a8",
+    "2026/0245S/5673": "5920bc069728",
+    "2026/0245S/5674": "6e183f15935f",
+    "2026/0245S/5675": "6f7386d4bb20",
+    "2026/0245S/5676": "b0c3d04bd8fe",
+    "2026/0245S/5677": "4200c6269b69",
+    "2026/0245S/5678": "1d14fa469039",
+    "2026/0245S/5679": "ad53f32c38e2",
     "2026/0245S/568": "bc99261358ec",
+    "2026/0245S/5680": "79362726fb75",
+    "2026/0245S/5681": "716a78916718",
     "2026/0245S/569": "aab3da6b763f",
     "2026/0245S/570": "d63e4c5c065e",
     "2026/0245S/571": "ccd5ed9dbdb3",
@@ -27775,6 +28132,7 @@
     "2026/0245S/697": "2b4b7f814d9a",
     "2026/0245S/698": "60fcaad2ad40",
     "2026/0245S/699": "e4aa31dca2d4",
+    "2026/0245S/7": "bd0f74c7f2ef",
     "2026/0245S/700": "e87e3941ba3e",
     "2026/0245S/701": "bdaaf7d7cb46",
     "2026/0245S/702": "c0465a55a9d8",
@@ -28092,7 +28450,7 @@
     "2026/0246F/286": "268c94d2543a",
     "2026/0246F/287": "ac514dfc9ec0",
     "2026/0246F/288": "7a4f866d9c8d",
-    "2026/0246F/289": "63056f48f8da",
+    "2026/0246F/289": "4209fe82ec90",
     "2026/0246F/29": "ab924231e9dc",
     "2026/0246F/290": "77c68d90d44c",
     "2026/0246F/291": "96d33bd84d03",
@@ -28128,7 +28486,7 @@
     "2026/0246F/324": "bbc0d4aff619",
     "2026/0246F/327": "9a62f4f5f388",
     "2026/0246F/33": "fc84edf38549",
-    "2026/0246F/330": "f097f291333f",
+    "2026/0246F/330": "d110c56efd73",
     "2026/0246F/34": "8974eb77bc0b",
     "2026/0246F/341": "8a9642619e2a",
     "2026/0246F/343": "557436f3c9db",
@@ -28185,7 +28543,7 @@
     "2026/0246F/426": "672047fa1eb2",
     "2026/0246F/427": "cf96bba64e99",
     "2026/0246F/429": "f262f74fe117",
-    "2026/0246F/430": "9aca1f1ca2ff",
+    "2026/0246F/430": "19a4b9322b95",
     "2026/0246F/431": "07e0e88fcabe",
     "2026/0246F/432": "48e795df2f97",
     "2026/0246F/433": "99853b527126",
@@ -28204,6 +28562,7 @@
     "2026/0246F/447": "98399d1bbba9",
     "2026/0246F/448": "1a0c3264e925",
     "2026/0246F/449": "e7edc226672d",
+    "2026/0246F/450": "5fa0934cd4dc",
     "2026/0246F/451": "cb96e5cab401",
     "2026/0246F/452": "a04c97d215bd",
     "2026/0246F/459": "c7b9a02a5369",
@@ -28293,9 +28652,9 @@
     "2026/0246F/598": "fddacc69db5a",
     "2026/0246F/60": "e5c7967cb842",
     "2026/0246F/61": "f65de9572315",
-    "2026/0246F/613": "4e78aea5b366",
+    "2026/0246F/613": "87ee66b364bf",
     "2026/0246F/614": "d23fb8af3067",
-    "2026/0246F/615": "2b3aa6d75f08",
+    "2026/0246F/615": "bb3ffc9f6987",
     "2026/0246F/619": "69ed64696967",
     "2026/0246F/62": "340e967d5564",
     "2026/0246F/620": "d00a6b3df094",
@@ -28311,7 +28670,7 @@
     "2026/0246F/630": "1c46cc529702",
     "2026/0246F/631": "0ec5b1b101de",
     "2026/0246F/632": "508db645a5f4",
-    "2026/0246F/635": "60f7c30b3c5f",
+    "2026/0246F/635": "dcbf11d2e6f8",
     "2026/0246F/637": "50ed82120e72",
     "2026/0246F/64": "bc854bd85022",
     "2026/0246F/65": "bf939f8bb28e",
@@ -28361,6 +28720,7 @@
     "2026/0249F/122": "395dbfefa443",
     "2026/0249F/123": "ad1c824ffce5",
     "2026/0249F/125": "3dd8a672f84d",
+    "2026/0249F/128": "eea372037333",
     "2026/0249F/13": "3f579f0b7d44",
     "2026/0249F/131": "516525543e62",
     "2026/0249F/133": "3177ebfa17b8",
@@ -28468,7 +28828,12 @@
     "2026/0252F/4": "c8baac9a3532",
     "2026/0252F/40": "1ef418003637",
     "2026/0252F/42": "7f556fc195cf",
+    "2026/0252F/45": "5805104a1712",
+    "2026/0252F/47": "48a12c5761cf",
+    "2026/0252F/49": "0b4f0b70e0cc",
     "2026/0252F/5": "c312d7dc3d1f",
+    "2026/0252F/51": "ca447abd1652",
+    "2026/0252F/53": "fe1c5c1197d7",
     "2026/0252F/54": "b34c25b68453",
     "2026/0252F/55": "9ec61c23ac33",
     "2026/0252F/56": "7740f6a20819",
@@ -28479,6 +28844,8 @@
     "2026/0253F/10": "4292f6a5f767",
     "2026/0253F/15": "2ceaec308762",
     "2026/0253F/17": "5f6dd4b99c99",
+    "2026/0253F/20": "fca3778afdb6",
+    "2026/0253F/21": "7c531c293266",
     "2026/0253F/3": "77bf43ae64be",
     "2026/0253F/4": "ebd5242f6228",
     "2026/0253F/5": "2c52f5981ac3",
@@ -28712,14 +29079,14 @@
     "2026/0505F/1316": "c4f5bfc0a93a",
     "2026/0505F/1317": "96e409706531",
     "2026/0505F/132": "ce47972cc8c7",
-    "2026/0505F/1326": "f9dd732fe287",
-    "2026/0505F/1327": "8639d1920ec5",
-    "2026/0505F/1328": "327d8a31d6ae",
-    "2026/0505F/1329": "dc0d2b9c2315",
-    "2026/0505F/1330": "acf498934250",
-    "2026/0505F/1331": "10e73b7125e6",
-    "2026/0505F/1332": "d25d88598ecf",
-    "2026/0505F/1337": "759dd8b581f1",
+    "2026/0505F/1326": "d337565ce745",
+    "2026/0505F/1327": "4fce27053a62",
+    "2026/0505F/1328": "9d26af22e2cf",
+    "2026/0505F/1329": "5e8d07174543",
+    "2026/0505F/1330": "178499deb8e9",
+    "2026/0505F/1331": "78eb701d8f93",
+    "2026/0505F/1332": "c59e7a39ecbc",
+    "2026/0505F/1337": "cfe6246bc238",
     "2026/0505F/134": "cb64138b34e1",
     "2026/0505F/135": "634cd935cf4b",
     "2026/0505F/1357": "78d141f43fef",
@@ -28870,6 +29237,8 @@
     "2026/0505F/1665": "8b95eb7ffc53",
     "2026/0505F/1666": "1a73f02ade75",
     "2026/0505F/1667": "c1154a9038ad",
+    "2026/0505F/1668": "8e902656a652",
+    "2026/0505F/1669": "17179bb085b7",
     "2026/0505F/167": "c492e48742b8",
     "2026/0505F/1670": "3b82a1c10471",
     "2026/0505F/1671": "092fec8fa99e",
@@ -29071,11 +29440,11 @@
     "2026/0505F/419": "df72ba564dec",
     "2026/0505F/420": "e89bccc4c0dc",
     "2026/0505F/421": "917e51adf69a",
-    "2026/0505F/422": "af2a62a69471",
-    "2026/0505F/424": "ac2a7f4810f8",
-    "2026/0505F/425": "8ad318481a62",
+    "2026/0505F/422": "4add4e79f03f",
+    "2026/0505F/424": "9edf00f61bc9",
+    "2026/0505F/425": "416f74054eb2",
     "2026/0505F/427": "10b60ffdd374",
-    "2026/0505F/428": "11e4ed3ee276",
+    "2026/0505F/428": "779886b41de3",
     "2026/0505F/43": "b239413b7e94",
     "2026/0505F/438": "41a01eb599f5",
     "2026/0505F/439": "fe6e36b8d0af",
@@ -29134,71 +29503,71 @@
     "2026/0505F/550": "4cda3a954841",
     "2026/0505F/551": "f7251bca0d57",
     "2026/0505F/552": "fc33e3b9d0e1",
-    "2026/0505F/556": "6b8f873e2ec1",
+    "2026/0505F/556": "eb2669b227c2",
     "2026/0505F/557": "f7cdd80e3563",
-    "2026/0505F/558": "90824caac863",
-    "2026/0505F/559": "ae8f3bf9d7d8",
+    "2026/0505F/558": "b34cb4e5ea1f",
+    "2026/0505F/559": "a16553ef6803",
     "2026/0505F/56": "7f52cccdbd9a",
-    "2026/0505F/560": "d7846fac9fdd",
+    "2026/0505F/560": "0784c9148820",
     "2026/0505F/561": "88156ea4a743",
-    "2026/0505F/562": "be513be2a17f",
-    "2026/0505F/563": "6c1e0fa847b8",
-    "2026/0505F/564": "025337692e16",
+    "2026/0505F/562": "0c191ee2ba95",
+    "2026/0505F/563": "1f20610f3197",
+    "2026/0505F/564": "7bf74a9f94de",
     "2026/0505F/565": "7921207254ee",
-    "2026/0505F/566": "b727ffb99a91",
-    "2026/0505F/567": "79782f828080",
+    "2026/0505F/566": "0e3f1e463f11",
+    "2026/0505F/567": "40d6141cdd9e",
     "2026/0505F/568": "9db8acef27c3",
     "2026/0505F/569": "01312216a25f",
-    "2026/0505F/570": "d58b142fe93e",
-    "2026/0505F/571": "7e89b683a4f3",
+    "2026/0505F/570": "b86d3f70fc8c",
+    "2026/0505F/571": "c86917a378cd",
     "2026/0505F/572": "633daba02c88",
     "2026/0505F/573": "35c62d2787f3",
-    "2026/0505F/574": "8728c83c7534",
-    "2026/0505F/575": "660868a46090",
+    "2026/0505F/574": "9788a814137b",
+    "2026/0505F/575": "b035dfad4ef4",
     "2026/0505F/576": "a116ed236d17",
     "2026/0505F/577": "4c012a464490",
-    "2026/0505F/578": "64b4787e316f",
-    "2026/0505F/579": "d92598a4890e",
+    "2026/0505F/578": "eb5a17c3aed9",
+    "2026/0505F/579": "19f730fe1724",
     "2026/0505F/58": "a476d6f70b4f",
     "2026/0505F/580": "5806d16308f0",
     "2026/0505F/581": "91ffc4fa1787",
-    "2026/0505F/582": "617e5cc9ee5c",
-    "2026/0505F/583": "d5e57939a9a3",
+    "2026/0505F/582": "2c866c32e41b",
+    "2026/0505F/583": "687ed0428270",
     "2026/0505F/585": "f2bd3d572d6a",
-    "2026/0505F/586": "3812c314d596",
-    "2026/0505F/587": "5fdb9970133b",
+    "2026/0505F/586": "27e07074628b",
+    "2026/0505F/587": "c1b8542a6d2c",
     "2026/0505F/588": "b6211d4ff260",
     "2026/0505F/589": "5f65fb20265d",
     "2026/0505F/59": "6725a42f18c0",
-    "2026/0505F/590": "c04fac167fb8",
-    "2026/0505F/591": "78514d818d7a",
+    "2026/0505F/590": "1d815468019b",
+    "2026/0505F/591": "aae60d48d488",
     "2026/0505F/592": "95874686c69d",
     "2026/0505F/593": "d31c4807bb8c",
-    "2026/0505F/594": "7afb67a31e0a",
-    "2026/0505F/595": "8898b80e6ee3",
+    "2026/0505F/594": "5ab047b9705d",
+    "2026/0505F/595": "f07d2afc41ec",
     "2026/0505F/596": "ae20d1c07dd2",
     "2026/0505F/597": "beaae9e34ac4",
-    "2026/0505F/598": "c582043d691d",
-    "2026/0505F/599": "910cd54e36e6",
+    "2026/0505F/598": "9ced9e93aa99",
+    "2026/0505F/599": "f40ab2259cb9",
     "2026/0505F/6": "f1a49e8232f1",
     "2026/0505F/60": "35d0de436232",
     "2026/0505F/600": "a98310dd495a",
     "2026/0505F/601": "550c10b0d0b9",
-    "2026/0505F/602": "179bc267ae33",
-    "2026/0505F/603": "985fe75b4d8b",
+    "2026/0505F/602": "449deede868a",
+    "2026/0505F/603": "5931935a005a",
     "2026/0505F/604": "f2fb8786d190",
     "2026/0505F/605": "720cb9a91f2c",
-    "2026/0505F/606": "fc1f3d8a65a9",
-    "2026/0505F/607": "7af7aee83b45",
-    "2026/0505F/608": "1d9b2cf0193d",
+    "2026/0505F/606": "bbe92c7dda15",
+    "2026/0505F/607": "59646a4551fc",
+    "2026/0505F/608": "c654c4db81fd",
     "2026/0505F/609": "986624083b8a",
     "2026/0505F/61": "006fe5a64fb7",
-    "2026/0505F/610": "6ff77cfeda51",
-    "2026/0505F/611": "2dfcd9c91e46",
+    "2026/0505F/610": "93c0ad949dbe",
+    "2026/0505F/611": "9319cbc5ab70",
     "2026/0505F/612": "372b4b65ebfe",
     "2026/0505F/613": "f8a5a277c965",
-    "2026/0505F/614": "654a1a043f2b",
-    "2026/0505F/615": "bef686d05d2e",
+    "2026/0505F/614": "aff97e7501f8",
+    "2026/0505F/615": "de18e3b085eb",
     "2026/0505F/616": "2194bc8228ba",
     "2026/0505F/617": "9cb54e914b68",
     "2026/0505F/618": "69149dcb6e30",
@@ -29353,24 +29722,24 @@
     "2026/0505F/776": "e615af5facd4",
     "2026/0505F/777": "4a03a7581604",
     "2026/0505F/778": "87d4f6a7093e",
-    "2026/0505F/780": "ccb4eee0d7bb",
-    "2026/0505F/781": "e9bc1feb49d0",
-    "2026/0505F/782": "fa157905d8a1",
+    "2026/0505F/780": "baf11f5233a2",
+    "2026/0505F/781": "f34bc378324f",
+    "2026/0505F/782": "54898721faee",
     "2026/0505F/783": "7ad0968e100a",
     "2026/0505F/79": "37e222ad49ba",
     "2026/0505F/795": "d90d1104bed6",
     "2026/0505F/796": "6225ba486833",
-    "2026/0505F/797": "cbf05dd1ba67",
-    "2026/0505F/798": "b2fb05de56b2",
+    "2026/0505F/797": "61a28972c0f7",
+    "2026/0505F/798": "d37e32f32feb",
     "2026/0505F/799": "159b53f76a39",
     "2026/0505F/8": "f4ed329ae50e",
     "2026/0505F/80": "fd997c0d78a1",
-    "2026/0505F/800": "28ba82877d28",
-    "2026/0505F/801": "04f45a9f1d76",
+    "2026/0505F/800": "4c477319275a",
+    "2026/0505F/801": "c07b9f7ec81b",
     "2026/0505F/802": "32bc6c67a7ba",
     "2026/0505F/803": "f549460de5a9",
-    "2026/0505F/804": "8541fa934034",
-    "2026/0505F/805": "63baf4cd0986",
+    "2026/0505F/804": "e886745f5b91",
+    "2026/0505F/805": "213a65e7d027",
     "2026/0505F/806": "c6c5db5e46af",
     "2026/0505F/808": "c68f1ffb7179",
     "2026/0505F/809": "fd623905ba45",
@@ -29394,7 +29763,7 @@
     "2026/0505F/828": "e66283c8dcd4",
     "2026/0505F/829": "2ead661ea6d7",
     "2026/0505F/830": "51510fcd612f",
-    "2026/0505F/831": "bcb652d45523",
+    "2026/0505F/831": "b07a7dd2b829",
     "2026/0505F/832": "a59825b7b3a9",
     "2026/0505F/833": "1ecb0e35af2a",
     "2026/0505F/836": "34dd15fd836d",
@@ -29429,7 +29798,7 @@
     "2026/0505F/868": "997ef2352cd9",
     "2026/0505F/869": "f5687e793541",
     "2026/0505F/87": "e852c2181168",
-    "2026/0505F/870": "8d83ec2b2cf9",
+    "2026/0505F/870": "a9a046f85c69",
     "2026/0505F/874": "316e5ed8df3e",
     "2026/0505F/875": "11783abdd12d",
     "2026/0505F/877": "e5e83fdfba9b",
@@ -29451,11 +29820,11 @@
     "2026/0505F/908": "72ef0ce5f9a6",
     "2026/0505F/91": "134ba790d5e8",
     "2026/0505F/911": "6cb7b2e15d25",
-    "2026/0505F/912": "e83047366d1e",
-    "2026/0505F/913": "60a3e6811214",
-    "2026/0505F/915": "aa22dd714e17",
+    "2026/0505F/912": "8660800418fb",
+    "2026/0505F/913": "aad8dee7d810",
+    "2026/0505F/915": "7a8b9fdf1e04",
     "2026/0505F/92": "655ea1e9c26e",
-    "2026/0505F/920": "8c13c4a280d1",
+    "2026/0505F/920": "1f74d7946ee2",
     "2026/0505F/927": "889e17683492",
     "2026/0505F/928": "fffe4b05ad34",
     "2026/0505F/929": "aeba70061134",
@@ -29509,7 +29878,7 @@
     "2026/0505F/98": "c1f0aaa67bac",
     "2026/0505F/982": "3fbbccdc0e82",
     "2026/0505F/983": "9dbdf3c86f9a",
-    "2026/0505F/984": "4ef0fdc53489",
+    "2026/0505F/984": "3bae10e50219",
     "2026/0505F/985": "020e46abe76c",
     "2026/0505F/986": "23714c0d67f9",
     "2026/0505F/987": "ce51f0caa761",
@@ -29522,7 +29891,7 @@
     "2026/0505F/994": "0613c4d697c9",
     "2026/0505F/995": "6b463efbd918",
     "2026/0505F/996": "f8ad4ee4f368",
-    "2026/0505F/997": "f5ff7474fca4",
+    "2026/0505F/997": "360111ac3fc6",
     "2026/0505F/998": "e9cbfcd886a2",
     "2026/0505F/999": "d9d593b7d001",
     "2026/0524S/1": "66b24d0e9839",
@@ -29591,6 +29960,7 @@
     "2026/0524S/197": "1b9d358072de",
     "2026/0524S/198": "d32a9c1247ad",
     "2026/0524S/199": "e5a37c86bcdb",
+    "2026/0524S/2": "a8437e077677",
     "2026/0524S/20": "fba75a07225e",
     "2026/0524S/200": "80ab9af3f82e",
     "2026/0524S/201": "d53b7cc32100",
@@ -29672,6 +30042,7 @@
     "2026/0524S/300": "4f4db3c7d88d",
     "2026/0524S/303": "bab896f59b83",
     "2026/0524S/304": "1ad5ec4b9561",
+    "2026/0524S/305": "e38c4445d92c",
     "2026/0524S/306": "ffc2812c8ef8",
     "2026/0524S/307": "1fe1b1ccfbb6",
     "2026/0524S/308": "e1be40ba289b",
@@ -29717,6 +30088,7 @@
     "2026/0524S/67": "c8f713dd8311",
     "2026/0524S/68": "6ba8961988b6",
     "2026/0524S/69": "99c577a0e589",
+    "2026/0524S/7": "f31fcff27edc",
     "2026/0524S/70": "45b17eaa6958",
     "2026/0524S/71": "5d9d242fd97f",
     "2026/0524S/72": "3c4cf1178a86",
@@ -30446,6 +30818,7 @@
     "2026/0909F/843": "7eedf8decb03",
     "2026/0909F/844": "fc035a14fe1d",
     "2026/0909F/845": "27d9cb524488",
+    "2026/0909F/851": "1aac3a85a6f8",
     "2026/0909F/852": "93d67bdef0a6",
     "2026/0909F/853": "a011f9546c8f",
     "2026/0909F/854": "68c251a4f0da",
@@ -30467,6 +30840,8 @@
     "2026/0909F/876": "721b45f7eb7c",
     "2026/0909F/877": "a83435f31db1",
     "2026/0909F/878": "77e4e1b03f03",
+    "2026/0909F/879": "d5d5a8602c08",
+    "2026/0909F/880": "b351e5bb31bc",
     "2026/0909F/881": "d9f54563dfbb",
     "2026/0909F/882": "07547a04bc3f",
     "2026/0909F/883": "276d56a07f07",
@@ -31013,6 +31388,7 @@
     "2026/1035S/1643": "b633afbb2a44",
     "2026/1035S/1646": "773e50f05a1e",
     "2026/1035S/1649": "ae19e7c8e2c4",
+    "2026/1035S/1651": "c9d6b93c4203",
     "2026/1035S/1653": "d4cf740a7e17",
     "2026/1035S/1656": "6ba934e184be",
     "2026/1035S/1657": "4428af5edaa3",
@@ -31221,6 +31597,7 @@
     "2026/1035S/1912": "8775dd5bcf3e",
     "2026/1035S/1913": "f689ca8c9f66",
     "2026/1035S/1915": "4cefd045e56b",
+    "2026/1035S/1916": "16bc6467848c",
     "2026/1035S/1917": "94e361a78662",
     "2026/1035S/1918": "20af4da6774f",
     "2026/1035S/1919": "7eb6fc4c396a",
@@ -31699,6 +32076,7 @@
     "2026/1035S/2653": "8558e3664460",
     "2026/1035S/2655": "077947f2d2a7",
     "2026/1035S/2658": "f383c8ced0ca",
+    "2026/1035S/2659": "6a943117b4f5",
     "2026/1035S/2660": "84f9b63c7701",
     "2026/1035S/2661": "0aef2159dcf3",
     "2026/1035S/2662": "9084f36058a6",
@@ -31750,6 +32128,7 @@
     "2026/1035S/2731": "73bc742cb554",
     "2026/1035S/2732": "6d8fe36b1da8",
     "2026/1035S/2734": "abfcc9d6f710",
+    "2026/1035S/2735": "e2329c610608",
     "2026/1035S/2736": "ecb9a9f4b42d",
     "2026/1035S/2737": "6b7541ba8952",
     "2026/1035S/274": "70c5f0e64ade",
@@ -31781,6 +32160,7 @@
     "2026/1035S/279": "04afbba6a423",
     "2026/1035S/2793": "e2357bdf334a",
     "2026/1035S/2794": "655ad83a7c1e",
+    "2026/1035S/2798": "eabdea715f0d",
     "2026/1035S/28": "0e26fc96a5e2",
     "2026/1035S/280": "927fed502d45",
     "2026/1035S/2802": "bc5f85dfde02",
@@ -32222,6 +32602,7 @@
     "2026/1035S/759": "c092d00a53ab",
     "2026/1035S/76": "91f590fcaf3b",
     "2026/1035S/760": "260159bd58d1",
+    "2026/1035S/761": "8096bc2fb639",
     "2026/1035S/762": "8c9c470ec5ab",
     "2026/1035S/763": "d0e8e417cac4",
     "2026/1035S/764": "71126c34ce28",
@@ -32692,6 +33073,7 @@
     "2026/1132F/3387": "405094df3e0c",
     "2026/1132F/3388": "9963de924579",
     "2026/1132F/3389": "94d6b1958a2f",
+    "2026/1132F/3390": "3a6cb83a8d8f",
     "2026/1132F/3391": "e91d407ac64d",
     "2026/1132F/3591": "89b14359430c",
     "2026/1132F/3592": "16b66dc75ea1",
@@ -32713,6 +33095,7 @@
     "2026/1132F/3740": "b5578e19a91e",
     "2026/1132F/4": "7e3686da4787",
     "2026/1132F/5": "453de2240040",
+    "2026/1132F/5033": "fe57ce81e56f",
     "2026/1132F/6": "b4a186d34fd8",
     "2026/1132F/7": "31ec495bf661",
     "2026/1132F/8": "68102b24661c",
@@ -33357,6 +33740,7 @@
     "2026/2021F/185": "c7e867594523",
     "2026/2021F/188": "2595125bb42a",
     "2026/2021F/189": "b0346be96fde",
+    "2026/2021F/190": "6681b31b2043",
     "2026/2021F/191": "4654ae530caa",
     "2026/2021F/2": "b98632bad1ab",
     "2026/2021F/20": "fa3235a69d62",
@@ -33693,6 +34077,7 @@
     "2026/2026F/36": "04b9830b94c0",
     "2026/2026F/37": "860cda490fee",
     "2026/2026F/374": "937030926eac",
+    "2026/2026F/375": "a9bf78f3c7cf",
     "2026/2026F/376": "63e2c7175278",
     "2026/2026F/377": "14f9018ff9dc",
     "2026/2026F/378": "6a158fb4fbd4",
@@ -33794,14 +34179,14 @@
     "2026/2600F/133": "1b3c4f9af088",
     "2026/2600F/134": "d98845f57e74",
     "2026/2600F/135": "33f882751caa",
-    "2026/2600F/136": "3d156c9b532e",
+    "2026/2600F/136": "9ad030b790a4",
     "2026/2600F/137": "86847f116c5e",
     "2026/2600F/138": "ab6d60fd0fb2",
     "2026/2600F/14": "0e1c9d5cd6f6",
     "2026/2600F/140": "7cab7bc7f20e",
     "2026/2600F/141": "0cb4aecfdd90",
     "2026/2600F/143": "9f86510e7b5c",
-    "2026/2600F/144": "afca824c627e",
+    "2026/2600F/144": "6f83f51b9c4f",
     "2026/2600F/145": "8abebe905738",
     "2026/2600F/146": "ef8b53c1c761",
     "2026/2600F/147": "db9a21d4c19f",
@@ -33816,7 +34201,7 @@
     "2026/2600F/155": "1562c69470c5",
     "2026/2600F/156": "c1771343776c",
     "2026/2600F/157": "f972a4e966ea",
-    "2026/2600F/158": "5a0e954101cb",
+    "2026/2600F/158": "448c98803966",
     "2026/2600F/16": "ed01dc074cc0",
     "2026/2600F/160": "7fca34c48b19",
     "2026/2600F/161": "448278691e19",
@@ -33840,7 +34225,7 @@
     "2026/2600F/189": "509144bf38a3",
     "2026/2600F/19": "fc13c7cc845f",
     "2026/2600F/190": "c1d38133b7b2",
-    "2026/2600F/192": "b11972587578",
+    "2026/2600F/192": "0304d6f254ed",
     "2026/2600F/194": "a7e0083756f2",
     "2026/2600F/195": "25962b86537e",
     "2026/2600F/197": "e6bc283dc5f9",
@@ -33853,27 +34238,27 @@
     "2026/2600F/202": "97a8a7a9c888",
     "2026/2600F/203": "8fe4ef13ab27",
     "2026/2600F/204": "2ac1770565cd",
-    "2026/2600F/205": "b35301d56964",
-    "2026/2600F/206": "46098c9a958b",
-    "2026/2600F/207": "f91636efa6b5",
+    "2026/2600F/205": "2139e0fe7e27",
+    "2026/2600F/206": "e04791d67e26",
+    "2026/2600F/207": "0b9c1ffc217c",
     "2026/2600F/208": "25da2c6ca671",
     "2026/2600F/209": "e44d8fc7097f",
     "2026/2600F/21": "ff2465d7cd45",
-    "2026/2600F/210": "4d717ee01222",
+    "2026/2600F/210": "50f3800f65d6",
     "2026/2600F/211": "5a46d3b615ba",
     "2026/2600F/213": "ff3d2a81e19c",
     "2026/2600F/218": "b7d8c7ed51a0",
     "2026/2600F/22": "2dfde50f51f8",
-    "2026/2600F/222": "a2976f32b40d",
+    "2026/2600F/222": "fb970b7649b8",
     "2026/2600F/223": "b37e329cf39e",
     "2026/2600F/226": "40516b9ed835",
-    "2026/2600F/227": "89daaf22289a",
-    "2026/2600F/228": "a4a14ee2b347",
+    "2026/2600F/227": "ad4e30727e38",
+    "2026/2600F/228": "09ac67e297ff",
     "2026/2600F/229": "2d0b7921ca88",
     "2026/2600F/23": "f9386dc34529",
     "2026/2600F/231": "c871451fb67e",
     "2026/2600F/232": "da9428782c69",
-    "2026/2600F/233": "0a76bee42f91",
+    "2026/2600F/233": "319a1e26f09a",
     "2026/2600F/235": "3a7ac5b7f470",
     "2026/2600F/236": "eb11b8a7960f",
     "2026/2600F/238": "fc29049ef506",
@@ -33884,7 +34269,7 @@
     "2026/2600F/246": "8ada134f36da",
     "2026/2600F/247": "aaa47acd3868",
     "2026/2600F/248": "d64f7c516c02",
-    "2026/2600F/249": "26a8ae8db548",
+    "2026/2600F/249": "76584833ad94",
     "2026/2600F/25": "8665d413cc84",
     "2026/2600F/256": "48a91777c416",
     "2026/2600F/257": "34eba3793029",
@@ -33911,39 +34296,39 @@
     "2026/2600F/283": "e41d3eec49dc",
     "2026/2600F/284": "56a5da09fe65",
     "2026/2600F/286": "c5c934176264",
-    "2026/2600F/289": "93bc5bdda344",
+    "2026/2600F/289": "2b04f9c48013",
     "2026/2600F/29": "90f7f32f2d9d",
-    "2026/2600F/290": "54fbebcdb1e8",
-    "2026/2600F/292": "eeebf2c26928",
-    "2026/2600F/293": "94ed8769f8c6",
+    "2026/2600F/290": "3e9df4658afc",
+    "2026/2600F/292": "f9f1bdbc270c",
+    "2026/2600F/293": "ce69e4c72fcb",
     "2026/2600F/295": "46760484d0b4",
     "2026/2600F/296": "b51c440ba0dd",
     "2026/2600F/297": "e43161659799",
     "2026/2600F/299": "2ddc529690ff",
     "2026/2600F/3": "a8c6e4bb8032",
     "2026/2600F/30": "bcddd3a4639f",
-    "2026/2600F/303": "314a2febaed8",
+    "2026/2600F/303": "df880e728b38",
     "2026/2600F/304": "0b8fbee1813e",
     "2026/2600F/305": "857e0085833e",
-    "2026/2600F/306": "75c295761d46",
+    "2026/2600F/306": "a1db4de0c0e3",
     "2026/2600F/31": "68b28147195b",
-    "2026/2600F/311": "d62d65caead7",
+    "2026/2600F/311": "adc707cd56ad",
     "2026/2600F/312": "8c1a86833ea0",
     "2026/2600F/313": "de61959ffd96",
-    "2026/2600F/315": "53ffcf4f35a7",
+    "2026/2600F/315": "7d624e97d59e",
     "2026/2600F/316": "5dabe4a93cee",
     "2026/2600F/317": "b6ee388682d0",
     "2026/2600F/318": "e6f471c0753d",
     "2026/2600F/319": "3ce1545f7def",
     "2026/2600F/32": "532d8cf22154",
-    "2026/2600F/320": "a9fc3b4f3c65",
-    "2026/2600F/321": "d9049a3d7efe",
+    "2026/2600F/320": "f8120610d3f6",
+    "2026/2600F/321": "6a81fe68c80b",
     "2026/2600F/322": "3a21ef8152f1",
     "2026/2600F/323": "8a051f4c38bc",
     "2026/2600F/324": "6cc670e1a67c",
     "2026/2600F/33": "0e9a4569ef62",
     "2026/2600F/331": "e70fbf6766fb",
-    "2026/2600F/335": "1cb4c7d067c4",
+    "2026/2600F/335": "300009214a72",
     "2026/2600F/336": "b3bca16d9e87",
     "2026/2600F/338": "59a9ada12ce4",
     "2026/2600F/34": "a5e3c3ce47ae",
@@ -33956,7 +34341,7 @@
     "2026/2600F/351": "762655c7a038",
     "2026/2600F/352": "4170da3dc126",
     "2026/2600F/354": "0c3bf178e7e0",
-    "2026/2600F/357": "b1b9016849a4",
+    "2026/2600F/357": "73b8cbd83110",
     "2026/2600F/358": "4ca6564e834d",
     "2026/2600F/359": "45fd1bf3f6f1",
     "2026/2600F/36": "d667af413409",
@@ -33971,6 +34356,8 @@
     "2026/2600F/393": "9ee501cb5570",
     "2026/2600F/4": "0a76b42a0351",
     "2026/2600F/40": "0335bc965bba",
+    "2026/2600F/403": "b4e2df601e28",
+    "2026/2600F/404": "f4d5db405bc8",
     "2026/2600F/41": "a35b40d94a73",
     "2026/2600F/42": "cdf81f239729",
     "2026/2600F/43": "e4d06ce56c28",
@@ -34209,11 +34596,11 @@
     "2026/2800F/106": "71c86e08e2fb",
     "2026/2800F/12": "6dc046943ed0",
     "2026/2800F/121": "c15ba81cf4f6",
-    "2026/2800F/122": "4fafc6b28309",
+    "2026/2800F/122": "382ce84bbce8",
     "2026/2800F/125": "8a67efda4df4",
     "2026/2800F/127": "cbbe1be89b6c",
     "2026/2800F/13": "196e6cdd6143",
-    "2026/2800F/130": "d0daca9cdc81",
+    "2026/2800F/130": "5f0e5fb5b8ed",
     "2026/2800F/132": "3d2d9191ff62",
     "2026/2800F/133": "e5bf87a6e979",
     "2026/2800F/135": "7416cabde8d3",
@@ -34224,7 +34611,7 @@
     "2026/2800F/145": "e73704ecde89",
     "2026/2800F/147": "31dd63ff14a6",
     "2026/2800F/15": "1ee8ccbe47cb",
-    "2026/2800F/150": "245d3545cfb5",
+    "2026/2800F/150": "3d972de19f90",
     "2026/2800F/151": "897cc82ef07e",
     "2026/2800F/152": "57cae8b5edb0",
     "2026/2800F/154": "30eced974208",
@@ -34242,9 +34629,9 @@
     "2026/2800F/3": "07f2873871ca",
     "2026/2800F/30": "c95bd93f16ee",
     "2026/2800F/31": "ee6edb47e637",
-    "2026/2800F/39": "89ceb5789e8b",
+    "2026/2800F/39": "96cd9393f277",
     "2026/2800F/4": "9849da22cf49",
-    "2026/2800F/40": "e94c03fc9bde",
+    "2026/2800F/40": "3e78821c94fe",
     "2026/2800F/41": "5cc0989c9729",
     "2026/2800F/42": "e996fb8f2938",
     "2026/2800F/44": "54092a86a2ec",
@@ -34255,12 +34642,12 @@
     "2026/2800F/5": "eab7dfbaab89",
     "2026/2800F/50": "9bd31840442d",
     "2026/2800F/54": "ef66b81c5313",
-    "2026/2800F/58": "89174f01fd9b",
+    "2026/2800F/58": "595377fd610b",
     "2026/2800F/59": "d81404e09713",
     "2026/2800F/6": "e96d96b78266",
-    "2026/2800F/60": "2aa44f679104",
+    "2026/2800F/60": "b007735f68b4",
     "2026/2800F/61": "483a656476ec",
-    "2026/2800F/62": "f4995da1735b",
+    "2026/2800F/62": "16262991adc9",
     "2026/2800F/64": "8ef89184736b",
     "2026/2800F/65": "b7ddc18e64ac",
     "2026/2800F/7": "52e460ba8346",
@@ -34272,9 +34659,9 @@
     "2026/2800F/77": "e0e7ff27350e",
     "2026/2800F/78": "b8d92bc78a79",
     "2026/2800F/8": "736b00e4ac0b",
-    "2026/2800F/81": "ace8a86a98cd",
-    "2026/2800F/82": "c5c1ef678627",
-    "2026/2800F/85": "3d724126cf1a",
+    "2026/2800F/81": "53545f603f88",
+    "2026/2800F/82": "00baa179c7f3",
+    "2026/2800F/85": "d7f70f05c192",
     "2026/2800F/87": "91cbf67b89d9",
     "2026/2800F/88": "f7657fb44c6f",
     "2026/2800F/89": "ece1e5e232b6",
@@ -34283,8 +34670,8 @@
     "2026/2800F/92": "04f9c4a6283b",
     "2026/2800F/93": "bef5686f5993",
     "2026/2800F/94": "310e99aa3f64",
-    "2026/2800F/96": "00ffb5a6230b",
-    "2026/2800F/98": "33e7f7b1b329",
+    "2026/2800F/96": "1372ea328379",
+    "2026/2800F/98": "7f222cc5a41d",
     "2026/2800F/99": "e89dc6ae166a",
     "2026/2801F/1": "5024fa3310ee",
     "2026/2801F/10": "0adc2ce0b4bb",
@@ -34387,6 +34774,7 @@
     "2026/2801F/231": "3f4bb4d04e84",
     "2026/2801F/232": "c19e62bad418",
     "2026/2801F/233": "b7e19e096679",
+    "2026/2801F/234": "f16cf0b9a20d",
     "2026/2801F/239": "159c5b814d31",
     "2026/2801F/24": "8e634d3cb832",
     "2026/2801F/240": "1d298ba78d68",
@@ -34648,6 +35036,8 @@
     "2026/3000F/1025": "22e977e0c800",
     "2026/3000F/1029": "06dc54746584",
     "2026/3000F/103": "a9fa46e21820",
+    "2026/3000F/1032": "e9a8a0968493",
+    "2026/3000F/1039": "f37696c658fd",
     "2026/3000F/104": "46179ad80d26",
     "2026/3000F/1047": "23530da59458",
     "2026/3000F/1049": "cfca20bdc839",
@@ -34664,6 +35054,8 @@
     "2026/3000F/1079": "f4dfd48e8e7e",
     "2026/3000F/1087": "92f11156fc31",
     "2026/3000F/1094": "fc4bb5b2b43b",
+    "2026/3000F/1098": "c680d64b9e92",
+    "2026/3000F/1099": "c9332d9c6984",
     "2026/3000F/11": "a491873ea8de",
     "2026/3000F/1122": "89e77f9191e0",
     "2026/3000F/118": "9d6dd9ef81e2",
@@ -34702,11 +35094,14 @@
     "2026/3000F/1245": "9e8fae4cd7d7",
     "2026/3000F/1248": "bf19f90c9db3",
     "2026/3000F/125": "e84eccf022ab",
+    "2026/3000F/1250": "469e36a3377e",
     "2026/3000F/1253": "9eb59e1767d1",
     "2026/3000F/1254": "ac5a6cd6fe88",
+    "2026/3000F/1256": "1989635be4ff",
     "2026/3000F/126": "180c2d6240af",
     "2026/3000F/1262": "3a9062ed4a90",
     "2026/3000F/1265": "f0c7baf1d6e5",
+    "2026/3000F/1266": "a0e679164d02",
     "2026/3000F/1267": "67fe77b7bee9",
     "2026/3000F/1268": "8639f6021562",
     "2026/3000F/1279": "6f49cd1b376c",
@@ -34724,6 +35119,7 @@
     "2026/3000F/1325": "779e335f3725",
     "2026/3000F/1329": "03e3d3be5302",
     "2026/3000F/133": "26027fb3beda",
+    "2026/3000F/1330": "fab3a89a4090",
     "2026/3000F/1331": "92fe77f7cd0e",
     "2026/3000F/1332": "d14dae3578e2",
     "2026/3000F/1336": "b0f3e857aaa5",
@@ -34813,6 +35209,7 @@
     "2026/3000F/223": "892c88eddae3",
     "2026/3000F/224": "f01e3d2d7f35",
     "2026/3000F/227": "478172febb57",
+    "2026/3000F/229": "c0a68f5a546a",
     "2026/3000F/23": "057c3fade7d5",
     "2026/3000F/230": "819e61fd4b11",
     "2026/3000F/231": "210dbc0778c6",
@@ -34927,6 +35324,7 @@
     "2026/3000F/370": "7775fa71e677",
     "2026/3000F/371": "bd09cbd8b473",
     "2026/3000F/372": "9ece52c2a5f7",
+    "2026/3000F/373": "2e7c4686accd",
     "2026/3000F/374": "7dda57fe7d81",
     "2026/3000F/375": "65273b1eb4c3",
     "2026/3000F/376": "d5325ed672fd",
@@ -35226,6 +35624,7 @@
     "2026/3000F/795": "6dd848d64c61",
     "2026/3000F/796": "35e35f6bc548",
     "2026/3000F/797": "31ed7db21c68",
+    "2026/3000F/798": "607dc947b2c6",
     "2026/3000F/799": "8b3e571952d1",
     "2026/3000F/8": "cf9a7d4b90b2",
     "2026/3000F/80": "9b465482967c",
@@ -35259,6 +35658,7 @@
     "2026/3000F/835": "fbfc964d418d",
     "2026/3000F/836": "12ce2f256ac0",
     "2026/3000F/837": "ad1689a82902",
+    "2026/3000F/838": "ec9cf60b1886",
     "2026/3000F/84": "45c235fa7053",
     "2026/3000F/841": "debe5a1de44f",
     "2026/3000F/842": "8391041dfdba",
@@ -35321,6 +35721,7 @@
     "2026/3000F/935": "78858350c161",
     "2026/3000F/94": "d23be07a3343",
     "2026/3000F/941": "143cfd330579",
+    "2026/3000F/946": "ad7b2ad59881",
     "2026/3000F/949": "323c1d4cf6ce",
     "2026/3000F/95": "baf407710901",
     "2026/3000F/952": "f570e6b77109",
@@ -35401,9 +35802,9 @@
     "2026/3800F/14": "826ddc6d5d0f",
     "2026/3800F/15": "c360cc972475",
     "2026/3800F/18": "3982c5dbdc88",
-    "2026/3800F/2": "bd0d7378fa89",
+    "2026/3800F/2": "d4282c37b34b",
     "2026/3800F/20": "1cb0e877bd41",
-    "2026/3800F/22": "f7c0de0bbf9e",
+    "2026/3800F/22": "518b046927b5",
     "2026/3800F/23": "fc803765be24",
     "2026/3800F/24": "db9db1ddfdec",
     "2026/3800F/25": "00a3c1f1ebe6",
@@ -35429,17 +35830,17 @@
     "2026/3800F/49": "ecb6df473d37",
     "2026/3800F/5": "29ffd37f9a21",
     "2026/3800F/50": "869d8a81df89",
-    "2026/3800F/51": "eac311dbfa88",
-    "2026/3800F/52": "2e95917328cc",
+    "2026/3800F/51": "b5e72ddce7aa",
+    "2026/3800F/52": "5ba3e23c5d1b",
     "2026/3800F/54": "b3925419fead",
     "2026/3800F/55": "61596e64c328",
     "2026/3800F/56": "343e54d4ec38",
     "2026/3800F/57": "9210163147cd",
     "2026/3800F/58": "b11aa380e446",
     "2026/3800F/59": "38e92678d1b7",
-    "2026/3800F/6": "d4394f81ab52",
+    "2026/3800F/6": "a4e189ebb9be",
     "2026/3800F/60": "6340360b20dd",
-    "2026/3800F/61": "04b3cfe83ce2",
+    "2026/3800F/61": "9050c857fac9",
     "2026/3800F/62": "b81bb7c3f977",
     "2026/3800F/63": "fbeebd1a28e5",
     "2026/3800F/64": "f93a859a3635",
@@ -35559,9 +35960,9 @@
     "2026/3900F/50": "a5d0ce9e03f2",
     "2026/3900F/51": "0997aa93bd4e",
     "2026/3900F/52": "dcaeeaabfbd6",
-    "2026/3900F/53": "2b9cc48ba769",
+    "2026/3900F/53": "1d1ac59713b1",
     "2026/3900F/54": "1d6894257ebf",
-    "2026/3900F/55": "f852a14cbfac",
+    "2026/3900F/55": "b2168f207079",
     "2026/3900F/56": "0bed79553e7d",
     "2026/3900F/57": "a4f8293d5e3b",
     "2026/3900F/58": "f4cb2596f7f6",
@@ -35570,11 +35971,11 @@
     "2026/3900F/60": "d9e36c495c14",
     "2026/3900F/61": "296812c3614b",
     "2026/3900F/62": "d0647538cd3c",
-    "2026/3900F/63": "a1bac75838f8",
-    "2026/3900F/64": "08001f1b9b52",
+    "2026/3900F/63": "b054b5c4ebfb",
+    "2026/3900F/64": "1c5e086f94d0",
     "2026/3900F/65": "e2f783a847b4",
     "2026/3900F/66": "b5e42294f01a",
-    "2026/3900F/67": "ef58402a78ad",
+    "2026/3900F/67": "dd303535d075",
     "2026/3900F/68": "936d894f3de1",
     "2026/3900F/69": "11dbd8562af3",
     "2026/3900F/7": "1410a262c1be",
@@ -35595,9 +35996,9 @@
     "2026/3900F/84": "ddc12fc8dff2",
     "2026/3900F/85": "d0812ed86018",
     "2026/3900F/9": "622f89b9a577",
-    "2026/3900F/93": "852e9d784127",
-    "2026/3900F/95": "36dd90b37d27",
-    "2026/3900F/96": "0a755e4c2260",
+    "2026/3900F/93": "23702ede7114",
+    "2026/3900F/95": "0231e1d89410",
+    "2026/3900F/96": "21ee7d70ecb4",
     "2026/3900F/97": "a20050caa42b",
     "2026/3900F/98": "5ae0c91710be",
     "2026/3900F/99": "7d1026184f61",
@@ -35643,9 +36044,9 @@
     "2026/4000F/8": "44972184c7f6",
     "2026/4000F/9": "3e3e73e0e9b4"
    },
-   "registrosConferidosUmAUm": 10502,
+   "registrosConferidosUmAUm": 10624,
    "registrosPorTotais": 0,
-   "naoVerificadoCnpj": 5926,
+   "naoVerificadoCnpj": 6016,
    "motivosRegistros": {
     "2026/0241F/107": "CNPJ não publicado no site (a fonte traz número que começa com 000: pode ser CPF completado com zeros, que o site nunca publica) ou vazio na fonte — não verificado",
     "2026/0241F/108": "CNPJ não publicado no site (a fonte traz número que começa com 000: pode ser CPF completado com zeros, que o site nunca publica) ou vazio na fonte — não verificado",
@@ -35699,13 +36100,13 @@
     "2026/0245S/1201": "CNPJ não publicado no site (a fonte traz número que começa com 000: pode ser CPF completado com zeros, que o site nunca publica) ou vazio na fonte — não verificado"
    },
    "independencia": "reconsulta na mesma fonte (SIG-Transparência da Prefeitura) — confirma a leitura, não é fonte independente",
-   "coletaRunId": "50225998895",
-   "duracaoSeg": 11
+   "coletaRunId": "50444254692",
+   "duracaoSeg": 17
   },
   "camara": {
    "resultado": "nao_verificado",
-   "em": "2026-12-18T01:36:22",
-   "metodo": "Fiorilli da Câmara CG (folha 11/2026 reconsultada): só totais por gabinete — indicador à parte, não conta como conferido. Notas da verba (PDF/OCR) não conferidas: a fonte não publica dado estruturado",
+   "em": "2026-12-19T01:37:52",
+   "metodo": "Fiorilli da Câmara CG (folha 12/2026 reconsultada): só totais por gabinete — indicador à parte, não conta como conferido. Notas da verba (PDF/OCR) não conferidas: a fonte não publica dado estruturado",
    "fonteUrl": "http://45.225.6.93:8079/transparencia",
    "conferidos": 0,
    "nota": "comparação só por totais de gabinete (indicador à parte); folha pessoa a pessoa não comparada",
@@ -35718,15 +36119,15 @@
    "metodologia": "ICP 2.0",
    "indicadorTotais": {
     "unidade": "gabinete",
-    "mes": "11/2026",
+    "mes": "12/2026",
     "comparados": 0,
     "iguais": 0,
     "diferentes": 0,
     "exemplos": []
    },
    "independencia": "reconsulta na mesma fonte (Fiorilli da Câmara CG) — confirma a leitura, não é fonte independente",
-   "coletaRunId": "50225998895",
-   "duracaoSeg": 40
+   "coletaRunId": "50444254692",
+   "duracaoSeg": 36
   }
  }
 }
