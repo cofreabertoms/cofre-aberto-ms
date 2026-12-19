@@ -28,6 +28,19 @@ jobs:
         run: |
           [ -n "$ARTEFATO_CHAVE" ] || { echo "❌ sem ARTEFATO_CHAVE: nada é feito"; exit 1; }
           bash scripts/cofre_cpf.sh abrir
+          python3 - <<'PY'
+          import json
+          cofre = json.load(open("privado/cpf6/nomes/nomes.json", encoding="utf-8"))
+          cam = cofre.get("camara") or {}
+          equipes = cam.get("equipes") or {}
+          d = json.load(open("dados/camara_municipal.json", encoding="utf-8"))
+          print("cofre camara chaves:", sorted(cam), "equipes:", len(equipes), "servidoresNomes:", type(cam.get("servidoresNomes")).__name__)
+          for v in d.get("vereadores") or []:
+              eq = (v.get("gabinete") or {}).get("equipe") or []
+              cof = equipes.get(v.get("nome")) or []
+              pares = sum(1 for a, b in zip(cof, eq) if (a.get("cargo"), a.get("bruto")) == (b.get("cargo"), b.get("bruto")))
+              print(v.get("nome"), "atual", len(eq), "cofre", len(cof), "pares ordem/cargo/bruto", pares, "nomes cofre", sum(1 for a in cof if a.get("nome")))
+          PY
           python3 scripts/anonimizar_servidores.py
           python3 - <<'PY'
           import json, sys
