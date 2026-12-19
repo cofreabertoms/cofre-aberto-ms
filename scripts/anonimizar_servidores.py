@@ -685,7 +685,8 @@ def camara_cg(cofre):
                     mud = True
         sn = d.get("servidoresNomes")
         if sn is not None:
-            if (sn.get("lista") if isinstance(sn, dict) else sn):
+            lista_sn = sn.get("lista") if isinstance(sn, dict) else sn
+            if lista_sn and len(lista_sn) >= 100:  # folha parcial nunca apaga os nomes preservados
                 cofre.setdefault("camara", {})["servidoresNomes"] = sn
             d.pop("servidoresNomes")
             mud = True
