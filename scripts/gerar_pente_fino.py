@@ -18,13 +18,18 @@ POR_COD = {t["codigo"]: t for t in TRILHAS["trilhas"]}
 PUBLICAVEIS = [c for c in CASOS["casos"] if c.get("verificacaoDocumento") not in ("pendente", "problema-na-fonte")]
 PROBLEMAS = [c for c in CASOS["casos"] if c.get("verificacaoDocumento") == "problema-na-fonte"]
 
-CSS = """<style>.pf-caso{border:1px solid var(--border);border-left:3px solid #f5c842;border-radius:10px;padding:14px 16px;margin:10px 0;background:var(--surface)}.pf-caso h3{margin:0 0 6px}.pf-meta{color:var(--ink-soft);font-size:.88rem}.pf-tag{display:inline-block;border:1px solid var(--border);border-radius:999px;padding:2px 8px;margin:2px 4px 2px 0;font-size:.78rem}.pf-busca{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--ink);margin:12px 0}</style>"""
+CSS = """<style>.pf-caso{border:1px solid var(--border);border-left:3px solid #f5c842;border-radius:10px;padding:14px 16px;margin:10px 0;background:var(--surface)}.pf-caso h3{margin:0 0 6px}.pf-meta{color:var(--ink-soft);font-size:.88rem}.pf-tag{display:inline-block;border:1px solid var(--border);border-radius:999px;padding:2px 8px;margin:2px 4px 2px 0;font-size:.78rem}.pf-busca{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--ink);margin:12px 0}.pf-fontes{padding-left:20px}.pf-fontes li{margin:8px 0}.pf-fontes span{display:block;color:var(--ink-soft);font-size:.92rem}</style>"""
 
 def tags(c):
     return "".join(f"<span class='pf-tag'>{e(x)} · {e(POR_COD.get(x,{}).get('nome',''))}</span>" for x in c["trilhas"])
 
 def fontes(c):
-    return " · ".join(f"<a href='{e(u)}' target='_blank' rel='noopener'>fonte oficial</a>" for u in c["fontes"])
+    itens = []
+    for f in c["fontes"]:
+        nome = e(f["nome"])
+        titulo = f"<a href='{e(f['url'])}' target='_blank' rel='noopener'>{nome} ↗</a>" if f.get("url") else f"<b>{nome} — não verificado</b>"
+        itens.append(f"<li>{titulo}<span>{e(f.get('detalhe',''))}</span></li>")
+    return "<ul class='pf-fontes'>" + "".join(itens) + "</ul>"
 
 def selo(c):
     if c.get("verificacaoDocumento") == "problema-na-fonte":
@@ -62,7 +67,7 @@ def caso(c):
                         (e(c["cnpj"]), "CNPJ publicado"), (f"{data_br(c['inicio'])} a {data_br(c['fim'])}", "período dos empenhos")])
     corpo += f"<p><a href='/pente-fino/'>← Todos os casos</a> · <a href='/pente-fino/como-funciona/'>Como funciona</a></p><h2>{e(c['empresa'])} × {e(c['orgao'])}</h2><p>{tags(c)}</p>{selo(c)}"
     corpo += f"<h2>Por que é sinal de atenção</h2><p>{e(c['texto'])}</p>"
-    corpo += f"<h2>Prova e fontes oficiais</h2><p>{fontes(c)}</p>"
+    corpo += f"<h2>Prova e fontes oficiais</h2>{fontes(c)}"
     corpo += ("<p class='aviso'><b>Sinal de atenção não é acusação.</b> Se você representa a empresa ou o órgão, pode enviar explicação ou documento pelos "
               "<a href='/metodologia.html#correcoes'>canais de correção</a>; erro confirmado é corrigido com nota datada.</p>")
     return pagina(caso_url(c), f"{c['empresa']} × {c['orgao']}: sinal de atenção | Cofre Aberto MS",
