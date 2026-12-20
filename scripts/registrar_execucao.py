@@ -73,7 +73,7 @@ SCRIPT_BASES = {"coletar_contratos_governo": ["auditoria"], "coletar_licitacoes_
                 "coletar_contratos_cg": ["contratos-cg"], "coletar_verba_camara_cg": ["camara"], "coletar_presidencia": ["presidencia"],
                 "coletar_stf": ["stf"], "coletar_tse": ["eleicoes"], "coletar_votacoes": ["votacoes"],
                 "coletar_producao_legislativa": ["producao"], "coletar_receitas": ["arrecadacao"],
-                "camada_basica": ["camada-basica"]}
+                "camada_basica": ["camada-basica"], "coletar_prefeitura_cg_funcionarios": ["prefeitura"]}
 PASSO = re.compile(r"##\[group\]Run .*?scripts/(\w+)\.py")
 # linhas que são o eco do comando do script (não a saída dele)
 ECO = re.compile(r"\x1b\[36;1m|\[36;1m|echo \"|\|\| echo|^\s*#|^##\[group\]Run |^shell: ")

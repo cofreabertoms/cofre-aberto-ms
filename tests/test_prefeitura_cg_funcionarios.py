@@ -7,7 +7,9 @@ salário para o menor, sem CPF nem matrícula, soma e divergências fechando com
 conferência da prévia; página leve (lista no JSON separado, busca/paginação no
 navegador, padrão maior salário) com divergências, não verificado e LAI pronta
 visíveis; atalho no topo da página da Prefeitura, no HTML e no gerador; exceção
-de nome registrada no CLAUDE.md e na seção 3.0 do ICP, só para página/dados.
+de nome registrada no CLAUDE.md e na seção 3.0 do ICP, só para página/dados;
+coletor mensal do SIG (sanitização sem CPF/matrícula, competência mais recente,
+conferência um a um sem tolerância) ligado à coleta e à geração no workflow.
 Uso: python3 tests/test_prefeitura_cg_funcionarios.py
 """
 import json
@@ -49,6 +51,13 @@ ok(not re.search(r"\d{3}\.\d{3}\.\d{3}-\d{2}|\"(cpf|matricula|matrícula)\"", br
    "sem CPF nem matrícula nos dados")
 ok(len(d.get("naoVerificado") or []) >= 3 and "12.527/2011" in (d.get("laiPronta") or ""),
    "não verificado e LAI pronta guardados nos dados")
+conf = d.get("conferencia") or {}
+ok(conf.get("registros") == 32522 and conf.get("divergencias") == 0
+   and "um a um" in (conf.get("metodo") or ""), "conferência um a um gravada: 32.522, 0 divergências")
+ok(div.get("secretariasSemTitularAGP1") == ["Secretaria Municipal De Saude",
+   "Secretaria Munic De Assistencia Social E Cidadania"], "Saúde e Assistência sem titular AGP-1")
+ok(div.get("competenciasSemRegistros") == ["2026-12", "2026-11"],
+   "novembro e dezembro de 2026 sem registros, visível nos dados")
 
 pag = ROOT / "prefeitura-campo-grande" / "funcionarios" / "index.html"
 html = pag.read_text(encoding="utf-8")
@@ -61,8 +70,9 @@ ok("id='pf-q'" in html and "id='pf-lot'" in html and "POR=50" in html
    and "id='pf-ant'" in html and "id='pf-prox'" in html, "busca, filtro por secretaria e paginação")
 for trecho in ("32.522", "R$ 196.289.750,54", "sem CPF nem matrícula", "não verificada",
                "Problema na fonte", "Sinal de atenção", "LAI pronta",
-               "Saúde e Assistência Social não têm titular AGP-1",
-               "novembro e dezembro de 2026 retornam 0 registros"):
+               "Sem titular AGP-1 na folha de 10/2026: Secretaria Municipal De Saude",
+               "12/2026, 11/2026 retornam 0 registros",
+               "Conferência um a um:</b> 32.522 registros relidos"):
     ok(trecho in html, f"visível na página: {trecho}")
 
 atalho = ("<a class='btn prim' href='/prefeitura-campo-grande/funcionarios/'>"
@@ -84,6 +94,48 @@ ok("ABA_PREFEITURA_CG_FUNCIONARIOS" in teste_nomes
    and "prefeitura-campo-grande/funcionarios/index" in teste_nomes
    and "dados/prefeitura_cg_funcionarios" in teste_nomes,
    "teste de nomes libera só esta página e estes dados")
+
+# coletor mensal: sanitização, competência e conferência sem rede (fonte simulada)
+import importlib.util
+from datetime import date
+spec = importlib.util.spec_from_file_location(
+    "coletor_pf", ROOT / "scripts" / "coletar_prefeitura_cg_funcionarios.py")
+coletor = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(coletor)
+falsas = [
+    {"situacao": "ATIVO", "nomefun": "MARIA EXEMPLO", "tipo_nome_cargo": "(C) PROFESSOR-EE1/A",
+     "tipo_nome_funcao": None, "nome_secretaria": "SECRETARIA MUNICIPAL DE EDUCACAO",
+     "vencimentos_bruto": "5000.00", "matricula": "123456", "cpf": "000.000.000-00", "vinculo": "1"},
+    {"situacao": "ATIVO", "nomefun": "JOAO EXEMPLO", "tipo_nome_cargo": "",
+     "tipo_nome_funcao": "(F) DIRETOR-PRESIDENTE-AGP-1", "nome_secretaria": "FUNDACAO EXEMPLO",
+     "vencimentos_bruto": "-10.50", "matricula": "654321", "cpf": "111.111.111-11", "vinculo": "2"},
+    {"situacao": "INATIVO", "nomefun": "FORA EXEMPLO", "tipo_nome_cargo": "X",
+     "tipo_nome_funcao": None, "nome_secretaria": "Y", "vencimentos_bruto": "1.00"},
+]
+limpos = coletor.sanitizar(falsas)
+ok(limpos == [["Maria Exemplo", "PROFESSOR-EE1/A", "", "Secretaria Municipal De Educacao", 5000.0],
+              ["Joao Exemplo", "", "DIRETOR-PRESIDENTE-AGP-1", "Fundacao Exemplo", -10.5]],
+   "coletor descarta CPF/matrícula/vínculo e prefixos (C)/(F), só ativos, maior salário primeiro")
+ok(coletor.conferir(limpos, list(reversed(limpos)))["divergencias"] == 0,
+   "conferência um a um aceita a mesma folha em outra ordem")
+alterado = [list(x) for x in limpos]
+alterado[0][4] = 5000.01
+ok(coletor.conferir(limpos, alterado)["divergencias"] == 2,
+   "conferência um a um sem tolerância: 1 centavo divergente conta")
+ok(coletor.competencias(date(2026, 12, 19), 4) == [(2026, 12), (2026, 11), (2026, 10), (2026, 9)]
+   and coletor.competencias(date(2027, 1, 15), 3) == [(2027, 1), (2026, 12), (2026, 11)],
+   "competências mensais para trás, sem a 13 (décimo terceiro)")
+wf = (ROOT / ".github" / "workflows" / "atualizar.yml").read_text(encoding="utf-8")
+ok("scripts/coletar_prefeitura_cg_funcionarios.py" in wf
+   and "'dados/prefeitura_cg_funcionarios.json'" in wf
+   and "scripts/gerar_prefeitura_cg_funcionarios.py" in wf,
+   "coletor e gerador ligados à atualização (artefato cifrado, nunca texto aberto)")
+ok("coletar_prefeitura_cg_funcionarios" in
+   (ROOT / "scripts" / "registrar_execucao.py").read_text(encoding="utf-8"),
+   "falha do coletor registrada no ICP na base prefeitura")
+ok("tests/test_prefeitura_cg_funcionarios.py" in
+   (ROOT / ".github" / "workflows" / "testar-site.yml").read_text(encoding="utf-8"),
+   "teste roda no workflow do site")
 
 print("\n" + ("❌ " + str(len(falhas)) + " falha(s)" if falhas
               else "✅ funcionários da Prefeitura CG OK"))

@@ -559,6 +559,12 @@ jobs:
       - name: Coletar servidores da ALEMS
         run: python3 scripts/coletar_servidores_alems.py || echo "⚠️ servidores da ALEMS não atualizados — arquivo anterior mantido"
 
+      # Folha mensal da Prefeitura CG (SIG-Transparência, exceção aprovada em 19/12/2026): competência
+      # mais recente com ativos, conferência um a um na mesma execução; divergência mantém o anterior.
+      - name: Coletar folha dos funcionários da Prefeitura de Campo Grande (SIG, mensal)
+        timeout-minutes: 10
+        run: python3 scripts/coletar_prefeitura_cg_funcionarios.py || echo "⚠️ folha da Prefeitura CG não atualizada — arquivo anterior mantido"
+
       - name: Supersalários — checagem automática da folha completa (todos os contracheques; para se achar CPF)
         id: folha_lgpd
         run: python3 scripts/verificacao/checagem_automatica.py
@@ -569,7 +575,7 @@ jobs:
       - name: Cifrar o artefato dados-emendas-alems (ARTEFATO_CHAVE; nome de servidor e dado de pessoa física nunca em texto aberto — 16/12/2026)
         env:
           ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
-        run: python3 scripts/artefato_dados.py empacotar dados-emendas-alems 'dados/emendas_municipios.json' 'dados/alems_servidores.json' 'dados/supersalarios.json' 'dados/verificacao/'
+        run: python3 scripts/artefato_dados.py empacotar dados-emendas-alems 'dados/emendas_municipios.json' 'dados/alems_servidores.json' 'dados/prefeitura_cg_funcionarios.json' 'dados/supersalarios.json' 'dados/verificacao/'
 
       - name: Upload artifact cifrado — emendas e ALEMS
         uses: actions/upload-artifact@v4
@@ -1089,6 +1095,7 @@ jobs:
           python3 scripts/gerar_pagina_diario.py || echo "⚠️ gerar_pagina_diario.py falhou — páginas anteriores mantidas"
           python3 scripts/gerar_pagina_emendas_interior.py || echo "⚠️ gerar_pagina_emendas_interior.py falhou — página anterior mantida"
           python3 scripts/gerar_paginas_temas.py || echo "⚠️ gerar_paginas_temas.py falhou — páginas anteriores mantidas"
+          python3 scripts/gerar_prefeitura_cg_funcionarios.py || echo "⚠️ gerar_prefeitura_cg_funcionarios.py falhou — página anterior mantida"
           python3 scripts/gerar_pente_fino.py || echo "⚠️ gerar_pente_fino.py falhou — páginas anteriores mantidas"
       - name: Metodologia — tabela de mudanças de regra do ICP (a partir de ICP_DOCUMENTACAO.md, seção 3.0)
         run: python3 scripts/gerar_mudancas_metodologia.py || echo "⚠️ tabela de mudanças de regra não atualizada"
