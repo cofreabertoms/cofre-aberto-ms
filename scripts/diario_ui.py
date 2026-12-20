@@ -64,9 +64,11 @@ def valor_html(a, brl):
 
 def abas_html(atos):
     c = contagens(atos)
+    # Aba inicial útil (19/12/2026): sem sinal, abre em Todos, nunca em tabela vazia.
+    inicial = "sinais" if c["sinais"] else "todos"
     botoes = "".join(
-        f"<button type='button' class='diario-aba{' ativa' if chave == 'sinais' else ''}' "
-        f"data-aba='{chave}' aria-pressed='{'true' if chave == 'sinais' else 'false'}'>"
+        f"<button type='button' class='diario-aba{' ativa' if chave == inicial else ''}' "
+        f"data-aba='{chave}' aria-pressed='{'true' if chave == inicial else 'false'}'>"
         f"{rotulo} ({c[chave]})</button>"
         for chave, rotulo in [("sinais", "Sinais de atenção"), ("com-valor", "Com valor"),
                               ("pessoal", "Pessoal"), ("todos", "Todos")])
@@ -78,12 +80,16 @@ ESTILO = """
 .diario-abas{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
 .diario-aba{padding:9px 14px;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--ink);cursor:pointer;font:inherit}
 .diario-aba.ativa{background:var(--accent,#f4c841);color:#111;border-color:transparent;font-weight:700}
-.diario-rolagem{overflow-x:auto;overflow-y:hidden;height:18px}
+.diario-rolagem{display:none;overflow-x:auto;overflow-y:hidden;height:18px}
 .diario-rolagem>div{height:1px}
-.diario-tabela-wrap{overflow-x:auto}
-table.diario-tabela{min-width:980px;width:100%;table-layout:fixed;border-collapse:collapse}
+.diario-tabela-wrap{overflow-x:auto;scrollbar-width:none}
+.diario-tabela-wrap::-webkit-scrollbar{display:none}
+table.diario-tabela{min-width:0;width:100%;table-layout:fixed;border-collapse:collapse}
 table.diario-tabela th{position:sticky;top:0;z-index:2;background:var(--surface)}
+table.diario-tabela th{white-space:nowrap;font-size:.82em}
 table.diario-tabela td{overflow-wrap:anywhere;vertical-align:top}
+table.diario-tabela td:first-child{white-space:nowrap}
+table.diario-tabela td:first-child small{white-space:normal}
 table.diario-tabela td.valor{text-align:right;white-space:nowrap}
 table.diario-tabela td.valor small{white-space:normal}
 table.diario-tabela tr.com-sinal td:first-child{box-shadow:inset 5px 0 0 #d97706}
@@ -108,8 +114,8 @@ SCRIPT = """
 <script>
 document.querySelectorAll('.diario-wrap').forEach(function(wrap){
  var topo=wrap.querySelector('.diario-rolagem-topo'), baixo=wrap.querySelector('.diario-tabela-wrap'), rodape=wrap.querySelector('.diario-rolagem-baixo');
- var tabela=wrap.querySelector('table.diario-tabela'), aba='sinais';
- function largura(){topo.firstElementChild.style.width=tabela.scrollWidth+'px';rodape.firstElementChild.style.width=tabela.scrollWidth+'px';}
+ var tabela=wrap.querySelector('table.diario-tabela'), aba=(wrap.querySelector('.diario-aba.ativa')||{}).dataset.aba||'todos';
+ function largura(){var precisa=tabela.scrollWidth>baixo.clientWidth+1;topo.style.display=precisa?'block':'none';rodape.style.display=precisa?'block':'none';topo.firstElementChild.style.width=tabela.scrollWidth+'px';rodape.firstElementChild.style.width=tabela.scrollWidth+'px';}
  var sincronizando=false;
  [topo,baixo,rodape].forEach(function(origem){
   origem.addEventListener('scroll',function(){
@@ -141,8 +147,9 @@ document.querySelectorAll('.diario-wrap').forEach(function(wrap){
 """
 
 
-def tabela_html(cabecalhos, linhas, larguras=(110, 130, 430, 150, 150, 120)):
-    cols = "".join(f"<col style='width:{w}px'>" for w in larguras)
+def tabela_html(cabecalhos, linhas, larguras=(135, 120, 370, 145, 140, 110)):
+    total = sum(larguras) or 1
+    cols = "".join(f"<col style='width:{100*w/total:.2f}%'>" for w in larguras)
     ths = "".join(f"<th>{e(c)}</th>" for c in cabecalhos)
     return ("<div class='diario-rolagem diario-rolagem-topo' aria-hidden='true'><div></div></div>"
             "<div class='diario-tabela-wrap'><table class='diario-tabela'>"
