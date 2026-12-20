@@ -430,7 +430,8 @@ def tema_prefeitura():
         return None
     ano = p.get("ano", ANO)
     secs = sorted((p.get("porSecretaria") or {}).items(), key=lambda kv: -kv[1])[:12]
-    corpo = kpis([(compacto(p["totalDespesas"]), f"pagos pela Prefeitura em {ano}"), (milhar(p.get("totalNotasFiscais") or 0), "empenhos com fornecedor"),
+    # atalho no topo para a folha nome a nome (aprovado pelo dono em 19/12/2026)
+    corpo = "<p class='acoes' style='margin:0 0 18px'><a class='btn prim' href='/prefeitura-campo-grande/funcionarios/'>Funcionários da Prefeitura: nome, cargo e salário</a></p>" + kpis([(compacto(p["totalDespesas"]), f"pagos pela Prefeitura em {ano}"), (milhar(p.get("totalNotasFiscais") or 0), "empenhos com fornecedor"),
                   (milhar(len(pc.get("contratos") or [])), "contratos no portal"), (milhar(len(pc.get("licitacoes") or [])), "licitações")])
     ult = p.get("ultimoEmpenho")
     corpo += (f"<p>A Prefeitura de Campo Grande pagou <strong>{brl(p['totalDespesas'])}</strong> em {ano}, segundo o SIG-Transparência do município."

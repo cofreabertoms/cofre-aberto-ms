@@ -18,6 +18,12 @@ Como funciona, sem rede e sem segredo:
 - Exceção estrutura Câmara CG: a página do órgão e dados/camara_municipal.json publicam nome, cargo e salário
   dos 71 funcionários fora dos gabinetes identificáveis pelo cargo (aprovado pelo dono em 19/12/2026), sem
   CPF/matrícula; os 120 em cargos mistos ficam só com total por cargo, pessoa não verificada.
+- Exceção funcionários da Prefeitura CG: só a página /prefeitura-campo-grande/funcionarios/ e os dados dela
+  (dados/prefeitura_cg_funcionarios.json) publicam nome, cargo, secretaria e salário dos 32.522 registros ativos
+  de 10/2026 (aprovado pelo dono em 19/12/2026), sem CPF nem matrícula. Como no gabinete/estrutura da Câmara CG,
+  os nomes não entram na lista protegida global: nome comum de funcionário da Prefeitura pode coincidir com pessoa
+  em outro papel público já publicado (ato de nomeação no diário, fornecedor com CNPJ) e isso não é publicação
+  da folha da Prefeitura. A exceção é só de arquivo: página e dados dela.
 - Exceção DIOGRANDE: dados/diogrande.json e a página do Diário Oficial publicam nome+cargo de
   nomeação/exoneração do ato oficial (aprovado pelo dono em 17/12/2026), sem CPF/matrícula.
 - Única exceção por arquivo: a aba Supersalários e os dados dela (ABA_SUPERSALARIOS) publicam o nome de todos os
@@ -53,6 +59,9 @@ MEI = re.compile(r"\b\d{2}\.\d{3}\.\d{3}(?:/\d{4}-\d{2})?\s+[^|,;\n\"]+")
 DIRIGENTE = {"PRESIDENTE", "DIRETOR PRESIDENTE", "DIRETORA PRESIDENTE", "SECRETARIO", "SECRETARIA", "PREFEITO", "PREFEITA",
              "GOVERNADOR", "DEPUTADO", "DEPUTADA", "VEREADOR", "VEREADORA", "SENADOR", "SENADORA"}
 ABA_DIOGRANDE = re.compile(r"^(dados/diogrande\.json|diario-oficial-campo-grande/index\.html)$")
+# 19/12/2026: funcionários da Prefeitura CG — exceção só para esta página e estes dados
+ABA_PREFEITURA_CG_FUNCIONARIOS = re.compile(
+    r"^(dados/prefeitura_cg_funcionarios\.json|prefeitura-campo-grande/funcionarios/index\.html)$")
 ABA_SUPERSALARIOS = re.compile(r"^(dados/supersalarios\.json|dados/painel/supersalarios(_ranking)?\.json|"
                                r"dados/csv/supersalarios_[a-z_]+\.csv|dados/verificacao/(conferencia_supersalarios\.(json|csv)|"
                                r"alertas_\d{4}-\d{2}\.csv|checagem_[\w-]+\.json)|supersalarios-ms/index\.html)$")
@@ -199,6 +208,14 @@ def checagens_estruturais():
     for f in (DADOS / "governo_ms.json", DADOS / "painel" / "governo_ms.json"):
         if any(x.get("nome") or x.get("cpf") for x in (_j(f).get("diarias") or {}).get("maiores") or []):
             out.append(f"{f.relative_to(ROOT)}: diárias do Governo com nome ou CPF mascarado")
+    # funcionários da Prefeitura CG: itens são [nome, cargo, função, lotação, bruto], sem CPF nem matrícula
+    pf = _j(DADOS / "prefeitura_cg_funcionarios.json")
+    if any(not isinstance(x, list) or len(x) != 5 for x in pf.get("itens") or []):
+        out.append("dados/prefeitura_cg_funcionarios.json: item fora do formato [nome, cargo, função, lotação, bruto]")
+    bruto_pf = (DADOS / "prefeitura_cg_funcionarios.json").read_text(encoding="utf-8") \
+        if (DADOS / "prefeitura_cg_funcionarios.json").exists() else ""
+    if re.search(r'\d{3}\.\d{3}\.\d{3}-\d{2}|"(cpf|matricula|matrícula)"', bruto_pf, re.I):
+        out.append("dados/prefeitura_cg_funcionarios.json: CPF ou matrícula no arquivo")
     cpf = re.compile(r"\d{3}\.\d{3}\.\d{3}-\d{2}|\*{3}\.\d{3}\.\d{3}-\*{2}|\"cpf\"", re.I)
     for f in (DADOS / "supersalarios.json", DADOS / "painel" / "supersalarios.json", DADOS / "painel" / "supersalarios_ranking.json"):
         if f.exists() and cpf.search(f.read_text(encoding="utf-8")):
@@ -308,6 +325,8 @@ def main():
             continue  # gabinete Câmara CG: nome+cargo+salário na página e no detalhe do painel (19/12/2026)
         if ABA_DIOGRANDE.match(str(f)):
             continue  # DIOGRANDE: nome+cargo de nomeação/exoneração (aprovado pelo dono em 17/12/2026)
+        if ABA_PREFEITURA_CG_FUNCIONARIOS.match(str(f)):
+            continue  # funcionários da Prefeitura CG: nome+cargo+secretaria+salário só aqui (19/12/2026)
         if ABA_SUPERSALARIOS.match(str(f)):
             continue  # aba Supersalários e dados dela: nome de todos os servidores (aprovado pelo dono em 16/12/2026)
         try:
