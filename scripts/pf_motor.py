@@ -184,6 +184,106 @@ class Sinais:
                             "pontos": round(PESO[trilha] * forca * FATOR, 1), "texto": texto, "prova": prova, "fontes": fontes})
 
 
+FOLHA_RE = re.compile(r"FOLHA|DECIMO TERCEIRO|13.? SALARIO|SALARI|PREVID|\bINSS\b|\bPASEP\b|SUBSIDIO", re.I)
+
+
+def _porte(pop):
+    return None if not pop else 0 if pop < 10000 else 1 if pop < 20000 else 2 if pop < 50000 else 3 if pop < 100000 else 4
+
+
+def exe04_avaliar(pg, hoje, populacao=None):
+    """EXE-04: concentração de dezembro (e do trimestre final em ano de fim de mandato municipal)
+    contra pares do mesmo ente e porte. Folha/13º/previdência fora da conta. Só ano fechado
+    (a partir de 10/01 do ano seguinte); sem 10+ meses ou sem 8+ pares, fica não verificado.
+    Retorna (sinais, resumo) — sinal: dict com ente/slug/cidade/portal/razao/medianaPares/forca/texto/prova."""
+    ano = hoje.year - 1 if hoje >= date(hoje.year, 1, 10) else hoje.year - 2
+    por_mes, excluidos = defaultdict(lambda: defaultdict(float)), 0
+    for p in pg:
+        dt = _d(p.get("data"))
+        if not dt or dt.year != ano:
+            continue
+        if FOLHA_RE.search(norm(f"{p.get('descricao') or ''} {p.get('fornecedor') or ''}")):
+            excluidos += 1
+            continue
+        por_mes[(p["ente"], p["slug"], p["cidade"], p.get("portal") or "")][dt.month] += p.get("empenhado") or p.get("pago") or 0
+    def razoes(meses_base, meses_alvo):
+        out = {}
+        for k, m in por_mes.items():
+            media = sum(m.get(i, 0) for i in meses_base) / len(meses_base)
+            if len(m) >= 10 and media > 0:
+                out[k] = (sum(m.get(i, 0) for i in meses_alvo) / len(meses_alvo)) / media
+        return out
+    sinais, resumo = [], {"ano": ano, "orgaosAvaliados": 0, "folhaExcluida": excluidos}
+    periodos = [("dezembro", list(range(1, 12)), [12])]
+    if ano % 4 == 0:  # 2024, 2028...: fim do mandato municipal
+        periodos.append(("trimestre final do mandato", list(range(1, 10)), [10, 11, 12]))
+    for rotulo, base_meses, alvo_meses in periodos:
+        rz = razoes(base_meses, alvo_meses)
+        if rotulo == "dezembro":
+            resumo["orgaosAvaliados"] = len(rz)
+        grupos = defaultdict(list)
+        for (ente, slug, cidade, portal), r in rz.items():
+            grupos[(ente, _porte((populacao or {}).get(norm(cidade))))].append(r)
+            grupos[(ente, None)].append(r)
+        for (ente, slug, cidade, portal), r in sorted(rz.items()):
+            porte = _porte((populacao or {}).get(norm(cidade)))
+            pares = grupos[(ente, porte)] if porte is not None and len(grupos[(ente, porte)]) >= 8 else grupos[(ente, None)]
+            if len(pares) < 8:
+                continue  # pares insuficientes: não verificado, sem sinal
+            med = statistics.median(pares)
+            if r >= max(2.0, 2 * med):
+                orgao = f"{'Prefeitura' if ente == 'prefeitura' else 'Câmara'} de {cidade}"
+                sinais.append({"ente": ente, "slug": slug, "cidade": cidade, "portal": portal, "orgao": orgao,
+                               "razao": round(r, 2), "medianaPares": round(med, 2), "pares": len(pares),
+                               "forca": 1.0 if r >= 3 * max(med, 1) else 0.6,
+                               "valorPeriodo": round(sum(por_mes[(ente, slug, cidade, portal)].get(i, 0) for i in alvo_meses), 2),
+                               "texto": f"O {rotulo} de {ano} concentrou {r:.1f} vezes a média mensal dos meses anteriores "
+                                        f"(mediana dos pares do mesmo porte: {med:.1f}; folha e 13º fora da conta) — "
+                                        "convênio recebido no fim do ano é explicação possível",
+                               "prova": {"ano": ano, "periodo": rotulo, "razao": round(r, 2),
+                                         "medianaPares": round(med, 2), "paresComparados": len(pares)}})
+    return sinais, resumo
+
+
+def cot02_avaliar(notas, limites):
+    """COT-02: soma mensal e acumulada no ano por parlamentar contra o limite oficial da casa
+    (config/pente_fino_limites_cota.json). Limite não verificado = nenhum sinal, só o motivo.
+    Mês acima do limite com acumulado dentro do teto do ano NÃO é sinal (saldo acumula no
+    exercício nas casas); sinal só quando o acumulado passa de limite × meses decorridos.
+    Retorna (sinais, resumo)."""
+    por_mes = defaultdict(lambda: {"total": 0.0, "notas": 0, "url": ""})
+    for n in notas:
+        mes = str(n.get("data") or "")[:7]
+        if len(mes) != 7 or not isinstance(n.get("valor"), (int, float)):
+            continue
+        a = por_mes[(n["casa"], n["parlamentar"], mes)]
+        a["total"] += n["valor"]; a["notas"] += 1; a["url"] = a["url"] or n.get("url") or ""
+    sinais, resumo = [], {"semLimiteVerificado": {}, "mesAcimaAcumuladoDentro": 0, "avaliados": 0}
+    acumulado = defaultdict(float)
+    for (casa, parl, mes), a in sorted(por_mes.items()):
+        cfg = (limites.get("casas") or {}).get(casa) or {}
+        limite = cfg.get("limiteMensal")
+        if not isinstance(limite, (int, float)) or limite <= 0:
+            resumo["semLimiteVerificado"][casa] = resumo["semLimiteVerificado"].get(casa, 0) + 1
+            continue
+        resumo["avaliados"] += 1
+        ano, m = int(mes[:4]), int(mes[5:7])
+        acumulado[(casa, parl, ano)] += a["total"]
+        teto_acumulado = limite * m
+        if acumulado[(casa, parl, ano)] > teto_acumulado:
+            sinais.append({"casa": casa, "parlamentar": parl, "mes": mes, "url": a["url"], "forca": 0.8,
+                           "texto": f"Acumulado de {ano} até {mes} de {brl(acumulado[(casa, parl, ano)])} acima do teto acumulado "
+                                    f"da casa ({brl(limite)}/mês × {m} meses = {brl(teto_acumulado)}; ato: {cfg.get('ato') or 'não verificado'}) — "
+                                    "conferir ressarcimento de meses anteriores lançado no mês",
+                           "prova": {"mes": mes, "somaMes": round(a["total"], 2), "notasMes": a["notas"],
+                                     "acumuladoAno": round(acumulado[(casa, parl, ano)], 2),
+                                     "limiteMensal": limite, "tetoAcumulado": round(teto_acumulado, 2),
+                                     "ato": cfg.get("ato"), "fonteLimite": cfg.get("fonte")}})
+        elif a["total"] > limite:
+            resumo["mesAcimaAcumuladoDentro"] += 1
+    return sinais, resumo
+
+
 def rodar(rec, tse_dir=None, sancoes_dir=None):
     pg = pagamentos()
     por_forn = defaultdict(lambda: {"pago": 0.0, "n": 0, "datas": [], "itens": []})
@@ -440,32 +540,22 @@ def rodar(rec, tse_dir=None, sancoes_dir=None):
                       [{"nome": f"PNCP — contratos de {orgao}", "url": cs[0].get("link")}])
                 stats["PRE-03"] += 1
 
-    # EXE-04 concentração no fim do ano: só roda com o ano fechado (dezembro completo no portal, a partir de 10/01).
-    # Último ano de mandato (2028) e troca de gestão entram com o mesmo cálculo no trimestre final do mandato.
-    ano_fechado = HOJE.year - 1 if HOJE >= date(HOJE.year, 1, 10) else HOJE.year - 2
-    por_mes = defaultdict(lambda: defaultdict(float))
-    for p in pg:
-        dt = _d(p["data"])
-        if dt and dt.year == ano_fechado:
-            por_mes[(p["ente"], p["slug"], p["cidade"], p["portal"])][dt.month] += p["empenhado"] or p["pago"]
-    razoes = {}
-    for k, m in por_mes.items():
-        media = sum(m.get(i, 0) for i in range(1, 12)) / 11
-        if len(m) >= 10 and media > 0:
-            razoes[k] = m.get(12, 0) / media
-    med_pares = statistics.median(razoes.values()) if razoes else 0
-    for (ente, slug, cidade, portal), r in razoes.items():
-        if r >= max(2.0, 2 * med_pares):
-            orgao = f"{'Prefeitura' if ente == 'prefeitura' else 'Câmara'} de {cidade}"
-            S.add(f"orgao|{ente}|{slug}", {"tipo": "órgão", "ente": ente, "slug": slug, "cidade": cidade, "orgao": orgao,
-                                           "pago": round(por_mes[(ente, slug, cidade, portal)].get(12, 0), 2), "portal": portal},
-                  "EXE-04", 1.0 if r >= 3 * max(med_pares, 1) else 0.6,
-                  f"Dezembro de {ano_fechado} concentrou {r:.1f} vezes a média mensal de janeiro a novembro (mediana dos órgãos: {med_pares:.1f})",
-                  {"razaoDezembro": round(r, 2), "medianaOrgaos": round(med_pares, 2), "ano": ano_fechado},
-                  [fonte_portal(orgao, portal)])
-            stats["EXE-04"] += 1
-    if not razoes:
-        stats["EXE-04 (sem ano fechado nas bases)"] = 0
+    # EXE-04 concentração no fim do ano/mandato (função pura exe04_avaliar; pares do mesmo porte)
+    pop_exe = {}
+    try:
+        for m in (json.loads((DADOS / "camaras_limites.json").read_text(encoding="utf-8")).get("camaras") or []):
+            if isinstance(m, dict):
+                pop_exe[norm(m.get("cidade"))] = (m.get("populacao") or {}).get("censo2022") or 0
+    except (OSError, ValueError):
+        pass
+    exe_sinais, exe_resumo = exe04_avaliar(pg, HOJE, pop_exe)
+    stats[f"EXE-04 orgaosAvaliados{exe_resumo['ano']}"] = exe_resumo["orgaosAvaliados"]
+    for x in exe_sinais:
+        S.add(f"orgao|{x['ente']}|{x['slug']}",
+              {"tipo": "órgão", "ente": x["ente"], "slug": x["slug"], "cidade": x["cidade"], "orgao": x["orgao"],
+               "pago": x["valorPeriodo"], "portal": x["portal"]},
+              "EXE-04", x["forca"], x["texto"], x["prova"], [fonte_portal(x["orgao"], x["portal"])])
+        stats["EXE-04"] += 1
 
     # CAM-02 diárias de vereador fora do padrão (pares do mesmo porte)
     pop = {}
@@ -818,6 +908,24 @@ def rodar_cota(S, stats, rec):
     notas = notas_cota()
     if not notas:
         return
+    # COT-02: limite oficial por casa em config/pente_fino_limites_cota.json; sem limite
+    # conferido na fonte oficial, nenhum sinal (não verificado com motivo no resumo).
+    try:
+        limites = json.loads((ROOT / "config" / "pente_fino_limites_cota.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        limites = {}
+    cot_sinais, cot_resumo = cot02_avaliar(notas, limites)
+    for casa, n in cot_resumo["semLimiteVerificado"].items():
+        stats[f"COT-02 sem limite verificado: {casa}"] = n
+    stats["COT-02 mesAcimaAcumuladoDentro"] = cot_resumo["mesAcimaAcumuladoDentro"]
+    for x in cot_sinais:
+        S.add(f"parl|{x['casa']}|{x['parlamentar']}",
+              {"tipo": "parlamentar", "ente": "casa", "slug": norm(x["casa"]).lower().replace(" ", "-")[:40],
+               "cidade": "", "orgao": x["casa"], "vereador": x["parlamentar"], "pago": 0.0, "empenhos": None,
+               "portal": x["url"]},
+              "COT-02", x["forca"], x["texto"], x["prova"],
+              [{"nome": f"{x['casa']} — notas e limite", "url": x["prova"].get("fonteLimite") or x["url"]}])
+        stats["COT-02"] += 1
     info = {}
     for n in notas:
         c = re.sub(r"\D", "", n["doc"] or "")

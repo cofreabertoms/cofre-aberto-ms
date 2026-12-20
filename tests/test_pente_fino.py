@@ -185,6 +185,37 @@ check(_trilhas2.count("LIC-04") == 2, f"LIC-04 rodízio 2x2 no mesmo grupo ({_tr
 check(not any("99990000" in s["texto"] for c in _S2.casos.values() for s in c["sinais"]),
       "LIC-03 não expõe telefone/endereço no texto do sinal")
 
+# EXE-04: dezembro concentrado contra pares, folha fora, sem ano fechado não sinaliza
+from datetime import date as _date
+_pg = []
+for _i in range(10):
+    for _m in range(1, 13):
+        _pg.append({"ente": "prefeitura", "slug": f"c{_i}", "cidade": f"Cidade {_i}", "portal": "",
+                    "data": f"2026-{_m:02d}-10", "empenhado": 3000 if (_i == 0 and _m == 12) else 1000,
+                    "pago": 0, "descricao": "material", "fornecedor": "EMPRESA"})
+    _pg.append({"ente": "prefeitura", "slug": f"c{_i}", "cidade": f"Cidade {_i}", "portal": "",
+                "data": "2026-12-20", "empenhado": 50000, "pago": 0,
+                "descricao": "folha de pagamento 13o salario", "fornecedor": "FOLHA"})
+_sin, _res = pf_motor.exe04_avaliar(_pg, _date(2027, 1, 15), {})
+check(len(_sin) == 1 and _sin[0]["slug"] == "c0" and _res["folhaExcluida"] == 10,
+      f"EXE-04 só a cidade concentrada, folha excluída ({_sin}, {_res})")
+_sin2, _res2 = pf_motor.exe04_avaliar(_pg, _date(2026, 12, 19), {})
+check(not _sin2 and _res2["ano"] == 2025, "EXE-04 não roda antes do ano fechar (dezembro incompleto)")
+
+# COT-02: sem limite verificado nenhum sinal; mês acima com acumulado dentro não é sinal
+_notas = [{"casa": "Casa X", "parlamentar": "Parl A", "data": f"2026-{_m:02d}-05", "valor": v, "url": ""}
+          for _m, v in ((1, 100), (2, 100), (3, 500))]
+_sin3, _res3 = pf_motor.cot02_avaliar(_notas, {"casas": {"Casa X": {"limiteMensal": None}}})
+check(not _sin3 and _res3["semLimiteVerificado"]["Casa X"] == 3, "COT-02 sem limite oficial: não verificado, sem sinal")
+_sin4, _res4 = pf_motor.cot02_avaliar(_notas, {"casas": {"Casa X": {"limiteMensal": 300, "ato": "Ato 1", "fonte": "https://exemplo"}}})
+check(not _sin4 and _res4["mesAcimaAcumuladoDentro"] == 1, "COT-02 mês acima com saldo acumulado dentro do teto não sinaliza")
+_notas2 = _notas + [{"casa": "Casa X", "parlamentar": "Parl A", "data": "2026-04-05", "valor": 900, "url": ""}]
+_sin5, _ = pf_motor.cot02_avaliar(_notas2, {"casas": {"Casa X": {"limiteMensal": 300, "ato": "Ato 1", "fonte": "https://exemplo"}}})
+check(len(_sin5) == 1 and _sin5[0]["mes"] == "2026-04", f"COT-02 acumulado acima do teto sinaliza ({_sin5})")
+_lim = json.loads((ROOT / "config/pente_fino_limites_cota.json").read_text(encoding="utf-8"))
+check(all(v["limiteMensal"] is None and "não verificado" in v["situacao"] for v in _lim["casas"].values()),
+      "limites COT-02 não preenchidos sem ato oficial conferido")
+
 for e in erros:
     print(f"❌ {e}")
 print(f"{'✅' if not erros else '❌'} Pente-fino: {oks} checagens OK, {len(erros)} erro(s)")
