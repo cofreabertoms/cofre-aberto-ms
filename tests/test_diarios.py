@@ -65,7 +65,8 @@ if "motivo:" not in ui.valor_html({"tipo": "contrato", "valor": None, "link": "x
     falhas.append("contrato sem valor sem motivo")
 for arquivo, slug in [("diogrande.json", "diario-oficial-campo-grande"),
                       ("assomasul.json", "diario-oficial-assomasul"),
-                      ("doems.json", "diario-oficial-estado-ms")]:
+                      ("doems.json", "diario-oficial-estado-ms"),
+                      ("diario_alems.json", "diario-oficial-alems")]:
     atos = json.loads((ROOT / "dados" / arquivo).read_text(encoding="utf-8"))["atos"]
     html = (ROOT / slug / "index.html").read_text(encoding="utf-8")
     c = ui.contagens(atos)
@@ -74,7 +75,9 @@ for arquivo, slug in [("diogrande.json", "diario-oficial-campo-grande"),
         if f"{rotulo} ({c[chave]})" not in html:
             falhas.append(f"{slug} sem aba {rotulo} ({c[chave]})")
     for marca in ("diario-rolagem-topo", "diario-rolagem-baixo", "position:sticky",
-                  "@media (max-width:700px)", "data-grupos="):
+                  "@media (max-width:700px)", "data-grupos=",
+                  ".diario-tabela-wrap::-webkit-scrollbar{display:none}",
+                  "scrollbar-width:none", "table.diario-tabela{min-width:0"):
         if marca not in html:
             falhas.append(f"{slug} sem {marca}")
     sem_pessoal = sum(1 for a in atos if a["tipo"] in ui.PESSOAL and not a.get("valor"))
@@ -99,7 +102,16 @@ for arquivo, slug in [("diogrande.json", "diario-oficial-campo-grande"),
             falhas.append(f"{slug} sem CSS de destaque {marca}")
 
 
+# aba inicial útil e uma rolagem cima/baixo sem a terceira barra (19/12/2026)
+sem_sinal = ui.abas_html([{"tipo": "nomeacao", "valor": None, "sinais": []}])
+if "diario-aba ativa' data-aba='todos'" not in sem_sinal:
+    print("❌ diarios: sem sinal, aba inicial não é Todos"); sys.exit(1)
+com_sinal_html = ui.abas_html([{"tipo": "contrato", "valor": 1, "sinais": ["x"]}])
+if "diario-aba ativa' data-aba='sinais'" not in com_sinal_html:
+    print("❌ diarios: com sinal, aba inicial não é Sinais"); sys.exit(1)
+
 if falhas:
     print("❌ diarios:", "; ".join(falhas))
     sys.exit(1)
 print("✅ diarios: CPF descartado na entrada, filtro ok, bases ICP peso 1")
+
