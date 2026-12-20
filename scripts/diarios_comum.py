@@ -75,6 +75,9 @@ def descartar_cpf(texto):
     texto = CPF_ROTULADO.sub("CPF [descartado na coleta]", texto)
     texto = CPF_FORMATADO.sub("[CPF descartado na coleta]", texto)
     texto = CPF_COLADO.sub("[CPF descartado na coleta]", texto)
+    # matrícula também é dado pessoal: fora na entrada (ex.: Diário da ALEMS)
+    texto = re.sub(r"(?i)\bmatr[íi]cula\s*(?:n[ºo.]?\s*)?\d[\d.]*",
+                   "matrícula [descartada na coleta]", texto)
     return texto, n
 
 
@@ -124,12 +127,12 @@ def classificar(titulo, corpo):
 def nome_pessoal(corpo):
     """Nome em ato de nomeação/exoneração (publicado por autorização de
     17/12/2026). Só padrão explícito NOMEAR/EXONERAR + nome; senão None."""
-    m = re.search(r"\b(?:NOMEAR|EXONERAR|DESIGNAR)\b\s+(?:o servidor|a servidora|o|a)?\s*"
+    m = re.search(r"(?i:\b(?:nomear|exonerar|designar)\b)\s+(?:o servidor|a servidora|o|a)?\s*"
                   r"([A-ZÁÉÍÓÚÂÊÔÃÕÇ][A-Za-zÁÉÍÓÚÂÊÔÃÕÇáéíóúâêôãõç]+"
                   r"(?:\s+(?:de|da|do|dos|das|e)\s+|\s+)"
                   r"(?:[A-ZÁÉÍÓÚÂÊÔÃÕÇ][A-Za-zÁÉÍÓÚÂÊÔÃÕÇáéíóúâêôãõç]+\s*){1,5})", corpo)
     if not m:
-        m2 = re.search(r"\b(?:NOMEAR|EXONERAR|DESIGNAR)\b[^A-ZÁÉÍÓÚÂÊÔÃÕÇ]{0,80}?"
+        m2 = re.search(r"(?i:\b(?:nomear|exonerar|designar)\b)[^A-ZÁÉÍÓÚÂÊÔÃÕÇ]{0,80}?"
                        r"([A-ZÁÉÍÓÚÂÊÔÃÕÇ]{2,}(?:\s+(?:DE|DA|DO|DOS|DAS|E)\s+|\s+)"
                        r"(?:[A-ZÁÉÍÓÚÂÊÔÃÕÇ]{2,}\s*){1,5})", corpo)
         if m2:
@@ -138,6 +141,8 @@ def nome_pessoal(corpo):
                 return nome
         return None
     nome = limpar(m.group(1), 80).strip(" ,.;")
+    if nome.isupper():
+        nome = nome.title()
     return nome if 2 <= len(nome.split()) <= 7 else None
 
 
@@ -194,7 +199,12 @@ def extrair_atos(paginas, edicao, data, url, secoes=None):
             "processo": limpar(mp.group(1), 40) if mp else None,
             "prazo": limpar(mpr.group(2), 120) if mpr else None,
             "nome": nome_pessoal(corpo) if pessoal else None,
-            "resumo": limpar_cnpj_invalido(limpar(mo.group(1) if mo else corpo[:300])),
+            # ato pessoal: resumo a partir do verbo (nome/cargo/lotação), não do preâmbulo
+            "resumo": limpar_cnpj_invalido(limpar(
+                mo.group(1) if mo else
+                (corpo[re.search(r"(?i)\b(?:nomear|exonerar|designar)\b", corpo).start():][:300]
+                 if pessoal and re.search(r"(?i)\b(?:nomear|exonerar|designar)\b", corpo)
+                 else corpo[:300]))),
             "link": f"{url}#page={pg}", "sinais": [], "naoVerificado": [],
         }
         if pessoal and not ato["nome"]:

@@ -22,6 +22,10 @@ FONTES = {
               "Diário Oficial do Estado (DOEMS)",
               "Atos de fiscalização do Governo de Mato Grosso do Sul, ALEMS, TCE-MS e MP "
               "publicados no Diário Oficial do Estado"),
+    "alems": ("dados/diario_alems.json", "diario-oficial-alems",
+              "Diário Oficial da Assembleia (ALEMS)",
+              "Atos de fiscalização da Assembleia Legislativa de Mato Grosso do Sul "
+              "publicados no Diário Oficial Eletrônico da ALEMS"),
 }
 
 
