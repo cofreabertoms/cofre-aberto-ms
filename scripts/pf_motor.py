@@ -607,7 +607,9 @@ def rodar_pncp(S, stats, rec, pncp_dir):
                        "comprasComparadas": len(lst), "quantidade": qtd}, [{"nome": "PNCP — resultado do item", "url": url_compra(c)}])
                 stats["PRE-01"] += 1
 
-    # LIC-01 concorrente único (atas do piloto, scripts/pf_atas.py): a ata registra um só licitante
+    # LIC-01 concorrente único (atas do piloto, scripts/pf_atas.py): a ata registra um só licitante,
+    # ou vários inscritos e um só com lance (força menor). Cobertura da leitura entra no resumo:
+    # ata sem texto/sem ata é "não verificado", nunca ausência de sinal.
     venc = defaultdict(set)
     for nc, r in itens.items():
         for it in r.get("itens") or []:
@@ -615,9 +617,19 @@ def rodar_pncp(S, stats, rec, pncp_dir):
                 cn = re.sub(r"\D", "", v.get("niFornecedor") or "")
                 if len(cn) == 14:
                     venc[nc].add((cn, v.get("nomeRazaoSocialFornecedor")))
-    for a in _jsonl(Path(pncp_dir) / "atas.jsonl"):
+    atas = _jsonl(Path(pncp_dir) / "atas.jsonl")
+    stats["LIC-01 atasLidas"] = len(atas)
+    stats["LIC-01 atasSemAta"] = sum(1 for a in atas if a.get("semAta"))
+    stats["LIC-01 atasSemTexto"] = sum(1 for a in atas if a.get("semTexto"))
+    stats["LIC-01 atasComLicitantes"] = sum(1 for a in atas if a.get("licitantes") is not None)
+    stats["LIC-01 atasComCnpj"] = sum(1 for a in atas if len({x[:8] for x in a.get("cnpjsCitados") or []}) >= 2)
+    for a in atas:
         c = compras.get(a["numeroControlePNCP"])
-        if not c or a.get("licitantes") != 1:
+        if not c:
+            continue
+        unico = a.get("licitantes") == 1
+        lance_unico = not unico and a.get("licitantesComLance") == 1 and (a.get("licitantes") or 0) > 1
+        if not (unico or lance_unico):
             continue
         valor = c.get("valorTotalHomologado") or c.get("valorTotalEstimado") or 0
         if valor < 20000:
@@ -633,10 +645,111 @@ def rodar_pncp(S, stats, rec, pncp_dir):
                 b = {"tipo": "órgão", "ente": c["_ente"], "slug": c["_slug"], "cidade": c["_cidade"], "orgao": orgao,
                      "pago": 0.0, "portal": url_compra(c)}
                 chave = f"orgao|{c['_ente']}|{c['_slug']}"
-            S.add(chave, b, "LIC-01", 1.0 if valor >= 200000 else 0.6,
-                  f"{c.get('modalidadeNome')} com um só licitante na ata da sessão ({brl(valor)}): '{(c.get('objetoCompra') or '')[:90]}'",
-                  {"compra": c["numeroControlePNCP"], "licitantes": 1, "valor": valor}, [{"nome": "PNCP — ata da sessão", "url": link}])
+            if unico:
+                texto = f"{c.get('modalidadeNome')} com um só licitante na ata da sessão ({brl(valor)}): '{(c.get('objetoCompra') or '')[:90]}'"
+                forca = 1.0 if valor >= 200000 else 0.6
+            else:
+                texto = (f"{c.get('modalidadeNome')} com {a['licitantes']} licitantes na ata e um só com lance ({brl(valor)}): "
+                         f"'{(c.get('objetoCompra') or '')[:90]}' — conferir habilitação/desistências na ata")
+                forca = 0.5
+            S.add(chave, b, "LIC-01", forca, texto,
+                  {"compra": c["numeroControlePNCP"], "licitantes": a.get("licitantes"),
+                   "licitantesComLance": a.get("licitantesComLance"), "valor": valor},
+                  [{"nome": "PNCP — ata da sessão", "url": link}])
             stats["LIC-01"] += 1
+
+    # LIC-03 concorrentes ligados + LIC-04 rodízio de vencedores: só onde a ata traz CNPJ dos
+    # participantes (a ata do Compras.gov.br anonimiza: "Licitante 01" — aí identidade é
+    # "não verificado" e nenhum sinal nasce). Ligação pela Receita: sócio (nome), endereço,
+    # telefone ou e-mail em comum entre raízes distintas citadas na mesma ata.
+    def _campo(row, nome):
+        try:
+            return (row[nome] if row is not None else "") or ""
+        except (KeyError, IndexError, TypeError):
+            return ""
+    grupos_rodizio = defaultdict(list)
+    for a in atas:
+        c = compras.get(a["numeroControlePNCP"])
+        if not c:
+            continue
+        raizes = sorted({re.sub(r"\D", "", x)[:8] for x in a.get("cnpjsCitados") or []
+                         if len(re.sub(r"\D", "", x)) == 14} - {(c.get("_orgao") or "")[:8]})
+        if len(raizes) < 2:
+            continue
+        valor = c.get("valorTotalHomologado") or c.get("valorTotalEstimado") or 0
+        link = next((x["url"] for x in a.get("atas") or []), url_compra(c))
+        if 2 <= len(raizes) <= 5:
+            grupos_rodizio[(c["_ente"], c["_slug"], tuple(raizes))].append(c)
+        if valor < 20000:
+            continue
+        ligacoes = defaultdict(set)  # (tipo, valor) -> raízes
+        for raiz in raizes:
+            for s_ in rec.socios(raiz) or []:
+                nome = norm(_campo(s_, "nome"))
+                if len(nome.split()) >= 2:
+                    ligacoes[("sócio", nome)].add(raiz)
+            m = rec.matriz(raiz)
+            end = norm(" ".join(_campo(m, k) for k in ("logradouro", "numero", "complemento", "cep")))
+            if _campo(m, "logradouro") and _campo(m, "numero") not in ("", "SN", "S/N", "0"):
+                ligacoes[("endereço", end)].add(raiz)
+            if _campo(m, "tel1"):
+                ligacoes[("telefone", f"{_campo(m, 'ddd1')}{_campo(m, 'tel1')}")].add(raiz)
+            if "@" in _campo(m, "email"):
+                ligacoes[("e-mail", _campo(m, "email").lower().strip())].add(raiz)
+        forca_tipo = {"sócio": 0.8, "endereço": 0.6, "telefone": 0.4, "e-mail": 0.4}
+        pares_vistos = set()
+        for (tipo, valor_lig), rs in sorted(ligacoes.items()):
+            if len(rs) < 2:
+                continue
+            par = tuple(sorted(rs))
+            if (tipo, par) in pares_vistos:
+                continue
+            pares_vistos.add((tipo, par))
+            vencedores = {cn[:8]: (cn, nome) for cn, nome in venc.get(c["numeroControlePNCP"]) or []}
+            alvo = next((vencedores[r] for r in par if r in vencedores), None)
+            if alvo:
+                orgao, b = base_forn(c, alvo[0], alvo[1], valor)
+                chave = f"{c['_ente']}|{c['_slug']}|{alvo[0][:8]}"
+            else:
+                orgao = f"{'Prefeitura' if c['_ente'] == 'prefeitura' else 'Câmara'} de {c['_cidade']}"
+                b = {"tipo": "órgão", "ente": c["_ente"], "slug": c["_slug"], "cidade": c["_cidade"], "orgao": orgao,
+                     "pago": 0.0, "portal": url_compra(c)}
+                chave = f"orgao|{c['_ente']}|{c['_slug']}"
+            # nome do sócio só na fila privada (prova); telefone/e-mail/endereço nunca no texto
+            detalhe = f" ({valor_lig.title()})" if tipo == "sócio" else ""
+            S.add(chave, b, "LIC-03", forca_tipo[tipo],
+                  f"Concorrentes da mesma licitação com {tipo} em comum{detalhe} na Receita: raízes {', '.join(par)} "
+                  f"({brl(valor)}): '{(c.get('objetoCompra') or '')[:90]}' — conferir grupo econômico declarado, consórcio ou escritório de contabilidade",
+                  {"compra": c["numeroControlePNCP"], "tipoLigacao": tipo, "raizes": list(par),
+                   "socio": valor_lig.title() if tipo == "sócio" else None, "valor": valor},
+                  [{"nome": "PNCP — ata da sessão", "url": link},
+                   {"nome": "Receita Federal — cadastro das empresas", "detalhe": "Conferir cada raiz citada na consulta do CNPJ; ligação por nome de sócio exige conferência de homônimo."}])
+            stats["LIC-03"] += 1
+    for (ente, slug, raizes), cs in grupos_rodizio.items():
+        if len(cs) < 4:
+            continue
+        vitorias = defaultdict(int)
+        compras_grupo = []
+        for c in cs:
+            vs = {cn[:8] for cn, _ in venc.get(c["numeroControlePNCP"]) or []} & set(raizes)
+            if len(vs) == 1:
+                vitorias[next(iter(vs))] += 1
+                compras_grupo.append(c)
+        total = sum(vitorias.values())
+        if total < 4 or len(vitorias) < 2 or max(vitorias.values()) / total > 0.75:
+            continue
+        c0 = compras_grupo[0]
+        orgao = f"{'Prefeitura' if ente == 'prefeitura' else 'Câmara'} de {c0['_cidade']}"
+        for raiz, n in sorted(vitorias.items()):
+            cn = next((x for c in compras_grupo for x, _ in venc.get(c["numeroControlePNCP"]) or [] if x[:8] == raiz), raiz + "000100")
+            _, b = base_forn(c0, cn, "", 0)
+            S.add(f"{ente}|{slug}|{raiz}", b, "LIC-04", 0.8 if total >= 6 and len(vitorias) >= 3 else 0.6,
+                  f"O mesmo grupo de {len(raizes)} empresas disputou {total} licitações de {orgao} com vencedores se alternando "
+                  f"({', '.join(f'{r}: {v}' for r, v in sorted(vitorias.items()))}) — mercado com poucas empresas habilitadas é explicação possível",
+                  {"raizes": list(raizes), "vitoriasPorRaiz": dict(sorted(vitorias.items())),
+                   "compras": [c["numeroControlePNCP"] for c in compras_grupo]},
+                  [{"nome": f"PNCP — contratações de {orgao}", "url": url_compra(c0)}])
+            stats["LIC-04"] += 1
 
     # LIC-08 licitação de prateleira: mesmo objeto (texto) e mesmo vencedor em 3+ cidades
     for (obj, raiz), cidades in venc_por_obj.items():
