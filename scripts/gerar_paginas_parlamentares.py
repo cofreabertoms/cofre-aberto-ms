@@ -734,7 +734,11 @@ def pagina(p, irmaos):
         if x.get("legislatura"):  # ALEMS (transição de mandatos): a legislatura de cada nota
             sub += f" · {e(str(x['legislatura']).split(' ')[0])} legislatura"
         if isinstance(x.get("origem"), dict) and x["origem"].get("pagina"):
-            sub += f" · <i>PDF p. {e(x['origem']['pagina'])}</i>"
+            ato = e(x.get("ato") or "Ato 027/028")
+            sub += (f" · <i>PDF p. {e(x['origem']['pagina'])}</i> · "
+                    f"<a href='http://45.225.6.93:8079/transparencia/' target='_blank' rel='noopener' "
+                    f"title='Portal oficial da Câmara: Outros Documentos → Verba Indenizatória - {ato} → vereador → PDF, página {e(x['origem']['pagina'])}. O portal não oferece link direto ao PDF (abre só dentro da sessão dele).'>"
+                    f"anexo oficial ({ato}) ↗</a>")
         if x.get("possivelDuplicidade"):
             pd = x["possivelDuplicidade"]
             sub += f" · <b>{e(pd.get('texto') or 'problema na fonte')}</b> (códigos {e(', '.join(pd.get('codigos') or []))}); somada uma vez"
