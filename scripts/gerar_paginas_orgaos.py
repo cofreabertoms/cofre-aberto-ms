@@ -114,7 +114,7 @@ def bloco_estrutura_cg():
     lin_m = [f"<tr><td class='f'>{e(x['cargo'])}</td><td class='num'>{milhar(x['foraGabinetes'])}</td>"
              "<td>cargo misto — pessoa não verificada</td></tr>" for x in mistos]
     n_misto = sum(x["foraGabinetes"] for x in mistos)
-    return (f"<h2>Funcionários da estrutura da Câmara</h2><p>Folha de <strong>{e(d.get('referencia') or '')}</strong>: "
+    return (f"<h2 id='funcionarios-estrutura'>Funcionários da estrutura da Câmara</h2><p>Folha de <strong>{e(d.get('referencia') or '')}</strong>: "
             f"{milhar(d.get('folha') or 0)} registros = {milhar(d.get('vereadores') or 0)} vereadores + "
             f"{milhar(d.get('gabinetes') or 0)} nos gabinetes + <strong>{milhar(d.get('foraGabinetes') or 0)} fora "
             f"dos gabinetes</strong>. <strong>Lotação não verificada:</strong> {e(d.get('lotacaoNaoVerificada') or '')}. "
@@ -283,7 +283,7 @@ def main():
         gente = sorted((p for p in ss.get("ranking", []) if p.get("orgaoId") == "camara-cg"), key=lambda p: -p["bruto"])[:20]
         o = cg[0]
         paginas.append({"slug": "camara-campo-grande", "nome": NOMES["camara-cg"], "sigla": "Câmara CG",
-                        "html": pagina("camara-campo-grande", NOMES["camara-cg"], "Câmara CG", [bloco_salarios(o, gente, teto, " Só os 60 maiores salários da folha entram na conta."), bloco_estrutura_cg(), bloco_cargos_cg(), bloco_contratos_cg()],
+                        "html": pagina("camara-campo-grande", NOMES["camara-cg"], "Câmara CG", ["<p class='acoes' style='margin:0 0 18px'><a class='btn prim' href='#funcionarios-estrutura'>Funcionários da estrutura: nome e salário</a></p>", bloco_salarios(o, gente, teto, " Só os 60 maiores salários da folha entram na conta."), bloco_estrutura_cg(), bloco_cargos_cg(), bloco_contratos_cg()],
                                        f"Maiores salários da folha de {o['mes']}.", "Portal da Transparência da Câmara Municipal de Campo Grande"),
                         "pessoas": o["pessoas"], "acima": o.get("liquidoAcimaTeto", 0), "media": o["mediaBruta"], "grupo": "Legislativo"})
 
