@@ -52,13 +52,27 @@ ok(len(est.get("identificaveis") or []) == 71, "estrutura sem os 71 identificáv
 ok(sum(x["foraGabinetes"] for x in est.get("cargosMistos") or []) == 120, "cargos mistos não somam 120")
 ok(all(x.get("nome") and x.get("cargo") and "cpf" not in x and "matricula" not in x
        for x in est.get("identificaveis") or []), "identificável sem nome/cargo ou com CPF/matrícula")
-# Anexo oficial das notas da verba (20/12/2026): link visível na página e no painel,
-# para o portal oficial (o PDF só abre dentro da sessão dele; sem chave de acesso publicada).
-ok("anexo oficial (" in fonte and "45.225.6.93:8079/transparencia/" in fonte,
-   "página do vereador sem link do anexo oficial da nota")
-ok("anexo oficial (" in painel and "45.225.6.93:8079/transparencia/" in painel,
-   "painel sem link do anexo oficial da nota")
+# Página própria de cada nota (20/12/2026): clique na página do vereador e no
+# painel abre /vereador/<slug>/nota/<id>/ com a imagem da página oficial da
+# prestação. Sem chave/sessão do portal em arquivo público.
+ok("ver nota e página oficial" in fonte and "paginaNota" in fonte,
+   "página do vereador sem link da página própria da nota")
+ok("ver nota e página oficial" in painel and "item.paginaNota" in painel,
+   "painel sem link da página própria da nota")
 ok("MostrarPDF" not in fonte and "ChaveAcesso" not in fonte and "MostrarPDF" not in painel,
-   "link do anexo expõe sessão/chave do portal")
+   "link da nota expõe sessão/chave do portal")
+import sys as _sys
+_sys.path.insert(0, str(ROOT / "scripts"))
+from notas_camara_cg import anotar_paginas, imagem_da_nota
+_todas = [n for v in anotar_paginas(cam["vereadores"]) for n in v["despesas"]]
+ok(all(n.get("paginaNota") for n in _todas), "nota sem página própria")
+ok(len({n["paginaNota"] for n in _todas}) == len(_todas), "página de nota duplicada")
+_com_origem = [n for n in _todas if (n.get("origem") or {}).get("pagina")]
+ok(len(_com_origem) >= 2000, f"notas com origem só {len(_com_origem)}")
+for _nome in ("Fábio Rocha", "Maicon Nogueira", "Papy"):
+    _v = next(v for v in cam["vereadores"] if v["nome"] == _nome)
+    ok(any(imagem_da_nota(n) for n in _v["despesas"]), f"{_nome} sem imagem da página oficial")
+    _pag = ROOT / _v["despesas"][0]["paginaNota"].strip("/") / "index.html"
+    ok(_pag.exists(), f"página da nota de {_nome} não gerada")
 print("FALHAS:", falhas if falhas else "nenhuma")
 sys.exit(1 if falhas else 0)

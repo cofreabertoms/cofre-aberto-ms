@@ -255,7 +255,9 @@ jobs:
           python-version: '3.11'
 
       - name: Instalar dependências
-        run: pip install requests Pillow pypdf
+        run: |
+          pip install requests Pillow pypdf
+          sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-por poppler-utils >/dev/null || echo "⚠️ sem poppler/OCR: imagens das páginas das notas ficam para a próxima coleta"
 
       - name: Coletar Verba Indenizatória (Câmara CG) — só a camada de texto
         # O OCR (segundo extrator) roda depois, fora do caminho da publicação: workflow "Câmara CG — releitura com OCR"
@@ -265,6 +267,9 @@ jobs:
 
       - name: Coletar contratos da Câmara CG (Fiorilli JSON; falha mantém dado anterior)
         run: python3 scripts/coletar_contratos_camara_cg.py || echo "⚠️ contratos Câmara CG falharam — dado anterior mantido"
+
+      - name: Imagens das páginas oficiais das notas (página com CPF não vira imagem)
+        run: python3 scripts/gerar_imagens_notas_camara_cg.py || echo "⚠️ imagens das notas falharam — páginas das notas mostram não verificado"
 
       - name: Mascarar CPF antes de entregar os dados deste robô (LGPD — o artefato é baixável)
         run: python3 scripts/mascarar_cpf.py && python3 tests/test_cpf.py  # LGPD: sem CPF, ou o pacote não é enviado
@@ -281,6 +286,16 @@ jobs:
           path: artefato_cifrado_dados-verba-camara/dados-verba-camara.tar.gpg
           if-no-files-found: ignore
           retention-days: 1
+
+      - name: Guardar as imagens públicas das páginas das notas (sem CPF; conferidas no gerador)
+        uses: actions/upload-artifact@v4
+        with:
+          name: imagens-notas-camara-cg
+          path: |
+            notas-camara-cg/
+            dados/notas_camara_cg_imagens.json
+          retention-days: 1
+          if-no-files-found: ignore
 
       # Os PDFs originais da Câmara CG (podem ter CPF impresso) só viram artefato CIFRADOS (AES-256, senha no secret
       # ARTEFATO_CHAVE): artefato de repositório público é baixável por qualquer usuário logado no GitHub. Se a
@@ -862,6 +877,13 @@ jobs:
           ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
         run: python3 scripts/artefato_dados.py abrir artefato_baixado/dados-verba-camara
 
+      - name: Baixar as imagens públicas das páginas das notas
+        if: needs.coletar_verba_camara.result != 'skipped'
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: imagens-notas-camara-cg
+
       - name: Baixar artifact — TRT24
         if: needs.coletar_trt24.result == 'success'
         uses: actions/download-artifact@v4
@@ -1069,6 +1091,9 @@ jobs:
 
       - name: Gerar uma página por parlamentar (+ sitemap)
         run: python3 scripts/gerar_paginas_parlamentares.py || echo "⚠️ gerar_paginas_parlamentares.py falhou — páginas anteriores mantidas"
+
+      - name: Gerar a página própria de cada nota da Câmara CG
+        run: python3 scripts/gerar_paginas_notas_camara_cg.py || echo "⚠️ páginas das notas falharam — anteriores mantidas"
 
       - name: Gerar uma página por empresa (+ sitemap)
         run: python3 scripts/gerar_paginas_empresas.py || echo "⚠️ gerar_paginas_empresas.py falhou — páginas anteriores mantidas"

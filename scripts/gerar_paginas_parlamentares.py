@@ -167,7 +167,7 @@ def coleta():
         return out[:8]
 
     lista = []
-    for v in carregar("camara_municipal.json").get("vereadores", []):
+    for v in _anotar_notas_cg(carregar("camara_municipal.json").get("vereadores", [])):
         vi = v.get("verbaIndenizatoria") or {}
         cats = {}
         for n in v.get("despesas") or []:
@@ -378,6 +378,7 @@ import bloco_sinais  # noqa: E402  selo e cartões de sinais por parlamentar (15
 import bloco_diogrande  # noqa: E402  atos do DIOGRANDE que citam o vereador (17/12/2026)
 import bloco_emendas_vereadores  # noqa: E402  emendas impositivas municipais na página do vereador de CG (15/12/2026)
 from cartoes import cartao  # noqa: E402
+from notas_camara_cg import anotar_paginas as _anotar_notas_cg  # noqa: E402
 
 RODAPE = MAPA_HTML + f"""<footer><span>© {ANO} Cofre Aberto MS — dados públicos de fontes oficiais, coletados automaticamente.</span>
 <span><a href="/termos/#licenca">Dados sob CC BY 4.0 (cite a fonte) · código e layout: todos os direitos reservados</a> · <a href="/termos/">Termos de uso</a> · <a href="/privacidade/">Privacidade e LGPD</a></span></footer>
@@ -733,7 +734,9 @@ def pagina(p, irmaos):
         sub = e((x.get("categoria") or x.get("descricao") or "")[:90])
         if x.get("legislatura"):  # ALEMS (transição de mandatos): a legislatura de cada nota
             sub += f" · {e(str(x['legislatura']).split(' ')[0])} legislatura"
-        if isinstance(x.get("origem"), dict) and x["origem"].get("pagina"):
+        if x.get("paginaNota"):
+            sub += f" · <a href='{e(x['paginaNota'])}'>ver nota e página oficial</a>"
+        elif isinstance(x.get("origem"), dict) and x["origem"].get("pagina"):
             ato = e(x.get("ato") or "Ato 027/028")
             sub += (f" · <i>PDF p. {e(x['origem']['pagina'])}</i> · "
                     f"<a href='http://45.225.6.93:8079/transparencia/' target='_blank' rel='noopener' "
