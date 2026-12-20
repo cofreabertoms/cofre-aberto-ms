@@ -1,10 +1,10 @@
 {
- "geradoEm": "2026-12-19",
+ "geradoEm": "2026-12-20",
  "ano": 2026,
  "nota": "Sinais de atenção por critérios objetivos. Nenhum deles indica irregularidade.",
  "orgaosDetalhados": {
-  "prefeitura": 76,
-  "camara": 72
+  "prefeitura": 77,
+  "camara": 74
  },
  "criterios": {
   "a1": "contrato PNCP de R$ 50 mil ou mais, assinado há 90 dias ou mais, sem empenho/despesa do mesmo CNPJ no portal coletado no ano (prefeitura: só contratos já guardados)",
@@ -22,8 +22,8 @@
   "a11": "sócio de empresa de natureza empresarial que recebeu R$ 50 mil ou mais pagos de um órgão do interior no ano e é servidor estadual ativo, confirmado por nome e 6 dígitos do CPF (folha do Estado × Receita Federal); sem nome, cargo ou CPF do servidor (decisão do dono de 16/12/2026: o nome publicado em 15/12/2026 foi retirado). Servidor municipal e doador de campanha municipal ficam não verificados até a coleta nominal e a de doadores do interior fecharem — homônimo sem confirmação não é caso"
  },
  "a1": {
-  "total": 2050,
-  "valor": 1722330130.25,
+  "total": 2051,
+  "valor": 1722540450.25,
   "itens": [
    {
     "ente": "prefeitura",
@@ -688,8 +688,8 @@
   ]
  },
  "a3camara": {
-  "total": 265,
-  "valor": 44066509.26,
+  "total": 266,
+  "valor": 44233309.26,
   "itens": [
    {
     "cidade": "Três Lagoas",
@@ -1294,9 +1294,9 @@
   ]
  },
  "a3prefeitura": {
-  "orgaos": 64,
-  "empenhos": 8338,
-  "pago": 275579558.04,
+  "orgaos": 65,
+  "empenhos": 8428,
+  "pago": 276390961.56,
   "itens": [
    {
     "cidade": "Três Lagoas",
@@ -1350,7 +1350,7 @@
     "cidade": "Bataguassu",
     "slug": "bataguassu",
     "empenhos": 303,
-    "pago": 9466185.05
+    "pago": 9471185.05
    },
    {
     "cidade": "Sidrolândia",
@@ -1379,8 +1379,8 @@
    {
     "cidade": "Anastácio",
     "slug": "anastacio",
-    "empenhos": 108,
-    "pago": 7330641.59
+    "empenhos": 109,
+    "pago": 7344381.59
    },
    {
     "cidade": "Ivinhema",
@@ -1545,6 +1545,12 @@
     "pago": 1152962.68
    },
    {
+    "cidade": "Juti",
+    "slug": "juti",
+    "empenhos": 89,
+    "pago": 792663.52
+   },
+   {
     "cidade": "Terenos",
     "slug": "terenos",
     "empenhos": 3,
@@ -1685,9 +1691,9 @@
   ]
  },
  "a4": {
-  "orgaos": 103,
-  "empenhos": 3466,
-  "pago": 187288210.8,
+  "orgaos": 105,
+  "empenhos": 3496,
+  "pago": 188186844.59,
   "itens": [
    {
     "ente": "prefeitura",
@@ -1792,7 +1798,7 @@
     "cidade": "Iguatemi",
     "slug": "iguatemi",
     "empenhos": 89,
-    "pago": 2916421.2
+    "pago": 2918073.27
    },
    {
     "ente": "prefeitura",
@@ -1905,6 +1911,13 @@
     "slug": "terenos",
     "empenhos": 2,
     "pago": 752188.75
+   },
+   {
+    "ente": "camara",
+    "cidade": "Bataguassu",
+    "slug": "bataguassu",
+    "empenhos": 12,
+    "pago": 723815.51
    },
    {
     "ente": "camara",
@@ -2108,6 +2121,13 @@
     "slug": "ivinhema",
     "empenhos": 18,
     "pago": 193754.76
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Juti",
+    "slug": "juti",
+    "empenhos": 18,
+    "pago": 173166.21
    },
    {
     "ente": "camara",
@@ -2413,7 +2433,7 @@
   ]
  },
  "a5": {
-  "orgaos": 62,
+  "orgaos": 63,
   "itens": [
    {
     "ente": "camara",
@@ -2497,6 +2517,16 @@
    },
    {
     "ente": "camara",
+    "cidade": "Corumbá",
+    "slug": "corumba",
+    "fornecedor": "A & T PUBLICIDADE E ASSESSORIA LTDA",
+    "cnpj": "15427958000130",
+    "pago": 1690149.92,
+    "totalRecorte": 5556512.82,
+    "percentual": 30.4
+   },
+   {
+    "ente": "camara",
     "cidade": "Ivinhema",
     "slug": "ivinhema",
     "fornecedor": "THINK SERVICE DESIGN LTDA",
@@ -2554,16 +2584,6 @@
     "pago": 1456460.77,
     "totalRecorte": 4930624.64,
     "percentual": 29.5
-   },
-   {
-    "ente": "camara",
-    "cidade": "Corumbá",
-    "slug": "corumba",
-    "fornecedor": "A & T PUBLICIDADE E ASSESSORIA LTDA",
-    "cnpj": "15427958000130",
-    "pago": 1540299.63,
-    "totalRecorte": 5245758.78,
-    "percentual": 29.4
    },
    {
     "ente": "camara",
@@ -2642,7 +2662,7 @@
     "fornecedor": "CAFURE & GONÇALVES LTDA.",
     "cnpj": "10983785000113",
     "pago": 7672334.59,
-    "totalRecorte": 31615280.26,
+    "totalRecorte": 31616085.23,
     "percentual": 24.3
    },
    {
@@ -2654,6 +2674,16 @@
     "pago": 358549.36,
     "totalRecorte": 1488046.82,
     "percentual": 24.1
+   },
+   {
+    "ente": "camara",
+    "cidade": "Bataguassu",
+    "slug": "bataguassu",
+    "fornecedor": "Jra Comunicacoes Ltda",
+    "cnpj": "03975604000141",
+    "pago": 647125.0,
+    "totalRecorte": 2793255.82,
+    "percentual": 23.2
    },
    {
     "ente": "camara",
@@ -2901,8 +2931,8 @@
     "slug": "corguinho",
     "fornecedor": "AUTO POSTO PORTAL DO PANTANAL LTDA- EPP",
     "cnpj": "01534870000103",
-    "pago": 1616517.97,
-    "totalRecorte": 9418111.31,
+    "pago": 1616596.44,
+    "totalRecorte": 9421890.53,
     "percentual": 17.2
    },
    {
@@ -3040,7 +3070,7 @@
    {
     "fornecedor": "ENERGISA MATO GROSSO DO SUL - DISTRIBUIDORA S/A",
     "cnpj": "15413826000150",
-    "cidades": 57,
+    "cidades": 58,
     "listaCidades": [
      "Alcinópolis",
      "Amambai",
@@ -3077,6 +3107,7 @@
      "Jaraguari",
      "Jardim",
      "Jateí",
+     "Juti",
      "Ladário",
      "Miranda",
      "Naviraí",
@@ -3104,7 +3135,7 @@
    {
     "fornecedor": "CONSELHO REGIONAL DE ENGENHARIA E AGRONOMIA DE MAT",
     "cnpj": "15417520000171",
-    "cidades": 54,
+    "cidades": 55,
     "listaCidades": [
      "Alcinópolis",
      "Amambai",
@@ -3138,6 +3169,7 @@
      "Japorã",
      "Jaraguari",
      "Jateí",
+     "Juti",
      "Ladário",
      "Miranda",
      "Naviraí",
@@ -3165,7 +3197,7 @@
    {
     "fornecedor": "UNIAO DOS DIRIGENTES MUNICIPAIS DE EDUCACAO DE MS",
     "cnpj": "33793092000163",
-    "cidades": 50,
+    "cidades": 51,
     "listaCidades": [
      "Alcinópolis",
      "Anaurilândia",
@@ -3196,6 +3228,7 @@
      "Japorã",
      "Jaraguari",
      "Jateí",
+     "Juti",
      "Ladário",
      "Naviraí",
      "Nioaque",
@@ -3222,7 +3255,7 @@
    {
     "fornecedor": "EMPRESA DE SANEAMENTO DE MATO GROSSO DO SUL S.A",
     "cnpj": "03982931000120",
-    "cidades": 49,
+    "cidades": 50,
     "listaCidades": [
      "Alcinópolis",
      "Amambai",
@@ -3252,6 +3285,7 @@
      "Japorã",
      "Jardim",
      "Jateí",
+     "Juti",
      "Ladário",
      "Miranda",
      "Naviraí",
@@ -3278,7 +3312,7 @@
    {
     "fornecedor": "EMPRESA BRASILEIRA DE CORREIOS E TELEGRAFOS",
     "cnpj": "34028316000960",
-    "cidades": 47,
+    "cidades": 48,
     "listaCidades": [
      "Alcinópolis",
      "Amambai",
@@ -3308,6 +3342,7 @@
      "Jaraguari",
      "Jardim",
      "Jateí",
+     "Juti",
      "Miranda",
      "Naviraí",
      "Nioaque",
@@ -3332,7 +3367,7 @@
    {
     "fornecedor": "CONFAZ - M/MS",
     "cnpj": "10464578000152",
-    "cidades": 44,
+    "cidades": 45,
     "listaCidades": [
      "Alcinópolis",
      "Amambai",
@@ -3361,6 +3396,7 @@
      "Japorã",
      "Jaraguari",
      "Jardim",
+     "Juti",
      "Ladário",
      "Miranda",
      "Nioaque",
@@ -3430,7 +3466,7 @@
    {
     "fornecedor": "CONFEDERACAO NACIONAL DE MUNICIPIOS",
     "cnpj": "00703157000183",
-    "cidades": 39,
+    "cidades": 40,
     "listaCidades": [
      "Amambai",
      "Anaurilândia",
@@ -3456,6 +3492,7 @@
      "Jaraguari",
      "Jardim",
      "Jateí",
+     "Juti",
      "Nova Alvorada do Sul",
      "Paranaíba",
      "Paranhos",
@@ -3476,7 +3513,7 @@
    {
     "fornecedor": "ASSOCIACAO DOS MUNICIPIOS DE MATO GROSSO DO SUL",
     "cnpj": "15497217000126",
-    "cidades": 39,
+    "cidades": 40,
     "listaCidades": [
      "Amambai",
      "Anaurilândia",
@@ -3503,6 +3540,7 @@
      "Jaraguari",
      "Jardim",
      "Jateí",
+     "Juti",
      "Nova Alvorada do Sul",
      "Paranaíba",
      "Paranhos",
@@ -3522,7 +3560,7 @@
    {
     "fornecedor": "CAIXA ECONÔMICA FEDERAL",
     "cnpj": "00360305000104",
-    "cidades": 38,
+    "cidades": 39,
     "listaCidades": [
      "Alcinópolis",
      "Anaurilândia",
@@ -3548,6 +3586,7 @@
      "Jaraguari",
      "Jardim",
      "Jateí",
+     "Juti",
      "Ladário",
      "Miranda",
      "Naviraí",
@@ -3567,7 +3606,7 @@
    {
     "fornecedor": "DEPARTAMENTO ESTADUAL DE TRANSITO DE MS",
     "cnpj": "01560929000138",
-    "cidades": 36,
+    "cidades": 37,
     "listaCidades": [
      "Anaurilândia",
      "Antônio João",
@@ -3592,6 +3631,7 @@
      "Jaraguari",
      "Jardim",
      "Jateí",
+     "Juti",
      "Ladário",
      "Miranda",
      "Nioaque",
@@ -3604,6 +3644,49 @@
      "Sete Quedas",
      "Sidrolândia",
      "Terenos",
+     "Água Clara"
+    ]
+   },
+   {
+    "fornecedor": "R3GED GESTAO DE DOCUMENTOS LTDA",
+    "cnpj": "21268622000175",
+    "cidades": 36,
+    "listaCidades": [
+     "Amambai",
+     "Aparecida do Taboado",
+     "Aquidauana",
+     "Aral Moreira",
+     "Bataguassu",
+     "Bela Vista",
+     "Bonito",
+     "Brasilândia",
+     "Camapuã",
+     "Caracol",
+     "Coronel Sapucaia",
+     "Costa Rica",
+     "Dois Irmãos do Buriti",
+     "Eldorado",
+     "Glória de Dourados",
+     "Guia Lopes da Laguna",
+     "Iguatemi",
+     "Inocência",
+     "Itaporã",
+     "Ivinhema",
+     "Jardim",
+     "Juti",
+     "Miranda",
+     "Nova Alvorada do Sul",
+     "Paranaíba",
+     "Paranhos",
+     "Paraíso das Águas",
+     "Pedro Gomes",
+     "Ribas do Rio Pardo",
+     "Santa Rita do Pardo",
+     "Selvíria",
+     "Sete Quedas",
+     "Sidrolândia",
+     "São Gabriel do Oeste",
+     "Três Lagoas",
      "Água Clara"
     ]
    },
@@ -3651,57 +3734,16 @@
     ]
    },
    {
-    "fornecedor": "R3GED GESTAO DE DOCUMENTOS LTDA",
-    "cnpj": "21268622000175",
-    "cidades": 35,
-    "listaCidades": [
-     "Amambai",
-     "Aparecida do Taboado",
-     "Aquidauana",
-     "Aral Moreira",
-     "Bataguassu",
-     "Bela Vista",
-     "Bonito",
-     "Brasilândia",
-     "Camapuã",
-     "Caracol",
-     "Coronel Sapucaia",
-     "Costa Rica",
-     "Dois Irmãos do Buriti",
-     "Eldorado",
-     "Glória de Dourados",
-     "Guia Lopes da Laguna",
-     "Iguatemi",
-     "Inocência",
-     "Itaporã",
-     "Ivinhema",
-     "Jardim",
-     "Miranda",
-     "Nova Alvorada do Sul",
-     "Paranaíba",
-     "Paranhos",
-     "Paraíso das Águas",
-     "Pedro Gomes",
-     "Ribas do Rio Pardo",
-     "Santa Rita do Pardo",
-     "Selvíria",
-     "Sete Quedas",
-     "Sidrolândia",
-     "São Gabriel do Oeste",
-     "Três Lagoas",
-     "Água Clara"
-    ]
-   },
-   {
     "fornecedor": "UNIÃO DAS CAM. DE VER. DO ESTADO MS",
     "cnpj": "01941195000137",
-    "cidades": 29,
+    "cidades": 31,
     "listaCidades": [
      "Alcinópolis",
      "Anaurilândia",
      "Aparecida do Taboado",
      "Aquidauana",
      "Aral Moreira",
+     "Bataguassu",
      "Chapadão do Sul",
      "Corguinho",
      "Corumbá",
@@ -3715,6 +3757,7 @@
      "Japorã",
      "Jaraguari",
      "Jateí",
+     "Juti",
      "Naviraí",
      "Nova Alvorada do Sul",
      "Paranaíba",
@@ -3731,7 +3774,7 @@
    {
     "fornecedor": "PORTO SEGURO COMPANHIA DE SEGUROS GERAIS",
     "cnpj": "61198164000160",
-    "cidades": 28,
+    "cidades": 29,
     "listaCidades": [
      "Alcinópolis",
      "Amambai",
@@ -3749,6 +3792,7 @@
      "Itaporã",
      "Japorã",
      "Jaraguari",
+     "Juti",
      "Naviraí",
      "Nova Alvorada do Sul",
      "Paranhos",
@@ -3766,7 +3810,7 @@
    {
     "fornecedor": "CONSELHO DE ARQUITETURA E URBANISMO DE MATO GROSSO",
     "cnpj": "14807913000129",
-    "cidades": 28,
+    "cidades": 29,
     "listaCidades": [
      "Alcinópolis",
      "Amambai",
@@ -3782,6 +3826,7 @@
      "Inocência",
      "Itaporã",
      "Jardim",
+     "Juti",
      "Ladário",
      "Naviraí",
      "Paranaíba",
@@ -3794,6 +3839,41 @@
      "São Gabriel do Oeste",
      "Terenos",
      "Três Lagoas",
+     "Vicentina",
+     "Água Clara"
+    ]
+   },
+   {
+    "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
+    "cnpj": "09179444000100",
+    "cidades": 28,
+    "listaCidades": [
+     "Alcinópolis",
+     "Amambai",
+     "Anaurilândia",
+     "Antônio João",
+     "Aparecida do Taboado",
+     "Aral Moreira",
+     "Bataguassu",
+     "Bela Vista",
+     "Brasilândia",
+     "Cassilândia",
+     "Chapadão do Sul",
+     "Costa Rica",
+     "Inocência",
+     "Ivinhema",
+     "Jaraguari",
+     "Jardim",
+     "Juti",
+     "Ladário",
+     "Miranda",
+     "Paranaíba",
+     "Pedro Gomes",
+     "Santa Rita do Pardo",
+     "Sete Quedas",
+     "Sidrolândia",
+     "Sonora",
+     "Terenos",
      "Vicentina",
      "Água Clara"
     ]
@@ -3833,37 +3913,37 @@
     ]
    },
    {
-    "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
-    "cnpj": "09179444000100",
+    "fornecedor": "S.H. INFORMATICA LTDA",
+    "cnpj": "06048539000105",
     "cidades": 27,
     "listaCidades": [
      "Alcinópolis",
-     "Amambai",
-     "Anaurilândia",
-     "Antônio João",
-     "Aparecida do Taboado",
-     "Aral Moreira",
-     "Bataguassu",
-     "Bela Vista",
-     "Brasilândia",
+     "Aquidauana",
+     "Bandeirantes",
+     "Camapuã",
      "Cassilândia",
-     "Chapadão do Sul",
+     "Corumbá",
      "Costa Rica",
+     "Coxim",
+     "Douradina",
+     "Figueirão",
+     "Glória de Dourados",
+     "Guia Lopes da Laguna",
      "Inocência",
+     "Itaporã",
      "Ivinhema",
-     "Jaraguari",
-     "Jardim",
+     "Japorã",
+     "Jateí",
+     "Juti",
      "Ladário",
-     "Miranda",
-     "Paranaíba",
+     "Naviraí",
+     "Nioaque",
+     "Nova Alvorada do Sul",
      "Pedro Gomes",
-     "Santa Rita do Pardo",
-     "Sete Quedas",
-     "Sidrolândia",
-     "Sonora",
-     "Terenos",
-     "Vicentina",
-     "Água Clara"
+     "Ponta Porã",
+     "Ribas do Rio Pardo",
+     "Rio Negro",
+     "Três Lagoas"
     ]
    },
    {
@@ -3968,39 +4048,6 @@
     ]
    },
    {
-    "fornecedor": "S.H. INFORMATICA LTDA",
-    "cnpj": "06048539000105",
-    "cidades": 26,
-    "listaCidades": [
-     "Alcinópolis",
-     "Aquidauana",
-     "Bandeirantes",
-     "Camapuã",
-     "Cassilândia",
-     "Corumbá",
-     "Costa Rica",
-     "Coxim",
-     "Douradina",
-     "Figueirão",
-     "Glória de Dourados",
-     "Guia Lopes da Laguna",
-     "Inocência",
-     "Itaporã",
-     "Ivinhema",
-     "Japorã",
-     "Jateí",
-     "Ladário",
-     "Naviraí",
-     "Nioaque",
-     "Nova Alvorada do Sul",
-     "Pedro Gomes",
-     "Ponta Porã",
-     "Ribas do Rio Pardo",
-     "Rio Negro",
-     "Três Lagoas"
-    ]
-   },
-   {
     "fornecedor": "SERVICO DE APOIO AS MICRO E PEQU EMPR DE MS SEBRAE",
     "cnpj": "15419591000103",
     "cidades": 25,
@@ -4062,6 +4109,37 @@
      "Rio Negro",
      "Sete Quedas",
      "São Gabriel do Oeste"
+    ]
+   },
+   {
+    "fornecedor": "IMPRENSA NACIONAL",
+    "cnpj": "04196645000100",
+    "cidades": 24,
+    "listaCidades": [
+     "Alcinópolis",
+     "Camapuã",
+     "Chapadão do Sul",
+     "Corguinho",
+     "Corumbá",
+     "Coxim",
+     "Douradina",
+     "Glória de Dourados",
+     "Iguatemi",
+     "Inocência",
+     "Itaporã",
+     "Japorã",
+     "Jaraguari",
+     "Jardim",
+     "Juti",
+     "Miranda",
+     "Naviraí",
+     "Nioaque",
+     "Paraíso das Águas",
+     "Ribas do Rio Pardo",
+     "Sete Quedas",
+     "Sonora",
+     "Terenos",
+     "Água Clara"
     ]
    },
    {
@@ -4127,36 +4205,6 @@
     ]
    },
    {
-    "fornecedor": "IMPRENSA NACIONAL",
-    "cnpj": "04196645000100",
-    "cidades": 23,
-    "listaCidades": [
-     "Alcinópolis",
-     "Camapuã",
-     "Chapadão do Sul",
-     "Corguinho",
-     "Corumbá",
-     "Coxim",
-     "Douradina",
-     "Glória de Dourados",
-     "Iguatemi",
-     "Inocência",
-     "Itaporã",
-     "Japorã",
-     "Jaraguari",
-     "Jardim",
-     "Miranda",
-     "Naviraí",
-     "Nioaque",
-     "Paraíso das Águas",
-     "Ribas do Rio Pardo",
-     "Sete Quedas",
-     "Sonora",
-     "Terenos",
-     "Água Clara"
-    ]
-   },
-   {
     "fornecedor": "ESCRITORIO CENTRAL DE ARRECADACAO E DISTRIBUICAO E",
     "cnpj": "00474973000162",
     "cidades": 23,
@@ -4187,70 +4235,71 @@
     ]
    },
    {
-    "fornecedor": "IPD - INSTITUTO PARANAENSE DE DIREITO LTDA",
-    "cnpj": "64024252000133",
+    "fornecedor": "POTENCIAL COMÉRCIO E SERVIÇOS LTDA - EPP",
+    "cnpj": "18729614000174",
     "cidades": 23,
     "listaCidades": [
-     "Aparecida do Taboado",
+     "Amambai",
+     "Anaurilândia",
      "Aquidauana",
-     "Caracol",
-     "Cassilândia",
-     "Chapadão do Sul",
-     "Corumbá",
-     "Costa Rica",
+     "Bandeirantes",
+     "Bataguassu",
+     "Bela Vista",
+     "Bonito",
+     "Douradina",
      "Glória de Dourados",
-     "Iguatemi",
-     "Inocência",
+     "Guia Lopes da Laguna",
      "Itaporã",
      "Ivinhema",
      "Jaraguari",
+     "Jateí",
+     "Juti",
+     "Naviraí",
      "Nioaque",
-     "Nova Alvorada do Sul",
-     "Paranhos",
-     "Paraíso das Águas",
-     "Pedro Gomes",
-     "Rio Negro",
-     "Rochedo",
-     "Santa Rita do Pardo",
-     "São Gabriel do Oeste",
-     "Água Clara"
-    ]
-   },
-   {
-    "fornecedor": "AEG-ASSESSORAMENTO E CONSULTORIA EMPRESARIAL LTDA",
-    "cnpj": "05443806000178",
-    "cidades": 22,
-    "listaCidades": [
-     "Aquidauana",
-     "Bonito",
-     "Brasilândia",
-     "Camapuã",
-     "Corumbá",
-     "Costa Rica",
-     "Eldorado",
-     "Iguatemi",
-     "Inocência",
-     "Jaraguari",
-     "Jardim",
-     "Miranda",
      "Nova Alvorada do Sul",
      "Ponta Porã",
      "Ribas do Rio Pardo",
-     "Rio Negro",
-     "Selvíria",
-     "Sonora",
-     "São Gabriel do Oeste",
+     "Santa Rita do Pardo",
+     "Sidrolândia",
+     "Terenos"
+    ]
+   },
+   {
+    "fornecedor": "CONSELHO REGIONAL DE MEDICINA VETERINARIA- CRMV-MS",
+    "cnpj": "03981172000181",
+    "cidades": 23,
+    "listaCidades": [
+     "Anaurilândia",
+     "Aral Moreira",
+     "Bandeirantes",
+     "Bataguassu",
+     "Chapadão do Sul",
+     "Dois Irmãos do Buriti",
+     "Douradina",
+     "Guia Lopes da Laguna",
+     "Iguatemi",
+     "Itaporã",
+     "Ivinhema",
+     "Japorã",
+     "Jaraguari",
+     "Jateí",
+     "Juti",
+     "Naviraí",
+     "Paranaíba",
+     "Ponta Porã",
+     "Ribas do Rio Pardo",
+     "Sete Quedas",
      "Terenos",
      "Três Lagoas",
-     "Água Clara"
+     "Vicentina"
     ]
    }
   ],
-  "totalRecorrentes": 564
+  "totalRecorrentes": 574
  },
  "a6": {
-  "total": 634,
-  "empenhado": 327859291.38,
+  "total": 638,
+  "empenhado": 330512015.72,
   "itens": [
    {
     "ente": "prefeitura",
@@ -4744,6 +4793,16 @@
    },
    {
     "ente": "prefeitura",
+    "cidade": "Naviraí",
+    "slug": "navirai",
+    "data": "2026-06-18",
+    "empenho": "2378",
+    "fornecedor": "ELETRICA RADIANTE MATERIAIS ELETRICOS LTDA - EPP",
+    "empenhado": 1369796.23,
+    "descricao": "Empenho Orcamentário - VALOR QUE SE EMPENHA REFERENTE A CONTRATAÇÃO DE EMPRESA ESPECIALIZADA PARA EXECUÇÃO DA OBRA DE INFRAESTRUTURA URBANA, VISANDO A REVITALIZAÇÃO E AMPLIAÇÃO DE "
+   },
+   {
+    "ente": "prefeitura",
     "cidade": "Ponta Porã",
     "slug": "ponta-pora",
     "data": "2026-01-26",
@@ -4841,16 +4900,6 @@
     "fornecedor": "INSTITUTO DE PREVIDENCIA DOS SERVIDORES MUNICIPAIS",
     "empenhado": 1200000.0,
     "descricao": "DESPESA REF. A ESTIMATIVA DE EMPENHO DO PARCELAMENTO DA DÍVIDA DE CONFISSÃO DE DÉBITOS PREVIDENCIARIOS, CONFORME TERMO DE ACORDO - TERMO DE PARCELAMENTO - CADPREV - 0287/2023 - EST"
-   },
-   {
-    "ente": "prefeitura",
-    "cidade": "Anaurilândia",
-    "slug": "anaurilandia",
-    "data": "2026-07-17",
-    "empenho": "1184",
-    "fornecedor": "NEXSOLAR SOLUCOES EM ENERGIA SOLAR LTDA",
-    "empenhado": 1188000.0,
-    "descricao": ""
    }
   ]
  },
@@ -4923,7 +4972,7 @@
   ]
  },
  "a2": {
-  "total": 355,
+  "total": 356,
   "itens": [
    {
     "ente": "prefeitura",
@@ -5157,16 +5206,6 @@
    },
    {
     "ente": "prefeitura",
-    "cidade": "Naviraí",
-    "slug": "navirai",
-    "fornecedor": "LDA SERVIÇOS DE ENGENHARIA LTDA",
-    "cnpj": "36518478000155",
-    "contratos": 2,
-    "totalContratos": 1283200.0,
-    "pago": 2234302.82
-   },
-   {
-    "ente": "prefeitura",
     "cidade": "Chapadão do Sul",
     "slug": "chapadao-do-sul",
     "fornecedor": "SETTA CONSULTORIA E CONSTRUÇÃO LTDA",
@@ -5244,6 +5283,16 @@
     "contratos": 1,
     "totalContratos": 4329.03,
     "pago": 847331.02
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Naviraí",
+    "slug": "navirai",
+    "fornecedor": "LDA SERVIÇOS DE ENGENHARIA LTDA",
+    "cnpj": "36518478000155",
+    "contratos": 2,
+    "totalContratos": 1283200.0,
+    "pago": 2119219.82
    },
    {
     "ente": "prefeitura",
@@ -5529,8 +5578,8 @@
   "ressalva": "O pago ao fornecedor pode incluir outros contratos e outros anos — não é o pago deste contrato. Este alerta só aparece onde a coleta de contratos do PNCP está completa e nunca deve ser lido sem esta ressalva."
  },
  "a7": {
-  "total": 378,
-  "valor": 143831214.54,
+  "total": 381,
+  "valor": 144019595.06,
   "itens": [
    {
     "ente": "prefeitura",
@@ -6075,8 +6124,8 @@
   ]
  },
  "a8": {
-  "total": 726,
-  "valor": 175931985.77,
+  "total": 729,
+  "valor": 176632309.91,
   "itens": [
    {
     "ente": "prefeitura",
@@ -6470,6 +6519,16 @@
    },
    {
     "ente": "prefeitura",
+    "cidade": "Bataguassu",
+    "slug": "bataguassu",
+    "fornecedor": "I.N.S.S.",
+    "cnpj": "29979036000140",
+    "empenhos": 23,
+    "empenhado": 608890.44,
+    "janelaInicio": "2026-11-26"
+   },
+   {
+    "ente": "prefeitura",
     "cidade": "Três Lagoas",
     "slug": "tres-lagoas",
     "fornecedor": "INSTITUTO NACIONAL DO SEGURO SOCIAL",
@@ -6537,16 +6596,6 @@
     "empenhos": 26,
     "empenhado": 541072.53,
     "janelaInicio": "2026-11-25"
-   },
-   {
-    "ente": "prefeitura",
-    "cidade": "Bataguassu",
-    "slug": "bataguassu",
-    "fornecedor": "I.N.S.S.",
-    "cnpj": "29979036000140",
-    "empenhos": 20,
-    "empenhado": 512648.74,
-    "janelaInicio": "2026-11-26"
    },
    {
     "ente": "prefeitura",
@@ -6681,9 +6730,9 @@
   ]
  },
  "a10": {
-  "total": 77,
-  "valor": 78409268.36,
-  "cnpjsConsultados": 8309,
+  "total": 81,
+  "valor": 79909637.39,
+  "cnpjsConsultados": 8360,
   "itens": [
    {
     "ente": "prefeitura",
@@ -6786,6 +6835,17 @@
    },
    {
     "ente": "prefeitura",
+    "cidade": "Juti",
+    "slug": "juti",
+    "fornecedor": "COOPERATIVA DE TRABALHO DOS CATADORES DE MATERIAIS",
+    "cnpj": "59752222000103",
+    "abertura": "2025-03-05",
+    "primeiroEmpenho": "2026-01-06",
+    "idadeDias": 307,
+    "pago": 709530.03
+   },
+   {
+    "ente": "prefeitura",
     "cidade": "Glória de Dourados",
     "slug": "gloria-de-dourados",
     "fornecedor": "MOREIRA COMERCIO REPRESENTAÇÃO E TRANSPORTE DE PRO",
@@ -6862,6 +6922,17 @@
     "pago": 353633.19
    },
    {
+    "ente": "camara",
+    "cidade": "Bataguassu",
+    "slug": "bataguassu",
+    "fornecedor": "KCM CENTRO NACIONAL DE TREINAMENTOS,CAPACITAÇÕES E",
+    "cnpj": "66962221000159",
+    "abertura": "2026-05-22",
+    "primeiroEmpenho": "2026-06-22",
+    "idadeDias": 31,
+    "pago": 350000.0
+   },
+   {
     "ente": "prefeitura",
     "cidade": "Costa Rica",
     "slug": "costa-rica",
@@ -6926,6 +6997,17 @@
     "primeiroEmpenho": "2026-08-07",
     "idadeDias": 273,
     "pago": 336300.0
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Iguatemi",
+    "slug": "iguatemi",
+    "fornecedor": "PESO CAMINHOES E IMPLEMENTOS LTDA",
+    "cnpj": "54728475000632",
+    "abertura": "2025-12-23",
+    "primeiroEmpenho": "2026-12-03",
+    "idadeDias": 345,
+    "pago": 321000.0
    },
    {
     "ente": "prefeitura",
@@ -7311,39 +7393,6 @@
     "primeiroEmpenho": "2026-01-02",
     "idadeDias": 344,
     "pago": 130000.0
-   },
-   {
-    "ente": "prefeitura",
-    "cidade": "Terenos",
-    "slug": "terenos",
-    "fornecedor": "PRESTACAO DE SERVICOS NEXAR LTDA",
-    "cnpj": "65915478000197",
-    "abertura": "2026-03-25",
-    "primeiroEmpenho": "2026-04-17",
-    "idadeDias": 23,
-    "pago": 125974.0
-   },
-   {
-    "ente": "prefeitura",
-    "cidade": "Brasilândia",
-    "slug": "brasilandia",
-    "fornecedor": "CEZAR AUGUSTO BULLIO JUNIOR",
-    "cnpj": "60774639000156",
-    "abertura": "2025-05-12",
-    "primeiroEmpenho": "2026-01-09",
-    "idadeDias": 242,
-    "pago": 125400.0
-   },
-   {
-    "ente": "prefeitura",
-    "cidade": "Inocência",
-    "slug": "inocencia",
-    "fornecedor": "ATO - ARQUITETURA LTDA",
-    "cnpj": "59969732000137",
-    "abertura": "2025-03-19",
-    "primeiroEmpenho": "2026-03-13",
-    "idadeDias": 359,
-    "pago": 125000.0
    }
   ]
  },
@@ -7397,8 +7446,8 @@
   ]
  },
  "a11": {
-  "total": 53,
-  "valor": 11471205.55,
+  "total": 54,
+  "valor": 11790247.02,
   "mesFolhaEstado": "11/2026",
   "naoVerificado": "servidor municipal: a folha nominal do interior ainda não é cruzada (só totais são gravados); doador de campanha municipal: a coleta de doadores de prefeito/vereador do interior entrou na rotina em 15/12/2026 e o cruzamento confirmado (nome + 6 dígitos do CPF) começa quando ela fechar. Homônimo sem confirmação não é publicado.",
   "itens": [
@@ -7476,6 +7525,17 @@
     "cnpj": "19485923000109",
     "pago": 405975.72,
     "empenhos": 20,
+    "sinal": "sócio é servidor estadual ativo",
+    "confirmacao": "confirmado por nome e 6 dígitos do CPF (folha do Estado × Receita Federal)"
+   },
+   {
+    "ente": "prefeitura",
+    "cidade": "Juti",
+    "slug": "juti",
+    "fornecedor": "J. A. GONÇALVES & CIA LTDA - EPP",
+    "cnpj": "08874258000129",
+    "pago": 319041.47,
+    "empenhos": 113,
     "sinal": "sócio é servidor estadual ativo",
     "confirmacao": "confirmado por nome e 6 dígitos do CPF (folha do Estado × Receita Federal)"
    },

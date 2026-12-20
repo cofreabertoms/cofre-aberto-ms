@@ -2,11 +2,11 @@
   "ano": 2026,
   "fonte": "https://www.transparencia.ms.gov.br",
   "fonteApi": "https://gw.sgi.ms.gov.br",
-  "ultimaAtualizacao": "2026-12-19T10:58:29",
+  "ultimaAtualizacao": "2026-12-20T00:37:42",
   "totais": {
     "empenhado": 26163803646.36,
-    "liquidado": 25490805742.97,
-    "pago": 24806518860.66
+    "liquidado": 25490884229.9,
+    "pago": 24907236285.55
   },
   "orgaos": [
     {
@@ -28,7 +28,7 @@
       "orgao": "FUNDO ESPECIAL DE SAUDE DE MS",
       "empenhado": 2903005137.55,
       "liquidado": 2692860793.1,
-      "pago": 2409232163.67
+      "pago": 2510045841.2
     },
     {
       "codigo": 790201,
@@ -49,7 +49,7 @@
       "orgao": "ENCARGOS GERAIS FINANCEIROS DO ESTADO",
       "empenhado": 2038907949.4,
       "liquidado": 2031018603.47,
-      "pago": 2015478054.42
+      "pago": 2015477641.72
     },
     {
       "codigo": 770902,
@@ -97,8 +97,8 @@
       "codigo": 310201,
       "orgao": "DEPARTAMENTO ESTADUAL DE TRANSITO DE MS",
       "empenhado": 325852296.06,
-      "liquidado": 300238629.5,
-      "pago": 298944394.14
+      "liquidado": 300316507.14,
+      "pago": 298953895.22
     },
     {
       "codigo": 510101,
@@ -161,7 +161,7 @@
       "orgao": "AGÊNCIA DE DESENVOLVIMENTO AGRÁRIO E EXTENSÃO RURAL",
       "empenhado": 122485321.01,
       "liquidado": 119611382.49,
-      "pago": 118710313.47
+      "pago": 118689884.44
     },
     {
       "codigo": 850201,
@@ -175,7 +175,7 @@
       "orgao": "FUNDO ESPECIAL DE REEQUIPAMENTO DA SSP DE MS",
       "empenhado": 133568191.28,
       "liquidado": 111788831.55,
-      "pago": 111785380.86
+      "pago": 111699859.58
     },
     {
       "codigo": 830204,
@@ -209,8 +209,8 @@
       "codigo": 510906,
       "orgao": "FUNDO ESTADUAL GARANTIDOR DE PARCERIAS",
       "empenhado": 55310168.72,
-      "liquidado": 54204784.2,
-      "pago": 53707750.91
+      "liquidado": 54205393.49,
+      "pago": 53708360.2
     },
     {
       "codigo": 850903,
@@ -526,7 +526,7 @@
       "credor": "TRIBUNAL DE JUSTICA",
       "empenhado": 567172339.7,
       "liquidado": 564236698.38,
-      "pago": 565827353.21,
+      "pago": 565826120.09,
       "tipo": "publico"
     },
     {
@@ -675,10 +675,10 @@
     },
     {
       "cnpj": "",
-      "credor": "Pessoas físicas: 20.690 credores (nomes não publicados)",
+      "credor": "Pessoas físicas: 20.689 credores (nomes não publicados)",
       "empenhado": 136421107.92,
       "liquidado": null,
-      "pago": 112745698.8,
+      "pago": 112744890.1,
       "tipo": "pessoas_fisicas"
     },
     {
@@ -704,6 +704,14 @@
       "liquidado": 102762827.13,
       "pago": 102762827.13,
       "tipo": "fornecedor"
+    },
+    {
+      "cnpj": "PF.000.027-3",
+      "credor": "SETENCAS JUDICIAIS",
+      "empenhado": 100815306.65,
+      "liquidado": 100815306.65,
+      "pago": 100815306.65,
+      "tipo": "folha"
     },
     {
       "cnpj": "62.162.335/0001-63",
@@ -782,7 +790,7 @@
       "credor": "ENERGISA MS - DISTRIBUIDORA DE ENERGIA S.A.",
       "empenhado": 93799081.04,
       "liquidado": 89048261.68,
-      "pago": 86570119.79,
+      "pago": 86549690.76,
       "tipo": "fornecedor"
     },
     {
@@ -1709,8 +1717,8 @@
       "cnpj": "48.828.134/0001-21",
       "credor": "HCC PPP MS02",
       "empenhado": 14829695.3,
-      "liquidado": 13775806.48,
-      "pago": 13117346.26,
+      "liquidado": 13776415.77,
+      "pago": 13117955.55,
       "tipo": "fornecedor"
     },
     {
@@ -2477,8 +2485,8 @@
       "cnpj": "03.984.242/0001-55",
       "credor": "ORGANIZACAO MORENA PARC. E SERVICOS H LTDA",
       "empenhado": 7882487.29,
-      "liquidado": 7028313.1,
-      "pago": 6415382.21,
+      "liquidado": 7106190.74,
+      "pago": 6424883.29,
       "tipo": "fornecedor"
     },
     {
@@ -2775,14 +2783,6 @@
       "empenhado": 1526023.54,
       "liquidado": 1526023.54,
       "pago": 5276787.12,
-      "tipo": "publico"
-    },
-    {
-      "cnpj": "03.903.176/0001-41",
-      "credor": "MUNICIPIO DE DEODAPOLIS",
-      "empenhado": 1442770.72,
-      "liquidado": 1442770.72,
-      "pago": 5272397.93,
       "tipo": "publico"
     },
     {
@@ -9109,20 +9109,20 @@
       2157838869.31,
       2440597328.61,
       1530107952.14,
-      2562108224.38
+      2662825649.27
     ]
   },
   "totalCredores": 25517,
   "credoresPorTipo": {
-    "fornecedor": 6694965493.29,
-    "folha": 3922311326.2,
-    "publico": 12766877957.84,
+    "fornecedor": 6694868844.65,
+    "folha": 4023126632.85,
+    "publico": 12766876724.72,
     "financeiro": 1422364083.33
   },
   "totalFornecedores": 24994,
   "diarias": {
-    "total": 44118145.43,
-    "trechos": 69510,
+    "total": 44151720.43,
+    "trechos": 69594,
     "meses": [
       {
         "valor": 1410909.5,
@@ -9165,18 +9165,18 @@
         "trechos": 5622
       },
       {
-        "valor": 3667831.39,
-        "trechos": 5447
+        "valor": 3681881.39,
+        "trechos": 5474
       },
       {
-        "valor": 1652040.0,
-        "trechos": 2306
+        "valor": 1671565.0,
+        "trechos": 2363
       }
     ],
     "consultas": 12,
     "consultasPrevistas": 12,
     "trechosForaDoAno": 0,
-    "beneficiarios": 9265,
+    "beneficiarios": 9269,
     "porOrgao": [
       {
         "orgao": "SEJUSP",
@@ -9205,18 +9205,18 @@
       },
       {
         "orgao": "FESA",
-        "valor": 2326232.9,
-        "trechos": 4493
+        "valor": 2327807.9,
+        "trechos": 4500
       },
       {
         "orgao": "IMASUL",
-        "valor": 2042595.44,
-        "trechos": 4648
+        "valor": 2050620.44,
+        "trechos": 4668
       },
       {
         "orgao": "SEGOV",
-        "valor": 919363.5,
-        "trechos": 1607
+        "valor": 937088.5,
+        "trechos": 1642
       },
       {
         "orgao": "SED",
@@ -9225,8 +9225,8 @@
       },
       {
         "orgao": "AGEPEN",
-        "valor": 784450.0,
-        "trechos": 3561
+        "valor": 788150.0,
+        "trechos": 3578
       },
       {
         "orgao": "AGRAER",
@@ -9245,8 +9245,8 @@
       },
       {
         "orgao": "SEAD",
-        "valor": 484475.0,
-        "trechos": 1596
+        "valor": 484675.0,
+        "trechos": 1598
       },
       {
         "orgao": "FUNTUR",
@@ -9345,8 +9345,8 @@
       },
       {
         "orgao": "SAD",
-        "valor": 44112.5,
-        "trechos": 52
+        "valor": 46462.5,
+        "trechos": 55
       },
       {
         "orgao": "FERTEL",
@@ -9407,11 +9407,11 @@
         "valor": 281540.0,
         "trechos": 153,
         "destinos": [
+          "Aparecida do Taboado",
+          "Paranaíba",
+          "Selvíria",
           "Bela Vista",
-          "Caracol",
-          "Guia Lopes da Laguna",
-          "Jardim",
-          "Nioaque"
+          "Caracol"
         ]
       },
       {
@@ -9438,8 +9438,8 @@
           "Chapadão do Sul",
           "Costa Rica",
           "PARAÍSO DAS ÁGUAS",
-          "BONITO",
-          "Sidrolândia"
+          "Alcinópolis",
+          "Coxim"
         ]
       },
       {
@@ -9449,11 +9449,11 @@
         "valor": 185980.0,
         "trechos": 97,
         "destinos": [
-          "Jardim",
-          "Nioaque",
-          "Porto Murtinho",
           "Bela Vista",
-          "Caracol"
+          "Caracol",
+          "Guia Lopes da Laguna",
+          "Jardim",
+          "Nioaque"
         ]
       },
       {
@@ -9477,11 +9477,11 @@
         "valor": 179140.0,
         "trechos": 96,
         "destinos": [
-          "Alcinópolis",
-          "Coxim",
-          "Pedro Gomes",
-          "Rio Verde de Mato Grosso",
-          "Sonora"
+          "Bandeirantes",
+          "Camapuã",
+          "Corguinho",
+          "Jaraguari",
+          "Rio Negro"
         ]
       },
       {
@@ -9533,11 +9533,11 @@
         "valor": 165520.0,
         "trechos": 88,
         "destinos": [
+          "Três Lagoas",
           "Alcinópolis",
           "Coxim",
           "Pedro Gomes",
-          "Rio Verde de Mato Grosso",
-          "Sonora"
+          "Rio Verde de Mato Grosso"
         ]
       },
       {
@@ -9589,11 +9589,11 @@
         "valor": 158935.0,
         "trechos": 91,
         "destinos": [
+          "Itaquiraí",
+          "Jutí",
+          "NAVIRAI",
           "Eldorado",
-          "Iguatemi",
-          "Mundo Novo",
-          "Paranhos",
-          "Sete Quedas"
+          "Iguatemi"
         ]
       },
       {
@@ -9617,11 +9617,11 @@
         "valor": 153960.0,
         "trechos": 93,
         "destinos": [
+          "Laguna Carapã",
+          "Ponta Porã",
           "Eldorado",
           "Iguatemi",
-          "Mundo Novo",
-          "Paranhos",
-          "Sete Quedas"
+          "Mundo Novo"
         ]
       },
       {
@@ -9632,10 +9632,10 @@
         "trechos": 81,
         "destinos": [
           "Três Lagoas",
-          "Cassilândia",
-          "Inocência",
-          "Ribas do Rio Pardo",
-          "Bandeirantes"
+          "Bandeirantes",
+          "Camapuã",
+          "Corguinho",
+          "Jaraguari"
         ]
       },
       {
@@ -9646,10 +9646,10 @@
         "trechos": 81,
         "destinos": [
           "Três Lagoas",
-          "ANASTÁCIO",
-          "Aquidauana",
-          "Miranda",
-          "Terenos"
+          "Aparecida do Taboado",
+          "Paranaíba",
+          "Selvíria",
+          "ANASTÁCIO"
         ]
       },
       {
@@ -9659,11 +9659,11 @@
         "valor": 152700.0,
         "trechos": 82,
         "destinos": [
+          "Bataguassu",
+          "Santa Rita do Pardo",
           "ANASTÁCIO",
           "Aquidauana",
-          "Miranda",
-          "Terenos",
-          "Bataguassu"
+          "Miranda"
         ]
       },
       {
@@ -9673,11 +9673,11 @@
         "valor": 150820.0,
         "trechos": 79,
         "destinos": [
-          "Paranaíba",
           "Três Lagoas",
           "Anaurilândia",
           "Batayporã",
-          "Nova Alvorada do Sul"
+          "Nova Alvorada do Sul",
+          "Nova Andradina"
         ]
       },
       {
@@ -9730,10 +9730,10 @@
         "trechos": 75,
         "destinos": [
           "Três Lagoas",
+          "Brasilândia",
           "Chapadão do Sul",
           "Costa Rica",
-          "PARAÍSO DAS ÁGUAS",
-          "Brasilândia"
+          "PARAÍSO DAS ÁGUAS"
         ]
       },
       {
@@ -9757,11 +9757,11 @@
         "valor": 142180.0,
         "trechos": 90,
         "destinos": [
-          "Ponta Porã",
           "Douradina",
           "Rio Brilhante",
-          "Maracaju",
-          "Fátima do Sul"
+          "Ponta Porã",
+          "Fátima do Sul",
+          "Maracaju"
         ]
       },
       {
@@ -9772,10 +9772,10 @@
         "trechos": 89,
         "destinos": [
           "Ponta Porã",
-          "Vicentina",
-          "Itaquiraí",
-          "Jutí",
-          "NAVIRAI"
+          "Antônio João",
+          "Aral Moreira",
+          "Coronel Sapucaia",
+          "Itaquiraí"
         ]
       },
       {
@@ -9785,11 +9785,11 @@
         "valor": 139080.0,
         "trechos": 76,
         "destinos": [
-          "Três Lagoas",
           "Aparecida do Taboado",
           "Paranaíba",
           "Selvíria",
-          "Água Clara"
+          "Três Lagoas",
+          "ANASTÁCIO"
         ]
       },
       {
@@ -9803,7 +9803,7 @@
           "Costa Rica",
           "PARAÍSO DAS ÁGUAS",
           "Três Lagoas",
-          "Cassilândia"
+          "Anaurilândia"
         ]
       },
       {
@@ -9830,8 +9830,8 @@
           "Bodoquena",
           "BONITO",
           "Sidrolândia",
-          "Bela Vista",
-          "Caracol"
+          "Três Lagoas",
+          "Bela Vista"
         ]
       },
       {
@@ -9842,10 +9842,10 @@
         "trechos": 71,
         "destinos": [
           "Três Lagoas",
-          "Corumbá",
-          "Ladário",
           "Água Clara",
-          "Bataguassu"
+          "Bataguassu",
+          "Santa Rita do Pardo",
+          "Corumbá"
         ]
       },
       {
@@ -9898,10 +9898,10 @@
         "trechos": 82,
         "destinos": [
           "Rio Brilhante",
-          "Ponta Porã",
           "Douradina",
           "Maracaju",
-          "Amambaí"
+          "Ponta Porã",
+          "Itaporã"
         ]
       },
       {
@@ -9957,7 +9957,7 @@
           "Jutí",
           "NAVIRAI",
           "Ponta Porã",
-          "Novo Horizonte do Sul"
+          "Laguna Carapã"
         ]
       },
       {
@@ -9995,11 +9995,11 @@
         "valor": 121560.0,
         "trechos": 71,
         "destinos": [
+          "Douradina",
           "Fátima do Sul",
           "Glória de Dourados",
-          "Douradina",
-          "Angélica",
-          "Caarapó"
+          "Itaporã",
+          "Rio Brilhante"
         ]
       },
       {
@@ -10010,10 +10010,10 @@
         "trechos": 73,
         "destinos": [
           "Ponta Porã",
+          "Fátima do Sul",
+          "Glória de Dourados",
           "Vicentina",
-          "Douradina",
-          "Maracaju",
-          "Rio Brilhante"
+          "Douradina"
         ]
       },
       {
@@ -10024,10 +10024,10 @@
         "trechos": 69,
         "destinos": [
           "Maracaju",
-          "Rio Brilhante",
           "Itaquiraí",
           "Jutí",
-          "NAVIRAI"
+          "NAVIRAI",
+          "Rio Brilhante"
         ]
       },
       {
@@ -10037,8 +10037,8 @@
         "valor": 117640.0,
         "trechos": 66,
         "destinos": [
-          "Ponta Porã",
           "Amambaí",
+          "Ponta Porã",
           "Antônio João",
           "Aral Moreira",
           "Coronel Sapucaia"
@@ -10065,11 +10065,11 @@
         "valor": 115660.0,
         "trechos": 61,
         "destinos": [
-          "Cassilândia",
-          "Inocência",
-          "Ribas do Rio Pardo",
+          "Três Lagoas",
           "Aparecida do Taboado",
-          "Paranaíba"
+          "Paranaíba",
+          "Selvíria",
+          "Cassilândia"
         ]
       },
       {
@@ -10122,10 +10122,10 @@
         "trechos": 59,
         "destinos": [
           "Sidrolândia",
-          "Três Lagoas",
-          "Cassilândia",
-          "Inocência",
-          "Ribas do Rio Pardo"
+          "Bandeirantes",
+          "Camapuã",
+          "Corguinho",
+          "Jaraguari"
         ]
       },
       {
@@ -10135,10 +10135,10 @@
         "valor": 98900.0,
         "trechos": 63,
         "destinos": [
+          "Ponta Porã",
           "Itaquiraí",
           "Jutí",
           "NAVIRAI",
-          "Ponta Porã",
           "Laguna Carapã"
         ]
       },
@@ -10151,8 +10151,8 @@
         "destinos": [
           "Douradina",
           "Rio Brilhante",
+          "Caarapó",
           "Vicentina",
-          "Maracaju",
           "Itaporã"
         ]
       },
@@ -10164,10 +10164,10 @@
         "trechos": 27,
         "destinos": [
           "São Paulo",
-          "BUENOS AIRES",
           "BONITO",
+          "BUENOS AIRES",
           "Rio de Janeiro",
-          "Curitiba"
+          "Salvador"
         ]
       },
       {
@@ -10195,7 +10195,7 @@
           "Japorã",
           "Paranhos",
           "Miranda",
-          "Rio Verde de Mato Grosso"
+          "Glória de Dourados"
         ]
       },
       {
@@ -10219,11 +10219,11 @@
         "valor": 93100.0,
         "trechos": 51,
         "destinos": [
-          "Alcinópolis",
-          "Coxim",
-          "Pedro Gomes",
-          "Rio Verde de Mato Grosso",
-          "Sonora"
+          "Bandeirantes",
+          "Camapuã",
+          "Corguinho",
+          "Jaraguari",
+          "Rio Negro"
         ]
       },
       {
@@ -10305,8 +10305,8 @@
         "destinos": [
           "Sete Quedas",
           "Miranda",
-          "Japorã",
           "Terenos",
+          "Japorã",
           "Paranhos"
         ]
       },
@@ -10333,9 +10333,9 @@
         "destinos": [
           "Japorã",
           "Dois Irmãos do Buriti",
-          "Sete Quedas",
           "Corumbá",
-          "Ladário"
+          "Ladário",
+          "Camapuã"
         ]
       },
       {
@@ -10349,7 +10349,7 @@
           "Bataguassu",
           "Jardim",
           "Maracaju",
-          "BONITO"
+          "Água Clara"
         ]
       },
       {
@@ -10362,8 +10362,8 @@
           "Amambaí",
           "Jutí",
           "Nova Andradina",
-          "Iguatemi",
-          "Tacuru"
+          "Tacuru",
+          "Iguatemi"
         ]
       },
       {
@@ -10375,8 +10375,8 @@
         "destinos": [
           "Água Clara",
           "Ribas do Rio Pardo",
-          "Corumbá",
           "Selvíria",
+          "Corumbá",
           "Três Lagoas"
         ]
       },
@@ -10404,8 +10404,8 @@
           "São Paulo",
           "Brasília",
           "Cuiabá",
-          "BONITO",
-          "San Pedro do Atacama"
+          "San Pedro do Atacama",
+          "BONITO"
         ]
       },
       {
@@ -10433,7 +10433,7 @@
           "Glória de Dourados",
           "Brasilândia",
           "Angélica",
-          "Nova Andradina"
+          "Bataguassu"
         ]
       },
       {
@@ -10487,8 +10487,8 @@
         "destinos": [
           "Brasília",
           "São Paulo",
-          "Dourados",
           "Goiânia",
+          "Dourados",
           "Três Lagoas"
         ]
       },
@@ -10514,10 +10514,10 @@
         "trechos": 38,
         "destinos": [
           "Itaporã",
-          "Vicentina",
           "Douradina",
           "Maracaju",
-          "Rio Brilhante"
+          "Rio Brilhante",
+          "Eldorado"
         ]
       },
       {
@@ -10531,7 +10531,7 @@
           "Paraíso",
           "Três Lagoas",
           "Campo Grande",
-          "Cassilândia"
+          "Figueirão"
         ]
       },
       {
@@ -10544,8 +10544,8 @@
           "Rio Brilhante",
           "Ponta Porã",
           "Dourados",
-          "Três Lagoas",
-          "Nova Alvorada do Sul"
+          "Nova Alvorada do Sul",
+          "Aral Moreira"
         ]
       },
       {
@@ -10586,8 +10586,8 @@
           "Três Lagoas",
           "Corumbá",
           "Ladário",
-          "Cassilândia",
-          "Inocência"
+          "Alcinópolis",
+          "Água Clara"
         ]
       },
       {
@@ -10597,10 +10597,10 @@
         "valor": 52673.5,
         "trechos": 42,
         "destinos": [
-          "Dourados",
           "São Paulo",
-          "Brasília",
+          "Dourados",
           "Corumbá",
+          "Brasília",
           "Sorocaba"
         ]
       },
@@ -10655,8 +10655,8 @@
         "destinos": [
           "Brasília",
           "Goiânia",
-          "Corumbá",
           "Dourados",
+          "Corumbá",
           "Vilhena"
         ]
       },
@@ -10668,10 +10668,10 @@
         "trechos": 11,
         "destinos": [
           "Corumbá",
+          "BONITO",
+          "Fortaleza",
           "Belo Horizonte",
-          "Brasília",
-          "São Paulo",
-          "Dourados"
+          "Brasília"
         ]
       },
       {
@@ -10695,11 +10695,11 @@
         "valor": 43800.0,
         "trechos": 24,
         "destinos": [
-          "Bela Vista",
-          "Caracol",
-          "Guia Lopes da Laguna",
-          "Jardim",
-          "Nioaque"
+          "Chapadão do Sul",
+          "Costa Rica",
+          "PARAÍSO DAS ÁGUAS",
+          "Bandeirantes",
+          "Camapuã"
         ]
       },
       {
@@ -10722,8 +10722,8 @@
         "trechos": 18,
         "destinos": [
           "Corumbá",
-          "Ponta Porã",
           "São Paulo",
+          "Ponta Porã",
           "Cuiabá",
           "BONITO"
         ]
@@ -10736,10 +10736,10 @@
         "trechos": 69,
         "destinos": [
           "Ponta Porã",
-          "Quadrante MS 979/PORTO MURTINHO",
-          "Quadrante MS 945/PORTO MURTINHO",
           "Quadrante MS 1014/PORTO MURTINHO",
-          "Quadrante MS 795/PORTO MURTINHO"
+          "Quadrante MS 979/PORTO MURTINHO",
+          "Quadrante MS 795/PORTO MURTINHO",
+          "Quadrante MS 945/PORTO MURTINHO"
         ]
       },
       {
@@ -10751,9 +10751,9 @@
         "destinos": [
           "Corumbá",
           "Três Lagoas",
+          "NAVIRAI",
           "Maracaju",
-          "Dourados",
-          "Ponta Porã"
+          "Dourados"
         ]
       },
       {
@@ -10778,7 +10778,7 @@
           "Maracaju",
           "BONITO",
           "Corumbá",
-          "Coxim"
+          "Ponta Porã"
         ]
       },
       {
@@ -10804,9 +10804,9 @@
         "destinos": [
           "São Paulo",
           "Corumbá",
-          "Cuiabá",
           "BONITO",
-          "Brasília"
+          "Brasília",
+          "Cuiabá"
         ]
       },
       {
@@ -10844,8 +10844,8 @@
           "BONITO",
           "Campo Grande",
           "Corumbá",
-          "São Paulo",
-          "Miranda"
+          "Miranda",
+          "São Paulo"
         ]
       },
       {
@@ -10887,7 +10887,7 @@
           "Corumbá",
           "NAVIRAI",
           "Ponta Porã",
-          "Três Lagoas"
+          "Ribas do Rio Pardo"
         ]
       },
       {
@@ -10913,7 +10913,7 @@
         "destinos": [
           "Corumbá",
           "Dourados",
-          "Presidente Venceslau",
+          "Caarapó",
           "Bataguassu",
           "Aquidauana"
         ]
@@ -10926,10 +10926,10 @@
         "trechos": 27,
         "destinos": [
           "Dourados",
-          "Brasília",
           "São Paulo",
+          "Brasília",
           "Uruaçu",
-          "Cuiabá"
+          "Anápolis"
         ]
       },
       {
@@ -10953,11 +10953,11 @@
         "valor": 38400.0,
         "trechos": 14,
         "destinos": [
-          "Brasília",
           "Corumbá",
-          "São Paulo",
+          "Brasília",
           "BONITO",
-          "Dourados"
+          "São Paulo",
+          "Três Lagoas"
         ]
       },
       {
@@ -10968,10 +10968,10 @@
         "trechos": 37,
         "destinos": [
           "Ponta Porã",
-          "Corumbá",
           "NAVIRAI",
+          "Corumbá",
           "Dourados",
-          "Bandeirantes"
+          "Ivinhema"
         ]
       },
       {
@@ -10981,9 +10981,9 @@
         "valor": 37775.0,
         "trechos": 16,
         "destinos": [
-          "Corumbá",
           "BONITO",
-          "Fortaleza",
+          "Corumbá",
+          "Cuiabá",
           "Bataguassu",
           "Chapadão do Sul"
         ]
@@ -10999,7 +10999,7 @@
           "Figueirão",
           "Inocência",
           "Paranaíba",
-          "Chapadão do Sul"
+          "Alcinópolis"
         ]
       },
       {
@@ -11037,7 +11037,7 @@
           "Quadrante MS 394/CAMAPUÃ",
           "Bandeirantes",
           "Quadrante MS 312B/CAMAPUÃ",
-          "Quadrante MS 315B/CAMAPUÃ"
+          "Quadrante MS 395/CAMAPUÃ"
         ]
       },
       {
@@ -11051,7 +11051,7 @@
           "Quadrante MS 1019B/CARACOL",
           "Quadrante MS 1018/CARACOL",
           "Ponta Porã",
-          "Quadrante MS 984B/CARACOL"
+          "Quadrante MS 983/CARACOL"
         ]
       },
       {
@@ -11098,10 +11098,10 @@
         "trechos": 26,
         "destinos": [
           "BONITO",
-          "Campo Grande",
           "Nioaque",
+          "Campo Grande",
           "Corumbá",
-          "Quadrante MS 918A/GUIA LOPES DA LAGUNA"
+          "Porto Murtinho"
         ]
       },
       {
@@ -11129,7 +11129,7 @@
           "Corumbá",
           "Dourados",
           "Ivinhema",
-          "Costa Rica"
+          "Três Lagoas"
         ]
       },
       {
@@ -11170,8 +11170,8 @@
           "Nova Andradina",
           "Ivinhema",
           "Novo Horizonte do Sul",
-          "NAVIRAI",
-          "Campo Grande"
+          "Campo Grande",
+          "NAVIRAI"
         ]
       },
       {
@@ -11184,8 +11184,8 @@
           "Ribas do Rio Pardo",
           "Brasília",
           "São Paulo",
-          "Dourados",
-          "Porto Alegre"
+          "Concepción",
+          "Dourados"
         ]
       },
       {
@@ -11259,11 +11259,11 @@
         "valor": 31540.0,
         "trechos": 49,
         "destinos": [
+          "ANASTÁCIO",
+          "Aquidauana",
           "Caarapó",
           "Eldorado",
-          "Itaquiraí",
-          "Japorã",
-          "Mundo Novo"
+          "Itaquiraí"
         ]
       },
       {
@@ -11276,8 +11276,8 @@
           "Corumbá",
           "Dourados",
           "NAVIRAI",
-          "Iguatemi",
-          "Sidrolândia"
+          "Ponta Porã",
+          "Fátima do Sul"
         ]
       },
       {
@@ -11316,7 +11316,7 @@
           "Antônio João",
           "Porto Murtinho",
           "Bela Vista",
-          "BONITO"
+          "Ponta Porã"
         ]
       },
       {
@@ -11329,8 +11329,8 @@
           "Camapuã",
           "Dourados",
           "Corumbá",
-          "Miranda",
-          "Ponta Porã"
+          "Ponta Porã",
+          "Miranda"
         ]
       },
       {
@@ -11393,9 +11393,9 @@
         "destinos": [
           "Ponta Porã",
           "Dourados",
-          "BONITO",
+          "Sidrolândia",
           "Pedro Gomes",
-          "Sidrolândia"
+          "BONITO"
         ]
       },
       {
@@ -11471,7 +11471,7 @@
           "Bataguassu",
           "Brasilândia",
           "Aparecida do Taboado",
-          "Ponta Porã"
+          "Campo Grande"
         ]
       },
       {
@@ -11521,9 +11521,9 @@
         "trechos": 81,
         "destinos": [
           "Três Lagoas",
-          "Quadrante MS 866/BRASILANDIA",
           "Quadrante MS 902A/BRASILANDIA",
           "Quadrante MS 903/BRASILANDIA",
+          "Quadrante MS 866/BRASILANDIA",
           "Aparecida do Taboado"
         ]
       },
@@ -11538,7 +11538,7 @@
           "Corumbá",
           "Ponta Porã",
           "Miranda",
-          "Três Lagoas"
+          "Paranaíba"
         ]
       },
       {
@@ -11548,11 +11548,11 @@
         "valor": 29825.0,
         "trechos": 20,
         "destinos": [
-          "Corumbá",
-          "Ponta Porã",
           "Coxim",
-          "Dourados",
-          "Terenos"
+          "Ponta Porã",
+          "Corumbá",
+          "NAVIRAI",
+          "Dourados"
         ]
       },
       {
@@ -11578,9 +11578,9 @@
         "destinos": [
           "BONITO",
           "Corumbá",
-          "Maracaju",
           "Brasilândia",
-          "Dourados"
+          "Maracaju",
+          "Santa Rita do Pardo"
         ]
       },
       {
@@ -11604,8 +11604,8 @@
           "Campo Grande",
           "Quadrante MS 966A/NOVA ALVORADA DO SUL",
           "Dourados",
-          "BONITO",
-          "Quadrante MS 929B/NOVA ALVORADA DO SUL"
+          "Quadrante MS 930B/NOVA ALVORADA DO SUL",
+          "NOVA ALVORADA DO SUL"
         ]
       },
       {
@@ -11618,8 +11618,8 @@
           "Campo Grande",
           "Rio Brilhante",
           "Glória de Dourados",
-          "Fazenda Vale dos Peixes / Mundo Novo",
-          "Deodápolis"
+          "Deodápolis",
+          "Fazenda Vale dos Peixes / Mundo Novo"
         ]
       },
       {
@@ -11657,9 +11657,9 @@
         "destinos": [
           "Brasília",
           "BONITO",
+          "Porto Alegre",
           "Dourados",
-          "Ribas do Rio Pardo",
-          "Punta Del Arenal"
+          "Ribas do Rio Pardo"
         ]
       },
       {
@@ -11670,8 +11670,8 @@
         "trechos": 25,
         "destinos": [
           "BONITO",
-          "Porto Murtinho",
           "Corumbá",
+          "Porto Murtinho",
           "Bodoquena",
           "Campo Grande"
         ]
@@ -11701,7 +11701,7 @@
           "Coxim",
           "São Gabriel do Oeste",
           "Quadrante MS 346B/RIO NEGRO",
-          "Quadrante MS 345B/RIO NEGRO"
+          "Pedro Gomes"
         ]
       },
       {
@@ -11727,9 +11727,9 @@
         "destinos": [
           "Corumbá",
           "Dourados",
-          "Porto Murtinho",
           "Sidrolândia",
-          "Jardim"
+          "Jardim",
+          "Porto Murtinho"
         ]
       },
       {
@@ -11771,7 +11771,7 @@
           "Brasília",
           "Dourados",
           "São Paulo",
-          "Uberlândia"
+          "Fortaleza"
         ]
       },
       {
@@ -11809,8 +11809,8 @@
           "Paranaíba",
           "Selvíria",
           "Dourados",
-          "Ponta Porã",
-          "Corumbá"
+          "Corumbá",
+          "Ponta Porã"
         ]
       },
       {
@@ -11864,7 +11864,7 @@
           "Aparecida do Taboado",
           "Quadrante MS 789/TRÊS LAGOAS",
           "Campo Grande",
-          "Paranaíba"
+          "Brasilândia"
         ]
       },
       {
@@ -11889,8 +11889,8 @@
         "trechos": 12,
         "destinos": [
           "Corumbá",
-          "Santa Cruz do Sul",
           "São Paulo",
+          "Santa Cruz do Sul",
           "Caxias do Sul",
           "Dourados"
         ]
@@ -11916,11 +11916,11 @@
         "valor": 27135.0,
         "trechos": 18,
         "destinos": [
-          "Costa Rica",
-          "Coxim",
-          "Fátima do Sul",
-          "Jateí",
-          "Cassilândia"
+          "Aquidauana",
+          "Maracaju",
+          "Miranda",
+          "Rio Brilhante",
+          "Sidrolândia"
         ]
       },
       {
@@ -11931,10 +11931,10 @@
         "trechos": 32,
         "destinos": [
           "Brasília",
+          "Maracaju",
           "Ribas do Rio Pardo",
           "Dourados",
-          "Fátima do Sul",
-          "Maracaju"
+          "Fátima do Sul"
         ]
       },
       {
@@ -12000,7 +12000,7 @@
           "Campo Grande",
           "Quadrante MS 389/RIO NEGRO",
           "Quadrante MS 345B/RIO NEGRO",
-          "Quadrante MS 432B/RIO NEGRO"
+          "Quadrante MS 346B/RIO NEGRO"
         ]
       },
       {
@@ -12011,9 +12011,9 @@
         "trechos": 14,
         "destinos": [
           "Campo Grande",
+          "Londrina",
           "Costa Rica",
           "Corumbá",
-          "Londrina",
           "Rio do Sul"
         ]
       },
@@ -12026,9 +12026,9 @@
         "destinos": [
           "Dourados",
           "Três Lagoas",
+          "Angélica",
           "Coxim",
-          "Itaporã",
-          "Angélica"
+          "Itaporã"
         ]
       },
       {
@@ -12039,8 +12039,8 @@
         "trechos": 48,
         "destinos": [
           "Guia Lopes da Laguna",
-          "Campo Grande",
           "Jardim",
+          "Campo Grande",
           "Bodoquena",
           "Nioaque"
         ]
@@ -12054,9 +12054,9 @@
         "destinos": [
           "Ponta Porã",
           "Quadrante MS 906/PORTO MURTINHO",
-          "Quadrante MS 911C/PORTO MURTINHO",
           "Quadrante MS 758/PORTO MURTINHO",
-          "Quadrante MS 796/PORTO MURTINHO"
+          "Quadrante MS 796/PORTO MURTINHO",
+          "Quadrante MS 1017B/PORTO MURTINHO"
         ]
       },
       {
@@ -12068,9 +12068,9 @@
         "destinos": [
           "Ponta Porã",
           "Quadrante MS 907/PORTO MURTINHO",
-          "Quadrante MS 945/PORTO MURTINHO",
-          "Quadrante MS 980/PORTO MURTINHO",
-          "Quadrante MS 1016B/PORTO MURTINHO"
+          "Quadrante MS 906/PORTO MURTINHO",
+          "Quadrante MS 798/PORTO MURTINHO",
+          "Quadrante MS 874A/PORTO MURTINHO"
         ]
       },
       {
@@ -12082,8 +12082,8 @@
         "destinos": [
           "Três Lagoas",
           "Dourados",
-          "Ponta Porã",
           "Corumbá",
+          "Ponta Porã",
           "Rio Verde de Mato Grosso"
         ]
       },
@@ -12096,9 +12096,23 @@
         "destinos": [
           "ASSUNÇÃO",
           "Brasília",
-          "Chapadão do Sul",
           "Três Lagoas",
+          "Chapadão do Sul",
           "São Paulo"
+        ]
+      },
+      {
+        "orgao": "IMASUL",
+        "cargo": "-",
+        "tipo": "CEDIDOTERCEIRO",
+        "valor": 25900.0,
+        "trechos": 59,
+        "destinos": [
+          "Corumbá",
+          "BONITO",
+          "Sonora",
+          "Dourados",
+          "Ponta Porã"
         ]
       },
       {
@@ -12124,20 +12138,6 @@
         "destinos": [
           "Corumbá",
           "Campo Grande"
-        ]
-      },
-      {
-        "orgao": "FCMS",
-        "cargo": "GESTOR DE ATIVIDADES CULTURAIS",
-        "tipo": "SERVIDOR",
-        "valor": 25500.0,
-        "trechos": 19,
-        "destinos": [
-          "Corumbá",
-          "Caracol",
-          "BONITO",
-          "Aquidauana",
-          "Porto Murtinho"
         ]
       }
     ]
@@ -12409,8 +12409,8 @@
     ]
   },
   "pessoasFisicas": {
-    "credores": 20690,
-    "pago": 112745698.8,
+    "credores": 20689,
+    "pago": 112744890.1,
     "empenhado": 136421107.92,
     "nota": "Credores pessoa física agregados numa linha; nomes não publicados (16/12/2026)."
   }

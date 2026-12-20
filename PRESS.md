@@ -1,6 +1,6 @@
 # Kit de Imprensa — Cofre Aberto MS
 
-*Última atualização: 19 de dezembro de 2026 — gerado automaticamente a partir de press.html*
+*Última atualização: 20 de dezembro de 2026 — gerado automaticamente a partir de press.html*
 
 Este documento reúne informações para jornalistas que queiram cobrir o **Cofre Aberto MS**, uma plataforma independente de transparência pública sobre gastos de parlamentares e da Prefeitura de Campo Grande.
 
@@ -17,7 +17,7 @@ O **Cofre Aberto MS** ([cofreabertoms.com.br](https://cofreabertoms.com.br)) é 
 - Supersalários: as maiores remunerações do poder público em MS, com nome e penduricalhos
 - Auditoria automática: 29 testes que cruzam notas e contratos com a Receita Federal, o TSE, a folha do Estado e as sanções da CGU
 - Brasil: 513 deputados federais e 81 senadores (cotas parlamentares) e as transferências da União para Mato Grosso do Sul
-- Câmaras municipais de 75 cidades do interior de MS.
+- Câmaras municipais de 78 cidades do interior de MS.
 
 Todos os dados vêm diretamente de fontes oficiais — Portal da Transparência da Câmara de Campo Grande, da ALEMS, da Câmara dos Deputados e do Senado Federal — e são **coletados e publicados automaticamente todos os dias**, sem edição manual. Cada nota fiscal é individualizada: fornecedor, CNPJ, valor e, quando disponível, link para o documento original.
 
@@ -28,8 +28,8 @@ O projeto nasceu da constatação de que, embora esses dados sejam legalmente p�
 | Número | O que é |
 |---|---|
 | **29.100** | Notas fiscais e empenhos individuais catalogados (fornecedor, CNPJ e valor) |
-| **R$ 31,2 bi+** | Total de gastos públicos catalogados em 2026 (Governo do Estado, Prefeitura de CG, verba indenizatória, CEAP estadual e federal, CEAPS, emendas parlamentares pagas em MS) |
-| **R$ 24,8 bi** | Pagos pelo Governo do Estado de MS em 2026 |
+| **R$ 31,3 bi+** | Total de gastos públicos catalogados em 2026 (Governo do Estado, Prefeitura de CG, verba indenizatória, CEAP estadual e federal, CEAPS, emendas parlamentares pagas em MS) |
+| **R$ 24,9 bi** | Pagos pelo Governo do Estado de MS em 2026 |
 | **R$ 5,6 bi** | Pagos pela Prefeitura de Campo Grande em 2026, em 16.640 empenhos |
 | **R$ 5,8 mi** | Verba indenizatória paga aos 29 vereadores de Campo Grande em 2026 |
 | **R$ 16,0 mi** | CEAP paga aos 25 deputados estaduais de MS em 2026 |
