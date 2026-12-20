@@ -132,7 +132,7 @@ cofre-aberto-ms/
 ├── cofre-aberto-ms.html          ← Painel completo
 ├── netlify.toml                  ← Configuração do Netlify
 ├── favicon.svg / favicon.ico     ← Ícones
-├── og-image.png                  ← Imagem para compartilhamento
+├── og-cofre-aberto-ms-2026-12-19.jpg                  ← Imagem para compartilhamento
 ├── logo.svg                      ← Logo vetorial
 │
 ├── dados/                        ← JSONs atualizados automaticamente
