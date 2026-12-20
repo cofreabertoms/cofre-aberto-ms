@@ -145,6 +145,46 @@ check(pf_motor.link_receita("64.024.252/0001-33").endswith("?cnpj=64024252000133
 check(pf_motor.cnpj_placeholder("33333333000000") and pf_motor.cnpj_placeholder("01010101010179"), "placeholder de CNPJ fora do motor")
 check(pf_motor.credor_publico("INSS - PARCELAMENTO") and pf_motor.credor_publico("FOLHA DE PAGTO"), "credor público/folha fora do motor")
 check('est = rec.estab(a["cnpj"])  # exato' in (ROOT / "scripts/pf_motor.py").read_text(encoding="utf-8"), "EMP-02 sem fallback para matriz da raiz")
+# LIC-01/03/04 com atas sintéticas: lance único, concorrentes ligados e rodízio; sem CNPJ na ata, nenhum sinal
+class _RecFalsa:
+    def empresa(self, raiz):
+        return {"razao": f"EMPRESA {raiz} LTDA"}
+    def socios(self, raiz):
+        return [{"nome": "SOCIO COMUM"}] if raiz in ("11111111", "22222222") else [{"nome": f"SOCIO {raiz}"}]
+    def matriz(self, raiz):
+        return {"logradouro": "RUA A", "numero": "10", "complemento": "", "cep": "79000000",
+                "ddd1": "67", "tel1": "99990000", "email": ""} if raiz in ("33333333", "44444444") else \
+               {"logradouro": f"RUA {raiz}", "numero": "1", "complemento": "", "cep": "79000001",
+                "ddd1": "67", "tel1": f"9{raiz[:7]}", "email": ""}
+_pncp = Path(tempfile.mkdtemp())
+_compras, _itens, _atas = [], [], []
+def _compra(nc, valor=100000):
+    return {"numeroControlePNCP": nc, "modalidadeId": 6, "modalidadeNome": "Pregão", "amparoLegal": {},
+            "valorTotalHomologado": valor, "objetoCompra": "Objeto teste", "_orgao": "99999999000199",
+            "_ente": "prefeitura", "_slug": "5000000", "_cidade": "Cidade Teste", "anoCompra": 2026, "sequencialCompra": 1}
+def _item(nc, cnpj):
+    return {"numeroControlePNCP": nc, "itens": [{"numeroItem": 1, "descricao": "Item", "unidadeMedida": "un",
+            "resultados": [{"niFornecedor": cnpj, "nomeRazaoSocialFornecedor": "Vencedora", "valorTotalHomologado": 100000}]}]}
+_compras.append(_compra("L1")); _itens.append(_item("L1", "11111111000111"))
+_atas.append({"numeroControlePNCP": "L1", "licitantes": 3, "licitantesComLance": 1, "cnpjsCitados": [], "atas": []})
+_compras.append(_compra("L3")); _itens.append(_item("L3", "11111111000111"))
+_atas.append({"numeroControlePNCP": "L3", "licitantes": 2, "licitantesComLance": 2,
+              "cnpjsCitados": ["11111111000111", "22222222000122"], "atas": []})
+for _i, _v in enumerate(["33333333000133", "44444444000144", "33333333000133", "44444444000144"]):
+    _compras.append(_compra(f"R{_i}")); _itens.append(_item(f"R{_i}", _v))
+    _atas.append({"numeroControlePNCP": f"R{_i}", "licitantes": 2, "licitantesComLance": 2,
+                  "cnpjsCitados": ["33333333000133", "44444444000144"], "atas": []})
+for _nome, _linhas in (("compras.jsonl", _compras), ("itens.jsonl", _itens), ("atas.jsonl", _atas)):
+    (_pncp / _nome).write_text("\n".join(json.dumps(x) for x in _linhas))
+_S2, _stats2 = pf_motor.Sinais(), __import__("collections").defaultdict(int)
+pf_motor.rodar_pncp(_S2, _stats2, _RecFalsa(), str(_pncp))
+_trilhas2 = [s["trilha"] for c in _S2.casos.values() for s in c["sinais"]]
+check(_stats2["LIC-01"] == 1 and _stats2["LIC-01 atasComCnpj"] == 5, f"LIC-01 lance único + cobertura das atas ({dict(_stats2)})")
+check(_trilhas2.count("LIC-03") >= 2, f"LIC-03 sócio e endereço em comum ({_trilhas2})")
+check(_trilhas2.count("LIC-04") == 2, f"LIC-04 rodízio 2x2 no mesmo grupo ({_trilhas2})")
+check(not any("99990000" in s["texto"] for c in _S2.casos.values() for s in c["sinais"]),
+      "LIC-03 não expõe telefone/endereço no texto do sinal")
+
 for e in erros:
     print(f"❌ {e}")
 print(f"{'✅' if not erros else '❌'} Pente-fino: {oks} checagens OK, {len(erros)} erro(s)")
