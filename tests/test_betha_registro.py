@@ -48,9 +48,9 @@ esperados = {(tipo, cidade) for cidade in
              "Maracaju", "Mundo Novo", "Porto Murtinho", "Itaquiraí", "Novo Horizonte do Sul",
              "Rio Verde de Mato Grosso")} | {
              ("camara", c) for c in ("Caarapó", "Maracaju", "Batayporã", "Novo Horizonte do Sul",
-             "Porto Murtinho", "Itaquiraí", "Rio Verde de Mato Grosso")}
+             "Porto Murtinho", "Itaquiraí")}
 check(ligados == esperados,
-      "coleta Betha ligada nas 16 prefeituras + 16 câmaras (Rio Verde e Batayporã sem consulta detalhada; câmara de Angélica fora, coleta pelo Quality)")
+      "coleta Betha ligada nas 16 prefeituras + 15 câmaras (19/12/2026: Rio Verde fora do Betha direto — coleta pelo Quality com diárias Betha; Batayporã sem consulta detalhada; câmara de Angélica fora, coleta pelo Quality)")
 check(not (d.get("portaisNaoVerificados") or []),
       "nenhum portal Betha pendente de confirmação de entidade")
 cam = json.load(open(ROOT / "config" / "camaras_ms.json", encoding="utf-8"))["camaras"]
