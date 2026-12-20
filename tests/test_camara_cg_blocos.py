@@ -52,5 +52,13 @@ ok(len(est.get("identificaveis") or []) == 71, "estrutura sem os 71 identificáv
 ok(sum(x["foraGabinetes"] for x in est.get("cargosMistos") or []) == 120, "cargos mistos não somam 120")
 ok(all(x.get("nome") and x.get("cargo") and "cpf" not in x and "matricula" not in x
        for x in est.get("identificaveis") or []), "identificável sem nome/cargo ou com CPF/matrícula")
+# Anexo oficial das notas da verba (20/12/2026): link visível na página e no painel,
+# para o portal oficial (o PDF só abre dentro da sessão dele; sem chave de acesso publicada).
+ok("anexo oficial (" in fonte and "45.225.6.93:8079/transparencia/" in fonte,
+   "página do vereador sem link do anexo oficial da nota")
+ok("anexo oficial (" in painel and "45.225.6.93:8079/transparencia/" in painel,
+   "painel sem link do anexo oficial da nota")
+ok("MostrarPDF" not in fonte and "ChaveAcesso" not in fonte and "MostrarPDF" not in painel,
+   "link do anexo expõe sessão/chave do portal")
 print("FALHAS:", falhas if falhas else "nenhuma")
 sys.exit(1 if falhas else 0)
