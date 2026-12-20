@@ -485,8 +485,10 @@ jobs:
         continue-on-error: true
         run: |
           python3 -u scripts/coletar_diogrande.py || echo "⚠️ coletar_diogrande.py falhou — dados anteriores mantidos"
-          python3 -u scripts/coletar_assomasul.py 2 || echo "⚠️ coletar_assomasul.py falhou — dados anteriores mantidos"
-          python3 -u scripts/coletar_doems.py 2 || echo "⚠️ coletar_doems.py falhou — dados anteriores mantidos"
+          # 20/12/2026 (erro nosso): os 4 JSON não iam no artefato e a coleta era descartada desde 17-18/12;
+          # janelas maiores (ASSOMASUL 5 dias, DOEMS 6 edições) para reler da fonte as edições perdidas — edição já gravada é pulada
+          python3 -u scripts/coletar_assomasul.py 5 || echo "⚠️ coletar_assomasul.py falhou — dados anteriores mantidos"
+          python3 -u scripts/coletar_doems.py 6 || echo "⚠️ coletar_doems.py falhou — dados anteriores mantidos"
           python3 -u scripts/coletar_diario_alems.py 2 || echo "⚠️ coletar_diario_alems.py falhou — dados anteriores mantidos"
 
       - name: Shows pagos pelo Estado e pelas prefeituras de MS (PNCP)
@@ -522,7 +524,7 @@ jobs:
       - name: Cifrar o artefato dados-contratos-cg (ARTEFATO_CHAVE; nome de servidor e dado de pessoa física nunca em texto aberto — 16/12/2026)
         env:
           ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
-        run: python3 scripts/artefato_dados.py empacotar dados-contratos-cg 'dados/prefeitura_contratos.json' 'dados/shows.json' 'dados/shows_cache.json' 'dados/pca_ms.json' 'dados/pca_ms_cache.json' 'dados/precos.json' 'dados/precos_cache.json' 'dados/alugueis.json' 'dados/alugueis_cache.json'
+        run: python3 scripts/artefato_dados.py empacotar dados-contratos-cg 'dados/prefeitura_contratos.json' 'dados/shows.json' 'dados/shows_cache.json' 'dados/pca_ms.json' 'dados/pca_ms_cache.json' 'dados/precos.json' 'dados/precos_cache.json' 'dados/alugueis.json' 'dados/alugueis_cache.json' 'dados/diogrande.json' 'dados/assomasul.json' 'dados/doems.json' 'dados/diario_alems.json'
 
       - name: Upload artifact cifrado — contratos CG
         uses: actions/upload-artifact@v4
