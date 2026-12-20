@@ -2328,6 +2328,13 @@ FIORILLI_CAMARAS = [
     {"cidade": "Japorã", "urlBase": "http://181.191.195.74:5656/transparenciacm", "empresa": "10", "paramAno": "Ano",
      "temServidores": True, "portalOficial": "https://www.camarajapora.ms.gov.br/",
      "confirmado": "CAMARA MUNICIPAL DE JAPORA (nome da entidade nos registros, Empresa=10)"},
+    # 19/12/2026 (reconferência dos faltantes) — site oficial cmbataguassu.ms.gov.br na página
+    # padrão do servidor, mas o Fiorilli responde inteiro: Empresa=9 CONFIRMADA pelo nome da
+    # entidade nos empenhos (CAMARA MUNICIPAL DE BATAGUASSU, 518 em 2026), pelas diárias
+    # (216 de vereador, 11 dos 11 eleitos do TSE 2024) e pela folha (12 vereadores).
+    {"cidade": "Bataguassu", "urlBase": "http://45.182.157.6:8079/Transparenciacm", "empresa": "9", "paramAno": "Ano",
+     "temServidores": True, "portalOficial": "https://cmbataguassu.ms.gov.br/",
+     "confirmado": "CAMARA MUNICIPAL DE BATAGUASSU (nome da entidade nos registros, Empresa=9; 518 empenhos em 2026)"},
 ]
 
 # Câmaras Fiorilli encontradas mas FORA DO AR no diagnóstico de 02/12/2026: o robô só testa se o portal voltou
@@ -2595,6 +2602,14 @@ def coletar_camara_fiorilli(cfg):
                                              + f" (tentativa em {hoje[:10]})")
         if cfg.get("motivoVereadores"):
             data["naoVerificado"]["vereadores"] = "não verificado: " + cfg["motivoVereadores"] + f" (tentativa em {hoje[:10]})"
+    if not (despesas_institucionais or {}).get("despesas"):
+        # 19/12/2026 (Bataguassu/Juti): folha e diárias respondem, mas a consulta de despesas
+        # gerais devolve erro do servidor (500) — publica o que há, despesas não verificadas
+        data["naoVerificado"]["despesas"] = (
+            "não verificado: a consulta de despesas gerais do portal de transparência da câmara "
+            "devolveu erro do servidor (500) nesta coleta, embora a folha e as diárias do mesmo "
+            f"portal estejam publicadas (tentativa em {hoje[:10]}); quem quiser os empenhos pode "
+            "pedir à câmara pela Lei de Acesso à Informação (e-SIC)")
     if cfg.get("confirmado"):
         data["entidadeConfirmada"] = cfg["confirmado"]
     salvar(f"camaras/{_slug(cfg['cidade'])}.json", data)
