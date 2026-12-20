@@ -46,5 +46,11 @@ leve = json.loads((ROOT / "dados/painel/camara_municipal.json").read_text(encodi
 eq_leve = [x for v in leve["vereadores"] for x in v["gabinete"]["equipe"]]
 ok(len(eq_leve) == 690 and sum(bool(x.get("nome")) for x in eq_leve) == 524,
    "cópia leve do painel sem os 524 nomes restaurados")
+# Estrutura da Câmara CG (19/12/2026): 71 identificáveis nome a nome, 120 mistos só por cargo.
+est = cam.get("estruturaCamara") or {}
+ok(len(est.get("identificaveis") or []) == 71, "estrutura sem os 71 identificáveis")
+ok(sum(x["foraGabinetes"] for x in est.get("cargosMistos") or []) == 120, "cargos mistos não somam 120")
+ok(all(x.get("nome") and x.get("cargo") and "cpf" not in x and "matricula" not in x
+       for x in est.get("identificaveis") or []), "identificável sem nome/cargo ou com CPF/matrícula")
 print("FALHAS:", falhas if falhas else "nenhuma")
 sys.exit(1 if falhas else 0)

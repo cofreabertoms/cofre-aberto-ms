@@ -100,6 +100,34 @@ def bloco_cargos_cg():
               "Campo Grande (Fiorilli SCPI, folha de servidores). A lotação publicada na folha não separa os "
               "gabinetes neste mês, por isso o recorte é só por cargo.</p>")
 
+def bloco_estrutura_cg():
+    """Funcionários da estrutura da Câmara CG (aprovado pelo dono em 19/12/2026):
+    71 identificáveis pelo cargo com nome/cargo/bruto; 120 em cargos mistos só com
+    total por cargo, pessoa não verificada; lotação não verificada com motivo."""
+    d = (carregar("camara_municipal.json").get("estruturaCamara") or {})
+    ident = d.get("identificaveis") or []
+    if not ident:
+        return ""
+    lin = [f"<tr><td class='f'>{e(x['nome'])}</td><td>{e(x['cargo'])}</td>"
+           f"<td class='num'>{brl(x['bruto'])}</td></tr>" for x in ident]
+    mistos = d.get("cargosMistos") or []
+    lin_m = [f"<tr><td class='f'>{e(x['cargo'])}</td><td class='num'>{milhar(x['foraGabinetes'])}</td>"
+             "<td>cargo misto — pessoa não verificada</td></tr>" for x in mistos]
+    n_misto = sum(x["foraGabinetes"] for x in mistos)
+    return (f"<h2>Funcionários da estrutura da Câmara</h2><p>Folha de <strong>{e(d.get('referencia') or '')}</strong>: "
+            f"{milhar(d.get('folha') or 0)} registros = {milhar(d.get('vereadores') or 0)} vereadores + "
+            f"{milhar(d.get('gabinetes') or 0)} nos gabinetes + <strong>{milhar(d.get('foraGabinetes') or 0)} fora "
+            f"dos gabinetes</strong>. <strong>Lotação não verificada:</strong> {e(d.get('lotacaoNaoVerificada') or '')}. "
+            f"{milhar(len(ident))} pessoas estão em cargos que não aparecem em nenhum gabinete e entram nome a nome "
+            f"abaixo, sem CPF nem matrícula. Outras {milhar(n_misto)} estão em cargos mistos, que também existem "
+            "nos gabinetes: o total por cargo é conhecido, mas quem é da estrutura fica <strong>não verificado</strong> "
+            "até a Câmara publicar a lotação.</p>"
+            + tabela(["Nome", "Cargo", "#Salário bruto"], lin)
+            + "<h3 style='font-size:1rem'>Cargos mistos fora dos gabinetes (pessoa não verificada)</h3>"
+            + tabela(["Cargo", "#Fora dos gabinetes", "Situação"], lin_m)
+            + "<p class='aviso' style='margin-top:12px'>Fonte: Portal da Transparência da Câmara Municipal de "
+              "Campo Grande (Fiorilli SCPI, folha de servidores).</p>")
+
 def bloco_contratos_cg():
     """Contratos clicáveis da Câmara CG (16/12/2026): lista do portal Fiorilli,
     vigentes de fato, alertas nossos e termos de aditivo não verificados."""
@@ -255,7 +283,7 @@ def main():
         gente = sorted((p for p in ss.get("ranking", []) if p.get("orgaoId") == "camara-cg"), key=lambda p: -p["bruto"])[:20]
         o = cg[0]
         paginas.append({"slug": "camara-campo-grande", "nome": NOMES["camara-cg"], "sigla": "Câmara CG",
-                        "html": pagina("camara-campo-grande", NOMES["camara-cg"], "Câmara CG", [bloco_salarios(o, gente, teto, " Só os 60 maiores salários da folha entram na conta."), bloco_cargos_cg(), bloco_contratos_cg()],
+                        "html": pagina("camara-campo-grande", NOMES["camara-cg"], "Câmara CG", [bloco_salarios(o, gente, teto, " Só os 60 maiores salários da folha entram na conta."), bloco_estrutura_cg(), bloco_cargos_cg(), bloco_contratos_cg()],
                                        f"Maiores salários da folha de {o['mes']}.", "Portal da Transparência da Câmara Municipal de Campo Grande"),
                         "pessoas": o["pessoas"], "acima": o.get("liquidoAcimaTeto", 0), "media": o["mediaBruta"], "grupo": "Legislativo"})
 

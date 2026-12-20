@@ -15,6 +15,9 @@ Como funciona, sem rede e sem segredo:
   detalhe do vereador no painel publicam nome, cargo e salário da equipe (autorizado pelo dono via WhatsApp em
   19/12/2026 às 16h58, 18h55 e 20h54), sem CPF/matrícula; servidoresNomes, CSV e maiores salários continuam
   sem nome de servidor comum.
+- Exceção estrutura Câmara CG: a página do órgão e dados/camara_municipal.json publicam nome, cargo e salário
+  dos 71 funcionários fora dos gabinetes identificáveis pelo cargo (aprovado pelo dono em 19/12/2026), sem
+  CPF/matrícula; os 120 em cargos mistos ficam só com total por cargo, pessoa não verificada.
 - Exceção DIOGRANDE: dados/diogrande.json e a página do Diário Oficial publicam nome+cargo de
   nomeação/exoneração do ato oficial (aprovado pelo dono em 17/12/2026), sem CPF/matrícula.
 - Única exceção por arquivo: a aba Supersalários e os dados dela (ABA_SUPERSALARIOS) publicam o nome de todos os
@@ -187,6 +190,9 @@ def checagens_estruturais():
             out.append(f"{f.relative_to(ROOT)}: lista servidoresNomes publicada")
         if any(x.get("nome") and "VEREADOR" not in str(x.get("cargo") or "").upper() for x in (d.get("maioresSalarios") or {}).get("lista") or []):
             out.append(f"{f.relative_to(ROOT)}: maiores salários com nome de servidor")
+        ident = (d.get("estruturaCamara") or {}).get("identificaveis") or []
+        if any(any(k in p for k in ("cpf", "matricula", "matrícula")) for p in ident):
+            out.append(f"{f.relative_to(ROOT)}: estrutura da Câmara com CPF ou matrícula")
     for f in (DADOS / "alems_servidores.json", DADOS / "painel" / "alems_servidores.json"):
         if any(x.get("nome") or x.get("matricula") for x in _j(f).get("servidores") or []):
             out.append(f"{f.relative_to(ROOT)}: folha da ALEMS com nome ou matrícula")
@@ -293,7 +299,8 @@ def main():
     def _slug(t):
         t = unicodedata.normalize("NFKD", str(t or "")).encode("ascii", "ignore").decode().lower()
         return re.sub(r"[^a-z0-9]+", "-", t).strip("-")
-    paginas_gabinete_cg = {"dados/camara_municipal.json", "dados/painel/camara_municipal.json"} | {
+    paginas_gabinete_cg = {"dados/camara_municipal.json", "dados/painel/camara_municipal.json",
+                           "orgao/camara-campo-grande/index.html"} | {
         f"vereador/{_slug(v.get('nome'))}/index.html" for v in _j(DADOS / "camara_municipal.json").get("vereadores") or []}
     ruins = {}
     for f in arquivos:
