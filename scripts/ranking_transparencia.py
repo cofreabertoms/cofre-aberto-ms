@@ -128,7 +128,7 @@ def bloco_html(tipo, slug, rk=None, esc=lambda t: str(t)):
         f"<td><small>{esc(i['motivo']) or '—'}</small></td></tr>" for i in x["itens"])
     if x["fora"]:
         dia = f"portal fora do ar ou sem resposta desde {x['foraDesde'][8:10]}/{x['foraDesde'][5:7]}/{x['foraDesde'][:4]}" if x["foraDesde"] else "portal fora do ar"
-    elif x["dias"] is None:
+    elif x["dias"] is None or not x["ultimo"]:
         dia = "não verificado (sem data de despesa coletada)"
     else:
         u = x["ultimo"]

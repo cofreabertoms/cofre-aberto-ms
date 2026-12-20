@@ -2335,13 +2335,19 @@ FIORILLI_CAMARAS = [
     {"cidade": "Bataguassu", "urlBase": "http://45.182.157.6:8079/Transparenciacm", "empresa": "9", "paramAno": "Ano",
      "temServidores": True, "portalOficial": "https://cmbataguassu.ms.gov.br/",
      "confirmado": "CAMARA MUNICIPAL DE BATAGUASSU (nome da entidade nos registros, Empresa=9; 518 empenhos em 2026)"},
+    # 19/12/2026 (reconferência dos faltantes) — site oficial camarajuti.ms.gov.br no ar linkando
+    # este Fiorilli; Empresa=7 CONFIRMADA pelas diárias (184 em 2026, 8 vereadores do TSE 2024)
+    # e pela folha (22 pessoas, 9 com cargo LEGISLADOR). Sai da lista fora do ar.
+    {"cidade": "Juti", "urlBase": "http://177.73.104.96:5656/transparenciacm", "empresa": "7", "paramAno": "Ano",
+     "temServidores": True, "portalOficial": "https://camarajuti.ms.gov.br/",
+     "confirmado": "diárias e folha da Empresa=7 são da Câmara de Juti (184 diárias em 2026, 8 vereadores do TSE 2024, 9 LEGISLADOR na folha de 11/2026)"},
 ]
 
 # Câmaras Fiorilli encontradas mas FORA DO AR no diagnóstico de 02/12/2026: o robô só testa se o portal voltou
 # (nada é coletado sem o código da câmara confirmado). Ver scripts/coletar_camaras_ms.py.
 FIORILLI_FORA_DO_AR = [
-    # "primeiraFalha": primeira tentativa sem resposta conhecida (diagnóstico de 02/12/2026)
-    {"cidade": "Juti", "primeiraFalha": "2026-12-02", "urlBase": "http://177.73.104.96:5656/transparenciacm", "portalOficial": "https://camarajuti.ms.gov.br/"},
+    # 19/12/2026: Juti saiu daqui — portal respondeu e o código da câmara foi confirmado
+    # (Empresa=7); coleta ligada em FIORILLI_CAMARAS.
 ]
 
 # (02/12/2026) Texto antigo, ERRADO: o diagnóstico olhou o nome do elemento (vazio) e não o código; ver camaras_verba.py.
@@ -2413,7 +2419,7 @@ def coletar_camara_fiorilli(cfg):
                 registros = get_com_retry(url, tentativas=3).json()
                 if registros:
                     for reg in registros:
-                        if not (reg.get("CARGO") or "").strip().upper().startswith("VEREADOR"):
+                        if not (reg.get("CARGO") or "").strip().upper().startswith(("VEREADOR", "LEGISLADOR")):  # Juti: cargo do vereador na folha é LEGISLADOR
                             continue
                         nome = (reg.get("NOME") or "").strip()
                         if not nome:
