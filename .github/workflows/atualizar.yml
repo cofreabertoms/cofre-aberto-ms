@@ -990,6 +990,12 @@ jobs:
       - name: Retirar o nome de servidor dos dados (nomes dos cruzamentos só no cofre cifrado; decisão do dono de 16/12/2026)
         run: python3 scripts/anonimizar_servidores.py
 
+      # 20/12/2026: atos do DOEMS, ASSOMASUL e ALEMS — nome protegido ao lado de "servidor" vira "[nome oculto]" (o ato fica);
+      # antes de qualquer página, planilha ou bloco de empresa. Se falhar, os três arquivos voltam à versão publicada.
+      - name: Diários oficiais — ocultar nome protegido nos atos (DOEMS, ASSOMASUL, ALEMS)
+        run: |
+          python3 scripts/ocultar_nomes_diarios.py || { echo "⚠️ ocultação falhou — Diários mantidos na versão publicada"; git checkout HEAD -- dados/doems.json dados/assomasul.json dados/diario_alems.json; }
+
       - name: Limpar o texto (OCR) das notas da verba dos vereadores de CG
         run: python3 scripts/limpar_notas_camara_cg.py || echo "⚠️ limpar_notas_camara_cg.py falhou"
 

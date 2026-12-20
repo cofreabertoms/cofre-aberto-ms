@@ -257,6 +257,14 @@ def gravar(saida_path, fonte, nota, edicoes, atos, gerado_em, max_edicoes=20):
     manter = {(e["numero"], e["data"]) for e in edicoes[:max_edicoes]}
     atos = [a for a in atos if (a["edicao"], a["data"]) in manter]
     atos = cruzar_empresas(sorted(atos, key=lambda a: (a["data"], a["edicao"], a["pagina"]), reverse=True))
+    # 20/12/2026: nome protegido ao lado de "servidor" fica oculto (o job de gravação repete com a lista do dia)
+    try:
+        import ocultar_nomes_diarios as ond
+        n_ocultos = ond.ocultar_atos(atos)
+        if n_ocultos:
+            print(f"🔒 {saida_path.name}: nome protegido ocultado em {n_ocultos} ato(s)")
+    except Exception as exc:  # o job commit_e_push repete a ocultação antes de qualquer página
+        print(f"⚠️ ocultação de nomes protegidos não rodou no coletor ({type(exc).__name__}): repetida no job de gravação")
     saida = {"geradoEm": gerado_em, "fonte": fonte, "nota": nota,
              "edicoes": edicoes[:max_edicoes], "atos": atos}
     texto = json.dumps(saida, ensure_ascii=False, indent=1)
