@@ -1016,6 +1016,49 @@ def pontuar(S):
     return casos
 
 
+def pontuar_agregados(casos, decisoes=None):
+    """Fase 5 (fila privada): pontuação por órgão, cidade e vereador/parlamentar a partir dos
+    casos já pontuados. Saturação 100 × (1 − 0,5^(soma/60)): muitos casos baixos não viram
+    'alto' sozinhos e um caso alto não satura o órgão. É ordenação interna de revisão,
+    não ranking público. Taxa de acerto por trilha sai das decisões do dono, se houver."""
+    def agrega(chave_fn):
+        grupos = defaultdict(list)
+        for c in casos:
+            k = chave_fn(c)
+            if k:
+                grupos[k].append(c)
+        out = []
+        for k, cs in grupos.items():
+            soma = sum(c["pontuacao"] for c in cs)
+            out.append({"chave": k, "pontuacao": round(100 * (1 - 0.5 ** (soma / 60))),
+                        "casos": len(cs), "altos": sum(1 for c in cs if c["nivel"] == "alto"),
+                        "medios": sum(1 for c in cs if c["nivel"] == "medio"),
+                        "pagoEnvolvido": round(sum(c.get("pago") or 0 for c in cs), 2),
+                        "trilhas": sorted({s["trilha"] for c in cs for s in c["sinais"]})})
+        return sorted(out, key=lambda x: (-x["pontuacao"], -x["pagoEnvolvido"]))
+    taxa = {}
+    if decisoes:
+        por_trilha = defaultdict(lambda: {"confirmados": 0, "descartados": 0})
+        for d in decisoes if isinstance(decisoes, list) else decisoes.values():
+            if not isinstance(d, dict):
+                continue
+            desfecho = str(d.get("desfecho") or d.get("decisao") or "").lower()
+            for t in d.get("trilhas") or []:
+                if "confirm" in desfecho or "public" in desfecho:
+                    por_trilha[t]["confirmados"] += 1
+                elif "descart" in desfecho or "arquiv" in desfecho:
+                    por_trilha[t]["descartados"] += 1
+        for t, v in sorted(por_trilha.items()):
+            total = v["confirmados"] + v["descartados"]
+            taxa[t] = {**v, "taxaAcerto": round(v["confirmados"] / total, 2) if total else None}
+    return {"resumo": {"casos": len(casos),
+                       "taxaAcerto": taxa or "não verificado: nenhuma decisão do dono registrada ainda",
+                       "observacao": "ordenação interna de revisão da fila privada; não é ranking público"},
+            "orgaos": agrega(lambda c: c.get("orgao")),
+            "cidades": agrega(lambda c: c.get("cidade") or None),
+            "vereadoresParlamentares": agrega(lambda c: c.get("vereador") or None)}
+
+
 def dossie(c):
     L = [f"# Caso {c['id']} — {c.get('empresa') or c.get('vereador')} · {c['orgao']}", "",
          f"**Pontuação:** {c['pontuacao']} ({c['nivel']}) · **Situação:** {c['situacao']}", "",
@@ -1053,6 +1096,26 @@ def main(a):
         rodar_pncp(S, stats, rec, a[a.index("--pncp") + 1])
     casos = pontuar(S)
     (fila / "dossies").mkdir(parents=True, exist_ok=True)
+    # Fase 5: pontuação agregada órgão/cidade/vereador + taxa de acerto (fila privada)
+    decisoes = None
+    for caminho_dec in (fila / "decisoes.json", fila.parent / "decisoes" / "decisoes.json"):
+        if caminho_dec.exists():
+            try:
+                decisoes = json.loads(caminho_dec.read_text(encoding="utf-8"))
+            except ValueError:
+                decisoes = None
+            break
+    agregados = pontuar_agregados(casos, decisoes)
+    (fila / "pontuacao_agregada.json").write_text(json.dumps(agregados, ensure_ascii=False, indent=1), encoding="utf-8")
+    # Fase 4: estatística com simulação de falso sinal (relatório interno, sem sinal novo)
+    estat_resumo = {"incompleto": True, "motivo": "não executado"}
+    try:
+        import pf_estatistica
+        estat = pf_estatistica.relatorio(pagamentos())
+        (fila / "estatistica.json").write_text(json.dumps(estat, ensure_ascii=False, indent=1), encoding="utf-8")
+        estat_resumo = estat["resumo"]
+    except Exception as e:
+        estat_resumo = {"incompleto": True, "motivo": f"{type(e).__name__}: {e}"}
     # Fase 3: grafo empresa–sócio–endereço–político, só na fila privada (sem sinal novo)
     grafo_resumo = {"incompleto": True, "motivo": "não executado"}
     try:
@@ -1092,7 +1155,8 @@ def main(a):
             incompleto.append(nome)
     resumo = {"geradoEm": datas_cg.agora().isoformat(timespec="seconds"), "baseReceita": rec.mes, "casos": len(casos),
               "niveis": dict(niveis), "sinaisPorTrilha": dict(sorted(stats.items())),
-              "cobertura": cobertura, "grafo": grafo_resumo, "incompleto": sorted(set(incompleto))}
+              "cobertura": cobertura, "grafo": grafo_resumo, "estatistica": estat_resumo,
+              "pontuacaoAgregada": agregados["resumo"], "incompleto": sorted(set(incompleto))}
     (fila / "casos.json").write_text(cpf_solto.sub("[número retirado]", json.dumps({"resumo": resumo, "casos": casos}, ensure_ascii=False, indent=1)),
                                      encoding="utf-8")
     print(json.dumps(resumo, ensure_ascii=False, indent=1))

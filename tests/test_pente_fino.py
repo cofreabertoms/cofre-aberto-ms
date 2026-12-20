@@ -235,6 +235,34 @@ check(_g["componentes"][0]["politicos"][0]["eleito"] == "Vereador Teste", "grafo
 check("99990000" not in json.dumps(_g) and "a@b.com" not in json.dumps(_g) and "RUA A" not in json.dumps(_g),
       "grafo sem telefone/e-mail/endereço em claro (só hash)")
 
+# Estatística Fase 4: Benford, simulação determinística, sem sinal novo
+import pf_estatistica, random as _random
+_rng = _random.Random(7)
+_conformes = [10 ** _rng.uniform(2, 5) for _ in range(2000)]
+_b = pf_estatistica.benford(_conformes)
+check("mad" in _b and _b["mad"] < 0.01, f"Benford de valores conformes ({_b.get('mad')})")
+check("não verificado" in pf_estatistica.benford([100, 200])["situacao"], "Benford com amostra curta é não verificado")
+_sim1 = pf_estatistica.simular_falso_sinal([1000 * (i + 1) for i in range(40)], repeticoes=50)
+_sim2 = pf_estatistica.simular_falso_sinal([1000 * (i + 1) for i in range(40)], repeticoes=50)
+check(_sim1 == _sim2 and _sim1["falsoSinalEsperadoPorVarredura"]["5.0"] <= _sim1["falsoSinalEsperadoPorVarredura"]["3.5"],
+      f"simulação de falso sinal reproduzível e limiar maior sinaliza menos ({_sim1})")
+
+# Pontuação agregada Fase 5: saturação, vereador, taxa de acerto das decisões
+_casos = [{"pontuacao": 80, "nivel": "alto", "pago": 1000, "orgao": "Prefeitura de X", "cidade": "X",
+           "sinais": [{"trilha": "POL-01"}]},
+          {"pontuacao": 10, "nivel": "baixo", "pago": 100, "orgao": "Prefeitura de X", "cidade": "X",
+           "sinais": [{"trilha": "EMP-07"}]},
+          {"pontuacao": 40, "nivel": "medio", "pago": 500, "orgao": "Câmara de X", "cidade": "X",
+           "vereador": "Vereador Teste", "sinais": [{"trilha": "CAM-02"}]}]
+_agg = pf_motor.pontuar_agregados(_casos, [{"trilhas": ["POL-01"], "desfecho": "confirmado"},
+                                           {"trilhas": ["EMP-07"], "desfecho": "descartado"}])
+check(_agg["orgaos"][0]["chave"] == "Prefeitura de X" and _agg["orgaos"][0]["pontuacao"] < 100,
+      f"agregado por órgão com saturação ({_agg['orgaos']})")
+check(_agg["vereadoresParlamentares"][0]["chave"] == "Vereador Teste", "agregado por vereador")
+check(_agg["resumo"]["taxaAcerto"]["POL-01"]["taxaAcerto"] == 1.0, "taxa de acerto por trilha das decisões")
+check("não verificado" in pf_motor.pontuar_agregados(_casos)["resumo"]["taxaAcerto"],
+      "sem decisões, taxa de acerto é não verificada")
+
 for e in erros:
     print(f"❌ {e}")
 print(f"{'✅' if not erros else '❌'} Pente-fino: {oks} checagens OK, {len(erros)} erro(s)")
