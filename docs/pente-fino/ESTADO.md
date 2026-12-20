@@ -100,3 +100,14 @@ As regras 4 e 5 já estão no método (`regrasPublicacao`, `fraseObrigatoria`, `
 - Autorizado pelo dono via WhatsApp em 19/12 16h25: fontes oficiais não podem abrir página genérica pedindo CNPJ.
 - Casos aprovados guardam fonte nomeada, URL e detalhe/limitação. Receita abre preenchida com o CNPJ (comprovante após verificação da Receita); TSE abre direto na candidatura quando o endereço foi confirmado; Quality/Elotech/Fiorilli abrem na consulta de despesas/empenhos, com filtro manual pelo CNPJ/empenho quando o portal não oferece link direto. Sem direto confirmado, fica “não verificado” com motivo, sem link genérico disfarçado de prova.
 - Motor futuro: `pf_eleitos.py` preserva código da unidade eleitoral e da eleição; `pf_motor.py` monta Receita/TSE/portal pela mesma regra.
+
+## Adiantamento aprovado pelo dono — 19/12/2026 (sem tirar a aba do ar, sem caso novo publicado)
+
+- **LIC-01:** além de um só licitante, um só com lance (força 0,5); cobertura das atas no resumo (`atasLidas/SemAta/SemTexto/ComLicitantes/ComCnpj`).
+- **LIC-03/LIC-04:** implementadas onde a ata traz CNPJ (sócio/endereço/telefone/e-mail em comum; rodízio do mesmo grupo de 2–5 em 4+ licitações do órgão). Ata anonimizada do Compras.gov.br = identidade não verificada, nenhum sinal. LIC-04: planejada → parcial.
+- **EXE-04:** função pura testável, pares do mesmo ente/porte (8+ pares ou não verificado), folha/13º/previdência fora, trimestre final em fim de mandato municipal. Só roda com ano fechado: 2026 entra a partir de 10/01/2027 (hoje as bases só têm 2026; órgãos avaliados de 2025 = 0).
+- **COT-02:** motor pronto (mês + acumulado × limite do ato, em `config/pente_fino_limites_cota.json`); **nenhum limite preenchido** — fontes secundárias divergem (CEAP/MS) e o limite da Câmara de CG está judicialmente disputado; sem ato oficial conferido, nenhum sinal nasce. COT-02: planejada → parcial. Falta conferir o ato de cada casa.
+- **Fase 3 grafo:** `scripts/pf_grafo.py` → `grafo.json` na fila privada (componentes empresa–sócio–endereço–político, contato só em hash); não cria sinal novo.
+- **Fase 4 estatística:** `scripts/pf_estatistica.py` → `estatistica.json` na fila privada (Benford por órgão, pares mediana/MAD, simulação de falso sinal com semente fixa). Rodada real em 19/12/2026: 62 órgãos com Benford (35 em não conformidade — triagem, não prova); simulação: limiar z=3,5 gera ~3,3 falsos sinais/varredura e z=5,0 ainda ~1,6 — limiar estatístico só vira sinal com essa taxa aprovada. Ano eleitoral não verificado (bases com um só ano).
+- **Fase 5 pontuação:** `pontuacao_agregada.json` na fila privada (órgão/cidade/vereador-parlamentar, saturação 100×(1−0,5^(soma/60))) + taxa de acerto por trilha das decisões (hoje não verificada: sem decisões registradas lidas pelo motor).
+- Trilhas: 17 ativas (aba inalterada), 22 parciais, 11 planejadas. Casos novos só na fila privada, aprovação caso a caso; nenhum caso novo publicado nesta rodada e nenhuma mudança visual.

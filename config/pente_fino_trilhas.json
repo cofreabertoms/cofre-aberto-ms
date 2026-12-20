@@ -184,7 +184,7 @@
    "falsosPositivosConhecidos": [
     "objeto muito específico ou mercado local pequeno"
    ],
-   "situacaoAtual": "piloto em 5 cidades (Naviraí, Três Lagoas, São Gabriel do Oeste, Sidrolândia, Inocência — aprovado pelo dono em 17/12/2026): número de licitantes lido na ata da sessão; a ata do Compras.gov.br não identifica os concorrentes (só 'Licitante 01')"
+   "situacaoAtual": "piloto em 5 cidades (aprovado pelo dono em 17/12/2026): um só licitante ou um só com lance na ata (força menor); cobertura da leitura das atas (sem ata/sem texto/com CNPJ) entra no resumo da varredura; ata do Compras.gov.br não identifica concorrentes"
   },
   {
    "codigo": "LIC-02",
@@ -221,13 +221,13 @@
     "consórcio"
    ],
    "origem": "auditoria: socios_licitacao (Prefeitura de CG)",
-   "situacaoAtual": "depende da identidade dos concorrentes: a ata do Compras.gov.br os mostra só como 'Licitante 01, 02...'; roda apenas onde a ata traz CNPJ (minoria)"
+   "situacaoAtual": "implementada em 19/12/2026 onde a ata traz CNPJ: sócio, endereço, telefone ou e-mail em comum entre concorrentes pela Receita; onde a ata anonimiza ('Licitante 01'), identidade não verificada e nenhum sinal nasce"
   },
   {
    "codigo": "LIC-04",
    "grupo": "licitacao",
    "nome": "Rodízio de vencedores",
-   "status": "planejada",
+   "status": "parcial",
    "ambito": "prefeituras, câmaras e vereadores das 79 cidades",
    "fontes": [
     "PNCP — contratações, itens, resultados e contratos"
@@ -237,7 +237,7 @@
    "falsosPositivosConhecidos": [
     "mercado com poucas empresas habilitadas"
    ],
-   "situacaoAtual": "depende da identidade dos concorrentes: a ata do Compras.gov.br os mostra só como 'Licitante 01, 02...'; roda apenas onde a ata traz CNPJ (minoria)"
+   "situacaoAtual": "implementada em 19/12/2026 onde a ata traz CNPJ: mesmo grupo de 2–5 empresas em 4+ licitações do mesmo órgão com vencedores se alternando; depende da identidade dos concorrentes na ata"
   },
   {
    "codigo": "LIC-05",
@@ -462,7 +462,7 @@
     "13º e folha de dezembro (excluídos)",
     "convênio recebido no fim do ano"
    ],
-   "situacaoAtual": "implementada; só roda com o ano fechado (a partir de 10/01/2027 para 2026)"
+   "situacaoAtual": "implementada; só roda com o ano fechado (a partir de 10/01/2027 para 2026), pares do mesmo ente e porte, folha/13º fora da conta, trimestre final em ano de fim de mandato municipal"
   },
   {
    "codigo": "POL-01",
@@ -824,7 +824,7 @@
    "codigo": "COT-02",
    "grupo": "cota",
    "nome": "Acima do limite mensal da subcota ou verba",
-   "status": "planejada",
+   "status": "parcial",
    "ambito": "MS: Estado, 79 prefeituras, 79 câmaras, ALEMS e parlamentares de MS",
    "fontes": [
     "CEAP (Câmara e Senado), verba da ALEMS e verba indenizatória da Câmara de CG"
@@ -835,7 +835,7 @@
     "ressarcimento de meses anteriores lançado no mês"
    ],
    "origem": "adaptado da Rosie/Serenata de Amor (Open Knowledge Brasil, licença MIT) — aprovado pelo dono em 17/12/2026",
-   "situacaoAtual": "falta guardar o limite oficial mensal de cada casa (atos da Câmara, do Senado, da ALEMS e da Câmara de CG)"
+   "situacaoAtual": "motor implementado em 19/12/2026 (soma do mês e acumulado do ano contra limite × meses); nenhum limite preenchido sem ato oficial conferido (config/pente_fino_limites_cota.json), então por ora nenhum sinal nasce — limite de cada casa não verificado com motivo"
   },
   {
    "codigo": "COT-03",
