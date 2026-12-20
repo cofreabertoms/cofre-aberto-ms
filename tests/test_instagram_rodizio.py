@@ -2,8 +2,11 @@
 """
 Cofre Aberto MS — Instagram: rodízio de base + ângulo sem repetir em 7 dias (28/11/2026; simulado, sem rede)
 
-Regras: nada repetido em 7 dias (nem base + ângulo, nem o número principal, também os números das legendas dos posts de
-antes da regra); número fraco pula o ângulo; base sem ICP liberado fica fora; sem combinação nova, não há post.
+Regras: nada repetido em 7 dias (nem o tema, mesmo com ângulo diferente, nem nenhum número do post — principal e
+legenda, também os dos posts de antes da regra); a mesma base + ângulo com o mesmo número principal de um post
+anterior não volta nunca (número inalterado é o mesmo post: TJMS com 215 pessoas repetido em 19/12/2026); número
+fraco pula o ângulo; base sem ICP liberado fica fora; sem combinação nova, não há post. A legenda termina com o
+fecho padrão "Salva esse post para conferir depois e compartilha com alguém de MS".
 Uso: python3 tests/test_instagram_rodizio.py   (código 1 se algum teste falhar)
 """
 import sys
@@ -36,6 +39,36 @@ t, a, motivo = P.escolher(pautas, hist2, datetime(2026, 11, 29, 23, 0), lib)
 check(t is None and "nenhuma combinação" in motivo, "sem combinação nova (obras/cidade fraco, emendas sem ICP): o horário fica sem post")
 t, a, p = P.escolher(pautas, hist2, datetime(2026, 12, 6, 23, 0), lib)
 check((t, a) == ("shows", "maior cachê"), f"depois de 7 dias as combinações voltam, a nunca usada primeiro → {t}/{a}")
+
+# 19/12/2026: supersalários saiu em 12/12 às 19h01 (pessoas acima do teto) e o robô repetiu o tema em 19/12 às
+# 11h47 com outro ângulo (TJMS, 215 pessoas) — tema repetido em menos de 7 dias não entra, mesmo com ângulo novo
+ss = [mk("supersalarios", "órgão com mais líquidos acima do teto", "215 pessoas",
+         "No TJMS, 215 pessoas receberam líquido acima do teto de R$ 46.366.")]
+hist_ss = [{"tema": "supersalarios", "angulo": "pessoas acima do teto", "numero": "2.506 pessoas",
+            "numeros": [[2506.0, "pessoas"], [46366.0, "R$"]], "data": "2026-12-12T19:01:52"}]
+t, a, motivo = P.escolher(ss, hist_ss, datetime(2026, 12, 19, 11, 47), lambda t: (True, "ok"))
+check(t is None and "tema já publicado" in motivo, f"tema repetido em 7 dias com ângulo diferente fica fora → {motivo}")
+# número só da legenda (o teto de R$ 46.366) repetido em 7 dias também bloqueia, mesmo em outro tema
+ob = [mk("obras", "total", "R$ 247 milhões", "O teto é de R$ 46.366.")]
+t, a, motivo = P.escolher(ob, hist_ss, datetime(2026, 12, 19, 11, 47), lambda t: (True, "ok"))
+check(t is None and "já usado nos últimos 7 dias" in motivo, f"número da legenda repetido em 7 dias fica fora → {motivo}")
+# a mesma combinação com o mesmo número principal de 03/12 não volta nem depois de 7 dias (número inalterado)
+hist_tjms = [{"tema": "supersalarios", "angulo": "órgão com mais líquidos acima do teto", "numero": "215 pessoas",
+              "numeros": [[215.0, "pessoas"], [46366.0, "R$"]], "data": "2026-12-03T15:49:01"}]
+t, a, motivo = P.escolher(ss, hist_tjms, datetime(2026, 12, 19, 11, 47), lambda t: (True, "ok"))
+check(t is None and "número inalterado" in motivo, f"TJMS com 215 pessoas não repete 16 dias depois → {motivo}")
+# com o número principal mudado e fora dos 7 dias, a combinação pode voltar
+ss_novo = [mk("supersalarios", "órgão com mais líquidos acima do teto", "230 pessoas",
+              "No TJMS, 230 pessoas receberam líquido acima do teto de R$ 46.366.")]
+t, a, p = P.escolher(ss_novo, hist_tjms, datetime(2026, 12, 19, 11, 47), lambda t: (True, "ok"))
+check((t, a) == ("supersalarios", "órgão com mais líquidos acima do teto"),
+      f"número principal novo depois de 7 dias pode voltar → {t}/{a}")
+
+# fecho padrão na última linha da legenda
+import gerar_posts_instagram as G  # noqa: E402
+leg = G.montar_legenda({"legenda": "Texto do post.", "fonte": "Fonte oficial"})
+check(leg.endswith("Salva esse post para conferir depois e compartilha com alguém de MS"),
+      "legenda termina com o fecho padrão")
 for x in oks:
     print("✓", x)
 for x in erros:
