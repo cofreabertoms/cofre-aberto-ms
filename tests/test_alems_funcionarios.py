@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ALEMS funcionários (aprovado pelo dono em 19/12/2026): nome, cargo, símbolo e
+"""ALEMS servidores (aprovado pelo dono em 19/12/2026): nome, cargo, símbolo e
 vencimento-base da tabela, maiores primeiro, sem CPF nem matrícula; lotação e
 remuneração individual não verificadas; correção da equipe "até 7" datada.
 Sem rede: lê os dados publicados e o painel.
@@ -23,7 +23,7 @@ d = json.loads((ROOT / "dados/alems_servidores.json").read_text(encoding="utf-8"
 ss = d.get("servidores") or []
 checa(len(ss) == d.get("total") and len(ss) > 1000, f"total {d.get('total')} != lista {len(ss)}")
 checa(all(x.get("nome") and x.get("cargo") and x.get("simbolo") for x in ss),
-      "funcionário sem nome, cargo ou símbolo")
+      "servidor sem nome, cargo ou símbolo")
 checa(not any(any(k in x for k in ("matricula", "matrícula", "cpf")) for x in ss),
       "matrícula ou CPF na lista da ALEMS")
 venc = [x.get("vencimento") for x in ss]
@@ -64,15 +64,18 @@ cab = linhas[1] if linhas and "Cofre Aberto MS" in linhas[0][0] else linhas[0]
 checa("nome" not in cab and "matricula" not in cab, "planilha CSV da ALEMS tem de continuar sem nome e sem matrícula")
 
 html = (ROOT / "cofre-aberto-ms.html").read_text(encoding="utf-8")
-for trecho in ("Funcionários da ALEMS: <span", "#aba=deputados-estaduais&secao=alems-funcionarios",
-               'id="alems-funcionarios"', "maiores vencimentos-base primeiro",
+for trecho in ("Servidores da ALEMS: <span", "#aba=assembleia&secao=alems-servidores",
+               'id="alems-servidores" hidden', 'id="assembleia-inicio"',
+               "← Voltar para Assembleia", "mostrarServidoresAlems",
+               "Servidores nome a nome — maiores vencimentos-base primeiro",
                "Correção em 19/12/2026 (vale até 19/03/2027)", "747 assessores de gabinete",
                "LAI pronta", "não verificada", "buscar por nome, cargo ou símbolo"):
     checa(trecho in html, f"painel sem: {trecho}")
+checa("Funcionários da ALEMS" not in html, "painel ainda chama servidores da ALEMS de funcionários")
 checa('equipeEstimada ?? "até 7"' not in html, "painel ainda mostra equipe até 7 do deputado estadual")
 
 claude = (ROOT / "CLAUDE.md").read_text(encoding="utf-8")
-checa("Funcionários da ALEMS com nome, cargo, símbolo e vencimento-base: aprovado pelo dono em 19/12/2026" in claude,
+checa("Servidores da ALEMS com nome, cargo, símbolo e vencimento-base: aprovado pelo dono em 19/12/2026" in claude,
       "exceção da ALEMS sem registro no CLAUDE.md")
 icp = (ROOT / "ICP_DOCUMENTACAO.md").read_text(encoding="utf-8")
 checa("ALEMS: funcionários nome a nome e correção da equipe" in icp,
@@ -80,6 +83,6 @@ checa("ALEMS: funcionários nome a nome e correção da equipe" in icp,
 
 for e in erros:
     print(f"❌ {e}")
-print(f"{'✅' if not erros else '❌'} ALEMS funcionários: {len(ss)} na lista, {com} com vencimento-base, "
+print(f"{'✅' if not erros else '❌'} ALEMS servidores: {len(ss)} na lista, {com} com vencimento-base, "
       f"{len(ss) - com} não verificados, {len(erros)} problema(s)")
 sys.exit(1 if erros else 0)

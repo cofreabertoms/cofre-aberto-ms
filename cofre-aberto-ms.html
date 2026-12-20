@@ -973,9 +973,9 @@ table.notes-table tr:hover td{background:var(--surface-2);}
           <div class="mini-stat-label">subsídio/ano (13 parcelas)</div>
         </div>
       </div>
-      <a href="#aba=deputados-estaduais&secao=alems-funcionarios" style="display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:20px;padding:16px 18px;border:1px solid var(--accent);border-radius:12px;background:rgba(245,200,66,.08);color:var(--ink);text-decoration:none">
+      <a href="#aba=assembleia&secao=alems-servidores" style="display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:20px;padding:16px 18px;border:1px solid var(--accent);border-radius:12px;background:rgba(245,200,66,.08);color:var(--ink);text-decoration:none">
         <span>
-          <strong style="display:block;font-size:1rem">Funcionários da ALEMS: <span style="color:#F4C841">ver</span></strong>
+          <strong style="display:block;font-size:1rem">Servidores da ALEMS: <span style="color:#F4C841">ver</span></strong>
           <span id="alems-atalho-sub" style="display:block;margin-top:4px;color:var(--ink-soft);font-size:.86rem">nome, cargo e vencimento-base da fonte oficial · maiores primeiro</span>
         </span>
         <strong aria-hidden="true" style="color:var(--accent);font-size:1.35rem">→</strong>
@@ -997,20 +997,52 @@ table.notes-table tr:hover td{background:var(--surface-2);}
       <div class="detail-panel" id="detail-depest"></div>
     </div>
 
-    <div class="sep-geral">Visão geral da Assembleia Legislativa — vale para todos os deputados estaduais</div>
+  </section>
 
-    <div class="section" id="alems-servidores">
-      <div class="section-head"><h2 class="section-title">Funcionários da ALEMS</h2></div>
+  <!-- ===================== ASSEMBLEIA (ALEMS) ===================== -->
+  <section class="tabpanel" id="tab-assembleia">
+    <div id="assembleia-inicio">
+    <a href="#aba=deputados-estaduais" style="display:inline-flex;align-items:center;gap:8px;margin:4px 0 16px;padding:10px 14px;border:1px solid var(--border);border-radius:10px;color:var(--ink);text-decoration:none;font-weight:600">← Voltar</a>
+    <div class="hero">
+      <div class="hero-label">Assembleia Legislativa de Mato Grosso do Sul (ALEMS)</div>
+      <div class="hero-number">24 cadeiras</div>
+      <div class="hero-desc">A Casa dos deputados estaduais de MS: servidores, Diário Oficial, Mesa Diretora, comissões e o que a fonte oficial ainda não publica. A lista de deputados e a CEAP ficam na aba <b>Dep. Estaduais MS</b>, sem duplicar aqui.</div>
+      <div class="mini-stats">
+        <div><div class="mini-stat-value">1.195</div><div class="mini-stat-label">servidores na lista oficial</div></div>
+        <div><div class="mini-stat-value">747</div><div class="mini-stat-label">assessores de gabinete</div></div>
+        <div><div class="mini-stat-value">20 atos</div><div class="mini-stat-label">Diário da ALEMS, 6 edições</div></div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-head"><h2 class="section-title">Assembleia (ALEMS): ver</h2></div>
+      <div class="section-note">Conferido em 19/12/2026 nas fontes oficiais. O que a fonte não publica fica <b>não verificado</b>, com o motivo e LAI pronta na página de cada deputado.</div>
+      <a href="#aba=deputados-estaduais" style="display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:14px;padding:16px 18px;border:1px solid var(--border);border-radius:12px;color:var(--ink);text-decoration:none"><span><strong style="display:block">Deputados estaduais e CEAP: <span style="color:#F4C841">ver</span></strong><span style="display:block;margin-top:4px;color:var(--ink-soft);font-size:.86rem">lista única, sem duplicar nesta aba</span></span><strong aria-hidden="true" style="font-size:1.35rem">→</strong></a>
+      <a href="#aba=assembleia&secao=alems-servidores" style="display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:12px;padding:16px 18px;border:1px solid var(--accent);border-radius:12px;background:rgba(245,200,66,.08);color:var(--ink);text-decoration:none"><span><strong style="display:block">Servidores da ALEMS: <span style="color:#F4C841">ver</span></strong><span style="display:block;margin-top:4px;color:var(--ink-soft);font-size:.86rem">nome, cargo e vencimento-base · maiores primeiro · lotação não verificada</span></span><strong aria-hidden="true" style="font-size:1.35rem">→</strong></a>
+      <a href="/diario-oficial-alems/" style="display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:12px;padding:16px 18px;border:1px solid var(--border);border-radius:12px;color:var(--ink);text-decoration:none"><span><strong style="display:block">Diário Oficial da ALEMS: <span style="color:#F4C841">ver</span></strong><span style="display:block;margin-top:4px;color:var(--ink-soft);font-size:.86rem">nomeação, exoneração e contratos da Casa, com link para a página exata do PDF oficial</span></span><strong aria-hidden="true" style="font-size:1.35rem">→</strong></a>
+    </div>
+    <div class="section">
+      <div class="section-head"><h2 class="section-title">Mesa Diretora e comissões</h2></div>
+      <p class="section-note" style="max-width:none"><b>Mesa Diretora</b> (página oficial da ALEMS, conferida em 19/12/2026; a fonte não traz partido nem período): Gerson Claro, presidente; Renato Câmara, 1º vice; Zé Teixeira, 2º vice; Mara Caseiro, 3ª vice; Paulo Corrêa, 1º secretário; Pedro Kemp, 2º secretário; Lucas de Lima, 3º secretário. <a href="https://al.ms.gov.br/MesaDiretora" target="_blank" rel="noopener">Fonte oficial ↗</a></p>
+      <p class="section-note" style="max-width:none"><b>Comissões: não verificado</b> por deputado — a ALEMS lista 18 comissões permanentes e as temporárias, mas a composição detalhada e o histórico de trocas ainda não foram coletados página a página. <a href="https://al.ms.gov.br/Paginas/9/comissoes" target="_blank" rel="noopener">Comissões na fonte oficial ↗</a></p>
+    </div>
+    <div class="section">
+      <div class="section-head"><h2 class="section-title">O que ainda não dá para fiscalizar</h2></div>
+      <p class="section-note" style="max-width:none"><b>Presença e votos: não verificado</b> por deputado — a ata no Diário registra número legal e resultado, sem lista de presença nem voto nominal por deputado. <b>Projetos e leis por autor: não verificado</b> nesta coleta (consulta oficial SGPL). <b>Diárias: não verificado</b> — a consulta oficial diz “não houve despesa” nos 12 meses de 2026, e lista vazia não prova zero. <b>Licenças: não verificado</b> como lista consolidada. <b>Contratos da Casa</b> entram pelos extratos do Diário; sem extrato localizado, não verificado. <b>Bens declarados</b> ficam no bloco do TSE na página de cada deputado. A LAI pronta, item a item e só de 2026, está na página de cada deputado estadual.</p>
+    </div>
+    </div>
+    <div class="section" id="alems-servidores" hidden>
+      <a href="#aba=assembleia" style="display:inline-flex;align-items:center;gap:8px;margin:4px 0 16px;padding:10px 14px;border:1px solid var(--border);border-radius:10px;color:var(--ink);text-decoration:none;font-weight:600">← Voltar para Assembleia</a>
+      <div class="section-head"><h2 class="section-title">Servidores da ALEMS</h2></div>
       <div class="section-note" id="alems-nota">⏳ Carregando os servidores da ALEMS…</div>
       <div class="stat-grid" id="alems-stats" style="margin:12px 0"></div>
       <div class="subhead">Assessores de gabinete parlamentar por nível — vencimento-base da tabela oficial</div>
       <p class="section-note" id="alems-nota-base" style="margin:0 0 10px"></p>
       <div class="bar-list largo" id="alems-niveis"></div>
-      <div class="subhead" id="alems-funcionarios">Funcionários nome a nome — maiores vencimentos-base primeiro</div>
+      <div class="subhead" id="alems-servidores-lista">Servidores nome a nome — maiores vencimentos-base primeiro</div>
       <p class="section-note" id="alems-cobertura" style="margin:0 0 10px"></p>
       <input class="search-box" id="busca-alems" type="text" placeholder="buscar por nome, cargo ou símbolo…" />
       <div class="card card-x-scroll">
-        <p class="section-note" style="margin:4px 0 8px">Nome, cargo e símbolo da consulta oficial de servidores da ALEMS, conferidos um a um na coleta; sem CPF e sem matrícula. O vencimento-base é o da tabela oficial por símbolo — não é a remuneração individual, que a ALEMS não publica. A lotação (gabinete ou setor) é <b>não verificada</b>: a fonte não informa onde cada funcionário trabalha.</p>
+        <p class="section-note" style="margin:4px 0 8px">Nome, cargo e símbolo da consulta oficial de servidores da ALEMS, conferidos um a um na coleta; sem CPF e sem matrícula. O vencimento-base é o da tabela oficial por símbolo — não é a remuneração individual, que a ALEMS não publica. A lotação (gabinete ou setor) é <b>não verificada</b>: a fonte não informa onde cada servidor trabalha.</p>
         <p class="section-note" style="margin:4px 0 8px;border-left:3px solid var(--border);padding:2px 8px">Correção em 19/12/2026 (vale até 19/03/2027): o detalhe de cada deputado dizia equipe de gabinete “até 7”. Isso não conferia com a lista oficial, que tem 747 assessores de gabinete parlamentar — média de 31,1 por cadeira (24 cadeiras). O campo foi retirado; a equipe de cada gabinete continua <b>não verificada</b>, porque a ALEMS não publica a lotação.</p>
         <details style="margin:4px 0 8px"><summary><b>LAI pronta</b> — lotação, remuneração individual e tabela dos concursados (não protocolada)</summary>
         <p class="section-note" style="margin-top:8px">Com fundamento no art. 5º, inciso XXXIII, da Constituição Federal e na Lei nº 12.527/2011 (Lei de Acesso à Informação), especialmente os arts. 7º e 8º, solicito as informações abaixo, referentes à relação nominal de servidores publicada no Portal da Transparência da ALEMS (consulta de servidores), que hoje informa apenas nome, cargo e símbolo, sem lotação e sem remuneração individual.<br>
@@ -1030,36 +1062,6 @@ table.notes-table tr:hover td{background:var(--surface-2);}
       </div>
       <button class="pager-btn" id="alems-mais" style="margin-top:10px;display:none"></button>
       <p class="section-note" style="margin-top:14px" id="alems-fonte"></p>
-    </div>
-  </section>
-
-  <!-- ===================== ASSEMBLEIA (ALEMS) ===================== -->
-  <section class="tabpanel" id="tab-assembleia">
-    <div class="hero">
-      <div class="hero-label">Assembleia Legislativa de Mato Grosso do Sul (ALEMS)</div>
-      <div class="hero-number">24 cadeiras</div>
-      <div class="hero-desc">A Casa dos deputados estaduais de MS: funcionários, Diário Oficial, Mesa Diretora, comissões e o que a fonte oficial ainda não publica. A lista de deputados e a CEAP ficam na aba <b>Dep. Estaduais MS</b>, sem duplicar aqui.</div>
-      <div class="mini-stats">
-        <div><div class="mini-stat-value">1.195</div><div class="mini-stat-label">funcionários na lista oficial</div></div>
-        <div><div class="mini-stat-value">747</div><div class="mini-stat-label">assessores de gabinete</div></div>
-        <div><div class="mini-stat-value">20 atos</div><div class="mini-stat-label">Diário da ALEMS, 6 edições</div></div>
-      </div>
-    </div>
-    <div class="section">
-      <div class="section-head"><h2 class="section-title">Assembleia (ALEMS): ver</h2></div>
-      <div class="section-note">Conferido em 19/12/2026 nas fontes oficiais. O que a fonte não publica fica <b>não verificado</b>, com o motivo e LAI pronta na página de cada deputado.</div>
-      <a href="#aba=deputados-estaduais" style="display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:14px;padding:16px 18px;border:1px solid var(--border);border-radius:12px;color:var(--ink);text-decoration:none"><span><strong style="display:block">Deputados estaduais e CEAP: <span style="color:#F4C841">ver</span></strong><span style="display:block;margin-top:4px;color:var(--ink-soft);font-size:.86rem">lista única, sem duplicar nesta aba</span></span><strong aria-hidden="true" style="font-size:1.35rem">→</strong></a>
-      <a href="#aba=deputados-estaduais&secao=alems-funcionarios" style="display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:12px;padding:16px 18px;border:1px solid var(--accent);border-radius:12px;background:rgba(245,200,66,.08);color:var(--ink);text-decoration:none"><span><strong style="display:block">Funcionários da ALEMS: <span style="color:#F4C841">ver</span></strong><span style="display:block;margin-top:4px;color:var(--ink-soft);font-size:.86rem">nome, cargo e vencimento-base · maiores primeiro · lotação não verificada</span></span><strong aria-hidden="true" style="font-size:1.35rem">→</strong></a>
-      <a href="/diario-oficial-alems/" style="display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:12px;padding:16px 18px;border:1px solid var(--border);border-radius:12px;color:var(--ink);text-decoration:none"><span><strong style="display:block">Diário Oficial da ALEMS: <span style="color:#F4C841">ver</span></strong><span style="display:block;margin-top:4px;color:var(--ink-soft);font-size:.86rem">nomeação, exoneração e contratos da Casa, com link para a página exata do PDF oficial</span></span><strong aria-hidden="true" style="font-size:1.35rem">→</strong></a>
-    </div>
-    <div class="section">
-      <div class="section-head"><h2 class="section-title">Mesa Diretora e comissões</h2></div>
-      <p class="section-note" style="max-width:none"><b>Mesa Diretora</b> (página oficial da ALEMS, conferida em 19/12/2026; a fonte não traz partido nem período): Gerson Claro, presidente; Renato Câmara, 1º vice; Zé Teixeira, 2º vice; Mara Caseiro, 3ª vice; Paulo Corrêa, 1º secretário; Pedro Kemp, 2º secretário; Lucas de Lima, 3º secretário. <a href="https://al.ms.gov.br/MesaDiretora" target="_blank" rel="noopener">Fonte oficial ↗</a></p>
-      <p class="section-note" style="max-width:none"><b>Comissões: não verificado</b> por deputado — a ALEMS lista 18 comissões permanentes e as temporárias, mas a composição detalhada e o histórico de trocas ainda não foram coletados página a página. <a href="https://al.ms.gov.br/Paginas/9/comissoes" target="_blank" rel="noopener">Comissões na fonte oficial ↗</a></p>
-    </div>
-    <div class="section">
-      <div class="section-head"><h2 class="section-title">O que ainda não dá para fiscalizar</h2></div>
-      <p class="section-note" style="max-width:none"><b>Presença e votos: não verificado</b> por deputado — a ata no Diário registra número legal e resultado, sem lista de presença nem voto nominal por deputado. <b>Projetos e leis por autor: não verificado</b> nesta coleta (consulta oficial SGPL). <b>Diárias: não verificado</b> — a consulta oficial diz “não houve despesa” nos 12 meses de 2026, e lista vazia não prova zero. <b>Licenças: não verificado</b> como lista consolidada. <b>Contratos da Casa</b> entram pelos extratos do Diário; sem extrato localizado, não verificado. <b>Bens declarados</b> ficam no bloco do TSE na página de cada deputado. A LAI pronta, item a item e só de 2026, está na página de cada deputado estadual.</p>
     </div>
   </section>
 
@@ -4097,7 +4099,7 @@ function renderDeputadosEstaduais(data) {
         <div class="stat-card alt">
           <p class="stat-label">Equipe do gabinete</p>
           <p class="stat-value">não verificado</p>
-          <p class="stat-note">A ALEMS publica nome, cargo e símbolo dos funcionários, mas não a lotação: não dá para dizer quem trabalha neste gabinete. São 747 assessores de gabinete parlamentar na lista oficial, média de 31,1 por cadeira (24 cadeiras). <a href="#aba=deputados-estaduais&secao=alems-funcionarios">Ver funcionários da ALEMS</a>.<span style="display:block;margin-top:6px;font-size:.82rem;border-left:3px solid var(--border);padding:2px 8px">Correção em 19/12/2026 (vale até 19/03/2027): aqui dizia equipe “até 7”, o que não conferia com a lista oficial; o campo foi retirado.</span></p>
+          <p class="stat-note">A ALEMS publica nome, cargo e símbolo dos funcionários, mas não a lotação: não dá para dizer quem trabalha neste gabinete. São 747 assessores de gabinete parlamentar na lista oficial, média de 31,1 por cadeira (24 cadeiras). <a href="#aba=assembleia&secao=alems-servidores">Ver servidores da ALEMS</a>.<span style="display:block;margin-top:6px;font-size:.82rem;border-left:3px solid var(--border);padding:2px 8px">Correção em 19/12/2026 (vale até 19/03/2027): aqui dizia equipe “até 7”, o que não conferia com a lista oficial; o campo foi retirado.</span></p>
         </div>
       </div>
 
@@ -6066,9 +6068,9 @@ function renderAuditoria(d) {
 function renderServidoresAlems(d) {
   const nf = n => (n || 0).toLocaleString("pt-BR");
   const atalho = document.getElementById("alems-atalho-sub");
-  if (atalho) atalho.textContent = `${nf(d.total)} funcionários · nome, cargo e vencimento-base · maiores primeiro`;
+  if (atalho) atalho.textContent = `${nf(d.total)} servidores · nome, cargo e vencimento-base · maiores primeiro`;
   document.getElementById("alems-nota").innerHTML =
-    `A ALEMS publica nome, cargo e símbolo de cada funcionário, mas <b>não informa em qual gabinete ou setor cada um trabalha</b> nem a remuneração individual — lotação e remuneração ficam <b>não verificadas</b>, com LAI pronta abaixo. ` +
+    `A ALEMS publica nome, cargo e símbolo de cada servidor, mas <b>não informa em qual gabinete ou setor cada um trabalha</b> nem a remuneração individual — lotação e remuneração ficam <b>não verificadas</b>, com LAI pronta abaixo. ` +
     `Por isso não dá para dizer quantos assessores tem cada deputado: o número abaixo é a média (${nf(d.assessoresGabinete)} assessores ÷ ${d.deputados} cadeiras). ` +
     `O vencimento-base vem da tabela oficial de salários${d.leiTabela ? ` (${escHTML(d.leiTabela)})` : ""} e não inclui gratificações nem vantagens pessoais.` +
     (d.diarias && d.diarias[String(d.ano)] && !d.diarias[String(d.ano)].totalEncontrado
@@ -6110,7 +6112,7 @@ function renderServidoresAlems(d) {
     paginarTabela(document.querySelector("#tabela-alems tbody"), document.getElementById("alems-mais"), lista, x => `
       <tr><td style="font-size:.78rem">${escHTML(x.nome || "não verificado")}</td><td style="font-size:.78rem">${escHTML(x.cargo)}</td><td style="font-size:.76rem">${escHTML(x.simbolo)}</td>
         <td class="num">${x.vencimento != null ? formatBRL(x.vencimento) : "não verificado"}</td><td style="font-size:.76rem">não verificado</td></tr>`,
-      `<tr><td colspan="5" style="padding:14px;color:var(--ink-soft)">Nenhum funcionário encontrado.</td></tr>`, 30);
+      `<tr><td colspan="5" style="padding:14px;color:var(--ink-soft)">Nenhum servidor encontrado.</td></tr>`, 30);
   };
   b.addEventListener("input", desenhar);
   desenhar();
@@ -7598,6 +7600,12 @@ document.addEventListener("click", ev => {
 // ===================== LINKS DIRETOS (#aba=...&p=...) =====================
 // Abre a aba e o parlamentar de um link compartilhado. Aceita o formato novo
 // (#aba=camara&p=Papy) e o antigo do botão "Copiar link" (#Papy).
+function mostrarServidoresAlems(mostrar) {
+  const inicio = document.getElementById("assembleia-inicio");
+  const servidores = document.getElementById("alems-servidores");
+  if (inicio) inicio.hidden = !!mostrar;
+  if (servidores) servidores.hidden = !mostrar;
+}
 function abrirDoHash() {
   const h = location.hash.slice(1);
   if (!h) return;
@@ -7612,10 +7620,12 @@ function abrirDoHash() {
   }
   // links antigos de bases que saíram do site: vão para a página inicial do ICP
   if (aba === "beneficios" || (aba === "confiabilidade" && nome === "beneficios")) { aba = "confiabilidade"; nome = null; }
+  if (secao === "alems-funcionarios" || secao === "alems-servidores") { aba = "assembleia"; secao = "alems-servidores"; }
   const btn = aba && document.querySelector(`.sidebar nav button[data-tab="${aba}"]`);
   if (!btn) return;
   btn.click();
-  if (secao) {  // link direto para uma seção da aba (ex.: funcionários da ALEMS)
+  if (aba === "assembleia") mostrarServidoresAlems(secao === "alems-servidores");
+  if (secao) {  // link direto para uma seção da aba (ex.: servidores da ALEMS)
     let n = 0;
     const tenta = () => { const el = document.getElementById(secao);
       if (el && el.offsetParent !== null) el.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -7928,6 +7938,7 @@ async function init() {
       document.querySelectorAll(".tabpanel").forEach(p => p.classList.remove("active"));
       btn.classList.add("active");
       document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+      if (btn.dataset.tab === "assembleia") mostrarServidoresAlems(false);
       window.scrollTo({ top: 0, behavior: "instant" });  // a aba nova abre no topo, não na altura em que a anterior estava
       if (btn.dataset.tab === "senado-brasil" && !window._senBrLoaded) { window._senBrLoaded = true; carregarSenadoBrasil(); }
       // (o antigo ceap_notas_estaduais.json, carga de jun/2026, não é mais baixado: as notas atuais vêm sob demanda)
@@ -8011,7 +8022,7 @@ async function init() {
         window._emendasLoaded = true;
         carregarLeve("emendas_municipios.json").then(d => { if (d) { DADOS_EMENDAS_MUN = d; renderEmendasMunicipios(d); } });
       }
-      if (btn.dataset.tab === "deputados-estaduais" && !window._alemsLoaded) {
+      if ((btn.dataset.tab === "assembleia" || btn.dataset.tab === "deputados-estaduais") && !window._alemsLoaded) {
         window._alemsLoaded = true;
         carregarLeve("alems_servidores.json").then(d => { if (d) renderServidoresAlems(d); else document.getElementById("alems-servidores").hidden = true; });
       }
