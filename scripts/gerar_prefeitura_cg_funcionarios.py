@@ -3,9 +3,10 @@
 Cofre Aberto MS — página leve dos funcionários da Prefeitura de Campo Grande.
 
 Gera /prefeitura-campo-grande/funcionarios/ a partir de
-dados/prefeitura_cg_funcionarios.json (folha de 10/2026, 32.522 registros
-ativos, nome a nome, sem CPF nem matrícula; aprovado pelo dono em
-19/12/2026, depois da prévia). A lista nome a nome NÃO vai embutida no HTML:
+dados/prefeitura_cg_funcionarios.json (folha mensal mais recente publicada
+no SIG-Transparência, coletada por scripts/coletar_prefeitura_cg_funcionarios.py;
+nome a nome, sem CPF nem matrícula; aprovado pelo dono em 19/12/2026, depois
+da prévia). A lista nome a nome NÃO vai embutida no HTML:
 a página busca o JSON separado e faz busca, filtro por secretaria,
 ordenação (padrão: maior salário primeiro) e paginação de 50 por página no
 navegador. Divergências e o que a fonte não informa ficam visíveis no HTML,
@@ -51,7 +52,7 @@ function render(){
    '<td data-label="Cargo e função">'+esc(x[1]||'não verificado — sem cargo na fonte')+
    (x[2]?'<small>Função: '+esc(x[2])+'</small>':'')+'</td>'+
    '<td data-label="Lotação">'+esc(x[3])+'</td>'+
-   '<td class="num" data-label="Bruto 10/2026">'+fmt(x[4])+'</td></tr>';
+   '<td class="num" data-label="Bruto no mês">'+fmt(x[4])+'</td></tr>';
  }).join('')||'<tr><td colspan="4">Nenhum registro neste filtro.</td></tr>';
 }
 ['pf-q','pf-lot','pf-ord'].forEach(function(id){
@@ -74,14 +75,27 @@ def corpo(d):
     div = d.get("divergencias") or {}
     secs = d.get("porSecretaria") or []
     opcoes = "".join(f"<option>{e(s[0])}</option>" for s in secs)
+    sem_reg = div.get("competenciasSemRegistros") or []
+    sem_reg_txt = (f" ({', '.join(f'{c[5:]}/{c[:4]}' for c in sem_reg)} retornam 0 registros, "
+                   f"conferido em {data_br(d['coletadoEm'])})" if sem_reg else
+                   f" (conferido em {data_br(d['coletadoEm'])})")
+    nao_verif = "".join(f"<b>Não verificado:</b> {e(x)}<br>" for x in (d.get("naoVerificado") or [])
+                        if "Lotação é só" not in x)
+    acima_secs = div.get("acimaTetoPorSecretaria") or []
+    acima_txt = ("; maiores concentrações: " + ", ".join(f"{e(s)} ({milhar(n)})" for s, n in acima_secs)
+                 if acima_secs else "")
+    conf = d.get("conferencia") or {}
+    conf_txt = (f"<b>Conferência um a um:</b> {milhar(conf.get('registros'))} registros relidos na "
+                f"fonte oficial na mesma execução da coleta, {milhar(conf.get('divergencias'))} "
+                f"divergências (nome, cargo, função, lotação e bruto).<br>" if conf else
+                "<b>Conferência um a um:</b> não verificada nesta folha.<br>")
     h = [kpis([(milhar(d["total"]), f"registros ativos em {comp_txt}"),
                (brl(d["somaBruto"]), "soma da remuneração básica bruta no mês"),
                (brl(d["medianaBruto"]), f"mediana do bruto (média {brl(d['mediaBruto'])})"),
                (str(len(secs)), "secretarias e órgãos (lotação da fonte)")]),
          f"<p>Folha de <strong>{comp_txt}</strong>, a competência mais recente publicada na "
          f"<a href='{e(d['fonte'])}' target='_blank' rel='noopener'>consulta oficial de remuneração dos "
-         f"servidores do SIG-Transparência ↗</a> (novembro e dezembro de 2026 retornam 0 registros, "
-         f"conferido em {data_br(d['coletadoEm'])}). São <strong>{milhar(d['total'])} registros de "
+         f"servidores do SIG-Transparência ↗</a>{sem_reg_txt}. São <strong>{milhar(d['total'])} registros de "
          f"servidores ativos</strong>, nome a nome, <strong>sem CPF nem matrícula</strong>. Salário é a "
          f"<strong>remuneração básica bruta</strong> do mês, como a fonte publica — sem descontos e sem "
          f"líquido por pessoa nesta lista. A lista abre <strong>do maior salário para o menor</strong>.</p>",
@@ -124,17 +138,16 @@ def corpo(d):
          f"<b>Problema na fonte:</b> {milhar(div.get('brutoZero'))} registros com bruto R$ 0,00 e "
          f"{milhar(div.get('brutoNegativo'))} com bruto negativo; {milhar(div.get('semCargo'))} sem cargo "
          f"(só função). Entram como a fonte publica, sem correção nossa.<br>"
-         "<b>Não verificado:</b> Saúde e Assistência Social não têm titular AGP-1 na folha de 10/2026 "
-         "(10 secretários municipais, 6 diretores-presidentes e a procuradora-geral aparecem; prefeita e "
-         "vice também). Quem responde pelas duas pastas fica não verificado nesta folha.<br>"
+         + nao_verif +
          f"<b>Sinal de atenção:</b> {milhar(div.get('acimaTeto46366_19'))} registros com bruto acima do "
-         f"teto constitucional de referência (R$ 46.366,19), concentrados na Fazenda (auditores fiscais), "
-         f"no Meio Ambiente e na Procuradoria. Bruto não é líquido nem prova de pagamento acima do teto — "
+         f"teto constitucional de referência (R$ 46.366,19){acima_txt}. Bruto não é líquido nem prova "
+         f"de pagamento acima do teto — "
          f"pode incluir verbas de meses anteriores; a ficha de cada um é que separa.<br>"
+         + conf_txt +
          "<b>Formato da fonte:</b> o download em CSV do portal não traz lotação nem função; o JSON traz. "
          "Esta lista usa o JSON oficial da mesma consulta."
          "</div>",
-         f"<details><summary>LAI pronta — lotação detalhada e folha de novembro</summary>"
+         f"<details><summary>LAI pronta — lotação detalhada e competências seguintes</summary>"
          f"<p>{e(d.get('laiPronta') or '')}</p></details>",
          f"<p>Fonte: SIG-Transparência da Prefeitura de Campo Grande, consulta de remuneração dos "
          f"servidores, competência {comp_txt}, download JSON oficial coletado em "
@@ -153,7 +166,7 @@ def main():
           "inLanguage": "pt-BR"}
     html = pagina(URL, f"{h1} | Cofre Aberto MS",
                   f"Os {milhar(d['total'])} registros de servidores ativos da Prefeitura de Campo Grande "
-                  f"em 10/2026, nome a nome, do maior salário para o menor: cargo, secretaria e remuneração "
+                  f"em {d['competencia'][5:]}/{d['competencia'][:4]}, nome a nome, do maior salário para o menor: cargo, secretaria e remuneração "
                   f"básica bruta, sem CPF nem matrícula. Fonte: SIG-Transparência.",
                   h1, corpo(d), jsonld=ld,
                   migalha="<a href='/prefeitura-campo-grande/'>Prefeitura de Campo Grande</a>",
@@ -162,10 +175,11 @@ def main():
                         "<div><a href='/prefeitura-campo-grande/'>Gastos e contratos da Prefeitura de Campo Grande</a></div>"
                         "<div><a href='/orgao/camara-campo-grande/#funcionarios-estrutura'>Funcionários da estrutura da Câmara</a></div>"
                         "<div><a href='/supersalarios-ms/'>Supersalários em MS</a></div></div>")
-    # a folha é de 10/2026 coletada em 19/12/2026: não fingir atualização diária
+    # folha mensal: não fingir atualização diária
     import re
+    comp_txt = f"{d['competencia'][5:]}/{d['competencia'][:4]}"
     html = re.sub(r"Atualizado em [\d/]+ com dados de fontes oficiais\.",
-                  f"Folha de 10/2026 coletada em {data_br(d['coletadoEm'])} da fonte oficial.", html, count=1)
+                  f"Folha de {comp_txt} coletada em {data_br(d['coletadoEm'])} da fonte oficial.", html, count=1)
     mudou = escreve_se_mudou(ROOT / URL.strip("/") / "index.html", html)
     print(f"{'✅ página gerada' if mudou else 'ℹ️ página sem mudança'}: {URL} "
           f"({len(html.encode('utf-8'))} bytes, lista no JSON separado)")
