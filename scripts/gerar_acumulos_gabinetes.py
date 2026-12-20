@@ -39,7 +39,7 @@ def main():
     if not cm.get("vereadores"):
         print("⚠️ sem camara_municipal.json")
         return
-    alems = anon.alems_nominal()  # nomes só no cofre desde 16/12/2026
+    alems = anon.alems_nominal()  # nome publicado aprovado em 19/12/2026, sem matrícula
     n_alems = Counter(norm(s.get("nome")) for s in alems)
     alems_por = {norm(s.get("nome")): s for s in alems}
     estado = {}

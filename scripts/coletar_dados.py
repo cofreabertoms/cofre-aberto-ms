@@ -1149,6 +1149,13 @@ def coletar_dep_estaduais():
     for d in deps:
         if "/Deputados/Visualizar/" in str(d.get("urlPerfil") or ""):
             d.pop("urlPerfil", None)
+        # Correção em 19/12/2026: o campo legado dizia equipe de gabinete "até 7",
+        # mas a lista oficial tem 747 assessores de gabinete (média 31,1 por cadeira)
+        # e a ALEMS não publica a lotação — equipe de cada gabinete: não verificada.
+        gab = d.get("gabinete")
+        if isinstance(gab, dict):
+            gab.pop("equipeEstimada", None)
+            gab.pop("equipeEstimadaNota", None)
     (dados_ant.get("resumo") or {}).pop("folhaSalarialMensal", None)  # 04/12/2026: era 25 × subsídio, chamado de "folha"
     data = {
         **dados_ant,

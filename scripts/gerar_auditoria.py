@@ -625,9 +625,9 @@ def main():
                 + ", ".join(f"{k} ({brl(v)})" for k, v in pg.items()) + ". Servidor pode ser sócio cotista, mas em geral não pode administrar a empresa.",
                 sum(pg.values()), ["Sócio é servidor estadual ativo"], max(pg, key=pg.get), c)
     _ja_casa = set()
-    # ALEMS e Câmara CG: o nome do servidor NÃO é publicado desde 16/12/2026 (decisão do dono de 16/12/2026); sem CPF — exige nome com 3+ palavras, único na folha, e pagamento da própria casa
+    # ALEMS (nome publicado aprovado em 19/12/2026) e Câmara CG: o sinal continua sem nomear o servidor; sem CPF — exige nome com 3+ palavras, único na folha, e pagamento da própria casa
     for arq, chave, grupo_pag, casa in (("alems_servidores.json", None, "estadual", "ALEMS"), ("camara_municipal.json", "servidoresNomes", "vereador", "Câmara de CG")):
-        # 16/12/2026: os nomes dessas folhas ficam só no cofre cifrado (scripts/anonimizar_servidores.py)
+        # nomes dessas folhas vêm de anon.alems_nominal()/camara_servidores_nomes() (scripts/anonimizar_servidores.py)
         lst = [(x["nome"], x.get("cargo")) for x in anon.alems_nominal() if x.get("nome")] if chave is None else \
               [(x[0], x[1]) for x in anon.camara_servidores_nomes()]
         cont = {}

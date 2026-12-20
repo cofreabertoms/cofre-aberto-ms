@@ -11,7 +11,8 @@ DadosJusBr e pelo TCE-MS) ficam com o nome. O resto fica sem nome:
      sai do arquivo publicado. Maiores salários da Câmara: nome só de vereador. Estrutura da Câmara
      (fora dos gabinetes): nome, cargo e salário dos identificáveis pelo cargo na página do órgão
      (aprovado pelo dono em 19/12/2026), sem CPF nem matrícula; cargo misto só com total por cargo.
-  2. Folha da ALEMS: fica cargo, símbolo (nível/lotação da tabela) e salário (sem nome e sem matrícula).
+  2. Folha da ALEMS: nome, cargo, símbolo e vencimento-base da tabela, maiores primeiro (aprovado pelo dono em
+     19/12/2026), sem CPF nem matrícula; lotação (gabinete/setor) não verificada, porque a fonte não publica.
   3. Diárias do Governo de MS: sem nome e sem CPF mascarado; fica cargo, órgão, destino e valor.
   4. Interior: nome de servidor na descrição do empenho vira "[servidor]"; o favorecido pessoa física de
      diária/pagamento a servidor também (com o documento mascarado retirado).
@@ -703,19 +704,21 @@ def camara_cg(cofre):
 
 
 def alems(cofre):
+    """ALEMS: nome aprovado pelo dono em 19/12/2026 fica; matrícula e CPF nunca.
+    O cofre guarda a mesma lista sem matrícula, para os cruzamentos."""
     n = 0
     for f in (DADOS / "alems_servidores.json", DADOS / "painel" / "alems_servidores.json"):
         d = _j(f)
         if not isinstance(d, dict):
             continue
         ss = d.get("servidores") or []
-        if any(s.get("nome") or s.get("matricula") for s in ss):
-            if f.parent == DADOS and any(s.get("nome") for s in ss):
-                cofre["alems"] = {"atualizadoEm": d.get("ultimaAtualizacao"),
-                                  "servidores": [{k: s.get(k) for k in ("matricula", "nome", "cargo", "simbolo", "vencimento")} for s in ss]}
+        if f.parent == DADOS and any(s.get("nome") for s in ss):
+            cofre["alems"] = {"atualizadoEm": d.get("ultimaAtualizacao"),
+                              "servidores": [{k: s.get(k) for k in ("nome", "cargo", "simbolo", "vencimento")} for s in ss]}
+        if any(any(k in s for k in ("matricula", "matrícula", "cpf")) for s in ss):
             for s in ss:
-                s.pop("nome", None)
-                s.pop("matricula", None)
+                for k in ("matricula", "matrícula", "cpf"):
+                    s.pop(k, None)
             _grava(f, d, _compacto(f))
             n += 1
     return n
@@ -880,7 +883,7 @@ def nomes_cofre():
 
 
 def alems_nominal():
-    """Servidores da ALEMS com nome: do arquivo recém-coletado (antes de anonimizar) ou do cofre."""
+    """Servidores da ALEMS com nome: do arquivo publicado (aprovado em 19/12/2026) ou do cofre."""
     ss = ((_j(DADOS / "alems_servidores.json", {}) or {}).get("servidores")) or []
     if any(x.get("nome") for x in ss):
         return ss

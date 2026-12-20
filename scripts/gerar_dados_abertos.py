@@ -201,7 +201,7 @@ def gerar_csvs():
 
     al = carregar("alems_servidores.json")
     contagem["alems_servidores.csv"] = grava_csv("alems_servidores.csv",
-        ["cargo", "simbolo", "vencimento_base_tabela"],  # sem nome e matrícula (decisão do dono de 16/12/2026)
+        ["cargo", "simbolo", "vencimento_base_tabela"],  # planilha sem nome (exceção de 19/12/2026 é a lista do painel e os JSON dela); matrícula nunca
         [[x.get("cargo"), x.get("simbolo"), num(x.get("vencimento"))] for x in al.get("servidores", [])])
     alc = carregar("alertas_contratos.json")
     contagem["alertas_contratos.csv"] = grava_csv("alertas_contratos.csv",
