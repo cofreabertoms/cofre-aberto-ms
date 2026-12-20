@@ -96,11 +96,14 @@ with tempfile.TemporaryDirectory() as tmp:
     check("mês com erro de folha vira nome do mês", "dezembro (o portal deu erro na consulta)" in b, "")
 
 # 16/12/2026 (item 5): reteste dos faltantes e da folha das 7 — motivo exato e datado
+# 19/12/2026: reconferência destravou câmaras de Bataguassu, Juti e Rio Verde de Mato
+# Grosso e a prefeitura de Juti; resta só a prefeitura de Batayporã, com motivo datado.
 _mot = json.load(open(ROOT / "config" / "motivos_faltantes.json", encoding="utf-8"))
-check("motivos dos faltantes datados do reteste de 16/12/2026",
-      all("16/12/2026" in v for grupo in ("camaras", "prefeituras") for v in _mot[grupo].values())
-      and set(_mot["camaras"]) == {"bataguassu", "juti", "rio-verde-de-mato-grosso"}
-      and set(_mot["prefeituras"]) == {"bataypora", "juti"}, "")
+check("motivos dos faltantes datados (resta só a prefeitura de Batayporã)",
+      all(re.search(r"\d{2}/\d{2}/2026", v) for grupo in ("camaras", "prefeituras")
+          for v in _mot[grupo].values())
+      and set(_mot["camaras"]) == set()
+      and set(_mot["prefeituras"]) == {"bataypora"}, "")
 for _s in ("itaquirai", "bonito", "miranda", "anaurilandia", "douradina", "jatei", "vicentina"):
     _d = json.load(open(ROOT / "dados" / "prefeituras" / f"{_s}.json", encoding="utf-8"))
     _nv = (_d.get("naoVerificado") or {}).get("folha") or ""
