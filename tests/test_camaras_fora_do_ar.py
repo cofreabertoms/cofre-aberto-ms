@@ -29,6 +29,10 @@ falham = set()
 m.coletar = lambda cfg: ({"status": "sem_resposta", "motivo": "sem resposta", "segundos": 1} if m.cd._slug(cfg["cidade"]) in falham
                          else {"status": "ok", "vereadores": 9, "diarias": 1, "despesas": 1, "subsidio": True, "segundos": 1})
 m.testar_fora_do_ar = lambda cfg: {"status": "fora_do_ar", "motivo": "sem resposta"}
+# 19/12/2026: Juti voltou, foi confirmada e entrou na coleta; a regra da câmara nunca
+# coletada segue simulada com uma cidade fictícia, sem depender de uma câmara real fora do ar.
+m.cd.FIORILLI_FORA_DO_AR = [{"cidade": "Cidade Simulada", "portalOficial": "https://example.invalid",
+                             "primeiraFalha": "2026-12-02"}]
 dia = {"v": "2026-12-03T00:40:00"}
 # 03/12/2026: a hora vem de datas_cg (Campo Grande) — simula a função usada pelo coletor
 m._agora_local_cg = lambda: __import__("datetime").datetime.fromisoformat(dia["v"])
@@ -53,8 +57,10 @@ st = rodar("2026-12-10T00:40:00", {"coxim"})
 check(st["coxim"]["situacao"] == "fora_do_ar", f"7+ dias sem resposta: fora do ar ({st['coxim'].get('diasSemResposta')} dias)")
 st = rodar("2026-12-11T00:40:00", set())
 check(st["coxim"]["situacao"] == "no_ar" and not st["coxim"]["semRespostaDesde"], "portal voltou: volta a no ar sozinha")
-# 14/12/2026: Jaraguari voltou e foi coletada; quem segue nunca coletada é Juti (financeiro sem resposta).
-check(st["juti"]["situacao"] == "fora_do_ar" and st["juti"]["semRespostaDesde"] == "2026-12-02", "nunca coletada: fora do ar a partir da 1ª falha (02/12)")
+check(st["juti"]["situacao"] == "no_ar" and not st["juti"]["semRespostaDesde"],
+      "Juti coletada em 19/12/2026: no ar, sem falha antiga presa no status")
+check(st["cidade-simulada"]["situacao"] == "fora_do_ar" and st["cidade-simulada"]["semRespostaDesde"] == "2026-12-02",
+      "nunca coletada: fora do ar a partir da 1ª falha (02/12)")
 
 # ── 03/12/2026: câmara na 1ª falha ("sem resposta", como Jardim) não derruba a base; nenhuma câmara no ar, sim ──
 import contextlib, io, queue  # noqa: E402
