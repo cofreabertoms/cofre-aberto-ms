@@ -216,6 +216,25 @@ _lim = json.loads((ROOT / "config/pente_fino_limites_cota.json").read_text(encod
 check(all(v["limiteMensal"] is None and "não verificado" in v["situacao"] for v in _lim["casas"].values()),
       "limites COT-02 não preenchidos sem ato oficial conferido")
 
+# Grafo Fase 3: componente sócio+endereço com político, contato só em hash
+import pf_grafo
+class _RecGrafo:
+    def socios(self, raiz):
+        return {"11111111": [{"nome": "SOCIO COMUM", "tse": ""}],
+                "22222222": [{"nome": "SOCIO COMUM", "tse": "eleito2024:tse2024:9:cpf"}],
+                "33333333": [{"nome": "OUTRO SOCIO", "tse": ""}]}[raiz]
+    def matriz(self, raiz):
+        base = {"logradouro": "RUA A", "numero": "10", "complemento": "", "cep": "79000000",
+                "ddd1": "67", "tel1": "99990000", "email": "a@b.com", "municipio": "CAMPO GRANDE", "uf": "MS"}
+        return base if raiz != "33333333" else {**base, "logradouro": "RUA B", "tel1": "98888000", "email": "c@d.com"}
+_pg_g = [{"raiz": r, "pago": 1000, "ente": "prefeitura", "slug": "x"} for r in ("11111111", "22222222", "33333333")]
+_g = pf_grafo.montar(_RecGrafo(), _pg_g, {"tse2024:9": {"urna": "Vereador Teste", "cargo": "Vereador", "cidade": "Cidade"}})
+check(_g["resumo"]["componentesCom2OuMais"] == 1 and _g["resumo"]["componentesComPolitico"] == 1,
+      f"grafo: 1 componente com político ({_g['resumo']})")
+check(_g["componentes"][0]["politicos"][0]["eleito"] == "Vereador Teste", "grafo alcança o político pelo sócio")
+check("99990000" not in json.dumps(_g) and "a@b.com" not in json.dumps(_g) and "RUA A" not in json.dumps(_g),
+      "grafo sem telefone/e-mail/endereço em claro (só hash)")
+
 for e in erros:
     print(f"❌ {e}")
 print(f"{'✅' if not erros else '❌'} Pente-fino: {oks} checagens OK, {len(erros)} erro(s)")

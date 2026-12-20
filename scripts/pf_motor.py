@@ -1053,6 +1053,19 @@ def main(a):
         rodar_pncp(S, stats, rec, a[a.index("--pncp") + 1])
     casos = pontuar(S)
     (fila / "dossies").mkdir(parents=True, exist_ok=True)
+    # Fase 3: grafo empresa–sócio–endereço–político, só na fila privada (sem sinal novo)
+    grafo_resumo = {"incompleto": True, "motivo": "não executado"}
+    try:
+        import pf_grafo
+        eleitos_g = {}
+        if tse:
+            import pf_eleitos
+            eleitos_g = {e["id"]: e for e in pf_eleitos.eleitos()}
+        grafo = pf_grafo.montar(rec, pagamentos(), eleitos_g)
+        (fila / "grafo.json").write_text(json.dumps(grafo, ensure_ascii=False, indent=1), encoding="utf-8")
+        grafo_resumo = grafo["resumo"]
+    except Exception as e:  # grafo é apoio à revisão: falha não derruba a entrega dos casos
+        grafo_resumo = {"incompleto": True, "motivo": f"{type(e).__name__}: {e}"}
     cpf_solto = re.compile(r"(?<![\d/.-])\d{3}\.?\d{3}\.?\d{3}-?\d{2}(?![\d/.-])")
     for c in casos:
         (fila / "dossies" / f"{c['id']}.md").write_text(cpf_solto.sub("[número retirado]", dossie(c)), encoding="utf-8")
@@ -1079,7 +1092,7 @@ def main(a):
             incompleto.append(nome)
     resumo = {"geradoEm": datas_cg.agora().isoformat(timespec="seconds"), "baseReceita": rec.mes, "casos": len(casos),
               "niveis": dict(niveis), "sinaisPorTrilha": dict(sorted(stats.items())),
-              "cobertura": cobertura, "incompleto": sorted(set(incompleto))}
+              "cobertura": cobertura, "grafo": grafo_resumo, "incompleto": sorted(set(incompleto))}
     (fila / "casos.json").write_text(cpf_solto.sub("[número retirado]", json.dumps({"resumo": resumo, "casos": casos}, ensure_ascii=False, indent=1)),
                                      encoding="utf-8")
     print(json.dumps(resumo, ensure_ascii=False, indent=1))
