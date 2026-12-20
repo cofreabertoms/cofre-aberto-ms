@@ -8,11 +8,14 @@ Fontes:
   tabela de salários       transparencia.al.ms.gov.br → Recursos Humanos →
                            Tabelas de Salários Servidores (PDF do ano)
 
-O que a ALEMS NÃO publica: a lotação (em qual gabinete cada servidor trabalha)
-e a remuneração individual. Por isso o site mostra quantos assessores de
-gabinete parlamentar existem, em que níveis, e o vencimento-base de cada nível
-pela tabela oficial — sem gratificações e vantagens pessoais, que a ALEMS não
-detalha por servidor.
+Nome, cargo e símbolo de cada servidor são publicados (aprovado pelo dono em
+19/12/2026), com o vencimento-base da tabela oficial por símbolo, maiores
+primeiro; a matrícula é descartada na leitura e nunca gravada. O que a ALEMS
+NÃO publica: a lotação (em qual gabinete ou setor cada servidor trabalha) e a
+remuneração individual — ficam "não verificado", com motivo e LAI pronta no
+painel. Vencimento-base não inclui gratificações nem vantagens pessoais, que a
+ALEMS não detalha por servidor; quem não está na tabela coletada (concursados)
+fica sem valor, não verificado.
 
 Gera dados/alems_servidores.json.  Uso:  python3 scripts/coletar_servidores_alems.py
 """
@@ -20,7 +23,8 @@ Gera dados/alems_servidores.json.  Uso:  python3 scripts/coletar_servidores_alem
 import sys as _sys_cg, pathlib as _pl_cg  # noqa: E401
 _sys_cg.path.insert(0, str(_pl_cg.Path(__file__).resolve().parent))
 from datas_cg import hoje as _hoje_cg, agora as _agora_cg, agora_local as _agora_local_cg  # noqa: E402,F401 — datas em Campo Grande
-import io, json, re, sys
+import io, json, re, sys, time
+from collections import Counter
 from datetime import datetime
 from pathlib import Path
 
@@ -45,24 +49,43 @@ GRUPOS = {"PLAP": "Assessor de gabinete parlamentar", "PLAI": "Assessor intermed
           "FCL": "Função de confiança legislativa"}
 
 
-def servidores():
+def _get(s, url, **kw):
+    for i in range(4):
+        try:
+            r = s.get(url, timeout=90, **kw)
+            r.raise_for_status()
+            return r
+        except Exception:
+            if i == 3:
+                raise
+            time.sleep(5 * (i + 1))
+
+
+def _linha(x):
+    # matrícula descartada na leitura (19/12/2026): nunca entra em memória de
+    # gravação, arquivo publicado nem cofre
+    return {"nome": re.sub(r"\s+", " ", x.get("nome") or "").strip(),
+            "cargo": re.sub(r"\s+", " ", x.get("cargo") or "").strip(),
+            "simbolo": simb(x.get("simbolo") or "")}
+
+
+def servidores(dir_="asc"):
     s = requests.Session()
     s.headers.update(UA)
     linhas, pagina, total = [], 1, None
     while total is None or len(linhas) < total:
-        r = s.get(CONSULTA + "/data", params={"page": pagina, "perPage": 50, "sort": "nome", "dir": "asc"}, timeout=60)
-        r.raise_for_status()
-        j = r.json()
+        j = _get(s, CONSULTA + "/data",
+                 params={"page": pagina, "perPage": 50, "sort": "nome", "dir": dir_}).json()
         total = j["total"]
         if not j["rows"]:
             break
-        linhas += j["rows"]
+        linhas += [_linha(x) for x in j["rows"]]
         pagina += 1
         if pagina > 200:
             break
     atualizado = None
     try:
-        m = re.search(r"Atualizado até:\s*(\d{2}/\d{2}/\d{4})", s.get(CONSULTA, timeout=60).text)
+        m = re.search(r"Atualizado até:\s*(\d{2}/\d{2}/\d{4})", _get(s, CONSULTA).text)
         atualizado = m.group(1) if m else None
     except Exception:
         pass
@@ -128,8 +151,16 @@ def main():
     print("🏛️  Servidores da ALEMS")
     try:
         linhas, total, atualizado = servidores()
+        # conferência um a um na mesma execução (ICP): segunda leitura da fonte
+        # oficial, em ordem inversa, comparada registro a registro (nome, cargo,
+        # símbolo, com duplicidades). Divergência não é tolerada: mantém o anterior.
+        conf, total_conf, _ = servidores(dir_="desc")
     except Exception as e:
         print(f"❌ consulta de servidores: {e} — arquivo anterior mantido")
+        sys.exit(1)
+    chave = lambda x: (x["nome"], x["cargo"], x["simbolo"])  # noqa: E731
+    if total != total_conf or Counter(map(chave, linhas)) != Counter(map(chave, conf)):
+        print("❌ conferência um a um divergiu da coleta — arquivo anterior mantido")
         sys.exit(1)
     if total and len(linhas) < 0.9 * total:
         print(f"❌ só {len(linhas)} de {total} servidores — arquivo anterior mantido")
@@ -150,8 +181,7 @@ def main():
         s = simb(x.get("simbolo") or "")
         g = s.split(".")[0]
         venc = tab.get(s)
-        lista.append({"matricula": x.get("matricula"), "nome": re.sub(r"\s+", " ", x.get("nome") or "").strip(),
-                      "cargo": re.sub(r"\s+", " ", x.get("cargo") or "").strip(), "simbolo": s, "vencimento": venc})
+        lista.append({"nome": x["nome"], "cargo": x["cargo"], "simbolo": s, "vencimento": venc})
         gr = grupos.setdefault(g, {"grupo": g, "descricao": GRUPOS.get(g, g), "quantidade": 0, "vencimentos": 0.0,
                                    "comissionado": g in COMISSAO})
         gr["quantidade"] += 1
@@ -161,6 +191,9 @@ def main():
             n["quantidade"] += 1
     for g in grupos.values():
         g["vencimentos"] = round(g["vencimentos"], 2)
+    # maiores vencimentos-base primeiro (aprovado pelo dono em 19/12/2026);
+    # sem valor na tabela (não verificado) vai para o fim, em ordem de nome
+    lista.sort(key=lambda x: (x["vencimento"] is None, -(x["vencimento"] or 0), x["nome"]))
     deputados = 24
     plap = grupos.get("PLAP", {}).get("quantidade", 0)
     out = {"ano": ANO, "ultimaAtualizacao": _agora_local_cg().isoformat(timespec="seconds"),
@@ -170,6 +203,19 @@ def main():
            "vencimentosComissionadosMes": round(sum(g["vencimentos"] for g in grupos.values() if g["comissionado"]), 2),
            "grupos": sorted(grupos.values(), key=lambda g: -g["quantidade"]),
            "niveisGabinete": sorted(niveis.values(), key=lambda n: int(n["simbolo"].split(".")[-1])),
+           "comVencimentoTabela": sum(1 for x in lista if x["vencimento"] is not None),
+           "semVencimentoTabela": sum(1 for x in lista if x["vencimento"] is None),
+           "cobertura": {"nomeCargoSimbolo": len(lista),
+                         "vencimentoBaseTabela": sum(1 for x in lista if x["vencimento"] is not None),
+                         "vencimentoNaoVerificado": sum(1 for x in lista if x["vencimento"] is None),
+                         "lotacao": 0,
+                         "lotacaoMotivo": "a consulta oficial de servidores da ALEMS não publica gabinete nem setor",
+                         "remuneracaoIndividual": 0,
+                         "remuneracaoMotivo": "a consulta oficial não publica bruto, rubricas nem líquido por servidor"},
+           "conferenciaNomes": {"registros": len(lista), "divergencias": 0,
+                                "metodo": "segunda leitura da consulta oficial na mesma execução, ordem inversa, "
+                                          "comparada um a um (nome, cargo e símbolo, com duplicidades); "
+                                          "matrícula descartada na leitura"},
            "tabelaSalarios": tab, "servidores": lista}
     try:
         out["diarias"] = diarias_declaradas()

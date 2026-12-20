@@ -24,6 +24,9 @@ Como funciona, sem rede e sem segredo:
   os nomes não entram na lista protegida global: nome comum de funcionário da Prefeitura pode coincidir com pessoa
   em outro papel público já publicado (ato de nomeação no diário, fornecedor com CNPJ) e isso não é publicação
   da folha da Prefeitura. A exceção é só de arquivo: página e dados dela.
+- Exceção ALEMS: dados/alems_servidores.json e a cópia do painel publicam nome, cargo, símbolo e vencimento-base
+  dos funcionários, maiores primeiro (aprovado pelo dono em 19/12/2026), sem CPF nem matrícula; lotação não
+  verificada e planilha CSV sem nome. Fora desses dois arquivos o nome continua protegido.
 - Exceção DIOGRANDE: dados/diogrande.json e a página do Diário Oficial publicam nome+cargo de
   nomeação/exoneração do ato oficial (aprovado pelo dono em 17/12/2026), sem CPF/matrícula.
 - Única exceção por arquivo: a aba Supersalários e os dados dela (ABA_SUPERSALARIOS) publicam o nome de todos os
@@ -58,6 +61,7 @@ FORNECEDOR_PF = re.compile(r"[^|;:,\"\n]+\(\*{3}\.\d{3}\.\d{3}-\*{2}\)")
 MEI = re.compile(r"\b\d{2}\.\d{3}\.\d{3}(?:/\d{4}-\d{2})?\s+[^|,;\n\"]+")
 DIRIGENTE = {"PRESIDENTE", "DIRETOR PRESIDENTE", "DIRETORA PRESIDENTE", "SECRETARIO", "SECRETARIA", "PREFEITO", "PREFEITA",
              "GOVERNADOR", "DEPUTADO", "DEPUTADA", "VEREADOR", "VEREADORA", "SENADOR", "SENADORA"}
+ABA_ALEMS = re.compile(r"^dados/(painel/)?alems_servidores\.json$")
 ABA_DIOGRANDE = re.compile(r"^(dados/diogrande\.json|diario-oficial-campo-grande/index\.html)$")
 # 19/12/2026: funcionários da Prefeitura CG — exceção só para esta página e estes dados
 ABA_PREFEITURA_CG_FUNCIONARIOS = re.compile(
@@ -203,8 +207,14 @@ def checagens_estruturais():
         if any(any(k in p for k in ("cpf", "matricula", "matrícula")) for p in ident):
             out.append(f"{f.relative_to(ROOT)}: estrutura da Câmara com CPF ou matrícula")
     for f in (DADOS / "alems_servidores.json", DADOS / "painel" / "alems_servidores.json"):
-        if any(x.get("nome") or x.get("matricula") for x in _j(f).get("servidores") or []):
-            out.append(f"{f.relative_to(ROOT)}: folha da ALEMS com nome ou matrícula")
+        ss = _j(f).get("servidores") or []
+        if any(any(k in x for k in ("matricula", "matrícula", "cpf")) for x in ss):
+            out.append(f"{f.relative_to(ROOT)}: folha da ALEMS com matrícula ou CPF")
+        if ss and not all(x.get("nome") and x.get("cargo") and x.get("simbolo") for x in ss):
+            out.append(f"{f.relative_to(ROOT)}: funcionário da ALEMS sem nome, cargo ou símbolo")
+        venc = [x.get("vencimento") for x in ss]
+        if venc != sorted(venc, key=lambda v: (v is None, -(v or 0))):
+            out.append(f"{f.relative_to(ROOT)}: folha da ALEMS fora da ordem de maiores vencimentos primeiro")
     for f in (DADOS / "governo_ms.json", DADOS / "painel" / "governo_ms.json"):
         if any(x.get("nome") or x.get("cpf") for x in (_j(f).get("diarias") or {}).get("maiores") or []):
             out.append(f"{f.relative_to(ROOT)}: diárias do Governo com nome ou CPF mascarado")
@@ -323,6 +333,8 @@ def main():
     for f in arquivos:
         if str(f) in paginas_gabinete_cg:
             continue  # gabinete Câmara CG: nome+cargo+salário na página e no detalhe do painel (19/12/2026)
+        if ABA_ALEMS.match(str(f)):
+            continue  # ALEMS: nome+cargo+símbolo+vencimento-base (aprovado pelo dono em 19/12/2026)
         if ABA_DIOGRANDE.match(str(f)):
             continue  # DIOGRANDE: nome+cargo de nomeação/exoneração (aprovado pelo dono em 17/12/2026)
         if ABA_PREFEITURA_CG_FUNCIONARIOS.match(str(f)):

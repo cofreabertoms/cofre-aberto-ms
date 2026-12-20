@@ -89,7 +89,7 @@ def acumulos_de_cargos(linhas, mes):
         ativos.setdefault(norm(x.get("nome")), []).append(x)
     outros = []
     try:
-        for s_ in anon.alems_nominal():  # nomes só no cofre desde 16/12/2026
+        for s_ in anon.alems_nominal():  # nome publicado aprovado em 19/12/2026, sem matrícula
             outros.append(("ALEMS (Assembleia Legislativa)", s_.get("nome"), (s_.get("cargo") or "").capitalize(), s_.get("vencimento")))
     except Exception as e:
         print(f"  ⚠️ ALEMS: {e}")
