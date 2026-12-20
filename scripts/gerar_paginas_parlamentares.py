@@ -811,7 +811,7 @@ def pagina(p, irmaos):
 {quanto_ganha(p['grupo'])}
 {grafico(ev, ANO)}{bloco_verba_faltante_cg(p, ev)}
 {bloco_cat}{bloco_conc}
-{bloco_camara_cg(p)}
+{bloco_camara_cg(p)}{bloco_alems(p)}
 {bloco_producao(p)}
 {bloco_emendas(p)}{bloco_emendas_vereadores.bloco(p["nome"]) if p["grupo"]=="vereador" else ""}{bloco_diogrande.do_vereador(p["nome"]) if p["grupo"]=="vereador" else ""}
 {tm.bloco_mandatos(_mandatos_de(p), _TRANS["reeleitos"].get((p["grupo"], p["nome"])), e) if p.get("ms") and p["grupo"] in ("federal", "senador", "estadual") else ""}
@@ -911,6 +911,62 @@ def bloco_camara_cg(p):
             "<p><b>Mesa Diretora, comissões e licenças: não verificado</b> — dependem dos atos da Parte II do DIOGRANDE, ainda sem classificação "
             "completa; sem ato localizado, nada é copiado de notícia ou Wikipédia.</p>"
             "<p><b>Pago das emendas: não verificado</b> — a fonte publica o indicado, não o pago item a item.</p>" + lai)
+
+
+def bloco_alems(p):
+    """Deputados estaduais: diárias, presença/votos, projetos, contratos,
+    comissões/Mesa/licenças. Fonte oficial ou 'não verificado' com motivo e
+    LAI pronta — nunca zero nem inferência (autorizado pelo dono em 19/12/2026,
+    prévia antes de publicar). Bens TSE já têm bloco próprio (patrimônio)."""
+    if p["grupo"] != "estadual":
+        return ""
+    serv = carregar("alems_servidores.json") or {}
+    diar = (serv.get("diarias") or {}).get(str(ANO)) or {}
+    if diar.get("mesesSemDiarias") == 12 and not diar.get("totalEncontrado"):
+        diarias = (f"<p><b>Diárias em {ANO}: não verificado.</b> A consulta oficial de diárias da ALEMS "
+                   f"informa “não houve despesa com a concessão de diárias” nos 12 meses de {ANO} "
+                   f"(conferido em 19/12/2026); lista vazia da Casa inteira não prova que não houve "
+                   f"pagamento a {e(p['nome'])} nem separa deputado de servidor. "
+                   f"<a href='https://transparencia2.al.ms.gov.br/consulta-diarias' target='_blank' rel='noopener'>Fonte oficial ↗</a></p>")
+    else:
+        diarias = (f"<p><b>Diárias em {ANO}: não verificado</b> por deputado — a consulta oficial não "
+                   f"separa o favorecido nesta coleta. "
+                   f"<a href='https://transparencia2.al.ms.gov.br/consulta-diarias' target='_blank' rel='noopener'>Fonte oficial ↗</a></p>")
+    lai = ("<details><summary><b>LAI pronta</b> — presença, votos, projetos, diárias, comissões e licenças</summary><p>"
+           "Com fundamento no art. 5º, XXXIII, da Constituição e nos arts. 7º, 8º, 10 e 11 da Lei nº 12.527/2011, "
+           "solicito, só de 2026: 1) atas e listas de presença das sessões plenárias e das comissões, por deputado; "
+           "2) registros do painel de votação nominal por matéria e por deputado, indicando as votações simbólicas; "
+           "3) proposições por autor (projeto de lei, complementar, emenda à Constituição, decreto legislativo, "
+           "resolução, requerimento e indicação), com tramitação e situação, em formato aberto ou API; "
+           "4) diárias, passagens e viagens pagas por deputado, com destino, motivo e valor; "
+           "5) composição vigente da Mesa Diretora e das comissões permanentes e temporárias, com os atos de designação; "
+           "6) licenças e afastamentos de deputados, com período, motivo e suplente convocado; "
+           "7) contratos vigentes da ALEMS com empresa, CNPJ, objeto, valor e vigência, em formato aberto. "
+           "Item inexistente: informar expressamente. Formato aberto (CSV/XLSX) ou link direto. "
+           "Prazo legal: 20 dias, prorrogável por 10.</p></details>")
+    return ("<h2 id='alems-fiscalizacao'>Diárias, presença e votos</h2>" + diarias +
+            "<p><b>Presença e votos: não verificado</b> por deputado. A ata da sessão publicada no "
+            "<a href='/diario-oficial-alems/'>Diário Oficial da ALEMS</a> registra a existência de número legal e o "
+            "resultado das votações, inclusive nominais, mas não publica a lista de presença nem o voto de cada "
+            "deputado em formato coletável; pauta e notícia da sessão não dizem quem estava nem como votou.</p>"
+            "<h2>Trabalho legislativo</h2><p><b>Projetos, leis e indicações: não verificado</b> nesta página — a "
+            "consulta oficial de proposições da ALEMS (SGPL) ainda não fecha autor, situação e tramitação um a um "
+            "nesta coleta, e indicação não é obra executada nem resposta do Governo. "
+            "<a href='https://sgpl.consulta.al.ms.gov.br/sgpl-publico/' target='_blank' rel='noopener'>Consulta oficial de proposições (SGPL) ↗</a></p>"
+            "<p><b>Contratos da Casa:</b> extratos de contrato e termo aditivo publicados no Diário entram na "
+            "<a href='/diario-oficial-alems/'>página do Diário Oficial da ALEMS</a>, com link para a página exata do "
+            "PDF oficial; contrato sem extrato localizado fica não verificado, sem valor inventado.</p>"
+            "<p><b>Mesa Diretora</b> (página oficial da ALEMS, conferida em 19/12/2026; a fonte não traz partido "
+            "nem período): Gerson Claro, presidente; Renato Câmara, 1º vice; Zé Teixeira, 2º vice; Mara Caseiro, "
+            "3ª vice; Paulo Corrêa, 1º secretário; Pedro Kemp, 2º secretário; Lucas de Lima, 3º secretário. "
+            "<a href='https://al.ms.gov.br/MesaDiretora' target='_blank' rel='noopener'>Fonte oficial ↗</a></p>"
+            "<p><b>Comissões: não verificado</b> por deputado nesta página — a ALEMS lista 18 comissões permanentes "
+            "e as temporárias, mas a composição detalhada e o histórico de trocas ainda não foram coletados página "
+            "a página. <a href='https://al.ms.gov.br/Paginas/9/comissoes' target='_blank' rel='noopener'>Comissões na fonte oficial ↗</a></p>"
+            "<p><b>Licenças e afastamentos: não verificado</b> como lista consolidada — os atos saem avulsos no "
+            "Diário Oficial da ALEMS, sem lista única de titular, motivo, período e suplente convocado.</p>"
+            "<p><b>Bens declarados:</b> no bloco “Patrimônio declarado ao TSE” desta página, quando a candidatura "
+            "está na base coletada; sem registro casado, fica não verificado.</p>" + lai)
 
 
 def bloco_equipe(p):
