@@ -330,7 +330,7 @@ GA_TAG = f"""<!-- Google tag (gtag.js) — Modo de consentimento: sem cookies at
 
 
 def cabecalho(titulo, descricao, url, imagem, jsonld, tipo="profile"):
-    img = imagem or f"{SITE}/og-image.png"
+    img = imagem or f"{SITE}/og-cofre-aberto-ms-2026-12-19.jpg"
     if img.startswith("/"):
         img = SITE + img   # og:image precisa de URL absoluta
     return f"""<!DOCTYPE html>
