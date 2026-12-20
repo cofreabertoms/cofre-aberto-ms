@@ -45,6 +45,11 @@ check("Fiscalização do interior" in nomes, "item 'Fiscalização do interior' 
 check("Todas as notas da cota" not in nomes, "rótulo antigo fora do mapa-site.json")
 check("Salário do STF" not in nomes and "STF" in nomes, "sem item duplicado 'Salário do STF'; item STF fica (15/12/2026)")
 check(">Todas as notas MS<" in MAPA_HTML, "item 'Todas as notas MS' na fonte única")
+check('href="mailto:cofreabertoms@gmail.com"' in MAPA_HTML
+      and "E-mail: cofreabertoms@gmail.com" in MAPA_HTML,
+      "e-mail de contato clicável no Contato do rodapé (20/12/2026)")
+check('href="mailto:cofreabertoms@gmail.com"' in (ROOT / "press.html").read_text(encoding="utf-8"),
+      "e-mail de contato clicável na página de imprensa")
 
 # embutido.js busca o JSON e cai para a cópia do rodapé se falhar
 js = (ROOT / "embutido.js").read_text(encoding="utf-8")

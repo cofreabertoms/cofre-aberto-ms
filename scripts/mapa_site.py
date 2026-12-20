@@ -16,6 +16,7 @@ from pathlib import Path
 
 P = "/cofre-aberto-ms.html#aba="
 WHATS = "https://wa.me/5567982095384?text=Ol%C3%A1!%20Vim%20pelo%20Cofre%20Aberto%20MS%20e%20gostaria%20de%20saber%20mais."
+EMAIL = "cofreabertoms@gmail.com"  # contato público do projeto (autorizado pelo dono via WhatsApp em 20/12/2026 às 18h58)
 GRUPOS = [
     ("Parlamentares", "#3987e5", [("Senado MS", P + "senadores"), ("Dep. Federais MS", P + "deputados"), ("Dep. Estaduais MS", P + "deputados-estaduais"), ("Assembleia (ALEMS)", P + "assembleia"),
                                   ("Câmara CG", P + "camara"), ("Câmaras MS", P + "camaras-ms"), ("Vereadores MS", "/vereadores/"), ("Todas as notas MS", "/todas-as-notas-da-cota-ms/")]),
@@ -114,12 +115,14 @@ CSS = (".mapa-wrap{container-type:inline-size;width:100%;margin-top:24px}"
        ".mapa-site details,.mapa-site summary{font:inherit;margin:0;padding:0;border:0;background:none}"
        ".mapa-contato summary{cursor:pointer;color:var(--ink-caption,#888);list-style:none}.mapa-contato summary::-webkit-details-marker{display:none}"
        ".mapa-contato summary::after{content:\" ▾\";font-size:.8em}.mapa-contato[open] summary::after{content:\" ▴\"}.mapa-contato summary:hover{color:var(--cor)}"
-       ".mapa-contato a{display:block;margin-top:3px;color:#25D366!important;overflow-wrap:anywhere}")
+       ".mapa-contato a{display:block;margin-top:3px;color:#25D366!important;overflow-wrap:anywhere}"
+       ".mapa-contato a.mapa-email{color:#F4C841!important}")
 
 def item(n, u):
-    if u == "CONTATO":  # só "Contato"; ao abrir, mostra o WhatsApp
+    if u == "CONTATO":  # só "Contato"; ao abrir, mostra WhatsApp e e-mail clicáveis
         return (f'<li><details class="mapa-contato"><summary>{n}</summary>'
-                f'<a href="{WHATS}" target="_blank" rel="noopener">💬 WhatsApp: (67) 98209-5384</a></details></li>')
+                f'<a href="{WHATS}" target="_blank" rel="noopener">💬 WhatsApp: (67) 98209-5384</a>'
+                f'<a class="mapa-email" href="mailto:{EMAIL}">✉️ E-mail: {EMAIL}</a></details></li>')
     if u == "APOIE":  # escondido até ligar o interruptor em apoie-config.js
         return f'<li class="btn-apoie" style="display:none"><a href="/apoie/">{n}</a></li>'
     return f'<li><a href="{u}">{n}</a></li>'

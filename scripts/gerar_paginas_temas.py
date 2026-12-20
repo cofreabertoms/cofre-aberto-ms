@@ -1972,7 +1972,7 @@ possível, o link para conferir o dado na origem. A lista completa de fontes e a
 <p>A Auditoria e as abas de fiscalização apontam <b>padrões atípicos</b> definidos por regras objetivas e públicas. Um sinal de atenção
 <b>não é acusação, prova ou indício de crime</b>: muitos têm explicação legal. O site não afirma que nenhuma pessoa ou empresa cometeu irregularidade.</p>
 <h2>4. Correções e direito de resposta</h2>
-<p>Se você encontrou um erro, ou é citado e quer contestar ou explicar um dado, escreva pelo <a href="{ZAP}" target="_blank" rel="noopener">WhatsApp (67) 98209-5384</a>,
+<p>Se você encontrou um erro, ou é citado e quer contestar ou explicar um dado, escreva pelo <a href="{ZAP}" target="_blank" rel="noopener">WhatsApp (67) 98209-5384</a> ou pelo e-mail <a href="mailto:cofreabertoms@gmail.com">cofreabertoms@gmail.com</a>,
 de preferência com o documento ou link da fonte oficial. Respondemos em até <b>7 dias</b>. Todo erro confirmado é corrigido e registrado na
 <a href="/metodologia.html#correcoes">lista de correções</a>; explicações de quem é citado podem ser publicadas junto do dado.</p>
 <h2 id="licenca">5. Uso do conteúdo e licença</h2>
@@ -1981,7 +1981,7 @@ qualquer pessoa pode usar, copiar e adaptar, inclusive em reportagens, pesquisas
 e a fonte oficial. Os dados de origem são públicos e pertencem aos órgãos que os publicam; a licença vale para a compilação, a organização e as análises feitas aqui.
 O formato de citação está no <a href="/press.html#citar">Kit de imprensa</a>.</p>
 <p><b>Código, layout, logotipo e textos:</b> © 2026 Cofre Aberto MS, <b>todos os direitos reservados</b> (Leis 9.610/1998 e 9.609/1998). Não é permitido copiar
-ou reproduzir o site ou o código, no todo ou em parte, para montar outro site sem autorização por escrito. Pedidos pelo WhatsApp (67) 98209-5384.</p>
+ou reproduzir o site ou o código, no todo ou em parte, para montar outro site sem autorização por escrito. Pedidos pelo WhatsApp (67) 98209-5384 ou pelo e-mail <a href="mailto:cofreabertoms@gmail.com">cofreabertoms@gmail.com</a>.</p>
 <h2>6. Links para outros sites</h2>
 <p>O site aponta para portais oficiais e outros sites. Não respondemos pelo conteúdo, pela disponibilidade nem pelas políticas desses sites.</p>
 <h2>7. Responsabilidade</h2>
@@ -1995,7 +1995,7 @@ O uso das informações é de responsabilidade de quem as usa.</p>
 (LGPD, Lei 13.709/2018).</p>
 <h2>1. Quem é o responsável</h2>
 <p>O responsável pelo tratamento é o projeto Cofre Aberto MS. Pedidos sobre dados pessoais (inclusive ao encarregado) podem ser feitos pelo
-<a href="{ZAP}" target="_blank" rel="noopener">WhatsApp (67) 98209-5384</a>.</p>
+<a href="{ZAP}" target="_blank" rel="noopener">WhatsApp (67) 98209-5384</a> ou pelo e-mail <a href="mailto:cofreabertoms@gmail.com">cofreabertoms@gmail.com</a>.</p>
 <h2>2. Dados de quem visita o site</h2>
 <ul><li>O site <b>não pede cadastro</b> e não coleta nome, e-mail ou telefone de quem visita.</li>
 <li>Usamos o <b>Google Analytics</b> para contar visitas e saber quais páginas são mais úteis — <b>só se você aceitar</b> no aviso de cookies.
