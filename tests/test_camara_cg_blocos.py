@@ -29,5 +29,22 @@ for x in com_bens:
         if s.get("bens"):
             ok(abs(sum(b["valor"] for b in s["bens"]) - s["patrimonio"]) < 0.02,
                f"soma dos bens diverge: {x['nome']} {s['ano']}")
+# Equipe nominal unificada no topo (19/12/2026 20h54): página e painel, sem bloco/nota antigos.
+maicon = next(v for v in cam["vereadores"] if v["nome"] == "Maicon Nogueira")
+eq_html = g.bloco_equipe({"grupo": "vereador", "nome": "Maicon Nogueira", "gabinete": maicon["gabinete"]})
+ok("<th>Nome</th>" in eq_html and "não verificado" in eq_html, "equipe da página sem nome/não verificado")
+fonte = (ROOT / "scripts/gerar_paginas_parlamentares.py").read_text(encoding="utf-8")
+ok(fonte.index("{bloco_equipe(p)}") < fonte.index("{grafico(ev, ANO)}"), "equipe não está no topo da página")
+ok(fonte.count("{bloco_equipe(p)}") == 1, "equipe duplicada na página")
+painel = (ROOT / "cofre-aberto-ms.html").read_text(encoding="utf-8")
+ok("Servidores do gabinete" not in painel, "painel ainda tem o segundo bloco da equipe")
+ok("Correção em 16/12/2026: a lista mostrava o nome de cada servidor; agora ficam o cargo e o salário" not in painel,
+   "painel ainda tem a nota antiga de 16/12")
+ok("<th>Nome</th><th>Cargo</th>" in painel and "x.nome || \"não verificado\"" in painel,
+   "painel sem nome/não verificado na equipe")
+leve = json.loads((ROOT / "dados/painel/camara_municipal.json").read_text(encoding="utf-8"))
+eq_leve = [x for v in leve["vereadores"] for x in v["gabinete"]["equipe"]]
+ok(len(eq_leve) == 690 and sum(bool(x.get("nome")) for x in eq_leve) == 524,
+   "cópia leve do painel sem os 524 nomes restaurados")
 print("FALHAS:", falhas if falhas else "nenhuma")
 sys.exit(1 if falhas else 0)
