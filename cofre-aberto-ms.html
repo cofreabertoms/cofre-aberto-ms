@@ -555,6 +555,9 @@ table.notes-table tr:hover td{background:var(--surface-2);}
      in-app/WebViews mais antigos). Inofensivo em cards sem tabela larga. */
   .card{overflow-x:auto;-webkit-overflow-scrolling:touch;}
   table.ranking,table.notes-table{min-width:480px;}
+  .equipe-gab table.notes-table{min-width:0;white-space:normal;font-size:.72rem;}
+  .equipe-gab table.notes-table th,.equipe-gab table.notes-table td{padding:8px 6px;overflow-wrap:anywhere;}
+  .equipe-gab table.notes-table td.num{white-space:nowrap;}
 
   /* Valores monetários nunca quebram/cortam no meio, e têm largura mínima
      garantida mesmo com colunas ao redor apertadas. */
@@ -3732,7 +3735,8 @@ function renderCamaraMunicipal(data) {
         </div>
       </div>
 
-      <div class="subhead">Equipe do gabinete (${DADOS_REF_PESSOAL_CG})</div>
+      <div class="equipe-gab">
+      <div class="subhead">Equipe do gabinete (${DADOS_REF_PESSOAL_CG}) — ${(gabinete.equipe || []).length} servidores</div>
       ${GABINETES_FONTE_CG && GABINETES_FONTE_CG.naoVerificado ? `<p class="section-note" style="color:var(--amber)">Não verificado: ${escHTML(GABINETES_FONTE_CG.naoVerificado)} (conferido em ${escHTML((GABINETES_FONTE_CG.conferidoEm || "").split("-").reverse().join("/"))}). Os números abaixo são da folha de ${escHTML(DADOS_REF_PESSOAL_CG)} como a Câmara publicava antes, com o gabinete de cada servidor.</p>` : ""}
       <div class="stat-grid">
         <div class="stat-card"${(gabinete.equipe || []).length ? ` style="cursor:pointer" title="Ver a lista" onclick="const d=this.closest('.detail-panel').querySelector('.equipe-gab');if(d){d.scrollIntoView({behavior:'smooth',block:'start'})}"` : ""}>
@@ -3750,14 +3754,14 @@ function renderCamaraMunicipal(data) {
           <p class="stat-note">${mesesDesdeJaneiro()} meses de folha idêntica</p>
         </div>
       </div>
-      ${(gabinete.equipe || []).length ? `<div class="equipe-gab">
-      <div class="subhead">Servidores do gabinete (${gabinete.equipe.length})</div>
-      <p class="section-note" style="margin:4px 0 8px">Correção em 16/12/2026: a lista mostrava o nome de cada servidor; agora ficam o cargo e o salário.</p>
+      ${(gabinete.equipe || []).length ? `
+      <p class="section-note" style="margin:4px 0 8px">Correção em 19/12/2026: nome, cargo e salário da composição de novembro/2026, só onde o casamento cargo/bruto/gabinete é único (${vereadores.reduce((n, x) => n + (x.gabinete?.equipe || []).filter(y => y.nome).length, 0)} de ${vereadores.reduce((n, x) => n + (x.gabinete?.equipe || []).length, 0)}); o restante fica nome não verificado, sem gabinete inventado, porque a folha republicada não informa o gabinete. Composição atual não verificada.</p>
       <table class="notes-table">
-        <thead><tr><th>Cargo</th>${gabinete.equipe.some(x => x.bruto != null) ? '<th class="num">Salário bruto</th>' : ""}</tr></thead>
-        <tbody>${gabinete.equipe.map(x => `<tr><td>${escHTML(x.cargo || "—")}${(x.outroVinculo || []).map(o => `<div class="outro-vinc${o.cessao ? " cessao" : ""}">${o.cessao ? "Também na folha (provável cessão)" : "⚠ Outro vínculo público"}: ${escHTML(o.orgao)} — ${escHTML(o.cargo || "")}</div>`).join("")}</td>${x.bruto != null ? `<td class="num">${formatBRL(x.bruto)}</td>` : ""}</tr>`).join("")}</tbody>
+        <thead><tr><th>Nome</th><th>Cargo</th>${gabinete.equipe.some(x => x.bruto != null) ? '<th class="num">Salário bruto</th>' : ""}</tr></thead>
+        <tbody>${gabinete.equipe.map(x => `<tr><td>${escHTML(x.nome || "não verificado")}</td><td>${escHTML(x.cargo || "—")}${(x.outroVinculo || []).map(o => `<div class="outro-vinc${o.cessao ? " cessao" : ""}">${o.cessao ? "Também na folha (provável cessão)" : "⚠ Outro vínculo público"}: ${escHTML(o.orgao)} — ${escHTML(o.cargo || "")}</div>`).join("")}</td>${x.bruto != null ? `<td class="num">${formatBRL(x.bruto)}</td>` : ""}</tr>`).join("")}</tbody>
       </table>
-      <p class="section-note" style="margin-top:10px">Servidores lotados no gabinete na folha de ${DADOS_REF_PESSOAL_CG}, segundo o Portal da Transparência da Câmara (campo "local de trabalho"). Salário bruto do mês, antes dos descontos. Se o vereador é da Mesa Diretora, parte da equipe pode atender à Mesa.${gabinete.equipe.some(x => x.outroVinculo) ? " <b>Outro vínculo público</b>: o mesmo nome completo (único em cada folha) aparece também na folha do Governo de MS ou da Assembleia. As folhas não publicam CPF, então pode ser homônimo; acumular cargos é permitido em alguns casos (CF, art. 37, XVI) e policial ou servidor cedido à Câmara é cessão, não acúmulo. É sinal de atenção, não acusação." : ""}</p></div>` : ""}
+      <p class="section-note" style="margin-top:10px">Servidores lotados no gabinete na folha de ${DADOS_REF_PESSOAL_CG}, segundo o Portal da Transparência da Câmara (campo "local de trabalho"). Salário bruto do mês, antes dos descontos. Se o vereador é da Mesa Diretora, parte da equipe pode atender à Mesa.${gabinete.equipe.some(x => x.outroVinculo) ? " <b>Outro vínculo público</b>: o mesmo nome completo (único em cada folha) aparece também na folha do Governo de MS ou da Assembleia. As folhas não publicam CPF, então pode ser homônimo; acumular cargos é permitido em alguns casos (CF, art. 37, XVI) e policial ou servidor cedido à Câmara é cessão, não acúmulo. É sinal de atenção, não acusação." : ""}</p>` : ""}
+      </div>
 
       <div class="subhead">Verba indenizatória ${ANO_VERBA} (Atos da Mesa nº 27 e 28/2017)</div>
       <div class="stat-grid">

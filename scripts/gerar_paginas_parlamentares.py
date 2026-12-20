@@ -807,10 +807,11 @@ def pagina(p, irmaos):
 {f'<a class="btn" href="{feed}">🔔 Seguir notas novas (RSS)</a>' if feed else ''}
 {f'<a class="btn" href="{e(p["urlOficial"])}" target="_blank" rel="noopener">Fonte oficial ↗</a>' if p.get('urlOficial') else ''}
 </div>
+{bloco_equipe(p)}
 {quanto_ganha(p['grupo'])}
 {grafico(ev, ANO)}{bloco_verba_faltante_cg(p, ev)}
 {bloco_cat}{bloco_conc}
-{bloco_camara_cg(p)}{bloco_equipe(p)}
+{bloco_camara_cg(p)}
 {bloco_producao(p)}
 {bloco_emendas(p)}{bloco_emendas_vereadores.bloco(p["nome"]) if p["grupo"]=="vereador" else ""}{bloco_diogrande.do_vereador(p["nome"]) if p["grupo"]=="vereador" else ""}
 {tm.bloco_mandatos(_mandatos_de(p), _TRANS["reeleitos"].get((p["grupo"], p["nome"])), e) if p.get("ms") and p["grupo"] in ("federal", "senador", "estadual") else ""}
