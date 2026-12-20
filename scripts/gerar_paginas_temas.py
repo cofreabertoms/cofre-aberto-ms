@@ -431,7 +431,10 @@ def tema_prefeitura():
     ano = p.get("ano", ANO)
     secs = sorted((p.get("porSecretaria") or {}).items(), key=lambda kv: -kv[1])[:12]
     # atalho no topo para a folha nome a nome (aprovado pelo dono em 19/12/2026)
-    corpo = "<p class='acoes' style='margin:0 0 18px'><a class='btn prim' href='/prefeitura-campo-grande/funcionarios/'>Funcionários da Prefeitura: nome, cargo e salário</a></p>" + kpis([(compacto(p["totalDespesas"]), f"pagos pela Prefeitura em {ano}"), (milhar(p.get("totalNotasFiscais") or 0), "empenhos com fornecedor"),
+    corpo = ("<a href='/prefeitura-campo-grande/funcionarios/' style='display:flex;justify-content:space-between;align-items:center;gap:16px;margin:0 0 18px;padding:16px 18px;border:1px solid var(--accent,#F4C841);border-radius:12px;background:rgba(245,200,66,.08);color:var(--ink);text-decoration:none'>"
+             "<span><strong style='display:block;font-size:1rem'>Servidores da Prefeitura: <span style='color:#F4C841'>ver</span></strong>"
+             "<span style='display:block;margin-top:4px;color:var(--ink-soft);font-size:.86rem'>nome, cargo, secretaria e salário · maiores salários primeiro</span></span>"
+             "<strong aria-hidden='true' style='color:var(--accent,#F4C841);font-size:1.35rem'>→</strong></a>") + kpis([(compacto(p["totalDespesas"]), f"pagos pela Prefeitura em {ano}"), (milhar(p.get("totalNotasFiscais") or 0), "empenhos com fornecedor"),
                   (milhar(len(pc.get("contratos") or [])), "contratos no portal"), (milhar(len(pc.get("licitacoes") or [])), "licitações")])
     ult = p.get("ultimoEmpenho")
     corpo += (f"<p>A Prefeitura de Campo Grande pagou <strong>{brl(p['totalDespesas'])}</strong> em {ano}, segundo o SIG-Transparência do município."

@@ -75,16 +75,24 @@ for trecho in ("32.522", "R$ 196.289.750,54", "sem CPF nem matrícula", "não ve
                "Conferência um a um:</b> 32.522 registros relidos"):
     ok(trecho in html, f"visível na página: {trecho}")
 
-atalho = ("<a class='btn prim' href='/prefeitura-campo-grande/funcionarios/'>"
-          "Funcionários da Prefeitura: nome, cargo e salário</a>")
+atalho = "Servidores da Prefeitura: <span style='color:#F4C841'>ver</span>"
 pref = (ROOT / "prefeitura-campo-grande" / "index.html").read_text(encoding="utf-8")
-ok(atalho in pref and pref.index(atalho) < pref.index("Secretarias que mais gastaram"),
-   "atalho direto no topo da página da Prefeitura")
+ok(atalho in pref and "href='/prefeitura-campo-grande/funcionarios/'" in pref
+   and pref.index(atalho) < pref.index("Secretarias que mais gastaram"),
+   "cartão Servidores da Prefeitura: ver no topo da página da Prefeitura")
 gerador = (ROOT / "scripts" / "gerar_paginas_temas.py").read_text(encoding="utf-8")
-ok(atalho in gerador, "atalho também no gerador (não some na próxima geração)")
+ok(atalho in gerador, "cartão também no gerador (não some na próxima geração)")
+painel = (ROOT / "cofre-aberto-ms.html").read_text(encoding="utf-8")
+cartao = 'Servidores da Prefeitura: <span style="color:#F4C841">ver</span>'
+aba = painel[painel.index('id="tab-prefeitura"'):]
+ok(cartao in aba and 'href="/prefeitura-campo-grande/funcionarios/"' in aba
+   and aba.index(cartao) < aba.index("Despesas por órgão"),
+   "cartão Servidores da Prefeitura: ver no topo da aba Prefeitura CG do painel")
+ok("Servidores da Prefeitura de Campo Grande: nome, cargo, salário e secretaria" in html
+   and "Servidores por secretaria" in html, "página renomeada para servidores")
 
 claude = (ROOT / "CLAUDE.md").read_text(encoding="utf-8")
-ok("Funcionários da Prefeitura de Campo Grande com nome, cargo, secretaria e salário: "
+ok("Servidores da Prefeitura de Campo Grande com nome, cargo, secretaria e salário: "
    "aprovado pelo dono em 19/12/2026" in claude, "exceção registrada no CLAUDE.md")
 icp = (ROOT / "ICP_DOCUMENTACAO.md").read_text(encoding="utf-8")
 ok("Prefeitura de Campo Grande: funcionários nome a nome (aprovado pelo dono em 19/12/2026" in icp,

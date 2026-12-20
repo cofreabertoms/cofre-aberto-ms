@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Cofre Aberto MS — página leve dos funcionários da Prefeitura de Campo Grande.
+Cofre Aberto MS — página leve dos servidores da Prefeitura de Campo Grande.
 
 Gera /prefeitura-campo-grande/funcionarios/ a partir de
 dados/prefeitura_cg_funcionarios.json (folha mensal mais recente publicada
@@ -106,7 +106,7 @@ def corpo(d):
          f"matrícula, não dá para separar — por isso a contagem é de registros da folha. Inativos "
          f"({milhar(div.get('inativosForaDoBloco'))}) e pensionistas "
          f"({milhar(div.get('pensionistasForaDoBloco'))}) ficam fora deste bloco.</p>",
-         "<h2>Funcionários por secretaria</h2>",
+         "<h2>Servidores por secretaria</h2>",
          tabela(["Secretaria / órgão (lotação)", "#Registros", "#Bruto no mês", "#Média"],
                 [f"<tr><td class='f'>{e(s[0])}</td><td class='num'>{milhar(s[1])}</td>"
                  f"<td class='num'>{brl(s[2])}</td><td class='num'>{brl(s[2] / s[1] if s[1] else 0)}</td></tr>"
@@ -160,7 +160,7 @@ def corpo(d):
 
 def main():
     d = json.loads((DADOS / DADO).read_text(encoding="utf-8"))
-    h1 = "Funcionários da Prefeitura de Campo Grande: nome, cargo, salário e secretaria"
+    h1 = "Servidores da Prefeitura de Campo Grande: nome, cargo, salário e secretaria"
     ld = {"@context": "https://schema.org", "@type": "WebPage", "name": h1,
           "url": "https://cofreabertoms.com.br" + URL, "dateModified": d["coletadoEm"],
           "inLanguage": "pt-BR"}
