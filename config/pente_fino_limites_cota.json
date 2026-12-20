@@ -1,0 +1,9 @@
+{
+  "descricao": "Limite mensal oficial da cota/verba por casa para a trilha COT-02 do Pente-fino. Só entra valor conferido no ato oficial da casa (com ato e fonte). Limite null = não verificado: o motor não gera sinal COT-02 para a casa. Conferido em 19/12/2026: fontes secundárias divergem entre si sobre o valor vigente da CEAP de MS e não foi localizado o ato oficial atualizado de cada casa nesta rodada; por isso nenhum limite foi preenchido sem conferência na fonte oficial.",
+  "casas": {
+    "Câmara dos Deputados — CEAP": {"limiteMensal": null, "ato": null, "fonte": null, "situacao": "não verificado: conferir o anexo vigente do Ato da Mesa nº 43/2009 para MS na página oficial da Câmara"},
+    "Senado — CEAPS": {"limiteMensal": null, "ato": null, "fonte": null, "situacao": "não verificado: CEAPS soma verba indenizatória e transporte aéreo (trechos); conferir o valor vigente para MS em ato oficial do Senado"},
+    "ALEMS — verba indenizatória": {"limiteMensal": null, "ato": null, "fonte": null, "situacao": "não verificado: conferir o ato vigente da Mesa Diretora da ALEMS"},
+    "Câmara de Campo Grande — verba indenizatória": {"limiteMensal": null, "ato": null, "fonte": null, "situacao": "não verificado: limite judicialmente disputado (reajuste de 2023 anulado em 1ª e 2ª instância, com recurso pendente segundo a imprensa); conferir o ato vigente e o efeito da decisão antes de usar qualquer valor"}
+  }
+}
