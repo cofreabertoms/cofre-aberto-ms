@@ -109,8 +109,9 @@ def coletar_camara(cfg):
             f"não verificado: a consulta de despesas do portal da câmara devolveu nenhum "
             f"empenho de {ANO} (conferido em {_agora_local_cg().strftime('%d/%m/%Y')}), "
             "embora a folha de pagamento e os contratos do mesmo portal estejam publicados; "
-            "as despesas da câmara não são publicadas separadamente nesta consulta — quem "
-            "quiser os empenhos pode pedir à câmara pela Lei de Acesso à Informação (e-SIC)")
+            "as despesas da câmara não são publicadas separadamente nesta consulta"
+            + (f"; {cfg['notaDespesas']}" if cfg.get("notaDespesas") else "")
+            + " — quem quiser os empenhos pode pedir à câmara pela Lei de Acesso à Informação (e-SIC)")
     # trava de queda: fonte que regrede (Terenos perdeu set-nov/2026 durante 14/12/2026) não
     # sobrescreve a coleta anterior mais completa
     ant_inst = (anterior("camara", cidade).get("despesasInstitucionais") or {})
@@ -299,6 +300,40 @@ def coletar_camara(cfg):
                     nomes_outros.add(norm(nome))
     except Exception as e:
         avisos.append(f"diárias: a consulta não respondeu ({type(e).__name__})")
+    # 19/12/2026 (Rio Verde de Mato Grosso): o site oficial linka a folha/contratos no Quality
+    # (até 2022 nas despesas) e as diárias a partir de 2023 numa consulta Betha fora do menu do
+    # portal. Com "diariasBetha" na config, as diárias vêm dessa consulta linkada, com a mesma
+    # trava de entidade (nome + IBGE) e do TSE; CPF do credor nunca é lido para gravar.
+    db = cfg.get("diariasBetha")
+    if db and not diarias_outros["diarias"] and not any(v.get("diarias") for v in vereadores.values()):
+        try:
+            b, _nome = cb.abrir({"tipo": "camara", "cidade": cidade, "ibge": cfg["ibge"],
+                                 "hash": db["hash"]})
+            regs_b, _ = b.registros_filtro(db["consulta"], {})
+            for r in regs_b:
+                if str(r.get("ano")) != str(ANO):
+                    continue
+                nome = limpa_nome(cb.nome_credor(r))
+                val = round(valor(r.get("valorTotal")) or 0, 2)
+                m = re.match(r"(\d{2})-(\d{2})-(\d{4})", r.get("periodoDiarias") or "")
+                data = f"{m.group(3)}-{m.group(2)}-{m.group(1)}" if m else None
+                if nome and vtse.situacao_tse(nome, cidade):
+                    v = _ver(nome)
+                    v.setdefault("diarias", []).append(
+                        {"data": data, "valor": val,
+                         "descricao": limpa_texto(
+                             f"{r.get('localDestino') or ''} — {r.get('finalidade') or ''}", 220)})
+                    v[f"totalDiarias{ANO}"] = round(v.get(f"totalDiarias{ANO}", 0) + val, 2)
+                    v[f"numDiarias{ANO}"] = v.get(f"numDiarias{ANO}", 0) + 1
+                else:  # servidor/assessor ou não confirmado: só somado, sem nome
+                    diarias_outros["diarias"] += 1
+                    diarias_outros["total"] = round(diarias_outros["total"] + val, 2)
+                    if nome:
+                        nomes_outros.add(norm(nome))
+            avisos.append("diárias coletadas na consulta Betha linkada no site oficial da câmara "
+                          "(o portal Quality não publica diárias do ano)")
+        except Exception as e:
+            avisos.append(f"diárias (Betha): a consulta não respondeu ({type(e).__name__})")
     diarias_outros["pessoas"] = len(nomes_outros)
 
     ficam, outros = vtse.separar(vereadores.values(), cidade, ANO)
@@ -359,9 +394,12 @@ def coletar_camara(cfg):
     ant = anterior("camara", cidade)
     agora_s = _agora_local_cg().strftime("%Y-%m-%dT%H:%M:%S")
     dados = {"cidade": cidade, "ibge": str(cfg["ibge"]), "ultimaAtualizacao": agora_s,
-             "sistema": "Quality Sistemas",
-             "fonte": f"Portal de transparência da câmara (Quality Sistemas) — {agora_s[:10]}",
-             "portalOficial": ant.get("portalOficial") or f"{BASE}/portal/transparencia_publica/{slug}",
+             "sistema": "Quality Sistemas" + (" + Betha Cloud (diárias)" if cfg.get("diariasBetha") else ""),
+             "fonte": f"Portal de transparência da câmara (Quality Sistemas"
+                      + (" + Betha Cloud nas diárias" if cfg.get("diariasBetha") else "")
+                      + f") — {agora_s[:10]}",
+             "portalOficial": cfg.get("portalOficial") or ant.get("portalOficial")
+                              or f"{BASE}/portal/transparencia_publica/{slug}",
              "portalTransparencia": f"{BASE}/portal/transparencia_publica/{slug}",
              "temDadosFinanceiros": bool(inst.get("despesas")),
              "totalVereadores": len([v for v in lista_ver if not v.get("exVereador")]),
