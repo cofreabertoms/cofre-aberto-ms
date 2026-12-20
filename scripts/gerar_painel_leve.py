@@ -26,6 +26,9 @@ import json, re, unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).parent.parent
+import sys
+sys.path.insert(0, str(ROOT / "scripts"))
+from notas_camara_cg import anotar_paginas as _anotar_notas_cg  # noqa: E402
 DADOS = ROOT / "dados"
 SAIDA = DADOS / "painel"
 
@@ -66,7 +69,8 @@ def separa_notas(arquivo, lista_chave, grupo, campo_notas="despesas"):
     if not d:
         return None, None
     notas, lista = {}, []
-    for p in d.get(lista_chave, []):
+    lista_original = _anotar_notas_cg(d.get(lista_chave, [])) if arquivo == "camara_municipal.json" else d.get(lista_chave, [])
+    for p in lista_original:
         p = dict(p)
         n = p.pop(campo_notas, None) or []
         notas[p["nome"]] = n
