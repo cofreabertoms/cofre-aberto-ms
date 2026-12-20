@@ -1,47 +1,47 @@
 {
- "geradoEm": "2026-12-19",
+ "geradoEm": "2026-12-20",
  "ano": 2026,
  "orgaosDetalhados": {
-  "prefeitura": 76,
-  "camara": 72
+  "prefeitura": 77,
+  "camara": 74
  },
  "criterio": "classificação pelo nome do fornecedor, nesta ordem: advocacia/jurídico (ADVOCACIA, ADVOGADOS, JURÍDICO, JURÍDICA), consultoria (CONSULTORIA), assessoria (ASSESSORIA); pseudo-fornecedores internos de folha fora; só CNPJ. Total nome+serviço exige também a natureza 339035 ou 339039.",
  "grupos": {
   "advocacia": {
    "rotulo": "Advocacia/jurídico",
-   "pago": 35646236.1,
-   "empenhado": 41410930.12,
-   "pagoNomeServico": 34100100.69,
-   "empenhos": 550,
+   "pago": 35807736.1,
+   "empenhado": 41578763.32,
+   "pagoNomeServico": 34261600.69,
+   "empenhos": 554,
    "cnpjs": 88,
-   "cidades": 58,
+   "cidades": 59,
    "prefeitura": 22796603.45,
-   "camara": 12849632.65
+   "camara": 13011132.65
   },
   "consultoria": {
    "rotulo": "Consultoria",
-   "pago": 48167291.46,
-   "empenhado": 59680009.57,
-   "pagoNomeServico": 39392035.52,
-   "empenhos": 907,
-   "cnpjs": 132,
-   "cidades": 58,
-   "prefeitura": 42063576.1,
-   "camara": 6103715.36
+   "pago": 48995616.36,
+   "empenhado": 60505434.47,
+   "pagoNomeServico": 40220360.42,
+   "empenhos": 924,
+   "cnpjs": 133,
+   "cidades": 59,
+   "prefeitura": 42778754.44,
+   "camara": 6216861.92
   },
   "assessoria": {
    "rotulo": "Assessoria",
-   "pago": 29257430.08,
-   "empenhado": 35168045.76,
-   "pagoNomeServico": 25359299.69,
-   "empenhos": 847,
+   "pago": 30304530.06,
+   "empenhado": 36115332.82,
+   "pagoNomeServico": 26135199.64,
+   "empenhos": 876,
    "cnpjs": 66,
-   "cidades": 54,
-   "prefeitura": 19697921.42,
-   "camara": 9559508.66
+   "cidades": 55,
+   "prefeitura": 20021521.51,
+   "camara": 10283008.55
   }
  },
- "totalPago": 113070957.64,
+ "totalPago": 115107882.52,
  "ranking": [
   {
    "cnpj": "24011741000136",
@@ -57,17 +57,17 @@
    "cnpj": "18180813000176",
    "nome": "MKJ ASSESSORIA CONTABIL SOCIEDADE SIMPLES LTDA",
    "grupo": "assessoria",
-   "pago": 5921323.88,
-   "empenhado": 6792949.41,
-   "empenhos": 69,
-   "nCidades": 20,
-   "nOrgaos": 21
+   "pago": 6244923.97,
+   "empenhado": 7181349.47,
+   "empenhos": 72,
+   "nCidades": 21,
+   "nOrgaos": 22
   },
   {
    "cnpj": "15427958000130",
    "nome": "A & T PUBLICIDADE E ASSESSORIA LTDA",
    "grupo": "assessoria",
-   "pago": 5917457.41,
+   "pago": 6067307.7,
    "empenhado": 7197835.98,
    "empenhos": 108,
    "nCidades": 6,
@@ -94,6 +94,16 @@
    "nOrgaos": 2
   },
   {
+   "cnpj": "10602921000188",
+   "nome": "MI CONSULTORIA E ASSESSORIA LTDA",
+   "grupo": "consultoria",
+   "pago": 2838970.6,
+   "empenhado": 3287894.97,
+   "empenhos": 45,
+   "nCidades": 11,
+   "nOrgaos": 12
+  },
+  {
    "cnpj": "08680859000109",
    "nome": "PLENUS CONSULTORIA E PLANEJAMENTO EIRELI",
    "grupo": "consultoria",
@@ -102,16 +112,6 @@
    "empenhos": 36,
    "nCidades": 13,
    "nOrgaos": 16
-  },
-  {
-   "cnpj": "10602921000188",
-   "nome": "MI CONSULTORIA E ASSESSORIA LTDA",
-   "grupo": "consultoria",
-   "pago": 2531601.99,
-   "empenhado": 2980526.36,
-   "empenhos": 41,
-   "nCidades": 10,
-   "nOrgaos": 10
   },
   {
    "cnpj": "40123993000103",
@@ -137,11 +137,11 @@
    "cnpj": "04117097000178",
    "nome": "AGAESSE ASSESSORIA E PLANEJAMENTO LTDA",
    "grupo": "assessoria",
-   "pago": 2189899.63,
-   "empenhado": 2636935.22,
-   "empenhos": 33,
-   "nCidades": 12,
-   "nOrgaos": 13
+   "pago": 2277004.03,
+   "empenhado": 2724039.62,
+   "empenhos": 34,
+   "nCidades": 13,
+   "nOrgaos": 14
   },
   {
    "cnpj": "48161151000158",
@@ -204,6 +204,16 @@
    "nOrgaos": 6
   },
   {
+   "cnpj": "97408090000196",
+   "nome": "SIMPA ASSESSORIA & PLANEJAMENTO LTDA",
+   "grupo": "assessoria",
+   "pago": 1670950.16,
+   "empenhado": 1918356.05,
+   "empenhos": 16,
+   "nCidades": 8,
+   "nOrgaos": 8
+  },
+  {
    "cnpj": "19320060000110",
    "nome": "NUNES GOLGO & ALVES SOCIEDADE DE ADVOGADOS",
    "grupo": "advocacia",
@@ -232,16 +242,6 @@
    "empenhos": 22,
    "nCidades": 12,
    "nOrgaos": 12
-  },
-  {
-   "cnpj": "97408090000196",
-   "nome": "SIMPA ASSESSORIA & PLANEJAMENTO LTDA",
-   "grupo": "assessoria",
-   "pago": 1482264.96,
-   "empenhado": 1744433.45,
-   "empenhos": 13,
-   "nCidades": 7,
-   "nOrgaos": 7
   },
   {
    "cnpj": "08761038000199",
@@ -474,6 +474,26 @@
    "nOrgaos": 3
   },
   {
+   "cnpj": "11403892000198",
+   "nome": "BDS SISTEMAS, INFORMATICA E CONSULTORIA LTDA",
+   "grupo": "consultoria",
+   "pago": 700764.04,
+   "empenhado": 931303.82,
+   "empenhos": 36,
+   "nCidades": 21,
+   "nOrgaos": 22
+  },
+  {
+   "cnpj": "58772397000110",
+   "nome": "KCM ASSESSORIA, CAPACITACOES, TREINAMENTOS, CURSOS",
+   "grupo": "assessoria",
+   "pago": 693590.0,
+   "empenhado": 697760.0,
+   "empenhos": 129,
+   "nCidades": 19,
+   "nOrgaos": 20
+  },
+  {
    "cnpj": "04315888000102",
    "nome": "SINFOR - ASSESSORIA, COMUNICACAO E MARKETING ITURA",
    "grupo": "assessoria",
@@ -482,16 +502,6 @@
    "empenhos": 4,
    "nCidades": 1,
    "nOrgaos": 1
-  },
-  {
-   "cnpj": "11403892000198",
-   "nome": "BDS SISTEMAS, INFORMATICA E CONSULTORIA LTDA",
-   "grupo": "consultoria",
-   "pago": 670164.04,
-   "empenhado": 900703.82,
-   "empenhos": 32,
-   "nCidades": 20,
-   "nOrgaos": 21
   },
   {
    "cnpj": "37627408000106",
@@ -584,6 +594,16 @@
    "nOrgaos": 2
   },
   {
+   "cnpj": "47668567000102",
+   "nome": "ANDERSON MARQUES SOCIEDADE INDIVIDUAL DE ADVOCACIA",
+   "grupo": "advocacia",
+   "pago": 540000.0,
+   "empenhado": 660833.2,
+   "empenhos": 9,
+   "nCidades": 6,
+   "nOrgaos": 6
+  },
+  {
    "cnpj": "19306211000185",
    "nome": "VARGAS SOCIEDADE INDIVIDUAL DE ADVOCACIA",
    "grupo": "advocacia",
@@ -622,26 +642,6 @@
    "empenhos": 5,
    "nCidades": 2,
    "nOrgaos": 2
-  },
-  {
-   "cnpj": "11626937000193",
-   "nome": "EI SOLUCOES INTELIGENTES - CONSULTORIA",
-   "grupo": "consultoria",
-   "pago": 488880.0,
-   "empenhado": 570360.0,
-   "empenhos": 3,
-   "nCidades": 1,
-   "nOrgaos": 1
-  },
-  {
-   "cnpj": "25228130000107",
-   "nome": "M.C.A CONSULTORIA E SERVICOS EIRELI",
-   "grupo": "consultoria",
-   "pago": 486819.82,
-   "empenhado": 2238677.61,
-   "empenhos": 17,
-   "nCidades": 3,
-   "nOrgaos": 3
   }
  ],
  "porGrupo": {
@@ -879,6 +879,16 @@
     "nOrgaos": 2
    },
    {
+    "cnpj": "10602921000188",
+    "nome": "MI CONSULTORIA E ASSESSORIA LTDA",
+    "grupo": "consultoria",
+    "pago": 2838970.6,
+    "empenhado": 3287894.97,
+    "empenhos": 45,
+    "nCidades": 11,
+    "nOrgaos": 12
+   },
+   {
     "cnpj": "08680859000109",
     "nome": "PLENUS CONSULTORIA E PLANEJAMENTO EIRELI",
     "grupo": "consultoria",
@@ -887,16 +897,6 @@
     "empenhos": 36,
     "nCidades": 13,
     "nOrgaos": 16
-   },
-   {
-    "cnpj": "10602921000188",
-    "nome": "MI CONSULTORIA E ASSESSORIA LTDA",
-    "grupo": "consultoria",
-    "pago": 2531601.99,
-    "empenhado": 2980526.36,
-    "empenhos": 41,
-    "nCidades": 10,
-    "nOrgaos": 10
    },
    {
     "cnpj": "40123993000103",
@@ -1012,11 +1012,11 @@
     "cnpj": "11403892000198",
     "nome": "BDS SISTEMAS, INFORMATICA E CONSULTORIA LTDA",
     "grupo": "consultoria",
-    "pago": 670164.04,
-    "empenhado": 900703.82,
-    "empenhos": 32,
-    "nCidades": 20,
-    "nOrgaos": 21
+    "pago": 700764.04,
+    "empenhado": 931303.82,
+    "empenhos": 36,
+    "nCidades": 21,
+    "nOrgaos": 22
    },
    {
     "cnpj": "37627408000106",
@@ -1054,17 +1054,17 @@
     "cnpj": "18180813000176",
     "nome": "MKJ ASSESSORIA CONTABIL SOCIEDADE SIMPLES LTDA",
     "grupo": "assessoria",
-    "pago": 5921323.88,
-    "empenhado": 6792949.41,
-    "empenhos": 69,
-    "nCidades": 20,
-    "nOrgaos": 21
+    "pago": 6244923.97,
+    "empenhado": 7181349.47,
+    "empenhos": 72,
+    "nCidades": 21,
+    "nOrgaos": 22
    },
    {
     "cnpj": "15427958000130",
     "nome": "A & T PUBLICIDADE E ASSESSORIA LTDA",
     "grupo": "assessoria",
-    "pago": 5917457.41,
+    "pago": 6067307.7,
     "empenhado": 7197835.98,
     "empenhos": 108,
     "nCidades": 6,
@@ -1074,11 +1074,11 @@
     "cnpj": "04117097000178",
     "nome": "AGAESSE ASSESSORIA E PLANEJAMENTO LTDA",
     "grupo": "assessoria",
-    "pago": 2189899.63,
-    "empenhado": 2636935.22,
-    "empenhos": 33,
-    "nCidades": 12,
-    "nOrgaos": 13
+    "pago": 2277004.03,
+    "empenhado": 2724039.62,
+    "empenhos": 34,
+    "nCidades": 13,
+    "nOrgaos": 14
    },
    {
     "cnpj": "48161151000158",
@@ -1104,11 +1104,11 @@
     "cnpj": "97408090000196",
     "nome": "SIMPA ASSESSORIA & PLANEJAMENTO LTDA",
     "grupo": "assessoria",
-    "pago": 1482264.96,
-    "empenhado": 1744433.45,
-    "empenhos": 13,
-    "nCidades": 7,
-    "nOrgaos": 7
+    "pago": 1670950.16,
+    "empenhado": 1918356.05,
+    "empenhos": 16,
+    "nCidades": 8,
+    "nOrgaos": 8
    },
    {
     "cnpj": "09307578000160",
@@ -1151,6 +1151,16 @@
     "nOrgaos": 1
    },
    {
+    "cnpj": "58772397000110",
+    "nome": "KCM ASSESSORIA, CAPACITACOES, TREINAMENTOS, CURSOS",
+    "grupo": "assessoria",
+    "pago": 693590.0,
+    "empenhado": 697760.0,
+    "empenhos": 129,
+    "nCidades": 19,
+    "nOrgaos": 20
+   },
+   {
     "cnpj": "04315888000102",
     "nome": "SINFOR - ASSESSORIA, COMUNICACAO E MARKETING ITURA",
     "grupo": "assessoria",
@@ -1159,16 +1169,6 @@
     "empenhos": 4,
     "nCidades": 1,
     "nOrgaos": 1
-   },
-   {
-    "cnpj": "58772397000110",
-    "nome": "KCM ASSESSORIA, CAPACITACOES, TREINAMENTOS, CURSOS",
-    "grupo": "assessoria",
-    "pago": 441090.0,
-    "empenhado": 445260.0,
-    "empenhos": 108,
-    "nCidades": 18,
-    "nOrgaos": 19
    },
    {
     "cnpj": "17784340000153",
@@ -1399,19 +1399,19 @@
   },
   {
    "ente": "camara",
+   "cidade": "Juti",
+   "slug": "juti",
+   "pagoGrupos": 331110.96,
+   "pagoOrgao": 3327082.17,
+   "percentual": 10.0
+  },
+  {
+   "ente": "camara",
    "cidade": "Dois Irmãos do Buriti",
    "slug": "dois-irmaos-do-buriti",
    "pagoGrupos": 418718.0,
    "pagoOrgao": 4289731.66,
    "percentual": 9.8
-  },
-  {
-   "ente": "camara",
-   "cidade": "Chapadão do Sul",
-   "slug": "chapadao-do-sul",
-   "pagoGrupos": 1321639.42,
-   "pagoOrgao": 14323895.97,
-   "percentual": 9.2
   }
  ]
 }

@@ -1,22 +1,22 @@
 {
- "geradoEm": "2026-12-19",
+ "geradoEm": "2026-12-20",
  "ano": 2026,
  "orgaosInterior": {
-  "prefeitura": 76,
-  "camara": 72
+  "prefeitura": 77,
+  "camara": 74
  },
  "criterio": "classificação só pelo CNAE principal da empresa no cadastro da Receita, na ordem da tabela de temas; cada fornecedor entra em no máximo um tema; CNAE secundário não classifica; fornecedor sem CNAE consultado fica não verificado e fora dos temas. Atividade da empresa não prova o objeto comprado.",
  "temas": {
   "combustivel": {
    "rotulo": "Combustível",
    "regra": "CNAE principal 4731 (comércio varejista de combustíveis) ou 4681 (atacadista de combustíveis)",
-   "pago": 83633654.24,
-   "registros": 4089,
+   "pago": 83546636.17,
+   "registros": 4090,
    "cnpjs": 73,
    "porUniverso": {
     "governo": 8353901.89,
     "campo_grande": 1107841.71,
-    "interior": 74171910.64
+    "interior": 74084892.57
    }
   },
   "locacao_veiculos": {
@@ -34,92 +34,92 @@
   "software_tecnologia": {
    "rotulo": "Software e tecnologia",
    "regra": "CNAE principal 62 (tecnologia da informação) ou 63 (serviços de informação)",
-   "pago": 682891701.25,
-   "registros": 4117,
-   "cnpjs": 133,
+   "pago": 686360956.55,
+   "registros": 4208,
+   "cnpjs": 134,
    "porUniverso": {
     "governo": 519123564.96,
     "campo_grande": 21693712.0,
-    "interior": 142074424.29
+    "interior": 145543679.59
    }
   },
   "limpeza_vigilancia": {
    "rotulo": "Limpeza, vigilância e apoio a edifícios",
    "regra": "CNAE principal 80 (vigilância e segurança) ou 81 (serviços para edifícios e paisagismo)",
-   "pago": 205634842.35,
-   "registros": 1455,
+   "pago": 205871622.18,
+   "registros": 1461,
    "cnpjs": 92,
    "porUniverso": {
     "governo": 138250184.6,
     "campo_grande": 1280675.93,
-    "interior": 66103981.82
+    "interior": 66340761.65
    }
   },
   "treinamentos": {
    "rotulo": "Educação e treinamentos",
    "regra": "CNAE principal 85 (educação, incluindo cursos e treinamentos)",
-   "pago": 262330591.51,
-   "registros": 1460,
-   "cnpjs": 149,
+   "pago": 263213311.93,
+   "registros": 1521,
+   "cnpjs": 150,
    "porUniverso": {
     "governo": 201511510.45,
     "campo_grande": 31270614.58,
-    "interior": 29548466.48
+    "interior": 30431186.9
    }
   },
   "alimentacao": {
    "rotulo": "Alimentação",
    "regra": "CNAE principal 56 (alimentação), 471/472 (varejo de alimentos), 463 (atacado de alimentos) ou 10 (indústria de alimentos)",
-   "pago": 362603546.83,
-   "registros": 20134,
-   "cnpjs": 358,
+   "pago": 364130100.09,
+   "registros": 20825,
+   "cnpjs": 366,
    "porUniverso": {
     "governo": 162977964.1,
     "campo_grande": 56198741.34,
-    "interior": 143426841.39
+    "interior": 144953394.65
    }
   },
   "saude_medicamentos": {
    "rotulo": "Saúde e medicamentos",
    "regra": "CNAE principal 86 (saúde), 464 (atacado farmacêutico e de artigos médicos) ou 477 (varejo farmacêutico)",
-   "pago": 1581783173.44,
-   "registros": 6871,
-   "cnpjs": 542,
+   "pago": 1582370618.75,
+   "registros": 7035,
+   "cnpjs": 543,
    "porUniverso": {
     "governo": 576076309.86,
     "campo_grande": 877188865.26,
-    "interior": 128517998.32
+    "interior": 129105443.63
    }
   },
   "obras_construcao": {
    "rotulo": "Obras e construção",
    "regra": "CNAE principal 41, 42 ou 43 (construção)",
-   "pago": 2337636504.84,
-   "registros": 5436,
-   "cnpjs": 467,
+   "pago": 2338822928.56,
+   "registros": 5528,
+   "cnpjs": 471,
    "porUniverso": {
     "governo": 1806508650.29,
     "campo_grande": 135673379.12,
-    "interior": 395454475.43
+    "interior": 396640899.15
    }
   },
   "energia_agua_residuos": {
    "rotulo": "Energia, água e resíduos",
    "regra": "CNAE principal 35 a 39 (energia, água, esgoto e resíduos)",
-   "pago": 765034325.05,
-   "registros": 6811,
-   "cnpjs": 68,
+   "pago": 767155533.25,
+   "registros": 6856,
+   "cnpjs": 69,
    "porUniverso": {
-    "governo": 235704046.37,
+    "governo": 235683617.34,
     "campo_grande": 275156400.64,
-    "interior": 254173878.04
+    "interior": 256315515.27
    }
   },
   "transporte": {
    "rotulo": "Transporte e logística",
    "regra": "CNAE principal 49 a 52 (transporte terrestre, aquaviário, aéreo e armazenagem)",
    "pago": 341223581.12,
-   "registros": 4167,
+   "registros": 4169,
    "cnpjs": 305,
    "porUniverso": {
     "governo": 79483707.53,
@@ -130,56 +130,56 @@
   "publicidade_comunicacao": {
    "rotulo": "Publicidade e comunicação",
    "regra": "CNAE principal 73 (publicidade), 60 (rádio e TV) ou 61 (telecomunicações)",
-   "pago": 351252153.62,
-   "registros": 3184,
+   "pago": 352396732.9,
+   "registros": 3246,
    "cnpjs": 135,
    "porUniverso": {
     "governo": 239061763.45,
     "campo_grande": 38339193.66,
-    "interior": 73851196.51
+    "interior": 74995775.79
    }
   },
   "servicos_administrativos": {
    "rotulo": "Serviços administrativos e profissionais",
    "regra": "CNAE principal 69 a 74, 78 ou 82 (jurídico, consultoria, engenharia, seleção de pessoal e apoio administrativo)",
-   "pago": 1117999384.24,
-   "registros": 9983,
-   "cnpjs": 529,
+   "pago": 1120643947.38,
+   "registros": 10048,
+   "cnpjs": 536,
    "porUniverso": {
-    "governo": 541568656.52,
+    "governo": 541578157.6,
     "campo_grande": 72904706.31,
-    "interior": 503526021.41
+    "interior": 506161083.47
    }
   }
  },
- "totalEmTemas": 8109270282.49,
+ "totalEmTemas": 8122982792.88,
  "cobertura": {
   "governo": {
-   "pagoRecorte": 6440024385.65,
-   "pagoComCnae": 6436782818.52,
-   "pagoEmTema": 4522580810.8,
+   "pagoRecorte": 6440014066.99,
+   "pagoComCnae": 6436772499.86,
+   "pagoEmTema": 4522569882.85,
    "registros": 975,
    "registrosSemCnae": 5,
    "pagoSemCnae": 3241567.13,
    "pctComCnae": 99.9
   },
   "campo_grande": {
-   "pagoRecorte": 5629851649.15,
+   "pagoRecorte": 5629850136.15,
    "pagoComCnae": 5546155453.19,
    "pagoEmTema": 1566135806.54,
    "registros": 16640,
    "registrosSemCnae": 7317,
-   "pagoSemCnae": 83696195.96,
+   "pagoSemCnae": 83694682.96,
    "pctComCnae": 98.5
   },
   "interior": {
-   "pagoRecorte": 8242090322.54,
-   "pagoComCnae": 5004590531.12,
-   "pagoEmTema": 2020553665.15,
-   "registros": 304044,
-   "registrosSemCnae": 178525,
-   "pagoSemCnae": 3237499791.42,
-   "pctComCnae": 60.7
+   "pagoRecorte": 8285448567.06,
+   "pagoComCnae": 5034147133.66,
+   "pagoEmTema": 2034277103.49,
+   "registros": 309559,
+   "registrosSemCnae": 181029,
+   "pagoSemCnae": 3251301433.4,
+   "pctComCnae": 60.8
   }
  },
  "ranking": [
@@ -203,14 +203,14 @@
    "tema": "energia_agua_residuos",
    "cnae": "3514000",
    "cnaeDesc": "Distribuição de energia elétrica",
-   "pago": 252852401.84,
-   "registros": 3680,
+   "pago": 253677757.88,
+   "registros": 3704,
    "porUniverso": {
-    "governo": 86570119.79,
+    "governo": 86549690.76,
     "campo_grande": 55517133.92,
-    "interior": 110765148.13
+    "interior": 111610933.2
    },
-   "nCidades": 58
+   "nCidades": 59
   },
   {
    "cnpj": "17064901000140",
@@ -232,14 +232,14 @@
    "tema": "software_tecnologia",
    "cnae": "6209100",
    "cnaeDesc": "Suporte técnico, manutenção e outros serviços em tecnologia da informação",
-   "pago": 156783876.43,
-   "registros": 2363,
+   "pago": 159028708.27,
+   "registros": 2421,
    "porUniverso": {
     "governo": 65867811.38,
     "campo_grande": 6365857.38,
-    "interior": 84550207.67
+    "interior": 86795039.51
    },
-   "nCidades": 27
+   "nCidades": 28
   },
   {
    "cnpj": "04089570000150",
@@ -409,12 +409,12 @@
    "tema": "servicos_administrativos",
    "cnae": "7490104",
    "cnaeDesc": "Atividades de intermediação e agenciamento de serviços e negócios em geral, exceto imobiliários",
-   "pago": 92486905.21,
-   "registros": 3211,
+   "pago": 92562119.77,
+   "registros": 3216,
    "porUniverso": {
-    "interior": 92486905.21
+    "interior": 92562119.77
    },
-   "nCidades": 27
+   "nCidades": 28
   },
   {
    "cnpj": "00073357000108",
@@ -585,14 +585,14 @@
    "tema": "servicos_administrativos",
    "cnae": "8299702",
    "cnaeDesc": "Emissão de vales-alimentação, vales-transporte e similares",
-   "pago": 54352666.85,
-   "registros": 284,
+   "pago": 54599729.65,
+   "registros": 295,
    "porUniverso": {
     "governo": 39817424.87,
     "campo_grande": 625905.19,
-    "interior": 13909336.79
+    "interior": 14156399.59
    },
-   "nCidades": 12
+   "nCidades": 13
   },
   {
    "cnpj": "76535764000143",
@@ -824,6 +824,20 @@
    "nCidades": 1
   },
   {
+   "cnpj": "03982931000120",
+   "nome": "EMPRESA DE SANEAMENTO DE MATO GROSSO DO SUL S.A.SANESUL",
+   "tema": "energia_agua_residuos",
+   "cnae": "3600601",
+   "cnaeDesc": "Captação, tratamento e distribuição de água",
+   "pago": 30789019.5,
+   "registros": 1283,
+   "porUniverso": {
+    "governo": 7594825.0,
+    "interior": 23194194.5
+   },
+   "nCidades": 50
+  },
+  {
    "cnpj": "42534963000115",
    "nome": "FUNCHAL CONSTRUCAO E SERVICOS LTDA",
    "tema": "servicos_administrativos",
@@ -836,20 +850,6 @@
     "interior": 2903699.02
    },
    "nCidades": 3
-  },
-  {
-   "cnpj": "03982931000120",
-   "nome": "EMPRESA DE SANEAMENTO DE MATO GROSSO DO SUL S.A.SANESUL",
-   "tema": "energia_agua_residuos",
-   "cnae": "3600601",
-   "cnaeDesc": "Captação, tratamento e distribuição de água",
-   "pago": 30541569.63,
-   "registros": 1266,
-   "porUniverso": {
-    "governo": 7594825.0,
-    "interior": 22946744.63
-   },
-   "nCidades": 49
   },
   {
    "cnpj": "00974843000199",
@@ -982,12 +982,12 @@
    "tema": "publicidade_comunicacao",
    "cnae": "7311400",
    "cnaeDesc": "Agências de publicidade",
-   "pago": 25616666.6,
+   "pago": 25766516.89,
    "registros": 133,
    "porUniverso": {
     "governo": 2219048.29,
     "campo_grande": 17480160.9,
-    "interior": 5917457.41
+    "interior": 6067307.7
    },
    "nCidades": 7
   },
@@ -1219,6 +1219,19 @@
    "nCidades": 0
   },
   {
+   "cnpj": "21268622000175",
+   "nome": "R3GED GESTAO DE DOCUMENTOS LTDA",
+   "tema": "software_tecnologia",
+   "cnae": "6202300",
+   "cnaeDesc": "Desenvolvimento e licenciamento de programas de computador customizáveis",
+   "pago": 19647438.82,
+   "registros": 295,
+   "porUniverso": {
+    "interior": 19647438.82
+   },
+   "nCidades": 37
+  },
+  {
    "cnpj": "58836933000101",
    "nome": "ENSIN EMPRESA NACIONAL DE SINALIZACAO E ELETRIFICACAO LTDA",
    "tema": "obras_construcao",
@@ -1256,19 +1269,6 @@
     "governo": 19083131.9
    },
    "nCidades": 0
-  },
-  {
-   "cnpj": "21268622000175",
-   "nome": "R3GED GESTAO DE DOCUMENTOS LTDA",
-   "tema": "software_tecnologia",
-   "cnae": "6202300",
-   "cnaeDesc": "Desenvolvimento e licenciamento de programas de computador customizáveis",
-   "pago": 19081894.06,
-   "registros": 288,
-   "porUniverso": {
-    "interior": 19081894.06
-   },
-   "nCidades": 36
   }
  ],
  "porTema": {
@@ -1292,11 +1292,11 @@
     "tema": "combustivel",
     "cnae": "4681802",
     "cnaeDesc": "Comércio atacadista de combustíveis realizado por transportador retalhista (T.R.R.)",
-    "pago": 6869255.29,
+    "pago": 6752087.17,
     "registros": 99,
     "porUniverso": {
      "campo_grande": 461441.71,
-     "interior": 6407813.58
+     "interior": 6290645.46
     },
     "nCidades": 5
    },
@@ -1358,10 +1358,10 @@
     "tema": "combustivel",
     "cnae": "4731800",
     "cnaeDesc": "Comércio varejista de combustíveis para veículos automotores",
-    "pago": 3776497.06,
+    "pago": 3793059.02,
     "registros": 31,
     "porUniverso": {
-     "interior": 3776497.06
+     "interior": 3793059.02
     },
     "nCidades": 1
    },
@@ -1444,6 +1444,19 @@
     "nCidades": 1
    },
    {
+    "cnpj": "15502263000176",
+    "nome": "SHALOM AUTO POSTO LTDA",
+    "tema": "combustivel",
+    "cnae": "4731800",
+    "cnaeDesc": "Comércio varejista de combustíveis para veículos automotores",
+    "pago": 2229464.89,
+    "registros": 92,
+    "porUniverso": {
+     "interior": 2229464.89
+    },
+    "nCidades": 2
+   },
+   {
     "cnpj": "12069372000153",
     "nome": "AUTO POSTO SANTA ANA LTDA",
     "tema": "combustivel",
@@ -1455,19 +1468,6 @@
      "interior": 2220769.57
     },
     "nCidades": 1
-   },
-   {
-    "cnpj": "15502263000176",
-    "nome": "SHALOM AUTO POSTO LTDA",
-    "tema": "combustivel",
-    "cnae": "4731800",
-    "cnaeDesc": "Comércio varejista de combustíveis para veículos automotores",
-    "pago": 2218017.67,
-    "registros": 92,
-    "porUniverso": {
-     "interior": 2218017.67
-    },
-    "nCidades": 2
    }
   ],
   "locacao_veiculos": [
@@ -1651,14 +1651,14 @@
     "tema": "software_tecnologia",
     "cnae": "6209100",
     "cnaeDesc": "Suporte técnico, manutenção e outros serviços em tecnologia da informação",
-    "pago": 156783876.43,
-    "registros": 2363,
+    "pago": 159028708.27,
+    "registros": 2421,
     "porUniverso": {
      "governo": 65867811.38,
      "campo_grande": 6365857.38,
-     "interior": 84550207.67
+     "interior": 86795039.51
     },
-    "nCidades": 27
+    "nCidades": 28
    },
    {
     "cnpj": "04496152000188",
@@ -1759,12 +1759,12 @@
     "tema": "software_tecnologia",
     "cnae": "6202300",
     "cnaeDesc": "Desenvolvimento e licenciamento de programas de computador customizáveis",
-    "pago": 19081894.06,
-    "registros": 288,
+    "pago": 19647438.82,
+    "registros": 295,
     "porUniverso": {
-     "interior": 19081894.06
+     "interior": 19647438.82
     },
-    "nCidades": 36
+    "nCidades": 37
    },
    {
     "cnpj": "14164094000149",
@@ -2322,13 +2322,13 @@
     "tema": "alimentacao",
     "cnae": "4712100",
     "cnaeDesc": "Comércio varejista de mercadorias em geral, com predominância de produtos alimentícios - minimercados, mercearias e armazéns",
-    "pago": 16576614.23,
-    "registros": 288,
+    "pago": 16614352.85,
+    "registros": 322,
     "porUniverso": {
      "campo_grande": 12863520.32,
-     "interior": 3713093.91
+     "interior": 3750832.53
     },
-    "nCidades": 11
+    "nCidades": 12
    },
    {
     "cnpj": "07361085000506",
@@ -2428,13 +2428,13 @@
     "tema": "alimentacao",
     "cnae": "5611201",
     "cnaeDesc": "Restaurantes e similares",
-    "pago": 4540095.97,
-    "registros": 661,
+    "pago": 4554898.13,
+    "registros": 665,
     "porUniverso": {
      "governo": 3301695.31,
-     "interior": 1238400.66
+     "interior": 1253202.82
     },
-    "nCidades": 5
+    "nCidades": 6
    },
    {
     "cnpj": "56005692000115",
@@ -2867,14 +2867,14 @@
     "tema": "energia_agua_residuos",
     "cnae": "3514000",
     "cnaeDesc": "Distribuição de energia elétrica",
-    "pago": 252852401.84,
-    "registros": 3680,
+    "pago": 253677757.88,
+    "registros": 3704,
     "porUniverso": {
-     "governo": 86570119.79,
+     "governo": 86549690.76,
      "campo_grande": 55517133.92,
-     "interior": 110765148.13
+     "interior": 111610933.2
     },
-    "nCidades": 58
+    "nCidades": 59
    },
    {
     "cnpj": "17064901000140",
@@ -2910,13 +2910,13 @@
     "tema": "energia_agua_residuos",
     "cnae": "3600601",
     "cnaeDesc": "Captação, tratamento e distribuição de água",
-    "pago": 30541569.63,
-    "registros": 1266,
+    "pago": 30789019.5,
+    "registros": 1283,
     "porUniverso": {
      "governo": 7594825.0,
-     "interior": 22946744.63
+     "interior": 23194194.5
     },
-    "nCidades": 49
+    "nCidades": 50
    },
    {
     "cnpj": "05788552000120",
@@ -2977,12 +2977,12 @@
     "tema": "energia_agua_residuos",
     "cnae": "3821100",
     "cnaeDesc": "Tratamento e disposição de resíduos não-perigosos",
-    "pago": 6233436.96,
-    "registros": 30,
+    "pago": 6419500.3,
+    "registros": 32,
     "porUniverso": {
-     "interior": 6233436.96
+     "interior": 6419500.3
     },
-    "nCidades": 9
+    "nCidades": 10
    },
    {
     "cnpj": "24250332000192",
@@ -2991,11 +2991,11 @@
     "cnae": "3811400",
     "cnaeDesc": "Coleta de resíduos não-perigosos",
     "pago": 5838260.42,
-    "registros": 14,
+    "registros": 13,
     "porUniverso": {
      "interior": 5838260.42
     },
-    "nCidades": 2
+    "nCidades": 1
    },
    {
     "cnpj": "07706588000223",
@@ -3332,12 +3332,12 @@
     "tema": "publicidade_comunicacao",
     "cnae": "7311400",
     "cnaeDesc": "Agências de publicidade",
-    "pago": 25616666.6,
+    "pago": 25766516.89,
     "registros": 133,
     "porUniverso": {
      "governo": 2219048.29,
      "campo_grande": 17480160.9,
-     "interior": 5917457.41
+     "interior": 6067307.7
     },
     "nCidades": 7
    },
@@ -3389,13 +3389,13 @@
     "tema": "publicidade_comunicacao",
     "cnae": "7311400",
     "cnaeDesc": "Agências de publicidade",
-    "pago": 10902756.13,
-    "registros": 24,
+    "pago": 11113327.93,
+    "registros": 33,
     "porUniverso": {
      "governo": 6777133.32,
-     "interior": 4125622.81
+     "interior": 4336194.61
     },
-    "nCidades": 6
+    "nCidades": 7
    },
    {
     "cnpj": "06301987000160",
@@ -3472,12 +3472,12 @@
     "tema": "publicidade_comunicacao",
     "cnae": "7311400",
     "cnaeDesc": "Agências de publicidade",
-    "pago": 4123341.78,
-    "registros": 51,
+    "pago": 4770466.78,
+    "registros": 56,
     "porUniverso": {
-     "interior": 4123341.78
+     "interior": 4770466.78
     },
-    "nCidades": 10
+    "nCidades": 11
    }
   ],
   "servicos_administrativos": [
@@ -3501,12 +3501,12 @@
     "tema": "servicos_administrativos",
     "cnae": "7490104",
     "cnaeDesc": "Atividades de intermediação e agenciamento de serviços e negócios em geral, exceto imobiliários",
-    "pago": 92486905.21,
-    "registros": 3211,
+    "pago": 92562119.77,
+    "registros": 3216,
     "porUniverso": {
-     "interior": 92486905.21
+     "interior": 92562119.77
     },
-    "nCidades": 27
+    "nCidades": 28
    },
    {
     "cnpj": "51531120000156",
@@ -3528,14 +3528,14 @@
     "tema": "servicos_administrativos",
     "cnae": "8299702",
     "cnaeDesc": "Emissão de vales-alimentação, vales-transporte e similares",
-    "pago": 54352666.85,
-    "registros": 284,
+    "pago": 54599729.65,
+    "registros": 295,
     "porUniverso": {
      "governo": 39817424.87,
      "campo_grande": 625905.19,
-     "interior": 13909336.79
+     "interior": 14156399.59
     },
-    "nCidades": 12
+    "nCidades": 13
    },
    {
     "cnpj": "03618386000198",
