@@ -1,9 +1,12 @@
 """
 Cofre Aberto MS — ângulos do Instagram (28/11/2026): de 3 a 5 por base, cada um com um número principal próprio.
 
-Regra do dono: nada repetido em 7 dias — nem a mesma base com o mesmo ângulo, nem o mesmo número principal. O rodízio
-escolhe a combinação base + ângulo usada há mais tempo (nunca usada primeiro); sem combinação nova, o horário fica sem
-post (e sem story). Só entram bases com o ICP liberado ("confere"), pela mesma regra de antes (tema_liberado).
+Regra do dono: nada repetido em 7 dias — nem o mesmo tema (mesmo com ângulo diferente), nem nenhum número do post
+(o principal e os da legenda). E a mesma combinação base + ângulo com o mesmo número principal de um post anterior
+não volta nunca: número inalterado é o mesmo post de novo (foi o caso do TJMS com 215 pessoas, repetido em
+19/12/2026, 16 dias depois da primeira vez). O rodízio escolhe a combinação base + ângulo usada há mais tempo
+(nunca usada primeiro); sem combinação nova, o horário fica sem post (e sem story). Só entram bases com o ICP
+liberado ("confere"), pela mesma regra de antes (tema_liberado).
 Cada ângulo devolve o post no formato de gerar_posts_instagram.py (capa, lista, final, legenda) ou None sem dados.
 """
 import re
@@ -408,20 +411,25 @@ def montar(g):
 
 
 def escolher(pautas, hist, agora, liberado, dias=7):
-    """Combinação base + ângulo usada há mais tempo, sem repetir em `dias` dias nem a combinação nem o número principal.
+    """Combinação base + ângulo usada há mais tempo, sem repetir em `dias` dias o tema nem nenhum número do post
+    (principal e legenda), e sem repetir nunca a mesma combinação com o mesmo número principal de um post anterior.
     hist: lista de publicados ({tema, angulo, numero, data}). Posts antigos sem ângulo contam como o 1º ângulo da base.
     Devolve (tema, angulo, post) ou (None, None, motivo)."""
     from datetime import datetime, timedelta
     primeiro = {}
     for t, a, _ in pautas:
         primeiro.setdefault(t, a)
-    ultimo, recentes_comb, recentes_num = {}, set(), []
+    ultimo, recentes_temas, recentes_num, principais = {}, set(), [], {}
     for x in hist:
         k = (x.get("tema"), x.get("angulo") or primeiro.get(x.get("tema")))
         ultimo[k] = max(ultimo.get(k, ""), x.get("data") or "")
+        # número principal de cada combinação já publicada (para nunca repetir o mesmo post com o número inalterado)
+        principal = numeros(x.get("numero"))[:1] or [tuple(n) for n in (x.get("numeros") or [])[:1]]
+        if principal:
+            principais.setdefault(k, []).append(principal[0])
         try:
             if agora - datetime.fromisoformat(str(x.get("data"))[:19]) < timedelta(days=dias):
-                recentes_comb.add(k)
+                recentes_temas.add(x.get("tema"))
                 # todos os números do post (o principal e os da legenda), também dos posts de antes da regra nova
                 recentes_num += numeros(x.get("numero")) + [tuple(n) for n in x.get("numeros") or []]
         except ValueError:
@@ -435,8 +443,8 @@ def escolher(pautas, hist, agora, liberado, dias=7):
     pulados = []
     for i in sorted(range(len(pautas)), key=lambda i: (ultimo.get(pautas[i][:2], ""), pautas[i][0] == ultima_base, ranque[i], i)):
         t, a, fn = pautas[i]
-        if (t, a) in recentes_comb:
-            continue
+        if t in recentes_temas:
+            pulados.append(f"{t} / {a}: tema já publicado nos últimos {dias} dias"); continue
         ok, motivo = liberado(t)
         if not ok:
             pulados.append(f"{t}: {motivo}"); continue
@@ -444,8 +452,12 @@ def escolher(pautas, hist, agora, liberado, dias=7):
         if not p:
             continue
         principal = numeros(p["numero"])[:1]
-        if principal and any(mesmo_numero(principal[0], n) for n in recentes_num):
-            pulados.append(f"{t} / {a}: número principal {p['numero']} já usado nos últimos {dias} dias"); continue
+        if principal and any(mesmo_numero(principal[0], n) for n in principais.get((t, a), [])):
+            pulados.append(f"{t} / {a}: número principal {p['numero']} igual ao de um post anterior (número inalterado não repete)"); continue
+        repetido = [n for n in numeros(p["numero"]) + numeros(p.get("legenda"))
+                    if any(mesmo_numero(n, r) for r in recentes_num)]
+        if repetido:
+            pulados.append(f"{t} / {a}: número {p['numero']} (ou da legenda) já usado nos últimos {dias} dias"); continue
         f = fraco(t, a, p["numero"])
         if f:
             pulados.append(f"{t} / {a}: número fraco hoje — {f}"); continue

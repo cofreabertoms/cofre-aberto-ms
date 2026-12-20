@@ -51,6 +51,12 @@ VERMELHO, LINHA = (229, 72, 77), (40, 45, 60)
 TEMAS = ["shows",  # "precos" desligado a pedido; para voltar, ponha de novo no começo da lista
          "obras", "vereadores", "publicidade", "entidades", "emendas", "supersalarios"]
 TAGS = "#MatoGrossoDoSul #CampoGrande #MS #transparencia #dinheiropublico #fiscalizacao #CofreAbertoMS"
+FECHO = "Salva esse post para conferir depois e compartilha com alguém de MS"  # fecho padrão: última linha de toda legenda (dono, 17/12/2026)
+
+
+def montar_legenda(p):
+    """Legenda completa do post: texto do ângulo, link, fonte, hashtags e o fecho padrão na última linha."""
+    return (p["legenda"] + f"\n\n🔗 Veja tudo no site: cofreabertoms.com.br (link na bio)\nFonte: {p['fonte']}.\n\n{TAGS}\n\n{FECHO}")
 
 
 BASE_ICP = {"precos": None, "shows": "shows", "obras": "obras", "vereadores": "camara", "publicidade": "publicidade",
@@ -460,7 +466,7 @@ def main():
     story(p).save(buf, "JPEG", quality=88, optimize=True, progressive=False)
     nome_story = f"{HOJE.isoformat()}-{p['tema']}-story.jpg"
     (PASTA / nome_story).write_bytes(buf.getvalue())
-    legenda = (p["legenda"] + f"\n\n🔗 Veja tudo no site: cofreabertoms.com.br (link na bio)\nFonte: {p['fonte']}.\n\n{TAGS}")
+    legenda = montar_legenda(p)
     (PASTA / "proximo.json").write_text(json.dumps({"tema": p["tema"], "angulo": p.get("angulo"), "numero": p["numero"], "numeros": p.get("numeros"), "data": HOJE.isoformat(), "imagens": nomes,
                                                     "urls": [f"{SITE}/instagram/{x}" for x in nomes], "legenda": legenda,
                                                     "link": link_instagram("/cofre-aberto-ms.html", p["tema"], f"aba={p['aba']}"),
