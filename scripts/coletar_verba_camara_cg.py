@@ -1239,6 +1239,38 @@ def agregar_servidores_por_cargo(registros, campo_cargo, campo_lot, campo_val, m
             "fonte": "Portal da Transparência da Câmara Municipal de Campo Grande (Fiorilli SCPI, folha de servidores)",
             "lista": lista}
 
+def estrutura_camara(registros, atual, campo_cargo, campo_val, mes, ano):
+    """Funcionários fora dos gabinetes (aprovado pelo dono em 19/12/2026): a folha não
+    separa a lotação, então só entra nome a nome quem está em cargo que não aparece em
+    nenhum gabinete (identificável pelo cargo); cargo misto fica só com o total fora dos
+    gabinetes, pessoa não verificada. Sem CPF nem matrícula."""
+    from collections import Counter
+    gab = Counter(str(x.get("cargo") or "").strip().lower()
+                  for v in atual.get("vereadores") or [] for x in (v.get("gabinete") or {}).get("equipe") or [])
+    ident, cnt = [], Counter()
+    for reg in registros:
+        cargo = str(reg.get(campo_cargo) or "").strip()
+        if _sem_acento(cargo).startswith("VEREADOR"):
+            continue
+        cnt[cargo] += 1
+        if gab.get(cargo.lower(), 0) == 0:
+            ident.append({"nome": str(reg.get("NOME") or "").strip().title(),
+                          "cargo": _cargo_legivel(cargo),
+                          "bruto": round(_valor_fiorilli(reg.get(campo_val)), 2)})
+    ident.sort(key=lambda x: (-x["bruto"], x["nome"]))
+    mistos = sorted(({"cargo": _cargo_legivel(c), "foraGabinetes": n - gab[c.lower()]}
+                     for c, n in cnt.items() if gab.get(c.lower(), 0) and n - gab[c.lower()] > 0),
+                    key=lambda x: (-x["foraGabinetes"], x["cargo"]))
+    n_gab = sum(gab.values())
+    return {"referencia": f"{mes:02d}/{ano}", "folha": len(registros),
+            "vereadores": len(registros) - sum(cnt.values()), "gabinetes": n_gab,
+            "foraGabinetes": sum(cnt.values()) - n_gab,
+            "lotacaoNaoVerificada": (f"a folha {mes:02d}/{ano} traz a mesma lotação genérica para todos os "
+                                     f"{len(registros)} registros; não separa Presidência, diretorias, "
+                                     "secretarias ou comissões"),
+            "identificaveis": ident, "cargosMistos": mistos,
+            "fonte": "Portal da Transparência da Câmara Municipal de Campo Grande (Fiorilli SCPI, folha de servidores)"}
+
 def coletar_pessoal_gabinetes():
     log("Coletando folha de pessoal dos gabinetes — Câmara Municipal de Campo Grande...")
     registros, mes, ano = baixar_folha_servidores()
@@ -1281,6 +1313,7 @@ def coletar_pessoal_gabinetes():
         atual["servidoresNomes"] = {"referencia": f"{mes:02d}/{ano}",
                                     "lista": sorted({(x["nome"], x["cargo"], x["lotacao"]) for x in lst if x["nome"]})}
         atual["servidoresPorCargo"] = agregar_servidores_por_cargo(registros, campo_cargo, campo_lot, campo_val, mes, ano)
+        atual["estruturaCamara"] = estrutura_camara(registros, atual, campo_cargo, campo_val, mes, ano)
         atual["maioresSalarios"] = {"referencia": f"{mes:02d}/{ano}", "servidores": len(lst), "lista": lst[:60],
                                     "campos": {"bruto": campo_val, "descontos": campo_desc, "liquido": campo_liq}}
         json.dump(atual, open(ARQUIVO_CAMARA, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
