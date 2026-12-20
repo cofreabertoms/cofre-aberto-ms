@@ -17,7 +17,7 @@ from pathlib import Path
 P = "/cofre-aberto-ms.html#aba="
 WHATS = "https://wa.me/5567982095384?text=Ol%C3%A1!%20Vim%20pelo%20Cofre%20Aberto%20MS%20e%20gostaria%20de%20saber%20mais."
 GRUPOS = [
-    ("Parlamentares", "#3987e5", [("Senado MS", P + "senadores"), ("Dep. Federais MS", P + "deputados"), ("Dep. Estaduais MS", P + "deputados-estaduais"),
+    ("Parlamentares", "#3987e5", [("Senado MS", P + "senadores"), ("Dep. Federais MS", P + "deputados"), ("Dep. Estaduais MS", P + "deputados-estaduais"), ("Assembleia (ALEMS)", P + "assembleia"),
                                   ("Câmara CG", P + "camara"), ("Câmaras MS", P + "camaras-ms"), ("Vereadores MS", "/vereadores/"), ("Todas as notas MS", "/todas-as-notas-da-cota-ms/")]),
     ("Executivo", "#199e70", [("Governo MS", P + "governo-ms"), ("Governo MS completo", "/governo-ms/"), ("Agências e estatais", "/agencias-e-estatais/"), ("Prefeitura CG", P + "prefeitura"), ("Prefeituras MS", "/prefeitura-municipal/"), ("Primeiro escalão prefeituras", "/primeiro-escalao-prefeituras/"), ("Contratos CG", P + "contratos-cg"), ("Arrecadação", P + "arrecadacao"), ("Contador da arrecadação", "/contador-da-arrecadacao-ms/")]),
     ("Emendas", "#d95926", [("Emendas Parlamentares", P + "emendas"), ("Emendas Municípios", P + "pg-municipios"), ("Emendas vereadores CG", "/emendas-vereadores-campo-grande/"), ("Emendas vereadores interior", "/emendas-vereadores-interior/")]),
@@ -26,7 +26,7 @@ GRUPOS = [
                                  ("Eleições e patrimônio", P + "eleicoes"), ("Evolução", P + "evolucao"), ("Fiscalização do interior", "/fiscalizacao-do-interior-ms/"),
                                  ("Planos de compras", "/planos-de-compras-ms/"), ("Gastos por tema", "/gastos-por-tema-ms/"),
                                  ("Advocacia e consultoria", "/advocacia-e-consultoria-ms/"), ("Ranking das cidades", "/ranking-das-cidades-ms/"),
-                                 ("Receita dos municípios", "/receita-dos-municipios-ms/"), ("Termômetro", "/termometro-da-transparencia/"), ("Diário Oficial CG", "/diario-oficial-campo-grande/"), ("Diário Municípios MS", "/diario-oficial-assomasul/"), ("Diário do Estado MS", "/diario-oficial-estado-ms/")]),
+                                 ("Receita dos municípios", "/receita-dos-municipios-ms/"), ("Termômetro", "/termometro-da-transparencia/"), ("Diário Oficial CG", "/diario-oficial-campo-grande/"), ("Diário Municípios MS", "/diario-oficial-assomasul/"), ("Diário do Estado MS", "/diario-oficial-estado-ms/"), ("Diário da ALEMS", "/diario-oficial-alems/")]),
     ("Brasil", "#2bb3a3", [("Presidência", P + "presidencia"), ("STF", P + "stf"), ("Cartão do presidente", "/cartao-corporativo-presidente/")]),
     ("Publicações", "#e0679f", [("Boletim semanal", P + "pg-boletim"), ("Empresas", P + "pg-empresas"), ("Órgãos", P + "pg-orgaos"), ("Perguntas", "/perguntas/")]),
     ("Sobre o projeto", "#7aa2c8", [("Início", "/"), ("Painel", "/cofre-aberto-ms.html"), ("Sobre", P + "sobre"), ("Metodologia e dados", P + "pg-metodologia"), ("Confiabilidade dos Dados", P + "confiabilidade"),
