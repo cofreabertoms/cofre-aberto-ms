@@ -30,7 +30,14 @@ assert all("Sao Gabriel 40" in b and "google.com/maps/search" in b for _, _, b i
 assert all("LUIZ CARLOS" not in b for _, _, b in conecta)
 os.environ["GOOGLE_MAPS_EMBED_API_KEY"] = "chave-de-teste-sem-valor-real"
 blocos_foto = [bloco_fornecedor(v, n, ctx) for v, n in notas]
-assert sum("maps/embed/v1/streetview" in b for b in blocos_foto) == 2037
+coords = json.loads((ROOT / "dados/fornecedores_coordenadas.json").read_text(encoding="utf-8"))
+esperadas = sum(1 for _, n in notas
+                if (coords.get(re.sub(r"\D", "", n.get("cnpj") or "")) or {}).get("lat"))
+assert esperadas >= 2000, esperadas
+assert sum("maps/embed/v1/streetview" in b for b in blocos_foto) == esperadas
+# Street View incorporado exige lat,lon; endereço em texto devolve 400.
+assert all(re.search(r"streetview\?key=[^&]+&amp;location=-?\d+\.\d+,-?\d+\.\d+", b)
+           for b in blocos_foto if "maps/embed/v1/streetview" in b)
 assert sum("Ver foto da rua no Google Maps" in b for b in blocos_foto) == 2037
 del os.environ["GOOGLE_MAPS_EMBED_API_KEY"]
 print("fornecedor na nota: 2433 blocos, 2037 botões Maps, 347 sem logradouro, 49 não verificados OK")

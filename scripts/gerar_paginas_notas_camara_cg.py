@@ -71,7 +71,12 @@ def contexto_fornecedores(vereadores):
         if len(cnpjs) > 1:
             for cnpj in cnpjs:
                 repetidos[cnpj] = [c for c in cnpjs if c != cnpj]
-    return {"cache": cache, "agg": agg, "repetidos": repetidos}
+    coordenadas = {}
+    try:
+        coordenadas = json.loads((DADOS / "fornecedores_coordenadas.json").read_text(encoding="utf-8"))
+    except Exception:
+        pass
+    return {"cache": cache, "agg": agg, "repetidos": repetidos, "coordenadas": coordenadas}
 
 
 def bloco_fornecedor(v, nota, ctx):
@@ -107,12 +112,15 @@ def bloco_fornecedor(v, nota, ctx):
         # Chave restrita ao domínio, só via ambiente/secret; nunca no código.
         chave = os.environ.get("GOOGLE_MAPS_EMBED_API_KEY", "").strip()
         foto = ""
-        if re.fullmatch(r"[A-Za-z0-9_-]{20,}", chave):
+        coord = (ctx.get("coordenadas") or {}).get(cnpj) or {}
+        # Street View incorporado exige latitude/longitude; endereço em
+        # texto devolve erro 400 e a foto não aparece.
+        if re.fullmatch(r"[A-Za-z0-9_-]{20,}", chave) and coord.get("lat") and coord.get("lon"):
             foto = (f"<iframe title='Foto da rua do endereço cadastrado' loading='lazy' "
                     f"referrerpolicy='strict-origin-when-cross-origin' allowfullscreen "
                     f"style='width:100%;aspect-ratio:16/9;border:0;border-radius:12px' "
                     f"src='https://www.google.com/maps/embed/v1/streetview?key={quote_plus(chave)}"
-                    f"&amp;location={busca}'></iframe>")
+                    f"&amp;location={coord['lat']},{coord['lon']}'></iframe>")
         botao = (foto + f"<p><a class='btn' href='https://www.google.com/maps/search/?api=1&amp;query={busca}' "
                  "target='_blank' rel='noopener'>Ver foto da rua no Google Maps ↗</a></p>"
                  "<p>A foto do Google pode mostrar a rua ou o imóvel vizinho quando o "
