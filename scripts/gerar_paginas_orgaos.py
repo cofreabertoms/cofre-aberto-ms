@@ -140,6 +140,49 @@ def bloco_estrutura_cg():
             + "<p class='aviso' style='margin-top:12px'>Fonte: Portal da Transparência da Câmara Municipal de "
               "Campo Grande (Fiorilli SCPI, folha de servidores).</p>")
 
+def tabela_contratos_cg(cab, linhas):
+    """Tabela de contratos vigentes com rolagem em cima e embaixo sincronizada,
+    mesmo padrão dos diários oficiais (diario_ui.py): barra nativa escondida,
+    barras só aparecem quando a tabela transborda e somem no celular (cartões)."""
+    th = "".join(f"<th{' class=num' if c.startswith('#') else ''}>{e(c.lstrip('#'))}</th>" for c in cab)
+    return ("""<style>
+.contratos-rolagem{display:none;overflow-x:auto;overflow-y:hidden;height:18px}
+.contratos-rolagem>div{height:1px}
+.contratos-tabela-wrap{overflow-x:auto;scrollbar-width:none}
+.contratos-tabela-wrap::-webkit-scrollbar{display:none}
+.contratos-tabela-wrap table{min-width:1020px}
+@media(max-width:640px){
+ .contratos-rolagem{display:none!important}
+ .contratos-tabela-wrap table{min-width:0}
+}
+</style>
+<div class='contratos-rolagem-wrap'>
+<div class='contratos-rolagem contratos-rolagem-topo' aria-hidden='true'><div></div></div>
+"""
+            f"<div class='tabela-wrap contratos-tabela-wrap'><table><thead><tr>{th}</tr></thead>"
+            f"<tbody>{''.join(linhas)}</tbody></table></div>"
+            """<div class='contratos-rolagem contratos-rolagem-baixo' aria-hidden='true'><div></div></div>
+</div>
+<script>
+document.querySelectorAll('.contratos-rolagem-wrap').forEach(function(wrap){
+ var topo=wrap.querySelector('.contratos-rolagem-topo'), meio=wrap.querySelector('.contratos-tabela-wrap'),
+     baixo=wrap.querySelector('.contratos-rolagem-baixo'), tabela=wrap.querySelector('table');
+ function largura(){var precisa=tabela.scrollWidth>meio.clientWidth+1;
+  topo.style.display=precisa?'block':'none'; baixo.style.display=precisa?'block':'none';
+  topo.firstElementChild.style.width=tabela.scrollWidth+'px';
+  baixo.firstElementChild.style.width=tabela.scrollWidth+'px';}
+ var sincronizando=false;
+ [topo,meio,baixo].forEach(function(origem){
+  origem.addEventListener('scroll',function(){
+   if(sincronizando)return; sincronizando=true;
+   [topo,meio,baixo].forEach(function(d){if(d!==origem)d.scrollLeft=origem.scrollLeft;});
+   requestAnimationFrame(function(){sincronizando=false;});});});
+ window.addEventListener('resize',largura);
+ wrap.addEventListener('toggle',largura,true);
+ largura();
+});
+</script>""")
+
 def bloco_contratos_cg():
     """Contratos clicáveis da Câmara CG (16/12/2026): lista do portal Fiorilli,
     vigentes de fato, alertas nossos e termos de aditivo não verificados."""
@@ -206,7 +249,7 @@ def bloco_contratos_cg():
             f"inicial — o portal não separa acréscimo de prorrogação de serviço contínuo, que renova o valor "
             f"do período; {milhar(r.get('dispensaInexigibilidadeVigentes') or 0)} por dispensa ou "
             f"inexigibilidade; {milhar(n_ceis)} com fornecedor em CEIS/CNEP da CGU.</p>"
-            + tabela(["Contrato", "Fornecedor", "Objeto", "Forma", "Vigência (início a vencimento atual)",
+            + tabela_contratos_cg(["Contrato", "Fornecedor", "Objeto", "Forma", "Vigência (início a vencimento atual)",
                       "#Inicial", "#Aditado", "#Total"], lin)
             + fora_html
             + "<p class='aviso' style='margin-top:12px'>Fonte: Portal da Transparência da Câmara Municipal "

@@ -123,5 +123,14 @@ for _nome in ("Fábio Rocha", "Maicon Nogueira", "Papy"):
     ok(any(imagem_da_nota(n) for n in _v["despesas"]), f"{_nome} sem imagem da página oficial")
     _pag = ROOT / _v["despesas"][0]["paginaNota"].strip("/") / "index.html"
     ok(_pag.exists(), f"página da nota de {_nome} não gerada")
+# Contratos vigentes da Câmara CG: rolagem em cima e embaixo sincronizada,
+# padrão dos diários oficiais (barra nativa escondida, só quando transborda).
+_contratos = _gpo.bloco_contratos_cg()
+for _trecho in ("contratos-rolagem-topo", "contratos-rolagem-baixo", "contratos-tabela-wrap",
+                "scrollbar-width:none", "scrollLeft=origem.scrollLeft",
+                "tabela.scrollWidth>meio.clientWidth+1"):
+    ok(_trecho in _contratos, f"contratos vigentes sem '{_trecho}' (rolagem cima/baixo)")
+ok(_contratos.index("contratos-rolagem-topo") < _contratos.index("<table")
+   < _contratos.index("contratos-rolagem-baixo"), "barra de rolagem fora de cima/baixo da tabela de contratos")
 print("FALHAS:", falhas if falhas else "nenhuma")
 sys.exit(1 if falhas else 0)
