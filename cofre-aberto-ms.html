@@ -2729,6 +2729,23 @@ const PADRAO_PREFEITURA = {
 // ===================== BUSCA AUTOMÁTICA NA API (direto do navegador) =====================
 const CAMARA_API = "https://dadosabertos.camara.leg.br/api/v2";
 const SENADO_API = "https://legis.senado.leg.br/dadosabertos";
+// 21/12/2026: a API do Senado às vezes não responde e a aba ficava vazia. Toda chamada tem tempo limite:
+// passado o limite, a requisição é cancelada (não chega resposta tardia) e o painel fica com os dados
+// coletados em dados/senadores_brasil.json.
+const SENADO_TEMPO_LIMITE_MS = 5000;
+async function jsonDoSenado(caminho) {
+  const ctrl = new AbortController();
+  const limite = setTimeout(() => ctrl.abort(), SENADO_TEMPO_LIMITE_MS);
+  try {
+    const resp = await fetch(`${SENADO_API}${caminho}`, { headers: { Accept: "application/json" }, signal: ctrl.signal });
+    if (!resp.ok) return null;
+    return neutralizarTexto(await resp.json());
+  } catch {
+    return null;  // tempo esgotado, erro de rede ou API fora do ar
+  } finally {
+    clearTimeout(limite);
+  }
+}
 // Ano de referência: vira em 1º de fevereiro (mesma regra de scripts/ano_ref.py) —
 // em janeiro ainda chegam as notas de dezembro, então o ano anterior fecha completo.
 const ANO_REFERENCIA = (() => { const d = new Date(); return d.getMonth() >= 1 ? d.getFullYear() : d.getFullYear() - 1; })();
@@ -2742,9 +2759,8 @@ const BIO_SENADOR_CACHE = {};
 async function buscarBioSenador(id) {
   if (BIO_SENADOR_CACHE[id]) return BIO_SENADOR_CACHE[id];
   try {
-    const resp = await fetch(`${SENADO_API}/senador/${id}`, { headers: { Accept: "application/json" } });
-    if (!resp.ok) return null;
-    const data = neutralizarTexto(await resp.json());
+    const data = await jsonDoSenado(`/senador/${id}`);
+    if (!data) return null;
     const p = data?.DetalheParlamentar?.Parlamentar;
     const basicos = p?.DadosBasicosParlamentar;
     if (!basicos) return null;
@@ -2907,19 +2923,22 @@ async function buscarDespesasDeputadoAoVivo(id, ano) {
 }
 
 async function buscarSenadoresAoVivo(siglaUf) {
-  // 1. Buscar lista via API do Senado
+  // 1. Buscar lista via API do Senado (com tempo limite: jsonDoSenado)
   let parlamentares = [];
-  try {
-    const resp = await fetch(`${SENADO_API}/senador/lista/atual`, { headers: { Accept: "application/json" } });
-    if (resp.ok) {
-      const data = neutralizarTexto(await resp.json());
-      parlamentares = data?.ListaParlamentarEmExercicio?.Parlamentares?.Parlamentar || [];
-      if (!Array.isArray(parlamentares)) parlamentares = [parlamentares];
-    }
-  } catch { /* API indisponível — usa fallback local */ }
+  const data = await jsonDoSenado("/senador/lista/atual");
+  if (data) {
+    parlamentares = data?.ListaParlamentarEmExercicio?.Parlamentares?.Parlamentar || [];
+    if (!Array.isArray(parlamentares)) parlamentares = [parlamentares];
+  }
 
-  // 2. Fallback: usar lista local se a API não retornou nada
-  if (parlamentares.length === 0 && typeof DADOS_SENADORES_BRASIL !== "undefined") {
+  // 2. Fallback: usar lista local se a API não retornou nada (tempo esgotado, erro ou lista vazia)
+  if (parlamentares.length === 0) return senadoresDosDadosLocais(siglaUf);
+  return senadoresDaApi(parlamentares, siglaUf);
+}
+
+// Lista montada só com os dados coletados (dados/senadores_brasil.json)
+function senadoresDosDadosLocais(siglaUf) {
+  if (typeof DADOS_SENADORES_BRASIL !== "undefined") {
     const locais = DADOS_SENADORES_BRASIL?.senadores || [];
     const filtrados = siglaUf ? locais.filter(s => s.uf === siglaUf) : locais;
     return filtrados.map(s => ({
@@ -2955,7 +2974,11 @@ async function buscarSenadoresAoVivo(siglaUf) {
     }));
   }
 
-  // 3. API retornou dados — montar resultado com enriquecimento local
+  return [];
+}
+
+// 3. API retornou dados — montar resultado com enriquecimento local
+function senadoresDaApi(parlamentares, siglaUf) {
   const filtrados = parlamentares.filter(p => !siglaUf || p.IdentificacaoParlamentar?.UfParlamentar === siglaUf);
   return filtrados.map(p => {
     const ident = p.IdentificacaoParlamentar;
@@ -8121,10 +8144,20 @@ async function init() {
   const agora = () => ({ ultimaAtualizacao: new Date().toISOString(), anoReferencia: ANO_REFERENCIA });
   const marcarStatus = () => {};
 
+  // Senadores: a lista coletada aparece na hora; a busca ao vivo (com tempo limite) só substitui se der certo
+  // e trouxer pelo menos os mesmos senadores — resposta vazia, menor ou com erro não apaga a lista local.
   senadoresLocaisPromise
-    .then(() => buscarSenadoresAoVivo("MS"))
-    .catch(() => [])
-    .then(senadores => { renderSenadores({ ...agora(), senadores }); if (senadores.length) marcarStatus(); });
+    .catch(() => {})
+    .then(() => {
+      const locais = senadoresDosDadosLocais("MS");
+      if (locais.length) renderSenadores({ ...agora(), senadores: locais });
+      return buscarSenadoresAoVivo("MS")
+        .catch(() => [])
+        .then(vivos => {
+          if (vivos.length && vivos.length >= locais.length) { renderSenadores({ ...agora(), senadores: vivos }); marcarStatus(); }
+          else if (!locais.length) renderSenadores({ ...agora(), senadores: vivos });
+        });
+    });
 
   const renderDeps = deputados => {
     DADOS_DEPUTADOS_FEDERAIS_MS = deputados;
