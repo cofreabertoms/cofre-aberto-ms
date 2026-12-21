@@ -6,7 +6,10 @@ prestação de contas onde ela está discriminada (notas-camara-cg/*.webp).
 Nota sem origem registrada ou com imagem bloqueada (CPF) ganha a página com
 "não verificado" e o motivo, sem inventar documento.
 """
-import json, shutil, sys
+import json, re, shutil, sys
+from collections import defaultdict
+from datetime import date
+from urllib.parse import quote_plus
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -17,7 +20,182 @@ DADOS = ROOT / "dados"
 PORTAL = "http://45.225.6.93:8079/transparencia/"
 
 
-def pagina(v, nota):
+def _digitos(v):
+    return re.sub(r"\D", "", str(v or ""))
+
+
+def _data(v):
+    try:
+        return date.fromisoformat(str(v)[:10])
+    except Exception:
+        return None
+
+
+def contexto_fornecedores(vereadores):
+    """Agrega as notas por CNPJ e lê o cadastro Receita já coletado.
+
+    Nome de sócio nunca entra: só a quantidade. Endereço repetido é o
+    logradouro+número/complemento exato do cadastro, entre fornecedores
+    distintos da verba.
+    """
+    cache = {}
+    try:
+        cache = json.loads((DADOS / "cnpj_cache.json").read_text(encoding="utf-8"))
+    except Exception:
+        pass
+    agg = {}
+    for v in vereadores:
+        for nota in v.get("despesas") or []:
+            cnpj = _digitos(nota.get("cnpj"))
+            if len(cnpj) != 14:
+                continue
+            a = agg.setdefault(cnpj, {"total": 0.0, "notas": 0, "vereadores": set(),
+                                      "primeira": None, "por_vereador": defaultdict(float)})
+            a["total"] += float(nota.get("valor") or 0)
+            a["notas"] += 1
+            a["vereadores"].add(v.get("nome"))
+            a["por_vereador"][v.get("nome")] += float(nota.get("valor") or 0)
+            d = _data(nota.get("data"))
+            if d and (a["primeira"] is None or d < a["primeira"]):
+                a["primeira"] = d
+    por_endereco = defaultdict(list)
+    for cnpj in agg:
+        cad = cache.get(cnpj) or {}
+        endereco = " ".join(str(cad.get("endereco") or "").upper().split())
+        if endereco:
+            chave = (endereco, str(cad.get("bairro") or "").upper(),
+                     _digitos(cad.get("cep")), str(cad.get("municipio") or "").upper())
+            por_endereco[chave].append(cnpj)
+    repetidos = {}
+    for cnpjs in por_endereco.values():
+        if len(cnpjs) > 1:
+            for cnpj in cnpjs:
+                repetidos[cnpj] = [c for c in cnpjs if c != cnpj]
+    return {"cache": cache, "agg": agg, "repetidos": repetidos}
+
+
+def bloco_fornecedor(v, nota, ctx):
+    cnpj = _digitos(nota.get("cnpj"))
+    cad = (ctx or {}).get("cache", {}).get(cnpj) if len(cnpj) == 14 else None
+    if not cad:
+        return ("<h2>Este fornecedor, nesta nota: não verificado</h2>"
+                "<p>O CNPJ desta nota não está legível ou não consta no cadastro consultado, "
+                "então endereço, situação e foto da rua ficam <strong>não verificados</strong>, "
+                "sem inventar empresa.</p>")
+    agg = ctx["agg"].get(cnpj) or {}
+    total = float(agg.get("total") or 0)
+    primeira = agg.get("primeira")
+    abertura = _data(cad.get("abertura"))
+    data_nota = _data(nota.get("data"))
+    data_situacao = _data(cad.get("dataSituacao"))
+    situacao = str(cad.get("situacao") or "não verificada").upper()
+    capital = cad.get("capital")
+    endereco = " ".join(str(cad.get("endereco") or "").split())
+    bairro = str(cad.get("bairro") or "").strip()
+    municipio = str(cad.get("municipio") or "").strip()
+    uf = str(cad.get("uf") or "").strip()
+    cep = _digitos(cad.get("cep"))
+    cep_fmt = f"{cep[:5]}-{cep[5:]}" if len(cep) == 8 else ""
+    linhas = []
+    sinais = []
+
+    if endereco:
+        endereco_txt = ", ".join(x for x in [endereco.title(), bairro.title(),
+                                             f"{municipio.title()}/{uf}" if municipio else uf,
+                                             f"CEP {cep_fmt}" if cep_fmt else ""] if x)
+        busca = quote_plus(", ".join(x for x in [endereco, bairro, municipio, uf, cep_fmt] if x))
+        botao = (f"<p><a class='btn' href='https://www.google.com/maps/search/?api=1&amp;query={busca}' "
+                 "target='_blank' rel='noopener'>Ver foto da rua no Google Maps ↗</a></p>"
+                 "<p>A foto abre no Google Maps e pode mostrar a rua ou o imóvel vizinho quando o "
+                 "número não é preciso. Endereço no cadastro confere; funcionamento no local fica "
+                 "<strong>não verificado</strong> sem alvará, contrato de locação ou conta no CNPJ. "
+                 "Sem placa no local, sozinho, não é sinal de atenção.</p>")
+        linhas.append(("Endereço no cadastro", f"<strong>confere</strong> — {e(endereco_txt)}{botao}"))
+    else:
+        linhas.append(("Endereço no cadastro",
+                       "<strong>não verificado</strong> — o cadastro não traz logradouro "
+                       f"({e(bairro.title() or 'bairro não informado')}, {e(municipio.title())}/{e(uf)}), "
+                       "comum em MEI/empresário individual. Sem endereço completo, não há foto da rua."))
+    if situacao != "ATIVA" and data_situacao and data_nota and data_situacao <= data_nota:
+        dias = (data_nota - data_situacao).days
+        sinais.append(("Situação na data da nota",
+                       f"<strong>sinal de atenção</strong> — {e(situacao)} desde {e(data_br(str(data_situacao)))}, "
+                       f"{dias} dias antes desta nota ({e(data_br(nota.get('data')))}). "
+                       "Explicação inocente: pendência cadastral/declaratória não impede operar nem prestar o serviço, "
+                       "e a nota pode ser de serviço anterior. Documento que confirma ou afasta: comprovante de "
+                       "situação na data, contrato e entrega do serviço."))
+    elif situacao != "ATIVA":
+        linhas.append(("Situação cadastral",
+                       f"{e(situacao)} desde {e(data_br(str(data_situacao)) if data_situacao else 'data não verificada')}; "
+                       "a mudança é posterior a esta nota ou a data exata na nota fica não verificada."))
+    else:
+        linhas.append(("Situação cadastral",
+                       f"<strong>confere</strong> — ATIVA no cadastro consultado em "
+                       f"{e(data_br(cad.get('consultadoEm')))}; situação desde "
+                       f"{e(data_br(str(data_situacao)) if data_situacao else 'não verificada')}."))
+    if abertura and primeira:
+        idade = (primeira - abertura).days
+        txt = (f"aberta em {e(data_br(str(abertura)))}; primeira nota da verba em "
+               f"{e(data_br(str(primeira)))}, {idade} dias depois.")
+        if 0 <= idade <= 90 and total >= 10000:
+            sinais.append(("Idade da empresa", f"<strong>sinal de atenção</strong> — {txt} "
+                           "Explicação inocente: profissional ou empresa formalizada para atender o gabinete. "
+                           "Documento que confirma ou afasta: contrato, entregas e comprovante de abertura."))
+        else:
+            linhas.append(("Idade da empresa", f"<strong>confere</strong> — {txt}"))
+    else:
+        linhas.append(("Idade da empresa", "<strong>não verificado</strong> — abertura ou primeira nota sem data legível."))
+    if capital is not None:
+        txt = (f"capital social de {e(brl(capital))}; esta nota é de {e(brl(nota.get('valor')))} e o total "
+               f"na verba em 2026 é {e(brl(total))} em {agg.get('notas', 0)} nota(s).")
+        if float(capital) <= 1000 and total >= 10000:
+            sinais.append(("Capital × recebido", f"<strong>sinal de atenção</strong> — {txt} "
+                           "Explicação inocente: capital simbólico é comum em MEI e prestador pequeno. "
+                           "Documento que confirma ou afasta: contrato, entregas e estrutura de atendimento."))
+        else:
+            linhas.append(("Capital × recebido", f"<strong>confere</strong> — {txt}"))
+    linhas.append(("Atividade × serviço",
+                   f"CNAE principal: {e(cad.get('cnaeDesc') or 'não verificado')}. "
+                   f"Descrição desta nota: {e(nota.get('descricao') or 'não verificada')}. "
+                   "A comparação fica visível; divergência não é marcada automaticamente."))
+    repetidos = ctx.get("repetidos", {}).get(cnpj) or []
+    if repetidos:
+        outros = []
+        for outro in repetidos:
+            ocad = ctx["cache"].get(outro) or {}
+            oagg = ctx["agg"].get(outro) or {}
+            outros.append(f"{e(limpa_nome(ocad.get('razao')) or 'outro fornecedor')} "
+                          f"({e(brl(oagg.get('total')))} em {oagg.get('notas', 0)} nota(s))")
+        sinais.append(("Endereço repetido",
+                       "<strong>sinal de atenção</strong> — mesmo endereço exato de " + "; ".join(outros) + ". "
+                       "Explicação inocente: coworking, sala compartilhada, mesmo grupo ou contador. "
+                       "Documento que confirma ou afasta: contrato de locação/coworking das empresas."))
+    elif endereco:
+        linhas.append(("Endereço repetido", "<strong>confere</strong> — nenhum outro fornecedor da verba no mesmo endereço exato."))
+    if municipio and municipio.upper() != "CAMPO GRANDE":
+        linhas.append(("Distância × serviço",
+                       f"cadastro em {e(municipio.title())}/{e(uf)}. Serviço digital, pagamento ou telefonia "
+                       "não vira sinal pela distância; serviço presencial fora de Campo Grande fica "
+                       "<strong>não verificado</strong> sem roteiro ou agenda."))
+    else:
+        linhas.append(("Distância × serviço", "<strong>confere</strong> — cadastro em Campo Grande/MS."))
+    vereadores = sorted(x for x in (agg.get("vereadores") or set()) if x)
+    linhas.append(("Concentração",
+                   f"{e(brl(total))} em {agg.get('notas', 0)} nota(s), para {len(vereadores)} vereador(es) em 2026; "
+                   f"neste gabinete, {e(brl((agg.get('por_vereador') or {}).get(v.get('nome'))))}. "
+                   f"Sócios no cadastro: {len(cad.get('socios') or [])} (nome de sócio não publicado)."))
+    todas = sinais + linhas
+    tabela = "".join(f"<tr><th style='text-align:left'>{e(k)}</th><td>{val}</td></tr>" for k, val in todas)
+    return ("<h2>Este fornecedor, nesta nota</h2>"
+            "<p>Conferência específica do cadastro do CNPJ contra esta nota. "
+            "<strong>Sinal de atenção não é conclusão de irregularidade</strong>: cada sinal traz a explicação "
+            "inocente e o documento que confirma ou afasta.</p>"
+            f"<div class='tabela-wrap'><table><tbody>{tabela}</tbody></table></div>"
+            f"<p>Fonte do cadastro: Receita Federal (espelho consultado em {e(data_br(cad.get('consultadoEm')))}). "
+            "Foto da rua: Google Maps, aberta fora do site; nenhuma imagem do Google é copiada ou hospedada aqui.</p>")
+
+
+def pagina(v, nota, ctx=None):
     nome = v["nome"]
     fornecedor = limpa_nome(nota.get("fornecedor")) or "fornecedor não verificado"
     url = nota["paginaNota"]
@@ -74,6 +252,7 @@ def pagina(v, nota):
 <p class="cargo">{e(fornecedor)} · {e(brl(nota.get('valor')))} · {e(data_br(nota.get('data')))}</p>
 <div class='tabela-wrap'><table><tbody>{tabela}</tbody></table></div>
 {bloco_imagem}
+{bloco_fornecedor(v, nota, ctx or {})}
 <h2>Fonte oficial</h2>
 <p>Portal da Transparência da Câmara Municipal de Campo Grande: Outros Documentos →
 Verba Indenizatória - {e(nota.get('ato') or 'Ato 027/028')} → {e(nome)} → PDF.
@@ -88,13 +267,14 @@ oficial está reproduzida acima, sem chave de acesso.</p>
 def main():
     cam = json.loads((DADOS / "camara_municipal.json").read_text(encoding="utf-8"))
     vereadores = anotar_paginas(cam.get("vereadores") or [])
+    ctx = contexto_fornecedores(vereadores)
     validas = set()
     geradas = com_imagem = 0
     for v in vereadores:
         for nota in v.get("despesas") or []:
             destino = ROOT / nota["paginaNota"].strip("/") / "index.html"
             validas.add(destino.parent)
-            geradas += escreve_se_mudou(destino, pagina(v, nota))
+            geradas += escreve_se_mudou(destino, pagina(v, nota, ctx))
             com_imagem += bool(imagem_da_nota(nota))
     removidas = 0
     for pasta_nota in (ROOT / "vereador").glob("*/nota"):
