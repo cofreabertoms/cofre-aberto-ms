@@ -29,6 +29,9 @@ Como funciona, sem rede e sem segredo:
   verificada e planilha CSV sem nome. Fora desses dois arquivos o nome continua protegido.
 - Exceção DIOGRANDE: dados/diogrande.json e a página do Diário Oficial publicam nome+cargo de
   nomeação/exoneração do ato oficial (aprovado pelo dono em 17/12/2026), sem CPF/matrícula.
+- Exceção sócios nas notas da Câmara CG: só as páginas /vereador/<slug>/nota/<id>/ publicam nome e
+  qualificação dos proprietários/sócios do fornecedor (aprovado pelo dono em 20/12/2026), sem CPF;
+  fora dessas páginas o nome de sócio continua protegido.
 - Única exceção por arquivo: a aba Supersalários e os dados dela (ABA_SUPERSALARIOS) publicam o nome de todos os
   servidores, sem CPF (aprovado pelo dono em 16/12/2026). Fora dela, o nome de servidor dos supersalários que não é
   magistrado nem membro entra na lista de nomes protegidos (não pode aparecer perto de "servidor"). A mesma pessoa
@@ -63,6 +66,8 @@ DIRIGENTE = {"PRESIDENTE", "DIRETOR PRESIDENTE", "DIRETORA PRESIDENTE", "SECRETA
              "GOVERNADOR", "DEPUTADO", "DEPUTADA", "VEREADOR", "VEREADORA", "SENADOR", "SENADORA"}
 ABA_ALEMS = re.compile(r"^dados/(painel/)?alems_servidores\.json$")
 ABA_DIOGRANDE = re.compile(r"^(dados/diogrande\.json|diario-oficial-campo-grande/index\.html)$")
+# 20/12/2026: nome e qualificação dos sócios só nas páginas de nota da Câmara CG
+NOTA_CAMARA_CG = re.compile(r"^vereador/[^/]+/nota/[^/]+/index\.html$")
 # 19/12/2026: funcionários da Prefeitura CG — exceção só para esta página e estes dados
 ABA_PREFEITURA_CG_FUNCIONARIOS = re.compile(
     r"^(dados/prefeitura_cg_funcionarios\.json|prefeitura-campo-grande/funcionarios/index\.html)$")
@@ -337,6 +342,8 @@ def main():
             continue  # ALEMS: nome+cargo+símbolo+vencimento-base (aprovado pelo dono em 19/12/2026)
         if ABA_DIOGRANDE.match(str(f)):
             continue  # DIOGRANDE: nome+cargo de nomeação/exoneração (aprovado pelo dono em 17/12/2026)
+        if NOTA_CAMARA_CG.match(str(f)):
+            continue  # sócios do fornecedor: nome+qualificação só na página da nota (20/12/2026)
         if ABA_PREFEITURA_CG_FUNCIONARIOS.match(str(f)):
             continue  # funcionários da Prefeitura CG: nome+cargo+secretaria+salário só aqui (19/12/2026)
         if ABA_SUPERSALARIOS.match(str(f)):

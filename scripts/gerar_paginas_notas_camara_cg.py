@@ -6,7 +6,7 @@ prestação de contas onde ela está discriminada (notas-camara-cg/*.webp).
 Nota sem origem registrada ou com imagem bloqueada (CPF) ganha a página com
 "não verificado" e o motivo, sem inventar documento.
 """
-import json, os, re, shutil, sys
+import json, os, re, shutil, sys, unicodedata
 from collections import defaultdict
 from datetime import date
 from urllib.parse import quote_plus
@@ -31,10 +31,57 @@ def _data(v):
         return None
 
 
+# Sobrenome muito comum sozinho (Silva, Santos...) não vira sinal de
+# parentesco: coincidência é a explicação normal. Sinal só com sobrenome
+# incomum igual ao do vereador/gabinete ou dois sobrenomes iguais em
+# sequência (aprovado pelo dono em 20/12/2026, junto do nome dos sócios).
+SOBRENOMES_COMUNS = {
+    "SILVA", "SANTOS", "OLIVEIRA", "SOUZA", "PEREIRA", "COSTA", "RODRIGUES",
+    "ALMEIDA", "NASCIMENTO", "LIMA", "ARAUJO", "FERNANDES", "CARVALHO",
+    "GOMES", "MARTINS", "ROCHA", "RIBEIRO", "ALVES", "MONTEIRO", "MENDES",
+    "BARROS", "FREITAS", "BARBOSA", "PINTO", "CASTRO", "CARDOSO",
+    "TEIXEIRA", "MOREIRA", "CORREIA", "CUNHA", "FERREIRA", "LOPES",
+    "GONCALVES", "VIEIRA", "MIRANDA", "PAULA", "SOARES", "MORAIS",
+    "ANDRADE", "NOGUEIRA",
+}
+_PARTICULAS = {"DE", "DA", "DO", "DAS", "DOS", "E", "FILHO", "FILHA",
+               "NETO", "NETA", "JUNIOR", "SOBRINHO", "SOBRINHA"}
+
+
+def _sobrenomes(nome):
+    """Sobrenomes do nome (sem o primeiro nome nem partículas), normalizados."""
+    t = unicodedata.normalize("NFKD", str(nome or "")).encode("ascii", "ignore").decode().upper()
+    partes = [p for p in re.sub(r"[^A-Z ]", " ", t).split() if p not in _PARTICULAS]
+    return partes[1:] if len(partes) >= 2 else []
+
+
+def _indice_sobrenomes(vereadores):
+    """Por vereador: sobrenomes dele e da equipe nomeada do gabinete."""
+    indice = {}
+    for v in vereadores:
+        ultimo, sequencia = defaultdict(set), defaultdict(set)
+        pessoas = [(v.get("nomeCompleto") or v.get("nome"), "vereador")]
+        equipe = (v.get("gabinete") or {}).get("equipe") or []
+        pessoas += [(p.get("nome"), "gabinete") for p in equipe if p.get("nome")]
+        for nome, papel in pessoas:
+            sob = _sobrenomes(nome)
+            if sob and sob[-1] not in SOBRENOMES_COMUNS:
+                ultimo[sob[-1]].add(papel)
+            if len(sob) >= 2:
+                sequencia[tuple(sob[-2:])].add(papel)
+        indice[v.get("nome")] = {
+            "ultimo": dict(ultimo), "sequencia": dict(sequencia),
+            "gabinete_total": len(equipe),
+            "gabinete_nomeados": sum(1 for p in equipe if p.get("nome")),
+        }
+    return indice
+
+
 def contexto_fornecedores(vereadores):
     """Agrega as notas por CNPJ e lê o cadastro Receita já coletado.
 
-    Nome de sócio nunca entra: só a quantidade. Endereço repetido é o
+    Nome e qualificação dos sócios entram na página da nota (aprovado pelo
+    dono em 20/12/2026), sem CPF. Endereço repetido é o
     logradouro+número/complemento exato do cadastro, entre fornecedores
     distintos da verba.
     """
@@ -76,7 +123,8 @@ def contexto_fornecedores(vereadores):
         coordenadas = json.loads((DADOS / "fornecedores_coordenadas.json").read_text(encoding="utf-8"))
     except Exception:
         pass
-    return {"cache": cache, "agg": agg, "repetidos": repetidos, "coordenadas": coordenadas}
+    return {"cache": cache, "agg": agg, "repetidos": repetidos, "coordenadas": coordenadas,
+            "sobrenomes": _indice_sobrenomes(vereadores)}
 
 
 def bloco_fornecedor(v, nota, ctx):
@@ -85,8 +133,8 @@ def bloco_fornecedor(v, nota, ctx):
     if not cad:
         return ("<h2>Este fornecedor, nesta nota: não verificado</h2>"
                 "<p>O CNPJ desta nota não está legível ou não consta no cadastro consultado, "
-                "então endereço, situação e foto da rua ficam <strong>não verificados</strong>, "
-                "sem inventar empresa.</p>")
+                "então endereço, situação, proprietários/sócios e foto da rua ficam "
+                "<strong>não verificados</strong>, sem inventar empresa.</p>")
     agg = ctx["agg"].get(cnpj) or {}
     total = float(agg.get("total") or 0)
     primeira = agg.get("primeira")
@@ -133,6 +181,61 @@ def bloco_fornecedor(v, nota, ctx):
                        "<strong>não verificado</strong> — o cadastro não traz logradouro "
                        f"({e(bairro.title() or 'bairro não informado')}, {e(municipio.title())}/{e(uf)}), "
                        "comum em MEI/empresário individual. Sem endereço completo, não há foto da rua."))
+    # Proprietários/sócios: nome e qualificação do cadastro, sem CPF
+    # (aprovado pelo dono em 20/12/2026). Empresário individual não traz
+    # quadro no cadastro consultado: fica não verificado, sem tirar nome
+    # da razão social (que pode trazer CPF).
+    socios = [s for s in (cad.get("socios") or []) if isinstance(s, dict) and s.get("nome")]
+    if socios:
+        itens = "; ".join(
+            f"{e(str(s['nome']).title())} — {e(s.get('qualificacao') or 'qualificação não verificada')}"
+            for s in socios)
+        linhas.append(("Proprietários/sócios",
+                       f"<strong>confere</strong> — {itens}. Nome e qualificação do cadastro "
+                       "da Receita, sem CPF."))
+    else:
+        linhas.append(("Proprietários/sócios",
+                       "<strong>não verificado</strong> — o cadastro consultado não traz quadro "
+                       f"societário ({e(cad.get('natureza') or 'natureza não verificada')}), comum em "
+                       "empresário individual/MEI. Sem inventar proprietário a partir da razão social."))
+    # Sobrenome do sócio × vereador/gabinete: sinal de atenção, nunca
+    # afirmação de parentesco. Sobrenome comum sozinho não sinaliza.
+    indice = (ctx.get("sobrenomes") or {}).get(v.get("nome")) or {}
+    achados_sob = []
+    for s in socios:
+        sob = _sobrenomes(s.get("nome"))
+        papeis = set()
+        rotulo = ""
+        if len(sob) >= 2 and tuple(sob[-2:]) in (indice.get("sequencia") or {}):
+            papeis = indice["sequencia"][tuple(sob[-2:])]
+            rotulo = " ".join(sob[-2:]).title()
+        elif sob and sob[-1] in (indice.get("ultimo") or {}):
+            papeis = indice["ultimo"][sob[-1]]
+            rotulo = sob[-1].title()
+        if papeis:
+            onde = " e ".join(sorted("do vereador" if p == "vereador" else "de pessoa do gabinete"
+                                      for p in papeis))
+            achados_sob.append(f"sobrenome {e(rotulo)} igual ao {onde}")
+    if achados_sob:
+        sinais.append(("Sobrenome × vereador/gabinete",
+                       "<strong>sinal de atenção</strong> — " + "; ".join(sorted(set(achados_sob))) +
+                       ". Sobrenome igual <strong>não afirma parentesco</strong>: pode ser coincidência, "
+                       "família sem relação com a contratação ou homônimo de sobrenome incomum. "
+                       "Explicação inocente: contratação pelo serviço, sem vínculo familiar. "
+                       "Documento que confirma ou afasta: declaração de parentesco/vínculo do "
+                       "vereador e do gabinete e o contrato/entrega do serviço."))
+    elif socios:
+        faltam = (indice.get("gabinete_total") or 0) - (indice.get("gabinete_nomeados") or 0)
+        parcial = (f" Conferência parcial: {faltam} pessoa(s) do gabinete sem nome verificado "
+                   "na folha ficam fora do cruzamento." if faltam else "")
+        linhas.append(("Sobrenome × vereador/gabinete",
+                       "<strong>confere</strong> — nenhum sobrenome incomum de sócio igual ao do "
+                       "vereador ou da equipe nomeada do gabinete, nem dois sobrenomes iguais em "
+                       "sequência. Sobrenome comum sozinho (Silva, Santos...) não sinaliza." + parcial))
+    else:
+        linhas.append(("Sobrenome × vereador/gabinete",
+                       "<strong>não verificado</strong> — sem quadro societário no cadastro, não há "
+                       "sobrenome de sócio para cruzar com o vereador e o gabinete."))
     if situacao != "ATIVA" and data_situacao and data_nota and data_situacao <= data_nota:
         dias = (data_nota - data_situacao).days
         sinais.append(("Situação na data da nota",
@@ -199,8 +302,7 @@ def bloco_fornecedor(v, nota, ctx):
     vereadores = sorted(x for x in (agg.get("vereadores") or set()) if x)
     linhas.append(("Concentração",
                    f"{e(brl(total))} em {agg.get('notas', 0)} nota(s), para {len(vereadores)} vereador(es) em 2026; "
-                   f"neste gabinete, {e(brl((agg.get('por_vereador') or {}).get(v.get('nome'))))}. "
-                   f"Sócios no cadastro: {len(cad.get('socios') or [])} (nome de sócio não publicado)."))
+                   f"neste gabinete, {e(brl((agg.get('por_vereador') or {}).get(v.get('nome'))))}."))
     todas = sinais + linhas
     tabela = "".join(f"<tr><th style='text-align:left'>{e(k)}</th><td>{val}</td></tr>" for k, val in todas)
     return ("<h2>Este fornecedor, nesta nota</h2>"
