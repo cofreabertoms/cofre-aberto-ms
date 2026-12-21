@@ -1,19 +1,19 @@
 {
   "cidade": "Sonora",
   "ibge": "5007935",
-  "ultimaAtualizacao": "2026-12-18T00:50:32",
+  "ultimaAtualizacao": "2026-12-21T00:48:08",
   "sistema": "Fiorilli SCPI",
-  "fonte": "Portal de transparência da prefeitura (Fiorilli, pmsonora.rcmsuporte.com.br:8079) — Dados Abertos (VersaoJson) — 2026-12-18",
+  "fonte": "Portal de transparência da prefeitura (Fiorilli, pmsonora.rcmsuporte.com.br:8079) — Dados Abertos (VersaoJson) — 2026-12-21",
   "portalOficial": "https://sonora.ms.gov.br/",
   "codigoEntidade": "2",
   "entidadeNosRegistros": [
     "PREFEITURA MUNICIPAL DE SONORA"
   ],
   "despesas": {
-    "totalEmpenhado": 78333896.31,
-    "totalLiquidado": 73259895.11,
-    "totalPago": 70194809.1,
-    "empenhos": 3374,
+    "totalEmpenhado": 78946339.01,
+    "totalLiquidado": 73828018.61,
+    "totalPago": 71892312.91,
+    "empenhos": 3388,
     "empenhadoPorNaturezaMes": {
       "319011": {
         "01": 7389592.78,
@@ -76,7 +76,11 @@
         "07": 46704.65,
         "08": 30000.0,
         "10": 6000.0,
-        "11": 3905.78
+        "11": 3905.78,
+        "12": 4838.1
+      },
+      "335018": {
+        "12": 20000.0
       },
       "335043": {
         "02": 216000.0,
@@ -85,13 +89,16 @@
         "05": 300000.0,
         "09": 27500.0,
         "10": 23500.0,
-        "12": 598086.54
+        "12": 1130694.14
       },
       "335085": {
         "11": 27000.0
       },
       "337170": {
         "01": 75600.0
+      },
+      "339006": {
+        "12": 2.0
       },
       "339014": {
         "01": 54088.6,
@@ -127,7 +134,7 @@
         "09": 1018801.25,
         "10": 161985.61,
         "11": 337296.71,
-        "12": 111792.47
+        "12": 118192.47
       },
       "339031": {
         "01": 1000.0,
@@ -185,7 +192,7 @@
         "09": 957374.17,
         "10": 709768.96,
         "11": -66527.79,
-        "12": -104113.87
+        "12": -55518.87
       },
       "339040": {
         "01": 178452.71,
@@ -306,6 +313,72 @@
     },
     "lista": [
       {
+        "data": "2026-12-14",
+        "empenho": "2997",
+        "natureza": "339039",
+        "fornecedor": "CAIXA DE ASSIST.SERV. DO MS - CASSEMS",
+        "documento": "04.311.093/0001-26",
+        "empenhado": 14104.0,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "VALOR QUE SE EMPENHA REF A DESPESA COM PLANO DE SAUDE"
+      },
+      {
+        "data": "2026-12-10",
+        "empenho": "3001",
+        "natureza": "339006",
+        "fornecedor": "BANCO DO BRASIL S/A",
+        "documento": "***.***.***-**",
+        "empenhado": 1.0,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "1"
+      },
+      {
+        "data": "2026-12-10",
+        "empenho": "3000",
+        "natureza": "339006",
+        "fornecedor": "BANCO DO BRASIL S/A",
+        "documento": "***.***.***-**",
+        "empenhado": 1.0,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "1"
+      },
+      {
+        "data": "2026-12-10",
+        "empenho": "2999",
+        "natureza": "339039",
+        "fornecedor": "E.F. DUARTE LTDA",
+        "documento": "41.929.219/0001-57",
+        "empenhado": 33512.0,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "Pedido gerado a partir do resultado da Licitação: 000071/26 - Ano Mod.: 2026 - Modalidade: DISPENSA - Nº Mod.: 17 - Mod. Formatada: 17 - Contratação de empresa especializada para organização e execuçã"
+      },
+      {
+        "data": "2026-12-10",
+        "empenho": "2998",
+        "natureza": "329121",
+        "fornecedor": "INSTITUTO DE PREVIDENCIA DOS SERVIDORES DE SONORA",
+        "documento": "04.318.288/0001-06",
+        "empenhado": 4838.1,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "PARCELAMENTO PATRONAL SET OUT 2025 - CADPREV"
+      },
+      {
+        "data": "2026-12-10",
+        "empenho": "2996",
+        "natureza": "339039",
+        "fornecedor": "CONFEDERACAO NACIONAL DOS MUNICIPIOS",
+        "documento": "00.703.157/0001-83",
+        "empenhado": 979.0,
+        "liquidado": 979.0,
+        "pago": 0.0,
+        "descricao": "DESPESA - CONFEDERACAO NACIONAL DOS MUNICIPIOS"
+      },
+      {
         "data": "2026-12-10",
         "empenho": "17",
         "natureza": "339039",
@@ -318,13 +391,101 @@
       },
       {
         "data": "2026-12-07",
+        "empenho": "2995",
+        "natureza": "339030",
+        "fornecedor": "COUTINHO COMERCIO DE FOGOS DE ARTIFICIOS E ARTIGOS",
+        "documento": "15.553.597/0001-79",
+        "empenhado": 6400.0,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "Pela necessidade de proporcionar uma celebração especial durante as festividades de REVEILLON, por ocasião da realização do SHOW da virada, promovido pela Prefeitura de Sonora/MS\r\nConforme Lei: 14.133"
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "2994",
+        "natureza": "335043",
+        "fornecedor": "APM (ASSOCIACAO DE PAIS E MESTRES) DO CMEI PRO-INF",
+        "documento": "60.498.116/0001-24",
+        "empenhado": 50000.0,
+        "liquidado": 50000.0,
+        "pago": 50000.0,
+        "descricao": "REPASSE FINANCEIRO - TERMO DE FOMENTO N° 015/2026"
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "2993",
+        "natureza": "335043",
+        "fornecedor": "AAS ASSOCIACAO DOS AUTISTAS DE SONORA",
+        "documento": "41.224.011/0001-32",
+        "empenhado": 30030.44,
+        "liquidado": 30030.44,
+        "pago": 30030.44,
+        "descricao": "REPASSE FINANCEIRO - TERMO DE FOMENTO Nº 022/2026"
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "2992",
+        "natureza": "335043",
+        "fornecedor": "AAS ASSOCIACAO DOS AUTISTAS DE SONORA",
+        "documento": "41.224.011/0001-32",
+        "empenhado": 128546.5,
+        "liquidado": 128546.5,
+        "pago": 128546.5,
+        "descricao": "REPASSE FINANCEIRO - TERMO DE FOMENTO Nº 030/2026"
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "2991",
+        "natureza": "335043",
+        "fornecedor": "ASSOCIACAO DE PAIS E MESTRES DO CENTRO MUNICIPAL D",
+        "documento": "09.459.998/0001-61",
+        "empenhado": 267030.66,
+        "liquidado": 267030.66,
+        "pago": 267030.66,
+        "descricao": "REPASSE FINANCEIRO - TERMO DE FOMENTO N° 26/2026"
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "2990",
+        "natureza": "335043",
+        "fornecedor": "ASSOCIACAO DE DESENVOLVIMENTO COMUNITARI",
+        "documento": "00.682.184/0001-17",
+        "empenhado": 32000.0,
+        "liquidado": 32000.0,
+        "pago": 32000.0,
+        "descricao": "REPASSE DE RECURSOS - TERMO DE FOMENTO N° 029/2026"
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "2989",
+        "natureza": "335043",
+        "fornecedor": "SINDICATO RURAL DE SONORA",
+        "documento": "00.826.864/0001-67",
+        "empenhado": 25000.0,
+        "liquidado": 25000.0,
+        "pago": 25000.0,
+        "descricao": "REPASSE DE RECURSOS - TERMO DE FOMENTO  N ° 028/2026"
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "2988",
+        "natureza": "335018",
+        "fornecedor": "APM DA EE. CMT. MAURICIO COUTINHO DUTRA.",
+        "documento": "01.923.143/0001-38",
+        "empenhado": 20000.0,
+        "liquidado": 20000.0,
+        "pago": 20000.0,
+        "descricao": "REPASSE DE RECURSOS - TERMO DE FOMENTO Nº 027/2026"
+      },
+      {
+        "data": "2026-12-07",
         "empenho": "2987",
         "natureza": "339018",
         "fornecedor": "ASSOCIAÇÃO DOS ACADEMICOS DE SONORA MS",
         "documento": "21.947.764/0001-69",
         "empenhado": 70000.0,
         "liquidado": 70000.0,
-        "pago": 0.0,
+        "pago": 70000.0,
         "descricao": "REPASSE FINANCEIRO - TERMO DE FOMENTO N° 025/2026"
       },
       {
@@ -335,7 +496,7 @@
         "documento": "46.031.975/0001-88",
         "empenhado": 150200.99,
         "liquidado": 150200.99,
-        "pago": 0.0,
+        "pago": 150200.99,
         "descricao": "REPASSE FINANCEIRO - TERMO DE FOMENTO N° 024/2026"
       },
       {
@@ -346,7 +507,7 @@
         "documento": "01.828.601/0001-50",
         "empenhado": 30000.0,
         "liquidado": 30000.0,
-        "pago": 0.0,
+        "pago": 30000.0,
         "descricao": "REPASSE FINANCEIRO - TERMO DE FOMENTO N° 019/2026"
       },
       {
@@ -357,7 +518,7 @@
         "documento": "13.875.114/0001-27",
         "empenhado": 24000.0,
         "liquidado": 24000.0,
-        "pago": 0.0,
+        "pago": 24000.0,
         "descricao": "REPASSE FINANCEIRO - TERMO DE FOMENTO N°20 / 2026"
       },
       {
@@ -456,7 +617,7 @@
         "documento": "41.795.350/0001-79",
         "empenhado": 294230.44,
         "liquidado": 294230.44,
-        "pago": 0.0,
+        "pago": 294230.44,
         "descricao": "REPASSE DE RECURSOS - TERMO DE FOMENTO  Nº023/2026"
       },
       {
@@ -2446,8 +2607,8 @@
         "fornecedor": "T. GRISON - ME",
         "documento": "21.564.170/0001-79",
         "empenhado": 2371.96,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 2371.96,
+        "pago": 2371.96,
         "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000006/25 - Ano Mod.: 2025 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 3 - Mod. Formatada: 3 - Aquisição de produtos alimentícios"
       },
       {
@@ -2468,8 +2629,8 @@
         "fornecedor": "T. GRISON - ME",
         "documento": "21.564.170/0001-79",
         "empenhado": 2023.21,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 2023.21,
+        "pago": 2023.21,
         "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000006/25 - Ano Mod.: 2025 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 3 - Mod. Formatada: 3 - Aquisição de produtos alimentícios"
       },
       {
@@ -2546,7 +2707,7 @@
         "documento": "18.027.644/0001-39",
         "empenhado": 15250.92,
         "liquidado": 15250.92,
-        "pago": 0.0,
+        "pago": 15250.92,
         "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000024/26 - Ano Mod.: 2026 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 13 - Mod. Formatada: 13 - Contratação de empresa, para pre"
       },
       {
@@ -2611,8 +2772,8 @@
         "fornecedor": "T. GRISON",
         "documento": "21.564.170/0001-79",
         "empenhado": 6333.19,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 6333.19,
+        "pago": 6333.19,
         "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000009/26 - Ano Mod.: 2026 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 4 - Mod. Formatada: 4 - AQUISIÇÃO DE PRODUTOS ALIMENTÍCIOS"
       },
       {
@@ -2711,7 +2872,7 @@
         "documento": "50.002.768/0001-72",
         "empenhado": 53504.34,
         "liquidado": 53504.34,
-        "pago": 0.0,
+        "pago": 53504.34,
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000117/25 - Ano Mod.: 2025 - Modalidade: INEXIGIBILIDADE Chamamento Público - Nº Mod.: 14 - Mod. Formatada: 14 - CREDENCIAMENTO PARA PRESTAÇÃO DE SERV"
       },
       {
@@ -3183,8 +3344,8 @@
         "fornecedor": "T. GRISON",
         "documento": "21.564.170/0001-79",
         "empenhado": 1899.09,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 1899.09,
+        "pago": 1899.09,
         "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000009/26 - Ano Mod.: 2026 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 4 - Mod. Formatada: 4 - AQUISIÇÃO DE PRODUTOS ALIMENTÍCIOS"
       },
       {
@@ -3755,8 +3916,8 @@
         "fornecedor": "MINIMERCADO DO GALIANO LTDA",
         "documento": "48.121.736/0001-44",
         "empenhado": 804.45,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 804.45,
+        "pago": 804.45,
         "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000012/25 - Ano Mod.: 2025 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 4 - Mod. Formatada: 4 - AQUISIÇÃO PARCELADA DE BEBIDAS  E"
       },
       {
@@ -3777,8 +3938,8 @@
         "fornecedor": "37.139.814 MARIA DA GUIA ALMEIDA JESUS",
         "documento": "37.139.814/0001-11",
         "empenhado": 1105.0,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 1105.0,
+        "pago": 1105.0,
         "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000123/25 - Ano Mod.: 2025 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 58 - Mod. Formatada: 58 - Aquisição de produtos de padaria"
       },
       {
@@ -5351,7 +5512,7 @@
         "documento": "09.179.444/0001-00",
         "empenhado": 30000.0,
         "liquidado": 10148.92,
-        "pago": 6427.01,
+        "pago": 10148.92,
         "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000022/26 - Ano Mod.: 2026 - Modalidade: DISPENSA Carona - Nº Mod.: 3 - Mod. Formatada: 3 - Serviços de gestão de frotas com for"
       },
       {
@@ -8123,7 +8284,7 @@
         "documento": "20.965.477/0001-19",
         "empenhado": 1199.4,
         "liquidado": 599.7,
-        "pago": 0.0,
+        "pago": 599.7,
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000131/25 - Ano Mod.: 2025 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 62 - Mod. Formatada: 62 - Contratação de empresa especializada para prestação de"
       },
       {
@@ -8277,7 +8438,7 @@
         "documento": "09.179.444/0001-00",
         "empenhado": 10000.0,
         "liquidado": 3236.13,
-        "pago": 3072.35,
+        "pago": 3236.13,
         "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000022/26 - Ano Mod.: 2026 - Modalidade: DISPENSA Carona - Nº Mod.: 3 - Mod. Formatada: 3 - Serviços de gestão de frotas com for"
       },
       {
@@ -9795,7 +9956,7 @@
         "documento": "18.027.644/0001-39",
         "empenhado": 4512.0,
         "liquidado": 4512.0,
-        "pago": 0.0,
+        "pago": 4512.0,
         "descricao": "SOLICITAÇÕES: \r00474/26 - Entidade: 2\r00475/26 - Entidade: 2"
       },
       {
@@ -9806,7 +9967,7 @@
         "documento": "18.027.644/0001-39",
         "empenhado": 8460.0,
         "liquidado": 8460.0,
-        "pago": 0.0,
+        "pago": 8460.0,
         "descricao": "SOLICITAÇÕES: \r00474/26 - Entidade: 2\r00475/26 - Entidade: 2"
       },
       {
@@ -12820,7 +12981,7 @@
         "documento": "20.892.343/0001-15",
         "empenhado": 45237.12,
         "liquidado": 33927.84,
-        "pago": 11309.28,
+        "pago": 33927.84,
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000131/24 - Ano Mod.: 2024 - Modalidade: DISPENSA - Nº Mod.: 44 - Mod. Formatada:  - ADESÃO A ATA - LOUSAS INTERATIVAS"
       },
       {
@@ -15911,7 +16072,7 @@
         "documento": "03.979.663/0001-98",
         "empenhado": 62429.41,
         "liquidado": 62429.41,
-        "pago": 0.0,
+        "pago": 62429.41,
         "descricao": "O VALOR QUE SE EMPENHA REFERE-SE AO TERMO DE COMPROMISSO N° 01/2026 - 0009196-04.2011.8.12.0000 - PEDIDO DE PROVIDENCIAS  - PRECATORIO."
       },
       {
@@ -20784,7 +20945,7 @@
         "documento": "10.512.348/0001-11",
         "empenhado": 115859.52,
         "liquidado": 96549.6,
-        "pago": 57929.76,
+        "pago": 96549.6,
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000057/23 - Ano Mod.: 2023 - Modalidade: INEXIGIBILIDADE - Nº Mod.: 9 - Mod. Formatada: 9 - CONSULTORIA FISCO FEDERAL E DEPARTAMENTO PESSOAL PREFEITUR"
       },
       {
@@ -23798,7 +23959,7 @@
         "documento": "40.649.908/0001-45",
         "empenhado": 57625.42,
         "liquidado": 15092.96,
-        "pago": 5092.96,
+        "pago": 15092.96,
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000070/23 - Ano Mod.: 2023 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 15 - Mod. Formatada: 15 - contratação  da empresa para prestação de serviço de t"
       },
       {
@@ -24183,7 +24344,7 @@
         "documento": "09.595.072/0001-01",
         "empenhado": 65164.69,
         "liquidado": 23010.71,
-        "pago": 0.0,
+        "pago": 23010.71,
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000070/23 - Ano Mod.: 2023 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 15 - Mod. Formatada: 15 - contratação  da empresa para prestação de serviço de t"
       },
       {
@@ -26218,7 +26379,7 @@
         "documento": "21.468.144/0001-47",
         "empenhado": 56000.0,
         "liquidado": 40000.0,
-        "pago": 24000.0,
+        "pago": 40000.0,
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000026/26 - Ano Mod.: 2026 - Modalidade: INEXIGIBILIDADE - Nº Mod.: 5 - Mod. Formatada: 5 - Contratação da empresa VAST SOLUCOES EM TECNOLOGIA LTDA, p"
       },
       {
@@ -26746,7 +26907,7 @@
         "documento": "20.965.477/0001-19",
         "empenhado": 7196.4,
         "liquidado": 4797.6,
-        "pago": 2398.8,
+        "pago": 4797.6,
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000131/25 - Ano Mod.: 2025 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 62 - Mod. Formatada: 62 - Contratação de empresa especializada para prestação de"
       },
       {
@@ -26757,7 +26918,7 @@
         "documento": "20.965.477/0001-19",
         "empenhado": 1799.1,
         "liquidado": 1199.4,
-        "pago": 599.7,
+        "pago": 1199.4,
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000131/25 - Ano Mod.: 2025 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 62 - Mod. Formatada: 62 - Contratação de empresa especializada para prestação de"
       },
       {
@@ -26867,7 +27028,7 @@
         "documento": "20.965.477/0001-19",
         "empenhado": 14392.8,
         "liquidado": 11194.4,
-        "pago": 4797.6,
+        "pago": 11194.4,
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000131/25 - Ano Mod.: 2025 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 62 - Mod. Formatada: 62 - Contratação de empresa especializada para prestação de"
       },
       {
@@ -26900,7 +27061,7 @@
         "documento": "20.965.477/0001-19",
         "empenhado": 1799.1,
         "liquidado": 999.5,
-        "pago": 599.7,
+        "pago": 999.5,
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000131/25 - Ano Mod.: 2025 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 62 - Mod. Formatada: 62 - Contratação de empresa especializada para prestação de"
       },
       {
@@ -26911,7 +27072,7 @@
         "documento": "20.965.477/0001-19",
         "empenhado": 1799.1,
         "liquidado": 999.5,
-        "pago": 599.7,
+        "pago": 999.5,
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000131/25 - Ano Mod.: 2025 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 62 - Mod. Formatada: 62 - Contratação de empresa especializada para prestação de"
       },
       {
@@ -27846,7 +28007,7 @@
         "documento": "20.965.477/0001-19",
         "empenhado": 1999.0,
         "liquidado": 999.5,
-        "pago": 599.7,
+        "pago": 999.5,
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000131/25 - Ano Mod.: 2025 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 62 - Mod. Formatada: 62 - Contratação de empresa especializada para prestação de"
       },
       {
@@ -28748,7 +28909,7 @@
         "documento": "30.669.400/0001-55",
         "empenhado": 19164.98,
         "liquidado": 12095.71,
-        "pago": 0.0,
+        "pago": 12095.71,
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000154/23 - Ano Mod.: 2023 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 51 - Mod. Formatada:  - Contratação de empresas para prestação de serviço de tra"
       },
       {
@@ -28781,7 +28942,7 @@
         "documento": "30.669.400/0001-55",
         "empenhado": 15002.06,
         "liquidado": 9482.48,
-        "pago": 0.0,
+        "pago": 9482.48,
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000154/23 - Ano Mod.: 2023 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 51 - Mod. Formatada:  - Contratação de empresas para prestação de serviço de tra"
       },
       {
@@ -28803,7 +28964,7 @@
         "documento": "09.595.072/0001-01",
         "empenhado": 23392.45,
         "liquidado": 9643.87,
-        "pago": 0.0,
+        "pago": 9643.87,
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000070/23 - Ano Mod.: 2023 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 15 - Mod. Formatada: 15 - contratação  da empresa para prestação de serviço de t"
       },
       {
@@ -28869,7 +29030,7 @@
         "documento": "09.595.072/0001-01",
         "empenhado": 26091.7,
         "liquidado": 19323.75,
-        "pago": 0.0,
+        "pago": 19323.75,
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000070/23 - Ano Mod.: 2023 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 15 - Mod. Formatada: 15 - contratação  da empresa para prestação de serviço de t"
       },
       {
@@ -29122,7 +29283,7 @@
         "documento": "37.556.958/0001-73",
         "empenhado": 278348.31,
         "liquidado": 216493.13,
-        "pago": 154637.95,
+        "pago": 216493.13,
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000021/22 - Ano Mod.: 2022 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 13 - Mod. Formatada: 13 - contratação de empresa especializada para licenciament"
       },
       {
@@ -29518,7 +29679,7 @@
         "documento": "09.179.444/0001-00",
         "empenhado": 27000.0,
         "liquidado": 22374.92,
-        "pago": 14219.53,
+        "pago": 22374.92,
         "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000022/26 - Ano Mod.: 2026 - Modalidade: DISPENSA Carona - Nº Mod.: 3 - Mod. Formatada: 3 - Serviços de gestão de frotas com for"
       },
       {
@@ -29529,7 +29690,7 @@
         "documento": "09.179.444/0001-00",
         "empenhado": 263757.0,
         "liquidado": 48604.08,
-        "pago": 32878.75,
+        "pago": 48604.08,
         "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000022/26 - Ano Mod.: 2026 - Modalidade: DISPENSA Carona - Nº Mod.: 3 - Mod. Formatada: 3 - Serviços de gestão de frotas com for"
       },
       {
@@ -29672,7 +29833,7 @@
         "documento": "20.965.477/0001-19",
         "empenhado": 46037.0,
         "liquidado": 14210.9,
-        "pago": 5003.5,
+        "pago": 14210.9,
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000131/25 - Ano Mod.: 2025 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 62 - Mod. Formatada: 62 - Contratação de empresa especializada para prestação de"
       },
       {
@@ -29683,7 +29844,7 @@
         "documento": "15.419.591/0001-03",
         "empenhado": 142020.5,
         "liquidado": 127818.45,
-        "pago": 99414.35,
+        "pago": 127818.45,
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000043/25 - Ano Mod.: 2025 - Modalidade: DISPENSA - Nº Mod.: 9 - Mod. Formatada: 9 - Prestação dos serviços de consultoria, instrutoria e orientação e"
       },
       {
@@ -31982,7 +32143,7 @@
         "documento": "05.443.806/0001-78",
         "empenhado": 330000.0,
         "liquidado": 240000.0,
-        "pago": 180000.0,
+        "pago": 240000.0,
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000009/25 - Ano Mod.: 2025 - Modalidade: INEXIGIBILIDADE - Nº Mod.: 6 - Mod. Formatada: 6 - Contratação de empresa AEG – ASSESSORAMENTO E CONSULTORIA"
       },
       {
@@ -33654,7 +33815,7 @@
         "documento": "29.804.982/0001-56",
         "empenhado": 72758.07,
         "liquidado": 72698.07,
-        "pago": 66070.53,
+        "pago": 72698.07,
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000134/24 - Ano Mod.: 2024 - Modalidade: CONCORRÊNCIA - Nº Mod.: 12 - Mod. Formatada:  - REFORMA PRAÇA SOL NASCENTE"
       },
       {
@@ -35117,7 +35278,7 @@
         "documento": "23.429.785/0001-18",
         "empenhado": 70800.0,
         "liquidado": 59000.0,
-        "pago": 47200.0,
+        "pago": 59000.0,
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000053/25 - Ano Mod.: 2025 - Modalidade: INEXIGIBILIDADE - Nº Mod.: 15 - Mod. Formatada: 15 - Assessoria e Consultoria IMASUL"
       },
       {
@@ -36371,7 +36532,7 @@
         "documento": "27.209.484/0001-30",
         "empenhado": 220000.0,
         "liquidado": 220000.0,
-        "pago": 198000.0,
+        "pago": 220000.0,
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000116/25 - Ano Mod.: 2025 - Modalidade: INEXIGIBILIDADE - Nº Mod.: 23 - Mod. Formatada: 00023 - Assessoramento e a Consultoria Jurídica ao Município"
       },
       {
@@ -37251,7 +37412,7 @@
         "documento": "45.581.324/0001-07",
         "empenhado": 200000.0,
         "liquidado": 159204.1,
-        "pago": 141082.84,
+        "pago": 159204.1,
         "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000101/22 - Ano Mod.: 2022 - Modalidade: ADESÃO A ATA Carona - Nº Mod.: 1 - Mod. Formatada: 1 - ADESÃO A ATA COINTA"
       },
       {
@@ -41213,7 +41374,7 @@
     },
     "5": {
       "nome": "FUNDO MUNICIPAL DE SAÚDE DE SONORA",
-      "empenhos": 2804,
+      "empenhos": 2814,
       "empenhadoPorNaturezaMes": {
         "319011": {
           "01": 7097293.86,
@@ -41227,7 +41388,7 @@
           "09": 150000.0,
           "10": 2402321.83,
           "11": 1453768.06,
-          "12": 76860.64
+          "12": 187414.22
         },
         "319012": {
           "06": 15262.61
@@ -41271,7 +41432,7 @@
           "09": 65512.64,
           "10": 47087.74,
           "11": 89169.6,
-          "12": 18829.53
+          "12": 27504.35
         },
         "339030": {
           "01": 1067836.65,
@@ -41285,7 +41446,7 @@
           "09": 97451.85,
           "10": 234208.76,
           "11": -63647.82,
-          "12": -9908.08
+          "12": -1077.87
         },
         "339036": {
           "01": 165977.92,
@@ -41306,7 +41467,7 @@
           "09": 568951.43,
           "10": 181784.46,
           "11": -285687.69,
-          "12": -8656.25
+          "12": 1668.77
         },
         "339040": {
           "01": 183740.63,
@@ -41362,7 +41523,7 @@
           "09": 2717.94,
           "10": 233.88,
           "11": 465.67,
-          "12": 50.0
+          "12": 219.56
         },
         "449039": {
           "10": 40.0,
@@ -41390,7 +41551,7 @@
     },
     "7": {
       "nome": "FUNDO MUNIC. DE ASSIST. SOCIAL E CIDADANIA DE SONORA",
-      "empenhos": 813,
+      "empenhos": 815,
       "empenhadoPorNaturezaMes": {
         "319011": {
           "01": 207264.47,
@@ -41401,7 +41562,8 @@
           "08": 7000.0,
           "09": 24305.1,
           "10": 10657.31,
-          "11": -4495.86
+          "11": -4495.86,
+          "12": -263.42
         },
         "319013": {
           "01": 50000.0,
@@ -41430,7 +41592,7 @@
           "09": 4399.26,
           "10": 5993.58,
           "11": 8174.69,
-          "12": 366.15
+          "12": 506.98
         },
         "339030": {
           "01": 111546.62,
@@ -41561,7 +41723,7 @@
     },
     "11": {
       "nome": "FUNDEB DE SONORA",
-      "empenhos": 239,
+      "empenhos": 242,
       "empenhadoPorNaturezaMes": {
         "319011": {
           "01": 17783509.27,
@@ -41580,7 +41742,8 @@
         },
         "319013": {
           "01": 2465000.0,
-          "10": -76000.0
+          "10": -76000.0,
+          "11": -17000.0
         },
         "319094": {
           "02": 20858.8,
@@ -41622,7 +41785,7 @@
           "08": 15300.0,
           "09": 11500.0,
           "10": 75500.0,
-          "11": -24700.0
+          "11": -28976.13
         },
         "339040": {
           "01": 5136.74,
@@ -41636,7 +41799,7 @@
     },
     "15": {
       "nome": "FUNDO MUNICIPAL DE CULTURA DE SONORA-MS",
-      "empenhos": 231,
+      "empenhos": 233,
       "empenhadoPorNaturezaMes": {
         "335030": {
           "05": 216.8
@@ -41685,7 +41848,7 @@
           "12": 44600.0
         },
         "339048": {
-          "12": 70200.0
+          "12": 74600.0
         },
         "449052": {
           "03": 2490.0

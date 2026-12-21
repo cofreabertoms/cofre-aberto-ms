@@ -1,5 +1,5 @@
 {
- "geradoEm": "2026-12-20",
+ "geradoEm": "2026-12-21",
  "ano": 2026,
  "orgaosInterior": {
   "prefeitura": 77,
@@ -11,7 +11,7 @@
    "rotulo": "Combustível",
    "regra": "CNAE principal 4731 (comércio varejista de combustíveis) ou 4681 (atacadista de combustíveis)",
    "pago": 83546636.17,
-   "registros": 4090,
+   "registros": 4087,
    "cnpjs": 73,
    "porUniverso": {
     "governo": 8353901.89,
@@ -34,32 +34,32 @@
   "software_tecnologia": {
    "rotulo": "Software e tecnologia",
    "regra": "CNAE principal 62 (tecnologia da informação) ou 63 (serviços de informação)",
-   "pago": 686360956.55,
-   "registros": 4208,
+   "pago": 686366919.86,
+   "registros": 4205,
    "cnpjs": 134,
    "porUniverso": {
     "governo": 519123564.96,
     "campo_grande": 21693712.0,
-    "interior": 145543679.59
+    "interior": 145549642.9
    }
   },
   "limpeza_vigilancia": {
    "rotulo": "Limpeza, vigilância e apoio a edifícios",
    "regra": "CNAE principal 80 (vigilância e segurança) ou 81 (serviços para edifícios e paisagismo)",
-   "pago": 205871622.18,
+   "pago": 205686816.26,
    "registros": 1461,
    "cnpjs": 92,
    "porUniverso": {
     "governo": 138250184.6,
     "campo_grande": 1280675.93,
-    "interior": 66340761.65
+    "interior": 66155955.73
    }
   },
   "treinamentos": {
    "rotulo": "Educação e treinamentos",
    "regra": "CNAE principal 85 (educação, incluindo cursos e treinamentos)",
    "pago": 263213311.93,
-   "registros": 1521,
+   "registros": 1520,
    "cnpjs": 150,
    "porUniverso": {
     "governo": 201511510.45,
@@ -70,61 +70,61 @@
   "alimentacao": {
    "rotulo": "Alimentação",
    "regra": "CNAE principal 56 (alimentação), 471/472 (varejo de alimentos), 463 (atacado de alimentos) ou 10 (indústria de alimentos)",
-   "pago": 364130100.09,
-   "registros": 20825,
+   "pago": 364121134.09,
+   "registros": 20824,
    "cnpjs": 366,
    "porUniverso": {
     "governo": 162977964.1,
     "campo_grande": 56198741.34,
-    "interior": 144953394.65
+    "interior": 144944428.65
    }
   },
   "saude_medicamentos": {
    "rotulo": "Saúde e medicamentos",
    "regra": "CNAE principal 86 (saúde), 464 (atacado farmacêutico e de artigos médicos) ou 477 (varejo farmacêutico)",
-   "pago": 1582370618.75,
+   "pago": 1582325757.03,
    "registros": 7035,
    "cnpjs": 543,
    "porUniverso": {
     "governo": 576076309.86,
     "campo_grande": 877188865.26,
-    "interior": 129105443.63
+    "interior": 129060581.91
    }
   },
   "obras_construcao": {
    "rotulo": "Obras e construção",
    "regra": "CNAE principal 41, 42 ou 43 (construção)",
-   "pago": 2338822928.56,
-   "registros": 5528,
+   "pago": 2339134303.24,
+   "registros": 5531,
    "cnpjs": 471,
    "porUniverso": {
     "governo": 1806508650.29,
     "campo_grande": 135673379.12,
-    "interior": 396640899.15
+    "interior": 396952273.83
    }
   },
   "energia_agua_residuos": {
    "rotulo": "Energia, água e resíduos",
    "regra": "CNAE principal 35 a 39 (energia, água, esgoto e resíduos)",
-   "pago": 767155533.25,
-   "registros": 6856,
+   "pago": 767146681.69,
+   "registros": 6867,
    "cnpjs": 69,
    "porUniverso": {
     "governo": 235683617.34,
     "campo_grande": 275156400.64,
-    "interior": 256315515.27
+    "interior": 256306663.71
    }
   },
   "transporte": {
    "rotulo": "Transporte e logística",
    "regra": "CNAE principal 49 a 52 (transporte terrestre, aquaviário, aéreo e armazenagem)",
-   "pago": 341223581.12,
-   "registros": 4169,
+   "pago": 341169078.73,
+   "registros": 4152,
    "cnpjs": 305,
    "porUniverso": {
     "governo": 79483707.53,
     "campo_grande": 55234575.06,
-    "interior": 206505298.53
+    "interior": 206450796.14
    }
   },
   "publicidade_comunicacao": {
@@ -142,17 +142,17 @@
   "servicos_administrativos": {
    "rotulo": "Serviços administrativos e profissionais",
    "regra": "CNAE principal 69 a 74, 78 ou 82 (jurídico, consultoria, engenharia, seleção de pessoal e apoio administrativo)",
-   "pago": 1120643947.38,
-   "registros": 10048,
+   "pago": 1120963776.32,
+   "registros": 10045,
    "cnpjs": 536,
    "porUniverso": {
     "governo": 541578157.6,
     "campo_grande": 72904706.31,
-    "interior": 506161083.47
+    "interior": 506480912.41
    }
   }
  },
- "totalEmTemas": 8122982792.88,
+ "totalEmTemas": 8123317972.22,
  "cobertura": {
   "governo": {
    "pagoRecorte": 6440014066.99,
@@ -173,13 +173,13 @@
    "pctComCnae": 98.5
   },
   "interior": {
-   "pagoRecorte": 8285448567.06,
-   "pagoComCnae": 5034147133.66,
-   "pagoEmTema": 2034277103.49,
-   "registros": 309559,
-   "registrosSemCnae": 181029,
-   "pagoSemCnae": 3251301433.4,
-   "pctComCnae": 60.8
+   "pagoRecorte": 8268113988.14,
+   "pagoComCnae": 5018806700.6,
+   "pagoEmTema": 2034612282.83,
+   "registros": 309488,
+   "registrosSemCnae": 181014,
+   "pagoSemCnae": 3249307287.54,
+   "pctComCnae": 60.7
   }
  },
  "ranking": [
@@ -204,7 +204,7 @@
    "cnae": "3514000",
    "cnaeDesc": "Distribuição de energia elétrica",
    "pago": 253677757.88,
-   "registros": 3704,
+   "registros": 3714,
    "porUniverso": {
     "governo": 86549690.76,
     "campo_grande": 55517133.92,
@@ -233,7 +233,7 @@
    "cnae": "6209100",
    "cnaeDesc": "Suporte técnico, manutenção e outros serviços em tecnologia da informação",
    "pago": 159028708.27,
-   "registros": 2421,
+   "registros": 2420,
    "porUniverso": {
     "governo": 65867811.38,
     "campo_grande": 6365857.38,
@@ -585,12 +585,12 @@
    "tema": "servicos_administrativos",
    "cnae": "8299702",
    "cnaeDesc": "Emissão de vales-alimentação, vales-transporte e similares",
-   "pago": 54599729.65,
+   "pago": 54600143.75,
    "registros": 295,
    "porUniverso": {
     "governo": 39817424.87,
     "campo_grande": 625905.19,
-    "interior": 14156399.59
+    "interior": 14156813.69
    },
    "nCidades": 13
   },
@@ -628,7 +628,7 @@
    "cnae": "4211101",
    "cnaeDesc": "Construção de rodovias e ferrovias",
    "pago": 51912708.72,
-   "registros": 126,
+   "registros": 125,
    "porUniverso": {
     "governo": 28147036.27,
     "interior": 23765672.45
@@ -829,11 +829,11 @@
    "tema": "energia_agua_residuos",
    "cnae": "3600601",
    "cnaeDesc": "Captação, tratamento e distribuição de água",
-   "pago": 30789019.5,
+   "pago": 30780167.94,
    "registros": 1283,
    "porUniverso": {
     "governo": 7594825.0,
-    "interior": 23194194.5
+    "interior": 23185342.94
    },
    "nCidades": 50
   },
@@ -844,7 +844,7 @@
    "cnae": "7112000",
    "cnaeDesc": "Serviços de engenharia",
    "pago": 30614500.7,
-   "registros": 33,
+   "registros": 32,
    "porUniverso": {
     "governo": 27710801.68,
     "interior": 2903699.02
@@ -1346,7 +1346,7 @@
     "cnae": "4681801",
     "cnaeDesc": "Comércio atacadista de álcool carburante, biodiesel, gasolina e demais derivados de petróleo, exceto lubrificantes, não realizado por transportador re",
     "pago": 4127500.0,
-    "registros": 26,
+    "registros": 23,
     "porUniverso": {
      "interior": 4127500.0
     },
@@ -1652,7 +1652,7 @@
     "cnae": "6209100",
     "cnaeDesc": "Suporte técnico, manutenção e outros serviços em tecnologia da informação",
     "pago": 159028708.27,
-    "registros": 2421,
+    "registros": 2420,
     "porUniverso": {
      "governo": 65867811.38,
      "campo_grande": 6365857.38,
@@ -1998,10 +1998,10 @@
     "tema": "limpeza_vigilancia",
     "cnae": "8129000",
     "cnaeDesc": "Atividades de limpeza não especificadas anteriormente",
-    "pago": 3283627.1,
-    "registros": 65,
+    "pago": 3098821.18,
+    "registros": 64,
     "porUniverso": {
-     "interior": 3283627.1
+     "interior": 3098821.18
     },
     "nCidades": 1
    },
@@ -2798,7 +2798,7 @@
     "cnae": "4211101",
     "cnaeDesc": "Construção de rodovias e ferrovias",
     "pago": 51912708.72,
-    "registros": 126,
+    "registros": 125,
     "porUniverso": {
      "governo": 28147036.27,
      "interior": 23765672.45
@@ -2868,7 +2868,7 @@
     "cnae": "3514000",
     "cnaeDesc": "Distribuição de energia elétrica",
     "pago": 253677757.88,
-    "registros": 3704,
+    "registros": 3714,
     "porUniverso": {
      "governo": 86549690.76,
      "campo_grande": 55517133.92,
@@ -2910,11 +2910,11 @@
     "tema": "energia_agua_residuos",
     "cnae": "3600601",
     "cnaeDesc": "Captação, tratamento e distribuição de água",
-    "pago": 30789019.5,
+    "pago": 30780167.94,
     "registros": 1283,
     "porUniverso": {
      "governo": 7594825.0,
-     "interior": 23194194.5
+     "interior": 23185342.94
     },
     "nCidades": 50
    },
@@ -2991,11 +2991,11 @@
     "cnae": "3811400",
     "cnaeDesc": "Coleta de resíduos não-perigosos",
     "pago": 5838260.42,
-    "registros": 13,
+    "registros": 14,
     "porUniverso": {
      "interior": 5838260.42
     },
-    "nCidades": 1
+    "nCidades": 2
    },
    {
     "cnpj": "07706588000223",
@@ -3152,7 +3152,7 @@
     "cnae": "4923002",
     "cnaeDesc": "Serviço de transporte de passageiros - locação de automóveis com motorista",
     "pago": 9579207.91,
-    "registros": 88,
+    "registros": 87,
     "porUniverso": {
      "governo": 2671267.8,
      "campo_grande": 23662.88,
@@ -3233,10 +3233,10 @@
     "tema": "transporte",
     "cnae": "4924800",
     "cnaeDesc": "Transporte escolar",
-    "pago": 5711751.49,
-    "registros": 50,
+    "pago": 5700726.85,
+    "registros": 46,
     "porUniverso": {
-     "interior": 5711751.49
+     "interior": 5700726.85
     },
     "nCidades": 1
    },
@@ -3262,7 +3262,7 @@
     "cnae": "4924800",
     "cnaeDesc": "Transporte escolar",
     "pago": 4966022.6,
-    "registros": 53,
+    "registros": 50,
     "porUniverso": {
      "interior": 4966022.6
     },
@@ -3528,12 +3528,12 @@
     "tema": "servicos_administrativos",
     "cnae": "8299702",
     "cnaeDesc": "Emissão de vales-alimentação, vales-transporte e similares",
-    "pago": 54599729.65,
+    "pago": 54600143.75,
     "registros": 295,
     "porUniverso": {
      "governo": 39817424.87,
      "campo_grande": 625905.19,
-     "interior": 14156399.59
+     "interior": 14156813.69
     },
     "nCidades": 13
    },
@@ -3597,7 +3597,7 @@
     "cnae": "7112000",
     "cnaeDesc": "Serviços de engenharia",
     "pago": 30614500.7,
-    "registros": 33,
+    "registros": 32,
     "porUniverso": {
      "governo": 27710801.68,
      "interior": 2903699.02
