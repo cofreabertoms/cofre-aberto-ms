@@ -27,6 +27,18 @@ DADOS = ROOT / "dados"
 CPF_FORMATADO = re.compile(r"\b\d{3}[.\s]\d{3}[.\s]\d{3}[-\s]\d{2}\b")
 CPF_ROTULADO = re.compile(r"(?i)\bCPF\b[^0-9]{0,12}\d[\d.\-\s]{9,16}\d")
 CPF_COLADO = re.compile(r"\b\d{11}\b")  # MEI: CPF colado no nome da empresa
+# CPF mascarado pela fonte ainda expõe dígitos (ex.: ***.123.456-** = os 6 do
+# meio; 123.XXX.XXX-45 = 5): descartado na entrada igual ao completo.
+_MASC = r"(?:\*{2,}|x{2,})"
+CPF_MASCARADO = re.compile(
+    rf"(?i)(?:{_MASC}[.\s]?\d{{3}}[.\s]?\d{{3}}[-\s]?{_MASC}"
+    rf"|\d{{3}}[.\s]?{_MASC}[.\s]?{_MASC}[-\s]?\d{{2}}"
+    rf"|{_MASC}\d{{6}}{_MASC})")
+# matrícula em qualquer grafia do ato: "matrícula: 12", "Matricula n°. 1234",
+# "matrícula nº. 123456789", "matrícula 123/1" — número fora na entrada.
+MATRICULA = re.compile(
+    r"(?i)\bmatr[íi]cula\s*(?:funcional\s*)?(?:n[ºo°.]+\s*)?[:\-]?\s*"
+    r"\d[\d.]*\d(?:\s*[/\-]\s*\d+)?|\bmatr[íi]cula\s*(?:n[ºo°.]+\s*)?[:\-]?\s*\d\b")
 CNPJ = re.compile(r"\b\d{2}\.\d{3}\.\d{3}/\d{4}-\d{2}\b")
 
 
@@ -70,15 +82,44 @@ def norm(s):
 
 
 def descartar_cpf(texto):
-    """Remove CPF na entrada. Devolve (texto limpo, quantos removidos)."""
-    n = len(CPF_FORMATADO.findall(texto)) + len(CPF_ROTULADO.findall(texto)) + len(CPF_COLADO.findall(texto))
+    """Remove CPF (completo ou mascarado) e matrícula na entrada.
+    Devolve (texto limpo, quantos CPF removidos)."""
+    texto = texto or ""
+    n = (len(CPF_MASCARADO.findall(texto)) + len(CPF_FORMATADO.findall(texto))
+         + len(CPF_ROTULADO.findall(texto)) + len(CPF_COLADO.findall(texto)))
+    texto = CPF_MASCARADO.sub("[CPF descartado na coleta]", texto)
     texto = CPF_ROTULADO.sub("CPF [descartado na coleta]", texto)
     texto = CPF_FORMATADO.sub("[CPF descartado na coleta]", texto)
     texto = CPF_COLADO.sub("[CPF descartado na coleta]", texto)
-    # matrícula também é dado pessoal: fora na entrada (ex.: Diário da ALEMS)
-    texto = re.sub(r"(?i)\bmatr[íi]cula\s*(?:n[ºo.]?\s*)?\d[\d.]*",
-                   "matrícula [descartada na coleta]", texto)
+    # matrícula também é dado pessoal: fora na entrada, em qualquer grafia
+    texto = MATRICULA.sub("matrícula [descartada na coleta]", texto)
     return texto, n
+
+
+def limpar_textos(obj):
+    """Aplica o descarte a todo texto de atos já gravados (coleta incremental
+    mantém atos antigos: sem isto, CPF mascarado/matrícula de edição anterior
+    continuaria publicado). Devolve quantos textos mudaram."""
+    mudados = 0
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            if isinstance(v, str):
+                limpo, _ = descartar_cpf(v)
+                if limpo != v:
+                    obj[k] = limpo
+                    mudados += 1
+            else:
+                mudados += limpar_textos(v)
+    elif isinstance(obj, list):
+        for i, v in enumerate(obj):
+            if isinstance(v, str):
+                limpo, _ = descartar_cpf(v)
+                if limpo != v:
+                    obj[i] = limpo
+                    mudados += 1
+            else:
+                mudados += limpar_textos(v)
+    return mudados
 
 
 def paginas_texto(pdf_bytes):
@@ -265,10 +306,13 @@ def gravar(saida_path, fonte, nota, edicoes, atos, gerado_em, max_edicoes=20):
             print(f"🔒 {saida_path.name}: nome protegido ocultado em {n_ocultos} ato(s)")
     except Exception as exc:  # o job commit_e_push repete a ocultação antes de qualquer página
         print(f"⚠️ ocultação de nomes protegidos não rodou no coletor ({type(exc).__name__}): repetida no job de gravação")
+    limpar_textos(atos)  # atos antigos da coleta incremental também limpos
     saida = {"geradoEm": gerado_em, "fonte": fonte, "nota": nota,
              "edicoes": edicoes[:max_edicoes], "atos": atos}
     texto = json.dumps(saida, ensure_ascii=False, indent=1)
     assert not CPF_FORMATADO.search(texto), "CPF formatado na saída — coleta abortada"
+    assert not CPF_MASCARADO.search(texto), "CPF mascarado na saída — coleta abortada"
+    assert not MATRICULA.search(texto), "matrícula na saída — coleta abortada"
     saida_path.write_text(texto, encoding="utf-8")
     return saida
 
