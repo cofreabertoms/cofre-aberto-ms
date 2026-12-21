@@ -110,6 +110,18 @@ def bloco_estrutura_cg():
         return ""
     lin = [f"<tr><td class='f'>{e(x['nome'])}</td><td>{e(x['cargo'])}</td>"
            f"<td class='num'>{brl(x['bruto'])}</td></tr>" for x in ident]
+    if d.get("naoVerificado"):
+        # 21/12/2026: sem a folha do mesmo mês da composição dos gabinetes, a divisão por gabinete e cargo é
+        # "não verificado" — não mostra contagem de gabinete/estrutura nem cargos mistos (nem zero).
+        return (f"<h2 id='funcionarios-estrutura'>Funcionários da estrutura da Câmara</h2><p>Folha de "
+                f"<strong>{e(d.get('referencia') or '')}</strong>: {milhar(d.get('folha') or 0)} registros. "
+                f"<strong>Divisão entre gabinetes e estrutura: não verificado</strong> — {e(d['naoVerificado'])}. "
+                f"{milhar(len(ident))} pessoas estão em cargos que não aparecem em nenhum gabinete e entram nome a nome "
+                "abaixo, sem CPF nem matrícula; quantas pessoas dos cargos que também existem nos gabinetes são da "
+                "estrutura fica <strong>não verificado</strong>.</p>"
+                + tabela(["Nome", "Cargo", "#Salário bruto"], lin)
+                + "<p class='aviso' style='margin-top:12px'>Fonte: Portal da Transparência da Câmara Municipal de "
+                  "Campo Grande (Fiorilli SCPI, folha de servidores).</p>")
     mistos = d.get("cargosMistos") or []
     lin_m = [f"<tr><td class='f'>{e(x['cargo'])}</td><td class='num'>{milhar(x['foraGabinetes'])}</td>"
              "<td>cargo misto — pessoa não verificada</td></tr>" for x in mistos]

@@ -48,8 +48,57 @@ ok(len(eq_leve) == 690 and sum(bool(x.get("nome")) for x in eq_leve) == 524,
    "cópia leve do painel sem os 524 nomes restaurados")
 # Estrutura da Câmara CG (19/12/2026): 71 identificáveis nome a nome, 120 mistos só por cargo.
 est = cam.get("estruturaCamara") or {}
-ok(len(est.get("identificaveis") or []) == 71, "estrutura sem os 71 identificáveis")
-ok(sum(x["foraGabinetes"] for x in est.get("cargosMistos") or []) == 120, "cargos mistos não somam 120")
+# 21/12/2026: no lugar do número fixo 71 (folha 11/2026), cada identificável tem de estar num cargo que não
+# existe em nenhum gabinete da composição, e a lista não pode vir vazia.
+_cargos_gab = {str(x.get("cargo") or "").strip().lower() for v in cam.get("vereadores") or []
+               for x in (v.get("gabinete") or {}).get("equipe") or []}
+ok(len(est.get("identificaveis") or []) > 0, "estrutura sem identificáveis")
+ok(all(str(x.get("cargo") or "").strip().lower() not in _cargos_gab for x in est.get("identificaveis") or []),
+   "identificável em cargo que também existe nos gabinetes")
+# 21/12/2026 (erro nosso): no lugar de um número fixo de um mês (120 era a folha 11/2026), a conta tem de fechar
+# e a divisão por cargo tem de usar o mesmo mês da composição dos gabinetes.
+n_id = len(est.get("identificaveis") or [])
+n_mi = sum(x["foraGabinetes"] for x in est.get("cargosMistos") or [])
+ref_comp = (cam.get("gabinetesFonte") or {}).get("referenciaComposicao") or est.get("referencia")
+ok(est.get("folha") == (est.get("vereadores") or 0) + (est.get("gabinetes") or 0) + (est.get("foraGabinetes") or 0),
+   "estrutura: folha ≠ vereadores + gabinetes + fora dos gabinetes")
+if est.get("naoVerificado"):
+    ok(not est.get("cargosMistos"), "estrutura não verificada não pode mostrar cargos mistos")
+else:
+    ok(n_id + n_mi == est.get("foraGabinetes"),
+       f"estrutura: identificáveis + cargos mistos ({n_id} + {n_mi}) ≠ fora dos gabinetes ({est.get('foraGabinetes')})")
+    ok(est.get("referencia") == ref_comp,
+       f"estrutura da folha {est.get('referencia')} com composição dos gabinetes de {ref_comp} (meses misturados)")
+    ok(all(x["foraGabinetes"] > 0 for x in est.get("cargosMistos") or []), "cargo misto com contagem zero ou negativa")
+fmr = est.get("folhaMaisRecente")
+if fmr:
+    ok(fmr.get("divisaoPorGabinete") == "não verificada" and fmr.get("referencia") in (est.get("lotacaoNaoVerificada") or ""),
+       "folha mais recente sem a divisão marcada como não verificada na nota da página")
+# proteção contra contagem negativa (dados fictícios): cargo com menos gente na folha do que nos gabinetes
+import importlib.util as _iu  # noqa: E402
+_spec = _iu.spec_from_file_location("_cvc", ROOT / "scripts" / "coletar_verba_camara_cg.py")
+_cvc = _iu.module_from_spec(_spec)
+_spec.loader.exec_module(_cvc)
+_atual = {"vereadores": [{"gabinete": {"equipe": [{"cargo": "Assessor X"}, {"cargo": "Assessor X"}]}}]}
+_regs = [{"CARGO": "Assessor X", "NOME": "A", "PROVENTOS": "1,00"}, {"CARGO": "Diretor Y", "NOME": "B", "PROVENTOS": "2,00"}]
+_e = _cvc.estrutura_camara(_regs, _atual, "CARGO", "PROVENTOS", 12, 2026)
+ok(_e.get("naoVerificado") and not _e.get("cargosMistos"), "contagem negativa não vira não verificado")
+_atual["referenciaPessoal"] = "novembro/2026"
+ok(_cvc._ref_composicao_gabinetes(_atual) == "11/2026", "mês da composição dos gabinetes não reconhecido")
+# página do órgão no caso "não verificado" (dados fictícios): âncora mantida, nenhum número de divisão como confirmado
+sys.path.insert(0, str(ROOT / "scripts"))
+import gerar_paginas_orgaos as _gpo  # noqa: E402
+_carregar_orig = _gpo.carregar
+_gpo.carregar = lambda nome: ({"estruturaCamara": {"referencia": "12/2026", "folha": 902, "vereadores": 29, "gabinetes": 690,
+                                                   "foraGabinetes": 183, "naoVerificado": "motivo de teste",
+                                                   "identificaveis": [{"nome": "Fulano Teste", "cargo": "Diretor", "bruto": 1.0}],
+                                                   "cargosMistos": []}} if nome == "camara_municipal.json" else _carregar_orig(nome))
+_html = _gpo.bloco_estrutura_cg()
+_gpo.carregar = _carregar_orig
+ok("id='funcionarios-estrutura'" in _html, "página da estrutura não verificada sem a âncora #funcionarios-estrutura")
+ok("não verificado" in _html and "motivo de teste" in _html, "página da estrutura não verificada sem o aviso e o motivo")
+ok("Outras 0" not in _html and "Cargos mistos fora dos gabinetes" not in _html and "690 nos gabinetes" not in _html
+   and "183 fora" not in _html, "página da estrutura não verificada mostra divisão por cargo como confirmada")
 ok(all(x.get("nome") and x.get("cargo") and "cpf" not in x and "matricula" not in x
        for x in est.get("identificaveis") or []), "identificável sem nome/cargo ou com CPF/matrícula")
 # Página própria de cada nota (20/12/2026): clique na página do vereador e no
