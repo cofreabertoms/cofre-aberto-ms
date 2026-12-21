@@ -17,6 +17,23 @@ texto, n = dc.descartar_cpf("candidato CPF 123.456.789-09 e CPF: 98765432100 e 1
 if n < 2 or "123.456" in texto or "98765432100" in texto:
     falhas.append(f"descartar_cpf falhou: n={n} texto={texto!r}")
 
+# CPF mascarado pela fonte expõe os 6 dígitos do meio: fora na entrada também
+for trecho in ("CPF: ***.123.456-**", "CPF nº xxx.123.456-xx", "CPF 123.XXX.XXX-45",
+               "CPF Nº. 123.xxx.xxx-45"):
+    texto, n = dc.descartar_cpf(trecho + " como fiscal")
+    if n < 1 or re.search(r"\d{3}\.\d{3}|\d{3}\.X", texto, re.I):
+        falhas.append(f"CPF mascarado não descartado: {trecho!r} -> {texto!r}")
+
+# matrícula em qualquer grafia do ato: número fora, palavra fica
+for trecho in ("matrícula: 12", "Matricula n°. 1234", "matrícula nº. 123456789",
+               "matrícula n. 123456789", "matrícula 123/1", "MATRÍCULA: 12345"):
+    texto, _ = dc.descartar_cpf("servidor, " + trecho + ", ocupante do cargo")
+    if re.search(r"\d", texto.split("ocupante")[0].split("servidor,")[1]):
+        falhas.append(f"matrícula não descartada: {trecho!r} -> {texto!r}")
+texto, _ = dc.descartar_cpf("alunos matriculados na rede municipal")
+if "matriculados" not in texto:
+    falhas.append("descartar_cpf mexeu em 'matriculados'")
+
 # filtro: edital de seletivo fora; contrato e nomeação dentro, com nome
 paginas = [
     "EXTRATO DE CONTRATO Nº 01/2026\nCONTRATADA: EMPRESA X LTDA\nCNPJ 12.345.678/0001-90\n"
@@ -67,8 +84,13 @@ for arquivo, slug in [("diogrande.json", "diario-oficial-campo-grande"),
                       ("assomasul.json", "diario-oficial-assomasul"),
                       ("doems.json", "diario-oficial-estado-ms"),
                       ("diario_alems.json", "diario-oficial-alems")]:
-    atos = json.loads((ROOT / "dados" / arquivo).read_text(encoding="utf-8"))["atos"]
+    bruto = (ROOT / "dados" / arquivo).read_text(encoding="utf-8")
+    if dc.CPF_MASCARADO.search(bruto) or dc.MATRICULA.search(bruto):
+        falhas.append(f"{arquivo} com CPF mascarado ou matrícula publicado")
+    atos = json.loads(bruto)["atos"]
     html = (ROOT / slug / "index.html").read_text(encoding="utf-8")
+    if dc.CPF_MASCARADO.search(html) or dc.MATRICULA.search(html):
+        falhas.append(f"{slug} com CPF mascarado ou matrícula publicado")
     c = ui.contagens(atos)
     for rotulo, chave in [("Sinais de atenção", "sinais"), ("Com valor", "com-valor"),
                           ("Pessoal", "pessoal"), ("Todos", "todos")]:

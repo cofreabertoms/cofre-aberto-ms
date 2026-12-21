@@ -24,6 +24,7 @@ import unicodedata
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
+import diarios_comum as dc  # noqa: E402
 from datas_cg import agora_local  # noqa: E402
 
 ROOT = Path(__file__).parent.parent
@@ -85,9 +86,12 @@ def baixar(codigo, sessao=None):
 
 
 def paginas_texto(pdf_bytes):
+    # CPF (completo ou mascarado) e matrícula descartados NA ENTRADA, página
+    # a página, pelo mesmo motor dos outros diários (diarios_comum). A palavra
+    # "matrícula" fica como âncora de leitura do nome; o número sai.
     from pypdf import PdfReader
     rd = PdfReader(io.BytesIO(pdf_bytes))
-    return [(p.extract_text() or "") for p in rd.pages]
+    return [dc.descartar_cpf(p.extract_text() or "")[0] for p in rd.pages]
 
 
 def cabecalho_edicao(paginas):
@@ -400,6 +404,7 @@ def coletar(codigos=None, ultimas=5):
         nums = {e["numero"] for e in edicoes.values()}
         atos = {i: a for i, a in atos.items() if a["edicao"] in nums}
     lista_atos = cruzar(sorted(atos.values(), key=lambda a: (a["data"], a["edicao"], a["pagina"]), reverse=True))
+    dc.limpar_textos(lista_atos)  # atos antigos da coleta incremental também limpos
     saida = {
         "geradoEm": agora_local().strftime("%Y-%m-%dT%H:%M:%S"),
         "fonte": "Diário Oficial de Campo Grande — DIOGRANDE (diogrande.campogrande.ms.gov.br)",
@@ -409,7 +414,11 @@ def coletar(codigos=None, ultimas=5):
         "edicoes": sorted(edicoes.values(), key=lambda e: e["numero"], reverse=True),
         "atos": lista_atos,
     }
-    SAIDA.write_text(json.dumps(saida, ensure_ascii=False, indent=1), encoding="utf-8")
+    texto_saida = json.dumps(saida, ensure_ascii=False, indent=1)
+    assert not dc.CPF_FORMATADO.search(texto_saida), "CPF formatado na saída — coleta abortada"
+    assert not dc.CPF_MASCARADO.search(texto_saida), "CPF mascarado na saída — coleta abortada"
+    assert not dc.MATRICULA.search(texto_saida), "matrícula na saída — coleta abortada"
+    SAIDA.write_text(texto_saida, encoding="utf-8")
     print(f"✅ diogrande.json: {len(saida['edicoes'])} edições, {len(lista_atos)} atos")
     return saida
 
