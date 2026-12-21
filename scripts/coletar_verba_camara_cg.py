@@ -1239,6 +1239,67 @@ def agregar_servidores_por_cargo(registros, campo_cargo, campo_lot, campo_val, m
             "fonte": "Portal da Transparência da Câmara Municipal de Campo Grande (Fiorilli SCPI, folha de servidores)",
             "lista": lista}
 
+def _ref_composicao_gabinetes(atual):
+    """Mês (MM/AAAA) da composição dos gabinetes gravada (21/12/2026)."""
+    r = (atual.get("gabinetesFonte") or {}).get("referenciaComposicao")
+    if r:
+        return r
+    m = re.match(r"\s*([^/\s]+)/(\d{4})", str(atual.get("referenciaPessoal") or ""))
+    if m and m.group(1).lower() in MESES_NOME:
+        return f"{MESES_NOME.index(m.group(1).lower()) + 1:02d}/{m.group(2)}"
+    return None
+
+def _baixar_folha_mes(mes, ano):
+    """Folha de um mês exato (mesma consulta de baixar_folha_servidores), para a estrutura ficar
+    no mesmo mês da composição dos gabinetes (21/12/2026). None se a fonte não entregar."""
+    sessao = requests.Session()
+    sessao.headers.update({"User-Agent": HEADERS_AJAX["User-Agent"]})
+    for param in (f"Ano={ano}&ConectarExercicio={ano}", f"Exercicio={ano}"):
+        url = (f"{BASE_URL}/VersaoJson/Pessoal/?Listagem=Servidores&Empresa={EMPRESA_CAMARA}"
+               f"&{param}&MesFinalPeriodo={mes:02d}")
+        try:
+            r = sessao.get(url, timeout=120)
+            dados = r.json() if r.status_code == 200 else None
+        except Exception as e:
+            log(f"   folha {mes:02d}/{ano} para a estrutura: {e}")
+            continue
+        if isinstance(dados, list) and len(dados) >= 100:
+            return dados
+    return None
+
+def estrutura_da_folha(registros, atual, campo_cargo, campo_val, mes, ano):
+    """21/12/2026 (erro nosso): a estrutura subtraía da folha do mês a composição dos gabinetes de
+    outro mês (folha 12/2026 menos gabinetes de 11/2026), e a conta não fechava. Agora a divisão por
+    gabinete e cargo usa a folha do MESMO mês da composição; a folha mais recente fica registrada,
+    com a divisão por gabinete não verificada até a fonte informar o gabinete."""
+    ref = f"{mes:02d}/{ano}"
+    comp = _ref_composicao_gabinetes(atual)
+    if not comp or comp == ref:
+        return estrutura_camara(registros, atual, campo_cargo, campo_val, mes, ano)
+    motivo = (f"a Câmara publicou a folha {ref} ({len(registros)} registros), mas ela não informa o gabinete "
+              f"de cada servidor; a divisão por gabinete e cargo de {ref} fica não verificada e esta seção "
+              f"segue na folha {comp}, a mesma da composição dos gabinetes")
+    ant = atual.get("estruturaCamara") or {}
+    if ant.get("referencia") == comp and not ant.get("naoVerificado"):
+        est = dict(ant)
+    else:
+        cm, ca = (int(x) for x in comp.split("/"))
+        regs = _baixar_folha_mes(cm, ca)
+        est = estrutura_camara(regs, atual, campo_cargo, campo_val, cm, ca) if regs else None
+        log(f" estrutura da Câmara: folha {comp} {'baixada' if regs else 'NÃO baixada'} para casar com a composição dos gabinetes")
+    if not est:  # sem a folha do mês da composição: não mostra divisão por cargo
+        est = estrutura_camara(registros, atual, campo_cargo, campo_val, mes, ano)
+        est["cargosMistos"] = []
+        est["naoVerificado"] = (f"a Câmara publicou a folha {ref} ({len(registros)} registros), que não informa o "
+                                f"gabinete de cada servidor, e a folha {comp}, da composição dos gabinetes, não pôde "
+                                "ser baixada da fonte nesta coleta; a divisão por gabinete e cargo fica não verificada")
+        return est
+    base = str(est.get("lotacaoNaoVerificada") or "").split("; a Câmara publicou a folha")[0]
+    est["lotacaoNaoVerificada"] = f"{base}; {motivo}"
+    est["folhaMaisRecente"] = {"referencia": ref, "folha": len(registros),
+                               "divisaoPorGabinete": "não verificada", "motivo": motivo}
+    return est
+
 def estrutura_camara(registros, atual, campo_cargo, campo_val, mes, ano):
     """Funcionários fora dos gabinetes (aprovado pelo dono em 19/12/2026): a folha não
     separa a lotação, então só entra nome a nome quem está em cargo que não aparece em
@@ -1262,7 +1323,17 @@ def estrutura_camara(registros, atual, campo_cargo, campo_val, mes, ano):
                      for c, n in cnt.items() if gab.get(c.lower(), 0) and n - gab[c.lower()] > 0),
                     key=lambda x: (-x["foraGabinetes"], x["cargo"]))
     n_gab = sum(gab.values())
-    return {"referencia": f"{mes:02d}/{ano}", "folha": len(registros),
+    # 21/12/2026: cargo com menos gente na folha do que nos gabinetes não é zerado em silêncio
+    cnt_l = Counter()
+    for c, n in cnt.items():
+        cnt_l[c.lower()] += n
+    negativos = sorted(_cargo_legivel(c) for c, g in gab.items() if g and cnt_l.get(c, 0) < g)
+    extra = {}
+    if negativos:
+        mistos = []
+        extra["naoVerificado"] = (f"a folha {mes:02d}/{ano} tem menos servidores do que a composição dos gabinetes "
+                                  f"nos cargos {', '.join(negativos)}; a divisão por cargo fica não verificada")
+    return {**extra, "referencia": f"{mes:02d}/{ano}", "folha": len(registros),
             "vereadores": len(registros) - sum(cnt.values()), "gabinetes": n_gab,
             "foraGabinetes": sum(cnt.values()) - n_gab,
             "lotacaoNaoVerificada": (f"a folha {mes:02d}/{ano} traz a mesma lotação genérica para todos os "
@@ -1313,7 +1384,7 @@ def coletar_pessoal_gabinetes():
         atual["servidoresNomes"] = {"referencia": f"{mes:02d}/{ano}",
                                     "lista": sorted({(x["nome"], x["cargo"], x["lotacao"]) for x in lst if x["nome"]})}
         atual["servidoresPorCargo"] = agregar_servidores_por_cargo(registros, campo_cargo, campo_lot, campo_val, mes, ano)
-        atual["estruturaCamara"] = estrutura_camara(registros, atual, campo_cargo, campo_val, mes, ano)
+        atual["estruturaCamara"] = estrutura_da_folha(registros, atual, campo_cargo, campo_val, mes, ano)
         atual["maioresSalarios"] = {"referencia": f"{mes:02d}/{ano}", "servidores": len(lst), "lista": lst[:60],
                                     "campos": {"bruto": campo_val, "descontos": campo_desc, "liquido": campo_liq}}
         json.dump(atual, open(ARQUIVO_CAMARA, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
