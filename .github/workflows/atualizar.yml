@@ -1093,6 +1093,8 @@ jobs:
         run: python3 scripts/gerar_paginas_parlamentares.py || echo "⚠️ gerar_paginas_parlamentares.py falhou — páginas anteriores mantidas"
 
       - name: Gerar a página própria de cada nota da Câmara CG
+        env:
+          GOOGLE_MAPS_EMBED_API_KEY: ${{ secrets.GOOGLE_MAPS_EMBED_API_KEY }}
         run: python3 scripts/gerar_paginas_notas_camara_cg.py || echo "⚠️ páginas das notas falharam — anteriores mantidas"
 
       - name: Gerar uma página por empresa (+ sitemap)

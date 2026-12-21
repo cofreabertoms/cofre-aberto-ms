@@ -6,7 +6,7 @@ prestação de contas onde ela está discriminada (notas-camara-cg/*.webp).
 Nota sem origem registrada ou com imagem bloqueada (CPF) ganha a página com
 "não verificado" e o motivo, sem inventar documento.
 """
-import json, re, shutil, sys
+import json, os, re, shutil, sys
 from collections import defaultdict
 from datetime import date
 from urllib.parse import quote_plus
@@ -104,9 +104,18 @@ def bloco_fornecedor(v, nota, ctx):
                                              f"{municipio.title()}/{uf}" if municipio else uf,
                                              f"CEP {cep_fmt}" if cep_fmt else ""] if x)
         busca = quote_plus(", ".join(x for x in [endereco, bairro, municipio, uf, cep_fmt] if x))
-        botao = (f"<p><a class='btn' href='https://www.google.com/maps/search/?api=1&amp;query={busca}' "
+        # Chave restrita ao domínio, só via ambiente/secret; nunca no código.
+        chave = os.environ.get("GOOGLE_MAPS_EMBED_API_KEY", "").strip()
+        foto = ""
+        if re.fullmatch(r"[A-Za-z0-9_-]{20,}", chave):
+            foto = (f"<iframe title='Foto da rua do endereço cadastrado' loading='lazy' "
+                    f"referrerpolicy='strict-origin-when-cross-origin' allowfullscreen "
+                    f"style='width:100%;aspect-ratio:16/9;border:0;border-radius:12px' "
+                    f"src='https://www.google.com/maps/embed/v1/streetview?key={quote_plus(chave)}"
+                    f"&amp;location={busca}'></iframe>")
+        botao = (foto + f"<p><a class='btn' href='https://www.google.com/maps/search/?api=1&amp;query={busca}' "
                  "target='_blank' rel='noopener'>Ver foto da rua no Google Maps ↗</a></p>"
-                 "<p>A foto abre no Google Maps e pode mostrar a rua ou o imóvel vizinho quando o "
+                 "<p>A foto do Google pode mostrar a rua ou o imóvel vizinho quando o "
                  "número não é preciso. Endereço no cadastro confere; funcionamento no local fica "
                  "<strong>não verificado</strong> sem alvará, contrato de locação ou conta no CNPJ. "
                  "Sem placa no local, sozinho, não é sinal de atenção.</p>")
@@ -192,7 +201,7 @@ def bloco_fornecedor(v, nota, ctx):
             "inocente e o documento que confirma ou afasta.</p>"
             f"<div class='tabela-wrap'><table><tbody>{tabela}</tbody></table></div>"
             f"<p>Fonte do cadastro: Receita Federal (espelho consultado em {e(data_br(cad.get('consultadoEm')))}). "
-            "Foto da rua: Google Maps, aberta fora do site; nenhuma imagem do Google é copiada ou hospedada aqui.</p>")
+            "Foto da rua: Google Maps incorporado ou aberto fora do site; nenhuma imagem do Google é copiada ou hospedada aqui.</p>")
 
 
 def pagina(v, nota, ctx=None):
