@@ -420,6 +420,13 @@ def main():
         hist = json.load(open(PASTA / "historico.json", encoding="utf-8"))
     except Exception:
         hist = {"publicados": []}
+    # temas publicados fora do robô (vídeo/story/feed manuais) entram no rodízio: sem isso o robô repetiu
+    # a cota dos senadores em 21/12/2026, dois dias depois do vídeo manual com o mesmo número
+    try:
+        manuais = json.load(open(PASTA / "temas_manuais.json", encoding="utf-8")).get("publicados") or []
+    except Exception:
+        manuais = []
+    hist["publicados"] = hist["publicados"] + manuais
     n = len(hist["publicados"])
     import instagram_pautas as pautas_mod
     pautas = pautas_mod.montar(sys.modules[__name__])

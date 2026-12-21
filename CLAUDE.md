@@ -64,6 +64,7 @@ Quando um valor já publicado muda por correção, a página mostra uma **nota d
 - Feed: **1 post por dia às 11h47** (Campo Grande), com Story. Story também às **07h45, 18h19 e 19h00**. Vídeo: **1 por dia, às 18h19**. Sem carrossel/feed extra nos outros horários (decisão do dono em 17/12/2026).
 - Conteúdo: só bases com o ICP "confere"; nome em sinal de atenção ou com divergência sem resposta não entra; texto neutro, com fonte.
 - **Rodízio** base + ângulo (`scripts/instagram_pautas.py`): nada repetido em 7 dias (nem o tema, mesmo com ângulo diferente, nem nenhum número do post — principal e legenda); a mesma combinação com o mesmo número principal de um post anterior não volta nunca (número inalterado é o mesmo post — TJMS com 215 pessoas repetido em 19/12/2026, arquivado a pedido do dono); número fraco pula o ângulo; sem combinação nova, não há post nem story. Toda legenda termina com o fecho padrão "Salva esse post para conferir depois e compartilha com alguém de MS" (`montar_legenda` em `scripts/gerar_posts_instagram.py`).
+- **Tema manual entra no rodízio:** todo vídeo/story/feed publicado fora do robô é registrado em `instagram/temas_manuais.json` (tema, número principal, números da legenda, data) antes ou logo após publicar; o gerador soma esse arquivo ao histórico. Sem isso o robô repetiu a cota dos senadores em 21/12/2026 (arquivado a pedido do dono).
 - Publicação só com o contêiner pronto (FINISHED), até 3 tentativas; falha fica registrada e a base sai do horário seguinte.
 
 ## Estado em 17/12/2026 (noite)
