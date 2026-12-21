@@ -287,13 +287,20 @@ jobs:
           if-no-files-found: ignore
           retention-days: 1
 
-      - name: Guardar as imagens públicas das páginas das notas (sem CPF; conferidas no gerador)
+      # 21/12/2026 (erro nosso): as imagens subiam em texto aberto; regra de 16/12/2026 — nenhum artefato sem cifragem.
+      # Pacote próprio, separado da verba: se falhar, as páginas das notas mostram "não verificado" e a verba segue.
+      - name: Cifrar as imagens das páginas das notas (ARTEFATO_CHAVE; nenhum artefato em texto aberto — 16/12/2026)
+        continue-on-error: true
+        env:
+          ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
+        run: python3 scripts/artefato_dados.py empacotar imagens-notas-camara-cg 'notas-camara-cg/**' 'dados/notas_camara_cg_imagens.json'
+
+      - name: Upload artifact cifrado — imagens das páginas das notas (Câmara CG)
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: imagens-notas-camara-cg
-          path: |
-            notas-camara-cg/
-            dados/notas_camara_cg_imagens.json
+          path: artefato_cifrado_imagens-notas-camara-cg/imagens-notas-camara-cg.tar.gpg
           retention-days: 1
           if-no-files-found: ignore
 
@@ -877,12 +884,20 @@ jobs:
           ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
         run: python3 scripts/artefato_dados.py abrir artefato_baixado/dados-verba-camara
 
-      - name: Baixar as imagens públicas das páginas das notas
+      - name: Baixar as imagens das páginas das notas (cifradas)
         if: needs.coletar_verba_camara.result != 'skipped'
         continue-on-error: true
         uses: actions/download-artifact@v4
         with:
           name: imagens-notas-camara-cg
+          path: artefato_baixado/imagens-notas-camara-cg/
+
+      - name: Decifrar as imagens das páginas das notas (baixadas cifradas)
+        if: needs.coletar_verba_camara.result != 'skipped'
+        continue-on-error: true
+        env:
+          ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
+        run: python3 scripts/artefato_dados.py abrir artefato_baixado/imagens-notas-camara-cg
 
       - name: Baixar artifact — TRT24
         if: needs.coletar_trt24.result == 'success'
