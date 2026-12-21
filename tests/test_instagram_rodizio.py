@@ -64,6 +64,20 @@ t, a, p = P.escolher(ss_novo, hist_tjms, datetime(2026, 12, 19, 11, 47), lambda 
 check((t, a) == ("supersalarios", "órgão com mais líquidos acima do teto"),
       f"número principal novo depois de 7 dias pode voltar → {t}/{a}")
 
+# 21/12/2026: vídeo manual de 19/12 trouxe a cota dos senadores (Soraya R$ 552.919) e o robô repetiu em 21/12
+# porque tema manual não entrava no histórico — com o registro manual, tema e número ficam bloqueados em 7 dias
+sen = [mk("senadores", "quem mais gastou", "R$ 552.919", "Soraya Thronicke: R$ 552.919.")]
+hist_manual = [{"tema": "senadores", "angulo": "manual: cota por categoria", "numero": "R$ 552.919",
+                "numeros": [[552918.54, "R$"], [1437843.45, "R$"]], "data": "2026-12-19T18:19:00"}]
+t, a, motivo = P.escolher(sen, hist_manual, datetime(2026, 12, 21, 11, 47), lambda t: (True, "ok"))
+check(t is None and "tema já publicado" in motivo, f"tema manual de senadores bloqueia o robô em 7 dias → {motivo}")
+import json as _json
+manuais = _json.load(open(ROOT / "instagram" / "temas_manuais.json", encoding="utf-8"))["publicados"]
+check(any(x["tema"] == "senadores" and x["data"].startswith("2026-12-19") for x in manuais),
+      "temas_manuais.json registra o vídeo manual dos senadores de 19/12")
+check("temas_manuais.json" in (ROOT / "scripts" / "gerar_posts_instagram.py").read_text(encoding="utf-8"),
+      "gerador soma temas_manuais.json ao histórico do rodízio")
+
 # fecho padrão na última linha da legenda
 import gerar_posts_instagram as G  # noqa: E402
 leg = G.montar_legenda({"legenda": "Texto do post.", "fonte": "Fonte oficial"})
