@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Bloco específico do fornecedor em todas as páginas de nota da Câmara CG."""
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -27,4 +28,9 @@ conecta = [(v, n, b) for (v, n), b in zip(notas, blocos)
 assert len(conecta) == 8
 assert all("Sao Gabriel 40" in b and "google.com/maps/search" in b for _, _, b in conecta)
 assert all("LUIZ CARLOS" not in b for _, _, b in conecta)
+os.environ["GOOGLE_MAPS_EMBED_API_KEY"] = "chave-de-teste-sem-valor-real"
+blocos_foto = [bloco_fornecedor(v, n, ctx) for v, n in notas]
+assert sum("maps/embed/v1/streetview" in b for b in blocos_foto) == 2037
+assert sum("Ver foto da rua no Google Maps" in b for b in blocos_foto) == 2037
+del os.environ["GOOGLE_MAPS_EMBED_API_KEY"]
 print("fornecedor na nota: 2433 blocos, 2037 botões Maps, 347 sem logradouro, 49 não verificados OK")

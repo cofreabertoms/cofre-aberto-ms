@@ -49,6 +49,8 @@ jobs:
           python3 -u scripts/coletar_verba_camara_cg.py
 
       - name: Processar a Câmara CG (CPF mascarado, limpeza, conferência da leitura, painel e páginas)
+        env:
+          GOOGLE_MAPS_EMBED_API_KEY: ${{ secrets.GOOGLE_MAPS_EMBED_API_KEY }}
         run: |
           python3 scripts/gerar_imagens_notas_camara_cg.py || echo "⚠️ imagens das notas falharam — páginas das notas mostram não verificado"
           python3 scripts/mascarar_cpf.py && python3 tests/test_cpf.py

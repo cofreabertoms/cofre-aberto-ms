@@ -1,0 +1,54 @@
+name: Câmara CG — páginas das notas com foto do endereço
+
+# Regera só as páginas das notas dos vereadores de CG usando a chave restrita
+# do Google Maps Embed (secret). A chave nunca fica no código; ela aparece no
+# HTML publicado porque o iframe do Google a exige, restrita ao domínio.
+on:
+  workflow_dispatch:
+
+env:
+  TZ: America/Campo_Grande
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gerar-paginas-notas-foto
+  cancel-in-progress: false
+
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Gerar páginas das notas com foto incorporada
+        env:
+          GOOGLE_MAPS_EMBED_API_KEY: ${{ secrets.GOOGLE_MAPS_EMBED_API_KEY }}
+        run: |
+          test -n "$GOOGLE_MAPS_EMBED_API_KEY"
+          python3 scripts/gerar_paginas_notas_camara_cg.py
+          python3 tests/test_fornecedor_na_nota.py
+          n=$(grep -rl "maps/embed/v1/streetview" vereador --include=index.html | wc -l)
+          echo "páginas com foto incorporada: $n"
+          test "$n" -eq 2037
+      - name: Gravar páginas geradas
+        run: |
+          git config user.name "Cofre Aberto Bot"
+          git config user.email "bot@cofreabertoms.com.br"
+          git add vereador/
+          if git diff --staged --quiet; then echo "Sem mudanças"; exit 0; fi
+          git commit -q -m "🤖 Notas CG: foto do endereço incorporada nas páginas"
+          for t in 1 2 3; do
+            git fetch -q origin main
+            if git rebase -q origin/main && git push -q origin HEAD:main; then echo "✅ gravado"; exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            sleep 20
+          done
+          echo "❌ não foi possível gravar"; exit 1
