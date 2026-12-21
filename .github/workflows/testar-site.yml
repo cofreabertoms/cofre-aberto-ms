@@ -203,6 +203,8 @@ jobs:
         run: python3 tests/test_prefeitura_cg_funcionarios.py
       - name: Blocos da Câmara CG com não verificado visível e bens itemizados fechando
         run: python3 tests/test_camara_cg_blocos.py
+      - name: Fornecedor específico em todas as notas da Câmara CG, com botão da foto do endereço
+        run: python3 tests/test_fornecedor_na_nota.py
       - name: Nenhum artefato do Actions em texto aberto (cifrado com ARTEFATO_CHAVE e retenção de 1 dia)
         run: python3 tests/test_artefatos_cifrados.py
       - name: Data de nota de correção não passa do dia do commit em Campo Grande (erro de UTC digitado à mão, 16/12/2026)
