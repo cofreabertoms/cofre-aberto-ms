@@ -67,6 +67,19 @@ def baixar(componente, mes=""):
     return 0
 
 
+def caminhos_checkpoint(componente, caminhos):
+    """Com a base SQLite pronta, os CSV intermediários da Receita ficam fora.
+
+    Juntos eles passavam do limite de arquivo do GitHub e o push do checkpoint
+    completo falhava em silêncio; a retomada só precisa da base, do resumo e do TSE.
+    Sem a base (execução interrompida), os intermediários entram para retomar.
+    """
+    existentes = [Path(c) for c in caminhos if (ROOT / c).exists()]
+    if componente == "receita" and any(c.name == "receita_ms.sqlite" for c in existentes):
+        existentes = [c for c in existentes if str(c) != "pente_fino_tmp/receita"]
+    return existentes
+
+
 def guardar(componente, caminhos, mes=""):
     if componente not in COMPONENTES:
         raise ValueError(componente)
@@ -75,7 +88,7 @@ def guardar(componente, caminhos, mes=""):
     sys.path.insert(0, str(ROOT / "scripts"))
     import datas_cg
 
-    existentes = [Path(c) for c in caminhos if (ROOT / c).exists()]
+    existentes = caminhos_checkpoint(componente, caminhos)
     if not existentes:
         print(f"ℹ️ checkpoint {componente}: nada para guardar")
         return 0
@@ -108,11 +121,13 @@ def guardar(componente, caminhos, mes=""):
             r = _rodar(g + cmd, cwd=repo)
             if r.returncode:
                 raise RuntimeError(f"checkpoint {componente}: git {cmd[0]} falhou")
+        tamanho = (repo / "checkpoint.tar.gpg").stat().st_size
         r = _rodar(g + ["push", "-q", "--force", REPO,
                         f"HEAD:refs/heads/pf-checkpoint-{componente}"], cwd=repo)
         if r.returncode:
-            raise RuntimeError(f"checkpoint {componente}: push para a fila privada falhou")
-        print(f"🔒 checkpoint {componente} guardado na fila privada")
+            print(r.stdout[-2000:], r.stderr[-2000:])
+            raise RuntimeError(f"checkpoint {componente}: push para a fila privada falhou ({tamanho} bytes)")
+        print(f"🔒 checkpoint {componente} guardado na fila privada ({tamanho} bytes)")
     return 0
 
 
