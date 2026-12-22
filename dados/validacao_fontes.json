@@ -1,5 +1,5 @@
 {
- "geradoEm": "2026-12-22T09:59:18",
+ "geradoEm": "2026-12-22T19:41:30",
  "fontes": {
   "governo-ms": {
    "resultado": "confere",
@@ -772,30 +772,73 @@
    "duracaoSeg": 9
   },
   "deputados": {
-   "resultado": "confere",
-   "em": "2026-12-21T13:16:43",
+   "resultado": "diverge",
+   "em": "2026-12-22T19:41:30",
    "metodo": "API da Câmara: soma do valor líquido do ano de cada deputado federal de MS e cada nota",
    "fonteUrl": "https://dadosabertos.camara.leg.br/",
    "conferidos": 8,
-   "divergentes": [],
-   "comparados": [
+   "divergentes": [
     {
      "item": "Beto Pereira",
      "site": 455257.31,
-     "fonte": 455257.26,
-     "diferenca": 0.05
+     "fonte": 536985.5,
+     "diferenca": -81728.19
     },
     {
      "item": "Camila Jara",
      "site": 615174.6,
-     "fonte": 615174.58,
-     "diferenca": 0.02
+     "fonte": 615434.23,
+     "diferenca": -259.63
     },
     {
      "item": "Dagoberto Nogueira",
      "site": 528876.11,
-     "fonte": 528876.11,
-     "diferenca": 0.0
+     "fonte": 600836.09,
+     "diferenca": -71959.98
+    },
+    {
+     "item": "Geraldo Resende",
+     "site": 616306.27,
+     "fonte": 614226.17,
+     "diferenca": 2080.1
+    },
+    {
+     "item": "Marcos Pollon",
+     "site": 349703.63,
+     "fonte": 347754.67,
+     "diferenca": 1948.96
+    },
+    {
+     "item": "Rodolfo Nogueira",
+     "site": 604040.56,
+     "fonte": 602380.9,
+     "diferenca": 1659.66
+    },
+    {
+     "item": "Vander Loubet",
+     "site": 429557.11,
+     "fonte": 444907.12,
+     "diferenca": -15350.01
+    }
+   ],
+   "comparados": [
+    {
+     "item": "Beto Pereira",
+     "site": 455257.31,
+     "fonte": 536985.5,
+     "diferenca": -81728.19
+    },
+    {
+     "item": "Camila Jara",
+     "site": 615174.6,
+     "fonte": 615434.23,
+     "diferenca": -259.63
+    },
+    {
+     "item": "Dagoberto Nogueira",
+     "site": 528876.11,
+     "fonte": 600836.09,
+     "diferenca": -71959.98
     },
     {
      "item": "Dr. Luiz Ovando",
@@ -806,26 +849,26 @@
     {
      "item": "Geraldo Resende",
      "site": 616306.27,
-     "fonte": 616306.27,
-     "diferenca": 0.0
+     "fonte": 614226.17,
+     "diferenca": 2080.1
     },
     {
      "item": "Marcos Pollon",
      "site": 349703.63,
-     "fonte": 349703.63,
-     "diferenca": 0.0
+     "fonte": 347754.67,
+     "diferenca": 1948.96
     },
     {
      "item": "Rodolfo Nogueira",
      "site": 604040.56,
-     "fonte": 604040.55,
-     "diferenca": 0.01
+     "fonte": 602380.9,
+     "diferenca": 1659.66
     },
     {
      "item": "Vander Loubet",
      "site": 429557.11,
-     "fonte": 429557.11,
-     "diferenca": 0.0
+     "fonte": 444907.12,
+     "diferenca": -15350.01
     }
    ],
    "naoObtidos": 0,
@@ -963,8 +1006,8 @@
      "deputado": "Dr. Luiz Ovando"
     }
    ],
-   "coletaRunId": "50854142281",
-   "duracaoSeg": 73
+   "coletaRunId": "51198125500",
+   "duracaoSeg": 76
   },
   "arrecadacao": {
    "resultado": "confere",
