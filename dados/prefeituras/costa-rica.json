@@ -1,7 +1,7 @@
 {
   "cidade": "Costa Rica",
   "ibge": "5003256",
-  "ultimaAtualizacao": "2026-12-22T01:22:20",
+  "ultimaAtualizacao": "2026-12-22T09:01:01",
   "sistema": "Fiorilli SCPI",
   "fonte": "Portal de transparência da prefeitura (Fiorilli, pmcostarica.rcmsuporte.com.br:8079) — Dados Abertos (VersaoJson) — 2026-12-22",
   "portalOficial": "https://www.costarica.ms.gov.br/",
@@ -10,10 +10,10 @@
     "PREFEITURA MUNICIPAL DE COSTA RICA"
   ],
   "despesas": {
-    "totalEmpenhado": 113483621.91,
-    "totalLiquidado": 103987381.4,
-    "totalPago": 103985331.6,
-    "empenhos": 8434,
+    "totalEmpenhado": 113456729.31,
+    "totalLiquidado": 104376182.51,
+    "totalPago": 104354936.58,
+    "empenhos": 8436,
     "empenhadoPorNaturezaMes": {
       "319011": {
         "01": 1486920.5,
@@ -170,7 +170,7 @@
         "09": 81882.54,
         "10": 97908.9,
         "11": 118382.54,
-        "12": -7078.77
+        "12": -33531.37
       },
       "339036": {
         "01": 165042.32,
@@ -198,7 +198,7 @@
         "09": 3250224.92,
         "10": 1251344.65,
         "11": 877191.87,
-        "12": 805518.65
+        "12": 805078.65
       },
       "339040": {
         "01": 453160.0,
@@ -341,8 +341,8 @@
         "fornecedor": "DIARIO SERVICOS DE INTERMEDIACAO EM PUBLICACOES LT",
         "documento": "10.867.871/0001-60",
         "empenhado": 2380.21,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 2380.21,
+        "pago": 2380.21,
         "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM PUBLICAÇÃO DE MATÉRIA NO DIÁRIO OFICIAL DA UNIÃO"
       },
       {
@@ -352,8 +352,8 @@
         "fornecedor": "AGENCIA EST DE IMPR OFICIAL DE MS",
         "documento": "03.501.558/0001-49",
         "empenhado": 393.25,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 393.25,
+        "pago": 393.25,
         "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM PUBLICAÇÃO DE MATÉRIA NO DIÁRIO OFICIAL DO ESTADO"
       },
       {
@@ -468,11 +468,33 @@
       },
       {
         "data": "2026-12-21",
+        "empenho": "7616",
+        "natureza": "339039",
+        "fornecedor": "INSTITUTO HSTU DE APOIO A SAUDE INTEGRADA",
+        "documento": "05.348.094/0001-08",
+        "empenhado": -440.0,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO DE EMPENHO"
+      },
+      {
+        "data": "2026-12-21",
         "empenho": "4842",
         "natureza": "339035",
         "fornecedor": "PIRES MALAQUIAS ASSES. E CONS. MUNICIPAL",
         "documento": "10.512.348/0001-11",
         "empenhado": -16962.05,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO DE EMPENHO"
+      },
+      {
+        "data": "2026-12-21",
+        "empenho": "1790",
+        "natureza": "339035",
+        "fornecedor": "IMDICO INSTITUTO MULTIDISCIPLINAR DE CONSULTORIA L",
+        "documento": "13.814.929/0001-04",
+        "empenhado": -26452.6,
         "liquidado": 0.0,
         "pago": 0.0,
         "descricao": "ANULAÇÃO DE EMPENHO"
@@ -594,8 +616,8 @@
         "fornecedor": "CAIXA DE ASSISTENCIA DOS SERVIDORES DO ESTADO DE M",
         "documento": "04.311.093/0001-26",
         "empenhado": 26846.58,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 26846.58,
+        "pago": 26846.58,
         "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM PARTE PATRONAL CONVENIO CASSEMS, REFERENTE COMPETENCIA 12/2026."
       },
       {
@@ -627,7 +649,7 @@
         "fornecedor": "CAIXA ECONOMICA FEDERAL",
         "documento": "00.360.305/0001-04",
         "empenhado": 19196.13,
-        "liquidado": 0.0,
+        "liquidado": 19196.13,
         "pago": 0.0,
         "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM JUROS REFERENTE PARCELAMENTO SANEAMENTO BASICO, CONTRATO N° 521.483-71/2019."
       },
@@ -638,8 +660,8 @@
         "fornecedor": "CAIXA ECONOMICA FEDERAL",
         "documento": "00.360.305/0001-04",
         "empenhado": 195955.31,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 195955.31,
+        "pago": 195955.31,
         "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM PARCELAMENTO FINISA, REFERENTE CONTRATO N° 0601870-68."
       },
       {
@@ -649,8 +671,8 @@
         "fornecedor": "CAIXA ECONOMICA FEDERAL",
         "documento": "00.360.305/0001-04",
         "empenhado": 88596.84,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 88596.84,
+        "pago": 88596.84,
         "descricao": "VALOR QUE SE EMPENHA PARA ATENDER DESPESAS COM PARCELAMENTO REFERENTE SANEAMENTO BASICO, CONTRATO N° 521.483-71/2019."
       },
       {
@@ -7249,8 +7271,8 @@
         "fornecedor": "ZEZA BUFFET LTDA",
         "documento": "18.803.216/0001-50",
         "empenhado": 37620.0,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 37620.0,
+        "pago": 37620.0,
         "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000142/26 - Ano Mod.: 2026 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 31 - Mod. Formatada: 31 - Registro de Preços para futura e"
       },
       {
@@ -39567,8 +39589,8 @@
         "fornecedor": "ENERGISA MATO GROSSO DO SUL - DISTRIBUIDORA DE ENE",
         "documento": "15.413.826/0001-50",
         "empenhado": 72500.0,
-        "liquidado": 41612.0,
-        "pago": 41612.0,
+        "liquidado": 59424.79,
+        "pago": 59424.79,
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000047/26 - Ano Mod.: 2026 - Modalidade: INEXIGIBILIDADE - Nº Mod.: 12 - Mod. Formatada: 12 - Contratação empresa de especializada no ramo de fornecim"
       },
       {
@@ -99009,11 +99031,71 @@
             "descontos": 1501.36
           }
         }
+      },
+      "12": {
+        "servidores": 1137,
+        "proventos": 7498902.74,
+        "descontos": 2021631.38,
+        "porOrgao": {
+          "SEC. MUN. DE EDUCACAO": {
+            "servidores": 478,
+            "proventos": 3309124.43,
+            "descontos": 989596.58
+          },
+          "SEC. MUN. DE SAUDE": {
+            "servidores": 273,
+            "proventos": 1901909.77,
+            "descontos": 465529.94
+          },
+          "SEC. MUN. DE ADMIN., FINANÇAS, PLANEJ., RECEITA E CONTROLE": {
+            "servidores": 192,
+            "proventos": 938406.86,
+            "descontos": 227074.91
+          },
+          "SEC. MUN. DE ASSISTENCIA SOCIAL": {
+            "servidores": 68,
+            "proventos": 411677.04,
+            "descontos": 93601.87
+          },
+          "SEC. MUN. DE OBRAS PUBLICAS": {
+            "servidores": 36,
+            "proventos": 307462.87,
+            "descontos": 86662.37
+          },
+          "SEC. MUN. DE CULTURA E ESPORTES": {
+            "servidores": 23,
+            "proventos": 134926.91,
+            "descontos": 35687.2
+          },
+          "SEC. MUN. DE TURISMO E MEIO AMBIENTE": {
+            "servidores": 20,
+            "proventos": 119393.25,
+            "descontos": 26752.77
+          },
+          "SEC. MUN. DE AGRICULTURA": {
+            "servidores": 16,
+            "proventos": 111967.69,
+            "descontos": 28360.15
+          },
+          "SEC. MUN. DE GOVERNO": {
+            "servidores": 8,
+            "proventos": 104843.76,
+            "descontos": 30953.42
+          },
+          "SEC. MUN. DE DESENVOLVIMENTO": {
+            "servidores": 14,
+            "proventos": 89401.74,
+            "descontos": 19957.44
+          },
+          "SEC. MUN. DE POLÍTICAS PÚBLICAS PARA AS MULHERES": {
+            "servidores": 9,
+            "proventos": 69788.42,
+            "descontos": 17454.73
+          }
+        }
       }
     },
-    "mesesSemPublicacao": [
-      "12"
-    ],
+    "mesesSemPublicacao": [],
     "primeiroEscalao": {
       "01": [
         {
@@ -100284,6 +100366,138 @@
           "linkFonte": null,
           "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
         }
+      ],
+      "12": [
+        {
+          "nome": "ACIR FERREIRA",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "SEC. MUN. DE CULTURA E ESPORTES",
+          "proventos": 13216.76,
+          "descontos": 7943.17,
+          "liquido": 5273.59,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "AIRTON RUIZ PEREIRA",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "SEC. MUN. DE DESENVOLVIMENTO",
+          "proventos": 13216.76,
+          "descontos": 4269.23,
+          "liquido": 8947.53,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "ANTONIO DIVINO FELIX RODRIGUES",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "SEC. MUN. DE ASSISTENCIA SOCIAL",
+          "proventos": 18418.54,
+          "descontos": 5822.0,
+          "liquido": 12596.54,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "CLEVERSON ALVES DOS SANTOS",
+          "cargo": "PREFEITO",
+          "orgao": "SEC. MUN. DE GOVERNO",
+          "proventos": 32522.13,
+          "descontos": 8751.21,
+          "liquido": 23770.92,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "DANIEL RAYCKSON LEMOS SANTOS",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "SEC. MUN. DE SAUDE",
+          "proventos": 17622.34,
+          "descontos": 4549.49,
+          "liquido": 13072.85,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "DHIULLY GARGANTINI LUGLIO",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "SEC. MUN. DE TURISMO E MEIO AMBIENTE",
+          "proventos": 13216.76,
+          "descontos": 6221.29,
+          "liquido": 6995.47,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "FERNANDO BARBOSA MARTINS",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "SEC. MUN. DE AGRICULTURA",
+          "proventos": 13216.76,
+          "descontos": 3390.09,
+          "liquido": 9826.67,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "GILMARCIA SILVA PEREIRA ALVES",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "SEC. MUN. DE POLÍTICAS PÚBLICAS PARA AS MULHERES",
+          "proventos": 17622.34,
+          "descontos": 4653.76,
+          "liquido": 12968.58,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "MARIA APARECIDA FRANCISCA DE SOUZA ALMEIDA",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "SEC. MUN. DE EDUCACAO",
+          "proventos": 13216.76,
+          "descontos": 3442.23,
+          "liquido": 9774.53,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "PAULO CESAR GABARON VARGAS",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "SEC. MUN. DE ADMIN., FINANÇAS, PLANEJ., RECEITA E CONTROLE",
+          "proventos": 17622.35,
+          "descontos": 5052.94,
+          "liquido": 12569.41,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "PENIDES GARCIA JACINTO",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "SEC. MUN. DE OBRAS PUBLICAS",
+          "proventos": 13216.76,
+          "descontos": 4019.73,
+          "liquido": 9197.03,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "RONIVALDO GARCIA COTA",
+          "cargo": "VICE-PREFEITO",
+          "orgao": "SEC. MUN. DE GOVERNO",
+          "proventos": 16261.07,
+          "descontos": 4393.42,
+          "liquido": 11867.65,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "WELITON PEREIRA DE OLIVEIRA",
+          "cargo": "SECRETARIO MUNICIPAL",
+          "orgao": "SEC. MUN. DE GOVERNO",
+          "proventos": 13216.76,
+          "descontos": 3390.09,
+          "liquido": 9826.67,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        }
       ]
     },
     "prefeitoVice": {
@@ -100506,6 +100720,28 @@
           "linkFonte": null,
           "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
         }
+      ],
+      "12": [
+        {
+          "nome": "CLEVERSON ALVES DOS SANTOS",
+          "cargo": "PREFEITO",
+          "orgao": "SEC. MUN. DE GOVERNO",
+          "proventos": 32522.13,
+          "descontos": 8751.21,
+          "liquido": 23770.92,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "RONIVALDO GARCIA COTA",
+          "cargo": "VICE-PREFEITO",
+          "orgao": "SEC. MUN. DE GOVERNO",
+          "proventos": 16261.07,
+          "descontos": 4393.42,
+          "liquido": 11867.65,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        }
       ]
     }
   },
@@ -100585,7 +100821,7 @@
     },
     "4": {
       "nome": "FUNDO MUNICIPAL DE SAÚDE",
-      "empenhos": 5508,
+      "empenhos": 5523,
       "empenhadoPorNaturezaMes": {
         "319011": {
           "01": 1266181.24,
@@ -100599,7 +100835,7 @@
           "09": 1443492.83,
           "10": 1436864.65,
           "11": 1450497.27,
-          "12": 730083.07
+          "12": 2635785.96
         },
         "319013": {
           "02": 131485.55,
@@ -100625,7 +100861,7 @@
           "09": 148247.32,
           "10": 149609.34,
           "11": 148814.44,
-          "12": 145890.83
+          "12": 291519.49
         },
         "335039": {
           "01": 5403919.24,
@@ -100735,7 +100971,7 @@
           "09": 896902.16,
           "10": 734201.21,
           "11": 1105711.22,
-          "12": 738496.33
+          "12": 582184.45
         },
         "339040": {
           "05": 84000.0,

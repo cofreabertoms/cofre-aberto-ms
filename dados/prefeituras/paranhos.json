@@ -1,7 +1,7 @@
 {
   "cidade": "Paranhos",
   "ibge": "5006358",
-  "ultimaAtualizacao": "2026-12-22T01:27:00",
+  "ultimaAtualizacao": "2026-12-22T09:06:00",
   "sistema": "Fiorilli SCPI",
   "fonte": "Portal de transparência da prefeitura (Fiorilli, 45.179.174.190:8079) — Dados Abertos (VersaoJson) — 2026-12-22",
   "portalOficial": "http://www.paranhos.ms.gov.br/",
@@ -12,7 +12,7 @@
   "despesas": {
     "totalEmpenhado": 30983305.08,
     "totalLiquidado": 28504813.27,
-    "totalPago": 26324983.31,
+    "totalPago": 26360009.38,
     "empenhos": 2569,
     "empenhadoPorNaturezaMes": {
       "319004": {
@@ -255,11 +255,11 @@
         "empenho": "2536",
         "natureza": "339030",
         "fornecedor": "SOLDAMAQ COMERCIO DE FERRAMENTAS LTDA",
-        "documento": "00.924.845/0001-73",
+        "documento": "00.924.845/0012-26",
         "empenhado": 577.32,
         "liquidado": 0.0,
         "pago": 0.0,
-        "descricao": "Valor que se empenha referente Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000215/26 - Ano Mod.: 2026 - Modalidade: DISPENSA - Nº Mod.: 105 - Mod. Formatada: 105 - Registro"
+        "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000215/26 - Ano Mod.: 2026 - Modalidade: DISPENSA - Nº Mod.: 105 - Mod. Formatada: 105 - Registro de Preços para futura e eventu"
       },
       {
         "data": "2026-12-21",
@@ -280,7 +280,7 @@
         "documento": "05.035.137/0001-03",
         "empenhado": 15493.55,
         "liquidado": 15493.55,
-        "pago": 0.0,
+        "pago": 15493.55,
         "descricao": "VALOR QUE SE EMPENHA REFERENTE PARCELAMENTO PREVIDÊNCIA SOCIAL NÚMERO DO ACORDO 01653/2017 ,1879/2017,1833/2017 PARCELA N°200"
       },
       {
@@ -27560,7 +27560,7 @@
         "documento": "05.035.137/0001-03",
         "empenhado": 390000.0,
         "liquidado": 390000.0,
-        "pago": 370467.48,
+        "pago": 390000.0,
         "descricao": "VALOR QUE SE EMPENHA REFERENTE PARCELAMENTO PREVIDÊNCIA SOCIAL NÚMERO DO ACORDO 01653/2017 ,1879/2017,1833/2017 PARCELA N°200"
       },
       {
@@ -32283,7 +32283,7 @@
     },
     "10": {
       "nome": "FUNDEB DE PARANHOS",
-      "empenhos": 1219,
+      "empenhos": 1220,
       "empenhadoPorNaturezaMes": {
         "319004": {
           "01": 58391.85,
@@ -32325,7 +32325,7 @@
           "09": 264172.68,
           "10": 191624.33,
           "11": 241830.44,
-          "12": 156928.99
+          "12": 196961.11
         },
         "319094": {
           "02": 14320.52,
@@ -32436,5 +32436,7 @@
     }
   },
   "naoVerificado": {},
-  "avisos": []
+  "avisos": [
+    "outras entidades do Executivo não lidas por completo (tempo)"
+  ]
 }

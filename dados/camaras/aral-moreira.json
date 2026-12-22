@@ -1,7 +1,7 @@
 {
   "cidade": "Aral Moreira",
-  "ultimaAtualizacao": "2026-12-21T00:37:50",
-  "fonte": "Portal Transparência Fiorilli (177.73.104.13:8079) — Dados Abertos — 2026-12-21T00:37:50",
+  "ultimaAtualizacao": "2026-12-22T08:58:26",
+  "fonte": "Portal Transparência Fiorilli (177.73.104.13:8079) — Dados Abertos — 2026-12-22T08:58:26",
   "sistema": "Fiorilli SCPI 9.0",
   "portalOficial": "http://cmaralmoreira.ms.gov.br/",
   "temDadosFinanceiros": true,
@@ -1130,22 +1130,22 @@
     }
   ],
   "despesasInstitucionais": {
-    "totalGeral": 4612476.8,
+    "totalGeral": 4904348.92,
     "totalNotas": 421,
     "entidadeNosRegistros": [
       "CAMARA MUNICIPAL DE ARAL MOREIRA"
     ],
     "porCategoria": {
-      "Vencimentos e Vantagens Fixas — Pessoal Civil": 2247766.58,
+      "Vencimentos e Vantagens Fixas — Pessoal Civil": 2415165.86,
       "Diárias — Civil": 827196.3,
-      "Outros Serviços de Terceiros — Pessoa Jurídica": 527337.22,
-      "Obrigações Patronais": 524129.84,
+      "Outros Serviços de Terceiros — Pessoa Jurídica": 542960.22,
+      "Obrigações Patronais": 541304.13,
       "Serviços de Consultoria": 141524.94,
       "Serviços de Tecnologia da Informação": 125341.47,
-      "Elemento 03": 96039.81,
+      "Elemento 03": 102034.78,
+      "Obras e Instalações": 85680.58,
       "Equipamentos e Material Permanente": 62642.5,
-      "Material de Consumo": 60498.14,
-      "Obras e Instalações": 0.0
+      "Material de Consumo": 60498.14
     },
     "despesas": [
       {
@@ -1186,6 +1186,32 @@
         "natureza": "339040",
         "pago": 94877.19,
         "empenhado": 94877.19
+      },
+      {
+        "data": "2026-09-29",
+        "fornecedor": "LLT COMERCIO DE MATERIAIS DE CONSTRUCAO EIRELI",
+        "cnpj": "34.360.109/0001-51",
+        "categoria": "Obras e Instalações",
+        "valor": 85680.58,
+        "descricao": "DESPESA QUE SE EMPENHA REFERENTE A CONTRATAÇÃO DE EMPRESA ESPECIALIZADA PARA EXECUÇÃO DE REFORMA DOS BANHEIROS DE USO PÚBLICO E COLETIVO DA CÂMARA MUNICIPAL DE ARAL MOREIRA/MS, COM ÁREA TOTAL DE 29,92",
+        "empenho": "307",
+        "elemento": "51",
+        "natureza": "449051",
+        "pago": 85680.58,
+        "empenhado": 85680.58
+      },
+      {
+        "data": "2026-11-19",
+        "fornecedor": "FOLHA DE PAGAMENTO DOS FUNCIONÁRIOS COMISSIONADOS",
+        "cnpj": "03.973.104/0001-70",
+        "categoria": "Vencimentos e Vantagens Fixas — Pessoal Civil",
+        "valor": 85282.82,
+        "descricao": "DESPESA QUE SE EMPENHA REFERENTE A FOLHA DE PAGAMENTO DOS FUNCIONÁRIOS COMISSIONADOS - COMPETÊNCIA 12/2026.",
+        "empenho": "379",
+        "elemento": "11",
+        "natureza": "319011",
+        "pago": 85282.82,
+        "empenhado": 85282.82
       },
       {
         "data": "2026-03-23",
@@ -1299,6 +1325,19 @@
         "valor": 68489.6,
         "descricao": "DESPESA QUE SE EMPENHA REFERENTE A FOLHA DE PAGAMENTO DOS VEREADORES (AS) - COMPETÊNCIA 11/2026.",
         "empenho": "364",
+        "elemento": "11",
+        "natureza": "319011",
+        "pago": 68489.6,
+        "empenhado": 68489.6
+      },
+      {
+        "data": "2026-11-19",
+        "fornecedor": "FOLHA DE PAGAMENTO DOS VEREADORES",
+        "cnpj": "03.973.104/0001-70",
+        "categoria": "Vencimentos e Vantagens Fixas — Pessoal Civil",
+        "valor": 68489.6,
+        "descricao": "DESPESA QUE SE EMPENHA REFERENTE A FOLHA DE PAGAMENTO DOS VEREADORES (AS) - COMPETÊNCIA 12/2026.",
+        "empenho": "377",
         "elemento": "11",
         "natureza": "319011",
         "pago": 68489.6,
@@ -1683,6 +1722,19 @@
       },
       {
         "data": "2026-11-19",
+        "fornecedor": "FOLHA DE PAGAMENTO DOS FUNCIONÁRIOS EFETIVOS",
+        "cnpj": "03.973.104/0001-70",
+        "categoria": "Vencimentos e Vantagens Fixas — Pessoal Civil",
+        "valor": 38609.68,
+        "descricao": "DESPESA QUE SE EMPENHA REFERENTE A FOLHA DE PAGAMENTO DOS FUNCIONÁRIOS EFETIVOS - COMPETÊNCIA 12/2026.",
+        "empenho": "378",
+        "elemento": "11",
+        "natureza": "319011",
+        "pago": 38609.68,
+        "empenhado": 38609.68
+      },
+      {
+        "data": "2026-11-19",
         "fornecedor": "FOLHA DE PAGAMENTO DOS FUNCIONÁRIOS COMISSIONADOS",
         "cnpj": "03.973.104/0001-70",
         "categoria": "Vencimentos e Vantagens Fixas — Pessoal Civil",
@@ -2007,19 +2059,6 @@
         "empenhado": 21202.72
       },
       {
-        "data": "2026-11-19",
-        "fornecedor": "FOLHA DE PAGAMENTO DOS VEREADORES",
-        "cnpj": "03.973.104/0001-70",
-        "categoria": "Vencimentos e Vantagens Fixas — Pessoal Civil",
-        "valor": 20924.25,
-        "descricao": "DESPESA QUE SE EMPENHA REFERENTE A FOLHA DE PAGAMENTO DOS VEREADORES (AS) - COMPETÊNCIA 12/2026.",
-        "empenho": "377",
-        "elemento": "11",
-        "natureza": "319011",
-        "pago": 20924.25,
-        "empenhado": 68489.6
-      },
-      {
         "data": "2026-09-23",
         "fornecedor": "FUNDO MUN.DE PREVIDENCIA SOCIAL DE ARAL MOREIRA-MS",
         "cnpj": "14.458.422/0001-10",
@@ -2137,6 +2176,19 @@
         "empenhado": 17493.92
       },
       {
+        "data": "2026-11-19",
+        "fornecedor": "FUNDO MUN.DE PREVIDENCIA SOCIAL DE ARAL MOREIRA-MS",
+        "cnpj": "14.458.422/0001-10",
+        "categoria": "Obrigações Patronais",
+        "valor": 17174.29,
+        "descricao": "DESPESA QUE SE EMPENHA REFERENTE A CONTRIBUIÇÃO PATRONAL PARA O RPPS - COMPETÊNCIA 12/2026.",
+        "empenho": "381",
+        "elemento": "13",
+        "natureza": "319113",
+        "pago": 17174.29,
+        "empenhado": 17174.29
+      },
+      {
         "data": "2026-03-30",
         "fornecedor": "FELIPE MIRANDA ACOSTA",
         "cnpj": "50.624.463/0001-00",
@@ -2148,6 +2200,19 @@
         "natureza": "339039",
         "pago": 15920.0,
         "empenhado": 15920.0
+      },
+      {
+        "data": "2026-12-17",
+        "fornecedor": "VANDERLEYA ALVES COINETE - ME",
+        "cnpj": "24.168.083/0001-90",
+        "categoria": "Outros Serviços de Terceiros — Pessoa Jurídica",
+        "valor": 15550.0,
+        "descricao": "DESPESA QUE SE EMPENHA REFERENTE A CONTRATAÇÃO DE EMPRESA ESPECIALIZADA PARA A PRESTAÇÃO DE SERVIÇOS DE MANUTENÇÃO, LIMPEZA E HIGIENIZAÇÃO COMPLETA DE APARELHOS DE AR CONDICIONADO TIPO SPLIT E TIPO PI",
+        "empenho": "414",
+        "elemento": "39",
+        "natureza": "339039",
+        "pago": 15550.0,
+        "empenhado": 15550.0
       },
       {
         "data": "2026-11-19",
@@ -2187,19 +2252,6 @@
         "natureza": "319013",
         "pago": 11459.85,
         "empenhado": 11459.85
-      },
-      {
-        "data": "2026-11-19",
-        "fornecedor": "FOLHA DE PAGAMENTO DOS FUNCIONÁRIOS EFETIVOS",
-        "cnpj": "03.973.104/0001-70",
-        "categoria": "Vencimentos e Vantagens Fixas — Pessoal Civil",
-        "valor": 11081.02,
-        "descricao": "DESPESA QUE SE EMPENHA REFERENTE A FOLHA DE PAGAMENTO DOS FUNCIONÁRIOS EFETIVOS - COMPETÊNCIA 12/2026.",
-        "empenho": "378",
-        "elemento": "11",
-        "natureza": "319011",
-        "pago": 11081.02,
-        "empenhado": 38609.68
       },
       {
         "data": "2026-03-16",
@@ -2475,6 +2527,32 @@
         "empenhado": 8561.2
       },
       {
+        "data": "2026-11-19",
+        "fornecedor": "FOLHA DE PAGAMENTO DA PENSIONISTA",
+        "cnpj": "03.973.104/0001-70",
+        "categoria": "Elemento 03",
+        "valor": 8561.2,
+        "descricao": "DESPESA QUE SE EMPENHA REFERENTE A FOLHA DE PAGAMENTO DA PENSIONISTA - COMPETÊNCIA 12/2026.",
+        "empenho": "375",
+        "elemento": "03",
+        "natureza": "319003",
+        "pago": 8561.2,
+        "empenhado": 8561.2
+      },
+      {
+        "data": "2026-11-19",
+        "fornecedor": "FOLHA DE PAGAMENTO DO PRESIDENTE",
+        "cnpj": "03.973.104/0001-70",
+        "categoria": "Vencimentos e Vantagens Fixas — Pessoal Civil",
+        "valor": 8561.2,
+        "descricao": "DESPESA QUE SE EMPENHA REFERENTE A FOLHA DE PAGAMENTO DA PRESIDENTE - COMPETÊNCIA 12/2026.",
+        "empenho": "376",
+        "elemento": "11",
+        "natureza": "319011",
+        "pago": 8561.2,
+        "empenhado": 8561.2
+      },
+      {
         "data": "2026-01-22",
         "fornecedor": "FOLHA DE PAGAMENTO DA PENSIONISTA",
         "cnpj": "03.973.104/0001-70",
@@ -2527,6 +2605,19 @@
         "empenhado": 8211.39
       },
       {
+        "data": "2026-11-19",
+        "fornecedor": "FOLHA DE PAGAMENTO DOS FUNCIONÁRIOS CONTRATADOS",
+        "cnpj": "03.973.104/0001-70",
+        "categoria": "Vencimentos e Vantagens Fixas — Pessoal Civil",
+        "valor": 7751.6,
+        "descricao": "DESPESA QUE SE EMPENHA REFERENTE A FOLHA DE PAGAMENTO DOS FUNCIONÁRIOS CONTRATADOS - COMPETÊNCIA 12/2026.",
+        "empenho": "380",
+        "elemento": "11",
+        "natureza": "319011",
+        "pago": 7751.6,
+        "empenhado": 7751.6
+      },
+      {
         "data": "2026-08-06",
         "fornecedor": "63.445.729 JULIANA EUGENIA FARIA DOS SANTOS",
         "cnpj": "63.445.729/0001-91",
@@ -2551,19 +2642,6 @@
         "natureza": "449052",
         "pago": 6427.5,
         "empenhado": 6427.5
-      },
-      {
-        "data": "2026-11-19",
-        "fornecedor": "FOLHA DE PAGAMENTO DOS FUNCIONÁRIOS COMISSIONADOS",
-        "cnpj": "03.973.104/0001-70",
-        "categoria": "Vencimentos e Vantagens Fixas — Pessoal Civil",
-        "valor": 5799.02,
-        "descricao": "DESPESA QUE SE EMPENHA REFERENTE A FOLHA DE PAGAMENTO DOS FUNCIONÁRIOS COMISSIONADOS - COMPETÊNCIA 12/2026.",
-        "empenho": "379",
-        "elemento": "11",
-        "natureza": "319011",
-        "pago": 5799.02,
-        "empenhado": 85282.82
       },
       {
         "data": "2026-05-14",
@@ -3957,19 +4035,6 @@
         "empenhado": 3400.0
       },
       {
-        "data": "2026-11-19",
-        "fornecedor": "FOLHA DE PAGAMENTO DO PRESIDENTE",
-        "cnpj": "03.973.104/0001-70",
-        "categoria": "Vencimentos e Vantagens Fixas — Pessoal Civil",
-        "valor": 3388.06,
-        "descricao": "DESPESA QUE SE EMPENHA REFERENTE A FOLHA DE PAGAMENTO DA PRESIDENTE - COMPETÊNCIA 12/2026.",
-        "empenho": "376",
-        "elemento": "11",
-        "natureza": "319011",
-        "pago": 3388.06,
-        "empenhado": 8561.2
-      },
-      {
         "data": "2026-02-25",
         "fornecedor": "FOLHA DE PAGAMENTO DOS FUNCIONÁRIOS CONTRATADOS",
         "cnpj": "03.973.104/0001-70",
@@ -5151,19 +5216,6 @@
         "natureza": "339014",
         "pago": 2796.36,
         "empenhado": 2796.36
-      },
-      {
-        "data": "2026-11-19",
-        "fornecedor": "FOLHA DE PAGAMENTO DA PENSIONISTA",
-        "cnpj": "03.973.104/0001-70",
-        "categoria": "Elemento 03",
-        "valor": 2566.23,
-        "descricao": "DESPESA QUE SE EMPENHA REFERENTE A FOLHA DE PAGAMENTO DA PENSIONISTA - COMPETÊNCIA 12/2026.",
-        "empenho": "375",
-        "elemento": "03",
-        "natureza": "319003",
-        "pago": 2566.23,
-        "empenhado": 8561.2
       },
       {
         "data": "2026-01-22",
@@ -6388,6 +6440,19 @@
         "empenhado": 505.27
       },
       {
+        "data": "2026-09-09",
+        "fornecedor": "CAIXA ECONOMICA FEDERAL",
+        "cnpj": "00.360.305/0886-05",
+        "categoria": "Outros Serviços de Terceiros — Pessoa Jurídica",
+        "valor": 365.0,
+        "descricao": "DESPESA QUE SE EMPENHA REFERENTE A TARIFA BANCÁRIA DA CEF, PREVISTA PARA O EXERCÍCIO DE 2026.",
+        "empenho": "284",
+        "elemento": "39",
+        "natureza": "339039",
+        "pago": 365.0,
+        "empenhado": 365.0
+      },
+      {
         "data": "2026-11-18",
         "fornecedor": "META CERTIFICADO DIGITAL LTDA - ME",
         "cnpj": "22.428.026/0001-78",
@@ -6399,32 +6464,6 @@
         "natureza": "339039",
         "pago": 330.0,
         "empenhado": 330.0
-      },
-      {
-        "data": "2026-09-09",
-        "fornecedor": "CAIXA ECONOMICA FEDERAL",
-        "cnpj": "00.360.305/0886-05",
-        "categoria": "Outros Serviços de Terceiros — Pessoa Jurídica",
-        "valor": 292.0,
-        "descricao": "DESPESA QUE SE EMPENHA REFERENTE A TARIFA BANCÁRIA DA CEF, PREVISTA PARA O EXERCÍCIO DE 2026.",
-        "empenho": "284",
-        "elemento": "39",
-        "natureza": "339039",
-        "pago": 292.0,
-        "empenhado": 365.0
-      },
-      {
-        "data": "2026-11-19",
-        "fornecedor": "FOLHA DE PAGAMENTO DOS FUNCIONÁRIOS CONTRATADOS",
-        "cnpj": "03.973.104/0001-70",
-        "categoria": "Vencimentos e Vantagens Fixas — Pessoal Civil",
-        "valor": 103.27,
-        "descricao": "DESPESA QUE SE EMPENHA REFERENTE A FOLHA DE PAGAMENTO DOS FUNCIONÁRIOS CONTRATADOS - COMPETÊNCIA 12/2026.",
-        "empenho": "380",
-        "elemento": "11",
-        "natureza": "319011",
-        "pago": 103.27,
-        "empenhado": 7751.6
       },
       {
         "data": "2026-01-22",
@@ -6518,19 +6557,6 @@
         "empenhado": -286.82
       },
       {
-        "data": "2026-09-29",
-        "fornecedor": "LLT COMERCIO DE MATERIAIS DE CONSTRUCAO EIRELI",
-        "cnpj": "34.360.109/0001-51",
-        "categoria": "Obras e Instalações",
-        "valor": 0.0,
-        "descricao": "DESPESA QUE SE EMPENHA REFERENTE A CONTRATAÇÃO DE EMPRESA ESPECIALIZADA PARA EXECUÇÃO DE REFORMA DOS BANHEIROS DE USO PÚBLICO E COLETIVO DA CÂMARA MUNICIPAL DE ARAL MOREIRA/MS, COM ÁREA TOTAL DE 29,92",
-        "empenho": "307",
-        "elemento": "51",
-        "natureza": "449051",
-        "pago": 0.0,
-        "empenhado": 85680.58
-      },
-      {
         "data": "2026-11-04",
         "fornecedor": "SIGMA ASSESSORIA EM GESTAO PUBLICA LTDA",
         "cnpj": "09.307.578/0001-60",
@@ -6584,19 +6610,6 @@
       },
       {
         "data": "2026-11-19",
-        "fornecedor": "FUNDO MUN.DE PREVIDENCIA SOCIAL DE ARAL MOREIRA-MS",
-        "cnpj": "14.458.422/0001-10",
-        "categoria": "Obrigações Patronais",
-        "valor": 0.0,
-        "descricao": "DESPESA QUE SE EMPENHA REFERENTE A CONTRIBUIÇÃO PATRONAL PARA O RPPS - COMPETÊNCIA 12/2026.",
-        "empenho": "381",
-        "elemento": "13",
-        "natureza": "319113",
-        "pago": 0.0,
-        "empenhado": 17174.29
-      },
-      {
-        "data": "2026-11-19",
         "fornecedor": "INSS-INSTITUTO NACIONAL DO SEGURO SOCIAL",
         "cnpj": "29.979.036/0001-40",
         "categoria": "Obrigações Patronais",
@@ -6607,19 +6620,6 @@
         "natureza": "319013",
         "pago": 0.0,
         "empenhado": 21789.44
-      },
-      {
-        "data": "2026-12-17",
-        "fornecedor": "VANDERLEYA ALVES COINETE - ME",
-        "cnpj": "24.168.083/0001-90",
-        "categoria": "Outros Serviços de Terceiros — Pessoa Jurídica",
-        "valor": 0.0,
-        "descricao": "DESPESA QUE SE EMPENHA REFERENTE A CONTRATAÇÃO DE EMPRESA ESPECIALIZADA PARA A PRESTAÇÃO DE SERVIÇOS DE MANUTENÇÃO, LIMPEZA E HIGIENIZAÇÃO COMPLETA DE APARELHOS DE AR CONDICIONADO TIPO SPLIT E TIPO PI",
-        "empenho": "414",
-        "elemento": "39",
-        "natureza": "339039",
-        "pago": 0.0,
-        "empenhado": 15550.0
       }
     ]
   },
@@ -6627,7 +6627,7 @@
   "naoVerificado": {
     "verbaIndenizatoria": "não verificado: no portal desta câmara não há empenho de indenização (elemento 3.3.90.93) pago a vereador; se a câmara paga verba indenizatória, ela não aparece separada por vereador",
     "notasFiscais": "não verificado: o portal da câmara não publica verba indenizatória nem notas fiscais separadas por vereador, e não há prestação de contas de cada vereador no portal; quem quiser as notas pode pedir à câmara pela Lei de Acesso à Informação (e-SIC)",
-    "subsidio": "não verificado: a folha de pagamento da câmara não responde no portal de transparência (erro do sistema da câmara) (tentativa em 2026-12-21)"
+    "subsidio": "não verificado: a folha de pagamento da câmara não responde no portal de transparência (erro do sistema da câmara) (tentativa em 2026-12-22)"
   },
   "entidadeConfirmada": "Câmara Municipal de Aral Moreira (nome da entidade nos registros); 9 vereadores nas diárias de 2026"
 }

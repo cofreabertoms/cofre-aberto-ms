@@ -1,7 +1,7 @@
 {
   "cidade": "Ribas do Rio Pardo",
   "ibge": "5007109",
-  "ultimaAtualizacao": "2026-12-22T01:28:33",
+  "ultimaAtualizacao": "2026-12-22T09:07:42",
   "sistema": "Fiorilli SCPI",
   "fonte": "Portal de transparência da prefeitura (Fiorilli, 45.174.220.245:8079) — Dados Abertos (VersaoJson) — 2026-12-22",
   "portalOficial": null,
@@ -12,7 +12,7 @@
   "despesas": {
     "totalEmpenhado": 228276854.74,
     "totalLiquidado": 202203088.6,
-    "totalPago": 188682033.67,
+    "totalPago": 188905755.98,
     "empenhos": 3710,
     "empenhadoPorNaturezaMes": {
       "319011": {
@@ -15227,7 +15227,7 @@
         "documento": "05.764.427/0001-80",
         "empenhado": 391937.99,
         "liquidado": 257556.84,
-        "pago": 33834.53,
+        "pago": 257556.84,
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000101/25 - Ano Mod.: 2025 - Modalidade: DISPENSA - Nº Mod.: 26 - Mod. Formatada: 26 - Contratação de empresa remanescente para a execução da obra de"
       },
       {
@@ -45454,7 +45454,7 @@
   "outrasEntidadesExecutivo": {
     "2": {
       "nome": "FUNDO MUNICIPAL DE SAUDE",
-      "empenhos": 2916,
+      "empenhos": 2917,
       "empenhadoPorNaturezaMes": {
         "319011": {
           "01": 29207483.6,
@@ -45500,6 +45500,9 @@
           "08": 407451.0,
           "09": 384000.0,
           "10": 30000.0
+        },
+        "335085": {
+          "12": 30000.0
         },
         "339014": {
           "01": 12332.69,
@@ -45713,17 +45716,19 @@
     },
     "4": {
       "nome": "FUNDEB",
-      "empenhos": 11,
+      "empenhos": 13,
       "empenhadoPorNaturezaMes": {
         "319011": {
           "01": 39167025.0,
           "03": 3548715.67,
           "07": -0.42,
           "10": -882530.0,
-          "11": 688200.0
+          "11": 688200.0,
+          "12": -544953.53
         },
         "319013": {
-          "01": 6029475.0
+          "01": 6029475.0,
+          "12": -1029349.1
         }
       }
     },
