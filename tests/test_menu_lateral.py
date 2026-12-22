@@ -50,6 +50,10 @@ check('href="mailto:cofreabertoms@gmail.com"' in MAPA_HTML
       "e-mail de contato clicável no Contato do rodapé (20/12/2026)")
 check('href="mailto:cofreabertoms@gmail.com"' in (ROOT / "press.html").read_text(encoding="utf-8"),
       "e-mail de contato clicável na página de imprensa")
+security = (ROOT / ".well-known" / "security.txt").read_text(encoding="utf-8")
+check(re.findall(r"[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}", security)
+      == ["cofreabertoms@gmail.com"],
+      "security.txt só com o e-mail público do projeto")
 
 # embutido.js busca o JSON e cai para a cópia do rodapé se falhar
 js = (ROOT / "embutido.js").read_text(encoding="utf-8")
