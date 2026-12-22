@@ -18,25 +18,33 @@ notas = [(v, n) for v in vereadores for n in v.get("despesas") or []]
 assert len(notas) == 2433, len(notas)
 blocos = [bloco_fornecedor(v, n, ctx) for v, n in notas]
 assert all("Este fornecedor, nesta nota" in b for b in blocos)
-assert sum("Ver foto da rua no Google Maps" in b for b in blocos) == 2037
-assert sum("não traz logradouro" in b for b in blocos) == 347
+assert sum("Ver foto da rua no Google Maps" in b for b in blocos) == 2384
+# EI/MEI: endereço completo via espelho que não omite logradouro (22/12/2026)
+assert sum("não trouxeram logradouro" in b for b in blocos) == 0
 assert sum("Este fornecedor, nesta nota: não verificado" in b for b in blocos) == 49
 assert not any("fachada" in b.lower() for b in blocos)
-# Proprietários/sócios (aprovado pelo dono em 20/12/2026): nome e
-# qualificação nas 2.037 notas com quadro; 347 sem quadro não verificadas;
+# Proprietários/sócios (20/12/2026; proprietário EI/MEI e endereço 22/12/2026):
+# nome e qualificação nas 2.037 com quadro; 347 EI/MEI com proprietário da razão social;
 # nunca CPF nem a frase antiga de nome não publicado.
 assert sum("Proprietários/sócios" in b for b in blocos) == 2384
 assert sum("Nome e qualificação do cadastro" in b for b in blocos) == 2037
-assert sum("não traz quadro societário" in b for b in blocos) == 347
+assert sum("proprietário/responsável pelo CNPJ" in b for b in blocos) == 347
+assert sum("Matriz/filiais" in b for b in blocos) == 2384
+assert sum("Funcionários" in b for b in blocos) == 2384
 assert not any("nome de sócio não publicado" in b for b in blocos)
 assert not any(re.search(r"\d{3}\.\d{3}\.\d{3}-\d{2}", b) for b in blocos)
 # Sobrenome sócio × vereador/gabinete: sinal só sobrenome incomum ou dois
 # em sequência, sem afirmar parentesco; resto confere ou não verificado.
 assert sum("Sobrenome × vereador/gabinete" in b for b in blocos) == 2384
 sinais_sob = [b for b in blocos if "não afirma parentesco" in b]
-assert len(sinais_sob) == 23, len(sinais_sob)
+assert len(sinais_sob) == 30, len(sinais_sob)  # 23 sócios + 7 proprietário EI/MEI
 assert all("sinal de atenção" in b and "Explicação inocente" in b for b in sinais_sob)
 
+guanandy = [b for (v, n), b in zip(notas, blocos)
+            if re.sub(r"\D", "", n.get("cnpj") or "") == "08145090000110"]
+assert len(guanandy) == 13
+assert all("Rua Engenheiro Roberto Mange 2236" in b and "Roseneide Goulart" in b
+           and "unidade é matriz" in b for b in guanandy), guanandy[0][:500]
 conecta = [(v, n, b) for (v, n), b in zip(notas, blocos)
            if re.sub(r"\D", "", n.get("cnpj") or "") == "59109679000102"]
 assert len(conecta) == 8
@@ -58,12 +66,12 @@ assert sum("maps/embed/v1/streetview" in b for b in blocos_foto) == esperadas
 # Street View incorporado exige lat,lon; endereço em texto devolve 400.
 assert all(re.search(r"streetview\?key=[^&]+&amp;location=-?\d+\.\d+,-?\d+\.\d+", b)
            for b in blocos_foto if "maps/embed/v1/streetview" in b)
-assert sum("Ver foto da rua no Google Maps" in b for b in blocos_foto) == 2037
+assert sum("Ver foto da rua no Google Maps" in b for b in blocos_foto) == 2384
 # Sem coordenada do número: foto não verificada com motivo, sem ponto
 # aproximado; nota de correção datada em todas as notas com endereço.
 assert sum("Foto incorporada <strong>não verificada</strong>" in b
-           for b in blocos_foto) == 2037 - esperadas
-assert sum("Nota de correção (22/12/2026" in b for b in blocos_foto) == 2037
+           for b in blocos_foto) == 2384 - esperadas
+assert sum("Nota de correção (22/12/2026" in b for b in blocos_foto) == 2384
 # O caso do nº 93: Rua Vinte e Cinco de Dezembro, 93 (coworking), ponto
 # do CNEFE/IBGE, não o do CEP que caía no nº 1313.
 c93 = coords["40425715000100"]

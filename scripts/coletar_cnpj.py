@@ -150,6 +150,7 @@ def resumir(d):
             "dataSituacao": d.get("data_situacao_cadastral"), "motivoSituacao": d.get("descricao_motivo_situacao_cadastral"),
             "municipio": d.get("municipio"), "uf": d.get("uf"), "porte": d.get("porte"),
             "mei": d.get("opcao_pelo_mei"), "natureza": d.get("natureza_juridica"),
+            "tipo": (d.get("descricao_identificador_matriz_filial") or "").title() or None,
             "endereco": " ".join(str(x) for x in (d.get("descricao_tipo_de_logradouro"), d.get("logradouro"), d.get("numero"),
                                                    d.get("complemento")) if x).strip() or None,
             "bairro": d.get("bairro") or None, "cep": re.sub(r"\D", "", str(d.get("cep") or "")) or None,
@@ -162,13 +163,38 @@ def resumir(d):
             "consultadoEm": _hoje_cg().isoformat()}
 
 
+def completar_endereco(c, info):
+    """BrasilAPI/MinhaReceita omitem logradouro/número de empresário
+    individual/MEI (achado do dono em 22/12/2026: Folha do Guanandy sem
+    endereço aqui, com endereço completo em outro espelho). O cadastro da
+    Receita traz o endereço; completa pelo espelho publica.cnpj.ws, sem
+    inventar: só entra o que ele devolve para o mesmo CNPJ."""
+    try:
+        r = requests.get(f"https://publica.cnpj.ws/cnpj/{c}", headers=UA, timeout=30)
+        if r.status_code != 200:
+            return info
+        est = r.json().get("estabelecimento") or {}
+        endereco = " ".join(str(est.get(k)) for k in
+                            ("tipo_logradouro", "logradouro", "numero", "complemento")
+                            if est.get(k)).strip()
+        if endereco:
+            info["endereco"] = endereco
+            info["bairro"] = est.get("bairro") or info.get("bairro")
+            info["cep"] = re.sub(r"\D", "", str(est.get("cep") or "")) or info.get("cep")
+        info["tipo"] = est.get("tipo") or info.get("tipo")
+    except Exception:
+        pass
+    return info
+
+
 def consultar(c):
     for url in APIS:
         for t in range(3):
             try:
                 r = requests.get(url.format(c), headers=UA, timeout=30)
                 if r.status_code == 200:
-                    return resumir(r.json())
+                    info = resumir(r.json())
+                    return info if info.get("endereco") else completar_endereco(c, info)
                 if r.status_code in (400, 404):
                     return {"naoEncontrado": True, "consultadoEm": _hoje_cg().isoformat()}
                 if r.status_code == 429:
@@ -198,7 +224,9 @@ def main():
     # novos primeiro, depois os vencidos e os consultados antes de o endereço ser guardado (sem "cep")
     novos_ = [c for c in alvo if c not in cache]
     velhos = [c for c in alvo if c in cache and ((hoje - date.fromisoformat(cache[c].get("consultadoEm", "2000-01-01"))) > VALIDADE
-                                                 or (("cep" not in cache[c] or any("cpf" not in q for q in cache[c].get("socios", [])))
+                                                 or (("cep" not in cache[c]
+                                                      or (not cache[c].get("endereco") and (hoje - date.fromisoformat(cache[c].get("consultadoEm", "2000-01-01"))) > timedelta(days=30))
+                                                      or any("cpf" not in q for q in cache[c].get("socios", [])))
                                                      and not cache[c].get("naoEncontrado")))]
     # divergiram da Receita na última conferência na fonte (validar_fontes.py): consulta de novo antes de tudo
     try:

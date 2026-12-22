@@ -199,14 +199,23 @@ def bloco_fornecedor(v, nota, ctx):
         linhas.append(("Endereço no cadastro", f"<strong>confere</strong> — {e(endereco_txt)}{botao}"))
     else:
         linhas.append(("Endereço no cadastro",
-                       "<strong>não verificado</strong> — o cadastro não traz logradouro "
-                       f"({e(bairro.title() or 'bairro não informado')}, {e(municipio.title())}/{e(uf)}), "
-                       "comum em MEI/empresário individual. Sem endereço completo, não há foto da rua."))
+                       "<strong>não verificado</strong> — os espelhos do cadastro consultados não "
+                       f"trouxeram logradouro ({e(bairro.title() or 'bairro não informado')}, "
+                       f"{e(municipio.title())}/{e(uf)}). Sem endereço completo confirmado, "
+                       "não há foto da rua."))
     # Proprietários/sócios: nome e qualificação do cadastro, sem CPF
-    # (aprovado pelo dono em 20/12/2026). Empresário individual não traz
-    # quadro no cadastro consultado: fica não verificado, sem tirar nome
-    # da razão social (que pode trazer CPF).
+    # (aprovado pelo dono em 20/12/2026). Empresário individual/MEI não
+    # tem quadro societário: o proprietário/responsável é a própria razão
+    # social do cadastro, com CPF/dígitos removidos (correção pedida pelo
+    # dono em 22/12/2026: faltavam proprietário e endereço da Folha do
+    # Guanandy, que outro espelho mostrava).
     socios = [s for s in (cad.get("socios") or []) if isinstance(s, dict) and s.get("nome")]
+    proprietario = ""
+    if not socios:
+        proprietario = re.sub(r"\*+\d+\*+", "", str(cad.get("razao") or ""))
+        proprietario = re.sub(r"^[\d.\s]+", "", proprietario).strip(" -")
+        if not re.search(r"[A-Za-zÀ-ÿ]{3,}", proprietario):
+            proprietario = ""
     if socios:
         itens = "; ".join(
             f"{e(str(s['nome']).title())} — {e(s.get('qualificacao') or 'qualificação não verificada')}"
@@ -214,16 +223,30 @@ def bloco_fornecedor(v, nota, ctx):
         linhas.append(("Proprietários/sócios",
                        f"<strong>confere</strong> — {itens}. Nome e qualificação do cadastro "
                        "da Receita, sem CPF."))
+    elif proprietario:
+        linhas.append(("Proprietários/sócios",
+                       f"<strong>confere</strong> — {e(proprietario.title())} — proprietário/responsável "
+                       f"pelo CNPJ ({e(cad.get('natureza') or 'empresário individual')}, sem quadro "
+                       "societário). Nome da razão social do cadastro da Receita, sem CPF."))
     else:
         linhas.append(("Proprietários/sócios",
                        "<strong>não verificado</strong> — o cadastro consultado não traz quadro "
-                       f"societário ({e(cad.get('natureza') or 'natureza não verificada')}), comum em "
-                       "empresário individual/MEI. Sem inventar proprietário a partir da razão social."))
+                       f"societário ({e(cad.get('natureza') or 'natureza não verificada')}) nem "
+                       "proprietário legível na razão social."))
+    tipo_unidade = str(cad.get("tipo") or ("Matriz" if cnpj[8:12] == "0001" else "Filial")).title()
+    linhas.append(("Matriz/filiais",
+                   f"<strong>confere</strong> — esta unidade é {e(tipo_unidade.lower())} "
+                   f"(CNPJ {e(cnpj[:2])}.{e(cnpj[2:5])}.{e(cnpj[5:8])}/{e(cnpj[8:12])}-{e(cnpj[12:])}). "
+                   "Filiais: <strong>não verificado</strong> — o cadastro consultado não lista "
+                   "as outras unidades da empresa."))
+    linhas.append(("Funcionários",
+                   "<strong>não verificado</strong> — o cadastro da Receita não traz número "
+                   "de funcionários."))
     # Sobrenome do sócio × vereador/gabinete: sinal de atenção, nunca
     # afirmação de parentesco. Sobrenome comum sozinho não sinaliza.
     indice = (ctx.get("sobrenomes") or {}).get(v.get("nome")) or {}
     achados_sob = []
-    for s in socios:
+    for s in socios + ([{"nome": proprietario}] if proprietario else []):
         sob = _sobrenomes(s.get("nome"))
         papeis = set()
         rotulo = ""
@@ -245,7 +268,7 @@ def bloco_fornecedor(v, nota, ctx):
                        "Explicação inocente: contratação pelo serviço, sem vínculo familiar. "
                        "Documento que confirma ou afasta: declaração de parentesco/vínculo do "
                        "vereador e do gabinete e o contrato/entrega do serviço."))
-    elif socios:
+    elif socios or proprietario:
         faltam = (indice.get("gabinete_total") or 0) - (indice.get("gabinete_nomeados") or 0)
         parcial = (f" Conferência parcial: {faltam} pessoa(s) do gabinete sem nome verificado "
                    "na folha ficam fora do cruzamento." if faltam else "")
@@ -255,8 +278,8 @@ def bloco_fornecedor(v, nota, ctx):
                        "sequência. Sobrenome comum sozinho (Silva, Santos...) não sinaliza." + parcial))
     else:
         linhas.append(("Sobrenome × vereador/gabinete",
-                       "<strong>não verificado</strong> — sem quadro societário no cadastro, não há "
-                       "sobrenome de sócio para cruzar com o vereador e o gabinete."))
+                       "<strong>não verificado</strong> — sem sócio nem proprietário legível no cadastro, "
+                       "não há sobrenome para cruzar com o vereador e o gabinete."))
     if situacao != "ATIVA" and data_situacao and data_nota and data_situacao <= data_nota:
         dias = (data_nota - data_situacao).days
         sinais.append(("Situação na data da nota",
