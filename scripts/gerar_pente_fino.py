@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pente-fino Fase 6: principal, casos aprovados e Como funciona.
+"""Sinais de alerta (Pente-fino interno) Fase 6: principal, casos aprovados e Como funciona.
 
 Só publica caso aprovado pelo dono. EMP-02 exige verificacaoDocumento
 confirmada; placeholder/erro da fonte aparece como problema na fonte /
@@ -44,7 +44,7 @@ def principal():
     total = sum(c["pago"] for c in PUBLICAVEIS)
     corpo = CSS + kpis([(str(len(PUBLICAVEIS)), "casos aprovados publicados"), (str(len(PROBLEMAS)), "problema na fonte"), (str(len(ATIVAS)), "trilhas ativas"),
                         (brl(total), "pagos nos casos publicados"), ("18/12/2026", "aprovação dos casos")])
-    corpo += ("<p>O Pente-fino cruza pagamentos de prefeituras e câmaras de Mato Grosso do Sul com Receita Federal, TSE, PNCP e listas de sanções. "
+    corpo += ("<p>Sinais de alerta cruza pagamentos de prefeituras e câmaras de Mato Grosso do Sul com Receita Federal, TSE, PNCP e listas de sanções. "
               "<strong>Sinal de atenção não é acusação</strong>: cada caso traz o motivo, a explicação inocente possível, a prova e o link da fonte oficial. "
               "Só entram casos aprovados um a um. <a href='/pente-fino/como-funciona/'>Como funciona</a>.</p>")
     corpo += "<input class='pf-busca' id='pf-busca' type='search' placeholder='Buscar empresa, órgão, cidade ou trilha' aria-label='Buscar casos'>"
@@ -58,9 +58,9 @@ def principal():
         for c in PROBLEMAS:
             corpo += f"<section class='pf-caso'><h3>{e(c['orgao'])}</h3><p class='pf-meta'>{brl(c['pago'])} · {c['empenhos']} empenho(s)</p><p><b>Credor no documento:</b> {e(c.get('credorDocumento',''))}. {e(c.get('verificacaoNota',''))}.</p><p>{fontes(c)}</p></section>"
     corpo += "<script>document.getElementById('pf-busca').addEventListener('input',function(){var q=this.value.toLowerCase();document.querySelectorAll('.pf-caso').forEach(function(x){x.style.display=x.dataset.busca.includes(q)?'':'none'})});</script>"
-    return pagina("/pente-fino/", "Pente-fino MS: sinais de atenção nos gastos públicos | Cofre Aberto MS",
-                  "Casos aprovados do Pente-fino em prefeituras e câmaras de MS, com prova, fonte oficial e explicação inocente possível.",
-                  "Pente-fino: sinais de atenção nos gastos públicos de MS", corpo)
+    return pagina("/pente-fino/", "Sinais de alerta nos gastos públicos de MS | Cofre Aberto MS",
+                  "Casos aprovados de Sinais de alerta em prefeituras e câmaras de MS, com prova, fonte oficial e explicação inocente possível.",
+                  "Sinais de alerta nos gastos públicos de MS", corpo)
 
 def caso(c):
     corpo = CSS + kpis([(f"{c['pontuacao']} pts", f"nível {c['nivel']}"), (brl(c["pago"]), f"pago em {c['empenhos']} empenho(s)"),
@@ -74,7 +74,7 @@ def caso(c):
                   resumo(c["texto"], 180), f"{c['empresa']} × {c['orgao']}", corpo, com_cartao=False)
 
 def como():
-    corpo = CSS + "<p>O Pente-fino aponta onde olhar. Não acusa, não substitui órgão de controle e não publica caso sem aprovação um a um.</p>"
+    corpo = CSS + "<p>Sinais de alerta aponta onde olhar. Não acusa, não substitui órgão de controle e não publica caso sem aprovação um a um.</p>"
     corpo += "<h2>Princípios</h2><ul>" + "".join(f"<li>{e(x)}</li>" for x in TRILHAS["principios"]) + "</ul>"
     corpo += f"<h2>Pontuação</h2><p>{e(TRILHAS['pontuacao']['calculo'])}. Alto a partir de 60 pontos; médio a partir de 30.</p>"
     corpo += "<h2>As 17 trilhas ativas</h2>"
@@ -86,9 +86,9 @@ def como():
     corpo += "<h2>Regras de publicação</h2><ul>" + "".join(f"<li>{e(r['regra'])} ({e(r['decidido'])})</li>" for r in TRILHAS["regrasPublicacao"]) + "</ul>"
     corpo += "<h2>Créditos</h2><ul>" + "".join(f"<li>{e(x)}</li>" for x in TRILHAS["creditos"]) + "</ul>"
     corpo += "<h2>Limitações</h2><p>Portal pode publicar CNPJ errado, inclusive placeholder. Nesses casos o caso fica como problema na fonte / não verificado. TCU/CNJ e itens do PNCP avançam em lotes; ausência de sinal não prova regularidade.</p>"
-    return pagina("/pente-fino/como-funciona/", "Como funciona o Pente-fino | Cofre Aberto MS",
-                  "As 17 trilhas ativas, pontuação, fontes, falsos positivos e regras de publicação do Pente-fino.",
-                  "Como funciona o Pente-fino", corpo)
+    return pagina("/pente-fino/como-funciona/", "Como funciona Sinais de alerta | Cofre Aberto MS",
+                  "As 17 trilhas ativas, pontuação, fontes, falsos positivos e regras de publicação de Sinais de alerta.",
+                  "Como funciona Sinais de alerta", corpo)
 
 def main():
     paginas = {"/pente-fino/": principal(), "/pente-fino/como-funciona/": como()}
@@ -98,8 +98,8 @@ def main():
         assert not re.search(r"\b\d{3}\.\d{3}\.\d{3}-\d{2}\b", html), f"CPF formatado em {url}"
         escreve_se_mudou(ROOT / url.strip("/") / "index.html", html)
     for velho in ("/auditoria/", "/alertas-de-contratos-ms/"):
-        escreve_se_mudou(ROOT / velho.strip("/") / "index.html", pagina_redireciona("/pente-fino/", "Pente-fino"))
-    print(f"✅ Pente-fino: {len(PUBLICAVEIS)} casos, {len(ATIVAS)} trilhas ativas, redirects Auditoria/Alertas")
+        escreve_se_mudou(ROOT / velho.strip("/") / "index.html", pagina_redireciona("/pente-fino/", "Sinais de alerta"))
+    print(f"✅ Sinais de alerta: {len(PUBLICAVEIS)} casos, {len(ATIVAS)} trilhas ativas, redirects Auditoria/Alertas")
 
 if __name__ == "__main__":
     main()

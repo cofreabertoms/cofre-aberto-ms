@@ -59,7 +59,7 @@ for href, rotulo in (
         ("/governo-ms/", "Governo MS completo"),
         ("/contador-da-arrecadacao-ms/", "Contador da arrecadação"),
         ("/fiscalizacao-do-interior-ms/", "Fiscalização do interior"),
-        ("/pente-fino/", "Pente-fino"),
+        ("/pente-fino/", "Sinais de alerta"),
         ("/planos-de-compras-ms/", "Planos de compras"),
         ("/gastos-por-tema-ms/", "Gastos por tema"),
         ("/advocacia-e-consultoria-ms/", "Advocacia e consultoria"),

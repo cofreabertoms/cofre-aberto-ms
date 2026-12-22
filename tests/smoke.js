@@ -149,7 +149,7 @@ const falha = (msg) => { problemas.push(msg); console.log("  ❌ " + msg); };
     onde = "pente-fino";
     const pf = await page.evaluate(() => ({ n: document.querySelectorAll('a[href="/pente-fino/"]').length,
       antiga: document.querySelectorAll('button[data-tab="auditoria"]').length }));
-    if (pf.n < 1) falha(`[${nome}] Pente-fino: link ausente no menu`);
+    if (pf.n < 1) falha(`[${nome}] Sinais de alerta: link ausente no menu`);
     if (pf.antiga) falha(`[${nome}] Auditoria antiga ainda no menu`);
     console.log(`  ✅ pente-fino: ${pf.n} links no painel`);
     // abas sem lista clicável: conferem se as tabelas principais têm linhas e se não há NaN/undefined

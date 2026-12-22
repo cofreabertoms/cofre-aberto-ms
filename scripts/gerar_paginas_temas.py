@@ -1934,7 +1934,7 @@ def tema_fiscalizacao_interior():
 
 # Endereços antigos que mudaram: a página antiga continua existindo e manda o visitante para a nova (links antigos não
 # quebram). Saem do sitemap e do índice dos buscadores (noindex + canonical para a nova).
-REDIRECIONA = {"/auditoria/": ("/pente-fino/", "Pente-fino"), "/alertas-de-contratos-ms/": ("/pente-fino/", "Pente-fino"), "/impostometro-ms/": ("/contador-da-arrecadacao-ms/", "Contador da arrecadação MS"),
+REDIRECIONA = {"/auditoria/": ("/pente-fino/", "Sinais de alerta"), "/alertas-de-contratos-ms/": ("/pente-fino/", "Sinais de alerta"), "/impostometro-ms/": ("/contador-da-arrecadacao-ms/", "Contador da arrecadação MS"),
                # 28/11/2026 (SEO): a pergunta do salário de vereador foi juntada à página principal dos vereadores de CG
                "/perguntas/quanto-ganha-um-vereador-de-campo-grande/": ("/vereadores-campo-grande.html", "Salário e gastos dos vereadores de Campo Grande")}
 # /cartao-corporativo-presidente/ redirecionou para /governo-ms/ de 28/11 a 02/12/2026; voltou a ser a página da Presidência
