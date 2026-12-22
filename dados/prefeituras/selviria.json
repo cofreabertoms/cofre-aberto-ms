@@ -1,7 +1,7 @@
 {
   "cidade": "Selvíria",
   "ibge": "5007802",
-  "ultimaAtualizacao": "2026-12-22T01:30:09",
+  "ultimaAtualizacao": "2026-12-22T09:08:59",
   "sistema": "Fiorilli SCPI",
   "fonte": "Portal de transparência da prefeitura (Fiorilli, 45.186.221.158:5656) — Dados Abertos (VersaoJson) — 2026-12-22",
   "portalOficial": "https://www.selviria.ms.gov.br/",
@@ -10,10 +10,10 @@
     "PREFEITURA MUNICIPAL DE SELVIRIA"
   ],
   "despesas": {
-    "totalEmpenhado": 78456997.66,
-    "totalLiquidado": 75010925.77,
-    "totalPago": 73819794.22,
-    "empenhos": 5203,
+    "totalEmpenhado": 78456983.18,
+    "totalLiquidado": 75010911.29,
+    "totalPago": 73819779.74,
+    "empenhos": 5206,
     "empenhadoPorNaturezaMes": {
       "319001": {
         "01": 5427.59,
@@ -179,7 +179,7 @@
         "09": 447606.45,
         "10": 364854.38,
         "11": -532319.74,
-        "12": -64490.72
+        "12": -64505.2
       },
       "339047": {
         "01": 175133.07,
@@ -439,10 +439,10 @@
         "natureza": "339047",
         "fornecedor": "BANCO DO BRASIL SA",
         "documento": "***.***.***-**",
-        "empenhado": 45739.33,
-        "liquidado": 45240.32,
-        "pago": 45240.32,
-        "descricao": "Referente a pagamentos do Pasep exercício 2026."
+        "empenhado": -499.01,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "anulação do saldo. Referente a pagamentos do Pasep exercício 2026."
       },
       {
         "data": "2026-12-18",
@@ -450,10 +450,10 @@
         "natureza": "339047",
         "fornecedor": "BANCO DO BRASIL SA",
         "documento": "***.***.***-**",
-        "empenhado": -499.01,
-        "liquidado": 0.0,
-        "pago": 0.0,
-        "descricao": "anulação do saldo. Referente a pagamentos do Pasep exercício 2026."
+        "empenhado": 45739.33,
+        "liquidado": 45240.32,
+        "pago": 45240.32,
+        "descricao": "Referente a pagamentos do Pasep exercício 2026."
       },
       {
         "data": "2026-12-18",
@@ -828,6 +828,17 @@
         "liquidado": 284.9,
         "pago": 284.9,
         "descricao": "Relativo à concessão de 01 (Uma) diária, por ocasião de sua ida à Chapadão do Sul-MS, para tratar de assuntos de interesse do Município . Saída prevista para o dia 16/12/2026."
+      },
+      {
+        "data": "2026-12-16",
+        "empenho": "4423",
+        "natureza": "339039",
+        "fornecedor": "CARLOS ROBERTO DA SILVA",
+        "documento": "***.***.***-**",
+        "empenhado": -4.95,
+        "liquidado": -4.95,
+        "pago": 0.0,
+        "descricao": "Relativo a abertura de suprimento de fundos em atendimento a Secretaria de transportes, para o pagamento de despesas de pronto atendimento. Previsão para o dia 17/11/2026."
       },
       {
         "data": "2026-12-16",
@@ -2217,6 +2228,17 @@
       },
       {
         "data": "2026-12-11",
+        "empenho": "4394",
+        "natureza": "339039",
+        "fornecedor": "ANDERSON LUIZ LEAL ALMEIDA",
+        "documento": "***.***.***-**",
+        "empenhado": -3.6,
+        "liquidado": -3.6,
+        "pago": 0.0,
+        "descricao": "Relativo à abertura de suprimento de fundos para atender ao departamento de RH com o pagamento de despesas de pronto atendimento, com a previsão de pagamento para o dia 13/11/2026."
+      },
+      {
+        "data": "2026-12-11",
         "empenho": "409",
         "natureza": "339092",
         "fornecedor": "ELEKTRO REDES S.A.",
@@ -3365,17 +3387,6 @@
         "natureza": "319011",
         "fornecedor": "FOLHA DE PAGAMENTO GERAL",
         "documento": "99.999.999/9999-62",
-        "empenhado": -64884.48,
-        "liquidado": 0.0,
-        "pago": 0.0,
-        "descricao": "ANULAÇÃO: INCORPORAÇÃO DA FOLHA DE PAGAMENTO - REF.: 12/2026 - Fechamento 13º Salário ID:(1959)"
-      },
-      {
-        "data": "2026-12-09",
-        "empenho": "4705",
-        "natureza": "319011",
-        "fornecedor": "FOLHA DE PAGAMENTO GERAL",
-        "documento": "99.999.999/9999-62",
         "empenhado": 64884.48,
         "liquidado": 0.0,
         "pago": 0.0,
@@ -3383,11 +3394,11 @@
       },
       {
         "data": "2026-12-09",
-        "empenho": "4704",
+        "empenho": "4705",
         "natureza": "319011",
         "fornecedor": "FOLHA DE PAGAMENTO GERAL",
         "documento": "99.999.999/9999-62",
-        "empenhado": -13080.86,
+        "empenhado": -64884.48,
         "liquidado": 0.0,
         "pago": 0.0,
         "descricao": "ANULAÇÃO: INCORPORAÇÃO DA FOLHA DE PAGAMENTO - REF.: 12/2026 - Fechamento 13º Salário ID:(1959)"
@@ -3402,6 +3413,17 @@
         "liquidado": 0.0,
         "pago": 0.0,
         "descricao": "INCORPORAÇÃO DA FOLHA DE PAGAMENTO - REF.: 12/2026 - Fechamento 13º Salário ID:(1959)"
+      },
+      {
+        "data": "2026-12-09",
+        "empenho": "4704",
+        "natureza": "319011",
+        "fornecedor": "FOLHA DE PAGAMENTO GERAL",
+        "documento": "99.999.999/9999-62",
+        "empenhado": -13080.86,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO: INCORPORAÇÃO DA FOLHA DE PAGAMENTO - REF.: 12/2026 - Fechamento 13º Salário ID:(1959)"
       },
       {
         "data": "2026-12-09",
@@ -4029,6 +4051,17 @@
         "liquidado": 3000.0,
         "pago": 3000.0,
         "descricao": "Relativo à abertura de suprimento de fundos para atender à secretaria municipal de administração com o pagamento de despesas de pronto atendimento, com a previsão de pagamento para o dia 04/12/2026."
+      },
+      {
+        "data": "2026-12-04",
+        "empenho": "4303",
+        "natureza": "339039",
+        "fornecedor": "Mayara Thaisa Veloso Costa",
+        "documento": "***.***.***-**",
+        "empenhado": -5.93,
+        "liquidado": -5.93,
+        "pago": 0.0,
+        "descricao": "Relativo a abertura de suprimento de fundos para atender a Secretaria Municipal de Cultura com o pagamento de despesas de pronto atendimento, com a previsão de pagamento para o dia 06/11/2026."
       },
       {
         "data": "2026-12-03",
@@ -6832,7 +6865,7 @@
         "documento": "***.***.***-**",
         "empenhado": 4200.0,
         "liquidado": 4200.0,
-        "pago": 4200.0,
+        "pago": 4195.05,
         "descricao": "Relativo a abertura de suprimento de fundos em atendimento a Secretaria de transportes, para o pagamento de despesas de pronto atendimento. Previsão para o dia 17/11/2026."
       },
       {
@@ -7151,7 +7184,7 @@
         "documento": "***.***.***-**",
         "empenhado": 3000.0,
         "liquidado": 3000.0,
-        "pago": 3000.0,
+        "pago": 2996.4,
         "descricao": "Relativo à abertura de suprimento de fundos para atender ao departamento de RH com o pagamento de despesas de pronto atendimento, com a previsão de pagamento para o dia 13/11/2026."
       },
       {
@@ -8405,7 +8438,7 @@
         "documento": "***.***.***-**",
         "empenhado": 6000.0,
         "liquidado": 6000.0,
-        "pago": 6000.0,
+        "pago": 5994.07,
         "descricao": "Relativo a abertura de suprimento de fundos para atender a Secretaria Municipal de Cultura com o pagamento de despesas de pronto atendimento, com a previsão de pagamento para o dia 06/11/2026."
       },
       {
@@ -55571,17 +55604,6 @@
         "natureza": "319011",
         "fornecedor": "FOLHA DE PAGAMENTO GERAL",
         "documento": "99.999.999/9999-62",
-        "empenhado": 10748.01,
-        "liquidado": 0.0,
-        "pago": 0.0,
-        "descricao": "INCORPORAÇÃO DA FOLHA DE PAGAMENTO - REF.: 12/2025 - Rescisão ID:(1615)"
-      },
-      {
-        "data": "2026-01-02",
-        "empenho": "60",
-        "natureza": "319011",
-        "fornecedor": "FOLHA DE PAGAMENTO GERAL",
-        "documento": "99.999.999/9999-62",
         "empenhado": -10748.01,
         "liquidado": 0.0,
         "pago": 0.0,
@@ -55589,11 +55611,11 @@
       },
       {
         "data": "2026-01-02",
-        "empenho": "59",
+        "empenho": "60",
         "natureza": "319011",
         "fornecedor": "FOLHA DE PAGAMENTO GERAL",
         "documento": "99.999.999/9999-62",
-        "empenhado": 5775.7,
+        "empenhado": 10748.01,
         "liquidado": 0.0,
         "pago": 0.0,
         "descricao": "INCORPORAÇÃO DA FOLHA DE PAGAMENTO - REF.: 12/2025 - Rescisão ID:(1615)"
@@ -55608,6 +55630,17 @@
         "liquidado": 0.0,
         "pago": 0.0,
         "descricao": "ANULAÇÃO: INCORPORAÇÃO DA FOLHA DE PAGAMENTO - REF.: 12/2025 - Rescisão ID:(1615)"
+      },
+      {
+        "data": "2026-01-02",
+        "empenho": "59",
+        "natureza": "319011",
+        "fornecedor": "FOLHA DE PAGAMENTO GERAL",
+        "documento": "99.999.999/9999-62",
+        "empenhado": 5775.7,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "INCORPORAÇÃO DA FOLHA DE PAGAMENTO - REF.: 12/2025 - Rescisão ID:(1615)"
       },
       {
         "data": "2026-01-02",

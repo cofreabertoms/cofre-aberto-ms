@@ -1,7 +1,7 @@
 {
   "cidade": "Bela Vista",
   "ibge": "5002100",
-  "ultimaAtualizacao": "2026-12-22T01:20:29",
+  "ultimaAtualizacao": "2026-12-22T08:59:14",
   "sistema": "Fiorilli SCPI",
   "fonte": "Portal de transparência da prefeitura (Fiorilli, portaltransparencia.belavista.ms.gov.br) — Dados Abertos (VersaoJson) — 2026-12-22",
   "portalOficial": "https://www.belavista.ms.gov.br/",
@@ -11,8 +11,8 @@
   ],
   "despesas": {
     "totalEmpenhado": 97362746.18,
-    "totalLiquidado": 92070517.34,
-    "totalPago": 85386092.31,
+    "totalLiquidado": 92441915.3,
+    "totalPago": 85402432.2,
     "empenhos": 4997,
     "empenhadoPorNaturezaMes": {
       "319001": {
@@ -795,8 +795,8 @@
         "fornecedor": "SOUZAFRANCO CONSTRUCOES LTDA",
         "documento": "13.311.779/0001-08",
         "empenhado": 324102.52,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 324102.52,
+        "pago": 16205.12,
         "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000072/26 - Ano Mod.: 2026 - Modalidade: CARONA Carona - Nº Mod.: 6 - Mod. Formatada: 6 - Contratação de empresa especializada e"
       },
       {
@@ -2599,8 +2599,8 @@
         "fornecedor": "CALISTO CONVENIENCIA LTDA",
         "documento": "14.240.619/0001-88",
         "empenhado": 756.64,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 756.64,
+        "pago": 37.83,
         "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000052/25 - Ano Mod.: 2025 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 7 - Mod. Formatada: 7 - Registro de Preços visando futura"
       },
       {
@@ -2610,8 +2610,8 @@
         "fornecedor": "CALISTO CONVENIENCIA LTDA",
         "documento": "14.240.619/0001-88",
         "empenhado": 1938.8,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 1938.8,
+        "pago": 96.94,
         "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000052/25 - Ano Mod.: 2025 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 7 - Mod. Formatada: 7 - Registro de Preços visando futura"
       },
       {
@@ -16778,7 +16778,7 @@
         "fornecedor": "SCHMEISKE CONSULTORIA EDUCACIONAL LTDA",
         "documento": "27.536.160/0001-06",
         "empenhado": 56100.0,
-        "liquidado": 5100.0,
+        "liquidado": 10200.0,
         "pago": 5100.0,
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000063/26 - Ano Mod.: 2026 - Modalidade: INEXIGIBILIDADE - Nº Mod.: 19 - Mod. Formatada: 19 - Contratação de serviços técnicos especializados de consu"
       },
@@ -26469,7 +26469,7 @@
         "fornecedor": "PANTANAL GESTAO E TECNOLOGIA LTDA",
         "documento": "18.009.871/0001-31",
         "empenhado": 276500.0,
-        "liquidado": 158000.0,
+        "liquidado": 197500.0,
         "pago": 158000.0,
         "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000051/25 - Ano Mod.: 2025 - Modalidade: CARONA Carona - Nº Mod.: 6 - Mod. Formatada: 6 - CONTRATAÇÃO DE EMPRESA PARA PRESTAÇÃO"
       },
@@ -66500,10 +66500,11 @@
     },
     "4": {
       "nome": "FUNDO MUNICIPAL DE ASSISTENCIA SOCIAL",
-      "empenhos": 1989,
+      "empenhos": 1990,
       "empenhadoPorNaturezaMes": {
         "335043": {
-          "01": 54418.32
+          "01": 54418.32,
+          "12": 6095.5
         },
         "339014": {
           "01": 12419.75,

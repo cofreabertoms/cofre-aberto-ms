@@ -1,7 +1,7 @@
 {
   "cidade": "Antônio João",
   "ibge": "5000906",
-  "ultimaAtualizacao": "2026-12-22T01:36:53",
+  "ultimaAtualizacao": "2026-12-22T09:15:38",
   "sistema": "Quality Sistemas",
   "fonte": "Portal de transparência da prefeitura (Quality Sistemas) — 2026-12-22",
   "portalOficial": "https://web.qualitysistemas.com.br/portal/transparencia_publica/prefeitura_municipal_de_antonio_joao",
@@ -10,9 +10,9 @@
     "PREFEITURA MUNICIPAL DE ANTONIO JOÃO"
   ],
   "despesas": {
-    "totalEmpenhado": 56770340.03,
-    "totalLiquidado": 44773464.65,
-    "totalPago": 43821429.41,
+    "totalEmpenhado": 56780171.83,
+    "totalLiquidado": 44770988.19,
+    "totalPago": 43896481.99,
     "empenhos": 5061,
     "empenhadoPorNaturezaMes": {
       "319003": {
@@ -179,7 +179,7 @@
         "09": 692621.47,
         "10": 460009.22,
         "11": 562918.62,
-        "12": 369023.06
+        "12": 381331.32
       },
       "339031": {
         "01": 16600.0,
@@ -223,7 +223,7 @@
         "09": 406142.08,
         "10": 217256.29,
         "11": 195751.79,
-        "12": 132630.49
+        "12": 130154.03
       },
       "339040": {
         "01": 191600.0,
@@ -312,6 +312,17 @@
       }
     },
     "lista": [
+      {
+        "data": "2026-12-22",
+        "empenho": "5163",
+        "natureza": "339030",
+        "fornecedor": "M A KUHN LTDA - ME",
+        "documento": "52.744.183/0001-53",
+        "empenhado": 12308.26,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": null
+      },
       {
         "data": "2026-12-21",
         "empenho": "5162",
@@ -1058,17 +1069,6 @@
         "empenhado": 474.31,
         "liquidado": 474.31,
         "pago": 474.31,
-        "descricao": null
-      },
-      {
-        "data": "2026-12-21",
-        "empenho": "5092",
-        "natureza": "339039",
-        "fornecedor": "ENERGISA MATO GROSSO DO SUL - DISTRIBUIDORA DE ENERGIA S.A.",
-        "documento": "15.413.826/0001-50",
-        "empenhado": 2476.46,
-        "liquidado": 2476.46,
-        "pago": 27.3,
         "descricao": null
       },
       {
@@ -3290,7 +3290,7 @@
         "documento": "00.394.460/0001-41",
         "empenhado": 70604.88,
         "liquidado": 70604.88,
-        "pago": 0.0,
+        "pago": 70604.88,
         "descricao": null
       },
       {
@@ -7382,7 +7382,7 @@
         "documento": "65.219.116/0001-61",
         "empenhado": 4475.0,
         "liquidado": 4475.0,
-        "pago": 0.0,
+        "pago": 4475.0,
         "descricao": null
       },
       {
@@ -8621,8 +8621,8 @@
         "data": "2026-11-10",
         "empenho": "4392",
         "natureza": "339014",
-        "fornecedor": "MARIANA RIQUERME NUNES SIQUEIRA",
-        "documento": "***.***.***-**",
+        "fornecedor": "[servidor]",
+        "documento": null,
         "empenhado": 352.0,
         "liquidado": 352.0,
         "pago": 352.0,
@@ -30522,8 +30522,8 @@
         "data": "2026-06-23",
         "empenho": "2359",
         "natureza": "339014",
-        "fornecedor": "MARIANA RIQUERME NUNES SIQUEIRA",
-        "documento": "***.***.***-**",
+        "fornecedor": "[servidor]",
+        "documento": null,
         "empenhado": 178.5,
         "liquidado": 178.5,
         "pago": 178.5,
@@ -36473,8 +36473,8 @@
         "data": "2026-05-12",
         "empenho": "1809",
         "natureza": "339014",
-        "fornecedor": "MARIANA RIQUERME NUNES SIQUEIRA",
-        "documento": "***.***.***-**",
+        "fornecedor": "[servidor]",
+        "documento": null,
         "empenhado": 1056.0,
         "liquidado": 1056.0,
         "pago": 1056.0,
@@ -44162,8 +44162,8 @@
         "data": "2026-03-20",
         "empenho": "1102",
         "natureza": "339014",
-        "fornecedor": "MARIANA RIQUERME NUNES SIQUEIRA",
-        "documento": "***.***.***-**",
+        "fornecedor": "[servidor]",
+        "documento": null,
         "empenhado": 264.0,
         "liquidado": 264.0,
         "pago": 264.0,
@@ -46087,8 +46087,8 @@
         "data": "2026-02-27",
         "empenho": "922",
         "natureza": "339014",
-        "fornecedor": "MARIANA RIQUERME NUNES SIQUEIRA",
-        "documento": "***.***.***-**",
+        "fornecedor": "[servidor]",
+        "documento": null,
         "empenhado": 704.0,
         "liquidado": 704.0,
         "pago": 704.0,
@@ -49145,8 +49145,8 @@
         "data": "2026-02-19",
         "empenho": "637",
         "natureza": "339014",
-        "fornecedor": "MARIANA RIQUERME NUNES SIQUEIRA",
-        "documento": "***.***.***-**",
+        "fornecedor": "[servidor]",
+        "documento": null,
         "empenhado": 968.0,
         "liquidado": 968.0,
         "pago": 968.0,
@@ -60272,10 +60272,10 @@
   "folha": {
     "porMes": {
       "11": {
-        "servidores": 744,
-        "proventos": 4349425.13,
-        "descontos": 679404.02,
-        "liquido": 2439006.19
+        "servidores": 731,
+        "proventos": 4283279.45,
+        "descontos": 671480.99,
+        "liquido": 2399812.29
       }
     },
     "mesesSemPublicacao": [
@@ -60310,16 +60310,6 @@
           "proventos": 0,
           "descontos": 4419.93,
           "liquido": 7688.98,
-          "linkFonte": null,
-          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
-        },
-        {
-          "nome": "Mariana Riquerme Nunes Siqueira",
-          "cargo": "SECRETARIO MUNICIPAL DE ADMINISTRAÇÃO E PLANEJAMENTO",
-          "orgao": "SECRETARIA MUNICIPAL DE ADM/PLAN-EFETIVO",
-          "proventos": 8100.69,
-          "descontos": 1455.22,
-          "liquido": 6227.94,
           "linkFonte": null,
           "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
         },
@@ -60479,10 +60469,6 @@
       "SECRET/MUN/ADM/PLANEJAMENTO / EFETIVOS": {
         "servidores": 8,
         "liquido": 33908.7
-      },
-      "SECRET/MUN/DO TRABALHO E ASSIST/SOCIAL/CONTRATO": {
-        "servidores": 12,
-        "liquido": 32965.96
       },
       "SECRET/MUN/SAUDE/LABORATORIO- CONTRATO": {
         "servidores": 7,
@@ -60699,10 +60685,6 @@
       "GABINETE DO PREFEITO / NOMEADOS": {
         "servidores": 3,
         "liquido": 6445.25
-      },
-      "SECRETARIA MUNICIPAL DE ADM/PLAN-EFETIVO": {
-        "servidores": 1,
-        "liquido": 6227.94
       },
       "SECRET/MUN/SAUDE/FISIOTERAPIA- EFETIVOS": {
         "servidores": 2,
@@ -60969,7 +60951,7 @@
         "FUNDEB - FUNDO MUN. DESENV. EDUC. BÁSICA VALORIZ. PROFIS. EDUC. BÁSICA",
         "FUNDO MUNICIPAL DO MEIO AMBIENTE"
       ],
-      "empenhos": 7638,
+      "empenhos": 7698,
       "empenhadoPorNaturezaMes": {
         "319004": {
           "01": 267274.94,
@@ -60983,7 +60965,7 @@
           "09": 784793.03,
           "10": 781405.86,
           "11": 803526.75,
-          "12": 345640.67
+          "12": 1409636.16
         },
         "319011": {
           "01": 1049472.91,
@@ -60997,7 +60979,7 @@
           "09": 990554.43,
           "10": 987687.63,
           "11": 1011202.43,
-          "12": 774623.36
+          "12": 1291411.98
         },
         "319013": {
           "01": 47389.19,
@@ -61011,7 +60993,7 @@
           "09": 146587.94,
           "10": 146774.96,
           "11": 149198.17,
-          "12": 62227.65
+          "12": 218690.08
         },
         "319016": {
           "01": 58158.07,
@@ -61025,7 +61007,7 @@
           "09": 99719.24,
           "10": 96812.75,
           "11": 100660.05,
-          "12": 109938.86
+          "12": 143502.07
         },
         "319091": {
           "01": 64635.81,

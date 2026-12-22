@@ -22,46 +22,6 @@
    "obs": "o portal não responde desde 14/12/2026"
   },
   {
-   "orgao": "Prefeitura Municipal de Guia Lopes da Laguna",
-   "dado": "despesas e diárias",
-   "ultimo": "2026-12-21",
-   "dias": 1,
-   "prazo": 3,
-   "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
-   "nivel": "fora",
-   "obs": "o portal não respondeu (ConnectTimeout: HTTPConnectionPool(host='45.171.204.95', port=8079): Max retries exceeded with url: /transparencia/VersaoJson/Despesas/?); o dado anterior foi mantido"
-  },
-  {
-   "orgao": "Prefeitura Municipal de Jaraguari",
-   "dado": "despesas e diárias",
-   "ultimo": "2026-12-21",
-   "dias": 1,
-   "prazo": 3,
-   "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
-   "nivel": "fora",
-   "obs": "o portal não respondeu (HTTPError: 500 Server Error: Internal Server Error for url: http://pmjaraguari.rcmsuporte.com.br:8079/transparencia/VersaoJson/Desp); o dado anterior foi mantido"
-  },
-  {
-   "orgao": "Prefeitura Municipal de Juti",
-   "dado": "despesas e diárias",
-   "ultimo": "2026-12-21",
-   "dias": 1,
-   "prazo": 3,
-   "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
-   "nivel": "fora",
-   "obs": "o portal não respondeu (ConnectTimeout: HTTPConnectionPool(host='177.73.104.96', port=5656): Max retries exceeded with url: /transparencia/VersaoJson/Despesas/?); o dado anterior foi mantido"
-  },
-  {
-   "orgao": "Prefeitura Municipal de Sidrolândia",
-   "dado": "despesas e diárias",
-   "ultimo": "2026-12-21",
-   "dias": 1,
-   "prazo": 3,
-   "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
-   "nivel": "fora",
-   "obs": "o portal não respondeu (ConnectTimeout: HTTPSConnectionPool(host='srv.sidrolandia.ms.gov.br', port=443): Max retries exceeded with url: /transparencia/VersaoJso); o dado anterior foi mantido"
-  },
-  {
    "orgao": "Câmara Municipal de Angélica",
    "dado": "despesas e diárias",
    "ultimo": null,
@@ -100,6 +60,26 @@
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
    "nivel": "fora",
    "obs": "o portal não publica dados financeiros em formato aberto"
+  },
+  {
+   "orgao": "Prefeitura Municipal de Anastácio",
+   "dado": "despesas e diárias",
+   "ultimo": "2026-12-22",
+   "dias": 0,
+   "prazo": 3,
+   "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
+   "nivel": "fora",
+   "obs": "o portal não respondeu (ValueError: a fonte devolveu 2175 empenhos, menos que os 2178 da coleta anterior — dado anterior mantido); o dado anterior foi mantido"
+  },
+  {
+   "orgao": "Prefeitura Municipal de Tacuru",
+   "dado": "despesas e diárias",
+   "ultimo": "2026-12-22",
+   "dias": 0,
+   "prazo": 3,
+   "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
+   "nivel": "fora",
+   "obs": "o portal não respondeu (ValueError: a fonte devolveu 3628 empenhos, menos que os 3630 da coleta anterior — dado anterior mantido); o dado anterior foi mantido"
   },
   {
    "orgao": "Câmara Municipal de Campo Grande",
@@ -234,7 +214,7 @@
   {
    "orgao": "Câmara Municipal de Água Clara",
    "dado": "despesas e diárias",
-   "ultimo": "2026-12-21",
+   "ultimo": "2026-12-22",
    "dias": 0,
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
@@ -244,7 +224,7 @@
   {
    "orgao": "Câmara Municipal de Alcinópolis",
    "dado": "despesas e diárias",
-   "ultimo": "2026-12-21",
+   "ultimo": "2026-12-22",
    "dias": 0,
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
@@ -254,7 +234,7 @@
   {
    "orgao": "Câmara Municipal de Amambai",
    "dado": "despesas e diárias",
-   "ultimo": "2026-12-21",
+   "ultimo": "2026-12-22",
    "dias": 0,
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
@@ -264,7 +244,7 @@
   {
    "orgao": "Câmara Municipal de Anastácio",
    "dado": "despesas e diárias",
-   "ultimo": "2026-12-21",
+   "ultimo": "2026-12-22",
    "dias": 0,
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
@@ -274,7 +254,7 @@
   {
    "orgao": "Câmara Municipal de Anaurilândia",
    "dado": "despesas e diárias",
-   "ultimo": "2026-12-21",
+   "ultimo": "2026-12-22",
    "dias": 0,
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
@@ -284,7 +264,7 @@
   {
    "orgao": "Câmara Municipal de Antônio João",
    "dado": "despesas e diárias",
-   "ultimo": "2026-12-20",
+   "ultimo": "2026-12-22",
    "dias": 0,
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
@@ -294,7 +274,7 @@
   {
    "orgao": "Câmara Municipal de Aparecida do Taboado",
    "dado": "despesas e diárias",
-   "ultimo": "2026-12-21",
+   "ultimo": "2026-12-22",
    "dias": 0,
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
@@ -304,7 +284,7 @@
   {
    "orgao": "Câmara Municipal de Aquidauana",
    "dado": "despesas e diárias",
-   "ultimo": "2026-12-21",
+   "ultimo": "2026-12-22",
    "dias": 0,
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
@@ -314,7 +294,7 @@
   {
    "orgao": "Câmara Municipal de Aral Moreira",
    "dado": "despesas e diárias",
-   "ultimo": "2026-12-21",
+   "ultimo": "2026-12-22",
    "dias": 0,
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
@@ -324,7 +304,7 @@
   {
    "orgao": "Câmara Municipal de Bandeirantes",
    "dado": "despesas e diárias",
-   "ultimo": "2026-12-18",
+   "ultimo": "2026-12-22",
    "dias": 0,
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
@@ -334,7 +314,7 @@
   {
    "orgao": "Câmara Municipal de Bataguassu",
    "dado": "despesas e diárias",
-   "ultimo": "2026-12-21",
+   "ultimo": "2026-12-22",
    "dias": 0,
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
@@ -344,7 +324,7 @@
   {
    "orgao": "Câmara Municipal de Batayporã",
    "dado": "despesas e diárias",
-   "ultimo": "2026-12-21",
+   "ultimo": "2026-12-22",
    "dias": 0,
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
@@ -354,7 +334,7 @@
   {
    "orgao": "Câmara Municipal de Bodoquena",
    "dado": "despesas e diárias",
-   "ultimo": "2026-12-21",
+   "ultimo": "2026-12-22",
    "dias": 0,
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
@@ -364,7 +344,7 @@
   {
    "orgao": "Câmara Municipal de Bonito",
    "dado": "despesas e diárias",
-   "ultimo": "2026-12-21",
+   "ultimo": "2026-12-22",
    "dias": 0,
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
@@ -374,7 +354,7 @@
   {
    "orgao": "Câmara Municipal de Brasilândia",
    "dado": "despesas e diárias",
-   "ultimo": "2026-12-21",
+   "ultimo": "2026-12-22",
    "dias": 0,
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
@@ -384,7 +364,7 @@
   {
    "orgao": "Câmara Municipal de Caarapó",
    "dado": "despesas e diárias",
-   "ultimo": "2026-12-21",
+   "ultimo": "2026-12-22",
    "dias": 0,
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
@@ -394,7 +374,7 @@
   {
    "orgao": "Câmara Municipal de Camapuã",
    "dado": "despesas e diárias",
-   "ultimo": "2026-12-21",
+   "ultimo": "2026-12-22",
    "dias": 0,
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
@@ -404,7 +384,7 @@
   {
    "orgao": "Câmara Municipal de Caracol",
    "dado": "despesas e diárias",
-   "ultimo": "2026-12-21",
+   "ultimo": "2026-12-22",
    "dias": 0,
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
@@ -414,7 +394,7 @@
   {
    "orgao": "Câmara Municipal de Cassilândia",
    "dado": "despesas e diárias",
-   "ultimo": "2026-12-21",
+   "ultimo": "2026-12-22",
    "dias": 0,
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
@@ -424,7 +404,7 @@
   {
    "orgao": "Câmara Municipal de Chapadão do Sul",
    "dado": "despesas e diárias",
-   "ultimo": "2026-12-21",
+   "ultimo": "2026-12-22",
    "dias": 0,
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
@@ -434,7 +414,7 @@
   {
    "orgao": "Câmara Municipal de Corguinho",
    "dado": "despesas e diárias",
-   "ultimo": "2026-12-18",
+   "ultimo": "2026-12-22",
    "dias": 0,
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
@@ -444,7 +424,7 @@
   {
    "orgao": "Câmara Municipal de Coronel Sapucaia",
    "dado": "despesas e diárias",
-   "ultimo": "2026-12-21",
+   "ultimo": "2026-12-22",
    "dias": 0,
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
@@ -454,7 +434,7 @@
   {
    "orgao": "Câmara Municipal de Corumbá",
    "dado": "despesas e diárias",
-   "ultimo": "2026-12-21",
+   "ultimo": "2026-12-22",
    "dias": 0,
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
@@ -464,7 +444,7 @@
   {
    "orgao": "Câmara Municipal de Costa Rica",
    "dado": "despesas e diárias",
-   "ultimo": "2026-12-21",
+   "ultimo": "2026-12-22",
    "dias": 0,
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
@@ -474,7 +454,7 @@
   {
    "orgao": "Câmara Municipal de Coxim",
    "dado": "despesas e diárias",
-   "ultimo": "2026-12-21",
+   "ultimo": "2026-12-22",
    "dias": 0,
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
@@ -484,7 +464,7 @@
   {
    "orgao": "Câmara Municipal de Deodápolis",
    "dado": "despesas e diárias",
-   "ultimo": "2026-12-21",
+   "ultimo": "2026-12-22",
    "dias": 0,
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
@@ -494,7 +474,7 @@
   {
    "orgao": "Câmara Municipal de Dois Irmãos do Buriti",
    "dado": "despesas e diárias",
-   "ultimo": "2026-12-21",
+   "ultimo": "2026-12-22",
    "dias": 0,
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
@@ -504,7 +484,7 @@
   {
    "orgao": "Câmara Municipal de Douradina",
    "dado": "despesas e diárias",
-   "ultimo": "2026-12-21",
+   "ultimo": "2026-12-22",
    "dias": 0,
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
@@ -514,7 +494,7 @@
   {
    "orgao": "Câmara Municipal de Dourados",
    "dado": "despesas e diárias",
-   "ultimo": "2026-12-21",
+   "ultimo": "2026-12-22",
    "dias": 0,
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
@@ -524,7 +504,7 @@
   {
    "orgao": "Câmara Municipal de Eldorado",
    "dado": "despesas e diárias",
-   "ultimo": "2026-12-21",
+   "ultimo": "2026-12-22",
    "dias": 0,
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
@@ -534,7 +514,7 @@
   {
    "orgao": "Câmara Municipal de Fátima do Sul",
    "dado": "despesas e diárias",
-   "ultimo": "2026-12-21",
+   "ultimo": "2026-12-22",
    "dias": 0,
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
@@ -544,7 +524,7 @@
   {
    "orgao": "Câmara Municipal de Figueirão",
    "dado": "despesas e diárias",
-   "ultimo": "2026-12-21",
+   "ultimo": "2026-12-22",
    "dias": 0,
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
@@ -554,7 +534,7 @@
   {
    "orgao": "Câmara Municipal de Glória de Dourados",
    "dado": "despesas e diárias",
-   "ultimo": "2026-12-21",
+   "ultimo": "2026-12-22",
    "dias": 0,
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
@@ -564,7 +544,7 @@
   {
    "orgao": "Câmara Municipal de Guia Lopes da Laguna",
    "dado": "despesas e diárias",
-   "ultimo": "2026-12-21",
+   "ultimo": "2026-12-22",
    "dias": 0,
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
@@ -574,7 +554,7 @@
   {
    "orgao": "Câmara Municipal de Iguatemi",
    "dado": "despesas e diárias",
-   "ultimo": "2026-12-21",
+   "ultimo": "2026-12-22",
    "dias": 0,
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
@@ -584,7 +564,7 @@
   {
    "orgao": "Câmara Municipal de Itaporã",
    "dado": "despesas e diárias",
-   "ultimo": "2026-12-21",
+   "ultimo": "2026-12-22",
    "dias": 0,
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
@@ -594,7 +574,7 @@
   {
    "orgao": "Câmara Municipal de Itaquiraí",
    "dado": "despesas e diárias",
-   "ultimo": "2026-12-21",
+   "ultimo": "2026-12-22",
    "dias": 0,
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
@@ -604,7 +584,7 @@
   {
    "orgao": "Câmara Municipal de Ivinhema",
    "dado": "despesas e diárias",
-   "ultimo": "2026-12-21",
+   "ultimo": "2026-12-22",
    "dias": 0,
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
@@ -614,7 +594,7 @@
   {
    "orgao": "Câmara Municipal de Japorã",
    "dado": "despesas e diárias",
-   "ultimo": "2026-12-21",
+   "ultimo": "2026-12-22",
    "dias": 0,
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
@@ -624,7 +604,7 @@
   {
    "orgao": "Câmara Municipal de Jaraguari",
    "dado": "despesas e diárias",
-   "ultimo": "2026-12-21",
+   "ultimo": "2026-12-22",
    "dias": 0,
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
@@ -634,7 +614,7 @@
   {
    "orgao": "Câmara Municipal de Jardim",
    "dado": "despesas e diárias",
-   "ultimo": "2026-12-21",
+   "ultimo": "2026-12-22",
    "dias": 0,
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
@@ -644,7 +624,7 @@
   {
    "orgao": "Câmara Municipal de Jateí",
    "dado": "despesas e diárias",
-   "ultimo": "2026-12-21",
+   "ultimo": "2026-12-22",
    "dias": 0,
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
@@ -654,7 +634,7 @@
   {
    "orgao": "Câmara Municipal de Juti",
    "dado": "despesas e diárias",
-   "ultimo": "2026-12-21",
+   "ultimo": "2026-12-22",
    "dias": 0,
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
@@ -664,7 +644,7 @@
   {
    "orgao": "Câmara Municipal de Ladário",
    "dado": "despesas e diárias",
-   "ultimo": "2026-12-21",
+   "ultimo": "2026-12-22",
    "dias": 0,
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
@@ -674,7 +654,7 @@
   {
    "orgao": "Câmara Municipal de Laguna Carapã",
    "dado": "despesas e diárias",
-   "ultimo": "2026-12-21",
+   "ultimo": "2026-12-22",
    "dias": 0,
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
@@ -684,7 +664,7 @@
   {
    "orgao": "Câmara Municipal de Maracaju",
    "dado": "despesas e diárias",
-   "ultimo": "2026-12-21",
+   "ultimo": "2026-12-22",
    "dias": 0,
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
@@ -694,7 +674,7 @@
   {
    "orgao": "Câmara Municipal de Mundo Novo",
    "dado": "despesas e diárias",
-   "ultimo": "2026-12-21",
+   "ultimo": "2026-12-22",
    "dias": 0,
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
@@ -704,7 +684,7 @@
   {
    "orgao": "Câmara Municipal de Naviraí",
    "dado": "despesas e diárias",
-   "ultimo": "2026-12-21",
+   "ultimo": "2026-12-22",
    "dias": 0,
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
@@ -714,7 +694,7 @@
   {
    "orgao": "Câmara Municipal de Nioaque",
    "dado": "despesas e diárias",
-   "ultimo": "2026-12-19",
+   "ultimo": "2026-12-22",
    "dias": 0,
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
@@ -724,7 +704,7 @@
   {
    "orgao": "Câmara Municipal de Nova Alvorada do Sul",
    "dado": "despesas e diárias",
-   "ultimo": "2026-12-21",
+   "ultimo": "2026-12-22",
    "dias": 0,
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
@@ -734,7 +714,7 @@
   {
    "orgao": "Câmara Municipal de Nova Andradina",
    "dado": "despesas e diárias",
-   "ultimo": "2026-12-21",
+   "ultimo": "2026-12-22",
    "dias": 0,
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
@@ -744,7 +724,7 @@
   {
    "orgao": "Câmara Municipal de Novo Horizonte do Sul",
    "dado": "despesas e diárias",
-   "ultimo": "2026-12-21",
+   "ultimo": "2026-12-22",
    "dias": 0,
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
@@ -754,7 +734,7 @@
   {
    "orgao": "Câmara Municipal de Paraíso das Águas",
    "dado": "despesas e diárias",
-   "ultimo": "2026-12-21",
+   "ultimo": "2026-12-22",
    "dias": 0,
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
@@ -764,7 +744,7 @@
   {
    "orgao": "Câmara Municipal de Paranaíba",
    "dado": "despesas e diárias",
-   "ultimo": "2026-12-21",
+   "ultimo": "2026-12-22",
    "dias": 0,
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
@@ -774,7 +754,7 @@
   {
    "orgao": "Câmara Municipal de Paranhos",
    "dado": "despesas e diárias",
-   "ultimo": "2026-12-19",
+   "ultimo": "2026-12-22",
    "dias": 0,
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
@@ -784,7 +764,7 @@
   {
    "orgao": "Câmara Municipal de Pedro Gomes",
    "dado": "despesas e diárias",
-   "ultimo": "2026-12-21",
+   "ultimo": "2026-12-22",
    "dias": 0,
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
@@ -794,7 +774,7 @@
   {
    "orgao": "Câmara Municipal de Ponta Porã",
    "dado": "despesas e diárias",
-   "ultimo": "2026-12-20",
+   "ultimo": "2026-12-22",
    "dias": 0,
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
@@ -804,7 +784,7 @@
   {
    "orgao": "Câmara Municipal de Porto Murtinho",
    "dado": "despesas e diárias",
-   "ultimo": "2026-12-21",
+   "ultimo": "2026-12-22",
    "dias": 0,
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
@@ -814,7 +794,7 @@
   {
    "orgao": "Câmara Municipal de Ribas do Rio Pardo",
    "dado": "despesas e diárias",
-   "ultimo": "2026-12-21",
+   "ultimo": "2026-12-22",
    "dias": 0,
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
@@ -824,7 +804,7 @@
   {
    "orgao": "Câmara Municipal de Rio Brilhante",
    "dado": "despesas e diárias",
-   "ultimo": "2026-12-21",
+   "ultimo": "2026-12-22",
    "dias": 0,
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
@@ -834,7 +814,7 @@
   {
    "orgao": "Câmara Municipal de Rio Negro",
    "dado": "despesas e diárias",
-   "ultimo": "2026-12-21",
+   "ultimo": "2026-12-22",
    "dias": 0,
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
@@ -844,7 +824,7 @@
   {
    "orgao": "Câmara Municipal de Rochedo",
    "dado": "despesas e diárias",
-   "ultimo": "2026-12-21",
+   "ultimo": "2026-12-22",
    "dias": 0,
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
@@ -854,7 +834,7 @@
   {
    "orgao": "Câmara Municipal de Santa Rita do Pardo",
    "dado": "despesas e diárias",
-   "ultimo": "2026-12-21",
+   "ultimo": "2026-12-22",
    "dias": 0,
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
@@ -864,7 +844,7 @@
   {
    "orgao": "Câmara Municipal de São Gabriel do Oeste",
    "dado": "despesas e diárias",
-   "ultimo": "2026-12-21",
+   "ultimo": "2026-12-22",
    "dias": 0,
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
@@ -874,7 +854,7 @@
   {
    "orgao": "Câmara Municipal de Selvíria",
    "dado": "despesas e diárias",
-   "ultimo": "2026-12-21",
+   "ultimo": "2026-12-22",
    "dias": 0,
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
@@ -884,7 +864,7 @@
   {
    "orgao": "Câmara Municipal de Sete Quedas",
    "dado": "despesas e diárias",
-   "ultimo": "2026-12-21",
+   "ultimo": "2026-12-22",
    "dias": 0,
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
@@ -894,7 +874,7 @@
   {
    "orgao": "Câmara Municipal de Sidrolândia",
    "dado": "despesas e diárias",
-   "ultimo": "2026-12-21",
+   "ultimo": "2026-12-22",
    "dias": 0,
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
@@ -904,7 +884,7 @@
   {
    "orgao": "Câmara Municipal de Tacuru",
    "dado": "despesas e diárias",
-   "ultimo": "2026-12-21",
+   "ultimo": "2026-12-22",
    "dias": 0,
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
@@ -914,7 +894,7 @@
   {
    "orgao": "Câmara Municipal de Taquarussu",
    "dado": "despesas e diárias",
-   "ultimo": "2026-12-21",
+   "ultimo": "2026-12-22",
    "dias": 0,
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
@@ -924,7 +904,7 @@
   {
    "orgao": "Câmara Municipal de Terenos",
    "dado": "despesas e diárias",
-   "ultimo": "2026-12-21",
+   "ultimo": "2026-12-22",
    "dias": 0,
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
@@ -934,7 +914,7 @@
   {
    "orgao": "Câmara Municipal de Três Lagoas",
    "dado": "despesas e diárias",
-   "ultimo": "2026-12-21",
+   "ultimo": "2026-12-22",
    "dias": 0,
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
@@ -944,7 +924,7 @@
   {
    "orgao": "Câmara Municipal de Vicentina",
    "dado": "despesas e diárias",
-   "ultimo": "2026-12-21",
+   "ultimo": "2026-12-22",
    "dias": 0,
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
