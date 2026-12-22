@@ -76,6 +76,11 @@ check("não acusa" in pf_motor.dossie(c), "dossiê traz a frase fixa do Pente-fi
 check(pf_motor.FRASE_DOACAO.startswith("Doação a campanha é legal"), "frase obrigatória do sinal de doação (dono, 17/12/2026)")
 check("EMP-02" in pf_motor.CONFERIR_DOC, "CNPJ baixado/inapto exige conferir o documento de pagamento antes de publicar")
 check(pf_motor.sem_cpf("FULANO 123.456.789-01") == "FULANO", "motor tira CPF do nome do fornecedor MEI")
+check(pf_motor.sem_cpf("FULANO 12345678901 LTDA") == "FULANO LTDA"
+      and pf_receita.sem_cpf("FULANO 123.456.789-01 LTDA") == "FULANO LTDA",
+      "CPF no meio do nome também sai na Receita e no motor")
+check(pf_motor.sem_numero_cpf('{"socio": "FULANO 12345678901"}') == '{"socio": "FULANO [número retirado]"}',
+      "limpeza da fila cobre grafo/estatística/pontuação, não só casos e dossiês")
 
 import yaml
 wf_txt = (ROOT / ".github/workflows/pente-fino.yml").read_text(encoding="utf-8")
@@ -150,7 +155,7 @@ class _RecFalsa:
     def empresa(self, raiz):
         return {"razao": f"EMPRESA {raiz} LTDA"}
     def socios(self, raiz):
-        return [{"nome": "SOCIO COMUM"}] if raiz in ("11111111", "22222222") else [{"nome": f"SOCIO {raiz}"}]
+        return [{"nome": "SOCIO COMUM 12345678901"}] if raiz in ("11111111", "22222222") else [{"nome": f"SOCIO {raiz}"}]
     def matriz(self, raiz):
         return {"logradouro": "RUA A", "numero": "10", "complemento": "", "cep": "79000000",
                 "ddd1": "67", "tel1": "99990000", "email": ""} if raiz in ("33333333", "44444444") else \
@@ -220,8 +225,8 @@ check(all(v["limiteMensal"] is None and "não verificado" in v["situacao"] for v
 import pf_grafo
 class _RecGrafo:
     def socios(self, raiz):
-        return {"11111111": [{"nome": "SOCIO COMUM", "tse": ""}],
-                "22222222": [{"nome": "SOCIO COMUM", "tse": "eleito2024:tse2024:9:cpf"}],
+        return {"11111111": [{"nome": "SOCIO COMUM 12345678901", "tse": ""}],
+                "22222222": [{"nome": "SOCIO COMUM 12345678901", "tse": "eleito2024:tse2024:9:cpf"}],
                 "33333333": [{"nome": "OUTRO SOCIO", "tse": ""}]}[raiz]
     def matriz(self, raiz):
         base = {"logradouro": "RUA A", "numero": "10", "complemento": "", "cep": "79000000",
@@ -234,6 +239,7 @@ check(_g["resumo"]["componentesCom2OuMais"] == 1 and _g["resumo"]["componentesCo
 check(_g["componentes"][0]["politicos"][0]["eleito"] == "Vereador Teste", "grafo alcança o político pelo sócio")
 check("99990000" not in json.dumps(_g) and "a@b.com" not in json.dumps(_g) and "RUA A" not in json.dumps(_g),
       "grafo sem telefone/e-mail/endereço em claro (só hash)")
+check("12345678901" not in json.dumps(_g), "grafo sem número com formato de CPF no nome do sócio")
 
 # Estatística Fase 4: Benford, simulação determinística, sem sinal novo
 import pf_estatistica, random as _random

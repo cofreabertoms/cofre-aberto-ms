@@ -82,12 +82,26 @@ def _d(s):
             return None
 
 
-CPF_NO_NOME = re.compile(r"\s*\d{3}\.?\d{3}\.?\d{3}-?\d{2}\s*$")
+CPF_SOLTO = re.compile(r"(?<![\d/.-])\d{3}\.?\d{3}\.?\d{3}-?\d{2}(?![\d/.-])")
+
+
+def sem_numero_cpf(texto):
+    """Retira número solto com formato de CPF de qualquer texto que vai para a fila.
+
+    A trava de entrega recusa esse formato em casos, dossiês, grafo, estatística e
+    pontuação. A limpeza fica na origem, para todos os arquivos, sem afrouxar a trava.
+    """
+    return CPF_SOLTO.sub("[número retirado]", texto or "")
 
 
 def sem_cpf(nome):
-    """Nome de MEI vem com o CPF do dono no fim (Receita e portais): nunca sai do motor."""
-    return CPF_NO_NOME.sub("", nome or "").strip()
+    """Nome de MEI pode trazer o CPF do dono no fim ou no meio: nunca sai do motor."""
+    return re.sub(r"\s+", " ", CPF_SOLTO.sub("", nome or "")).strip()
+
+
+def gravar_fila(caminho, texto):
+    """Única escrita da fila privada: nenhum arquivo sai sem a limpeza de CPF."""
+    caminho.write_text(sem_numero_cpf(texto), encoding="utf-8")
 
 
 def brl(v):
@@ -1106,13 +1120,13 @@ def main(a):
                 decisoes = None
             break
     agregados = pontuar_agregados(casos, decisoes)
-    (fila / "pontuacao_agregada.json").write_text(json.dumps(agregados, ensure_ascii=False, indent=1), encoding="utf-8")
+    gravar_fila(fila / "pontuacao_agregada.json", json.dumps(agregados, ensure_ascii=False, indent=1))
     # Fase 4: estatística com simulação de falso sinal (relatório interno, sem sinal novo)
     estat_resumo = {"incompleto": True, "motivo": "não executado"}
     try:
         import pf_estatistica
         estat = pf_estatistica.relatorio(pagamentos())
-        (fila / "estatistica.json").write_text(json.dumps(estat, ensure_ascii=False, indent=1), encoding="utf-8")
+        gravar_fila(fila / "estatistica.json", json.dumps(estat, ensure_ascii=False, indent=1))
         estat_resumo = estat["resumo"]
     except Exception as e:
         estat_resumo = {"incompleto": True, "motivo": f"{type(e).__name__}: {e}"}
@@ -1125,13 +1139,12 @@ def main(a):
             import pf_eleitos
             eleitos_g = {e["id"]: e for e in pf_eleitos.eleitos()}
         grafo = pf_grafo.montar(rec, pagamentos(), eleitos_g)
-        (fila / "grafo.json").write_text(json.dumps(grafo, ensure_ascii=False, indent=1), encoding="utf-8")
+        gravar_fila(fila / "grafo.json", json.dumps(grafo, ensure_ascii=False, indent=1))
         grafo_resumo = grafo["resumo"]
     except Exception as e:  # grafo é apoio à revisão: falha não derruba a entrega dos casos
         grafo_resumo = {"incompleto": True, "motivo": f"{type(e).__name__}: {e}"}
-    cpf_solto = re.compile(r"(?<![\d/.-])\d{3}\.?\d{3}\.?\d{3}-?\d{2}(?![\d/.-])")
     for c in casos:
-        (fila / "dossies" / f"{c['id']}.md").write_text(cpf_solto.sub("[número retirado]", dossie(c)), encoding="utf-8")
+        gravar_fila(fila / "dossies" / f"{c['id']}.md", dossie(c))
     niveis = defaultdict(int)
     for c in casos:
         niveis[c["nivel"]] += 1
@@ -1157,8 +1170,7 @@ def main(a):
               "niveis": dict(niveis), "sinaisPorTrilha": dict(sorted(stats.items())),
               "cobertura": cobertura, "grafo": grafo_resumo, "estatistica": estat_resumo,
               "pontuacaoAgregada": agregados["resumo"], "incompleto": sorted(set(incompleto))}
-    (fila / "casos.json").write_text(cpf_solto.sub("[número retirado]", json.dumps({"resumo": resumo, "casos": casos}, ensure_ascii=False, indent=1)),
-                                     encoding="utf-8")
+    gravar_fila(fila / "casos.json", json.dumps({"resumo": resumo, "casos": casos}, ensure_ascii=False, indent=1))
     print(json.dumps(resumo, ensure_ascii=False, indent=1))
     return 0
 
