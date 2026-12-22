@@ -162,19 +162,40 @@ def bloco_fornecedor(v, nota, ctx):
         foto = ""
         coord = (ctx.get("coordenadas") or {}).get(cnpj) or {}
         # Street View incorporado exige latitude/longitude; endereço em
-        # texto devolve erro 400 e a foto não aparece.
-        if re.fullmatch(r"[A-Za-z0-9_-]{20,}", chave) and coord.get("lat") and coord.get("lon"):
+        # texto devolve erro 400 e a foto não aparece. E a coordenada tem
+        # de ser a do NÚMERO, conferida (IBGE/CNEFE ou OSM com
+        # house_number): centroide do trecho da rua ou do CEP mostra
+        # outro número — em 22/12/2026 o endereço nº 93 mostrava a foto
+        # do nº 1313, a 1,2 km. Sem coordenada do número, sem foto
+        # incorporada: fica o botão com o endereço completo.
+        tem_foto = bool(re.fullmatch(r"[A-Za-z0-9_-]{20,}", chave)
+                        and coord.get("precisao") == "numero"
+                        and coord.get("lat") and coord.get("lon"))
+        if tem_foto:
             foto = (f"<iframe title='Foto da rua do endereço cadastrado' loading='lazy' "
                     f"referrerpolicy='strict-origin-when-cross-origin' allowfullscreen "
                     f"style='width:100%;aspect-ratio:16/9;border:0;border-radius:12px' "
                     f"src='https://www.google.com/maps/embed/v1/streetview?key={quote_plus(chave)}"
                     f"&amp;location={coord['lat']},{coord['lon']}'></iframe>")
+            aviso_foto = ("<p>Foto incorporada na coordenada do número do endereço, "
+                          "conferida em fonte pública; a câmera do Google pode ficar a "
+                          "poucos metros e mostrar o imóvel vizinho. ")
+        else:
+            aviso_foto = ("<p>Foto incorporada <strong>não verificada</strong>: a coordenada "
+                          "exata do número não foi localizada em fonte pública conferida, e "
+                          "ponto aproximado da rua ou do CEP pode mostrar outro número. "
+                          "O botão abre a busca pelo endereço completo. ")
         botao = (foto + f"<p><a class='btn' href='https://www.google.com/maps/search/?api=1&amp;query={busca}' "
                  "target='_blank' rel='noopener'>Ver foto da rua no Google Maps ↗</a></p>"
-                 "<p>A foto do Google pode mostrar a rua ou o imóvel vizinho quando o "
-                 "número não é preciso. Endereço no cadastro confere; funcionamento no local fica "
+                 + aviso_foto +
+                 "Endereço no cadastro confere; funcionamento no local fica "
                  "<strong>não verificado</strong> sem alvará, contrato de locação ou conta no CNPJ. "
-                 "Sem placa no local, sozinho, não é sinal de atenção.</p>")
+                 "Sem placa no local, sozinho, não é sinal de atenção.</p>"
+                 "<p><strong>Nota de correção (22/12/2026, válida até 22/03/2027):</strong> "
+                 "até 21/12/2026 a foto incorporada podia mostrar outro número da rua, porque "
+                 "a coordenada vinha do trecho da rua ou do CEP, não do número do endereço. "
+                 "Agora a foto só entra com a coordenada do número conferida; sem ela, fica "
+                 "só o botão pelo endereço completo.</p>")
         linhas.append(("Endereço no cadastro", f"<strong>confere</strong> — {e(endereco_txt)}{botao}"))
     else:
         linhas.append(("Endereço no cadastro",
