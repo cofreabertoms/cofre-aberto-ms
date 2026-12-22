@@ -45,14 +45,31 @@ assert all("Proprietários/sócios" in b and "Sócio-Administrador" in b for _, 
 os.environ["GOOGLE_MAPS_EMBED_API_KEY"] = "chave-de-teste-sem-valor-real"
 blocos_foto = [bloco_fornecedor(v, n, ctx) for v, n in notas]
 coords = json.loads((ROOT / "dados/fornecedores_coordenadas.json").read_text(encoding="utf-8"))
+# Foto incorporada só com coordenada do NÚMERO conferida (IBGE/CNEFE ou
+# OSM com house_number). Centroide de rua/CEP mostrava outro número
+# (endereço 93, foto no 1313, achado do dono em 22/12/2026): nenhuma
+# coordenada publicada pode ter precisão menor que "numero".
+assert all(not v.get("lat") or v.get("precisao") == "numero"
+           for v in coords.values()), "coordenada sem precisão de número"
 esperadas = sum(1 for _, n in notas
-                if (coords.get(re.sub(r"\D", "", n.get("cnpj") or "")) or {}).get("lat"))
-assert esperadas >= 2000, esperadas
+                if (coords.get(re.sub(r"\D", "", n.get("cnpj") or "")) or {}).get("precisao") == "numero")
+assert esperadas >= 1200, esperadas
 assert sum("maps/embed/v1/streetview" in b for b in blocos_foto) == esperadas
 # Street View incorporado exige lat,lon; endereço em texto devolve 400.
 assert all(re.search(r"streetview\?key=[^&]+&amp;location=-?\d+\.\d+,-?\d+\.\d+", b)
            for b in blocos_foto if "maps/embed/v1/streetview" in b)
 assert sum("Ver foto da rua no Google Maps" in b for b in blocos_foto) == 2037
+# Sem coordenada do número: foto não verificada com motivo, sem ponto
+# aproximado; nota de correção datada em todas as notas com endereço.
+assert sum("Foto incorporada <strong>não verificada</strong>" in b
+           for b in blocos_foto) == 2037 - esperadas
+assert sum("Nota de correção (22/12/2026" in b for b in blocos_foto) == 2037
+# O caso do nº 93: Rua Vinte e Cinco de Dezembro, 93 (coworking), ponto
+# do CNEFE/IBGE, não o do CEP que caía no nº 1313.
+c93 = coords["40425715000100"]
+assert c93["precisao"] == "numero" and abs(c93["lat"] - (-20.462357)) < 0.001 \
+    and abs(c93["lon"] - (-54.604620)) < 0.001, c93
 del os.environ["GOOGLE_MAPS_EMBED_API_KEY"]
-print("fornecedor na nota: 2433 blocos, 2037 com sócios e botões Maps, 347 sem quadro/logradouro, "
-      "49 não verificados, 23 sinais de sobrenome OK")
+print(f"fornecedor na nota: 2433 blocos, 2037 com sócios e botões Maps, {esperadas} com foto "
+      "na coordenada do número, 347 sem quadro/logradouro, 49 não verificados, "
+      "23 sinais de sobrenome OK")

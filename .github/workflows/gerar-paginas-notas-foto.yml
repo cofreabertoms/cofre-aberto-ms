@@ -37,7 +37,9 @@ jobs:
           python3 tests/test_fornecedor_na_nota.py
           n=$(grep -rl "maps/embed/v1/streetview" vereador --include=index.html | wc -l)
           echo "páginas com foto incorporada: $n"
-          test "$n" -ge 2000
+          # Foto só com coordenada do número conferida (22/12/2026):
+          # centroide de rua/CEP mostrava outro número e saiu.
+          test "$n" -ge 1200
       - name: Gravar páginas geradas
         run: |
           git config user.name "Cofre Aberto Bot"
