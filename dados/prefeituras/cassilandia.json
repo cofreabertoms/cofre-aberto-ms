@@ -1,19 +1,19 @@
 {
   "cidade": "Cassilândia",
   "ibge": "5002902",
-  "ultimaAtualizacao": "2026-12-21T00:39:06",
+  "ultimaAtualizacao": "2026-12-22T01:21:01",
   "sistema": "Fiorilli SCPI",
-  "fonte": "Portal de transparência da prefeitura (Fiorilli, 45.189.53.3:8076) — Dados Abertos (VersaoJson) — 2026-12-21",
+  "fonte": "Portal de transparência da prefeitura (Fiorilli, 45.189.53.3:8076) — Dados Abertos (VersaoJson) — 2026-12-22",
   "portalOficial": null,
   "codigoEntidade": "2",
   "entidadeNosRegistros": [
     "Prefeitura Municipal de Cassilândia"
   ],
   "despesas": {
-    "totalEmpenhado": 126432212.14,
-    "totalLiquidado": 110282698.71,
-    "totalPago": 103633253.55,
-    "empenhos": 3297,
+    "totalEmpenhado": 125955217.79,
+    "totalLiquidado": 114075638.84,
+    "totalPago": 105282413.88,
+    "empenhos": 3302,
     "empenhadoPorNaturezaMes": {
       "319011": {
         "01": 35952300.0,
@@ -23,7 +23,7 @@
         "09": 369700.0,
         "10": 1930267.18,
         "11": 1699949.3,
-        "12": 240000.0
+        "12": -203567.68
       },
       "319013": {
         "01": 1900000.0,
@@ -62,7 +62,8 @@
       },
       "339008": {
         "01": 1200000.0,
-        "04": 5811.54
+        "04": 5811.54,
+        "12": -34452.31
       },
       "339014": {
         "01": 65862.57,
@@ -76,7 +77,7 @@
         "09": 15642.47,
         "10": 34748.7,
         "11": 49964.67,
-        "12": 16238.54
+        "12": 17264.18
       },
       "339018": {
         "03": 20000.0,
@@ -244,6 +245,61 @@
     },
     "lista": [
       {
+        "data": "2026-12-21",
+        "empenho": "5",
+        "natureza": "319011",
+        "fornecedor": "PESSOAL - DEMAIS DEPARTAMENTOS",
+        "documento": "03.342.920/0001-86",
+        "empenhado": -105402.37,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "Anulação saldo remanescente"
+      },
+      {
+        "data": "2026-12-21",
+        "empenho": "4",
+        "natureza": "319011",
+        "fornecedor": "PESSOAL - DEMAIS DEPARTAMENTOS",
+        "documento": "03.342.920/0001-86",
+        "empenhado": -338165.31,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "Anulação saldo remanescente"
+      },
+      {
+        "data": "2026-12-21",
+        "empenho": "2903",
+        "natureza": "339014",
+        "fornecedor": "RODRIGO BARBOSA DE FREITAS",
+        "documento": "***.***.***-**",
+        "empenhado": 683.76,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "Empenho referente a concessão de 1/2 diária para o deslocamento até o município de Barretos-SP,  para inauguração da Casa de Apoio aos Pacientes em tratamento naquele município, com horário estimado d"
+      },
+      {
+        "data": "2026-12-21",
+        "empenho": "2902",
+        "natureza": "339014",
+        "fornecedor": "[servidor]",
+        "documento": null,
+        "empenhado": 341.88,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "Empenho referente a concessão de 1/2 diária para o deslocamento até o município de Barretos-SP,  para inauguração da Casa de Apoio aos Pacientes em tratamento, com horário estimado de saída de Cassilâ"
+      },
+      {
+        "data": "2026-12-21",
+        "empenho": "19",
+        "natureza": "339008",
+        "fornecedor": "CASSEMS (TODOS)",
+        "documento": "04.311.093/0001-26",
+        "empenhado": -34452.31,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "Anulação ref. saldo remanescente Empenho 19, referente a contribuição à CASSEMS, da parte Patronal dos Funcionários lotados nos diversos Setores da Prefeitura, filiados, conforme Convênio n°. 16/2015,"
+      },
+      {
         "data": "2026-12-18",
         "empenho": "392",
         "natureza": "339039",
@@ -328,7 +384,7 @@
         "documento": null,
         "empenhado": 1709.4,
         "liquidado": 1709.4,
-        "pago": 0.0,
+        "pago": 1709.4,
         "descricao": "Empenho referente a concessão de 01 diária e Meia para ida em Cuiabá-MT, Para   Buscar caminhão Prancha BITUCK que fora doado para o município de Cassilândia. Saída no dia 20/12/2026 ás 06:00 e o reto"
       },
       {
@@ -350,7 +406,7 @@
         "documento": null,
         "empenhado": 2051.28,
         "liquidado": 2051.28,
-        "pago": 0.0,
+        "pago": 2051.28,
         "descricao": "Empenho referente a concessão de 01 diária e Meia para ida em Cuiabá-MT, Para   Buscar caminhão Prancha BITUCK que fora doado para o município de Cassilândia. Saída no dia 20/12/2026 ás 06:00 e o reto"
       },
       {
@@ -361,7 +417,7 @@
         "documento": null,
         "empenhado": 2051.28,
         "liquidado": 2051.28,
-        "pago": 0.0,
+        "pago": 2051.28,
         "descricao": "Empenho referente a concessão de 01 diária e Meia para ida em Cuiabá-MT, Para   Buscar caminhão Prancha BITUCK que fora doado para o município de Cassilândia. Saída no dia 20/12/2026 ás 06:00 e o reto"
       },
       {
@@ -911,7 +967,7 @@
         "documento": null,
         "empenhado": 199.43,
         "liquidado": 199.43,
-        "pago": 0.0,
+        "pago": 199.43,
         "descricao": "Empenho referente a concessão de Meia diária para ida em Lagoa Santa-GO, para levar os alunos da  Escola Municipal Antônio Paulino, para momento de confraternização e lazer no dia 15 de Dezembro de 20"
       },
       {
@@ -1427,7 +1483,7 @@
         "fornecedor": "D. DE OLIVEIRA LOCAÇÕES E SERVIÇOS EIRELI",
         "documento": "16.637.927/0001-77",
         "empenhado": 1477535.11,
-        "liquidado": 0.0,
+        "liquidado": 868347.66,
         "pago": 0.0,
         "descricao": "Valor que se empenha para cobrir despesas referente a contratação de empresa especializada para a prestação de serviços integrados de Gestão de Resíduos e Manutenção Urbana em Áreas do Município e seu"
       },
@@ -2231,7 +2287,7 @@
         "documento": "04.720.131/0001-02",
         "empenhado": 482650.0,
         "liquidado": 444195.73,
-        "pago": 0.0,
+        "pago": 444195.73,
         "descricao": "Valor que se empenha para cobrir despesas referente Contribuição Previdenciária da parte do PATRONAL do pessoal lotado nos DEMAIS DEPARTAMENTOS desta Prefeitura Municipal."
       },
       {
@@ -3000,7 +3056,7 @@
         "fornecedor": "ANTONHEEE KIDS LTDA",
         "documento": "58.416.990/0001-23",
         "empenhado": 59990.0,
-        "liquidado": 0.0,
+        "liquidado": 59990.0,
         "pago": 0.0,
         "descricao": "Valor que se empenha referente serviços de montagem, instalação, fixação, decoração, execução de serviços elétricos, configuração, programação e testes dos elementos decorativos e luminosos natalinos,"
       },
@@ -3066,7 +3122,7 @@
         "fornecedor": "CHIQUINHO DO GAS LTDA",
         "documento": "15.547.375/0001-43",
         "empenhado": 135.0,
-        "liquidado": 0.0,
+        "liquidado": 135.0,
         "pago": 0.0,
         "descricao": "Valor que se empenha para cobrir despesas referente aquisição de Botijões de Gás Completo 13 kg, Gás Liquefeito de Petróleo P13 e Gás Liquefeito P45, em atendimento a Sec. de Adm. Conforme Ata N° 011/"
       },
@@ -3374,7 +3430,7 @@
         "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
         "documento": "09.179.444/0001-00",
         "empenhado": 100000.0,
-        "liquidado": 0.0,
+        "liquidado": 90108.19,
         "pago": 0.0,
         "descricao": "Valor que se empenha para cobrir despesas referente fornecimento de Peças, em atendimento a Sec. de Infraestrutura, Fundersul. Conforme Contrato n° 14/2025, com vigência de 27/03/2025 a 27/03/2027."
       },
@@ -3506,7 +3562,7 @@
         "fornecedor": "COMERCIAL T & C LTDA",
         "documento": "03.527.705/0001-50",
         "empenhado": 2886.12,
-        "liquidado": 0.0,
+        "liquidado": 2886.12,
         "pago": 0.0,
         "descricao": "Valor que se empenha referente Aquisição de Gêneros Alimentícios para Merenda Escolar, em atendimento a Sec. de Educação. Conforme Ata N° 22/26, com vigência de 09/03/26 até 09/03/27."
       },
@@ -3528,7 +3584,7 @@
         "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
         "documento": "09.179.444/0001-00",
         "empenhado": 10500.0,
-        "liquidado": 0.0,
+        "liquidado": 10500.0,
         "pago": 0.0,
         "descricao": "Valor que se empenha para cobrir despesas referente prestação de serviços para manutenção preventiva, corretiva ou emergencial, em atendimento a Sec. de Educação, Manut. do Ensino Infantil. Conforme C"
       },
@@ -4650,7 +4706,7 @@
         "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
         "documento": "09.179.444/0001-00",
         "empenhado": 10000.0,
-        "liquidado": 242.0,
+        "liquidado": 5413.98,
         "pago": 0.0,
         "descricao": "Valor que se empenha para cobrir despesas referente prestação de serviços para manutenção preventiva, corretiva ou emergencial, em atendimento a Sec. de Educação, Manut. do Ensino Fundamental. Conform"
       },
@@ -4805,7 +4861,7 @@
         "documento": "20.323.692/0001-16",
         "empenhado": 1000000.0,
         "liquidado": 445639.16,
-        "pago": 377444.71,
+        "pago": 445639.16,
         "descricao": "Valor que se empenha referente Execução da Obra de Construção de Creche Tipo-1, Rua Salvina Maria de Jesus, Lote 015, QD 29, em atendimento a Sec. de Educação, Conforme Contrato N° 35/2025 com vigênci"
       },
       {
@@ -5629,7 +5685,7 @@
         "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
         "documento": "09.179.444/0001-00",
         "empenhado": 200000.0,
-        "liquidado": 162187.95,
+        "liquidado": 198290.95,
         "pago": 62352.75,
         "descricao": "Valor que se empenha para cobrir despesas referente fornecimento de Peças, em atendimento a Sec. de Infraestrutura, Fundersul. Conforme Contrato n° 14/2025, com vigência de 27/03/2025 a 27/03/2027."
       },
@@ -5728,7 +5784,7 @@
         "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
         "documento": "09.179.444/0001-00",
         "empenhado": 50523.0,
-        "liquidado": 27325.04,
+        "liquidado": 36756.04,
         "pago": 0.0,
         "descricao": "Valor que se empenha para cobrir despesas referente prestação de serviços para manutenção preventiva, corretiva ou emergencial, em atendimento a Sec. de Educação, Manut. do Transporte Escolar. Conform"
       },
@@ -5992,8 +6048,8 @@
         "fornecedor": "PESSOAL - DEMAIS DEPARTAMENTOS",
         "documento": "03.342.920/0001-86",
         "empenhado": 1754395.0,
-        "liquidado": 1033621.76,
-        "pago": 1033621.76,
+        "liquidado": 1440969.56,
+        "pago": 1099287.76,
         "descricao": "Valor que se empenha para cobrir despesas referente vencimento de pessoal (Efetivo/comissionado) lotado na Secretaria Municipal  de Administração e Planejamento."
       },
       {
@@ -6014,8 +6070,8 @@
         "fornecedor": "INSS-INSTITUTO DE PREVIDENCIA SOCIAL",
         "documento": "29.979.036/0001-40",
         "empenhado": 35000.0,
-        "liquidado": 5192.74,
-        "pago": 5192.74,
+        "liquidado": 33326.37,
+        "pago": 33326.37,
         "descricao": "Valor que se empenha para cobrir despesas referente Contribuição ao INSS da parte PATRONAL dos PRESTADORES INDIVIDUAIS pessoal lotados nos DEMAIS DEPARTAMENTO,"
       },
       {
@@ -9468,7 +9524,7 @@
         "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
         "documento": "09.179.444/0001-00",
         "empenhado": 125000.0,
-        "liquidado": 99706.05,
+        "liquidado": 119691.05,
         "pago": 91517.8,
         "descricao": "Valor que se empenha para cobrir despesas referente fornecimento de Peças, em atendimento a Sec. de Infraestrutura, Fundersul. Conforme Contrato n° 14/2025, com vigência de 27/03/2025 a 27/03/2027."
       },
@@ -9479,7 +9535,7 @@
         "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
         "documento": "09.179.444/0001-00",
         "empenhado": 200000.0,
-        "liquidado": 97301.5,
+        "liquidado": 142306.5,
         "pago": 52492.5,
         "descricao": "Valor que se empenha para cobrir despesas referente prestação de serviços para manutenção preventiva, corretiva ou emergencial, em atendimento a Sec. de Infraestrutura, FUNDERSUL. Conforme Contrato n°"
       },
@@ -10755,7 +10811,7 @@
         "fornecedor": "CHIQUINHO DO GAS LTDA",
         "documento": "15.547.375/0001-43",
         "empenhado": 405.0,
-        "liquidado": 0.0,
+        "liquidado": 405.0,
         "pago": 0.0,
         "descricao": "Valor que se empenha para cobrir despesas referente aquisição de Botijões de Gás Completo 13 kg, Gás Liquefeito de Petróleo P13 e Gás Liquefeito P45, em atendimento a Sec. de Adm. Conforme Ata N° 011/"
       },
@@ -11063,8 +11119,8 @@
         "fornecedor": "PREVISCA - PREV.SOC.SERV.PUBL.MUN.CASSIL",
         "documento": "04.720.131/0001-02",
         "empenhado": 500000.0,
-        "liquidado": 358723.59,
-        "pago": 278746.7,
+        "liquidado": 500000.0,
+        "pago": 358723.59,
         "descricao": "Valor que se empenha para cobrir despesas referente Contribuição Previdenciária da parte do PATRONAL do pessoal lotado nos DEMAIS DEPARTAMENTOS desta Prefeitura Municipal."
       },
       {
@@ -11911,7 +11967,7 @@
         "documento": "13.231.693/0001-75",
         "empenhado": 2100000.0,
         "liquidado": 1050000.0,
-        "pago": 700000.0,
+        "pago": 756000.0,
         "descricao": "Valor que se empenha referente a contratação emergencial de serviços especializados na execução de operação e manutenção do sistema de abastecimento e tratamento de água do município, conforme Dispens"
       },
       {
@@ -11943,7 +11999,7 @@
         "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
         "documento": "09.179.444/0001-00",
         "empenhado": 200000.0,
-        "liquidado": 72557.06,
+        "liquidado": 76328.06,
         "pago": 41250.3,
         "descricao": "Valor que se empenha para cobrir despesas referente fornecimento de Peças, em atendimento a Sec. de Educação, Manut. do Transporte Escolar . Conforme Contrato n° 14/2025, com vigência de 27/03/2025 a"
       },
@@ -11965,7 +12021,7 @@
         "fornecedor": "PASEP PROGR.FORM.PATR.SERV.PUBLICO",
         "documento": "00.394.460/0058-87",
         "empenhado": 1182595.99,
-        "liquidado": 423925.66,
+        "liquidado": 547025.32,
         "pago": 423925.66,
         "descricao": "Valor que se empenha para cobrir despesas referente contribuição ao PASEP dos recursos estaduais e Próprios a serem recebidos no decorrer do exercício 2026."
       },
@@ -15210,7 +15266,7 @@
         "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
         "documento": "09.179.444/0001-00",
         "empenhado": 140000.0,
-        "liquidado": 128708.95,
+        "liquidado": 139638.95,
         "pago": 106773.95,
         "descricao": "Valor que se empenha para cobrir despesas referente prestação de serviços para manutenção preventiva, corretiva ou emergencial, em atendimento a Sec. de Educação, Manut. do Transporte Escolar. Conform"
       },
@@ -22877,7 +22933,7 @@
         "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
         "documento": "09.179.444/0001-00",
         "empenhado": 14600.0,
-        "liquidado": 3100.0,
+        "liquidado": 3382.0,
         "pago": 2510.0,
         "descricao": "Valor que se empenha para cobrir despesas referente fornecimento de Peças, em atendimento a Sec. de Turismo. Conforme Contrato n° 14/2025, com vigência de 27/03/2025 a 27/03/2027."
       },
@@ -22888,7 +22944,7 @@
         "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
         "documento": "09.179.444/0001-00",
         "empenhado": 8034.0,
-        "liquidado": 1920.0,
+        "liquidado": 2107.0,
         "pago": 1800.0,
         "descricao": "Valor que se empenha para cobrir despesas referente prestação de serviços para manutenção preventiva, corretiva ou emergencial, em atendimento a Sec. de Turismo. Conforme Contrato n° 14/2025, com vigê"
       },
@@ -24263,7 +24319,7 @@
         "fornecedor": "PESSOAL - DEMAIS DEPARTAMENTOS",
         "documento": "03.342.920/0001-86",
         "empenhado": 800000.0,
-        "liquidado": 364594.95,
+        "liquidado": 404870.13,
         "pago": 364594.95,
         "descricao": "Valor que se empenha para cobrir despesas referente vencimento de pessoal (Efetivo/comissionado) lotado na Secretaria Municipal de Desenvolvimento Econômico   e Meio Ambiente,"
       },
@@ -24967,7 +25023,7 @@
         "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
         "documento": "09.179.444/0001-00",
         "empenhado": 50000.0,
-        "liquidado": 11164.0,
+        "liquidado": 11244.0,
         "pago": 11104.0,
         "descricao": "Valor que se empenha para cobrir despesas referente prestação de serviços para manutenção preventiva, corretiva ou emergencial, em atendimento a Sec. de Infraestrutura. Conforme Contrato n° 14/2025, c"
       },
@@ -24978,7 +25034,7 @@
         "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
         "documento": "09.179.444/0001-00",
         "empenhado": 100000.0,
-        "liquidado": 11702.0,
+        "liquidado": 16706.0,
         "pago": 11702.0,
         "descricao": "Valor que se empenha para cobrir despesas referente fornecimento de Peças, em atendimento a Sec. de Infraestrutura. Conforme Contrato n° 14/2025, com vigência de 27/03/2025 a 27/03/2027."
       },
@@ -24989,7 +25045,7 @@
         "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
         "documento": "09.179.444/0001-00",
         "empenhado": 100000.0,
-        "liquidado": 66101.5,
+        "liquidado": 86846.5,
         "pago": 64512.5,
         "descricao": "Valor que se empenha para cobrir despesas referente fornecimento de Peças, em atendimento a Sec. de Agronegócio. Conforme Contrato n° 14/2025, com vigência de 27/03/2025 a 27/03/2027."
       },
@@ -25022,7 +25078,7 @@
         "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
         "documento": "09.179.444/0001-00",
         "empenhado": 56504.0,
-        "liquidado": 17735.0,
+        "liquidado": 17955.0,
         "pago": 17425.0,
         "descricao": "Valor que se empenha para cobrir despesas referente prestação de serviços para manutenção preventiva, corretiva ou emergencial, em atendimento a Sec. de Agronegócio. Conforme Contrato n° 14/2025, com"
       },
@@ -25594,7 +25650,7 @@
         "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
         "documento": "09.179.444/0001-00",
         "empenhado": 71868.0,
-        "liquidado": 44341.6,
+        "liquidado": 45330.6,
         "pago": 39727.6,
         "descricao": "Valor que se empenha para cobrir despesas referente fornecimento de Peças, em atendimento a Sec. de Educação, Manut. do Ens. Fundamental. Conforme Contrato n° 14/2025, com vigência de 27/03/2025 a 27/"
       },
@@ -25627,7 +25683,7 @@
         "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
         "documento": "09.179.444/0001-00",
         "empenhado": 39890.0,
-        "liquidado": 35187.0,
+        "liquidado": 35337.0,
         "pago": 33445.0,
         "descricao": "Valor que se empenha para cobrir despesas referente prestação de serviços para manutenção preventiva, corretiva ou emergencial, em atendimento a Sec. de Educação, Manut. do Ens. Fundamental. Conforme"
       },
@@ -25935,7 +25991,7 @@
         "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
         "documento": "09.179.444/0001-00",
         "empenhado": 64200.0,
-        "liquidado": 37974.0,
+        "liquidado": 50712.0,
         "pago": 37974.0,
         "descricao": "Valor que se empenha para cobrir despesas referente fornecimento de Peças, em atendimento a Sec. de Agronegócio. Conforme Contrato n° 14/2025, com vigência de 27/03/2025 a 27/03/2027."
       },
@@ -26859,7 +26915,7 @@
         "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
         "documento": "09.179.444/0001-00",
         "empenhado": 300000.0,
-        "liquidado": 276879.19,
+        "liquidado": 297075.89,
         "pago": 274884.19,
         "descricao": "Valor que se empenha para cobrir despesas referente fornecimento de Peças, em atendimento a Sec. de Educação, Manut. do Transporte Escolar . Conforme Contrato n° 14/2025, com vigência de 27/03/2025 a"
       },
@@ -31546,7 +31602,7 @@
         "documento": "07.205.546/0001-28",
         "empenhado": 14854.2,
         "liquidado": 13616.35,
-        "pago": 11140.65,
+        "pago": 13616.35,
         "descricao": "Valor que se empenha para cobrir despesas referente Aquisição de 12 Relógios de Ponto com Software Integrado, Fornecimento de Sofware de Gestão de Dados e Prestação de Serviços de Manutenção, Correção"
       },
       {
@@ -32678,8 +32734,8 @@
         "fornecedor": "PESSOAL - DEMAIS DEPARTAMENTOS",
         "documento": "03.342.920/0001-86",
         "empenhado": 2200000.0,
-        "liquidado": 1219920.89,
-        "pago": 1219920.89,
+        "liquidado": 1951764.21,
+        "pago": 1853645.95,
         "descricao": "Valor que se empenha para cobrir despesas referente vencimento de pessoal (Efetivo/comissionado) lotado na Secretaria de Finanças."
       },
       {
@@ -32799,7 +32855,7 @@
         "fornecedor": "PESSOAL - DEMAIS DEPARTAMENTOS",
         "documento": "03.342.920/0001-86",
         "empenhado": 600000.0,
-        "liquidado": 458962.67,
+        "liquidado": 495777.81,
         "pago": 458962.67,
         "descricao": "Valor que se empenha para cobrir despesas referente vencimento de pessoal (Efetivo/comissionado) lotado na Secretaria Municipal de Desenvolvimento Econômico."
       },
@@ -35670,7 +35726,7 @@
         "fornecedor": "J T FERREIRA TRANSPORTES",
         "documento": "19.519.778/0001-30",
         "empenhado": 443097.97,
-        "liquidado": 378819.05,
+        "liquidado": 382845.47,
         "pago": 361870.8,
         "descricao": "Valor que se empenha referente Complemento do Empenho 3333 de 10/12/2025, para transporte de universitários até a UEMS de Cassilândia, nos períodos matutino, vespertino e noturno, durante o ano letivo"
       },
@@ -35692,7 +35748,7 @@
         "fornecedor": "VIAÇÃO MARREIRA LTDA",
         "documento": "21.463.570/0001-98",
         "empenhado": 195816.0,
-        "liquidado": 171817.93,
+        "liquidado": 182464.93,
         "pago": 171817.93,
         "descricao": "Valor que se empenha para cobrir despesas referente Complemento do Empenho 34 de 02/01/2025, para Fretamento de 01 (um) Veículo Tipo MicroÔnibus, para o transporte de professores até o Distrito de Ind"
       },
@@ -35703,7 +35759,7 @@
         "fornecedor": "VIAÇÃO MARREIRA LTDA",
         "documento": "21.463.570/0001-98",
         "empenhado": 280000.0,
-        "liquidado": 259420.0,
+        "liquidado": 279510.0,
         "pago": 259420.0,
         "descricao": "Valor que se empenha para cobrir despesas referente Complemento do Empenho 3362 de 18/12/2025, para Fretamento de 01 Veículo \"Ônibus\", ano e modelo não inferior a 2002, em perfeito estado de conservaç"
       },
@@ -36209,7 +36265,7 @@
         "fornecedor": "PESSOAL - DEMAIS DEPARTAMENTOS",
         "documento": "03.342.920/0001-86",
         "empenhado": 5200000.0,
-        "liquidado": 4858069.89,
+        "liquidado": 4981800.0,
         "pago": 4858069.89,
         "descricao": "Valor que se empenha para cobrir despesas referente vencimento de pessoal (Efetivo/comissionado) lotado na Secretaria de Educação."
       },
@@ -36220,7 +36276,7 @@
         "fornecedor": "PESSOAL - DEMAIS DEPARTAMENTOS",
         "documento": "03.342.920/0001-86",
         "empenhado": 3500000.0,
-        "liquidado": 2771511.8,
+        "liquidado": 3003107.61,
         "pago": 2771511.8,
         "descricao": "Valor que se empenha para cobrir despesas referente vencimento de pessoal (Efetivo/comissionado) lotado na Secretaria de Assistência Social."
       },
@@ -36231,7 +36287,7 @@
         "fornecedor": "PESSOAL - DEMAIS DEPARTAMENTOS",
         "documento": "03.342.920/0001-86",
         "empenhado": 2500000.0,
-        "liquidado": 1937155.92,
+        "liquidado": 2091197.63,
         "pago": 1937155.92,
         "descricao": "Valor que se empenha para cobrir despesas referente vencimento de pessoal (Efetivo/comissionado) lotado na Secretaria de Saneamento e Serviços Públicos."
       },
@@ -36242,7 +36298,7 @@
         "fornecedor": "PESSOAL - DEMAIS DEPARTAMENTOS",
         "documento": "03.342.920/0001-86",
         "empenhado": 3500000.0,
-        "liquidado": 2448760.94,
+        "liquidado": 2661834.69,
         "pago": 2448760.94,
         "descricao": "Valor que se empenha para cobrir despesas referente vencimento de pessoal (Efetivo/comissionado) lotado na Secretaria de Obras."
       },
@@ -36264,7 +36320,7 @@
         "fornecedor": "PESSOAL - DEMAIS DEPARTAMENTOS",
         "documento": "03.342.920/0001-86",
         "empenhado": 300000.0,
-        "liquidado": 273143.34,
+        "liquidado": 300000.0,
         "pago": 273143.34,
         "descricao": "Valor que se empenha para cobrir despesas referente vencimento de pessoal (Efetivo/comissionado) lotado na Controladoria."
       },
@@ -36385,7 +36441,7 @@
         "fornecedor": "PESSOAL - DEMAIS DEPARTAMENTOS",
         "documento": "03.342.920/0001-86",
         "empenhado": 850000.0,
-        "liquidado": 746182.63,
+        "liquidado": 808027.3,
         "pago": 746182.63,
         "descricao": "Valor que se empenha para cobrir despesas referente vencimento de pessoal (Efetivo/comissionado) lotado na Procuradoria."
       },
@@ -36396,7 +36452,7 @@
         "fornecedor": "CASSEMS (TODOS)",
         "documento": "04.311.093/0001-26",
         "empenhado": 1200000.0,
-        "liquidado": 1140110.61,
+        "liquidado": 1165547.69,
         "pago": 1140110.61,
         "descricao": "Valor que se empenha para cobrir despesas referente a contribuição à CASSEMS, da parte Patronal dos Funcionários lotados nos diversos Setores da Prefeitura, filiados, conforme Convênio n°. 16/2015,"
       },
@@ -36430,7 +36486,7 @@
         "documento": "04.720.131/0001-02",
         "empenhado": 1400000.0,
         "liquidado": 1400000.0,
-        "pago": 1135218.52,
+        "pago": 1400000.0,
         "descricao": "Valor que se empenha para cobrir despesas referente  Contribuição Previdenciária da parte do PATRONAL do pessoal lotado nos diversos Setores da Prefeitura Secretaria de Educação."
       },
       {
@@ -36495,7 +36551,7 @@
         "fornecedor": "PESSOAL - DEMAIS DEPARTAMENTOS",
         "documento": "03.342.920/0001-86",
         "empenhado": 1300000.0,
-        "liquidado": 1034300.83,
+        "liquidado": 1128216.4,
         "pago": 1034300.83,
         "descricao": "Valor que se empenha para cobrir despesas referente vencimento de pessoal (Efetivo/comissionado) lotado na Secretaria de Turismo Esporte e Cultura."
       },
@@ -36506,16 +36562,40 @@
         "fornecedor": "PESSOAL - DEMAIS DEPARTAMENTOS",
         "documento": "03.342.920/0001-86",
         "empenhado": 1500000.0,
-        "liquidado": 1012049.66,
+        "liquidado": 1107579.22,
         "pago": 1012049.66,
         "descricao": "Valor que se empenha para cobrir despesas referente vencimento de pessoal (Efetivo/comissionado) lotado no Gabinete do Prefeito."
       }
     ]
   },
   "diarias": {
-    "total": 613573.31,
-    "quantidade": 521,
+    "total": 619584.7,
+    "quantidade": 525,
     "lista": [
+      {
+        "data": "2026-12-21",
+        "favorecido": null,
+        "cargo": null,
+        "valor": 199.43
+      },
+      {
+        "data": "2026-12-21",
+        "favorecido": null,
+        "cargo": null,
+        "valor": 2051.28
+      },
+      {
+        "data": "2026-12-21",
+        "favorecido": null,
+        "cargo": null,
+        "valor": 1709.4
+      },
+      {
+        "data": "2026-12-21",
+        "favorecido": null,
+        "cargo": null,
+        "valor": 2051.28
+      },
       {
         "data": "2026-12-18",
         "favorecido": null,
@@ -43087,11 +43167,12 @@
     },
     "7": {
       "nome": "FMAS - Fundo Municipal de Assistência Social",
-      "empenhos": 824,
+      "empenhos": 841,
       "empenhadoPorNaturezaMes": {
         "319091": {
           "10": 33846.16,
-          "11": 39268.61
+          "11": 39268.61,
+          "12": 5160.65
         },
         "335043": {
           "01": 252786.36,
@@ -43110,7 +43191,7 @@
           "09": 3275.92,
           "10": 9740.25,
           "11": 3182.64,
-          "12": -1707.81
+          "12": 2166.83
         },
         "339030": {
           "01": 14682.7,
@@ -43205,7 +43286,7 @@
     },
     "10": {
       "nome": "FMS - Fundo Municipal de Saúde",
-      "empenhos": 1412,
+      "empenhos": 1415,
       "empenhadoPorNaturezaMes": {
         "319004": {
           "01": 1170000.0,
@@ -43230,7 +43311,7 @@
         "319113": {
           "01": 1517200.0,
           "08": 451800.0,
-          "12": 95129.61
+          "12": 83893.02
         },
         "335043": {
           "01": 1146515.44,

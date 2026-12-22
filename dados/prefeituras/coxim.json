@@ -1,19 +1,19 @@
 {
   "cidade": "Coxim",
   "ibge": "5003306",
-  "ultimaAtualizacao": "2026-12-21T00:41:14",
+  "ultimaAtualizacao": "2026-12-22T01:22:56",
   "sistema": "Fiorilli SCPI",
-  "fonte": "Portal de transparência da prefeitura (Fiorilli, pmcoxim.rcmsuporte.com.br:8079) — Dados Abertos (VersaoJson) — 2026-12-21",
+  "fonte": "Portal de transparência da prefeitura (Fiorilli, pmcoxim.rcmsuporte.com.br:8079) — Dados Abertos (VersaoJson) — 2026-12-22",
   "portalOficial": "https://coxim.ms.gov.br/",
   "codigoEntidade": "2",
   "entidadeNosRegistros": [
     "Prefeitura Municipal de Coxim"
   ],
   "despesas": {
-    "totalEmpenhado": 96079179.07,
-    "totalLiquidado": 91050516.63,
-    "totalPago": 83729366.69,
-    "empenhos": 2049,
+    "totalEmpenhado": 96079759.95,
+    "totalLiquidado": 91212888.93,
+    "totalPago": 83736378.29,
+    "empenhos": 2050,
     "empenhadoPorNaturezaMes": {
       "319004": {
         "01": 1300000.0,
@@ -146,7 +146,7 @@
         "09": 1158342.59,
         "10": 1258730.98,
         "11": 1116519.38,
-        "12": 623679.61
+        "12": 624260.49
       },
       "339040": {
         "01": 234821.02,
@@ -372,7 +372,7 @@
         "fornecedor": "JMRS PUBLICIDADE-LTDA-ME",
         "documento": "07.603.857/0001-45",
         "empenhado": 162700.02,
-        "liquidado": 0.0,
+        "liquidado": 160046.82,
         "pago": 0.0,
         "descricao": "AGÊNCIA DE PUBLICIDADE PARA PRESTAÇÃO DE SERVIÇOS DE PUBLICIDADE E PROPAGANDA PARA DIVULGAÇÃO DOS PROGRAMAS, AÇÕES E CAMPANHAS INSTITUCIONAIS DA PRFEITURA MUNICIPAL DE COXIM (MS)."
       },
@@ -384,7 +384,7 @@
         "documento": "***.***.***-**",
         "empenhado": 1230.72,
         "liquidado": 1230.72,
-        "pago": 0.0,
+        "pago": 1230.72,
         "descricao": "DIÁRIA."
       },
       {
@@ -881,6 +881,17 @@
         "liquidado": 6935.14,
         "pago": 0.0,
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000029/23 - Ano Mod.: 2023 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 7 - Mod. Formatada:  - Contratação de empresa especializada para prestação de se"
+      },
+      {
+        "data": "2026-12-10",
+        "empenho": "1794",
+        "natureza": "339039",
+        "fornecedor": "BANCO DO BRASIL S/A",
+        "documento": "***.***.***-**",
+        "empenhado": 580.88,
+        "liquidado": 580.88,
+        "pago": 580.88,
+        "descricao": "REFERENTE A ESTIMATVA COM DESPESA DE TARIFA BANCÁRIA"
       },
       {
         "data": "2026-12-10",
@@ -2980,7 +2991,7 @@
         "documento": "***.***.***-**",
         "empenhado": 5200.0,
         "liquidado": 5200.0,
-        "pago": 0.0,
+        "pago": 5200.0,
         "descricao": "Com o presente, solicito a Vossa Senhoria que seja realizado a CONCESSÃO DE SUPRIMENTOS DE FUNDOS ao Gestor [pessoa], MATRICULA 47382, CPF [omitido], Banco do Brasil, Agencia 0552-5, C"
       },
       {
@@ -6884,7 +6895,7 @@
         "fornecedor": "JMRS PUBLICIDADE-LTDA-ME",
         "documento": "07.603.857/0001-45",
         "empenhado": 13750.0,
-        "liquidado": 11970.1,
+        "liquidado": 13714.7,
         "pago": 11970.1,
         "descricao": "PUBLICIDADE"
       },
@@ -22775,9 +22786,15 @@
     ]
   },
   "diarias": {
-    "total": 170065.84,
-    "quantidade": 155,
+    "total": 171296.56,
+    "quantidade": 156,
     "lista": [
+      {
+        "data": "2026-12-17",
+        "favorecido": "FLAVIO DIAS",
+        "cargo": "VICE - PREFEITO",
+        "valor": 1230.72
+      },
       {
         "data": "2026-12-11",
         "favorecido": "EDILSON MAGRO",
@@ -24794,7 +24811,7 @@
     },
     "5": {
       "nome": "FUNDO MUNICIPAL DE SAÚDE DE COXIM",
-      "empenhos": 1823,
+      "empenhos": 1848,
       "empenhadoPorNaturezaMes": {
         "319011": {
           "01": 27794580.6,
@@ -24855,7 +24872,7 @@
           "09": 171326.12,
           "10": 304145.04,
           "11": 307193.72,
-          "12": 224436.54
+          "12": 230429.84
         },
         "339032": {
           "01": 222161.48,
@@ -24868,7 +24885,8 @@
           "08": 24292.53,
           "09": 30281.43,
           "10": 89716.11,
-          "11": 77552.74
+          "11": 77552.74,
+          "12": -1804.8
         },
         "339036": {
           "01": 211814.16,
@@ -24893,7 +24911,7 @@
           "09": 705016.45,
           "10": 1129382.08,
           "11": 635569.04,
-          "12": 297955.19
+          "12": 270951.49
         },
         "339048": {
           "01": 343683.45,
@@ -24904,13 +24922,16 @@
           "09": 3242.0,
           "10": 1864.15,
           "11": 4863.0,
-          "12": 1621.0
+          "12": 4577.26
         },
         "339093": {
           "01": 2894.0,
           "02": 3681.41,
           "09": 1200.0,
           "11": 142.0
+        },
+        "449030": {
+          "12": 9998.54
         },
         "449051": {
           "01": 5956174.28,
@@ -24927,7 +24948,7 @@
           "05": 304621.65,
           "09": 2240.0,
           "11": -59018.96,
-          "12": 65587.37
+          "12": 76953.37
         }
       }
     },
