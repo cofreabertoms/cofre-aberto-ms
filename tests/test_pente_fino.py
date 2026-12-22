@@ -87,7 +87,7 @@ wf_txt = (ROOT / ".github/workflows/pente-fino.yml").read_text(encoding="utf-8")
 wf = yaml.safe_load(wf_txt)
 jobs = wf["jobs"]
 check(list(jobs) == ["receita", "sancoes", "pncp", "trilhas", "entrega"], "varredura dividida em 5 jobs")
-check([jobs[j]["timeout-minutes"] for j in jobs] == [75, 25, 50, 25, 15], "timeout próprio por job, nenhum perto de 5h")
+check([jobs[j]["timeout-minutes"] for j in jobs] == [110, 25, 50, 25, 15], "timeout próprio por job, nenhum perto de 5h")
 check("always()" in str(jobs["entrega"].get("if")) and "always()" in str(jobs["trilhas"].get("if")),
       "trilhas e entrega rodam com o que ficou pronto")
 check(wf_txt.count("pf_checkpoint.py baixar") == 3 and wf_txt.count("pf_checkpoint.py guardar") == 3,
@@ -107,6 +107,19 @@ check([c for c, _, _ in lote] == ["1"*14, "2"*14] and not pend,
       "TCU/CNJ só novo ≥10 mil ou ≥250 mil com cache vencido")
 check("pf-checkpoint-" in (ROOT / "scripts/pf_checkpoint.py").read_text(encoding="utf-8"),
       "checkpoint em ramo próprio da fila privada, cifrado")
+import pf_checkpoint, tempfile as _tempfile
+with _tempfile.TemporaryDirectory() as _tmp:
+    _raiz = Path(_tmp)
+    (_raiz / "pente_fino_tmp/receita").mkdir(parents=True)
+    (_raiz / "pente_fino_tmp/tse").mkdir(parents=True)
+    (_raiz / "pente_fino_tmp/receita_ms.sqlite").write_text("x")
+    _antes = pf_checkpoint.ROOT
+    pf_checkpoint.ROOT = _raiz
+    _cams = [str(c) for c in pf_checkpoint.caminhos_checkpoint(
+        "receita", ["pente_fino_tmp/receita", "pente_fino_tmp/tse", "pente_fino_tmp/receita_ms.sqlite"])]
+    pf_checkpoint.ROOT = _antes
+check("pente_fino_tmp/receita" not in _cams and "pente_fino_tmp/receita_ms.sqlite" in _cams,
+      "checkpoint completo sem CSV intermediário (push não estoura o limite do GitHub)")
 check('if [ -s ../pente_fino_tmp/fila/casos.json ]' in wf_txt and 'DEST="execucoes/${{ github.run_id }}"' in wf_txt,
       "entrega sem casos não apaga a varredura boa do mês (só relatório em execucoes/)")
 check("--exclude='relatorio-execucao.*'" in wf_txt,

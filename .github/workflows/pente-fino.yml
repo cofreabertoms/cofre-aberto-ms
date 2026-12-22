@@ -38,7 +38,7 @@ jobs:
     name: Receita e cruzamentos
     if: ${{ !inputs.so_teste_fila }}
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 110
     outputs:
       mes: ${{ steps.mes.outputs.mes }}
     steps:
