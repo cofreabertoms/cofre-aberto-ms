@@ -1076,7 +1076,7 @@ def pontuar_agregados(casos, decisoes=None):
 def dossie(c):
     L = [f"# Caso {c['id']} — {c.get('empresa') or c.get('vereador')} · {c['orgao']}", "",
          f"**Pontuação:** {c['pontuacao']} ({c['nivel']}) · **Situação:** {c['situacao']}", "",
-         "> O Pente-fino aponta onde olhar, não acusa ninguém. Cada sinal tem a prova e o link da fonte oficial.", ""]
+         "> Sinais de alerta aponta onde olhar, não acusa ninguém. Cada sinal tem a prova e o link da fonte oficial.", ""]
     if c.get("cnpj"):
         L += [f"- Empresa: {c['empresa']} (CNPJ {c['cnpj'][:2]}.{c['cnpj'][2:5]}.{c['cnpj'][5:8]}/{c['cnpj'][8:12]}-{c['cnpj'][12:]})",
               f"- Recebido de {c['orgao']} em 2026: {brl(c['pago'])} em {c['empenhos']} empenho(s), de {c.get('primeiro')} a {c.get('ultimo')}"]

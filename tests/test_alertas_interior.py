@@ -41,10 +41,10 @@ txt = json.dumps(d, ensure_ascii=False)
 check(not re.search(r"\d{3}\.\d{3}\.\d{3}-\d{2}", txt), "sem CPF formatado no arquivo de alertas")
 check("fraude" not in txt.lower(), "nunca a palavra fraude")
 html = (ROOT / "alertas-de-contratos-ms" / "index.html").read_text(encoding="utf-8")
-check("url=/pente-fino/" in html, "página antiga redireciona para o Pente-fino (18/12/2026)")
+check("url=/pente-fino/" in html, "página antiga redireciona para Sinais de alerta (18/12/2026)")
 pf = (ROOT / "pente-fino" / "como-funciona" / "index.html").read_text(encoding="utf-8")
 check("sinal de atenção, nunca" in pf and "Não acusa" in pf,
-      "frase padrão de sinal de atenção na página do Pente-fino")
+      "frase padrão de sinal de atenção na página Sinais de alerta")
 
 if erros:
     print(f"\n❌ {len(erros)} falha(s)")

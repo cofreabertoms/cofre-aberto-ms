@@ -135,8 +135,10 @@ check(all(c["verificacaoDocumento"] != "pendente" for c in aprovados if "EMP-02"
 check(sum(t["status"] == "ativa" for t in cfg["trilhas"]) == 17, "17 trilhas ativas na Fase 6")
 gen = (ROOT / "scripts/gerar_pente_fino.py").read_text(encoding="utf-8")
 check('"problema-na-fonte"' in gen and "Problema na fonte" in gen, "EMP-02 pendente não publica; placeholder vira problema na fonte")
-check('"/auditoria/"' in gen and '"/alertas-de-contratos-ms/"' in gen, "redirects Auditoria e Alertas para Pente-fino")
-check('("Pente-fino", "/pente-fino/")' in (ROOT / "scripts/mapa_site.py").read_text(encoding="utf-8"), "menu aponta Pente-fino")
+check('"/auditoria/"' in gen and '"/alertas-de-contratos-ms/"' in gen, "redirects Auditoria e Alertas para Sinais de alerta")
+check('("Sinais de alerta", "/pente-fino/")' in (ROOT / "scripts/mapa_site.py").read_text(encoding="utf-8"), "menu aponta Sinais de alerta (endereço /pente-fino/ mantido)")
+check("Sinais de alerta nos gastos públicos de MS" in gen and "Como funciona Sinais de alerta" in gen,
+      "nome público Sinais de alerta na página e no Como funciona (22/12/2026); endereço mantido")
 check(not re.search(r"\b\d{3}\.\d{3}\.\d{3}-\d{2}\b", json.dumps(aprovados)), "casos aprovados sem CPF formatado")
 check(all(isinstance(f, dict) and f.get("nome") and f.get("detalhe") for c in aprovados for f in c["fontes"]),
       "fontes dos casos nomeadas, com destino/limitação (nunca só 'fonte oficial')")

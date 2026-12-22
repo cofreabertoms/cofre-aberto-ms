@@ -1,5 +1,7 @@
 # Pente-fino — estado em 18/12/2026 (passagem do Claude Code para a sessão Muse)
 
+**Nome público desde 22/12/2026: "Sinais de alerta"** (site e posts), endereço `/pente-fino/` mantido; "Pente-fino" é só o nome interno.
+
 O Pente-fino é o motor de detecção de risco nos gastos públicos de MS que vai substituir a aba "Auditoria". Ele **aponta onde olhar, não acusa**: só "sinal de atenção", cada sinal com prova e link da fonte oficial, sem CPF, e nada vai ao ar sem aprovação do dono. A prioridade é prefeituras, câmaras e vereadores das 79 cidades; só entra o que serve para MS.
 
 **Hoje nada do Pente-fino está publicado no site.** As fases 0, 1 e 2 estão prontas ou em andamento; as fases 3 a 6 ainda não começaram.
