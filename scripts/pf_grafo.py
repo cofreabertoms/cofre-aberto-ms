@@ -39,29 +39,30 @@ def montar(rec, pg, eleitos=None):
     politicos = defaultdict(list)  # raiz -> [{tipo, eleito, confirmacao}]
     for raiz in raizes:
         for s in rec.socios(raiz) or []:
-            nome = pf_motor.norm(_campo(s, "nome"))
+            nome_limpo = pf_motor.sem_cpf(_campo(s, "nome"))
+            nome = pf_motor.norm(nome_limpo)
             if len(nome.split()) >= 2:
                 ligacoes[("socio", nome)].add(raiz)
-                rotulo[("socio", nome)] = _campo(s, "nome").title()
+                rotulo[("socio", nome)] = nome_limpo.title()
             for k in filter(None, (_campo(s, "tse") or "").split("|")):
                 if k.startswith("eleito2024:"):
                     partes = k.split(":")
                     eid, conf = ":".join(partes[1:3]), partes[3]
                     e = (eleitos or {}).get(eid) or {}
-                    politicos[raiz].append({"tipo": "socio-eleito", "socio": _campo(s, "nome").title(),
-                                            "eleito": e.get("urna") or e.get("nome") or eid,
+                    politicos[raiz].append({"tipo": "socio-eleito", "socio": nome_limpo.title(),
+                                            "eleito": pf_motor.sem_cpf(e.get("urna") or e.get("nome") or eid),
                                             "cargo": e.get("cargo"), "cidade": e.get("cidade"),
                                             "confirmacao": "cpf" if conf == "cpf" else "nome (não confirmado por CPF)"})
                 elif k.startswith("doador2024:"):
                     eid = k.split(":", 1)[1]
                     e = (eleitos or {}).get(eid) or {}
-                    politicos[raiz].append({"tipo": "socio-doador", "socio": _campo(s, "nome").title(),
-                                            "eleito": e.get("urna") or e.get("nome") or eid,
+                    politicos[raiz].append({"tipo": "socio-doador", "socio": nome_limpo.title(),
+                                            "eleito": pf_motor.sem_cpf(e.get("urna") or e.get("nome") or eid),
                                             "cargo": e.get("cargo"), "cidade": e.get("cidade"),
                                             "confirmacao": "cpf"})
                 elif k.startswith("candidatos:"):
-                    politicos[raiz].append({"tipo": "socio-agente-politico", "socio": _campo(s, "nome").title(),
-                                            "eleito": k.split(":", 1)[1].split("|")[-1], "confirmacao": "cpf"})
+                    politicos[raiz].append({"tipo": "socio-agente-politico", "socio": nome_limpo.title(),
+                                            "eleito": pf_motor.sem_cpf(k.split(":", 1)[1].split("|")[-1]), "confirmacao": "cpf"})
         m = rec.matriz(raiz)
         end = pf_motor.norm(" ".join(_campo(m, k) for k in ("logradouro", "numero", "complemento", "cep")))
         if _campo(m, "logradouro") and _campo(m, "numero") not in ("", "SN", "S/N", "0"):

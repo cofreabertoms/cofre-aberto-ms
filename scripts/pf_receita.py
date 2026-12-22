@@ -307,7 +307,7 @@ def socios(n, mes=None):
                 cruz += 1
             tot += 1
             cnpj_socio = re.sub(r"\D", "", doc) if tipo == "1" else ""  # CPF nunca sai daqui
-            yield [basico, tipo, nome.strip(), cnpj_socio, r[4], r[5], r[6], r[10], "|".join(chaves)]
+            yield [basico, tipo, sem_cpf(nome), cnpj_socio, r[4], r[5], r[6], r[10], "|".join(chaves)]
     _grava(DIR / f"socios_{n}.csv.gz", COL_SOCIO_OUT, filtro())
     (DIR / f"extra_{n}.txt").write_text("\n".join(sorted(extra)))
     log(f"✅ Socios{n}: {tot:,} sócios guardados, {cruz:,} cruzados com o cofre do TSE, {len(extra):,} empresas fora de MS por sócio eleito/doador")
@@ -320,12 +320,12 @@ def _guardadas_e_extra():
     return s
 
 
-CPF_NO_NOME = re.compile(r"\s*\d{3}\.?\d{3}\.?\d{3}-?\d{2}\s*$")
+CPF_NO_NOME = re.compile(r"(?<![\d/.-])\d{3}\.?\d{3}\.?\d{3}-?\d{2}(?![\d/.-])")
 
 
 def sem_cpf(nome):
-    """A razão social de MEI/empresário individual na Receita termina com o CPF do dono: o número sai aqui."""
-    return CPF_NO_NOME.sub("", nome or "").strip()
+    """Razão social/nome pode trazer CPF do dono no fim ou no meio: o número sai aqui."""
+    return re.sub(r"\s+", " ", CPF_NO_NOME.sub("", nome or "")).strip()
 
 
 def empresas(n, mes=None):
