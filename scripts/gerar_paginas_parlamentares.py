@@ -330,19 +330,27 @@ GA_TAG = f"""<!-- Google tag (gtag.js) — Modo de consentimento: sem cookies at
 
 
 def cabecalho(titulo, descricao, url, imagem, jsonld, tipo="profile", voltar_para=None):
-    """voltar_para: nas páginas de vereador o topo mostra "← Voltar" no lugar de "Abrir o painel" (pedido do dono, 23/12/2026)."""
+    """voltar_para: páginas de vereador sem "Abrir o painel" no topo e com o botão "← Voltar" no padrão das páginas
+    de cidade e de câmara, logo abaixo do topo (pedido do dono, 23/12/2026)."""
     html = _cabecalho(titulo, descricao, url, imagem, jsonld, tipo)
     if voltar_para:
-        html = html.replace(NAV_PAINEL, botao_voltar(voltar_para), 1)
+        html = html.replace(NAV_PAINEL, "", 1).replace("</style>", CSS_VOLTAR + "</style>", 1) + botao_voltar(voltar_para) + "\n"
     return html
 
 
 NAV_PAINEL = '<a class="nav-cta" href="/cofre-aberto-ms.html">Abrir o painel →</a>'
 
+# mesmo botão de gerar_paginas_municipios.voltar (não dá para importar: aquele módulo importa este)
+CSS_VOLTAR = """
+.voltar{display:inline-flex;align-items:center;gap:6px;margin:18px 0 0;padding:8px 14px;border:1px solid var(--border);border-radius:9px;background:var(--surface);color:var(--ink)!important;font-weight:600;font-size:.86rem;text-decoration:none!important}
+.voltar:hover{border-color:var(--accent)}
+.voltar+.breadcrumb{padding-top:12px}
+"""
+
 
 def botao_voltar(padrao):
     """Volta para a página anterior do próprio site (history.back); vindo de fora, leva para `padrao`."""
-    return (f'<a class="nav-cta btn-voltar" href="{padrao}" onclick="if(document.referrer.indexOf(location.origin+\'/\')===0'
+    return (f'<a class="voltar" href="{padrao}" onclick="if(document.referrer.indexOf(location.origin+\'/\')===0'
             f'&amp;&amp;history.length&gt;1){{history.back();return false}}">← Voltar</a>')
 
 
