@@ -53,6 +53,7 @@ AGORA = gm.AGORA
 PESOS_DIM = {"P": 30, "A": 20, "I": 20, "T": 10, "R": 10, "F": 10}
 NOME_DIM = {"P": "Precisão e validação", "A": "Atualização", "I": "Integridade matemática", "T": "Transparência das fontes",
             "R": "Rastreabilidade", "F": "Funcionamento das integrações"}
+EM_IMPLANTACAO = {"diogrande", "assomasul", "doems"}  # 23/12/2026: fora da nota geral até ter conferência na fonte
 TETO = {"divergencia": 40, "falha_coleta": 50, "revisao_manual": 70}
 TETO_SEM_VERIFICACAO = 80
 
@@ -543,15 +544,29 @@ def main():
                       "categoriasTeste": sorted(cats), "avisosMetodologicos": avisos, "notaV1": nota_v1,
                       "dimensoesV1": {k: dims1.get(k) for k in PESOS_DIM},
                       **({"coberturaCamaras": cobc} if cobc else {})}
+    # 23/12/2026 (aprovado pelo dono em 23/12/2026): base nova só entra no índice depois de conferida na fonte. As listadas
+    # em EM_IMPLANTACAO ficam fora da nota geral e das dimensões gerais enquanto não houver conferência (dimensão P vazia),
+    # aparecem como "Em implantação" e entram sozinhas quando a conferência na fonte existir.
+    for b in bases.values():
+        if b["id"] in EM_IMPLANTACAO and b["dimensoes"].get("P") is None:
+            b["emImplantacao"] = True
+            b["notaCalculada"] = b["nota"]
+            b["nota"] = None
+            b["notaV1"] = None
+            b["statusRotulo"] = "Em implantação — fora do índice até ter conferência na fonte"
+            b["statusCor"] = "cinza"
+            b["motivo"] = "base nova sem conferência na fonte oficial: fica fora da nota geral até ser conferida (regra de 23/12/2026)"
     aval = [b for b in bases.values() if b["nota"] is not None]
     peso = sum(b["importancia"] for b in aval)
     geral = round(sum(b["nota"] * b["importancia"] for b in aval) / peso) if peso else None
     dim_geral = {}
     for k in PESOS_DIM:
-        xs = [(b["dimensoes"][k], b["importancia"]) for b in bases.values() if b["dimensoes"][k] is not None]
+        xs = [(b["dimensoes"][k], b["importancia"]) for b in bases.values() if b["dimensoes"][k] is not None and not b.get("emImplantacao")]
         dim_geral[k] = round(sum(v * w for v, w in xs) / sum(w for _, w in xs)) if xs else None
     criticos = []  # o que a média geral não pode esconder
     for b in bases.values():
+        if b.get("emImplantacao"):
+            continue  # fora do índice: não entra nos críticos da média
         # dimensão crítica: dado parado (A), integração falhando (F), sem rastro (R) ou conferência que contradiz/quase nada afirma (P).
         # Testes rasos (I baixa) aparecem nos avisos da base, mas não entram aqui — não são, sozinhos, um problema do dado.
         fracas = [NOME_DIM[k].lower() + f" {v:g}" for k, v in b["dimensoes"].items() if k != "I" and v is not None and v <= 40]

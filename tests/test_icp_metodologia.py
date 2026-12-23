@@ -157,16 +157,18 @@ for fid, b in icp["bases"].items():
     n_ = m.nota(b["dimensoes"], b["classe"], b["cobertura"], b["nivel"])
     if b.get("coberturaCamaras"):  # câmaras do interior: proporcional às câmaras no ar (regra de 02/12/2026)
         n_ = round(n_ * b["coberturaCamaras"]["noAr"] / b["coberturaCamaras"]["total"])
-    check(b["nota"] == n_, f"{fid}: nota 2.0 reproduzível ({b['nota']})")
+    nb = b.get("notaCalculada") if b.get("emImplantacao") else b["nota"]  # em implantação: fora do índice (23/12/2026)
+    check(nb == n_, f"{fid}: nota 2.0 reproduzível ({nb})")
     if b["cobertura"] is None or b["cobertura"]["resultado"] not in m.COMPATIVEL:
-        check(b["nota"] <= 70, f"{fid}: sem conferência compatível na fonte → nota {b['nota']} ≤ 70")
+        check(nb <= 70, f"{fid}: sem conferência compatível na fonte → nota {b['nota']} ≤ 70")
     if b["statusCor"] == "verde":
         check(b["nivel"] >= 3, f"{fid}: verde exige nível ≥ 3")
     if b["nivel"] == 2:
         check(b["nota"] <= round(70 + 30 * m.fracao_conferida(b["cobertura"])), f"{fid}: nível 2 respeita o teto de cobertura ({b['nota']})")
     if b["cobertura"] and not b["cobertura"]["calculavel"]:
         check(b["cobertura"]["percentual"] is None, f"{fid}: sem denominador, sem percentual")
-geral = round(sum(b["nota"] * b["importancia"] for b in icp["bases"].values()) / sum(b["importancia"] for b in icp["bases"].values()))
+_ind = [b for b in icp["bases"].values() if not b.get("emImplantacao")]  # em implantação: fora do índice (23/12/2026)
+geral = round(sum(b["nota"] * b["importancia"] for b in _ind) / sum(b["importancia"] for b in _ind))
 check(icp["nota"] == geral, f"nota geral = média das {_n_bases} bases com os pesos de importância ({geral})")
 check(icp["metodologia"]["versao"] == m.VERSAO and icp["metodologia"]["anterior"]["versao"] == "1.0", "icp.json identifica a metodologia (2.0) e a anterior (1.0)")
 
