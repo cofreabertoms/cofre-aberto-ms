@@ -19,7 +19,7 @@ WHATS = "https://wa.me/5567982095384?text=Ol%C3%A1!%20Vim%20pelo%20Cofre%20Abert
 EMAIL = "cofreabertoms@gmail.com"  # contato público do projeto (autorizado pelo dono via WhatsApp em 20/12/2026 às 18h58)
 GRUPOS = [
     ("Parlamentares", "#3987e5", [("Senado MS", P + "senadores"), ("Dep. Federais MS", P + "deputados"), ("Dep. Estaduais MS", P + "deputados-estaduais"), ("Assembleia (ALEMS)", P + "assembleia"),
-                                  ("Câmara CG", P + "camara"), ("Câmaras MS", P + "camaras-ms"), ("Vereadores MS", "/vereadores/"), ("Todas as notas MS", "/todas-as-notas-da-cota-ms/")]),
+                                  ("Câmara CG", P + "camara"), ("Atividade vereadores CG", "/atividade-vereadores-campo-grande/"), ("Câmaras MS", P + "camaras-ms"), ("Vereadores MS", "/vereadores/"), ("Todas as notas MS", "/todas-as-notas-da-cota-ms/")]),
     ("Executivo", "#199e70", [("Governo MS", P + "governo-ms"), ("Governo MS completo", "/governo-ms/"), ("Agências e estatais", "/agencias-e-estatais/"), ("Prefeitura CG", P + "prefeitura"), ("Prefeituras MS", "/prefeitura-municipal/"), ("Primeiro escalão prefeituras", "/primeiro-escalao-prefeituras/"), ("Contratos CG", P + "contratos-cg"), ("Arrecadação", P + "arrecadacao"), ("Contador da arrecadação", "/contador-da-arrecadacao-ms/")]),
     ("Emendas", "#d95926", [("Emendas Parlamentares", P + "emendas"), ("Emendas Municípios", P + "pg-municipios"), ("Emendas vereadores CG", "/emendas-vereadores-campo-grande/"), ("Emendas vereadores interior", "/emendas-vereadores-interior/")]),
     ("Justiça e salários", "#9085e9", [("Judiciário MS", P + "judiciario"), ("Supersalários", P + "supersalarios")]),
@@ -46,6 +46,7 @@ ICONES = {
     "Dep. Federais MS": "<path d=\"M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6\"/>",
     "Dep. Estaduais MS": "<path d=\"M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6\"/>",
     "Assembleia (ALEMS)": "<path d=\"M3 21h18M4 10h16M12 3l8 5H4z\"/><path d=\"M6 10v8M10 10v8M14 10v8M18 10v8\"/>",
+    "Atividade vereadores CG": "<rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"2\"/><path d=\"m8 12 3 3 5-6\"/>",
     "Câmara CG": "<path d=\"M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6\"/>",
     "Câmaras MS": "<path d=\"M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z\"/><circle cx=\"12\" cy=\"10\" r=\"2.5\"/>",
     "Vereadores MS": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/><path d=\"M16 3.13a4 4 0 0 1 0 7.75\"/>",
