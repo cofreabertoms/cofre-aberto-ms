@@ -175,3 +175,39 @@ function menuSite() {
     .catch(function () { if (prazo) clearTimeout(prazo); reserva(); });
 }
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", menuSite); else menuSite();
+/* links externos em nova aba (23/12/2026): também os montados por JavaScript; internos ficam na mesma aba */
+(function () {
+  if (typeof window === "undefined" || window.__extLinks || typeof document.getElementById !== "function" || typeof MutationObserver === "undefined") return;
+  window.__extLinks = 1;
+  var DOM = "cofreabertoms.com.br";
+  if (!document.getElementById("ext-css")) {
+    var st = document.createElement("style"); st.id = "ext-css";
+    st.textContent = 'a.ext::after{content:"\\2197";display:inline-block;margin-left:.15em;font-size:.78em;line-height:1;opacity:.7;text-decoration:none}';
+    (document.head || document.documentElement).appendChild(st);
+  }
+  function marcar(raiz) {
+    if (!raiz || !raiz.querySelectorAll) return;
+    var lista = raiz.tagName === "A" ? [raiz] : raiz.querySelectorAll("a[href]");
+    for (var i = 0; i < lista.length; i++) {
+      var a = lista[i], h = a.getAttribute("href") || "";
+      if (!/^https?:\/\//i.test(h)) continue;
+      var host; try { host = new URL(h).hostname; } catch (e) { continue; }
+      if (host === location.hostname || host === DOM || host.slice(-DOM.length - 1) === "." + DOM) continue;
+      if (a.target !== "_blank") a.target = "_blank";
+      var rel = (a.getAttribute("rel") || "").split(/\s+/).filter(Boolean);
+      if (rel.indexOf("noopener") < 0) rel.push("noopener");
+      if (rel.indexOf("noreferrer") < 0) rel.push("noreferrer");
+      a.setAttribute("rel", rel.join(" "));
+      if (!a.classList.contains("ext") && a.textContent.trim() && a.textContent.indexOf("\u2197") < 0 && !a.querySelector("img,svg")) a.classList.add("ext");
+    }
+  }
+  function iniciar() {
+    marcar(document.body);
+    new MutationObserver(function (ms) {
+      for (var i = 0; i < ms.length; i++) for (var j = 0; j < ms[i].addedNodes.length; j++) {
+        var n = ms[i].addedNodes[j]; if (n.nodeType === 1) marcar(n);
+      }
+    }).observe(document.body, { childList: true, subtree: true });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", iniciar); else iniciar();
+})();
