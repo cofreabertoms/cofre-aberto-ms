@@ -187,16 +187,22 @@ def carregar_ceap_bulk(ano):
             por_dep = {}
             with z.open(nome_csv) as f:
                 leitor = csv.DictReader(io.TextIOWrapper(f, encoding="utf-8-sig"), delimiter=";")
-                for row in leitor:
+                linhas_ms = [row for row in leitor if (row.get("sgUF") or "").strip().upper() == "MS"]
+                # 23/12/2026: o arquivo anual passou a trazer o vlrLiquido com o sinal invertido nas despesas comuns,
+                # como a API desde nov/2026 (passagens do SIGEPA não). Mesma detecção da API, pela própria resposta.
+                inv_arq = arquivo_invertido(linhas_ms)
+                if inv_arq:
+                    log("  ⚠️ arquivo anual com o valor líquido invertido nas despesas comuns — sinal corrigido (como na API)")
+                for row in linhas_ms:
                     try:
                         dep_id = int(row.get("ideCadastro") or 0)
                     except ValueError:
                         continue
                     if not dep_id:
-                        continue
-                    if (row.get("sgUF") or "").strip().upper() != "MS":
-                        continue  # 26/11/2026 ("Foco em MS"): só deputados de MS, inclusive suplentes que exerceram no ano
+                        continue  # (só MS: 26/11/2026, "Foco em MS", inclusive suplentes que exerceram no ano)
                     valor = float((row.get("vlrLiquido") or "0").replace(",", ".") or 0)
+                    if inv_arq and not PASSAGEM.search(row.get("txtDescricao") or ""):
+                        valor = -valor
                     d = por_dep.setdefault(dep_id, {"total": 0.0, "cats": {}, "despesas": [], "uf": row.get("sgUF")})
                     cat = row.get("txtDescricao") or "Outros"
                     d["total"] += valor
@@ -256,6 +262,15 @@ def carregar_ceap_bulk(ano):
     log(f"  CEAP {ano}: {sum(x['totalNotasFiscais'] for x in resultado.values())} notas de {len(resultado)} deputados")
     _CEAP_BULK[ano] = resultado
     return resultado
+
+
+def arquivo_invertido(linhas):
+    """Arquivo anual (CSV): mesma regra de api_invertida — se a maioria das despesas comuns com documento positivo
+    vem com líquido negativo, o arquivo está invertido (visto em 23/12/2026: 2.114 de 2.134 linhas de MS)."""
+    num = lambda v: float((v or "0").replace(",", ".") or 0)
+    comuns = [r for r in linhas if not PASSAGEM.search(r.get("txtDescricao") or "") and num(r.get("vlrDocumento")) > 0]
+    neg = sum(1 for r in comuns if num(r.get("vlrLiquido")) < 0)
+    return bool(comuns) and neg > len(comuns) / 2
 
 
 def api_invertida(itens):
