@@ -768,8 +768,20 @@ def main(argv=None):
     for r in anterior.get("registros") or []:
         ant_registros[r["cidade"]].append(r)
 
+    # 23/12/2026: o passo tem 25 min no workflow e morria no limite sem gravar nada (cidades já lidas perdidas, base
+    # prefeituras-ms marcada como falha duas coletas seguidas). Passado o prazo, as cidades que faltam ficam com o dado
+    # anterior, marcado, e o arquivo é gravado.
+    prazo = time.monotonic() + float(os.environ.get("PONTA_PRAZO_MIN", "20")) * 60
+
     def trabalho(item):
         coletor, cfg = item
+        if time.monotonic() > prazo:
+            return cfg["cidade"], None, {
+                "cidade": cfg["cidade"], "ibge": str(cfg["ibge"]),
+                "sistema": coletor.__name__.replace("coleta_", "").title(),
+                "status": "nao_verificado",
+                "motivo": f"não coletado nesta rodada: prazo da coleta esgotado em "
+                          f"{_hoje_cg().strftime('%d/%m/%Y')} — vale o dado anterior, se houver"}
         try:
             regs, cobertura = coletor(ctx, cfg)
             return cfg["cidade"], regs, cobertura
@@ -804,7 +816,9 @@ def main(argv=None):
     cobertura.sort(key=lambda c: c["cidade"])
 
     transferegov = anterior.get("transferegovPix")
-    if not sem_tg and not filtro:
+    if not sem_tg and not filtro and time.monotonic() > prazo:
+        log("⚠️ prazo da coleta esgotado: Transferegov Pix fica com o dado anterior nesta rodada")
+    elif not sem_tg and not filtro:
         try:
             transferegov = coleta_transferegov(municipios_ms())
             log(f"Transferegov Pix: {transferegov['planos']} planos de MS, "
