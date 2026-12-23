@@ -22,6 +22,7 @@ não são compras: ficam fora dos totais de "contratos de compras e serviços"
 Uso:  python3 scripts/coletar_contratos_cg.py
 """
 
+import time
 import sys as _sys_cg, pathlib as _pl_cg  # noqa: E401
 _sys_cg.path.insert(0, str(_pl_cg.Path(__file__).resolve().parent))
 from datas_cg import hoje as _hoje_cg, agora as _agora_cg, agora_local as _agora_local_cg  # noqa: E402,F401 — datas em Campo Grande
@@ -44,11 +45,17 @@ NAO_COMPRA = {"DIVIDA", "DÍVIDA", "DEMANDA JUDICIAL"}
 
 def consulta(caminho, campos, tentativas=3):
     erro = None
-    for _ in range(tentativas):
+    for n in range(tentativas):
+        if n:  # 23/12/2026: o SIG respondeu 429 (muitas requisições) e as tentativas seguidas, sem pausa, pioravam
+            espera = 60 if "429" in str(erro) else 10 * n
+            time.sleep(espera)
         try:
             s = requests.Session()
             s.headers.update({"User-Agent": "Mozilla/5.0 (CofreAbertoMS; transparencia publica)"})
             r = s.get(BASE + caminho, timeout=90)
+            if r.status_code == 429:
+                time.sleep(min(int(r.headers.get("Retry-After") or 60), 180))
+                r = s.get(BASE + caminho, timeout=90)
             r.raise_for_status()
             m = re.search(r'name="_token" value="([^"]+)"', r.text)
             if not m:
