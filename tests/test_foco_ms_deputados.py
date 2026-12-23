@@ -27,7 +27,8 @@ for arq in ("cofre-aberto-ms.html", "index.html", "metodologia.html"):
 src = (ROOT / "scripts" / "coletar_dados.py").read_text(encoding="utf-8")
 check("def coletar_dep_federais_brasil" not in src and "coletar_dep_federais_brasil()\n" not in src.split("saiu em 26/11/2026")[-1],
       "coleta nacional de deputados removida")
-check('(row.get("sgUF") or "").strip().upper() != "MS"' in src, "arquivo anual da Câmara filtrado por UF=MS")
+check('(row.get("sgUF") or "").strip().upper() != "MS"' in src or '(row.get("sgUF") or "").strip().upper() == "MS"' in src,
+      "arquivo anual da Câmara filtrado por UF=MS")
 check("suplente de MS que exerceu mandato no ano" in src, "suplentes de MS que exerceram no ano entram na lista")
 
 ms = json.load(open(D / "deputados_federais_ms.json", encoding="utf-8"))["deputados"]
