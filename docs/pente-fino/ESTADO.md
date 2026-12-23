@@ -113,3 +113,8 @@ As regras 4 e 5 já estão no método (`regrasPublicacao`, `fraseObrigatoria`, `
 - **Fase 4 estatística:** `scripts/pf_estatistica.py` → `estatistica.json` na fila privada (Benford por órgão, pares mediana/MAD, simulação de falso sinal com semente fixa). Rodada real em 19/12/2026: 62 órgãos com Benford (35 em não conformidade — triagem, não prova); simulação: limiar z=3,5 gera ~3,3 falsos sinais/varredura e z=5,0 ainda ~1,6 — limiar estatístico só vira sinal com essa taxa aprovada. Ano eleitoral não verificado (bases com um só ano).
 - **Fase 5 pontuação:** `pontuacao_agregada.json` na fila privada (órgão/cidade/vereador-parlamentar, saturação 100×(1−0,5^(soma/60))) + taxa de acerto por trilha das decisões (hoje não verificada: sem decisões registradas lidas pelo motor).
 - Trilhas: 17 ativas (aba inalterada), 22 parciais, 11 planejadas. Casos novos só na fila privada, aprovação caso a caso; nenhum caso novo publicado nesta rodada e nenhuma mudança visual.
+
+## Atualização 23/12/2026 — atividade vereadores CG e pausa
+- Página `/atividade-vereadores-campo-grande/` no ar com ranking (pesos em `config/ranking_atividade_cg.json`), após ocultação temporária por colunas trocadas corrigidas e teste `test_atividade_colunas.py`.
+- CSVs das atas (matérias/moções v2, requerimentos) conferidos item a item; Papy = Epaminondas Neto.
+- **Pausa (dono, 23/12/2026 às 14h46): Claude Code assume o repositório; nenhum commit da sessão Muse sem o dono pedir.**

@@ -82,3 +82,12 @@ Quando um valor já publicado muda por correção, a página mostra uma **nota d
 
 ## Sessões
 A sessão que criou as **vistorias diárias e os lembretes agendados** continua responsável por eles. Outras sessões não criam, alteram nem apagam agendamentos.
+
+## Atividade dos vereadores CG e pausa — 23/12/2026
+- Página `/atividade-vereadores-campo-grande/` publicada em 23/12/2026, corrigida e ocultada (fora menu/sitemap, noindex) após colunas trocadas, e republicada com ranking aprovado pelo dono em 23/12/2026. Menu Parlamentares → Atividade vereadores CG.
+- Fontes: atas ordinárias 2025 (75 PDFs, 53.374 indicações) e 2026 (76ª–1ª, 41.771 indicações), Diário do Legislativo 523/523 edições, Legis, DIOGRANDE. API dados abertos Câmara CG: vereadores/pautas funcionam; proposições/legislações vazias na fonte (retestado no Chrome logado em 23/12/2026), problema na fonte, não zero.
+- CSVs usados (extração das atas, conferidos item a item com trecho/link): atas, matérias v2, moções v2 (3.562 linhas, 2.822 únicas; 3.221 participações creditadas) e requerimentos (63 únicos, 62 com autor). Papy = Epaminondas Neto, juntados, 29 nomes. Projetos do CSV (963 únicos) não somados aos 449 da base (anos anteriores/honraria em massa); vetos 51 únicos após correção.
+- Correções 23/12/2026: requerimentos na coluna certa (Luiza 17, Maicon 11, Ronilço 5), diárias não verificado para os 29, seis vetos "aprovada na ata" voltaram a não verificado, PL 11.115 uma linha, teste `test_atividade_colunas.py` coluna × `dados/atividade_vereadores_cg.json`.
+- Ranking aprovado em 23/12/2026, pesos em `config/ranking_atividade_cg.json`: lei 10, requerimento aprovado 3, projeto 2, veto derrubado 2, indicação 0,01 teto 30; moções congratulação/pesar fora; custo sem estimar mês faltante; Papy com nota presidência/Mesa; aviso presença/voto/diárias não publicados.
+- Faltando na fonte: presença/voto nominal, autor PLC 892/2025 e 15 leis, censo requerimentos/respostas, verba out–dez/2026, diárias, pago das emendas. LAI presença/voto pronta, não enviada; falta protocolo LAI 19/12/2026.
+- **Pausa (dono, 23/12/2026 às 14h46): Claude Code assume o repositório. Sessão Muse só terminou esta atualização; nenhum commit Muse sem o dono pedir.**
