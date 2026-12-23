@@ -216,3 +216,6 @@ if __name__ == "__main__":
     print("mapa-site.json", "atualizado" if gerar_json(raiz) else "sem mudança")
     a, i, s = sincronizar(raiz)
     print(f"mapa sincronizado: {a} páginas atualizadas, {i} já iguais, {s} sem mapa")
+    # 23/12/2026: links externos em nova aba e internos na mesma aba, em todas as páginas publicadas
+    import links_externos
+    print(f"links externos em nova aba: {links_externos.processar_publicado(raiz)} página(s) ajustada(s)")

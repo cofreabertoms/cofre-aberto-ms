@@ -84,6 +84,8 @@ jobs:
         run: python3 tests/test_foco_ms_deputados.py
       - name: CEAP federal — sinal invertido do valor líquido no arquivo anual e na API (23/12/2026)
         run: python3 tests/test_ceap_sinal_invertido.py
+      - name: Links externos abrem em nova aba e internos na mesma aba (23/12/2026)
+        run: python3 tests/test_links_externos.py
 
       - name: LGPD — nenhum CPF completo nos arquivos publicados (com e sem pontuação, em qualquer campo)
         run: python3 tests/test_cpf.py
