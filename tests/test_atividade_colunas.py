@@ -57,7 +57,7 @@ base, vetos, req = fonte["base"], fonte["vetos"], fonte["requerimentos"]
 
 def por_nome(titulo, col_nome=0):
     cab, lin = T[titulo]
-    d = {re.sub(r" \(presidência inclui a Mesa\)$", "", l[col_nome]): dict(zip(cab, l)) for l in lin}
+    d = {re.sub(r" ?\(presidência inclui a Mesa\)$", "", l[col_nome]): dict(zip(cab, l)) for l in lin}
     if len(d) != 29:
         erros.append(f"{titulo}: {len(d)} vereadores")
     return d
@@ -184,7 +184,7 @@ for n, l in por_nome(t, 1).items():
     confere(t, n, "Indicações", inteiro(base[n]["indicacoes_2025"] + base[n]["indicacoes_2026"]), l)
     confere(t, n, "Pontos de indicação", dec(ind), l)
     confere(t, n, "Pontos", dec(pts, 1), l)
-ordem = [re.sub(r" \(presidência.*$", "", l[1]) for l in T[t][1]]
+ordem = [re.sub(r" ?\(presidência.*$", "", l[1]) for l in T[t][1]]
 if [calc[n][0] for n in ordem] != sorted((calc[n][0] for n in ordem), reverse=True):
     erros.append("produtividade fora de ordem")
 t = "2. Custo médio mensal (menor primeiro)"

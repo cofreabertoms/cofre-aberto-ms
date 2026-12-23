@@ -316,7 +316,7 @@ def montar(d, cfg):
     def nome_rk(r):
         s = link_vereador(r["nome"])
         if r["nome"].startswith("Papy"):
-            s += " <span class='nota'>(presidência inclui a Mesa)</span>"
+            s += "<br><span class='nota'>(presidência inclui a Mesa)</span>"
         return s
 
     prod = sorted(rk, key=lambda r: (-r["pontos"], r["nome"]))
@@ -351,7 +351,7 @@ def main():
     i, j = atual.index("<main>"), atual.index("</main>") + len("</main>")
     corpo, _ = montar(d, cfg)
     novo = atual[:i] + corpo + atual[j:]
-    novo = novo.replace("<style>\n*{box-sizing", "<style>\nh3{color:#F4C841;font-size:19px;margin:24px 0 6px}main td a,main p a{color:#F4C841}#ranking td{white-space:nowrap}\n*{box-sizing", 1) \
+    novo = novo.replace("<style>\n*{box-sizing", "<style>\nh3{color:#F4C841;font-size:19px;margin:24px 0 6px}main td a,main p a{color:#F4C841}#ranking td{white-space:nowrap}#ranking td.l{white-space:normal}#ranking th{white-space:normal}\n*{box-sizing", 1) \
         if "h3{color:#F4C841" not in novo else novo
     PAGINA.write_text(novo, encoding="utf-8")
     print("página gerada:", PAGINA)
