@@ -209,7 +209,8 @@ A Câmara de Campo Grande tem <a href="/vereadores-campo-grande.html">página pr
 
 def _pagina_agente(url, titulo_pag, desc, breadcrumb_nome, corpo):
     jsonld = {"@context": "https://schema.org", "@graph": [breadcrumb(breadcrumb_nome, url)]}
-    html = cabecalho(titulo_pag, desc, url, None, jsonld, tipo="website").replace(
+    html = cabecalho(titulo_pag, desc, url, None, jsonld, tipo="website",
+                     voltar_para="/vereadores/" if url.startswith("/vereador/") else None).replace(
         "</style>", CSS_EXTRA + CSS + "</style>", 1) + corpo + RODAPE
     arq = ROOT / url.strip("/") / "index.html"
     arq.parent.mkdir(parents=True, exist_ok=True)
