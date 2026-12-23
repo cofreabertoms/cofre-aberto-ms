@@ -200,7 +200,7 @@ def montar(d, cfg):
     p.append("<h2>Projetos de lei 2025–2026 — item a item</h2>")
     p.append(f"<p>{inteiro(pu['unicos'])} projetos de lei e de lei complementar com número de 2025 ou 2026 encontrados nas atas, "
              f"conferidos item a item em 23/12/2026: {inteiro(pu['relidos_pdf'])} com o trecho relido no PDF da ata e "
-             f"{inteiro(pu['so_csv'])} pelo trecho da ata extraído antes da verificação anti-robô do site da Câmara (releitura pendente). "
+             f"{inteiro(pu['so_csv'])} pelo trecho da ata HTML (texto limpo, sem OCR), com releitura no site pendente por causa da verificação anti-robô da Câmara. "
              "Quando os trechos divergem, o projeto fica não verificado e não é creditado. Executivo e Mesa Diretora não contam "
              "para nenhum vereador.</p>")
     def chave_proj(i):
@@ -216,7 +216,7 @@ def montar(d, cfg):
             conta = "sim" if i["classe"] == "conta" else f"não ({e(i['classe'])})"
         atas = "<br>".join(f"<a href=\"{e(f['url'])}\">{e(f['ata'])}</a>" for f in i["fontes"][:2] if f.get("url"))
         ementa = i["ementa"][:140] if i["classe"] == "conta" else "omitida (honraria, denominação ou data; pode citar pessoa homenageada)"
-        lin.append([e(i["projeto"]), e(ementa), aut, conta, e(i["conferencia"].split(";")[0]), atas])
+        lin.append([e(i["projeto"]), e(ementa), aut, conta, e(i["conferencia"]), atas])
     p.append("<details><summary><b>Ver os projetos item a item</b> (número, ementa, autor, se conta, conferência e ata)</summary>")
     p.append(tabela(["Projeto", "Ementa", "Autor(es)", "Conta?", "Conferência", "Ata"], lin, esquerda=6))
     p.append("</details>")
