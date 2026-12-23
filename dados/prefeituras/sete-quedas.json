@@ -1,19 +1,19 @@
 {
   "cidade": "Sete Quedas",
   "ibge": "5007703",
-  "ultimaAtualizacao": "2026-12-22T09:09:16",
+  "ultimaAtualizacao": "2026-12-23T00:49:02",
   "sistema": "Fiorilli SCPI",
-  "fonte": "Portal de transparência da prefeitura (Fiorilli, pmsetequedas.rcmsuporte.com.br:8079) — Dados Abertos (VersaoJson) — 2026-12-22",
+  "fonte": "Portal de transparência da prefeitura (Fiorilli, pmsetequedas.rcmsuporte.com.br:8079) — Dados Abertos (VersaoJson) — 2026-12-23",
   "portalOficial": "https://www.setequedas.ms.gov.br/",
   "codigoEntidade": "1",
   "entidadeNosRegistros": [
     "PREFEITURA MUNICIPAL DE SETE QUEDAS"
   ],
   "despesas": {
-    "totalEmpenhado": 38804605.78,
-    "totalLiquidado": 37607191.05,
-    "totalPago": 37327100.21,
-    "empenhos": 3053,
+    "totalEmpenhado": 38804222.87,
+    "totalLiquidado": 37620007.34,
+    "totalPago": 37332365.8,
+    "empenhos": 3055,
     "empenhadoPorNaturezaMes": {
       "319004": {
         "01": 291920.95,
@@ -164,7 +164,7 @@
         "09": 450854.44,
         "10": 320585.03,
         "11": 822672.94,
-        "12": 893150.9
+        "12": 892767.99
       },
       "339040": {
         "01": 99750.0,
@@ -251,6 +251,28 @@
       }
     },
     "lista": [
+      {
+        "data": "2026-12-22",
+        "empenho": "2917",
+        "natureza": "339039",
+        "fornecedor": "CREA CONS. REG. ENG. ARQ. E AGRON.",
+        "documento": "15.417.520/0001-71",
+        "empenhado": 285.59,
+        "liquidado": 285.59,
+        "pago": 285.59,
+        "descricao": "VALOR QUE EMPENHAMOS NA SECRETARIA DE GESTÃO REF. ART DE ELABORAÇÃO DE PROJETO REFORMA DO PSOTO DE SAÚDE."
+      },
+      {
+        "data": "2026-12-22",
+        "empenho": "1143",
+        "natureza": "339039",
+        "fornecedor": "ASSOCIACAO DOS MUNICIPIOS DE MATO GROSSO DO SUL",
+        "documento": "15.497.217/0001-26",
+        "empenhado": -668.5,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "VALOR QUE EMPENHAMOS NA SECRETARIA DE GESTÃO ADMINISTRATIVA REF. ESTIMATIVAS DE TARIFAS DA ASSOMASUL PARA 2026"
+      },
       {
         "data": "2026-12-21",
         "empenho": "2916",
@@ -2535,7 +2557,7 @@
         "fornecedor": "ROMUALDO BALDO",
         "documento": "07.779.553/0001-33",
         "empenhado": 2415.4,
-        "liquidado": 0.0,
+        "liquidado": 2415.4,
         "pago": 0.0,
         "descricao": "VALOR QUE EMPENHAMOS NA EDUCAÇÃO REF. ATA 0025/2026. Pedido gerado a partir do resultado Solicitação: 00764/26\r\nSolicitação gerada a partir do resultado da Licitação de Registro de Preços: 000092/26 -"
       },
@@ -2568,7 +2590,7 @@
         "fornecedor": "ROMUALDO BALDO",
         "documento": "07.779.553/0001-33",
         "empenhado": 5135.3,
-        "liquidado": 0.0,
+        "liquidado": 5135.3,
         "pago": 0.0,
         "descricao": "VALOR QUE EMPENHAMOS NA SECRETARIA MUNICIPAL DE EDUCAÇÃO REF: A ATA 0025/2026.\r\nPedido gerado a partir do resultado Solicitação: 00765/26\r\nSolicitação gerada a partir do resultado da Licitação de Regi"
       },
@@ -3272,8 +3294,8 @@
         "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
         "documento": "09.179.444/0001-00",
         "empenhado": 20000.01,
-        "liquidado": 12519.53,
-        "pago": 12519.53,
+        "liquidado": 17499.53,
+        "pago": 17499.53,
         "descricao": "VALOR QUE EMPENHAMOS NA SECRETARIA DE INFRAESTRUTURA REF. AO QUINTO TERMO ADITIVO DE PRORROGAÇÃO DE VEGENCIA E VALOR A ATA 11/2025. Pedido gerado a partir do resultado da Licitação de Registro de Preç"
       },
       {
@@ -38609,7 +38631,7 @@
   "outrasEntidadesExecutivo": {
     "2": {
       "nome": "FUNDO MUNICIPAL DE SAÚDE DE SETE QUEDAS",
-      "empenhos": 2201,
+      "empenhos": 2203,
       "empenhadoPorNaturezaMes": {
         "319004": {
           "01": 427412.29,
@@ -38679,7 +38701,7 @@
           "09": 376500.57,
           "10": 153573.06,
           "11": 458237.31,
-          "12": 328223.72
+          "12": 329422.4
         },
         "339032": {
           "01": 71527.8,
@@ -38731,7 +38753,7 @@
           "09": 312798.34,
           "10": 259539.49,
           "11": 327391.94,
-          "12": 462952.16
+          "12": 463432.16
         },
         "339040": {
           "01": 95395.17,
@@ -38832,7 +38854,7 @@
     },
     "4": {
       "nome": "FUNDO MUNICIPAL DE ASSISTÊNCIA SOCIAL DE SETE QUEDAS",
-      "empenhos": 964,
+      "empenhos": 965,
       "empenhadoPorNaturezaMes": {
         "319004": {
           "01": 75653.98,
@@ -38958,7 +38980,8 @@
           "08": 13812.72,
           "09": 1663.64,
           "10": 3989.95,
-          "11": 3989.95
+          "11": 3989.95,
+          "12": -2583.72
         }
       }
     },

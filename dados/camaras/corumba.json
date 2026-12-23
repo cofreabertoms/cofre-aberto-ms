@@ -1,7 +1,7 @@
 {
   "cidade": "Corumbá",
-  "ultimaAtualizacao": "2026-12-22T08:58:26",
-  "fonte": "Portal Transparência Fiorilli (swb.corumba.ms.gov.br:8079) — Dados Abertos — 2026-12-22T08:58:26",
+  "ultimaAtualizacao": "2026-12-23T00:37:46",
+  "fonte": "Portal Transparência Fiorilli (swb.corumba.ms.gov.br:8079) — Dados Abertos — 2026-12-23T00:37:46",
   "sistema": "Fiorilli SCPI 9.0",
   "portalOficial": "https://camaracorumba.ms.gov.br/",
   "temDadosFinanceiros": true,
@@ -778,23 +778,24 @@
     }
   ],
   "despesasInstitucionais": {
-    "totalGeral": 33809222.72,
-    "totalNotas": 336,
+    "totalGeral": 34745037.49,
+    "totalNotas": 347,
     "entidadeNosRegistros": [
       "CÂMARA MUNICIPAL DE CORUMBÁ"
     ],
     "porCategoria": {
-      "Vencimentos e Vantagens Fixas — Pessoal Civil": 21521649.07,
-      "Outros Serviços de Terceiros — Pessoa Jurídica": 3839627.23,
-      "Obrigações Patronais": 3811096.91,
+      "Vencimentos e Vantagens Fixas — Pessoal Civil": 22135818.91,
+      "Obrigações Patronais": 4129189.71,
+      "Outros Serviços de Terceiros — Pessoa Jurídica": 3839960.29,
       "Serviços de Consultoria": 1756756.59,
       "Indenizações e Restituições": 1517938.56,
       "Diárias — Civil": 512000.0,
-      "Elemento 03": 364335.19,
+      "Elemento 03": 367554.26,
       "Despesas de Exercícios Anteriores": 177920.74,
       "Material de Consumo": 152254.07,
       "Elemento 96": 131644.36,
-      "Contribuições": 24000.0
+      "Contribuições": 24000.0,
+      "Equipamentos e Material Permanente": 0.0
     },
     "despesas": [
       {
@@ -928,6 +929,19 @@
         "empenhado": 600452.63
       },
       {
+        "data": "2026-04-07",
+        "fornecedor": "FUNPREV",
+        "cnpj": "04.727.444/0001-84",
+        "categoria": "Obrigações Patronais",
+        "valor": 450379.9,
+        "descricao": "VALOR QUE SE EMPENHA REFERENTE A CONTRIBUIÇÃO PREVIDENCIÁRIA PATRONAL MUNICIPAL ESTIMADA 2026, COM A CONTRIBUIÇÃO COMPLEMENTAR 085/5 E ABONO DE PERMANENCIA DE EFETIVOS: ARMANDO M. CANDIA, JULIO C. BRA",
+        "empenho": "94",
+        "elemento": "13",
+        "natureza": "319113",
+        "pago": 450379.9,
+        "empenhado": 716000.0
+      },
+      {
         "data": "2026-01-05",
         "fornecedor": "QUALITY SISTEMAS LTDA - EPP",
         "cnpj": "05.373.364/0001-30",
@@ -945,12 +959,12 @@
         "fornecedor": "DARF (DOCUMENTO DE ARRECADAÇÃO DE RECEITAS FEDERAI",
         "cnpj": "00.394.460/0058-87",
         "categoria": "Obrigações Patronais",
-        "valor": 390059.86,
+        "valor": 400000.0,
         "descricao": "VALOR QUE SE EMPENHA REFERENTE CONTRIBUIÇÃO PREVIDENCIÁRIA PATRONAL - INSS  ESTIMATIVA/2026.",
         "empenho": "227",
         "elemento": "13",
         "natureza": "319013",
-        "pago": 390059.86,
+        "pago": 400000.0,
         "empenhado": 400000.0
       },
       {
@@ -967,17 +981,17 @@
         "empenhado": 368000.0
       },
       {
-        "data": "2026-04-07",
-        "fornecedor": "FUNPREV",
-        "cnpj": "04.727.444/0001-84",
-        "categoria": "Obrigações Patronais",
-        "valor": 327037.05,
-        "descricao": "VALOR QUE SE EMPENHA REFERENTE A CONTRIBUIÇÃO PREVIDENCIÁRIA PATRONAL MUNICIPAL ESTIMADA 2026, COM A CONTRIBUIÇÃO COMPLEMENTAR 085/5 E ABONO DE PERMANENCIA DE EFETIVOS: ARMANDO M. CANDIA, JULIO C. BRA",
-        "empenho": "94",
-        "elemento": "13",
-        "natureza": "319113",
-        "pago": 327037.05,
-        "empenhado": 716000.0
+        "data": "2026-12-21",
+        "fornecedor": "FOLHA DE PAGAMENTO (EFETIVOS)",
+        "cnpj": "03.561.974/0001-32",
+        "categoria": "Vencimentos e Vantagens Fixas — Pessoal Civil",
+        "valor": 328720.32,
+        "descricao": "VALOR QUE SE EMPENHA, REFERENTE A FOLHA DE PAGAMENTO 12/2026.",
+        "empenho": "296",
+        "elemento": "11",
+        "natureza": "319011",
+        "pago": 328720.32,
+        "empenhado": 328720.32
       },
       {
         "data": "2026-03-31",
@@ -1069,6 +1083,19 @@
         "natureza": "319011",
         "pago": 193637.4,
         "empenhado": 193637.4
+      },
+      {
+        "data": "2026-12-22",
+        "fornecedor": "DARF (DOCUMENTO DE ARRECADAÇÃO DE RECEITAS FEDERAI",
+        "cnpj": "00.394.460/0058-87",
+        "categoria": "Obrigações Patronais",
+        "valor": 184809.81,
+        "descricao": "VALOR QUE SE EMPENHA REFERENTE A CONTRIBUIÇÃO PREVIDENCIÁRIA PATRONAL - INSS 12/2026.",
+        "empenho": "299",
+        "elemento": "13",
+        "natureza": "319013",
+        "pago": 184809.81,
+        "empenhado": 184809.81
       },
       {
         "data": "2026-03-31",
@@ -1186,6 +1213,19 @@
         "natureza": "319092",
         "pago": 126441.42,
         "empenhado": 150000.0
+      },
+      {
+        "data": "2026-12-21",
+        "fornecedor": "FOLHA DE PAGAMENTO (ASSESSOR DE VEREADOR)",
+        "cnpj": "03.561.974/0001-32",
+        "categoria": "Vencimentos e Vantagens Fixas — Pessoal Civil",
+        "valor": 118971.31,
+        "descricao": "VALOR QUE SE EMPENHA, REFERENTE A FOLHA DE PAGAMENTO 12/2026 + RESCISÃO.",
+        "empenho": "291",
+        "elemento": "11",
+        "natureza": "319011",
+        "pago": 118971.31,
+        "empenhado": 118971.31
       },
       {
         "data": "2026-12-10",
@@ -1396,6 +1436,19 @@
         "empenhado": 108000.0
       },
       {
+        "data": "2026-12-21",
+        "fornecedor": "FOLHA DE PAGAMENTO (ASSISTENTE LEGISLATIVO DA MESA",
+        "cnpj": "03.561.974/0001-32",
+        "categoria": "Vencimentos e Vantagens Fixas — Pessoal Civil",
+        "valor": 97142.08,
+        "descricao": "VALOR QUE SE EMPENHA, REFERENTE A FOLHA DE PAGAMENTO 12/2026.",
+        "empenho": "292",
+        "elemento": "11",
+        "natureza": "319011",
+        "pago": 97142.08,
+        "empenhado": 97142.08
+      },
+      {
         "data": "2026-04-06",
         "fornecedor": "SUNA CONSULTORIA E ASSESSORIA LTDA",
         "cnpj": "47.545.825/0001-55",
@@ -1591,6 +1644,19 @@
         "empenhado": 44625.0
       },
       {
+        "data": "2026-12-21",
+        "fornecedor": "FOLHA DE PAGAMENTO (CHEFE GABINETE)",
+        "cnpj": "03.561.974/0001-32",
+        "categoria": "Vencimentos e Vantagens Fixas — Pessoal Civil",
+        "valor": 42249.56,
+        "descricao": "VALOR QUE SE EMPENHA, REFERENTE A FOLHA DE PAGAMENTO 12/2026.",
+        "empenho": "294",
+        "elemento": "11",
+        "natureza": "319011",
+        "pago": 42249.56,
+        "empenhado": 42249.56
+      },
+      {
         "data": "2026-05-04",
         "fornecedor": "FABIO LUIZ NOCHI LTDA",
         "cnpj": "10.339.800/0001-95",
@@ -1719,6 +1785,19 @@
         "natureza": "339039",
         "pago": 28350.0,
         "empenhado": 48600.0
+      },
+      {
+        "data": "2026-12-21",
+        "fornecedor": "FOLHA DE PAGAMENTO (ASSISTENTE PARLAMENTAR)",
+        "cnpj": "03.561.974/0001-32",
+        "categoria": "Vencimentos e Vantagens Fixas — Pessoal Civil",
+        "valor": 27086.57,
+        "descricao": "VALOR QUE SE EMPENHA, REFERENTE A FOLHA DE PAGAMENTO 12/2026.",
+        "empenho": "293",
+        "elemento": "11",
+        "natureza": "319011",
+        "pago": 27086.57,
+        "empenhado": 27086.57
       },
       {
         "data": "2026-09-23",
@@ -2343,6 +2422,32 @@
         "natureza": "339014",
         "pago": 4000.0,
         "empenhado": 4000.0
+      },
+      {
+        "data": "2026-12-21",
+        "fornecedor": "FOLHA DE PAGAMENTO (PENSIONISTA)",
+        "cnpj": "03.561.974/0001-32",
+        "categoria": "Elemento 03",
+        "valor": 3219.07,
+        "descricao": "VALOR QUE SE EMPENHA, REFERENTE A FOLHA DE PAGAMENTO 12/2026.",
+        "empenho": "295",
+        "elemento": "03",
+        "natureza": "319003",
+        "pago": 3219.07,
+        "empenhado": 3219.07
+      },
+      {
+        "data": "2026-01-05",
+        "fornecedor": "CAIXA ECONÔMICA FEDERAL",
+        "cnpj": "00.360.305/0018-52",
+        "categoria": "Outros Serviços de Terceiros — Pessoa Jurídica",
+        "valor": 3073.07,
+        "descricao": "VALOR QUE SE EMEPNHA, REFERENTE A  prestação de serviços bancários/taxas bancárias para este Legislativo (ESTIMATIVA 2026).",
+        "empenho": "16",
+        "elemento": "39",
+        "natureza": "339039",
+        "pago": 3073.07,
+        "empenhado": 7000.0
       },
       {
         "data": "2026-02-20",
@@ -3684,19 +3789,6 @@
         "empenhado": 2900.0
       },
       {
-        "data": "2026-01-05",
-        "fornecedor": "CAIXA ECONÔMICA FEDERAL",
-        "cnpj": "00.360.305/0018-52",
-        "categoria": "Outros Serviços de Terceiros — Pessoa Jurídica",
-        "valor": 2815.01,
-        "descricao": "VALOR QUE SE EMEPNHA, REFERENTE A  prestação de serviços bancários/taxas bancárias para este Legislativo (ESTIMATIVA 2026).",
-        "empenho": "16",
-        "elemento": "39",
-        "natureza": "339039",
-        "pago": 2815.01,
-        "empenhado": 7000.0
-      },
-      {
         "data": "2026-02-20",
         "fornecedor": "[servidor]",
         "cnpj": null,
@@ -4481,12 +4573,12 @@
         "fornecedor": "MONGERAL AEGON SEGUROS E PREVI",
         "cnpj": "33.608.308/0001-73",
         "categoria": "Outros Serviços de Terceiros — Pessoa Jurídica",
-        "valor": 825.0,
+        "valor": 900.0,
         "descricao": "VALOR QUE SE EMPENHA, REFERENTE A PRESTAÇÃO DE SERVIÇOS DE SEGURO PARA SERVIDORES DESTE LEGISLATIVO(PARTE) - ESTIMATIVA 2026.",
         "empenho": "19",
         "elemento": "39",
         "natureza": "339039",
-        "pago": 825.0,
+        "pago": 900.0,
         "empenhado": 1050.0
       },
       {
@@ -5164,6 +5256,58 @@
         "natureza": "339039",
         "pago": 0.0,
         "empenhado": 29700.0
+      },
+      {
+        "data": "2026-12-21",
+        "fornecedor": "SIMPA ASSESSORIA & PLANEJAMENTO EIRELI - EPP",
+        "cnpj": "97.408.090/0001-96",
+        "categoria": "Serviços de Consultoria",
+        "valor": 0.0,
+        "descricao": "VALOR QUE SE EMPENHA REFERENTE A  PRESTAÇÃO DE SERVIÇOS DE ASSESSORIA CONTABIL, ABRANGENDO AREAS ORÇAMENTÁRIA, FINANCEIRA, RECURSOS HUMANOS, BEM COMO ACOMPANHAMENTO DOS PROCESSOS JUNTO AO TRIBUNAL DE",
+        "empenho": "297",
+        "elemento": "35",
+        "natureza": "339035",
+        "pago": 0.0,
+        "empenhado": 701.9
+      },
+      {
+        "data": "2026-12-22",
+        "fornecedor": "MAGAZINE LUIZA S/A",
+        "cnpj": "47.960.950/1006-90",
+        "categoria": "Equipamentos e Material Permanente",
+        "valor": 0.0,
+        "descricao": "VALOR QUE SE EMPENHA PARA, AQUISIÇÃO DE 01 (UM) REFRIGERADOR TIPO DUPLEX, NOVO, COM DUAS PORTAS, COMPARTIMENTOS SEPARADOS PARA REFRIGERADOR E FREEZER, FREEZER SUPERIOR, TECNOLOGIA FROST FREE, CAPACIDA",
+        "empenho": "298",
+        "elemento": "52",
+        "natureza": "449052",
+        "pago": 0.0,
+        "empenhado": 4579.0
+      },
+      {
+        "data": "2026-12-22",
+        "fornecedor": "FOLHA DE PAGAMENTO FÉRIAS",
+        "cnpj": "03.561.974/0001-32",
+        "categoria": "Vencimentos e Vantagens Fixas — Pessoal Civil",
+        "valor": 0.0,
+        "descricao": "VALOR QUE SE EMPENHA, REFERENTE FOLHA DE PAGAMENTO PROVISIONAMENTO FÉRIAS - EFETIVOS (ESTIMATIVA).",
+        "empenho": "300",
+        "elemento": "11",
+        "natureza": "319011",
+        "pago": 0.0,
+        "empenhado": 62573.51
+      },
+      {
+        "data": "2026-12-22",
+        "fornecedor": "FOLHA DE PAGAMENTO FÉRIAS",
+        "cnpj": "03.561.974/0001-32",
+        "categoria": "Vencimentos e Vantagens Fixas — Pessoal Civil",
+        "valor": 0.0,
+        "descricao": "VALOR QUE SE EMPENHA, REFERENTE FOLHA DE PAGAMENTO PROVISIONAMENTO FÉRIAS - SERVIDORES COMISSIONADOS (ESTIMATIVA).",
+        "empenho": "301",
+        "elemento": "11",
+        "natureza": "319011",
+        "pago": 0.0,
+        "empenhado": 363941.61
       }
     ]
   },
@@ -5175,6 +5319,6 @@
   "notaFinanceiro": "O endpoint de folha de pagamento (subsídio) está indisponível nesta câmara no momento (erro do lado deles). Os valores mostrados são apenas diárias pagas.",
   "naoVerificado": {
     "notasFiscais": "não verificado: o portal mostra o valor pago a cada vereador, mas não publica as notas fiscais nem a prestação de contas de cada um; quem quiser as notas pode pedir à câmara pela Lei de Acesso à Informação (e-SIC)",
-    "subsidio": "não verificado: a folha de pagamento (subsídio) não respondeu no portal de transparência da câmara (tentativa em 2026-12-22)"
+    "subsidio": "não verificado: a folha de pagamento (subsídio) não respondeu no portal de transparência da câmara (tentativa em 2026-12-23)"
   }
 }

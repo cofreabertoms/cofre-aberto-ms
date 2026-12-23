@@ -1,19 +1,19 @@
 {
   "cidade": "Bela Vista",
   "ibge": "5002100",
-  "ultimaAtualizacao": "2026-12-22T08:59:14",
+  "ultimaAtualizacao": "2026-12-23T00:38:33",
   "sistema": "Fiorilli SCPI",
-  "fonte": "Portal de transparência da prefeitura (Fiorilli, portaltransparencia.belavista.ms.gov.br) — Dados Abertos (VersaoJson) — 2026-12-22",
+  "fonte": "Portal de transparência da prefeitura (Fiorilli, portaltransparencia.belavista.ms.gov.br) — Dados Abertos (VersaoJson) — 2026-12-23",
   "portalOficial": "https://www.belavista.ms.gov.br/",
   "codigoEntidade": "1",
   "entidadeNosRegistros": [
     "PREFEITURA MUNICIPAL DE BELA VISTA"
   ],
   "despesas": {
-    "totalEmpenhado": 97362746.18,
-    "totalLiquidado": 92441915.3,
-    "totalPago": 85402432.2,
-    "empenhos": 4997,
+    "totalEmpenhado": 95877030.47,
+    "totalLiquidado": 92481938.75,
+    "totalPago": 85456353.99,
+    "empenhos": 5104,
     "empenhadoPorNaturezaMes": {
       "319001": {
         "01": 79071.78,
@@ -163,14 +163,15 @@
         "09": 243133.06,
         "10": 358213.73,
         "11": 359900.81,
-        "12": 37691.68
+        "12": -162782.9
       },
       "339032": {
         "02": 784887.48,
         "03": 7783.78,
         "04": 347006.5,
         "05": 226525.0,
-        "11": 0.0
+        "11": 0.0,
+        "12": -49998.26
       },
       "339033": {
         "05": 4064.59,
@@ -179,7 +180,8 @@
       "339035": {
         "02": 406000.0,
         "06": 180000.0,
-        "07": 3200.0
+        "07": 3200.0,
+        "12": -45000.0
       },
       "339036": {
         "01": 11593.26,
@@ -207,7 +209,7 @@
         "09": 941166.42,
         "10": 1678401.25,
         "11": 1563341.63,
-        "12": 1169495.07
+        "12": 131785.14
       },
       "339040": {
         "01": 300343.43,
@@ -220,7 +222,7 @@
         "09": 70537.36,
         "10": 29084.97,
         "11": 34596.97,
-        "12": 219.99
+        "12": -89013.9
       },
       "339047": {
         "01": 1121054.31,
@@ -276,7 +278,7 @@
         "09": 771663.0,
         "10": 339279.34,
         "11": 260850.95,
-        "12": 666701.37
+        "12": 603402.32
       },
       "449052": {
         "01": 4269.6,
@@ -350,11 +352,77 @@
       },
       {
         "data": "2026-12-07",
+        "empenho": "949",
+        "natureza": "339030",
+        "fornecedor": "NATURE MAX INDUSTRIA E COMERCIO DE PRODUTOS NATURA",
+        "documento": "37.627.260/0001-00",
+        "empenhado": -630.0,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "938",
+        "natureza": "339030",
+        "fornecedor": "N & N COMERCIO DE PRODUTOS LTDA",
+        "documento": "42.351.193/0001-75",
+        "empenhado": -990.0,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "937",
+        "natureza": "339030",
+        "fornecedor": "LIMPMED DISTRIBUIDORA LTDA",
+        "documento": "55.863.319/0001-32",
+        "empenhado": -1933.0,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
         "empenho": "936",
         "natureza": "339030",
         "fornecedor": "PANTANAL GESTAO E TECNOLOGIA LTDA",
         "documento": "18.009.871/0001-31",
         "empenhado": -0.11,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "920",
+        "natureza": "339030",
+        "fornecedor": "PANTANAL GESTAO E TECNOLOGIA LTDA",
+        "documento": "18.009.871/0001-31",
+        "empenhado": -1.53,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "918",
+        "natureza": "339039",
+        "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
+        "documento": "09.179.444/0001-00",
+        "empenhado": -1262.59,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "898",
+        "natureza": "339039",
+        "fornecedor": "CAPITAL CONSULTORIA E TREINAMENTOS LTDA",
+        "documento": "15.081.817/0001-09",
+        "empenhado": -12000.0,
         "liquidado": 0.0,
         "pago": 0.0,
         "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
@@ -383,11 +451,77 @@
       },
       {
         "data": "2026-12-07",
+        "empenho": "867",
+        "natureza": "339030",
+        "fornecedor": "BOM GOSTO COMERCIO DE ALIMENTOS LTDA",
+        "documento": "58.687.793/0001-49",
+        "empenhado": -681.3,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "86",
+        "natureza": "339040",
+        "fornecedor": "Trevia Soluções Tecnologicas LTDA",
+        "documento": "62.713.546/0001-47",
+        "empenhado": -63200.0,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
         "empenho": "84",
         "natureza": "339030",
         "fornecedor": "PANTANAL GESTAO E TECNOLOGIA LTDA",
         "documento": "18.009.871/0001-31",
         "empenhado": -3.15,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "799",
+        "natureza": "339030",
+        "fornecedor": "BOM GOSTO COMERCIO DE ALIMENTOS LTDA",
+        "documento": "58.687.793/0001-49",
+        "empenhado": -229.6,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "798",
+        "natureza": "339030",
+        "fornecedor": "BOM GOSTO COMERCIO DE ALIMENTOS LTDA",
+        "documento": "58.687.793/0001-49",
+        "empenhado": -435.9,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "769",
+        "natureza": "339035",
+        "fornecedor": "GARCIA RIBEIRO SOCIEDADE INDIVIDUAL DE ADVOCACIA",
+        "documento": "08.969.874/0001-63",
+        "empenhado": -45000.0,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "742",
+        "natureza": "339039",
+        "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
+        "documento": "09.179.444/0001-00",
+        "empenhado": -800.0,
         "liquidado": 0.0,
         "pago": 0.0,
         "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
@@ -432,6 +566,28 @@
         "fornecedor": "PANTANAL GESTAO E TECNOLOGIA LTDA",
         "documento": "18.009.871/0001-31",
         "empenhado": -0.75,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "629",
+        "natureza": "339039",
+        "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
+        "documento": "09.179.444/0001-00",
+        "empenhado": -483.43,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "61",
+        "natureza": "339030",
+        "fornecedor": "PANTANAL GESTAO E TECNOLOGIA LTDA",
+        "documento": "18.009.871/0001-31",
+        "empenhado": -31558.27,
         "liquidado": 0.0,
         "pago": 0.0,
         "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
@@ -515,6 +671,17 @@
       },
       {
         "data": "2026-12-07",
+        "empenho": "563",
+        "natureza": "339039",
+        "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
+        "documento": "09.179.444/0001-00",
+        "empenhado": -780.0,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
         "empenho": "562",
         "natureza": "339030",
         "fornecedor": "PANTANAL GESTAO E TECNOLOGIA LTDA",
@@ -545,6 +712,39 @@
         "liquidado": 0.0,
         "pago": 0.0,
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000041/25 - Ano Mod.: 2025 - Modalidade: CARONA Carona - Nº Mod.: 3 - Mod. Formatada: 3 - Contratação de empresa especializada na prestação de serviço"
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "543",
+        "natureza": "339030",
+        "fornecedor": "POTENCIAL COMERCIO E SERVIÇOS EIRELI",
+        "documento": "18.729.614/0001-74",
+        "empenhado": -506.34,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "542",
+        "natureza": "339030",
+        "fornecedor": "N & N COMERCIO DE PRODUTOS LTDA",
+        "documento": "42.351.193/0001-75",
+        "empenhado": -256.35,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "541",
+        "natureza": "339030",
+        "fornecedor": "LIMPMED DISTRIBUIDORA LTDA",
+        "documento": "55.863.319/0001-32",
+        "empenhado": -107.08,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
       },
       {
         "data": "2026-12-07",
@@ -581,11 +781,66 @@
       },
       {
         "data": "2026-12-07",
+        "empenho": "519",
+        "natureza": "339030",
+        "fornecedor": "BOM GOSTO COMERCIO DE ALIMENTOS LTDA",
+        "documento": "58.687.793/0001-49",
+        "empenhado": -173.4,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "518",
+        "natureza": "339030",
+        "fornecedor": "BOM GOSTO COMERCIO DE ALIMENTOS LTDA",
+        "documento": "58.687.793/0001-49",
+        "empenhado": -374.15,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
         "empenho": "510",
         "natureza": "339030",
         "fornecedor": "PANTANAL GESTAO E TECNOLOGIA LTDA",
         "documento": "18.009.871/0001-31",
         "empenhado": -2.33,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "505",
+        "natureza": "339039",
+        "fornecedor": "BASTOS, CLARO & DUAILIBI ADVOGADOS ASSOCIADOS",
+        "documento": "08.761.038/0001-99",
+        "empenhado": -18000.0,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "503",
+        "natureza": "339039",
+        "fornecedor": "FRANCO & BARBOSA LTDA",
+        "documento": "12.520.589/0001-38",
+        "empenhado": -48000.0,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "483",
+        "natureza": "339032",
+        "fornecedor": "PAX E FUNERARIA SUDOESTE LTDA - ME",
+        "documento": "11.482.842/0001-43",
+        "empenhado": -49998.26,
         "liquidado": 0.0,
         "pago": 0.0,
         "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
@@ -600,6 +855,28 @@
         "liquidado": 0.0,
         "pago": 0.0,
         "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "480",
+        "natureza": "339040",
+        "fornecedor": "NEXUS COMERCIO E TECNOLOGIA LTDA",
+        "documento": "57.960.196/0001-83",
+        "empenhado": -13229.82,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "4794",
+        "natureza": "339030",
+        "fornecedor": "GERSON KIYOSHI DE OLIVEIRA NISHIKAWA",
+        "documento": "18.955.001/0001-55",
+        "empenhado": 5000.0,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "VALOR REFERENTE A AQUISIÇÃO DE COMPONENTES ELETRÔNICOS DE CONTROLADOR DO SEMAFÓRICO."
       },
       {
         "data": "2026-12-07",
@@ -619,7 +896,7 @@
         "fornecedor": "[servidor]",
         "documento": null,
         "empenhado": 867.02,
-        "liquidado": 0.0,
+        "liquidado": 867.02,
         "pago": 0.0,
         "descricao": "VALOR REFERENTE A FOLHA DE DIÁRIA Nº 230/2026."
       },
@@ -630,7 +907,7 @@
         "fornecedor": "RODRIGO BARBOZA",
         "documento": "***.***.***-**",
         "empenhado": 867.02,
-        "liquidado": 0.0,
+        "liquidado": 867.02,
         "pago": 0.0,
         "descricao": "VALOR REFERENTE A FOLHA DE DIÁRIA Nº 152/2026."
       },
@@ -641,7 +918,7 @@
         "fornecedor": "GERARDO GABRIEL NUNES BOCCIA",
         "documento": "***.***.***-**",
         "empenhado": 1970.5,
-        "liquidado": 0.0,
+        "liquidado": 1970.5,
         "pago": 0.0,
         "descricao": "VALOR REFERENTE A FOLHA DE DIÁRIA Nº 229/2026."
       },
@@ -652,7 +929,7 @@
         "fornecedor": "[servidor]",
         "documento": null,
         "empenhado": 867.02,
-        "liquidado": 0.0,
+        "liquidado": 867.02,
         "pago": 0.0,
         "descricao": "VALOR REFERENTE A FOLHA DE DIÁRIA Nº 143/2026."
       },
@@ -663,7 +940,7 @@
         "fornecedor": "[servidor]",
         "documento": null,
         "empenhado": 867.02,
-        "liquidado": 0.0,
+        "liquidado": 867.02,
         "pago": 0.0,
         "descricao": "VALOR REFERENTE A FOLHA DE DIÁRIA Nº 142/2026."
       },
@@ -685,7 +962,7 @@
         "fornecedor": "[servidor]",
         "documento": null,
         "empenhado": 867.02,
-        "liquidado": 0.0,
+        "liquidado": 867.02,
         "pago": 0.0,
         "descricao": "VALOR REFERENTE A FOLHA DE DIÁRIA Nº 141/2026."
       },
@@ -696,7 +973,7 @@
         "fornecedor": "[servidor]",
         "documento": null,
         "empenhado": 867.02,
-        "liquidado": 0.0,
+        "liquidado": 867.02,
         "pago": 0.0,
         "descricao": "VALOR REFERENTE A FOLHA DE DIÁRIA Nº 140/2026."
       },
@@ -1109,6 +1386,17 @@
       },
       {
         "data": "2026-12-07",
+        "empenho": "475",
+        "natureza": "339039",
+        "fornecedor": "CALISTO CONVENIENCIA LTDA",
+        "documento": "14.240.619/0001-88",
+        "empenhado": -361.0,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
         "empenho": "4749",
         "natureza": "449051",
         "fornecedor": "POLIGONAL ENGENHARIA E CONSTRUCOES LTDA",
@@ -1159,7 +1447,7 @@
         "documento": "***.***.***-**",
         "empenhado": 197.05,
         "liquidado": 197.05,
-        "pago": 0.0,
+        "pago": 197.05,
         "descricao": "VALOR REFERENTE A FOLHA DE DIÁRIA Nº 196/2026."
       },
       {
@@ -1181,7 +1469,7 @@
         "documento": null,
         "empenhado": 197.05,
         "liquidado": 197.05,
-        "pago": 0.0,
+        "pago": 197.05,
         "descricao": "VALOR REFERENTE A FOLHA DE DIÁRIA Nº 194/2026."
       },
       {
@@ -1203,7 +1491,7 @@
         "documento": null,
         "empenhado": 867.02,
         "liquidado": 867.02,
-        "pago": 0.0,
+        "pago": 867.02,
         "descricao": "VALOR QUE SE EMPENHA REF. FOLHA DE DIÁRIA Nº 228/2026."
       },
       {
@@ -1214,7 +1502,7 @@
         "documento": "***.***.***-**",
         "empenhado": 867.02,
         "liquidado": 867.02,
-        "pago": 0.0,
+        "pago": 867.02,
         "descricao": "VALOR QUE SE EMPENHA REF. FOLHA DE DIÁRIA Nº 227/2026."
       },
       {
@@ -1225,7 +1513,7 @@
         "documento": null,
         "empenhado": 1103.48,
         "liquidado": 1103.48,
-        "pago": 0.0,
+        "pago": 1103.48,
         "descricao": "VALOR QUE SE EMPENHA REF. FOLHA DE DIÁRIA Nº 450/2026."
       },
       {
@@ -1280,7 +1568,7 @@
         "documento": null,
         "empenhado": 236.46,
         "liquidado": 236.46,
-        "pago": 0.0,
+        "pago": 236.46,
         "descricao": "VALOR REFERENTE A FOLHA DE DIÁRIA Nº 428/2026."
       },
       {
@@ -1291,7 +1579,7 @@
         "documento": null,
         "empenhado": 1103.48,
         "liquidado": 1103.48,
-        "pago": 0.0,
+        "pago": 1103.48,
         "descricao": "VALOR REFERENTE A FOLHA DE DIÁRIA Nº 427/2026."
       },
       {
@@ -1329,6 +1617,61 @@
       },
       {
         "data": "2026-12-07",
+        "empenho": "446",
+        "natureza": "339039",
+        "fornecedor": "ENGELUGA ENGENHARIA LTDA",
+        "documento": "22.034.572/0001-24",
+        "empenhado": -60000.0,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "445",
+        "natureza": "339039",
+        "fornecedor": "ENGELUGA ENGENHARIA LTDA",
+        "documento": "22.034.572/0001-24",
+        "empenhado": -60000.0,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "444",
+        "natureza": "339039",
+        "fornecedor": "ENGELUGA ENGENHARIA LTDA",
+        "documento": "22.034.572/0001-24",
+        "empenhado": -60000.0,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "442",
+        "natureza": "339039",
+        "fornecedor": "ENGELUGA ENGENHARIA LTDA",
+        "documento": "22.034.572/0001-24",
+        "empenhado": -60000.0,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "438",
+        "natureza": "339030",
+        "fornecedor": "MARCOS TADAHISA TODAKA",
+        "documento": "19.265.459/0001-45",
+        "empenhado": -92.0,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
         "empenho": "4379",
         "natureza": "339039",
         "fornecedor": "PANTANAL GESTAO E TECNOLOGIA LTDA",
@@ -1345,6 +1688,17 @@
         "fornecedor": "PANTANAL GESTAO E TECNOLOGIA LTDA",
         "documento": "18.009.871/0001-31",
         "empenhado": -1.6,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "421",
+        "natureza": "339039",
+        "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
+        "documento": "09.179.444/0001-00",
+        "empenhado": -65.0,
         "liquidado": 0.0,
         "pago": 0.0,
         "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
@@ -1593,6 +1947,17 @@
       },
       {
         "data": "2026-12-07",
+        "empenho": "321",
+        "natureza": "339030",
+        "fornecedor": "BOM GOSTO COMERCIO DE ALIMENTOS LTDA",
+        "documento": "58.687.793/0001-49",
+        "empenhado": -52.1,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
         "empenho": "3150",
         "natureza": "339030",
         "fornecedor": "CALISTO CONVENIENCIA LTDA",
@@ -1626,11 +1991,33 @@
       },
       {
         "data": "2026-12-07",
+        "empenho": "305",
+        "natureza": "339039",
+        "fornecedor": "PANTANAL GESTAO E TECNOLOGIA LTDA",
+        "documento": "18.009.871/0001-31",
+        "empenhado": -72.72,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
         "empenho": "3009",
         "natureza": "339030",
         "fornecedor": "PANTANAL GESTAO E TECNOLOGIA LTDA",
         "documento": "18.009.871/0001-31",
         "empenhado": -7.98,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "293",
+        "natureza": "449051",
+        "fornecedor": "ORIENTE CONSTRUCOES LTDA",
+        "documento": "35.863.704/0001-72",
+        "empenhado": -15828.15,
         "liquidado": 0.0,
         "pago": 0.0,
         "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
@@ -1659,6 +2046,17 @@
       },
       {
         "data": "2026-12-07",
+        "empenho": "285",
+        "natureza": "339039",
+        "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
+        "documento": "09.179.444/0001-00",
+        "empenhado": -10668.67,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
         "empenho": "2844",
         "natureza": "339039",
         "fornecedor": "HENIO ALFONSO",
@@ -1667,6 +2065,17 @@
         "liquidado": 0.0,
         "pago": 0.0,
         "descricao": "ANULAÇÃO DE EMPENHO PELA NÃO REALIZAÇÃO DA DESPESA."
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "284",
+        "natureza": "339039",
+        "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
+        "documento": "09.179.444/0001-00",
+        "empenhado": -6540.0,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
       },
       {
         "data": "2026-12-07",
@@ -1697,6 +2106,17 @@
         "fornecedor": "PANTANAL GESTAO E TECNOLOGIA LTDA",
         "documento": "18.009.871/0001-31",
         "empenhado": -1.09,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "280",
+        "natureza": "339030",
+        "fornecedor": "CALISTO CONVENIENCIA LTDA",
+        "documento": "14.240.619/0001-88",
+        "empenhado": -235.0,
         "liquidado": 0.0,
         "pago": 0.0,
         "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
@@ -1901,6 +2321,17 @@
       },
       {
         "data": "2026-12-07",
+        "empenho": "2285",
+        "natureza": "339039",
+        "fornecedor": "ECOATLAS CONSULTORIA AMBIENTAL, GEO E SOLUCOES EM",
+        "documento": "23.429.785/0001-18",
+        "empenhado": -15621.42,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
         "empenho": "227",
         "natureza": "339030",
         "fornecedor": "PANTANAL GESTAO E TECNOLOGIA LTDA",
@@ -1923,11 +2354,44 @@
       },
       {
         "data": "2026-12-07",
+        "empenho": "2250",
+        "natureza": "339039",
+        "fornecedor": "ECOATLAS CONSULTORIA AMBIENTAL, GEO E SOLUCOES EM",
+        "documento": "23.429.785/0001-18",
+        "empenhado": -62485.68,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
         "empenho": "225",
         "natureza": "339030",
         "fornecedor": "PANTANAL GESTAO E TECNOLOGIA LTDA",
         "documento": "18.009.871/0001-31",
         "empenhado": -0.06,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "2244",
+        "natureza": "339039",
+        "fornecedor": "LEO PALCOS TENDAS E EVENTOS LTDA",
+        "documento": "36.309.333/0001-44",
+        "empenhado": -11010.0,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "2240",
+        "natureza": "339030",
+        "fornecedor": "LIMPMED DISTRIBUIDORA LTDA",
+        "documento": "55.863.319/0001-32",
+        "empenhado": -15865.0,
         "liquidado": 0.0,
         "pago": 0.0,
         "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
@@ -1945,11 +2409,88 @@
       },
       {
         "data": "2026-12-07",
+        "empenho": "2211",
+        "natureza": "339039",
+        "fornecedor": "CALISTO CONVENIENCIA LTDA",
+        "documento": "14.240.619/0001-88",
+        "empenhado": -282.0,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "2209",
+        "natureza": "339039",
+        "fornecedor": "OSEIAS CARVALHO RODRIGUES",
+        "documento": "31.459.276/0001-66",
+        "empenhado": -4140.0,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "2208",
+        "natureza": "339039",
+        "fornecedor": "SALUS SERVICOS DE ENGENHARIA CONSULTORIA E ASSESSO",
+        "documento": "44.849.535/0001-07",
+        "empenhado": -1350.0,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "2133",
+        "natureza": "339039",
+        "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
+        "documento": "09.179.444/0001-00",
+        "empenhado": -15745.67,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "2086",
+        "natureza": "339039",
+        "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
+        "documento": "09.179.444/0001-00",
+        "empenhado": -49116.85,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "2084",
+        "natureza": "339030",
+        "fornecedor": "PANTANAL GESTAO E TECNOLOGIA LTDA",
+        "documento": "18.009.871/0001-31",
+        "empenhado": -130860.0,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
         "empenho": "2031",
         "natureza": "339040",
         "fornecedor": "MDA TELECOMUNICACOES LTDA",
         "documento": "21.182.743/0001-08",
         "empenhado": -0.01,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "2018",
+        "natureza": "339039",
+        "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
+        "documento": "09.179.444/0001-00",
+        "empenhado": -243.88,
         "liquidado": 0.0,
         "pago": 0.0,
         "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
@@ -1967,11 +2508,33 @@
       },
       {
         "data": "2026-12-07",
+        "empenho": "1949",
+        "natureza": "339030",
+        "fornecedor": "BOM GOSTO COMERCIO DE ALIMENTOS LTDA",
+        "documento": "58.687.793/0001-49",
+        "empenhado": -6463.3,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
         "empenho": "1944",
         "natureza": "339030",
         "fornecedor": "PANTANAL GESTAO E TECNOLOGIA LTDA",
         "documento": "18.009.871/0001-31",
         "empenhado": -0.08,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "1943",
+        "natureza": "339030",
+        "fornecedor": "PANTANAL GESTAO E TECNOLOGIA LTDA",
+        "documento": "18.009.871/0001-31",
+        "empenhado": -35.59,
         "liquidado": 0.0,
         "pago": 0.0,
         "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
@@ -2000,11 +2563,66 @@
       },
       {
         "data": "2026-12-07",
+        "empenho": "1937",
+        "natureza": "339030",
+        "fornecedor": "VITORIA DOS SANTOS REIS",
+        "documento": "17.898.312/0001-67",
+        "empenhado": -170.0,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "1889",
+        "natureza": "339039",
+        "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
+        "documento": "09.179.444/0001-00",
+        "empenhado": -26246.71,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
         "empenho": "1880",
         "natureza": "339030",
         "fornecedor": "PANTANAL GESTAO E TECNOLOGIA LTDA",
         "documento": "18.009.871/0001-31",
         "empenhado": -0.35,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "1873",
+        "natureza": "339039",
+        "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
+        "documento": "09.179.444/0001-00",
+        "empenhado": -736.84,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "1868",
+        "natureza": "339039",
+        "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
+        "documento": "09.179.444/0001-00",
+        "empenhado": -1050.22,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "1861",
+        "natureza": "339039",
+        "fornecedor": "CALISTO CONVENIENCIA LTDA",
+        "documento": "14.240.619/0001-88",
+        "empenhado": -413.6,
         "liquidado": 0.0,
         "pago": 0.0,
         "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
@@ -2033,11 +2651,33 @@
       },
       {
         "data": "2026-12-07",
+        "empenho": "1850",
+        "natureza": "339030",
+        "fornecedor": "MARCOS TADAHISA TODAKA",
+        "documento": "19.265.459/0001-45",
+        "empenhado": -0.28,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
         "empenho": "180",
         "natureza": "339030",
         "fornecedor": "PANTANAL GESTAO E TECNOLOGIA LTDA",
         "documento": "18.009.871/0001-31",
         "empenhado": -79.01,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "1791",
+        "natureza": "339039",
+        "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
+        "documento": "09.179.444/0001-00",
+        "empenhado": -29734.16,
         "liquidado": 0.0,
         "pago": 0.0,
         "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
@@ -2066,11 +2706,77 @@
       },
       {
         "data": "2026-12-07",
+        "empenho": "1775",
+        "natureza": "339030",
+        "fornecedor": "PANTANAL GESTAO E TECNOLOGIA LTDA",
+        "documento": "18.009.871/0001-31",
+        "empenhado": -569.7,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
         "empenho": "1773",
         "natureza": "339030",
         "fornecedor": "PANTANAL GESTAO E TECNOLOGIA LTDA",
         "documento": "18.009.871/0001-31",
         "empenhado": -0.46,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "1768",
+        "natureza": "339039",
+        "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
+        "documento": "09.179.444/0001-00",
+        "empenhado": -19890.0,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "1762",
+        "natureza": "339039",
+        "fornecedor": "CALISTO CONVENIENCIA LTDA",
+        "documento": "14.240.619/0001-88",
+        "empenhado": -1616.0,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "1742",
+        "natureza": "339039",
+        "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
+        "documento": "09.179.444/0001-00",
+        "empenhado": -21140.0,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "1741",
+        "natureza": "339039",
+        "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
+        "documento": "09.179.444/0001-00",
+        "empenhado": -16960.0,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "1740",
+        "natureza": "339039",
+        "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
+        "documento": "09.179.444/0001-00",
+        "empenhado": -4800.0,
         "liquidado": 0.0,
         "pago": 0.0,
         "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
@@ -2088,11 +2794,77 @@
       },
       {
         "data": "2026-12-07",
+        "empenho": "1739",
+        "natureza": "339039",
+        "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
+        "documento": "09.179.444/0001-00",
+        "empenhado": -21354.57,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "1738",
+        "natureza": "339039",
+        "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
+        "documento": "09.179.444/0001-00",
+        "empenhado": -2824.8,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "1730",
+        "natureza": "339039",
+        "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
+        "documento": "09.179.444/0001-00",
+        "empenhado": -31000.0,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "1727",
+        "natureza": "339039",
+        "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
+        "documento": "09.179.444/0001-00",
+        "empenhado": -4800.0,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "1722",
+        "natureza": "339039",
+        "fornecedor": "PANTANAL GESTAO E TECNOLOGIA LTDA",
+        "documento": "18.009.871/0001-31",
+        "empenhado": -20000.0,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
         "empenho": "1721",
         "natureza": "339039",
         "fornecedor": "PANTANAL GESTAO E TECNOLOGIA LTDA",
         "documento": "18.009.871/0001-31",
         "empenhado": -1.35,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "1698",
+        "natureza": "339039",
+        "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
+        "documento": "09.179.444/0001-00",
+        "empenhado": -4770.0,
         "liquidado": 0.0,
         "pago": 0.0,
         "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
@@ -2110,11 +2882,99 @@
       },
       {
         "data": "2026-12-07",
+        "empenho": "1695",
+        "natureza": "339039",
+        "fornecedor": "PANTANAL GESTAO E TECNOLOGIA LTDA",
+        "documento": "18.009.871/0001-31",
+        "empenhado": -5930.23,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "1658",
+        "natureza": "339030",
+        "fornecedor": "BOM GOSTO COMERCIO DE ALIMENTOS LTDA",
+        "documento": "58.687.793/0001-49",
+        "empenhado": -3248.39,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "162",
+        "natureza": "339039",
+        "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
+        "documento": "09.179.444/0001-00",
+        "empenhado": -3450.0,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "1603",
+        "natureza": "339039",
+        "fornecedor": "CALISTO CONVENIENCIA LTDA",
+        "documento": "14.240.619/0001-88",
+        "empenhado": -2335.0,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
         "empenho": "1600",
         "natureza": "339030",
         "fornecedor": "PANTANAL GESTAO E TECNOLOGIA LTDA",
         "documento": "18.009.871/0001-31",
         "empenhado": -0.62,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "158",
+        "natureza": "339039",
+        "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
+        "documento": "09.179.444/0001-00",
+        "empenhado": -1510.0,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "1556",
+        "natureza": "339030",
+        "fornecedor": "BOM GOSTO COMERCIO DE ALIMENTOS LTDA",
+        "documento": "58.687.793/0001-49",
+        "empenhado": -103.0,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "1547",
+        "natureza": "339030",
+        "fornecedor": "CALISTO CONVENIENCIA LTDA",
+        "documento": "14.240.619/0001-88",
+        "empenhado": -294.0,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "1523",
+        "natureza": "339039",
+        "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
+        "documento": "09.179.444/0001-00",
+        "empenhado": -5080.0,
         "liquidado": 0.0,
         "pago": 0.0,
         "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
@@ -2165,6 +3025,17 @@
       },
       {
         "data": "2026-12-07",
+        "empenho": "148",
+        "natureza": "339039",
+        "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
+        "documento": "09.179.444/0001-00",
+        "empenhado": -1230.0,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
         "empenho": "1479",
         "natureza": "339030",
         "fornecedor": "PANTANAL GESTAO E TECNOLOGIA LTDA",
@@ -2187,11 +3058,176 @@
       },
       {
         "data": "2026-12-07",
+        "empenho": "146",
+        "natureza": "339039",
+        "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
+        "documento": "09.179.444/0001-00",
+        "empenhado": -1500.0,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "145",
+        "natureza": "339039",
+        "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
+        "documento": "09.179.444/0001-00",
+        "empenhado": -21996.5,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "1446",
+        "natureza": "339039",
+        "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
+        "documento": "09.179.444/0001-00",
+        "empenhado": -6150.0,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "1443",
+        "natureza": "339039",
+        "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
+        "documento": "09.179.444/0001-00",
+        "empenhado": -21210.0,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "1442",
+        "natureza": "339039",
+        "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
+        "documento": "09.179.444/0001-00",
+        "empenhado": -19070.0,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "1441",
+        "natureza": "339039",
+        "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
+        "documento": "09.179.444/0001-00",
+        "empenhado": -13710.0,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "1440",
+        "natureza": "339039",
+        "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
+        "documento": "09.179.444/0001-00",
+        "empenhado": -8100.0,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "144",
+        "natureza": "339039",
+        "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
+        "documento": "09.179.444/0001-00",
+        "empenhado": -3208.39,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "1439",
+        "natureza": "339039",
+        "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
+        "documento": "09.179.444/0001-00",
+        "empenhado": -17420.0,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "1438",
+        "natureza": "339039",
+        "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
+        "documento": "09.179.444/0001-00",
+        "empenhado": -11640.0,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "1436",
+        "natureza": "339039",
+        "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
+        "documento": "09.179.444/0001-00",
+        "empenhado": -5820.0,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "1435",
+        "natureza": "339039",
+        "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
+        "documento": "09.179.444/0001-00",
+        "empenhado": -3916.0,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "1434",
+        "natureza": "339039",
+        "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
+        "documento": "09.179.444/0001-00",
+        "empenhado": -2400.0,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
         "empenho": "1423",
         "natureza": "339030",
         "fornecedor": "PANTANAL GESTAO E TECNOLOGIA LTDA",
         "documento": "18.009.871/0001-31",
         "empenhado": -1.66,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "141",
+        "natureza": "339039",
+        "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
+        "documento": "09.179.444/0001-00",
+        "empenhado": -37300.0,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "1409",
+        "natureza": "339039",
+        "fornecedor": "R LUX SOLUCOES EM TECNOLOGIA E SERVICOS LTDA",
+        "documento": "35.826.921/0001-92",
+        "empenhado": -79000.0,
         "liquidado": 0.0,
         "pago": 0.0,
         "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
@@ -2231,11 +3267,66 @@
       },
       {
         "data": "2026-12-07",
+        "empenho": "1378",
+        "natureza": "339039",
+        "fornecedor": "POLO MS ENGENHARIA E GEOTECNOLOGIAS LTDA",
+        "documento": "19.550.464/0001-08",
+        "empenhado": -55000.0,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
         "empenho": "1377",
         "natureza": "339030",
         "fornecedor": "PANTANAL GESTAO E TECNOLOGIA LTDA",
         "documento": "18.009.871/0001-31",
         "empenhado": -0.22,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "1376",
+        "natureza": "449051",
+        "fornecedor": "ORIENTE CONSTRUCOES LTDA",
+        "documento": "35.863.704/0001-72",
+        "empenhado": -27402.61,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "1375",
+        "natureza": "449051",
+        "fornecedor": "ORIENTE CONSTRUCOES LTDA",
+        "documento": "35.863.704/0001-72",
+        "empenhado": -20068.29,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "136",
+        "natureza": "339030",
+        "fornecedor": "PANTANAL GESTAO E TECNOLOGIA LTDA",
+        "documento": "18.009.871/0001-31",
+        "empenhado": -806.0,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "1353",
+        "natureza": "339040",
+        "fornecedor": "NEXUS COMERCIO E TECNOLOGIA LTDA",
+        "documento": "57.960.196/0001-83",
+        "empenhado": -12804.07,
         "liquidado": 0.0,
         "pago": 0.0,
         "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
@@ -2308,11 +3399,55 @@
       },
       {
         "data": "2026-12-07",
+        "empenho": "1273",
+        "natureza": "339030",
+        "fornecedor": "N & N COMERCIO DE PRODUTOS LTDA",
+        "documento": "42.351.193/0001-75",
+        "empenhado": -489.0,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "1271",
+        "natureza": "339030",
+        "fornecedor": "POTENCIAL COMERCIO E SERVIÇOS EIRELI",
+        "documento": "18.729.614/0001-74",
+        "empenhado": -5937.9,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "1270",
+        "natureza": "339030",
+        "fornecedor": "NATURE MAX INDUSTRIA E COMERCIO DE PRODUTOS NATURA",
+        "documento": "37.627.260/0001-00",
+        "empenhado": -1497.0,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
         "empenho": "1151",
         "natureza": "339030",
         "fornecedor": "PANTANAL GESTAO E TECNOLOGIA LTDA",
         "documento": "18.009.871/0001-31",
         "empenhado": -6.32,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "1115",
+        "natureza": "339030",
+        "fornecedor": "MARCOS TADAHISA TODAKA",
+        "documento": "19.265.459/0001-45",
+        "empenhado": -166.9,
         "liquidado": 0.0,
         "pago": 0.0,
         "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
@@ -2346,6 +3481,50 @@
         "fornecedor": "PANTANAL GESTAO E TECNOLOGIA LTDA",
         "documento": "18.009.871/0001-31",
         "empenhado": -4.71,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "1066",
+        "natureza": "339039",
+        "fornecedor": "CALISTO CONVENIENCIA LTDA",
+        "documento": "14.240.619/0001-88",
+        "empenhado": -752.0,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "1057",
+        "natureza": "339030",
+        "fornecedor": "PANTANAL GESTAO E TECNOLOGIA LTDA",
+        "documento": "18.009.871/0001-31",
+        "empenhado": -712.5,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "1047",
+        "natureza": "339039",
+        "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
+        "documento": "09.179.444/0001-00",
+        "empenhado": -650.0,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
+      },
+      {
+        "data": "2026-12-07",
+        "empenho": "1016",
+        "natureza": "339039",
+        "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
+        "documento": "09.179.444/0001-00",
+        "empenhado": -2966.0,
         "liquidado": 0.0,
         "pago": 0.0,
         "descricao": "ANULAÇÃO CONFORME ARTIGO 7º DO DECRETO Nº 11.014/2026."
@@ -4657,7 +5836,7 @@
         "documento": "17.898.312/0001-67",
         "empenhado": 5270.0,
         "liquidado": 5270.0,
-        "pago": 117.52,
+        "pago": 5270.0,
         "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000085/25 - Ano Mod.: 2025 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 15 - Mod. Formatada: 15 - “Registro de preços para o forne"
       },
       {
@@ -7341,7 +8520,7 @@
         "documento": "14.240.619/0002-69",
         "empenhado": 868.63,
         "liquidado": 868.63,
-        "pago": 0.0,
+        "pago": 868.63,
         "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000047/26 - Ano Mod.: 2026 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 17 - Mod. Formatada: 17 - Registro de Preços visando futur"
       },
       {
@@ -8023,7 +9202,7 @@
         "documento": "14.240.619/0002-69",
         "empenhado": 668.72,
         "liquidado": 668.72,
-        "pago": 0.0,
+        "pago": 668.72,
         "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000047/26 - Ano Mod.: 2026 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 17 - Mod. Formatada: 17 - Registro de Preços visando futur"
       },
       {
@@ -8155,7 +9334,7 @@
         "documento": "14.240.619/0002-69",
         "empenhado": 1384.07,
         "liquidado": 1384.07,
-        "pago": 0.0,
+        "pago": 1384.07,
         "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000047/26 - Ano Mod.: 2026 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 17 - Mod. Formatada: 17 - Registro de Preços visando futur"
       },
       {
@@ -9706,7 +10885,7 @@
         "documento": "14.240.619/0002-69",
         "empenhado": 33735.0,
         "liquidado": 33735.0,
-        "pago": 0.0,
+        "pago": 33735.0,
         "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000051/26 - Ano Mod.: 2026 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 18 - Mod. Formatada: 18 - “Registro de preços para aquisiç"
       },
       {
@@ -11300,8 +12479,8 @@
         "fornecedor": "BANCO DO BRASIL S/A",
         "documento": "***.***.***-**",
         "empenhado": 5000.0,
-        "liquidado": 4206.76,
-        "pago": 4206.76,
+        "liquidado": 4947.52,
+        "pago": 4947.52,
         "descricao": "VALOR REFERENTE A TARIFA DE SERVIÇOS BANCÁRIOS."
       },
       {
@@ -14051,7 +15230,7 @@
         "documento": "14.240.619/0001-88",
         "empenhado": 1960.0,
         "liquidado": 1960.0,
-        "pago": 0.0,
+        "pago": 1960.0,
         "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000046/25 - Ano Mod.: 2025 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 4 - Mod. Formatada: 4 - Registro de Preços visando aquisiç"
       },
       {
@@ -17207,8 +18386,8 @@
         "fornecedor": "PANTANAL GESTAO E TECNOLOGIA LTDA",
         "documento": "18.009.871/0001-31",
         "empenhado": 186599.9,
-        "liquidado": 113696.0,
-        "pago": 32273.92,
+        "liquidado": 137596.0,
+        "pago": 32751.92,
         "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000051/25 - Ano Mod.: 2025 - Modalidade: CARONA Carona - Nº Mod.: 6 - Mod. Formatada: 6 - CONTRATAÇÃO DE EMPRESA PARA PRESTAÇÃO"
       },
       {
@@ -28405,8 +29584,8 @@
         "fornecedor": "ASSOCIACAO DOS MUNICIPIOS DE MATO GROSSO DO SUL",
         "documento": "15.497.217/0001-26",
         "empenhado": 54000.0,
-        "liquidado": 37143.36,
-        "pago": 37143.36,
+        "liquidado": 41303.43,
+        "pago": 41303.43,
         "descricao": "VALOR REFERENTE A CONTRIBUIÇÃO COMO MUNICÍPIO ASSOCIADO."
       },
       {
@@ -36424,8 +37603,8 @@
         "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
         "documento": "09.179.444/0001-00",
         "empenhado": 8820.0,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 4050.0,
+        "pago": 202.5,
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000029/25 - Ano Mod.: 2025 - Modalidade: CARONA Carona - Nº Mod.: 2 - Mod. Formatada: 2 - Contratação de empresa especializada  em gestão da frota de"
       },
       {
@@ -54430,10 +55609,10 @@
         "natureza": "339039",
         "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
         "documento": "09.179.444/0001-00",
-        "empenhado": 948.73,
+        "empenhado": -948.73,
         "liquidado": 0.0,
         "pago": 0.0,
-        "descricao": "Pedido gerado a partir do resultado da Licitação: 000029/25 - Ano Mod.: 2025 - Modalidade: CARONA Carona - Nº Mod.: 2 - Mod. Formatada: 2 - Contratação de empresa especializada  em gestão da frota de"
+        "descricao": "ANULAÇAO POR EMISSÃO DE EMPENHO EM VALOR INCORRETO"
       },
       {
         "data": "2026-01-12",
@@ -54441,10 +55620,10 @@
         "natureza": "339039",
         "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
         "documento": "09.179.444/0001-00",
-        "empenhado": -948.73,
+        "empenhado": 948.73,
         "liquidado": 0.0,
         "pago": 0.0,
-        "descricao": "ANULAÇAO POR EMISSÃO DE EMPENHO EM VALOR INCORRETO"
+        "descricao": "Pedido gerado a partir do resultado da Licitação: 000029/25 - Ano Mod.: 2025 - Modalidade: CARONA Carona - Nº Mod.: 2 - Mod. Formatada: 2 - Contratação de empresa especializada  em gestão da frota de"
       },
       {
         "data": "2026-01-12",
@@ -63956,43 +65135,43 @@
       {
         "data": "2026-12-07",
         "favorecido": null,
-        "cargo": null,
+        "cargo": "Técnico Contábil",
         "valor": 867.02
       },
       {
         "data": "2026-12-07",
         "favorecido": null,
-        "cargo": null,
+        "cargo": "Técnico Contábil",
         "valor": 867.02
       },
       {
         "data": "2026-12-07",
         "favorecido": null,
-        "cargo": null,
+        "cargo": "Contador",
         "valor": 867.02
       },
       {
         "data": "2026-12-07",
         "favorecido": null,
-        "cargo": null,
+        "cargo": "Técnico Contábil",
         "valor": 867.02
       },
       {
         "data": "2026-12-07",
-        "favorecido": null,
-        "cargo": null,
+        "favorecido": "GERARDO GABRIEL NUNES BOCCIA",
+        "cargo": "Prefeito Municipal",
         "valor": 1970.5
       },
       {
         "data": "2026-12-07",
         "favorecido": null,
-        "cargo": null,
+        "cargo": "Auditor de Controle Interno",
         "valor": 867.02
       },
       {
         "data": "2026-12-07",
         "favorecido": null,
-        "cargo": null,
+        "cargo": "Assessor Administrativo",
         "valor": 867.02
       }
     ]
@@ -66337,7 +67516,7 @@
   "outrasEntidadesExecutivo": {
     "2": {
       "nome": "FUNDO MUNICIPAL DE SAÚDE",
-      "empenhos": 3045,
+      "empenhos": 3050,
       "empenhadoPorNaturezaMes": {
         "319004": {
           "01": 369416.49,
@@ -66351,7 +67530,7 @@
           "09": 378099.42,
           "10": 400885.48,
           "11": 383508.3,
-          "12": 42287.27
+          "12": 45297.27
         },
         "319011": {
           "01": 853518.63,
@@ -66365,7 +67544,7 @@
           "09": 906729.69,
           "10": 895599.9,
           "11": 949626.61,
-          "12": 13312.63
+          "12": 14933.63
         },
         "319013": {
           "01": 198767.42,
@@ -66393,7 +67572,8 @@
           "08": 1124000.0,
           "09": 50000.0,
           "10": 2373190.0,
-          "11": 960000.0
+          "11": 960000.0,
+          "12": 555325.17
         },
         "339014": {
           "01": 47047.54,
@@ -66407,7 +67587,7 @@
           "09": 78110.62,
           "10": 93795.8,
           "11": 75194.28,
-          "12": 26838.21
+          "12": 27705.23
         },
         "339030": {
           "01": 117636.54,
@@ -66635,7 +67815,7 @@
     },
     "9": {
       "nome": "FUNDO MUN.MANUT.E DESEN. ED. BAS. E DE VAL. PROFIS",
-      "empenhos": 228,
+      "empenhos": 229,
       "empenhadoPorNaturezaMes": {
         "319004": {
           "01": 46119.05,
@@ -66684,7 +67864,8 @@
           "12": 5779.64
         },
         "339030": {
-          "10": 51303.14
+          "10": 51303.14,
+          "12": 51041.35
         },
         "339039": {
           "03": 265691.76,

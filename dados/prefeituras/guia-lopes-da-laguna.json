@@ -1,19 +1,19 @@
 {
   "cidade": "Guia Lopes da Laguna",
   "ibge": "5004106",
-  "ultimaAtualizacao": "2026-12-22T09:02:57",
+  "ultimaAtualizacao": "2026-12-23T00:42:41",
   "sistema": "Fiorilli SCPI",
-  "fonte": "Portal de transparência da prefeitura (Fiorilli, 45.171.204.95:8079) — Dados Abertos (VersaoJson) — 2026-12-22",
+  "fonte": "Portal de transparência da prefeitura (Fiorilli, 45.171.204.95:8079) — Dados Abertos (VersaoJson) — 2026-12-23",
   "portalOficial": "http://www.guialopesdalaguna.ms.gov.br/site/",
   "codigoEntidade": "1",
   "entidadeNosRegistros": [
     "PREFEITURA MUN DE GUIA LOPES DA LAGUNA"
   ],
   "despesas": {
-    "totalEmpenhado": 36924955.75,
-    "totalLiquidado": 31879893.04,
+    "totalEmpenhado": 36934343.6,
+    "totalLiquidado": 31957568.95,
     "totalPago": 30872195.26,
-    "empenhos": 2031,
+    "empenhos": 2033,
     "empenhadoPorNaturezaMes": {
       "319001": {
         "01": 39200.12,
@@ -132,7 +132,7 @@
         "09": 15559.27,
         "10": 18254.23,
         "11": 23737.75,
-        "12": 11794.26
+        "12": 13036.82
       },
       "339030": {
         "01": 1718202.03,
@@ -146,7 +146,7 @@
         "09": 111978.76,
         "10": 79883.38,
         "11": 252366.62,
-        "12": 121864.61
+        "12": 130009.9
       },
       "339031": {
         "10": 82237.25
@@ -391,12 +391,34 @@
       },
       {
         "data": "2026-12-18",
+        "empenho": "1771",
+        "natureza": "339014",
+        "fornecedor": "[servidor]",
+        "documento": null,
+        "empenhado": 1242.56,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "VALOR QUE SE EMPENHA REFERENTE A CUSTEIO COM DIARIA PARA CAMPO GRANDE MS"
+      },
+      {
+        "data": "2026-12-18",
+        "empenho": "1770",
+        "natureza": "339030",
+        "fornecedor": "PEDRA MATERIAL DE CONSTRUÇÃO LTDA EPP",
+        "documento": "05.066.780/0001-96",
+        "empenhado": 8145.29,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000041/26 - Ano Mod.: 2026 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 15 - Mod. Formatada: 15 - REGISTRO DE PREÇO PARA FUTURA AQ"
+      },
+      {
+        "data": "2026-12-18",
         "empenho": "1769",
         "natureza": "339039",
         "fornecedor": "ENERGISA MS- DIST. DE ENERGIA S.A",
         "documento": "15.413.826/0001-50",
         "empenhado": 15780.6,
-        "liquidado": 0.0,
+        "liquidado": 15780.6,
         "pago": 0.0,
         "descricao": "VALOR QUE SE EMPENHA REFERENTE A FATURA DE AGUA DAS UNIDADES - NOVEMBRO."
       },
@@ -440,7 +462,7 @@
         "fornecedor": "ENERGISA MS- DIST. DE ENERGIA S.A",
         "documento": "15.413.826/0001-50",
         "empenhado": 676.74,
-        "liquidado": 0.0,
+        "liquidado": 676.74,
         "pago": 0.0,
         "descricao": "VALOR QUE SE EMPENHA COM AS UNIDADES CONSUMIDORES DA REDE EDUCACIONAL DO MUNICIPIO REFERENTE A NOVEMBRO"
       },
@@ -451,7 +473,7 @@
         "fornecedor": "ENERGISA MS- DIST. DE ENERGIA S.A",
         "documento": "15.413.826/0001-50",
         "empenhado": 8612.56,
-        "liquidado": 0.0,
+        "liquidado": 8598.36,
         "pago": 0.0,
         "descricao": "VALOR QUE SE EMPENHA COM AS UNIDADES CONSUMIDORAS DO MES DE DEZEMBRO."
       },
@@ -462,7 +484,7 @@
         "fornecedor": "ENERGISA MS- DIST. DE ENERGIA S.A",
         "documento": "15.413.826/0001-50",
         "empenhado": 17920.94,
-        "liquidado": 0.0,
+        "liquidado": 16946.41,
         "pago": 0.0,
         "descricao": "VALOR QUE SE EMPENHA REFERENTE AS UNIDADES DE ENERGIA ELETRICA REFERENTES AO MES DE DEZEMBRO"
       },
@@ -3135,7 +3157,7 @@
         "fornecedor": "ENERGISA MS- DIST. DE ENERGIA S.A",
         "documento": "15.413.826/0001-50",
         "empenhado": 6000.0,
-        "liquidado": 1708.27,
+        "liquidado": 5517.26,
         "pago": 1708.27,
         "descricao": "VALOR QUE SE EMPENHA REFERENTE A ENERGIA ELETRICA DAS PRAÇAS MUNICIPAIS"
       },
@@ -3146,7 +3168,7 @@
         "fornecedor": "ENERGISA MS- DIST. DE ENERGIA S.A",
         "documento": "15.413.826/0001-50",
         "empenhado": 33000.0,
-        "liquidado": 17396.83,
+        "liquidado": 25554.91,
         "pago": 17396.83,
         "descricao": "VALOR QUE SE EMPENHA REFERENTE A ENERGIA ELETRICA DAS UNIDADES ESCOLARES 2026."
       },
@@ -6688,7 +6710,7 @@
         "fornecedor": "SANESUL S/A",
         "documento": "03.982.931/0001-20",
         "empenhado": 4000.0,
-        "liquidado": 3620.71,
+        "liquidado": 4000.0,
         "pago": 3620.71,
         "descricao": "VALOR QUE SE EMPENHA REFERENTE A SERVIÇO DE AGUA E ESGOTO DAS UNIDADES PREDIAIS DA PREFEITURA."
       },
@@ -8327,7 +8349,7 @@
         "fornecedor": "COMERCIAL NORDESTE LTDA",
         "documento": "14.811.425/0001-95",
         "empenhado": 23327.44,
-        "liquidado": 0.0,
+        "liquidado": 23327.44,
         "pago": 0.0,
         "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000098/25 - Ano Mod.: 2025 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 33 - Mod. Formatada: 33 - Aquisição de gêneros alimentício"
       },
