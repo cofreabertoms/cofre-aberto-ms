@@ -82,7 +82,8 @@ cab = T[t][0]
 assert not [c for c in cab if "Moç" in c or "Diária" in c], f"tabela principal com moções/diárias: {cab}"
 for n, l in por_nome(t).items():
     v = vetos.get(n, {})
-    confere(t, n, "Projetos particip.", inteiro(base[n]["projetos_particip"]), l)
+    confere(t, n, "Projetos (contam)", inteiro(base[n]["projetos_ranking"]), l)
+    confere(t, n, "Projetos de honraria/denominação/data", inteiro(base[n]["projetos_fora"]), l)
     confere(t, n, "Leis particip.", inteiro(base[n]["leis_particip"]), l)
     confere(t, n, "Requerimentos ident.", inteiro(req[n]), l)
     confere(t, n, "Vetos a projetos seus", inteiro(v.get("total", 0)), l)
@@ -104,6 +105,30 @@ for n in nomes:
     c = sum(1 for i in fonte["req_itens"] if n in i["autores"])
     if c != req[n]:
         erros.append(f"requerimentos {n}: itens {c} != resumo {req[n]}")
+
+# 2b. Projetos: o número de cada vereador sai da lista item a item (correção de 23/12/2026)
+pit = fonte["projeto_itens"]
+for i in pit:
+    tp, na = i["projeto"].split(" ")
+    if tp not in ("PL", "PLC") or not na.endswith(("/2025", "/2026")):
+        erros.append(f"projeto fora de 2025-2026 ou de tipo errado: {i['projeto']}")
+    if i["autoria"] != "vereador" and i["autores"]:
+        erros.append(f"{i['projeto']}: {i['autoria']} não pode creditar vereador")
+if len({i["projeto"] for i in pit}) != len(pit):
+    erros.append("projeto repetido na lista item a item")
+for n in nomes:
+    c = sum(1 for i in pit if i["classe"] == "conta" and n in i["autores"])
+    f = sum(1 for i in pit if i["classe"] != "conta" and n in i["autores"])
+    if c != base[n]["projetos_ranking"] or c != base[n]["projetos_particip"]:
+        erros.append(f"projetos {n}: lista {c} != ranking {base[n]['projetos_ranking']} / tabela {base[n]['projetos_particip']}")
+    if f != base[n]["projetos_fora"]:
+        erros.append(f"projetos fora {n}: lista {f} != {base[n]['projetos_fora']}")
+for proj in ("PL 11.832/2025", "PL 12.561/2026"):
+    if not any(i["projeto"] == proj and i["autores"] == ["Delei Pinheiro"] and i["classe"] == "conta" for i in pit):
+        erros.append(f"{proj} deveria contar para Delei Pinheiro")
+cab, lin = T["Projetos de lei 2025–2026 — item a item"]
+if len(lin) != len(pit):
+    erros.append(f"projetos item a item: {len(lin)} linhas, fonte {len(pit)}")
 
 # 3. Requerimentos item a item
 cab, lin = T["Requerimentos escritos — item a item"]

@@ -154,7 +154,10 @@ def montar(d, cfg):
              "Presença, voto nominal e diárias seguem 29/29 não verificado.</div>")
 
     p.append("<h2>Cobertura por dimensão</h2><div class=\"cards\">")
-    p.append(card("Projetos identificados", "449 únicos", "378 com autor entre os 29 · 70 só Executivo/Mesa/fora dos 29 · 1 não verificado, problema na fonte"))
+    pu = d["projetos_universo"]
+    p.append(card("Projetos de lei 2025–2026", f"{inteiro(pu['unicos'])} únicos",
+                  f"{inteiro(pu['vereador'])} com autor entre os 29 ({inteiro(pu['contam'])} contam, {inteiro(pu['fora_homenagem'])} honraria/denominação/data) · "
+                  f"{pu['Executivo']} do Executivo · {pu['Mesa Diretora']} da Mesa · {pu['não verificado']} não verificados"))
     p.append(card("Leis identificadas", "162 únicas", "78 com autor entre os 29 · 69 só Executivo/Mesa/fora dos 29 · 15 não verificadas · 1 divergente sem crédito"))
     p.append(card("Requerimentos escritos", f"{uni['identificados']} identificados",
                   f"de pelo menos ~{ap_min - ap_min % 10} apresentados (até o nº {uni['maior_numero']['2025']}/2025 e "
@@ -180,15 +183,43 @@ def montar(d, cfg):
 
     # Tabela principal (sem moções)
     p.append("<h2>Projetos, leis, requerimentos e vetos</h2>")
-    p.append("<p>Participações identificadas por vereador, em ordem alfabética. Moções ficam só na tabela própria, mais abaixo.</p>")
+    p.append("<p>Participações identificadas por vereador, em ordem alfabética. “Projetos (contam)” é o mesmo número usado no ranking: "
+             "projetos de lei e de lei complementar apresentados em 2025 ou 2026, cada coautor recebe o projeto; honraria, "
+             "denominação e datas aparecem na coluna ao lado e não contam. Moções ficam só na tabela própria, mais abaixo.</p>")
     lin = []
     for n in nomes:
         v = vetos.get(n, {})
-        lin.append([e(n), inteiro(base[n]["projetos_particip"]), inteiro(base[n]["leis_particip"]), inteiro(req.get(n, 0)),
+        lin.append([e(n), inteiro(base[n]["projetos_ranking"]), inteiro(base[n]["projetos_fora"]), inteiro(base[n]["leis_particip"]), inteiro(req.get(n, 0)),
                     inteiro(v.get("total", 0)), inteiro(v.get("mantido", 0)), inteiro(v.get("derrubado", 0)),
                     inteiro(v.get("não verificado", 0))])
-    p.append(tabela(["Vereador", "Projetos particip.", "Leis particip.", "Requerimentos ident.", "Vetos a projetos seus",
+    p.append(tabela(["Vereador", "Projetos (contam)", "Projetos de honraria/denominação/data", "Leis particip.", "Requerimentos ident.", "Vetos a projetos seus",
                      "Veto mantido", "Veto derrubado", "Veto resultado não verificado"], lin))
+
+    # Projetos item a item
+    pit = d["projeto_itens"]
+    p.append("<h2>Projetos de lei 2025–2026 — item a item</h2>")
+    p.append(f"<p>{inteiro(pu['unicos'])} projetos de lei e de lei complementar com número de 2025 ou 2026 encontrados nas atas, "
+             f"conferidos item a item em 23/12/2026: {inteiro(pu['relidos_pdf'])} com o trecho relido no PDF da ata e "
+             f"{inteiro(pu['so_csv'])} pelo trecho da ata extraído antes da verificação anti-robô do site da Câmara (releitura pendente). "
+             "Quando os trechos divergem, o projeto fica não verificado e não é creditado. Executivo e Mesa Diretora não contam "
+             "para nenhum vereador.</p>")
+    def chave_proj(i):
+        tp, na = i["projeto"].split(" ")
+        nn, ano = na.split("/")
+        return (ano, tp, int(nn.replace(".", "")))
+    lin = []
+    for i in sorted(pit, key=chave_proj):
+        aut = ", ".join(e(a) for a in i["autores"]) or (e(i["autoria"]) if i["autoria"] != "não verificado" else "não verificado")
+        if i["autoria"] != "vereador":
+            conta = "não (Executivo/Mesa)" if i["autoria"] in ("Executivo", "Mesa Diretora") else "não verificado"
+        else:
+            conta = "sim" if i["classe"] == "conta" else f"não ({e(i['classe'])})"
+        atas = "<br>".join(f"<a href=\"{e(f['url'])}\">{e(f['ata'])}</a>" for f in i["fontes"][:2] if f.get("url"))
+        ementa = i["ementa"][:140] if i["classe"] == "conta" else "omitida (honraria, denominação ou data; pode citar pessoa homenageada)"
+        lin.append([e(i["projeto"]), e(ementa), aut, conta, e(i["conferencia"].split(";")[0]), atas])
+    p.append("<details><summary><b>Ver os projetos item a item</b> (número, ementa, autor, se conta, conferência e ata)</summary>")
+    p.append(tabela(["Projeto", "Ementa", "Autor(es)", "Conta?", "Conferência", "Ata"], lin, esquerda=6))
+    p.append("</details>")
 
     # Requerimentos item a item
     p.append("<h2>Requerimentos escritos — item a item</h2>")
@@ -267,7 +298,7 @@ def montar(d, cfg):
 
     # Faltantes
     p.append("<h2>Faltantes e divergências</h2>")
-    p.append("<p>Projeto com autor não verificado: PLC 892/2025, problema na fonte. Leis com autor não verificado: Lei 7414/2025, "
+    p.append(f"<p>Projetos com autor não verificado: {pu['não verificado']} de {inteiro(pu['unicos'])}, por divergência ou truncamento no trecho da ata. Leis com autor não verificado: Lei 7414/2025, "
              "Lei 7561/2025, Lei 7588/2026, Lei 7597/2026, Lei 7651/2026, Lei 7703/2026, Lei 7704/2026, Lei 7705/2026, "
              "Lei 7709/2026, Lei 7711/2026, Lei 7712/2026, Lei 7713/2026, Lei 7718/2026, Lei 7719/2026, Lei 7721/2026. "
              f"Requerimentos: {uni['identificados']} identificados de pelo menos ~{ap_min - ap_min % 10} apresentados; "
@@ -282,6 +313,15 @@ def montar(d, cfg):
              f"para {uni['identificados']} com o Diário do Legislativo (por exemplo, Luiza Ribeiro de 17 para {req['Luiza Ribeiro']}, "
              f"Maicon Nogueira de 11 para {req['Maicon Nogueira']}). Seis vetos marcados como “aprovada na ata” voltaram a não "
              "verificado. Moções saíram da tabela principal e ficam só na tabela própria.</p>")
+    ant = d["projetos_antes_correcao_2312"]
+    p.append("<p class=\"nota\"><b>Correção de 23/12/2026 — contagem de projetos conferida item a item com as atas em 23/12/2026.</b> "
+             "A contagem anterior vinha de outra base e não batia com as atas nos dois sentidos; foi refeita projeto a projeto "
+             "(lista acima). Exemplos: "
+             + "; ".join(f"{n} de {ant[n]['ranking']} para {base[n]['projetos_ranking']}" for n in
+                         ("Jean Ferreira", "Neto Santos", "André Salineiro", "Junior Coringa", "Delei Pinheiro", "Papy (Epaminondas Neto)"))
+             + ". Delei Pinheiro passou a ter o PL 11.832/2025 e o PL 12.561/2026. A queda do Papy é legítima: como presidente, "
+             "muitos projetos dele são de decreto legislativo (honrarias, que não são projeto de lei) ou saem em nome da Mesa "
+             "Diretora, que não conta para ninguém. Os três rankings foram recalculados.</p>")
     p.append("<p class=\"nota\">A folha de gabinete do Papy (Epaminondas Neto) é a maior porque ele preside a Câmara: o gabinete "
              "da presidência concentra também a estrutura da Mesa Diretora, com 64 servidores em nov/2026, e não é "
              "comparável diretamente ao gabinete de um vereador sem cargo na Mesa.</p>")
