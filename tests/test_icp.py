@@ -59,16 +59,20 @@ for fid, b in bases.items():
     if cc:
         check(cc["notaSemCobertura"] == n_ and cc["conta"] == f"{n_} × {cc['noAr']}/{cc['total']} = {b['nota']}", f"{fid}: conta da cobertura das câmaras à vista ({cc['conta']})")
         n_ = round(n_ * cc["noAr"] / cc["total"])
+    if b.get("emImplantacao"):  # 23/12/2026: base nova sem conferência na fonte fica fora do índice
+        check(fid in g.EM_IMPLANTACAO and b["dimensoes"].get("P") is None and b["nota"] is None and b.get("notaCalculada") == n_,
+              f"{fid}: em implantação = sem conferência na fonte, sem nota no índice (calculada {b.get('notaCalculada')})")
+        continue
     check(b["nota"] == n_, f"{fid}: nota 2.0 recalculada = {b['nota']}")
     check(b.get("notaV1") == g.nota_base(b["dimensoesV1"], b["classe"]), f"{fid}: nota 1.0 preservada para comparação = {b.get('notaV1')}")
-    check(b["nota"] is not None, f"{fid}: toda base tem nota 2.0 (nenhuma fica fora da média)")
+    check(b["nota"] is not None, f"{fid}: toda base tem nota 2.0 (só as em implantação ficam fora da média)")
     for k, v in b["dimensoes"].items():
         check(v is None or 0 <= v <= 100, f"{fid}: dimensão {k} entre 0 e 100")
 aval = [b for b in bases.values() if b["nota"] is not None]
 geral = round(sum(b["nota"] * b["importancia"] for b in aval) / sum(b["importancia"] for b in aval)) if aval else None
 check(icp["nota"] == geral, f"ICP geral recalculado = {geral}")
 for k in g.PESOS_DIM:
-    xs = [(b["dimensoes"][k], b["importancia"]) for b in bases.values() if b["dimensoes"][k] is not None]
+    xs = [(b["dimensoes"][k], b["importancia"]) for b in bases.values() if b["dimensoes"][k] is not None and not b.get("emImplantacao")]
     esp = round(sum(v * w for v, w in xs) / sum(w for _, w in xs)) if xs else None
     check(icp["dimensoes"][k] == esp, f"dimensão geral {k} recalculada = {esp}")
 
