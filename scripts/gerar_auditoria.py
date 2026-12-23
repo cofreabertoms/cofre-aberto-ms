@@ -89,7 +89,7 @@ ROTULO = {"mei_acima_limite": "MEI acima do limite de faturamento", "situacao_ir
           "servidor_socio_pagador": "Sócio é servidor do órgão que paga", "servidor_socio": "Sócio é servidor público",
           "endereco_comum": "Endereço ou telefone em comum",
           "empresa_sancionada": "Empresa punida recebendo", "sancionada_outro_ente": "Empresa punida em outro estado ou órgão",
-          "socio_sancionado": "Sócio punido por improbidade ou fraude",
+          "socio_sancionado": "Sócio com sanção no CEIS/CNEP (cadastros da CGU)",
           "entidade_parlamentar": "Entidade ligada a parlamentar recebe dinheiro público",
           "doador_executivo": "Sócio doou ao governador ou à prefeita e a empresa recebe",
           "fornecedor_campanha_executivo": "Fornecedor da campanha do governador ou da prefeita recebe do governo",
