@@ -252,7 +252,7 @@ a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
 nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0;border-bottom:1px solid var(--border);gap:12px}
 .nav-cta{background:var(--accent-btn);color:#fff!important;border-radius:8px;padding:9px 18px;font-weight:600;font-size:.86rem;white-space:nowrap}
 .nav-cta.btn-apoie{color:#f5c842!important;align-items:center;gap:4px}
-@media(max-width:520px){nav img{width:110px;height:auto}nav .nav-cta{padding:7px 10px;font-size:.78rem}nav .nav-cta:not(.btn-apoie){font-size:0}nav .nav-cta:not(.btn-apoie)::after{content:"Painel →";font-size:.78rem}}
+@media(max-width:520px){nav img{width:110px;height:auto}nav .nav-cta{padding:7px 10px;font-size:.78rem}nav .nav-cta:not(.btn-apoie):not(.btn-voltar){font-size:0}nav .nav-cta:not(.btn-apoie):not(.btn-voltar)::after{content:"Painel →";font-size:.78rem}}
 .breadcrumb{font-size:.8rem;color:var(--ink-soft);padding:18px 0 0}.breadcrumb a{color:var(--ink-soft)}
 article{padding:24px 0 56px}
 .perfil{display:flex;gap:20px;align-items:center;margin-bottom:22px}
@@ -329,7 +329,24 @@ GA_TAG = f"""<!-- Google tag (gtag.js) — Modo de consentimento: sem cookies at
 """
 
 
-def cabecalho(titulo, descricao, url, imagem, jsonld, tipo="profile"):
+def cabecalho(titulo, descricao, url, imagem, jsonld, tipo="profile", voltar_para=None):
+    """voltar_para: nas páginas de vereador o topo mostra "← Voltar" no lugar de "Abrir o painel" (pedido do dono, 23/12/2026)."""
+    html = _cabecalho(titulo, descricao, url, imagem, jsonld, tipo)
+    if voltar_para:
+        html = html.replace(NAV_PAINEL, botao_voltar(voltar_para), 1)
+    return html
+
+
+NAV_PAINEL = '<a class="nav-cta" href="/cofre-aberto-ms.html">Abrir o painel →</a>'
+
+
+def botao_voltar(padrao):
+    """Volta para a página anterior do próprio site (history.back); vindo de fora, leva para `padrao`."""
+    return (f'<a class="nav-cta btn-voltar" href="{padrao}" onclick="if(document.referrer.indexOf(location.origin+\'/\')===0'
+            f'&amp;&amp;history.length&gt;1){{history.back();return false}}">← Voltar</a>')
+
+
+def _cabecalho(titulo, descricao, url, imagem, jsonld, tipo="profile"):
     img = imagem or f"{SITE}/og-cofre-aberto-ms-2026-12-19.jpg"
     if img.startswith("/"):
         img = SITE + img   # og:image precisa de URL absoluta
@@ -837,7 +854,8 @@ def pagina(p, irmaos):
     if p.get("uf") == "MS":  # cartão de compartilhamento com o número principal (só os parlamentares de MS)
         imagem = cartao(f"{p['grupo']}-{p['slug']}", p["nome"], f"{cargo} · {p['partido'] or 'sem partido'}", brl(total).split(",")[0],
                         f"de {g['cota']} em {ANO}", foto if foto and foto.startswith("/fotos/") else None)
-    return cabecalho(titulo, desc, p["url"], imagem, jsonld) + corpo + RODAPE
+    return cabecalho(titulo, desc, p["url"], imagem, jsonld,
+                     voltar_para=f"/{g['pasta']}/" if g["pasta"] == "vereador" else None) + corpo + RODAPE
 
 
 _PRODUCAO = None
