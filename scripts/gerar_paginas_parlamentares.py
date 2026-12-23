@@ -388,7 +388,7 @@ def _cabecalho(titulo, descricao, url, imagem, jsonld, tipo="profile"):
 <script defer data-domain="cofreabertoms.com.br" src="https://plausible.io/js/script.js"></script>
 <script defer src="/analytics.js?v=3"></script>
 <script src="/apoie-config.js?v=4"></script>
-<script src="/embutido.js?v=1"></script>
+<script src="/embutido.js?v=2"></script>
 </head>
 <body>
 <div class="page">
@@ -927,7 +927,7 @@ def bloco_camara_cg(p):
     else:
         diarias = (f"<p><b>Diárias: não verificado.</b> O portal da Câmara devolveu lista vazia de diárias de "
                    f"{d.get('ano')} (conferido em {e(data_br(str(d.get('verificadoEm') or '')[:10]))}); lista vazia não prova "
-                   f"que não houve pagamento. <a href='{e(d.get('fonte') or '')}' target='_blank' rel='noopener'>Fonte oficial ↗</a></p>")
+                   f"que não houve pagamento. <a href='{e((d.get('fonte') or '').split(' ')[0])}' target='_blank' rel='noopener noreferrer'>Fonte oficial ↗</a></p>")
     lai = ("<details><summary><b>LAI pronta</b> — presença, votos, diárias e pago das emendas</summary><p>Com fundamento no art. 5º, XXXIII, "
            "da Constituição e nos arts. 7º, 8º, 10 e 11 da Lei nº 12.527/2011, solicito: 1) atas e listas de presença das sessões de 2025 e 2026; "
            "2) registros do painel de votação nominal por matéria, indicando as votações simbólicas; 3) diárias pagas por vereador em 2025 e 2026, "
