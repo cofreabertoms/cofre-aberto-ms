@@ -17,7 +17,7 @@ Gera dados/producao_legislativa.json; cache dos autores em dados/producao_cache.
 import sys as _sys_cg, pathlib as _pl_cg  # noqa: E401
 _sys_cg.path.insert(0, str(_pl_cg.Path(__file__).resolve().parent))
 from datas_cg import hoje as _hoje_cg, agora as _agora_cg, agora_local as _agora_local_cg  # noqa: E402,F401 — datas em Campo Grande
-import json, re, time
+import json, os, re, time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime
 from pathlib import Path
@@ -143,19 +143,27 @@ def main():
     feds = [{"id": d["id"], "nome": d["nome"], "partido": d.get("partido")} for d in carregar("deputados_federais_ms.json").get("deputados") or []]
     sens = [{"id": s["id"], "nome": s["nome"], "partido": s.get("partido")} for s in carregar("senadores_ms.json").get("senadores") or []]
     out, falhas = [], []
-    for p in feds:
-        try:
-            out.append(deputado(p, cache))
-        except Exception as e:
-            falhas.append(f"{p['nome']}: {e}")
-    for p in sens:
-        try:
-            out.append(senador(p, cache))
-        except Exception as e:
-            falhas.append(f"{p['nome']}: {e}")
+    # 23/12/2026: o passo tem 15 min no workflow e morria no limite sem gravar nem escrever nada no log. Passado o
+    # prazo, quem falta fica com o registro anterior (marcado em "falhas") e o arquivo é gravado.
+    prazo = time.monotonic() + float(os.environ.get("PRODUCAO_PRAZO_MIN", "12")) * 60
+    anteriores = {(x.get("grupo"), str(x.get("id"))): x for x in carregar("producao_legislativa.json").get("parlamentares") or []}
+    for grupo, lista, func in (("federal", feds, deputado), ("senador", sens, senador)):
+        for p in lista:
+            if time.monotonic() > prazo:
+                ant = next((x for (g, i), x in anteriores.items() if i == str(p["id"])), None)
+                if ant:
+                    out.append(ant)
+                falhas.append(f"{p['nome']}: prazo da coleta esgotado — registro anterior mantido" if ant else
+                              f"{p['nome']}: prazo da coleta esgotado")
+                continue
+            try:
+                out.append(func(p, cache))
+                print(f"  ok {p['nome']}", flush=True)
+            except Exception as e:
+                falhas.append(f"{p['nome']}: {e}")
     CACHE.write_text(json.dumps(cache, separators=(",", ":")), encoding="utf-8")
-    if not out:
-        print("⚠️ produção legislativa: nada coletado — dados anteriores mantidos", falhas)
+    if not out or all("registro anterior mantido" in f for f in falhas) and len(falhas) == len(out):
+        print("⚠️ produção legislativa: nada coletado nesta rodada — dados anteriores mantidos", falhas[:3])
         return
     SAIDA.write_text(json.dumps({"ultimaAtualizacao": _agora_local_cg().strftime("%Y-%m-%dT%H:%M:%S"), "inicio": INICIO, "ano": ANO,
                                  "fonte": "Câmara dos Deputados e Senado Federal — dados abertos das proposições",
