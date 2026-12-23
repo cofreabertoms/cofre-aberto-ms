@@ -1,20 +1,27 @@
 {
- "aprovado_em": "2026-12-23",
+ "pesos_aprovados_pelo_dono_em": "2026-12-23",
  "pesos": {
   "lei_sancionada_promulgada": 10,
-  "requerimento_aprovado": 3,
   "projeto_apresentado": 2,
   "veto_derrubado": 2,
   "indicacao": 0.01,
-  "teto_indicacoes": 30
+  "teto_pontos_indicacoes": 30
  },
- "coautoria": "divide o crédito",
- "fora": [
-  "honraria",
-  "medalha",
-  "denominação",
-  "datas comemorativas",
-  "moções de congratulação e pesar"
- ],
- "custo": "subsídio jan-set/2026 + verba jan-set/2026 + folha gabinete nov/2026, sem estimar mês faltante"
+ "coautoria": "lei de coautoria divide os 10 pontos entre os autores",
+ "fora_do_ranking": {
+  "requerimentos": "ficam à parte até o censo completo (LAI à Câmara); só 66 identificados de pelo menos ~200 apresentados",
+  "mocoes": "não contam (congratulação, pesar e demais)",
+  "projetos_excluidos": [
+   "honraria",
+   "medalha",
+   "denominação",
+   "datas comemorativas"
+  ],
+  "presenca_voto_diarias": "a Câmara não publica por vereador"
+ },
+ "custo": {
+  "formula": "custo médio mensal = subsídio jan–set/2026 ÷ 9 + verba jan–set/2026 ÷ 9 + folha bruta do gabinete nov/2026; R$ por ponto = custo médio mensal × 24 ÷ pontos 2025–2026",
+  "ajuste_do_dono": "2026-12-23: não somar períodos diferentes",
+  "sem_estimativa": "verba out–dez/2026 e folha dos outros meses não verificadas, sem estimar"
+ }
 }

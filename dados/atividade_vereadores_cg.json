@@ -1,38 +1,7 @@
 {
  "gerado_em": "2026-12-23",
- "regra": "requerimentos das atas 63 únicos primeira ocorrência por número; vetos atas 51 únicos por número do projeto, seis aprovada na ata voltam não verificado; diárias não verificado 29/29",
+ "regra": "requerimentos: CSV v3 (atas + Diário do Legislativo), 66 únicos; autor pela ata quando o Diário está contido nela, pelo Diário quando divergem (34/2026 e 41/2025 conferidos no PDF), Mesa Diretora não creditada; vetos: 51 únicos por número do projeto, seis \"aprovada na ata\" voltaram a não verificado, resultado truncado não vira mantido nem derrubado; diárias não verificado 29/29",
  "requerimentos": {
-  "Ana Portela": 2,
-  "André Salineiro": 4,
-  "Beto Avelar": 0,
-  "Carlão": 1,
-  "Clodoilson Pires": 0,
-  "Delei Pinheiro": 0,
-  "Dr. Jamal": 0,
-  "Dr. Livio": 1,
-  "Dr. Victor Rocha": 0,
-  "Fábio Rocha": 0,
-  "Flávio Cabo Almi": 1,
-  "Herculano Borges": 1,
-  "Jean Ferreira": 4,
-  "Junior Coringa": 0,
-  "Landmark": 3,
-  "Leinha": 1,
-  "Luiza Ribeiro": 17,
-  "Maicon Nogueira": 11,
-  "Marquinhos Trad": 4,
-  "Neto Santos": 0,
-  "Otávio Trad": 1,
-  "Papy (Epaminondas Neto)": 2,
-  "Professor Juari": 0,
-  "Professor Riverton": 2,
-  "Rafael Tavares": 3,
-  "Ronilço Guerreiro": 5,
-  "Silvio Pitu": 0,
-  "Veterinário Francisco": 1,
-  "Wilson Lands": 0
- },
- "requerimentos_aprovados": {
   "Ana Portela": 2,
   "André Salineiro": 3,
   "Beto Avelar": 0,
@@ -45,585 +14,1014 @@
   "Fábio Rocha": 0,
   "Flávio Cabo Almi": 1,
   "Herculano Borges": 1,
-  "Jean Ferreira": 0,
+  "Jean Ferreira": 5,
   "Junior Coringa": 0,
-  "Landmark": 2,
+  "Landmark": 3,
   "Leinha": 1,
-  "Luiza Ribeiro": 5,
-  "Maicon Nogueira": 5,
-  "Marquinhos Trad": 2,
+  "Luiza Ribeiro": 18,
+  "Maicon Nogueira": 12,
+  "Marquinhos Trad": 6,
   "Neto Santos": 0,
   "Otávio Trad": 1,
-  "Papy (Epaminondas Neto)": 1,
-  "Professor Juari": 0,
-  "Professor Riverton": 2,
-  "Rafael Tavares": 2,
+  "Papy (Epaminondas Neto)": 2,
+  "Professor Juari": 1,
+  "Professor Riverton": 3,
+  "Rafael Tavares": 3,
   "Ronilço Guerreiro": 5,
   "Silvio Pitu": 0,
   "Veterinário Francisco": 1,
-  "Wilson Lands": 0
+  "Wilson Lands": 1
  },
  "req_itens": [
   {
-   "numero": "84/2025",
-   "autores": [
-    "Jean Ferreira",
-    "Luiza Ribeiro"
-   ],
-   "resultado": "retirado",
-   "url": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2025/1/0/380",
-   "ata": "Ata da 70ª Sessão Ordinária de 2025"
-  },
-  {
-   "numero": "87/2025",
-   "autores": [
-    "Marquinhos Trad"
-   ],
-   "resultado": "retirado",
-   "url": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2025/1/0/380",
-   "ata": "Ata da 70ª Sessão Ordinária de 2025"
-  },
-  {
-   "numero": "79/2025",
-   "autores": [
-    "Marquinhos Trad"
-   ],
-   "resultado": "não verificado",
-   "url": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2025/1/0/375",
-   "ata": "Ata da 68ª Sessão Ordinária de 2025"
-  },
-  {
-   "numero": "81/2025",
-   "autores": [
-    "Luiza Ribeiro"
-   ],
-   "resultado": "ver placar",
-   "url": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2025/1/0/375",
-   "ata": "Ata da 68ª Sessão Ordinária de 2025"
-  },
-  {
-   "numero": "83/2025",
-   "autores": [
-    "André Salineiro",
-    "Rafael Tavares",
-    "Ana Portela"
-   ],
-   "resultado": "aprovado",
-   "url": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2025/1/0/375",
-   "ata": "Ata da 68ª Sessão Ordinária de 2025"
-  },
-  {
-   "numero": "72/2025",
-   "autores": [
-    "Ana Portela"
-   ],
-   "resultado": "aprovada",
-   "url": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2025/1/0/368",
-   "ata": "Ata da 64ª Sessão Ordinária de 2025"
-  },
-  {
-   "numero": "36/2025",
-   "autores": [
-    "Luiza Ribeiro"
-   ],
-   "resultado": "não verificado",
-   "url": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2025/1/0/349",
-   "ata": "Ata da 54ª Sessão Ordinária de 2025"
-  },
-  {
-   "numero": "61/2025",
-   "autores": [
-    "Luiza Ribeiro"
-   ],
-   "resultado": "não verificado",
-   "url": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2025/1/0/349",
-   "ata": "Ata da 54ª Sessão Ordinária de 2025"
-  },
-  {
-   "numero": "65/2025",
-   "autores": [
-    "Landmark"
-   ],
-   "resultado": "não verificado",
-   "url": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2025/1/0/349",
-   "ata": "Ata da 54ª Sessão Ordinária de 2025"
-  },
-  {
-   "numero": "51/2025",
-   "autores": [
-    "Luiza Ribeiro"
-   ],
-   "resultado": "não verificado",
-   "url": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2025/2/0/304",
-   "ata": "Ata da 40ª Sessão Ordinária de 2025"
-  },
-  {
-   "numero": "52/2025",
-   "autores": [],
-   "resultado": "não verificado",
-   "url": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2025/2/0/304",
-   "ata": "Ata da 40ª Sessão Ordinária de 2025"
-  },
-  {
-   "numero": "47/2025",
-   "autores": [
-    "Luiza Ribeiro"
-   ],
-   "resultado": "aprova",
-   "url": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2025/2/0/291",
-   "ata": "Ata da 33ª Sessão Ordinária de 2025"
-  },
-  {
-   "numero": "48/2025",
-   "autores": [
-    "Luiza Ribeiro"
-   ],
-   "resultado": "aprovada",
-   "url": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2025/2/0/291",
-   "ata": "Ata da 33ª Sessão Ordinária de 2025"
-  },
-  {
-   "numero": "46/2025",
-   "autores": [
-    "Rafael Tavares"
-   ],
-   "resultado": "aprovada",
-   "url": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2025/2/0/285",
-   "ata": "Ata da 29ª Sessão Ordinária de 2025"
-  },
-  {
-   "numero": "35/2025",
-   "autores": [],
-   "resultado": "aprovada",
-   "url": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2025/2/0/284",
-   "ata": "Ata da 28ª Sessão Ordinária de 2025"
-  },
-  {
-   "numero": "41/2025",
+   "numero": "10/2025",
    "autores": [
     "Jean Ferreira"
    ],
+   "regra": "ata e Diário concordam; ata lista coautores",
+   "autoria_ata": "vereador Jean Ferreira",
+   "autoria_diario": "Jean Ferreira",
    "resultado": "rejeitado",
-   "url": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2025/3/0/276",
-   "ata": "Ata da 20ª Sessão Ordinária de 2025"
-  },
-  {
-   "numero": "32/2025",
-   "autores": [
-    "Marquinhos Trad"
-   ],
-   "resultado": "aprovado",
-   "url": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2025/3/0/272",
-   "ata": "Ata da 16ª Sessão Ordinária de 2025"
-  },
-  {
-   "numero": "34/2025",
-   "autores": [
-    "Luiza Ribeiro"
-   ],
-   "resultado": "ver placar",
-   "url": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2025/3/0/272",
-   "ata": "Ata da 16ª Sessão Ordinária de 2025"
+   "placar": "",
+   "ata": "Ata da 2ª Sessão Ordinária de 2025",
+   "url_ata": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2025/3/0/258",
+   "edicao": "Edição N° 1.878 – 27 de Fevereiro de 2025 27/02/2025 07:31",
+   "url_diario": "https://www.camara.ms.gov.br/imprensa/transparencia/Diario-do-Legislativo/20/2025/2094"
   },
   {
    "numero": "23/2025",
    "autores": [
     "Luiza Ribeiro"
    ],
-   "resultado": "não verificado",
-   "url": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2025/3/0/267",
-   "ata": "Ata da 11ª Sessão Ordinária de 2025"
+   "regra": "ata e Diário concordam; ata lista coautores",
+   "autoria_ata": "vereadora Luiza Ribeiro",
+   "autoria_diario": "Luiza Ribeiro",
+   "resultado": "",
+   "placar": "",
+   "ata": "Ata da 11ª Sessão Ordinária de 2025",
+   "url_ata": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2025/3/0/267",
+   "edicao": "Edição N° 1.909 – 07 de Abril de 2025 07/04/2025 07:52",
+   "url_diario": "https://www.camara.ms.gov.br/imprensa/transparencia/Diario-do-Legislativo/19/2025/2125"
   },
   {
    "numero": "24/2025",
    "autores": [
     "Luiza Ribeiro"
    ],
-   "resultado": "ver placar",
-   "url": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2025/3/0/267",
-   "ata": "Ata da 11ª Sessão Ordinária de 2025"
-  },
-  {
-   "numero": "30/2025",
-   "autores": [
-    "Rafael Tavares"
-   ],
-   "resultado": "ver placar",
-   "url": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2025/3/0/267",
-   "ata": "Ata da 11ª Sessão Ordinária de 2025"
-  },
-  {
-   "numero": "29/2025",
-   "autores": [
-    "André Salineiro"
-   ],
-   "resultado": "aprovada",
-   "url": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2025/3/0/263",
-   "ata": "Ata da 7ª Sessão Ordinária de 2025"
+   "regra": "ata e Diário concordam; ata lista coautores",
+   "autoria_ata": "vereadora Luiza Ribeiro",
+   "autoria_diario": "Luiza Ribeiro",
+   "resultado": "por 17 (dezessete) votos contrários e 5 (cinco) votos favoráveis, o ",
+   "placar": "por 17 (dezessete) votos contrários e 5 (cinco) votos favoráveis, o ",
+   "ata": "Ata da 11ª Sessão Ordinária de 2025",
+   "url_ata": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2025/3/0/267",
+   "edicao": "Edição N° 1.909 – 07 de Abril de 2025 07/04/2025 07:52",
+   "url_diario": "https://www.camara.ms.gov.br/imprensa/transparencia/Diario-do-Legislativo/19/2025/2125"
   },
   {
    "numero": "26/2025",
    "autores": [
     "Professor Riverton"
    ],
+   "regra": "ata e Diário concordam; ata lista coautores",
+   "autoria_ata": "vereador Professor Riverton",
+   "autoria_diario": "Professor Riverton",
    "resultado": "aprovado",
-   "url": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2025/3/0/262",
-   "ata": "Ata da 6ª Sessão Ordinária de 2025"
+   "placar": "",
+   "ata": "Ata da 6ª Sessão Ordinária de 2025",
+   "url_ata": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2025/3/0/262",
+   "edicao": "Edição N° 1.888 – 17 de Março de 2025 17/03/2025 08:04",
+   "url_diario": "https://www.camara.ms.gov.br/imprensa/transparencia/Diario-do-Legislativo/20/2025/2104"
   },
   {
-   "numero": "10/2025",
-   "autores": [
-    "Jean Ferreira"
-   ],
-   "resultado": "rejeitado",
-   "url": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2025/3/0/258",
-   "ata": "Ata da 2ª Sessão Ordinária de 2025"
-  },
-  {
-   "numero": "106/2026",
-   "autores": [
-    "Maicon Nogueira"
-   ],
-   "resultado": "aprovado",
-   "url": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2026/1/0/509",
-   "ata": "Ata da 75ª Sessão Ordinária de 2026"
-  },
-  {
-   "numero": "105/2026",
-   "autores": [
-    "Herculano Borges"
-   ],
-   "resultado": "aprovado",
-   "url": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2026/1/0/501",
-   "ata": "Ata da 73ª Sessão Ordinária de 2026"
-  },
-  {
-   "numero": "91/2026",
-   "autores": [
-    "Flávio Cabo Almi"
-   ],
-   "resultado": "aprovado",
-   "url": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2026/1/0/500",
-   "ata": "Ata da 72ª Sessão Ordinária de 2026"
-  },
-  {
-   "numero": "101/2026",
-   "autores": [
-    "Ronilço Guerreiro"
-   ],
-   "resultado": "aprovado",
-   "url": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2026/1/0/499",
-   "ata": "Ata da 71ª Sessão Ordinária de 2026"
-  },
-  {
-   "numero": "97/2026",
-   "autores": [
-    "Jean Ferreira"
-   ],
-   "resultado": "ver placar",
-   "url": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2026/1/0/496",
-   "ata": "Ata da 70ª Sessão Ordinária de 2026"
-  },
-  {
-   "numero": "26/2026",
-   "autores": [
-    "Luiza Ribeiro"
-   ],
-   "resultado": "aprovado",
-   "url": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2026/1/0/491",
-   "ata": "Ata da 67ª Sessão Ordinária de 2026"
-  },
-  {
-   "numero": "78/2026",
-   "autores": [
-    "Maicon Nogueira"
-   ],
-   "resultado": "ver placar",
-   "url": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2026/1/0/491",
-   "ata": "Ata da 67ª Sessão Ordinária de 2026"
-  },
-  {
-   "numero": "83/2026",
-   "autores": [
-    "Maicon Nogueira"
-   ],
-   "resultado": "aprovado",
-   "url": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2026/1/0/483",
-   "ata": "Ata da 62ª Sessão Ordinária de 2026"
-  },
-  {
-   "numero": "84/2026",
-   "autores": [
-    "Professor Riverton",
-    "Papy (Epaminondas Neto)",
-    "Dr. Livio",
-    "Carlão"
-   ],
-   "resultado": "aprovado",
-   "url": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2026/1/0/483",
-   "ata": "Ata da 62ª Sessão Ordinária de 2026"
-  },
-  {
-   "numero": "81/2026",
-   "autores": [
-    "Maicon Nogueira"
-   ],
-   "resultado": "aprovado",
-   "url": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2026/1/0/482",
-   "ata": "Ata da 61ª Sessão Ordinária de 2026"
-  },
-  {
-   "numero": "79/2026",
-   "autores": [
-    "Maicon Nogueira"
-   ],
-   "resultado": "aprovado",
-   "url": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2026/1/0/481",
-   "ata": "Ata da 60ª Sessão Ordinária de 2026"
-  },
-  {
-   "numero": "80/2026",
-   "autores": [
-    "Landmark"
-   ],
-   "resultado": "aprovado",
-   "url": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2026/1/0/481",
-   "ata": "Ata da 60ª Sessão Ordinária de 2026"
-  },
-  {
-   "numero": "77/2026",
-   "autores": [
-    "Papy (Epaminondas Neto)",
-    "André Salineiro"
-   ],
-   "resultado": "retirado",
-   "url": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2026/1/0/474",
-   "ata": "Ata da 57ª Sessão Ordinária de 2026"
-  },
-  {
-   "numero": "71/2026",
-   "autores": [
-    "Maicon Nogueira"
-   ],
-   "resultado": "ver placar",
-   "url": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2026/1/0/473",
-   "ata": "Ata da 56ª Sessão Ordinária de 2026"
-  },
-  {
-   "numero": "75/2026",
-   "autores": [
-    "Maicon Nogueira"
-   ],
-   "resultado": "ver placar",
-   "url": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2026/1/0/465",
-   "ata": "Ata da 55ª Sessão Ordinária de 2026"
-  },
-  {
-   "numero": "72/2026",
-   "autores": [
-    "Maicon Nogueira"
-   ],
-   "resultado": "ver placar",
-   "url": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2026/1/0/470",
-   "ata": "Ata da 53ª Sessão Ordinária de 2026"
-  },
-  {
-   "numero": "68/2026",
-   "autores": [],
-   "resultado": "aprovado",
-   "url": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2026/1/0/470",
-   "ata": "Ata da 53ª Sessão Ordinária de 2026"
-  },
-  {
-   "numero": "67/2026",
-   "autores": [],
-   "resultado": "aprovado",
-   "url": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2026/1/0/470",
-   "ata": "Ata da 53ª Sessão Ordinária de 2026"
-  },
-  {
-   "numero": "12/2026",
-   "autores": [
-    "Luiza Ribeiro"
-   ],
-   "resultado": "aprovado",
-   "url": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2026/2/0/451",
-   "ata": "Ata da 42ª Sessão Ordinária de 2026"
-  },
-  {
-   "numero": "61/2026",
-   "autores": [
-    "Luiza Ribeiro"
-   ],
-   "resultado": "não verificado",
-   "url": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2026/2/0/451",
-   "ata": "Ata da 42ª Sessão Ordinária de 2026"
-  },
-  {
-   "numero": "34/2026",
+   "numero": "29/2025",
    "autores": [
     "André Salineiro"
    ],
+   "regra": "ata e Diário concordam; ata lista coautores",
+   "autoria_ata": "vereador André Salineiro",
+   "autoria_diario": "André Salineiro",
    "resultado": "aprovada",
-   "url": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2026/2/0/449",
-   "ata": "Ata da 40ª Sessão Ordinária de 2026"
+   "placar": "",
+   "ata": "Ata da 7ª Sessão Ordinária de 2025",
+   "url_ata": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2025/3/0/263",
+   "edicao": "Edição N° 1.893 – 21 de Março de 2025 21/03/2025 08:06",
+   "url_diario": "https://www.camara.ms.gov.br/imprensa/transparencia/Diario-do-Legislativo/19/2025/2109"
   },
   {
-   "numero": "51/2026",
+   "numero": "30/2025",
    "autores": [
-    "Luiza Ribeiro"
+    "Rafael Tavares"
    ],
-   "resultado": "retirado",
-   "url": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2026/2/0/449",
-   "ata": "Ata da 40ª Sessão Ordinária de 2026"
+   "regra": "ata e Diário concordam; ata lista coautores",
+   "autoria_ata": "vereador Rafael Tavares",
+   "autoria_diario": "Rafael Tavares",
+   "resultado": "por 23 (vinte e três) votos favoráveis e nenhum voto contrário, o ",
+   "placar": "por 23 (vinte e três) votos favoráveis e nenhum voto contrário, o ",
+   "ata": "Ata da 11ª Sessão Ordinária de 2025",
+   "url_ata": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2025/3/0/267",
+   "edicao": "Edição N° 1.909 – 07 de Abril de 2025 07/04/2025 07:52",
+   "url_diario": "https://www.camara.ms.gov.br/imprensa/transparencia/Diario-do-Legislativo/19/2025/2125"
   },
   {
-   "numero": "48/2026",
-   "autores": [],
-   "resultado": "aprovado",
-   "url": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2026/2/0/443",
-   "ata": "Ata da 36ª Sessão Ordinária de 2026"
-  },
-  {
-   "numero": "49/2026",
-   "autores": [],
-   "resultado": "aprovado",
-   "url": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2026/2/0/443",
-   "ata": "Ata da 36ª Sessão Ordinária de 2026"
-  },
-  {
-   "numero": "50/2026",
-   "autores": [],
-   "resultado": "aprovado",
-   "url": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2026/2/0/443",
-   "ata": "Ata da 36ª Sessão Ordinária de 2026"
-  },
-  {
-   "numero": "44/2026",
-   "autores": [
-    "Leinha"
-   ],
-   "resultado": "aprovado",
-   "url": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2026/2/0/437",
-   "ata": "Ata da 33ª Sessão Ordinária de 2026"
-  },
-  {
-   "numero": "37/2026",
+   "numero": "32/2025",
    "autores": [
     "Marquinhos Trad"
    ],
+   "regra": "ata e Diário concordam; ata lista coautores",
+   "autoria_ata": "vereador Marquinhos Trad",
+   "autoria_diario": "Marquinhos Trad",
    "resultado": "aprovado",
-   "url": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2026/2/0/434",
-   "ata": "Ata da 29ª Sessão Ordinária de 2026"
+   "placar": "",
+   "ata": "Ata da 16ª Sessão Ordinária de 2025",
+   "url_ata": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2025/3/0/272",
+   "edicao": "Edição N° 1.921 – 24 de Abril de 2025 24/04/2025 07:37",
+   "url_diario": "https://www.camara.ms.gov.br/imprensa/transparencia/Diario-do-Legislativo/18/2025/2137"
   },
   {
-   "numero": "41/2026",
-   "autores": [
-    "Ronilço Guerreiro"
-   ],
-   "resultado": "aprovado",
-   "url": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2026/2/0/434",
-   "ata": "Ata da 29ª Sessão Ordinária de 2026"
-  },
-  {
-   "numero": "36/2026",
-   "autores": [
-    "Maicon Nogueira"
-   ],
-   "resultado": "ver placar",
-   "url": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2026/2/0/434",
-   "ata": "Ata da 29ª Sessão Ordinária de 2026"
-  },
-  {
-   "numero": "23/2026",
-   "autores": [
-    "Ronilço Guerreiro"
-   ],
-   "resultado": "aprovado",
-   "url": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2026/3/0/427",
-   "ata": "Ata da 27ª Sessão Ordinária de 2026"
-  },
-  {
-   "numero": "24/2026",
-   "autores": [
-    "Ronilço Guerreiro"
-   ],
-   "resultado": "aprovado",
-   "url": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2026/3/0/427",
-   "ata": "Ata da 27ª Sessão Ordinária de 2026"
-  },
-  {
-   "numero": "25/2026",
-   "autores": [
-    "Ronilço Guerreiro"
-   ],
-   "resultado": "aprovado",
-   "url": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2026/3/0/427",
-   "ata": "Ata da 27ª Sessão Ordinária de 2026"
-  },
-  {
-   "numero": "33/2026",
+   "numero": "34/2025",
    "autores": [
     "Luiza Ribeiro"
    ],
-   "resultado": "ver placar",
-   "url": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2026/3/0/424",
-   "ata": "Ata da 25ª Sessão Ordinária de 2026"
+   "regra": "ata e Diário concordam; ata lista coautores",
+   "autoria_ata": "vereadora Luiza Ribeiro",
+   "autoria_diario": "Luiza Ribeiro",
+   "resultado": "por 12 (doze) votos contrários e 11 (onze) votos favoráveis, o requerimento escrito foi rejeitado",
+   "placar": "por 12 (doze) votos contrários e 11 (onze) votos favoráveis, o requerimento escrito foi rejeitado",
+   "ata": "Ata da 16ª Sessão Ordinária de 2025",
+   "url_ata": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2025/3/0/272",
+   "edicao": "Edição N° 1.921 – 24 de Abril de 2025 24/04/2025 07:37",
+   "url_diario": "https://www.camara.ms.gov.br/imprensa/transparencia/Diario-do-Legislativo/18/2025/2137"
   },
   {
-   "numero": "32/2026",
+   "numero": "35/2025",
    "autores": [
-    "Maicon Nogueira"
+    "Jean Ferreira"
    ],
-   "resultado": "não verificado",
-   "url": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2026/3/0/424",
-   "ata": "Ata da 25ª Sessão Ordinária de 2026"
+   "regra": "só no Diário",
+   "autoria_ata": "Executivo municipal",
+   "autoria_diario": "Jean Ferreira",
+   "resultado": "aprovada",
+   "placar": "",
+   "ata": "Ata da 28ª Sessão Ordinária de 2025",
+   "url_ata": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2025/2/0/284",
+   "edicao": "Edição N° 1.932 – 09 de Maio de 2025 - Edição Extra 09/05/20",
+   "url_diario": "https://www.camara.ms.gov.br/imprensa/transparencia/Diario-do-Legislativo/18/2025/2148"
   },
   {
-   "numero": "31/2026",
+   "numero": "36/2025",
+   "autores": [
+    "Luiza Ribeiro"
+   ],
+   "regra": "só na ata",
+   "autoria_ata": "vereadora Luiza Ribeiro",
+   "autoria_diario": "",
+   "resultado": "",
+   "placar": "",
+   "ata": "Ata da 54ª Sessão Ordinária de 2025",
+   "url_ata": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2025/1/0/349",
+   "edicao": "",
+   "url_diario": ""
+  },
+  {
+   "numero": "41/2025",
+   "autores": [
+    "Luiza Ribeiro"
+   ],
+   "regra": "ata e Diário divergem; vale o Diário (conferido no PDF)",
+   "autoria_ata": "vereador Jean Ferreira",
+   "autoria_diario": "Luiza Ribeiro",
+   "resultado": "rejeitado",
+   "placar": "",
+   "ata": "Ata da 20ª Sessão Ordinária de 2025",
+   "url_ata": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2025/3/0/276",
+   "edicao": "Edição N° 1.932 – 09 de Maio de 2025 - Edição Extra 09/05/20",
+   "url_diario": "https://www.camara.ms.gov.br/imprensa/transparencia/Diario-do-Legislativo/18/2025/2148"
+  },
+  {
+   "numero": "46/2025",
+   "autores": [
+    "Rafael Tavares"
+   ],
+   "regra": "ata e Diário concordam; ata lista coautores",
+   "autoria_ata": "vereador Rafael Tavares",
+   "autoria_diario": "Rafael Tavares",
+   "resultado": "aprovada",
+   "placar": "",
+   "ata": "Ata da 29ª Sessão Ordinária de 2025",
+   "url_ata": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2025/2/0/285",
+   "edicao": "Edição N° 1.963 – 17 de Junho de 2025 17/06/2025 07:34",
+   "url_diario": "https://www.camara.ms.gov.br/imprensa/transparencia/Diario-do-Legislativo/17/2025/2179"
+  },
+  {
+   "numero": "47/2025",
+   "autores": [
+    "Luiza Ribeiro"
+   ],
+   "regra": "ata e Diário concordam; ata lista coautores",
+   "autoria_ata": "vereadora Luiza Ribe iro",
+   "autoria_diario": "Luiza Ribeiro",
+   "resultado": "aprova",
+   "placar": "",
+   "ata": "Ata da 33ª Sessão Ordinária de 2025",
+   "url_ata": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2025/2/0/291",
+   "edicao": "Edição N° 1.974 - 01 de Julho de 2025 01/07/2025 13:11",
+   "url_diario": "https://www.camara.ms.gov.br/imprensa/transparencia/Diario-do-Legislativo/16/2025/2190"
+  },
+  {
+   "numero": "48/2025",
+   "autores": [
+    "Luiza Ribeiro"
+   ],
+   "regra": "ata e Diário concordam; ata lista coautores",
+   "autoria_ata": "vereadora Luiza Ri b e iro",
+   "autoria_diario": "Luiza Ribeiro",
+   "resultado": "aprovada",
+   "placar": "",
+   "ata": "Ata da 33ª Sessão Ordinária de 2025",
+   "url_ata": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2025/2/0/291",
+   "edicao": "Edição N° 1.974 - 01 de Julho de 2025 01/07/2025 13:11",
+   "url_diario": "https://www.camara.ms.gov.br/imprensa/transparencia/Diario-do-Legislativo/16/2025/2190"
+  },
+  {
+   "numero": "51/2025",
+   "autores": [
+    "Luiza Ribeiro"
+   ],
+   "regra": "ata e Diário concordam; ata lista coautores",
+   "autoria_ata": "vereadora L ui za Ribeiro",
+   "autoria_diario": "Luiza Ribeiro",
+   "resultado": "",
+   "placar": "",
+   "ata": "Ata da 40ª Sessão Ordinária de 2025",
+   "url_ata": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2025/2/0/304",
+   "edicao": "Edição N° 2.001 – 11 de Agosto de 2025 11/08/2025 08:04",
+   "url_diario": "https://www.camara.ms.gov.br/imprensa/transparencia/Diario-do-Legislativo/15/2025/2217"
+  },
+  {
+   "numero": "52/2025",
+   "autores": [
+    "Marquinhos Trad"
+   ],
+   "regra": "só no Diário",
+   "autoria_ata": "",
+   "autoria_diario": "Marquinhos Trad",
+   "resultado": "",
+   "placar": "",
+   "ata": "Ata da 40ª Sessão Ordinária de 2025",
+   "url_ata": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2025/2/0/304",
+   "edicao": "Edição N° 2.001 – 11 de Agosto de 2025 11/08/2025 08:04",
+   "url_diario": "https://www.camara.ms.gov.br/imprensa/transparencia/Diario-do-Legislativo/15/2025/2217"
+  },
+  {
+   "numero": "61/2025",
+   "autores": [
+    "Luiza Ribeiro"
+   ],
+   "regra": "só na ata",
+   "autoria_ata": "vereadora Luiza Ribeiro",
+   "autoria_diario": "",
+   "resultado": "",
+   "placar": "",
+   "ata": "Ata da 54ª Sessão Ordinária de 2025",
+   "url_ata": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2025/1/0/349",
+   "edicao": "",
+   "url_diario": ""
+  },
+  {
+   "numero": "65/2025",
    "autores": [
     "Landmark"
    ],
-   "resultado": "aprovado",
-   "url": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2026/3/0/423",
-   "ata": "Ata da 24ª Sessão Ordinária de 2026"
+   "regra": "só na ata",
+   "autoria_ata": "vereador Landmark",
+   "autoria_diario": "",
+   "resultado": "",
+   "placar": "",
+   "ata": "Ata da 54ª Sessão Ordinária de 2025",
+   "url_ata": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2025/1/0/349",
+   "edicao": "",
+   "url_diario": ""
   },
   {
-   "numero": "30/2026",
+   "numero": "72/2025",
    "autores": [
-    "Maicon Nogueira"
+    "Ana Portela"
    ],
-   "resultado": "aprovado",
-   "url": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2026/3/0/423",
-   "ata": "Ata da 24ª Sessão Ordinária de 2026"
+   "regra": "ata e Diário concordam; ata lista coautores",
+   "autoria_ata": "vereadora Ana Portela",
+   "autoria_diario": "Ana Portela",
+   "resultado": "aprovada",
+   "placar": "",
+   "ata": "Ata da 64ª Sessão Ordinária de 2025",
+   "url_ata": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2025/1/0/368",
+   "edicao": "Edição N° 2.080 – 12 de Novembro de 2025 12/11/2025 07:37",
+   "url_diario": "https://www.camara.ms.gov.br/imprensa/transparencia/Diario-do-Legislativo/12/2025/2296"
   },
   {
-   "numero": "28/2026",
+   "numero": "79/2025",
    "autores": [
-    "Veterinário Francisco",
-    "Otávio Trad"
+    "Marquinhos Trad"
    ],
+   "regra": "ata e Diário concordam; ata lista coautores",
+   "autoria_ata": "vereador Marquinhos Trad",
+   "autoria_diario": "Marquinhos Trad",
+   "resultado": "",
+   "placar": "",
+   "ata": "Ata da 68ª Sessão Ordinária de 2025",
+   "url_ata": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2025/1/0/375",
+   "edicao": "Edição N° 2.091 – 28 de Novembro de 2025 28/11/2025 08:22",
+   "url_diario": "https://www.camara.ms.gov.br/imprensa/transparencia/Diario-do-Legislativo/11/2025/2307"
+  },
+  {
+   "numero": "81/2025",
+   "autores": [
+    "Luiza Ribeiro"
+   ],
+   "regra": "ata e Diário concordam; ata lista coautores",
+   "autoria_ata": "vereadora Luiza Ribeiro",
+   "autoria_diario": "Luiza Ribeiro",
+   "resultado": "por 11 (onze) votos favoráveis e 12 (doze) votos contrários, os requerimentos foram rejeitados",
+   "placar": "por 11 (onze) votos favoráveis e 12 (doze) votos contrários, os requerimentos foram rejeitados",
+   "ata": "Ata da 68ª Sessão Ordinária de 2025",
+   "url_ata": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2025/1/0/375",
+   "edicao": "Edição N° 2.091 – 28 de Novembro de 2025 28/11/2025 08:22",
+   "url_diario": "https://www.camara.ms.gov.br/imprensa/transparencia/Diario-do-Legislativo/11/2025/2307"
+  },
+  {
+   "numero": "83/2025",
+   "autores": [
+    "Ana Portela",
+    "André Salineiro",
+    "Rafael Tavares"
+   ],
+   "regra": "ata e Diário concordam; ata lista coautores",
+   "autoria_ata": "vereadores André Salineiro, Rafael Tavares e Ana Portela",
+   "autoria_diario": "André Salineiro",
    "resultado": "aprovado",
-   "url": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2026/3/0/420",
-   "ata": "Ata da 22ª Sessão Ordinária de 2026"
+   "placar": "",
+   "ata": "Ata da 68ª Sessão Ordinária de 2025",
+   "url_ata": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2025/1/0/375",
+   "edicao": "Edição N° 2.091 – 28 de Novembro de 2025 28/11/2025 08:22",
+   "url_diario": "https://www.camara.ms.gov.br/imprensa/transparencia/Diario-do-Legislativo/11/2025/2307"
+  },
+  {
+   "numero": "84/2025",
+   "autores": [
+    "Jean Ferreira",
+    "Luiza Ribeiro"
+   ],
+   "regra": "só na ata",
+   "autoria_ata": "vereadores Luiza Ribeiro e Jean Ferreira",
+   "autoria_diario": "",
+   "resultado": "retirado",
+   "placar": "",
+   "ata": "Ata da 70ª Sessão Ordinária de 2025",
+   "url_ata": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2025/1/0/380",
+   "edicao": "",
+   "url_diario": ""
+  },
+  {
+   "numero": "87/2025",
+   "autores": [
+    "Marquinhos Trad"
+   ],
+   "regra": "só na ata",
+   "autoria_ata": "vereador Marquinhos Trad",
+   "autoria_diario": "",
+   "resultado": "retirado",
+   "placar": "",
+   "ata": "Ata da 70ª Sessão Ordinária de 2025",
+   "url_ata": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2025/1/0/380",
+   "edicao": "",
+   "url_diario": ""
   },
   {
    "numero": "1/2026",
    "autores": [
     "Luiza Ribeiro"
    ],
+   "regra": "ata e Diário concordam; ata lista coautores",
+   "autoria_ata": "vereadora Luiza Ribeiro",
+   "autoria_diario": "Luiza Ribeiro",
    "resultado": "aprovado",
-   "url": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2026/3/0/399",
-   "ata": "Ata da 7ª Sessão Ordinária de 2026"
+   "placar": "",
+   "ata": "Ata da 7ª Sessão Ordinária de 2026",
+   "url_ata": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2026/3/0/399",
+   "edicao": "Edição N° 2.148 – 09 de Março de 2026 09/03/2026 12:21",
+   "url_diario": "https://www.camara.ms.gov.br/imprensa/transparencia/Diario-do-Legislativo/9/2025/89"
   },
   {
    "numero": "3/2026",
    "autores": [
     "Luiza Ribeiro"
    ],
+   "regra": "ata e Diário concordam; ata lista coautores",
+   "autoria_ata": "vereadora Luiza Ribeiro",
+   "autoria_diario": "Luiza Ribeiro",
    "resultado": "aprovado",
-   "url": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2026/3/0/399",
-   "ata": "Ata da 7ª Sessão Ordinária de 2026"
+   "placar": "",
+   "ata": "Ata da 7ª Sessão Ordinária de 2026",
+   "url_ata": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2026/3/0/399",
+   "edicao": "Edição N° 2.148 – 09 de Março de 2026 09/03/2026 12:21",
+   "url_diario": "https://www.camara.ms.gov.br/imprensa/transparencia/Diario-do-Legislativo/9/2025/89"
+  },
+  {
+   "numero": "12/2026",
+   "autores": [
+    "Luiza Ribeiro"
+   ],
+   "regra": "ata e Diário concordam; ata lista coautores",
+   "autoria_ata": "vereadora Luiza Ribeiro",
+   "autoria_diario": "Luiza Ribeiro",
+   "resultado": "aprovado",
+   "placar": "",
+   "ata": "Ata da 42ª Sessão Ordinária de 2026",
+   "url_ata": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2026/2/0/451",
+   "edicao": "Edição N° 2.265 – 14 de Agosto de 2026 14/08/2026 08:38",
+   "url_diario": "https://www.camara.ms.gov.br/imprensa/transparencia/Diario-do-Legislativo/4/2025/39738"
+  },
+  {
+   "numero": "23/2026",
+   "autores": [
+    "Ronilço Guerreiro"
+   ],
+   "regra": "ata e Diário concordam; ata lista coautores",
+   "autoria_ata": "vereador Ronilço Guerreiro",
+   "autoria_diario": "Ronilço Guerreiro",
+   "resultado": "aprovado",
+   "placar": "",
+   "ata": "Ata da 27ª Sessão Ordinária de 2026",
+   "url_ata": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2026/3/0/427",
+   "edicao": "Edição N° 2.207 – 22 de Maio de 2026 - Edição Extra 22/05/20",
+   "url_diario": "https://www.camara.ms.gov.br/imprensa/transparencia/Diario-do-Legislativo/7/2025/39010"
+  },
+  {
+   "numero": "24/2026",
+   "autores": [
+    "Ronilço Guerreiro"
+   ],
+   "regra": "ata e Diário concordam; ata lista coautores",
+   "autoria_ata": "vereador Ronilço Guerreiro",
+   "autoria_diario": "Ronilço Guerreiro",
+   "resultado": "aprovado",
+   "placar": "",
+   "ata": "Ata da 27ª Sessão Ordinária de 2026",
+   "url_ata": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2026/3/0/427",
+   "edicao": "Edição N° 2.207 – 22 de Maio de 2026 - Edição Extra 22/05/20",
+   "url_diario": "https://www.camara.ms.gov.br/imprensa/transparencia/Diario-do-Legislativo/7/2025/39010"
+  },
+  {
+   "numero": "25/2026",
+   "autores": [
+    "Ronilço Guerreiro"
+   ],
+   "regra": "ata e Diário concordam; ata lista coautores",
+   "autoria_ata": "vereador Ronilço Guerreiro",
+   "autoria_diario": "Ronilço Guerreiro",
+   "resultado": "aprovado",
+   "placar": "",
+   "ata": "Ata da 27ª Sessão Ordinária de 2026",
+   "url_ata": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2026/3/0/427",
+   "edicao": "Edição N° 2.207 – 22 de Maio de 2026 - Edição Extra 22/05/20",
+   "url_diario": "https://www.camara.ms.gov.br/imprensa/transparencia/Diario-do-Legislativo/7/2025/39010"
+  },
+  {
+   "numero": "26/2026",
+   "autores": [
+    "Luiza Ribeiro"
+   ],
+   "regra": "ata e Diário concordam; ata lista coautores",
+   "autoria_ata": "vereadora Luiza Ribeiro",
+   "autoria_diario": "Luiza Ribeiro",
+   "resultado": "aprovado",
+   "placar": "",
+   "ata": "Ata da 67ª Sessão Ordinária de 2026",
+   "url_ata": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2026/1/0/491",
+   "edicao": "Edição N° 2.326 – 06 de Novembro de 2026 06/11/2026 09:47",
+   "url_diario": "https://www.camara.ms.gov.br/imprensa/transparencia/Diario-do-Legislativo/2/2025/40497"
+  },
+  {
+   "numero": "28/2026",
+   "autores": [
+    "Otávio Trad",
+    "Veterinário Francisco"
+   ],
+   "regra": "ata e Diário concordam; ata lista coautores",
+   "autoria_ata": "vereadores Otávio Trad e Veterinário Francisco",
+   "autoria_diario": "Otávio Trad e Veterinário Francisco",
+   "resultado": "aprovado",
+   "placar": "",
+   "ata": "Ata da 22ª Sessão Ordinária de 2026",
+   "url_ata": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2026/3/0/420",
+   "edicao": "Edição N° 2.193 – 07 de Maio de 2026 07/05/2026 09:07",
+   "url_diario": "https://www.camara.ms.gov.br/imprensa/transparencia/Diario-do-Legislativo/7/2025/38828"
+  },
+  {
+   "numero": "30/2026",
+   "autores": [
+    "Maicon Nogueira"
+   ],
+   "regra": "ata e Diário concordam; ata lista coautores",
+   "autoria_ata": "vereador Maicon Nogueira",
+   "autoria_diario": "Maicon Nogueira",
+   "resultado": "aprovado",
+   "placar": "",
+   "ata": "Ata da 24ª Sessão Ordinária de 2026",
+   "url_ata": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2026/3/0/423",
+   "edicao": "Edição N° 2.198 – 13 de Maio de 2026 13/05/2026 09:16",
+   "url_diario": "https://www.camara.ms.gov.br/imprensa/transparencia/Diario-do-Legislativo/7/2025/38893"
+  },
+  {
+   "numero": "31/2026",
+   "autores": [
+    "Landmark"
+   ],
+   "regra": "ata e Diário concordam; ata lista coautores",
+   "autoria_ata": "vereador Landmark",
+   "autoria_diario": "Landmark",
+   "resultado": "aprovado",
+   "placar": "",
+   "ata": "Ata da 24ª Sessão Ordinária de 2026",
+   "url_ata": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2026/3/0/423",
+   "edicao": "Edição N° 2.198 – 13 de Maio de 2026 13/05/2026 09:16",
+   "url_diario": "https://www.camara.ms.gov.br/imprensa/transparencia/Diario-do-Legislativo/7/2025/38893"
+  },
+  {
+   "numero": "32/2026",
+   "autores": [
+    "Maicon Nogueira"
+   ],
+   "regra": "ata e Diário concordam; ata lista coautores",
+   "autoria_ata": "vereador Maicon Nogueira",
+   "autoria_diario": "Maicon Nogueira",
+   "resultado": "",
+   "placar": "",
+   "ata": "Ata da 25ª Sessão Ordinária de 2026",
+   "url_ata": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2026/3/0/424",
+   "edicao": "Edição N° 2.200 – 15 de Maio de 2026 15/05/2026 10:22",
+   "url_diario": "https://www.camara.ms.gov.br/imprensa/transparencia/Diario-do-Legislativo/7/2025/38920"
+  },
+  {
+   "numero": "33/2026",
+   "autores": [
+    "Luiza Ribeiro"
+   ],
+   "regra": "ata e Diário concordam; ata lista coautores",
+   "autoria_ata": "vereadora Luiza Ribeiro",
+   "autoria_diario": "Luiza Ribeiro",
+   "resultado": "por 20 (vinte) votos contrários e 4 (quatro) votos favoráveis, o requerimento escrito foi rejeitado",
+   "placar": "por 20 (vinte) votos contrários e 4 (quatro) votos favoráveis, o requerimento escrito foi rejeitado",
+   "ata": "Ata da 25ª Sessão Ordinária de 2026",
+   "url_ata": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2026/3/0/424",
+   "edicao": "Edição N° 2.200 – 15 de Maio de 2026 15/05/2026 10:22",
+   "url_diario": "https://www.camara.ms.gov.br/imprensa/transparencia/Diario-do-Legislativo/7/2025/38920"
+  },
+  {
+   "numero": "34/2026",
+   "autores": [
+    "Jean Ferreira",
+    "Marquinhos Trad"
+   ],
+   "regra": "ata e Diário divergem; vale o Diário (conferido no PDF)",
+   "autoria_ata": "vereador André Salineiro",
+   "autoria_diario": "Jean Ferreira e Marquinhos Trad",
+   "resultado": "aprovada",
+   "placar": "",
+   "ata": "Ata da 40ª Sessão Ordinária de 2026",
+   "url_ata": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2026/2/0/449",
+   "edicao": "Edição N° 2.229 – 18 de Junho de 2026 18/06/2026 09:12",
+   "url_diario": "https://www.camara.ms.gov.br/imprensa/transparencia/Diario-do-Legislativo/6/2025/39285"
+  },
+  {
+   "numero": "36/2026",
+   "autores": [
+    "Maicon Nogueira"
+   ],
+   "regra": "ata e Diário concordam; ata lista coautores",
+   "autoria_ata": "vereador Maicon Nogueira",
+   "autoria_diario": "Maicon Nogueira",
+   "resultado": "por 12 (doze) votos contrários e 6 (seis) votos favoráveis, o requerimento escrito foi rejeitado",
+   "placar": "por 12 (doze) votos contrários e 6 (seis) votos favoráveis, o requerimento escrito foi rejeitado",
+   "ata": "Ata da 29ª Sessão Ordinária de 2026",
+   "url_ata": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2026/2/0/434",
+   "edicao": "Edição n. 2.216 - 1º de Junho de 2026 01/06/2026 11:39",
+   "url_diario": "https://www.camara.ms.gov.br/imprensa/transparencia/Diario-do-Legislativo/6/2025/39122"
+  },
+  {
+   "numero": "37/2026",
+   "autores": [
+    "Marquinhos Trad"
+   ],
+   "regra": "ata e Diário concordam; ata lista coautores",
+   "autoria_ata": "vereador Marquinhos Trad",
+   "autoria_diario": "Marquinhos Trad",
+   "resultado": "aprovado",
+   "placar": "",
+   "ata": "Ata da 29ª Sessão Ordinária de 2026",
+   "url_ata": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2026/2/0/434",
+   "edicao": "Edição n. 2.216 - 1º de Junho de 2026 01/06/2026 11:39",
+   "url_diario": "https://www.camara.ms.gov.br/imprensa/transparencia/Diario-do-Legislativo/6/2025/39122"
+  },
+  {
+   "numero": "41/2026",
+   "autores": [
+    "Ronilço Guerreiro"
+   ],
+   "regra": "ata e Diário concordam; ata lista coautores",
+   "autoria_ata": "vereador Ronilço Guerreiro",
+   "autoria_diario": "Ronilço Guerreiro",
+   "resultado": "aprovado",
+   "placar": "",
+   "ata": "Ata da 29ª Sessão Ordinária de 2026",
+   "url_ata": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2026/2/0/434",
+   "edicao": "Edição n. 2.216 - 1º de Junho de 2026 01/06/2026 11:39",
+   "url_diario": "https://www.camara.ms.gov.br/imprensa/transparencia/Diario-do-Legislativo/6/2025/39122"
+  },
+  {
+   "numero": "44/2026",
+   "autores": [
+    "Leinha"
+   ],
+   "regra": "ata e Diário concordam; ata lista coautores",
+   "autoria_ata": "vereador Leinha",
+   "autoria_diario": "Leinha",
+   "resultado": "aprovado",
+   "placar": "",
+   "ata": "Ata da 33ª Sessão Ordinária de 2026",
+   "url_ata": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2026/2/0/437",
+   "edicao": "Edição N° 2.229 – 18 de Junho de 2026 18/06/2026 09:12",
+   "url_diario": "https://www.camara.ms.gov.br/imprensa/transparencia/Diario-do-Legislativo/6/2025/39285"
+  },
+  {
+   "numero": "48/2026",
+   "autores": [],
+   "regra": "Mesa Diretora/Executivo (fora dos 29)",
+   "autoria_ata": "Mesa Diretora",
+   "autoria_diario": "",
+   "resultado": "aprovado",
+   "placar": "",
+   "ata": "Ata da 36ª Sessão Ordinária de 2026",
+   "url_ata": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2026/2/0/443",
+   "edicao": "",
+   "url_diario": ""
+  },
+  {
+   "numero": "49/2026",
+   "autores": [],
+   "regra": "Mesa Diretora/Executivo (fora dos 29)",
+   "autoria_ata": "Mesa Diretora",
+   "autoria_diario": "",
+   "resultado": "aprovado",
+   "placar": "",
+   "ata": "Ata da 36ª Sessão Ordinária de 2026",
+   "url_ata": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2026/2/0/443",
+   "edicao": "",
+   "url_diario": ""
+  },
+  {
+   "numero": "50/2026",
+   "autores": [],
+   "regra": "Mesa Diretora/Executivo (fora dos 29)",
+   "autoria_ata": "Mesa Diretora",
+   "autoria_diario": "",
+   "resultado": "aprovado",
+   "placar": "",
+   "ata": "Ata da 36ª Sessão Ordinária de 2026",
+   "url_ata": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2026/2/0/443",
+   "edicao": "",
+   "url_diario": ""
+  },
+  {
+   "numero": "51/2026",
+   "autores": [
+    "Luiza Ribeiro"
+   ],
+   "regra": "só na ata",
+   "autoria_ata": "vereadora Luiza Ribeiro",
+   "autoria_diario": "",
+   "resultado": "retirado",
+   "placar": "",
+   "ata": "Ata da 40ª Sessão Ordinária de 2026",
+   "url_ata": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2026/2/0/449",
+   "edicao": "",
+   "url_diario": ""
+  },
+  {
+   "numero": "61/2026",
+   "autores": [
+    "Luiza Ribeiro"
+   ],
+   "regra": "ata e Diário concordam; ata lista coautores",
+   "autoria_ata": "vereadora Luiza Ribeiro",
+   "autoria_diario": "Luiza Ribeiro",
+   "resultado": "",
+   "placar": "",
+   "ata": "Ata da 42ª Sessão Ordinária de 2026",
+   "url_ata": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2026/2/0/451",
+   "edicao": "Edição N° 2.265 – 14 de Agosto de 2026 14/08/2026 08:38",
+   "url_diario": "https://www.camara.ms.gov.br/imprensa/transparencia/Diario-do-Legislativo/4/2025/39738"
+  },
+  {
+   "numero": "62/2026",
+   "autores": [
+    "Maicon Nogueira"
+   ],
+   "regra": "só no Diário",
+   "autoria_ata": "",
+   "autoria_diario": "Maicon Nogueira",
+   "resultado": "aprovado",
+   "placar": "",
+   "ata": "",
+   "url_ata": "",
+   "edicao": "Edição N° 2.265 – 14 de Agosto de 2026 14/08/2026 08:38",
+   "url_diario": "https://www.camara.ms.gov.br/imprensa/transparencia/Diario-do-Legislativo/4/2025/39738"
+  },
+  {
+   "numero": "67/2026",
+   "autores": [],
+   "regra": "Mesa Diretora/Executivo (fora dos 29)",
+   "autoria_ata": "Mesa Diretora",
+   "autoria_diario": "",
+   "resultado": "aprovado",
+   "placar": "",
+   "ata": "Ata da 53ª Sessão Ordinária de 2026",
+   "url_ata": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2026/1/0/470",
+   "edicao": "",
+   "url_diario": ""
+  },
+  {
+   "numero": "68/2026",
+   "autores": [],
+   "regra": "Mesa Diretora/Executivo (fora dos 29)",
+   "autoria_ata": "Mesa Diretora",
+   "autoria_diario": "",
+   "resultado": "aprovado",
+   "placar": "",
+   "ata": "Ata da 53ª Sessão Ordinária de 2026",
+   "url_ata": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2026/1/0/470",
+   "edicao": "",
+   "url_diario": ""
+  },
+  {
+   "numero": "71/2026",
+   "autores": [
+    "Maicon Nogueira"
+   ],
+   "regra": "ata e Diário concordam; ata lista coautores",
+   "autoria_ata": "vereador Maicon Nogueira",
+   "autoria_diario": "Maicon Nogueira",
+   "resultado": "por 9 (nove) votos contrários e 8 (oito) votos favoráveis, o requerimento escrito foi rejeitado",
+   "placar": "por 9 (nove) votos contrários e 8 (oito) votos favoráveis, o requerimento escrito foi rejeitado",
+   "ata": "Ata da 56ª Sessão Ordinária de 2026",
+   "url_ata": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2026/1/0/473",
+   "edicao": "Edição N° 2.301 – 30 de Setembro de 2026 30/09/2026 09:29",
+   "url_diario": "https://www.camara.ms.gov.br/imprensa/transparencia/Diario-do-Legislativo/3/2025/40165"
+  },
+  {
+   "numero": "72/2026",
+   "autores": [
+    "Maicon Nogueira"
+   ],
+   "regra": "ata e Diário concordam; ata lista coautores",
+   "autoria_ata": "vereador Maicon Nogueira",
+   "autoria_diario": "Maicon Nogueira",
+   "resultado": "por 12 (doze) votos contrários e 6 (seis) votos favoráveis, o requerimento escrito foi rejeitado",
+   "placar": "por 12 (doze) votos contrários e 6 (seis) votos favoráveis, o requerimento escrito foi rejeitado",
+   "ata": "Ata da 53ª Sessão Ordinária de 2026",
+   "url_ata": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2026/1/0/470",
+   "edicao": "Edição N° 2.290 – 18 de Setembro de 2026 - Edição Extra 18/0",
+   "url_diario": "https://www.camara.ms.gov.br/imprensa/transparencia/Diario-do-Legislativo/3/2025/40069"
+  },
+  {
+   "numero": "75/2026",
+   "autores": [
+    "Maicon Nogueira"
+   ],
+   "regra": "ata e Diário concordam; ata lista coautores",
+   "autoria_ata": "vereador Maicon Nogueira",
+   "autoria_diario": "Maicon Nogueira",
+   "resultado": "por 12 (doze) votos contrários e 3 (três) votos favoráveis, o requerimento escrito foi rejeitado",
+   "placar": "por 12 (doze) votos contrários e 3 (três) votos favoráveis, o requerimento escrito foi rejeitado",
+   "ata": "Ata da 55ª Sessão Ordinária de 2026",
+   "url_ata": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2026/1/0/465",
+   "edicao": "Edição N° 2.298 – 28 de Setembro de 2026 28/09/2026 08:56",
+   "url_diario": "https://www.camara.ms.gov.br/imprensa/transparencia/Diario-do-Legislativo/3/2025/40144"
+  },
+  {
+   "numero": "77/2026",
+   "autores": [
+    "André Salineiro",
+    "Papy (Epaminondas Neto)"
+   ],
+   "regra": "só na ata",
+   "autoria_ata": "vereadores André Salineiro e Epaminondas Neto",
+   "autoria_diario": "",
+   "resultado": "retirado",
+   "placar": "",
+   "ata": "Ata da 57ª Sessão Ordinária de 2026",
+   "url_ata": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2026/1/0/474",
+   "edicao": "",
+   "url_diario": ""
+  },
+  {
+   "numero": "78/2026",
+   "autores": [
+    "Maicon Nogueira"
+   ],
+   "regra": "ata e Diário concordam; ata lista coautores",
+   "autoria_ata": "vereador Maicon Nogueira",
+   "autoria_diario": "Maicon Nogueira",
+   "resultado": "por 14 (quatorze) votos favoráveis e 1 (um) voto contrário, o requerimento escrito foi aprovado",
+   "placar": "por 14 (quatorze) votos favoráveis e 1 (um) voto contrário, o requerimento escrito foi aprovado",
+   "ata": "Ata da 67ª Sessão Ordinária de 2026",
+   "url_ata": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2026/1/0/491",
+   "edicao": "Edição N° 2.326 – 06 de Novembro de 2026 06/11/2026 09:47",
+   "url_diario": "https://www.camara.ms.gov.br/imprensa/transparencia/Diario-do-Legislativo/2/2025/40497"
+  },
+  {
+   "numero": "79/2026",
+   "autores": [
+    "Maicon Nogueira"
+   ],
+   "regra": "ata e Diário concordam; ata lista coautores",
+   "autoria_ata": "vereador Maicon Nogueira",
+   "autoria_diario": "Maicon Nogueira",
+   "resultado": "aprovado",
+   "placar": "",
+   "ata": "Ata da 60ª Sessão Ordinária de 2026",
+   "url_ata": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2026/1/0/481",
+   "edicao": "Edição N° 2.310 – 16 de Outubro de 2026 16/10/2026 11:49",
+   "url_diario": "https://www.camara.ms.gov.br/imprensa/transparencia/Diario-do-Legislativo/3/2025/40302"
+  },
+  {
+   "numero": "80/2026",
+   "autores": [
+    "Landmark"
+   ],
+   "regra": "ata e Diário concordam; ata lista coautores",
+   "autoria_ata": "vereador Landmark",
+   "autoria_diario": "Landmark",
+   "resultado": "aprovado",
+   "placar": "",
+   "ata": "Ata da 60ª Sessão Ordinária de 2026",
+   "url_ata": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2026/1/0/481",
+   "edicao": "Edição N° 2.310 – 16 de Outubro de 2026 16/10/2026 11:49",
+   "url_diario": "https://www.camara.ms.gov.br/imprensa/transparencia/Diario-do-Legislativo/3/2025/40302"
+  },
+  {
+   "numero": "81/2026",
+   "autores": [
+    "Maicon Nogueira"
+   ],
+   "regra": "ata e Diário concordam; ata lista coautores",
+   "autoria_ata": "vereador Maicon Nogueira",
+   "autoria_diario": "Maicon Nogueira",
+   "resultado": "aprovado",
+   "placar": "",
+   "ata": "Ata da 61ª Sessão Ordinária de 2026",
+   "url_ata": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2026/1/0/482",
+   "edicao": "Edição N° 2.310 – 16 de Outubro de 2026 16/10/2026 11:49",
+   "url_diario": "https://www.camara.ms.gov.br/imprensa/transparencia/Diario-do-Legislativo/3/2025/40302"
+  },
+  {
+   "numero": "83/2026",
+   "autores": [
+    "Maicon Nogueira"
+   ],
+   "regra": "ata e Diário concordam; ata lista coautores",
+   "autoria_ata": "vereador Maicon Nogueira",
+   "autoria_diario": "Maicon Nogueira",
+   "resultado": "aprovado",
+   "placar": "",
+   "ata": "Ata da 62ª Sessão Ordinária de 2026",
+   "url_ata": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2026/1/0/483",
+   "edicao": "Edição N° 2.336 – 18 de Novembro de 2026 18/11/2026 09:59",
+   "url_diario": "https://www.camara.ms.gov.br/imprensa/transparencia/Diario-do-Legislativo/2/2025/40659"
+  },
+  {
+   "numero": "84/2026",
+   "autores": [
+    "Carlão",
+    "Dr. Livio",
+    "Papy (Epaminondas Neto)",
+    "Professor Riverton"
+   ],
+   "regra": "ata e Diário concordam; ata lista coautores",
+   "autoria_ata": "vereadores Professor Riverton, Dr Lívio, Carlão e Epaminondas Neto",
+   "autoria_diario": "Professor Riverton",
+   "resultado": "aprovado",
+   "placar": "",
+   "ata": "Ata da 62ª Sessão Ordinária de 2026",
+   "url_ata": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2026/1/0/483",
+   "edicao": "Edição N° 2.316 – 22 de Outubro de 2026 22/10/2026 08:45",
+   "url_diario": "https://www.camara.ms.gov.br/imprensa/transparencia/Diario-do-Legislativo/2/2025/40347"
+  },
+  {
+   "numero": "91/2026",
+   "autores": [
+    "Flávio Cabo Almi"
+   ],
+   "regra": "ata e Diário concordam; ata lista coautores",
+   "autoria_ata": "vereador Flávio Cabo Almi",
+   "autoria_diario": "Flávio Cabo Almi",
+   "resultado": "aprovado",
+   "placar": "",
+   "ata": "Ata da 72ª Sessão Ordinária de 2026",
+   "url_ata": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2026/1/0/500",
+   "edicao": "Edição N° 2.347 – 01 de Dezembro de 2026 01/12/2026 08:58",
+   "url_diario": "https://www.camara.ms.gov.br/imprensa/transparencia/Diario-do-Legislativo/1/2025/40831"
+  },
+  {
+   "numero": "97/2026",
+   "autores": [
+    "Jean Ferreira"
+   ],
+   "regra": "ata e Diário concordam; ata lista coautores",
+   "autoria_ata": "vereador Jean Ferreira",
+   "autoria_diario": "Jean Ferreira",
+   "resultado": "por 23 (vinte e três) votos favoráveis e nenhum voto contrário, o requerimento escrito foi aprovado",
+   "placar": "por 23 (vinte e três) votos favoráveis e nenhum voto contrário, o requerimento escrito foi aprovado",
+   "ata": "Ata da 70ª Sessão Ordinária de 2026",
+   "url_ata": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2026/1/0/496",
+   "edicao": "Edição N° 2.352 – 04 de Dezembro de 2026 - Edição Extra 04/1",
+   "url_diario": "https://www.camara.ms.gov.br/imprensa/transparencia/Diario-do-Legislativo/1/2025/40924"
+  },
+  {
+   "numero": "101/2026",
+   "autores": [
+    "Ronilço Guerreiro"
+   ],
+   "regra": "ata e Diário concordam; ata lista coautores",
+   "autoria_ata": "vereador Ronilço Guerreiro",
+   "autoria_diario": "Ronilço Guerreiro",
+   "resultado": "aprovado",
+   "placar": "",
+   "ata": "Ata da 71ª Sessão Ordinária de 2026",
+   "url_ata": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2026/1/0/499",
+   "edicao": "Edição N° 2.340 – 24 de Novembro de 2026 24/11/2026 09:01",
+   "url_diario": "https://www.camara.ms.gov.br/imprensa/transparencia/Diario-do-Legislativo/1/2025/40718"
+  },
+  {
+   "numero": "105/2026",
+   "autores": [
+    "Herculano Borges"
+   ],
+   "regra": "ata e Diário concordam; ata lista coautores",
+   "autoria_ata": "vereador Herculano Borges",
+   "autoria_diario": "Herculano Borges",
+   "resultado": "aprovado",
+   "placar": "",
+   "ata": "Ata da 73ª Sessão Ordinária de 2026",
+   "url_ata": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2026/1/0/501",
+   "edicao": "Edição N° 2.347 – 01 de Dezembro de 2026 01/12/2026 08:58",
+   "url_diario": "https://www.camara.ms.gov.br/imprensa/transparencia/Diario-do-Legislativo/1/2025/40831"
+  },
+  {
+   "numero": "106/2026",
+   "autores": [
+    "Maicon Nogueira"
+   ],
+   "regra": "ata e Diário concordam; ata lista coautores",
+   "autoria_ata": "vereador Maicon Nogueira",
+   "autoria_diario": "Maicon Nogueira",
+   "resultado": "aprovado",
+   "placar": "",
+   "ata": "Ata da 75ª Sessão Ordinária de 2026",
+   "url_ata": "https://www.camara.ms.gov.br/atas/sessao_ordinaria/2026/1/0/509",
+   "edicao": "Edição N° 2.352 – 04 de Dezembro de 2026 - Edição Extra 04/1",
+   "url_diario": "https://www.camara.ms.gov.br/imprensa/transparencia/Diario-do-Legislativo/1/2025/40924"
+  },
+  {
+   "numero": "112/2026",
+   "autores": [
+    "Professor Juari",
+    "Professor Riverton"
+   ],
+   "regra": "só no Diário",
+   "autoria_ata": "",
+   "autoria_diario": "Professor Riverton e Professor Juari",
+   "resultado": "aprovado",
+   "placar": "",
+   "ata": "",
+   "url_ata": "",
+   "edicao": "Edição N° 2.363 – 18 de Dezembro de 2026 - Edição Extra 18/1",
+   "url_diario": "https://www.camara.ms.gov.br/imprensa/transparencia/Diario-do-Legislativo/1/2025/41126"
+  },
+  {
+   "numero": "113/2026",
+   "autores": [
+    "Wilson Lands"
+   ],
+   "regra": "só no Diário",
+   "autoria_ata": "",
+   "autoria_diario": "Wilson Lands",
+   "resultado": "aprovado",
+   "placar": "",
+   "ata": "",
+   "url_ata": "",
+   "edicao": "Edição N° 2.363 – 18 de Dezembro de 2026 - Edição Extra 18/1",
+   "url_diario": "https://www.camara.ms.gov.br/imprensa/transparencia/Diario-do-Legislativo/1/2025/41126"
   }
  ],
  "vetos": {
@@ -843,7 +1241,8 @@
    "detalhe": "",
    "autores": [
     "Maicon Nogueira"
-   ]
+   ],
+   "placar": "por 22 ( vinte e dois ) votos não e 2 ( dois ) votos sim"
   },
   {
    "alvo": "PL 11.756",
@@ -1022,7 +1421,8 @@
    ],
    "resultado": "mantido",
    "detalhe": "mantido sem placar no CSV",
-   "autores": []
+   "autores": [],
+   "placar": "por 20 (vinte) sim e 2 (dois) votos não"
   },
   {
    "alvo": "PLC 975",
@@ -1458,7 +1858,8 @@
    "detalhe": "",
    "autores": [
     "Professor Juari"
-   ]
+   ],
+   "placar": "por 22 (vinte e dois) votos não e nenhum voto sim"
   },
   {
    "alvo": "PLC 1.049",
@@ -1646,7 +2047,8 @@
     "Wilson Lands",
     "Landmark",
     "Leinha"
-   ]
+   ],
+   "placar": "por 10 (dez) votos sim e 5 (cinco) votos não"
   },
   {
    "alvo": "PL 11.573",
@@ -1667,7 +2069,8 @@
    "detalhe": "mantido sem placar no CSV",
    "autores": [
     "André Salineiro"
-   ]
+   ],
+   "placar": "por 18 (dezoito) votos sim e 1 (um) voto não"
   },
   {
    "alvo": "PL 12.089",
@@ -1774,7 +2177,8 @@
    ],
    "resultado": "derrubado",
    "detalhe": "",
-   "autores": []
+   "autores": [],
+   "placar": "por 25 (vinte e cinco) votos não e nenhum voto sim"
   },
   {
    "alvo": "PL 11.883",
@@ -1816,7 +2220,8 @@
    ],
    "resultado": "mantido",
    "detalhe": "mantido sem placar no CSV",
-   "autores": []
+   "autores": [],
+   "placar": "por 19 (dezenove) votos sim e 5 (cinco) votos não"
   },
   {
    "alvo": "PLC 1.016",
@@ -1869,5 +2274,655 @@
   "Silvio Pitu": "não verificado",
   "Veterinário Francisco": "não verificado",
   "Wilson Lands": "não verificado"
- }
+ },
+ "base": {
+  "Ana Portela": {
+   "indicacoes_2025": 2311,
+   "indicacoes_2026": 2455,
+   "projetos_particip": 15,
+   "leis_particip": 4,
+   "mocoes": {
+    "congratulacao": 43,
+    "pesar": 9,
+    "demais": 1
+   },
+   "verba_jan_set_2026": 200850.05,
+   "gabinete_nov_2026": {
+    "bruto": 164280.66,
+    "servidores": 18
+   },
+   "emendas_2026_indicadas": {
+    "valor": 830000.0,
+    "itens": 17
+   },
+   "leis_credito": 2.17,
+   "projetos_ranking": 15
+  },
+  "André Salineiro": {
+   "indicacoes_2025": 2641,
+   "indicacoes_2026": 1367,
+   "projetos_particip": 28,
+   "leis_particip": 4,
+   "mocoes": {
+    "congratulacao": 171,
+    "pesar": 28,
+    "demais": 4
+   },
+   "verba_jan_set_2026": 211934.3,
+   "gabinete_nov_2026": {
+    "bruto": 141035.47,
+    "servidores": 21
+   },
+   "emendas_2026_indicadas": {
+    "valor": 830267.86,
+    "itens": 5
+   },
+   "leis_credito": 3.05,
+   "projetos_ranking": 24
+  },
+  "Beto Avelar": {
+   "indicacoes_2025": 2802,
+   "indicacoes_2026": 3288,
+   "projetos_particip": 12,
+   "leis_particip": 3,
+   "mocoes": {
+    "congratulacao": 20,
+    "pesar": 15,
+    "demais": 2
+   },
+   "verba_jan_set_2026": 220100.0,
+   "gabinete_nov_2026": {
+    "bruto": 124617.67,
+    "servidores": 22
+   },
+   "emendas_2026_indicadas": {
+    "valor": 830267.86,
+    "itens": 17
+   },
+   "leis_credito": 1.55,
+   "projetos_ranking": 11
+  },
+  "Carlão": {
+   "indicacoes_2025": 512,
+   "indicacoes_2026": 610,
+   "projetos_particip": 30,
+   "leis_particip": 5,
+   "mocoes": {
+    "congratulacao": 217,
+    "pesar": 70,
+    "demais": 0
+   },
+   "verba_jan_set_2026": 172471.68,
+   "gabinete_nov_2026": {
+    "bruto": 353572.87,
+    "servidores": 44
+   },
+   "emendas_2026_indicadas": {
+    "valor": 830267.86,
+    "itens": 20
+   },
+   "leis_credito": 4.05,
+   "projetos_ranking": 24
+  },
+  "Clodoilson Pires": {
+   "indicacoes_2025": 982,
+   "indicacoes_2026": 1339,
+   "projetos_particip": 8,
+   "leis_particip": 2,
+   "mocoes": {
+    "congratulacao": 22,
+    "pesar": 18,
+    "demais": 0
+   },
+   "verba_jan_set_2026": 189810.44,
+   "gabinete_nov_2026": {
+    "bruto": 127976.38,
+    "servidores": 20
+   },
+   "emendas_2026_indicadas": {
+    "valor": 830267.86,
+    "itens": 16
+   },
+   "leis_credito": 1.05,
+   "projetos_ranking": 8
+  },
+  "Delei Pinheiro": {
+   "indicacoes_2025": 169,
+   "indicacoes_2026": 115,
+   "projetos_particip": 0,
+   "leis_particip": 0,
+   "mocoes": {
+    "congratulacao": 3,
+    "pesar": 3,
+    "demais": 0
+   },
+   "verba_jan_set_2026": 220426.29,
+   "gabinete_nov_2026": {
+    "bruto": 165183.51,
+    "servidores": 25
+   },
+   "emendas_2026_indicadas": {
+    "valor": 830000.0,
+    "itens": 4
+   },
+   "leis_credito": 0.0,
+   "projetos_ranking": 0
+  },
+  "Dr. Jamal": {
+   "indicacoes_2025": 2155,
+   "indicacoes_2026": 1840,
+   "projetos_particip": 13,
+   "leis_particip": 1,
+   "mocoes": {
+    "congratulacao": 26,
+    "pesar": 40,
+    "demais": 0
+   },
+   "verba_jan_set_2026": 224471.62,
+   "gabinete_nov_2026": {
+    "bruto": 156550.45,
+    "servidores": 26
+   },
+   "emendas_2026_indicadas": {
+    "valor": 830000.0,
+    "itens": 7
+   },
+   "leis_credito": 0.05,
+   "projetos_ranking": 13
+  },
+  "Dr. Livio": {
+   "indicacoes_2025": 2808,
+   "indicacoes_2026": 1889,
+   "projetos_particip": 12,
+   "leis_particip": 1,
+   "mocoes": {
+    "congratulacao": 41,
+    "pesar": 9,
+    "demais": 0
+   },
+   "verba_jan_set_2026": 217009.73,
+   "gabinete_nov_2026": {
+    "bruto": 166761.66,
+    "servidores": 18
+   },
+   "emendas_2026_indicadas": {
+    "valor": 830267.86,
+    "itens": 4
+   },
+   "leis_credito": 1.0,
+   "projetos_ranking": 10
+  },
+  "Dr. Victor Rocha": {
+   "indicacoes_2025": 136,
+   "indicacoes_2026": 53,
+   "projetos_particip": 8,
+   "leis_particip": 5,
+   "mocoes": {
+    "congratulacao": 9,
+    "pesar": 5,
+    "demais": 0
+   },
+   "verba_jan_set_2026": 187500.0,
+   "gabinete_nov_2026": {
+    "bruto": 212278.18,
+    "servidores": 25
+   },
+   "emendas_2026_indicadas": {
+    "valor": 830000.0,
+    "itens": 8
+   },
+   "leis_credito": 2.67,
+   "projetos_ranking": 7
+  },
+  "Fábio Rocha": {
+   "indicacoes_2025": 658,
+   "indicacoes_2026": 406,
+   "projetos_particip": 12,
+   "leis_particip": 3,
+   "mocoes": {
+    "congratulacao": 40,
+    "pesar": 8,
+    "demais": 0
+   },
+   "verba_jan_set_2026": 223788.89,
+   "gabinete_nov_2026": {
+    "bruto": 157665.96,
+    "servidores": 19
+   },
+   "emendas_2026_indicadas": {
+    "valor": 830267.84,
+    "itens": 4
+   },
+   "leis_credito": 1.62,
+   "projetos_ranking": 11
+  },
+  "Flávio Cabo Almi": {
+   "indicacoes_2025": 576,
+   "indicacoes_2026": 598,
+   "projetos_particip": 12,
+   "leis_particip": 5,
+   "mocoes": {
+    "congratulacao": 75,
+    "pesar": 47,
+    "demais": 0
+   },
+   "verba_jan_set_2026": 215871.7,
+   "gabinete_nov_2026": {
+    "bruto": 149328.88,
+    "servidores": 19
+   },
+   "emendas_2026_indicadas": {
+    "valor": 830000.0,
+    "itens": 18
+   },
+   "leis_credito": 2.67,
+   "projetos_ranking": 12
+  },
+  "Herculano Borges": {
+   "indicacoes_2025": 739,
+   "indicacoes_2026": 509,
+   "projetos_particip": 10,
+   "leis_particip": 4,
+   "mocoes": {
+    "congratulacao": 157,
+    "pesar": 112,
+    "demais": 1
+   },
+   "verba_jan_set_2026": 184025.53,
+   "gabinete_nov_2026": {
+    "bruto": 142868.03,
+    "servidores": 19
+   },
+   "emendas_2026_indicadas": {
+    "valor": 830267.86,
+    "itens": 13
+   },
+   "leis_credito": 3.33,
+   "projetos_ranking": 7
+  },
+  "Jean Ferreira": {
+   "indicacoes_2025": 719,
+   "indicacoes_2026": 290,
+   "projetos_particip": 25,
+   "leis_particip": 4,
+   "mocoes": {
+    "congratulacao": 56,
+    "pesar": 36,
+    "demais": 1
+   },
+   "verba_jan_set_2026": 156643.27,
+   "gabinete_nov_2026": {
+    "bruto": 106267.81,
+    "servidores": 19
+   },
+   "emendas_2026_indicadas": {
+    "valor": 830267.86,
+    "itens": 9
+   },
+   "leis_credito": 2.25,
+   "projetos_ranking": 21
+  },
+  "Junior Coringa": {
+   "indicacoes_2025": 786,
+   "indicacoes_2026": 554,
+   "projetos_particip": 30,
+   "leis_particip": 13,
+   "mocoes": {
+    "congratulacao": 132,
+    "pesar": 13,
+    "demais": 0
+   },
+   "verba_jan_set_2026": 170736.9,
+   "gabinete_nov_2026": {
+    "bruto": 149233.1,
+    "servidores": 22
+   },
+   "emendas_2026_indicadas": {
+    "valor": 830267.86,
+    "itens": 10
+   },
+   "leis_credito": 9.21,
+   "projetos_ranking": 29
+  },
+  "Landmark": {
+   "indicacoes_2025": 581,
+   "indicacoes_2026": 554,
+   "projetos_particip": 23,
+   "leis_particip": 6,
+   "mocoes": {
+    "congratulacao": 185,
+    "pesar": 36,
+    "demais": 4
+   },
+   "verba_jan_set_2026": 209849.94,
+   "gabinete_nov_2026": {
+    "bruto": 124302.64,
+    "servidores": 20
+   },
+   "emendas_2026_indicadas": {
+    "valor": 830267.86,
+    "itens": 6
+   },
+   "leis_credito": 5.05,
+   "projetos_ranking": 22
+  },
+  "Leinha": {
+   "indicacoes_2025": 4719,
+   "indicacoes_2026": 9104,
+   "projetos_particip": 19,
+   "leis_particip": 3,
+   "mocoes": {
+    "congratulacao": 44,
+    "pesar": 14,
+    "demais": 0
+   },
+   "verba_jan_set_2026": 187400.0,
+   "gabinete_nov_2026": {
+    "bruto": 153652.0,
+    "servidores": 23
+   },
+   "emendas_2026_indicadas": {
+    "valor": 830267.86,
+    "itens": 2
+   },
+   "leis_credito": 1.67,
+   "projetos_ranking": 17
+  },
+  "Luiza Ribeiro": {
+   "indicacoes_2025": 1189,
+   "indicacoes_2026": 2259,
+   "projetos_particip": 19,
+   "leis_particip": 11,
+   "mocoes": {
+    "congratulacao": 194,
+    "pesar": 65,
+    "demais": 9
+   },
+   "verba_jan_set_2026": 191509.25,
+   "gabinete_nov_2026": {
+    "bruto": 163094.32,
+    "servidores": 27
+   },
+   "emendas_2026_indicadas": {
+    "valor": 830000.0,
+    "itens": 20
+   },
+   "leis_credito": 7.88,
+   "projetos_ranking": 17
+  },
+  "Maicon Nogueira": {
+   "indicacoes_2025": 2355,
+   "indicacoes_2026": 1139,
+   "projetos_particip": 24,
+   "leis_particip": 3,
+   "mocoes": {
+    "congratulacao": 116,
+    "pesar": 6,
+    "demais": 0
+   },
+   "verba_jan_set_2026": 221844.76,
+   "gabinete_nov_2026": {
+    "bruto": 123433.17,
+    "servidores": 17
+   },
+   "emendas_2026_indicadas": {
+    "valor": 830000.0,
+    "itens": 7
+   },
+   "leis_credito": 1.38,
+   "projetos_ranking": 24
+  },
+  "Marquinhos Trad": {
+   "indicacoes_2025": 1156,
+   "indicacoes_2026": 549,
+   "projetos_particip": 13,
+   "leis_particip": 3,
+   "mocoes": {
+    "congratulacao": 21,
+    "pesar": 15,
+    "demais": 0
+   },
+   "verba_jan_set_2026": 164750.0,
+   "gabinete_nov_2026": {
+    "bruto": 165999.39,
+    "servidores": 23
+   },
+   "emendas_2026_indicadas": {
+    "valor": 830000.0,
+    "itens": 23
+   },
+   "leis_credito": 1.25,
+   "projetos_ranking": 11
+  },
+  "Neto Santos": {
+   "indicacoes_2025": 6408,
+   "indicacoes_2026": 1531,
+   "projetos_particip": 29,
+   "leis_particip": 6,
+   "mocoes": {
+    "congratulacao": 20,
+    "pesar": 11,
+    "demais": 0
+   },
+   "verba_jan_set_2026": 211258.73,
+   "gabinete_nov_2026": {
+    "bruto": 128468.63,
+    "servidores": 19
+   },
+   "emendas_2026_indicadas": {
+    "valor": 830267.86,
+    "itens": 8
+   },
+   "leis_credito": 4.46,
+   "projetos_ranking": 28
+  },
+  "Otávio Trad": {
+   "indicacoes_2025": 720,
+   "indicacoes_2026": 231,
+   "projetos_particip": 7,
+   "leis_particip": 3,
+   "mocoes": {
+    "congratulacao": 41,
+    "pesar": 13,
+    "demais": 0
+   },
+   "verba_jan_set_2026": 199060.2,
+   "gabinete_nov_2026": {
+    "bruto": 182644.34,
+    "servidores": 29
+   },
+   "emendas_2026_indicadas": {
+    "valor": 830267.86,
+    "itens": 14
+   },
+   "leis_credito": 2.33,
+   "projetos_ranking": 6
+  },
+  "Papy (Epaminondas Neto)": {
+   "indicacoes_2025": 913,
+   "indicacoes_2026": 703,
+   "projetos_particip": 28,
+   "leis_particip": 4,
+   "mocoes": {
+    "congratulacao": 79,
+    "pesar": 15,
+    "demais": 0
+   },
+   "verba_jan_set_2026": 196000.0,
+   "gabinete_nov_2026": {
+    "bruto": 593297.09,
+    "servidores": 64
+   },
+   "emendas_2026_indicadas": {
+    "valor": 830000.0,
+    "itens": 4
+   },
+   "leis_credito": 3.05,
+   "projetos_ranking": 24
+  },
+  "Professor Juari": {
+   "indicacoes_2025": 1073,
+   "indicacoes_2026": 564,
+   "projetos_particip": 10,
+   "leis_particip": 6,
+   "mocoes": {
+    "congratulacao": 238,
+    "pesar": 70,
+    "demais": 0
+   },
+   "verba_jan_set_2026": 186674.93,
+   "gabinete_nov_2026": {
+    "bruto": 205206.12,
+    "servidores": 23
+   },
+   "emendas_2026_indicadas": {
+    "valor": 830267.86,
+    "itens": 27
+   },
+   "leis_credito": 5.05,
+   "projetos_ranking": 8
+  },
+  "Professor Riverton": {
+   "indicacoes_2025": 345,
+   "indicacoes_2026": 431,
+   "projetos_particip": 12,
+   "leis_particip": 1,
+   "mocoes": {
+    "congratulacao": 21,
+    "pesar": 7,
+    "demais": 0
+   },
+   "verba_jan_set_2026": 221488.46,
+   "gabinete_nov_2026": {
+    "bruto": 208250.16,
+    "servidores": 22
+   },
+   "emendas_2026_indicadas": {
+    "valor": 830267.86,
+    "itens": 11
+   },
+   "leis_credito": 0.05,
+   "projetos_ranking": 9
+  },
+  "Rafael Tavares": {
+   "indicacoes_2025": 6312,
+   "indicacoes_2026": 3100,
+   "projetos_particip": 18,
+   "leis_particip": 3,
+   "mocoes": {
+    "congratulacao": 32,
+    "pesar": 14,
+    "demais": 5
+   },
+   "verba_jan_set_2026": 203892.4,
+   "gabinete_nov_2026": {
+    "bruto": 119169.2,
+    "servidores": 15
+   },
+   "emendas_2026_indicadas": {
+    "valor": 830267.86,
+    "itens": 2
+   },
+   "leis_credito": 1.38,
+   "projetos_ranking": 16
+  },
+  "Ronilço Guerreiro": {
+   "indicacoes_2025": 1071,
+   "indicacoes_2026": 1016,
+   "projetos_particip": 44,
+   "leis_particip": 8,
+   "mocoes": {
+    "congratulacao": 115,
+    "pesar": 18,
+    "demais": 0
+   },
+   "verba_jan_set_2026": 214154.12,
+   "gabinete_nov_2026": {
+    "bruto": 144862.47,
+    "servidores": 26
+   },
+   "emendas_2026_indicadas": {
+    "valor": 830000.0,
+    "itens": 17
+   },
+   "leis_credito": 5.38,
+   "projetos_ranking": 35
+  },
+  "Silvio Pitu": {
+   "indicacoes_2025": 138,
+   "indicacoes_2026": 260,
+   "projetos_particip": 13,
+   "leis_particip": 1,
+   "mocoes": {
+    "congratulacao": 135,
+    "pesar": 1,
+    "demais": 0
+   },
+   "verba_jan_set_2026": 164857.37,
+   "gabinete_nov_2026": {
+    "bruto": 238095.74,
+    "servidores": 33
+   },
+   "emendas_2026_indicadas": {
+    "valor": 830000.0,
+    "itens": 9
+   },
+   "leis_credito": 1.0,
+   "projetos_ranking": 10
+  },
+  "Veterinário Francisco": {
+   "indicacoes_2025": 4963,
+   "indicacoes_2026": 3699,
+   "projetos_particip": 15,
+   "leis_particip": 3,
+   "mocoes": {
+    "congratulacao": 179,
+    "pesar": 41,
+    "demais": 2
+   },
+   "verba_jan_set_2026": 203490.08,
+   "gabinete_nov_2026": {
+    "bruto": 102955.97,
+    "servidores": 19
+   },
+   "emendas_2026_indicadas": {
+    "valor": 830267.86,
+    "itens": 16
+   },
+   "leis_credito": 2.05,
+   "projetos_ranking": 14
+  },
+  "Wilson Lands": {
+   "indicacoes_2025": 3437,
+   "indicacoes_2026": 1318,
+   "projetos_particip": 13,
+   "leis_particip": 1,
+   "mocoes": {
+    "congratulacao": 15,
+    "pesar": 5,
+    "demais": 1
+   },
+   "verba_jan_set_2026": 224398.21,
+   "gabinete_nov_2026": {
+    "bruto": 125288.75,
+    "servidores": 13
+   },
+   "emendas_2026_indicadas": {
+    "valor": 830267.86,
+    "itens": 2
+   },
+   "leis_credito": 0.33,
+   "projetos_ranking": 11
+  }
+ },
+ "requerimentos_universo": {
+  "identificados": 66,
+  "2025": 24,
+  "2026": 42,
+  "maior_numero": {
+   "2025": 87,
+   "2026": 113
+  }
+ },
+ "subsidio_mensal_2026": 26080.98
 }
