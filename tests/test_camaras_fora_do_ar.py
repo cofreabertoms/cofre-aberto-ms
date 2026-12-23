@@ -107,5 +107,16 @@ with contextlib.redirect_stdout(buf):
        if c["tipo"] == "camara" and c.get("coletar")})  # Betha/Quality ligadas também precisam falhar
 e = estado_do_log(buf.getvalue())
 check(e in rx.RUIM, f"nenhuma câmara respondeu: continua falha da base (estado: {e})")
+# 23/12/2026 (pedido do dono): câmara com fonte fora do ar mostra a data e a LAI pronta na página (dados fictícios)
+import gerar_paginas_camaras as _gpc  # noqa: E402
+_html = _gpc.pagina("Cidade Teste", "cidade-teste", {"cidade": "Cidade Teste", "portal": "https://camara.exemplo/"}, {},
+                    {"situacao": "fora_do_ar", "semRespostaDesde": "2026-10-27", "diasSemResposta": 57})
+_html = _html if isinstance(_html, str) else str(_html)
+check("Fonte fora do ar desde 27/10/2026" in _html, "página da câmara fora do ar sem a data desde quando")
+check("LAI pronta</b> para pedir os dados enquanto o portal está fora do ar" in _html and "Lei nº 12.527/2011" in _html
+      and "desde 27/10/2026" in _html, "página da câmara fora do ar sem a LAI pronta")
+_html2 = _gpc.pagina("Cidade Teste", "cidade-teste", {"cidade": "Cidade Teste"}, {}, {"situacao": "no_ar"})
+_html2 = _html2 if isinstance(_html2, str) else str(_html2)
+check("para pedir os dados enquanto o portal está fora do ar" not in _html2, "câmara no ar não pode mostrar a LAI de fonte fora do ar")
 print(f"{'✅' if not erros else '❌'} {ok} checagens OK · {len(erros)} erros")
 sys.exit(1 if erros else 0)

@@ -477,6 +477,20 @@ def pagina(nome, sl, c, d, st=None):
         blocos.append(f"<p class='aviso'><b>Fonte fora do ar desde {desde}.</b> O portal de transparência da câmara não responde há "
                       f"{st.get('diasSemResposta')} dias seguidos.{nota_fonte} O robô tenta de novo a cada coleta e volta a coletar sozinho "
                       "quando o portal responder." + (" Os números abaixo são da última coleta que funcionou." if tem else "") + "</p>")
+        # 23/12/2026 (pedido do dono): com a fonte fora do ar, a página traz o pedido de acesso à informação pronto
+        cidade = e((c or {}).get("cidade") or "")
+        blocos.append(
+            f"<details><summary><b>LAI pronta</b> para pedir os dados enquanto o portal está fora do ar</summary>"
+            f"<p>À Câmara Municipal de {cidade}. Com fundamento no art. 5º, XXXIII, da Constituição e nos arts. 7º, 8º, 10 "
+            f"e 11 da Lei nº 12.527/2011, solicito: 1) a informação sobre o motivo de o portal de transparência da Câmara "
+            f"não responder desde {desde} e a data prevista para o restabelecimento; 2) enquanto isso, em formato aberto "
+            f"(planilha ou CSV), as despesas da Câmara em {ANO} desde {desde} — empenhos, liquidações e pagamentos, com "
+            f"credor, CNPJ, data, valor e objeto; 3) os subsídios e as diárias pagos aos vereadores no mesmo período, por "
+            f"vereador e mês; 4) os contratos assinados em {ANO}, com fornecedor, CNPJ, objeto, valor e vigência; 5) se "
+            f"alguma dessas informações não existir, a declaração expressa disso. Prazo legal: 20 dias, prorrogável por "
+            f"10.</p>" + (f"<p><a href='{e(c['portal'])}' target='_blank' rel='noopener'>Site oficial da Câmara ↗</a> "
+                          "(procure o e-SIC ou o Serviço de Informação ao Cidadão).</p>" if (c or {}).get("portal") else "")
+            + "</details>")
     elif sit == "sem_resposta":
         blocos.append(f"<p class='aviso'><b>Sem resposta desde {desde}.</b> {e((lambda m_: m_[:1].upper() + m_[1:])(st.get('motivo') or 'o portal não respondeu na última coleta'))}. "
                       "Se continuar assim por 7 dias seguidos, a câmara passa a constar como fonte fora do ar. "
