@@ -27,10 +27,13 @@ def val(x):
 
 for ano in (2025, 2026):
     for listagem in ("Diarias", "DespesasGerais"):
-        for param in (f"Ano={ano}&ConectarExercicio={ano}", f"Exercicio={ano}"):
+        variantes = [(p, extra, mf) for p in (f"Ano={ano}&ConectarExercicio={ano}", f"Exercicio={ano}", f"ConectarExercicio={ano}")
+                     for extra in ("&MostrarFornecedor=True&MostrarCNPJFornecedor=True&ApenasIDEmpenho=False", "&MostrarFornecedor=True", "")
+                     for mf in ("12", "06")]
+        for param, extra, mf in variantes:
             url = (f"{c.BASE_URL}/VersaoJson/Despesas/?Listagem={listagem}&DiaInicioPeriodo=01&MesInicialPeriodo=01"
-                   f"&DiaFinalPeriodo=31&MesFinalPeriodo=12&{param}&Empresa={c.EMPRESA_CAMARA}&MostraDadosConsolidado=False"
-                   "&MostrarFornecedor=True&MostrarCNPJFornecedor=True&ApenasIDEmpenho=False")
+                   f"&DiaFinalPeriodo={'31' if mf == '12' else '30'}&MesFinalPeriodo={mf}&{param}&Empresa={c.EMPRESA_CAMARA}&MostraDadosConsolidado=False"
+                   f"{extra}")
             try:
                 r = s.get(url, timeout=180)
                 dados = r.json() if r.status_code == 200 else None
@@ -38,7 +41,7 @@ for ano in (2025, 2026):
                 print(f"{ano} {listagem} ({param.split('=')[0]}): erro {type(e).__name__}")
                 continue
             n = len(dados) if isinstance(dados, list) else None
-            print(f"{ano} {listagem} ({param.split('=')[0]}): HTTP {r.status_code}, {n} registros")
+            print(f"{ano} {listagem} ({param.split('&')[-1].split('=')[0]}, extra={len(extra)}, até mês {mf}): HTTP {r.status_code}, {n} registros")
             if not n:
                 continue
             print("   campos:", sorted(k for k in dados[0].keys() if not re.search(r"CPF|MATRIC", k, re.I)))

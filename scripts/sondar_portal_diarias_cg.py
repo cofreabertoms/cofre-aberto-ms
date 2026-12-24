@@ -95,6 +95,24 @@ def visitar(u, nivel):
     print(f"    apps citados: {apps[:80]}")
     if nivel >= 1:
         print(f"    texto: {texto(html)[:1500]!r}")
+        if len(html) < 5000:
+            print(f"    html bruto: {html!r}")
+        f = re.search(r"<form[^>]*name=[\"']?fmenu[^>]*>(.*?)</form>", html, re.S | re.I)
+        if f:
+            act = re.search(r"action=[\"']([^\"']*)", f.group(0), re.I)
+            campos = dict(re.findall(r"name=[\"']([^\"']+)[\"'][^>]*value=[\"']([^\"']*)", f.group(1)))
+            alvo = urljoin(r.url, unescape(act.group(1))) if act else r.url
+            print(f"    formulário fmenu → POST {alvo} {campos}")
+            try:
+                r2 = s.post(alvo, data=campos, timeout=60)
+                h2 = r2.text
+                print(f"    resposta do POST: {r2.status_code} {r2.url} {len(h2)} bytes; texto: {texto(h2)[:2500]!r}")
+                ap2 = sorted(set(re.findall(r"[\"']((?:\.\./|/)[A-Za-z0-9_]{2,60}/[^\"' ]{0,80})[\"']", h2)))
+                print(f"    apps na resposta: {ap2[:100]}")
+                for m in re.finditer(r"(?:onclick|href|item-href|data-href)=[\"']([^\"']{3,200})[\"']", h2, re.I):
+                    print(f"    alvo: {m.group(1)[:200]}")
+            except Exception as e:
+                print(f"    POST falhou: {type(e).__name__}")
         for a in apps:
             if re.search(r"diar|despes|empenh|pagam|exerc|public", a, re.I):
                 visitar(urljoin(r.url, a), nivel + 1)
