@@ -104,6 +104,8 @@ jobs:
             python3 scripts/$s.py || echo "⚠️ $s.py falhou — versão anterior mantida"
           done
           python3 scripts/mapa_site.py
+          # 24/12/2026 (erro nosso): os geradores refazem empresa/vereador sem o SEO; reaplica como na coleta principal
+          python3 scripts/aplicar_seo_schema.py || echo "⚠️ aplicar_seo_schema.py falhou — SEO anterior pode faltar"
           python3 scripts/mascarar_cpf.py --paginas
 
       - name: Proteger a publicação — CPF, integridade, formato e variações (falhou = mantém a versão publicada)
