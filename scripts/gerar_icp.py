@@ -881,8 +881,17 @@ dl{display:grid;grid-template-columns:minmax(150px,240px) minmax(0,1fr);gap:6px 
 <p><small>O ICP é uma metodologia independente do Cofre Aberto MS, não uma certificação oficial. <a href='/cofre-aberto-ms.html#aba=confiabilidade'>Ver todas as bases</a> ·
 <a href='/dados/icp.json'>dados do índice</a></small></p></main>"""
         (pasta / fid).mkdir(exist_ok=True)
+        # 24/12/2026: schema WebPage + BreadcrumbList gerado aqui (antes saía "null" e a coleta apagava o remendo do SEO)
+        _url_b, _nome_b, _base = f"https://cofreabertoms.com.br/confiabilidade/{fid}/", f"{b['nome']} — confiabilidade dos dados (ICP)"[:120], "https://cofreabertoms.com.br"
+        ld_b = {"@context": "https://schema.org", "@graph": [
+            {"@type": "WebPage", "name": _nome_b, "url": _url_b, "inLanguage": "pt-BR",
+             "isPartOf": {"@type": "WebSite", "name": "Cofre Aberto MS", "url": _base + "/"}},
+            {"@type": "BreadcrumbList", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Início", "item": _base + "/"},
+                {"@type": "ListItem", "position": 2, "name": "Confiabilidade dos dados (ICP)", "item": _base + "/cofre-aberto-ms.html#aba=confiabilidade"},
+                {"@type": "ListItem", "position": 3, "name": _nome_b, "item": _url_b}]}]}
         html_b = cabecalho(f"{b['nome']} — confiabilidade dos dados (ICP) | Cofre Aberto MS", f"Status de verificação, nota ICP, origem, testes e histórico de conferências da base {b['nome']}.",
-                           f"/confiabilidade/{fid}/", None, None, tipo="website").replace("</head>", est + "</head>") + corpo_b + RODAPE
+                           f"/confiabilidade/{fid}/", None, ld_b, tipo="website").replace("</head>", est + "</head>") + corpo_b + RODAPE
         escreve_se_mudou(pasta / fid / "index.html", html_b)
     # /monitoramento/ continua funcionando: leva para a página nova
     (ROOT / "monitoramento").mkdir(exist_ok=True)
