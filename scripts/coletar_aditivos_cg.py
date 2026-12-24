@@ -92,7 +92,8 @@ def main():
         cache = {}
     hoje = _hoje_cg()
     brutos = consulta("/contratos/consulta", {"orderColumn": "contratos.data_inicio", "orderDirection": "DESC",
-                                              "periodo-inicio": f"{hoje.year - 5}-01-01", "periodo-fim": hoje.isoformat()})
+                                              "periodo-inicio": f"{hoje.year - 5}-01-01", "periodo-fim": hoje.isoformat()},
+                      tentativas=5)  # 23/12/2026: 429 do SIG com o job de contratos em paralelo; até ~12 min de espera
     alvo = [x for x in brutos if (x.get("descr_situacao") or "").strip() in ATIVOS and (x.get("descr_tipo") or "").strip().upper() not in NAO_COMPRA
             and (num(x.get("total_contrato")) or 0) >= 200000]
     idade = lambda x: cache.get(str(x["registro_cadastral"]), {}).get("consultadoEm", "2000-01-01")
