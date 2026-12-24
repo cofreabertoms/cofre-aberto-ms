@@ -1,0 +1,21 @@
+name: Diárias CG — sonda do portal 45.225.6.90 (consulta, sem gravar)
+
+# Pedido do dono em 24/12/2026: o portal de transparência em 45.225.6.90 mostra diárias de 2025 e 2026.
+# Só leitura: não grava no repositório nem gera artefato; o log não traz nomes, CPF nem matrícula.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sondar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -q requests
+      - run: python3 -u scripts/sondar_portal_diarias_cg.py
