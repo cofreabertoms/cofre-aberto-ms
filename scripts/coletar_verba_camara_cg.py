@@ -1409,9 +1409,6 @@ def coletar_pessoal_gabinetes():
         nome = por_lotacao.get(lot)
         if not nome:
             continue
-        # Correção 23/12/2026: lotação desses dois no gabinete do Maicon não verificada na folha oficial.
-        if nome == "Maicon Nogueira" and norm(reg.get("NOME")) in ("ELIERSON SANGER SANTOS", "JESSIKA HELLEN RODRIGUES SILVA"):
-            continue
         g = gab.setdefault(nome, {"n": 0, "total": 0.0, "equipe": []})
         g["n"] += 1
         g["total"] += valor

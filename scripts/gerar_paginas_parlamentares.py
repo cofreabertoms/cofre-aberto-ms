@@ -1033,13 +1033,13 @@ def bloco_equipe(p):
         aviso_nv = aviso_nv.replace("</small></p>", f" Nome restaurado só onde o casamento cargo/bruto/gabinete é único "
                                     f"({sum(1 for x in cm_todos if x.get('nome'))} de {len(cm_todos)}); o restante fica nome não verificado, "
                                     "sem gabinete inventado.</small></p>")
-    correcao = (p.get("gabinete") or {}).get("correcao")
-    aviso_correcao = f"<p class='correcao'><b>{e(correcao)}</b></p>" if correcao else ""
+    cont = (p.get("gabinete") or {}).get("contestacao")
+    aviso_cont = f"<p class='correcao'><b>{e(cont)}</b></p>" if cont else ""
     lin = "".join((f"<tr><td>{e(x.get('nome') or 'não verificado')}</td>" if tem_nome else "<tr>")
                   + f"<td>{e(x.get('cargo') or '—')}{vinc(x)}</td>"
                   + (f"<td class='num'>{brl(x['bruto'])}</td>" if tem_v else "") + "</tr>" for x in eq)
     return (f"<h2>Equipe do gabinete ({len(eq)} servidores)</h2><p>Servidores lotados no gabinete de {e(p['nome'])} na folha de {e(ref)}, segundo o Portal da "
-            f"Transparência da Câmara Municipal de Campo Grande (campo \"local de trabalho\"). Se o vereador é da Mesa Diretora, parte da equipe pode atender à Mesa.{nota}</p>{aviso_correcao}{aviso_nv}"
+            f"Transparência da Câmara Municipal de Campo Grande (campo \"local de trabalho\"). Se o vereador é da Mesa Diretora, parte da equipe pode atender à Mesa.{nota}</p>{aviso_cont}{aviso_nv}"
             f"<details open><summary>{'Nome, cargo e salário de cada servidor' if tem_nome else 'Cargo e salário de cada servidor — nome não verificado: a folha coletada não traz nome ligado ao gabinete'}</summary><div class='tabela-wrap' style='margin-top:8px'><table><thead><tr>"
             + ("<th>Nome</th>" if tem_nome else "") + "<th>Cargo</th>"
             + ("<th class='num'>Bruto no mês</th>" if tem_v else "") + f"</tr></thead><tbody>{lin}</tbody></table></div></details>")

@@ -341,9 +341,9 @@ def montar(d, cfg):
              "muitos projetos dele são de decreto legislativo (honrarias, que não são projeto de lei) ou saem em nome da Mesa "
              "Diretora, que não conta para ninguém. Os três rankings foram recalculados.</p>")
     for n in nomes:
-        corr = (base[n].get("gabinete_nov_2026") or {}).get("correcao")
-        if corr:
-            p.append(f"<p class=\"nota\"><b>{e(corr)}</b> O custo médio mensal e o R$ por ponto de {e(n)} no ranking foram recalculados.</p>")
+        cont = (base[n].get("gabinete_nov_2026") or {}).get("contestacao")
+        if cont:
+            p.append(f"<p class=\"nota\"><b>{e(cont)}</b></p>")
     p.append("<p class=\"nota\">A folha de gabinete do Papy (Epaminondas Neto) é a maior porque ele preside a Câmara: o gabinete "
              "da presidência concentra também a estrutura da Mesa Diretora, com 64 servidores em nov/2026, e não é "
              "comparável diretamente ao gabinete de um vereador sem cargo na Mesa.</p>")
