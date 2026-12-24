@@ -796,8 +796,26 @@ def main(argv=None):
 
     lista = tarefas(filtro)
     registros, cobertura = [], []
-    with ThreadPoolExecutor(max_workers=PARALELO) as ex:
-        for cidade, regs, cob in ex.map(trabalho, lista):
+    # corte firme (23/12/2026): passado o prazo + 5 min, não espera cidade ainda em andamento (vale o dado anterior)
+    from concurrent.futures import as_completed, TimeoutError as _Tempo
+    ex = ThreadPoolExecutor(max_workers=PARALELO)
+    futuros = {ex.submit(trabalho, it): it for it in lista}
+    resultados = []
+    try:
+        for f in as_completed(futuros, timeout=max(1.0, prazo + 300 - time.monotonic())):
+            resultados.append(f.result())
+    except _Tempo:
+        for f, (coletor, cfg) in futuros.items():
+            if not f.done():
+                resultados.append((cfg["cidade"], None, {
+                    "cidade": cfg["cidade"], "ibge": str(cfg["ibge"]),
+                    "sistema": coletor.__name__.replace("coleta_", "").title(), "status": "nao_verificado",
+                    "motivo": f"não coletado nesta rodada: o portal ainda respondia quando o prazo da coleta acabou "
+                              f"({_hoje_cg().strftime('%d/%m/%Y')}) — vale o dado anterior, se houver"}))
+        log("⚠️ corte firme do prazo: cidades em andamento ficam com o dado anterior")
+    ex.shutdown(wait=False, cancel_futures=True)
+    if True:
+        for cidade, regs, cob in resultados:
             if regs is None and cidade in ant_registros:
                 regs = ant_registros[cidade]
                 cob = {**cob, "registrosPonta": len(regs), "dadoAnteriorMantido": True,
@@ -877,3 +895,5 @@ def main(argv=None):
 
 if __name__ == "__main__":
     main()
+    sys.stdout.flush()
+    os._exit(0)  # 23/12/2026: não espera thread de portal ainda pendurada depois do corte firme (o arquivo já foi gravado)
