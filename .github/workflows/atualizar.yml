@@ -268,6 +268,12 @@ jobs:
       - name: Coletar contratos da Câmara CG (Fiorilli JSON; falha mantém dado anterior)
         run: python3 scripts/coletar_contratos_camara_cg.py || echo "⚠️ contratos Câmara CG falharam — dado anterior mantido"
 
+      - name: Portal novo da Câmara CG — diárias, despesas e duodécimo (fonte aprovada pelo dono em 24/12/2026; falha mantém dado anterior)
+        run: |
+          Y=$(TZ=America/Campo_Grande date +%Y); P=$(TZ=America/Campo_Grande date -d '-1 month' +%Y)
+          ANOS="$Y"; [ "$P" != "$Y" ] && ANOS="$Y $P"
+          timeout 25m python3 scripts/coletar_portal_camara_cg.py $ANOS || echo "⚠️ portal novo da Câmara CG falhou — dado anterior mantido"
+
       - name: Imagens das páginas oficiais das notas (página com CPF não vira imagem)
         run: python3 scripts/gerar_imagens_notas_camara_cg.py || echo "⚠️ imagens das notas falharam — páginas das notas mostram não verificado"
 
@@ -277,7 +283,7 @@ jobs:
       - name: Cifrar o artefato dados-verba-camara (ARTEFATO_CHAVE; nome de servidor e dado de pessoa física nunca em texto aberto — 16/12/2026)
         env:
           ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
-        run: python3 scripts/artefato_dados.py empacotar dados-verba-camara 'dados/camara_municipal.json' 'dados/camara_cg_contratos.json' 'dados/verba_cg_cache.json' 'dados/camara_cg_pdfs.json' 'dados/camara_cg_correcoes.json' 'dados/historico_*_camara_cg.json'
+        run: python3 scripts/artefato_dados.py empacotar dados-verba-camara 'dados/camara_municipal.json' 'dados/camara_cg_contratos.json' 'dados/camara_cg_portal.json' 'dados/verba_cg_cache.json' 'dados/camara_cg_pdfs.json' 'dados/camara_cg_correcoes.json' 'dados/historico_*_camara_cg.json'
 
       - name: Upload artifact cifrado — verba indenizatória (Câmara CG)
         uses: actions/upload-artifact@v4

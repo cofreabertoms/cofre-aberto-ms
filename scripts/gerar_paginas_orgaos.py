@@ -256,6 +256,136 @@ def bloco_contratos_cg():
               "de Campo Grande (Fiorilli SCPI, listagem JSON de contratos). Nome de fiscal e CPF não são "
               "publicados. Coletado em " + data_br((d.get("ultimaAtualizacao") or "")[:10]) + ".</p>")
 
+
+def bloco_portal_cg():
+    """Portal novo da Câmara CG (45.225.6.90), fonte aprovada pelo dono em 24/12/2026: pagamentos às agências de
+    publicidade, diárias (nome só de vereador), repasse do duodécimo e despesas por elemento."""
+    d = carregar("camara_cg_portal.json")
+    anos = {a: r for a, r in (d.get("anos") or {}).items() if r.get("despesas") or r.get("diarias")}
+    if not anos:
+        return ""
+    ordem = sorted(anos)
+    # 24/12/2026: há meia diária (0,5; 1,5…); a quantidade não pode ser arredondada
+    num = lambda x: "—" if x is None else (f"{x:,.0f}".replace(",", ".") if float(x).is_integer() else f"{x:.1f}".replace(".", ","))
+    contratos = {re.sub(r"\D", "", c.get("cnpj") or ""): c for c in (carregar("camara_cg_contratos.json").get("contratos") or []) if c.get("vigente")}
+    partes = ["<h2 id='portal-novo'>Despesas, diárias e repasses — portal novo da Câmara</h2>"]
+    leit = []
+    for a in ordem:
+        for k, rot in (("despesas", "despesas"), ("diarias", "diárias")):
+            x = anos[a].get(k) or {}
+            if x:
+                bate = x.get("totalGeralNaFonte") == x.get("somaDosItens")
+                leit.append(f"{rot} {a}: {milhar(x['registrosLidos'])} de {milhar(x['registrosNaFonte'] or 0)} registros"
+                            + (", soma igual ao total do portal" if bate else ", <b>soma diferente do total do portal</b>"))
+    partes.append("<p>Lido no <a href='http://45.225.6.90/index/'>portal de transparência da Câmara</a> em "
+                  + data_br((d.get("ultimaAtualizacao") or "")[:10]) + ": " + "; ".join(leit) + ". "
+                  "Valores empenhados e pagos de cada empenho, como o portal publica. Nenhum CPF é guardado; "
+                  "nas diárias, só vereador aparece com nome.</p>")
+    # Agências de publicidade
+    pub = {}
+    for a in ordem:
+        for i in (anos[a].get("despesas") or {}).get("itens") or []:
+            if "PUBLICIDADE" in (i.get("subelemento") or "").upper() and i.get("cnpj"):
+                q = pub.setdefault(i["cnpj"], {"nome": i["credor"], "anos": {}})
+                y = q["anos"].setdefault(a, [0.0, 0.0, 0])
+                y[0] += i.get("empenhado") or 0
+                y[1] += i.get("pago") or 0
+                y[2] += 1
+    antigos = [i for i in ((anos.get("2025") or {}).get("despesas") or {}).get("itens") or []
+               if "PUBLICIDADE" in (i.get("subelemento") or "").upper() and (i.get("data") or "") < "2025-05-01"]
+    nota_ant = (f" Em 2025, {milhar(len(antigos))} empenhos de publicidade são de antes de 01/05/2025 "
+                f"({brl(sum(i.get('pago') or 0 for i in antigos))} pagos), quando ainda valia o contrato de 2019." if antigos else "")
+    if pub:
+        cab = "<th>Agência</th>" + "".join(f"<th class=num>Empenhado {a}</th><th class=num>Pago {a}</th>" for a in ordem)
+        lin, tot = [], {a: [0.0, 0.0] for a in ordem}
+        for cnpj, q in sorted(pub.items(), key=lambda kv: -sum(v[1] for v in kv[1]["anos"].values())):
+            c = contratos.get(re.sub(r"\D", "", cnpj))
+            ref = f"<small>CNPJ {e(cnpj)}" + (f" · contrato {e(c['codigo'])}, total contratado {brl(c.get('valorTotal'))}" if c else "") + "</small>"
+            cel = ""
+            for a in ordem:
+                y = q["anos"].get(a, [0, 0, 0])
+                tot[a][0] += y[0]
+                tot[a][1] += y[1]
+                cel += f"<td class='num'>{brl(y[0])}</td><td class='num'>{brl(y[1])}</td>"
+            lin.append(f"<tr><td class='f'>{e(q['nome'])}{ref}</td>{cel}</tr>")
+        lin.append("<tr><td class='f'><b>Total</b></td>" + "".join(f"<td class='num'><b>{brl(tot[a][0])}</b></td><td class='num'><b>{brl(tot[a][1])}</b></td>" for a in ordem) + "</tr>")
+        partes.append("<h3 style='font-size:1.05rem'>Agências de publicidade: quanto a Câmara empenhou e pagou</h3>"
+                      "<p>Empenhos do subelemento Serviços de publicidade e propaganda, por agência. O contrato citado em "
+                      "cada linha é o vigente hoje (assinado em 26/12/2024); parte dos pagamentos de 2025 pode ser do contrato "
+                      "anterior, de 2019, que venceu em 01/05/2025. Qual contrato cada pagamento quita: <b>não verificado</b> — "
+                      "o portal não liga o empenho ao contrato." + nota_ant + "</p>"
+                      f"<div class='tabela-wrap'><table><thead><tr>{cab}</tr></thead><tbody>{''.join(lin)}</tbody></table></div>")
+    # Diárias
+    ver, srv, qtd = {}, {a: 0.0 for a in ordem}, {}
+    for a in ordem:
+        for i in (anos[a].get("diarias") or {}).get("itens") or []:
+            if i.get("vereador"):
+                v = ver.setdefault(i["vereador"], {"no_site": i.get("vereadorNoSite"), "anos": {}})
+                y = v["anos"].setdefault(a, [0.0, 0.0])
+                y[0] += i.get("quantidade") or 0
+                y[1] += i.get("pago") or 0
+            else:
+                srv[a] += i.get("pago") or 0
+    if ver or any(srv.values()):
+        cab = "<th>Vereador</th>" + "".join(f"<th class=num>Diárias {a}</th><th class=num>Pago {a}</th>" for a in ordem)
+        # 24/12/2026: os vereadores da página sem nenhuma diária no portal aparecem com zero (conferidos, não omitidos)
+        for v0 in carregar("camara_municipal.json").get("vereadores") or []:
+            ver.setdefault(v0["nome"], {"no_site": True, "anos": {}, "zero": True})
+        lin = []
+        for nome, v in sorted(ver.items(), key=lambda kv: (-sum(y[1] for y in kv[1]["anos"].values()), kv[0])):
+            cel = "".join(f"<td class='num'>{num(v['anos'].get(a, [0, 0])[0])}</td><td class='num'>{brl(v['anos'].get(a, [0, 0])[1])}</td>" for a in ordem)
+            obs = ("<small>nenhuma diária no portal em " + " e ".join(ordem) + "</small>" if not any(y[1] for y in v["anos"].values())
+                   else "" if v["no_site"] else "<small>nome do portal; não está entre os 29 da página</small>")
+            lin.append(f"<tr><td class='f'>{e(nome)}{obs}</td>{cel}</tr>")
+        lin.append("<tr><td class='f'>Servidores (nomes não publicados)</td>" + "".join(f"<td class='num'>—</td><td class='num'>{brl(srv[a])}</td>" for a in ordem) + "</tr>")
+        tot = {a: sum(i.get("pago") or 0 for i in (anos[a].get("diarias") or {}).get("itens") or []) for a in ordem}
+        lin.append("<tr><td class='f'><b>Total</b></td>" + "".join(f"<td class='num'>—</td><td class='num'><b>{brl(tot[a])}</b></td>" for a in ordem) + "</tr>")
+        partes.append("<h3 style='font-size:1.05rem'>Diárias pagas pela Câmara</h3>"
+                      "<p>Diárias de viagem por empenho. Vereador aparece com nome; servidor comum entra só no total. "
+                      "A consulta de diárias do portal antigo da Câmara vem vazia; estes números são do portal novo.</p>"
+                      f"<div class='tabela-wrap'><table><thead><tr>{cab}</tr></thead><tbody>{''.join(lin)}</tbody></table></div>")
+    # Duodécimo
+    # 24/12/2026: devolução vai da Câmara para a Prefeitura e não entra como repassado (sentido lido na própria linha)
+    lin, resumo = [], []
+    for a in ordem:
+        rep = dev = prev = 0.0
+        for t in (anos[a].get("transferencias") or {}).get("itens") or []:
+            mes = e(str(t.get("mes_extenso") or "").split(" - ")[-1].capitalize()) + "/" + e(a)
+            para_camara = "CÂMARA" in str(t.get("entidade_recebedora") or "").upper()
+            v = t.get("valor") or 0
+            prev += t.get("valor_previsto") or 0
+            if para_camara:
+                rep += v
+                lin.append(f"<tr><td class='f'>{mes}</td><td>Repasse da Prefeitura à Câmara</td>"
+                           f"<td class='num'>{brl(t.get('valor_previsto'))}</td><td class='num'>{brl(v)}</td><td class='num'>—</td></tr>")
+            else:
+                dev += v
+                lin.append(f"<tr><td class='f'>{mes}</td><td>{e(t.get('tipo_conta') or 'Transferência')} da Câmara à Prefeitura</td>"
+                           f"<td class='num'>—</td><td class='num'>—</td><td class='num'>{brl(v)}</td></tr>")
+        resumo.append(f"{e(a)}: previsto {brl(prev)}, repassado à Câmara {brl(rep)}" + (f", devolvido à Prefeitura {brl(dev)}" if dev else ""))
+    if lin:
+        partes.append("<h3 style='font-size:1.05rem'>Repasse do duodécimo da Prefeitura para a Câmara</h3>"
+                      "<p>" + "; ".join(resumo) + ".</p>"
+                      "<details><summary>Ver mês a mês</summary><div class='tabela-wrap'><table><thead><tr><th>Mês</th><th>Movimento</th>"
+                      f"<th class=num>Previsto</th><th class=num>Repassado à Câmara</th><th class=num>Devolvido à Prefeitura</th></tr></thead><tbody>{''.join(lin)}</tbody></table></div></details>")
+    # Despesas por elemento
+    el = {}
+    for a in ordem:
+        for i in (anos[a].get("despesas") or {}).get("itens") or []:
+            k = (i.get("elemento") or "não informado").strip()
+            el.setdefault(k, {}).setdefault(a, 0.0)
+            el[k][a] += i.get("pago") or 0
+    if el:
+        lin = [f"<tr><td class='f'>{e(k)}</td>" + "".join(f"<td class='num'>{brl(v.get(a, 0))}</td>" for a in ordem) + "</tr>"
+               for k, v in sorted(el.items(), key=lambda kv: -kv[1].get(ordem[-1], 0))]
+        partes.append("<h3 style='font-size:1.05rem'>Despesas da Câmara por elemento (valor pago)</h3>"
+                      "<details><summary>Ver todos os elementos</summary><div class='tabela-wrap'><table><thead><tr><th>Elemento</th>"
+                      + "".join(f"<th class=num>Pago {a}</th>" for a in ordem) + f"</tr></thead><tbody>{''.join(lin)}</tbody></table></div></details>")
+    partes.append("<p class='aviso'>Fonte: Portal da Transparência da Câmara Municipal de Campo Grande (portal novo, telas Despesas, "
+                  "Diárias e Transferências). Conferência: a soma das linhas lidas é comparada com o Total Geral que o portal mostra; "
+                  "base nova, em implantação no ICP.</p>")
+    return "".join(partes)
+
 def bloco_pendur(p):
     itens = [i for i in p["itens"] if i["valor"] > 0][:15]
     if not itens:
@@ -338,7 +468,7 @@ def main():
         gente = sorted((p for p in ss.get("ranking", []) if p.get("orgaoId") == "camara-cg"), key=lambda p: -p["bruto"])[:20]
         o = cg[0]
         paginas.append({"slug": "camara-campo-grande", "nome": NOMES["camara-cg"], "sigla": "Câmara CG",
-                        "html": pagina("camara-campo-grande", NOMES["camara-cg"], "Câmara CG", ["<p class='acoes' style='margin:0 0 18px'><a class='btn prim' href='#funcionarios-estrutura'>Funcionários da estrutura: nome e salário</a></p>", bloco_salarios(o, gente, teto, " Só os 60 maiores salários da folha entram na conta."), bloco_estrutura_cg(), bloco_cargos_cg(), bloco_contratos_cg()],
+                        "html": pagina("camara-campo-grande", NOMES["camara-cg"], "Câmara CG", ["<p class='acoes' style='margin:0 0 18px'><a class='btn prim' href='#funcionarios-estrutura'>Funcionários da estrutura: nome e salário</a></p>", bloco_salarios(o, gente, teto, " Só os 60 maiores salários da folha entram na conta."), bloco_estrutura_cg(), bloco_cargos_cg(), bloco_portal_cg(), bloco_contratos_cg()],
                                        f"Maiores salários da folha de {o['mes']}.", "Portal da Transparência da Câmara Municipal de Campo Grande"),
                         "pessoas": o["pessoas"], "acima": o.get("liquidoAcimaTeto", 0), "media": o["mediaBruta"], "grupo": "Legislativo"})
 
