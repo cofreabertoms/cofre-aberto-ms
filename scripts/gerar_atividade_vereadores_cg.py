@@ -415,6 +415,8 @@ def main():
     novo = atual[:i] + corpo + atual[j:]
     novo = novo.replace("<style>\n*{box-sizing", "<style>\nh3{color:#F4C841;font-size:19px;margin:24px 0 6px}main td a,main p a{color:#F4C841}#ranking td{white-space:nowrap}#ranking td.l{white-space:normal}#ranking th{white-space:normal}\n*{box-sizing", 1) \
         if "h3{color:#F4C841" not in novo else novo
+    import links_externos  # 23/12/2026: links externos em nova aba já na geração da página
+    novo = links_externos.ajustar(novo)
     PAGINA.write_text(novo, encoding="utf-8")
     print("página gerada:", PAGINA)
 
