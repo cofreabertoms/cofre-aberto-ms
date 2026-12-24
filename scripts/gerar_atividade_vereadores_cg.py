@@ -121,8 +121,10 @@ def bloco_leis(d, nomes):
              "bate com segurança, ou as atas divergem sobre o autor, a lei fica não verificada e não dá crédito a ninguém. "
              "Executivo e Mesa Diretora não contam para nenhum vereador. Coautoria: cada coautor aparece em Leis particip. e os "
              "10 pontos da lei são divididos entre os autores no ranking. Ementas de denominação são omitidas porque citam a "
-             f"pessoa homenageada. Números não localizados nas edições lidas: {e(', '.join(lu['nao_localizadas']))} "
-             f"({lu['edicoes_ilegiveis']} edições vieram vazias na fonte; a Lei 7.714 aparece no DIOGRANDE com a data 02/12/2027).</p>")
+             f"pessoa homenageada. {len(d.get('leis_releitura_2412', {}).get('localizadas', []))} leis foram localizadas na releitura "
+             f"de 24/12/2026 (marcadas na coluna Fonte). {e(', '.join(lu['nao_localizadas']))}: não verificado — número não localizado "
+             f"nas edições lidas e relidas ({lu['edicoes_ilegiveis']} edições vieram vazias na fonte), fora da contagem. A Lei 7.714 aparece no "
+             "DIOGRANDE com a data 02/12/2027, erro na fonte: a data fica não verificada e a edição é de 03/12/2026.</p>")
     opc = "".join(f"<option value=\"{e(n)}\">{e(n)}</option>" for n in nomes)
     q.append("<p><label for=\"filtro-leis\"><b>Filtrar por vereador:</b></label> <select id=\"filtro-leis\">"
              "<option value=\"\">Todas as leis</option><option value=\"__nv\">Só não verificadas</option>"
@@ -137,9 +139,11 @@ def bloco_leis(d, nomes):
         else:
             aut, chave = "não verificado — " + e(i["motivo"] or ""), "__nv"
         ementa = e(i["ementa"]) if i["ementa"] else "omitida (denominação ou nome de pessoa homenageada)"
-        linhas.append(f"<tr data-autores=\"{e(chave)}\"><td class='l'>{e(i['lei'])}</td><td class='l'>{_data_br(i['data'])}</td>"
-                      f"<td class='l'>{e(i['modo'])}</td><td class='l'>{aut}</td><td class='l'>{e(i['projeto'] or 'não verificado')}</td>"
-                      f"<td class='l' style='min-width:300px'>{ementa}</td><td class='l'><a href=\"{e(i['diogrande'])}\">DIOGRANDE {_data_br(i['publicada_em'])}</a></td></tr>")
+        data = _data_br(i["data"]) + (f" — {e(i['obs_data'])}" if i.get("obs_data") else "")
+        relida = " · localizada na releitura de 24/12/2026" if i.get("localizada_em") else ""
+        linhas.append(f"<tr data-autores=\"{e(chave)}\"><td class='l'>{e(i['lei'])}</td><td class='l'>{data}</td>"
+                      f"<td class='l'>{e(i['modo'])}</td><td class='l'>{aut}</td><td class='l'>{e(i['projeto'] or 'não verificado')}{(' — ' + e(i['obs_projeto'])) if i.get('obs_projeto') else ''}</td>"
+                      f"<td class='l' style='min-width:300px'>{ementa}</td><td class='l'><a href=\"{e(i['diogrande'])}\">DIOGRANDE {_data_br(i['publicada_em'])}</a>{relida}</td></tr>")
     q.append("<details id=\"leis-lista\"><summary><b>Ver as leis item a item</b> (número, data, sancionada ou promulgada, autor, projeto de origem, ementa e edição)</summary>")
     q.append("<div class=\"tabela-wrap\"><table id=\"tabela-leis\"><tr><th class='l'>Lei</th><th class='l'>Data</th><th class='l'>Sancionada ou promulgada</th><th class='l'>Autor(es)</th>"
              "<th class='l'>Projeto de origem</th><th class='l'>Ementa</th><th class='l'>Fonte</th></tr>" + "".join(linhas) + "</table></div></details>")
@@ -156,11 +160,27 @@ def nota_leis(d, nomes):
     mud = [n for n in nomes if ant[n]["leis_particip"] != base[n]["leis_particip"]]
     ex = ("Maicon Nogueira", "André Salineiro", "Junior Coringa", "Neto Santos", "Luiza Ribeiro")
     return ("<p class=\"correcao\"><b>Correção de 24/12/2026, válida até 24/03/2027 — leis conferidas item a item no DIOGRANDE.</b> "
-            "A contagem anterior (162 leis, 78 com autor entre os 29) não tinha lista item a item. Refeita lei a lei: "
-            f"{inteiro(d['leis_universo']['total'])} leis de 2025–2026, {inteiro(d['leis_universo']['vereador'])} com autor entre os 29. "
+            f"A contagem passou de 162 leis (base antiga, incompleta) para {inteiro(d['leis_universo']['total'])} "
+            "(lista completa conferida no DIOGRANDE). "
+            f"Das {inteiro(d['leis_universo']['total'])} leis de 2025–2026, {inteiro(d['leis_universo']['vereador'])} têm autor entre os 29 "
+            "(na base antiga eram 78). "
             f"Leis particip. mudou para {len(mud)} dos 29 vereadores, por exemplo "
             + "; ".join(f"{n} de {ant[n]['leis_particip']} para {base[n]['leis_particip']}" for n in ex)
-            + ". Os três rankings foram recalculados.</p>")
+            + ". Os três rankings foram recalculados." + _nota_releitura(d, nomes) + "</p>")
+
+
+def _nota_releitura(d, nomes):
+    """Trecho datado da releitura de 24/12/2026 (13 números que faltavam na lista publicada com 400 leis)."""
+    r = d.get("leis_releitura_2412")
+    if not r:
+        return ""
+    ant, base = r["antes"], d["base"]
+    mud = [n for n in nomes if ant[n]["leis_particip"] != base[n]["leis_particip"]]
+    return (f" Na mesma data, a releitura de 106 edições do DIOGRANDE localizou {len(r['localizadas'])} dos 14 números que faltavam: "
+            f"a lista passou de {inteiro(d['leis_universo']['total'] - len(r['localizadas']))} para {inteiro(d['leis_universo']['total'])} leis "
+            f"e Leis particip. mudou para {len(mud)} vereadores ("
+            + "; ".join(f"{n} de {ant[n]['leis_particip']} para {base[n]['leis_particip']}" for n in mud)
+            + f"). Posições: {e(r.get('mudancas_ranking') or 'nenhuma')}.")
 
 
 def pontos(b, vetos, pesos):
@@ -256,7 +276,7 @@ def montar(d, cfg):
     lu = d["leis_universo"]
     p.append(card("Leis sancionadas e promulgadas 2025–2026", f"{inteiro(lu['total'])} no DIOGRANDE",
                   f"{inteiro(lu['vereador'])} com autor entre os 29 · {lu['executivo']} do Executivo · {lu['mesa']} da Mesa · "
-                  f"{lu['nao_verificado']} não verificadas · {len(lu['nao_localizadas'])} números não localizados"))
+                  f"{lu['nao_verificado']} não verificadas · {e(', '.join(lu['nao_localizadas']))} não verificado (não localizada)"))
     p.append(card("Requerimentos escritos", f"{uni['identificados']} identificados",
                   f"de pelo menos ~{ap_min - ap_min % 10} apresentados (até o nº {uni['maior_numero']['2025']}/2025 e "
                   f"{uni['maior_numero']['2026']}/2026) · {len(req_sem)} da Mesa Diretora, sem crédito individual"))
