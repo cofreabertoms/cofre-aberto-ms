@@ -7,6 +7,7 @@ com dados/atividade_vereadores_cg.json e config/ranking_atividade_cg.json
 (contas refeitas aqui, sem importar o gerador).
 """
 import html as H
+import html as html
 import json
 import re
 from pathlib import Path
@@ -235,6 +236,33 @@ if AVISO not in txt(main):
 for proibido in ("NÃO É RANKING", "Req. aprov.", "Pesos aprovados"):
     if proibido in main:
         erros.append(f"texto que não pode voltar: {proibido!r}")
+
+# 9. Leis item a item (24/12/2026): a lista bate com "Leis particip." e com o crédito do ranking
+import collections as _c
+_part, _cred = _c.Counter(), _c.Counter()
+for _i in fonte["lei_itens"]:
+    if _i["origem"] == "vereador":
+        assert _i["autores"], f"{_i['lei']}: origem vereador sem autor"
+    elif _i["autores"]:
+        erros.append(f"{_i['lei']}: {_i['origem']} não pode creditar vereador")
+    for _a in _i["autores"]:
+        _part[_a] += 1
+        _cred[_a] += 1 / len(_i["autores"])
+for _n, _b in fonte["base"].items():
+    if _b["leis_particip"] != _part[_n]:
+        erros.append(f"{_n}: Leis particip. {_b['leis_particip']} ≠ {_part[_n]} leis na lista")
+    if abs(_b["leis_credito"] - round(_cred[_n], 2)) > 0.005:
+        erros.append(f"{_n}: crédito de leis {_b['leis_credito']} ≠ {_cred[_n]:.2f} pela lista")
+_linhas = re.findall(r"<tr data-autores=\"([^\"]*)\"", main)
+if len(_linhas) != len(fonte["lei_itens"]) or len(_linhas) != fonte["leis_universo"]["total"]:
+    erros.append(f"tabela de leis com {len(_linhas)} linhas; dados {len(fonte['lei_itens'])}; universo {fonte['leis_universo']['total']}")
+for _n in fonte["base"]:
+    _k = sum(1 for _l in _linhas if html.unescape(_n) in html.unescape(_l).split("|"))
+    if _k != _part[_n]:
+        erros.append(f"{_n}: filtro mostraria {_k} leis, esperado {_part[_n]}")
+for _i in fonte["lei_itens"]:
+    if _i["ementa"] and re.search(r"denomina", _i["ementa"], re.I):
+        erros.append(f"{_i['lei']}: ementa de denominação publicada (pode citar pessoa homenageada)")
 
 assert not erros, "\n".join(erros[:40])
 print("OK atividade colunas: todas as colunas de todas as tabelas batem com a fonte, 29/29")

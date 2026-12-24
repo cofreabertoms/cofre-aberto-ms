@@ -106,6 +106,63 @@ def card(t, v, d):
             f"<div class='card-d'>{e(d)}</div></div>")
 
 
+def _data_br(iso):
+    return f"{iso[8:10]}/{iso[5:7]}/{iso[:4]}" if iso else "não verificado"
+
+
+def bloco_leis(d, nomes):
+    """Leis sancionadas e promulgadas 2025–2026 item a item (pedido do dono, 23/12/2026), lidas no DIOGRANDE."""
+    lu, itens = d["leis_universo"], d["lei_itens"]
+    q = []
+    q.append("<h2 id=\"leis\">Leis sancionadas e promulgadas 2025–2026 — item a item</h2>")
+    q.append(f"<p>{inteiro(lu['total'])} leis ordinárias e complementares com data de 2025 ou 2026 publicadas no DIOGRANDE, lidas edição por "
+             f"edição em 24/12/2026: {e(lu['fonte'].replace('DIOGRANDE, ', ''))}. O texto da lei não traz o autor nem o número do projeto: o projeto de origem "
+             "foi identificado pela ementa, comparada com os projetos das atas, um projeto para uma lei só. Quando a ementa não "
+             "bate com segurança, ou as atas divergem sobre o autor, a lei fica não verificada e não dá crédito a ninguém. "
+             "Executivo e Mesa Diretora não contam para nenhum vereador. Coautoria: cada coautor aparece em Leis particip. e os "
+             "10 pontos da lei são divididos entre os autores no ranking. Ementas de denominação são omitidas porque citam a "
+             f"pessoa homenageada. Números não localizados nas edições lidas: {e(', '.join(lu['nao_localizadas']))} "
+             f"({lu['edicoes_ilegiveis']} edições vieram vazias na fonte; a Lei 7.714 aparece no DIOGRANDE com a data 02/12/2027).</p>")
+    opc = "".join(f"<option value=\"{e(n)}\">{e(n)}</option>" for n in nomes)
+    q.append("<p><label for=\"filtro-leis\"><b>Filtrar por vereador:</b></label> <select id=\"filtro-leis\">"
+             "<option value=\"\">Todas as leis</option><option value=\"__nv\">Só não verificadas</option>"
+             f"<option value=\"__exec\">Só Executivo ou Mesa</option>{opc}</select> <span id=\"filtro-leis-n\"></span></p>")
+    linhas = []
+    for i in sorted(itens, key=lambda x: (x["data"] or "9999", x["tipo"], x["numero"])):
+        if i["origem"] == "vereador":
+            aut = ", ".join(e(a) for a in i["autores"])
+            chave = "|".join(i["autores"])
+        elif i["origem"] in ("Executivo", "Mesa Diretora"):
+            aut, chave = e(i["origem"]) + " (não conta)", "__exec"
+        else:
+            aut, chave = "não verificado — " + e(i["motivo"] or ""), "__nv"
+        ementa = e(i["ementa"]) if i["ementa"] else "omitida (denominação ou nome de pessoa homenageada)"
+        linhas.append(f"<tr data-autores=\"{e(chave)}\"><td class='l'>{e(i['lei'])}</td><td class='l'>{_data_br(i['data'])}</td>"
+                      f"<td class='l'>{e(i['modo'])}</td><td class='l'>{aut}</td><td class='l'>{e(i['projeto'] or 'não verificado')}</td>"
+                      f"<td class='l' style='min-width:300px'>{ementa}</td><td class='l'><a href=\"{e(i['diogrande'])}\">DIOGRANDE {_data_br(i['publicada_em'])}</a></td></tr>")
+    q.append("<details id=\"leis-lista\"><summary><b>Ver as leis item a item</b> (número, data, sancionada ou promulgada, autor, projeto de origem, ementa e edição)</summary>")
+    q.append("<div class=\"tabela-wrap\"><table id=\"tabela-leis\"><tr><th class='l'>Lei</th><th class='l'>Data</th><th class='l'>Sancionada ou promulgada</th><th class='l'>Autor(es)</th>"
+             "<th class='l'>Projeto de origem</th><th class='l'>Ementa</th><th class='l'>Fonte</th></tr>" + "".join(linhas) + "</table></div></details>")
+    q.append("""<script>(function(){var s=document.getElementById('filtro-leis'),t=document.getElementById('tabela-leis'),n=document.getElementById('filtro-leis-n');
+function f(){var v=s.value,c=0;[].forEach.call(t.querySelectorAll('tr[data-autores]'),function(r){var a=r.getAttribute('data-autores').split('|');
+var ok=!v||a.indexOf(v)>=0;r.style.display=ok?'':'none';if(ok)c++;});n.textContent=c+' lei(s)';if(v)document.getElementById('leis-lista').open=true;}
+s.addEventListener('change',f);f();})();</script>""")
+    return "\n".join(q)
+
+
+def nota_leis(d, nomes):
+    """Nota de correção datada (24/12/2026, 90 dias) da contagem de leis."""
+    ant, base = d["leis_antes_correcao_2412"], d["base"]
+    mud = [n for n in nomes if ant[n]["leis_particip"] != base[n]["leis_particip"]]
+    ex = ("Maicon Nogueira", "André Salineiro", "Junior Coringa", "Neto Santos", "Luiza Ribeiro")
+    return ("<p class=\"correcao\"><b>Correção de 24/12/2026, válida até 24/03/2027 — leis conferidas item a item no DIOGRANDE.</b> "
+            "A contagem anterior (162 leis, 78 com autor entre os 29) não tinha lista item a item. Refeita lei a lei: "
+            f"{inteiro(d['leis_universo']['total'])} leis de 2025–2026, {inteiro(d['leis_universo']['vereador'])} com autor entre os 29. "
+            f"Leis particip. mudou para {len(mud)} dos 29 vereadores, por exemplo "
+            + "; ".join(f"{n} de {ant[n]['leis_particip']} para {base[n]['leis_particip']}" for n in ex)
+            + ". Os três rankings foram recalculados.</p>")
+
+
 def pontos(b, vetos, pesos):
     ind = (b["indicacoes_2025"] + b["indicacoes_2026"]) * pesos["indicacao"]
     ind = min(ind, pesos["teto_pontos_indicacoes"])
@@ -176,7 +233,10 @@ def montar(d, cfg):
     p.append(card("Projetos de lei 2025–2026", f"{inteiro(pu['unicos'])} únicos",
                   f"{inteiro(pu['vereador'])} com autor entre os 29 ({inteiro(pu['contam'])} contam, {inteiro(pu['fora_homenagem'])} honraria/denominação/data) · "
                   f"{pu['Executivo']} do Executivo · {pu['Mesa Diretora']} da Mesa · {pu['não verificado']} não verificados"))
-    p.append(card("Leis identificadas", "162 únicas", "78 com autor entre os 29 · 69 só Executivo/Mesa/fora dos 29 · 15 não verificadas · 1 divergente sem crédito"))
+    lu = d["leis_universo"]
+    p.append(card("Leis sancionadas e promulgadas 2025–2026", f"{inteiro(lu['total'])} no DIOGRANDE",
+                  f"{inteiro(lu['vereador'])} com autor entre os 29 · {lu['executivo']} do Executivo · {lu['mesa']} da Mesa · "
+                  f"{lu['nao_verificado']} não verificadas · {len(lu['nao_localizadas'])} números não localizados"))
     p.append(card("Requerimentos escritos", f"{uni['identificados']} identificados",
                   f"de pelo menos ~{ap_min - ap_min % 10} apresentados (até o nº {uni['maior_numero']['2025']}/2025 e "
                   f"{uni['maior_numero']['2026']}/2026) · {len(req_sem)} da Mesa Diretora, sem crédito individual"))
@@ -238,6 +298,9 @@ def montar(d, cfg):
     p.append("<details><summary><b>Ver os projetos item a item</b> (número, ementa, autor, se conta, conferência e ata)</summary>")
     p.append(tabela(["Projeto", "Ementa", "Autor(es)", "Conta?", "Conferência", "Ata"], lin, esquerda=6))
     p.append("</details>")
+
+    # Leis item a item (24/12/2026)
+    p.append(bloco_leis(d, nomes))
 
     # Requerimentos item a item
     p.append("<h2>Requerimentos escritos — item a item</h2>")
@@ -316,13 +379,13 @@ def montar(d, cfg):
 
     # Faltantes
     p.append("<h2>Faltantes e divergências</h2>")
-    p.append(f"<p>Projetos com autor não verificado: {pu['não verificado']} de {inteiro(pu['unicos'])}, por divergência ou truncamento no trecho da ata. Leis com autor não verificado: Lei 7414/2025, "
-             "Lei 7561/2025, Lei 7588/2026, Lei 7597/2026, Lei 7651/2026, Lei 7703/2026, Lei 7704/2026, Lei 7705/2026, "
-             "Lei 7709/2026, Lei 7711/2026, Lei 7712/2026, Lei 7713/2026, Lei 7718/2026, Lei 7719/2026, Lei 7721/2026. "
+    p.append(f"<p>Projetos com autor não verificado: {pu['não verificado']} de {inteiro(pu['unicos'])}, por divergência ou truncamento no trecho da ata. Leis com autor não verificado: "
+             f"{lu['nao_verificado']} de {inteiro(lu['total'])} (lista acima, com o motivo de cada uma). "
              f"Requerimentos: {uni['identificados']} identificados de pelo menos ~{ap_min - ap_min % 10} apresentados; "
              f"{', '.join(req_sem)} são da Mesa Diretora e não têm crédito individual. "
              f"Vetos com autor do projeto não verificado: {n_vet_sem_autor} de {len(vi)}. Vetos com resultado não verificado: "
              f"{n_vet_nv} de {len(vi)}.</p>")
+    p.append(nota_leis(d, nomes))
     p.append("<p>Divergências visíveis incluem a Lei 7650/2026 entre Landmark e Wilson Lands, o ano do projeto da LC 549/2025, "
              "a data de 02/12/2027 da Lei 7714/2026 no DIOGRANDE e o valor aprovado lançado das emendas de Jean Ferreira.</p>")
     p.append("<p class=\"nota\"><b>Correção de 23/12/2026:</b> os requerimentos (por exemplo Luiza Ribeiro, Maicon Nogueira e "
