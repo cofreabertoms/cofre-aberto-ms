@@ -30,9 +30,12 @@ def main():
     if not urls:
         print("  nenhuma página mudou hoje — nada a avisar")
         return
-    r = requests.post("https://api.indexnow.org/indexnow", timeout=60, json={
-        "host": "cofreabertoms.com.br", "key": CHAVE, "keyLocation": f"{SITE}/{CHAVE}.txt", "urlList": urls[:10000]})
-    print(f"{'✅' if r.status_code in (200, 202) else '⚠️'} IndexNow: {len(urls[:10000])} páginas avisadas (HTTP {r.status_code})")
+    # IndexNow aceita no máximo 10.000 URLs por envio: manda em lotes (23/12/2026)
+    for i in range(0, len(urls), 10000):
+        lote = urls[i:i+10000]
+        r = requests.post("https://api.indexnow.org/indexnow", timeout=60, json={
+            "host": "cofreabertoms.com.br", "key": CHAVE, "keyLocation": f"{SITE}/{CHAVE}.txt", "urlList": lote})
+        print(f"{'✅' if r.status_code in (200, 202) else '⚠️'} IndexNow: {len(lote)} páginas avisadas (HTTP {r.status_code})")
 
 
 if __name__ == "__main__":

@@ -364,7 +364,11 @@ def pagina(v, nota, ctx=None):
     url = nota["paginaNota"]
     imagem = imagem_da_nota(nota)
     origem = nota.get("origem") or {}
-    titulo = f"Nota de {nome}: {fornecedor} — {brl(nota.get('valor'))} | Cofre Aberto MS"
+    # data (e documento, quando há) no título: notas iguais do mesmo fornecedor/valor
+    # em meses diferentes não podem ter o mesmo título no buscador (23/12/2026)
+    _doc = f", doc. {nota.get('nf')}" if nota.get("nf") else ""
+    titulo = (f"Nota de {nome} em {data_br(nota.get('data'))}: {fornecedor} — "
+              f"{brl(nota.get('valor'))}{_doc} | Cofre Aberto MS")
     descricao = (f"Nota da verba indenizatória de {nome} (vereador de Campo Grande) em "
                  f"{data_br(nota.get('data'))}: {fornecedor}, {brl(nota.get('valor'))}. "
                  "Página oficial da prestação de contas da Câmara.")
