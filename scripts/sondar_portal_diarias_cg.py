@@ -65,6 +65,18 @@ def visitar(u, nivel):
             print(f"    menções a {w}: {len(re.findall(w, html, re.I))}")
         urls = sorted(set(m for m in re.findall(r"[\"']((?:https?://45\.225\.6\.90)?/?[A-Za-z0-9_./?=&%-]*[Dd]i[aá]ria[A-Za-z0-9_./?=&%-]*)[\"']", html)))
         print(f"    endereços com 'diaria' no código: {urls[:30]}")
+        caminhos = sorted(set(re.findall(r"[\"'](/[A-Za-z0-9_./-]{2,80})[\"']", html)))
+        print(f"    {len(caminhos)} caminhos: {caminhos[:150]}")
+        php = sorted(set(re.findall(r"[A-Za-z0-9_./-]{1,80}\.php[?A-Za-z0-9_=&%-]{0,80}", html)))
+        print(f"    php: {php[:60]}")
+        print(f"    iframes: {re.findall(r'<iframe[^>]{0,300}', html, re.I)[:5]}")
+        for w in ("Despes", "Exerc", "Relat", "Publicid", "menu_", "sc_menu", "app_"):
+            cs = []
+            for m in re.finditer(w, html):
+                cs.append(re.sub(r"\s+", " ", html[max(0, m.start() - 150):m.end() + 150]))
+                if len(cs) >= 3:
+                    break
+            print(f"    contexto {w} ({len(re.findall(w, html))}x): {cs}")
         ctx_c = [re.sub(r"\s+", " ", html[max(0, m.start() - 200):m.end() + 200]) for m in re.finditer(r"C[ÂA]MARA", html)]
         print(f"    contexto de CÂMARA: {ctx_c[:2]}")
         vistos_ctx = set()
