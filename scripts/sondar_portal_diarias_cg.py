@@ -61,8 +61,20 @@ def visitar(u, nivel):
     tit = re.search(r"<title[^>]*>(.*?)</title>", html, re.S | re.I)
     print(f"[{nivel}] {r.status_code} {r.url} — título: {texto(tit.group(1)) if tit else '-'} — {len(html)} bytes")
     if nivel == 0:
-        cab = texto(html)[:600]
-        print(f"    início do texto: {cab}")
+        for w in ("PREFEITURA", "CÂMARA", "CAMARA MUNICIPAL", "PODER EXECUTIVO", "PODER LEGISLATIVO"):
+            print(f"    menções a {w}: {len(re.findall(w, html, re.I))}")
+        urls = sorted(set(m for m in re.findall(r"[\"']((?:https?://45\.225\.6\.90)?/?[A-Za-z0-9_./?=&%-]*[Dd]i[aá]ria[A-Za-z0-9_./?=&%-]*)[\"']", html)))
+        print(f"    endereços com 'diaria' no código: {urls[:30]}")
+        vistos_ctx = set()
+        for m in re.finditer(r"di[aá]ria", html, re.I):
+            ctx = re.sub(r"\s+", " ", html[max(0, m.start() - 160):m.end() + 160])
+            k = ctx[:60]
+            if k in vistos_ctx or len(vistos_ctx) >= 12:
+                continue
+            vistos_ctx.add(k)
+            print(f"    contexto: {ctx!r}")
+        for u2 in urls[:6]:
+            visitar(urljoin(r.url, u2), nivel + 1)
     if re.search(r"di[aá]ria", r.url + html[:5000], re.I):
         resumo_tabelas(html)
     for href, txt in re.findall(r"<a[^>]+href=[\"']([^\"']+)[\"'][^>]*>(.*?)</a>", html, re.S | re.I):
