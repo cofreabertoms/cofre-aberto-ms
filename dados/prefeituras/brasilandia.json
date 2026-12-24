@@ -1,19 +1,19 @@
 {
   "cidade": "Brasilândia",
   "ibge": "5002308",
-  "ultimaAtualizacao": "2026-12-23T19:00:30",
+  "ultimaAtualizacao": "2026-12-24T00:38:57",
   "sistema": "Fiorilli SCPI",
-  "fonte": "Portal de transparência da prefeitura (Fiorilli, 187.17.197.14:8079) — Dados Abertos (VersaoJson) — 2026-12-23",
+  "fonte": "Portal de transparência da prefeitura (Fiorilli, 187.17.197.14:8079) — Dados Abertos (VersaoJson) — 2026-12-24",
   "portalOficial": "https://www.brasilandia.ms.gov.br/",
   "codigoEntidade": "1",
   "entidadeNosRegistros": [
     "MUNICÍPIO DE BRASILANDIA"
   ],
   "despesas": {
-    "totalEmpenhado": 104158037.31,
+    "totalEmpenhado": 104211192.81,
     "totalLiquidado": 100228515.42,
     "totalPago": 97331010.97,
-    "empenhos": 3912,
+    "empenhos": 3915,
     "empenhadoPorNaturezaMes": {
       "319001": {
         "01": 63000.0,
@@ -44,7 +44,7 @@
       },
       "319094": {
         "11": 66882.58,
-        "12": 955825.56
+        "12": 955955.56
       },
       "329021": {
         "01": 3730000.0,
@@ -174,13 +174,13 @@
         "09": 416472.26,
         "10": 710103.29,
         "11": 141321.03,
-        "12": -4325552.68
+        "12": -4322527.18
       },
       "339047": {
         "01": 1053500.0,
         "09": 86000.0,
         "10": 250600.0,
-        "12": 116000.0
+        "12": 166000.0
       },
       "339048": {
         "08": 64026.51,
@@ -262,6 +262,39 @@
       }
     },
     "lista": [
+      {
+        "data": "2026-12-23",
+        "empenho": "3186",
+        "natureza": "319094",
+        "fornecedor": "[servidor]",
+        "documento": null,
+        "empenhado": 130.0,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "VALOR QUE SE EMPENHA PARA OCORRER DESPESAS COM INDENIZAÇÕES E RESTITUIÇÕES TRABALHISTAS DE SERVIDORES, LOTADOS NA SECRETARIA MUNICIPAL DE EDUCAÇÃO E CULTURA."
+      },
+      {
+        "data": "2026-12-23",
+        "empenho": "3185",
+        "natureza": "339039",
+        "fornecedor": "ASSOMASUL - ASSOC. MUNICIPIO DE MATO GRO",
+        "documento": "15.497.217/0001-26",
+        "empenhado": 3025.5,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "VALOR QUE SE EMPENHA PARA OCORRER DESPESAS COM O RESPECTIVO PROCESSO N. 49/2026 - Despesas com contribuição mensal para ASSOMASUL - Associação dos Municípios de Mato Grosso do Sul, para atender o Gabi"
+      },
+      {
+        "data": "2026-12-23",
+        "empenho": "3184",
+        "natureza": "339047",
+        "fornecedor": "PASEP - PROG. FORMAÇAO PATRIMONIO SERVID",
+        "documento": "07.526.983/0001-43",
+        "empenhado": 50000.0,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "VALOR QUE SE EMPENHA PARA OCORRER DESPESAS COM PAGAMENTO DO PASEP - PROGRAMA DE FORMAÇÃO DO PATRIMÔNIO DO SERVIDOR PÚBLICO, PARA ATENDER A SECRETARIA MUNICIPAL DE FINANÇAS E PLANEJAMENTO."
+      },
       {
         "data": "2026-12-22",
         "empenho": "3183",

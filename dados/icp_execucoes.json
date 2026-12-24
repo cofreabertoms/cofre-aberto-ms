@@ -1,307 +1,20 @@
 {
- "runId": "51458545321",
+ "runId": "51510579837",
  "workflow": "atualizar.yml",
- "registradoEm": "2026-12-23T20:09:14",
+ "registradoEm": "2026-12-24T01:41:19",
  "jobs": {
-  "coletar_tjms": {
-   "estado": "com_avisos",
-   "motivo": "1 aviso(s) no log",
-   "conclusao": "success",
-   "inicio": "2026-12-23T22:58:28Z",
-   "fim": "2026-12-23T23:05:19Z",
-   "bases": [
-    "judiciario",
-    "supersalarios"
-   ],
-   "leitura": "ok",
-   "erroLeitura": null,
-   "linhasLog": 352,
-   "nAvisos": 1,
-   "nErros": 0,
-   "nFalhas": 0,
-   "avisos": [
-    "[19:03:33]   ⚠️ Portal do TJMS indisponível: HTTPSConnectionPool(host='www5.tjms.jus.br', port=443): Read timed out. (read timeout=90)"
-   ],
-   "erros": [],
-   "falhas": [],
-   "fonteFora": [
-    "[19:03:33]   ⚠️ Portal do TJMS indisponível: HTTPSConnectionPool(host='www5.tjms.jus.br', port=443): Read timed out. (read timeout=90)"
-   ],
-   "avisosPlataforma": [
-    "##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-action"
-   ],
-   "origemLinhas": {
-    "[19:03:33]   ⚠️ Portal do TJMS indisponível: HTTPSConnectionPool(host='www5.tjms.jus.br', port=443): Read timed out. (read timeout=90)": [
-     "judiciario"
-    ]
-   },
-   "etapas": {
-    "nConcluidas": 11
-   }
-  },
-  "coletar_trt24": {
-   "estado": "sem_avisos",
-   "motivo": "coleta concluída sem avisos",
-   "conclusao": "success",
-   "inicio": "2026-12-23T22:58:27Z",
-   "fim": "2026-12-23T23:00:24Z",
-   "bases": [
-    "judiciario"
-   ],
-   "leitura": "ok",
-   "erroLeitura": null,
-   "linhasLog": 349,
-   "nAvisos": 0,
-   "nErros": 0,
-   "nFalhas": 0,
-   "avisos": [],
-   "erros": [],
-   "falhas": [],
-   "fonteFora": [],
-   "avisosPlataforma": [
-    "##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-action"
-   ],
-   "origemLinhas": {},
-   "etapas": {
-    "nConcluidas": 11
-   }
-  },
-  "coletar_tre_ms": {
-   "estado": "sem_avisos",
-   "motivo": "coleta concluída sem avisos",
-   "conclusao": "success",
-   "inicio": "2026-12-23T22:58:27Z",
-   "fim": "2026-12-23T23:00:31Z",
-   "bases": [
-    "judiciario"
-   ],
-   "leitura": "ok",
-   "erroLeitura": null,
-   "linhasLog": 349,
-   "nAvisos": 0,
-   "nErros": 0,
-   "nFalhas": 0,
-   "avisos": [],
-   "erros": [],
-   "falhas": [],
-   "fonteFora": [],
-   "avisosPlataforma": [
-    "##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-action"
-   ],
-   "origemLinhas": {},
-   "etapas": {
-    "nConcluidas": 11
-   }
-  },
-  "coletar_camaras_ms": {
-   "estado": "com_avisos",
-   "motivo": "8 aviso(s) no log",
-   "conclusao": "success",
-   "inicio": "2026-12-23T22:58:27Z",
-   "fim": "2026-12-23T23:21:07Z",
-   "bases": [
-    "camaras-ms"
-   ],
-   "leitura": "ok",
-   "erroLeitura": null,
-   "linhasLog": 866,
-   "nAvisos": 8,
-   "nErros": 0,
-   "nFalhas": 0,
-   "avisos": [
-    "[19:00:21]   ⚠️ Servidores (12/2026) indisponível para Bonito: 500 Server Error: Internal Server Error for url: http://45.188.183.155:8079/TransparenciaCM/VersaoJson/Pessoal/?Listagem=Servidores&Empresa=15&Ano=2026&ConectarExercicio=2026&MesFinalPeriodo=12",
-    "[19:01:00]   ⚠️ Servidores (12/2026) indisponível para Ribas do Rio Pardo: HTTPConnectionPool(host='45.174.220.245', port=8079): Max retries exceeded with url: /transparenciacm/VersaoJson/Pessoal/?Listagem=Servidores&Empresa=10&Ano=2026&ConectarExercicio=2026&MesFinalPeriodo=12 (Caused by NewConnect",
-    "[19:02:05]   ⚠️ Servidores (12/2026) indisponível para Paranhos: 500 Server Error: Internal Server Error for url: http://45.179.174.190:8079/transparenciacm/VersaoJson/Pessoal/?Listagem=Servidores&Empresa=2&Ano=2026&ConectarExercicio=2026&MesFinalPeriodo=12",
-    "[19:03:21]   ⚠️ Servidores (12/2026) indisponível para Água Clara: 500 Server Error: Internal Server Error for url: http://45.183.236.226:8079/transparenciacm/VersaoJson/Pessoal/?Listagem=Servidores&Empresa=2&Ano=2026&ConectarExercicio=2026&MesFinalPeriodo=12",
-    "[19:03:40]   ⚠️ Servidores (12/2026) indisponível para Aral Moreira: 500 Server Error: Internal Server Error for url: http://177.73.104.13:8079/transparenciacm/VersaoJson/Pessoal/?Listagem=Servidores&Empresa=2&Ano=2026&ConectarExercicio=2026&MesFinalPeriodo=12",
-    "[19:07:54]   ⚠️ Servidores (12/2026) indisponível para Aparecida do Taboado: 500 Server Error: Internal Server Error for url: http://143.0.127.202:8079/transparenciacm/VersaoJson/Pessoal/?Listagem=Servidores&Empresa=10&Ano=2026&ConectarExercicio=2026&MesFinalPeriodo=12",
-    "[19:08:31]   ⚠️ Servidores (12/2026) indisponível para Dois Irmãos do Buriti: 500 Server Error: Internal Server Error for url: http://177.85.177.163:8079/transparenciacm/VersaoJson/Pessoal/?Listagem=Servidores&Empresa=12&Ano=2026&ConectarExercicio=2026&MesFinalPeriodo=12",
-    "[19:09:00]   ⚠️ Servidores (12/2026) indisponível para Nova Alvorada do Sul: 500 Server Error: Internal Server Error for url: http://138.255.112.243:8079/transparenciacm/VersaoJson/Pessoal/?Listagem=Servidores&Empresa=9&Ano=2026&ConectarExercicio=2026&MesFinalPeriodo=12"
-   ],
-   "erros": [],
-   "falhas": [],
-   "fonteFora": [
-    "[19:00:21]   ⚠️ Servidores (12/2026) indisponível para Bonito: 500 Server Error: Internal Server Error for url: http://45.188.183.155:8079/TransparenciaCM/VersaoJson/Pessoal/?Listagem=Servidores&Empresa=15&Ano=2026&ConectarExercicio=2026&MesFinalPeriodo=12",
-    "[19:01:00]   ⚠️ Servidores (12/2026) indisponível para Ribas do Rio Pardo: HTTPConnectionPool(host='45.174.220.245', port=8079): Max retries exceeded with url: /transparenciacm/VersaoJson/Pessoal/?Listagem=Servidores&Empresa=10&Ano=2026&ConectarExercicio=2026&MesFinalPeriodo=12 (Caused by NewConnect",
-    "[19:02:05]   ⚠️ Servidores (12/2026) indisponível para Paranhos: 500 Server Error: Internal Server Error for url: http://45.179.174.190:8079/transparenciacm/VersaoJson/Pessoal/?Listagem=Servidores&Empresa=2&Ano=2026&ConectarExercicio=2026&MesFinalPeriodo=12",
-    "[19:03:21]   ⚠️ Servidores (12/2026) indisponível para Água Clara: 500 Server Error: Internal Server Error for url: http://45.183.236.226:8079/transparenciacm/VersaoJson/Pessoal/?Listagem=Servidores&Empresa=2&Ano=2026&ConectarExercicio=2026&MesFinalPeriodo=12",
-    "[19:03:40]   ⚠️ Servidores (12/2026) indisponível para Aral Moreira: 500 Server Error: Internal Server Error for url: http://177.73.104.13:8079/transparenciacm/VersaoJson/Pessoal/?Listagem=Servidores&Empresa=2&Ano=2026&ConectarExercicio=2026&MesFinalPeriodo=12",
-    "[19:07:54]   ⚠️ Servidores (12/2026) indisponível para Aparecida do Taboado: 500 Server Error: Internal Server Error for url: http://143.0.127.202:8079/transparenciacm/VersaoJson/Pessoal/?Listagem=Servidores&Empresa=10&Ano=2026&ConectarExercicio=2026&MesFinalPeriodo=12",
-    "[19:08:31]   ⚠️ Servidores (12/2026) indisponível para Dois Irmãos do Buriti: 500 Server Error: Internal Server Error for url: http://177.85.177.163:8079/transparenciacm/VersaoJson/Pessoal/?Listagem=Servidores&Empresa=12&Ano=2026&ConectarExercicio=2026&MesFinalPeriodo=12",
-    "[19:09:00]   ⚠️ Servidores (12/2026) indisponível para Nova Alvorada do Sul: 500 Server Error: Internal Server Error for url: http://138.255.112.243:8079/transparenciacm/VersaoJson/Pessoal/?Listagem=Servidores&Empresa=9&Ano=2026&ConectarExercicio=2026&MesFinalPeriodo=12"
-   ],
-   "avisosPlataforma": [
-    "##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-action"
-   ],
-   "origemLinhas": {
-    "[19:00:21]   ⚠️ Servidores (12/2026) indisponível para Bonito: 500 Server Error: Internal Server Error for url: http://45.188.183.155:8079/TransparenciaCM/VersaoJson/Pessoal/?Listagem=Servidores&Empresa=15&Ano=2026&ConectarExercicio=2026&MesFinalPeriodo=12": [
-     "camaras-ms"
-    ],
-    "[19:01:00]   ⚠️ Servidores (12/2026) indisponível para Ribas do Rio Pardo: HTTPConnectionPool(host='45.174.220.245', port=8079): Max retries exceeded with url: /transparenciacm/VersaoJson/Pessoal/?Listagem=Servidores&Empresa=10&Ano=2026&ConectarExercicio=2026&MesFinalPeriodo=12 (Caused by NewConnect": [
-     "camaras-ms"
-    ],
-    "[19:02:05]   ⚠️ Servidores (12/2026) indisponível para Paranhos: 500 Server Error: Internal Server Error for url: http://45.179.174.190:8079/transparenciacm/VersaoJson/Pessoal/?Listagem=Servidores&Empresa=2&Ano=2026&ConectarExercicio=2026&MesFinalPeriodo=12": [
-     "camaras-ms"
-    ],
-    "[19:03:21]   ⚠️ Servidores (12/2026) indisponível para Água Clara: 500 Server Error: Internal Server Error for url: http://45.183.236.226:8079/transparenciacm/VersaoJson/Pessoal/?Listagem=Servidores&Empresa=2&Ano=2026&ConectarExercicio=2026&MesFinalPeriodo=12": [
-     "camaras-ms"
-    ],
-    "[19:03:40]   ⚠️ Servidores (12/2026) indisponível para Aral Moreira: 500 Server Error: Internal Server Error for url: http://177.73.104.13:8079/transparenciacm/VersaoJson/Pessoal/?Listagem=Servidores&Empresa=2&Ano=2026&ConectarExercicio=2026&MesFinalPeriodo=12": [
-     "camaras-ms"
-    ],
-    "[19:07:54]   ⚠️ Servidores (12/2026) indisponível para Aparecida do Taboado: 500 Server Error: Internal Server Error for url: http://143.0.127.202:8079/transparenciacm/VersaoJson/Pessoal/?Listagem=Servidores&Empresa=10&Ano=2026&ConectarExercicio=2026&MesFinalPeriodo=12": [
-     "camaras-ms"
-    ],
-    "[19:08:31]   ⚠️ Servidores (12/2026) indisponível para Dois Irmãos do Buriti: 500 Server Error: Internal Server Error for url: http://177.85.177.163:8079/transparenciacm/VersaoJson/Pessoal/?Listagem=Servidores&Empresa=12&Ano=2026&ConectarExercicio=2026&MesFinalPeriodo=12": [
-     "camaras-ms"
-    ],
-    "[19:09:00]   ⚠️ Servidores (12/2026) indisponível para Nova Alvorada do Sul: 500 Server Error: Internal Server Error for url: http://138.255.112.243:8079/transparenciacm/VersaoJson/Pessoal/?Listagem=Servidores&Empresa=9&Ano=2026&ConectarExercicio=2026&MesFinalPeriodo=12": [
-     "camaras-ms"
-    ]
-   },
-   "etapas": {
-    "nConcluidas": 12
-   }
-  },
-  "coletar_prefeituras_ms": {
-   "estado": "com_erros",
-   "motivo": "1 erro(s) no log",
-   "conclusao": "success",
-   "inicio": "2026-12-23T22:58:42Z",
-   "fim": "2026-12-23T23:53:18Z",
-   "bases": [
-    "prefeituras-ms"
-   ],
-   "leitura": "ok",
-   "erroLeitura": null,
-   "linhasLog": 669,
-   "nAvisos": 4,
-   "nErros": 1,
-   "nFalhas": 0,
-   "avisos": [
-    "  ⚠️ Corumbá: metodologia (decisão do dono em 15/12/2026): o portal não tem entidade única da prefeitura nas despesas; a página soma secretarias, fundos, fundações e agências da consulta consolidada, sem a Câmara e sem a previdência própria (conferida à parte no SICONFI)",
-    "  ⚠️ Aral Moreira: notas fiscais: 37 empenho(s) com divergência entre notas e liquidações (visível na página)",
-    "  ⚠️ Mundo Novo: o portal traz a entidade em mais de uma grafia; coletadas as grafias com empenhos em 2026, somadas: PREFEITURA MUNICIPAL DE MUNDO NOVO; PREFEITURA MUNICIPAL MUNDO NOVO",
-    "  ⚠️ Naviraí: a folha do portal publica só a remuneração total por pessoa; descontos e líquido ficam sem valor nesta coleta"
-   ],
-   "erros": [
-    "##[error]The action 'Emenda federal até a ponta — fonte de recurso do empenho, fundos e planos Pix (decisão do dono de 16/12/2026, item 4)' has timed out after 25 minutes."
-   ],
-   "falhas": [],
-   "fonteFora": [
-    "##[error]The action 'Emenda federal até a ponta — fonte de recurso do empenho, fundos e planos Pix (decisão do dono de 16/12/2026, item 4)' has timed out after 25 minutes."
-   ],
-   "avisosPlataforma": [
-    "##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-action"
-   ],
-   "origemLinhas": {
-    "  ⚠️ Corumbá: metodologia (decisão do dono em 15/12/2026): o portal não tem entidade única da prefeitura nas despesas; a página soma secretarias, fundos, fundações e agências da consulta consolidada, sem a Câmara e sem a previdência própria (conferida à parte no SICONFI)": [
-     "prefeituras-ms",
-     "prefeitura"
-    ],
-    "  ⚠️ Aral Moreira: notas fiscais: 37 empenho(s) com divergência entre notas e liquidações (visível na página)": [
-     "prefeituras-ms",
-     "prefeitura"
-    ],
-    "  ⚠️ Mundo Novo: o portal traz a entidade em mais de uma grafia; coletadas as grafias com empenhos em 2026, somadas: PREFEITURA MUNICIPAL DE MUNDO NOVO; PREFEITURA MUNICIPAL MUNDO NOVO": [
-     "prefeituras-ms",
-     "prefeitura"
-    ],
-    "  ⚠️ Naviraí: a folha do portal publica só a remuneração total por pessoa; descontos e líquido ficam sem valor nesta coleta": [
-     "prefeituras-ms",
-     "prefeitura"
-    ],
-    "##[error]The action 'Emenda federal até a ponta — fonte de recurso do empenho, fundos e planos Pix (decisão do dono de 16/12/2026, item 4)' has timed out after 25 minutes.": [
-     "emendas"
-    ]
-   },
-   "etapas": {
-    "nConcluidas": 13
-   }
-  },
-  "coletar_contratos_cg": {
-   "estado": "parcial",
-   "motivo": "uma etapa ou um coletor falhou e o dado anterior foi mantido",
-   "conclusao": "success",
-   "inicio": "2026-12-23T22:58:28Z",
-   "fim": "2026-12-23T23:49:36Z",
-   "bases": [
-    "contratos-cg",
-    "shows",
-    "alugueis"
-   ],
-   "leitura": "ok",
-   "erroLeitura": null,
-   "linhasLog": 543,
-   "nAvisos": 1,
-   "nErros": 2,
-   "nFalhas": 1,
-   "avisos": [
-    "⚠️ coletar_doems.py falhou — dados anteriores mantidos"
-   ],
-   "erros": [
-    "Traceback (most recent call last):",
-    "TimeoutError: timed out"
-   ],
-   "falhas": [
-    "⚠️ coletar_doems.py falhou — dados anteriores mantidos"
-   ],
-   "fonteFora": [
-    "TimeoutError: timed out"
-   ],
-   "avisosPlataforma": [
-    "##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-action"
-   ],
-   "origemLinhas": {},
-   "etapas": {
-    "nConcluidas": 17
-   }
-  },
-  "coletar_fontes_federais": {
-   "estado": "sem_avisos",
-   "motivo": "coleta concluída sem avisos",
-   "conclusao": "success",
-   "inicio": "2026-12-23T22:58:31Z",
-   "fim": "2026-12-23T23:07:34Z",
-   "bases": [
-    "eleicoes",
-    "presidencia",
-    "stf",
-    "votacoes",
-    "producao",
-    "arrecadacao",
-    "camada-basica"
-   ],
-   "leitura": "ok",
-   "erroLeitura": null,
-   "linhasLog": 537,
-   "nAvisos": 0,
-   "nErros": 0,
-   "nFalhas": 0,
-   "avisos": [],
-   "erros": [],
-   "falhas": [],
-   "fonteFora": [],
-   "avisosPlataforma": [
-    "##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-action"
-   ],
-   "origemLinhas": {},
-   "etapas": {
-    "nConcluidas": 22
-   }
-  },
   "coletar_verba_camara": {
    "estado": "sem_avisos",
    "motivo": "coleta concluída sem avisos",
    "conclusao": "success",
-   "inicio": "2026-12-23T22:58:27Z",
-   "fim": "2026-12-23T23:10:08Z",
+   "inicio": "2026-12-24T04:37:24Z",
+   "fim": "2026-12-24T04:48:58Z",
    "bases": [
     "camara"
    ],
    "leitura": "ok",
    "erroLeitura": null,
-   "linhasLog": 526,
+   "linhasLog": 523,
    "nAvisos": 0,
    "nErros": 0,
    "nFalhas": 0,
@@ -320,103 +33,305 @@
     "nConcluidas": 17
    }
   },
-  "coletar_emendas_alems": {
+  "coletar_prefeituras_ms": {
    "estado": "com_avisos",
-   "motivo": "2 aviso(s) no log",
+   "motivo": "5 aviso(s) no log",
    "conclusao": "success",
-   "inicio": "2026-12-23T22:58:31Z",
-   "fim": "2026-12-23T23:06:00Z",
+   "inicio": "2026-12-24T04:37:28Z",
+   "fim": "2026-12-24T05:20:43Z",
    "bases": [
-    "emendas"
+    "prefeituras-ms"
    ],
    "leitura": "ok",
    "erroLeitura": null,
-   "linhasLog": 435,
-   "nAvisos": 2,
+   "linhasLog": 671,
+   "nAvisos": 5,
    "nErros": 0,
    "nFalhas": 0,
    "avisos": [
-    "  ⚠️ TRE-MS — Justiça Eleitoral: valores zerados em 09/2026 — fora do ranking",
-    "  ⚠️ Governo do Estado: portal do Estado sem token depois de 4 tentativas (ConnectTimeout)"
+    "  ⚠️ Corumbá: metodologia (decisão do dono em 15/12/2026): o portal não tem entidade única da prefeitura nas despesas; a página soma secretarias, fundos, fundações e agências da consulta consolidada, sem a Câmara e sem a previdência própria (conferida à parte no SICONFI)",
+    "  ⚠️ Aral Moreira: notas fiscais: 37 empenho(s) com divergência entre notas e liquidações (visível na página)",
+    "  ⚠️ Mundo Novo: o portal traz a entidade em mais de uma grafia; coletadas as grafias com empenhos em 2026, somadas: PREFEITURA MUNICIPAL DE MUNDO NOVO; PREFEITURA MUNICIPAL MUNDO NOVO",
+    "⚠️ corte firme do prazo: cidades em andamento ficam com o dado anterior",
+    "⚠️ prazo da coleta esgotado: Transferegov Pix fica com o dado anterior nesta rodada"
+   ],
+   "erros": [],
+   "falhas": [],
+   "fonteFora": [],
+   "avisosPlataforma": [
+    "##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-action"
+   ],
+   "origemLinhas": {
+    "  ⚠️ Corumbá: metodologia (decisão do dono em 15/12/2026): o portal não tem entidade única da prefeitura nas despesas; a página soma secretarias, fundos, fundações e agências da consulta consolidada, sem a Câmara e sem a previdência própria (conferida à parte no SICONFI)": [
+     "prefeituras-ms",
+     "prefeitura"
+    ],
+    "  ⚠️ Aral Moreira: notas fiscais: 37 empenho(s) com divergência entre notas e liquidações (visível na página)": [
+     "prefeituras-ms",
+     "prefeitura"
+    ],
+    "  ⚠️ Mundo Novo: o portal traz a entidade em mais de uma grafia; coletadas as grafias com empenhos em 2026, somadas: PREFEITURA MUNICIPAL DE MUNDO NOVO; PREFEITURA MUNICIPAL MUNDO NOVO": [
+     "prefeituras-ms",
+     "prefeitura"
+    ],
+    "⚠️ prazo da coleta esgotado: Transferegov Pix fica com o dado anterior nesta rodada": [
+     "camaras-ms"
+    ]
+   },
+   "etapas": {
+    "nConcluidas": 13
+   }
+  },
+  "coletar_dados": {
+   "estado": "sem_avisos",
+   "motivo": "coleta concluída sem avisos",
+   "conclusao": "success",
+   "inicio": "2026-12-24T04:37:36Z",
+   "fim": "2026-12-24T04:59:05Z",
+   "bases": [
+    "deputados",
+    "deputados-estaduais",
+    "senadores",
+    "prefeitura",
+    "camaras-ms",
+    "senado-brasil"
+   ],
+   "leitura": "ok",
+   "erroLeitura": null,
+   "linhasLog": 459,
+   "nAvisos": 0,
+   "nErros": 0,
+   "nFalhas": 0,
+   "avisos": [],
+   "erros": [],
+   "falhas": [],
+   "fonteFora": [],
+   "avisosPlataforma": [
+    "##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-action"
+   ],
+   "origemLinhas": {},
+   "etapas": {
+    "nConcluidas": 14
+   }
+  },
+  "coletar_tjms": {
+   "estado": "com_avisos",
+   "motivo": "1 aviso(s) no log",
+   "conclusao": "success",
+   "inicio": "2026-12-24T04:37:25Z",
+   "fim": "2026-12-24T04:44:11Z",
+   "bases": [
+    "judiciario",
+    "supersalarios"
+   ],
+   "leitura": "ok",
+   "erroLeitura": null,
+   "linhasLog": 354,
+   "nAvisos": 1,
+   "nErros": 0,
+   "nFalhas": 0,
+   "avisos": [
+    "[00:42:24]   ⚠️ Portal do TJMS indisponível: HTTPSConnectionPool(host='www5.tjms.jus.br', port=443): Read timed out. (read timeout=90)"
    ],
    "erros": [],
    "falhas": [],
    "fonteFora": [
-    "  ⚠️ Governo do Estado: portal do Estado sem token depois de 4 tentativas (ConnectTimeout)"
+    "[00:42:24]   ⚠️ Portal do TJMS indisponível: HTTPSConnectionPool(host='www5.tjms.jus.br', port=443): Read timed out. (read timeout=90)"
    ],
    "avisosPlataforma": [
     "##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-action"
    ],
    "origemLinhas": {
-    "  ⚠️ TRE-MS — Justiça Eleitoral: valores zerados em 09/2026 — fora do ranking": [
-     "judiciario"
-    ],
-    "  ⚠️ Governo do Estado: portal do Estado sem token depois de 4 tentativas (ConnectTimeout)": [
+    "[00:42:24]   ⚠️ Portal do TJMS indisponível: HTTPSConnectionPool(host='www5.tjms.jus.br', port=443): Read timed out. (read timeout=90)": [
      "judiciario"
     ]
    },
    "etapas": {
-    "nConcluidas": 17
+    "nConcluidas": 11
+   }
+  },
+  "coletar_fontes_federais": {
+   "estado": "sem_avisos",
+   "motivo": "coleta concluída sem avisos",
+   "conclusao": "success",
+   "inicio": "2026-12-24T04:37:23Z",
+   "fim": "2026-12-24T04:45:16Z",
+   "bases": [
+    "eleicoes",
+    "presidencia",
+    "stf",
+    "votacoes",
+    "producao",
+    "arrecadacao",
+    "camada-basica"
+   ],
+   "leitura": "ok",
+   "erroLeitura": null,
+   "linhasLog": 533,
+   "nAvisos": 0,
+   "nErros": 0,
+   "nFalhas": 0,
+   "avisos": [],
+   "erros": [],
+   "falhas": [],
+   "fonteFora": [],
+   "avisosPlataforma": [
+    "##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-action"
+   ],
+   "origemLinhas": {},
+   "etapas": {
+    "nConcluidas": 22
+   }
+  },
+  "coletar_camaras_ms": {
+   "estado": "com_avisos",
+   "motivo": "7 aviso(s) no log",
+   "conclusao": "success",
+   "inicio": "2026-12-24T04:37:25Z",
+   "fim": "2026-12-24T05:00:40Z",
+   "bases": [
+    "camaras-ms"
+   ],
+   "leitura": "ok",
+   "erroLeitura": null,
+   "linhasLog": 864,
+   "nAvisos": 7,
+   "nErros": 0,
+   "nFalhas": 0,
+   "avisos": [
+    "[00:39:46]   ⚠️ Servidores (12/2026) indisponível para Bonito: 500 Server Error: Internal Server Error for url: http://45.188.183.155:8079/TransparenciaCM/VersaoJson/Pessoal/?Listagem=Servidores&Empresa=15&Ano=2026&ConectarExercicio=2026&MesFinalPeriodo=12",
+    "[00:41:17]   ⚠️ Servidores (12/2026) indisponível para Paranhos: 500 Server Error: Internal Server Error for url: http://45.179.174.190:8079/transparenciacm/VersaoJson/Pessoal/?Listagem=Servidores&Empresa=2&Ano=2026&ConectarExercicio=2026&MesFinalPeriodo=12",
+    "[00:42:19]   ⚠️ Servidores (12/2026) indisponível para Água Clara: 500 Server Error: Internal Server Error for url: http://45.183.236.226:8079/transparenciacm/VersaoJson/Pessoal/?Listagem=Servidores&Empresa=2&Ano=2026&ConectarExercicio=2026&MesFinalPeriodo=12",
+    "[00:42:40]   ⚠️ Servidores (12/2026) indisponível para Aral Moreira: 500 Server Error: Internal Server Error for url: http://177.73.104.13:8079/transparenciacm/VersaoJson/Pessoal/?Listagem=Servidores&Empresa=2&Ano=2026&ConectarExercicio=2026&MesFinalPeriodo=12",
+    "[00:46:48]   ⚠️ Servidores (12/2026) indisponível para Aparecida do Taboado: 500 Server Error: Internal Server Error for url: http://143.0.127.202:8079/transparenciacm/VersaoJson/Pessoal/?Listagem=Servidores&Empresa=10&Ano=2026&ConectarExercicio=2026&MesFinalPeriodo=12",
+    "[00:47:23]   ⚠️ Servidores (12/2026) indisponível para Dois Irmãos do Buriti: 500 Server Error: Internal Server Error for url: http://177.85.177.163:8079/transparenciacm/VersaoJson/Pessoal/?Listagem=Servidores&Empresa=12&Ano=2026&ConectarExercicio=2026&MesFinalPeriodo=12",
+    "[00:47:53]   ⚠️ Servidores (12/2026) indisponível para Nova Alvorada do Sul: 500 Server Error: Internal Server Error for url: http://138.255.112.243:8079/transparenciacm/VersaoJson/Pessoal/?Listagem=Servidores&Empresa=9&Ano=2026&ConectarExercicio=2026&MesFinalPeriodo=12"
+   ],
+   "erros": [],
+   "falhas": [],
+   "fonteFora": [
+    "[00:39:46]   ⚠️ Servidores (12/2026) indisponível para Bonito: 500 Server Error: Internal Server Error for url: http://45.188.183.155:8079/TransparenciaCM/VersaoJson/Pessoal/?Listagem=Servidores&Empresa=15&Ano=2026&ConectarExercicio=2026&MesFinalPeriodo=12",
+    "[00:41:17]   ⚠️ Servidores (12/2026) indisponível para Paranhos: 500 Server Error: Internal Server Error for url: http://45.179.174.190:8079/transparenciacm/VersaoJson/Pessoal/?Listagem=Servidores&Empresa=2&Ano=2026&ConectarExercicio=2026&MesFinalPeriodo=12",
+    "[00:42:19]   ⚠️ Servidores (12/2026) indisponível para Água Clara: 500 Server Error: Internal Server Error for url: http://45.183.236.226:8079/transparenciacm/VersaoJson/Pessoal/?Listagem=Servidores&Empresa=2&Ano=2026&ConectarExercicio=2026&MesFinalPeriodo=12",
+    "[00:42:40]   ⚠️ Servidores (12/2026) indisponível para Aral Moreira: 500 Server Error: Internal Server Error for url: http://177.73.104.13:8079/transparenciacm/VersaoJson/Pessoal/?Listagem=Servidores&Empresa=2&Ano=2026&ConectarExercicio=2026&MesFinalPeriodo=12",
+    "[00:46:48]   ⚠️ Servidores (12/2026) indisponível para Aparecida do Taboado: 500 Server Error: Internal Server Error for url: http://143.0.127.202:8079/transparenciacm/VersaoJson/Pessoal/?Listagem=Servidores&Empresa=10&Ano=2026&ConectarExercicio=2026&MesFinalPeriodo=12",
+    "[00:47:23]   ⚠️ Servidores (12/2026) indisponível para Dois Irmãos do Buriti: 500 Server Error: Internal Server Error for url: http://177.85.177.163:8079/transparenciacm/VersaoJson/Pessoal/?Listagem=Servidores&Empresa=12&Ano=2026&ConectarExercicio=2026&MesFinalPeriodo=12",
+    "[00:47:53]   ⚠️ Servidores (12/2026) indisponível para Nova Alvorada do Sul: 500 Server Error: Internal Server Error for url: http://138.255.112.243:8079/transparenciacm/VersaoJson/Pessoal/?Listagem=Servidores&Empresa=9&Ano=2026&ConectarExercicio=2026&MesFinalPeriodo=12"
+   ],
+   "avisosPlataforma": [
+    "##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-action"
+   ],
+   "origemLinhas": {
+    "[00:39:46]   ⚠️ Servidores (12/2026) indisponível para Bonito: 500 Server Error: Internal Server Error for url: http://45.188.183.155:8079/TransparenciaCM/VersaoJson/Pessoal/?Listagem=Servidores&Empresa=15&Ano=2026&ConectarExercicio=2026&MesFinalPeriodo=12": [
+     "camaras-ms"
+    ],
+    "[00:41:17]   ⚠️ Servidores (12/2026) indisponível para Paranhos: 500 Server Error: Internal Server Error for url: http://45.179.174.190:8079/transparenciacm/VersaoJson/Pessoal/?Listagem=Servidores&Empresa=2&Ano=2026&ConectarExercicio=2026&MesFinalPeriodo=12": [
+     "camaras-ms"
+    ],
+    "[00:42:19]   ⚠️ Servidores (12/2026) indisponível para Água Clara: 500 Server Error: Internal Server Error for url: http://45.183.236.226:8079/transparenciacm/VersaoJson/Pessoal/?Listagem=Servidores&Empresa=2&Ano=2026&ConectarExercicio=2026&MesFinalPeriodo=12": [
+     "camaras-ms"
+    ],
+    "[00:42:40]   ⚠️ Servidores (12/2026) indisponível para Aral Moreira: 500 Server Error: Internal Server Error for url: http://177.73.104.13:8079/transparenciacm/VersaoJson/Pessoal/?Listagem=Servidores&Empresa=2&Ano=2026&ConectarExercicio=2026&MesFinalPeriodo=12": [
+     "camaras-ms"
+    ],
+    "[00:46:48]   ⚠️ Servidores (12/2026) indisponível para Aparecida do Taboado: 500 Server Error: Internal Server Error for url: http://143.0.127.202:8079/transparenciacm/VersaoJson/Pessoal/?Listagem=Servidores&Empresa=10&Ano=2026&ConectarExercicio=2026&MesFinalPeriodo=12": [
+     "camaras-ms"
+    ],
+    "[00:47:23]   ⚠️ Servidores (12/2026) indisponível para Dois Irmãos do Buriti: 500 Server Error: Internal Server Error for url: http://177.85.177.163:8079/transparenciacm/VersaoJson/Pessoal/?Listagem=Servidores&Empresa=12&Ano=2026&ConectarExercicio=2026&MesFinalPeriodo=12": [
+     "camaras-ms"
+    ],
+    "[00:47:53]   ⚠️ Servidores (12/2026) indisponível para Nova Alvorada do Sul: 500 Server Error: Internal Server Error for url: http://138.255.112.243:8079/transparenciacm/VersaoJson/Pessoal/?Listagem=Servidores&Empresa=9&Ano=2026&ConectarExercicio=2026&MesFinalPeriodo=12": [
+     "camaras-ms"
+    ]
+   },
+   "etapas": {
+    "nConcluidas": 12
    }
   },
   "coletar_fontes_auditoria": {
-   "estado": "parcial",
-   "motivo": "uma etapa ou um coletor falhou e o dado anterior foi mantido",
+   "estado": "sem_avisos",
+   "motivo": "coleta concluída sem avisos",
    "conclusao": "success",
-   "inicio": "2026-12-23T22:58:26Z",
-   "fim": "2026-12-23T23:11:48Z",
+   "inicio": "2026-12-24T04:37:24Z",
+   "fim": "2026-12-24T05:03:32Z",
    "bases": [
     "auditoria",
     "supersalarios"
    ],
    "leitura": "ok",
    "erroLeitura": null,
-   "linhasLog": 496,
-   "nAvisos": 1,
-   "nErros": 2,
-   "nFalhas": 1,
-   "avisos": [
-    "⚠️ coletar_aditivos_cg.py falhou — aditivos anteriores mantidos"
-   ],
-   "erros": [
-    "Traceback (most recent call last):",
-    "RuntimeError: /contratos/consulta: 429 Client Error: Too Many Requests for url: https://sig-transparencia.campogrande.ms.gov.br/contratos/consulta"
-   ],
-   "falhas": [
-    "⚠️ coletar_aditivos_cg.py falhou — aditivos anteriores mantidos"
-   ],
+   "linhasLog": 490,
+   "nAvisos": 0,
+   "nErros": 0,
+   "nFalhas": 0,
+   "avisos": [],
+   "erros": [],
+   "falhas": [],
    "fonteFora": [],
    "avisosPlataforma": [
     "##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-action"
    ],
+   "origemLinhas": {},
+   "etapas": {
+    "nConcluidas": 18
+   }
+  },
+  "coletar_contratos_cg": {
+   "estado": "parcial",
+   "motivo": "uma etapa ou um coletor falhou e o dado anterior foi mantido",
+   "conclusao": "success",
+   "inicio": "2026-12-24T04:37:24Z",
+   "fim": "2026-12-24T05:25:56Z",
+   "bases": [
+    "contratos-cg",
+    "shows",
+    "alugueis"
+   ],
+   "leitura": "ok",
+   "erroLeitura": null,
+   "linhasLog": 530,
+   "nAvisos": 2,
+   "nErros": 2,
+   "nFalhas": 1,
+   "avisos": [
+    "⚠️ coletar_doems.py falhou — dados anteriores mantidos",
+    "⚠️ preços: leitura incompleta de 2026-01, 2026-02, 2026-03, 2026-04, 2026-05, 2026-06, 2026-07, 2026-08, 2026-09, 2026-11, 2026-12 (tempo da listagem esgotado nesta coleta) — esses meses ficam com os dados já guardados"
+   ],
+   "erros": [
+    "Traceback (most recent call last):",
+    "TimeoutError: timed out"
+   ],
+   "falhas": [
+    "⚠️ coletar_doems.py falhou — dados anteriores mantidos"
+   ],
+   "fonteFora": [
+    "TimeoutError: timed out"
+   ],
+   "avisosPlataforma": [
+    "##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-action"
+   ],
    "origemLinhas": {
-    "Traceback (most recent call last):": [
-     "auditoria"
-    ],
-    "RuntimeError: /contratos/consulta: 429 Client Error: Too Many Requests for url: https://sig-transparencia.campogrande.ms.gov.br/contratos/consulta": [
-     "auditoria"
-    ],
-    "⚠️ coletar_aditivos_cg.py falhou — aditivos anteriores mantidos": [
-     "auditoria"
+    "⚠️ preços: leitura incompleta de 2026-01, 2026-02, 2026-03, 2026-04, 2026-05, 2026-06, 2026-07, 2026-08, 2026-09, 2026-11, 2026-12 (tempo da listagem esgotado nesta coleta) — esses meses ficam com os dados já guardados": [
+     "alugueis"
     ]
    },
    "etapas": {
-    "nConcluidas": 18
+    "nConcluidas": 17
    }
   },
   "coletar_governo_ms": {
    "estado": "sem_avisos",
    "motivo": "coleta concluída sem avisos",
    "conclusao": "success",
-   "inicio": "2026-12-23T22:58:28Z",
-   "fim": "2026-12-23T23:11:02Z",
+   "inicio": "2026-12-24T04:37:25Z",
+   "fim": "2026-12-24T04:46:53Z",
    "bases": [
     "governo-ms",
     "obras"
    ],
    "leitura": "ok",
    "erroLeitura": null,
-   "linhasLog": 392,
+   "linhasLog": 394,
    "nAvisos": 0,
    "nErros": 0,
    "nFalhas": 0,
@@ -432,23 +347,18 @@
     "nConcluidas": 12
    }
   },
-  "coletar_dados": {
+  "coletar_tre_ms": {
    "estado": "sem_avisos",
    "motivo": "coleta concluída sem avisos",
    "conclusao": "success",
-   "inicio": "2026-12-23T22:58:26Z",
-   "fim": "2026-12-23T23:19:16Z",
+   "inicio": "2026-12-24T04:37:24Z",
+   "fim": "2026-12-24T04:39:11Z",
    "bases": [
-    "deputados",
-    "deputados-estaduais",
-    "senadores",
-    "prefeitura",
-    "camaras-ms",
-    "senado-brasil"
+    "judiciario"
    ],
    "leitura": "ok",
    "erroLeitura": null,
-   "linhasLog": 453,
+   "linhasLog": 334,
    "nAvisos": 0,
    "nErros": 0,
    "nFalhas": 0,
@@ -461,18 +371,80 @@
    ],
    "origemLinhas": {},
    "etapas": {
-    "nConcluidas": 14
+    "nConcluidas": 11
+   }
+  },
+  "coletar_emendas_alems": {
+   "estado": "com_avisos",
+   "motivo": "1 aviso(s) no log",
+   "conclusao": "success",
+   "inicio": "2026-12-24T04:37:24Z",
+   "fim": "2026-12-24T04:43:03Z",
+   "bases": [
+    "emendas"
+   ],
+   "leitura": "ok",
+   "erroLeitura": null,
+   "linhasLog": 442,
+   "nAvisos": 1,
+   "nErros": 0,
+   "nFalhas": 0,
+   "avisos": [
+    "  ⚠️ TRE-MS — Justiça Eleitoral: valores zerados em 09/2026 — fora do ranking"
+   ],
+   "erros": [],
+   "falhas": [],
+   "fonteFora": [],
+   "avisosPlataforma": [
+    "##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-action"
+   ],
+   "origemLinhas": {
+    "  ⚠️ TRE-MS — Justiça Eleitoral: valores zerados em 09/2026 — fora do ranking": [
+     "judiciario"
+    ]
+   },
+   "etapas": {
+    "nConcluidas": 17
+   }
+  },
+  "coletar_trt24": {
+   "estado": "sem_avisos",
+   "motivo": "coleta concluída sem avisos",
+   "conclusao": "success",
+   "inicio": "2026-12-24T04:37:24Z",
+   "fim": "2026-12-24T04:39:13Z",
+   "bases": [
+    "judiciario"
+   ],
+   "leitura": "ok",
+   "erroLeitura": null,
+   "linhasLog": 337,
+   "nAvisos": 0,
+   "nErros": 0,
+   "nFalhas": 0,
+   "avisos": [],
+   "erros": [],
+   "falhas": [],
+   "fonteFora": [],
+   "avisosPlataforma": [
+    "##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-action"
+   ],
+   "origemLinhas": {},
+   "etapas": {
+    "nConcluidas": 11
    }
   }
  },
  "bases": {
-  "judiciario": "com_avisos",
-  "supersalarios": "com_erros",
+  "camara": "sem_publicacao_nova",
+  "prefeituras-ms": "com_avisos",
+  "deputados-estaduais": "sem_avisos",
+  "senadores": "sem_avisos",
+  "prefeitura": "sem_avisos",
   "camaras-ms": "com_avisos",
-  "prefeituras-ms": "fonte_indisponivel",
-  "contratos-cg": "fonte_indisponivel",
-  "shows": "fonte_indisponivel",
-  "alugueis": "fonte_indisponivel",
+  "senado-brasil": "sem_avisos",
+  "judiciario": "com_avisos",
+  "supersalarios": "sem_avisos",
   "eleicoes": "sem_avisos",
   "presidencia": "sem_avisos",
   "stf": "sem_avisos",
@@ -480,28 +452,26 @@
   "producao": "sem_avisos",
   "arrecadacao": "sem_avisos",
   "camada-basica": "sem_avisos",
-  "camara": "sem_publicacao_nova",
-  "emendas": "com_avisos",
-  "auditoria": "parcial",
+  "auditoria": "sem_avisos",
+  "contratos-cg": "fonte_indisponivel",
+  "shows": "fonte_indisponivel",
+  "alugueis": "fonte_indisponivel",
   "governo-ms": "sem_avisos",
   "obras": "sem_avisos",
-  "deputados-estaduais": "sem_avisos",
-  "senadores": "sem_avisos",
-  "prefeitura": "sem_avisos",
-  "senado-brasil": "sem_avisos",
+  "emendas": "com_avisos",
   "deputados": "com_avisos"
  },
- "inicio": "2026-12-23T22:58:17Z",
- "fim": "2026-12-23T23:53:18Z",
+ "inicio": "2026-12-24T04:37:14Z",
+ "fim": "2026-12-24T05:25:56Z",
  "leitura": "ok",
  "registros": {
   "camara": 2433,
   "deputados-estaduais": 6602,
-  "deputados": 2875,
+  "deputados": 2898,
   "senadores": 550,
-  "prefeitura": 17193,
+  "prefeitura": 17326,
   "contratos-cg": 409,
-  "governo-ms": 25195,
+  "governo-ms": 25161,
   "emendas": 1330,
   "supersalarios": 92919,
   "arrecadacao": 22,
@@ -511,9 +481,9 @@
   "votacoes": 174,
   "obras": 242,
   "publicidade": 25,
-  "entidades": 984,
-  "camaras-ms": 38112,
-  "prefeituras-ms": 275817,
+  "entidades": 985,
+  "camaras-ms": 38209,
+  "prefeituras-ms": 276463,
   "camada-basica": 79,
   "judiciario": 227,
   "presidencia": null,
@@ -522,9 +492,9 @@
   "emendas-vereadores-cg": 320,
   "emendas-vereadores-interior": 1891,
   "diogrande": 236,
-  "assomasul": 1401,
+  "assomasul": 1528,
   "doems": 495,
-  "auditoria": 381
+  "auditoria": 382
  },
  "arquivosAtualizados": [
   "dados/advocacia_consultoria_interior.json",
@@ -647,26 +617,22 @@
   "dados/ceaps_senado/TO.json",
   "dados/cnpj_cache.json",
   "dados/conexoes_fornecedores.json",
-  "dados/csv/alertas_contratos.csv",
   "dados/csv/alertas_interior.csv",
   "dados/csv/auditoria_sinais.csv",
   "dados/csv/camaras_interior.csv",
   "dados/csv/conexoes_fornecedores.csv",
-  "dados/csv/governo_ms_contratos.csv",
+  "dados/csv/governo_ms_credores.csv",
   "dados/csv/governo_ms_diarias.csv",
-  "dados/csv/governo_ms_obras.csv",
+  "dados/csv/governo_ms_orgaos.csv",
   "dados/csv/prefeitura_despesas.csv",
-  "dados/csv/prefeitura_licitacoes.csv",
   "dados/csv/prefeituras_interior_empenhos.csv",
-  "dados/csv/senadores_brasil.csv",
-  "dados/csv/senadores_ms.csv",
-  "dados/csv/senadores_ms_notas.csv",
   "dados/deputados_estaduais_ms.json",
   "dados/diarias_comparacao.json",
   "dados/diario_alems.json",
   "dados/diogrande.json",
   "dados/emendas_ms.json",
   "dados/emendas_municipios.json",
+  "dados/emendas_ponta.json",
   "dados/empresas_index.json",
   "dados/entidades.json",
   "dados/evolucao_mensal.json",
@@ -756,7 +722,6 @@
   "dados/mandatos.json",
   "dados/monitoramento.json",
   "dados/monitoramento_historico.json",
-  "dados/notas_vistas.json",
   "dados/obras.json",
   "dados/painel/alems_servidores.json",
   "dados/painel/auditoria.json",
@@ -768,14 +733,18 @@
   "dados/painel/governo_ms_licitacoes.json",
   "dados/painel/prefeitura.json",
   "dados/painel/prefeitura_contratos.json",
+  "dados/painel/supersalarios.json",
   "dados/painel/votacoes.json",
   "dados/pca_ms.json",
   "dados/pca_ms_cache.json",
   "dados/precos.json",
   "dados/precos_cache.json",
   "dados/prefeitura.json",
+  "dados/prefeitura_aditivos.json",
+  "dados/prefeitura_cg_funcionarios.json",
   "dados/prefeitura_contratos.json",
   "dados/prefeitura_pagos_cache.json",
+  "dados/prefeitura_primeiro_escalao.json",
   "dados/prefeituras/agua-clara.json",
   "dados/prefeituras/alcinopolis.json",
   "dados/prefeituras/amambai.json",
@@ -807,7 +776,6 @@
   "dados/prefeituras/dourados.json",
   "dados/prefeituras/eldorado.json",
   "dados/prefeituras/fatima-do-sul.json",
-  "dados/prefeituras/figueirao.json",
   "dados/prefeituras/gloria-de-dourados.json",
   "dados/prefeituras/guia-lopes-da-laguna.json",
   "dados/prefeituras/iguatemi.json",
@@ -825,7 +793,6 @@
   "dados/prefeituras/maracaju.json",
   "dados/prefeituras/miranda.json",
   "dados/prefeituras/mundo-novo.json",
-  "dados/prefeituras/navirai.json",
   "dados/prefeituras/nioaque.json",
   "dados/prefeituras/nova-alvorada-do-sul.json",
   "dados/prefeituras/nova-andradina.json",
@@ -838,7 +805,6 @@
   "dados/prefeituras/porto-murtinho.json",
   "dados/prefeituras/ribas-do-rio-pardo.json",
   "dados/prefeituras/rio-brilhante.json",
-  "dados/prefeituras/rio-negro.json",
   "dados/prefeituras/rio-verde-de-mato-grosso.json",
   "dados/prefeituras/rochedo.json",
   "dados/prefeituras/santa-rita-do-pardo.json",
@@ -847,13 +813,13 @@
   "dados/prefeituras/sete-quedas.json",
   "dados/prefeituras/sidrolandia.json",
   "dados/prefeituras/sonora.json",
+  "dados/prefeituras/tacuru.json",
   "dados/prefeituras/taquarussu.json",
   "dados/prefeituras/terenos.json",
   "dados/prefeituras/tres-lagoas.json",
   "dados/prefeituras/vicentina.json",
   "dados/prefeituras_status.json",
   "dados/presidencia.json",
-  "dados/producao_cache.json",
   "dados/producao_legislativa.json",
   "dados/publicidade.json",
   "dados/ranking_cidades.json",
@@ -870,6 +836,7 @@
   "dados/status.json",
   "dados/status_fontes.json",
   "dados/stf.json",
+  "dados/supersalarios.json",
   "dados/termometro.json",
   "dados/tjms_magistrados.json",
   "dados/todas_notas_cota_ms.json",
@@ -887,9 +854,9 @@
    "erros": 0
   },
   "variacoes": {
-   "ok": 93,
-   "avisos": 5,
-   "erros": 1
+   "ok": 94,
+   "avisos": 4,
+   "erros": 0
   },
   "cpf": {
    "ok": 1,
@@ -898,8 +865,8 @@
   }
  },
  "publicacao": {
-  "em": "2026-12-23T19:59:56",
-  "runId": "51458545321",
+  "em": "2026-12-24T01:33:23",
+  "runId": "51510579837",
   "testes": {
    "json": {
     "codigo": 0,
@@ -918,49 +885,12 @@
     "erros": 0
    },
    "variacoes": {
-    "codigo": 1,
-    "erros": 1
+    "codigo": 0,
+    "erros": 0
    }
   },
-  "resultado": "publicado_parcial",
-  "motivos": [
-   {
-    "teste": "variacoes",
-    "base": "supersalarios",
-    "texto": "supersalarios: registros caíram de 92919 para 1383 (-99%) entre 2026-12-23T18:39 e 2026-12-23T18:58"
-   },
-   {
-    "teste": "variacoes",
-    "base": "supersalarios",
-    "texto": "supersalarios: total acumulado caiu de 57,851,833.11 para 34,676,749.77 (-40.1%) — no mesmo ano o acumulado não deveria cair"
-   }
-  ],
-  "basesAfetadas": [
-   "supersalarios"
-  ],
-  "basesMantidas": {
-   "supersalarios": {
-    "dadosDe": "22/12",
-    "arquivos": [
-     "dados/supersalarios.json"
-    ],
-    "motivos": [
-     {
-      "teste": "variacoes",
-      "base": "supersalarios",
-      "texto": "supersalarios: registros caíram de 92919 para 1383 (-99%) entre 2026-12-23T18:39 e 2026-12-23T18:58"
-     },
-     {
-      "teste": "variacoes",
-      "base": "supersalarios",
-      "texto": "supersalarios: total acumulado caiu de 57,851,833.11 para 34,676,749.77 (-40.1%) — no mesmo ano o acumulado não deveria cair"
-     }
-    ],
-    "texto": "dados de 22/12: a coleta de hoje não passou no teste de integridade"
-   }
-  },
-  "versaoMantida": "d5960f73507d7ebe16ebdf463e59cd2791e63ca5",
-  "evidencias": "artefato coleta-bloqueada-51458545321 (cifrado, 1 dia)"
+  "resultado": "publicado",
+  "motivos": []
  },
  "basesDeOutraExecucao": {
   "deputados": "51470897034"

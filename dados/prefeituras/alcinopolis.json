@@ -1,19 +1,19 @@
 {
   "cidade": "Alcinópolis",
   "ibge": "5000252",
-  "ultimaAtualizacao": "2026-12-23T18:58:57",
+  "ultimaAtualizacao": "2026-12-24T00:37:43",
   "sistema": "Fiorilli SCPI",
-  "fonte": "Portal de transparência da prefeitura (Fiorilli, pmalcinopolis.rcmsuporte.com.br:8079) — Dados Abertos (VersaoJson) — 2026-12-23",
+  "fonte": "Portal de transparência da prefeitura (Fiorilli, pmalcinopolis.rcmsuporte.com.br:8079) — Dados Abertos (VersaoJson) — 2026-12-24",
   "portalOficial": "http://www.alcinopolis.ms.gov.br/",
   "codigoEntidade": "1",
   "entidadeNosRegistros": [
     "PREFEITURA MUNICIPAL DE ALCINOPOLIS"
   ],
   "despesas": {
-    "totalEmpenhado": 52910120.82,
-    "totalLiquidado": 42581091.33,
+    "totalEmpenhado": 52908987.29,
+    "totalLiquidado": 42608846.27,
     "totalPago": 41684086.12,
-    "empenhos": 2444,
+    "empenhos": 2450,
     "empenhadoPorNaturezaMes": {
       "319004": {
         "02": 49500.0,
@@ -44,7 +44,7 @@
         "09": 248323.39,
         "10": 516734.44,
         "11": 80274.4,
-        "12": -28078.98
+        "12": -28252.51
       },
       "319016": {
         "01": 14199.02,
@@ -166,7 +166,7 @@
         "09": 101421.22,
         "10": 602387.56,
         "11": 814294.05,
-        "12": 991404.37
+        "12": 991044.37
       },
       "339040": {
         "01": 32824.84,
@@ -197,7 +197,8 @@
         "08": 3600.0,
         "09": 6600.0,
         "10": 2850.0,
-        "11": 10650.0
+        "11": 10650.0,
+        "12": -600.0
       },
       "339047": {
         "01": 300000.0,
@@ -281,6 +282,72 @@
       }
     },
     "lista": [
+      {
+        "data": "2026-12-23",
+        "empenho": "2231",
+        "natureza": "319013",
+        "fornecedor": "INSS - INSTITUTO NACIONAL DA SEGURIDADE SOCIAL",
+        "documento": "29.979.036/0001-40",
+        "empenhado": 27754.94,
+        "liquidado": 27754.94,
+        "pago": 0.0,
+        "descricao": "VALOR QUE SE EMPENHA REF. A INSS EMPREGADOR"
+      },
+      {
+        "data": "2026-12-23",
+        "empenho": "1957",
+        "natureza": "319013",
+        "fornecedor": "INSS - INSTITUTO NACIONAL DA SEGURIDADE SOCIAL",
+        "documento": "29.979.036/0001-40",
+        "empenhado": -25972.31,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "VALOR QUE SE EMPENHA REF. A ESTIMATIVA INSS - PARTE EMPREGADOR"
+      },
+      {
+        "data": "2026-12-23",
+        "empenho": "1635",
+        "natureza": "339046",
+        "fornecedor": "MUNICIPIO DE ALCINÓPOLIS - MS",
+        "documento": "37.226.651/0001-04",
+        "empenhado": -600.0,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "VALOR QUE SE EMPENHA REF. A ESTIMATIVA AUXILIO ALIMENTAÇÃO"
+      },
+      {
+        "data": "2026-12-23",
+        "empenho": "1516",
+        "natureza": "319013",
+        "fornecedor": "INSS - INSTITUTO NACIONAL DA SEGURIDADE SOCIAL",
+        "documento": "29.979.036/0001-40",
+        "empenhado": -0.02,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "VALOR QUE SE EMPENHA REF. A INSS - PARTE EMPREGADOR"
+      },
+      {
+        "data": "2026-12-23",
+        "empenho": "1266",
+        "natureza": "339039",
+        "fornecedor": "CAIXA DE ASSIST. DOS SERV. DO EST. DE MS",
+        "documento": "04.311.093/0001-26",
+        "empenhado": -360.0,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "VALOR QUE SE EMPENHA REF. A ESTIMATIVA CASSEMS REEMBOLSO."
+      },
+      {
+        "data": "2026-12-23",
+        "empenho": "1139",
+        "natureza": "319013",
+        "fornecedor": "INSS - INSTITUTO NACIONAL DA SEGURIDADE SOCIAL",
+        "documento": "29.979.036/0001-40",
+        "empenhado": -1956.14,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "VALOR QUE SE EMPENHA REF. A INSS - PARTE EMPREGADOR"
+      },
       {
         "data": "2026-12-22",
         "empenho": "2226",
@@ -29918,7 +29985,7 @@
   "outrasEntidadesExecutivo": {
     "2": {
       "nome": "FUNDO MUN DE SAÚDE DE ALCINÓPOLIS-MS",
-      "empenhos": 1803,
+      "empenhos": 1847,
       "empenhadoPorNaturezaMes": {
         "319011": {
           "01": 4681700.0,
@@ -29930,7 +29997,7 @@
           "09": 470518.71,
           "10": 1829701.61,
           "11": 123045.53,
-          "12": -156127.59
+          "12": 608566.16
         },
         "319013": {
           "01": 718300.0,
@@ -29942,10 +30009,11 @@
           "09": 95768.83,
           "10": 53309.51,
           "11": 179232.11,
-          "12": 52866.19
+          "12": 130878.52
         },
         "319016": {
-          "03": 7500.0
+          "03": 7500.0,
+          "12": -4277.72
         },
         "339014": {
           "01": 112500.0,
@@ -30011,7 +30079,7 @@
           "09": 387064.08,
           "10": 536165.44,
           "11": 312827.74,
-          "12": 386650.25
+          "12": 386230.25
         },
         "339040": {
           "01": 5004.44,
@@ -30032,7 +30100,7 @@
           "09": 950.0,
           "10": 7650.0,
           "11": 1000.0,
-          "12": -50.0
+          "12": 123150.0
         },
         "339048": {
           "01": 39343.1,
@@ -30095,7 +30163,7 @@
     },
     "3": {
       "nome": "FUNDO MUN DE ASSISTÊNCIA SOCIAL",
-      "empenhos": 1061,
+      "empenhos": 1082,
       "empenhadoPorNaturezaMes": {
         "319011": {
           "01": 951421.31,
@@ -30104,7 +30172,7 @@
           "07": 536185.4,
           "09": 66666.04,
           "11": 8221.06,
-          "12": 65537.18
+          "12": 211857.64
         },
         "319013": {
           "01": 138850.0,
@@ -30113,13 +30181,14 @@
           "07": 25000.0,
           "08": -28862.91,
           "10": 70440.55,
-          "12": -710.31
+          "12": 4266.4
         },
         "319016": {
           "02": 922.82,
           "03": 2000.0,
           "04": 1854.17,
-          "05": 1360.43
+          "05": 1360.43,
+          "12": 860.47
         },
         "335043": {
           "01": 648000.0
@@ -30190,7 +30259,7 @@
           "09": 53289.28,
           "10": 32308.55,
           "11": 41879.5,
-          "12": 14720.1
+          "12": 14670.1
         },
         "339040": {
           "02": 4508.64,
@@ -30209,7 +30278,8 @@
           "01": 18400.0,
           "06": 150.0,
           "07": 7700.0,
-          "10": 9700.0
+          "10": 9700.0,
+          "12": 27300.0
         },
         "339048": {
           "01": 1193.12,
@@ -30294,7 +30364,7 @@
     },
     "6": {
       "nome": "FUNDO MUN DE CULTURA",
-      "empenhos": 160,
+      "empenhos": 163,
       "empenhadoPorNaturezaMes": {
         "319011": {
           "02": 93650.0,
@@ -30302,13 +30372,13 @@
           "07": 37407.27,
           "08": -183.1,
           "10": 59273.33,
-          "12": -19091.48
+          "12": 13226.26
         },
         "319013": {
           "02": 19500.0,
           "08": 807.74,
           "09": 11500.0,
-          "12": -271.49
+          "12": 1448.61
         },
         "335043": {
           "03": 1500000.0,
@@ -30363,7 +30433,7 @@
           "02": 1800.0,
           "08": 300.0,
           "09": 1100.0,
-          "12": -200.0
+          "12": 3100.0
         },
         "339048": {
           "01": 8000.0,
@@ -30384,16 +30454,16 @@
     },
     "8": {
       "nome": "FUNDO MUN DIREITOS CRIANÇA ADOLESCENTE",
-      "empenhos": 20,
+      "empenhos": 24,
       "empenhadoPorNaturezaMes": {
         "319011": {
           "01": 45000.0,
           "06": 1709.68,
-          "12": 1882.37
+          "12": 269.98
         },
         "319013": {
           "01": 7200.0,
-          "12": 648.11
+          "12": 961.42
         },
         "339030": {
           "03": 200.0,
@@ -30406,12 +30476,15 @@
           "01": 14720.0,
           "06": 10300.0,
           "11": 39.81
+        },
+        "339046": {
+          "12": 1000.0
         }
       }
     },
     "9": {
       "nome": "FUNDO MUN M.D.ED.V.P.ED-FUNDEB",
-      "empenhos": 34,
+      "empenhos": 42,
       "empenhadoPorNaturezaMes": {
         "319011": {
           "01": 3000000.0,
@@ -30422,12 +30495,12 @@
           "09": 250000.0,
           "10": 395127.33,
           "11": 63230.3,
-          "12": 5064.92
+          "12": 647279.86
         },
         "319013": {
           "01": 700000.0,
           "09": 232842.21,
-          "12": 6923.11
+          "12": 64420.9
         },
         "319016": {
           "10": 1225.77
@@ -30437,7 +30510,8 @@
           "12": 1046.0
         },
         "339046": {
-          "02": 1000.0
+          "02": 1000.0,
+          "12": 39000.0
         }
       }
     },
@@ -30453,19 +30527,19 @@
     },
     "11": {
       "nome": "FUNDO MUNICIPAL DE DIREITOS DA PESSOA IDOSA DE ALC",
-      "empenhos": 91,
+      "empenhos": 95,
       "empenhadoPorNaturezaMes": {
         "319011": {
           "03": 160000.0,
           "06": 12966.12,
           "08": 123490.34,
-          "12": -11969.71
+          "12": 26471.27
         },
         "319013": {
           "01": 28500.0,
           "07": 28800.0,
           "08": -3489.24,
-          "12": 671.13
+          "12": 6771.9
         },
         "339014": {
           "05": 4125.0,
@@ -30491,7 +30565,7 @@
           "07": 700.0,
           "08": 11869.66,
           "09": 2000.0,
-          "12": 16493.34
+          "12": 16733.34
         },
         "339040": {
           "01": 714.92,
@@ -30506,7 +30580,7 @@
         "339046": {
           "03": 3600.0,
           "09": 3600.0,
-          "12": -1800.0
+          "12": 4800.0
         },
         "339092": {
           "07": 502.65

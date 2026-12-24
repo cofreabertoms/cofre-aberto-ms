@@ -1,19 +1,19 @@
 {
   "cidade": "Paranhos",
   "ibge": "5006358",
-  "ultimaAtualizacao": "2026-12-23T19:08:09",
+  "ultimaAtualizacao": "2026-12-24T00:46:00",
   "sistema": "Fiorilli SCPI",
-  "fonte": "Portal de transparência da prefeitura (Fiorilli, 45.179.174.190:8079) — Dados Abertos (VersaoJson) — 2026-12-23",
+  "fonte": "Portal de transparência da prefeitura (Fiorilli, 45.179.174.190:8079) — Dados Abertos (VersaoJson) — 2026-12-24",
   "portalOficial": "http://www.paranhos.ms.gov.br/",
   "codigoEntidade": "1",
   "entidadeNosRegistros": [
     "PREFEITURA MUNICIPAL DE PARANHOS"
   ],
   "despesas": {
-    "totalEmpenhado": 31936870.26,
-    "totalLiquidado": 28705873.39,
-    "totalPago": 27038815.37,
-    "empenhos": 2582,
+    "totalEmpenhado": 34032628.65,
+    "totalLiquidado": 29221106.78,
+    "totalPago": 27118003.31,
+    "empenhos": 2628,
     "empenhadoPorNaturezaMes": {
       "319004": {
         "01": 3661.02,
@@ -39,7 +39,7 @@
         "09": 501748.41,
         "10": 607647.57,
         "11": 644499.33,
-        "12": 400045.07
+        "12": 764061.23
       },
       "319013": {
         "01": 104639.83,
@@ -53,7 +53,7 @@
         "09": 59360.25,
         "10": 61828.92,
         "11": 61127.37,
-        "12": 61971.16
+        "12": 99652.64
       },
       "319094": {
         "01": 25452.28,
@@ -67,7 +67,7 @@
         "09": 12075.5,
         "10": 44980.54,
         "11": 11734.14,
-        "12": 59730.45
+        "12": 74944.16
       },
       "319113": {
         "01": 45931.56,
@@ -81,7 +81,7 @@
         "09": 46578.73,
         "10": 48612.92,
         "11": 48292.88,
-        "12": 63684.68
+        "12": 77063.42
       },
       "335043": {
         "01": 441131.52,
@@ -129,7 +129,7 @@
         "09": 866175.18,
         "10": 747188.05,
         "11": 1001508.69,
-        "12": 871978.34
+        "12": 879422.64
       },
       "339032": {
         "07": 990.88,
@@ -161,7 +161,7 @@
         "09": 185325.3,
         "10": 84437.28,
         "11": 527815.49,
-        "12": 172821.18
+        "12": 208820.18
       },
       "339040": {
         "01": 82587.6,
@@ -175,7 +175,8 @@
         "08": 74000.0,
         "09": 76000.0,
         "10": 77750.0,
-        "11": 76250.0
+        "11": 76250.0,
+        "12": 45500.0
       },
       "339047": {
         "01": 417342.33,
@@ -210,7 +211,7 @@
         "05": 87316.83,
         "06": 65552.25,
         "09": 58366.99,
-        "12": 713500.0
+        "12": 1501500.0
       },
       "449052": {
         "02": 28045.0,
@@ -222,13 +223,519 @@
         "09": 163218.73,
         "10": 9285.0,
         "11": 24600.0,
-        "12": 1198064.0
+        "12": 1986589.0
       },
       "469071": {
         "01": 390000.0
       }
     },
     "lista": [
+      {
+        "data": "2026-12-23",
+        "empenho": "2597",
+        "natureza": "319013",
+        "fornecedor": "INSS PATRONAL",
+        "documento": "***.***.***-**",
+        "empenhado": 6326.64,
+        "liquidado": 6326.64,
+        "pago": 0.0,
+        "descricao": "VALOR QUE SE EMPENHA REFERENTE OBRIGAÇÃO PATRONAL INSS FOLHA DE PAGAMENTO PMP/SEMGOV AGENTE POLITICO DEZEMBRO 2026."
+      },
+      {
+        "data": "2026-12-23",
+        "empenho": "2596",
+        "natureza": "319011",
+        "fornecedor": "SALARIOS GOVERNO NOMEAÇÃO.",
+        "documento": "01.998.335/0001-03",
+        "empenhado": 36360.0,
+        "liquidado": 36360.0,
+        "pago": 9614.24,
+        "descricao": "VALOR QUE SE EMPENHA REFERENTE FOLHA DE PAGAMENTO PMP/SEMGOV AGENTE POLITICO DEZEMBRO 2026."
+      },
+      {
+        "data": "2026-12-23",
+        "empenho": "2595",
+        "natureza": "319013",
+        "fornecedor": "INSS PATRONAL",
+        "documento": "***.***.***-**",
+        "empenhado": 972.56,
+        "liquidado": 972.56,
+        "pago": 0.0,
+        "descricao": "VALOR QUE SE EMPENHA REFERENTE OBRIGAÇÃO PATRONAL INSS FOLHA DE PAGAMENTO PMP/SEMGOV CONTRATADO DEZEMBRO 2026."
+      },
+      {
+        "data": "2026-12-23",
+        "empenho": "2594",
+        "natureza": "319011",
+        "fornecedor": "SALARIOS GOVERNO CONTRATADO",
+        "documento": "01.998.335/0001-03",
+        "empenhado": 6417.27,
+        "liquidado": 6417.27,
+        "pago": 466.7,
+        "descricao": "VALOR QUE SE EMPENHA REFERENTE FOLHA DE PAGAMENTO PMP/SEMGOV CONTRATADO DEZEMBRO 2026."
+      },
+      {
+        "data": "2026-12-23",
+        "empenho": "2593",
+        "natureza": "319013",
+        "fornecedor": "INSS PATRONAL",
+        "documento": "***.***.***-**",
+        "empenhado": 2705.48,
+        "liquidado": 2705.48,
+        "pago": 0.0,
+        "descricao": "VALOR QUE SE EMPENHA REFERENTE OBRIGAÇÃO PATRONAL INSS FOLHA DE PAGAMENTO PMP/SEMGOV COMISSIONADO DEZEMBRO 2026."
+      },
+      {
+        "data": "2026-12-23",
+        "empenho": "2592",
+        "natureza": "319011",
+        "fornecedor": "SALARIOS GOVERNO CONTRATADO",
+        "documento": "01.998.335/0001-03",
+        "empenhado": 15548.8,
+        "liquidado": 15548.8,
+        "pago": 3711.8,
+        "descricao": "VALOR QUE SE EMPENHA REFERENTE FOLHA DE PAGAMENTO PMP/SEMGOV COMISSIONADO DEZEMBRO 2026."
+      },
+      {
+        "data": "2026-12-23",
+        "empenho": "2591",
+        "natureza": "319011",
+        "fornecedor": "SALARIOS GOVERNO NOMEAÇÃO.",
+        "documento": "01.998.335/0001-03",
+        "empenhado": 15089.82,
+        "liquidado": 15089.82,
+        "pago": 7965.04,
+        "descricao": "VALOR QUE SE EMPENHA REFERENTE FOLHA DE PAGAMENTO PMP/SEMGOV CONCURSADO DEZEMBRO 2026."
+      },
+      {
+        "data": "2026-12-23",
+        "empenho": "2590",
+        "natureza": "319113",
+        "fornecedor": "PREVIPAR PATRONAL",
+        "documento": "05.035.137/0001-03",
+        "empenhado": 2278.38,
+        "liquidado": 2278.38,
+        "pago": 0.0,
+        "descricao": "VALOR QUE SE EMPENHA REFERENTE OBRIGAÇÃO PATRONAL PREVIPAR FOLHA DE PAGAMENTO PMP/SEMPLAN CONCURSADO DEZEMBRO 2026."
+      },
+      {
+        "data": "2026-12-23",
+        "empenho": "2589",
+        "natureza": "319011",
+        "fornecedor": "SALARIOS FINANÇAS CONCURSADO",
+        "documento": "01.998.335/0001-03",
+        "empenhado": 16028.25,
+        "liquidado": 16028.25,
+        "pago": 3338.06,
+        "descricao": "VALOR QUE SE EMPENHA REFERENTE FOLHA DE PAGAMENTO PMP/SEMPLAN CONCURSADO DEZEMBRO 2026."
+      },
+      {
+        "data": "2026-12-23",
+        "empenho": "2588",
+        "natureza": "319013",
+        "fornecedor": "INSS PATRONAL",
+        "documento": "***.***.***-**",
+        "empenhado": 4173.82,
+        "liquidado": 4173.82,
+        "pago": 0.0,
+        "descricao": "VALOR QUE SE EMPENHA REFERENTE OBRIGAÇÃO PATRONAL INSS FOLHA DE PAGAMENTO PMP/SEMDECOS CONTRATADO DEZEMBRO 2026."
+      },
+      {
+        "data": "2026-12-23",
+        "empenho": "2587",
+        "natureza": "319011",
+        "fornecedor": "SALARIOS AGRICULTURA CONTRATADO",
+        "documento": "01.998.335/0001-03",
+        "empenhado": 23987.43,
+        "liquidado": 23987.43,
+        "pago": 2336.48,
+        "descricao": "VALOR QUE SE EMPENHA REFERENTE FOLHA DE PAGAMENTO PMP/SEMDECOS CONTRATADO DEZEMBRO 2026."
+      },
+      {
+        "data": "2026-12-23",
+        "empenho": "2586",
+        "natureza": "319013",
+        "fornecedor": "INSS PATRONAL",
+        "documento": "***.***.***-**",
+        "empenhado": 3184.84,
+        "liquidado": 3184.84,
+        "pago": 0.0,
+        "descricao": "VALOR QUE SE EMPENHA REFERENTE OBRIGAÇÃO PATRONAL INSS FOLHA DE PAGAMENTO PMP/SEMDECOS COMISSIONADO DEZEMBRO 2026."
+      },
+      {
+        "data": "2026-12-23",
+        "empenho": "2585",
+        "natureza": "319011",
+        "fornecedor": "SALARIOS AGRICULTURA CONTRATADO",
+        "documento": "01.998.335/0001-03",
+        "empenhado": 23879.43,
+        "liquidado": 23879.43,
+        "pago": 3413.35,
+        "descricao": "VALOR QUE SE EMPENHA REFERENTE FOLHA DE PAGAMENTO PMP/SEMDECOS COMISSIONADO DEZEMBRO 2026."
+      },
+      {
+        "data": "2026-12-23",
+        "empenho": "2584",
+        "natureza": "319113",
+        "fornecedor": "PREVIPAR PATRONAL",
+        "documento": "05.035.137/0001-03",
+        "empenhado": 1296.99,
+        "liquidado": 1296.99,
+        "pago": 0.0,
+        "descricao": "VALOR QUE SE EMPENHA REFERENTE OBRIGAÇÃO PATRONAL PREVIPAR FOLHA DE PAGAMENTO PMP/SEMDECOS CONCURSADO DEZEMBRO 2026."
+      },
+      {
+        "data": "2026-12-23",
+        "empenho": "2583",
+        "natureza": "319011",
+        "fornecedor": "SALARIOS AGRICULTURA CONCURSADO",
+        "documento": "01.998.335/0001-03",
+        "empenhado": 10084.6,
+        "liquidado": 10084.6,
+        "pago": 3164.18,
+        "descricao": "VALOR QUE SE EMPENHA REFERENTE FOLHA DE PAGAMENTO PMP/SEMDECOS CONCURSADO DEZEMBRO 2026."
+      },
+      {
+        "data": "2026-12-23",
+        "empenho": "2582",
+        "natureza": "319113",
+        "fornecedor": "PREVIPAR PATRONAL",
+        "documento": "05.035.137/0001-03",
+        "empenhado": 784.92,
+        "liquidado": 784.92,
+        "pago": 0.0,
+        "descricao": "VALOR QUE SE EMPENHA REFERENTE OBRIGAÇÃO PATRONAL INSS FOLHA DE PAGAMENTO PMP/SEMDECOS EFETIVO EM COMISSÃO DEZEMBRO 2026."
+      },
+      {
+        "data": "2026-12-23",
+        "empenho": "2581",
+        "natureza": "319011",
+        "fornecedor": "SALARIOS AGRICULTURA CONCURSADO",
+        "documento": "01.998.335/0001-03",
+        "empenhado": 9429.29,
+        "liquidado": 9429.29,
+        "pago": 1875.69,
+        "descricao": "VALOR QUE SE EMPENHA REFERENTE FOLHA DE PAGAMENTO PMP/SEMDECOS EFETIVO EM COMISSÃO DEZEMBRO 2026."
+      },
+      {
+        "data": "2026-12-23",
+        "empenho": "2580",
+        "natureza": "319113",
+        "fornecedor": "PREVIPAR PATRONAL",
+        "documento": "05.035.137/0001-03",
+        "empenhado": 443.61,
+        "liquidado": 443.61,
+        "pago": 0.0,
+        "descricao": "VALOR QUE SE EMPENHA REFERENTE OBRIGAÇÃO PATRONAL PREVIPAR FOLHA DE PAGAMENTO PMP/CONSELHEIRO TUTELAR RPPS DEZEMBRO 2026."
+      },
+      {
+        "data": "2026-12-23",
+        "empenho": "2579",
+        "natureza": "319011",
+        "fornecedor": "SALARIOS CONSELHEIRO TUTELAR RPPS",
+        "documento": "01.998.335/0001-03",
+        "empenhado": 3670.25,
+        "liquidado": 3670.25,
+        "pago": 1629.28,
+        "descricao": "VALOR QUE SE EMPENHA REFERENTE FOLHA DE PAGAMENTO PMP/CONSELHEIRO TUTELAR RPPS DEZEMBRO 2026."
+      },
+      {
+        "data": "2026-12-23",
+        "empenho": "2578",
+        "natureza": "319013",
+        "fornecedor": "INSS PATRONAL",
+        "documento": "***.***.***-**",
+        "empenhado": 2936.2,
+        "liquidado": 2936.2,
+        "pago": 0.0,
+        "descricao": "VALOR QUE SE EMPENHA REFERENTE OBRIGAÇÃO PATRONAL INSS FOLHA DE PAGAMENTO PMP/CONSELHEIRO TUTELAR INSS DEZEMBRO 2026."
+      },
+      {
+        "data": "2026-12-23",
+        "empenho": "2577",
+        "natureza": "319011",
+        "fornecedor": "SALARIOS CONSELHEIRO TUTELAR INSS",
+        "documento": "01.998.335/0001-03",
+        "empenhado": 14681.0,
+        "liquidado": 14681.0,
+        "pago": 3254.21,
+        "descricao": "VALOR QUE SE EMPENHA REFERENTE FOLHA DE PAGAMENTO PMP/CONSELHEIRO TUTELAR INSS DEZEMBRO 2026."
+      },
+      {
+        "data": "2026-12-23",
+        "empenho": "2576",
+        "natureza": "319013",
+        "fornecedor": "INSS PATRONAL",
+        "documento": "***.***.***-**",
+        "empenhado": 860.09,
+        "liquidado": 860.09,
+        "pago": 0.0,
+        "descricao": "VALOR QUE SE EMPENHA REFERENTE OBRIGAÇÃO PATRONAL INSS FOLHA DE PAGAMENTO PMP/SEMAD CONTRATADO DEZEMBRO 2026."
+      },
+      {
+        "data": "2026-12-23",
+        "empenho": "2575",
+        "natureza": "319011",
+        "fornecedor": "SALARIOS ADM CONTRATADO.",
+        "documento": "01.998.335/0001-03",
+        "empenhado": 5079.77,
+        "liquidado": 5079.77,
+        "pago": 460.87,
+        "descricao": "VALOR QUE SE EMPENHA REFERENTE FOLHA DE PAGAMENTO PMP/SEMAD CONTRATADO DEZEMBRO 2026."
+      },
+      {
+        "data": "2026-12-23",
+        "empenho": "2574",
+        "natureza": "339039",
+        "fornecedor": "68.185.422 CARLOS AUGUSTO NETO",
+        "documento": "68.185.422/0001-12",
+        "empenhado": 5250.0,
+        "liquidado": 5250.0,
+        "pago": 0.0,
+        "descricao": "Valor que se empenha Referente a prestacao de servicos,conforme especificacao constante da nota fiscal/fatura anexada,manutenção e reforma de pontes de madeira no municipio de paranhos,conforme o decr"
+      },
+      {
+        "data": "2026-12-23",
+        "empenho": "2573",
+        "natureza": "319013",
+        "fornecedor": "INSS PATRONAL",
+        "documento": "***.***.***-**",
+        "empenhado": 11372.85,
+        "liquidado": 11372.85,
+        "pago": 0.0,
+        "descricao": "VALOR QUE SE EMPENHA REFERENTE OBRIGAÇÃO PATRONAL INSS  FOLHA DE PAGAMENTO PMP/SEMAD COMISSIONADO DEZEMBRO 2026."
+      },
+      {
+        "data": "2026-12-23",
+        "empenho": "2572",
+        "natureza": "319011",
+        "fornecedor": "SALARIOS ADM CONTRATADO.",
+        "documento": "01.998.335/0001-03",
+        "empenhado": 77456.67,
+        "liquidado": 77456.67,
+        "pago": 9919.2,
+        "descricao": "VALOR QUE SE EMPENHA REFERENTE FOLHA DE PAGAMENTO PMP/SEMAD COMISSIONADO MUNICIPIO DEZEMBRO 2026."
+      },
+      {
+        "data": "2026-12-23",
+        "empenho": "2571",
+        "natureza": "449051",
+        "fornecedor": "VENETO CONSTRUTORA LTDA",
+        "documento": "17.512.927/0001-03",
+        "empenhado": 788000.0,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "Pedido gerado a partir do resultado da Licitação: 000216/26 - Ano Mod.: 2026 - Modalidade: CONCORRÊNCIA ELETRÔNICA - Nº Mod.: 5 - Mod. Formatada: 5 - Contratação de empresa especializada para execução"
+      },
+      {
+        "data": "2026-12-23",
+        "empenho": "2570",
+        "natureza": "319011",
+        "fornecedor": "SALARIOS ADM CONTRATADO.",
+        "documento": "01.998.335/0001-03",
+        "empenhado": 5619.53,
+        "liquidado": 5619.53,
+        "pago": 239.25,
+        "descricao": "VALOR QUE SE EMPENHA REFERENTE FOLHA DE PAGAMENTO PMP/SEMAD CEDIDO DE OUTRO MUNICIPIO DEZEMBRO 2026."
+      },
+      {
+        "data": "2026-12-23",
+        "empenho": "2569",
+        "natureza": "339030",
+        "fornecedor": "C. JOSE DOS SANTOS",
+        "documento": "31.119.733/0001-73",
+        "empenhado": 4000.0,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000217/26 - Ano Mod.: 2026 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 61 - Mod. Formatada: 61 - Registro de Preços para futura e"
+      },
+      {
+        "data": "2026-12-23",
+        "empenho": "2568",
+        "natureza": "339039",
+        "fornecedor": "SINDICATO DOS SERVIDORES E FUNCIONARIOS PUBLICOS D",
+        "documento": "15.224.747/0001-09",
+        "empenhado": 29250.0,
+        "liquidado": 29250.0,
+        "pago": 0.0,
+        "descricao": "VALOR QUE SE EMPENHA REFERENTE TERMO DE CONVÊNIO QUE ENTRE SI CELEBRAM O MUNICIPIO DE PARANHOS E O SINDICATO DOS SERVIDORES E FUNCIONARIOS PUBLICOS DO MUNICIPIO,DECRETO Nº83/2025"
+      },
+      {
+        "data": "2026-12-23",
+        "empenho": "2567",
+        "natureza": "339046",
+        "fornecedor": "SINDICATO DOS SERVIDORES E FUNCIONARIOS PUBLICOS D",
+        "documento": "15.224.747/0001-09",
+        "empenhado": 21750.0,
+        "liquidado": 21750.0,
+        "pago": 0.0,
+        "descricao": "VALOR QUE SE EMPENHA REFERENTE TERMO DE CONVÊNIO QUE ENTRE SI CELEBRAM O MUNICIPIO DE PARANHOS E O SINDICATO DOS SERVIDORES E FUNCIONARIOS PUBLICOS DO MUNICIPIO,DECRETO Nº83/2025"
+      },
+      {
+        "data": "2026-12-23",
+        "empenho": "2566",
+        "natureza": "339046",
+        "fornecedor": "SINDICATO DOS SERVIDORES E FUNCIONARIOS PUBLICOS D",
+        "documento": "15.224.747/0001-09",
+        "empenhado": 23750.0,
+        "liquidado": 23750.0,
+        "pago": 0.0,
+        "descricao": "VALOR QUE SE EMPENHA REFERENTE TERMO DE CONVÊNIO QUE ENTRE SI CELEBRAM O MUNICIPIO DE PARANHOS E O SINDICATO DOS SERVIDORES E FUNCIONARIOS PUBLICOS DO MUNICIPIO,DECRETO Nº83/2025"
+      },
+      {
+        "data": "2026-12-23",
+        "empenho": "2565",
+        "natureza": "339030",
+        "fornecedor": "AMPAGRIL-AMAMBAI PECAS AGRICOLAS LTDA",
+        "documento": "16.026.841/0001-08",
+        "empenhado": 3444.3,
+        "liquidado": 3444.3,
+        "pago": 0.0,
+        "descricao": "Valor que se empenha Referente ao fornecimento de peças, conforme especificação constante da nota fiscal anexada a primeira via do presente processo,conforme o decreto municipal nº161 de 23 novembro d"
+      },
+      {
+        "data": "2026-12-23",
+        "empenho": "2564",
+        "natureza": "339039",
+        "fornecedor": "55.441.876 LOURIVAL BARON ROSA",
+        "documento": "55.441.876/0001-65",
+        "empenhado": 1499.0,
+        "liquidado": 1499.0,
+        "pago": 0.0,
+        "descricao": "VALOR QUE SE EMPENHA REFERENTE A PRESTACAO DE SERVICOS,CONFORME ESPECIFICACAO CONSTANTE DA NOTA FISCAL,MANUTENÇÃO VEÍCULO PLACA HTO 1216 PARA ATENDER A DEMANDA DA SECRETARIA."
+      },
+      {
+        "data": "2026-12-23",
+        "empenho": "2563",
+        "natureza": "319113",
+        "fornecedor": "PREVIPAR PATRONAL",
+        "documento": "05.035.137/0001-03",
+        "empenhado": 6856.85,
+        "liquidado": 6856.85,
+        "pago": 0.0,
+        "descricao": "VALOR QUE SE EMPENHA REFERENTE OBRIGAÇÃO PATRONAL PREVIPAR FOLHA DE PAGAMENTO PMP/SEMAD CONCURSADO DEZEMBRO 2026."
+      },
+      {
+        "data": "2026-12-23",
+        "empenho": "2562",
+        "natureza": "319011",
+        "fornecedor": "SALARIOS ADM CONCURSADO.",
+        "documento": "01.998.335/0001-03",
+        "empenhado": 44700.52,
+        "liquidado": 44700.52,
+        "pago": 12489.13,
+        "descricao": "VALOR QUE SE EMPENHA REFERENTE FOLHA DE PAGAMENTO PMP/SEMAD CONCURSADO DEZEMBRO 2026."
+      },
+      {
+        "data": "2026-12-23",
+        "empenho": "2561",
+        "natureza": "319011",
+        "fornecedor": "SALARIOS ESPORTE CONTRATADOS",
+        "documento": "00.881.753/0001-53",
+        "empenhado": 15200.78,
+        "liquidado": 15200.78,
+        "pago": 5397.32,
+        "descricao": "VALOR QUE SE EMPENHA REFERENTE FOLHA DE PAGAMENTO PMP/SEJEL COMISSIONADO DEZEMBRO 2026."
+      },
+      {
+        "data": "2026-12-23",
+        "empenho": "2560",
+        "natureza": "319013",
+        "fornecedor": "INSS PATRONAL",
+        "documento": "***.***.***-**",
+        "empenhado": 4185.0,
+        "liquidado": 4185.0,
+        "pago": 0.0,
+        "descricao": "VALOR QUE SE EMPENHA REFERENTE OBRIGAÇÃO PATRONAL INSS FOLHA DE PAGAMENTO PMP/SEJEL CONTRATADO DEZEMBRO 2026."
+      },
+      {
+        "data": "2026-12-23",
+        "empenho": "2559",
+        "natureza": "319011",
+        "fornecedor": "SALARIOS ESPORTE CONCURSADO.",
+        "documento": "01.998.335/0001-03",
+        "empenhado": 24051.67,
+        "liquidado": 24051.67,
+        "pago": 3690.43,
+        "descricao": "VALOR QUE SE EMPENHA REFERENTE FOLHA DE PAGAMENTO PMP/SEJEL CONTRATADO DEZEMBRO 2026."
+      },
+      {
+        "data": "2026-12-23",
+        "empenho": "2558",
+        "natureza": "319113",
+        "fornecedor": "PREVIPAR PATRONAL",
+        "documento": "05.035.137/0001-03",
+        "empenhado": 1275.45,
+        "liquidado": 1275.45,
+        "pago": 0.0,
+        "descricao": "VALOR QUE SE EMPENHA REFERENTE OBRIGAÇÃO PATRONAL PREVIPAR FOLHA DE PAGAMENTO PMP/SEJEL EFETIVO EM COMISSÃO DEZEMBRO 2026."
+      },
+      {
+        "data": "2026-12-23",
+        "empenho": "2557",
+        "natureza": "319011",
+        "fornecedor": "SALARIOS ESPORTE CONCURSADO.",
+        "documento": "01.998.335/0001-03",
+        "empenhado": 12993.25,
+        "liquidado": 12993.25,
+        "pago": 5334.44,
+        "descricao": "VALOR QUE SE EMPENHA REFERENTE FOLHA DE PAGAMENTO PMP/SEJEL EFETIVO EM COMISSÃO DEZEMBRO 2026."
+      },
+      {
+        "data": "2026-12-23",
+        "empenho": "2556",
+        "natureza": "319113",
+        "fornecedor": "PREVIPAR PATRONAL",
+        "documento": "05.035.137/0001-03",
+        "empenhado": 442.54,
+        "liquidado": 442.54,
+        "pago": 0.0,
+        "descricao": "VALOR QUE SE EMPENHA REFERENTE OBRIGAÇÃO PATRONAL PREVIPAR FOLHA DE PAGAMENTO PMP/SEJEL CONCURSADO DEZEMBRO 2026."
+      },
+      {
+        "data": "2026-12-23",
+        "empenho": "2555",
+        "natureza": "319011",
+        "fornecedor": "SALARIOS ESPORTE CONCURSADO.",
+        "documento": "01.998.335/0001-03",
+        "empenhado": 3737.83,
+        "liquidado": 3737.83,
+        "pago": 888.27,
+        "descricao": "VALOR QUE SE EMPENHA REFERENTE FOLHA DE PAGAMENTO PMP/SEJEL CONCURSADO DEZEMBRO 2026."
+      },
+      {
+        "data": "2026-12-23",
+        "empenho": "2554",
+        "natureza": "449052",
+        "fornecedor": "MANUPA COMERCIO EXPORTACAO IMPORTACAO DE EQUIPAMEN",
+        "documento": "03.093.776/0007-87",
+        "empenhado": 788525.0,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "Valor que se empenha referente Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000222/26 - Ano Mod.: 2026 - Modalidade: PREGÃO ELETRÔNICO Carona - Nº Mod.: 37 - Mod. Formatada:"
+      },
+      {
+        "data": "2026-12-23",
+        "empenho": "2553",
+        "natureza": "319013",
+        "fornecedor": "INSS PATRONAL",
+        "documento": "***.***.***-**",
+        "empenhado": 964.0,
+        "liquidado": 964.0,
+        "pago": 0.0,
+        "descricao": "VALOR QUE SE EMPENHA REFERENTE OBRIGAÇÃO PATRONAL INSS FOLHA DE PAGAMENTO RESCISÃO PMP/SEMEC COMISSIONADO DEZEMBRO 2026."
+      },
+      {
+        "data": "2026-12-23",
+        "empenho": "2552",
+        "natureza": "319094",
+        "fornecedor": "SALARIOS EDUCAÇÃO CONTRATADO",
+        "documento": "01.998.335/0001-03",
+        "empenhado": 15213.71,
+        "liquidado": 15213.71,
+        "pago": 0.0,
+        "descricao": "VALOR QUE SE EMPENHA REFERENTE FOLHA DE PAGAMENTO RESCISÃO PMP/SEMEC COMISSIONADO DEZEMBRO 2026."
+      },
       {
         "data": "2026-12-22",
         "empenho": "2551",
@@ -12830,10 +13337,10 @@
         "natureza": "339030",
         "fornecedor": "CENTAURO AUTO POSTO LTDA",
         "documento": "15.520.240/0001-94",
-        "empenhado": -3435.0,
+        "empenhado": 3435.0,
         "liquidado": 0.0,
         "pago": 0.0,
-        "descricao": "Valor que se anula referente Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000042/26 - Ano Mod.: 2026 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 12 - Mod. Formatada: 12 - Reg"
+        "descricao": "Valor que se empenha referente Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000042/26 - Ano Mod.: 2026 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 12 - Mod. Formatada: 12 - R"
       },
       {
         "data": "2026-07-30",
@@ -12841,10 +13348,10 @@
         "natureza": "339030",
         "fornecedor": "CENTAURO AUTO POSTO LTDA",
         "documento": "15.520.240/0001-94",
-        "empenhado": 3435.0,
+        "empenhado": -3435.0,
         "liquidado": 0.0,
         "pago": 0.0,
-        "descricao": "Valor que se empenha referente Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000042/26 - Ano Mod.: 2026 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 12 - Mod. Formatada: 12 - R"
+        "descricao": "Valor que se anula referente Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000042/26 - Ano Mod.: 2026 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 12 - Mod. Formatada: 12 - Reg"
       },
       {
         "data": "2026-07-30",
@@ -32321,7 +32828,7 @@
     },
     "8": {
       "nome": "FUNDO MUN.APOIO A CULTURA - PARANHOS",
-      "empenhos": 22,
+      "empenhos": 26,
       "empenhadoPorNaturezaMes": {
         "339030": {
           "04": 48894.0,
@@ -32331,7 +32838,7 @@
           "04": 38950.0,
           "10": 538.0,
           "11": 160713.0,
-          "12": 265117.89
+          "12": 291323.89
         },
         "449051": {
           "11": 434747.0
