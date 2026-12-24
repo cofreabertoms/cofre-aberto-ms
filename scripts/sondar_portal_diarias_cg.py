@@ -65,8 +65,6 @@ def visitar(u, nivel):
             print(f"    menções a {w}: {len(re.findall(w, html, re.I))}")
         urls = sorted(set(m for m in re.findall(r"[\"']((?:https?://45\.225\.6\.90)?/?[A-Za-z0-9_./?=&%-]*[Dd]i[aá]ria[A-Za-z0-9_./?=&%-]*)[\"']", html)))
         print(f"    endereços com 'diaria' no código: {urls[:30]}")
-        todos = sorted(set(re.findall(r"[\"'](\.{0,2}/?[a-z0-9_]+/(?:[a-z0-9_]+/?)*(?:index\.php|[a-z0-9_]+\.php)?(?:\?[^\"' ]*)?)[\"']", html, re.I)))
-        print(f"    {len(todos)} caminhos internos no código; primeiros: {todos[:80]}")
         ctx_c = [re.sub(r"\s+", " ", html[max(0, m.start() - 200):m.end() + 200]) for m in re.finditer(r"C[ÂA]MARA", html)]
         print(f"    contexto de CÂMARA: {ctx_c[:2]}")
         vistos_ctx = set()
