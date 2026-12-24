@@ -140,3 +140,66 @@ for mun in sorted((ROOT / "municipio").glob("*/index.html")):
             continue
         pagina.write_text(_inserir(t, bloco), encoding="utf-8")
 print("seo entidades/cidades ok")
+
+# SEO 24/12/2026 rodada seguinte: 404 útil, hub de dados abertos CSV,
+# ItemList nas perguntas e links internos para os hubs. Idempotente.
+def _pagina(titulo, desc, url, corpo, schema, robots="index,follow,max-image-preview:large"):
+    return f"""<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{titulo} | Cofre Aberto MS</title><meta name="description" content="{desc}">
+<meta name="robots" content="{robots}"><link rel="canonical" href="{url}">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="{titulo} | Cofre Aberto MS"><meta property="og:description" content="{desc}">
+<meta property="og:url" content="{url}"><meta property="og:image" content="{BASE}/og-cofre-aberto-ms-2026-12-19.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script>
+<style>body{{font-family:system-ui,sans-serif;background:#111;color:#f5f5f5;max-width:900px;margin:auto;padding:24px;line-height:1.6}}a{{color:#F4C841}}li{{margin:8px 0}}</style>
+</head><body><main id="conteudo"><p><a href="/">Cofre Aberto MS</a></p>{corpo}</main>
+<script defer src="/embutido.js?v=2"></script></body></html>"""
+
+_hubs = [("Perguntas sobre dinheiro público de MS","/perguntas/"),("Dados abertos em CSV","/dados-abertos/"),
+ ("Vereadores de Campo Grande","/vereadores-campo-grande.html"),("Prefeituras de MS","/prefeitura-municipal/"),
+ ("Câmaras municipais de MS","/camara-municipal/"),("Empresas que recebem dinheiro público","/empresa/"),
+ ("Órgãos públicos de MS","/orgao/"),("Municípios de MS","/municipio/"),("Metodologia e fontes","/metodologia.html")]
+_links = "".join(f'<li><a href="{u}">{n}</a></li>' for n,u in _hubs)
+(ROOT/"404.html").write_text(_pagina("Página não encontrada",
+ "A página procurada não existe ou mudou de endereço. Veja as seções do Cofre Aberto MS.",
+ BASE+"/404.html",
+ f"<h1>Página não encontrada</h1><p>O endereço pode ter mudado. Comece por uma destas seções:</p><ul>{_links}</ul>",
+ {"@context":"https://schema.org","@type":"WebPage","name":"Página não encontrada","url":BASE+"/404.html","inLanguage":"pt-BR"},
+ robots="noindex,follow"),encoding="utf-8")
+
+_csvs = sorted((ROOT/"dados"/"csv").glob("*.csv"))
+_itens_csv = "".join(
+ f'<li><a href="/dados/csv/{c.name}" download>{c.stem.replace("_"," ")}</a> (CSV, {max(1,c.stat().st_size//1024)} KB)</li>'
+ for c in _csvs)
+_dados = ROOT/"dados-abertos"; _dados.mkdir(exist_ok=True)
+(_dados/"index.html").write_text(_pagina("Dados abertos de MS em CSV",
+ "Baixe as planilhas do Cofre Aberto MS em CSV: gastos, contratos, emendas, parlamentares e prefeituras de Mato Grosso do Sul, com fonte oficial.",
+ BASE+"/dados-abertos/",
+ f"<h1>Dados abertos de Mato Grosso do Sul em CSV</h1><p>{len(_csvs)} planilhas regeneradas na coleta diária, separador ponto e vírgula, UTF-8, licença CC BY 4.0 citando o Cofre Aberto MS. A primeira linha traz a assinatura e a licença; a tabela começa na segunda. Metodologia e fontes em <a href=\"/metodologia.html\">Metodologia</a>.</p><ul>{_itens_csv}</ul><h2>Veja também</h2><ul>{_links}</ul>",
+ {"@context":"https://schema.org","@type":"DataCatalog","name":"Dados abertos do Cofre Aberto MS",
+  "url":BASE+"/dados-abertos/","inLanguage":"pt-BR","license":"https://creativecommons.org/licenses/by/4.0/",
+  "dataset":[{"@type":"Dataset","name":c.stem.replace("_"," "),
+              "distribution":{"@type":"DataDownload","encodingFormat":"text/csv",
+                              "contentUrl":BASE+"/dados/csv/"+c.name}} for c in _csvs]}),encoding="utf-8")
+print("404 + dados-abertos", len(_csvs), "CSVs")
+
+# ItemList no hub de perguntas (links reais da própria página)
+_p = ROOT/"perguntas"/"index.html"
+if _p.exists():
+    _t = _p.read_text(encoding="utf-8",errors="ignore")
+    if '"ItemList"' not in _t:
+        _urls = []
+        for _m in re.finditer(r"""href=["'](?:/perguntas/)?([a-z0-9-]+)/["']""", _t):
+            _u = "/perguntas/" + _m.group(1) + "/"
+            if (ROOT/"perguntas"/_m.group(1)/"index.html").exists() and _u not in _urls:
+                _urls.append(_u)
+        _schema = {"@context":"https://schema.org","@type":"ItemList",
+                   "name":"Perguntas sobre dinheiro público de MS",
+                   "numberOfItems":len(_urls),
+                   "itemListElement":[{"@type":"ListItem","position":i+1,"url":BASE+u}
+                                      for i,u in enumerate(_urls)]}
+        _t = _t.replace("</head>",'<script type="application/ld+json">'
+                        +json.dumps(_schema,ensure_ascii=False)+"</script></head>",1)
+        _p.write_text(_t,encoding="utf-8"); print("ItemList perguntas",len(_urls))
