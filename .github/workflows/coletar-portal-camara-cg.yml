@@ -1,0 +1,61 @@
+name: Câmara CG — portal novo (coleta para prévia, ramo separado)
+
+# 24/12/2026, fonte aprovada pelo dono: lê diárias, transferências e despesas do portal novo da Câmara de Campo Grande
+# (45.225.6.90) e grava o arquivo limpo (sem CPF, sem nome de servidor comum, sem descrição) só no ramo
+# previa/portal-camara-cg, para a prévia. Não publica o site.
+on:
+  workflow_dispatch:
+    inputs:
+      anos:
+        description: 'Anos (separados por espaço)'
+        default: '2026 2025'
+      telas:
+        description: 'Telas: diarias,transferencias,despesas'
+        default: 'diarias,transferencias,despesas'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: coletar-portal-camara-cg
+  cancel-in-progress: false
+
+jobs:
+  coletar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -q requests
+      - name: Ramo da prévia (traz o arquivo anterior, se houver)
+        run: |
+          git fetch -q origin previa/portal-camara-cg 2>/dev/null && git show origin/previa/portal-camara-cg:dados/camara_cg_portal.json > dados/camara_cg_portal.json 2>/dev/null || true
+      - name: Coleta (1 pedido a cada 1,5 s)
+        env:
+          ANOS: ${{ inputs.anos }}
+          TELAS: ${{ inputs.telas }}
+        run: python3 -u scripts/coletar_portal_camara_cg.py $ANOS --telas "$TELAS"
+      - name: Conferência de CPF no arquivo
+        run: |
+          python3 - <<'PY'
+          import re, sys
+          t = open("dados/camara_cg_portal.json", encoding="utf-8").read()
+          if re.search(r"\b\d{3}\.\d{3}\.\d{3}-\d{2}\b", t):
+              sys.exit("CPF no arquivo — não grava")
+          print("sem CPF")
+          PY
+      - name: Grava no ramo da prévia
+        run: |
+          cp dados/camara_cg_portal.json /tmp/portal.json
+          git config user.name "Cofre Aberto (Claude)"
+          git config user.email "noreply@anthropic.com"
+          if git fetch -q origin previa/portal-camara-cg 2>/dev/null; then git checkout -q -B previa/portal-camara-cg origin/previa/portal-camara-cg; else git checkout -q --orphan previa/portal-camara-cg && git rm -rq --cached . && git clean -fdq -e /tmp; fi
+          mkdir -p dados && cp /tmp/portal.json dados/camara_cg_portal.json
+          git add dados/camara_cg_portal.json
+          git commit -qm "Prévia: portal novo da Câmara CG ($ANOS)" || echo "sem mudança"
+          git push -q origin previa/portal-camara-cg
+        env:
+          ANOS: ${{ inputs.anos }}
