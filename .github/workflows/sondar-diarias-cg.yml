@@ -4,6 +4,11 @@ name: Diárias CG — sonda do portal 45.225.6.90 (consulta, sem gravar)
 # Só leitura: não grava no repositório nem gera artefato; o log não traz nomes, CPF nem matrícula.
 on:
   workflow_dispatch:
+    inputs:
+      url:
+        description: 'Endereço de partida (link do portal ou link curto do share.google)'
+        required: false
+        default: ''
 
 permissions:
   contents: read
@@ -18,4 +23,6 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install -q requests
-      - run: python3 -u scripts/sondar_portal_diarias_cg.py
+      - run: python3 -u scripts/sondar_portal_diarias_cg.py "$URL"
+        env:
+          URL: ${{ inputs.url }}

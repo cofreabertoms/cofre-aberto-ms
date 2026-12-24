@@ -77,8 +77,7 @@ def visitar(u, nivel):
             print(f"    contexto: {ctx!r}")
         for u2 in urls[:6]:
             visitar(urljoin(r.url, u2), nivel + 1)
-    if re.search(r"di[aá]ria", r.url + html[:5000], re.I):
-        resumo_tabelas(html)
+    resumo_tabelas(html)
     for href, txt in re.findall(r"<a[^>]+href=[\"']([^\"']+)[\"'][^>]*>(.*?)</a>", html, re.S | re.I):
         t = texto(txt)
         alvo = urljoin(r.url, href)
@@ -88,6 +87,19 @@ def visitar(u, nivel):
                 visitar(alvo, nivel + 1)
 
 
+if len(sys.argv) > 1 and sys.argv[1].strip():
+    ini = sys.argv[1].strip()
+    if not re.match(r"https://share\.google/|https?://45\.225\.6\.90", ini):
+        sys.exit("endereço fora do portal da Câmara ou do share.google")
+    r = get(ini)
+    if r is not None:
+        print("link resolvido para:", r.url, "| redirecionamentos:", [h.headers.get("location") for h in r.history][:5])
+        alvo = r.url
+        m = re.search(r"https?://45\.225\.6\.90[^\"'<> ]*", r.url if "45.225.6.90" in r.url else r.text)
+        if m:
+            alvo = unescape(m.group(0))
+            print("endereço do portal:", alvo)
+            BASES = [alvo]
 for b in BASES:
     visitar(b, 0)
 print("páginas visitadas:", len(vistos))
