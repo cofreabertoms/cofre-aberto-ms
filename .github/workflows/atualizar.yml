@@ -1166,6 +1166,9 @@ jobs:
       - name: Menu lateral igual em todas as páginas (fonte única scripts/mapa_site.py)
         run: python3 scripts/mapa_site.py
 
+      - name: SEO gabinete/servidor CG e schema das páginas principais (aprovado pelo dono em 23/12/2026)
+        run: python3 scripts/gerar_seo_gabinete_servidor_cg.py && python3 scripts/aplicar_seo_schema.py
+
       - name: LGPD — última passada da máscara de CPF nos dados e nas páginas geradas
         run: python3 scripts/mascarar_cpf.py --paginas
 
