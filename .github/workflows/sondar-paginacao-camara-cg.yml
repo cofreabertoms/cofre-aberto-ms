@@ -1,0 +1,22 @@
+name: Câmara CG — portal novo, teste de paginação (consulta, sem gravar)
+
+# 24/12/2026: descobre como a grade troca de página, para a coleta do portal novo. Só leitura, sem conteúdo de linhas.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sondar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          pip install -q playwright
+          python3 -m playwright install --with-deps chromium >/dev/null
+          python3 -u scripts/sondar_paginacao_camara_cg.py
