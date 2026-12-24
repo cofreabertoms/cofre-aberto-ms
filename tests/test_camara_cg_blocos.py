@@ -32,7 +32,11 @@ for x in com_bens:
 # Equipe nominal unificada no topo (19/12/2026 20h54): página e painel, sem bloco/nota antigos.
 maicon = next(v for v in cam["vereadores"] if v["nome"] == "Maicon Nogueira")
 eq_html = g.bloco_equipe({"grupo": "vereador", "nome": "Maicon Nogueira", "gabinete": maicon["gabinete"]})
-ok("<th>Nome</th>" in eq_html and "não verificado" in eq_html, "equipe da página sem nome/não verificado")
+ok("<th>Nome</th>" in eq_html and "Correção em 23/12/2026" in eq_html and "15 servidores" in eq_html, "equipe Maicon sem correção 23/12")
+ok(maicon["gabinete"]["numFuncionarios"] == 15 and len(maicon["gabinete"]["equipe"]) == 15
+   and abs(maicon["gabinete"]["gastoPessoalMensal"] - 109241.51) < 0.005
+   and abs(sum(x["bruto"] for x in maicon["gabinete"]["equipe"]) - 109241.51) < 0.005
+   and all(x.get("nome") for x in maicon["gabinete"]["equipe"]), "gabinete Maicon não fecha 15 / R$ 109.241,51")
 fonte = (ROOT / "scripts/gerar_paginas_parlamentares.py").read_text(encoding="utf-8")
 ok(fonte.index("{bloco_equipe(p)}") < fonte.index("{grafico(ev, ANO)}"), "equipe não está no topo da página")
 ok(fonte.count("{bloco_equipe(p)}") == 1, "equipe duplicada na página")
@@ -44,7 +48,7 @@ ok("<th>Nome</th><th>Cargo</th>" in painel and "x.nome || \"não verificado\"" i
    "painel sem nome/não verificado na equipe")
 leve = json.loads((ROOT / "dados/painel/camara_municipal.json").read_text(encoding="utf-8"))
 eq_leve = [x for v in leve["vereadores"] for x in v["gabinete"]["equipe"]]
-ok(len(eq_leve) == 690 and sum(bool(x.get("nome")) for x in eq_leve) == 524,
+ok(len(eq_leve) == 688 and sum(bool(x.get("nome")) for x in eq_leve) == 524,
    "cópia leve do painel sem os 524 nomes restaurados")
 # Estrutura da Câmara CG (19/12/2026): 71 identificáveis nome a nome, 120 mistos só por cargo.
 est = cam.get("estruturaCamara") or {}
