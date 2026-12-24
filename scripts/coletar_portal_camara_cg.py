@@ -105,6 +105,7 @@ class Sessao:
 def linhas(h):
     """Linhas da grade: {campo: texto} a partir dos spans id_sc_field_<campo>_<n>."""
     h = h.replace("\\/", "/").replace('\\"', '"')
+    h = re.sub(r"\\u([0-9a-fA-F]{4})", lambda m: chr(int(m.group(1), 16)), h)  # texto vindo do ajax em JSON
     por = {}
     for m in re.finditer(r"id=[\"']id_sc_field_([a-z0-9_]+?)_(\d+)[\"'][^>]*>(.*?)</span>", h, re.S | re.I):
         campo, n, txt = m.group(1), int(m.group(2)), m.group(3)
@@ -181,7 +182,7 @@ def limpar_despesas(rows):
     out = []
     for r in rows:
         kdoc = next((k for k in r if "cpf" in k or "cnpj" in k), None)
-        kcred = next((k for k in r if "credor" in k or k.startswith("nome")), None)
+        kcred = "nomecredor" if "nomecredor" in r else next((k for k in r if k.startswith("nome")), None)
         doc = so_digitos(r.get(kdoc) if kdoc else "")
         pj = len(doc) == 14
         cred = r.get(kcred) if kcred else ""
