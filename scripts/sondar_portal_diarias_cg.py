@@ -87,8 +87,17 @@ def visitar(u, nivel):
                 continue
             vistos_ctx.add(k)
             print(f"    contexto: {ctx!r}")
+        for u2 in php[:3]:
+            visitar(urljoin(r.url, unescape(u2)), nivel + 1)
         for u2 in urls[:6]:
             visitar(urljoin(r.url, u2), nivel + 1)
+    apps = sorted(set(re.findall(r"[\"'](\.\./[A-Za-z0-9_]{2,60}/[^\"' ]{0,80})[\"']", html)))
+    print(f"    apps citados: {apps[:80]}")
+    if nivel >= 1:
+        print(f"    texto: {texto(html)[:1500]!r}")
+        for a in apps:
+            if re.search(r"diar|despes|empenh|pagam|exerc|public", a, re.I):
+                visitar(urljoin(r.url, a), nivel + 1)
     resumo_tabelas(html)
     for href, txt in re.findall(r"<a[^>]+href=[\"']([^\"']+)[\"'][^>]*>(.*?)</a>", html, re.S | re.I):
         t = texto(txt)
