@@ -26,3 +26,18 @@ for rel in PAGINAS:
     tag='<script type="application/ld+json">'+json.dumps(schema,ensure_ascii=False)+"</script>"
     t=t.replace("</head>",tag+"</head>",1) if "</head>" in t else t+tag
     p.write_text(t,encoding="utf-8"); print("schema",rel)
+
+
+# SEO 23/12/2026: página do vereador linka o gabinete (antes, gabinete só era
+# alcançável pelo sitemap/índice de servidores). Idempotente pelo marcador.
+for gab in sorted((ROOT/"vereador").glob("*/gabinete/index.html")):
+    pagina_vereador = gab.parent.parent/"index.html"
+    if not pagina_vereador.exists(): continue
+    slug = gab.parent.parent.name
+    t = pagina_vereador.read_text(encoding="utf-8",errors="ignore")
+    if "data-seo-gabinete" in t: continue
+    bloco = (f'<p data-seo-gabinete style="margin:18px 0"><a href="/vereador/{slug}/gabinete/">'
+             f'Gabinete: equipe e folha dos servidores →</a> · '
+             f'<a href="/servidores/">Servidores da Câmara de Campo Grande</a></p>')
+    t = t.replace("</article>", bloco+"</article>",1) if "</article>" in t else t.replace("</body>", bloco+"</body>",1)
+    pagina_vereador.write_text(t,encoding="utf-8"); print("link gabinete",slug)
