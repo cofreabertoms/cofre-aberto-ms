@@ -111,7 +111,10 @@ def gerar_csvs():
     contagem["vereadores_cg_gabinetes.csv"] = grava_csv("vereadores_cg_gabinetes.csv",
         ["vereador", "partido", "cargo", "bruto_mes", "referencia"],  # sem nome do servidor (decisão do dono de 16/12/2026)
         [[v["nome"], v.get("partido"), x.get("cargo"), num(x.get("bruto")) if x.get("bruto") is not None else None, cmv.get("referenciaPessoal")]
-         for v in cmv.get("vereadores", []) for x in (v.get("gabinete") or {}).get("equipe") or []])
+         for v in cmv.get("vereadores", []) for x in (v.get("gabinete") or {}).get("equipe") or []]
+        # decisão do dono em 23/12/2026: servidores com lotação a confirmar não somam a nenhum vereador
+        + [[(cmv.get("lotacaoAConfirmar") or {}).get("rotulo"), None, x.get("cargo"), num(x.get("bruto")), (cmv.get("lotacaoAConfirmar") or {}).get("referencia")]
+           for x in (cmv.get("lotacaoAConfirmar") or {}).get("equipe") or []])
     contagem["vereadores_cg_notas.csv"] = grava_csv("vereadores_cg_notas.csv",
         ["vereador", "data", "fornecedor", "cnpj_cpf", "valor", "ato", "descricao", "documento"],
         [[v["nome"], n.get("data"), n.get("fornecedor"), n.get("cnpj"), num(n.get("valor")), n.get("ato"),

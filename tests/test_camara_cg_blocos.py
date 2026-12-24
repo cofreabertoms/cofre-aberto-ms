@@ -34,10 +34,16 @@ maicon = next(v for v in cam["vereadores"] if v["nome"] == "Maicon Nogueira")
 fonte_coletor = (ROOT / "scripts/coletar_verba_camara_cg.py").read_text(encoding="utf-8").upper()
 eq_html = g.bloco_equipe({"grupo": "vereador", "nome": "Maicon Nogueira", "gabinete": maicon["gabinete"]})
 ok("<th>Nome</th>" in eq_html and "não verificado" in eq_html, "equipe da página sem nome/não verificado")
-# 23/12/2026: lotação de 2 servidores contestada; o número segue o da folha oficial até a Câmara confirmar.
-ok("Lotação contestada, em conferência" in eq_html and maicon["gabinete"]["numFuncionarios"] == 17
-   and abs(maicon["gabinete"]["gastoPessoalMensal"] - 123433.17) < 0.005
-   and abs(sum(x["bruto"] for x in maicon["gabinete"]["equipe"]) - 123433.17) < 0.005, "gabinete Maicon: contestação ou número da fonte")
+# Decisão do dono em 23/12/2026: 2 servidores saem do gabinete do Maicon e ficam "Câmara — lotação a confirmar".
+lac = cam.get("lotacaoAConfirmar") or {}
+ok("2 servidores foram retirados por decisão do Cofre Aberto MS" in eq_html and maicon["gabinete"]["numFuncionarios"] == 15
+   and len(maicon["gabinete"]["equipe"]) == 15
+   and abs(maicon["gabinete"]["gastoPessoalMensal"] - 109241.51) < 0.005
+   and abs(sum(x["bruto"] for x in maicon["gabinete"]["equipe"]) - 109241.51) < 0.005, "gabinete Maicon: 15 / R$ 109.241,51 com nota")
+ok(lac.get("rotulo") == "Câmara — lotação a confirmar" and lac.get("servidores") == 2 and abs(lac.get("bruto", 0) - 14191.66) < 0.005
+   and not any(x.get("nome") for x in lac.get("equipe") or []), "bloco Câmara — lotação a confirmar")
+ok(sum(len((v.get("gabinete") or {}).get("equipe") or []) for v in cam["vereadores"]) == cam["resumo"]["totalFuncionariosGabinetes"],
+   "lotação a confirmar somou em algum gabinete")
 ok("ELIERSON" not in fonte_coletor and "JESSIKA" not in fonte_coletor, "nome de servidor fixo no coletor")
 fonte = (ROOT / "scripts/gerar_paginas_parlamentares.py").read_text(encoding="utf-8")
 ok(fonte.index("{bloco_equipe(p)}") < fonte.index("{grafico(ev, ANO)}"), "equipe não está no topo da página")
@@ -50,7 +56,7 @@ ok("<th>Nome</th><th>Cargo</th>" in painel and "x.nome || \"não verificado\"" i
    "painel sem nome/não verificado na equipe")
 leve = json.loads((ROOT / "dados/painel/camara_municipal.json").read_text(encoding="utf-8"))
 eq_leve = [x for v in leve["vereadores"] for x in v["gabinete"]["equipe"]]
-ok(len(eq_leve) == 690 and sum(bool(x.get("nome")) for x in eq_leve) == 524,
+ok(len(eq_leve) == 688 and sum(bool(x.get("nome")) for x in eq_leve) == 524,
    "cópia leve do painel sem os 524 nomes restaurados")
 # Estrutura da Câmara CG (19/12/2026): 71 identificáveis nome a nome, 120 mistos só por cargo.
 est = cam.get("estruturaCamara") or {}

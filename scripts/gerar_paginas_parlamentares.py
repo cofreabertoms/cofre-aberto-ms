@@ -1033,7 +1033,7 @@ def bloco_equipe(p):
         aviso_nv = aviso_nv.replace("</small></p>", f" Nome restaurado só onde o casamento cargo/bruto/gabinete é único "
                                     f"({sum(1 for x in cm_todos if x.get('nome'))} de {len(cm_todos)}); o restante fica nome não verificado, "
                                     "sem gabinete inventado.</small></p>")
-    cont = (p.get("gabinete") or {}).get("contestacao")
+    cont = (p.get("gabinete") or {}).get("notaLotacao")
     aviso_cont = f"<p class='correcao'><b>{e(cont)}</b></p>" if cont else ""
     lin = "".join((f"<tr><td>{e(x.get('nome') or 'não verificado')}</td>" if tem_nome else "<tr>")
                   + f"<td>{e(x.get('cargo') or '—')}{vinc(x)}</td>"
