@@ -7,6 +7,7 @@ Site de transparência pública de MS (cofreabertoms.com.br). Responda sempre em
 - **Disparo de coleta só depois de push confirmado** (regra do dono de 17/12/2026): use `bash scripts/push_seguro.sh --disparar-coleta`; nunca encadeie o disparo depois do push com `;` ou `| tail` (o pipe esconde a falha). Se o push falhar, a coleta não é disparada.
 - **Um commit por item** pedido. Autor: `git -c user.name="Cofre Aberto (Claude)" -c user.email="noreply@anthropic.com" commit`.
 - Nunca reescrever o histórico do Git. Arquivos `.jsonl` de histórico só recebem acréscimo.
+- **Sem ramos novos no GitHub até o suporte do GitHub responder** (regra do dono, 24/12/2026): nenhum `git push` para ramo que não seja o `main`, nenhum workflow que crie ramo. Prévia só como print no chat. Os ramos temporários existentes o dono apaga pelo navegador.
 - Depois de um commit, só diga que está no ar quando a publicação do site (`publicar-site.yml`) tiver passado.
 - Mudança visual grande: mande prévia (print desktop e celular) antes de publicar. Mudança visual pequena (texto, nota, uma linha) pode ir sem prévia, se os testes passarem.
 
