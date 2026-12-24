@@ -1,7 +1,7 @@
 {
   "cidade": "Bonito",
-  "ultimaAtualizacao": "2026-12-23T18:58:49",
-  "fonte": "Portal Transparência Fiorilli (45.188.183.155:8079) — Dados Abertos — 2026-12-23T18:58:49",
+  "ultimaAtualizacao": "2026-12-24T00:37:42",
+  "fonte": "Portal Transparência Fiorilli (45.188.183.155:8079) — Dados Abertos — 2026-12-24T00:37:42",
   "sistema": "Fiorilli SCPI 9.0",
   "portalOficial": "https://camarabonito.ms.gov.br/",
   "temDadosFinanceiros": true,
@@ -1254,7 +1254,7 @@
   ],
   "despesasInstitucionais": {
     "totalGeral": 9779141.56,
-    "totalNotas": 844,
+    "totalNotas": 845,
     "entidadeNosRegistros": [
       "CÂMARA MUNICIPAL DE BONITO"
     ],
@@ -12244,12 +12244,25 @@
         "natureza": "339030",
         "pago": 0.0,
         "empenhado": 23900.0
+      },
+      {
+        "data": "2026-12-23",
+        "fornecedor": "ROSINEIDE APARECIDA DOS SANTOS",
+        "cnpj": null,
+        "categoria": "Indenizações e Restituições",
+        "valor": 0.0,
+        "descricao": "VALOR QUE SE EMPENHA DE INDENIZAÇÃO CONFORME AUTORIZADO ATRAVÉS DO PROCESSO 1876/2026.",
+        "empenho": "791",
+        "elemento": "93",
+        "natureza": "339093",
+        "pago": 0.0,
+        "empenhado": 2802.0
       }
     ]
   },
   "notaFinanceiro": "O endpoint de folha de pagamento (subsídio) está indisponível nesta câmara no momento (erro do lado deles). Os valores mostrados são apenas diárias pagas.",
   "naoVerificado": {
     "notasFiscais": "não verificado: o portal mostra o valor pago a cada vereador, mas não publica as notas fiscais nem a prestação de contas de cada um; quem quiser as notas pode pedir à câmara pela Lei de Acesso à Informação (e-SIC)",
-    "subsidio": "não verificado: a folha de pagamento (subsídio) não respondeu no portal de transparência da câmara (tentativa em 2026-12-23)"
+    "subsidio": "não verificado: a folha de pagamento (subsídio) não respondeu no portal de transparência da câmara (tentativa em 2026-12-24)"
   }
 }

@@ -1,19 +1,19 @@
 {
   "cidade": "São Gabriel do Oeste",
   "ibge": "5007695",
-  "ultimaAtualizacao": "2026-12-23T19:12:01",
+  "ultimaAtualizacao": "2026-12-24T00:49:55",
   "sistema": "Fiorilli SCPI",
-  "fonte": "Portal de transparência da prefeitura (Fiorilli, appsaogabriel.rcmsuporte.com.br:8086) — Dados Abertos (VersaoJson) — 2026-12-23",
+  "fonte": "Portal de transparência da prefeitura (Fiorilli, appsaogabriel.rcmsuporte.com.br:8086) — Dados Abertos (VersaoJson) — 2026-12-24",
   "portalOficial": null,
   "codigoEntidade": "14",
   "entidadeNosRegistros": [
     "MUNICÍPIO DE SÃO GABRIEL DO OESTE"
   ],
   "despesas": {
-    "totalEmpenhado": 78853870.37,
+    "totalEmpenhado": 78913670.37,
     "totalLiquidado": 75048999.77,
     "totalPago": 72070461.49,
-    "empenhos": 4413,
+    "empenhos": 4415,
     "empenhadoPorNaturezaMes": {
       "319004": {
         "01": 11935.92,
@@ -171,7 +171,8 @@
         "08": 101000.0,
         "09": 18200.0,
         "10": 62170.04,
-        "11": -30970.29
+        "11": -30970.29,
+        "12": 55200.0
       },
       "339036": {
         "01": 87036.44,
@@ -205,7 +206,7 @@
         "09": 1226753.56,
         "10": 742741.28,
         "11": 612338.11,
-        "12": -311355.78
+        "12": -306755.78
       },
       "339040": {
         "01": 1021025.89,
@@ -347,6 +348,28 @@
       }
     },
     "lista": [
+      {
+        "data": "2026-12-23",
+        "empenho": "4136",
+        "natureza": "339039",
+        "fornecedor": "OK COMUNICACOES LTDA",
+        "documento": "07.068.584/0001-86",
+        "empenhado": 4600.0,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "Referente contratação de agência de publicidade para prestação de serviços de natureza contínua nos setores de publicidade e propaganda para executar um conjunto de atividades realizadas integradament"
+      },
+      {
+        "data": "2026-12-23",
+        "empenho": "4135",
+        "natureza": "339035",
+        "fornecedor": "AEG-ASSESSORAMENTO E CONSULTORIA EMPRESARIAL LTDA",
+        "documento": "05.443.806/0001-78",
+        "empenhado": 55200.0,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "Referente serviços técnicos especializados de assessoria e consultoria contábil e tributária, abrangendo a\r\ngestão dos tributos municipais no período de transição da Reforma Tributária, a adequação da"
+      },
       {
         "data": "2026-12-22",
         "empenho": "4134",
@@ -41823,10 +41846,10 @@
         "natureza": "339039",
         "fornecedor": "MINERVINI CORRETORA DE SEGUROS LTDA",
         "documento": "17.183.798/0001-57",
-        "empenhado": -10200.0,
+        "empenhado": 10200.0,
         "liquidado": 0.0,
         "pago": 0.0,
-        "descricao": "Referente serviço de renovação de seguro para o ônibus pertencente à Secretaria de Cultura, Desporto e Turismo, placa RWI2G37. Protocolo 2742/26. Anulação para alteração de fornecedor"
+        "descricao": "Referente serviço de renovação de seguro para o ônibus pertencente à Secretaria de Cultura, Desporto e Turismo, placa RWI2G37. Protocolo 2742/26."
       },
       {
         "data": "2026-02-19",
@@ -41834,10 +41857,10 @@
         "natureza": "339039",
         "fornecedor": "MINERVINI CORRETORA DE SEGUROS LTDA",
         "documento": "17.183.798/0001-57",
-        "empenhado": 10200.0,
+        "empenhado": -10200.0,
         "liquidado": 0.0,
         "pago": 0.0,
-        "descricao": "Referente serviço de renovação de seguro para o ônibus pertencente à Secretaria de Cultura, Desporto e Turismo, placa RWI2G37. Protocolo 2742/26."
+        "descricao": "Referente serviço de renovação de seguro para o ônibus pertencente à Secretaria de Cultura, Desporto e Turismo, placa RWI2G37. Protocolo 2742/26. Anulação para alteração de fornecedor"
       },
       {
         "data": "2026-02-19",
@@ -52882,7 +52905,7 @@
     },
     "16": {
       "nome": "FUNSAUDE - FUNDAÇÃO DE SAÚDE PÚB. DO MUN. DE S.G.O",
-      "empenhos": 1026,
+      "empenhos": 1074,
       "empenhadoPorNaturezaMes": {
         "319011": {
           "01": 1219924.07,
@@ -52957,7 +52980,7 @@
           "09": 77913.8,
           "10": 265711.92,
           "11": 97279.05,
-          "12": 108943.67
+          "12": 46428.33
         },
         "339036": {
           "01": 70085.0,
@@ -52966,7 +52989,8 @@
           "06": 62300.0,
           "07": 57945.0,
           "10": 62950.0,
-          "11": 62795.0
+          "11": 62795.0,
+          "12": -30605.0
         },
         "339037": {
           "01": 919717.62,
@@ -52986,7 +53010,7 @@
           "09": 1337324.46,
           "10": 361588.54,
           "11": 518548.8,
-          "12": 220348.27
+          "12": 168515.27
         },
         "339040": {
           "01": 48750.0,
@@ -53044,7 +53068,8 @@
         "449052": {
           "01": 50264.23,
           "05": 776439.72,
-          "08": -5884.24
+          "08": -5884.24,
+          "12": -43820.0
         }
       }
     },

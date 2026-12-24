@@ -1,7 +1,7 @@
 {
   "cidade": "Nova Alvorada do Sul",
-  "ultimaAtualizacao": "2026-12-23T18:58:49",
-  "fonte": "Portal Transparência Fiorilli (138.255.112.243:8079) — Dados Abertos — 2026-12-23T18:58:49",
+  "ultimaAtualizacao": "2026-12-24T00:37:42",
+  "fonte": "Portal Transparência Fiorilli (138.255.112.243:8079) — Dados Abertos — 2026-12-24T00:37:42",
   "sistema": "Fiorilli SCPI 9.0",
   "portalOficial": "https://www.camaranovaalvoradadosul.ms.gov.br/",
   "temDadosFinanceiros": true,
@@ -1148,16 +1148,16 @@
     }
   ],
   "despesasInstitucionais": {
-    "totalGeral": 8920035.07,
-    "totalNotas": 1360,
+    "totalGeral": 8957216.24,
+    "totalNotas": 1363,
     "entidadeNosRegistros": [
       "CAMARA MUNICIPAL DE NOVA ALVORADA DO SUL"
     ],
     "porCategoria": {
       "Vencimentos e Vantagens Fixas — Pessoal Civil": 4471712.75,
-      "Outros Serviços de Terceiros — Pessoa Jurídica": 1533128.37,
+      "Outros Serviços de Terceiros — Pessoa Jurídica": 1533771.37,
       "Serviços de Consultoria": 1083218.98,
-      "Obrigações Patronais": 668464.8,
+      "Obrigações Patronais": 705002.97,
       "Diárias — Civil": 473925.0,
       "Serviços de Tecnologia da Informação": 237936.74,
       "Auxílio-Alimentação": 185088.4,
@@ -2086,6 +2086,19 @@
         "valor": 36538.17,
         "descricao": "DESPESA QUE SE EMPENHA REFERENTE AO INSS PATRONAL DEVIDO, REFERENTE A FOLHA DE PAGAMENTO DO MES DE NOVEMBRO DE 2026.",
         "empenho": "1264",
+        "elemento": "13",
+        "natureza": "319013",
+        "pago": 36538.17,
+        "empenhado": 36538.17
+      },
+      {
+        "data": "2026-12-23",
+        "fornecedor": "INSTITUTO NACIONAL DE SEGURIDADE SOCIAL",
+        "cnpj": "29.979.036/0087-10",
+        "categoria": "Obrigações Patronais",
+        "valor": 36538.17,
+        "descricao": "DESPESA QUE SE EMPENHA REFERENTE AO PATRONAL DEVIDO AO INSS, REFERENTE A FOLHA DE PAGAMENTO DO MES DE DEZEMBRO DE 2026.",
+        "empenho": "1320",
         "elemento": "13",
         "natureza": "319013",
         "pago": 36538.17,
@@ -8837,6 +8850,19 @@
         "natureza": "319113",
         "pago": 695.28,
         "empenhado": 695.28
+      },
+      {
+        "data": "2026-12-23",
+        "fornecedor": "ORTEGA & PINHEIRO LTDA- ME",
+        "cnpj": "11.248.117/0001-05",
+        "categoria": "Outros Serviços de Terceiros — Pessoa Jurídica",
+        "valor": 630.0,
+        "descricao": "DESPESA QUE SE EMPENHA REFERENTE AO PRONTO PAGAMENTO Nº 004/2026 - SERVIÇO DE CHAVEIRO.",
+        "empenho": "1321",
+        "elemento": "39",
+        "natureza": "339039",
+        "pago": 630.0,
+        "empenhado": 630.0
       },
       {
         "data": "2026-08-17",
@@ -18160,6 +18186,19 @@
         "empenhado": 13.0
       },
       {
+        "data": "2026-12-23",
+        "fornecedor": "CAIXA ECONOMICA FEDERAL -FILIAL",
+        "cnpj": "00.360.305/4637-16",
+        "categoria": "Outros Serviços de Terceiros — Pessoa Jurídica",
+        "valor": 13.0,
+        "descricao": "DESPESA QUE SE EMPENHA REFERENTE A TARIFAS BANCÁRIAS (23/12).",
+        "empenho": "1322",
+        "elemento": "39",
+        "natureza": "339039",
+        "pago": 13.0,
+        "empenhado": 13.0
+      },
+      {
         "data": "2026-01-22",
         "fornecedor": "CAIXA ECONOMICA FEDERAL -FILIAL",
         "cnpj": "00.360.305/4637-16",
@@ -18858,7 +18897,7 @@
   "notaFinanceiro": "O endpoint de folha de pagamento (subsídio) está indisponível nesta câmara no momento (erro do lado deles). Os valores mostrados são apenas diárias pagas.",
   "naoVerificado": {
     "notasFiscais": "não verificado: o portal mostra o valor pago a cada vereador, mas não publica as notas fiscais nem a prestação de contas de cada um; quem quiser as notas pode pedir à câmara pela Lei de Acesso à Informação (e-SIC)",
-    "subsidio": "não verificado: a folha de pagamento (subsídio) não respondeu no portal de transparência da câmara (tentativa em 2026-12-23)"
+    "subsidio": "não verificado: a folha de pagamento (subsídio) não respondeu no portal de transparência da câmara (tentativa em 2026-12-24)"
   },
   "entidadeConfirmada": "CAMARA MUNICIPAL DE NOVA ALVORADA DO SUL (nome da entidade nos registros, Empresa=9)"
 }
