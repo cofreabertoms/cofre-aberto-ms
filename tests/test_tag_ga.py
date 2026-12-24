@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Toda página publicada tem a mesma tag do GA4 da capa (04/12/2026).
 
-Varre as páginas HTML publicadas (.github/publicar.txt e os .html da raiz) e reprova a que não carregar o gtag.js com o
+Varre as páginas HTML publicadas (.github/publicar.txt, .github/site.txt e os .html da raiz) e reprova a que não carregar o gtag.js com o
 ID da capa ou não fizer o gtag("config") com esse ID. Páginas de redirecionamento (meta refresh) ficam de fora: o
 visitante sai delas na hora. O ID é lido da capa (index.html), não fixado aqui.
 """
@@ -19,7 +19,11 @@ GA = ids.pop()
 REFRESH = re.compile(r"<meta[^>]+http-equiv=[\"']refresh[\"']", re.I)
 CONFIG = re.compile(r"gtag\(\s*[\"']config[\"']\s*,\s*[\"']" + re.escape(GA) + r"[\"']")
 
-pastas = [l.strip() for l in open(ROOT / ".github" / "publicar.txt", encoding="utf-8") if l.strip() and not l.startswith("#")]
+# 24/12/2026: também a lista do que vai ao ar (.github/site.txt); /servidor/, gabinetes e a atividade dos vereadores
+# estavam só nela e escaparam do teste.
+pastas = []
+for lista in ("publicar.txt", "site.txt"):
+    pastas += [l.strip().rstrip("/") for l in open(ROOT / ".github" / lista, encoding="utf-8") if l.strip() and not l.startswith("#")]
 arqs = set(ROOT.glob("*.html"))
 for p in pastas:
     q = ROOT / p

@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """SEO (aprovado pelo dono em 23/12/2026): JSON-LD WebPage+Breadcrumb nas páginas
 principais que ainda não têm schema. Idempotente; só título/descrição/canonical da própria página."""
-import json, re
+import json, re, sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from gerar_paginas_parlamentares import GA_TAG  # noqa: E402  (tag do GA4 igual à da capa)
 ROOT=Path(__file__).resolve().parent.parent
 BASE="https://cofreabertoms.com.br"
 PAGINAS=["deputados-estaduais-ms.html","senadores-ms.html","metodologia.html","press.html","atividade-vereadores-campo-grande/index.html"]
@@ -144,7 +146,8 @@ print("seo entidades/cidades ok")
 # SEO 24/12/2026 rodada seguinte: 404 útil, hub de dados abertos CSV,
 # ItemList nas perguntas e links internos para os hubs. Idempotente.
 def _pagina(titulo, desc, url, corpo, schema, robots="index,follow,max-image-preview:large"):
-    return f"""<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
+    return f"""<!DOCTYPE html><html lang="pt-BR"><head>
+{GA_TAG}<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{titulo} | Cofre Aberto MS</title><meta name="description" content="{desc}">
 <meta name="robots" content="{robots}"><link rel="canonical" href="{url}">
