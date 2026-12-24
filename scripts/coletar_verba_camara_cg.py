@@ -1397,6 +1397,15 @@ def coletar_pessoal_gabinetes():
     norm = lambda t: re.sub(r"[^A-Z0-9 ]", "", _sem_acento(t)).strip()
     por_lotacao = {norm(v["nome"]): v["nome"] for v in atual["vereadores"]}
     gab, presidencia = {}, {"n": 0, "total": 0.0}
+    # Decisão do dono em 23/12/2026: servidor que a folha lança num gabinete mas que, por informação recebida,
+    # não trabalha nele, sai do gabinete e fica "Câmara — lotação a confirmar" (não soma a outro vereador) até a
+    # LAI ou documento oficial confirmar. Identificação pelo SHA-256 do nome normalizado: nenhum nome no código.
+    try:
+        cfg_lac = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "config", "lotacao_a_confirmar_cg.json"), encoding="utf-8"))
+    except Exception:
+        cfg_lac = {}
+    retirar = {(i["vereadorNaFolha"], i["nomeSha256"]) for i in cfg_lac.get("itens") or []}
+    lac = []
     for reg in registros:
         if _sem_acento(reg.get("CARGO")).startswith("VEREADOR"):
             continue
@@ -1408,6 +1417,9 @@ def coletar_pessoal_gabinetes():
             continue
         nome = por_lotacao.get(lot)
         if not nome:
+            continue
+        if (nome, hashlib.sha256(norm(reg.get("NOME")).encode()).hexdigest()) in retirar:
+            lac.append({"cargo": str(reg.get("CARGO") or "").strip().capitalize(), "bruto": round(valor, 2), "retiradoDe": nome})
             continue
         g = gab.setdefault(nome, {"n": 0, "total": 0.0, "equipe": []})
         g["n"] += 1
@@ -1446,6 +1458,14 @@ def coletar_pessoal_gabinetes():
         atual["presidencia"]["servidoresAdicionais"] = presidencia["n"]
         atual["presidencia"]["gastoMensal"] = round(presidencia["total"], 2)
     atual["referenciaPessoal"] = f"{MESES_NOME[mes - 1]}/{ano}"
+    if lac:
+        atual["lotacaoAConfirmar"] = {"rotulo": "Câmara — lotação a confirmar", "referencia": atual["referenciaPessoal"],
+                                      "servidores": len(lac), "bruto": round(sum(x["bruto"] for x in lac), 2), "equipe": lac,
+                                      "nota": cfg_lac.get("decisao", "")}
+    for v in atual["vereadores"]:
+        nota = cfg_lac.get("nota") if any(x["retiradoDe"] == v["nome"] for x in lac) else None
+        if nota and v.get("gabinete"):
+            v["gabinete"]["notaLotacao"] = nota
     json.dump(atual, open(ARQUIVO_CAMARA, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
     log(f"✅ Pessoal dos gabinetes atualizado ({atual['referenciaPessoal']}): "
         f"{resumo['totalFuncionariosGabinetes']} servidores, R$ {resumo['totalGastoPessoalMensal']:,.2f}/mês")

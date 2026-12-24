@@ -3849,7 +3849,7 @@ function renderCamaraMunicipal(data) {
       </div>
       ${(gabinete.equipe || []).length ? `
       <p class="section-note" style="margin:4px 0 8px">Correção em 19/12/2026: nome, cargo e salário da composição de novembro/2026, só onde o casamento cargo/bruto/gabinete é único (${vereadores.reduce((n, x) => n + (x.gabinete?.equipe || []).filter(y => y.nome).length, 0)} de ${vereadores.reduce((n, x) => n + (x.gabinete?.equipe || []).length, 0)}); o restante fica nome não verificado, sem gabinete inventado, porque a folha republicada não informa o gabinete. Composição atual não verificada.</p>
-      ${gabinete.contestacao ? `<p class="section-note" style="margin:4px 0 8px;color:#92400e"><b>${escHTML(gabinete.contestacao)}</b></p>` : ""}
+      ${gabinete.notaLotacao ? `<p class="section-note" style="margin:4px 0 8px;color:#92400e"><b>${escHTML(gabinete.notaLotacao)}</b></p>` : ""}
       <table class="notes-table">
         <thead><tr><th>Nome</th><th>Cargo</th>${gabinete.equipe.some(x => x.bruto != null) ? '<th class="num">Salário bruto</th>' : ""}</tr></thead>
         <tbody>${gabinete.equipe.map(x => `<tr><td>${escHTML(x.nome || "não verificado")}</td><td>${escHTML(x.cargo || "—")}${(x.outroVinculo || []).map(o => `<div class="outro-vinc${o.cessao ? " cessao" : ""}">${o.cessao ? "Também na folha (provável cessão)" : "⚠ Outro vínculo público"}: ${escHTML(o.orgao)} — ${escHTML(o.cargo || "")}</div>`).join("")}</td>${x.bruto != null ? `<td class="num">${formatBRL(x.bruto)}</td>` : ""}</tr>`).join("")}</tbody>
