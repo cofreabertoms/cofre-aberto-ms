@@ -260,7 +260,12 @@ def main():
             log(f"   ✅ {chave} {ano}: {len(rows)}/{n} lidos · total da fonte {tot} · soma dos itens {soma} · {'bate' if bate else 'NÃO bate' if tot and soma else 'sem total'}")
             atual.update(fonte=BASE + "/index/ (Portal da Transparência da Câmara Municipal de Campo Grande, portal novo)",
                          aprovacao="fonte aprovada pelo dono em 24/12/2026", ultimaAtualizacao=agora)
-            json.dump(atual, open(a.saida, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+            blob0 = json.dumps(atual, ensure_ascii=False, indent=1)
+            docs = re.findall(r'"cnpj": "([^"]+)"', blob0)
+            if re.search(r"\b\d{3}\.\d{3}\.\d{3}-\d{2}\b", blob0) or any(not e_empresa(so_digitos(x)) for x in docs):
+                log("❌ CPF ou documento que não é CNPJ válido no arquivo — nada gravado, dado anterior mantido")
+                sys.exit(2)
+            open(a.saida, "w", encoding="utf-8").write(blob0)
     blob = json.dumps(atual, ensure_ascii=False)
     if re.search(r"\b\d{3}\.\d{3}\.\d{3}-\d{2}\b", blob) or re.search(r"\"(?:cnpj|credor|vereador|cargo|descricao)\": \"[^\"]*\b\d{11}\b", blob):
         log("❌ formato de CPF encontrado no arquivo — não gravar")

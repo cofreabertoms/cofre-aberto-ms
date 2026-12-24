@@ -50,6 +50,17 @@ def main():
                        "detalhe": f"{n} empenhos de diárias" + (f"; maior gasto: {top}" if top else "")})
 
     cg = carregar("camara_municipal.json").get("diarias")
+    # 24/12/2026: diárias da Câmara CG vêm do portal novo (fonte aprovada pelo dono em 24/12/2026); o portal antigo
+    # devolve a consulta vazia. Só entra se a leitura do ano estiver completa.
+    pn = ((carregar("camara_cg_portal.json").get("anos") or {}).get(str(ANO)) or {}).get("diarias") or {}
+    if pn.get("completo"):
+        itens = pn.get("itens") or []
+        nver = len({i["vereador"] for i in itens if i.get("vereador")})
+        orgaos.append({"orgao": "Câmara Municipal de Campo Grande", "total": round(sum(i.get("pago") or 0 for i in itens), 2),
+                       "situacao": "publica", "aba": "camara",
+                       "fonte": "Portal da Transparência da Câmara (portal novo, tela Diárias)",
+                       "detalhe": f"{len(itens)} empenhos de diárias; {nver} vereadores com diária no ano"})
+        cg = None
     if cg and cg.get("ano") == ANO:
         orgaos.append({"orgao": "Câmara Municipal de Campo Grande", "total": cg["total"],
                        "situacao": "publica" if cg["registros"] else "nao_publica", "aba": "camara",
