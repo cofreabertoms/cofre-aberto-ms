@@ -332,8 +332,14 @@ def main():
         t = unicodedata.normalize("NFKD", str(t or "")).encode("ascii", "ignore").decode().lower()
         return re.sub(r"[^a-z0-9]+", "-", t).strip("-")
     paginas_gabinete_cg = {"dados/camara_municipal.json", "dados/painel/camara_municipal.json",
-                           "orgao/camara-campo-grande/index.html"} | {
-        f"vereador/{_slug(v.get('nome'))}/index.html" for v in _j(DADOS / "camara_municipal.json").get("vereadores") or []}
+                           "orgao/camara-campo-grande/index.html", "servidores/index.html", "sitemap.xml", "sitemap-servidores.xml", "sitemap-gabinetes.xml", "sitemap-vereadores.xml"} | {
+        f"vereador/{_slug(v.get('nome'))}/{sufixo}" for v in _j(DADOS / "camara_municipal.json").get("vereadores") or []
+        for sufixo in ("index.html", "gabinete/index.html")} | {
+        f"servidor/{_slug(e.get('nome'))}/index.html"
+        for v in _j(DADOS / "camara_municipal.json").get("vereadores") or []
+        for e in (v.get("gabinete") or {}).get("equipe") or [] if e.get("nome")}
+    # páginas /vereador/<slug>/gabinete/, /servidor/<slug>/ e /servidores/: nome+cargo+bruto da equipe
+    # nomeada dos gabinetes da Câmara CG (aprovado pelo dono em 23/12/2026, SEO); sem CPF nem matrícula
     ruins = {}
     for f in arquivos:
         if str(f) in paginas_gabinete_cg:
