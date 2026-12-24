@@ -81,6 +81,8 @@ Quando um valor já publicado muda por correção, a página mostra uma **nota d
 - CPF nunca: a razão social de MEI na Receita traz o CPF do dono — `sem_cpf()` tira; a entrega na fila recusa número com formato de CPF.
 
 ## Sessões
+- **Uma IA por vez no repositório; hoje, só o Claude Code** (dono, 23/12/2026). A sessão Muse foi instruída a parar todos os commits. Se aparecer commit de outra sessão ou IA, avisar o dono e não mexer nele sem consultá-lo.
+
 A sessão que criou as **vistorias diárias e os lembretes agendados** continua responsável por eles. Outras sessões não criam, alteram nem apagam agendamentos.
 
 ## Atividade dos vereadores CG e pausa — 23/12/2026
