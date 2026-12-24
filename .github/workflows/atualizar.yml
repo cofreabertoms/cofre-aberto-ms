@@ -1182,7 +1182,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          export COLETA_INICIO=$(gh api repos/${{ github.repository }}/actions/runs/${{ github.run_id }} --jq .run_started_at 2>/dev/null || true)
+          export COLETA_INICIO=$(python3 scripts/inicio_coleta.py 2>/dev/null || true)  # início real (1º job a rodar), regra do ICP de 24/12/2026
           python3 scripts/proteger_publicacao.py
 
       # Depois da proteção da publicação (25/11/2026): a conferência compara a versão que vai ao ar — se uma base foi mantida
@@ -1196,7 +1196,7 @@ jobs:
           PORTAL_TRANSPARENCIA_API_KEY: ${{ secrets.PORTAL_TRANSPARENCIA_API_KEY }}
           CONFERENCIA_PULAR: emendas,shows,alugueis,deputados,deputados-estaduais   # jobs próprios: conferir_emendas e conferir_pncp (05/12/2026); deputados na coleta do meio do dia (09/12/2026)
         run: |
-          export COLETA_INICIO=$(gh api repos/${{ github.repository }}/actions/runs/${{ github.run_id }} --jq .run_started_at 2>/dev/null || true)
+          export COLETA_INICIO=$(python3 scripts/inicio_coleta.py 2>/dev/null || true)  # início real (1º job a rodar), regra do ICP de 24/12/2026
           python3 -u scripts/validar_fontes.py || echo "⚠️ validar_fontes.py falhou — conferência anterior mantida"
 
       - name: ICP — registro da execução dos robôs (logs reais), notas e páginas /confiabilidade/
@@ -1204,7 +1204,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REGISTRO_PULAR: deputados   # registrada pela coleta do meio do dia (deputados-federais.yml)
         run: |
-          export COLETA_INICIO=$(gh api repos/${{ github.repository }}/actions/runs/${{ github.run_id }} --jq .run_started_at 2>/dev/null || true)
+          export COLETA_INICIO=$(python3 scripts/inicio_coleta.py 2>/dev/null || true)  # início real (1º job a rodar), regra do ICP de 24/12/2026
           python3 scripts/registrar_execucao.py || echo "⚠️ registrar_execucao.py falhou — execução registrada como não verificada"
           python3 scripts/gerar_icp.py || echo "⚠️ gerar_icp.py falhou — índice anterior mantido"
           # sitemap: passo final único, depois de todos os geradores de página (scripts/gerar_sitemap.py)
@@ -1552,7 +1552,7 @@ jobs:
           CONFERENCIA_PRAZO_MIN: "18"
           CONFERENCIA_TETO_SEG: "1080"
         run: |
-          export COLETA_INICIO=$(gh api repos/${{ github.repository }}/actions/runs/${{ github.run_id }} --jq .run_started_at 2>/dev/null || true)
+          export COLETA_INICIO=$(python3 scripts/inicio_coleta.py 2>/dev/null || true)  # início real (1º job a rodar), regra do ICP de 24/12/2026
           antes=$(wc -l < dados/icp_verificacoes.jsonl)
           # antes da conferência do dia: reavalia, sem chamar a API, a última conferência gravada (regra de 28/11/2026)
           python3 -u scripts/validar_fontes.py --reavaliar-emendas || echo "⚠️ reavaliação de Emendas falhou — conferência gravada mantida"
@@ -1623,7 +1623,7 @@ jobs:
           CONFERENCIA_PRAZO_MIN: "12"
           CONFERENCIA_TETOS: "deputados-estaduais=600"
         run: |
-          export COLETA_INICIO=$(gh api repos/${{ github.repository }}/actions/runs/${{ github.run_id }} --jq .run_started_at 2>/dev/null || true)
+          export COLETA_INICIO=$(python3 scripts/inicio_coleta.py 2>/dev/null || true)  # início real (1º job a rodar), regra do ICP de 24/12/2026
           antes=$(wc -l < dados/icp_verificacoes.jsonl)
           inicio=$(date +%s)
           python3 -u scripts/validar_fontes.py deputados-estaduais
@@ -1686,7 +1686,7 @@ jobs:
           CONFERENCIA_PRAZO_MIN: "36"
           CONFERENCIA_TETOS: "shows=1500,alugueis=600"
         run: |
-          export COLETA_INICIO=$(gh api repos/${{ github.repository }}/actions/runs/${{ github.run_id }} --jq .run_started_at 2>/dev/null || true)
+          export COLETA_INICIO=$(python3 scripts/inicio_coleta.py 2>/dev/null || true)  # início real (1º job a rodar), regra do ICP de 24/12/2026
           antes=$(wc -l < dados/icp_verificacoes.jsonl)
           inicio=$(date +%s)
           python3 -u scripts/validar_fontes.py shows alugueis

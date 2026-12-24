@@ -396,6 +396,15 @@ try:
 except RuntimeError:
     check(True, "Câmara: página que não vem → exceção (leitura parcial não serve)")
 
+# 24/12/2026 (regra do ICP aprovada pelo dono): a trava de 2 h conta do início real da coleta (1º job a rodar),
+# não do disparo; nenhum workflow pode voltar a usar run_started_at para COLETA_INICIO.
+import glob as _glob
+for _wf in _glob.glob(str(Path(__file__).resolve().parent.parent / ".github" / "workflows" / "*.yml")):
+    for _l in open(_wf, encoding="utf-8"):
+        if "COLETA_INICIO=" in _l:
+            check("inicio_coleta.py" in _l and "run_started_at" not in _l,
+                  f"{Path(_wf).name}: COLETA_INICIO deve vir de scripts/inicio_coleta.py (início real, não o disparo)")
+
 print(f"✅ {len(oks)} checagens OK · ❌ {len(erros)} erros")
 for e in erros:
     print("❌", e)
