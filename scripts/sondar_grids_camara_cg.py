@@ -20,7 +20,8 @@ h = s.post(B + "/homepage_blank/", data={"nmgp_parms": "nm_run_menu?#?1?@?nm_apl
                                           "script_case_init": "1", "nm_apl_menu": "menu"}, timeout=60).text
 for nome in ("openIframeForm", "openIframeFormRepasse", "openIframeFormCronologia", "openIframeFormDiarias"):
     m = re.search(r"function\s+" + nome + r"\s*\([^)]*\)\s*\{(.{0,1500}?)\n\s*\}", h, re.S)
-    print(f"JS {nome}: {re.sub(r'\\s+', ' ', m.group(1))[:1500] if m else 'não achado'}")
+    corpo = re.sub(r"\s+", " ", m.group(1))[:1500] if m else "não achado"
+    print(f"JS {nome}: {corpo}")
 cards = re.findall(r"<h\d[^>]*>([^<]{2,80})</h\d>", h)
 print("títulos dos cartões:", [unescape(x).strip() for x in cards][:30])
 
