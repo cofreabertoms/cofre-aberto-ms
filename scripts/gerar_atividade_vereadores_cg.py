@@ -21,6 +21,24 @@ PAGINA = RAIZ / "atividade-vereadores-campo-grande" / "index.html"
 AVISO_FIXO = ("Presença, voto nominal, diárias e o total de requerimentos não entram porque a Câmara "
               "não publica esses dados por vereador. O ranking mede o que está nas fontes oficiais, "
               "não a qualidade do mandato.")
+# 23/12/2026 (pedido do dono): barra de rolagem também em cima das tabelas largas, sincronizada com a de baixo
+ROLAGEM_TOPO = """<style>.rolagem-topo{position:relative;height:10px;margin:8px 0 2px;background:#2a2a2a;border-radius:5px;
+cursor:pointer;touch-action:none}.rolagem-topo>i{position:absolute;top:0;bottom:0;left:0;background:#F4C841;border-radius:5px}
+.tabela-wrap{scrollbar-width:thin;scrollbar-color:#F4C841 #2a2a2a}</style><script>(function(){
+function liga(w){var t=w.querySelector('table');if(!t)return;var b=w.previousElementSibling;
+if(!(b&&b.classList.contains('rolagem-topo'))){b=document.createElement('div');b.className='rolagem-topo';
+b.setAttribute('aria-hidden','true');b.innerHTML='<i></i>';w.parentNode.insertBefore(b,w);
+var arr=null;function ir(x){var r=b.getBoundingClientRect(),f=(x-r.left-(arr||0))/r.width;w.scrollLeft=f*w.scrollWidth}
+b.addEventListener('pointerdown',function(e){var th=b.firstChild.getBoundingClientRect();
+arr=(e.clientX>=th.left&&e.clientX<=th.right)?e.clientX-th.left:th.width/2;b.setPointerCapture(e.pointerId);ir(e.clientX)});
+b.addEventListener('pointermove',function(e){if(arr!==null)ir(e.clientX)});
+b.addEventListener('pointerup',function(){arr=null});w.addEventListener('scroll',function(){pinta(w,b)})}
+pinta(w,b)}
+function pinta(w,b){var sw=w.scrollWidth,cw=w.clientWidth;if(!w.offsetParent||sw<=cw+2){b.style.display='none';return}
+b.style.display='';b.firstChild.style.width=(100*cw/sw)+'%';b.firstChild.style.left=(100*w.scrollLeft/sw)+'%'}
+function tudo(){document.querySelectorAll('main .tabela-wrap').forEach(liga)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',tudo);else tudo();
+window.addEventListener('resize',tudo);document.addEventListener('toggle',function(){setTimeout(tudo,50)},true);})();</script>"""
 SLUG_EXTRA = {"Papy (Epaminondas Neto)": "papy"}
 
 
@@ -384,7 +402,7 @@ def montar(d, cfg):
     p.append("</section>")
     p.append("<p class='nota'>Fontes oficiais: Câmara Municipal de Campo Grande (atas, Diário do Legislativo, Legis, verba "
              "indenizatória e folha), DIOGRANDE. Dados estruturados em <code>dados/atividade_vereadores_cg.json</code>. "
-             "Equipe Cofre Aberto MS.</p></main>")
+             "Equipe Cofre Aberto MS.</p>" + ROLAGEM_TOPO + "</main>")
     return "\n".join(p), rk
 
 
