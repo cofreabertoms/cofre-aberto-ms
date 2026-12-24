@@ -119,6 +119,9 @@ def limpa_nome(t):
 
 def escreve_se_mudou(path, conteudo):
     path.parent.mkdir(parents=True, exist_ok=True)
+    if isinstance(conteudo, str) and str(path).endswith(".html"):
+        import links_externos  # 23/12/2026: links externos em nova aba já na gravação de cada página
+        conteudo = links_externos.ajustar(conteudo)
     dados = conteudo.encode("utf-8") if isinstance(conteudo, str) else conteudo
     if path.exists() and path.read_bytes() == dados:
         return False
