@@ -2115,7 +2115,9 @@ def janela_coleta(agora_utc=None):
     """(vale, motivo). Vale só dentro do robô (agendado ou disparado pela aba Actions — o que importa é ser a mesma
     coleta, não quem disparou): mesmo ID de coleta (GITHUB_RUN_ID do workflow "Atualizar dados
     diariamente", o mesmo cujos artefatos trouxeram os dados) e até JANELA_COLETA_H horas depois do início da coleta
-    (COLETA_INICIO). Motivo (19/11/2026): uma conferência manual do Governo MS rodou ~11 h depois da coleta, a fonte já
+    (COLETA_INICIO, desde 24/12/2026 o início real da coleta — o 1º job que começou a rodar, via scripts/inicio_coleta.py —
+    e não o disparo, para atraso de fila do GitHub não invalidar a conferência; regra aprovada pelo dono em 24/12/2026).
+    Motivo (19/11/2026): uma conferência manual do Governo MS rodou ~11 h depois da coleta, a fonte já
     tinha pagamentos lançados depois, e a divergência entrou no ICP sem indicar erro nos dados."""
     from datetime import timezone
     run, wf, ini = os.environ.get("GITHUB_RUN_ID"), os.environ.get("GITHUB_WORKFLOW") or "", os.environ.get("COLETA_INICIO")

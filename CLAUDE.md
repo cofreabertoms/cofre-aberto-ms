@@ -32,7 +32,7 @@ Decisões que mudam **metodologia, dados publicados, dados pessoais ou custo** (
 
 ## ICP (índice de confiabilidade) — regras de conferência
 - Conferido é só o que foi comparado **um a um** com a fonte oficial; total que bate é indicador à parte.
-- **Trava de 2 h:** a conferência só vale se rodar na mesma execução da coleta, até 2 h depois do início.
+- **Trava de 2 h:** a conferência só vale se rodar na mesma execução da coleta, até 2 h depois do início **real** da coleta (primeiro job que começou a rodar, `scripts/inicio_coleta.py`), não do disparo — atraso de fila do GitHub não invalida (aprovado pelo dono em 24/12/2026).
 - **Janela de 30 dias com hash:** registro conferido vale 30 dias enquanto não mudar.
 - **Sem tolerância** de "mudou na fonte": diferença é divergência.
 - Campo que a fonte não informa (ou parte que ela não separa) fica **"não verificado"** com o motivo; nunca completar com o número do próprio site.
