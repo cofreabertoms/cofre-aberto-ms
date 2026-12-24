@@ -556,6 +556,9 @@ def quando():
     return data_br((carregar("status.json").get("ultimaAtualizacao") or HOJE.isoformat())[:10])
 
 
+NOTA_MATRICULA_SS = 'Correção em 23/12/2026, válida até 23/03/2027: os dados públicos da aba Supersalários traziam a matrícula funcional de 440 servidores; a matrícula foi retirada (decisão do dono em 23/12/2026). O nome, o cargo, o órgão e os valores continuam, como nos portais oficiais. A conferência com a fonte segue sendo feita pela matrícula, fora do site.'
+
+
 def tema_supersalarios():
     ss = carregar("supersalarios.json")
     if not ss.get("teto"):
@@ -564,6 +567,8 @@ def tema_supersalarios():
     r0 = (f"Em MS, {milhar(ss.get('liquidoAcimaTeto') or 0)} pessoas receberam salário líquido acima do teto de {brl(ss['teto'])} no último mês "
           f"publicado por cada órgão (fonte: contracheques dos órgãos e DadosJusBr; dados de {quando()}).")
     corpo = f"<div class='resposta'>{e(r0)}</div>"
+    if _hoje_cg().isoformat() <= "2027-03-23":  # nota de correção datada, 90 dias (decisão do dono em 23/12/2026)
+        corpo += f"<p class='aviso'><strong>{e(NOTA_MATRICULA_SS)}</strong></p>"
     corpo += kpis([(brl(ss["teto"]), "teto constitucional (subsídio do STF)"), (milhar(ss.get("liquidoAcimaTeto") or 0), "pessoas com líquido acima do teto"),
                   (milhar(ss.get("acimaTeto") or 0), "com bruto acima do teto"), (milhar(ss.get("totalPessoas") or 0), "contracheques analisados")])
     corpo += ("<p>O teto do funcionalismo é o subsídio de ministro do STF. Mesmo assim, verbas indenizatórias e outros "
