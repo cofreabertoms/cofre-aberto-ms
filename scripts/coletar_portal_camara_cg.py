@@ -66,6 +66,31 @@ def sem_cpf(t):
     return re.sub(r"\b\d{11}\b", "", t).strip()
 
 
+def cnpj_valido(d):
+    if len(d) != 14 or len(set(d)) == 1:
+        return False
+    def dv(base, pesos):
+        r = sum(int(x) * w for x, w in zip(base, pesos)) % 11
+        return "0" if r < 2 else str(11 - r)
+    return d[12] == dv(d[:12], [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2]) and d[13] == dv(d[:13], [6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2])
+
+
+def cpf_valido(d):
+    if len(d) != 11 or len(set(d)) == 1:
+        return False
+    for n in (9, 10):
+        r = sum(int(d[i]) * (n + 1 - i) for i in range(n)) * 10 % 11 % 10
+        if r != int(d[n]):
+            return False
+    return True
+
+
+def e_empresa(doc):
+    """24/12/2026 (erro nosso): o portal completa o CPF com zeros até 14 dígitos. Só é empresa o número que é CNPJ
+    válido e cujos últimos 11 dígitos não formam um CPF válido; na dúvida, pessoa física (nunca publicar CPF)."""
+    return cnpj_valido(doc) and not (doc.startswith("000") and cpf_valido(doc[3:]))
+
+
 def cnpj_fmt(d):
     return f"{d[:2]}.{d[2:5]}.{d[5:8]}/{d[8:12]}-{d[12:]}"
 
@@ -184,13 +209,13 @@ def limpar_despesas(rows):
         kdoc = next((k for k in r if "cpf" in k or "cnpj" in k), None)
         kcred = "nomecredor" if "nomecredor" in r else next((k for k in r if k.startswith("nome")), None)
         doc = so_digitos(r.get(kdoc) if kdoc else "")
-        pj = len(doc) == 14
+        pj = e_empresa(doc)
         cred = r.get(kcred) if kcred else ""
         pega = lambda *ks: next((r[k] for k in r for x in ks if x in k), None)
         item = {"empenho": next((r[k] for k in r if "empenho" in k and not k.startswith(("valor", "data"))), None), "data": data_iso(pega("dataempenho", "data")),
                 "natureza": pega("natureza"), "categoria": r.get("categoria"), "grupo": r.get("grupo"),
                 "modalidade": r.get("modalidade"), "elemento": r.get("elemento"), "subelemento": r.get("subelemento"),
-                "credor": sem_cpf(cred) if pj else "pessoa física", "cnpj": cnpj_fmt(doc) if pj else None,
+                "credor": sem_cpf(cred) if pj else "pessoa física ou documento não confirmado como CNPJ", "cnpj": cnpj_fmt(doc) if pj else None,
                 # descrição não é guardada nesta fase: pode citar pessoas (24/12/2026)
                 "empenhado": valor(pega("valorempenho")), "liquidado": valor(pega("valorliquidado")), "pago": valor(pega("valorpag"))}
         out.append(item)
