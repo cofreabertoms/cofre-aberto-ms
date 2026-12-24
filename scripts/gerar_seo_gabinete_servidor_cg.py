@@ -8,6 +8,9 @@ lotação só onde a composição conferida traz nome. Não sobrescreve página 
 import json, re, unicodedata, html
 from pathlib import Path
 from collections import Counter
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from gerar_paginas_parlamentares import GA_TAG  # noqa: E402  (tag do GA4 igual à da capa)
 
 BASE = "https://cofreabertoms.com.br"
 SRC = Path(__file__).resolve().parent.parent/"dados/camara_municipal.json"
@@ -23,7 +26,8 @@ def esc(s): return html.escape(str(s), quote=True)
 def page(url, title, desc, body, schema):
     ld = json.dumps(schema, ensure_ascii=False)
     assert not re.search(r"\b\d{6,}\b", ld), "identificador longo no schema"
-    return f"""<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+    return f"""<!doctype html><html lang="pt-BR"><head>
+{GA_TAG}<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)}</title><meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{BASE}{url}">
