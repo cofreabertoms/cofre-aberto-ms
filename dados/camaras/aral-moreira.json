@@ -1,7 +1,7 @@
 {
   "cidade": "Aral Moreira",
-  "ultimaAtualizacao": "2026-12-23T00:37:46",
-  "fonte": "Portal Transparência Fiorilli (177.73.104.13:8079) — Dados Abertos — 2026-12-23T00:37:46",
+  "ultimaAtualizacao": "2026-12-23T18:58:49",
+  "fonte": "Portal Transparência Fiorilli (177.73.104.13:8079) — Dados Abertos — 2026-12-23T18:58:49",
   "sistema": "Fiorilli SCPI 9.0",
   "portalOficial": "http://cmaralmoreira.ms.gov.br/",
   "temDadosFinanceiros": true,
@@ -1130,7 +1130,7 @@
     }
   ],
   "despesasInstitucionais": {
-    "totalGeral": 4904348.92,
+    "totalGeral": 4926138.36,
     "totalNotas": 421,
     "entidadeNosRegistros": [
       "CAMARA MUNICIPAL DE ARAL MOREIRA"
@@ -1138,8 +1138,8 @@
     "porCategoria": {
       "Vencimentos e Vantagens Fixas — Pessoal Civil": 2415165.86,
       "Diárias — Civil": 827196.3,
+      "Obrigações Patronais": 563093.57,
       "Outros Serviços de Terceiros — Pessoa Jurídica": 542960.22,
-      "Obrigações Patronais": 541304.13,
       "Serviços de Consultoria": 141524.94,
       "Serviços de Tecnologia da Informação": 125341.47,
       "Elemento 03": 102034.78,
@@ -2005,6 +2005,19 @@
         "natureza": "319113",
         "pago": 21823.81,
         "empenhado": 21823.81
+      },
+      {
+        "data": "2026-11-19",
+        "fornecedor": "INSS-INSTITUTO NACIONAL DO SEGURO SOCIAL",
+        "cnpj": "29.979.036/0001-40",
+        "categoria": "Obrigações Patronais",
+        "valor": 21789.44,
+        "descricao": "DESPESA QUE SE EMPENHA REFERENTE A CONTRIBUIÇÃO PATRONAL PARA O INSS - COMPETÊNCIA 12/2026.",
+        "empenho": "382",
+        "elemento": "13",
+        "natureza": "319013",
+        "pago": 21789.44,
+        "empenhado": 21789.44
       },
       {
         "data": "2026-03-23",
@@ -6607,19 +6620,6 @@
         "natureza": "339014",
         "pago": 0.0,
         "empenhado": -1398.18
-      },
-      {
-        "data": "2026-11-19",
-        "fornecedor": "INSS-INSTITUTO NACIONAL DO SEGURO SOCIAL",
-        "cnpj": "29.979.036/0001-40",
-        "categoria": "Obrigações Patronais",
-        "valor": 0.0,
-        "descricao": "DESPESA QUE SE EMPENHA REFERENTE A CONTRIBUIÇÃO PATRONAL PARA O INSS - COMPETÊNCIA 12/2026.",
-        "empenho": "382",
-        "elemento": "13",
-        "natureza": "319013",
-        "pago": 0.0,
-        "empenhado": 21789.44
       }
     ]
   },

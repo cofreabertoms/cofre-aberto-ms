@@ -1,6 +1,6 @@
 {
- "em": "2026-12-23T15:54:45",
- "runId": "51390279218",
+ "em": "2026-12-23T19:59:56",
+ "runId": "51458545321",
  "testes": {
   "json": {
    "codigo": 0,
@@ -19,38 +19,47 @@
    "erros": 0
   },
   "variacoes": {
-   "codigo": 0,
-   "erros": 0
+   "codigo": 1,
+   "erros": 1
   }
  },
  "resultado": "publicado_parcial",
  "motivos": [
   {
    "teste": "variacoes",
-   "base": "deputados",
-   "texto": "deputados: total acumulado caiu de 3,923,851.59 para -3,239,546.10 (-182.6%) — no mesmo ano o acumulado não deveria cair"
+   "base": "supersalarios",
+   "texto": "supersalarios: registros caíram de 92919 para 1383 (-99%) entre 2026-12-23T18:39 e 2026-12-23T18:58"
+  },
+  {
+   "teste": "variacoes",
+   "base": "supersalarios",
+   "texto": "supersalarios: total acumulado caiu de 57,851,833.11 para 34,676,749.77 (-40.1%) — no mesmo ano o acumulado não deveria cair"
   }
  ],
  "basesAfetadas": [
-  "deputados"
+  "supersalarios"
  ],
  "basesMantidas": {
-  "deputados": {
-   "dadosDe": "21/12",
+  "supersalarios": {
+   "dadosDe": "22/12",
    "arquivos": [
-    "dados/deputados_federais_ms.json",
-    "dados/ceap_federal/MS.json"
+    "dados/supersalarios.json"
    ],
    "motivos": [
     {
      "teste": "variacoes",
-     "base": "deputados",
-     "texto": "deputados: total acumulado caiu de 3,923,851.59 para -3,239,546.10 (-182.6%) — no mesmo ano o acumulado não deveria cair"
+     "base": "supersalarios",
+     "texto": "supersalarios: registros caíram de 92919 para 1383 (-99%) entre 2026-12-23T18:39 e 2026-12-23T18:58"
+    },
+    {
+     "teste": "variacoes",
+     "base": "supersalarios",
+     "texto": "supersalarios: total acumulado caiu de 57,851,833.11 para 34,676,749.77 (-40.1%) — no mesmo ano o acumulado não deveria cair"
     }
    ],
-   "texto": "dados de 21/12: a coleta de hoje não passou no teste de integridade"
+   "texto": "dados de 22/12: a coleta de hoje não passou no teste de integridade"
   }
  },
- "versaoMantida": "4991a16abc9c27856dc65f5fe2d3a43e69c355db",
- "evidencias": "artefato coleta-bloqueada-51390279218 (cifrado, 1 dia)"
+ "versaoMantida": "d5960f73507d7ebe16ebdf463e59cd2791e63ca5",
+ "evidencias": "artefato coleta-bloqueada-51458545321 (cifrado, 1 dia)"
 }

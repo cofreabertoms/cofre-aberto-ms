@@ -41,7 +41,7 @@ a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
 nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0;border-bottom:1px solid var(--border);gap:12px}
 .nav-cta{background:var(--accent-btn);color:#fff!important;border-radius:8px;padding:9px 18px;font-weight:600;font-size:.86rem;white-space:nowrap}
 .nav-cta.btn-apoie{color:#f5c842!important;align-items:center;gap:4px}
-@media(max-width:520px){nav img{width:110px;height:auto}nav .nav-cta{padding:7px 10px;font-size:.78rem}nav .nav-cta:not(.btn-apoie){font-size:0}nav .nav-cta:not(.btn-apoie)::after{content:"Painel →";font-size:.78rem}}
+@media(max-width:520px){nav img{width:110px;height:auto}nav .nav-cta{padding:7px 10px;font-size:.78rem}nav .nav-cta:not(.btn-apoie):not(.btn-voltar){font-size:0}nav .nav-cta:not(.btn-apoie):not(.btn-voltar)::after{content:"Painel →";font-size:.78rem}}
 .breadcrumb{font-size:.8rem;color:var(--ink-soft);padding:18px 0 0}.breadcrumb a{color:var(--ink-soft)}
 article{padding:24px 0 56px}
 .perfil{display:flex;gap:20px;align-items:center;margin-bottom:22px}
@@ -128,6 +128,9 @@ footer a{color:var(--ink-soft)}
 <h2>Cadastro na Receita Federal</h2>
 <p>Dados do CNPJ 31.614.778/0001-14, consultados em 12/11/2026 na BrasilAPI (espelho público do cadastro da Receita).</p>
 <div class="tabela-wrap"><table><tbody><tr><td class='f'>Abertura</td><td>26/09/2018</td></tr><tr><td class='f'>Situação</td><td>ATIVA desde 26/09/2018</td></tr><tr><td class='f'>Atividade principal</td><td>4664800 — Comércio atacadista de máquinas, aparelhos e equipamentos para uso odonto-médico-hospitalar; partes e peças</td></tr><tr><td class='f'>Atividades secundárias</td><td>2</td></tr><tr><td class='f'>Natureza jurídica</td><td>Sociedade Empresária Limitada</td></tr><tr><td class='f'>Porte</td><td>EMPRESA DE PEQUENO PORTE</td></tr><tr><td class='f'>Capital social</td><td>R$ 100.000,00</td></tr><tr><td class='f'>Sede</td><td>SOROCABA/SP</td></tr><tr><td class='f'>Sócios</td><td>JULIANO GARATELLI SPINOLA <small style='display:inline'>(Sócio-Administrador)</small>, LUIZ FERNANDO RODRIGUES <small style='display:inline'>(Sócio)</small></td></tr></tbody></table></div>
+<h2>Sinais de atenção</h2>
+<p class="aviso">Os testes automáticos da <a href="/cofre-aberto-ms.html#aba=auditoria">Auditoria</a> apontaram os padrões abaixo. <b>Sinal de atenção não é acusação</b>: muitos têm explicação legal. Se você representa a empresa, pode enviar sua explicação pelos <a href="/metodologia.html#correcoes">canais de correção</a> — ela é publicada aqui.</p>
+<ul><li style='margin-bottom:8px'><b>Sócios em comum na mesma licitação</b> (nível médio): EQAT SOLUÇÕES HOSPITALARES LTDA e MULT MED EQUIPAMENTOS HOSPITALARES LTDA venceram a mesma licitação (REGISTRO DE PREÇOS PARA EVENTUAL AQUISIÇÃO DE EQUIPAMENTOS MÉDICO-HOSPITALARES PARA ATENDER À REQUALIFICAÇÃO DAS UPAS E ATENDER UNIDADES DA GEAPS) e têm em comum o(s) sócio(s) JULIANO GARATELLI SPINOLA. Empresas do mesmo dono numa disputa podem simular concorrência. <a href='/cofre-aberto-ms.html#aba=auditoria&sinal=fd0eb74c1cb0'>ver na Auditoria →</a></li></ul>
 <h2>Licitações vencidas na Prefeitura</h2>
 <p>O valor estimado é o da licitação inteira; o portal não divide entre as empresas vencedoras.</p>
 <div class="tabela-wrap"><table><thead><tr><th>Data</th><th>Licitação</th><th>Situação</th><th class="num">Valor estimado</th></tr></thead><tbody><tr><td>02/07/2026</td><td class='f'>Pregão Eletrônico nº 94/2026<small>REGISTRO DE PREÇOS PARA EVENTUAL AQUISIÇÃO DE EQUIPAMENTOS MÉDICO-HOSPITALARES PARA ATENDER À REQUALIFICAÇÃO DAS UPAS E ATENDER UNIDADES DA GEAPS</small></td><td>FINALIZADO</td><td class='num'>R$ 3.315.676,27</td></tr></tbody></table></div>
