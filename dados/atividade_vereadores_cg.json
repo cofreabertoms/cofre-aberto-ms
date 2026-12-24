@@ -2244,37 +2244,6 @@
    "autores": []
   }
  ],
- "diarias": {
-  "Ana Portela": "não verificado",
-  "André Salineiro": "não verificado",
-  "Beto Avelar": "não verificado",
-  "Carlão": "não verificado",
-  "Clodoilson Pires": "não verificado",
-  "Delei Pinheiro": "não verificado",
-  "Dr. Jamal": "não verificado",
-  "Dr. Livio": "não verificado",
-  "Dr. Victor Rocha": "não verificado",
-  "Fábio Rocha": "não verificado",
-  "Flávio Cabo Almi": "não verificado",
-  "Herculano Borges": "não verificado",
-  "Jean Ferreira": "não verificado",
-  "Junior Coringa": "não verificado",
-  "Landmark": "não verificado",
-  "Leinha": "não verificado",
-  "Luiza Ribeiro": "não verificado",
-  "Maicon Nogueira": "não verificado",
-  "Marquinhos Trad": "não verificado",
-  "Neto Santos": "não verificado",
-  "Otávio Trad": "não verificado",
-  "Papy (Epaminondas Neto)": "não verificado",
-  "Professor Juari": "não verificado",
-  "Professor Riverton": "não verificado",
-  "Rafael Tavares": "não verificado",
-  "Ronilço Guerreiro": "não verificado",
-  "Silvio Pitu": "não verificado",
-  "Veterinário Francisco": "não verificado",
-  "Wilson Lands": "não verificado"
- },
  "base": {
   "Ana Portela": {
    "indicacoes_2025": 2311,
@@ -31424,5 +31393,310 @@
   "edicoes_ilegiveis": 12,
   "fonte": "DIOGRANDE, edições de 26/12/2024 a 23/12/2026 lidas uma a uma (1.134 edições; 12 arquivos vazios na fonte)",
   "conferido_em": "2026-12-24"
+ },
+ "diarias_portal": {
+  "fonte": "Portal da Transparência da Câmara Municipal de Campo Grande (portal novo, tela Diárias), http://45.225.6.90/index/",
+  "lidoEm": "2026-12-24",
+  "periodo": {
+   "2025": {
+    "de": "2025-02-11",
+    "ate": "2025-12-10",
+    "registros": 51
+   },
+   "2026": {
+    "de": "2026-01-30",
+    "ate": "2026-12-07",
+    "registros": 42
+   }
+  },
+  "conferencia": "todos os registros do portal lidos em 2025 e 2026 e soma igual ao Total Geral do portal",
+  "regra": "nome só de vereador; meia diária conta 0,5; valor pago; custo médio mensal usa total ÷ meses cobertos (jan/2025 a nov/2026)",
+  "por_vereador": {
+   "Ana Portela": {
+    "2025": {
+     "quantidade": 4.0,
+     "pago": 2100.0,
+     "empenhos": 2
+    },
+    "2026": {
+     "quantidade": 7.0,
+     "pago": 4200.0,
+     "empenhos": 2
+    },
+    "total_media": 6300.0
+   },
+   "André Salineiro": {
+    "2025": null,
+    "2026": {
+     "quantidade": 2.0,
+     "pago": 600.0,
+     "empenhos": 2
+    },
+    "total_media": 600.0
+   },
+   "Beto Avelar": {
+    "2025": null,
+    "2026": null,
+    "total_media": 0.0
+   },
+   "Carlão": {
+    "2025": null,
+    "2026": null,
+    "total_media": 0.0
+   },
+   "Clodoilson Pires": {
+    "2025": null,
+    "2026": null,
+    "total_media": 0.0
+   },
+   "Delei Pinheiro": {
+    "2025": null,
+    "2026": null,
+    "total_media": 0.0
+   },
+   "Dr. Jamal": {
+    "2025": null,
+    "2026": null,
+    "total_media": 0.0
+   },
+   "Dr. Livio": {
+    "2025": {
+     "quantidade": 11.0,
+     "pago": 6600.0,
+     "empenhos": 1
+    },
+    "2026": {
+     "quantidade": 3.0,
+     "pago": 1800.0,
+     "empenhos": 2
+    },
+    "total_media": 7200.0
+   },
+   "Dr. Victor Rocha": {
+    "2025": {
+     "quantidade": 3.0,
+     "pago": 1800.0,
+     "empenhos": 1
+    },
+    "2026": {
+     "quantidade": 4.0,
+     "pago": 2400.0,
+     "empenhos": 1
+    },
+    "total_media": 4200.0
+   },
+   "Fábio Rocha": {
+    "2025": {
+     "quantidade": 2.5,
+     "pago": 1800.0,
+     "empenhos": 1
+    },
+    "2026": {
+     "quantidade": 3.0,
+     "pago": 1800.0,
+     "empenhos": 1
+    },
+    "total_media": 3600.0
+   },
+   "Flávio Cabo Almi": {
+    "2025": null,
+    "2026": null,
+    "total_media": 0.0
+   },
+   "Herculano Borges": {
+    "2025": {
+     "quantidade": 3.5,
+     "pago": 2100.0,
+     "empenhos": 2
+    },
+    "2026": null,
+    "total_media": 2100.0
+   },
+   "Jean Ferreira": {
+    "2025": {
+     "quantidade": 4.5,
+     "pago": 2700.0,
+     "empenhos": 2
+    },
+    "2026": {
+     "quantidade": 5.0,
+     "pago": 3000.0,
+     "empenhos": 2
+    },
+    "total_media": 5700.0
+   },
+   "Junior Coringa": {
+    "2025": null,
+    "2026": {
+     "quantidade": 2.0,
+     "pago": 1200.0,
+     "empenhos": 1
+    },
+    "total_media": 1200.0
+   },
+   "Landmark": {
+    "2025": {
+     "quantidade": 3.5,
+     "pago": 2100.0,
+     "empenhos": 4
+    },
+    "2026": {
+     "quantidade": 2.5,
+     "pago": 1500.0,
+     "empenhos": 2
+    },
+    "total_media": 3600.0
+   },
+   "Leinha": {
+    "2025": {
+     "quantidade": 2.5,
+     "pago": 1500.0,
+     "empenhos": 1
+    },
+    "2026": null,
+    "total_media": 1500.0
+   },
+   "Luiza Ribeiro": {
+    "2025": {
+     "quantidade": 2.5,
+     "pago": 1500.0,
+     "empenhos": 2
+    },
+    "2026": {
+     "quantidade": 7.5,
+     "pago": 3300.0,
+     "empenhos": 4
+    },
+    "total_media": 4800.0
+   },
+   "Maicon Nogueira": {
+    "2025": {
+     "quantidade": 4.0,
+     "pago": 6419.04,
+     "empenhos": 1
+    },
+    "2026": {
+     "quantidade": 9.0,
+     "pago": 5400.0,
+     "empenhos": 3
+    },
+    "total_media": 11819.04
+   },
+   "Marquinhos Trad": {
+    "2025": null,
+    "2026": null,
+    "total_media": 0.0
+   },
+   "Neto Santos": {
+    "2025": {
+     "quantidade": 20.0,
+     "pago": 12000.0,
+     "empenhos": 6
+    },
+    "2026": {
+     "quantidade": 6.0,
+     "pago": 3600.0,
+     "empenhos": 2
+    },
+    "total_media": 15600.0
+   },
+   "Otávio Trad": {
+    "2025": null,
+    "2026": {
+     "quantidade": 2.0,
+     "pago": 1200.0,
+     "empenhos": 1
+    },
+    "total_media": 1200.0
+   },
+   "Papy (Epaminondas Neto)": {
+    "2025": {
+     "quantidade": 6.5,
+     "pago": 7919.04,
+     "empenhos": 3
+    },
+    "2026": {
+     "quantidade": 5.0,
+     "pago": 3000.0,
+     "empenhos": 2
+    },
+    "total_media": 9719.04
+   },
+   "Professor Juari": {
+    "2025": {
+     "quantidade": 2.5,
+     "pago": 1500.0,
+     "empenhos": 1
+    },
+    "2026": {
+     "quantidade": 1.5,
+     "pago": 900.0,
+     "empenhos": 1
+    },
+    "total_media": 2400.0
+   },
+   "Professor Riverton": {
+    "2025": {
+     "quantidade": 9.0,
+     "pago": 5400.0,
+     "empenhos": 4
+    },
+    "2026": {
+     "quantidade": 4.0,
+     "pago": 2400.0,
+     "empenhos": 3
+    },
+    "total_media": 7800.0
+   },
+   "Rafael Tavares": {
+    "2025": null,
+    "2026": null,
+    "total_media": 0.0
+   },
+   "Ronilço Guerreiro": {
+    "2025": {
+     "quantidade": 1.0,
+     "pago": 300.0,
+     "empenhos": 1
+    },
+    "2026": {
+     "quantidade": 4.0,
+     "pago": 2400.0,
+     "empenhos": 2
+    },
+    "total_media": 2700.0
+   },
+   "Silvio Pitu": {
+    "2025": null,
+    "2026": null,
+    "total_media": 0.0
+   },
+   "Veterinário Francisco": {
+    "2025": null,
+    "2026": {
+     "quantidade": 1.0,
+     "pago": 600.0,
+     "empenhos": 1
+    },
+    "total_media": 600.0
+   },
+   "Wilson Lands": {
+    "2025": {
+     "quantidade": 6.0,
+     "pago": 3600.0,
+     "empenhos": 2
+    },
+    "2026": null,
+    "total_media": 3600.0
+   }
+  },
+  "media": {
+   "de": "2025-01-01",
+   "ate": "2026-11-30",
+   "meses": 23,
+   "texto": "jan/2025 a nov/2026",
+   "regra": "total pago com empenho nos meses cobertos por inteiro pelo portal ÷ número desses meses (dezembro/2026, lido em 24/12/2026, fica fora por não estar fechado); aprovado pelo dono em 24/12/2026"
+  },
+  "mudancas_ranking": "nenhuma"
  }
 }

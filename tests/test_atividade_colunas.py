@@ -179,13 +179,21 @@ for n, l in por_nome(t).items():
     confere(t, n, "Presença e voto", "não verificado", l)
     confere(t, n, "Verba jan–set/2026 registrada", brl(b["verba_jan_set_2026"]), l)
     confere(t, n, "Verba out–dez/2026", "não verificado", l)
-    confere(t, n, "Diárias", fonte["diarias"][n], l)
+    dpv = fonte["diarias_portal"]["por_vereador"][n]
+    for ano in ("2025", "2026"):
+        y = dpv[ano]
+        esperado = "nenhuma diária no portal" if not y else (
+            f"{brl(y['pago'])} ({y['quantidade']:.0f})" if float(y["quantidade"]).is_integer()
+            else f"{brl(y['pago'])} ({str(round(y['quantidade'], 1)).replace('.', ',')})")
+        confere(t, n, f"Diárias {ano}", esperado, l)
+        if y and (not y["pago"] or y["empenhos"] < 1):
+            erros.append(f"diárias {ano} de {n}: registro sem valor ou sem empenho (zero sem fonte)")
     confere(t, n, "Gabinete nov/2026 bruto (servidores)",
             f"{brl(b['gabinete_nov_2026']['bruto'])} ({b['gabinete_nov_2026']['servidores']})", l)
     confere(t, n, "Emendas 2026 indicadas (itens)",
             f"{brl(b['emendas_2026_indicadas']['valor'])} ({b['emendas_2026_indicadas']['itens']})", l)
-    if fonte["diarias"][n] != "não verificado":
-        erros.append(f"diárias de {n} deveriam ser não verificado")
+    if "R$ 0,00" in " ".join(l):
+        erros.append(f"{n}: zero na tabela de presença/verba/diárias (nunca zero sem fonte)")
 
 # 7. Rankings: contas refeitas a partir da fonte e dos pesos
 p = cfg["pesos"]
@@ -199,7 +207,8 @@ for n in nomes:
     pts = round(b["leis_credito"] * p["lei_sancionada_promulgada"] + b["projetos_ranking"] * p["projeto_apresentado"]
                 + vetos.get(n, {}).get("derrubado", 0) * p["veto_derrubado"] + ind, 2)
     sub = round(fonte["subsidio_mensal_2026"], 2)
-    custo = round(sub + round(b["verba_jan_set_2026"] / 9, 2) + b["gabinete_nov_2026"]["bruto"], 2)
+    dia = round(fonte["diarias_portal"]["por_vereador"][n]["total_media"] / fonte["diarias_portal"]["media"]["meses"], 2)
+    custo = round(sub + round(b["verba_jan_set_2026"] / 9, 2) + b["gabinete_nov_2026"]["bruto"] + dia, 2)
     calc[n] = (pts, ind, sub, custo)
 t = "1. Produtividade (mais pontos primeiro)"
 for n, l in por_nome(t, 1).items():
@@ -219,6 +228,10 @@ for n, l in por_nome(t, 1).items():
     confere(t, n, "Subsídio (média jan–set/2026)", brl(sub), l)
     confere(t, n, "Verba (média jan–set/2026)", brl(round(base[n]["verba_jan_set_2026"] / 9, 2)), l)
     confere(t, n, "Gabinete bruto (nov/2026)", brl(base[n]["gabinete_nov_2026"]["bruto"]), l)
+    _dm = fonte["diarias_portal"]["media"]
+    _tt = fonte["diarias_portal"]["por_vereador"][n]["total_media"]
+    confere(t, n, f"Diárias ({_dm['texto']} ÷ {_dm['meses']} meses)",
+            f"{brl(_tt)} ÷ {_dm['meses']} = {brl(round(_tt / _dm['meses'], 2))}" if _tt else "nenhuma no portal", l)
     confere(t, n, "Custo médio mensal", brl(custo), l)
 t = "3. Custo-benefício, R$ por ponto (menor primeiro)"
 for n, l in por_nome(t, 1).items():
@@ -229,7 +242,7 @@ for n, l in por_nome(t, 1).items():
     confere(t, n, "R$ por ponto", brl(round(custo * 24 / pts, 2)) if pts else "sem pontos", l)
 
 # 8. Aviso fixo e textos que não podem voltar
-AVISO = ("Presença, voto nominal, diárias e o total de requerimentos não entram porque a Câmara não publica esses "
+AVISO = ("Presença, voto nominal e o total de requerimentos não entram porque a Câmara não publica esses "
          "dados por vereador. O ranking mede o que está nas fontes oficiais, não a qualidade do mandato.")
 if AVISO not in txt(main):
     erros.append("aviso fixo do ranking ausente")

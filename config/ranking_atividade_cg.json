@@ -17,11 +17,12 @@
    "denominação",
    "datas comemorativas"
   ],
-  "presenca_voto_diarias": "a Câmara não publica por vereador"
+  "presenca_voto": "a Câmara não publica por vereador"
  },
  "custo": {
-  "formula": "custo médio mensal = subsídio jan–set/2026 ÷ 9 + verba jan–set/2026 ÷ 9 + folha bruta do gabinete nov/2026; R$ por ponto = custo médio mensal × 24 ÷ pontos 2025–2026",
+  "formula": "custo médio mensal = subsídio jan–set/2026 ÷ 9 + verba jan–set/2026 ÷ 9 + folha bruta do gabinete nov/2026 + diárias pagas no período coberto por inteiro pelo portal novo da Câmara (jan/2025 a nov/2026) ÷ 23 meses; R$ por ponto = custo médio mensal × 24 ÷ pontos 2025–2026",
   "ajuste_do_dono": "2026-12-23: não somar períodos diferentes",
-  "sem_estimativa": "verba out–dez/2026 e folha dos outros meses não verificadas, sem estimar"
+  "sem_estimativa": "verba out–dez/2026 e folha dos outros meses não verificadas, sem estimar",
+  "diarias": "aprovado pelo dono em 24/12/2026: média do período coberto (total ÷ meses cobertos), com a conta visível; dezembro/2026 fora por não estar fechado"
  }
 }
