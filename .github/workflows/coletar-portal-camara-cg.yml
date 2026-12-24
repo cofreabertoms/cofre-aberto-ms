@@ -52,7 +52,8 @@ jobs:
           cp dados/camara_cg_portal.json /tmp/portal.json
           git config user.name "Cofre Aberto (Claude)"
           git config user.email "noreply@anthropic.com"
-          if git fetch -q origin previa/portal-camara-cg 2>/dev/null; then git checkout -q -B previa/portal-camara-cg origin/previa/portal-camara-cg; else git checkout -q --orphan previa/portal-camara-cg && git rm -rq --cached . && git clean -fdq -e /tmp; fi
+          rm -f dados/camara_cg_portal.json
+          if git fetch -q origin previa/portal-camara-cg 2>/dev/null; then git checkout -q -f -B previa/portal-camara-cg origin/previa/portal-camara-cg; else git checkout -q --orphan previa/portal-camara-cg && git rm -rq --cached . && git clean -fdq -e /tmp; fi
           mkdir -p dados && cp /tmp/portal.json dados/camara_cg_portal.json
           git add dados/camara_cg_portal.json
           git commit -qm "Prévia: portal novo da Câmara CG ($ANOS)" || echo "sem mudança"
