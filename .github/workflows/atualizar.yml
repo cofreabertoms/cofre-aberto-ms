@@ -785,7 +785,7 @@ jobs:
         run: python3 -u scripts/coletar_contratos_governo.py || echo "⚠️ coletar_contratos_governo.py falhou — contratos anteriores mantidos"
 
       - name: Aditivos dos contratos da Prefeitura de CG (incremental, 7 dias)
-        timeout-minutes: 15
+        timeout-minutes: 25   # 23/12/2026: espera crescente no 429 do SIG (até ~12 min) + consultas
         continue-on-error: true   # opcional: estourar o tempo não derruba o job (o erro fica no log e no ICP)
         run: python3 scripts/coletar_aditivos_cg.py || echo "⚠️ coletar_aditivos_cg.py falhou — aditivos anteriores mantidos"
 

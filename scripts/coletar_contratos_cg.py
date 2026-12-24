@@ -47,7 +47,8 @@ def consulta(caminho, campos, tentativas=3):
     erro = None
     for n in range(tentativas):
         if n:  # 23/12/2026: o SIG respondeu 429 (muitas requisições) e as tentativas seguidas, sem pausa, pioravam
-            espera = 60 if "429" in str(erro) else 10 * n
+            # 429: o job de contratos consulta o mesmo SIG em paralelo; espera crescente (60, 120, 240, 300 s)
+            espera = min(60 * 2 ** (n - 1), 300) if "429" in str(erro) else 10 * n
             time.sleep(espera)
         try:
             s = requests.Session()
