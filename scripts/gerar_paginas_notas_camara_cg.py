@@ -369,8 +369,12 @@ def pagina(v, nota, ctx=None):
     _doc = f", doc. {nota.get('nf')}" if nota.get("nf") else ""
     titulo = (f"Nota de {nome} em {data_br(nota.get('data'))}: {fornecedor} — "
               f"{brl(nota.get('valor'))}{_doc} | Cofre Aberto MS")
+    # documento/página/ato também na descrição: sem isso, notas iguais no mesmo dia
+    # (mesmo fornecedor e valor) ficavam com a descrição duplicada (24/12/2026)
+    _pag = f", página {origem.get('pagina')} do PDF" if origem.get("pagina") else ""
     descricao = (f"Nota da verba indenizatória de {nome} (vereador de Campo Grande) em "
-                 f"{data_br(nota.get('data'))}: {fornecedor}, {brl(nota.get('valor'))}. "
+                 f"{data_br(nota.get('data'))}: {fornecedor}, {brl(nota.get('valor'))}{_doc}{_pag} "
+                 f"({nota.get('ato') or 'Ato 027/028'}). "
                  "Página oficial da prestação de contas da Câmara.")
     if imagem:
         bloco_imagem = (

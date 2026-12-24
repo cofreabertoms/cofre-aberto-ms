@@ -123,13 +123,56 @@ def nome_de(x, y, raiz):
     return sem_cpf(n) or f"Empresa {raiz}"
 
 
+def _slug(t):
+    import unicodedata
+    return re.sub(r"[^a-z0-9]+", "-", unicodedata.normalize("NFKD", (t or "").lower()).encode("ascii", "ignore").decode()).strip("-")
+
+
+def link_pagador(k):
+    """Link interno do pagador quando a página dele existe no site (SEO 24/12/2026)."""
+    if k == "Governo de MS":
+        return f"<a href='/governo-ms/'>{e(k)}</a>"
+    if k == "Prefeitura de Campo Grande":
+        return f"<a href='/prefeitura-campo-grande/'>{e(k)}</a>"
+    m = re.match(r"(Prefeitura|Câmara) de (.+)$", k)
+    if m:
+        secao = "prefeitura-municipal" if m.group(1) == "Prefeitura" else "camara-municipal"
+        slug = _slug(m.group(2))
+        if (ROOT / secao / slug / "index.html").exists():
+            return f"<a href='/{secao}/{slug}/'>{e(k)}</a>"
+        if slug == "campo-grande":
+            alvo = "/prefeitura-campo-grande/" if secao == "prefeitura-municipal" else "/orgao/camara-campo-grande/"
+            return f"<a href='{alvo}'>{e(k)}</a>"
+    return e(k)
+
+
 def pagina(raiz, nome, cnpjs, pg, maiores, sinais):
     total = sum(pg.values())
     url = f"/empresa/{raiz}/"
     desc = (f"{nome}: {brl(total)} recebidos do poder público em MS em {ANO}, por pagador, nas bases do Cofre Aberto MS." if total
             else f"{nome}: sem pagamento nas bases do Cofre Aberto MS em {ANO}.")
-    linhas = "".join(f"<tr><td>{e(k)}</td><td class='n'>{brl(v)}</td></tr>" for k, v in sorted(pg.items(), key=lambda kv: -kv[1]))
-    mai = "".join(f"<tr><td>{e(str(d or '')[:10])}</td><td>{e(p)}</td><td>{e(sem_cpf(h))}</td><td class='n'>{brl(v)}</td></tr>"
+    linhas = "".join(f"<tr><td>{link_pagador(k)}</td><td class='n'>{brl(v)}</td></tr>" for k, v in sorted(pg.items(), key=lambda kv: -kv[1]))
+    # SEO 24/12/2026: OG/Twitter + schema (Organization/Breadcrumb/FAQ) e FAQ visível
+    # com os mesmos números da página — antes a página leve (12 mil+) não tinha nenhum.
+    pagadores_txt = ", ".join(f"{k} ({brl(v)})" for k, v in sorted(pg.items(), key=lambda kv: -kv[1])[:5])
+    faq = [(f"Quanto {nome} recebeu do poder público em MS em {ANO}?",
+            f"{brl(total)} nas bases do Cofre Aberto MS em {ANO}, somando as filiais pela raiz do CNPJ." if total
+            else f"Sem pagamento nas bases do Cofre Aberto MS em {ANO}. A página continua no ar com o histórico de quando a empresa recebeu."),
+           (f"Quem pagou {nome} em {ANO}?",
+            f"Os pagadores nas bases do site foram: {pagadores_txt}." if pagadores_txt
+            else f"Nenhum pagador nas bases do site em {ANO}.")]
+    schema = {"@context": "https://schema.org", "@graph": [
+        {"@type": "Organization", "name": nome, "url": SITE + url,
+         "taxID": ", ".join(ge.fmt_cnpj(c) for c in sorted(cnpjs)) or raiz},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Início", "item": SITE + "/"},
+            {"@type": "ListItem", "position": 2, "name": "Empresas", "item": SITE + "/empresa/"},
+            {"@type": "ListItem", "position": 3, "name": nome, "item": SITE + url}]},
+        {"@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}]}
+    faq_html = "<h2>Perguntas frequentes</h2>" + "".join(f"<h3>{e(q)}</h3><p>{e(a)}</p>" for q, a in faq)
+    og_img = SITE + "/og-cofre-aberto-ms-2026-12-19.jpg"
+    mai = "".join(f"<tr><td>{e(str(d or '')[:10])}</td><td>{link_pagador(p)}</td><td>{e(sem_cpf(h))}</td><td class='n'>{brl(v)}</td></tr>"
                   for v, d, p, h in sorted(maiores, key=lambda t: -t[0])[:10])
     doa = bloco_doacao.bloco([s_ for s_ in sinais if s_.get("teste") in bloco_doacao.TESTES and s_.get("doacao")], "empresa").replace("class='aviso'", "class='av'")
     sinais = [s_ for s_ in sinais if s_.get("teste") not in bloco_doacao.TESTES]
@@ -137,6 +180,13 @@ def pagina(raiz, nome, cnpjs, pg, maiores, sinais):
     return f"""<!doctype html><html lang="pt-br"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(nome)} — quanto recebeu do poder público em MS em {ANO} | Cofre Aberto MS</title>
 <meta name="description" content="{e(desc)}"><link rel="canonical" href="{SITE}{url}"><link rel="stylesheet" href="/empresa/leve.css">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="Cofre Aberto MS">
+<meta property="og:title" content="{e(nome)} — quanto recebeu do poder público em MS em {ANO}"><meta property="og:description" content="{e(desc)}">
+<meta property="og:url" content="{SITE}{url}"><meta property="og:image" content="{og_img}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(nome)} — quanto recebeu do poder público em MS em {ANO}">
+<meta name="twitter:description" content="{e(desc)}"><meta name="twitter:image" content="{og_img}">
+<script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
 {GA_TAG}</head><body><div class="p"><header><a href="/">Cofre Aberto MS</a><a href="/cofre-aberto-ms.html">Painel →</a></header>
 <p class="sub" style="margin-top:12px"><a href="/">Início</a> / <a href="/empresa/">Empresas</a> / {e(nome)}</p>
 <h1>{e(nome)}</h1><p class="sub">CNPJ {e(", ".join(ge.fmt_cnpj(c) for c in sorted(cnpjs)) or raiz)}</p>
@@ -145,6 +195,11 @@ def pagina(raiz, nome, cnpjs, pg, maiores, sinais):
 {f"<h2>Maiores pagamentos</h2><div class='tw'><table><thead><tr><th>Data</th><th>Pagador</th><th>Descrição</th><th class='n'>Valor</th></tr></thead><tbody>{mai}</tbody></table></div>" if mai else ""}
 {doa}
 {f"<h2>Sinais de atenção</h2><p class='av'>Sinal de atenção não é acusação: muitos têm explicação legal.</p><ul>{sin}</ul>" if sin else ""}
+{faq_html}
+<p class="sub">Veja também: <a href="/empresa/">todas as empresas que recebem dinheiro público em MS</a> ·
+<a href="/orgao/">órgãos públicos de MS</a> · <a href="/municipio/">municípios de MS</a> ·
+<a href="/prefeitura-municipal/">prefeituras de MS</a> · <a href="/camara-municipal/">câmaras municipais de MS</a> ·
+<a href="/perguntas/">perguntas sobre dinheiro público em MS</a></p>
 <p class="sub">Fontes: as bases do Cofre Aberto MS (cotas de parlamentares, Prefeitura de Campo Grande, Governo de MS, emendas, prefeituras e
 câmaras do interior), cada uma com a fonte oficial na sua página. Valores do ano de {ANO}; filiais somadas pela raiz do CNPJ.</p>
 <footer>© {ANO} Cofre Aberto MS — dados públicos de fontes oficiais. Dados sob CC BY 4.0.</footer></div></body></html>"""
