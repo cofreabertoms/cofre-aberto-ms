@@ -18,7 +18,7 @@ DADOS = RAIZ / "dados" / "atividade_vereadores_cg.json"
 CONFIG = RAIZ / "config" / "ranking_atividade_cg.json"
 PAGINA = RAIZ / "atividade-vereadores-campo-grande" / "index.html"
 
-AVISO_FIXO = ("Presença, voto nominal, diárias e o total de requerimentos não entram porque a Câmara "
+AVISO_FIXO = ("Presença, voto nominal e o total de requerimentos não entram porque a Câmara "
               "não publica esses dados por vereador. O ranking mede o que está nas fontes oficiais, "
               "não a qualidade do mandato.")
 # 23/12/2026 (pedido do dono): barra de rolagem também em cima das tabelas largas, sincronizada com a de baixo
@@ -175,12 +175,25 @@ def pontos(b, vetos, pesos):
     return round(sum(comp.values()), 2), comp
 
 
-def custo(b, subsidio_mensal):
-    """Custo médio mensal: cada parte na média do seu próprio período, sem somar períodos diferentes."""
+def custo(b, subsidio_mensal, diarias_total=0.0, diarias_meses=1):
+    """Custo médio mensal: cada parte na média do seu próprio período, sem somar períodos diferentes.
+    24/12/2026 (aprovado pelo dono): diárias = total pago no período coberto pelo portal novo ÷ meses cobertos."""
     sub = round(subsidio_mensal * 9 / 9, 2)          # subsídio jan–set/2026 ÷ 9
     ver = round(b["verba_jan_set_2026"] / 9, 2)       # verba jan–set/2026 ÷ 9
     gab = b["gabinete_nov_2026"]["bruto"]            # folha bruta do gabinete, nov/2026 (1 mês)
-    return round(sub + ver + gab, 2), sub, ver, gab
+    dia = round(diarias_total / diarias_meses, 2)    # diárias: total do período coberto ÷ meses cobertos
+    return round(sub + ver + gab + dia, 2), sub, ver, gab, dia
+
+
+def qtd_diarias(x):
+    return f"{x:.0f}" if float(x).is_integer() else f"{x:.1f}".replace(".", ",")
+
+
+def cel_diarias(y):
+    """Célula de diárias de um ano: valor pago (quantidade) ou 'nenhuma diária no portal' — nunca zero sem fonte."""
+    if not y:
+        return "nenhuma diária no portal"
+    return f"{brl(y['pago'])} ({qtd_diarias(y['quantidade'])})"
 
 
 def posicoes(itens, chave):
@@ -213,6 +226,12 @@ def montar(d, cfg):
     tot_em_it = sum(base[n]["emendas_2026_indicadas"]["itens"] for n in nomes)
     tot_moc = sum(sum(base[n]["mocoes"].values()) for n in nomes)
     sub_m = d["subsidio_mensal_2026"]
+    # 24/12/2026: diárias por vereador do portal novo da Câmara (aprovado pelo dono em 24/12/2026)
+    dp = d["diarias_portal"]
+    dpv = dp["por_vereador"]
+    dia_25 = round(sum((dpv[n]["2025"] or {}).get("pago", 0) for n in nomes), 2)
+    dia_26 = round(sum((dpv[n]["2026"] or {}).get("pago", 0) for n in nomes), 2)
+    sem_dia = sum(1 for n in nomes if not dpv[n]["2025"] and not dpv[n]["2026"])
 
     p = []
     p.append("<main><p><a style='color:#F4C841' href='/orgao/camara-campo-grande/'>← Câmara de Campo Grande</a></p>")
@@ -226,7 +245,8 @@ def montar(d, cfg):
              f"de pelo menos ~{ap_min - ap_min % 10} apresentados — a numeração chega a {uni['maior_numero']['2025']}/2025 "
              f"e {uni['maior_numero']['2026']}/2026; o censo completo foi pedido por LAI. "
              f"Vetos: {len(vi)} únicos, {n_vet_res} com resultado conferido na ata e {n_vet_nv} não verificados. "
-             "Presença, voto nominal e diárias seguem 29/29 não verificado.</div>")
+             "Presença e voto nominal seguem 29/29 não verificado. Diárias vêm do portal novo da Câmara, lido em "
+             f"{_data_br(dp['lidoEm'])}.</div>")
 
     p.append("<h2>Cobertura por dimensão</h2><div class=\"cards\">")
     pu = d["projetos_universo"]
@@ -244,7 +264,9 @@ def montar(d, cfg):
     p.append(card("Vetos nas atas", f"{len(vi)} únicos", f"{n_vet_res} com resultado conferido · {n_vet_nv} resultado não verificado · {n_vet_sem_autor} com autor do projeto não verificado"))
     p.append(card("Presença e voto nominal", "29/29 não verificado", "153 sessões ordinárias listadas (76 em 2025 e 77 em 2026) mais 5 extraordinárias, 158 atas"))
     p.append(card("Verba jan–set/2026", brl(tot_verba), "out–dez/2026 não verificado"))
-    p.append(card("Diárias 2025–2026", "não verificado", "consulta vazia não prova zero"))
+    p.append(card("Diárias de vereadores 2025–2026", brl(dia_25 + dia_26),
+                  f"portal novo da Câmara · 2025: {brl(dia_25)} · 2026: {brl(dia_26)} (empenhos até {_data_br(dp['periodo']['2026']['ate'])}) · "
+                  f"{sem_dia} dos 29 sem nenhuma diária no portal"))
     p.append(card("Emendas 2026 indicadas", brl(tot_em), f"{tot_em_it} itens · pago fechado em 0/{tot_em_it}"))
     p.append(card("Folha de gabinete nov/2026", brl(tot_gab), "bruto sem encargos · mês a mês com encargos não verificado"))
     p.append("</div>")
@@ -363,15 +385,20 @@ def montar(d, cfg):
     # Presença, verba, folha
     p.append("<h2>Presença, verba, diárias, emendas e folha</h2>")
     p.append("<p>Presença física e remota e voto nominal por vereador seguem não verificado para os 29. A verba registrada "
-             "cobre jan–set/2026 e out–dez/2026 segue não verificado. Diárias seguem não verificado. Folha de gabinete "
+             "cobre jan–set/2026 e out–dez/2026 segue não verificado. Diárias por vereador vêm do portal novo da Câmara, "
+             f"lido em {_data_br(dp['lidoEm'])}: 2025 com empenhos de {_data_br(dp['periodo']['2025']['de'])} a "
+             f"{_data_br(dp['periodo']['2025']['ate'])} (ano inteiro) e 2026 com empenhos de {_data_br(dp['periodo']['2026']['de'])} a "
+             f"{_data_br(dp['periodo']['2026']['ate'])}; valor pago e, entre parênteses, a quantidade (meia diária conta 0,5). "
+             "Folha de gabinete "
              "traz nov/2026 bruto sem encargos; mês a mês com encargos segue não verificado.</p>")
     lin = []
     for n in nomes:
         b = base[n]
-        lin.append([link_vereador(n), "não verificado", brl(b["verba_jan_set_2026"]), "não verificado", "não verificado",
+        lin.append([link_vereador(n), "não verificado", brl(b["verba_jan_set_2026"]), "não verificado",
+                    cel_diarias(dpv[n]["2025"]), cel_diarias(dpv[n]["2026"]),
                     f"{brl(b['gabinete_nov_2026']['bruto'])} ({b['gabinete_nov_2026']['servidores']})",
                     f"{brl(b['emendas_2026_indicadas']['valor'])} ({b['emendas_2026_indicadas']['itens']})", "0 itens fechados"])
-    p.append(tabela(["Vereador", "Presença e voto", "Verba jan–set/2026 registrada", "Verba out–dez/2026", "Diárias",
+    p.append(tabela(["Vereador", "Presença e voto", "Verba jan–set/2026 registrada", "Verba out–dez/2026", "Diárias 2025", "Diárias 2026",
                      "Gabinete nov/2026 bruto (servidores)", "Emendas 2026 indicadas (itens)", "Emendas pago fechado"], lin))
     p.append(f"<p class=\"nota\">Totais da Casa: verba jan–set/2026 de {brl(tot_verba)}, folha de gabinete de nov/2026 de "
              f"{brl(tot_gab)} com {inteiro(tot_srv)} servidores e emendas indicadas de {brl(tot_em)} em {tot_em_it} itens, "
@@ -386,6 +413,11 @@ def montar(d, cfg):
              f"Vetos com autor do projeto não verificado: {n_vet_sem_autor} de {len(vi)}. Vetos com resultado não verificado: "
              f"{n_vet_nv} de {len(vi)}.</p>")
     p.append(nota_leis(d, nomes))
+    p.append(f"<p class=\"correcao\"><b>Atualização de 24/12/2026, válida até 24/03/2027 — diárias.</b> As diárias, antes "
+             "não verificado para os 29, passaram a vir do portal novo da Câmara e entram no custo médio mensal como total pago "
+             f"no período coberto ({dp['media']['texto']}) ÷ {dp['media']['meses']} meses, até "
+             f"{brl(max(dpv[n]['total_media'] for n in nomes) / dp['media']['meses'])} por mês. O custo médio e o R$ por ponto de quem "
+             f"teve diária subiram; posições que mudaram: {e(dp.get('mudancas_ranking') or 'nenhuma')}.</p>")
     p.append("<p>Divergências visíveis incluem a Lei 7650/2026 entre Landmark e Wilson Lands, o ano do projeto da LC 549/2025, "
              "a data de 02/12/2027 da Lei 7714/2026 no DIOGRANDE e o valor aprovado lançado das emendas de Jean Ferreira.</p>")
     p.append("<p class=\"nota\"><b>Correção de 23/12/2026:</b> os requerimentos (por exemplo Luiza Ribeiro, Maicon Nogueira e "
@@ -415,8 +447,9 @@ def montar(d, cfg):
     rk = []
     for n in nomes:
         pt, comp = pontos(base[n], vetos.get(n, {}), pesos)
-        c, sub, ver, gab = custo(base[n], sub_m)
-        rk.append({"nome": n, "pontos": pt, "comp": comp, "custo": c, "sub": sub, "ver": ver, "gab": gab,
+        c, sub, ver, gab, dia = custo(base[n], sub_m, dpv[n]["total_media"], dp["media"]["meses"])
+        rk.append({"nome": n, "pontos": pt, "comp": comp, "custo": c, "sub": sub, "ver": ver, "gab": gab, "dia": dia,
+                   "dia_total": dpv[n]["total_media"],
                    "rpp": round(c * 24 / pt, 2) if pt else None, "b": base[n], "derr": vetos.get(n, {}).get("derrubado", 0)})
     p.append("<section id=\"ranking\">")
     p.append("<h2>Ranking de produtividade e custo-benefício</h2>")
@@ -434,7 +467,9 @@ def montar(d, cfg):
     ], esquerda=3))
     p.append(f"<p><b>Custo médio mensal</b> (cada parte na média do seu próprio período, sem somar períodos diferentes "
              f"e sem estimar mês faltante) = subsídio jan–set/2026 ÷ 9 ({brl(sub_m)}) + verba indenizatória registrada "
-             "jan–set/2026 ÷ 9 + folha bruta do gabinete de nov/2026 (1 mês, sem encargos). <b>R$ por ponto</b> = custo médio "
+             "jan–set/2026 ÷ 9 + folha bruta do gabinete de nov/2026 (1 mês, sem encargos) + diárias pagas no período coberto "
+             f"por inteiro pelo portal novo da Câmara ({dp['media']['texto']}) ÷ {dp['media']['meses']} meses, com a conta na tabela; "
+             "dezembro/2026 fica fora por não estar fechado. <b>R$ por ponto</b> = custo médio "
              "mensal × 24 meses ÷ pontos de 2025–2026 (menor é melhor). Papy com nota: o gabinete da presidência inclui a "
              "Mesa Diretora (64 servidores).</p>")
 
@@ -453,8 +488,10 @@ def montar(d, cfg):
     cus = sorted(rk, key=lambda r: (r["custo"], r["nome"]))
     p.append("<h3>2. Custo médio mensal (menor primeiro)</h3>")
     p.append(tabela(["#", "Vereador", "Subsídio (média jan–set/2026)", "Verba (média jan–set/2026)", "Gabinete bruto (nov/2026)",
-                     "Custo médio mensal"],
-                    [[str(pos), nome_rk(r), brl(r["sub"]), brl(r["ver"]), brl(r["gab"]), brl(r["custo"])]
+                     f"Diárias ({dp['media']['texto']} ÷ {dp['media']['meses']} meses)", "Custo médio mensal"],
+                    [[str(pos), nome_rk(r), brl(r["sub"]), brl(r["ver"]), brl(r["gab"]),
+                      f"{brl(r['dia_total'])} ÷ {dp['media']['meses']} = {brl(r['dia'])}" if r["dia_total"] else "nenhuma no portal",
+                      brl(r["custo"])]
                      for pos, r in posicoes(cus, lambda r: r["custo"])], esquerda=2))
     cb = sorted(rk, key=lambda r: (r["rpp"] if r["rpp"] is not None else 1e18, r["nome"]))
     p.append("<h3>3. Custo-benefício, R$ por ponto (menor primeiro)</h3>")
