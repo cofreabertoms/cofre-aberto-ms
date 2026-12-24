@@ -211,3 +211,14 @@ if (document.readyState === "loading") document.addEventListener("DOMContentLoad
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", iniciar); else iniciar();
 })();
+/* acessibilidade 24/12/2026: atalho para o conteúdo + marco principal */
+(function(){if(window.__a11y)return;window.__a11y=1;function ini(){
+ var alvo=document.querySelector("main,article")||document.querySelector("h1");
+ if(!alvo)return; if(!alvo.id)alvo.id="conteudo"; alvo.setAttribute("tabindex","-1");
+ if(alvo.tagName!=="MAIN"&&!document.querySelector("main"))alvo.setAttribute("role","main");
+ var a=document.createElement("a");a.href="#"+alvo.id;a.textContent="Pular para o conteúdo";
+ a.style.cssText="position:absolute;left:-9999px;top:0;background:#F4C841;color:#111;padding:10px 16px;z-index:9999;font-weight:700";
+ a.addEventListener("focus",function(){a.style.left="8px";a.style.top="8px";});
+ a.addEventListener("blur",function(){a.style.left="-9999px";});
+ document.body.insertBefore(a,document.body.firstChild);}
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",ini);else ini();})();
