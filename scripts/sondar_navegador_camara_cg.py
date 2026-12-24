@@ -61,7 +61,10 @@ with sync_playwright() as p:
             # aplica o filtro padrão (botão Pesquisar/OK/Filtrar)
             clicou = False
             for fr in pg.frames:
-                for rot in ("Pesquisar", "Filtrar", "OK", "Consultar", "Buscar"):
+                anos = re.findall(r"Exerc[íi]cio\s+(\d{4})", fr.inner_text("body") if "filtro" in fr.url else "")
+                if anos:
+                    print(f"   anos oferecidos no filtro: {anos}")
+                for rot in ("Acessar", "Pesquisar", "Filtrar", "OK", "Consultar", "Buscar"):
                     loc = fr.get_by_role("button", name=re.compile(rot, re.I))
                     if not loc.count():
                         loc = fr.locator(f"input[value*='{rot}' i], a:has-text('{rot}')")
@@ -72,10 +75,15 @@ with sync_playwright() as p:
                 if clicou:
                     break
             print(f"   filtro aplicado com o botão: {clicou}")
-            pg.wait_for_timeout(12000)
+            pg.wait_for_timeout(15000)
             for i, fr in enumerate(pg.frames):
-                if "45.225.6.90" in fr.url and fr.url.rstrip("/").split("/")[-1] not in ("index", ""):
+                if re.search(r"grid_|cronologia|repasse|diaria|despesa", fr.url, re.I):
                     estrutura(fr, f"quadro {i} depois do filtro")
+                    try:
+                        txt = fr.inner_text("body")
+                        print("      marcas de total/paginação:", re.findall(r"(?:Total|Registros?|P[áa]gina|de \d+)[^\n]{0,60}", txt)[:8])
+                    except Exception:
+                        pass
         except Exception as e:
             print(f"   erro: {type(e).__name__}: {str(e)[:200]}")
         print("   requisições do portal:")
