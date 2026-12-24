@@ -748,7 +748,8 @@ def supersalarios():
     nome de quem não é magistrado nem membro não aparece: use nome_fora_da_aba()."""
     n = 0
     for f in (DADOS / "supersalarios.json", DADOS / "painel" / "supersalarios.json", DADOS / "supersalarios_ranking.json",
-              DADOS / "painel" / "supersalarios_ranking.json", DADOS / "verificacao" / "conferencia_supersalarios.json"):
+              DADOS / "painel" / "supersalarios_ranking.json", DADOS / "verificacao" / "conferencia_supersalarios.json",
+              DADOS / "tre_ms_magistrados.json"):
         d = _j(f)
         if not isinstance(d, (dict, list)):
             continue
@@ -757,7 +758,9 @@ def supersalarios():
         def tira(o):
             nonlocal mud
             if isinstance(o, dict):
-                for k in [k for k in o if k.lower() in ("cpf", "cpfmascarado", "cpf_mascarado")]:
+                # matrícula também sai do dado publicado (decisão do dono em 23/12/2026); a conferência usa a folha
+                # completa fora do Git (folha_completa/), que mantém a matrícula para consultar a fonte.
+                for k in [k for k in o if k.lower() in ("cpf", "cpfmascarado", "cpf_mascarado", "matricula", "matrícula")]:
                     o.pop(k)
                     mud = True
                 for v in o.values():
