@@ -1,7 +1,7 @@
 {
   "cidade": "Paranhos",
   "ibge": "5006358",
-  "ultimaAtualizacao": "2026-12-23T00:46:20",
+  "ultimaAtualizacao": "2026-12-23T19:08:09",
   "sistema": "Fiorilli SCPI",
   "fonte": "Portal de transparência da prefeitura (Fiorilli, 45.179.174.190:8079) — Dados Abertos (VersaoJson) — 2026-12-23",
   "portalOficial": "http://www.paranhos.ms.gov.br/",
@@ -10,10 +10,10 @@
     "PREFEITURA MUNICIPAL DE PARANHOS"
   ],
   "despesas": {
-    "totalEmpenhado": 32524563.12,
-    "totalLiquidado": 28579693.13,
-    "totalPago": 27031739.46,
-    "empenhos": 2573,
+    "totalEmpenhado": 31936870.26,
+    "totalLiquidado": 28705873.39,
+    "totalPago": 27038815.37,
+    "empenhos": 2582,
     "empenhadoPorNaturezaMes": {
       "319004": {
         "01": 3661.02,
@@ -39,7 +39,7 @@
         "09": 501748.41,
         "10": 607647.57,
         "11": 644499.33,
-        "12": 292238.44
+        "12": 400045.07
       },
       "319013": {
         "01": 104639.83,
@@ -53,7 +53,7 @@
         "09": 59360.25,
         "10": 61828.92,
         "11": 61127.37,
-        "12": 57181.03
+        "12": 61971.16
       },
       "319094": {
         "01": 25452.28,
@@ -81,7 +81,7 @@
         "09": 46578.73,
         "10": 48612.92,
         "11": 48292.88,
-        "12": 50101.18
+        "12": 63684.68
       },
       "335043": {
         "01": 441131.52,
@@ -222,7 +222,7 @@
         "09": 163218.73,
         "10": 9285.0,
         "11": 24600.0,
-        "12": 1911937.12
+        "12": 1198064.0
       },
       "469071": {
         "01": 390000.0
@@ -231,14 +231,113 @@
     "lista": [
       {
         "data": "2026-12-22",
-        "empenho": "2542",
-        "natureza": "449052",
-        "fornecedor": "MANUPA COMERCIO EXPORTACAO IMPORTACAO DE EQUIPAMEN",
-        "documento": "03.093.776/0007-87",
-        "empenhado": 713873.12,
-        "liquidado": 0.0,
+        "empenho": "2551",
+        "natureza": "319013",
+        "fornecedor": "INSS PATRONAL",
+        "documento": "***.***.***-**",
+        "empenhado": 3283.28,
+        "liquidado": 3283.28,
         "pago": 0.0,
-        "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000222/26 - Ano Mod.: 2026 - Modalidade: PREGÃO ELETRÔNICO Carona - Nº Mod.: 37 - Mod. Formatada: 37 - Aquisição de 01 (um) veíc"
+        "descricao": "VALOR QUE SE EMPENHA REFERENTE OBRIGAÇÃO PATRONAL INSS FOLHA DE PAGAMENTO PMP/SEMEC CONTRATADO DEZEMBRO 2026."
+      },
+      {
+        "data": "2026-12-22",
+        "empenho": "2550",
+        "natureza": "319011",
+        "fornecedor": "SALARIOS EDUCAÇÃO CONTRATADO",
+        "documento": "01.998.335/0001-03",
+        "empenhado": 22510.24,
+        "liquidado": 22510.24,
+        "pago": 1722.3,
+        "descricao": "VALOR QUE SE EMPENHA REFERENTE FOLHA DE PAGAMENTO PMP/SEMEC CONTRATADO DEZEMBRO 2026."
+      },
+      {
+        "data": "2026-12-22",
+        "empenho": "2549",
+        "natureza": "319013",
+        "fornecedor": "INSS PATRONAL",
+        "documento": "***.***.***-**",
+        "empenhado": 1506.85,
+        "liquidado": 1506.85,
+        "pago": 0.0,
+        "descricao": "VALOR QUE SE EMPENHA REFERENTE OBRIGAÇÃO PATRONAL INSS FOLHA DE PAGAMENTO PMP/SEMEC COMISSIONADO DEZEMBRO 2026."
+      },
+      {
+        "data": "2026-12-22",
+        "empenho": "2548",
+        "natureza": "319011",
+        "fornecedor": "SALARIOS EDUCAÇÃO CONTRATADO",
+        "documento": "01.998.335/0001-03",
+        "empenhado": 8660.02,
+        "liquidado": 8660.02,
+        "pago": 1132.7,
+        "descricao": "VALOR QUE SE EMPENHA REFERENTE FOLHA DE PAGAMENTO PMP/SEMEC COMISSIONADO DEZEMBRO 2026."
+      },
+      {
+        "data": "2026-12-22",
+        "empenho": "2547",
+        "natureza": "319113",
+        "fornecedor": "PREVIPAR PATRONAL",
+        "documento": "05.035.137/0001-03",
+        "empenhado": 1086.02,
+        "liquidado": 1086.02,
+        "pago": 0.0,
+        "descricao": "VALOR QUE SE EMPENHA REFERENTE OBRIGAÇÃO PATRONAL  PREVIPAR FOLHA DE PAGAMENTO PMP/SEMEC CEDIDO PARA OUTRO MUNICIPIO DEZEMBRO 2026."
+      },
+      {
+        "data": "2026-12-22",
+        "empenho": "2546",
+        "natureza": "319011",
+        "fornecedor": "SALARIOS EDUCAÇÃO CONCURSADO.",
+        "documento": "01.998.335/0001-03",
+        "empenhado": 4478.43,
+        "liquidado": 4478.43,
+        "pago": 1802.39,
+        "descricao": "VALOR QUE SE EMPENHA REFERENTE FOLHA DE PAGAMENTO PMP/SEMEC CEDIDO PARA OUTRO MUNICIPIO OUTUBRO 2026."
+      },
+      {
+        "data": "2026-12-22",
+        "empenho": "2545",
+        "natureza": "319113",
+        "fornecedor": "PREVIPAR PATRONAL",
+        "documento": "05.035.137/0001-03",
+        "empenhado": 1363.56,
+        "liquidado": 1363.56,
+        "pago": 0.0,
+        "descricao": "VALOR QUE SE EMPENHA REFERENTE OBRIGAÇÃO PATRONAL PREVIPAR FOLHA DE PAGAMENTO PMP/SEMEC EFETIVO EM COMISSÃO OUTUBRO 2026."
+      },
+      {
+        "data": "2026-12-22",
+        "empenho": "2544",
+        "natureza": "319011",
+        "fornecedor": "SALARIOS EDUCAÇÃO CONCURSADO.",
+        "documento": "01.998.335/0001-03",
+        "empenhado": 10023.73,
+        "liquidado": 10023.73,
+        "pago": 2418.52,
+        "descricao": "VALOR QUE SE EMPENHA REFERENTE FOLHA DE PAGAMENTO PMP/SEMEC EFETIVO EM COMISSÃO OUTUBRO 2026."
+      },
+      {
+        "data": "2026-12-22",
+        "empenho": "2543",
+        "natureza": "319113",
+        "fornecedor": "PREVIPAR PATRONAL",
+        "documento": "05.035.137/0001-03",
+        "empenhado": 11133.92,
+        "liquidado": 11133.92,
+        "pago": 0.0,
+        "descricao": "VALOR QUE SE EMPENHA REFERENTE OBRIGAÇÃO PATRONAL PREVIPAR FOLHA DE PAGAMENTO PMP/SEMEC CONCURSADO OUTUBRO 2026."
+      },
+      {
+        "data": "2026-12-22",
+        "empenho": "2542",
+        "natureza": "319011",
+        "fornecedor": "SALARIOS EDUCAÇÃO CONCURSADO.",
+        "documento": "01.998.335/0001-03",
+        "empenhado": 62134.21,
+        "liquidado": 62134.21,
+        "pago": 0.0,
+        "descricao": "VALOR QUE SE EMPENHA REFERENTE FOLHA DE PAGAMENTO PMP/SEMEC CONCURSADO DEZEMBRO 12/2026."
       },
       {
         "data": "2026-12-22",
@@ -4998,10 +5097,10 @@
         "natureza": "339039",
         "fornecedor": "MRJ SOLUCOES INTELIGENTES LTDA",
         "documento": "41.913.964/0001-08",
-        "empenhado": -10079.21,
+        "empenhado": 10079.21,
         "liquidado": 0.0,
         "pago": 0.0,
-        "descricao": "Valor que se anula referente Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000101/26 - Ano Mod.: 2026 - Modalidade: DISPENSA - Nº Mod.: 46 - Mod. Formatada: 46 - Registro de"
+        "descricao": "Valor que se empenha referente Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000101/26 - Ano Mod.: 2026 - Modalidade: DISPENSA - Nº Mod.: 46 - Mod. Formatada: 46 - Registro d"
       },
       {
         "data": "2026-11-11",
@@ -5009,10 +5108,10 @@
         "natureza": "339039",
         "fornecedor": "MRJ SOLUCOES INTELIGENTES LTDA",
         "documento": "41.913.964/0001-08",
-        "empenhado": 10079.21,
+        "empenhado": -10079.21,
         "liquidado": 0.0,
         "pago": 0.0,
-        "descricao": "Valor que se empenha referente Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000101/26 - Ano Mod.: 2026 - Modalidade: DISPENSA - Nº Mod.: 46 - Mod. Formatada: 46 - Registro d"
+        "descricao": "Valor que se anula referente Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000101/26 - Ano Mod.: 2026 - Modalidade: DISPENSA - Nº Mod.: 46 - Mod. Formatada: 46 - Registro de"
       },
       {
         "data": "2026-11-11",
@@ -12731,10 +12830,10 @@
         "natureza": "339030",
         "fornecedor": "CENTAURO AUTO POSTO LTDA",
         "documento": "15.520.240/0001-94",
-        "empenhado": 3435.0,
+        "empenhado": -3435.0,
         "liquidado": 0.0,
         "pago": 0.0,
-        "descricao": "Valor que se empenha referente Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000042/26 - Ano Mod.: 2026 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 12 - Mod. Formatada: 12 - R"
+        "descricao": "Valor que se anula referente Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000042/26 - Ano Mod.: 2026 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 12 - Mod. Formatada: 12 - Reg"
       },
       {
         "data": "2026-07-30",
@@ -12742,10 +12841,10 @@
         "natureza": "339030",
         "fornecedor": "CENTAURO AUTO POSTO LTDA",
         "documento": "15.520.240/0001-94",
-        "empenhado": -3435.0,
+        "empenhado": 3435.0,
         "liquidado": 0.0,
         "pago": 0.0,
-        "descricao": "Valor que se anula referente Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000042/26 - Ano Mod.: 2026 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 12 - Mod. Formatada: 12 - Reg"
+        "descricao": "Valor que se empenha referente Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000042/26 - Ano Mod.: 2026 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 12 - Mod. Formatada: 12 - R"
       },
       {
         "data": "2026-07-30",
@@ -31831,7 +31930,7 @@
   "outrasEntidadesExecutivo": {
     "4": {
       "nome": "FUNDO MUN.ASSISTÊNCIA SOCIAL DE PARANHOS",
-      "empenhos": 1210,
+      "empenhos": 1215,
       "empenhadoPorNaturezaMes": {
         "319004": {
           "01": 73753.35,
@@ -31845,7 +31944,7 @@
           "09": 92766.66,
           "10": 97323.08,
           "11": 38477.48,
-          "12": 109416.52
+          "12": 142305.31
         },
         "319011": {
           "01": 56409.19,
@@ -31859,7 +31958,7 @@
           "09": 37611.14,
           "10": 35254.55,
           "11": 87297.07,
-          "12": 86490.49
+          "12": 94179.58
         },
         "319013": {
           "01": 15652.17,
@@ -31873,7 +31972,7 @@
           "09": 12091.33,
           "10": 16157.77,
           "11": 9641.04,
-          "12": 24896.99
+          "12": 29155.45
         },
         "319113": {
           "01": 10323.96,
@@ -31887,7 +31986,7 @@
           "09": 7144.86,
           "10": 8524.0,
           "11": 15442.64,
-          "12": 11354.0
+          "12": 12275.19
         },
         "339014": {
           "01": 1270.47,
@@ -31946,7 +32045,7 @@
           "09": 46629.39,
           "10": 138414.48,
           "11": 23637.27,
-          "12": 27993.19
+          "12": 33056.84
         },
         "449052": {
           "05": 38262.0,
@@ -31960,7 +32059,7 @@
     },
     "5": {
       "nome": "FUNDO MUNICIPAL DE SAÚDE PARANHOS",
-      "empenhos": 2432,
+      "empenhos": 2460,
       "empenhadoPorNaturezaMes": {
         "319004": {
           "01": 74149.47,
@@ -31988,7 +32087,7 @@
           "09": 690451.06,
           "10": 690308.82,
           "11": 659650.06,
-          "12": 694904.86
+          "12": 1045768.65
         },
         "319013": {
           "01": 30459.52,
@@ -32002,7 +32101,7 @@
           "09": 41229.73,
           "10": 41549.19,
           "11": 45911.82,
-          "12": 57587.29
+          "12": 72157.21
         },
         "319094": {
           "01": 7347.42,
@@ -32025,7 +32124,7 @@
           "09": 102013.27,
           "10": 99497.36,
           "11": 96905.82,
-          "12": 153815.26
+          "12": 200661.86
         },
         "339014": {
           "01": 54828.58,
@@ -32053,7 +32152,7 @@
           "09": 275654.82,
           "10": 264397.17,
           "11": 295241.06,
-          "12": 428088.63
+          "12": 428418.63
         },
         "339032": {
           "01": 497.4,
@@ -32067,7 +32166,7 @@
           "09": 32760.28,
           "10": 131580.83,
           "11": 97731.85,
-          "12": 3042.17
+          "12": 2879.03
         },
         "339035": {
           "02": 100000.0,
@@ -32098,7 +32197,7 @@
           "09": 1132654.93,
           "10": 85239.85,
           "11": 272089.49,
-          "12": 619481.54
+          "12": 620343.56
         },
         "339040": {
           "01": 15741.0
@@ -32241,7 +32340,7 @@
     },
     "9": {
       "nome": "FUNDO MUNICIPAL MEIO AMBIENTE PARANHOS",
-      "empenhos": 163,
+      "empenhos": 164,
       "empenhadoPorNaturezaMes": {
         "319011": {
           "01": 62138.92,
@@ -32317,7 +32416,8 @@
           "06": 3170.51,
           "07": 796.0,
           "09": 21800.0,
-          "11": 9107.08
+          "11": 9107.08,
+          "12": 647.99
         },
         "449052": {
           "02": 124995.0,
@@ -32328,7 +32428,7 @@
     },
     "10": {
       "nome": "FUNDEB DE PARANHOS",
-      "empenhos": 1248,
+      "empenhos": 1249,
       "empenhadoPorNaturezaMes": {
         "319004": {
           "01": 58391.85,
@@ -32446,7 +32546,7 @@
           "09": 91278.8,
           "10": 114894.59,
           "11": 159486.73,
-          "12": 170967.2
+          "12": 199187.05
         },
         "449051": {
           "12": 862708.81

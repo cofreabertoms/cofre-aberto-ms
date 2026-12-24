@@ -22,6 +22,16 @@
    "obs": "o portal não responde desde 14/12/2026"
   },
   {
+   "orgao": "Prefeitura Municipal de Bandeirantes",
+   "dado": "despesas e diárias",
+   "ultimo": "2026-12-22",
+   "dias": 1,
+   "prazo": 3,
+   "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
+   "nivel": "fora",
+   "obs": "o portal não respondeu (ValueError: a fonte devolveu 1875 empenhos, menos que os 1887 da coleta anterior — dado anterior mantido); o dado anterior foi mantido"
+  },
+  {
    "orgao": "Câmara Municipal de Angélica",
    "dado": "despesas e diárias",
    "ultimo": null,
@@ -62,34 +72,14 @@
    "obs": "o portal não publica dados financeiros em formato aberto"
   },
   {
-   "orgao": "Prefeitura Municipal de Sidrolândia",
+   "orgao": "Prefeitura Municipal de Tacuru",
    "dado": "despesas e diárias",
-   "ultimo": "2026-12-22",
+   "ultimo": "2026-12-23",
    "dias": 0,
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
    "nivel": "fora",
-   "obs": "o portal não respondeu (ConnectTimeout: HTTPSConnectionPool(host='srv.sidrolandia.ms.gov.br', port=443): Max retries exceeded with url: /transparencia/VersaoJso); o dado anterior foi mantido"
-  },
-  {
-   "orgao": "Prefeitura Municipal de Bandeirantes",
-   "dado": "despesas e diárias",
-   "ultimo": "2026-12-22",
-   "dias": 0,
-   "prazo": 3,
-   "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
-   "nivel": "fora",
-   "obs": "o portal não respondeu (ValueError: a fonte devolveu 1875 empenhos, menos que os 1887 da coleta anterior — dado anterior mantido); o dado anterior foi mantido"
-  },
-  {
-   "orgao": "Prefeitura Municipal de Ladário",
-   "dado": "despesas e diárias",
-   "ultimo": "2026-12-22",
-   "dias": 0,
-   "prazo": 3,
-   "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
-   "nivel": "fora",
-   "obs": "o portal não respondeu (HTTPError: 503 Server Error: Service Unavailable for url: https://web.qualitysistemas.com.br/api/v1/despesas/municipio_de_ladario); o dado anterior foi mantido"
+   "obs": "o portal não respondeu (ValueError: a fonte devolveu 3641 empenhos, menos que os 3642 da coleta anterior — dado anterior mantido); o dado anterior foi mantido"
   },
   {
    "orgao": "Câmara Municipal de Campo Grande",
@@ -182,6 +172,16 @@
    "obs": "o atraso aqui é dos senadores, que apresentam as notas depois"
   },
   {
+   "orgao": "Câmara dos Deputados",
+   "dado": "notas da cota parlamentar (CEAP)",
+   "ultimo": "2026-12-16",
+   "dias": 7,
+   "prazo": 45,
+   "base": "a Câmara aceita notas até 90 dias depois da despesa",
+   "nivel": "ok",
+   "obs": "o atraso aqui é dos deputados, que apresentam as notas depois"
+  },
+  {
    "orgao": "Assembleia Legislativa (ALEMS)",
    "dado": "notas da verba indenizatória",
    "ultimo": "2026-12-17",
@@ -190,16 +190,6 @@
    "base": "dado mensal: até 45 dias depois do fim do mês",
    "nivel": "ok",
    "obs": ""
-  },
-  {
-   "orgao": "Câmara dos Deputados",
-   "dado": "notas da cota parlamentar (CEAP)",
-   "ultimo": "2026-12-21",
-   "dias": 2,
-   "prazo": 45,
-   "base": "a Câmara aceita notas até 90 dias depois da despesa",
-   "nivel": "ok",
-   "obs": "o atraso aqui é dos deputados, que apresentam as notas depois"
   },
   {
    "orgao": "Prefeitura de Campo Grande",
@@ -654,7 +644,7 @@
   {
    "orgao": "Câmara Municipal de Ladário",
    "dado": "despesas e diárias",
-   "ultimo": "2026-12-22",
+   "ultimo": "2026-12-23",
    "dias": 0,
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",

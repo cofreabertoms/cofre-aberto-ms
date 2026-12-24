@@ -41,7 +41,7 @@ a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
 nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0;border-bottom:1px solid var(--border);gap:12px}
 .nav-cta{background:var(--accent-btn);color:#fff!important;border-radius:8px;padding:9px 18px;font-weight:600;font-size:.86rem;white-space:nowrap}
 .nav-cta.btn-apoie{color:#f5c842!important;align-items:center;gap:4px}
-@media(max-width:520px){nav img{width:110px;height:auto}nav .nav-cta{padding:7px 10px;font-size:.78rem}nav .nav-cta:not(.btn-apoie){font-size:0}nav .nav-cta:not(.btn-apoie)::after{content:"Painel →";font-size:.78rem}}
+@media(max-width:520px){nav img{width:110px;height:auto}nav .nav-cta{padding:7px 10px;font-size:.78rem}nav .nav-cta:not(.btn-apoie):not(.btn-voltar){font-size:0}nav .nav-cta:not(.btn-apoie):not(.btn-voltar)::after{content:"Painel →";font-size:.78rem}}
 .breadcrumb{font-size:.8rem;color:var(--ink-soft);padding:18px 0 0}.breadcrumb a{color:var(--ink-soft)}
 article{padding:24px 0 56px}
 .perfil{display:flex;gap:20px;align-items:center;margin-bottom:22px}
@@ -121,7 +121,7 @@ footer a{color:var(--ink-soft)}
 <article><h1>ASSOCIACAO DE EDUCACAO ESPECIAL MARCELO TAKAHASHI AEEMT</h1>
 <p class="cargo">CNPJ <a href='https://solucoes.receita.fazenda.gov.br/Servicos/cnpjreva/Cnpjreva_Solicitacao.asp?cnpj=33741612000194' rel='noopener noreferrer' target='_blank' class='ext'>33.741.612/0001-94</a></p>
 <p class="cargo" style="margin-bottom:16px;font-size:.8rem">Os links abrem o comprovante na Receita Federal com o número já preenchido.</p>
-<div class='resumo-grid'><div class='resumo-item'><div class='resumo-val'>R$ 945.739,38</div><div class='resumo-label'>pagos pela Prefeitura de CG (17 empenhos)</div></div><div class='resumo-item'><div class='resumo-val'>R$ 773.400,52</div><div class='resumo-label'>pagos pelo Governo do Estado</div></div></div>
+<div class='resumo-grid'><div class='resumo-item'><div class='resumo-val'>R$ 947.406,08</div><div class='resumo-label'>pagos pela Prefeitura de CG (17 empenhos)</div></div><div class='resumo-item'><div class='resumo-val'>R$ 773.400,52</div><div class='resumo-label'>pagos pelo Governo do Estado</div></div></div>
 <p class="aviso">Receber de órgãos públicos ou de vários parlamentares <b>não indica irregularidade</b>: esta página só junta o que já está publicado nas fontes oficiais, para facilitar a consulta. Valores de 2026, atualizados todos os dias.</p>
 <div class="acoes"><a class="btn prim" href="/cofre-aberto-ms.html#aba=conexoes&p=33741612000194">Ver nas Conexões do painel</a>
 <a class="btn" href="/dados/csv/conexoes_fornecedores.csv" download>Baixar planilha (CSV)</a></div>
@@ -129,8 +129,8 @@ footer a{color:var(--ink-soft)}
 <p>Dados do CNPJ 33.741.612/0001-94, consultados em 12/11/2026 na BrasilAPI (espelho público do cadastro da Receita).</p>
 <div class="tabela-wrap"><table><tbody><tr><td class='f'>Abertura</td><td>10/04/1990</td></tr><tr><td class='f'>Situação</td><td>ATIVA desde 03/11/2005</td></tr><tr><td class='f'>Atividade principal</td><td>9430800 — Atividades de associações de defesa de direitos sociais</td></tr><tr><td class='f'>Atividades secundárias</td><td>10</td></tr><tr><td class='f'>Natureza jurídica</td><td>Associação Privada</td></tr><tr><td class='f'>Porte</td><td>DEMAIS</td></tr><tr><td class='f'>Capital social</td><td>R$ 0,00</td></tr><tr><td class='f'>Sede</td><td>CAMPO GRANDE/MS</td></tr><tr><td class='f'>Sócios</td><td>NERY PINTO RIBEIRO <small style='display:inline'>(Presidente)</small></td></tr></tbody></table></div>
 <h2>Prefeitura de Campo Grande — pagamentos</h2>
-<p>R$ 945.739,38 pagos em 17 empenhos em 2026, por órgão:</p>
-<div class="tabela-wrap"><table><thead><tr><th>Órgão</th><th class="num">Pago</th></tr></thead><tbody><tr><td class='f'>Secretaria Municipal de Educação - SEMED</td><td class='num'>R$ 511.967,99</td></tr><tr><td class='f'>Fundo Municipal de Assistencia Social - FMAS</td><td class='num'>R$ 304.375,00</td></tr><tr><td class='f'>Fundo Mun. p/a Infancia e a Adolescencia - FMIA</td><td class='num'>R$ 123.292,39</td></tr><tr><td class='f'>SERVIÇO DE ASSISTÊNCIA À SAÚDE DO SERVIDOR MUNICIPAL - SERVIMED</td><td class='num'>R$ 6.104,00</td></tr></tbody></table></div>
+<p>R$ 947.406,08 pagos em 17 empenhos em 2026, por órgão:</p>
+<div class="tabela-wrap"><table><thead><tr><th>Órgão</th><th class="num">Pago</th></tr></thead><tbody><tr><td class='f'>Secretaria Municipal de Educação - SEMED</td><td class='num'>R$ 511.967,99</td></tr><tr><td class='f'>Fundo Municipal de Assistencia Social - FMAS</td><td class='num'>R$ 306.041,70</td></tr><tr><td class='f'>Fundo Mun. p/a Infancia e a Adolescencia - FMIA</td><td class='num'>R$ 123.292,39</td></tr><tr><td class='f'>SERVIÇO DE ASSISTÊNCIA À SAÚDE DO SERVIDOR MUNICIPAL - SERVIMED</td><td class='num'>R$ 6.104,00</td></tr></tbody></table></div>
 <p style="margin-top:10px"><a href="/cofre-aberto-ms.html#aba=prefeitura&p=ASSOCIACAO%20DE%20EDUCACAO%20ESPECIAL%20MARCELO%20TAKAHASHI%20AEEMT">Ver os empenhos no painel →</a></p>
 <h2>Governo do Estado de MS</h2>
 <p>R$ 773.400,52 pagos em 2026 (inclui restos a pagar de anos anteriores) e R$ 1.000.775,07 empenhados no ano,

@@ -1,7 +1,7 @@
 {
   "cidade": "Santa Rita do Pardo",
   "ibge": "5007554",
-  "ultimaAtualizacao": "2026-12-23T00:47:48",
+  "ultimaAtualizacao": "2026-12-23T19:10:26",
   "sistema": "Fiorilli SCPI",
   "fonte": "Portal de transparência da prefeitura (Fiorilli, 177.190.74.214:8079) — Dados Abertos (VersaoJson) — 2026-12-23",
   "portalOficial": "http://www.santaritadopardo.ms.gov.br/",
@@ -33558,11 +33558,61 @@
             "descontos": 16901.72
           }
         }
+      },
+      "12": {
+        "servidores": 549,
+        "proventos": 2435530.79,
+        "descontos": 808754.26,
+        "porOrgao": {
+          "FUNDO MUNICIPAL DE SAÚDE": {
+            "servidores": 162,
+            "proventos": 743430.74,
+            "descontos": 215900.01
+          },
+          "FUNDEB": {
+            "servidores": 142,
+            "proventos": 685534.5,
+            "descontos": 281060.13
+          },
+          "SECRETARIA DE ADMINISTRAÇÃO E GOVERNO-SEAG": {
+            "servidores": 67,
+            "proventos": 333520.66,
+            "descontos": 115374.98
+          },
+          "SECRETARIA DE EDUC,CULTURA,ESPORTE E LAZER-SECEL": {
+            "servidores": 64,
+            "proventos": 195879.01,
+            "descontos": 69161.09
+          },
+          "GER PROMOCAO E TRABALHO": {
+            "servidores": 55,
+            "proventos": 167083.62,
+            "descontos": 38317.48
+          },
+          "SECRETARIA INF.MEIO AMB.E DESENV.EC.-SEIMADE": {
+            "servidores": 30,
+            "proventos": 116525.57,
+            "descontos": 31998.49
+          },
+          "SECRETARIA DE FINANÇAS E PLANEJAMENTO SEFIP": {
+            "servidores": 11,
+            "proventos": 78633.33,
+            "descontos": 23792.88
+          },
+          "SECRETARIA DE AGRONEGÓCIO, DESENV ECONÔMICO E MEIO AMBIENTE": {
+            "servidores": 16,
+            "proventos": 71784.11,
+            "descontos": 16247.48
+          },
+          "GABINETE DO PREFEITO": {
+            "servidores": 2,
+            "proventos": 43139.25,
+            "descontos": 16901.72
+          }
+        }
       }
     },
-    "mesesSemPublicacao": [
-      "12"
-    ],
+    "mesesSemPublicacao": [],
     "primeiroEscalao": {
       "01": [
         {
@@ -33785,6 +33835,28 @@
         }
       ],
       "11": [
+        {
+          "nome": "CLEUDENIDE FERREIRA DE FREITAS",
+          "cargo": "VICE PREFEITO",
+          "orgao": "GABINETE DO PREFEITO",
+          "proventos": 16994.25,
+          "descontos": 10008.5,
+          "liquido": 6985.75,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "LUCIO ROBERTO CALIXTO COSTA",
+          "cargo": "PREFEITO",
+          "orgao": "GABINETE DO PREFEITO",
+          "proventos": 26145.0,
+          "descontos": 6893.22,
+          "liquido": 19251.78,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        }
+      ],
+      "12": [
         {
           "nome": "CLEUDENIDE FERREIRA DE FREITAS",
           "cargo": "VICE PREFEITO",
@@ -34049,6 +34121,28 @@
           "linkFonte": null,
           "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
         }
+      ],
+      "12": [
+        {
+          "nome": "CLEUDENIDE FERREIRA DE FREITAS",
+          "cargo": "VICE PREFEITO",
+          "orgao": "GABINETE DO PREFEITO",
+          "proventos": 16994.25,
+          "descontos": 10008.5,
+          "liquido": 6985.75,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        },
+        {
+          "nome": "LUCIO ROBERTO CALIXTO COSTA",
+          "cargo": "PREFEITO",
+          "orgao": "GABINETE DO PREFEITO",
+          "proventos": 26145.0,
+          "descontos": 6893.22,
+          "liquido": 19251.78,
+          "linkFonte": null,
+          "contracheque": "não verificado: o portal publica o valor na folha, sem link individual de ficha/contracheque nesta coleta"
+        }
       ]
     }
   },
@@ -34197,7 +34291,7 @@
     },
     "3": {
       "nome": "FUNDO MUNICIPAL ASS SOCIAL SANTA RITA DO PARDO",
-      "empenhos": 1073,
+      "empenhos": 1075,
       "empenhadoPorNaturezaMes": {
         "319011": {
           "01": 201978.12,
@@ -34242,7 +34336,7 @@
           "09": 1387.92,
           "10": 2147.63,
           "11": 7012.78,
-          "12": 2900.06
+          "12": 3338.36
         },
         "339030": {
           "01": 44802.57,

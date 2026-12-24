@@ -1,9 +1,9 @@
 {
- "geradoEm": "2026-12-23T01:39:09",
+ "geradoEm": "2026-12-23T20:01:52",
  "fontes": {
   "governo-ms": {
    "resultado": "confere",
-   "em": "2026-12-23T01:39:09",
+   "em": "2026-12-23T20:01:52",
    "metodo": "consulta nova ao portal do Estado (mesmo período da coleta): valor pago de cada órgão e totais do ano",
    "fonteUrl": "https://www.transparencia.ms.gov.br/",
    "conferidos": 68,
@@ -500,8 +500,8 @@
    ],
    "registrosAbrangidos": 25195,
    "independencia": "reconsulta na mesma fonte (portal da Transparência do Estado) — confirma a leitura, não é fonte independente",
-   "coletaRunId": "51248563015",
-   "duracaoSeg": 5
+   "coletaRunId": "51458545321",
+   "duracaoSeg": 7
   },
   "deputados-estaduais": {
    "resultado": "confere",
@@ -709,7 +709,7 @@
   },
   "senadores": {
    "resultado": "confere",
-   "em": "2026-12-23T01:39:09",
+   "em": "2026-12-23T20:01:52",
    "metodo": "dados abertos do Senado (despesas_ceaps): soma do ano de cada senador de MS e cada reembolso",
    "fonteUrl": "https://adm.senado.gov.br/adm-dadosabertos/",
    "conferidos": 3,
@@ -768,8 +768,8 @@
    },
    "naoAchadosNaFonte": 0,
    "casadosHoje": 550,
-   "coletaRunId": "51248563015",
-   "duracaoSeg": 4
+   "coletaRunId": "51458545321",
+   "duracaoSeg": 7
   },
   "deputados": {
    "resultado": "diverge",
@@ -1011,7 +1011,7 @@
   },
   "arrecadacao": {
    "resultado": "confere",
-   "em": "2026-12-23T01:39:09",
+   "em": "2026-12-23T20:01:52",
    "metodo": "Siconfi RREO Anexo 3 (2026/5º bim, 2025/6º bim): ICMS mês a mês",
    "fonteUrl": "https://siconfi.tesouro.gov.br/",
    "conferidos": 22,
@@ -1187,8 +1187,8 @@
    "registrosAbrangidos": 22,
    "registrosConferidosUmAUm": 22,
    "registrosPorTotais": 0,
-   "coletaRunId": "51248563015",
-   "duracaoSeg": 2
+   "coletaRunId": "51458545321",
+   "duracaoSeg": 3
   },
   "supersalarios": {
    "resultado": "confere",
@@ -2275,7 +2275,7 @@
    },
    "coletaRunId": "51063056571",
    "duracaoSeg": 124,
-   "ultimaTentativa": "2026-12-23T01:39:09",
+   "ultimaTentativa": "2026-12-23T20:01:52",
    "ultimaTentativaResultado": "versão: conferência não aplicada (a base foi mantida na versão anterior e esta conferência compara os dados da coleta)"
   },
   "shows": {
@@ -3754,7 +3754,7 @@
   },
   "votacoes": {
    "resultado": "confere",
-   "em": "2026-12-23T01:39:09",
+   "em": "2026-12-23T20:01:52",
    "metodo": "API da Câmara (/votacoes/{id}/votos): todas as votações nominais do ano; item = voto de um deputado de MS (100 = igual ao site, 0 = diferente)",
    "fonteUrl": "https://dadosabertos.camara.leg.br/",
    "conferidos": 1392,
@@ -4670,8 +4670,8 @@
    "registrosAbrangidos": 174,
    "registrosConferidosUmAUm": 174,
    "registrosPorTotais": 0,
-   "coletaRunId": "51248563015",
-   "duracaoSeg": 45
+   "coletaRunId": "51458545321",
+   "duracaoSeg": 51
   },
   "producao": {
    "resultado": "diverge",
@@ -4848,11 +4848,15 @@
    "naoAchadosNaFonte": 0,
    "casadosHoje": 1175,
    "coletaRunId": "51248563015",
-   "duracaoSeg": 19
+   "duracaoSeg": 19,
+   "ultimaTentativa": "2026-12-23T20:01:52",
+   "ultimaTentativaResultado": "não conferida nesta coleta (tempo esgotado: teto da base, 60 s)",
+   "coletasSemConferencia": 1,
+   "duracaoUltimaTentativaSeg": 64
   },
   "judiciario": {
    "resultado": "confere",
-   "em": "2026-12-23T01:39:09",
+   "em": "2026-12-23T20:01:52",
    "metodo": "DadosJusBr (contracheques do TJMS enviados ao CNJ, 09/2026): nº de magistrados ativos, soma do subsídio, dos descontos, do líquido+diárias e das diárias. TRT24 e TRE-MS não conferidos: o DadosJusBr não publica o mês/órgão do site (não verificado)",
    "fonteUrl": "https://dadosjusbr.org/",
    "conferidos": 5,
@@ -4907,12 +4911,12 @@
     "soma dos descontos"
    ],
    "registrosAbrangidos": 227,
-   "coletaRunId": "51248563015",
+   "coletaRunId": "51458545321",
    "duracaoSeg": 0
   },
   "entidades": {
    "resultado": "confere",
-   "em": "2026-12-23T01:39:09",
+   "em": "2026-12-23T20:01:52",
    "metodo": "cadastro CNPJ (minhareceita.org): todas as entidades; item = abertura, município ou situação cadastral (100 = igual ao site, 0 = diferente)",
    "fonteUrl": "https://minhareceita.org/",
    "conferidos": 2934,
@@ -7618,12 +7622,12 @@
     "44056192000123",
     "70366828000143"
    ],
-   "coletaRunId": "51248563015",
-   "duracaoSeg": 101
+   "coletaRunId": "51458545321",
+   "duracaoSeg": 79
   },
   "obras": {
    "resultado": "confere",
-   "em": "2026-12-23T01:39:09",
+   "em": "2026-12-23T20:01:52",
    "metodo": "portal do Estado (contratos de obras, ContratosEkronos): reconsulta de todas as obras do site; item = valor, situação, empresa, datas, % executado e dias aditados/paralisados (100 = igual, 0 = diferente)",
    "fonteUrl": "https://www.transparencia.ms.gov.br/",
    "conferidos": 2178,
@@ -8615,7 +8619,7 @@
     "003/2026/SEILOG|79/018.150/2024|04769095000163": "7970ef3ef983",
     "003/2026|79/004.072/2025|36810042000135": "cfddfb557a1d",
     "004/2026/SEILOG|79/013.918/2025|17634508000144": "459471a79452",
-    "005/2023|29/074.200/2022|13962065000160": "5127a77070df",
+    "005/2023|29/074.200/2022|13962065000160": "eb2cc5b9fe23",
     "005/2024|79/006.699/2023|31019378000160": "96e9eb7733ab",
     "005/2025/SEILOG|57/006.873/2022|03984242000155": "a8cfbd830329",
     "005/2026|29/078.005/2025|04381032000135": "45ad69f0e3a2",
@@ -8787,7 +8791,7 @@
     "109/2026|79/006.170/2026|36798718000112": "bdeef493b55d",
     "110/2025|79/007.616/2025|03966620000178": "4dcdc642045a",
     "111/2025|79/006.533/2025|40950858000131": "a6d7f44a760c",
-    "112/2025|79/005.667/2025|02011044000142": "d919be7603ab",
+    "112/2025|79/005.667/2025|02011044000142": "49d25f64f71f",
     "113/2021|57/004.588/2021|07725339000102": "0324cf6cc617",
     "113/2025|79/004.849/2025|59598029000160": "62805107127d",
     "113/2026|79/003.204/2026|24610826000130": "fa24bbf14d2f",
@@ -8813,7 +8817,7 @@
     "127/2021|57/004.000/2021|01117559000169": "492d2198a74e",
     "127/2026|79/005.095/2026|28660716000134": "833d91eb7d67",
     "128/2026|79/000.236/2026|04381032000135": "76af32c20064",
-    "129/2026|79/004.372/2026|12058497000188": "cc4ca627652f",
+    "129/2026|79/004.372/2026|12058497000188": "ee8f724f56a8",
     "130/2021|57/002.594/2021|05442641000110": "1311706ca5fd",
     "130/2022|57/010.145/2021|03618386000198": "30d717e9e3b1",
     "130/2026|79/004.586/2026|19431243000102": "285b695bd032",
@@ -8852,12 +8856,12 @@
    "registrosConferidosUmAUm": 242,
    "registrosPorTotais": 0,
    "independencia": "reconsulta na mesma fonte (portal do Estado) — confirma a leitura, não é fonte independente",
-   "coletaRunId": "51248563015",
-   "duracaoSeg": 77
+   "coletaRunId": "51458545321",
+   "duracaoSeg": 70
   },
   "publicidade": {
    "resultado": "confere",
-   "em": "2026-12-23T01:39:09",
+   "em": "2026-12-23T20:01:52",
    "metodo": "portal do Estado (pagamentos do ano por credor) e SIG-Transparência da Prefeitura (empenhos de publicidade): pago e empenhado de cada agência no Estado; empenhado de cada empenho na Prefeitura",
    "fonteUrl": "https://www.transparencia.ms.gov.br/",
    "conferidos": 40,
@@ -9143,12 +9147,12 @@
     "SIG-Transparência da Prefeitura de Campo Grande"
    ],
    "independencia": "reconsulta na mesma fonte (portal do Estado e SIG da Prefeitura) — confirma a leitura, não é fonte independente",
-   "coletaRunId": "51248563015",
-   "duracaoSeg": 24
+   "coletaRunId": "51458545321",
+   "duracaoSeg": 26
   },
   "eleicoes": {
    "resultado": "confere",
-   "em": "2026-12-23T01:39:09",
+   "em": "2026-12-23T20:01:52",
    "metodo": "DivulgaCand do TSE: cada eleito de MS em 2026 — nome completo, partido, cargo, situação e total de bens (100 = igual, 0 = diferente)",
    "fonteUrl": "https://divulgacandcontas.tse.jus.br/",
    "conferidos": 175,
@@ -9970,7 +9974,7 @@
     }
    },
    "independencia": "DivulgaCand do TSE: outro serviço do mesmo órgão (a coleta usa os arquivos de dados abertos do TSE) — confirma os dados da candidatura, não é fonte independente do TSE",
-   "coletaRunId": "51248563015",
+   "coletaRunId": "51458545321",
    "duracaoSeg": 13
   },
   "emendas": {
@@ -10590,7 +10594,7 @@
   },
   "contratos-cg": {
    "resultado": "confere",
-   "em": "2026-12-23T01:39:09",
+   "em": "2026-12-23T20:01:52",
    "metodo": "SIG-Transparência da Prefeitura (consulta de contratos do ano): contrato a contrato — valor, situação, fornecedor e objeto (100 = igual, 0 = diferente)",
    "fonteUrl": "https://sig-transparencia.campogrande.ms.gov.br/contratos/consulta",
    "conferidos": 1636,
@@ -12154,7 +12158,7 @@
    "registrosPorTotais": 0,
    "independencia": "reconsulta na mesma fonte (SIG-Transparência da Prefeitura) — confirma a leitura, não é fonte independente",
    "indicadorPncp": {
-    "texto": "8 de 15 contratos de 2026 publicados no PNCP iguais ao portal da Prefeitura (CNPJ, valor e data); 4 sem CNPJ no portal; 2 com valor diferente; 1 não encontrado(s) no portal (PNCP lido em 22/12/2026)",
+    "texto": "8 de 15 contratos de 2026 publicados no PNCP iguais ao portal da Prefeitura (CNPJ, valor e data); 4 sem CNPJ no portal; 2 com valor diferente; 1 não encontrado(s) no portal (PNCP lido em 23/12/2026)",
     "comparados": 15,
     "contagem": {
      "confere": 8,
@@ -12162,7 +12166,7 @@
      "valor_diferente": 2,
      "ausente_no_site": 1
     },
-    "consultadoEm": "2026-12-22",
+    "consultadoEm": "2026-12-23",
     "sinaisAtencao": [
      {
       "assinatura": "2026-12-10",
@@ -12215,12 +12219,12 @@
      }
     ]
    },
-   "coletaRunId": "51248563015",
-   "duracaoSeg": 2
+   "coletaRunId": "51458545321",
+   "duracaoSeg": 23
   },
   "camada-basica": {
    "resultado": "confere",
-   "em": "2026-12-23T01:39:09",
+   "em": "2026-12-23T20:01:52",
    "metodo": "SICONFI MSC orçamentária dez/2025 relida: total liquidado da prefeitura e da câmara de cada município",
    "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria",
    "conferidos": 157,
@@ -13117,13 +13121,13 @@
     "Água Clara · prefeitura 2025"
    ],
    "registrosAbrangidos": 157,
-   "coletaRunId": "51248563015",
-   "duracaoSeg": 16
+   "coletaRunId": "51458545321",
+   "duracaoSeg": 19
   },
   "prefeituras-ms": {
    "resultado": "confere",
-   "em": "2026-12-23T01:39:09",
-   "metodo": "PNCP × portal, registro por registro (critérios da seção 3.0, sem tolerância): 1061 de 2827 contratos conferíveis conferem; 714 empenhado parcial, 632 acima, 394 sem empenho, 23 ambíguos",
+   "em": "2026-12-23T20:01:52",
+   "metodo": "PNCP × portal, registro por registro (critérios da seção 3.0, sem tolerância): 1060 de 2827 contratos conferíveis conferem; 714 empenhado parcial, 633 acima, 394 sem empenho, 23 ambíguos",
    "fonteUrl": "https://pncp.gov.br/",
    "conferidos": 46,
    "divergentes": [],
@@ -13166,8 +13170,8 @@
     },
     {
      "item": "Bela Vista",
-     "site": 26,
-     "fonte": 26,
+     "site": 25,
+     "fonte": 25,
      "diferenca": 0
     },
     {
@@ -13410,7 +13414,7 @@
    "granularidade": "unidade",
    "unidade": "contrato do PNCP conferível",
    "unidadesBase": 2827,
-   "registrosBase": 275072,
+   "registrosBase": 275817,
    "selecao": "todos os contratos conferíveis (assinados no ano dos empenhos, fornecedor com CNPJ, valor > 0, portal atual)",
    "responsavel": "validar_fontes.py — conferência automática do robô diário (consulta própria à fonte, independente da coleta)",
    "metodologia": "ICP 2.0",
@@ -13463,8 +13467,8 @@
     "Vicentina",
     "Água Clara"
    ],
-   "registrosAbrangidos": 1061,
-   "registrosConferidosUmAUm": 1061,
+   "registrosAbrangidos": 1060,
+   "registrosConferidosUmAUm": 1060,
    "registrosPorTotais": 0,
    "problemasNaFonte": [
     {
@@ -13510,13 +13514,13 @@
      "classificacao": "problema na fonte"
     }
    ],
-   "coletaRunId": "51248563015",
-   "duracaoSeg": 3
+   "coletaRunId": "51458545321",
+   "duracaoSeg": 2
   },
   "camaras-ms": {
    "resultado": "confere",
-   "em": "2026-12-23T01:39:09",
-   "metodo": "PNCP × portal, registro por registro (critérios da seção 3.0, sem tolerância): 224 de 391 contratos conferíveis conferem; 109 empenhado parcial, 53 acima, 2 sem empenho, 3 ambíguos",
+   "em": "2026-12-23T20:01:52",
+   "metodo": "PNCP × portal, registro por registro (critérios da seção 3.0, sem tolerância): 223 de 391 contratos conferíveis conferem; 110 empenhado parcial, 53 acima, 2 sem empenho, 3 ambíguos",
    "fonteUrl": "https://pncp.gov.br/",
    "conferidos": 25,
    "divergentes": [],
@@ -13619,8 +13623,8 @@
     },
     {
      "item": "Naviraí",
-     "site": 6,
-     "fonte": 6,
+     "site": 4,
+     "fonte": 4,
      "diferenca": 0
     },
     {
@@ -13637,8 +13641,8 @@
     },
     {
      "item": "Paranaíba",
-     "site": 13,
-     "fonte": 13,
+     "site": 14,
+     "fonte": 14,
      "diferenca": 0
     },
     {
@@ -13677,7 +13681,7 @@
    "granularidade": "unidade",
    "unidade": "contrato do PNCP conferível",
    "unidadesBase": 391,
-   "registrosBase": 38056,
+   "registrosBase": 38112,
    "selecao": "todos os contratos conferíveis (assinados no ano dos empenhos, fornecedor com CNPJ, valor > 0, portal atual)",
    "responsavel": "validar_fontes.py — conferência automática do robô diário (consulta própria à fonte, independente da coleta)",
    "metodologia": "ICP 2.0",
@@ -13709,15 +13713,15 @@
     "São Gabriel do Oeste",
     "Três Lagoas"
    ],
-   "registrosAbrangidos": 224,
-   "registrosConferidosUmAUm": 224,
+   "registrosAbrangidos": 223,
+   "registrosConferidosUmAUm": 223,
    "registrosPorTotais": 0,
-   "coletaRunId": "51248563015",
+   "coletaRunId": "51458545321",
    "duracaoSeg": 1
   },
   "stf": {
    "resultado": "confere",
-   "em": "2026-12-23T01:39:09",
+   "em": "2026-12-23T20:01:52",
    "metodo": "DadosJusBr (contracheques do STF, 2026-08, ministro a ministro: base, outras verbas, descontos e líquido) e SICONFI RGF-Anexo 01 (despesa com pessoal do último quadrimestre)",
    "fonteUrl": "https://dadosjusbr.org/",
    "conferidos": 42,
@@ -14032,175 +14036,31 @@
    ],
    "registrosAbrangidos": 42,
    "independencia": "reconsulta nas mesmas fontes da coleta (DadosJusBr e SICONFI) — confirma a leitura, não é fonte independente",
-   "coletaRunId": "51248563015",
-   "duracaoSeg": 5
+   "coletaRunId": "51458545321",
+   "duracaoSeg": 6
   },
   "prefeitura": {
    "resultado": "confere",
-   "em": "2026-12-23T01:39:09",
+   "em": "2026-12-23T20:01:52",
    "metodo": "SIG-Transparência da Prefeitura (reexportação das despesas do ano): empenho a empenho — valor empenhado, CNPJ do fornecedor e data (100 = igual, 0 = diferente). Valor pago não conferido: a exportação congelou os pagos em 02/10/2026 (não verificado)",
    "fonteUrl": "https://sig-transparencia.campogrande.ms.gov.br/despesas/consulta",
-   "conferidos": 45209,
+   "conferidos": 45223,
    "divergentes": [],
    "comparados": [
     {
-     "item": "2026/0245S/5719 · empenhado",
+     "item": "2026/0245S/5709 · empenhado",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5719 · cnpj",
+     "item": "2026/0245S/5709 · cnpj",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5719 · data",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5718 · empenhado",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5718 · cnpj",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5718 · data",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5717 · empenhado",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5717 · cnpj",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5717 · data",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5716 · empenhado",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5716 · cnpj",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5716 · data",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5715 · empenhado",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5715 · cnpj",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5715 · data",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5714 · empenhado",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5714 · cnpj",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5714 · data",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5713 · empenhado",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5713 · cnpj",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5713 · data",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5712 · empenhado",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5712 · cnpj",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5712 · data",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5711 · empenhado",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5711 · cnpj",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5711 · data",
+     "item": "2026/0245S/5709 · data",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
@@ -14224,19 +14084,271 @@
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5709 · empenhado",
+     "item": "2026/0245S/5711 · empenhado",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5709 · cnpj",
+     "item": "2026/0245S/5711 · cnpj",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5709 · data",
+     "item": "2026/0245S/5711 · data",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5712 · empenhado",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5712 · cnpj",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5712 · data",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5713 · empenhado",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5713 · cnpj",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5713 · data",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5714 · empenhado",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5714 · cnpj",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5714 · data",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5715 · empenhado",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5715 · cnpj",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5715 · data",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5716 · empenhado",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5716 · cnpj",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5716 · data",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5717 · empenhado",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5717 · cnpj",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5717 · data",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5718 · empenhado",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5718 · cnpj",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5718 · data",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5719 · empenhado",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5719 · cnpj",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5719 · data",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5720 · empenhado",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5720 · cnpj",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5720 · data",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5721 · empenhado",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5721 · cnpj",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5721 · data",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5722 · empenhado",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5722 · cnpj",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5722 · data",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5723 · empenhado",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5723 · cnpj",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5723 · data",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5724 · empenhado",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5724 · cnpj",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5724 · data",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5725 · empenhado",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5725 · cnpj",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5725 · data",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
@@ -14368,132 +14480,6 @@
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5721 · empenhado",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5721 · cnpj",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5721 · data",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5722 · empenhado",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5722 · cnpj",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5722 · data",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5723 · empenhado",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5723 · cnpj",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5723 · data",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5724 · empenhado",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5724 · cnpj",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5724 · data",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5725 · empenhado",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5725 · cnpj",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5725 · data",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5720 · empenhado",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5720 · cnpj",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5720 · data",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5685 · empenhado",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5685 · cnpj",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5685 · data",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
      "item": "2026/0245S/5684 · empenhado",
      "site": 100.0,
      "fonte": 100.0,
@@ -14507,6 +14493,114 @@
     },
     {
      "item": "2026/0245S/5684 · data",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5701 · empenhado",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5701 · cnpj",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5701 · data",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5702 · empenhado",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5702 · cnpj",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5702 · data",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5703 · empenhado",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5703 · cnpj",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5703 · data",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5704 · empenhado",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5704 · cnpj",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5704 · data",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5705 · empenhado",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5705 · cnpj",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5705 · data",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5700 · empenhado",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5700 · cnpj",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5700 · data",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
@@ -14584,114 +14678,6 @@
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5705 · empenhado",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5705 · cnpj",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5705 · data",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5704 · empenhado",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5704 · cnpj",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5704 · data",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5703 · empenhado",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5703 · cnpj",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5703 · data",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5702 · empenhado",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5702 · cnpj",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5702 · data",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5701 · empenhado",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5701 · cnpj",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5701 · data",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5700 · empenhado",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5700 · cnpj",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5700 · data",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
      "item": "2026/0245S/5699 · empenhado",
      "site": 100.0,
      "fonte": 100.0,
@@ -14762,18 +14748,36 @@
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5695 · empenhado",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5695 · cnpj",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5695 · data",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
     }
    ],
-   "naoObtidos": 6355,
+   "naoObtidos": 6356,
    "nota": "",
    "granularidade": "registro",
    "unidade": "empenho",
-   "unidadesBase": 17188,
-   "registrosBase": 17188,
+   "unidadesBase": 17193,
+   "registrosBase": 17193,
    "selecao": "todos os empenhos publicados (reexportação total: uma consulta)",
    "responsavel": "validar_fontes.py — conferência automática do robô diário (consulta própria à fonte, independente da coleta)",
    "metodologia": "ICP 2.0",
-   "unidadesConferidas": 10833,
+   "unidadesConferidas": 10837,
    "idsConferidos": [
     "2026/0233S/1",
     "2026/0233S/10",
@@ -19517,6 +19521,7 @@
     "2026/0524S/309",
     "2026/0524S/31",
     "2026/0524S/32",
+    "2026/0524S/327",
     "2026/0524S/329",
     "2026/0524S/336",
     "2026/0524S/337",
@@ -19528,6 +19533,7 @@
     "2026/0524S/349",
     "2026/0524S/35",
     "2026/0524S/36",
+    "2026/0524S/362",
     "2026/0524S/37",
     "2026/0524S/38",
     "2026/0524S/4",
@@ -21722,6 +21728,7 @@
     "2026/1035S/290",
     "2026/1035S/291",
     "2026/1035S/293",
+    "2026/1035S/2933",
     "2026/1035S/2937",
     "2026/1035S/2938",
     "2026/1035S/2939",
@@ -21768,6 +21775,7 @@
     "2026/1035S/3031",
     "2026/1035S/3042",
     "2026/1035S/3043",
+    "2026/1035S/3054",
     "2026/1035S/3056",
     "2026/1035S/3057",
     "2026/1035S/306",
@@ -25609,7 +25617,7 @@
     "2026/4000F/8",
     "2026/4000F/9"
    ],
-   "registrosAbrangidos": 10833,
+   "registrosAbrangidos": 10837,
    "hashes": {
     "2026/0233S/1": "46e18071085b",
     "2026/0233S/10": "b19e35906a66",
@@ -30353,6 +30361,7 @@
     "2026/0524S/309": "648044950715",
     "2026/0524S/31": "a99cc86a5927",
     "2026/0524S/32": "2ae0c4e91d38",
+    "2026/0524S/327": "5036d0c2cc29",
     "2026/0524S/329": "057a5e19842d",
     "2026/0524S/336": "e96f00e0a554",
     "2026/0524S/337": "def2cd010d49",
@@ -30364,6 +30373,7 @@
     "2026/0524S/349": "a7a79e248ee2",
     "2026/0524S/35": "bcbea84f08f3",
     "2026/0524S/36": "6ec9e082abf2",
+    "2026/0524S/362": "1f937345c3fb",
     "2026/0524S/37": "c208e35806a3",
     "2026/0524S/38": "f467be200876",
     "2026/0524S/4": "3d79c3abd4fa",
@@ -32558,6 +32568,7 @@
     "2026/1035S/290": "79461f1d2e53",
     "2026/1035S/291": "26ba4382dd1e",
     "2026/1035S/293": "8fe165f476fc",
+    "2026/1035S/2933": "96f3b757b120",
     "2026/1035S/2937": "cfa230e54788",
     "2026/1035S/2938": "91e776cf029a",
     "2026/1035S/2939": "a568bdd7dc96",
@@ -32604,6 +32615,7 @@
     "2026/1035S/3031": "c18ae4329dc7",
     "2026/1035S/3042": "6d1a9cd05cab",
     "2026/1035S/3043": "b971d87e5755",
+    "2026/1035S/3054": "e0e4b3821812",
     "2026/1035S/3056": "10a4383990a1",
     "2026/1035S/3057": "d827fb3911c9",
     "2026/1035S/306": "861cd0932745",
@@ -36445,9 +36457,9 @@
     "2026/4000F/8": "44972184c7f6",
     "2026/4000F/9": "3e3e73e0e9b4"
    },
-   "registrosConferidosUmAUm": 10833,
+   "registrosConferidosUmAUm": 10837,
    "registrosPorTotais": 0,
-   "naoVerificadoCnpj": 6355,
+   "naoVerificadoCnpj": 6356,
    "motivosRegistros": {
     "2026/0241F/107": "CNPJ não publicado no site (a fonte traz número que começa com 000: pode ser CPF completado com zeros, que o site nunca publica) ou vazio na fonte — não verificado",
     "2026/0241F/108": "CNPJ não publicado no site (a fonte traz número que começa com 000: pode ser CPF completado com zeros, que o site nunca publica) ou vazio na fonte — não verificado",
@@ -36501,12 +36513,12 @@
     "2026/0245S/1201": "CNPJ não publicado no site (a fonte traz número que começa com 000: pode ser CPF completado com zeros, que o site nunca publica) ou vazio na fonte — não verificado"
    },
    "independencia": "reconsulta na mesma fonte (SIG-Transparência da Prefeitura) — confirma a leitura, não é fonte independente",
-   "coletaRunId": "51248563015",
-   "duracaoSeg": 9
+   "coletaRunId": "51458545321",
+   "duracaoSeg": 30
   },
   "camara": {
    "resultado": "nao_verificado",
-   "em": "2026-12-23T01:39:09",
+   "em": "2026-12-23T20:01:52",
    "metodo": "Fiorilli da Câmara CG (folha 12/2026 reconsultada): só totais por gabinete — indicador à parte, não conta como conferido. Notas da verba (PDF/OCR) não conferidas: a fonte não publica dado estruturado",
    "fonteUrl": "http://45.225.6.93:8079/transparencia",
    "conferidos": 0,
@@ -36527,8 +36539,8 @@
     "exemplos": []
    },
    "independencia": "reconsulta na mesma fonte (Fiorilli da Câmara CG) — confirma a leitura, não é fonte independente",
-   "coletaRunId": "51248563015",
-   "duracaoSeg": 19
+   "coletaRunId": "51458545321",
+   "duracaoSeg": 40
   }
  }
 }

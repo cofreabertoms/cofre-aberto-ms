@@ -41,7 +41,7 @@ a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
 nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0;border-bottom:1px solid var(--border);gap:12px}
 .nav-cta{background:var(--accent-btn);color:#fff!important;border-radius:8px;padding:9px 18px;font-weight:600;font-size:.86rem;white-space:nowrap}
 .nav-cta.btn-apoie{color:#f5c842!important;align-items:center;gap:4px}
-@media(max-width:520px){nav img{width:110px;height:auto}nav .nav-cta{padding:7px 10px;font-size:.78rem}nav .nav-cta:not(.btn-apoie){font-size:0}nav .nav-cta:not(.btn-apoie)::after{content:"Painel →";font-size:.78rem}}
+@media(max-width:520px){nav img{width:110px;height:auto}nav .nav-cta{padding:7px 10px;font-size:.78rem}nav .nav-cta:not(.btn-apoie):not(.btn-voltar){font-size:0}nav .nav-cta:not(.btn-apoie):not(.btn-voltar)::after{content:"Painel →";font-size:.78rem}}
 .breadcrumb{font-size:.8rem;color:var(--ink-soft);padding:18px 0 0}.breadcrumb a{color:var(--ink-soft)}
 article{padding:24px 0 56px}
 .perfil{display:flex;gap:20px;align-items:center;margin-bottom:22px}
@@ -121,7 +121,7 @@ footer a{color:var(--ink-soft)}
 <article><h1>CENTRO APOIO ORIENT.CRIANCA LAR VOVO MILOCA</h1>
 <p class="cargo">CNPJ <a href='https://solucoes.receita.fazenda.gov.br/Servicos/cnpjreva/Cnpjreva_Solicitacao.asp?cnpj=02955706000132' rel='noopener noreferrer' target='_blank' class='ext'>02.955.706/0001-32</a></p>
 <p class="cargo" style="margin-bottom:16px;font-size:.8rem">Os links abrem o comprovante na Receita Federal com o número já preenchido.</p>
-<div class='resumo-grid'><div class='resumo-item'><div class='resumo-val'>R$ 1.286.048,88</div><div class='resumo-label'>pagos pela Prefeitura de CG (7 empenhos)</div></div><div class='resumo-item'><div class='resumo-val'>R$ 135.000,00</div><div class='resumo-label'>pagos pelo Governo do Estado</div></div></div>
+<div class='resumo-grid'><div class='resumo-item'><div class='resumo-val'>R$ 1.311.048,88</div><div class='resumo-label'>pagos pela Prefeitura de CG (7 empenhos)</div></div><div class='resumo-item'><div class='resumo-val'>R$ 135.000,00</div><div class='resumo-label'>pagos pelo Governo do Estado</div></div></div>
 <p class="aviso">Receber de órgãos públicos ou de vários parlamentares <b>não indica irregularidade</b>: esta página só junta o que já está publicado nas fontes oficiais, para facilitar a consulta. Valores de 2026, atualizados todos os dias.</p>
 <div class="acoes"><a class="btn prim" href="/cofre-aberto-ms.html#aba=conexoes&p=02955706000132">Ver nas Conexões do painel</a>
 <a class="btn" href="/dados/csv/conexoes_fornecedores.csv" download>Baixar planilha (CSV)</a></div>
@@ -129,8 +129,8 @@ footer a{color:var(--ink-soft)}
 <p>Dados do CNPJ 02.955.706/0001-32, consultados em 12/11/2026 na BrasilAPI (espelho público do cadastro da Receita).</p>
 <div class="tabela-wrap"><table><tbody><tr><td class='f'>Abertura</td><td>14/11/1986</td></tr><tr><td class='f'>Situação</td><td>ATIVA desde 28/07/1998</td></tr><tr><td class='f'>Atividade principal</td><td>8730199 — Atividades de assistência social prestadas em residências coletivas e particulares não especificadas anteriormente</td></tr><tr><td class='f'>Atividades secundárias</td><td>2</td></tr><tr><td class='f'>Natureza jurídica</td><td>Associação Privada</td></tr><tr><td class='f'>Porte</td><td>DEMAIS</td></tr><tr><td class='f'>Capital social</td><td>R$ 0,00</td></tr><tr><td class='f'>Sede</td><td>CAMPO GRANDE/MS</td></tr><tr><td class='f'>Sócios</td><td>JOSEFA ROSA DE ANDRADE ARRUDA <small style='display:inline'>(Presidente)</small></td></tr></tbody></table></div>
 <h2>Prefeitura de Campo Grande — pagamentos</h2>
-<p>R$ 1.286.048,88 pagos em 7 empenhos em 2026, por órgão:</p>
-<div class="tabela-wrap"><table><thead><tr><th>Órgão</th><th class="num">Pago</th></tr></thead><tbody><tr><td class='f'>Fundo Municipal de Assistencia Social - FMAS</td><td class='num'>R$ 1.146.300,00</td></tr><tr><td class='f'>Fundo Mun. p/a Infancia e a Adolescencia - FMIA</td><td class='num'>R$ 139.748,88</td></tr></tbody></table></div>
+<p>R$ 1.311.048,88 pagos em 7 empenhos em 2026, por órgão:</p>
+<div class="tabela-wrap"><table><thead><tr><th>Órgão</th><th class="num">Pago</th></tr></thead><tbody><tr><td class='f'>Fundo Municipal de Assistencia Social - FMAS</td><td class='num'>R$ 1.171.300,00</td></tr><tr><td class='f'>Fundo Mun. p/a Infancia e a Adolescencia - FMIA</td><td class='num'>R$ 139.748,88</td></tr></tbody></table></div>
 <p style="margin-top:10px"><a href="/cofre-aberto-ms.html#aba=prefeitura&p=CENTRO%20APOIO%20ORIENT.CRIANCA%20LAR%20VOVO%20MILOCA">Ver os empenhos no painel →</a></p>
 <h2>Governo do Estado de MS</h2>
 <p>R$ 135.000,00 pagos em 2026 (inclui restos a pagar de anos anteriores) e R$ 135.000,00 empenhados no ano,
