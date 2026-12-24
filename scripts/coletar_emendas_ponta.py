@@ -771,7 +771,7 @@ def main(argv=None):
     # 23/12/2026: o passo tem 25 min no workflow e morria no limite sem gravar nada (cidades já lidas perdidas, base
     # prefeituras-ms marcada como falha duas coletas seguidas). Passado o prazo, as cidades que faltam ficam com o dado
     # anterior, marcado, e o arquivo é gravado.
-    prazo = time.monotonic() + float(os.environ.get("PONTA_PRAZO_MIN", "20")) * 60
+    prazo = time.monotonic() + float(os.environ.get("PONTA_PRAZO_MIN", "15")) * 60
 
     def trabalho(item):
         coletor, cfg = item
