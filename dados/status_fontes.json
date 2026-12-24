@@ -1,5 +1,5 @@
 {
- "geradoEm": "2026-12-23T19:59:59",
+ "geradoEm": "2026-12-23T20:37:42",
  "fontes": {
   "camara": {
    "fonte": "Portal da Transparência da Câmara Municipal de Campo Grande (SCPI Fiorilli)",
@@ -20,8 +20,8 @@
   "deputados": {
    "fonte": "Câmara dos Deputados — arquivo completo da CEAP",
    "url": "https://www.camara.leg.br/cotas/",
-   "coleta": "2026-12-21T13:09:09",
-   "dadoMaisRecente": "nota fiscal de 16/12/2026",
+   "coleta": "2026-12-23T20:35:26",
+   "dadoMaisRecente": "nota fiscal de 21/12/2026",
    "nivel": "ok",
    "mensagem": null
   },
@@ -76,7 +76,7 @@
   "auditoria": {
    "fonte": "Cruzamento das bases do site com a Receita Federal (BrasilAPI / Minha Receita), o TSE e a folha do Estado",
    "url": "https://brasilapi.com.br/docs#tag/CNPJ",
-   "coleta": "2026-12-23T19:56:29",
+   "coleta": "2026-12-23T20:37:38",
    "dadoMaisRecente": "8405 empresas checadas na Receita",
    "nivel": "ok",
    "mensagem": null
@@ -260,7 +260,7 @@
   "conexoes": {
    "fonte": "Cruzamento das notas fiscais de todas as fontes acima",
    "url": null,
-   "coleta": "2026-12-23T19:59:57",
+   "coleta": "2026-12-23T20:37:31",
    "dadoMaisRecente": "gerado a cada coleta",
    "nivel": "ok",
    "mensagem": null
@@ -268,7 +268,7 @@
   "evolucao": {
    "fonte": "Notas fiscais das fontes acima + histórico do ano anterior",
    "url": null,
-   "coleta": "2026-12-23T19:59:57",
+   "coleta": "2026-12-23T20:37:31",
    "dadoMaisRecente": "gerado a cada coleta",
    "nivel": "ok",
    "mensagem": null
