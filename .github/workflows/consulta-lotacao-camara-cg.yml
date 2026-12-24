@@ -1,0 +1,23 @@
+name: Câmara CG — lotação histórica (consulta, sem gravar)
+
+# Consulta mês a mês, na folha oficial da Câmara de Campo Grande, a lotação dos servidores listados em
+# config/lotacao_a_confirmar_cg.json (24/12/2026). Só leitura: não grava no repositório nem gera artefato.
+# O log mostra lotação, cargo, admissão e situação, sem nome, CPF ou matrícula.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  consultar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -q requests
+      - name: Lotação mês a mês (jan/2025 até hoje)
+        run: python3 -u scripts/consultar_lotacao_historica_cg.py
