@@ -26,3 +26,5 @@ jobs:
       - run: python3 -u scripts/sondar_portal_diarias_cg.py "$URL"
         env:
           URL: ${{ inputs.url }}
+      - name: Portal Fiorilli da Câmara — diárias e despesas gerais 2025–2026 (só totais)
+        run: python3 -u scripts/sondar_despesas_camara_cg.py
