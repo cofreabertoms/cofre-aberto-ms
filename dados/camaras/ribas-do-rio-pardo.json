@@ -1,7 +1,7 @@
 {
   "cidade": "Ribas do Rio Pardo",
-  "ultimaAtualizacao": "2026-12-24T00:37:42",
-  "fonte": "Portal Transparência Fiorilli (45.174.220.245:8079) — Dados Abertos — 2026-12-24T00:37:42",
+  "ultimaAtualizacao": "2026-12-25T00:37:43",
+  "fonte": "Portal Transparência Fiorilli (45.174.220.245:8079) — Dados Abertos — 2026-12-25T00:37:43",
   "sistema": "Fiorilli SCPI 9.0",
   "portalOficial": "https://www.ribasdoriopardo.ms.leg.br/",
   "temDadosFinanceiros": true,
@@ -415,8 +415,8 @@
     }
   ],
   "despesasInstitucionais": {
-    "totalGeral": 13011779.21,
-    "totalNotas": 485,
+    "totalGeral": 13012812.62,
+    "totalNotas": 487,
     "entidadeNosRegistros": [
       "CÂMARA MUNICIPAL DE RIBAS DO RIO PARDO"
     ],
@@ -426,7 +426,7 @@
       "Obrigações Patronais": 1269228.3,
       "Serviços de Consultoria": 845741.15,
       "Serviços de Tecnologia da Informação": 607442.74,
-      "Outros Serviços de Terceiros — Pessoa Jurídica": 524757.09,
+      "Outros Serviços de Terceiros — Pessoa Jurídica": 525790.5,
       "Auxílio-Alimentação": 490120.59,
       "Material de Consumo": 212620.4,
       "Outros Benefícios Assistenciais do Servidor": 159677.05,
@@ -2673,6 +2673,19 @@
         "empenhado": 7229.88
       },
       {
+        "data": "2026-01-02",
+        "fornecedor": "BANCO DO BRASIL SA",
+        "cnpj": null,
+        "categoria": "Outros Serviços de Terceiros — Pessoa Jurídica",
+        "valor": 7215.12,
+        "descricao": "EMPENHO REFERENTE A TARIFAS BANCÁRIAS PARA O EXERCÍCIO DE 2026.",
+        "empenho": "3",
+        "elemento": "39",
+        "natureza": "339039",
+        "pago": 7215.12,
+        "empenhado": 10000.0
+      },
+      {
         "data": "2026-10-09",
         "fornecedor": "68.047.368 JEAN RICARDO MARTINS DA SILVA",
         "cnpj": "68.047.368/0001-49",
@@ -2827,19 +2840,6 @@
         "natureza": "339008",
         "pago": 6197.04,
         "empenhado": 6197.04
-      },
-      {
-        "data": "2026-01-02",
-        "fornecedor": "BANCO DO BRASIL SA",
-        "cnpj": null,
-        "categoria": "Outros Serviços de Terceiros — Pessoa Jurídica",
-        "valor": 6181.71,
-        "descricao": "EMPENHO REFERENTE A TARIFAS BANCÁRIAS PARA O EXERCÍCIO DE 2026.",
-        "empenho": "3",
-        "elemento": "39",
-        "natureza": "339039",
-        "pago": 6181.71,
-        "empenhado": 10000.0
       },
       {
         "data": "2026-04-30",
@@ -6740,6 +6740,32 @@
         "natureza": "339035",
         "pago": 0.0,
         "empenhado": -144000.0
+      },
+      {
+        "data": "2026-12-22",
+        "fornecedor": "CASSEMS-CAIXA ASSIST SERVIDORES DO MS",
+        "cnpj": "04.311.093/0001-26",
+        "categoria": "Outros Serviços de Terceiros — Pessoa Jurídica",
+        "valor": 0.0,
+        "descricao": "EMPENHO REFERENTE À DIFERENÇA DE VALOR PAGO A MAIOR À CASSEMS, MÊS DE DEZEMBRO DE 2026 , DATA DE 22/12/2026.",
+        "empenho": "409",
+        "elemento": "39",
+        "natureza": "339039",
+        "pago": 0.0,
+        "empenhado": 40.0
+      },
+      {
+        "data": "2026-12-24",
+        "fornecedor": "CASSEMS-CAIXA ASSIST SERVIDORES DO MS",
+        "cnpj": "04.311.093/0001-26",
+        "categoria": "Outros Serviços de Terceiros — Pessoa Jurídica",
+        "valor": 0.0,
+        "descricao": "ANULAÇÃO DE EMPENHO REFERENTE À DIFERENÇA DE VALOR PAGO A MAIOR À CASSEMS, MÊS DE DEZEMBRO DE 2026 , DATA DE 22/12/2026.",
+        "empenho": "409",
+        "elemento": "39",
+        "natureza": "339039",
+        "pago": 0.0,
+        "empenhado": -40.0
       }
     ]
   },
