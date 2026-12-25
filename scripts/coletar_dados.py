@@ -2215,15 +2215,14 @@ FIORILLI_CAMARAS = [
     },
     {
         "cidade": "Sonora",
-        "urlBase": "http://pmsonora.rcmsuporte.com.br:8079/transparenciacm",
+        # 25/12/2026 (erro nosso: endereço): o portal passou a responder só por https na porta 8079 (o site oficial da
+        # câmara aponta https://…:8079); por http a conexão é recusada desde 27/10/2026 — por isso "fora do ar".
+        # Conferido pelo Actions em 25/12/2026: https responde e devolve 468 empenhos de 2026.
+        "urlBase": "https://pmsonora.rcmsuporte.com.br:8079/transparenciacm",
         "empresa": "1",
         "paramAno": "Ano",
         "temServidores": True,
         "portalOficial": "https://camarasonora.ms.gov.br/",
-        # 02/12/2026: testado de servidores no Brasil (2), nos EUA (2) e na Alemanha (check-host.net): conexão recusada em
-        # todos, enquanto o portal de Coxim, no mesmo provedor, abre. Não é bloqueio a estrangeiros: está fora do ar para todos.
-        "notaFonte": "O portal de transparência da Câmara de Sonora está fora do ar para qualquer pessoa, não só para o robô: em 02/12/2026 "
-                     "ele recusou a conexão quando testado de servidores no Brasil e no exterior.",
     },
     {
         "cidade": "Ribas do Rio Pardo",
