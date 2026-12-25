@@ -1,14 +1,14 @@
 name: Prévia da regra única CNPJ × CPF (só leitura)
 
-# 25/12/2026 (item 1 do dono): a regra nova segue fora da coleta até o dono ver a lista. Este diagnóstico aplica uma
-# cópia dela só em memória, roda os coletores Betha e de emendas no runner e lista EMPRESA | CNPJ | VALOR de quem
-# ganha CNPJ. Nada é gravado no repositório; o log não leva nome nem número de pessoa física.
+# 25/12/2026 (item 1 do dono): a regra única já está na coleta. Este diagnóstico roda os coletores no runner e compara
+# com o publicado (ainda da regra antiga): lista EMPRESA | CNPJ | VALOR de quem ganha CNPJ e as diárias de vereador
+# "… DE SA" recuperadas, só com contagem e valor. Nada é gravado no repositório; o log não leva nome de pessoa física.
 on:
   workflow_dispatch:
     inputs:
       alvos:
-        description: 'betha e/ou emendas'
-        default: 'betha emendas'
+        description: 'fiorilli_pref, fiorilli_cam, betha e/ou emendas'
+        default: 'fiorilli_pref fiorilli_cam'
         required: false
 
 permissions:
