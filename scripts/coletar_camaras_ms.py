@@ -30,6 +30,28 @@ sys.path.insert(0, str(Path(__file__).parent))
 import coletar_dados as cd  # noqa: E402
 
 TEMPO_MAX = int(os.environ.get("CAMARA_TEMPO_MAX", "240"))
+# Tempo total da coleta das câmaras (25/12/2026, correção de erro nosso aprovada pelo dono em 25/12/2026): na coleta
+# manual de 25/12/2026 as 78 câmaras levaram 28,7 min e o job foi cancelado aos 30 min, antes de cifrar e enviar — tudo
+# o que já tinha sido coletado se perdeu. Com CAMARAS_ORCAMENTO_SEG (0 = sem limite), uma câmara só começa se ainda
+# couber inteira (TEMPO_MAX) no orçamento; as que não couberem não são tentadas nesta coleta e ficam com o registro
+# anterior (marcado "naoTentadaEm"), e o job segue para cifrar e enviar o que foi coletado.
+ORCAMENTO = int(os.environ.get("CAMARAS_ORCAMENTO_SEG", "0") or 0)
+_T0 = time.monotonic()
+
+
+def sem_tempo():
+    """True se a próxima câmara (até TEMPO_MAX s) não cabe mais no orçamento total da coleta."""
+    return bool(ORCAMENTO) and (time.monotonic() - _T0) + TEMPO_MAX > ORCAMENTO
+
+
+def nao_tentada(sl, cfg, ant, agora, out):
+    """Câmara que não coube no orçamento: mantém o registro anterior (dado anterior mantido) e marca a data."""
+    a = ant.get(sl)
+    cd.log(f"Câmara de {cfg['cidade']}: não tentada nesta coleta (tempo total de {ORCAMENTO} s da coleta das câmaras "
+           "esgotado) — registro e dado anteriores mantidos")
+    if a:
+        out[sl] = {**a, "naoTentadaEm": agora,
+                   "motivoNaoTentada": "tempo total da coleta das câmaras esgotado nesta execução; registro anterior mantido"}
 DIAS_FORA = 7
 STATUS = cd.DADOS / "camaras_status.json"
 
@@ -167,6 +189,9 @@ def main():
         # do arquivo da câmara (última coleta que funcionou).
         d0 = desde_ultima_ok(sl, ant)
         ja_fora = a.get("situacao") == "fora_do_ar" or (a.get("situacao") is None and bool(d0) and situacao(d0, agora)[0] == "fora_do_ar")
+        if sem_tempo():
+            nao_tentada(sl, cfg, ant, agora, out)
+            continue
         cd.log(f"Câmara de {cfg['cidade']} (até {TEMPO_MAX} s)…")
         r = coletar({**cfg, "_foraDoAr": ja_fora})
         ok = r["status"] == "ok"
@@ -210,6 +235,9 @@ def main():
     for cfg in extras:
         sl = cd._slug(cfg["cidade"])
         a = ant.get(sl) or {}
+        if sem_tempo():
+            nao_tentada(sl, cfg, ant, agora, out)
+            continue
         cd.log(f"Câmara de {cfg['cidade']} ({cfg['sistema']}, até {TEMPO_MAX} s)…")
         r = coletar(cfg)
         ok = r["status"] == "ok"
@@ -224,8 +252,12 @@ def main():
         out[sl] = reg
         cd.log(f"  → {r['status']}" + (f" ({r.get('motivo')})" if not ok else
                                        f" ({r.get('vereadores')} vereadores, {r.get('diarias')} diárias, {r.get('despesas')} despesas, {r['segundos']} s)"))
-    STATUS.write_text(json.dumps({"geradoEm": agora, "tempoMaximoPorCamara": TEMPO_MAX, "camaras": out}, ensure_ascii=False, indent=1), encoding="utf-8")
-    n_ok = sum(1 for v in out.values() if v["status"] == "ok")
+    n_nt = sum(1 for v in out.values() if v.get("naoTentadaEm") == agora)
+    STATUS.write_text(json.dumps({"geradoEm": agora, "tempoMaximoPorCamara": TEMPO_MAX, "orcamentoTotalSeg": ORCAMENTO or None,
+                                  "naoTentadasNestaColeta": n_nt, "camaras": out}, ensure_ascii=False, indent=1), encoding="utf-8")
+    if n_nt:
+        print(f"ℹ️ {n_nt} câmara(s) não tentada(s) nesta coleta (tempo total esgotado) — registro e dado anteriores mantidos")
+    n_ok = sum(1 for v in out.values() if v["status"] == "ok" and v.get("naoTentadaEm") != agora)
     if cd.FIORILLI_CAMARAS and not n_ok:  # nenhuma câmara respondeu: aí sim é falha da base (não é uma câmara sem resposta)
         print("❌ nenhuma câmara Fiorilli respondeu nesta coleta — a coleta da base falhou; dados anteriores mantidos")
     print(f"✅ câmaras do interior: {n_ok} coletadas de {len(out)} acompanhadas (Fiorilli + Betha + Quality); {len(cd.FIORILLI_FORA_DO_AR)} fora do ar testadas")
