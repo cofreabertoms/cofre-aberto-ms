@@ -25,11 +25,71 @@
    "orgao": "Prefeitura Municipal de Bandeirantes",
    "dado": "despesas e diárias",
    "ultimo": "2026-12-22",
+   "dias": 2,
+   "prazo": 3,
+   "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
+   "nivel": "fora",
+   "obs": "o portal não respondeu (ReadTimeout: HTTPSConnectionPool(host='web.qualitysistemas.com.br', port=443): Read timed out. (read timeout=60)); o dado anterior foi mantido"
+  },
+  {
+   "orgao": "Prefeitura Municipal de Amambai",
+   "dado": "despesas e diárias",
+   "ultimo": "2026-12-24",
    "dias": 1,
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
    "nivel": "fora",
-   "obs": "o portal não respondeu (ValueError: a fonte devolveu 1875 empenhos, menos que os 1887 da coleta anterior — dado anterior mantido); o dado anterior foi mantido"
+   "obs": "o portal não respondeu (ConnectionError: HTTPConnectionPool(host='177.67.190.178', port=5656): Max retries exceeded with url: /transparencia/VersaoJson/Despesas/); o dado anterior foi mantido"
+  },
+  {
+   "orgao": "Prefeitura Municipal de Cassilândia",
+   "dado": "despesas e diárias",
+   "ultimo": "2026-12-24",
+   "dias": 1,
+   "prazo": 3,
+   "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
+   "nivel": "fora",
+   "obs": "o portal não respondeu (ConnectionError: HTTPConnectionPool(host='45.189.53.3', port=8076): Max retries exceeded with url: /transparencia/VersaoJson/Despesas/?Li); o dado anterior foi mantido"
+  },
+  {
+   "orgao": "Prefeitura Municipal de Paranhos",
+   "dado": "despesas e diárias",
+   "ultimo": "2026-12-24",
+   "dias": 1,
+   "prazo": 3,
+   "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
+   "nivel": "fora",
+   "obs": "o portal não respondeu (ConnectTimeout: HTTPConnectionPool(host='45.179.174.190', port=8079): Max retries exceeded with url: /transparencia/VersaoJson/Despesas/); o dado anterior foi mantido"
+  },
+  {
+   "orgao": "Prefeitura Municipal de Rio Negro",
+   "dado": "despesas e diárias",
+   "ultimo": "2026-12-23",
+   "dias": 1,
+   "prazo": 3,
+   "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
+   "nivel": "fora",
+   "obs": "o portal não respondeu (HTTPError: 503 Server Error: Service Unavailable for url: https://web.qualitysistemas.com.br/api/v1/despesas/prefeitura_municipal_d); o dado anterior foi mantido"
+  },
+  {
+   "orgao": "Prefeitura Municipal de Ladário",
+   "dado": "despesas e diárias",
+   "ultimo": "2026-12-24",
+   "dias": 1,
+   "prazo": 3,
+   "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
+   "nivel": "fora",
+   "obs": "o portal não respondeu (ValueError: a fonte devolveu 2829 empenhos, menos que os 2845 da coleta anterior — dado anterior mantido); o dado anterior foi mantido"
+  },
+  {
+   "orgao": "Prefeitura Municipal de Tacuru",
+   "dado": "despesas e diárias",
+   "ultimo": "2026-12-24",
+   "dias": 1,
+   "prazo": 3,
+   "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
+   "nivel": "fora",
+   "obs": "o portal não respondeu (ValueError: a fonte devolveu 3631 empenhos, menos que os 3643 da coleta anterior — dado anterior mantido); o dado anterior foi mantido"
   },
   {
    "orgao": "Câmara Municipal de Angélica",
@@ -70,36 +130,6 @@
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
    "nivel": "fora",
    "obs": "o portal não publica dados financeiros em formato aberto"
-  },
-  {
-   "orgao": "Prefeitura Municipal de Rio Negro",
-   "dado": "despesas e diárias",
-   "ultimo": "2026-12-23",
-   "dias": 0,
-   "prazo": 3,
-   "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
-   "nivel": "fora",
-   "obs": "o portal não respondeu (HTTPError: 503 Server Error: Service Unavailable for url: https://web.qualitysistemas.com.br/api/v1/despesas/prefeitura_municipal_d); o dado anterior foi mantido"
-  },
-  {
-   "orgao": "Prefeitura Municipal de Naviraí",
-   "dado": "despesas e diárias",
-   "ultimo": "2026-12-23",
-   "dias": 0,
-   "prazo": 3,
-   "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
-   "nivel": "fora",
-   "obs": "o portal não respondeu (HTTPError: 403 Client Error: Forbidden for url: https://navirai.oxy.elotech.com.br/portaltransparencia-api/api/entidades/lista); o dado anterior foi mantido"
-  },
-  {
-   "orgao": "Prefeitura Municipal de Figueirão",
-   "dado": "despesas e diárias",
-   "ultimo": "2026-12-23",
-   "dias": 0,
-   "prazo": 3,
-   "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
-   "nivel": "fora",
-   "obs": "o portal não respondeu (ReadTimeout: HTTPSConnectionPool(host='web.qualitysistemas.com.br', port=443): Read timed out. (read timeout=60)); o dado anterior foi mantido"
   },
   {
    "orgao": "Câmara Municipal de Campo Grande",
