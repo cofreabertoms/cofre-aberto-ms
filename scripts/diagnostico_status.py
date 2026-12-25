@@ -60,6 +60,9 @@ def main():
                 print(f"   título: {re.sub(r'\s+', ' ', tit.group(1)).strip()[:100]}", flush=True)
             if bloq:
                 print(f"   ⚠️ anti-robô/captcha ({bloq.group(0)}): parou neste site", flush=True)
+            ops = re.findall(r'<option[^>]*value=["\']?(\d{1,3})["\']?[^>]*>([^<]{2,80})</option>', txt or "", re.I)
+            if ops:  # seletor de entidade dos portais Fiorilli (nomes de órgãos públicos)
+                print(f"   entidades no seletor: {[(v, re.sub(r'\d{6,}', '•••', t.strip())) for v, t in list(dict.fromkeys(ops))[:15]]}", flush=True)
             fj = forma_json(txt) if txt else None
             if fj:
                 print(f"   JSON: {fj}", flush=True)
