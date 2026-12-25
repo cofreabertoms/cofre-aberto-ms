@@ -92,6 +92,9 @@ jobs:
       - name: LGPD — nenhum CPF completo nos arquivos publicados (com e sem pontuação, em qualquer campo)
         run: python3 tests/test_cpf.py
 
+      - name: LGPD — log público do Actions sem nome de pessoa comum (coletores de câmaras)
+        run: python3 tests/test_logs_sem_nome.py
+
       - name: CNPJ — nenhum dígito verificador inválido em dado publicado (Câmara CG, federais, diários)
         run: python3 tests/test_cnpj_digito.py
 
