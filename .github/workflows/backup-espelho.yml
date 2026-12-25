@@ -1,0 +1,51 @@
+name: Backup espelho do repositório (cifrado)
+
+# 25/12/2026 (dono, opção A do checklist da reescrita do histórico): cópia completa de TODO o histórico do Git, antes
+# de qualquer reescrita. Manual (só roda quando disparado). Faz um espelho (git clone --mirror, todos os refs), empacota
+# num bundle (git bundle --all), confere o bundle, cifra com AES-256 pela senha do secret ARTEFATO_CHAVE
+# (scripts/cifrar_artefato.sh) e guarda como artefato por 90 dias. O histórico antigo tem máscaras de CPF com dígitos:
+# o arquivo nunca sai aberto, e o log só mostra o SHA do main, a contagem de commits e o sha256 do bundle.
+# Para abrir: baixar o artefato, decifrar com a mesma senha (gpg --decrypt), extrair o tar e rodar
+# "git bundle verify cofre-aberto-ms-espelho.bundle" e "git clone cofre-aberto-ms-espelho.bundle teste".
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4   # só para usar scripts/cifrar_artefato.sh
+      - name: Espelho completo e bundle (todos os refs)
+        run: |
+          set -euo pipefail
+          git clone --mirror -q "https://github.com/${GITHUB_REPOSITORY}.git" espelho.git
+          mkdir -p backup
+          git -C espelho.git bundle create ../backup/cofre-aberto-ms-espelho.bundle --all
+          git bundle verify backup/cofre-aberto-ms-espelho.bundle >/dev/null
+          {
+            echo "repositório: ${GITHUB_REPOSITORY}"
+            echo "gerado em (UTC): $(date -u +%FT%TZ)"
+            echo "main: $(git -C espelho.git rev-parse main)"
+            echo "commits (todos os refs): $(git -C espelho.git rev-list --count --all)"
+            echo "refs:"; git -C espelho.git for-each-ref --format='  %(refname) %(objectname)'
+          } > backup/LEIA-ME.txt
+          (cd backup && sha256sum cofre-aberto-ms-espelho.bundle > SHA256SUMS)
+          rm -rf espelho.git
+          cat backup/LEIA-ME.txt
+          echo "bundle: $(du -h backup/cofre-aberto-ms-espelho.bundle | cut -f1) · $(cat backup/SHA256SUMS)"
+      - name: Cifrar (AES-256, senha do secret ARTEFATO_CHAVE)
+        env:
+          ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
+        run: scripts/cifrar_artefato.sh backup artefato_cifrado/cofre-aberto-ms-espelho.tar.gpg && rm -rf backup
+      - name: Guardar como artefato por 90 dias
+        uses: actions/upload-artifact@v4
+        with:
+          name: backup-espelho-cifrado
+          path: artefato_cifrado/cofre-aberto-ms-espelho.tar.gpg
+          retention-days: 90
+          compression-level: 0
+          if-no-files-found: error
