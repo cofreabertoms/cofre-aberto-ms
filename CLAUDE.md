@@ -41,7 +41,7 @@ Decisões que mudam **metodologia, dados publicados, dados pessoais ou custo** (
 - Toda mudança de regra vai para a **seção 3.0 do `ICP_DOCUMENTACAO.md`** (linguagem simples: O que mudou / Por quê / Para quem lê o site), com os nomes de arquivos e testes em "**Detalhe técnico:**" no fim da linha (não vai para a página de Metodologia).
 
 ## Dados pessoais e segurança
-- **Nunca CPF** em página, planilha, log ou commit (no máximo o formato mascarado do Portal da Transparência).
+- **Nunca CPF** em página, planilha, log ou commit. **Pessoa física sem nenhum dígito do CPF, em qualquer formato** (`***.***.***-**`; nem o formato do Portal da Transparência) — aprovado pelo dono em 25/12/2026; os 6 dígitos usados nos cruzamentos ficam só no cofre cifrado.
 - O repositório é **público**: artefatos do Actions são baixáveis por qualquer pessoa logada. Arquivo sensível só vai como artefato **cifrado** (`scripts/cifrar_artefato.sh`, senha no secret `ARTEFATO_CHAVE`).
 - Nunca ler, imprimir ou pedir tokens e senhas; segredos só nos Secrets do GitHub ou da Cloudflare.
 - Linguagem da auditoria: "sinal de atenção", nunca "fraude".

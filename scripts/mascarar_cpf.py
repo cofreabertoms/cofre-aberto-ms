@@ -3,9 +3,10 @@
 Cofre Aberto MS — mascara CPF completo de pessoa física nos dados publicados (LGPD)
 
 Várias fontes oficiais (cota parlamentar da Câmara e do Senado, notas da ALEMS, credores do Estado, despesas da
-Prefeitura, PNCP, emendas) trazem o CPF inteiro de fornecedores, locadores e favorecidos pessoa física. O site publica
-só o formato do Portal da Transparência, ***.123.456-**, que mantém os 6 dígitos do meio (usados nos cruzamentos com
-TSE e Receita) e esconde o resto.
+Prefeitura, PNCP, emendas) trazem o CPF inteiro de fornecedores, locadores e favorecidos pessoa física. Desde
+25/12/2026 (aprovado pelo dono em 25/12/2026) o site publica pessoa física SEM NENHUM DÍGITO: ***.***.***-** — nem o
+formato do Portal da Transparência (***.123.456-**), nem o do Senado (123.***.***-45), que somados remontam o CPF.
+Os 6 dígitos do meio usados nos cruzamentos ficam só no cofre cifrado (scripts/cpf_privado.py).
 
 O que é mascarado, em dados/**/*.json|jsonl|csv|xml:
   1. todo CPF com pontuação (000.000.000-00), em qualquer lugar;
@@ -37,6 +38,8 @@ CPF_TEXTO = re.compile(r"(?i)(\bCPF\b[^\d\n\"<]{0,6})(\d{11})(?!\d)")
 # 25/12/2026 (erro nosso): máscara com os 3 primeiros e os 2 últimos dígitos ("nnn.***.***-nn", formato do Senado e de
 # textos de algumas fontes) não é o formato do Portal da Transparência; somadas, remontam o CPF — vira "***.***.***-**".
 MASC_3_2 = re.compile(r"(?<![\d.])\d{3}\.(?:XXX|xxx|\*\*\*)\.(?:XXX|xxx|\*\*\*)-\d{2}(?!\d)")
+# 25/12/2026 (dono): também o formato do Portal da Transparência (6 dígitos do meio) e o da Receita (***123456**)
+MASC_PORTAL = re.compile(r"(?:\*{3}|[xX]{3})[.\s]?\d{3}[.\s]?\d{3}[-\s]?(?:\*{2}|[xX]{2})|\*{3}\d{6}\*{2}")
 # nome de MEI (empresário individual): a Receita registra a razão social como "NOME COMPLETO 12345678901"
 NOME_CPF = re.compile(r"(?<=[A-Za-zÀ-ÿ.])([ \t\-–]{1,4})(\d{11})(?![\d/])")
 PAR = re.compile(r'("([A-Za-z_]\w*)"\s*:\s*)(?:"([\d][\d ./-]{9,22})"|(\d{11,14}))(?=\s*[,}\]\n])')
@@ -54,7 +57,9 @@ def cnpj_valido(c):
 
 
 def mascara(c11):
-    return f"***.{c11[3:6]}.{c11[6:9]}-**"
+    """25/12/2026 (aprovado pelo dono em 25/12/2026): pessoa física sem NENHUM dígito do CPF (antes: os 6 do meio, como o
+    Portal da Transparência — outras fontes publicam outros pedaços e, somados, remontam o CPF)."""
+    return "***.***.***-**"
 
 
 # CPF que começa com 0, completado com "000" (14 dígitos), às vezes passa também no dígito do CNPJ (cerca de 1 em 8;
@@ -251,8 +256,8 @@ def mascarar_nomes(t):
 
 
 def mascarar_texto(t, tipo):
-    t0, t = t, MASC_3_2.sub("***.***.***-**", t)
-    novo = CPF.sub(lambda m: f"***.{m.group(2)}.{m.group(3)}-**", t)
+    t0, t = t, MASC_PORTAL.sub("***.***.***-**", MASC_3_2.sub("***.***.***-**", t))
+    novo = CPF.sub("***.***.***-**", t)
     novo = CPF_TEXTO.sub(lambda m: m.group(1) + mascara(m.group(2)), novo)
     novo = mascarar_nomes(novo)
     if tipo == "json":
@@ -288,9 +293,9 @@ def main():
                 t = f.read_text(encoding="utf-8")
             except (UnicodeDecodeError, OSError):
                 continue
-            novo = mascarar_texto(t, f.suffix[1:]) if f.suffix != ".html" else mascarar_nomes(CPF.sub(lambda m: f"***.{m.group(2)}.{m.group(3)}-**", MASC_3_2.sub("***.***.***-**", t)))
+            novo = mascarar_texto(t, f.suffix[1:]) if f.suffix != ".html" else mascarar_nomes(CPF.sub("***.***.***-**", MASC_PORTAL.sub("***.***.***-**", MASC_3_2.sub("***.***.***-**", t))))
             if novo != t:
-                n = len(re.findall(r"\*\*\*\.\d{3}\.\d{3}-\*\*", novo)) - len(re.findall(r"\*\*\*\.\d{3}\.\d{3}-\*\*", t))
+                n = novo.count("***.***.***-**") - t.count("***.***.***-**")
                 f.write_text(novo, encoding="utf-8")
                 total += n
                 arqs += 1

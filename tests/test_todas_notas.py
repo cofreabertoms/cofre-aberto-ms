@@ -28,7 +28,7 @@ check(categoria_comum("FORNECIMENTO DE ALIMENTAÇÃO DO PARLAMENTAR") == "Alimen
 check(categoria_comum("TELEFONIA") == "Escritório e apoio", "telefonia é escritório e apoio")
 check(categoria_comum("Coisa sem palavra-chave") == "Outros", "sem palavra-chave fica em Outros")
 check(documento("11.485.532/0001-82") == "11.485.532/0001-82", "CNPJ como publicado")
-check(documento("123.456.789-09") == "***.456.789-**", "CPF só mascarado")
+check(documento("123.456.789-09") == "***.***.***-**", "CPF sem nenhum dígito (25/12/2026)")
 check(documento("") == "" and documento("—") == "", "sem documento fica vazio (não verificado)")
 
 d = json.load(open(ROOT / "dados" / "todas_notas_cota_ms.json", encoding="utf-8"))

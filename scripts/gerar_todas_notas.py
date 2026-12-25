@@ -69,10 +69,8 @@ def documento(doc):
     dig = re.sub(r"\D", "", bruto)
     if len(dig) == 14:
         return f"{dig[:2]}.{dig[2:5]}.{dig[5:8]}/{dig[8:12]}-{dig[12:]}"
-    if len(dig) == 11:
-        return f"***.{dig[3:6]}.{dig[6:9]}-**"
-    if "***" in bruto:  # já mascarado na coleta
-        return bruto
+    if len(dig) == 11 or "***" in bruto:  # 25/12/2026 (dono): pessoa física sem nenhum dígito
+        return "***.***.***-**"
     if re.fullmatch(r"\d{2}\.\d{3}\.\d{3}/\d{4}-[Xx]{2}", bruto):
         return bruto.upper()
     return ""
