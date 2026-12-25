@@ -72,10 +72,47 @@ for f in sorted(glob.glob(str(ROOT / ".github/workflows/*.yml"))):
 cif = open(ROOT / "scripts/cifrar_artefato.sh", encoding="utf-8").read()
 for cond, rot in [("--passphrase-fd 3" in cif and "--passphrase " not in cif, "cifrar_artefato.sh: senha pelo descritor 3, nunca em --passphrase"),
                   ("--cipher-algo AES256" in cif, "cifrar_artefato.sh: AES-256"),
-                  ("PGP symmetric key encrypted" in cif and "! -name '*.gpg'" in cif, "cifrar_artefato.sh: falha se sobrar arquivo não cifrado ou se a saída não for OpenPGP cifrado"),
+                  ("--list-packets" in cif and "! -name '*.gpg'" in cif and "file -b" not in cif,
+                   "cifrar_artefato.sh: falha se sobrar arquivo não cifrado ou se a saída não passar na conferência do GPG (sem file -b, 25/12/2026)"),
                   (not re.search(r"(echo|printf)[^\n]*\$\{?ARTEFATO_CHAVE[^\n]*$", "\n".join(l for l in cif.splitlines() if "3<" not in l), re.M),
                    "cifrar_artefato.sh: a senha só é lida pelo descritor 3 do gpg (nenhum echo/printf a imprime)")]:
     (oks if cond else erros).append(rot)
+
+# 25/12/2026: a conferência da cifragem é do próprio GPG — arquivo válido passa; corrompido, truncado, cifrado com outra
+# chave ou não cifrado é recusado e a pasta da saída é apagada (chave de teste, nunca o secret)
+import os, shutil, tempfile
+if shutil.which("gpg"):
+    with tempfile.TemporaryDirectory() as td:
+        td = Path(td); env = dict(os.environ, ARTEFATO_CHAVE="chave-de-teste-nao-secreta", GNUPGHOME=str(td / "gnupg"))
+        (td / "gnupg").mkdir(mode=0o700)
+        src = td / "src"; src.mkdir()
+        (src / "a.json").write_text('{"nome": "teste", "remuneracao": 1}', encoding="utf-8")
+        (src / "b.bin").write_bytes(os.urandom(300_000))
+        cifrar = lambda *a, e=env: subprocess.run(["bash", str(ROOT / "scripts/cifrar_artefato.sh"), *map(str, a)],
+                                                 env=e, capture_output=True, text=True)
+        r = cifrar(src, td / "ok" / "x.tar.gpg")
+        valido = (td / "ok" / "x.tar.gpg")
+        (oks if r.returncode == 0 and valido.exists() and "conferido pelo GPG" in r.stdout else erros).append(
+            "cifrar_artefato.sh: arquivo cifrado válido passa na conferência do GPG")
+        dec = td / "dec"
+        r2 = subprocess.run(["bash", str(ROOT / "scripts/decifrar_artefato.sh"), str(valido), str(dec)], env=env, capture_output=True, text=True)
+        (oks if r2.returncode == 0 and (dec / "b.bin").read_bytes() == (src / "b.bin").read_bytes() else erros).append(
+            "cifrar_artefato.sh: o arquivo válido decifra igual ao original")
+        b = valido.read_bytes(); n = len(b)
+        casos = {"byte trocado no meio": b[:n // 2] + bytes([b[n // 2] ^ 0xFF]) + b[n // 2 + 1:],
+                 "byte trocado no fim": b[:-5] + bytes([b[-5] ^ 0x01]) + b[-4:],
+                 "truncado": b[:n // 2], "vazio": b"",
+                 "não cifrado (tar puro)": subprocess.run(["tar", "-C", str(src), "-cf", "-", "."], capture_output=True).stdout}
+        r3 = cifrar(src, td / "outra" / "y.tar.gpg", e=dict(env, ARTEFATO_CHAVE="outra-chave-de-teste"))
+        casos["cifrado com outra chave"] = (td / "outra" / "y.tar.gpg").read_bytes() if r3.returncode == 0 else b""
+        for nome_caso, conteudo in casos.items():
+            pasta = td / ("c_" + re.sub(r"\W+", "_", nome_caso)); pasta.mkdir()
+            (pasta / "z.tar.gpg").write_bytes(conteudo)
+            r4 = cifrar("--conferir", pasta / "z.tar.gpg")
+            (oks if r4.returncode != 0 and not pasta.exists() else erros).append(
+                f"cifrar_artefato.sh: arquivo {nome_caso} é recusado e a saída apagada")
+else:
+    erros.append("cifrar_artefato.sh: gpg não encontrado para o teste funcional")
 
 # o próprio teste precisa reconhecer os casos que deve barrar
 for c, s, esperado in [("pdfs_camara_cg/", "pdfs_camara_cg/", True), ("folha_completa/", "folha_completa/", True),
