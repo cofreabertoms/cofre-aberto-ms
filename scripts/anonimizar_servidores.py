@@ -46,7 +46,7 @@ POLITICO = re.compile(r"PREFEIT|VICE|SECRET[AÁ]RI|VEREADOR|PRESIDENTE DA C[AÂ]
 MEMBRO_CARGO = re.compile(r"JU[IÍ]Z|DESEMBARG|MINISTR|PROMOTOR|PROCURADOR(A)? (DE JUSTI|DO TRABALHO|REGIONAL|DO MINIST|GERAL)|"
                           r"CONSELHEIR|MAGISTRAD", re.I)
 FONTE_MEMBROS = {"tjms", "trt24", "trems", "tre", "mpms", "mpt", "mpf"}  # DadosJusBr / CNJ: só membros
-PF_DOC = re.compile(r"^\d{3}\.[X*\d]{3}\.[X*\d]{3}-\d{2}$|^\*{3}\.\d{3}\.\d{3}-\*{2}$")
+PF_DOC = re.compile(r"^\d{3}\.[X*\d]{3}\.[X*\d]{3}-\d{2}$|^\*{3}\.(?:\d{3}|\*{3})\.(?:\d{3}|\*{3})-\*{2}$")  # 25/12/2026: + máscara total
 EMPRESA = re.compile(r"\b(LTDA|EIRELI|S\.?A\.?|S/A|ME|EPP|MEI|CIA|COMPANHIA|ASSOCIA|INSTITUTO|FUNDA[CÇ]|COOPERATIV|"
                      r"SINDICATO|FEDERA|CONS[OÓ]RCIO|PREFEITURA|C[AÂ]MARA|SECRETARIA|FUNDO|BANCO|CAIXA|FOLHA|INSS|RECEITA)\b", re.I)
 SERV = re.compile(r"\bSERVIDOR(A|ES|AS)?\b", re.I)
@@ -780,7 +780,7 @@ def nome_fora_da_aba(p):
     return p.get("nome") if p.get("nome") and eh_membro(p) else None
 
 
-CPF_MASC = re.compile(r"^\*{3}\.\d{3}\.\d{3}-\*{2}$")
+CPF_MASC = re.compile(r"^\*{3}\.(?:\d{3}|\*{3})\.(?:\d{3}|\*{3})-\*{2}$")  # 25/12/2026: + máscara total
 EMPRESA_EXT = re.compile(r"\b(INC|LLC|LTD|LIMITED|GMBH|SAS|SA|S A|SL|SRL|SPA|BV|AG|AB|CORP|CORPORATION|COMPANY|CO|"
                          r"ASSOCIATION|ORGANIZATION|ORGANIZACION|FOUNDATION|FUNDACION|UNIVERSITY|UNIVERSIDAD|INSTITUTE|"
                          r"EMPRESA|PHARMACEUTICALS|ETABLISSEMENTS|INTERNATIONAL|TRADE|GROUP|HOLDING|CONSULTORES)\b")
@@ -808,7 +808,7 @@ def n_credores_governo(d):
     return len(lst) - sum(1 for c in lst if len(c) > 4 and c[4] == TIPO_PF) + (pf.get("credores") or 0)
 
 
-CPF_MASCARADO = re.compile(r"\s*\*{3}\.\d{3}\.\d{3}-\*{2}")
+CPF_MASCARADO = re.compile(r"\s*\*{3}\.(?:\d{3}|\*{3})\.(?:\d{3}|\*{3})-\*{2}")  # 25/12/2026: + máscara total
 
 
 def _sem_cpf_mascarado(nome):

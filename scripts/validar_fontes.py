@@ -964,6 +964,12 @@ ETAPAS_CAMARA = (
      lambda x: (_dig(x.get("cnpjCpfFornecedor")), str(x.get("doc") or "").strip(), _valor_chave(x.get("valor"))),
      lambda x: len(_dig(x.get("cnpjCpfFornecedor"))) == 11,
      lambda x: (_dig(x.get("cnpjCpfFornecedor"))[3:9], str(x.get("numDocumento") or "").strip(), _valor_chave(x.get("valorLiquido")))),
+    # 25/12/2026 (dono): pessoa física sem nenhum dígito no site (***.***.***-**) → "pessoa física" + nº da nota + valor;
+    # mais de um par possível continua ambíguo (não conferido), nunca divergência
+    (lambda x: "*" in str(x.get("cnpjCpfFornecedor") or "") and not _dig(x.get("cnpjCpfFornecedor")),
+     lambda x: ("PF", str(x.get("doc") or "").strip(), _valor_chave(x.get("valor"))),
+     lambda x: len(_dig(x.get("cnpjCpfFornecedor"))) == 11,
+     lambda x: ("PF", str(x.get("numDocumento") or "").strip(), _valor_chave(x.get("valorLiquido")))),
     # sem nº de documento dos dois lados, mas com data → CNPJ/CPF + data + valor
     (lambda x: not _doc_valido(x.get("doc")) and _data_valida(x.get("data")) and "*" not in str(x.get("cnpjCpfFornecedor") or ""),
      lambda x: (_dig(x.get("cnpjCpfFornecedor")), str(x.get("data"))[:10], _valor_chave(x.get("valor"))),
@@ -982,6 +988,13 @@ ETAPAS_CAMARA = (
      lambda x: (not _doc_valido(x.get("numDocumento")) or not _data_valida(x.get("dataDocumento")))
      and len(_dig(x.get("cnpjCpfFornecedor"))) == 11,
      lambda x: (_dig(x.get("cnpjCpfFornecedor"))[3:9], _valor_chave(x.get("valorLiquido")))),
+    # idem com pessoa física sem nenhum dígito no site → "pessoa física" + valor (25/12/2026)
+    (lambda x: (not _doc_valido(x.get("doc")) or not _data_valida(x.get("data")))
+     and "*" in str(x.get("cnpjCpfFornecedor") or "") and not _dig(x.get("cnpjCpfFornecedor")),
+     lambda x: ("PF", _valor_chave(x.get("valor"))),
+     lambda x: (not _doc_valido(x.get("numDocumento")) or not _data_valida(x.get("dataDocumento")))
+     and len(_dig(x.get("cnpjCpfFornecedor"))) == 11,
+     lambda x: ("PF", _valor_chave(x.get("valorLiquido")))),
 )
 
 

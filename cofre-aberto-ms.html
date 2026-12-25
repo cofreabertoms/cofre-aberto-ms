@@ -3062,9 +3062,9 @@ function camaraInvertida(itens) {
   if (comuns.length) _camaraInvertida = comuns.filter(x => Number(x.valorLiquido || 0) < 0).length > comuns.length / 2;
   return _camaraInvertida;
 }
-// CPF de pessoa física que venha de uma API ao vivo: só o formato do Portal da Transparência (***.***.***-**)
-// LGPD: nenhum CPF completo é exibido. CPF = 11 dígitos, ou 14 com "000" na frente que não formam um CNPJ válido
-// (formato da Prefeitura de CG e do Senado). Mostra só os 6 dígitos do meio, como o Portal da Transparência.
+// CPF de pessoa física que venha de uma API ao vivo: nenhum dígito (***.***.***-**) — regra do dono de 25/12/2026.
+// LGPD: nenhum dígito de CPF é exibido. CPF = 11 dígitos, ou 14 com "000" na frente que não formam um CNPJ válido
+// (formato da Prefeitura de CG e do Senado).
 function cnpjValido(x) {
   if (!/^\d{14}$/.test(x) || /^(\d)\1+$/.test(x)) return false;
   const dv = (s, w) => { const r = [...s].reduce((a, c, i) => a + +c * w[i], 0) % 11; return r < 2 ? 0 : 11 - r; };
@@ -3080,7 +3080,7 @@ function cpfDoDoc(t) {
 }
 function mascaraDoc(t) {
   const c = cpfDoDoc(t);
-  return c ? `***.${c.slice(3, 6)}.${c.slice(6, 9)}-**` : t;
+  return c ? "***.***.***-**" : t;
 }
 function valorCamara(item) {
   const liq = Number(item.valorLiquido ?? item.valorDocumento ?? 0);

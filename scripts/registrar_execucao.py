@@ -152,7 +152,7 @@ def ler_log(repo, job_id, get=http_get):
 # ─────────────────────────────── leitura do log ───────────────────────────────
 def limpa(l):
     l = TS.sub("", l.rstrip("\r"))
-    l = CPF.sub(lambda m: f"***.{m.group(2)}.{m.group(3)}-**", l)
+    l = CPF.sub("***.***.***-**", l)  # 25/12/2026 (dono): nenhum dígito de CPF
     return mascarar_nomes(l)[:300]
 
 

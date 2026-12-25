@@ -257,6 +257,12 @@ check(casa([nota_s("s/n", 4539, cnpj=M)], [nota_f("s/n", 4539, cnpj=C1), nota_f(
       "CPF mascarado: dois CPFs da fonte com os mesmos 6 dígitos, nº e valor → ambígua, não conferida")
 check(casa([nota_s("s/n", 4539, cnpj=M)], [nota_f("s/n", 4500, cnpj=C1)])[:4] == (0, [], 1, 0), "CPF mascarado e valor diferente: não achada")
 check(casa([nota_s("s/n", 4539, cnpj=M)], [nota_f("s/n", 4539, cnpj="04990440000194")])[:4] == (0, [], 1, 0), "CPF mascarado não casa com CNPJ")
+# 25/12/2026 (dono): pessoa física sem nenhum dígito no site → pessoa física + nº + valor; dois pares → ambígua
+MT = "***.***.***-**"
+check(casa([nota_s("123", 4539, cnpj=MT)], [nota_f("123", 4539, cnpj=C1)])[:4] == (1, [], 0, 0), "PF sem dígitos: casa por pessoa física + nº + valor")
+check(casa([nota_s("123", 4539, cnpj=MT)], [nota_f("123", 4539, cnpj=C1), nota_f("123", 4539, cnpj=C2)])[:4] == (0, [], 0, 1),
+      "PF sem dígitos: dois CPFs da fonte com o mesmo nº e valor → ambígua, não conferida")
+check(casa([nota_s("123", 4539, cnpj=MT)], [nota_f("123", 4539, cnpj="04990440000194")])[:4] == (0, [], 1, 0), "PF sem dígitos não casa com CNPJ")
 
 # sem documento/data não agrupa na chave primária (caso Dr. Luiz Ovando, 15/12/2026): 11 complementações mensais
 # de auxílio-moradia sem nº de documento — no site com data do mês, na API sem data; o total confere, mas cada

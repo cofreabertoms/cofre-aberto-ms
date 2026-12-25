@@ -263,7 +263,19 @@ def main():
     sinais = {k: sorted(v) for k, v in sinais.items()}
     paginas = carregar("empresas_index.json") or {}
 
+    # 25/12/2026 (dono): pessoa física sem nenhum dígito no arquivo público — o cache (público) passa a guardar só
+    # "***.***.***-**". Locador lido agora: o cruzamento usa os 6 dígitos da resposta do PNCP, só em memória. Locador
+    # que só existe no cache já mascarado: pessoa física, e a ligação calculada na coleta anterior é mantida.
+    ant_pf = {}
+    _ant = carregar("alugueis.json") or {}
+    for a in ((_ant.get("prefeitura") or {}).get("lista") or []) + [c.get("locador") or {} for c in ((_ant.get("pncp") or {}).get("lista") or [])]:
+        if (a or {}).get("tipo") == "PF" and a.get("nome"):
+            ant_pf.setdefault(sa(a["nome"]), a.get("vinculos") or [])
+
     def identifica(nome, doc):
+        if str(doc or "").strip() == "***.***.***-**":
+            return {"nome": re.sub(r"\s+", " ", nome or "").strip().title(), "tipo": "PF", "doc": None, "pagina": None,
+                    "vinculos": ant_pf.get(sa(nome), [])}
         cpf = cpf_doc(doc)
         if cpf:
             return {"nome": re.sub(r"\s+", " ", nome or "").strip().title(), "tipo": "PF", "doc": None, "pagina": None,

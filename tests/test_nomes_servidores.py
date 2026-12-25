@@ -60,7 +60,7 @@ JANELA = 300
 PAL = re.compile(r"servidor(?:a|es|as)?", re.I)
 INSTITUICAO = re.compile(r"(ASSIST|PREVID|SAUDE|INSTITUTO|CAIXA|SINDICATO|FEDERACAO|ASSOCIACAO|FUNDO|CASSEMS|SERVIMED|UNISAUDE|IPA|IMPCG)[A-Z ]{0,40}$")
 # favorecido pessoa física de licitação/contrato como a fonte publica ("NOME (***.123.456-**)"): papel de fornecedor
-FORNECEDOR_PF = re.compile(r"[^|;:,\"\n]+\(\*{3}\.\d{3}\.\d{3}-\*{2}\)")
+FORNECEDOR_PF = re.compile(r"[^|;:,\"\n]+\(\*{3}\.(?:\d{3}|\*{3})\.(?:\d{3}|\*{3})-\*{2}\)")  # 25/12/2026: + máscara total
 MEI = re.compile(r"\b\d{2}\.\d{3}\.\d{3}(?:/\d{4}-\d{2})?\s+[^|,;\n\"]+")
 DIRIGENTE = {"PRESIDENTE", "DIRETOR PRESIDENTE", "DIRETORA PRESIDENTE", "SECRETARIO", "SECRETARIA", "PREFEITO", "PREFEITA",
              "GOVERNADOR", "DEPUTADO", "DEPUTADA", "VEREADOR", "VEREADORA", "SENADOR", "SENADORA"}

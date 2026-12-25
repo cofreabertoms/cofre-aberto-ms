@@ -15,7 +15,9 @@ Procura, em tudo o que o site publica (dados/**/*.json|jsonl|csv e as páginas .
   ("doc"/"documento" ao lado do CPF/CNPJ do fornecedor é o NÚMERO DA NOTA: só conta se for o CPF do próprio fornecedor.)
 
 Antes de varrer, o teste se testa: monta CPFs sintéticos (gerados na hora, nunca gravados) em cada formato e confere
-que todos são achados, e que CPF mascarado e CNPJ válido NÃO são acusados.
+que todos são achados, e que a máscara sem dígitos (***.***.***-**) e CNPJ válido NÃO são acusados.
+  H/I. desde 25/12/2026 (dono): nenhuma máscara com dígito visível — nem a de 5 dígitos (123.***.***-45) nem a do Portal
+       da Transparência (***.123.456-**) nem a da Receita (***123456**).
 
 Uso:
   python3 tests/test_cpf.py                      varre os arquivos locais
@@ -113,6 +115,9 @@ ROTULO11 = re.compile(r"(?i)(?:\bcpf|\bcnpj)\W{0,12}(\d{11})(?!\d)")
 
 
 MASC_3_2 = re.compile(r"(?<![\d.])\d{3}\.(?:XXX|xxx|\*\*\*)\.(?:XXX|xxx|\*\*\*)-\d{2}(?!\d)")
+# 25/12/2026 (dono): pessoa física sem NENHUM dígito — o formato do Portal da Transparência (***.123.456-**, 6 dígitos)
+# e o da Receita (***123456**) também são barrados.
+MASC_PORTAL = re.compile(r"(?:\*{3}|[xX]{3})[.\s]?\d{3}[.\s]?\d{3}[-\s]?(?:\*{2}|[xX]{2})|\*{3}\d{6}\*{2}")
 
 
 def achar(texto, tipo_arq):
@@ -132,6 +137,8 @@ def achar(texto, tipo_arq):
     # do Portal ("***.456.789-**") remonta o CPF. Gravada pelo coletor das prefeituras do interior de 14 a 25/12/2026.
     for m in MASC_3_2.finditer(texto):
         soma("H: CPF mascarado fora do padrão (3 primeiros + 2 últimos dígitos)")
+    for m in MASC_PORTAL.finditer(texto):
+        soma("I: CPF mascarado com dígitos visíveis (formato do Portal/Receita; desde 25/12/2026 nenhum dígito)")
     if tipo_arq in ("json", "jsonl"):
         objs = []
         if tipo_arq == "jsonl":
@@ -224,11 +231,11 @@ def autoteste():
         (f"nome;cpf_cnpj;valor\nFulano;{c};10,00", "csv", True), (f'"nome","documento"\n"Fulano","000{c}"', "csv", True),
         (f"<td>{c[:2]}.{c[2:5]}.{c[5:8]}/{c[8:]}</td>".replace(f"{c[:2]}.{c[2:5]}.{c[5:8]}/{c[8:]}", f"00.0{c[:2]}.{c[2:5]}/{c[5:9]}-{c[9:]}"), "html", True),
         (f"<span>CPF: {c}</span>", "html", True), (f'{{"fornecedor":"FULANO DE TAL {c}"}}', "json", True),
-        (f"<td>FULANO DE TAL {c}</td>", "html", True), (f'{{"x":"FULANO {mas}"}}', "json", False),
-        (f'{{"doc":"{mas}"}}', "json", False), (f'{{"x":"{mas}"}}', "json", False), ('{"cnpj":"00360305000104"}', "json", False),
+        (f"<td>FULANO DE TAL {c}</td>", "html", True), (f'{{"x":"FULANO {mas}"}}', "json", True),
+        (f'{{"doc":"{mas}"}}', "json", True), (f'{{"x":"{mas}"}}', "json", True), ('{"cnpj":"00360305000104"}', "json", False),
         ('{"numero":"' + c + '"}', "json", False), (f'{{"cnpjCpf":"12.345.678/0001-95","doc":"{c}"}}', "json", False),
         (f'{{"cnpjCpf":"{c}","doc":"{c}"}}', "json", True), (f'{{"cnpjCpf":"{mas}","doc":"{c}"}}', "json", True),
-        (f"cnpj_cpf;documento\n12.345.678/0001-95;{c}", "csv", False), (f"cnpj_cpf;documento\n{mas};{c}", "csv", True), (f"nome;cpf;valor\nFulano;{mas};10,00", "csv", False), ("<td>00.360.305/0001-04</td>", "html", False),
+        (f"cnpj_cpf;documento\n12.345.678/0001-95;{c}", "csv", False), (f"cnpj_cpf;documento\n{mas};{c}", "csv", True), (f"nome;cpf;valor\nFulano;{mas};10,00", "csv", True), ('{"cnpjCpf":"***.***.***-**","doc":"123"}', "json", False), ("<td>00.360.305/0001-04</td>", "html", False),
     ]
     # CPF que começa com 0 completado com "000" pode valer também como CNPJ (cerca de 1 em 8; Prefeitura de CG, achado em 10/12/2026)
     z = None
