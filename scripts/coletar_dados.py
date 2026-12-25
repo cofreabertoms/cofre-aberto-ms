@@ -779,6 +779,14 @@ def buscar_recursos_senador(sen_id, ano):
 
 _CEAPS_NOTAS = {}
 
+def _doc_sem_cpf(t):
+    """CNPJ fica como veio; CPF (11 dígitos) ou CPF mascarado pela fonte com qualquer dígito vira "***.***.***-**"."""
+    d = "".join(ch for ch in t if ch.isdigit())
+    if t and (len(d) == 11 or ("*" in t or "X" in t.upper()) and len(d) < 14):
+        return "***.***.***-**"
+    return t
+
+
 def carregar_notas_ceaps_senado(ano):
     """Notas fiscais individuais da CEAPS de todos os senadores no ano, da API
     de dados abertos do Senado. Devolve {codSenador: [notas]} ou None."""
@@ -803,7 +811,9 @@ def carregar_notas_ceaps_senado(ano):
             "mes": n.get("mes"),
             "categoria": re.split(r",\s*(?:compreendendo|inclusive)\b", n.get("tipoDespesa") or "")[0].strip().rstrip("."),
             "fornecedor": (n.get("fornecedor") or "").strip(),
-            "cnpjCpf": (n.get("cpfCnpj") or "").strip(),
+            # 25/12/2026 (erro nosso corrigido): o Senado publica o CPF do fornecedor como "123.***.***-45" (5 dígitos),
+            # fora do padrão do Portal da Transparência; somadas, as máscaras remontariam o CPF. Pessoa física: nenhum dígito.
+            "cnpjCpf": _doc_sem_cpf((n.get("cpfCnpj") or "").strip()),
             "doc": (n.get("documento") or "").strip(),
             "tipoDocumento": n.get("tipoDocumento"),
             "detalhamento": n.get("detalhamento"),
