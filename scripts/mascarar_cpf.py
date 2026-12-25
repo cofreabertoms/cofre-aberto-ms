@@ -34,6 +34,9 @@ from pathlib import Path
 DADOS = Path(__file__).parent.parent / "dados"
 CPF = re.compile(r"(?<![\d*.])(\d{3})\.(\d{3})\.(\d{3})-(\d{2})(?![\d])")
 CPF_TEXTO = re.compile(r"(?i)(\bCPF\b[^\d\n\"<]{0,6})(\d{11})(?!\d)")
+# 25/12/2026 (erro nosso): máscara com os 3 primeiros e os 2 últimos dígitos ("nnn.***.***-nn", formato do Senado e de
+# textos de algumas fontes) não é o formato do Portal da Transparência; somadas, remontam o CPF — vira "***.***.***-**".
+MASC_3_2 = re.compile(r"(?<![\d.])\d{3}\.(?:XXX|xxx|\*\*\*)\.(?:XXX|xxx|\*\*\*)-\d{2}(?!\d)")
 # nome de MEI (empresário individual): a Receita registra a razão social como "NOME COMPLETO 12345678901"
 NOME_CPF = re.compile(r"(?<=[A-Za-zÀ-ÿ.])([ \t\-–]{1,4})(\d{11})(?![\d/])")
 PAR = re.compile(r'("([A-Za-z_]\w*)"\s*:\s*)(?:"([\d][\d ./-]{9,22})"|(\d{11,14}))(?=\s*[,}\]\n])')
@@ -248,6 +251,7 @@ def mascarar_nomes(t):
 
 
 def mascarar_texto(t, tipo):
+    t0, t = t, MASC_3_2.sub("***.***.***-**", t)
     novo = CPF.sub(lambda m: f"***.{m.group(2)}.{m.group(3)}-**", t)
     novo = CPF_TEXTO.sub(lambda m: m.group(1) + mascara(m.group(2)), novo)
     novo = mascarar_nomes(novo)
@@ -257,7 +261,7 @@ def mascarar_texto(t, tipo):
         novo = mascarar_jsonl(novo)
     elif tipo == "csv":
         novo = csv_colunas(novo)
-    return novo
+    return novo if (novo != t or t == t0) else t
 
 
 def mascarar_json_com_original(original, novo):
@@ -284,7 +288,7 @@ def main():
                 t = f.read_text(encoding="utf-8")
             except (UnicodeDecodeError, OSError):
                 continue
-            novo = mascarar_texto(t, f.suffix[1:]) if f.suffix != ".html" else mascarar_nomes(CPF.sub(lambda m: f"***.{m.group(2)}.{m.group(3)}-**", t))
+            novo = mascarar_texto(t, f.suffix[1:]) if f.suffix != ".html" else mascarar_nomes(CPF.sub(lambda m: f"***.{m.group(2)}.{m.group(3)}-**", MASC_3_2.sub("***.***.***-**", t)))
             if novo != t:
                 n = len(re.findall(r"\*\*\*\.\d{3}\.\d{3}-\*\*", novo)) - len(re.findall(r"\*\*\*\.\d{3}\.\d{3}-\*\*", t))
                 f.write_text(novo, encoding="utf-8")
