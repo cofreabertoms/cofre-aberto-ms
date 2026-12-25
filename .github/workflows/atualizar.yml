@@ -149,7 +149,10 @@ jobs:
     needs: [decidir]
     if: needs.decidir.outputs.coletar != 'false'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    # 25/12/2026 (erro nosso corrigido, aprovado pelo dono em 25/12/2026): 30 min cancelavam o job antes de cifrar e
+    # enviar (78 câmaras em 28,7 min + SICONFI). Agora 55 min, com orçamento de 40 min para a coleta das câmaras
+    # (CAMARAS_ORCAMENTO_SEG): a que não couber fica com o registro anterior e o resto é cifrado e enviado.
+    timeout-minutes: 55
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -162,9 +165,10 @@ jobs:
       - name: Instalar dependências
         run: pip install requests Pillow pypdf
 
-      - name: Câmaras Fiorilli (uma por vez, até 4 min cada)
+      - name: Câmaras Fiorilli (uma por vez, até 4 min cada, até 40 min no total)
         env:
           CAMARA_TEMPO_MAX: "240"
+          CAMARAS_ORCAMENTO_SEG: "2400"
         run: python3 -u scripts/coletar_camaras_ms.py
 
       - name: Conferência dos totais das câmaras com o Tesouro (SICONFI) — indicador à parte, não entra na nota

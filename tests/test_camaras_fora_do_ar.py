@@ -107,6 +107,30 @@ with contextlib.redirect_stdout(buf):
        if c["tipo"] == "camara" and c.get("coletar")})  # Betha/Quality ligadas também precisam falhar
 e = estado_do_log(buf.getvalue())
 check(e in rx.RUIM, f"nenhuma câmara respondeu: continua falha da base (estado: {e})")
+# 25/12/2026: orçamento total da coleta (CAMARAS_ORCAMENTO_SEG) — a câmara que não cabe não é tentada, fica com o registro
+# anterior (marcado naoTentadaEm) e o status é gravado mesmo assim, para o job seguir para cifrar e enviar o que coletou
+st_antes = rodar("2026-12-13T00:40:00", set())
+_relogio = {"t": 0.0}
+_tempo_orig, _orc_orig, _tmax_orig, _col_orig = m.time.monotonic, m.ORCAMENTO, m.TEMPO_MAX, m.coletar
+def _coletar_lento(cfg):
+    _relogio["t"] += 100.0  # cada câmara "leva" 100 s
+    return {"status": "ok", "vereadores": 9, "diarias": 1, "despesas": 1, "subsidio": True, "segundos": 100}
+try:
+    m.time.monotonic = lambda: _relogio["t"]
+    m._T0, m.ORCAMENTO, m.TEMPO_MAX, m.coletar = 0.0, 1000, 240, _coletar_lento
+    buf2 = io.StringIO()
+    with contextlib.redirect_stdout(buf2):
+        st2 = rodar("2026-12-14T00:40:00", set())
+    tentadas = [k for k, v in st2.items() if v.get("ultimaTentativa") == "2026-12-14T00:40:00" and not v.get("naoTentadaEm")]
+    nao = [k for k, v in st2.items() if v.get("naoTentadaEm") == "2026-12-14T00:40:00"]
+    check(len(tentadas) == 8 + 1, f"orçamento de 1000 s com câmaras de até 240 s: 8 coletadas + a simulada testada ({len(tentadas)})")
+    check(len(nao) == len(st_antes) - 9 and all(st2[k]["ultimaTentativa"] == st_antes[k]["ultimaTentativa"]
+                                                 and st2[k]["situacao"] == st_antes[k]["situacao"] for k in nao),
+          "câmara fora do orçamento mantém o registro anterior (situação e última tentativa)")
+    check(json.load(open(m.STATUS, encoding="utf-8"))["naoTentadasNestaColeta"] == len(nao) and "não tentada(s) nesta coleta" in buf2.getvalue(),
+          "status gravado com a contagem de não tentadas e aviso no log")
+finally:
+    m.time.monotonic, m.ORCAMENTO, m.TEMPO_MAX, m.coletar = _tempo_orig, _orc_orig, _tmax_orig, _col_orig
 # 23/12/2026 (pedido do dono): câmara com fonte fora do ar mostra a data e a LAI pronta na página (dados fictícios)
 import gerar_paginas_camaras as _gpc  # noqa: E402
 _html = _gpc.pagina("Cidade Teste", "cidade-teste", {"cidade": "Cidade Teste", "portal": "https://camara.exemplo/"}, {},
