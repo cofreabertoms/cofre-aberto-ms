@@ -1,5 +1,5 @@
 {
- "geradoEm": "2026-12-25T10:49:29",
+ "geradoEm": "2026-12-25T15:30:44",
  "fontes": {
   "governo-ms": {
    "resultado": "confere",
@@ -795,7 +795,7 @@
   },
   "deputados": {
    "resultado": "confere",
-   "em": "2026-12-23T20:42:19",
+   "em": "2026-12-25T15:30:44",
    "metodo": "API da Câmara: soma do valor líquido do ano de cada deputado federal de MS e cada nota",
    "fonteUrl": "https://dadosabertos.camara.leg.br/",
    "conferidos": 8,
@@ -803,8 +803,8 @@
    "comparados": [
     {
      "item": "Beto Pereira",
-     "site": 536985.5,
-     "fonte": 536985.5,
+     "site": 543485.5,
+     "fonte": 543485.5,
      "diferenca": 0.0
     },
     {
@@ -821,8 +821,8 @@
     },
     {
      "item": "Dr. Luiz Ovando",
-     "site": 324936.0,
-     "fonte": 324936.0,
+     "site": 325876.0,
+     "fonte": 325876.0,
      "diferenca": 0.0
     },
     {
@@ -855,7 +855,7 @@
    "granularidade": "unidade",
    "unidade": "deputado federal (total da CEAP no ano)",
    "unidadesBase": 8,
-   "registrosBase": 2898,
+   "registrosBase": 2905,
    "selecao": "todas as unidades publicadas",
    "responsavel": "validar_fontes.py — conferência automática do robô diário (consulta própria à fonte, independente da coleta)",
    "metodologia": "ICP 2.0",
@@ -870,13 +870,13 @@
     "Rodolfo Nogueira",
     "Vander Loubet"
    ],
-   "registrosAbrangidos": 2898,
-   "registrosPorTotais": 2898,
-   "registrosConferidosUmAUm": 2786,
+   "registrosAbrangidos": 2905,
+   "registrosPorTotais": 2905,
+   "registrosConferidosUmAUm": 2793,
    "digestsUmAUm": {
     "Beto Pereira": {
-     "n": 225,
-     "hash": "d5a69d66767da224"
+     "n": 226,
+     "hash": "b13d9aec410d8a07"
     },
     "Rodolfo Nogueira": {
      "n": 507,
@@ -885,7 +885,7 @@
    },
    "naoAchadosNaFonte": 62,
    "ambiguasNaFonte": 34,
-   "casadosHoje": 2786,
+   "casadosHoje": 2793,
    "leiturasIncompletas": [],
    "problemasNaFonte": [
     {
@@ -985,8 +985,8 @@
      "deputado": "Dr. Luiz Ovando"
     }
    ],
-   "coletaRunId": "51470897034",
-   "duracaoSeg": 53
+   "coletaRunId": "51819433961",
+   "duracaoSeg": 54
   },
   "arrecadacao": {
    "resultado": "confere",
