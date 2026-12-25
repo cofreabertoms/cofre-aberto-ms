@@ -286,8 +286,11 @@ def coletar_camara(cfg):
         avisos.append("município sem lista do TSE 2024 — vereadores não conferidos")
         outros = {"pessoas": 0, "diarias": 0, "total": 0.0}
     else:
-        for n in outros.pop("nomes", []):
-            log(f"  ℹ️ {cidade}: {n} não confirmado(a) pelo TSE 2024 — não entra como vereador")
+        # 25/12/2026 (erro nosso, privacidade 2b aprovada pelo dono em 25/12/2026): o log do Actions é público —
+        # nome de quem não é vereador confirmado não vai para o log, só a contagem.
+        _nomes_fora = outros.pop("nomes", [])
+        if _nomes_fora:
+            log(f"  ℹ️ {cidade}: {len(_nomes_fora)} pessoa(s) não confirmada(s) pelo TSE 2024 — não entram como vereador (nomes fora do log)")
         outros.pop("juntados", None)
     diarias_nao_ver = {"pessoas": diarias_outros["pessoas"] + outros.get("pessoas", 0),
                        "diarias": diarias_outros["diarias"] + outros.get("diarias", 0),

@@ -2516,8 +2516,11 @@ def coletar_camara_fiorilli(cfg):
     if outros is None:
         log(f"  ⚠️ {cfg['cidade']}: município sem lista do TSE 2024 — vereadores não conferidos")
     else:
-        for n in outros.pop("nomes"):
-            log(f"  ℹ️ {cfg['cidade']}: {n} não confirmado(a) pelo TSE 2024 nem com mandato encerrado registrado — não entra como vereador")
+        # 25/12/2026 (erro nosso, privacidade 2b aprovada pelo dono em 25/12/2026): o log do Actions é público —
+        # nome de quem não é vereador confirmado não vai para o log, só a contagem.
+        _nomes_fora = outros.pop("nomes")
+        if _nomes_fora:
+            log(f"  ℹ️ {cfg['cidade']}: {len(_nomes_fora)} pessoa(s) não confirmada(s) pelo TSE 2024 nem com mandato encerrado registrado — não entram como vereador (nomes fora do log)")
         for a_, b_ in outros.pop("juntados"):
             log(f"  ℹ️ {cfg['cidade']}: {a_} e {b_} são a mesma pessoa (mesmo candidato do TSE) — um registro só")
     vereadores = {_fiorilli_chave_nome(v["nome"]): v for v in ficam}
