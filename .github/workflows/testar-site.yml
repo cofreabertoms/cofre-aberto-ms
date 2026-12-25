@@ -16,7 +16,9 @@ on:
 jobs:
   smoke:
     runs-on: ubuntu-latest
-    timeout-minutes: 60   # 30 estourou em 23/12/2026 e 45 em 25/12/2026 com o runner lento (painel ainda rodando aos 45 min); execução normal 24–40 min
+    # 25/12/2026 (pedido do dono): o teste do monitoramento dos robôs (16–20 min) saiu para o job "monitoramento" abaixo,
+    # que roda em paralelo; sem ele este job leva cerca de 20 min e volta ao limite de 45 (estourou aos 45 em 25/12/2026).
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
@@ -264,10 +266,6 @@ jobs:
       - name: ICP metodologia 2.0 — cobertura, nível de evidência, tetos e regressão das 24 bases
         run: python3 tests/test_icp_metodologia.py
 
-      - name: Monitoramento dos robôs — logs sintéticos, dimensão F e falhas intencionais na proteção da publicação
-        run: |
-          pip install -q requests
-          python3 tests/test_monitoramento_robos.py
 
       - name: ICP — status, notas, tetos, histórico, páginas e integração
         run: python3 tests/test_icp.py
@@ -286,3 +284,17 @@ jobs:
           node tests/smoke.js http://localhost:8000/
           node tests/icp_pagina.js http://localhost:8000/
           node tests/menu_destino.js http://localhost:8000/
+
+  monitoramento:
+    # Job próprio desde 25/12/2026 (pedido do dono): o teste mais lento do workflow (16–20 min no runner do GitHub),
+    # em paralelo com o "smoke". O "Testar site" só passa se os dois passarem.
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Monitoramento dos robôs — logs sintéticos, dimensão F e falhas intencionais na proteção da publicação
+        run: |
+          pip install -q requests pyyaml Pillow   # os mesmos pacotes que o job "smoke" tinha instalado antes deste passo
+          python3 tests/test_monitoramento_robos.py
