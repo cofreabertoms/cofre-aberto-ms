@@ -25,7 +25,7 @@
    "orgao": "Prefeitura Municipal de Bandeirantes",
    "dado": "despesas e diárias",
    "ultimo": "2026-12-22",
-   "dias": 2,
+   "dias": 3,
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
    "nivel": "fora",
@@ -39,7 +39,7 @@
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
    "nivel": "fora",
-   "obs": "o portal não respondeu (ConnectionError: HTTPConnectionPool(host='177.67.190.178', port=5656): Max retries exceeded with url: /transparencia/VersaoJson/Despesas/); o dado anterior foi mantido"
+   "obs": "o portal não respondeu (ConnectTimeout: HTTPConnectionPool(host='177.67.190.178', port=5656): Max retries exceeded with url: /transparencia/VersaoJson/Despesas/); o dado anterior foi mantido"
   },
   {
    "orgao": "Prefeitura Municipal de Cassilândia",
@@ -49,7 +49,7 @@
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
    "nivel": "fora",
-   "obs": "o portal não respondeu (ConnectionError: HTTPConnectionPool(host='45.189.53.3', port=8076): Max retries exceeded with url: /transparencia/VersaoJson/Despesas/?Li); o dado anterior foi mantido"
+   "obs": "o portal não respondeu (ConnectTimeout: HTTPConnectionPool(host='45.189.53.3', port=8076): Max retries exceeded with url: /transparencia/VersaoJson/Despesas/?Li); o dado anterior foi mantido"
   },
   {
    "orgao": "Prefeitura Municipal de Paranhos",
@@ -89,7 +89,7 @@
    "prazo": 3,
    "base": "LC 131/2009: despesas em tempo real (até o 1º dia útil seguinte)",
    "nivel": "fora",
-   "obs": "o portal não respondeu (ValueError: a fonte devolveu 3631 empenhos, menos que os 3643 da coleta anterior — dado anterior mantido); o dado anterior foi mantido"
+   "obs": "o portal não respondeu (ValueError: a fonte devolveu 3638 empenhos, menos que os 3643 da coleta anterior — dado anterior mantido); o dado anterior foi mantido"
   },
   {
    "orgao": "Câmara Municipal de Angélica",
