@@ -1,9 +1,9 @@
 {
   "cidade": "Ponta Porã",
   "ibge": "5006606",
-  "ultimaAtualizacao": "2026-12-24T00:46:56",
+  "ultimaAtualizacao": "2026-12-25T08:24:41",
   "sistema": "Fiorilli SCPI",
-  "fonte": "Portal de transparência da prefeitura (Fiorilli, contabilidade.pontapora.ms.gov.br) — Dados Abertos (VersaoJson) — 2026-12-24",
+  "fonte": "Portal de transparência da prefeitura (Fiorilli, contabilidade.pontapora.ms.gov.br) — Dados Abertos (VersaoJson) — 2026-12-25",
   "portalOficial": "https://pontapora.ms.gov.br/v2/",
   "codigoEntidade": "1",
   "entidadeNosRegistros": [
@@ -11,7 +11,7 @@
   ],
   "despesas": {
     "totalEmpenhado": 348696150.53,
-    "totalLiquidado": 340861065.68,
+    "totalLiquidado": 340616480.71,
     "totalPago": 321739036.2,
     "empenhos": 4027,
     "empenhadoPorNaturezaMes": {
@@ -7660,7 +7660,7 @@
         "fornecedor": "E.B.S.-EMPRESA BRASILEIRA DE SANEAMENTO",
         "documento": "00.948.820/0001-00",
         "empenhado": 244584.97,
-        "liquidado": 244584.97,
+        "liquidado": 0.0,
         "pago": 0.0,
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000002/22 - Ano Mod.: 2022 - Modalidade: CONCORRENCIA  INTERNACIONAL - Nº Mod.: 2 - Mod. Formatada: 2 - IMPLANTAÇÃO DO POLÍGONO DA LINHA INTERNACIONAL"
       },
@@ -50662,7 +50662,7 @@
     },
     "13": {
       "nome": "INST DE PREV SOCIAL DOS SERVIDORES MUN DE PONTA PORA",
-      "empenhos": 171,
+      "empenhos": 172,
       "empenhadoPorNaturezaMes": {
         "319001": {
           "01": 50400000.0,
@@ -50678,7 +50678,8 @@
         },
         "319013": {
           "01": 19809.99,
-          "02": 95000.0
+          "02": 95000.0,
+          "12": 15849.99
         },
         "319086": {
           "06": 287320.64
