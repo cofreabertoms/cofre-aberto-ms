@@ -28,12 +28,32 @@ def slug(n, sep=""):
     return re.sub(r"[^a-z0-9]+", sep, n).strip(sep)
 
 
+# 25/12/2026 (pedido do dono): 1ª passada só com um acesso por vez, no mínimo RITMO segundos entre acessos ao mesmo
+# site, e captcha/anti-robô = parar naquele site e anotar (sem contornar). Os demais sites continuam.
+RITMO = float(__import__("os").environ.get("DIAG_RITMO") or 0)
+_ULTIMO, BLOQUEADOS = {}, {}
+ANTIROBO = re.compile(r"bot verification|recaptcha|hcaptcha|cf-chl|just a moment|checking your browser|attention required|"
+                      r"one moment, please|verifique se voc[eê] [eé] humano|are you a robot|captcha", re.I)
+
+
 def get(url, **kw):
+    host = urllib.parse.urlparse(url).netloc
+    if host in BLOQUEADOS:
+        return None, 0.0, "bloqueado (anti-robô) — não acessado de novo"
+    if RITMO:
+        espera = RITMO - (time.monotonic() - _ULTIMO.get(host, -1e9))
+        if espera > 0:
+            time.sleep(espera)
     t = time.monotonic()
     try:
         r = S.get(url, timeout=TO, allow_redirects=True, **kw)
+        _ULTIMO[host] = _ULTIMO[urllib.parse.urlparse(r.url).netloc] = time.monotonic()
+        if RITMO and r.status_code in (200, 202, 403, 429, 503) and ANTIROBO.search(r.text[:20000] if "text" in r.headers.get("content-type", "") else ""):
+            BLOQUEADOS[host] = url
+            return None, round(time.monotonic() - t, 1), "anti-robô/captcha (parou neste site)"
         return r, round(time.monotonic() - t, 1), None
     except Exception as e:
+        _ULTIMO[host] = time.monotonic()
         return None, round(time.monotonic() - t, 1), type(e).__name__
 
 
@@ -181,6 +201,8 @@ def municipio(e, wd, camaras_conhecidas):
     pm["formato"] = formato(pm)
     cm = descobre_portal(site_cm, pad_cm, cm=True)
     cm["formato"] = formato(cm)
+    if __import__("os").environ.get("DIAG_SO_PORTAIS"):  # 25/12/2026: só portais (sem Siconfi/PNCP)
+        return {"municipio": nome, "ibge": ibge, "prefeitura": pm, "camara": cm}
     return {"municipio": nome, "ibge": ibge, "cnpj": e.get("cnpj"), "populacao": e.get("populacao"),
             "prefeitura": pm, "camara": cm, "siconfi": siconfi(ibge), "pncpContratos2026": pncp(e.get("cnpj"))}
 
@@ -199,9 +221,15 @@ def main():
             camaras[f.split("/")[-1][:-5]] = d.get("portal") or d.get("portalOficial") or d.get("url")
     except Exception:
         camaras = {}
-    with cf.ThreadPoolExecutor(max_workers=8) as ex:
-        for res in ex.map(lambda e: municipio(e, wd, camaras), entes):
-            print("MUN|" + json.dumps(res, ensure_ascii=False), flush=True)
+    if RITMO:  # 25/12/2026: sem paralelo — um município (e um acesso) por vez
+        for e in entes:
+            print("MUN|" + json.dumps(municipio(e, wd, camaras), ensure_ascii=False), flush=True)
+    else:
+        with cf.ThreadPoolExecutor(max_workers=8) as ex:
+            for res in ex.map(lambda e: municipio(e, wd, camaras), entes):
+                print("MUN|" + json.dumps(res, ensure_ascii=False), flush=True)
+    for h, u in BLOQUEADOS.items():
+        print(f"BLOQUEIO|{h}|{u}", flush=True)
     print(f"FIM em {round(time.monotonic() - t0)} s", flush=True)
 
 
