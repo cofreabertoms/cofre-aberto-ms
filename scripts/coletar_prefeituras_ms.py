@@ -39,6 +39,7 @@ from datetime import datetime
 from pathlib import Path
 
 import requests
+from regra_cnpj import documento_publico  # noqa: E402 — regra única CNPJ × CPF (25/12/2026)
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import primeiro_escalao as pe  # noqa: E402
 
@@ -142,18 +143,12 @@ def fornecedor_sem_cpf(t):
     return re.sub(r"\s*\b\d{11}\b\s*$", "", t.strip()).strip(" -") or None
 
 
-def documento_mascarado(t):
-    # 14/12/2026: alguns portais devolvem o CPF completado por zeros no formato de CNPJ
-    # (00.0xx.xxx/xxxx-xx) — vale como CPF completo.
-    # 25/12/2026 (erro nosso corrigido): a máscara gravada ("123.XXX.XXX-45") mostrava 5 dígitos do CPF e não é a do
-    # Portal da Transparência (que mostra os 6 do meio) — somadas, as duas remontariam o CPF. Agora nenhum dígito:
-    # "***.***.***-**", como no coletor Betha. Também CPF de 11 dígitos e máscara parcial vinda da fonte.
-    t = (t or "").strip() or None
-    if t:
-        d = re.sub(r"\D", "", t)
-        if (len(d) == 14 and d.startswith("000")) or len(d) == 11 or re.search(r"(?i)[*x]{2,}", t):
-            return "***.***.***-**"
-    return t
+def documento_mascarado(t, nome=None):
+    # 14/12/2026: alguns portais devolvem o CPF completado por zeros no formato de CNPJ (00.0xx.xxx/xxxx-xx).
+    # 25/12/2026 (aprovado pelo dono em 25/12/2026): regra única de scripts/regra_cnpj.py — CNPJ de empresa (inclusive
+    # os que começam por "000", como o Banco do Brasil, confirmados pelo nome/cadastro), pessoa física "***.***.***-**"
+    # sem nenhum dígito, número inválido não é publicado.
+    return documento_publico(t, nome)
 
 
 def gravar(cfg, cidade, cod, base, hoje, nomes, despesas, por_nat_mes, tot, diarias, folha, meses_vazios, agentes, outras, nv, avisos, notas=None, entidades_somadas=None):
@@ -246,7 +241,7 @@ def coletar_prefeitura(cfg):
         d = data_iso(r.get("DATAE"))
         despesas.append({"data": d, "empenho": str(r.get("CODIGO") or "").strip() or None, "natureza": nat,
                          **({"entidade": str(r.get("NOMEEMPRESA") or "").strip() or None} if somar else {}),
-                         "fornecedor": fornecedor_sem_cpf(r.get("NOMEFOR")), "documento": documento_mascarado(r.get("CPFFORMATADO")),
+                         "fornecedor": fornecedor_sem_cpf(r.get("NOMEFOR")), "documento": documento_mascarado(r.get("CPFFORMATADO"), r.get("NOMEFOR")),
                          "empenhado": round(emp, 2), "liquidado": round(liq, 2), "pago": round(pag, 2),
                          "descricao": sem_cpf((r.get("PRODU") or "").strip())[:200] or None})
         if nat and d:
