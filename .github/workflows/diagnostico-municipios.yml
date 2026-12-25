@@ -10,6 +10,14 @@ on:
         description: "1 = descoberta dos portais; 2 = Fiorilli (JSON por entidade), Siconfi e PNCP; 3 = TCE-MS (portais e endpoints); 4 = TCE-MS (chamadas de API nos JS); 5 = Anexo VIII do TRT24 de 08/2026; 6 = Emendas: 3 divergências de 19/11 (arquivo da CGU × API)"
         default: "1"
         required: true
+      ritmo:
+        description: "Segundos mínimos entre acessos ao mesmo site, um acesso por vez (25/12/2026: 7). Vazio = antigo, em paralelo"
+        default: "7"
+        required: false
+      so_portais:
+        description: "1 = só os portais (sem Siconfi/PNCP)"
+        default: "1"
+        required: false
 
 permissions:
   contents: read
@@ -17,7 +25,7 @@ permissions:
 jobs:
   diagnosticar:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 180  # 25/12/2026: um acesso por vez, 7 s por site
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -27,6 +35,8 @@ jobs:
       - name: Diagnóstico (só leitura)
         env:
           DIAG: ${{ inputs.passada }}
+          DIAG_RITMO: ${{ inputs.ritmo }}
+          DIAG_SO_PORTAIS: ${{ inputs.so_portais == '1' && '1' || '' }}
           # só a 6ª passada usa a API da CGU (leitura; a chave não aparece no log)
           PORTAL_TRANSPARENCIA_API_KEY: ${{ inputs.passada == '6' && secrets.PORTAL_TRANSPARENCIA_API_KEY || '' }}
         run: python3 -u scripts/diagnostico_municipios.py
