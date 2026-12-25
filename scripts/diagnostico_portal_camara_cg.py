@@ -19,7 +19,47 @@ def texto(h):
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", h or ""))).strip()
 
 
+def menu_no_navegador():
+    """O menu do portal é montado por JavaScript: abre /index/ no Chromium (uma carga de página) e lê, em todos os
+    quadros, os rótulos curtos e os nomes de tela (grid_/form_/…) que aparecem nos atributos ou no código da página."""
+    try:
+        from playwright.sync_api import sync_playwright
+    except ImportError:
+        print("== navegador: Playwright não instalado", flush=True)
+        return {}
+    import time
+    telas = {}
+    with sync_playwright() as p:
+        b = p.chromium.launch()
+        pg = b.new_page()
+        pg.goto(P.BASE + "/index/", wait_until="networkidle", timeout=120000)
+        time.sleep(6)
+        for fr in pg.frames:
+            try:
+                itens = fr.evaluate(r"""() => Array.from(document.querySelectorAll('a,li,span,div,button,option'))
+                    .filter(e => e.children.length === 0 && e.textContent.trim().length > 1 && e.textContent.trim().length < 90)
+                    .map(e => { const c = e.closest('[onclick],[href],[data-link],[data-url]');
+                                return [e.textContent.trim().replace(/\s+/g, ' '),
+                                        c ? [c.getAttribute('onclick'), c.getAttribute('href'), c.getAttribute('data-link'), c.getAttribute('data-url')].filter(Boolean).join(' ') : '']; })""")
+                fonte = fr.content()
+            except Exception as e:
+                print(f"== quadro {fr.url}: {type(e).__name__}", flush=True)
+                continue
+            for rot, attrs in itens:
+                apps = re.findall(r"(?:grid|form|cons|chart|blank)_[A-Za-z0-9_]+", attrs or "")
+                if apps or CANDIDATA.search(rot):
+                    telas.setdefault(rot, set()).update(apps)
+            for app in re.findall(r"\b((?:grid|form|cons|chart)_[A-Za-z0-9_]+)\b", fonte):
+                telas.setdefault("(nome no código do quadro)", set()).add(app)
+            print(f"== quadro {fr.url[:120]}: {len(itens)} rótulos curtos", flush=True)
+            rotulos = sorted({r for r, _ in itens})
+            print(f"   rótulos: {' | '.join(rotulos)[:6000]}", flush=True)
+        b.close()
+    return telas
+
+
 def main():
+    telas_nav = menu_no_navegador()
     s = P.Sessao()
     paginas = {"index": s.req("GET", "/index/"),
                "menu": s.req("GET", "/index/menu_form_php.php?sc_item_menu=menu&sc_apl_menu=homepage_blank&sc_apl_link=%2F&sc_usa_grupo=")}
@@ -35,6 +75,8 @@ def main():
         for app in re.findall(r"\b(grid_[A-Za-z0-9_]+|form_[A-Za-z0-9_]+|cons_[A-Za-z0-9_]+|chart_[A-Za-z0-9_]+)\b", h):
             telas.setdefault("(nome no código da página)", set()).add(app)
         print(f"== {nome}: {len(h)} bytes; texto do menu: {texto(h)[:4000]}", flush=True)
+    for rot, apps in telas_nav.items():
+        telas.setdefault(rot, set()).update(apps)
     print("== telas encontradas (rótulo → nomes de tela):", flush=True)
     for rot, apps in sorted(telas.items()):
         print(f"   {rot[:80]} → {sorted(apps)}", flush=True)
