@@ -112,6 +112,9 @@ NOME11 = re.compile(r"[A-Za-zÀ-ÿ.][ \t\-–]{1,4}(\d{11})(?![\d/])")  # razão
 ROTULO11 = re.compile(r"(?i)(?:\bcpf|\bcnpj)\W{0,12}(\d{11})(?!\d)")
 
 
+MASC_3_2 = re.compile(r"(?<![\d.])\d{3}\.(?:XXX|xxx|\*\*\*)\.(?:XXX|xxx|\*\*\*)-\d{2}(?!\d)")
+
+
 def achar(texto, tipo_arq):
     """{tipo: quantidade} de CPFs completos no texto."""
     out = {}
@@ -125,6 +128,10 @@ def achar(texto, tipo_arq):
     for m in NOME11.finditer(texto):
         if dv_cpf(m.group(1)):
             soma("F: CPF colado no nome (MEI)")
+    # 25/12/2026: máscara fora do padrão do Portal da Transparência que mostra 5 dígitos ("123.XXX.XXX-45"); somada à
+    # do Portal ("***.456.789-**") remonta o CPF. Gravada pelo coletor das prefeituras do interior de 14 a 25/12/2026.
+    for m in MASC_3_2.finditer(texto):
+        soma("H: CPF mascarado fora do padrão (3 primeiros + 2 últimos dígitos)")
     if tipo_arq in ("json", "jsonl"):
         objs = []
         if tipo_arq == "jsonl":
@@ -242,7 +249,9 @@ def autoteste():
               (f"fornecedor;cnpj\nFULANA DE TAL;000{z}", "csv", True),
               ('{"socios":[{"nome":"FULANO","cpf":"123456"}]}', "json", True), ('{"socios":[{"nome":"FULANO","cpf":null}]}', "json", False),
               ('{"x":{"cpf6":"654321"}}', "json", True), ('{"p":{"doadores":{"FULANO":["Fulano",10.0,"654321",[2022]]}}}', "json", True),
-              ('{"p":{"doadores":{"FULANO":["Fulano",10.0,null,[2022]]}}}', "json", False), ('{"cnpjCpf":"12345678000195"}', "json", False)]
+              ('{"p":{"doadores":{"FULANO":["Fulano",10.0,null,[2022]]}}}', "json", False), ('{"cnpjCpf":"12345678000195"}', "json", False),
+              (f'{{"documento":"{c[:3]}.XXX.XXX-{c[-2:]}"}}', "json", True), (f"<summary>FULANA ({c[:3]}.XXX.XXX-{c[-2:]})</summary>", "html", True),
+              ('{"documento":"***.***.***-**"}', "json", False)]
     falhas = [i for i, (t, tp, deve) in enumerate(casos) if bool(achar(t, tp)) != deve]
     return len(casos), falhas
 

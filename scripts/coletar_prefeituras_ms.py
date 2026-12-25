@@ -144,13 +144,15 @@ def fornecedor_sem_cpf(t):
 
 def documento_mascarado(t):
     # 14/12/2026: alguns portais devolvem o CPF completado por zeros no formato de CNPJ
-    # (00.0xx.xxx/xxxx-xx) — vale como CPF completo; grava só a máscara do Portal da Transparência.
+    # (00.0xx.xxx/xxxx-xx) — vale como CPF completo.
+    # 25/12/2026 (erro nosso corrigido): a máscara gravada ("123.XXX.XXX-45") mostrava 5 dígitos do CPF e não é a do
+    # Portal da Transparência (que mostra os 6 do meio) — somadas, as duas remontariam o CPF. Agora nenhum dígito:
+    # "***.***.***-**", como no coletor Betha. Também CPF de 11 dígitos e máscara parcial vinda da fonte.
     t = (t or "").strip() or None
     if t:
         d = re.sub(r"\D", "", t)
-        if len(d) == 14 and d.startswith("000"):
-            cpf = d[3:]
-            return f"{cpf[:3]}.XXX.XXX-{cpf[-2:]}"
+        if (len(d) == 14 and d.startswith("000")) or len(d) == 11 or re.search(r"(?i)[*x]{2,}", t):
+            return "***.***.***-**"
     return t
 
 
