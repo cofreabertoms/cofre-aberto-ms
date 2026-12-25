@@ -1,0 +1,30 @@
+name: Prévia da regra única CNPJ × CPF (só leitura)
+
+# 25/12/2026 (item 1 do dono): a regra nova segue fora da coleta até o dono ver a lista. Este diagnóstico aplica uma
+# cópia dela só em memória, roda os coletores Betha e de emendas no runner e lista EMPRESA | CNPJ | VALOR de quem
+# ganha CNPJ. Nada é gravado no repositório; o log não leva nome nem número de pessoa física.
+on:
+  workflow_dispatch:
+    inputs:
+      alvos:
+        description: 'betha e/ou emendas'
+        default: 'betha emendas'
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  previa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -q requests Pillow pypdf playwright && python3 -m playwright install --with-deps chromium
+      - name: Prévia (só leitura)
+        env:
+          PREVIA_ALVOS: ${{ inputs.alvos }}
+        run: python3 -u scripts/diagnostico_regra_cnpj.py
