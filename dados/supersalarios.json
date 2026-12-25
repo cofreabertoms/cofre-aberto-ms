@@ -1,6 +1,6 @@
 {
   "ano": 2026,
-  "ultimaAtualizacao": "2026-12-25T08:19:08",
+  "ultimaAtualizacao": "2026-12-25T09:54:50",
   "teto": 46366.19,
   "tetoFonte": "Subsídio de ministro do STF — Lei nº 14.520/2023, em vigor desde fev/2025",
   "fontes": {
@@ -8,10 +8,10 @@
     "governo": "https://www.transparencia.ms.gov.br/",
     "tce": "https://transparencia.tce.ms.gov.br/"
   },
-  "totalPessoas": 92343,
-  "acimaTeto": 2434,
-  "valorAcimaTeto": 57018912.55,
-  "liquidoAcimaTeto": 400,
+  "totalPessoas": 92919,
+  "acimaTeto": 2506,
+  "valorAcimaTeto": 57851833.11,
+  "liquidoAcimaTeto": 428,
   "avisos": [
     "TRE-MS — Justiça Eleitoral: o DadosJusBr publicou 09/2026 com valores zerados; o órgão fica fora do ranking"
   ],
@@ -22127,7 +22127,5 @@
       "acimaTeto": 30422.5
     }
   ],
-  "falhas": [
-    "TCE-MS: HTTPSConnectionPool(host='sip-barramento.tce.ms.gov.br', port=443): Max retries exceeded with url: /barramento/api/Transparencia/GestaoPessoas/Remuneracao?ano=2026&mes=12&pageNumber=0&pageSize=200 (Caused by ConnectTimeoutError(<HTTPSConnection(host='sip-barramento.tce.ms.gov.br', port=443) at 0x7f5957930450>, 'Connection to sip-barramento.tce.ms.gov.br timed out. (connect timeout=120)'))"
-  ]
+  "falhas": []
 }
