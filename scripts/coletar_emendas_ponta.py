@@ -45,6 +45,7 @@ import sys as _sys_cg, pathlib as _pl_cg  # noqa: E401
 _sys_cg.path.insert(0, str(_pl_cg.Path(__file__).resolve().parent))
 from datas_cg import hoje as _hoje_cg, agora_local as _agora_local_cg  # noqa: E402
 import collections, json, os, re, sys, time, unicodedata
+from regra_cnpj import e_empresa  # noqa: E402 — regra única CNPJ × CPF (25/12/2026)
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -167,10 +168,13 @@ def registro(ctx, *, cidade, ibge, sistema, entidade, empenho, data, fornecedor,
              natureza, empenhado, liquidado, pago, descricao, fonte_codigo, fonte_descricao,
              complemento, tipo, vinculo, codigo_emenda=None, objeto=None):
     doc = re.sub(r"\D", "", str(documento or ""))
-    cnpj = doc if len(doc) == 14 and not doc.startswith("000") else None
-    e_pf = (len(doc) == 11 or "***" in str(documento or "")
-            or (len(doc) == 14 and doc.startswith("000")))
-    nome_fornecedor = (fornecedor if (cnpj or "/" in str(documento or "") or not e_pf)
+    # 25/12/2026 (erro nosso, aprovado pelo dono em 25/12/2026): regra única de scripts/regra_cnpj.py — só é empresa
+    # o CNPJ válido que não seja CPF completado com zeros. A antiga descartava todo "000…" (Banco do Brasil) e,
+    # com "/" no documento, mantinha o nome mesmo de CPF completado; agora o nome só fica se for empresa ou se a
+    # fonte não trouxer documento de pessoa física.
+    cnpj = doc if len(doc) == 14 and e_empresa(doc, fornecedor) else None
+    e_pf = (len(doc) == 11 or "***" in str(documento or "") or (len(doc) == 14 and not cnpj))
+    nome_fornecedor = (fornecedor if (cnpj or not e_pf)
                        else "pessoa física") or "favorecido não informado na fonte"
     cod = codigo_emenda or ctx.codigo_na_descricao(descricao) or ctx.codigo_na_descricao(objeto)
     return {
@@ -258,7 +262,7 @@ def coleta_fiorilli(ctx, cfg):
             ctx, cidade=cidade, ibge=ibge, sistema="Fiorilli SCPI", entidade=nome_ent or None,
             empenho=str(r.get("CODIGO") or "").strip() or None, data=cf.data_iso(r.get("DATAE")),
             fornecedor=cf.fornecedor_sem_cpf(r.get("NOMEFOR")),
-            documento=cf.documento_mascarado(r.get("CPFFORMATADO")),
+            documento=cf.documento_mascarado(r.get("CPFFORMATADO"), r.get("NOMEFOR")),
             natureza=cf.natureza(r), empenhado=cf.valor(r.get("EMPENHADO")),
             liquidado=cf.valor(r.get("LIQUIDADO")), pago=cf.valor(r.get("PAGO")),
             descricao=desc, fonte_codigo=str(r.get("FONTE_STN") or "") or None,

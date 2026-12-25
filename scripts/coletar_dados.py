@@ -111,11 +111,15 @@ def salvar(nome, data):
 # fonte primária; a API por deputado fica só como fallback.
 _CEAP_BULK = {}
 
-def _cnpj_publico(txt):
+def _cnpj_publico(txt, nome=None):
     # CPF nunca vai para arquivo público (regra do projeto): só CNPJ de 14 dígitos que não
     # seja CPF completado com zeros à esquerda (formato que alguns portais Fiorilli devolvem).
+    # 25/12/2026 (erro nosso, aprovado pelo dono em 25/12/2026): a regra antiga descartava todo número começado
+    # por "000" e apagava CNPJ verdadeiro (Banco do Brasil 00.000.000/0001-91); agora vale a regra única de
+    # scripts/regra_cnpj.py (CNPJ válido e não CPF completado com zeros).
+    from regra_cnpj import e_empresa
     n = "".join(ch for ch in str(txt or "") if ch.isdigit())
-    if len(n) == 14 and not n.startswith("000"):
+    if len(n) == 14 and e_empresa(n, nome):
         return (txt or "").strip() if isinstance(txt, str) else n
     return None
 
@@ -1693,7 +1697,7 @@ def coletar_prefeitura():
                     "orgao": secretaria,
                     "categoria": (row.get("itemclassificacaodespesaitemclassificacaodespesa") or "").strip(),
                     "fornecedor": (row.get("nomefornecedor") or "").strip(),
-                    "cnpj": _cnpj_publico(row.get("cnpjfornecedor")) or "",
+                    "cnpj": _cnpj_publico(row.get("cnpjfornecedor"), row.get("nomefornecedor")) or "",
                     "valor": round(valor, 2),
                     "empenhado": round(empenhado, 2),
                     "urlDetalhe": f"https://sig-transparencia.campogrande.ms.gov.br/despesas/detalhe/{ano_row}/{uge}/{num}"
@@ -2105,7 +2109,9 @@ def _slug(texto):
 
 # favorecido de diária que é empresa (ex.: agência que vendeu a passagem do vereador — Amambai, 03/12/2026): o empenho vem
 # com o cargo do vereador, mas o favorecido não é vereador; não entra na lista de vereadores nem nas diárias deles
-_FIORILLI_PJ = _re.compile(r"\b(LTDA|EIRELI|EPP|S/?A|S\.A\.|INSTITUTO|ASSOCIA\w*|COOPERATIVA|AG[EÊ]NCIA|TURISMO|VIAGENS?|"
+# 25/12/2026 (aprovado pelo dono em 25/12/2026): "SA" solto não é "S/A" — pessoa "… DE SA" era tratada como empresa e a
+# diária dela, descartada. Só "S/A" ou "S.A." contam.
+_FIORILLI_PJ = _re.compile(r"\b(LTDA|EIRELI|EPP|S/A|S\.A\.?|INSTITUTO|ASSOCIA\w*|COOPERATIVA|AG[EÊ]NCIA|TURISMO|VIAGENS?|"
                           r"COM[EÉ]RCIO|SERVI[CÇ]OS|HOTEL|POSTO|EMPRESA|TRANSPORTES?|MUNIC[IÍ]PIO|PREFEITURA|FUNDO)\b", _re.I)
 
 
@@ -2553,7 +2559,7 @@ def coletar_camara_fiorilli(cfg):
                 # 13/12/2026 (Aral Moreira): nome de fornecedor MEI vem com o CPF colado no fim — CPF nunca vai
                 # para arquivo público (regra do projeto); tira a sequência de 11 dígitos do nome.
                 "fornecedor": _re.sub(r"\s*\b\d{11}\b\s*$", "", (r.get("NOMEFOR") or "").strip()).strip() or None,
-                "cnpj": _cnpj_publico(r.get("CPFFORMATADO")),
+                "cnpj": _cnpj_publico(r.get("CPFFORMATADO"), r.get("NOMEFOR")),
                 "categoria": categoria,
                 "valor": valor,
                 "descricao": (r.get("PRODU") or "").strip()[:300] or None,

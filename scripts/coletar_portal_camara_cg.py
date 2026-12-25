@@ -85,10 +85,12 @@ def cpf_valido(d):
     return True
 
 
-def e_empresa(doc):
+def e_empresa(doc, nome=None):
     """24/12/2026 (erro nosso): o portal completa o CPF com zeros até 14 dígitos. Só é empresa o número que é CNPJ
-    válido e cujos últimos 11 dígitos não formam um CPF válido; na dúvida, pessoa física (nunca publicar CPF)."""
-    return cnpj_valido(doc) and not (doc.startswith("000") and cpf_valido(doc[3:]))
+    válido e cujos últimos 11 dígitos não formam um CPF válido; na dúvida, pessoa física (nunca publicar CPF).
+    25/12/2026: a regra única de scripts/regra_cnpj.py (mesma lógica, com o desempate do Banco do Brasil)."""
+    from regra_cnpj import e_empresa as _e
+    return _e(doc, nome)
 
 
 def cnpj_fmt(d):

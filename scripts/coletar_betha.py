@@ -37,6 +37,7 @@ _sys_cg.path.insert(0, str(_pl_cg.Path(__file__).resolve().parent))
 from datas_cg import agora_local as _agora_local_cg  # noqa: E402 — datas em Campo Grande
 import json, os, re, sys, unicodedata
 from collections import Counter, defaultdict
+from regra_cnpj import e_empresa, documento_publico, cnpj_fmt  # noqa: E402 — regra única CNPJ × CPF (25/12/2026)
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
@@ -133,16 +134,11 @@ def limpa_texto(t, limite=300):
     return re.sub(r"\s+", " ", t).strip()[:limite] or None
 
 
-def documento(doc):
-    """CNPJ formatado; CPF sempre mascarado, sem nenhum dígito; documento parcial da fonte não é publicado."""
-    d = re.sub(r"\D", "", str(doc or ""))
-    if len(d) == 14 and not d.startswith("000"):  # 000+CPF completado por zeros não é CNPJ
-        return f"{d[:2]}.{d[2:5]}.{d[5:8]}/{d[8:12]}-{d[12:]}"
-    if len(d) == 14:
-        return "***.***.***-**"
-    if len(d) == 11:
-        return "***.***.***-**"
-    return None
+def documento(doc, nome=None):
+    """CNPJ formatado; pessoa física "***.***.***-**" (nenhum dígito); número inválido ou parcial não é publicado.
+    25/12/2026 (aprovado pelo dono em 25/12/2026): regra única de scripts/regra_cnpj.py, a mesma de todos os coletores
+    (Betha, Elotech, Ágili, Megasoft e Quality usam esta função)."""
+    return documento_publico(doc, nome)
 
 
 def nome_credor(r):
@@ -161,10 +157,10 @@ def documento_credor(r):
     if isinstance(c, dict):
         fontes += [v for k, v in c.items() if re.search(r"cnpj|documento|cpf", k, re.I)]
     fontes += [r.get(k) for k in ("cnpjCredor", "documentoCredor", "cnpjCpfCredor", "cpfCnpjCredor")]
-    for doc in fontes:
+    for doc in fontes:  # 25/12/2026: regra única de scripts/regra_cnpj.py (só CNPJ de empresa; CPF nunca)
         d = re.sub(r"\D", "", str(doc or ""))
-        if len(d) == 14 and not d.startswith("000"):
-            return f"{d[:2]}.{d[2:5]}.{d[5:8]}/{d[8:12]}-{d[12:]}"
+        if len(d) == 14 and e_empresa(d, nome_credor(r)):
+            return cnpj_fmt(d)
     return None
 
 
@@ -302,7 +298,7 @@ def contratos(b, cid, entidade, avisos):
         avisos.append(f"contratos: a consulta não respondeu ({type(e).__name__})")
         return None
     lista = [{"numero": str(r.get("numero") or "") or None, "contratado": limpa_nome(r.get("nomeContratado")),
-              "documento": documento(r.get("cnpjCpfContratado")), "objeto": limpa_texto(r.get("objeto")),
+              "documento": documento(r.get("cnpjCpfContratado"), r.get("nomeContratado")), "objeto": limpa_texto(r.get("objeto")),
               "valorFinal": valor(r.get("valorFinal")), "assinatura": data10(r.get("dataAssinatura")),
               "vigenciaInicial": data10(r.get("dataVigenciaInicial")),
               "vigenciaFinal": data10(r.get("dataVigenciaFinal")),
@@ -528,7 +524,7 @@ def notas_recebidas(b, cs, avisos, nao_verificado):
         avisos.append(f"notas fiscais recebidas: a consulta não respondeu ({type(e).__name__})")
         return None
     lista = [{"data": data10(r.get("dataEmissao")), "numero": str(r.get("numero") or "") or None,
-              "emitente": limpa_nome(r.get("nomeEmitente")), "documento": documento(r.get("cpfCnpjEmitente")),
+              "emitente": limpa_nome(r.get("nomeEmitente")), "documento": documento(r.get("cpfCnpjEmitente"), r.get("nomeEmitente")),
               "valor": valor(r.get("valorTotal")), "status": (r.get("status") or "").strip() or None,
               "link": r.get("link") if str(r.get("link") or "").startswith("https://") else None}
              for r in regs if (data10(r.get("dataEmissao")) or "")[:4] == str(ANO)]

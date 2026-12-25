@@ -69,11 +69,11 @@ def data10(v):
     return None
 
 
-def cnpj_fmt(v):
+def cnpj_fmt(v, nome=None):
+    # 25/12/2026 (aprovado pelo dono em 25/12/2026): regra única de scripts/regra_cnpj.py (só CNPJ de empresa).
+    from regra_cnpj import e_empresa, cnpj_fmt as _fmt
     d = re.sub(r"\D", "", str(v or ""))
-    if len(d) == 14 and not d.startswith("000"):
-        return f"{d[:2]}.{d[2:5]}.{d[5:8]}/{d[8:12]}-{d[12:]}"
-    return None
+    return _fmt(d) if len(d) == 14 and e_empresa(d, nome) else None
 
 
 def baixar_ano(sessao, ano):
