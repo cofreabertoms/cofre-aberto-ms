@@ -1,0 +1,22 @@
+name: Diagnóstico das telas do portal novo da Câmara CG (só leitura)
+
+# 25/12/2026 (pedido do dono): há tela própria de verba indenizatória no portal novo (http://45.225.6.90)?
+# Um acesso a cada 7 s; o log mostra só o menu, nomes de telas, totais e nomes de colunas (nunca valores).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  diagnostico:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q requests
+      - name: Diagnóstico (só leitura)
+        run: python3 -u scripts/diagnostico_portal_camara_cg.py
