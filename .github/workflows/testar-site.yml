@@ -16,7 +16,7 @@ on:
 jobs:
   smoke:
     runs-on: ubuntu-latest
-    timeout-minutes: 45   # 30 estourou em 23/12/2026 com o runner lento (monitoramento 17 min); execução normal 24–27 min
+    timeout-minutes: 60   # 30 estourou em 23/12/2026 e 45 em 25/12/2026 com o runner lento (painel ainda rodando aos 45 min); execução normal 24–40 min
     steps:
       - uses: actions/checkout@v4
         with:
