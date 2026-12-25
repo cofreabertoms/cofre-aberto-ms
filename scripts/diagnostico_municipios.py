@@ -97,6 +97,9 @@ def descobre_portal(candidatos_site, padroes, cm=False):
         r, t, err = get(u)
         if r is not None and r.status_code < 400 and len(r.text) > 300:
             res.update(site=r.url, siteStatus=r.status_code)
+            if fornecedor(r.url):  # 25/12/2026: o "site" já é o portal do fornecedor (ex.: câmara no Quality)
+                res.update(portal=r.url, fornecedor=fornecedor(r.url))
+                break
             ls = links_transparencia(r.text, r.url)
             pref = [l for l in ls if fornecedor(l)] or ls
             if pref:
@@ -109,6 +112,12 @@ def descobre_portal(candidatos_site, padroes, cm=False):
             continue
         r, t, err = get(u)
         if r is not None and r.status_code < 400 and len(r.text) > 200:
+            # 25/12/2026 (erro nosso): endereço adivinhado pelo padrão do fornecedor pode ser de cidade homônima de outro
+            # estado — "camararionegro.atende.net" é a Câmara de Rio Negro/PR, não a de Rio Negro/MS. Só vale se a
+            # página disser que é de MS; senão fica anotado e não conta como portal do município.
+            if not re.search(r"/MS\b|\bMS\b|Mato Grosso do Sul", r.text):
+                res["padraoOutroEstado"] = r.url
+                continue
             if not res["portal"] or not res["fornecedor"]:
                 res.update(portal=r.url, fornecedor=nome)
             break
