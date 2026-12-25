@@ -95,6 +95,9 @@ jobs:
       - name: LGPD — log público do Actions sem nome de pessoa comum (coletores de câmaras)
         run: python3 tests/test_logs_sem_nome.py
 
+      - name: LGPD — regra única CNPJ × CPF (caso ambíguo só com o cadastro da Receita)
+        run: python3 tests/test_regra_cnpj.py
+
       - name: CNPJ — nenhum dígito verificador inválido em dado publicado (Câmara CG, federais, diários)
         run: python3 tests/test_cnpj_digito.py
 
