@@ -2470,7 +2470,9 @@ def coletar_camara_fiorilli(cfg):
             if not nome:
                 continue
             if _fiorilli_e_pj(nome):
-                log(f"  ℹ️ {cfg['cidade']}: diária com favorecido empresa ({nome[:60]}, R$ {_fiorilli_parse_valor(d.get('VALOR')):.2f}) fora da lista de vereadores")
+                # 25/12/2026 (erro nosso): o log do Actions é público e o nome ia junto — e a regra de empresa ainda
+                # confunde pessoa "… DE SA" com "S/A". Nenhum nome no log: só o valor.
+                log(f"  ℹ️ {cfg['cidade']}: diária com favorecido classificado como empresa (R$ {_fiorilli_parse_valor(d.get('VALOR')):.2f}) fora da lista de vereadores")
                 continue
             chave = _fiorilli_chave_nome(nome)
             cargo_cru = (d.get("CARGO") or "").strip().upper()
