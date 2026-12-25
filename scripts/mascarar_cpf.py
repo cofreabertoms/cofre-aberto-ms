@@ -62,38 +62,42 @@ def mascara(c11):
     return "***.***.***-**"
 
 
-# CPF que começa com 0, completado com "000" (14 dígitos), às vezes passa também no dígito do CNPJ (cerca de 1 em 8;
-# achado em 10/12/2026 na Prefeitura de CG). Nesse caso ambíguo ("0000..." que vale como CNPJ e como CPF), só é CNPJ
-# o que a Receita confirma (dados/cnpj_cache.json com razão social) e cujo nome bate — ou nome claramente de empresa.
-EMPRESA_RE = re.compile(r"(\bS\.A\b\.?|\bS/A\b|\bSA\.?$|\b(BANCO|LTDA|EIRELI|EPP|ME|PASEP|INSS|FGTS|IRRF|DARF|GPS|FOLHA|CONSIGNA\w*|SINDICATO|ASSOCIA\w*|COOPERATIVA|INSTITUTO|FUNDA\w*|COMPANHIA|CIA|"
-                        r"COM[EÉ]RCIO|IND[UÚ]STRIA|SERVI[CÇ]OS?|CONSTRU\w*|DISTRIBUIDORA|ENGENHARIA|CONSULTORIA|TECNOLOGIA)\b)", re.I)
-_REAIS = None
-
-
-def _cnpj_reais():
-    global _REAIS
-    if _REAIS is None:
-        try:
-            cad = json.loads((DADOS / "cnpj_cache.json").read_text(encoding="utf-8"))
-            _REAIS = {k[:8]: v.get("razao") for k, v in cad.items() if k.startswith("0000") and isinstance(v, dict) and v.get("razao")}
-        except (OSError, ValueError):
-            _REAIS = {}
-    return _REAIS
-
-
-def _palavra(t):
-    import unicodedata
-    w = re.sub(r"[^A-Z0-9 ]", " ", unicodedata.normalize("NFKD", str(t or "").upper()).encode("ascii", "ignore").decode()).split()
-    return w[0] if w else ""
+# CPF completado com "000" (14 dígitos) às vezes passa também no dígito do CNPJ (achado em 10/12/2026 na Prefeitura de
+# CG). 25/12/2026 (aprovado pelo dono em 25/12/2026, uma regra só para todos): o caso ambíguo usa a regra única de
+# scripts/regra_cnpj.py — só é CNPJ o que o cadastro da Receita confirma (o número inteiro, ou a raiz + nome igual à
+# razão social). Antes esta cópia aceitava também nome com "FOLHA", "ME", "SA"… sem o cadastro.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import regra_cnpj as _rc  # noqa: E402
 
 
 def ambiguo_e_cnpj(d, nome=None):
-    razao = _cnpj_reais().get(d[:8])  # pela raiz: a filial nem sempre está no cadastro
     if nome is None or not str(nome).strip() or "*" in str(nome):
-        return bool(razao)
-    if razao and _palavra(razao) == _palavra(nome):
-        return True
-    return bool(EMPRESA_RE.search(str(nome)))
+        inteiros, raizes = _rc._cadastro()  # sem nome ao lado (texto livre, chave): só o cadastro decide
+        return d in inteiros or d[:8] in raizes
+    return _rc.e_empresa(d, nome)
+
+
+# 25/12/2026 (erro nosso): CPF completado com zeros dentro de texto livre (descrição de despesa de campanha do TSE,
+# "<14 dígitos> NOME DA PESSOA") não era pego por nenhum detector. Número de 14 dígitos com "000" cujos 11 finais
+# são CPF válido e que o cadastro não confirma como CNPJ vira "***.***.***-**".
+ZEROS14 = re.compile(r"(?<![\d./-])(000\d{11}|00\.0\d{2}\.\d{3}/\d{4}-\d{2})(?![\d/])")
+
+
+_LIMITE = set('",;|<>\n\t\r')
+_ROTULO_NOTA = re.compile(r"(?i)(?:\bdoc(?:umento)?\.?|\bnota(?: fiscal)?|\bNF-?e?|\bn[º°o]\.?|\brecibo|\bfatura)\s*[:#]?\s*$")
+
+
+def _zeros14(m):
+    # Só número DENTRO de texto (com algo ao lado na mesma célula/valor). O valor inteiro de um campo ("doc": "…") é
+    # decidido por cpf_do_valor/alvos_json, que olham o fornecedor do registro — o número da nota do Senado
+    # (Telefônica) tem 14 dígitos com "000" e, por acaso, forma CPF válido: não é CPF.
+    s, i, j = m.string, m.start(), m.end()
+    inteiro = (i == 0 or s[i - 1] in _LIMITE) and (j == len(s) or s[j] in _LIMITE)
+    d = re.sub(r"\D", "", m.group(1))
+    rotulo_nota = bool(_ROTULO_NOTA.search(s[max(0, i - 25):i]))  # "· doc. 0000…" = número da nota, não CPF
+    if not inteiro and not rotulo_nota and dv_cpf(d[3:]) and not (cnpj_valido(d) and ambiguo_e_cnpj(d)):
+        return "***.***.***-**"
+    return m.group(0)
 
 
 def cpf_do_valor(v, nome=None):
@@ -103,14 +107,14 @@ def cpf_do_valor(v, nome=None):
     if not s or "*" in s or not re.fullmatch(r"[\d .\-/]+", s):
         return None
     d = re.sub(r"\D", "", s)
-    if "/" in s and not (len(d) == 14 and d.startswith("0000")):
+    if "/" in s and not (len(d) == 14 and d.startswith("000")):
         return None
     if len(d) == 11 and "/" not in s:
         return d
     if len(d) == 14 and d.startswith("000"):
         if not cnpj_valido(d):
             return None if "/" in s else d[3:]
-        if d.startswith("0000") and dv_cpf(d[3:]) and not ambiguo_e_cnpj(d, nome):
+        if dv_cpf(d[3:]) and not ambiguo_e_cnpj(d, nome):
             return d[3:]
     return None
 
@@ -258,6 +262,7 @@ def mascarar_nomes(t):
 def mascarar_texto(t, tipo):
     t0, t = t, MASC_PORTAL.sub("***.***.***-**", MASC_3_2.sub("***.***.***-**", t))
     novo = CPF.sub("***.***.***-**", t)
+    novo = ZEROS14.sub(_zeros14, novo)
     novo = CPF_TEXTO.sub(lambda m: m.group(1) + mascara(m.group(2)), novo)
     novo = mascarar_nomes(novo)
     if tipo == "json":

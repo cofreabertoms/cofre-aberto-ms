@@ -30,7 +30,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
-from mascarar_cpf import ambiguo_e_cnpj, nome_do_registro  # noqa: E402
+from mascarar_cpf import ambiguo_e_cnpj, nome_do_registro, ZEROS14, _zeros14  # noqa: E402
 
 
 def fragmento(k, v):
@@ -139,6 +139,11 @@ def achar(texto, tipo_arq):
         soma("H: CPF mascarado fora do padrão (3 primeiros + 2 últimos dígitos)")
     for m in MASC_PORTAL.finditer(texto):
         soma("I: CPF mascarado com dígitos visíveis (formato do Portal/Receita; desde 25/12/2026 nenhum dígito)")
+    # 25/12/2026 (erro nosso): CPF completado com zeros (14 dígitos, "000" + CPF válido) dentro de texto livre, que a
+    # Receita não confirma como CNPJ — achado na descrição de uma despesa de campanha do TSE. Mesma função da máscara.
+    for m in ZEROS14.finditer(texto):
+        if _zeros14(m) != m.group(0):
+            soma("J: CPF completado com zeros dentro de texto (14 dígitos sem CNPJ confirmado na Receita)")
     if tipo_arq in ("json", "jsonl"):
         objs = []
         if tipo_arq == "jsonl":
@@ -236,6 +241,8 @@ def autoteste():
         ('{"numero":"' + c + '"}', "json", False), (f'{{"cnpjCpf":"12.345.678/0001-95","doc":"{c}"}}', "json", False),
         (f'{{"cnpjCpf":"{c}","doc":"{c}"}}', "json", True), (f'{{"cnpjCpf":"{mas}","doc":"{c}"}}', "json", True),
         (f"cnpj_cpf;documento\n12.345.678/0001-95;{c}", "csv", False), (f"cnpj_cpf;documento\n{mas};{c}", "csv", True), (f"nome;cpf;valor\nFulano;{mas};10,00", "csv", True), ('{"cnpjCpf":"***.***.***-**","doc":"123"}', "json", False), ("<td>00.360.305/0001-04</td>", "html", False),
+        (f'{{"descricao":"000{c} FULANO DE TAL 109"}}', "json", True), (f"<td>pago a 000{c} FULANO</td>", "html", True),
+        (f'{{"d":"Aluguel · doc. 000{c} · 01/09/2026"}}', "json", False),
     ]
     # CPF que começa com 0 completado com "000" pode valer também como CNPJ (cerca de 1 em 8; Prefeitura de CG, achado em 10/12/2026)
     z = None
@@ -252,7 +259,8 @@ def autoteste():
             break
     casos += [(f'{{"cnpj":"000{z}","fornecedor":"FULANA DE TAL"}}', "json", True),
               (f'{{"cnpj":"000{z}","fornecedor":"FULANA SA DE TAL"}}', "json", True),
-              (f'{{"cnpj":"000{z}","fornecedor":"EMPRESA DE TAL LTDA"}}', "json", False),
+              # 25/12/2026: nome com "LTDA" não basta — ambíguo fora do cadastro da Receita é tratado como CPF (regra única)
+              (f'{{"cnpj":"000{z}","fornecedor":"EMPRESA DE TAL LTDA"}}', "json", True),
               (f"fornecedor;cnpj\nFULANA DE TAL;000{z}", "csv", True),
               ('{"socios":[{"nome":"FULANO","cpf":"123456"}]}', "json", True), ('{"socios":[{"nome":"FULANO","cpf":null}]}', "json", False),
               ('{"x":{"cpf6":"654321"}}', "json", True), ('{"p":{"doadores":{"FULANO":["Fulano",10.0,"654321",[2022]]}}}', "json", True),

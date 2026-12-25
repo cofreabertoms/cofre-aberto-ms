@@ -36,27 +36,35 @@ def cpf_valido(d):
 
 
 # Caso ambíguo: o número vale como CNPJ e também como "000" + CPF válido (o do Banco do Brasil, 00.000.000/0001-91, é
-# assim: 000.000.001-91 é CPF válido). Aí só é empresa se o cadastro da Receita já consultado pelo site
-# (dados/cnpj_cache.json, pela raiz de 8 dígitos) tiver a razão social e o nome do registro começar pela mesma palavra,
-# ou se o nome tiver termo inequívoco de empresa. "SA" e "ME" soltos não contam (há pessoas "… DE SA"); na dúvida, CPF.
-EMPRESA_FORTE = re.compile(r"(\bS\.A\.?(?=\s|$)|\bS/A\b|\b(BANCO|LTDA|EIRELI|COOPERATIVA|ASSOCIA\w*|INSTITUTO|FUNDA[CÇ][AÃ]O|"
-                           r"COMPANHIA|SINDICATO|COM[EÉ]RCIO|IND[UÚ]STRIA|SERVI[CÇ]OS|CONSTRU[CT]\w*|DISTRIBUIDORA|"
-                           r"ENGENHARIA|CONSULTORIA|TECNOLOGIA|HOSPITALAR|FARMAC[EÊ]UTICA|EMPREENDIMENTOS|PARTICIPA[CÇ][OÕ]ES)\b)", re.I)
+# assim: 000.000.001-91 é CPF válido). Aí só é empresa se o cadastro da Receita confirmar:
+#   1. o número inteiro está no cadastro já consultado pelo site (dados/cnpj_cache.json) — existe como CNPJ; ou
+#   2. a raiz de 8 dígitos está no cadastro (ou em RAIZES_RECEITA) e o nome do registro começa pela mesma palavra da
+#      razão social (filiais do Banco do Brasil: "BANCO DO BRASIL SA - AGENCIA …").
+# 25/12/2026 (erro nosso corrigido antes de ir ao ar): a versão anterior aceitava também nome com termo de empresa
+# ("BANCO", "S/A"…) sem o cadastro, e o diagnóstico das Fiorilli achou dois números com nome "BANCO DO BRASIL" que não
+# existem como CNPJ na Receita (lidos como "000"+CPF, são CPFs válidos). Nome sozinho não basta; na dúvida, CPF.
+# Raízes conferidas uma a uma na Receita em 25/12/2026 (BrasilAPI e o espelho minhareceita.org), além das do cadastro:
+RAIZES_RECEITA = {"00000000": "BANCO DO BRASIL SA", "00000208": "BRB BANCO DE BRASILIA SA", "00000802": "HC PNEUS S/A"}
 _CADASTRO = None
 
 
-def _razao_receita(d):
+def _cadastro():
+    """(números inteiros "000…" do cadastro, {raiz: razão social})."""
     global _CADASTRO
     if _CADASTRO is None:
         import json
         from pathlib import Path
+        inteiros, raizes = set(), dict(RAIZES_RECEITA)
         try:
             cad = json.loads((Path(__file__).resolve().parent.parent / "dados" / "cnpj_cache.json").read_text(encoding="utf-8"))
-            _CADASTRO = {k[:8]: v.get("razao") for k, v in cad.items()
-                         if k.startswith("000") and isinstance(v, dict) and v.get("razao")}
+            for k, v in cad.items():
+                if k.startswith("000") and isinstance(v, dict) and v.get("razao"):
+                    inteiros.add(k)
+                    raizes.setdefault(k[:8], v["razao"])
         except (OSError, ValueError):
-            _CADASTRO = {}
-    return _CADASTRO.get(d[:8])
+            pass
+        _CADASTRO = (inteiros, raizes)
+    return _CADASTRO
 
 
 def _primeira_palavra(t):
@@ -73,11 +81,12 @@ def e_empresa(doc, nome=None):
         return False
     if not (d.startswith("000") and cpf_valido(d[3:])):
         return True
-    razao = _razao_receita(d)
-    nome = str(nome or "").strip()
-    if razao and nome and "*" not in nome and _primeira_palavra(razao) == _primeira_palavra(nome):
+    inteiros, raizes = _cadastro()
+    if d in inteiros:
         return True
-    return bool(nome) and "*" not in nome and bool(EMPRESA_FORTE.search(nome))
+    razao = raizes.get(d[:8])
+    nome = str(nome or "").strip()
+    return bool(razao and nome and "*" not in nome and _primeira_palavra(razao) == _primeira_palavra(nome))
 
 
 def cnpj_fmt(d):
