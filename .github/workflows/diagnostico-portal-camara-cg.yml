@@ -1,9 +1,16 @@
 name: Diagnóstico das telas do portal novo da Câmara CG (só leitura)
 
 # 25/12/2026 (pedido do dono): há tela própria de verba indenizatória no portal novo (http://45.225.6.90)?
-# Um acesso a cada 7 s; o log mostra só o menu, nomes de telas, totais e nomes de colunas (nunca valores).
+# 26/12/2026 (pedido do dono): inventário completo — telas, endereços, campos de cada grade, período e folha
+# (scripts/diagnostico_inventario_portal_cg.py). Um acesso a cada 7 s; captcha/anti-robô = para. O log mostra só
+# estrutura (rótulos, nomes de campos, endereços, contagens e datas), nunca valores de linha. Não grava nada.
 on:
   workflow_dispatch:
+    inputs:
+      etapas:
+        description: 'descoberta, navegador e/ou grades'
+        default: 'descoberta,navegador,grades'
+        required: false
 
 permissions:
   contents: read
@@ -11,12 +18,14 @@ permissions:
 jobs:
   diagnostico:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: pip install -q requests playwright && python3 -m playwright install --with-deps chromium
-      - name: Diagnóstico (só leitura)
-        run: python3 -u scripts/diagnostico_portal_camara_cg.py
+      - name: Inventário (só leitura)
+        env:
+          ETAPAS: ${{ inputs.etapas }}
+        run: python3 -u scripts/diagnostico_inventario_portal_cg.py --etapas "${ETAPAS:-descoberta,navegador,grades}"
