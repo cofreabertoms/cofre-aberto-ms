@@ -45,6 +45,14 @@ def write(rel, content):
     p = OUT/rel; p.parent.mkdir(parents=True, exist_ok=True); p.write_text(content, encoding="utf-8")
     return "/" + rel.replace("index.html","")
 
+def desl_txt(g):
+    """' (21 ativos; 1 desligado em 01/11/2026)' — 26/12/2026, decisão do dono de 25/12/2026 (folha paga + equipe ativa)."""
+    datas = sorted({x["desligadoEm"] for x in g["equipe"] if x.get("desligadoEm")})
+    n = sum(1 for x in g["equipe"] if x.get("desligadoEm"))
+    if not n:
+        return ""
+    return f" ({len(g['equipe']) - n} ativos; {n} desligado{'s' if n > 1 else ''} em {' e '.join(datas)})"
+
 def main():
     d = json.loads(SRC.read_text(encoding="utf-8"))
     urls = {"vereadores":[], "gabinetes":[], "servidores":[]}
@@ -70,7 +78,7 @@ def main():
                                   for x in [y for y in ordenados if y["nome"] != e["nome"]][:8])
             body = f"""<nav><a href="/">Início</a> › <a href="/servidores/">Servidores</a> › <a href="/vereador/{vs}/gabinete/">Gabinete de {esc(v['nome'])}</a></nav>
 <h1>{esc(e['nome'].title())}</h1><div class="card"><p>{esc(e['cargo'])} — Câmara Municipal de Campo Grande/MS, gabinete de <a href="/vereador/{vs}/">{esc(v['nome'])}</a>.</p>
-<p>Salário bruto em {REF}: <strong>{money(e['bruto'])}</strong>, folha oficial do Portal da Transparência da Câmara. Bruto é o valor antes dos descontos; o líquido não é publicado nesta página.</p>
+{f"<p><strong>Desligado em {esc(e['desligadoEm'])}</strong>, segundo a data de desligamento da folha republicada pela Câmara; o salário de {REF} foi pago.</p>" if e.get("desligadoEm") else ""}<p>Salário bruto em {REF}: <strong>{money(e['bruto'])}</strong>, folha oficial do Portal da Transparência da Câmara. Bruto é o valor antes dos descontos; o líquido não é publicado nesta página.</p>
 <p>É o {pos}º maior bruto entre os {len(nomeados)} servidores nomeados do gabinete, cuja folha bruta total é {money(g['gastoPessoalMensal'])} em {REF} ({g['numFuncionarios']} servidores).</p>
 <p><a href="/vereador/{vs}/gabinete/">Equipe completa do gabinete de {esc(v['nome'])}</a> · <a href="/vereador/{vs}/">{esc(v['nome'])}, vereador: gastos e notas</a> · <a href="/atividade-vereadores-campo-grande/">Atividade dos vereadores de Campo Grande</a> · <a href="/orgao/camara-campo-grande/">Câmara de Campo Grande no Cofre Aberto MS</a> · <a href="/servidores/">Todos os servidores nomeados</a></p></div>
 <div class="card"><h2>Outros servidores do mesmo gabinete</h2><p>{colegas}</p></div>"""
@@ -78,7 +86,8 @@ def main():
                 page(surl, f"{e['nome'].title()}, {e['cargo']} em Campo Grande (MS): salário bruto",
                      f"{e['nome'].title()}, {e['cargo']} da Câmara de Campo Grande: bruto de {money(e['bruto'])} em {REF}, folha oficial.", body, schema)))
             servidor_links.append((e["nome"].title(), surl, e["cargo"], v["nome"]))
-            rows += f'<tr><td><a href="{surl}">{esc(e["nome"].title())}</a></td><td>{esc(e["cargo"])}</td><td>{money(e["bruto"])}</td></tr>'
+            dsl = f'<br><small style="color:#F4C841">desligado em {esc(e["desligadoEm"])}</small>' if e.get("desligadoEm") else ""
+            rows += f'<tr><td><a href="{surl}">{esc(e["nome"].title())}</a>{dsl}</td><td>{esc(e["cargo"])}</td><td>{money(e["bruto"])}</td></tr>'
         # gabinete
         gurl = f"/vereador/{vs}/gabinete/"
         nota = "<p>Presidência: gabinete inclui estrutura da Mesa Diretora.</p>" if v["nome"]=="Papy" else ""
@@ -89,7 +98,7 @@ def main():
             crumbs([("Início","/"),("Vereadores","/vereadores/"),(v["nome"],f"/vereador/{vs}/"),("Gabinete",gurl)])]}
         body = f"""<nav><a href="/">Início</a> › <a href="/vereadores/">Vereadores</a> › <a href="/vereador/{vs}/">{esc(v['nome'])}</a></nav>
 <h1>Gabinete de {esc(v['nome'])}, vereador de Campo Grande (MS)</h1>
-<div class="card"><p>{g['numFuncionarios']} servidores, folha bruta de <strong>{money(g['gastoPessoalMensal'])}</strong> em {REF}.</p>{nota}{aviso}</div>
+<div class="card"><p>{g['numFuncionarios']} servidores pagos em {REF}{desl_txt(g)}, folha bruta de <strong>{money(g['gastoPessoalMensal'])}</strong> em {REF}.</p>{nota}{aviso}</div>
 <table><tr><th>Servidor</th><th>Cargo</th><th>Bruto {REF}</th></tr>{rows}</table>
 <div class="card"><p><a href="/vereador/{vs}/">{esc(v['nome'])}, vereador: verba, notas e emendas</a> · <a href="/atividade-vereadores-campo-grande/">Atividade e ranking dos vereadores</a> · <a href="/orgao/camara-campo-grande/">Câmara de Campo Grande</a> · <a href="/servidores/">Servidores de todos os gabinetes</a></p></div>"""
         urls["vereadores"].append(f"/vereador/{vs}/"); gabinete_links.append((v["nome"], gurl))

@@ -1028,17 +1028,28 @@ def bloco_equipe(p):
     # Nome do servidor do gabinete: autorizado pelo dono via WhatsApp em 19/12 16h58, só nesta página,
     # sem CPF nem matrícula. Sem nome na folha coletada, fica "não verificado" com o motivo.
     tem_nome = any(x.get("nome") for x in eq)
-    if nv and tem_nome:
+    composicao = (cm.get("gabinetesFonte") or {}).get("composicao")
+    if nv and composicao:  # 26/12/2026 (decisão do dono de 25/12/2026): nomes da folha 11/2026 com "local de trabalho"
+        aviso_nv = (f"<p class='aviso'><small><b>De onde vem a equipe:</b> {e(composicao)}. A folha republicada pela Câmara não informa mais "
+                    f"o gabinete (conferido em {e(data_br((cm.get('gabinetesFonte') or {}).get('conferidoEm') or ''))}); a composição atual fica "
+                    "não verificada até a fonte voltar a separar.</small></p>")
+    elif nv and tem_nome:
         cm_todos = [x for v in cm.get("vereadores") or [] for x in (v.get("gabinete") or {}).get("equipe") or []]
         aviso_nv = aviso_nv.replace("</small></p>", f" Nome restaurado só onde o casamento cargo/bruto/gabinete é único "
                                     f"({sum(1 for x in cm_todos if x.get('nome'))} de {len(cm_todos)}); o restante fica nome não verificado, "
                                     "sem gabinete inventado.</small></p>")
     cont = (p.get("gabinete") or {}).get("notaLotacao")
     aviso_cont = f"<p class='correcao'><b>{e(cont)}</b></p>" if cont else ""
-    lin = "".join((f"<tr><td>{e(x.get('nome') or 'não verificado')}</td>" if tem_nome else "<tr>")
+    desl = lambda x: (f"<br><small style='color:#c98500;font-weight:600'>desligado em {e(x['desligadoEm'])}</small>"
+                      if x.get("desligadoEm") else "")
+    lin = "".join((f"<tr><td>{e(x.get('nome') or 'não verificado')}{desl(x)}</td>" if tem_nome else "<tr>")
                   + f"<td>{e(x.get('cargo') or '—')}{vinc(x)}</td>"
                   + (f"<td class='num'>{brl(x['bruto'])}</td>" if tem_v else "") + "</tr>" for x in eq)
-    return (f"<h2>Equipe do gabinete ({len(eq)} servidores)</h2><p>Servidores lotados no gabinete de {e(p['nome'])} na folha de {e(ref)}, segundo o Portal da "
+    n_desl = sum(1 for x in eq if x.get("desligadoEm"))
+    datas = sorted({x["desligadoEm"] for x in eq if x.get("desligadoEm")})
+    cab = (f"{len(eq)} servidores pagos em {e(ref)}" + (f" ({len(eq) - n_desl} ativos; {n_desl} desligado{'s' if n_desl > 1 else ''} em "
+           f"{' e '.join(datas)})" if n_desl else "")) if composicao else f"{len(eq)} servidores"
+    return (f"<h2>Equipe do gabinete: {cab}</h2><p>Servidores lotados no gabinete de {e(p['nome'])} na folha de {e(ref)}, segundo o Portal da "
             f"Transparência da Câmara Municipal de Campo Grande (campo \"local de trabalho\"). Se o vereador é da Mesa Diretora, parte da equipe pode atender à Mesa.{nota}</p>{aviso_cont}{aviso_nv}"
             f"<details open><summary>{'Nome, cargo e salário de cada servidor' if tem_nome else 'Cargo e salário de cada servidor — nome não verificado: a folha coletada não traz nome ligado ao gabinete'}</summary><div class='tabela-wrap' style='margin-top:8px'><table><thead><tr>"
             + ("<th>Nome</th>" if tem_nome else "") + "<th>Cargo</th>"
