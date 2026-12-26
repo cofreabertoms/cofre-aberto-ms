@@ -28,6 +28,12 @@ if hub.exists():
     ok(len(custos) == 29, f"tabela dos 29 com {len(custos)} linhas")
     ok(custos == sorted(custos, reverse=True), "tabela dos 29 fora da ordem do maior custo para o menor (pedido do dono, 26/12/2026)")
     ok("data-o='nome'" in t, "tabela dos 29 sem a opção A–Z")
+    # 26/12/2026 (pedido do dono): a aba abre em cartões, do maior custo para o menor, com botão para a tabela; no celular, 1 por linha
+    ok("<div id='v-cartoes'>" in t and "<div id='v-tabela' style='display:none'>" in t, "aba Vereadores não abre em cartões por padrão")
+    ok("<button data-v='cartoes' class='on'>Cartões</button><button data-v='tabela'>Tabela</button>" in t, "botões Cartões (ativo) e Tabela ausentes")
+    cc = [float(x) for x in re.findall(r"<div class='cv' data-nome='[^']*' data-custo='([\d.]+)'>", t)]
+    ok(len(cc) == 29 and cc == sorted(cc, reverse=True), f"cartões: {len(cc)} ou fora da ordem do maior custo para o menor")
+    ok("@media(max-width:640px){.grade{grid-template-columns:1fr}}" in t, "cartões sem 1 por linha no celular")
     ok("Quanto ganha um vereador de Campo Grande?" in t and "FAQPage" in t, "hub sem a pergunta do salário (FAQ)")
     ok("http-equiv" not in t, "o hub não pode ser redirecionamento")
 ok((ROOT / "camara-municipal/campo-grande/atividade/index.html").exists(), "aba de atividade (/camara-municipal/campo-grande/atividade/) não existe")

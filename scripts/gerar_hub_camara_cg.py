@@ -2,7 +2,7 @@
 """Hub da Câmara Municipal de Campo Grande (/camara-municipal/campo-grande/) — aprovado pelo dono em 26/12/2026 (prévia
 por print, itens 5, 1 e 4 do pacote de 25/12/2026).
 
-Abas: Visão geral · Vereadores (tabela dos 29, do maior custo para o menor, com A–Z e cartões) · Equipes dos gabinetes ·
+Abas: Visão geral · Vereadores (cartões dos 29 por padrão desde 26/12/2026, do maior custo para o menor, com A–Z e tabela) · Equipes dos gabinetes ·
 Verba indenizatória (o conteúdo da antiga /vereadores-campo-grande.html) · Diárias · Emendas · Despesas e contratos ·
 Duodécimo · Atividade e produtividade (resumo; método e tabelas completas em /camara-municipal/campo-grande/atividade/).
 Campo que a base ainda não tem (emendas pagas, condenações ligadas ao cargo, honrarias, presença) fica "não verificado".
@@ -32,6 +32,7 @@ CSS = """<style>
 .aba{display:none}.aba.on{display:block}
 .nv{color:#9aa0a6;font-style:italic;font-size:.92em}
 .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;margin:14px 0}
+@media(max-width:640px){.grade{grid-template-columns:1fr}}
 .cv{border:1px solid var(--border);border-radius:14px;background:var(--surface);padding:14px 14px 10px}
 .cv .top{display:flex;gap:10px;align-items:center;margin-bottom:8px}
 .cv img{width:46px;height:46px;border-radius:50%;object-fit:cover;flex:0 0 46px}
@@ -69,6 +70,7 @@ JS = """<script>
   document.querySelectorAll('.alterna button[data-v]').forEach(function(x){x.classList.toggle('on',x===b)});
   document.getElementById('v-tabela').style.display=b.dataset.v==='tabela'?'':'none';
   document.getElementById('v-cartoes').style.display=b.dataset.v==='cartoes'?'':'none';});});
+ if(/^#(t29|v-tabela)$/.test(location.hash)){var bt=document.querySelector(".alterna button[data-v='tabela']");if(bt)bt.click();}
 })();
 </script>"""
 
@@ -191,15 +193,15 @@ def main():
                      f"<dt>Condenações ligadas ao cargo</dt><dd>{NV}</dd>"
                      f"<dt>Honrarias (só exibição)</dt><dd>{NV}</dd></dl>"
                      f"<div class='rod'><a href='{link_v(n)}'>Página completa →</a></div></div>")
-    c += ("<section class='aba' id='vereadores'><h2>Os 29 vereadores</h2><p>Do maior custo médio mensal para o menor; clique no título da coluna para "
-          "ordenar por outro critério. Custo médio mensal = subsídio + verba indenizatória média + folha do gabinete + diárias médias, como no ranking.</p>"
+    c += ("<section class='aba' id='vereadores'><h2>Os 29 vereadores</h2><p>Em cartões, do maior custo médio mensal para o menor; use A–Z para a ordem alfabética e Tabela para ver a "
+          "lista completa (na tabela, clique no título da coluna para ordenar por outro critério). Custo médio mensal = subsídio + verba indenizatória média + folha do gabinete + diárias médias, como no ranking.</p>"
           "<div class='alterna'><button data-o='custo' class='on'>Maior custo primeiro</button><button data-o='nome'>A–Z</button><span class='sep'></span>"
-          "<button data-v='tabela' class='on'>Tabela</button><button data-v='cartoes'>Cartões</button></div>"
-          "<div id='v-tabela'><div class='tabela-wrap'><table class='ord' id='t29'><thead><tr><th>Vereador</th><th class='num'>Custo médio mensal</th>"
+          "<button data-v='cartoes' class='on'>Cartões</button><button data-v='tabela'>Tabela</button></div>"
+          "<div id='v-tabela' style='display:none'><div class='tabela-wrap'><table class='ord' id='t29'><thead><tr><th>Vereador</th><th class='num'>Custo médio mensal</th>"
           "<th class='num'>Equipe paga (ativos)</th><th class='num'>Verba jan–set/2026</th><th class='num'>Diárias 2025–26</th><th class='num'>Emendas 2026 indicadas</th>"
           "<th class='num'>Leis</th><th class='num'>Projetos</th><th class='num'>Pontos</th><th class='num'>R$ por ponto</th></tr></thead><tbody>"
           + "".join(lin29) + "</tbody></table></div></div>"
-          f"<div id='v-cartoes' style='display:none'><div class='grade' id='g29'>{''.join(cards)}</div></div>"
+          f"<div id='v-cartoes'><div class='grade' id='g29'>{''.join(cards)}</div></div>"
           "<p class='aviso'>Emendas pagas, presença e votos, condenações ligadas ao cargo (só improbidade no CNJ, contas irregulares no TCE-MS e "
           "inelegibilidade no TSE) e honrarias ficam não verificados até a base existir. Honraria é só exibição: não conta ponto no ranking.</p></section>")
 
