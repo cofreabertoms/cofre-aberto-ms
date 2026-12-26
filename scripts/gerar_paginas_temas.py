@@ -519,7 +519,7 @@ def tema_teto_stf():
     teto, ano = ss["teto"], ss.get("ano", ANO)
     r = (f"Em {ano}, o salário (subsídio) de ministro do STF é de {brl(teto)} brutos por mês (fonte: Lei nº 14.520/2023, em vigor desde "
          f"fevereiro de 2025; dados de {quando()}). Esse é também o teto constitucional: nenhum servidor público deveria ganhar mais que isso.")
-    corpo = f"<div class='resposta'>{e(r)}</div>"
+    corpo = f"<div class='resposta'>{e(r)}</div>" + nota_ss_393()
     corpo += kpis([(brl(teto), f"subsídio de ministro do STF em {ano}"), (brl(teto * 13), "por ano, com o 13º"),
                    (milhar(ss.get("liquidoAcimaTeto") or 0), "pessoas em MS com líquido acima do teto")])
     corpo += (f"<p>O valor vale para os 11 ministros do Supremo Tribunal Federal e é a referência do teto previsto no art. 37, XI, da "
@@ -557,6 +557,19 @@ def quando():
 
 
 NOTA_MATRICULA_SS = 'Correção em 23/12/2026, válida até 23/03/2027: os dados públicos da aba Supersalários traziam a matrícula funcional de 440 servidores; a matrícula foi retirada (decisão do dono em 23/12/2026). O nome, o cargo, o órgão e os valores continuam, como nos portais oficiais. A conferência com a fonte segue sendo feita pela matrícula, fora do site.'
+# nota de correção datada, 90 dias (26/12/2026 a 26/03/2027): erro nosso — a proteção da publicação manteve a base de
+# supersalários de 25/12 (coleta de 26/12 reprovada na integridade), mas as páginas de tema já tinham sido geradas com a coleta reprovada
+NOTA_SS_393 = ("Correção em 26/12/2026: por algumas horas em 26/12/2026, esta página mostrou 393 pessoas com líquido acima do teto. "
+               "Esse número vinha da coleta de supersalários de 26/12/2026, que não passou no teste de integridade (trouxe 1.383 registros, "
+               "contra 92.919 da coleta anterior); a base publicada continuou com os dados de 25/12/2026, com 428 pessoas. "
+               "A página voltou a usar o número da base publicada.")
+
+
+def nota_ss_393():
+    if _hoje_cg().isoformat() > "2027-03-26":
+        return ""
+    return ("<p class='correcao' style='font-size:.82rem;color:var(--ink-soft,#9aa0a6);border-left:3px solid var(--border,#3a3f47);"
+            f"padding:4px 10px;margin:8px 0 14px'>{e(NOTA_SS_393)}</p>")
 
 
 def tema_supersalarios():
@@ -566,7 +579,7 @@ def tema_supersalarios():
     rk = sorted(ss.get("ranking") or [], key=lambda p: -(p.get("liquido") or 0))[:25]
     r0 = (f"Em MS, {milhar(ss.get('liquidoAcimaTeto') or 0)} pessoas receberam salário líquido acima do teto de {brl(ss['teto'])} no último mês "
           f"publicado por cada órgão (fonte: contracheques dos órgãos e DadosJusBr; dados de {quando()}).")
-    corpo = f"<div class='resposta'>{e(r0)}</div>"
+    corpo = f"<div class='resposta'>{e(r0)}</div>" + nota_ss_393()
     if _hoje_cg().isoformat() <= "2027-03-23":  # nota de correção datada, 90 dias (decisão do dono em 23/12/2026)
         corpo += f"<p class='aviso'><strong>{e(NOTA_MATRICULA_SS)}</strong></p>"
     corpo += kpis([(brl(ss["teto"]), "teto constitucional (subsídio do STF)"), (milhar(ss.get("liquidoAcimaTeto") or 0), "pessoas com líquido acima do teto"),
@@ -2123,7 +2136,8 @@ def perguntas():
              f"(fonte: contracheques dos órgãos e DadosJusBr; dados de {quando()}). Supersalário é quando um servidor público recebe acima do teto "
              f"constitucional (o subsídio de ministro do STF); quase sempre isso acontece por verbas indenizatórias e outros \"penduricalhos\", "
              f"que não entram no limite.")
-        corpo = f"<div class='resposta'>{e(r)}</div><p><a href='/supersalarios-ms/'>Veja quem recebe acima do teto em MS →</a></p>"
+        corpo = (f"<div class='resposta'>{e(r)}</div>" + nota_ss_393()
+                 + "<p><a href='/supersalarios-ms/'>Veja quem recebe acima do teto em MS →</a></p>")
         out.append(("o-que-e-supersalario-e-teto-constitucional", "O que é supersalário e qual é o teto do funcionalismo?", r, corpo, "supersalarios",
                     f"O que é supersalário: receber acima do teto constitucional de {brl(ss['teto'])} em {ANO}. Em MS, "
                     f"{milhar(ss.get('liquidoAcimaTeto') or 0)} pessoas tiveram líquido acima do teto no último mês. Fonte: folhas e DadosJusBr.",
