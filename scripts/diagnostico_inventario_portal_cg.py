@@ -169,6 +169,103 @@ def navegador():
     return apps
 
 
+JS_CAMPOS = r"""() => {
+  const rot = Array.from(document.querySelectorAll('[class*=Label],[class*=label],th,dt,legend,.scFormBlock,.scFormBlockFont,[class*=Title]'))
+     .map(e => (e.innerText||'').trim().replace(/\s+/g,' ')).filter(t => t && t.length < 80);
+  const ids = Array.from(document.querySelectorAll('[id^=id_sc_field_],[id^=id_read_on_],[id^=id_ajax_label_],[name]'))
+     .map(e => (e.id || e.getAttribute('name') || '').replace(/_\d+$/,'')).filter(Boolean);
+  const links = Array.from(document.querySelectorAll('a[href]')).map(a => a.getAttribute('href'))
+     .filter(h => /\.(pdf|docx?|xlsx?|zip|jpe?g|png)(\?|$)|download|anexo|arquivo/i.test(h)).length;
+  const botoes = Array.from(document.querySelectorAll('[id^=sc_b_],[id^=sc_],button,input[type=button]'))
+     .map(e => (e.getAttribute('title')||e.value||e.innerText||e.id||'').trim().slice(0,40)).filter(Boolean);
+  return {rotulos: [...new Set(rot)], ids: [...new Set(ids)], anexos: links, botoes: [...new Set(botoes)].slice(0,40)};
+}"""
+JS_LINHA = r"""() => {
+  const tr = Array.from(document.querySelectorAll('tr')).find(r => r.querySelector('[id^=id_sc_field_]'));
+  if (!tr) return null;
+  const acoes = [tr.getAttribute('onclick')||'', ...Array.from(tr.querySelectorAll('[onclick],a[href]')).map(e => e.getAttribute('onclick')||e.getAttribute('href')||'')].filter(Boolean);
+  return acoes.map(a => a.slice(0,200));
+}"""
+
+
+def seguros(rotulos):
+    """Só rótulo de tela: tira o que parece nome de pessoa (3+ palavras em maiúsculas) ou número (5+ dígitos)."""
+    return [r for r in rotulos if not re.search(r"\d{5,}|\d{3}\.\d{3}", r) and not re.fullmatch(r"(?:[A-ZÀ-Ú]{2,}\s+){2,}[A-ZÀ-Ú]{2,}", r.strip())]
+
+
+def detalhes():
+    from playwright.sync_api import sync_playwright
+    cartoes = [("Despesas", "grid_despesa_v2"), ("Diárias", "grid_diarias"), ("Transferências", "grid_repasse_duodecimo"),
+               ("Cronologia de Pagamentos", "cronologia")]
+    with sync_playwright() as p:
+        b = p.chromium.launch()
+        ctx = b.new_context()
+        for rotulo, app in cartoes:
+            pg = ctx.new_page()
+            vistos = []
+            pg.on("request", lambda r, v=vistos: v.append(f"{r.method} {urlparse(r.url).path}" + (f" [{','.join(sorted(dict(parse_qsl(r.post_data or '')).keys()))[:160]}]" if r.method == "POST" and r.post_data and "=" in r.post_data else "")) if urlparse(r.url).hostname == "45.225.6.90" and not urlparse(r.url).path.startswith("/_lib/") else None)
+            print(f"\n######## cartão '{rotulo}'", flush=True)
+            try:
+                pg.goto(P.BASE + "/index/", wait_until="networkidle", timeout=120000)
+                time.sleep(7)
+                home = next(f for f in pg.frames if "homepage_blank" in f.url)
+                home.get_by_text(rotulo, exact=True).first.click(timeout=20000)
+                time.sleep(12)
+            except Exception as e:
+                print(f"   não abriu o cartão: {type(e).__name__}: {str(e)[:120]}", flush=True)
+                pg.close()
+                continue
+            alvo = next((f for f in pg.frames if app.split("_")[0] in f.url or app in f.url), None) or \
+                next((f for f in reversed(pg.frames) if f.url not in ("about:blank",) and "homepage_blank" not in f.url and "/index/" not in f.url), None)
+            if not alvo:
+                print(f"   nenhum quadro da tela abriu; quadros: {[urlparse(f.url).path for f in pg.frames]}", flush=True)
+                pg.close()
+                continue
+            if BLOQ.search(alvo.content()):
+                print(f"BLOQUEIO|navegador {alvo.url}", flush=True)
+                b.close()
+                sys.exit(0)
+            c = alvo.evaluate(JS_CAMPOS)
+            print(f"   quadro: {urlparse(alvo.url).path} · rótulos: {seguros(c['rotulos'])[:80]}", flush=True)
+            print(f"   ids/nomes de campo: {c['ids'][:120]}", flush=True)
+            print(f"   botões: {seguros(c['botoes'])} · links de arquivo: {c['anexos']}", flush=True)
+            acoes = alvo.evaluate(JS_LINHA)
+            print(f"   ações da 1ª linha: {[mascara(a) for a in (acoes or [])][:10]}", flush=True)
+            antes = len(vistos)
+            aberto = None
+            for tentativa in ("clique", "duplo", "link"):
+                try:
+                    tr = alvo.locator("tr:has([id^=id_sc_field_])").first
+                    if tentativa == "clique":
+                        tr.click(timeout=10000)
+                    elif tentativa == "duplo":
+                        tr.dblclick(timeout=10000)
+                    else:
+                        tr.locator("a").first.click(timeout=10000)
+                    time.sleep(9)
+                except Exception as e:
+                    print(f"   {tentativa} na 1ª linha: {type(e).__name__}", flush=True)
+                    continue
+                novos = [v for v in vistos[antes:] if re.search(r"form_|detalh|vw_", v)]
+                quadros = [f for f in pg.frames if re.search(r"form_|detalh|vw_", f.url)] + [x for x in ctx.pages if x is not pg and re.search(r"form_|detalh", x.url)]
+                if novos or quadros:
+                    print(f"   {tentativa} na 1ª linha abriu: {sorted(set(novos))[:8]}", flush=True)
+                    aberto = quadros[0] if quadros else None
+                    break
+            if aberto is not None:
+                fr = aberto if hasattr(aberto, "evaluate") else aberto.main_frame
+                d = fr.evaluate(JS_CAMPOS)
+                print(f"   DETALHE {urlparse(fr.url).path} · rótulos: {seguros(d['rotulos'])[:120]}", flush=True)
+                print(f"   DETALHE ids/nomes de campo: {d['ids'][:150]}", flush=True)
+                print(f"   DETALHE botões: {seguros(d['botoes'])} · links de arquivo (anexos): {d['anexos']}", flush=True)
+            else:
+                print("   detalhe: nenhuma tela de detalhe abriu com clique, duplo clique ou link na 1ª linha", flush=True)
+            print(f"   pedidos da tela: {sorted(set(vistos))[:40]}", flush=True)
+            pg.close()
+            time.sleep(7)
+        b.close()
+
+
 def grade(app, anos_seletor):
     caminho = f"/{app}/"
     print(f"\n######## {caminho}", flush=True)
@@ -193,6 +290,9 @@ def grade(app, anos_seletor):
     print(f"   outras telas citadas pela grade (detalhe/ligadas): {outras}", flush=True)
     onc = sorted({mascara(o)[:160] for o in re.findall(r"onclick=[\"']([^\"']{1,300})", h2)})
     print(f"   ações onclick distintas ({len(onc)}): " + " || ".join(onc[:60]), flush=True)
+    fs = re.search(r"<select[^>]*name=[\"']nmgp_fast_search[\"'][^>]*>(.*?)</select>", h2, re.S | re.I)
+    if fs:
+        print(f"   campos pesquisáveis (busca rápida): {[(v, texto(r, 50)) for v, r in re.findall(r'<option[^>]*value=[\"\']([^\"\']*)[\"\'][^>]*>(.*?)</option>', fs.group(1), re.S | re.I)]}", flush=True)
     filtros = sorted({f"{n} ({len(re.findall(r'<option', r, re.I))} opções)" for n, r in re.findall(r"<select[^>]*name=[\"']([^\"']+)[\"'][^>]*>(.*?)</select>", h2, re.S | re.I)})
     print(f"   filtros (select, sem as opções): {filtros[:20]}", flush=True)
     anos = sorted(set(anos_seletor) | set(int(a) for a in re.findall(r"<option[^>]*value=[\"']?((?:19|20)\d{2})[\"' >]", h2))) or list(range(2026, 2009, -1))
@@ -227,6 +327,10 @@ def main():
     if "navegador" in a.etapas:
         apps |= navegador()
     grades = sorted({x for x in apps if x.startswith("grid_")} | {"grid_despesa_v2", "grid_diarias", "grid_repasse_duodecimo"})
+    if "cronologia" in a.etapas:
+        grades = ["cronologia_pagamento"]
+    if "detalhes" in a.etapas:
+        detalhes()
     tematicas = sorted(x for x in apps if TEMA.search(x))
     print(f"\n== telas encontradas no total: {sorted(apps)}", flush=True)
     print(f"== telas com tema de interesse (folha, contratos, licitações, verba…): {tematicas}", flush=True)
