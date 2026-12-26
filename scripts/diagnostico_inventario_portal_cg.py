@@ -323,6 +323,74 @@ def cronologia2():
             print(f"   filtro tipo {v}: {type(e).__name__}", flush=True)
 
 
+def campos_form(h):
+    h = (h or "").replace("\\/", "/")
+    rot = [texto(x, 70) for x in re.findall(r"<(?:td|span|label|div)[^>]*class=[\"'][^\"']*(?:Label|label|Title|Block)[^\"']*[\"'][^>]*>(.*?)</(?:td|span|label|div)>", h, re.S)]
+    ids = sorted({re.sub(r"_\d+$", "", x) for x in re.findall(r"id=[\"'](?:id_sc_field_|id_read_on_|id_ajax_label_)([a-z0-9_]+)[\"']", h)})
+    nomes = sorted({x for x in re.findall(r"name=[\"']([a-z][a-z0-9_]{2,40})[\"']", h) if not x.startswith(("nmgp_", "nm_", "sc_", "script_case"))})
+    anexos = len(re.findall(r"href=[\"'][^\"']+\.(?:pdf|docx?|xlsx?|zip|jpe?g|png)", h, re.I))
+    sub = sorted(set(APP.findall(h)))
+    return [r for r in seguros(rot) if r][:120], ids, nomes, anexos, sub
+
+
+def detalhe(app, det):
+    s = P.Sessao()
+    h = s.abrir(f"/{app}/", 2026)
+    init = re.search(r"script_case_init[\"']?\s*[:=,]\s*[\"']?(\d+)", h)
+    init = init.group(1) if init else "1"
+    hh = html.unescape(h.replace("\\/", "/"))
+    m = re.search(r"actionBar_linkSubmit\d*\(\s*'([^']*)'\s*,\s*'([^']*)'\s*,\s*'([^']*)'\s*,\s*'([^']*)'", hh)
+    if not m:
+        print(f"\n== {det}: chamada do detalhe não encontrada na grade", flush=True)
+        return
+    parms = m.group(4)
+    chaves = [x.split("?#?")[0] for x in parms.split("?@?") if x]
+    print(f"\n== {det}: o botão da linha envia os campos-chave {chaves} (valores não impressos)", flush=True)
+    for nome, dados in (("modal", {"nmgp_parms": parms, "nmgp_outra_jan": "true", "nmgp_url_saida": "modal", "script_case_init": init}),
+                        ("simples", {"nmgp_parms": parms, "script_case_init": init})):
+        try:
+            hd = s.req("POST", f"/{det}/", data=dados)
+        except Exception as e:
+            print(f"   {nome}: {type(e).__name__}: {str(e)[:100]}", flush=True)
+            continue
+        rot, ids, nomes, anexos, sub = campos_form(hd)
+        print(f"   {nome}: {len(hd)} bytes · rótulos: {rot}", flush=True)
+        print(f"   {nome}: campos (ids): {ids}", flush=True)
+        print(f"   {nome}: campos (nomes de formulário): {nomes[:80]}", flush=True)
+        print(f"   {nome}: links de arquivo (anexos): {anexos} · telas ligadas no detalhe: {[x for x in sub if x != det][:30]}", flush=True)
+        if ids or rot:
+            break
+
+
+def cronologia3():
+    s = P.Sessao()
+    h = s.abrir("/cronologia_pagamento/", 2026)
+    hh = h.replace("\\/", "/")
+    acao = re.findall(r"<form[^>]*action=[\"']([^\"']*)[\"']", hh, re.I)
+    ocultos = dict(re.findall(r"<input[^>]*type=[\"']hidden[\"'][^>]*name=[\"']([^\"']+)[\"'][^>]*value=[\"']([^\"']*)[\"']", hh, re.I))
+    ocultos.update(dict((n, v) for v, n in re.findall(r"<input[^>]*type=[\"']hidden[\"'][^>]*value=[\"']([^\"']*)[\"'][^>]*name=[\"']([^\"']+)[\"']", hh, re.I)))
+    campos = sorted(set(re.findall(r"<(?:input|select|textarea)[^>]*name=[\"']([^\"']+)[\"']", hh, re.I)))
+    print(f"\n== /cronologia_pagamento/ · formulário: ação={acao} · campos={campos} · ocultos={sorted(ocultos)}", flush=True)
+    for x in trechos(hh, "function nm_submit_form", 1, 500) + trechos(hh, "nmgp_opcao", 2, 200):
+        print(f"   código: … {x} …", flush=True)
+    for v in ("", "1##@@FORNECIMENTO DE BENS", "3##@@PRESTAÇÃO DE SERVIÇOS"):
+        dados = dict(ocultos)
+        dados.update({"codtipocontrato": v, "nmgp_opcao": "busca", "script_case_init": ocultos.get("script_case_init", "1")})
+        for k in campos:
+            dados.setdefault(k, "")
+        try:
+            hb = s.req("POST", "/cronologia_pagamento/" + (acao[0].lstrip("./") if acao and not acao[0].startswith("http") else ""), data=dados)
+        except Exception as e:
+            print(f"   tipo '{v[:30]}': {type(e).__name__}", flush=True)
+            continue
+        hb2 = hb.replace("\\/", "/")
+        cs = sorted({c for c in re.findall(r"id_sc_field_([a-z0-9_]+?)_\d+", hb2)})
+        rot = [(c, texto(r, 50)) for c, r in re.findall(r"id=[\"']hidden_field_label_([a-z0-9_]+)[\"'][^>]*>(.*?)</t[dh]>", hb2, re.S | re.I)]
+        ls = P.linhas(hb)
+        datas = sorted(d for r in ls for k, val in r.items() if "dat" in k or "venc" in k or "pag" in k for d in [P.data_iso(val)] if d)
+        print(f"   tipo '{v[:30] or 'todos'}': {len(hb)} bytes · registros={P.total_registros(hb)} · campos={cs} · rótulos={rot} · datas 1ª pág: {datas[:1] + datas[-1:]}", flush=True)
+
+
 def grade(app, anos_seletor):
     caminho = f"/{app}/"
     print(f"\n######## {caminho}", flush=True)
@@ -392,6 +460,12 @@ def main():
         codigo()
     if "cronologia2" in a.etapas:
         cronologia2()
+    if "detalhe2" in a.etapas:
+        for app, det in (("grid_despesa_v2", "form_despesa_detalhada"), ("grid_diarias", "form_diaria_detalhada"),
+                         ("grid_repasse_duodecimo", "form_camara_vw_repasse_duodecimo")):
+            detalhe(app, det)
+    if "cronologia3" in a.etapas:
+        cronologia3()
     tematicas = sorted(x for x in apps if TEMA.search(x))
     print(f"\n== telas encontradas no total: {sorted(apps)}", flush=True)
     print(f"== telas com tema de interesse (folha, contratos, licitações, verba…): {tematicas}", flush=True)
