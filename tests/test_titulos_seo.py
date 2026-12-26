@@ -49,7 +49,7 @@ n = f"{ss.get('liquidoAcimaTeto') or 0:,}".replace(",", ".")
 confere("/perguntas/o-que-e-supersalario-e-teto-constitucional/", n, "pessoas acima do teto")
 
 # dados estruturados (04/12/2026): FAQPage com dateModified e BreadcrumbList nas páginas de pergunta, do STF e dos vereadores de CG
-for f in [ROOT / "salario-ministros-stf/index.html", ROOT / "vereadores-campo-grande.html"] + sorted((ROOT / "perguntas").glob("*/index.html")):
+for f in [ROOT / "salario-ministros-stf/index.html", ROOT / "camara-municipal/campo-grande/index.html"] + sorted((ROOT / "perguntas").glob("*/index.html")):
     t = f.read_text(encoding="utf-8")
     if 'http-equiv="refresh"' in t:
         continue

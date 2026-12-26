@@ -18,7 +18,7 @@ check(not re.search(r"\b\d{3}\.?\d{3}\.?\d{3}-?\d{2}\b", txt), "sem CPF na camad
 check(all((v.get("tse") or {}).get("prefeito") for v in cb.values()), "prefeito eleito (TSE) em todos os municípios")
 check(sum(1 for v in cb.values() if (v.get("tse") or {}).get("vagas")) >= 78, "vereadores eleitos (TSE) em todas as câmaras")
 check(sum(1 for v in cb.values() if (v.get("siconfi") or {}).get("ano2025")) >= 75, "despesa de 2025 (SICONFI) na maioria dos municípios")
-cams = [d for d in (ROOT / "camara-municipal").iterdir() if d.is_dir()]
+cams = [d for d in (ROOT / "camara-municipal").iterdir() if d.is_dir() and d.name != "campo-grande"]  # 26/12/2026: hub da Câmara de CG, não câmara do interior
 sem = [d.name for d in cams if "Dados básicos (fontes nacionais)" not in (d / "index.html").read_text(encoding="utf-8")]
 check(not sem, f"toda página de câmara tem a camada básica; sem: {sem[:3]}")
 idx = (ROOT / "camara-municipal" / "index.html").read_text(encoding="utf-8")

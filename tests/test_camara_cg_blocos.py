@@ -33,7 +33,9 @@ for x in com_bens:
 maicon = next(v for v in cam["vereadores"] if v["nome"] == "Maicon Nogueira")
 fonte_coletor = (ROOT / "scripts/coletar_verba_camara_cg.py").read_text(encoding="utf-8").upper()
 eq_html = g.bloco_equipe({"grupo": "vereador", "nome": "Maicon Nogueira", "gabinete": maicon["gabinete"]})
-ok("<th>Nome</th>" in eq_html and "não verificado" in eq_html, "equipe da página sem nome/não verificado")
+# 26/12/2026 (aprovado pelo dono em 26/12/2026): os 688 com nome (folha 11/2026 com local de trabalho); a composição atual segue
+# "não verificada" (a folha republicada não informa o gabinete) e o aviso continua visível
+ok("<th>Nome</th>" in eq_html and "composição atual fica não verificada" in eq_html, "equipe da página sem nome ou sem o aviso de composição não verificada")
 # Decisão do dono em 23/12/2026: 2 servidores saem do gabinete do Maicon e ficam "Câmara — lotação a confirmar".
 lac = cam.get("lotacaoAConfirmar") or {}
 ok("2 servidores foram retirados por decisão do Cofre Aberto MS" in eq_html and maicon["gabinete"]["numFuncionarios"] == 15
@@ -56,8 +58,8 @@ ok("<th>Nome</th><th>Cargo</th>" in painel and "x.nome || \"não verificado\"" i
    "painel sem nome/não verificado na equipe")
 leve = json.loads((ROOT / "dados/painel/camara_municipal.json").read_text(encoding="utf-8"))
 eq_leve = [x for v in leve["vereadores"] for x in v["gabinete"]["equipe"]]
-ok(len(eq_leve) == 688 and sum(bool(x.get("nome")) for x in eq_leve) == 524,
-   "cópia leve do painel sem os 524 nomes restaurados")
+ok(len(eq_leve) == 688 and sum(bool(x.get("nome")) for x in eq_leve) == 688 and sum(bool(x.get("desligadoEm")) for x in eq_leve) == 8,
+   "cópia leve do painel sem os 688 nomes e os 8 desligados (26/12/2026)")
 # Estrutura da Câmara CG (19/12/2026): 71 identificáveis nome a nome, 120 mistos só por cargo.
 est = cam.get("estruturaCamara") or {}
 # 21/12/2026: no lugar do número fixo 71 (folha 11/2026), cada identificável tem de estar num cargo que não

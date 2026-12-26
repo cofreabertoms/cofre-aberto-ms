@@ -83,7 +83,7 @@ DERIVADOS = [["scripts/gerar_analises.py"], ["scripts/gerar_dados_abertos.py"], 
              ["scripts/gerar_paginas_cache.py"], ["scripts/gerar_paginas_municipios.py"], ["scripts/gerar_paginas_camaras.py"],
              ["scripts/gerar_paginas_prefeituras.py"], ["scripts/gerar_paginas_agentes.py"], ["scripts/gerar_paginas_agencias.py"],
              ["scripts/gerar_pagina_emendas_vereadores.py"], ["scripts/gerar_pagina_diogrande.py"], ["scripts/gerar_pagina_diario.py"],
-             ["scripts/gerar_pagina_emendas_interior.py"], ["scripts/gerar_paginas_temas.py"], ["scripts/gerar_boletim.py"],
+             ["scripts/gerar_pagina_emendas_interior.py"], ["scripts/gerar_paginas_temas.py"], ["scripts/gerar_hub_camara_cg.py"], ["scripts/gerar_boletim.py"],
              ["scripts/gerar_painel_leve.py"], ["scripts/atualizar_paginas.py"], ["scripts/mapa_site.py"],
              ["scripts/gerar_seo_gabinete_servidor_cg.py"], ["scripts/aplicar_seo_schema.py"], ["scripts/mascarar_cpf.py", "--paginas"]]
 

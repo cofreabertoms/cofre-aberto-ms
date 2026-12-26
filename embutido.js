@@ -69,6 +69,9 @@ function menuSite() {
     [/^\/emendas-parlamentares/, "emendas"], [/^\/contador-da-arrecadacao|^\/impostometro/, "arrecadacao"], [/^\/cartao-corporativo-presidente/, "presidencia"],
     [/^\/salario-ministros-stf/, "stf"], [/^\/confiabilidade\//, "confiabilidade"], [/^\/presenca-votacoes/, "votacoes"], [/metodologia\.html/, "pg-metodologia"]];
   var aba = (ABA.find(function (x) { return x[0].test(p); }) || [])[1];
+  // 26/12/2026: vereador, servidor e o hub da Câmara de CG marcam o item "Câmara CG" (/camara-municipal/campo-grande/)
+  var CASA = [[/^\/vereador\/|^\/servidor\/|^\/servidores\/|vereadores-campo-grande/, "/camara-municipal/campo-grande/"]];
+  var casa = (CASA.find(function (x) { return x[0].test(p); }) || [])[1];
   // Menu idêntico ao do painel (15/12/2026): Home, Apoie (coração, caixa
   // dourada), Panorama, título "Mato Grosso do Sul", grupos coloridos e ícone
   // ao lado de cada item; ativo com ícone dourado e barra lateral da cor do
@@ -99,15 +102,17 @@ function menuSite() {
     // a aba do painel correspondente. Nunca dois.
     var pNorm = p.replace(/index\.html$/, "");
     var todos = topo.concat([].concat.apply([], gruposDados.map(function (g) { return g.itens; })));
-    var exato = -1, porAba = -1, porPrefixo = -1, melhorPrefixo = -1;
+    var exato = -1, porAba = -1, porPrefixo = -1, melhorPrefixo = -1, porCasa = -1;
+    var temAba = function (h) { var k = h.indexOf("#aba=" + aba); return k > -1 && /^(&|$)/.test(h.slice(k + 5 + aba.length)); };
     todos.forEach(function (it, i) {
       var h = it[1];
       if (h === pNorm || h === pNorm + "/") exato = i;
-      else if (aba && h.indexOf("#aba=" + aba) > -1) { if (porAba < 0) porAba = i; }
+      else if (casa && h === casa) porCasa = i;
+      else if (aba && temAba(h)) { if (porAba < 0) porAba = i; }
       else if (h.charAt(0) === "/" && h.length > 1 && h.charAt(h.length - 1) === "/" &&
           pNorm.indexOf(h) === 0 && h.length > melhorPrefixo) { melhorPrefixo = h.length; porPrefixo = i; }
     });
-    var escolhido = exato >= 0 ? exato : (porPrefixo >= 0 ? porPrefixo : porAba);
+    var escolhido = exato >= 0 ? exato : (porCasa >= 0 ? porCasa : (porPrefixo >= 0 ? porPrefixo : porAba));
     var indice = 0;
     var itemHtml = function (it, cor) {
       var atual = indice++ === escolhido;

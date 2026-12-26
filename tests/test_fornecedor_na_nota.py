@@ -37,7 +37,9 @@ assert not any(re.search(r"\d{3}\.\d{3}\.\d{3}-\d{2}", b) for b in blocos)
 # em sequência, sem afirmar parentesco; resto confere ou não verificado.
 assert sum("Sobrenome × vereador/gabinete" in b for b in blocos) == 2384
 sinais_sob = [b for b in blocos if "não afirma parentesco" in b]
-assert len(sinais_sob) == 30, len(sinais_sob)  # 23 sócios + 7 proprietário EI/MEI
+# 26/12/2026: com os 688 nomes dos gabinetes (folha 11/2026 com local de trabalho, aprovado pelo dono em 26/12/2026) a mesma
+# regra achou 4 pares vereador × fornecedor a mais (10 em vez de 6), em 78 notas (antes 30: 23 sócios + 7 proprietário EI/MEI)
+assert len(sinais_sob) == 78, len(sinais_sob)
 assert all("sinal de atenção" in b and "Explicação inocente" in b for b in sinais_sob)
 
 guanandy = [b for (v, n), b in zip(notas, blocos)

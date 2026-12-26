@@ -721,7 +721,7 @@ def main():
     status = {**status_provisorio(), **status}
     paginas = []
     for nome in sorted(muns, key=lambda n: chave(n)):
-        if nome == "Campo Grande":  # a Câmara de CG tem páginas próprias (/vereador/ e vereadores-campo-grande.html)
+        if nome == "Campo Grande":  # a Câmara de CG tem o hub /camara-municipal/campo-grande/ e as páginas /vereador/
             continue
         sl = slug(nome)
         d = carregar(f"camaras/{sl}.json") if (DADOS / "camaras" / f"{sl}.json").exists() else None
@@ -733,7 +733,8 @@ def main():
         validos.add(arq.parent)
         mudou += escreve_se_mudou(arq, p["html"]) or 0
     for d in PASTA.iterdir():
-        if d.is_dir() and d not in validos:
+        # 26/12/2026: camara-municipal/campo-grande/ é o hub da Câmara de CG (scripts/gerar_hub_camara_cg.py), não câmara do interior
+        if d.is_dir() and d not in validos and d.name != "campo-grande":
             for f in d.iterdir():
                 f.unlink()
             d.rmdir()
@@ -759,7 +760,7 @@ def main():
                     "/camara-municipal/", None, {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Câmaras municipais de MS", "url": SITE + "/camara-municipal/"},
                     tipo="website").replace("</style>", CSS_EXTRA + CSS + "</style>", 1) + f"""<p class="breadcrumb"><a href="/">Início</a> / Câmaras de MS · <a href="/vereadores/">Ver todos os vereadores de MS</a></p>
 <article><h1>Câmaras municipais de MS</h1><p class="cargo" style="margin-bottom:12px">{n_bas} câmaras com dados básicos (TSE, SICONFI e PNCP); {len(com)} com dados detalhados (portal da câmara).
-A Câmara de Campo Grande tem <a href="/vereadores-campo-grande.html">página própria</a>. Clique no nome para ver vereadores, diárias e gastos.</p>
+A Câmara de Campo Grande tem <a href="/camara-municipal/campo-grande/">página própria</a>. Clique no nome para ver vereadores, diárias e gastos.</p>
 <input class="busca" id="busca-cam" type="search" placeholder="buscar cidade…" oninput="var q=this.value.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z]/g,'');document.querySelectorAll('.grupo-cam tbody tr').forEach(function(t){{t.style.display=t.dataset.n.indexOf(q)>-1?'':'none'}})">
 <section class="grupo-cam" id="com-dados"><h2>Dados detalhados ({len(G['com'])})</h2>
 <p>Portal da câmara coletado (vereadores, folha, diárias e despesas, quando publicados), mais os dados básicos das fontes nacionais.

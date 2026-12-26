@@ -19,7 +19,7 @@ const BASE = (process.argv[2] || "http://localhost:8000/").replace(/\/?$/, "/");
 const BAD = /\bNaN\b|\bundefined\b|\[object Object\]|\bInfinity\b/g;
 const TODOS = ["deputados", "senadores", "camara", "deputados-estaduais"];      // clica em todos os itens
 const AMOSTRA = ["prefeitura", "judiciario", "conexoes", "emendas", "supersalarios"]; // clica em alguns
-const PAGINAS = ["", "press.html", "metodologia.html", "vereadores-campo-grande.html", "deputados-estaduais-ms.html", "senadores-ms.html",
+const PAGINAS = ["", "press.html", "metodologia.html", "camara-municipal/campo-grande/", "deputados-estaduais-ms.html", "senadores-ms.html",
   "vereador/", "deputado-estadual/", "deputado-federal/", "senador/",
   "vereador/papy/", "deputado-estadual/zeca-do-pt/", "deputado-federal/geraldo-resende/", "senador/tereza-cristina/",
   "empresa/", "empresa/34028316/", "empresa/29376294/", "boletim/", "orgao/", "orgao/tjms/", "municipio/", "municipio/dourados/", "municipio/campo-grande/", "orgao/tce-ms/", "orgao/governo-sefaz/"];
@@ -215,7 +215,7 @@ const falha = (msg) => { problemas.push(msg); console.log("  ❌ " + msg); };
     await page.waitForTimeout(2500);
     const quadro = page.frames().find((f) => /\/camara-municipal\/$/.test(f.url()));
     if (!quadro) falha(`[${nome}] aba Câmaras MS: o índice /camara-municipal/ não abriu no quadro`);
-    const hrefs = quadro ? [...new Set(await quadro.$$eval('a[href^="/camara-municipal/"]', (as) => as.map((a) => a.getAttribute("href")).filter((h) => h !== "/camara-municipal/")))] : [];
+    const hrefs = quadro ? [...new Set(await quadro.$$eval('a[href^="/camara-municipal/"]', (as) => as.map((a) => a.getAttribute("href")).filter((h) => h !== "/camara-municipal/" && !h.startsWith("/camara-municipal/campo-grande/"))))] : [];
     if (hrefs.length < 70) falha(`[${nome}] índice das câmaras: só ${hrefs.length} câmaras com link`);
     const pc = page;  // a mesma aba; volta ao painel depois
     for (const h of hrefs) {

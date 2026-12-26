@@ -16,6 +16,6 @@ for nome,esperado in [("sitemap-servidores.xml",nomeados),("sitemap-gabinetes.xm
     assert (ROOT/nome).read_text().count("<url>")==esperado, nome
 robots=(ROOT/"robots.txt").read_text()
 assert "sitemap-servidores.xml" in robots
-for rel in ["deputados-estaduais-ms.html","senadores-ms.html","metodologia.html","press.html","atividade-vereadores-campo-grande/index.html"]:
+for rel in ["deputados-estaduais-ms.html","senadores-ms.html","metodologia.html","press.html","camara-municipal/campo-grande/atividade/index.html"]:
     assert "ld+json" in (ROOT/rel).read_text(errors="ignore"), rel
 print(f"SEO OK: {len(serv)} servidores, {len(gab)} gabinetes")
