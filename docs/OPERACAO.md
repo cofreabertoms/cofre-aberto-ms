@@ -26,6 +26,7 @@ relatados para "Já relatado".
 
 | Data | O quê | Causa | Feito |
 |---|---|---|---|
+| 26/12/2026 | Conferência da produção legislativa sem resultado em 4 coletas seguidas (aviso da vistoria) | a /processo do Senado passou de 19 s (23/12) para 65 s e estourava o teto padrão de 60 s por base | teto próprio de 150 s (`0f5b26b46e`); regra e pesos não mudam; a próxima coleta confere de novo |
 | 26/12/2026 | Páginas de tema com 393 pessoas acima do teto e base de supersalários com 428 (Testar site reprovou o título) | a coleta de supersalários não passou na integridade (1.383 registros contra 92.919) e a base ficou com os dados de 25/12; a proteção da publicação não refazia as páginas de tema, de órgãos e o boletim, nem reaplicava o SEO (o link do gabinete saiu das páginas de vereador) | proteção refaz todos os derivados (`39be3130da`); páginas refeitas com os dados publicados, nota de correção de 90 dias nas 3 páginas e linha no Registro de correções da Metodologia. Supersalários: coleta de amanhã tenta de novo |
 | 26/12/2026 | Reescrita do histórico do Git (aprovada pelo dono em 25/12/2026) | máscaras de CPF com dígitos em 15.027 versões de arquivo do histórico | backup cifrado (BACKUP_CHAVE, até 26/03/2027); workflows agendados desligados das 12:01 às 13:21 UTC; git-filter-repo 2.47 com `--sensitive-data-removal`; árvore final idêntica (`38fe52d5`), 1.848 commits; varredura final: 0 máscara com dígito nos dados; push único 13:14–13:18 UTC (`f6d7399279` → `01fa103575`); `d4d03ca181` fora do main e na lista proibida; clones antigos apagados |
 | 26/12/2026 | Backup espelho passa a usar o secret próprio BACKUP_CHAVE | o dono não tem a ARTEFATO_CHAVE fora do GitHub, e trocá-la fecharia o cofre cifrado (cifrado/cpf6-*) e o checkpoint do Pente-fino | `backup-espelho.yml` cifra com BACKUP_CHAVE (o dono cria e guarda a senha) |
@@ -41,6 +42,6 @@ relatados para "Já relatado".
 | Desde | Fonte | Situação | Última tentativa |
 |---|---|---|---|
 | 25/12/2026 | Folha de Bonito e de Miranda (Fiorilli) | HTTP 500 do servidor da Fiorilli em todos os meses; despesas funcionam | 25/12/2026 |
-| 14/12/2026 | Câmara de Bela Vista (Quality) | portal instável (503); última coleta 14/12/2026 | 25/12/2026 |
+| 14/12/2026 | Câmara de Bela Vista (Quality) | portal instável (503); última coleta 14/12/2026 | 26/12/2026 (coleta diária, sem resposta) |
 | 25/12/2026 | TJMS (www e www5) | bloqueado fora do Brasil (também a partir do Actions) | 25/12/2026 |
 | 23/12/2026 | Site da Câmara de CG | "Bot Verification" (não contornar) | 25/12/2026 (lembrete de checagem em 26/12) |
