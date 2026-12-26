@@ -37,9 +37,11 @@ assert not any(re.search(r"\d{3}\.\d{3}\.\d{3}-\d{2}", b) for b in blocos)
 # em sequência, sem afirmar parentesco; resto confere ou não verificado.
 assert sum("Sobrenome × vereador/gabinete" in b for b in blocos) == 2384
 sinais_sob = [b for b in blocos if "não afirma parentesco" in b]
-# 26/12/2026: com os 688 nomes dos gabinetes (folha 11/2026 com local de trabalho, aprovado pelo dono em 26/12/2026) a mesma
-# regra achou 4 pares vereador × fornecedor a mais (10 em vez de 6), em 78 notas (antes 30: 23 sócios + 7 proprietário EI/MEI)
-assert len(sinais_sob) == 78, len(sinais_sob)
+# 26/12/2026, regra mais rígida aprovada pelo dono em 26/12/2026: só sobrenome raro (até 0,1% dos servidores da Prefeitura
+# de CG), composto igual com um não comum ou nome completo de sócio igual; "recorrente" não basta. Com os 688 nomes dos
+# gabinetes: 5 pares vereador × fornecedor, 54 notas (antes da regra: 10 pares, 78 notas; antes dos 688 nomes: 30 notas)
+assert len(sinais_sob) == 54, len(sinais_sob)
+assert sum("Franco Vieira" in b for b in sinais_sob) == 6 and not any("nome completo" in b.lower() for b in sinais_sob)  # texto só com o sobrenome
 assert all("sinal de atenção" in b and "Explicação inocente" in b for b in sinais_sob)
 
 guanandy = [b for (v, n), b in zip(notas, blocos)
@@ -82,4 +84,4 @@ assert c93["precisao"] == "numero" and abs(c93["lat"] - (-20.462357)) < 0.001 \
 del os.environ["GOOGLE_MAPS_EMBED_API_KEY"]
 print(f"fornecedor na nota: 2433 blocos, 2037 com sócios e botões Maps, {esperadas} com foto "
       "na coordenada do número, 347 sem quadro/logradouro, 49 não verificados, "
-      "23 sinais de sobrenome OK")
+      "54 sinais de sobrenome (regra mais rígida de 26/12/2026) OK")

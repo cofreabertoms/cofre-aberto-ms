@@ -32,18 +32,52 @@ def _data(v):
 
 
 # Sobrenome muito comum sozinho (Silva, Santos...) não vira sinal de
-# parentesco: coincidência é a explicação normal. Sinal só com sobrenome
-# incomum igual ao do vereador/gabinete ou dois sobrenomes iguais em
-# sequência (aprovado pelo dono em 20/12/2026, junto do nome dos sócios).
+# parentesco: coincidência é a explicação normal (aprovado pelo dono em 20/12/2026, junto do nome dos sócios).
+# 26/12/2026 — regra mais rígida, aprovada pelo dono em 26/12/2026: o sinal só fica com
+#   (a) sobrenome RARO (até 0,1% dos servidores da Prefeitura de CG, a amostra de Campo Grande), OU
+#   (b) sobrenome composto igual (os dois últimos) com pelo menos um que não seja muito comum, OU
+#   (c) nome completo de sócio igual ao do vereador ou de pessoa do gabinete (o texto público continua só com o sobrenome).
+# Muito comum = os 50 mais frequentes do Brasil (lista abaixo) ou 0,5% ou mais da amostra; partículas ficam de fora.
+# "Fornecedor recorrente" não vale como indício único.
 SOBRENOMES_COMUNS = {
-    "SILVA", "SANTOS", "OLIVEIRA", "SOUZA", "PEREIRA", "COSTA", "RODRIGUES",
-    "ALMEIDA", "NASCIMENTO", "LIMA", "ARAUJO", "FERNANDES", "CARVALHO",
-    "GOMES", "MARTINS", "ROCHA", "RIBEIRO", "ALVES", "MONTEIRO", "MENDES",
-    "BARROS", "FREITAS", "BARBOSA", "PINTO", "CASTRO", "CARDOSO",
-    "TEIXEIRA", "MOREIRA", "CORREIA", "CUNHA", "FERREIRA", "LOPES",
-    "GONCALVES", "VIEIRA", "MIRANDA", "PAULA", "SOARES", "MORAIS",
-    "ANDRADE", "NOGUEIRA",
+    "SILVA", "SANTOS", "OLIVEIRA", "SOUZA", "SOUSA", "RODRIGUES", "FERREIRA", "ALVES", "PEREIRA", "LIMA", "GOMES",
+    "COSTA", "RIBEIRO", "MARTINS", "CARVALHO", "ALMEIDA", "LOPES", "SOARES", "FERNANDES", "VIEIRA", "BARBOSA",
+    "ROCHA", "DIAS", "NASCIMENTO", "ANDRADE", "MOREIRA", "NUNES", "MARQUES", "MACHADO", "MENDES", "FREITAS",
+    "CARDOSO", "RAMOS", "GONCALVES", "SANTANA", "TEIXEIRA", "ARAUJO", "BATISTA", "MOURA", "CORREIA", "REIS",
+    "MONTEIRO", "PINTO", "CASTRO", "CAMPOS", "BARROS", "MEDEIROS", "MELO", "DUARTE", "MIRANDA", "MORAIS",
+    "MORAES", "NOGUEIRA", "PAULA", "CUNHA", "PIRES", "ROSA", "BORGES",
 }
+LIMITE_RARO, LIMITE_COMUM = 0.001, 0.005   # fração da amostra de servidores da Prefeitura de CG
+_FREQ = None
+
+
+def _frequencias():
+    """{sobrenome: nº de servidores da Prefeitura de CG com ele} e o total (só contagem; nenhum nome sai daqui)."""
+    global _FREQ
+    if _FREQ is None:
+        freq, total = defaultdict(int), 0
+        try:
+            itens = json.loads((ROOT / "dados" / "prefeitura_cg_funcionarios.json").read_text(encoding="utf-8")).get("itens") or []
+        except Exception:
+            itens = []
+        for it in itens:
+            nome = it[0] if isinstance(it, list) else (it or {}).get("nome")
+            total += 1
+            for s in set(_sobrenomes(nome)):
+                freq[s] += 1
+        _FREQ = (dict(freq), total)
+    return _FREQ
+
+
+def _classe(sobrenome):
+    """'comum', 'raro' ou 'medio'. Sem a amostra, nada é raro (o sinal só fica pelo composto ou pelo nome completo)."""
+    freq, total = _frequencias()
+    if sobrenome in SOBRENOMES_COMUNS:
+        return "comum"
+    if not total:
+        return "medio"
+    f = freq.get(sobrenome, 0) / total
+    return "comum" if f >= LIMITE_COMUM else ("raro" if f <= LIMITE_RARO else "medio")
 _PARTICULAS = {"DE", "DA", "DO", "DAS", "DOS", "E", "FILHO", "FILHA",
                "NETO", "NETA", "JUNIOR", "SOBRINHO", "SOBRINHA"}
 
@@ -55,22 +89,31 @@ def _sobrenomes(nome):
     return partes[1:] if len(partes) >= 2 else []
 
 
+def _nome_completo(nome):
+    """Nome completo para a regra "nome igual": tira só as preposições; Júnior, Filho, Neto e Sobrinho ficam, porque
+    "Fulano" e "Fulano Júnior" são nomes diferentes (correção de 26/12/2026, antes da publicação da regra)."""
+    t = unicodedata.normalize("NFKD", str(nome or "")).encode("ascii", "ignore").decode().upper()
+    return " ".join(p for p in re.sub(r"[^A-Z ]", " ", t).split() if p not in {"DE", "DA", "DO", "DAS", "DOS", "E"})
+
+
 def _indice_sobrenomes(vereadores):
     """Por vereador: sobrenomes dele e da equipe nomeada do gabinete."""
     indice = {}
     for v in vereadores:
-        ultimo, sequencia = defaultdict(set), defaultdict(set)
+        ultimo, sequencia, completo = defaultdict(set), defaultdict(set), defaultdict(set)
         pessoas = [(v.get("nomeCompleto") or v.get("nome"), "vereador")]
         equipe = (v.get("gabinete") or {}).get("equipe") or []
         pessoas += [(p.get("nome"), "gabinete") for p in equipe if p.get("nome")]
         for nome, papel in pessoas:
             sob = _sobrenomes(nome)
-            if sob and sob[-1] not in SOBRENOMES_COMUNS:
+            if sob and _classe(sob[-1]) == "raro":                     # (a) sobrenome raro
                 ultimo[sob[-1]].add(papel)
-            if len(sob) >= 2:
-                sequencia[tuple(sob[-2:])].add(papel)
+            if len(sob) >= 2 and any(_classe(s) != "comum" for s in sob[-2:]):
+                sequencia[tuple(sob[-2:])].add(papel)                 # (b) composto com um não comum
+            if sob:
+                completo[_nome_completo(nome)].add(papel)              # (c) nome completo igual
         indice[v.get("nome")] = {
-            "ultimo": dict(ultimo), "sequencia": dict(sequencia),
+            "ultimo": dict(ultimo), "sequencia": dict(sequencia), "completo": dict(completo),
             "gabinete_total": len(equipe),
             "gabinete_nomeados": sum(1 for p in equipe if p.get("nome")),
         }
@@ -256,6 +299,10 @@ def bloco_fornecedor(v, nota, ctx):
         elif sob and sob[-1] in (indice.get("ultimo") or {}):
             papeis = indice["ultimo"][sob[-1]]
             rotulo = sob[-1].title()
+        elif sob and _nome_completo(s.get("nome")) in (indice.get("completo") or {}):
+            # (c) nome completo igual: o texto público fica só com o sobrenome (decisão do dono de 26/12/2026)
+            papeis = indice["completo"][_nome_completo(s.get("nome"))]
+            rotulo = (" ".join(sob[-2:]) if len(sob) >= 2 else sob[-1]).title()
         if papeis:
             onde = " e ".join(sorted("do vereador" if p == "vereador" else "de pessoa do gabinete"
                                       for p in papeis))
@@ -273,9 +320,10 @@ def bloco_fornecedor(v, nota, ctx):
         parcial = (f" Conferência parcial: {faltam} pessoa(s) do gabinete sem nome verificado "
                    "na folha ficam fora do cruzamento." if faltam else "")
         linhas.append(("Sobrenome × vereador/gabinete",
-                       "<strong>confere</strong> — nenhum sobrenome incomum de sócio igual ao do "
-                       "vereador ou da equipe nomeada do gabinete, nem dois sobrenomes iguais em "
-                       "sequência. Sobrenome comum sozinho (Silva, Santos...) não sinaliza." + parcial))
+                       "<strong>confere</strong> — nenhum sobrenome raro (até 0,1% dos servidores da "
+                       "Prefeitura de Campo Grande) de sócio igual ao do vereador ou da equipe nomeada do "
+                       "gabinete, nem sobrenome composto igual. Sobrenome comum sozinho (Silva, Santos...) "
+                       "não sinaliza, e fornecedor recorrente não conta como indício sozinho." + parcial))
     else:
         linhas.append(("Sobrenome × vereador/gabinete",
                        "<strong>não verificado</strong> — sem sócio nem proprietário legível no cadastro, "
