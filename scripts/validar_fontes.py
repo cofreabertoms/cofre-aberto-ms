@@ -2156,7 +2156,10 @@ def janela_coleta(agora_utc=None):
 # base não usa fica para as seguintes, mas nenhuma passa do próprio teto. Bases fora da lista: TETO_PADRAO_SEG.
 TETO_BASE_SEG = {"shows": 840, "alugueis": 300, "emendas": 300, "supersalarios": 180, "entidades": 150, "deputados": 150,
                  "prefeitura": 300, "stf": 180, "camara": 180,
-                 "votacoes": 90, "obras": 90}
+                 "votacoes": 90, "obras": 90,
+                 # 26/12/2026: a /processo do Senado ficou mais lenta (19 s em 23/12, 65 s nas 4 coletas seguintes) e a
+                 # conferência da produção estourava os 60 s do teto padrão — erro operacional, regra não muda
+                 "producao": 150}
 TETO_PADRAO_SEG = 60
 # 05/12/2026: Shows e Aluguéis (PNCP) saíram do passo principal — 3 coletas seguidas (02 a 04/12) estouraram os 840 s e
 # 300 s com o PNCP mais lento, e a conferência parcial é descartada. Rodam no job próprio "conferir_pncp", depois da
