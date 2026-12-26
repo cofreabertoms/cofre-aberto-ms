@@ -26,6 +26,8 @@ relatados para "Já relatado".
 
 | Data | O quê | Causa | Feito |
 |---|---|---|---|
+| 26/12/2026 | Backup espelho passa a usar o secret próprio BACKUP_CHAVE | o dono não tem a ARTEFATO_CHAVE fora do GitHub, e trocá-la fecharia o cofre cifrado (cifrado/cpf6-*) e o checkpoint do Pente-fino | `backup-espelho.yml` cifra com BACKUP_CHAVE (o dono cria e guarda a senha) |
+| 26/12/2026 | Guarda contra histórico antigo no push | plano da reescrita: uma cópia antiga com "git pull" junta as duas histórias | `scripts/conferir_commits_proibidos.sh` + `config/commits_proibidos.txt`, chamado pelo `push_seguro.sh`; teste `tests/test_commits_proibidos.py` |
 | 25/12/2026 | "Testar site" estourou o tempo (abertura de página aos 30 s e job aos 45 min) | runner do GitHub lento; nenhum teste reprovou | teste do monitoramento dos robôs em job próprio, em paralelo; smoke de volta a 45 min (`77ac9f0ef5`); o limite tinha subido para 60 min antes (`1c1762abd4`) |
 | 25/12/2026 | Log público do Actions com nome de quem recebeu diária e não é vereador confirmado (6 coletores) | linha de log imprimia o nome | só a contagem no log, teste `tests/test_logs_sem_nome.py` (`5faa0cd083`); logs antigos de 66 execuções apagados |
 | 25/12/2026 | Diagnóstico dos municípios tomou o portal da Câmara de Rio Negro/PR como da Câmara de Rio Negro/MS | endereço adivinhado pelo padrão do fornecedor (cidade homônima) | portal adivinhado só vale se a página for de MS (`2b6acde573`); a Câmara de Rio Negro/MS segue no Quality |
