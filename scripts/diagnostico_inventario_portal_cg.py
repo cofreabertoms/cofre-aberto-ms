@@ -461,15 +461,20 @@ def folha_fiorilli():
             break
 
 
-def folha_desligados(sha="c1d05e74fe7d1a553a1aa29cbe7923d18688663f"):
+def folha_desligados(sha="f229b9ddd139625dca314ce1070830d0c3620c71"):
     """Cruza (no runner, em memória) a folha 11/2026 com local de trabalho publicada no nosso repositório até 15/12/2026
-    com a exportação de hoje, pelo nome; imprime só contagens e somas por gabinete, com e sem desligados."""
+    com a exportação de hoje, pelo nome; imprime só contagens e somas por gabinete, com e sem desligados.
+    26/12/2026: o commit do snapshot é o de depois da reescrita do histórico (o SHA antigo deixa de existir); para cada
+    desligado de gabinete imprime só a POSIÇÃO na lista pública de 15/12 (servidoresNomes.lista) e a data — nenhum nome no
+    log —, para a prévia dos gabinetes marcar "desligado em DD/MM/AAAA" (decisão do dono de 25/12/2026)."""
     import collections, requests, unicodedata
     sa = lambda t: re.sub(r"[^A-Z0-9 ]", "", unicodedata.normalize("NFKD", str(t or "").upper()).encode("ascii", "ignore").decode()).strip()
     snap = requests.get(f"https://raw.githubusercontent.com/cofreabertoms/cofre-aberto-ms/{sha}/dados/camara_municipal.json", timeout=120).json()
-    lot = {}
-    for nome, cargo, lotacao in snap["servidoresNomes"]["lista"]:
+    lot, pos = {}, {}
+    for i, (nome, cargo, lotacao) in enumerate(snap["servidoresNomes"]["lista"]):
         lot.setdefault(sa(nome), set()).add(lotacao)
+        pos.setdefault(sa(nome), i)
+    marcados = []
     vers = {sa(v["nome"]) for v in snap["vereadores"]}
     time.sleep(7)
     regs = requests.get("http://45.225.6.93:8079/transparencia/VersaoJson/Pessoal/?Listagem=Servidores&Empresa=1&Ano=2026&ConectarExercicio=2026&MesFinalPeriodo=11",
@@ -488,12 +493,15 @@ def folha_desligados(sha="c1d05e74fe7d1a553a1aa29cbe7923d18688663f"):
         tot[l] += 1; s_tot[l] += val(x.get("PROVENTOS"))
         if str(x.get("DATADESLIGAMENTO") or "").strip():
             des[l] += 1; s_des[l] += val(x.get("PROVENTOS"))
+            marcados.append((pos[sa(x.get("NOME"))], l, str(x.get("DATADESLIGAMENTO")).strip()[:10]))
     gab = [l for l in tot if sa(l) in vers]
     print(f"\n== folha 11/2026 de hoje × local de trabalho de 15/12: casados {sum(tot.values())} · sem lotação conhecida {sem_lot} · nome repetido {ambig}", flush=True)
     print(f"   gabinetes: {sum(tot[l] for l in gab)} servidores / R$ {sum(s_tot[l] for l in gab):,.2f}; com data de desligamento: {sum(des[l] for l in gab)} / R$ {sum(s_des[l] for l in gab):,.2f}; sem desligados: {sum(tot[l]-des[l] for l in gab)} / R$ {sum(s_tot[l]-s_des[l] for l in gab):,.2f}", flush=True)
     for l in sorted(gab, key=lambda k: -s_tot[k]):
         if des[l] or "RIVERTON" in sa(l):
             print(f"   {l}: {tot[l]} / R$ {s_tot[l]:,.2f} · desligados {des[l]} / R$ {s_des[l]:,.2f} · sem desligados {tot[l]-des[l]} / R$ {s_tot[l]-s_des[l]:,.2f}", flush=True)
+    for i, l, dt in sorted(m for m in marcados if sa(m[1]) in vers):
+        print(f"   desligado de gabinete: posição {i} na lista de 15/12 · {l} · data {dt}", flush=True)
     d = collections.Counter(str(x.get("DATADESLIGAMENTO") or "")[:7] for x in regs if str(x.get("DATADESLIGAMENTO") or "").strip())
     print(f"   desligamentos por mês (folha inteira): {sorted(d.items())}", flush=True)
 
