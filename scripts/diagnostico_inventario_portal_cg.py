@@ -359,6 +359,22 @@ def detalhe(app, det):
         print(f"   {nome}: campos (nomes de formulário): {nomes[:80]}", flush=True)
         print(f"   {nome}: links de arquivo (anexos): {anexos} · telas ligadas no detalhe: {[x for x in sub if x != det][:30]}", flush=True)
         if ids or rot:
+            if det == "form_despesa_detalhada" or "subgrades" in sys.argv[-1]:
+                hdd = html.unescape(hd.replace("\\/", "/"))
+                for sg in ("grid_camara_rep_liquidacao", "grid_camara_rep_pagamento", "grid_camara_rep_anulacaoempenho"):
+                    srcs = re.findall(r"[\"'](/?(?:\.\./)?%s/[^\"']*)[\"']" % sg, hdd)
+                    print(f"   sub-grade {sg}: como é chamada: {[mascara(x)[:160] for x in srcs[:2]] or trechos(hdd, sg, 1, 250)}", flush=True)
+                    for src in srcs[:1]:
+                        url = "/" + src.lstrip("./").lstrip("/")
+                        try:
+                            hs = s.req("GET", url)
+                        except Exception as e:
+                            print(f"      abrir: {type(e).__name__}", flush=True)
+                            continue
+                        hs2 = hs.replace("\\/", "/")
+                        cs = sorted({c for c in re.findall(r"id_sc_field_([a-z0-9_]+?)_\d+", hs2)})
+                        rot2 = [(c, texto(r2, 50)) for c, r2 in re.findall(r"id=[\"']hidden_field_label_([a-z0-9_]+)[\"'][^>]*>(.*?)</t[dh]>", hs2, re.S | re.I)]
+                        print(f"      {len(hs)} bytes · campos: {cs} · rótulos: {seguros([x[1] for x in rot2])}", flush=True)
             break
 
 
@@ -384,6 +400,19 @@ def cronologia3():
             print(f"   tipo '{v[:30]}': {type(e).__name__}", flush=True)
             continue
         hb2 = hb.replace("\\/", "/")
+        if len(hb) < 3000:
+            print(f"   resposta curta (código, mascarado): {mascara(re.sub(r'\s+', ' ', hb2))[:700]}", flush=True)
+            alvo = re.findall(r"(?:location(?:\.href)?\s*=\s*|action=|sc_session_redir\()\s*[\"']([^\"']+)[\"']", hb2)
+            for u in alvo[:2]:
+                u2 = u if u.startswith("/") else "/cronologia_pagamento/" + u.lstrip("./")
+                try:
+                    hb = s.req("POST", u2, data={"script_case_init": dados["script_case_init"], "nmgp_opcao": "resumo"}) if "fim" in u2 else s.req("GET", u2)
+                    hb2 = hb.replace("\\/", "/")
+                    print(f"   seguiu para {mascara(u2)[:80]}: {len(hb)} bytes", flush=True)
+                    if re.search(r"id_sc_field_", hb2):
+                        break
+                except Exception as e:
+                    print(f"   seguir {mascara(u2)[:80]}: {type(e).__name__}", flush=True)
         cs = sorted({c for c in re.findall(r"id_sc_field_([a-z0-9_]+?)_\d+", hb2)})
         rot = [(c, texto(r, 50)) for c, r in re.findall(r"id=[\"']hidden_field_label_([a-z0-9_]+)[\"'][^>]*>(.*?)</t[dh]>", hb2, re.S | re.I)]
         ls = P.linhas(hb)
