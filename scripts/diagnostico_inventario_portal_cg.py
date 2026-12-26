@@ -266,6 +266,63 @@ def detalhes():
         b.close()
 
 
+def trechos(h, alvo, n=3, larg=350):
+    """Trechos do CÓDIGO (JavaScript/HTML) em volta de um nome, mascarados (dígitos e textos entre aspas)."""
+    h = (h or "").replace("\\/", "/")
+    out = []
+    for m in list(re.finditer(re.escape(alvo), h))[:n]:
+        out.append(mascara(re.sub(r"\s+", " ", h[max(0, m.start() - larg):m.end() + larg])))
+    return out
+
+
+def codigo():
+    s = P.Sessao()
+    home = s.req("POST", "/homepage_blank/", data={"nmgp_parms": "nm_run_menu?#?1?@?nm_apl_menu?#?menu?@?script_case_init?#?1",
+                                                   "script_case_init": "1", "nm_apl_menu": "menu"})
+    for f in ("function openIframeForm(", "function openIframeFormCronologia", "function openIframeFormDiarias"):
+        print(f"\n== página inicial · {f}: {trechos(home, f, 1, 600)}", flush=True)
+    for app, det in (("grid_despesa_v2", "form_despesa_detalhada"), ("grid_diarias", "form_diaria_detalhada"),
+                     ("grid_repasse_duodecimo", "form_camara_vw_repasse_duodecimo")):
+        h = P.Sessao().abrir(f"/{app}/", 2026)
+        print(f"\n== /{app}/ · como abre o detalhe ({det}):", flush=True)
+        for x in trechos(h, det, 3, 400):
+            print(f"   … {x} …", flush=True)
+        for x in trechos(h, "function click_tr", 1, 500):
+            print(f"   click_tr: … {x} …", flush=True)
+
+
+def cronologia2():
+    s = P.Sessao()
+    h = s.abrir("/cronologia_pagamento/", 2026)
+    sel = re.search(r"<select[^>]*name=[\"']codtipocontrato[\"'][^>]*>(.*?)</select>", h.replace("\\/", "/"), re.S | re.I)
+    opcoes = re.findall(r"<option[^>]*value=[\"']([^\"']*)[\"'][^>]*>(.*?)</option>", sel.group(1), re.S | re.I) if sel else []
+    print(f"\n== /cronologia_pagamento/ · tipos de contrato no filtro: {[(v, texto(r, 60)) for v, r in opcoes]}", flush=True)
+    print(f"   como o filtro envia a busca: {trechos(h, 'grid_camara_rep_cronologiapagamento_camara', 2, 300)}", flush=True)
+    g = "/grid_camara_rep_cronologiapagamento_camara/"
+    for tentativa, dados in (("grade direta", {"nmgp_start": "SC"}), ("grade com tela de origem", {"nmgp_start": "SC", "nmgp_outra_jan": "", "script_case_init": "1"})):
+        try:
+            hg = s.req("POST", g, data=dados)
+        except Exception as e:
+            print(f"   {tentativa}: {type(e).__name__}", flush=True)
+            continue
+        hg2 = hg.replace("\\/", "/")
+        campos = sorted({c for c in re.findall(r"id_sc_field_([a-z0-9_]+?)_\d+", hg2)})
+        rot = re.findall(r"id=[\"']hidden_field_label_([a-z0-9_]+)[\"'][^>]*>(.*?)</t[dh]>", hg2, re.S | re.I)
+        ls = P.linhas(hg)
+        datas = sorted(d for r in ls for k, v in r.items() if "dat" in k for d in [P.data_iso(v)] if d)
+        print(f"   {tentativa}: {len(hg)} bytes · registros={P.total_registros(hg)} · campos={campos} · rótulos={[(c, texto(r, 50)) for c, r in rot]} · datas 1ª pág: {datas[:1] + datas[-1:]}", flush=True)
+        if campos:
+            break
+    for v, r in opcoes[:6]:
+        if not v:
+            continue
+        try:
+            hb = s.req("POST", "/cronologia_pagamento/", data={"nmgp_opcao": "busca", "codtipocontrato": v, "script_case_init": "1"})
+            print(f"   filtro tipo {v} ({texto(r, 40)}): {len(hb)} bytes · registros={P.total_registros(hb)} · campos={sorted({c for c in re.findall(r'id_sc_field_([a-z0-9_]+?)_\d+', hb)})}", flush=True)
+        except Exception as e:
+            print(f"   filtro tipo {v}: {type(e).__name__}", flush=True)
+
+
 def grade(app, anos_seletor):
     caminho = f"/{app}/"
     print(f"\n######## {caminho}", flush=True)
@@ -331,6 +388,10 @@ def main():
         grades = ["cronologia_pagamento"]
     if "detalhes" in a.etapas:
         detalhes()
+    if "codigo" in a.etapas:
+        codigo()
+    if "cronologia2" in a.etapas:
+        cronologia2()
     tematicas = sorted(x for x in apps if TEMA.search(x))
     print(f"\n== telas encontradas no total: {sorted(apps)}", flush=True)
     print(f"== telas com tema de interesse (folha, contratos, licitações, verba…): {tematicas}", flush=True)
