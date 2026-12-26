@@ -41,7 +41,7 @@ CSS_TEMA = CSS_EXTRA + """
 .btn-painel{display:inline-block;margin:6px 0 4px;padding:9px 16px;border-radius:999px;background:#f5c842;color:#14120a;font-weight:600;text-decoration:none;font-size:.86rem}
 """
 TEMAS, PERGUNTAS = [], []  # (url, título curto) para o sitemap e os links entre as páginas
-VEREADOR_CG = []  # (pergunta, resposta) do vereador de CG: a página é /vereadores-campo-grande.html
+VEREADOR_CG = []  # (pergunta, resposta) do vereador de CG: a página é o hub /camara-municipal/campo-grande/ (26/12/2026; antes /vereadores-campo-grande.html)
 TETO_FAQ = []  # (pergunta, resposta) da página do teto (/salario-ministros-stf/): FAQPage
 FAQ_TEMAS = {}  # 26/12/2026: {url: [(pergunta, resposta)]} — FAQPage de outras páginas de tema (shows)
 
@@ -1979,7 +1979,7 @@ def tema_fiscalizacao_interior():
 # quebram). Saem do sitemap e do índice dos buscadores (noindex + canonical para a nova).
 REDIRECIONA = {"/auditoria/": ("/pente-fino/", "Sinais de alerta"), "/alertas-de-contratos-ms/": ("/pente-fino/", "Sinais de alerta"), "/impostometro-ms/": ("/contador-da-arrecadacao-ms/", "Contador da arrecadação MS"),
                # 28/11/2026 (SEO): a pergunta do salário de vereador foi juntada à página principal dos vereadores de CG
-               "/perguntas/quanto-ganha-um-vereador-de-campo-grande/": ("/vereadores-campo-grande.html", "Salário e gastos dos vereadores de Campo Grande")}
+               "/perguntas/quanto-ganha-um-vereador-de-campo-grande/": ("/camara-municipal/campo-grande/", "Câmara Municipal de Campo Grande")}
 # /cartao-corporativo-presidente/ redirecionou para /governo-ms/ de 28/11 a 02/12/2026; voltou a ser a página da Presidência
 
 
@@ -2378,8 +2378,8 @@ def main():
     idx_corpo = "<p>Respostas curtas, com números atualizados todo dia a partir de fontes oficiais.</p>" + "".join(
         f"<div class='dest'><b><a href='/perguntas/{s}/'>{e(p)}</a></b><small>{e(resumo(r))}</small>"
         f"<a class='mais' href='/perguntas/{s}/'>Ver a resposta completa →</a></div>" for s, p, r, *_ in pergs) + "".join(
-        f"<div class='dest'><b><a href='/vereadores-campo-grande.html'>{e(p)}</a></b><small>{e(resumo(r))}</small>"
-        f"<a class='mais' href='/vereadores-campo-grande.html'>Ver a resposta completa →</a></div>" for p, r in VEREADOR_CG) + ((
+        f"<div class='dest'><b><a href='/camara-municipal/campo-grande/'>{e(p)}</a></b><small>{e(resumo(r))}</small>"
+        f"<a class='mais' href='/camara-municipal/campo-grande/'>Ver a resposta completa →</a></div>" for p, r in VEREADOR_CG) + ((
         "<h2>Quanto ganha um vereador no interior de MS</h2><p>Só as cidades em que o subsídio está confirmado na folha publicada pela câmara.</p>"
         "<div class='lista-cidades'>" + " · ".join(f"<a href='/perguntas/{s}/'>{e(p.replace('Quanto ganha um vereador de ', '').rstrip('?'))}</a>"
                                                   for s, p, *x in cidades if len(x) < 6) + "</div>") if cidades else "") + ((

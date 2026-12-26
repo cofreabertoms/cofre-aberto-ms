@@ -7,7 +7,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from gerar_paginas_parlamentares import GA_TAG  # noqa: E402  (tag do GA4 igual à da capa)
 ROOT=Path(__file__).resolve().parent.parent
 BASE="https://cofreabertoms.com.br"
-PAGINAS=["deputados-estaduais-ms.html","senadores-ms.html","metodologia.html","press.html","atividade-vereadores-campo-grande/index.html"]
+PAGINAS=["deputados-estaduais-ms.html","senadores-ms.html","metodologia.html","press.html","camara-municipal/campo-grande/atividade/index.html"]
 for rel in PAGINAS:
     p=ROOT/rel
     if not p.exists(): continue
@@ -161,7 +161,7 @@ def _pagina(titulo, desc, url, corpo, schema, robots="index,follow,max-image-pre
 <script defer src="/embutido.js?v=2"></script></body></html>"""
 
 _hubs = [("Perguntas sobre dinheiro público de MS","/perguntas/"),("Dados abertos em CSV","/dados-abertos/"),
- ("Vereadores de Campo Grande","/vereadores-campo-grande.html"),("Prefeituras de MS","/prefeitura-municipal/"),
+ ("Câmara de Campo Grande","/camara-municipal/campo-grande/"),("Prefeituras de MS","/prefeitura-municipal/"),
  ("Câmaras municipais de MS","/camara-municipal/"),("Empresas que recebem dinheiro público","/empresa/"),
  ("Órgãos públicos de MS","/orgao/"),("Municípios de MS","/municipio/"),("Metodologia e fontes","/metodologia.html")]
 _links = "".join(f'<li><a href="{u}">{n}</a></li>' for n,u in _hubs)

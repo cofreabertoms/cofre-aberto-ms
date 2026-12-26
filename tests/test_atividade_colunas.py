@@ -15,7 +15,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 fonte = json.loads((RAIZ / "dados/atividade_vereadores_cg.json").read_text(encoding="utf-8"))
 cfg = json.loads((RAIZ / "config/ranking_atividade_cg.json").read_text(encoding="utf-8"))
-pagina = (RAIZ / "atividade-vereadores-campo-grande/index.html").read_text(encoding="utf-8")
+pagina = (RAIZ / "camara-municipal/campo-grande/atividade/index.html").read_text(encoding="utf-8")
 main = pagina[pagina.index("<main>"):pagina.index("</main>")]
 
 erros = []

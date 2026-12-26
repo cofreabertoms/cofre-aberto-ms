@@ -861,12 +861,119 @@ def pagina(p, irmaos):
 <p style="margin-top:14px;font-size:.78rem">Dados públicos de {e(g['cota'])}, coletados automaticamente das fontes oficiais — <a href="/metodologia.html">veja a metodologia, as limitações de cada fonte e como baixar os dados</a>. Encontrou um erro? <a href="/metodologia.html#correcoes">Envie uma correção</a>. Última coleta: {data_br(fonte_data)}.</p>
 </article>
 """
+    if p["grupo"] == "vereador":  # 26/12/2026: página padronizada com seções fixas (aprovado pelo dono em 26/12/2026)
+        corpo = corpo_vereador_cg(p, g, cargo, img_html, total, n, var_txt, resumo, painel, zap, feed, ev, bloco_conf, bloco_cat,
+                                  bloco_conc, bloco_notas, bloco_cx, bloco_irmaos, fonte_data)
+        jsonld["@graph"][1]["itemListElement"][1] = {"@type": "ListItem", "position": 2, "name": "Câmara Municipal de Campo Grande",
+                                                     "item": SITE + "/camara-municipal/campo-grande/"}
     imagem = foto
     if p.get("uf") == "MS":  # cartão de compartilhamento com o número principal (só os parlamentares de MS)
         imagem = cartao(f"{p['grupo']}-{p['slug']}", p["nome"], f"{cargo} · {p['partido'] or 'sem partido'}", brl(total).split(",")[0],
                         f"de {g['cota']} em {ANO}", foto if foto and foto.startswith("/fotos/") else None)
     return cabecalho(titulo, desc, p["url"], imagem, jsonld,
-                     voltar_para=f"/{g['pasta']}/" if g["pasta"] == "vereador" else None) + corpo + RODAPE
+                     voltar_para="/camara-municipal/campo-grande/" if g["pasta"] == "vereador" else None) + corpo + RODAPE
+
+
+_RANKING_CG = None
+SECOES_VEREADOR = [("resumo", "Resumo"), ("custo", "Salário e custo"), ("equipe", "Equipe do gabinete"), ("verba", "Verba indenizatória"),
+                   ("diarias", "Diárias"), ("emendas", "Emendas"), ("atividade", "Atividade"), ("presenca", "Presença e votos"),
+                   ("condenacoes", "Condenações ligadas ao cargo"), ("honrarias", "Honrarias"), ("fontes", "Fontes")]
+CSS_SECOES = ("<style>.secnav{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 18px}.secnav a{font-size:.8rem;padding:5px 10px;border:1px solid var(--border);"
+              "border-radius:999px;color:var(--ink)!important;text-decoration:none!important}.sec{border-top:1px solid var(--border);padding-top:6px;margin-top:22px}"
+              ".nv{color:#9aa0a6;font-style:italic}</style>")
+
+
+def ranking_cg():
+    """Custo médio mensal, pontos e posição de cada vereador de CG (o mesmo cálculo da página de atividade)."""
+    global _RANKING_CG
+    if _RANKING_CG is None:
+        import gerar_atividade_vereadores_cg as ga
+        d = carregar("atividade_vereadores_cg.json")
+        cfg = json.load(open(ga.CONFIG, encoding="utf-8"))
+        _, rk = ga.montar(d, cfg)
+        rk = {("Papy" if x["nome"].startswith("Papy") else x["nome"]): x for x in rk}
+        pos = {n: i + 1 for i, n in enumerate(sorted(rk, key=lambda n: -rk[n]["pontos"]))}
+        rpp = {n: i + 1 for i, n in enumerate(sorted(rk, key=lambda n: rk[n]["rpp"]))}
+        dpv = {("Papy" if k.startswith("Papy") else k): v for k, v in d["diarias_portal"]["por_vereador"].items()}
+        _RANKING_CG = (rk, pos, rpp, dpv)
+    return _RANKING_CG
+
+
+def corpo_vereador_cg(p, g, cargo, img_html, total, n, var_txt, resumo, painel, zap, feed, ev, bloco_conf, bloco_cat, bloco_conc,
+                      bloco_notas, bloco_cx, bloco_irmaos, fonte_data):
+    """Vereador de CG em seções fixas, sempre na mesma ordem (hub da Câmara de CG, aprovado pelo dono em 26/12/2026). Campo que a base
+    ainda não tem fica "não verificado"; honraria é só exibição e não conta ponto (decisão do dono de 25/12/2026)."""
+    rk, pos, pos_rpp, dpv = ranking_cg()
+    nv = "<span class='nv'>não verificado</span>"
+    r = rk.get(p["nome"])
+    eq = (p.get("gabinete") or {}).get("equipe") or []
+    nd = sum(1 for x in eq if x.get("desligadoEm"))
+    ref = carregar("camara_municipal.json").get("referenciaPessoal") or "novembro/2026"
+    dec = lambda x: str(round(x, 1)).replace(".", ",")
+    sec = lambda i, h, c: f"<section class='sec' id='{i}'>{('<h2>' + e(h) + '</h2>') if h else ''}{c}</section>"
+    nome_completo = (" · " + e(p["nomeCompleto"])) if p.get("nomeCompleto") else ""
+    perfil = (f"<div class=\"perfil\">{img_html}<div><h1>{e(p['nome'])}</h1><div class=\"cargo\">{e(cargo)} · {e(p['partido'] or 'sem partido')}"
+              f"{nome_completo}</div></div></div>")
+    kp = ""
+    if r:
+        b = r["b"]
+        kp = ("<div class='resumo-grid'>" + "".join(f'<div class="resumo-item"><div class="resumo-val">{e(v)}</div><div class="resumo-label">{e(l)}</div></div>' for v, l in [
+            (brl(r["custo"]), "custo médio mensal para a cidade"), (f"{len(eq)} ({len(eq) - nd} ativos)", f"servidores pagos no gabinete em {ref}"),
+            (compacto(b["verba_jan_set_2026"]), "verba indenizatória jan–set/2026"), (compacto(b["emendas_2026_indicadas"]["valor"]), "emendas 2026 indicadas")]) + "</div>"
+              f"<p>{pos[p['nome']]}º de 29 em pontos no ranking de atividade · {pos_rpp[p['nome']]}º de 29 em R$ por ponto (menor custo por ponto primeiro).</p>")
+    acoes = (f"<div class=\"acoes\"><a class=\"btn prim\" href=\"{painel}\">Ver detalhes no painel</a>"
+             f"<a class=\"btn zap\" href=\"{zap}\" target=\"_blank\" rel=\"noopener\">💬 Compartilhar no WhatsApp</a>"
+             + (f'<a class="btn" href="{feed}">🔔 Seguir notas novas (RSS)</a>' if feed else '')
+             + (f'<a class="btn" href="{e(p["urlOficial"])}" target="_blank" rel="noopener">Fonte oficial ↗</a>' if p.get('urlOficial') else '') + "</div>")
+    resumo_txt = (f"<p><strong>{e(p['nome'])}</strong> gastou <strong>{brl(total)}</strong> de {e(g['cota'])} em {ANO}"
+                  f"{f', registrados em <strong>{milhar(n)}</strong> notas fiscais' if n else ''}.{var_txt}</p>")
+    c = CSS_SECOES + "<p class=\"breadcrumb\"><a href=\"/\">Início</a> / <a href=\"/camara-municipal/campo-grande/\">Câmara de Campo Grande</a> / " + e(p["nome"]) + "</p><article>"
+    c += perfil + "<nav class='secnav'>" + "".join(f"<a href='#{i}'>{t}</a>" for i, t in SECOES_VEREADOR) + "</nav>"
+    c += sec("resumo", "", resumo_txt + nota_correcao(p) + kp + f"<div class=\"resumo-grid\">{resumo}</div>" + acoes + bloco_patrimonio(p))
+    if r:
+        cus = tabela_simples(["Parte do custo médio mensal", "Valor"], [
+            ("Subsídio", brl(r["sub"])), ("Verba indenizatória (média jan–set/2026)", brl(r["ver"])), (f"Folha do gabinete ({ref})", brl(r["gab"])),
+            ("Diárias (média jan/2025–nov/2026)", brl(r["dia"])), ("<b>Total</b>", f"<b>{brl(r['custo'])}</b>")])
+    else:
+        cus = f"<p>Custo médio mensal: {nv}.</p>"
+    c += sec("custo", "Salário e custo", cus + quanto_ganha(p["grupo"]))
+    c += sec("equipe", "", bloco_equipe(p))
+    c += sec("verba", "Verba indenizatória", grafico(ev, ANO) + bloco_verba_faltante_cg(p, ev) + bloco_conf + bloco_cat + bloco_conc + bloco_camara_cg(p)
+             + bloco_notas + (bloco_sinais.bloco(p["nome"]) if p.get("ms") else "") + bloco_cx)
+    d = dpv.get(p["nome"]) or {}
+    c += sec("diarias", "Diárias", tabela_simples(["Ano", "Diárias", "Pago"], [
+        (a, str(int((d.get(a) or {}).get("quantidade", 0))) if float((d.get(a) or {}).get("quantidade", 0)).is_integer() else dec((d.get(a) or {}).get("quantidade", 0)),
+         brl((d.get(a) or {}).get("pago", 0))) for a in ("2025", "2026")]) + "<p class='aviso'>Portal novo da Câmara de Campo Grande. Destino e motivo de cada viagem ainda não estão publicados aqui.</p>")
+    c += sec("emendas", "Emendas", bloco_emendas(p) + bloco_emendas_vereadores.bloco(p["nome"])
+             + f"<p class='aviso'>Pagamento de cada emenda e entidade que recebeu: {nv} (inventário das fontes em andamento).</p>")
+    if r:
+        b = r["b"]
+        atv = tabela_simples(["Item", "2025–2026"], [("Leis (participação)", b["leis_particip"]), ("Projetos de lei", b["projetos_particip"]),
+                             ("Indicações", milhar(b["indicacoes_2025"] + b["indicacoes_2026"])), ("Moções (congratulação, pesar, demais)", sum(b["mocoes"].values())),
+                             ("Pontos no ranking", f"{dec(r['pontos'])} ({pos[p['nome']]}º)"), ("R$ por ponto", f"{brl(r['rpp'])} ({pos_rpp[p['nome']]}º)")])
+    else:
+        atv = f"<p>{nv}</p>"
+    c += sec("atividade", "Atividade", atv + "<p><a href='/camara-municipal/campo-grande/atividade/'>Método, leis item a item e ranking completo →</a></p>"
+             + bloco_producao(p) + bloco_votacoes(p) + bloco_diogrande.do_vereador(p["nome"]))
+    c += sec("presenca", "Presença e votos", f"<p>{nv}: a Câmara não publica presença nem voto nominal por sessão; pedido de acesso à informação pronto.</p>")
+    c += sec("condenacoes", "Condenações ligadas ao cargo", f"<p>{nv}. Entram só condenações ligadas ao cargo, de fonte oficial: improbidade administrativa "
+             "(cadastro oficial do CNJ), contas julgadas irregulares pelo TCE-MS e inelegibilidade registrada no TSE. Não entram contagem de processos, "
+             "processo em andamento, processo pessoal nem operação policial.</p>")
+    c += sec("honrarias", "Honrarias", f"<p>{nv} (base ainda não coletada). Só exibição: honraria não conta ponto no ranking.</p>")
+    c += sec("fontes", "Fontes", f"<h3>Como citar</h3><div class=\"citar\">COFRE ABERTO MS. <i>{e(p['nome'])} ({e(cargo)}): gastos de {e(g['cota'])} em {ANO}</i>. "
+             f"Fonte dos dados: {e(FONTE_OFICIAL[p['grupo']])}. Coletados em {data_br(fonte_data)}. Disponível em: {SITE}{p['url']}</div>"
+             "<p style=\"margin-top:14px;font-size:.78rem\">Folha e portal de transparência da Câmara Municipal de Campo Grande (verba, folha, despesas, diárias, "
+             "duodécimo), atas e DIOGRANDE (atividade), TSE (eleição de 2024). Sem CPF nem matrícula — <a href=\"/metodologia.html\">veja a metodologia</a>.</p>"
+             + bloco_irmaos)
+    return c + "</article>"
+
+
+def tabela_simples(cab, linhas):
+    num = lambda i: " class='num'" if i else ""
+    th = "".join(f"<th{num(i)}>{e(x)}</th>" for i, x in enumerate(cab))
+    return ("<div class='tabela-wrap'><table><thead><tr>" + th + "</tr></thead><tbody>"
+            + "".join("<tr>" + "".join(f"<td{num(i)}>{x}</td>" for i, x in enumerate(l)) + "</tr>" for l in linhas)
+            + "</tbody></table></div>")
 
 
 _PRODUCAO = None
@@ -876,7 +983,7 @@ def quanto_ganha(grupo):
     """04/12/2026 (SEO, dono): link para a página de salário do cargo, com o número dos dados (páginas de pergunta)."""
     if grupo == "vereador":
         v = (carregar("camara_municipal.json").get("vereadores") or [{}])[0]
-        sal, perg, url = v.get("salarioBase"), "Quanto ganha um vereador de Campo Grande?", "/vereadores-campo-grande.html"
+        sal, perg, url = v.get("salarioBase"), "Quanto ganha um vereador de Campo Grande?", "/camara-municipal/campo-grande/"
     elif grupo == "estadual":
         v = (carregar("deputados_estaduais_ms.json").get("vereadores") or [{}])[0]
         sal, perg, url = v.get("salarioBase"), "Quanto ganha um deputado estadual de MS?", "/perguntas/quanto-ganha-um-deputado-estadual-de-ms/"

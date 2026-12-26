@@ -16,7 +16,9 @@ from pathlib import Path
 RAIZ = Path(os.environ.get("RAIZ") or Path(__file__).resolve().parent.parent)
 DADOS = RAIZ / "dados" / "atividade_vereadores_cg.json"
 CONFIG = RAIZ / "config" / "ranking_atividade_cg.json"
-PAGINA = RAIZ / "atividade-vereadores-campo-grande" / "index.html"
+# 26/12/2026: a página mudou para dentro do hub da Câmara de CG (aprovado pelo dono em 26/12/2026); o endereço antigo
+# (/atividade-vereadores-campo-grande/) redireciona para cá (scripts/redirecionamentos.py)
+PAGINA = RAIZ / "camara-municipal" / "campo-grande" / "atividade" / "index.html"
 
 AVISO_FIXO = ("Presença, voto nominal e o total de requerimentos não entram porque a Câmara "
               "não publica esses dados por vereador. O ranking mede o que está nas fontes oficiais, "
@@ -227,6 +229,11 @@ def posicoes(itens, chave):
     return out
 
 
+ABAS_HUB = [("#visao-geral", "Visão geral"), ("#vereadores", "Vereadores"), ("#equipes", "Equipes dos gabinetes"),
+            ("#verba", "Verba indenizatória"), ("#diarias", "Diárias"), ("#emendas", "Emendas"), ("#despesas", "Despesas e contratos"),
+            ("#duodecimo", "Duodécimo"), ("atividade/", "Atividade e produtividade")]
+
+
 def montar(d, cfg):
     nomes = sorted(d["base"], key=lambda n: unicodedata.normalize("NFKD", n).encode("ascii", "ignore").decode().lower())
     base, vetos, req = d["base"], d["vetos"], d["requerimentos"]
@@ -254,7 +261,12 @@ def montar(d, cfg):
     sem_dia = sum(1 for n in nomes if not dpv[n]["2025"] and not dpv[n]["2026"])
 
     p = []
-    p.append("<main><p><a style='color:#F4C841' href='/orgao/camara-campo-grande/'>← Câmara de Campo Grande</a></p>")
+    p.append("<main><p><a style='color:#F4C841' href='/camara-municipal/campo-grande/'>← Câmara de Campo Grande</a></p>")
+    # abas do hub da Câmara de CG (26/12/2026): a atividade é a aba "Atividade e produtividade", em página própria
+    p.append("<nav style='display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 18px'>" + "".join(
+        f"<a href='/camara-municipal/campo-grande/{a}' style='padding:7px 12px;border:1px solid {'#F4C841' if a == 'atividade/' else '#3a3520'};"
+        f"border-radius:999px;color:{'#111' if a == 'atividade/' else '#f5f1e6'};background:{'#F4C841' if a == 'atividade/' else 'transparent'};"
+        f"text-decoration:none;font-size:14px;font-weight:600'>{t}</a>" for a, t in ABAS_HUB) + "</nav>")
     p.append("<div class=\"tag\">CÂMARA DE CAMPO GRANDE — 12ª LEGISLATURA — RANKING COM MÉTODO PÚBLICO</div>")
     p.append("<h1>Atividade dos vereadores de Campo Grande</h1>")
     p.append("<p>12ª legislatura, 2025–2026. Conferido em 23/12/2026 nas fontes oficiais da Câmara. Número significa "
@@ -543,6 +555,8 @@ def main():
     import links_externos  # 23/12/2026: links externos em nova aba já na geração da página
     novo = links_externos.ajustar(novo)
     PAGINA.write_text(novo, encoding="utf-8")
+    import redirecionamentos  # endereço antigo continua funcionando (26/12/2026)
+    redirecionamentos.main()
     print("página gerada:", PAGINA)
 
 

@@ -165,6 +165,8 @@ jobs:
 
       - name: Títulos das perguntas e do STF com o número dos dados e a fonte
         run: python3 tests/test_titulos_seo.py
+      - name: Hub da Câmara de CG — abas, 29 por custo, redirecionamentos, menu e seções do vereador (26/12/2026)
+        run: python3 tests/test_hub_camara_cg.py
 
       - name: SEO entidades e cidades (breadcrumb, hub de cidade, empresa leve, descrição de nota)
         run: python3 tests/test_seo_entidades.py

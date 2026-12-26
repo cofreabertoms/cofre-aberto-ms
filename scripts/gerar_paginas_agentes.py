@@ -196,7 +196,7 @@ def vereadores():
 <article><h1>Vereadores de MS em {ANO}: quem são e quanto ganham</h1>
 <p>Vereadores eleitos em 2024 nas {len(linhas)} câmaras do interior de Mato Grosso do Sul, segundo o TSE, com o número de vagas de cada câmara.
 O subsídio mensal aparece quando a folha publicada pela câmara traz os vereadores (vale o valor mais comum na folha mais recente).
-A Câmara de Campo Grande tem <a href="/vereadores-campo-grande.html">página própria</a>. É o resultado da eleição; quem assumiu depois
+A Câmara de Campo Grande tem <a href="/camara-municipal/campo-grande/">página própria</a>. É o resultado da eleição; quem assumiu depois
 (suplente) aparece na página de cada câmara.</p>
 {BUSCA}
 <div class='tabela-wrap'><table class='lst'><thead><tr><th>Câmara</th><th class='num'>Vagas</th><th>Eleitos em 2024 (TSE)</th><th class='num'>Subsídio mensal</th></tr></thead>
@@ -263,7 +263,7 @@ def individuais():
         p, v = t.get("prefeito") or {}, t.get("vice") or {}
         nome = titulo(p.get("urna") or p.get("nome"))
         pag_pref = "/prefeitura-campo-grande/" if sl == "campo-grande" else f"/prefeitura-municipal/{sl}/"
-        pag_cam = "/vereadores-campo-grande.html" if sl == "campo-grande" else f"/camara-municipal/{sl}/"
+        pag_cam = "/camara-municipal/campo-grande/" if sl == "campo-grande" else f"/camara-municipal/{sl}/"
         sal = salario_prefeito(sl)
         if sal:
             s_txt = f"{brl(sal[0])} brutos por mês (folha de {sal[1]} de {ANO}, portal da prefeitura)"

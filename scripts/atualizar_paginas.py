@@ -382,7 +382,9 @@ def main():
 
     # ---------------- vereadores-campo-grande.html ----------------
     p = ROOT / "vereadores-campo-grande.html"
-    if p.exists() and vereadores:
+    # 26/12/2026: virou redirecionamento para o hub da Câmara de CG (/camara-municipal/campo-grande/, aprovado pelo dono em
+    # 26/12/2026); o conteúdo (verba, ranking, subsídio, pergunta do salário) mora no hub (scripts/gerar_hub_camara_cg.py)
+    if p.exists() and vereadores and "http-equiv='refresh'" not in p.read_text(encoding="utf-8"):
         html = p.read_text(encoding="utf-8")
         subsidio = (vereadores[0].get("salarioBase") or 26080.98)
         html = troca(html, r'(<div class="resumo-grid">\n).*?(\n    </div>)',

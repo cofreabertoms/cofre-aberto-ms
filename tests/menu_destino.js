@@ -67,11 +67,24 @@ async function noPainel(b, opt, rotulo, lista) {
     const alvo = page.locator(".sidebar nav button, .sidebar nav a.nav-link, .sidebar > a[href], .sidebar a[href='index.html']").filter({ hasText: new RegExp("^\\s*" + it.nome.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\s*$") }).first();
     if (!(await alvo.count())) { ok(`painel/${rotulo}: '${it.nome}' no menu`, false, "item não encontrado"); await page.close(); continue; }
     if (!(await alvo.isVisible())) { ocultos.push(`painel/${rotulo}: ${it.nome}`); await page.close(); continue; }  // oculto por desenho (ex.: Apoie)
+    // 26/12/2026: no painel, "Câmara CG" continua sendo a aba interativa (#aba=camara, usada pela busca e pelos posts);
+    // fora do painel o item leva ao hub. Aqui o certo é a aba abrir e ter o link para a página do item (o hub).
+    const abaDoBotao = await alvo.evaluate(el => el.tagName === "BUTTON" ? (el.dataset.tab || null) : null);
     try {
       await alvo.scrollIntoViewIfNeeded({ timeout: 5000 });
       await Promise.all([page.waitForLoadState("load").catch(() => {}), alvo.click({ timeout: 8000 })]);
     } catch (e) { ok(`painel/${rotulo}: '${it.nome}' clicável`, false, e.message.split("\n")[0]); await page.close(); continue; }
     await page.waitForTimeout(it.href.includes("#") && !it.href.includes("#aba=") ? 3000 : 1200);
+    if (abaDoBotao && it.href.startsWith("/") && !it.href.includes("#") && page.url().includes("cofre-aberto-ms.html")) {
+      const r = await page.evaluate(({ tab, href }) => { const t = document.getElementById("tab-" + tab);
+        return { ativa: !!t && t.classList.contains("active"), link: !!t && !!t.querySelector(`a[href="${href}"]`),
+                 quadro: !!t && !!t.querySelector("iframe.aba-pagina") }; }, { tab: abaDoBotao, href: it.href });
+      if (!r.quadro) {  // aba que abre a página num quadro (Apoie, Vereadores MS...) segue a conferência normal abaixo
+        ok(`painel/${rotulo}: '${it.nome}' → aba ${abaDoBotao} com link para ${it.href}`, r.ativa && r.link,
+           `aba ${r.ativa ? "ativa" : "inativa"} · link ${r.link ? "presente" : "ausente"}`);
+        await page.close(); continue;
+      }
+    }
     const d = await destino(page, it);
     let ativo = true;
     if (page.url().includes("cofre-aberto-ms.html") && !it.href.startsWith("/cofre-aberto-ms.html#aba=") && !d.det.startsWith("/")) {

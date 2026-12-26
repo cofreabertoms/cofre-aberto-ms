@@ -1156,6 +1156,7 @@ jobs:
           python3 scripts/gerar_pagina_diario.py || echo "⚠️ gerar_pagina_diario.py falhou — páginas anteriores mantidas"
           python3 scripts/gerar_pagina_emendas_interior.py || echo "⚠️ gerar_pagina_emendas_interior.py falhou — página anterior mantida"
           python3 scripts/gerar_paginas_temas.py || echo "⚠️ gerar_paginas_temas.py falhou — páginas anteriores mantidas"
+          python3 scripts/gerar_hub_camara_cg.py || echo "⚠️ gerar_hub_camara_cg.py falhou — hub da Câmara de CG anterior mantido"  # 26/12/2026, aprovado pelo dono
           python3 scripts/gerar_prefeitura_cg_funcionarios.py || echo "⚠️ gerar_prefeitura_cg_funcionarios.py falhou — página anterior mantida"
           python3 scripts/gerar_pente_fino.py || echo "⚠️ gerar_pente_fino.py falhou — páginas anteriores mantidas"
       - name: Metodologia — tabela de mudanças de regra do ICP (a partir de ICP_DOCUMENTACAO.md, seção 3.0)

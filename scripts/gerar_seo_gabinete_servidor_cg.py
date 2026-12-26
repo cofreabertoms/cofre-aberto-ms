@@ -80,7 +80,7 @@ def main():
 <h1>{esc(e['nome'].title())}</h1><div class="card"><p>{esc(e['cargo'])} — Câmara Municipal de Campo Grande/MS, gabinete de <a href="/vereador/{vs}/">{esc(v['nome'])}</a>.</p>
 {f"<p><strong>Desligado em {esc(e['desligadoEm'])}</strong>, segundo a data de desligamento da folha republicada pela Câmara; o salário de {REF} foi pago.</p>" if e.get("desligadoEm") else ""}<p>Salário bruto em {REF}: <strong>{money(e['bruto'])}</strong>, folha oficial do Portal da Transparência da Câmara. Bruto é o valor antes dos descontos; o líquido não é publicado nesta página.</p>
 <p>É o {pos}º maior bruto entre os {len(nomeados)} servidores nomeados do gabinete, cuja folha bruta total é {money(g['gastoPessoalMensal'])} em {REF} ({g['numFuncionarios']} servidores).</p>
-<p><a href="/vereador/{vs}/gabinete/">Equipe completa do gabinete de {esc(v['nome'])}</a> · <a href="/vereador/{vs}/">{esc(v['nome'])}, vereador: gastos e notas</a> · <a href="/atividade-vereadores-campo-grande/">Atividade dos vereadores de Campo Grande</a> · <a href="/orgao/camara-campo-grande/">Câmara de Campo Grande no Cofre Aberto MS</a> · <a href="/servidores/">Todos os servidores nomeados</a></p></div>
+<p><a href="/vereador/{vs}/gabinete/">Equipe completa do gabinete de {esc(v['nome'])}</a> · <a href="/vereador/{vs}/">{esc(v['nome'])}, vereador: gastos e notas</a> · <a href="/camara-municipal/campo-grande/atividade/">Atividade dos vereadores de Campo Grande</a> · <a href="/orgao/camara-campo-grande/">Câmara de Campo Grande no Cofre Aberto MS</a> · <a href="/servidores/">Todos os servidores nomeados</a></p></div>
 <div class="card"><h2>Outros servidores do mesmo gabinete</h2><p>{colegas}</p></div>"""
             urls["servidores"].append(write(f"servidor/{ss}/index.html",
                 page(surl, f"{e['nome'].title()}, {e['cargo']} em Campo Grande (MS): salário bruto",
@@ -100,7 +100,7 @@ def main():
 <h1>Gabinete de {esc(v['nome'])}, vereador de Campo Grande (MS)</h1>
 <div class="card"><p>{g['numFuncionarios']} servidores pagos em {REF}{desl_txt(g)}, folha bruta de <strong>{money(g['gastoPessoalMensal'])}</strong> em {REF}.</p>{nota}{aviso}</div>
 <table><tr><th>Servidor</th><th>Cargo</th><th>Bruto {REF}</th></tr>{rows}</table>
-<div class="card"><p><a href="/vereador/{vs}/">{esc(v['nome'])}, vereador: verba, notas e emendas</a> · <a href="/atividade-vereadores-campo-grande/">Atividade e ranking dos vereadores</a> · <a href="/orgao/camara-campo-grande/">Câmara de Campo Grande</a> · <a href="/servidores/">Servidores de todos os gabinetes</a></p></div>"""
+<div class="card"><p><a href="/vereador/{vs}/">{esc(v['nome'])}, vereador: verba, notas e emendas</a> · <a href="/camara-municipal/campo-grande/atividade/">Atividade e ranking dos vereadores</a> · <a href="/orgao/camara-campo-grande/">Câmara de Campo Grande</a> · <a href="/servidores/">Servidores de todos os gabinetes</a></p></div>"""
         urls["vereadores"].append(f"/vereador/{vs}/"); gabinete_links.append((v["nome"], gurl))
         urls["gabinetes"].append(write(f"vereador/{vs}/gabinete/index.html",
             page(gurl, f"Gabinete de {v['nome']} em Campo Grande (MS): equipe e folha",
