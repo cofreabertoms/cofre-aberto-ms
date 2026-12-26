@@ -2,10 +2,12 @@ name: Backup espelho do repositório (cifrado)
 
 # 25/12/2026 (dono, opção A do checklist da reescrita do histórico): cópia completa de TODO o histórico do Git, antes
 # de qualquer reescrita. Manual (só roda quando disparado). Faz um espelho (git clone --mirror, todos os refs), empacota
-# num bundle (git bundle --all), confere o bundle, cifra com AES-256 pela senha do secret ARTEFATO_CHAVE
-# (scripts/cifrar_artefato.sh) e guarda como artefato por 90 dias. O histórico antigo tem máscaras de CPF com dígitos:
+# num bundle (git bundle --all), confere o bundle, cifra com AES-256 pela senha do secret BACKUP_CHAVE
+# (scripts/cifrar_artefato.sh) e guarda como artefato por 90 dias. BACKUP_CHAVE é um secret próprio, criado e guardado
+# pelo dono (26/12/2026): NÃO é o ARTEFATO_CHAVE, que também abre o cofre cifrado do repositório (cifrado/cpf6-*) e o
+# checkpoint do Pente-fino — trocar o ARTEFATO_CHAVE deixaria o cofre fechado. O histórico antigo tem máscaras de CPF com dígitos:
 # o arquivo nunca sai aberto, e o log só mostra o SHA do main, a contagem de commits e o sha256 do bundle.
-# Para abrir: baixar o artefato, decifrar com a mesma senha (gpg --decrypt), extrair o tar e rodar
+# Para abrir: baixar o artefato, decifrar com a senha do BACKUP_CHAVE (gpg --decrypt), extrair o tar e rodar
 # "git bundle verify cofre-aberto-ms-espelho.bundle" e "git clone cofre-aberto-ms-espelho.bundle teste".
 on:
   workflow_dispatch:
@@ -37,10 +39,12 @@ jobs:
           rm -rf espelho.git
           cat backup/LEIA-ME.txt
           echo "bundle: $(du -h backup/cofre-aberto-ms-espelho.bundle | cut -f1) · $(cat backup/SHA256SUMS)"
-      - name: Cifrar (AES-256, senha do secret ARTEFATO_CHAVE)
+      - name: Cifrar (AES-256, senha do secret BACKUP_CHAVE, guardada pelo dono)
         env:
-          ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
-        run: scripts/cifrar_artefato.sh backup artefato_cifrado/cofre-aberto-ms-espelho.tar.gpg && rm -rf backup
+          ARTEFATO_CHAVE: ${{ secrets.BACKUP_CHAVE }}   # o script lê a senha desta variável
+        run: |
+          [ -n "${ARTEFATO_CHAVE:-}" ] || { echo "❌ o secret BACKUP_CHAVE ainda não foi cadastrado: nada é cifrado nem enviado"; rm -rf backup; exit 1; }
+          scripts/cifrar_artefato.sh backup artefato_cifrado/cofre-aberto-ms-espelho.tar.gpg && rm -rf backup
       - name: Guardar como artefato por 90 dias
         uses: actions/upload-artifact@v4
         with:
