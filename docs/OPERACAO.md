@@ -7,6 +7,21 @@ publicado, ICP, dado pessoal, base nova, custo, DNS/Cloudflare ou histórico do 
 
 Formato: uma linha por evento, mais recente no topo — data (Campo Grande) · o quê · causa · o que foi feito (commit).
 
+## Para o relatório de domingo
+
+Itens que precisam do dono mas não são emergência (dado pessoal/CPF, ICP, base nova, mudança de dado publicado,
+reescrita do histórico, custo, DNS/Cloudflare). O relatório semanal leva no máximo 3 decisões e depois move os itens
+relatados para "Já relatado".
+
+| Desde | Item | Decisão pedida |
+|---|---|---|
+| 25/12/2026 | Reescrita do histórico do Git (máscaras de 5 e 6 dígitos) | em andamento: backup pronto, janela 26/12 08h–11h, só com "pode reescrever" |
+
+### Já relatado
+
+| Relatado em | Item |
+|---|---|
+
 ## Correções operacionais
 
 | Data | O quê | Causa | Feito |
