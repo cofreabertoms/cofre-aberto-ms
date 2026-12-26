@@ -291,8 +291,9 @@ jobs:
   monitoramento:
     # Job próprio desde 25/12/2026 (pedido do dono): o teste mais lento do workflow (16–20 min no runner do GitHub),
     # em paralelo com o "smoke". O "Testar site" só passa se os dois passarem.
+    # 26/12/2026: 45 min — a proteção da publicação passou a refazer todas as páginas derivadas quando mantém uma base.
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
