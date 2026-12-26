@@ -461,6 +461,43 @@ def folha_fiorilli():
             break
 
 
+def folha_desligados(sha="c1d05e74fe7d1a553a1aa29cbe7923d18688663f"):
+    """Cruza (no runner, em memória) a folha 11/2026 com local de trabalho publicada no nosso repositório até 15/12/2026
+    com a exportação de hoje, pelo nome; imprime só contagens e somas por gabinete, com e sem desligados."""
+    import collections, requests, unicodedata
+    sa = lambda t: re.sub(r"[^A-Z0-9 ]", "", unicodedata.normalize("NFKD", str(t or "").upper()).encode("ascii", "ignore").decode()).strip()
+    snap = requests.get(f"https://raw.githubusercontent.com/cofreabertoms/cofre-aberto-ms/{sha}/dados/camara_municipal.json", timeout=120).json()
+    lot = {}
+    for nome, cargo, lotacao in snap["servidoresNomes"]["lista"]:
+        lot.setdefault(sa(nome), set()).add(lotacao)
+    vers = {sa(v["nome"]) for v in snap["vereadores"]}
+    time.sleep(7)
+    regs = requests.get("http://45.225.6.93:8079/transparencia/VersaoJson/Pessoal/?Listagem=Servidores&Empresa=1&Ano=2026&ConectarExercicio=2026&MesFinalPeriodo=11",
+                        timeout=120, headers={"User-Agent": "Mozilla/5.0 (CofreAbertoMS; transparencia publica)"}).json()
+    def val(v):
+        return float(str(v).replace(".", "").replace(",", ".")) if isinstance(v, str) and "," in str(v) else float(v or 0)
+    tot = collections.Counter(); des = collections.Counter(); s_tot = collections.defaultdict(float); s_des = collections.defaultdict(float)
+    sem_lot = ambig = 0
+    for x in regs:
+        ls = lot.get(sa(x.get("NOME")))
+        if not ls:
+            sem_lot += 1; continue
+        if len(ls) > 1:
+            ambig += 1; continue
+        l = next(iter(ls))
+        tot[l] += 1; s_tot[l] += val(x.get("PROVENTOS"))
+        if str(x.get("DATADESLIGAMENTO") or "").strip():
+            des[l] += 1; s_des[l] += val(x.get("PROVENTOS"))
+    gab = [l for l in tot if sa(l) in vers]
+    print(f"\n== folha 11/2026 de hoje × local de trabalho de 15/12: casados {sum(tot.values())} · sem lotação conhecida {sem_lot} · nome repetido {ambig}", flush=True)
+    print(f"   gabinetes: {sum(tot[l] for l in gab)} servidores / R$ {sum(s_tot[l] for l in gab):,.2f}; com data de desligamento: {sum(des[l] for l in gab)} / R$ {sum(s_des[l] for l in gab):,.2f}; sem desligados: {sum(tot[l]-des[l] for l in gab)} / R$ {sum(s_tot[l]-s_des[l] for l in gab):,.2f}", flush=True)
+    for l in sorted(gab, key=lambda k: -s_tot[k]):
+        if des[l] or "RIVERTON" in sa(l):
+            print(f"   {l}: {tot[l]} / R$ {s_tot[l]:,.2f} · desligados {des[l]} / R$ {s_des[l]:,.2f} · sem desligados {tot[l]-des[l]} / R$ {s_tot[l]-s_des[l]:,.2f}", flush=True)
+    d = collections.Counter(str(x.get("DATADESLIGAMENTO") or "")[:7] for x in regs if str(x.get("DATADESLIGAMENTO") or "").strip())
+    print(f"   desligamentos por mês (folha inteira): {sorted(d.items())}", flush=True)
+
+
 def grade(app, anos_seletor):
     caminho = f"/{app}/"
     print(f"\n######## {caminho}", flush=True)
@@ -536,8 +573,10 @@ def main():
             detalhe(app, det)
     if "cronologia3" in a.etapas:
         cronologia3()
-    if "folha" in a.etapas:
+    if "folha" in a.etapas.split(","):
         folha_fiorilli()
+    if "desligados" in a.etapas:
+        folha_desligados()
     tematicas = sorted(x for x in apps if TEMA.search(x))
     print(f"\n== telas encontradas no total: {sorted(apps)}", flush=True)
     print(f"== telas com tema de interesse (folha, contratos, licitações, verba…): {tematicas}", flush=True)
