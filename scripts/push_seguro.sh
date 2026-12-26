@@ -21,6 +21,9 @@ if [ "$n" != "0" ]; then echo "⛔ coleta rodando ($n) — push NÃO feito, cole
 if ! git pull -q --rebase --autostash origin main; then
   echo "❌ pull/rebase falhou (conflito?) — push NÃO feito, coleta NÃO disparada"; exit 1
 fi
+if ! bash scripts/conferir_commits_proibidos.sh HEAD; then
+  echo "❌ histórico com commit proibido (config/commits_proibidos.txt) — push NÃO feito, coleta NÃO disparada"; exit 1
+fi
 if ! git push -q origin main; then
   echo "❌ push falhou — coleta NÃO disparada"; exit 1
 fi

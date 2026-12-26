@@ -100,6 +100,9 @@ jobs:
       - name: LGPD — regra única CNPJ × CPF (caso ambíguo só com o cadastro da Receita)
         run: python3 tests/test_regra_cnpj.py
 
+      - name: Push seguro recusa histórico com commit proibido (histórico antigo removido)
+        run: python3 tests/test_commits_proibidos.py
+
       - name: CNPJ — nenhum dígito verificador inválido em dado publicado (Câmara CG, federais, diários)
         run: python3 tests/test_cnpj_digito.py
 
