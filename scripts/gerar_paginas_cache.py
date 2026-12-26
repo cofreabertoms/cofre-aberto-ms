@@ -71,6 +71,39 @@ def quem_pagou(lst):
     return "prefeituras" if all(x.get("esfera") == "M" for x in lst) else "órgãos públicos"
 
 
+def curto(v):
+    """R$ 500 mil / R$ 1,5 mi (26/12/2026, SEO: valor curto no título e na descrição; o valor exato fica na página)."""
+    from gerar_paginas_parlamentares import compacto
+    return compacto(v).replace(",0 mil", " mil").replace(",0 mi", " mi")
+
+
+def cidade_de(x):
+    return x.get("cidade") or x.get("cidadeOrgao") or ""
+
+
+def snippet_artista(nome, lst, ano, total):
+    """26/12/2026 (SEO, aprovado pelo dono em 26/12/2026): título até 60 e descrição até 155 caracteres, valor na frente."""
+    maior = max(x["valor"] for x in lst)
+    opc_t = ([f"Cachê de {nome} em {ano}: {curto(maior)}", f"Cachê de {nome}: {curto(maior)}"] if len(lst) == 1 else
+             [f"Cachê de {nome} em {ano}: até {curto(maior)} por show", f"Cachê de {nome}: até {curto(maior)} por show",
+              f"Cachê de {nome}: até {curto(maior)}"])
+    titulo = next((x for x in opc_t if len(x) <= 60), f"Cachê de {nome} em {ano}")
+    por_valor = sorted(lst, key=lambda x: -x["valor"])
+    if len(lst) <= 2:
+        partes = " e ".join(f"{curto(x['valor'])}" + (f" em {cidade_de(x)}" if cidade_de(x) else "") for x in por_valor)
+        opc_d = [f"{curto(total)} pagos a {nome} por órgãos de MS em {ano}: {partes}. Datas e contratos no PNCP."] if len(lst) == 2 else \
+                [f"{curto(total)} pagos a {nome} por um órgão de MS em {ano}" + (f", em {cidade_de(lst[0])}" if cidade_de(lst[0]) else "")
+                 + ". Data, evento e contrato no PNCP."]
+    else:
+        m = por_valor[0]
+        opc_d = [f"{curto(total)} pagos a {nome} por órgãos de MS em {ano}, em {milhar(len(lst))} contratações; maior cachê: {curto(m['valor'])}"
+                 + (f" em {cidade_de(m)}" if cidade_de(m) else "") + ". Contratos no PNCP."]
+    opc_d.append(f"{curto(total)} pagos a {nome} por órgãos de MS em {ano}, em {milhar(len(lst))} "
+                 f"{'contratação' if len(lst) == 1 else 'contratações'}. Contratos no PNCP.")
+    desc = next((x for x in opc_d if len(x) <= 155), opc_d[-1])
+    return titulo, desc
+
+
 def pagina_artista(chave, lst, ano):
     nome = nome_exibido(chave, lst)
     lst = sorted(lst, key=lambda x: x.get("dataShow") or x.get("publicado") or "")
@@ -91,9 +124,7 @@ def pagina_artista(chave, lst, ano):
               "inexigibilidade de profissional do setor artístico (Lei 14.133/2021, art. 74, II). O valor de cada contrato pode incluir "
               "estrutura, transporte e hospedagem, conforme o que foi contratado.</p>"
               "<p><a href='/shows-pagos-com-dinheiro-publico-ms/'>Veja todos os shows pagos com dinheiro público em MS →</a></p>")
-    titulo = f"Cachê de {nome} em MS: {brl(total)} pagos por {quem} em {ano} | Cofre Aberto MS"
-    desc = (f"{nome}: {brl(total)} pagos por {quem} de MS em {ano}, em {milhar(len(lst))} "
-            f"{'contratação' if len(lst) == 1 else 'contratações'}. Veja órgão, cidade, data, valor e o contrato no PNCP.")
+    titulo, desc = snippet_artista(nome, lst, ano, total)
     pergunta = f"Quanto custa o cachê de {nome} em MS?"
     return url, pagina(url, titulo, desc, f"Cachê de {nome} em MS em {ano}", corpo, faq_ld(url, [(pergunta, r)]),
                        migalha="<a href='/cache/'>Cachês</a>"), (nome, total, len(lst))
@@ -134,9 +165,22 @@ def main():
                f"<tr><td><a href='{u}'>{e(n)}</a></td><td class='num'>{milhar(c)}</td><td class='num'>{brl(t)}</td></tr>" for u, n, t, c in linhas]))
     if outras:
         idx += ("<h2>Outros artistas com página</h2><p class='aviso'>" + " · ".join(f"<a href='{u}'>{e(n)}</a>" for u, n, *_ in outras) + "</p>")
-    paginas.append(("/cache/", pagina("/cache/", f"Quanto custa o cachê de um artista? Shows pagos por órgãos de MS em {ano} | Cofre Aberto MS",
-                                      f"Cachê de artista pago com dinheiro público em MS em {ano}: {milhar(len(linhas))} artistas, valor de cada show e o contrato no PNCP.",
-                                      f"Cachês de artistas pagos em MS em {ano}", idx).replace("{RELACIONADAS}", "")))
+    # 26/12/2026 (SEO, aprovado pelo dono em 26/12/2026): maior cachê na frente do título e FAQ
+    top = max(d.get("shows") or [{"valor": 0}], key=lambda x: x.get("valor") or 0)
+    top_nome = (nome_exibido(top["chaveArtista"], grupos[top["chaveArtista"]]) if top.get("chaveArtista") in grupos
+                else (top.get("artista") or "um artista"))
+    tit_idx = next((x for x in (f"Cachê de artistas em MS em {ano}: até {curto(top['valor'])} por show",
+                                f"Cachês de artistas em MS: até {curto(top['valor'])} por show") if len(x) <= 60), f"Cachês de artistas em MS em {ano}")
+    desc_idx = (f"{milhar(len(linhas))} artistas pagos por órgãos de MS em {ano}, com o valor de cada show e o contrato no PNCP. "
+                f"Maior cachê: {top_nome}, {curto(top['valor'])}.")
+    maior_total = linhas[0] if linhas else None
+    faq_idx = [(f"Quanto custa o cachê de um artista em MS?",
+                f"Em {ano}, órgãos públicos de MS pagaram até {brl(top['valor'])} por um show ({top_nome})."
+                + (f" Entre os {milhar(len(linhas))} artistas desta página, o maior total no ano foi de {maior_total[1]}: "
+                   f"{brl(maior_total[2])} em {milhar(maior_total[3])} contratações." if maior_total else "")
+                + " Fonte: contratos publicados no PNCP.")]
+    paginas.append(("/cache/", pagina("/cache/", tit_idx, desc_idx, f"Cachês de artistas pagos em MS em {ano}", idx,
+                                      faq_ld("/cache/", faq_idx)).replace("{RELACIONADAS}", "")))
     mudou = sum(escreve_se_mudou(ROOT / u.strip("/") / "index.html", h) or 0 for u, h in paginas if h)
     # chave do artista → página, para os links da lista de shows e das páginas de município
     escreve_se_mudou(ROOT / "dados" / "cache_index.json", json.dumps(indice, ensure_ascii=False, indent=0, sort_keys=True))

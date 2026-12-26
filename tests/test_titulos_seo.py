@@ -122,6 +122,43 @@ else:
             erros.append(f"capa: seção {it['name']} aponta para página que não existe ({cam})")
     oks += 1
 
+# snippets de 26/12/2026 (aprovados pelo dono em 26/12/2026): título até 60 e descrição até 155 caracteres nas páginas de
+# muita impressão e CTR baixo e nas famílias (artista, empresa, prefeito); FAQPage onde a proposta pôs
+import html as _html
+
+
+def _ld_tipos(texto):
+    out = []
+    for bloco in re.findall(r'<script type="application/ld\+json"[^>]*>(.*?)</script>', texto, re.S):
+        j = json.loads(bloco)
+        out += [x.get("@type") for x in j.get("@graph", [j])]
+    return out
+
+
+_snip = ["/salario-ministros-stf/", "/perguntas/quanto-ganha-um-deputado-federal/", "/perguntas/quanto-ganha-um-senador/",
+         "/perguntas/o-que-e-supersalario-e-teto-constitucional/", "/cache/", "/shows-pagos-com-dinheiro-publico-ms/",
+         "/confiabilidade/doems/", "/diario-oficial-estado-ms/"]
+_familias = sorted(p for d in ("cache", "empresa", "prefeito") for p in (ROOT / d).glob("*/index.html"))
+for arq in [ROOT / u.strip("/") / "index.html" for u in _snip] + _familias:
+    if not arq.exists():
+        erros.append(f"{arq.relative_to(ROOT)}: página não existe")
+        continue
+    tx = arq.read_text(encoding="utf-8")
+    if 'http-equiv="refresh"' in tx:
+        continue
+    tit = _html.unescape(re.search(r"<title>([^<]*)</title>", tx).group(1))
+    desc = _html.unescape(re.search(r'<meta name="description" content="([^"]*)"', tx).group(1))
+    if len(tit) > 60 or len(desc) > 155:
+        erros.append(f"{arq.relative_to(ROOT)}: título com {len(tit)} (máx. 60) ou descrição com {len(desc)} caracteres (máx. 155)")
+    else:
+        oks += 1
+for u in ("/cache/", "/shows-pagos-com-dinheiro-publico-ms/", "/diario-oficial-estado-ms/", "/empresa/06628333/", "/prefeito/ivinhema/"):
+    arq = ROOT / u.strip("/") / "index.html"
+    if arq.exists() and "FAQPage" not in _ld_tipos(arq.read_text(encoding="utf-8")):
+        erros.append(f"{u}: sem FAQPage nos dados estruturados")
+    else:
+        oks += 1
+
 for x in erros:
     print("❌", x)
 print(f"{'✅' if not erros else '❌'} títulos e descrições (perguntas e STF): {oks} conferências OK · {len(erros)} erro(s)")

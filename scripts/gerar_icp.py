@@ -890,7 +890,14 @@ dl{display:grid;grid-template-columns:minmax(150px,240px) minmax(0,1fr);gap:6px 
                 {"@type": "ListItem", "position": 1, "name": "Início", "item": _base + "/"},
                 {"@type": "ListItem", "position": 2, "name": "Confiabilidade dos dados (ICP)", "item": _base + "/cofre-aberto-ms.html#aba=confiabilidade"},
                 {"@type": "ListItem", "position": 3, "name": _nome_b, "item": _url_b}]}]}
-        html_b = cabecalho(f"{b['nome']} — confiabilidade dos dados (ICP) | Cofre Aberto MS", f"Status de verificação, nota ICP, origem, testes e histórico de conferências da base {b['nome']}.",
+        tit_b, desc_b = (f"{b['nome']} — confiabilidade dos dados (ICP) | Cofre Aberto MS",
+                         f"Status de verificação, nota ICP, origem, testes e histórico de conferências da base {b['nome']}.")
+        if fid == "doems" and b.get("registros"):  # 26/12/2026 (SEO, aprovado pelo dono em 26/12/2026): a busca "doems" cai aqui
+            n_b = f"{b['registros']:,}".replace(",", ".")
+            tit_b = f"DOEMS: {n_b} atos do Diário Oficial de MS — confiabilidade"
+            desc_b = (f"Diário Oficial de MS (DOEMS): {n_b} atos lidos pelo Cofre Aberto MS. Para buscar contratos e dispensas por empresa "
+                      f"ou órgão, abra a página do DOEMS.")
+        html_b = cabecalho(tit_b, desc_b,
                            f"/confiabilidade/{fid}/", None, ld_b, tipo="website").replace("</head>", est + "</head>") + corpo_b + RODAPE
         escreve_se_mudou(pasta / fid / "index.html", html_b)
     # /monitoramento/ continua funcionando: leva para a página nova
