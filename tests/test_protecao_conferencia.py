@@ -69,6 +69,30 @@ check("versão: conferência não aplicada" in src, "o job próprio da conferên
 # 3. evolução mensal entre os derivados regerados
 check(pp.DERIVADOS[0] == ["scripts/gerar_analises.py"], f"manter uma base regera a evolução mensal primeiro: {pp.DERIVADOS[0]}")
 
+# 3b. (26/12/2026) toda página que lê arquivo de base é refeita quando a base é mantida, e o SEO/mapa/máscara vêm no fim
+import re as _re
+_job = wf["jobs"]["commit_e_push"]
+_chamados = []
+for _st in _job["steps"]:
+    _run = _st.get("run") or ""
+    if "proteger_publicacao.py" in _run:
+        break
+    _chamados += _re.findall(r"python3 (?:-u )?(scripts/[\w/]+\.py)", _run)
+_arqs_base = {Path(a).name for v in (json.load(open(ROOT / "dados" / "icp.json", encoding="utf-8")).get("bases") or {}).values()
+              for a in (v.get("arquivos") or [])}
+_der = [d[0] for d in pp.DERIVADOS]
+_faltam = [s for s in dict.fromkeys(_chamados)
+           if _re.match(r"scripts/(gerar_paginas?_|gerar_boletim)", s) and (ROOT / s).exists()
+           and any(x in (ROOT / s).read_text(encoding="utf-8") for x in _arqs_base) and s not in _der]
+check(not _faltam, f"páginas que leem arquivos de base são refeitas quando a base é mantida (faltam: {_faltam})")
+_der_ord = [s for s in _der if s != "scripts/mascarar_cpf.py"]  # a máscara também roda no começo (dados)
+_ordem_wf = [s for s in dict.fromkeys(_chamados) if s in _der_ord]
+check(_ordem_wf == [s for s in _der_ord if s in _ordem_wf], f"derivados na mesma ordem do atualizar.yml: {_ordem_wf}")
+check(_der[-4:] == ["scripts/mapa_site.py", "scripts/gerar_seo_gabinete_servidor_cg.py", "scripts/aplicar_seo_schema.py", "scripts/mascarar_cpf.py"],
+      f"mapa do site, SEO (link do gabinete) e máscara de CPF reaplicados no fim: {_der[-4:]}")
+_src_pp = (ROOT / "scripts" / "proteger_publicacao.py").read_text(encoding="utf-8")
+check('git("checkout", "HEAD", "--", *v["arquivos"])' in _src_pp, "derivado que regrava arquivo de base mantida é desfeito (a base mantida não muda)")
+
 # 4. execuções inválidas fora do ICP
 inv = gi.execucoes_invalidas()
 check({"45624667052", "45639387411", "45649872489"} <= set(inv) and all(inv.values()), "as 3 execuções de 25/11 anotadas como inválidas, com motivo")

@@ -73,8 +73,19 @@ ARQUIVOS_BASE_PADRAO = {"senadores": ["dados/senadores_ms.json"], "deputados": [
 # derivados regerados depois de manter uma base (para continuarem iguais aos dados publicados)
 # 25/11/2026: gerar_analises.py (evolução mensal, conexões, RSS) entra primeiro — sem ele, manter Deputados deixava a
 # evolução mensal da coleta rejeitada e o teste de integridade bloqueava o site inteiro.
-DERIVADOS = [["scripts/gerar_analises.py"], ["scripts/gerar_dados_abertos.py"], ["scripts/gerar_paginas_parlamentares.py"], ["scripts/gerar_painel_leve.py"],
-             ["scripts/atualizar_paginas.py"], ["scripts/mascarar_cpf.py", "--paginas"]]
+# 26/12/2026 (erro nosso): manter Supersalários deixou as páginas de tema, de órgãos e o boletim com o número da coleta
+# reprovada (393 pessoas acima do teto contra 428 da base mantida) e tirou das páginas de vereador o link do gabinete,
+# porque só parte das páginas era refeita e o SEO não era reaplicado. Agora todas as páginas que leem arquivos de base
+# são refeitas, na ordem do atualizar.yml, e o mapa do site, o SEO e a máscara de CPF são reaplicados no fim
+# (tests/test_protecao_conferencia.py confere a lista contra o workflow).
+DERIVADOS = [["scripts/gerar_analises.py"], ["scripts/gerar_dados_abertos.py"], ["scripts/gerar_paginas_parlamentares.py"],
+             ["scripts/gerar_paginas_notas_camara_cg.py"], ["scripts/gerar_paginas_empresas.py"], ["scripts/gerar_paginas_orgaos.py"],
+             ["scripts/gerar_paginas_cache.py"], ["scripts/gerar_paginas_municipios.py"], ["scripts/gerar_paginas_camaras.py"],
+             ["scripts/gerar_paginas_prefeituras.py"], ["scripts/gerar_paginas_agentes.py"], ["scripts/gerar_paginas_agencias.py"],
+             ["scripts/gerar_pagina_emendas_vereadores.py"], ["scripts/gerar_pagina_diogrande.py"], ["scripts/gerar_pagina_diario.py"],
+             ["scripts/gerar_pagina_emendas_interior.py"], ["scripts/gerar_paginas_temas.py"], ["scripts/gerar_boletim.py"],
+             ["scripts/gerar_painel_leve.py"], ["scripts/atualizar_paginas.py"], ["scripts/mapa_site.py"],
+             ["scripts/gerar_seo_gabinete_servidor_cg.py"], ["scripts/aplicar_seo_schema.py"], ["scripts/mascarar_cpf.py", "--paginas"]]
 
 
 def arquivos_das_bases():
@@ -161,6 +172,10 @@ def manter_bases(por_base, mapa):
     for cmd in DERIVADOS:
         if (RAIZ / cmd[0]).exists():
             roda([sys.executable, *cmd])
+    # guarda: se algum derivado regravou um arquivo de base mantida, ele volta ao HEAD (a base mantida não muda)
+    for v in mantidas.values():
+        if v["arquivos"]:
+            git("checkout", "HEAD", "--", *v["arquivos"])
     with open(BLOQUEIO / "relatorio.md", "w", encoding="utf-8") as f:
         f.write(f"# Bases mantidas na versão anterior — {_agora_local_cg():%d/%m/%Y %H:%M}\n\nRun: {os.environ.get('GITHUB_RUN_ID', 'local')}\n\n")
         for b, v in mantidas.items():
