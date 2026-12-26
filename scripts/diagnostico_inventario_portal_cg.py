@@ -420,6 +420,47 @@ def cronologia3():
         print(f"   tipo '{v[:30] or 'todos'}': {len(hb)} bytes · registros={P.total_registros(hb)} · campos={cs} · rótulos={rot} · datas 1ª pág: {datas[:1] + datas[-1:]}", flush=True)
 
 
+def folha_fiorilli():
+    """Exportação JSON de servidores do Fiorilli da Câmara CG (45.225.6.93:8079): campos e lotação por servidor.
+    Imprime só nomes de campo, lotações (nomes de gabinete/setor), contagens e somas — nunca nome ou documento."""
+    import collections, requests
+    base = "http://45.225.6.93:8079/transparencia/VersaoJson/Pessoal/?Listagem=Servidores&Empresa=1"
+    sess = requests.Session(); sess.headers.update({"User-Agent": "Mozilla/5.0 (CofreAbertoMS; transparencia publica)"})
+    for mes in (11, 12):
+        for param in ("Ano=2026&ConectarExercicio=2026", "Exercicio=2026"):
+            time.sleep(7)
+            try:
+                r = sess.get(f"{base}&{param}&MesFinalPeriodo={mes:02d}", timeout=120)
+                regs = r.json() if r.status_code == 200 else None
+            except Exception as e:
+                print(f"\n== folha {mes:02d}/2026 ({param.split('=')[0]}): {type(e).__name__}", flush=True)
+                continue
+            if BLOQ.search(r.text or ""):
+                print(f"BLOQUEIO|folha Fiorilli", flush=True)
+                return
+            if not isinstance(regs, list) or not regs:
+                print(f"\n== folha {mes:02d}/2026 ({param.split('=')[0]}): HTTP {r.status_code}, sem lista", flush=True)
+                continue
+            chaves = list(regs[0].keys())
+            print(f"\n== folha {mes:02d}/2026 ({param.split('=')[0]}): {len(regs)} registros · campos: {chaves}", flush=True)
+            def val(v):
+                try:
+                    return float(str(v).replace(".", "").replace(",", ".")) if isinstance(v, str) and "," in str(v) else float(v or 0)
+                except Exception:
+                    return 0.0
+            cp = next((c for c in chaves if "PROVENTO" in c.upper()), None)
+            for c in chaves:
+                if re.search(r"LOTA|LOCAL|DIVIS|SETOR|DEPART|UNIDADE|SECRET|ORGAO|CENTRO|TRABALHO", c, re.I):
+                    cnt = collections.Counter(str(x.get(c) or "").strip() for x in regs)
+                    soma = collections.defaultdict(float)
+                    for x in regs:
+                        soma[str(x.get(c) or "").strip()] += val(x.get(cp)) if cp else 0
+                    print(f"   campo {c}: {len(cnt)} valores distintos · " + " | ".join(f"{k or '(vazio)'}: {n} / R$ {soma[k]:,.2f}" for k, n in cnt.most_common(60)), flush=True)
+            alvo = [x for x in regs if "ASSISTENTE PARLAMENTAR V" == str(x.get("CARGO") or "").strip().upper() and abs(val(x.get(cp)) - 5748.01) < 0.02]
+            print(f"   Assistente Parlamentar V com proventos R$ 5.748,01: {len(alvo)} registro(s) · lotação: {[{c: x.get(c) for c in chaves if re.search(r'LOTA|LOCAL|DIVIS|SETOR|TRABALHO', c, re.I)} for x in alvo]}", flush=True)
+            break
+
+
 def grade(app, anos_seletor):
     caminho = f"/{app}/"
     print(f"\n######## {caminho}", flush=True)
@@ -495,6 +536,8 @@ def main():
             detalhe(app, det)
     if "cronologia3" in a.etapas:
         cronologia3()
+    if "folha" in a.etapas:
+        folha_fiorilli()
     tematicas = sorted(x for x in apps if TEMA.search(x))
     print(f"\n== telas encontradas no total: {sorted(apps)}", flush=True)
     print(f"== telas com tema de interesse (folha, contratos, licitações, verba…): {tematicas}", flush=True)
