@@ -144,6 +144,70 @@ def resumo(x):
             "gov": x["gov"]["pago"], "emendas": x["emendas"]["valor"]}
 
 
+# 26/12/2026 (SEO, aprovado pelo dono em 26/12/2026): CNPJ completo e valor na frente do título (até 60 caracteres),
+# descrição até 155 e FAQ ("qual é o CNPJ", "quanto recebeu"). Nome curto: o trecho antes de " - " da razão social, ou a
+# razão social sem a natureza jurídica; nome comum só onde a razão social não serve (Caixa).
+NOME_CURTO = {"00360305": "Caixa"}
+_SUFIXOS = re.compile(r"[\s,.-]+(LTDA\.?|S\.?/?A\.?|S/A|EIRELI|ME|EPP|MEI|LIMITADA)\.?$", re.I)
+_MINUS = {"de", "da", "do", "das", "dos", "e", "em", "para", "a", "o"}
+
+
+def titulo_caso(s):
+    def palavra(w, i):
+        if i and w.lower() in _MINUS:
+            return w.lower()
+        return "-".join(x[:1].upper() + x[1:].lower() if len(x) > 3 or not x.isalpha() or x.lower() in _MINUS else x.upper()
+                        for x in w.split("-"))
+    return " ".join(palavra(w, i) for i, w in enumerate(s.split()))
+
+
+def nome_curto(raiz, nome):
+    if raiz in NOME_CURTO:
+        return NOME_CURTO[raiz]
+    base = nome.split(" - ")[0] if " - " in nome else nome
+    for _ in range(2):
+        base = _SUFIXOS.sub("", base).strip()
+    return titulo_caso(base) if base.isupper() else base
+
+
+def snippet_empresa(raiz, nome, cnpj, total, fontes):
+    curto = nome_curto(raiz, nome)
+    v = compacto(total).replace(",0 mil", " mil").replace(",0 mi", " mi") if total >= 0.01 else None
+    opc = ([f"CNPJ {cnpj}: {curto} recebeu {v} em MS", f"CNPJ {cnpj}: {curto}, {v} em MS"] if v else
+           [f"CNPJ {cnpj}: {curto}, contratos em MS"]) + [f"CNPJ {cnpj}: {curto}"]
+    titulo = next((o for o in opc if len(o) <= 60), None)
+    if not titulo:  # nome longo: corta no fim de uma palavra
+        resto = 60 - len(f"CNPJ {cnpj}: ")
+        titulo = f"CNPJ {cnpj}: " + curto[:resto].rsplit(" ", 1)[0].rstrip(",;-–")
+    def por(f, curta=False):
+        m = re.match(r"(\d+) parlamentar\(es\) de MS", f)
+        if m:
+            n = int(m.group(1))
+            return ("de " if curta else "por ") + (f"{n} parlamentares de MS" if n > 1 else "1 parlamentar de MS")
+        mapa = {"Prefeitura de Campo Grande": ("pela Prefeitura de CG", "da Prefeitura de CG"),
+                "Governo do Estado": ("pelo Governo de MS", "do Governo de MS"),
+                "emendas parlamentares": ("por emendas parlamentares", "de emendas parlamentares")}
+        return mapa.get(f, ("por " + f, "de " + f))[1 if curta else 0]
+    junta = lambda q: (", ".join(q[:-1]) + " e " + q[-1]) if len(q) > 1 else (q[0] if q else "por órgãos públicos de MS")
+    quem_txt, quem_curto = junta([por(f) for f in fontes]), junta([por(f, True) for f in fontes]) if fontes else "de órgãos públicos de MS"
+    limpo = lambda s: _SUFIXOS.sub("", _SUFIXOS.sub("", s).strip()).strip()
+    caso = lambda s: titulo_caso(s) if s.isupper() else s
+    if " - " in nome:
+        quem_e = f"{curto} ({caso(limpo(nome.split(' - ', 1)[1]))})"
+    else:
+        quem_e = caso(limpo(nome))
+    if v:
+        opc = [f"{quem_e}, CNPJ {cnpj}: {v} pagos {quem_txt} em {ANO}. Notas e fontes oficiais.",
+               f"{quem_e}, CNPJ {cnpj}: {v} {quem_curto} em {ANO}. Notas e fontes.",
+               f"{curto}, CNPJ {cnpj}: {v} pagos {quem_txt} em {ANO}. Notas e fontes oficiais.",
+               f"{curto}, CNPJ {cnpj}: {v} pagos por órgãos públicos de MS em {ANO}. Notas e fontes oficiais."]
+    else:
+        opc = [f"{quem_e}, CNPJ {cnpj}: contratos e licitações com órgãos públicos de MS em {ANO}, com as fontes oficiais.",
+               f"{curto}, CNPJ {cnpj}: contratos e licitações com órgãos públicos de MS em {ANO}."]
+    desc = next((o for o in opc if len(o) <= 155), opc[-1][:152].rsplit(" ", 1)[0] + "…")
+    return titulo, desc, curto
+
+
 def pagina(x, nome):
     r = resumo(x)
     raiz = x["raiz"]
@@ -159,12 +223,20 @@ def pagina(x, nome):
     if r["emendas"]:
         fontes.append("emendas parlamentares")
     total = r["parl"] + r["pref"] + r["gov"] + r["emendas"]
-    titulo = f"{nome} (CNPJ {fmt_cnpj(cnpjs[0])[:10]}): quanto recebeu do poder público em MS | Cofre Aberto MS"
-    desc = (f"{nome} recebeu {compacto(total)} em {ANO} de " + ", ".join(fontes)
-            + ". Veja notas fiscais, contratos, licitações e quem pagou, com links para as fontes oficiais.")
-    jsonld = {"@context": "https://schema.org", "@type": "Organization", "name": nome, "taxID": fmt_cnpj(cnpjs[0]),
-              "url": SITE + url, "subjectOf": {"@type": "Dataset", "name": f"Pagamentos públicos a {nome} em {ANO}",
-                                               "url": SITE + url, "creator": {"@type": "Organization", "name": "Cofre Aberto MS"}}}
+    titulo, desc, curto = snippet_empresa(raiz, nome, fmt_cnpj(cnpjs[0]), total, fontes)
+    org = {"@type": "Organization", "name": nome, "taxID": fmt_cnpj(cnpjs[0]),
+           "url": SITE + url, "subjectOf": {"@type": "Dataset", "name": f"Pagamentos públicos a {nome} em {ANO}",
+                                            "url": SITE + url, "creator": {"@type": "Organization", "name": "Cofre Aberto MS"}}}
+    outros = [fmt_cnpj(c) for c in cnpjs[1:4]]
+    faq = [(f"Qual é o CNPJ de {curto}?",
+            f"{nome}: CNPJ {fmt_cnpj(cnpjs[0])}" + (f"; outros números da mesma empresa nos pagamentos de MS: {', '.join(outros)}" if outros else "")
+            + ". O link da página abre o comprovante na Receita Federal.")]
+    if total >= 0.01:
+        faq.append((f"Quanto {curto} recebeu do poder público em MS em {ANO}?",
+                    f"{brl(total)} em {ANO}, pagos por " + ", ".join(fontes) + ", segundo as fontes oficiais reunidas nesta página "
+                    "(notas de parlamentares, pagamentos da Prefeitura de Campo Grande, do Governo de MS e emendas)."))
+    jsonld = {"@context": "https://schema.org", "@graph": [org, {"@type": "FAQPage", "url": SITE + url, "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}]}
     itens = []
     if r["parl"]:
         itens.append((brl(r["parl"]), f"de parlamentares de MS ({milhar(sum(p['notas'] for p in x['parl'].values()))} nota{'s' if sum(p['notas'] for p in x['parl'].values()) > 1 else ''})"))

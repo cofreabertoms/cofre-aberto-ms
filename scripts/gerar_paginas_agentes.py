@@ -207,8 +207,37 @@ A Câmara de Campo Grande tem <a href="/vereadores-campo-grande.html">página pr
 
 
 
-def _pagina_agente(url, titulo_pag, desc, breadcrumb_nome, corpo):
+def snippet_prefeito(nome, partido, cidade, sal):
+    """26/12/2026 (SEO, aprovado pelo dono em 26/12/2026): salário na frente (título até 60, descrição até 155). Sem
+    salário conferido na folha, o título continua sem número."""
+    part = f" ({partido})" if partido else ""
+    if sal:
+        valor, mes = brl(sal[0]), f"{str(sal[1])[:3]}/{ANO}"
+        tit = next((x for x in (f"Salário do prefeito de {cidade} em {ANO}: {valor}", f"Salário do prefeito de {cidade}: {valor}",
+                                f"Prefeito de {cidade}: salário de {valor}") if len(x) <= 60), f"Salário do prefeito de {cidade}")
+        opc = [f"{nome}{part}, eleito(a) em 2024, tem salário de {valor} brutos por mês (folha de {mes}). Veja quanto a Prefeitura de {cidade} pagou em {ANO}.",
+               f"{nome}{part}, eleito(a) em 2024: salário de {valor} brutos por mês (folha de {mes}). Veja o que a Prefeitura de {cidade} pagou em {ANO}.",
+               f"{nome}{part}, eleito(a) em 2024: salário de {valor} brutos por mês (folha de {mes}) e o que a prefeitura pagou em {ANO}.",
+               f"Prefeito(a) de {cidade}: salário de {valor} brutos por mês (folha de {mes}) e o que a prefeitura pagou em {ANO}."]
+        faq = [(f"Quanto ganha o prefeito de {cidade}?",
+                f"{valor} brutos por mês, segundo a folha de {sal[1]} de {ANO} publicada no portal da Prefeitura de {cidade}. "
+                f"Prefeito(a) eleito(a) em 2024, segundo o TSE: {nome}{part}.")]
+    else:
+        tit = next((x for x in (f"Prefeito(a) de {cidade} (MS): {nome}", f"Prefeito(a) de {cidade}: salário e despesas")
+                    if len(x) <= 60), f"Prefeito(a) de {cidade}")
+        opc = [f"{nome}{part}, prefeito(a) eleito(a) de {cidade} em 2024 (TSE): salário na folha da prefeitura e quanto a prefeitura pagou em {ANO}.",
+               f"{nome}{part}, eleito(a) em 2024 (TSE): salário e quanto a Prefeitura de {cidade} pagou em {ANO}.",
+               f"Prefeito(a) de {cidade}: eleição de 2024 (TSE), salário e quanto a prefeitura pagou em {ANO}."]
+        faq = None
+    desc = next((x for x in opc if len(x) <= 155), opc[-1])
+    return tit, desc, faq
+
+
+def _pagina_agente(url, titulo_pag, desc, breadcrumb_nome, corpo, faq=None):
     jsonld = {"@context": "https://schema.org", "@graph": [breadcrumb(breadcrumb_nome, url)]}
+    if faq:  # 26/12/2026 (SEO, aprovado pelo dono em 26/12/2026): FAQPage nas páginas de prefeito com salário conferido
+        jsonld["@graph"].append({"@type": "FAQPage", "url": SITE + url, "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]})
     html = cabecalho(titulo_pag, desc, url, None, jsonld, tipo="website",
                      voltar_para="/vereadores/" if url.startswith("/vereador/") else None).replace(
         "</style>", CSS_EXTRA + CSS + "</style>", 1) + corpo + RODAPE
@@ -267,11 +296,8 @@ def individuais():
 <a href="/prefeitura-municipal/">Todas as prefeituras de MS</a></p>
 <p class="aviso">Fontes: TSE (eleição de 2024) e portal de transparência da prefeitura. Valor que a fonte não
 publica fica como não verificado, com o motivo.</p></article>"""
-        _pagina_agente(f"/prefeito/{sl}/",
-                       f"{nome}, prefeito(a) de {cidade} (MS): salário e despesas | Cofre Aberto MS",
-                       f"{nome} ({p.get('partido') or ''}), prefeito(a) eleito(a) de {cidade} em 2024 (TSE): "
-                       f"salário na folha da prefeitura e quanto a prefeitura pagou em {ANO}.",
-                       f"Prefeito(a) de {cidade}", corpo)
+        tit_p, desc_p, faq_p = snippet_prefeito(nome, p.get("partido"), cidade, sal)
+        _pagina_agente(f"/prefeito/{sl}/", tit_p, desc_p, f"Prefeito(a) de {cidade}", corpo, faq_p)
         indice["prefeitos"].append({"nome": nome, "cidade": cidade, "url": f"/prefeito/{sl}/"})
         n_pref += 1
     for cidade in sorted(tse_v, key=norm):

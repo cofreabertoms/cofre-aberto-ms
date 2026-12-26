@@ -43,6 +43,15 @@ CSS_TEMA = CSS_EXTRA + """
 TEMAS, PERGUNTAS = [], []  # (url, título curto) para o sitemap e os links entre as páginas
 VEREADOR_CG = []  # (pergunta, resposta) do vereador de CG: a página é /vereadores-campo-grande.html
 TETO_FAQ = []  # (pergunta, resposta) da página do teto (/salario-ministros-stf/): FAQPage
+FAQ_TEMAS = {}  # 26/12/2026: {url: [(pergunta, resposta)]} — FAQPage de outras páginas de tema (shows)
+
+
+def titulo_artista(nome):
+    """'CHITÃOZINHO E XORORÓ' → 'Chitãozinho e Xororó' (o PNCP grava em maiúsculas; a página de cachê usa o nome normal)."""
+    if not nome or not nome.isupper():
+        return nome
+    minus = {"e", "de", "da", "do", "das", "dos", "&"}
+    return " ".join(w.lower() if i and w.lower() in minus else w.capitalize() for i, w in enumerate(nome.split()))
 
 
 def carregar(nome):
@@ -543,11 +552,20 @@ def tema_teto_stf():
     corpo += ("<p><a href='/perguntas/o-que-e-supersalario-e-teto-constitucional/'>O que é supersalário e qual é o teto do funcionalismo?</a> · "
               "<a href='/perguntas/quanto-ganha-um-senador/'>Quanto ganha um senador?</a></p>")
     TETO_FAQ[:] = [(f"Quanto ganha um ministro do STF em {ano}?", r)]
+    if u.get("ministros"):  # 26/12/2026: segunda pergunta do FAQ, o líquido do contracheque (aprovado pelo dono em 26/12/2026)
+        liqs = [m["liquido"] for m in u["ministros"]]
+        TETO_FAQ.append((f"Quanto um ministro do STF recebe líquido?",
+                         f"No contracheque de {u['mes'][5:]}/{u['mes'][:4]}, o líquido dos {len(liqs)} ministros publicados pelo STF foi de "
+                         f"{brl(min(liqs))} a {brl(max(liqs))}, porque outras verbas (férias, vantagens pessoais, abono) entram além do subsídio "
+                         f"de {brl(teto)} (fonte: STF, reunido pelo DadosJusBr)."))
     # 04/12/2026 (SEO, dono): pergunta + número principal no título; descrição com o dado e a fonte
     lei = ((ss.get("tetoFonte") or "").split("—")[-1].split(", em vigor")[0].strip() or "Lei nº 14.520/2023")
-    return ("/salario-ministros-stf/", f"Salário de ministro do STF em {ano}: {brl(teto)} por mês, o teto | Cofre Aberto MS",
-            f"Quanto ganha um ministro do STF: {brl(teto)} brutos por mês em {ano}, o teto do funcionalismo. Veja o contracheque "
-            f"de cada ministro, com outras verbas e o líquido. Fonte: {lei} e STF/DadosJusBr.",
+    # 26/12/2026 (SEO, aprovado pelo dono em 26/12/2026): título até 60 e descrição até 155 caracteres, número na frente
+    maior_liq = max((m["liquido"] for m in u.get("ministros") or []), default=None)
+    extra = (f" Com outras verbas, o maior líquido foi {brl(maior_liq)} ({u['mes'][5:]}/{u['mes'][:4]})." if maior_liq else
+             f" Veja o contracheque de cada ministro.")
+    return ("/salario-ministros-stf/", f"Salário de ministro do STF em {ano}: {brl(teto)}",
+            f"Ministro do STF recebe {brl(teto)} brutos por mês, o teto do funcionalismo.{extra} Fonte: STF.",
             f"Salário dos ministros do STF em {ano}: o teto do funcionalismo", corpo)
 
 
@@ -1541,8 +1559,15 @@ def tema_shows():
             [f"<tr><td>{art({'chaveArtista': r.get('chave')}, r['artista'])}</td><td class='num'>{r['contratacoes']}</td><td class='num'>{brl(r['menor'])}</td><td class='num'>{brl(r['maior'])}</td></tr>" for r in rep[:15]])
     corpo += "<p>" + painel("shows", "Todos os shows, com busca por artista, cidade e evento") + "</p>"
     corpo += f"<p class='aviso'>Fonte: {e(d['fonte'])}. A Prefeitura de Campo Grande não publica essas contratações no PNCP.</p>"
-    return ("/shows-pagos-com-dinheiro-publico-ms/", f"Quanto MS gastou com shows em {ano}: {compacto(d['valorShows'])} em {milhar(d['totalShows'])} cachês | Cofre Aberto MS",
-            f"Quanto o Governo de MS e as prefeituras pagaram em shows em {ano}: {compacto(d['valorShows'])} em {milhar(d['totalShows'])} cachês. Maior: {top.get('artista') or ''} ({compacto(top['valor'])}).",
+    # 26/12/2026 (SEO, aprovado pelo dono em 26/12/2026): número na frente, FAQ
+    nome_top = titulo_artista(top.get("artista") or "um show")
+    FAQ_TEMAS["/shows-pagos-com-dinheiro-publico-ms/"] = [(f"Quanto MS gastou com shows em {ano}?",
+        f"Em {ano}, o Governo de MS e as prefeituras, câmaras e fundos municipais contrataram {milhar(d['totalShows'])} shows, somando "
+        f"{brl(d['valorShows'])} em cachês, sem licitação (inexigibilidade, Lei 14.133/2021). O maior cachê foi de {nome_top}: {brl(top['valor'])} "
+        f"(fonte: contratos publicados no PNCP).")]
+    return ("/shows-pagos-com-dinheiro-publico-ms/", f"{compacto(d['valorShows'])} em shows pagos por MS em {ano}: {milhar(d['totalShows'])} cachês",
+            f"Governo de MS e prefeituras pagaram {compacto(d['valorShows'])} em {milhar(d['totalShows'])} shows em {ano}, sem licitação. "
+            f"Maior cachê: {nome_top}, {compacto(top['valor'])}. Veja cada contrato.",
             f"Shows pagos com dinheiro público em MS em {ano}", corpo)
 
 
@@ -2114,9 +2139,9 @@ def perguntas():
         corpo = (f"<div class='resposta'>{e(r)}</div>{nota}<h2>Os {len(dfs)} deputados federais de MS e a cota usada em {ANO}</h2>" + lista_parl("federal", dfs)
                  + "<p><a href='/deputado-federal/'>Veja quanto cada deputado federal gastou →</a></p>")
         out.append(("quanto-ganha-um-deputado-federal", "Quanto ganha um deputado federal?", r, corpo, "deputados",
-                    f"Salário de deputado federal em {ANO}: {brl(sal)} brutos por mês, mais a cota parlamentar (CEAP) para despesas do mandato. "
-                    f"Fonte: Câmara dos Deputados (Decreto Legislativo 172/2022).",
-                    f"Quanto ganha um deputado federal em {ANO}: {brl(sal)} + cota | Cofre Aberto MS"))
+                    f"Deputado federal recebe {brl(sal)} brutos por mês, mais a cota parlamentar (CEAP). Os {len(dfs)} de MS usaram em média "
+                    f"{compacto(media)} em {ANO}. Fonte: Câmara.",
+                    f"Salário de deputado federal em {ANO}: {brl(sal)}"))
     sub_sen = st.get("subsidio") or ss.get("teto")  # stf.json saiu em 18/11/2026; o subsídio de senador é o mesmo valor do teto
     if sub_sen:
         sens = sen.get("senadores") or []
@@ -2128,9 +2153,9 @@ def perguntas():
                  + "<p><a href='/senador/'>Veja quanto cada senador gastou →</a> · <a href='/salario-ministros-stf/'>O teto do funcionalismo em "
                  f"{ANO}</a></p>")
         out.append(("quanto-ganha-um-senador", "Quanto ganha um senador?", r, corpo, "senadores",
-                    f"Senador recebe {brl(sub_sen)} brutos por mês em {ANO}, o mesmo valor do teto, mais a cota parlamentar (CEAPS). "
-                    f"Fonte: Senado Federal (Decreto Legislativo 172/2022).",
-                    f"Quanto ganha um senador em {ANO}: salário de {brl(sub_sen)} | Cofre Aberto MS"))
+                    f"Senador recebe {brl(sub_sen)} brutos por mês, igual ao teto, mais a cota (CEAPS). Os {len(sens)} de MS já usaram "
+                    f"{compacto(sum(float(s.get('cotaGastaAno') or 0) for s in sens))} da cota em {ANO}. Fonte: Senado Federal.",
+                    f"Salário de senador em {ANO}: {brl(sub_sen)} por mês"))
     if ss.get("teto"):
         r = (f"Em MS, {milhar(ss.get('liquidoAcimaTeto') or 0)} pessoas receberam líquido acima do teto de {brl(ss['teto'])} no último mês publicado "
              f"(fonte: contracheques dos órgãos e DadosJusBr; dados de {quando()}). Supersalário é quando um servidor público recebe acima do teto "
@@ -2139,9 +2164,9 @@ def perguntas():
         corpo = (f"<div class='resposta'>{e(r)}</div>" + nota_ss_393()
                  + "<p><a href='/supersalarios-ms/'>Veja quem recebe acima do teto em MS →</a></p>")
         out.append(("o-que-e-supersalario-e-teto-constitucional", "O que é supersalário e qual é o teto do funcionalismo?", r, corpo, "supersalarios",
-                    f"O que é supersalário: receber acima do teto constitucional de {brl(ss['teto'])} em {ANO}. Em MS, "
-                    f"{milhar(ss.get('liquidoAcimaTeto') or 0)} pessoas tiveram líquido acima do teto no último mês. Fonte: folhas e DadosJusBr.",
-                    f"O que é supersalário? Teto de {brl(ss['teto'])} e {milhar(ss.get('liquidoAcimaTeto') or 0)} acima em MS | Cofre Aberto MS"))
+                    f"{milhar(ss.get('liquidoAcimaTeto') or 0)} pessoas em MS tiveram líquido acima do teto de {brl(ss['teto'])} no último mês. "
+                    f"Entenda o que é supersalário e veja os órgãos. Fonte: folhas e DadosJusBr.",
+                    f"Supersalário em MS: {milhar(ss.get('liquidoAcimaTeto') or 0)} acima do teto de {brl(ss['teto'])}"))
     r = ("A cota parlamentar é um valor mensal que deputados e senadores podem usar para pagar despesas do mandato — passagens, combustível, "
          "aluguel de escritório, divulgação, consultorias — com reembolso mediante nota fiscal. Na Câmara dos Deputados se chama CEAP, no Senado CEAPS, "
          "e nas Assembleias e Câmaras Municipais costuma se chamar verba indenizatória. Ela é separada do salário.")
@@ -2338,7 +2363,7 @@ def main():
     PERGUNTAS[:] = [(f"/perguntas/{s}/", p) for s, p, *_ in pergs]
     paginas = []
     for url, tit, desc, h1, corpo in temas:
-        ld = faq_ld(url, TETO_FAQ) if url == "/salario-ministros-stf/" and TETO_FAQ else None
+        ld = faq_ld(url, TETO_FAQ) if url == "/salario-ministros-stf/" and TETO_FAQ else (faq_ld(url, FAQ_TEMAS[url]) if FAQ_TEMAS.get(url) else None)
         paginas.append((url, pagina(url, tit, desc, h1, corpo, ld)))
     for url, tit, desc, h1, corpo in paginas_institucionais():  # não entram no "Veja também"
         html = pagina(url, tit, desc, h1, corpo).replace("com dados de fontes oficiais.", "— versão em vigor.")

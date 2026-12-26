@@ -9,7 +9,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 from gerar_paginas_parlamentares import ROOT, brl, e, escreve_se_mudou, milhar  # noqa: E402
-from gerar_paginas_temas import pagina  # noqa: E402
+from gerar_paginas_temas import faq_ld, pagina  # noqa: E402
 import bloco_diogrande as bd  # noqa: E402
 import diario_ui as ui  # noqa: E402
 
@@ -105,9 +105,17 @@ style="padding:10px;border:1px solid var(--border);border-radius:10px;background
 <tbody>{ed_linhas}</tbody></table></div>
 <p><small>Fonte: {e(d.get('fonte') or '')}. {e(d.get('nota') or '')}</small></p>
 {ui.SCRIPT}"""
-    html = pagina(f"/{slug}/", f"{titulo}: contratos, dispensas e atos",
-                  f"{milhar(len(atos))} atos extraídos com busca por empresa, CNPJ e órgão, "
-                  f"link para a página exata do PDF oficial.", titulo, corpo)
+    tit_p, desc_p, ld = (f"{titulo}: contratos, dispensas e atos",
+                         f"{milhar(len(atos))} atos extraídos com busca por empresa, CNPJ e órgão, link para a página exata do PDF oficial.", None)
+    if chave == "doems":  # 26/12/2026 (SEO, aprovado pelo dono em 26/12/2026): quem busca "doems" chega aqui, com número na frente e FAQ
+        tit_p = f"DOEMS: {milhar(len(atos))} contratos e atos do Diário Oficial de MS"
+        desc_p = (f"Busque por empresa, CNPJ ou órgão nos {milhar(len(atos))} atos do Diário Oficial do Estado de MS (DOEMS), "
+                  f"com link para a página exata do PDF oficial.")
+        ld = faq_ld(f"/{slug}/", [("O que é o DOEMS?",
+              f"O DOEMS é o Diário Oficial do Estado de Mato Grosso do Sul, onde o Governo publica leis, decretos, contratos, dispensas, "
+              f"convênios e nomeações. Esta página reúne {milhar(len(atos))} atos lidos em {milhar(len(edicoes))} edições, com link para a "
+              f"página exata do PDF oficial (diariooficial.ms.gov.br).")])
+    html = pagina(f"/{slug}/", tit_p, desc_p, titulo, corpo, ld)
     html = html.replace("{RELACIONADAS}", "")
     destino = ROOT / slug / "index.html"
     destino.parent.mkdir(exist_ok=True)
