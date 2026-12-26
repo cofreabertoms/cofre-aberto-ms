@@ -23,12 +23,20 @@ Decisões que mudam **metodologia, dados publicados, dados pessoais ou custo** (
 ## Autonomia ampliada (dono, 10/12/2026)
 - **Decida sozinho e siga em frente** em tudo que as regras já cobrem: CPF e nomes de pessoas comuns (nunca publicar), texto neutro com "sinal de atenção", nada de afrouxar o ICP, erro nosso corrigido, prévia que segue o padrão de uma prévia já aprovada (mesmo tipo de página ou de bloco) e casos parecidos com decisões que o dono já tomou.
 - **Só pergunte o que é realmente novo:** reescrever o histórico do Git, qualquer custo em dinheiro, base ou fonte nova de grande porte, mudança de regra do ICP e publicar algo que pode causar problema jurídico (acusação a pessoa, dado sensível).
-- Junte tudo no relatório das 18h, com **no máximo 3 decisões**. Sem decisão pendente, escreva "nada para decidir".
+- Junte tudo no relatório semanal de domingo (ver "Autonomia operacional", 25/12/2026), com **no máximo 3 decisões**. Sem decisão pendente, escreva "nada para decidir".
+
+## Autonomia operacional (regra permanente do dono, aprovada em 25/12/2026)
+- **Corrija e publique sem perguntar** os erros nossos que **não mudam dado publicado** (timeout, endereço/https de fonte, teste lento, falha intermitente, log). Só registre em `docs/OPERACAO.md`.
+- **Fonte fora do ar, dado velho ou fonte bloqueada:** anote em `docs/OPERACAO.md` e tente de novo **1 vez por dia**; não avise o dono.
+- **Só pergunte ao dono sobre:** dado pessoal/CPF, ICP, base nova, mudança que altera dado publicado, reescrita de histórico, custo, DNS/Cloudflare.
+- **Emergência** (dado sensível no ar, site fora do ar): avise o dono **na hora**.
+- **O resto:** 1 relatório por semana (**domingo**), com no máximo 3 decisões.
+- As vistorias diárias continuam, mas **sem relatório para o dono quando estiver tudo dentro do normal**; o que fugir do normal e não for emergência vai para o relatório de domingo (ou para `docs/OPERACAO.md`, se for operacional).
 
 ## Comunicação
-- Não perguntar coisa por coisa. Juntar tudo num **relatório por dia**, curto: o que foi feito, o que está no ar e uma **lista numerada só com o que precisa da decisão do dono**.
+- Não perguntar coisa por coisa. Juntar tudo no **relatório semanal de domingo** (desde 25/12/2026; antes era diário às 18h), curto: o que foi feito, o que está no ar e uma **lista numerada só com o que precisa da decisão do dono** (no máximo 3).
 - Ramos temporários: listar no relatório quais podem ser apagados.
-- O relatório do dia sai às **18h (horário de Campo Grande)**, mesmo que nada precise de decisão. Fora desse horário, só chamar o dono se algo estiver **quebrado no ar** (site fora, coleta parada, dado errado publicado).
+- Fora do relatório de domingo, só chamar o dono em **emergência** (dado sensível no ar, site fora do ar) ou para as perguntas da lista "Só pergunte ao dono sobre" acima.
 
 ## ICP (índice de confiabilidade) — regras de conferência
 - Conferido é só o que foi comparado **um a um** com a fonte oficial; total que bate é indicador à parte.

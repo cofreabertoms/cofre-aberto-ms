@@ -1,0 +1,27 @@
+# Registro de operação — Cofre Aberto MS
+
+Regra permanente do dono (aprovada em 25/12/2026): erros nossos que **não mudam dado publicado** (timeout, endereço/https
+de fonte, teste lento, falha intermitente, log) são corrigidos e publicados sem perguntar, e registrados aqui. Fonte fora
+do ar, dado velho ou fonte bloqueada: anotar aqui e tentar de novo 1 vez por dia, sem avisar o dono. O que muda dado
+publicado, ICP, dado pessoal, base nova, custo, DNS/Cloudflare ou histórico do Git continua indo para o dono.
+
+Formato: uma linha por evento, mais recente no topo — data (Campo Grande) · o quê · causa · o que foi feito (commit).
+
+## Correções operacionais
+
+| Data | O quê | Causa | Feito |
+|---|---|---|---|
+| 25/12/2026 | "Testar site" estourou o tempo (abertura de página aos 30 s e job aos 45 min) | runner do GitHub lento; nenhum teste reprovou | teste do monitoramento dos robôs em job próprio, em paralelo; smoke de volta a 45 min (`77ac9f0ef5`); o limite tinha subido para 60 min antes (`1c1762abd4`) |
+| 25/12/2026 | Log público do Actions com nome de quem recebeu diária e não é vereador confirmado (6 coletores) | linha de log imprimia o nome | só a contagem no log, teste `tests/test_logs_sem_nome.py` (`5faa0cd083`); logs antigos de 66 execuções apagados |
+| 25/12/2026 | Diagnóstico dos municípios tomou o portal da Câmara de Rio Negro/PR como da Câmara de Rio Negro/MS | endereço adivinhado pelo padrão do fornecedor (cidade homônima) | portal adivinhado só vale se a página for de MS (`2b6acde573`); a Câmara de Rio Negro/MS segue no Quality |
+| 25/12/2026 | Câmara de Sonora sem coleta desde 27/10 | portal mudou para https na porta 8079 | endereço corrigido (`ed18cf1b33`) |
+| 25/12/2026 | Coleta das câmaras cancelada aos 30 min | tempo do job | job com 55 min e orçamento por câmara (`b0195a7985`) |
+
+## Fontes fora do ar, velhas ou bloqueadas (tentar 1x por dia)
+
+| Desde | Fonte | Situação | Última tentativa |
+|---|---|---|---|
+| 25/12/2026 | Folha de Bonito e de Miranda (Fiorilli) | HTTP 500 do servidor da Fiorilli em todos os meses; despesas funcionam | 25/12/2026 |
+| 14/12/2026 | Câmara de Bela Vista (Quality) | portal instável (503); última coleta 14/12/2026 | 25/12/2026 |
+| 25/12/2026 | TJMS (www e www5) | bloqueado fora do Brasil (também a partir do Actions) | 25/12/2026 |
+| 23/12/2026 | Site da Câmara de CG | "Bot Verification" (não contornar) | 25/12/2026 (lembrete de checagem em 26/12) |
