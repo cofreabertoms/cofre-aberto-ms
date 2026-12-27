@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Coleta resiliente (correção geral dos estouros de tempo aprovada pelo dono em 27/12/2026).
 (a) todo passo de fonte externa dos jobs de coleta tem limite próprio (config/orcamento_passos.json) e, ao estourar, desfaz o
-    que gravou, marca "fonte lenta" e o job segue; o limite do job é só rede de segurança (≥ soma dos passos)."""
+    que gravou, marca "fonte lenta" e o job segue; o limite do job é só rede de segurança (≥ soma dos passos).
+(b) o que cada job coletou bem entra no main mesmo que um passo vizinho tenha estourado; passo interrompido pelo limite do
+    job é desfeito; dados/coleta_por_base.json guarda a data da coleta por base e as páginas mostram o aviso
+    "os dados de <base> são de DD/MM/AAAA" (coleta-aviso.js, carregado pelo apoie-config.js em todas as páginas)."""
 import json, os, re, subprocess, sys, tempfile
 from pathlib import Path
 import yaml
@@ -9,6 +12,7 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 import passo_fonte as pf  # noqa: E402
+import coleta_por_base as cpb  # noqa: E402
 
 erros, oks = [], 0
 
@@ -64,6 +68,108 @@ with tempfile.TemporaryDirectory() as tmp:
     # 4) bloco de várias linhas mantém "set -e" (erro no meio para o bloco)
     rc = pf.rodar("bloco", 1, "false\necho '{\"v\": 8}' > dados/a.json", raiz=t)
     ok(rc != 0 and (t / "dados/a.json").read_text().strip() == '{"v": 5}', "bloco não parou no erro como no Actions")
+    # 5) job interrompido no meio de um passo (limite do job): a marca fica e --desfazer-interrompido desfaz a metade
+    antes = pf.status(t)
+    t0 = __import__("time").time() - 1
+    pf._marca().write_text(json.dumps({"passo": "metade", "limite": 5, "t0": t0, "antes": antes}), encoding="utf-8")
+    (t / "dados/a.json").write_text('{"v": "pela metade"')
+    (t / "dados/meio.json").write_text("x")
+    ok(pf.desfazer_interrompido(t) == "metade", "desfazer-interrompido não achou a marca")
+    ok((t / "dados/a.json").read_text().strip() == '{"v": 1}' and not (t / "dados/meio.json").exists(),
+       "passo interrompido não foi desfeito (JSON pela metade deveria voltar ao do checkout)")
+    ok(not pf._marca().exists() and pf.desfazer_interrompido(t) is None, "marca do passo interrompido não foi apagada")
+    lin = [json.loads(x) for x in open(Path(tmp) / "situacao_passos.jsonl", encoding="utf-8")]
+    ok(lin[-1]["situacao"] == "interrompido", "passo interrompido não foi registrado")
+    rc = pf.rodar("limpo", 1, "true", raiz=t)
+    ok(rc == 0 and not pf._marca().exists(), "passo terminado deixou a marca de interrompido")
+# ---------------------------------------------------------------- (b) o que cada job coletou bem entra no main
+CFG = json.loads((ROOT / "config/coleta_bases.json").read_text(encoding="utf-8"))["bases"]
+ok(set(CFG) == set(ORC["limites"]), "config/coleta_bases.json e config/orcamento_passos.json com passos diferentes")
+for nome, job in WF["jobs"].items():
+    if not nome.startswith("coletar_"):
+        continue
+    passos = job["steps"]
+    ids = {s.get("id"): i for i, s in enumerate(passos)}
+    ok("lgpd" in ids, f"{nome}: passo de máscara sem id lgpd")
+    if "lgpd" not in ids:
+        continue
+    m = passos[ids["lgpd"]]
+    ok(m.get("if") == "always()", f"{nome}: máscara não roda depois de passo vizinho com falha (if: always())")
+    ok("passo_fonte.py --desfazer-interrompido" in m.get("run", "") and m["run"].index("desfazer") < m["run"].index("mascarar_cpf"),
+       f"{nome}: máscara não desfaz antes o passo interrompido")
+    for s in passos[ids["lgpd"] + 1:]:
+        n = s.get("name", "")
+        if re.search(r"(?i)cifrar|upload artifact|guardar", n):
+            ok("always()" in (s.get("if") or "") and "steps.lgpd.outcome == 'success'" in (s.get("if") or ""),
+               f"{nome}: '{n[:50]}' precisa de always() && steps.lgpd.outcome == 'success'")
+    sit = [s for s in passos if s.get("name", "").startswith("Situação dos passos")]
+    up = [s for s in passos if s.get("name", "") == "Upload — situação dos passos"]
+    ok(len(sit) == 1 and sit[0].get("if") == "always()" and "__entrega__" in sit[0]["run"] and "steps.lgpd.outcome" in sit[0]["run"],
+       f"{nome}: falta o passo de situação com a entrega")
+    ok(len(up) == 1 and up[0].get("if") == "always()" and up[0]["with"]["name"] == "situacao-${{ github.job }}" and passos[-1] is up[0],
+       f"{nome}: upload da situação ausente ou fora do fim")
+cp = WF["jobs"]["commit_e_push"]
+ok("!cancelled()" in cp.get("if", ""), "commit_e_push não roda quando um job de coleta falha")
+for s in cp["steps"]:
+    cond = s.get("if") or ""
+    if re.search(r"needs\.coletar_\w+\.result", cond):
+        ok("== 'success'" not in cond, f"commit_e_push: '{s.get('name','')[:50]}' ainda exige o job inteiro com sucesso")
+    if (s.get("uses") or "").startswith("actions/download-artifact") and "coletar_" in cond:
+        ok(s.get("continue-on-error") is True, f"commit_e_push: download sem continue-on-error: {s.get('name','')[:50]}")
+nomes = [s.get("name", "") for s in cp["steps"]]
+i_sit = next((i for i, n in enumerate(nomes) if n.startswith("Baixar a situação dos passos")), -1)
+i_cpb = next((i for i, n in enumerate(nomes) if n.startswith("Data da coleta por base")), -1)
+i_pag = next((i for i, n in enumerate(nomes) if n.startswith("Gerar uma página por parlamentar")), 10**6)
+ok(0 <= i_sit < i_cpb < i_pag, "commit_e_push: data da coleta por base fora de ordem (baixar situação → gravar → páginas)")
+if i_cpb >= 0:
+    ok("toJSON(needs)" in cp["steps"][i_cpb].get("env", {}).get("NEEDS_JSON", ""), "coleta_por_base sem NEEDS_JSON")
+# lógica de coleta_por_base
+import datetime as _dt
+cfg = {"jx|A": {"base": "base A", "paginas": ["/a/"]}, "jx|B": {"base": "base B", "paginas": ["/b/"]},
+       "jx|S": {"base": "semanal", "paginas": []}, "jy|C": {"base": "base C", "paginas": ["/c/"]},
+       "jz|D": {"base": "base D", "paginas": ["/d/"]}}
+ant = {"bases": {"jx|B": {"ultima_ok": "2026-12-26", "situacao": "ok", "coleta": "2026-12-26", "aviso": False},
+                 "jy|C": {"ultima_ok": "2026-12-26", "situacao": "ok", "coleta": "2026-12-26", "aviso": False},
+                 "jx|S": {"ultima_ok": "2026-12-21", "situacao": "ok", "coleta": "2026-12-21", "aviso": False}}, "jobs": {}}
+agora = _dt.datetime(2026, 12, 28, 6, 0, tzinfo=_dt.timezone.utc)  # 28/12 02h00 em Campo Grande
+r = cpb.montar(cfg, {"jx": {"result": "success"}, "jy": {"result": "failure"}, "jz": {"result": "skipped"}},
+               {"jx": {"A": {"situacao": "ok"}, "B": {"situacao": "fonte lenta", "minutos": 26, "limite": 26}}}, {"jx": "success", "jy": "success"},
+               ant, agora)
+b = r["bases"]
+ok(r["dia_cg"] == "2026-12-28", "dia de Campo Grande errado")
+ok(b["jx|A"]["ultima_ok"] == "2026-12-28" and not b["jx|A"]["aviso"], "base ok sem a data de hoje")
+ok(b["jx|B"]["ultima_ok"] == "2026-12-26" and b["jx|B"]["aviso"] and b["jx|B"]["motivo"] == "a fonte não respondeu a tempo",
+   "base com fonte lenta não manteve a data anterior com aviso")
+ok(b["jx|S"]["situacao"] == "não programado" and not b["jx|S"]["aviso"] and b["jx|S"]["ultima_ok"] == "2026-12-21", "passo semanal virou aviso")
+ok(b["jy|C"]["situacao"] == "não concluído" and b["jy|C"]["aviso"], "job que falhou antes do passo não marcou aviso")
+ok(b["jz|D"]["situacao"] is None and not b["jz|D"]["aviso"], "job que não rodou mudou a base")
+ok(r["jobs"]["jx"]["refazer"] and r["jobs"]["jx"]["pendentes"] == ["B"] and r["jobs"]["jy"]["refazer"] and "jz" not in r["jobs"],
+   f"jobs a refazer errados: {r['jobs']}")
+r2 = cpb.montar(cfg, {"jx": {"result": "success"}}, {"jx": {"A": {"situacao": "ok"}}}, {"jx": "failure"}, ant, agora)
+ok(r2["bases"]["jx|A"]["situacao"] == "não entregue" and r2["bases"]["jx|A"]["ultima_ok"] is None and r2["bases"]["jx|A"]["aviso"] is True,
+   "dado não entregue (máscara falhou) contou como coletado")
+ok(r2["bases"]["jx|B"]["aviso"] and r2["bases"]["jx|B"]["ultima_ok"] == "2026-12-26", "não entregue sem aviso")
+# segunda execução do mesmo dia só com o job que falhou (item c): o resto fica como estava
+r3 = cpb.montar(cfg, {"jx": {"result": "skipped"}, "jy": {"result": "success"}}, {"jy": {"C": {"situacao": "ok"}}}, {"jy": "success"}, r, agora)
+ok(r3["bases"]["jx|B"] == r["bases"]["jx|B"] and r3["bases"]["jy|C"]["ultima_ok"] == "2026-12-28" and not r3["bases"]["jy|C"]["aviso"],
+   "refazer só o job que falhou mudou as outras bases ou não limpou o aviso")
+ok(r3["jobs"]["jx"] == r["jobs"]["jx"] and r3["jobs"]["jy"]["refazer"] is False, "jobs da reserva errados")
+with tempfile.TemporaryDirectory() as tmp:
+    d = Path(tmp) / "sit"; d.mkdir()
+    (d / "jx.jsonl").write_text('{"job":"jx","passo":"A","situacao":"falhou"}\n{"job":"jx","passo":"A","situacao":"ok"}\nlixo\n'
+                                '{"job": "jx", "passo": "__entrega__", "situacao": "success"}\n', encoding="utf-8")
+    pas, ent = cpb.ler_situacao(d)
+    ok(pas["jx"]["A"]["situacao"] == "ok" and ent == {"jx": "success"}, "leitura da situação dos passos errada")
+    ok(cpb.ler_situacao(Path(tmp) / "nada") == ({}, {}), "situação ausente quebrou")
+# aviso no site
+js = (ROOT / "coleta-aviso.js").read_text(encoding="utf-8")
+ok("/dados/coleta_por_base.json" in js and "ultima_ok" in js and "textContent" in js, "coleta-aviso.js não lê a data por base")
+ok(not re.search(r"#(b91c1c|dc2626|ef4444|16a34a|22c55e|15803d)", js, re.I), "aviso de coleta usa cor reservada (vermelho/verde)")
+ok("/coleta-aviso.js" in (ROOT / "apoie-config.js").read_text(encoding="utf-8"), "apoie-config.js não carrega o aviso de coleta")
+ok("coleta-aviso.js" in (ROOT / ".github/site.txt").read_text(encoding="utf-8").split(), "coleta-aviso.js fora da lista do site")
+ok("dados/" in (ROOT / ".github/publicar.txt").read_text(encoding="utf-8").split(), "dados/coleta_por_base.json não vai para o main")
+for chave, info in CFG.items():
+    ok(info.get("base") and all(p.startswith("/") for p in info.get("paginas", [])), f"coleta_bases: {chave} sem base ou página inválida")
 if erros:
     print("\n".join("❌ " + e for e in erros)); print(f"❌ coleta resiliente: {oks} OK · {len(erros)} erro(s)"); sys.exit(1)
 print(f"✅ coleta resiliente: {oks} checagens OK")

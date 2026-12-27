@@ -128,14 +128,18 @@ jobs:
         run: python3 scripts/passo_fonte.py "Primeiro escalão da Prefeitura de Campo Grande" 10 'python3 scripts/coletar_primeiro_escalao_cg.py' || echo "⚠️ primeiro escalão CG não coletado — bloco não verificado mantido"
 
       - name: Mascarar CPF antes de entregar os dados deste robô (LGPD — o artefato é baixável)
-        run: python3 scripts/mascarar_cpf.py --alterados && python3 tests/test_cpf.py --alterados  # LGPD: sem CPF, ou o pacote não é enviado
+        id: lgpd
+        if: always()   # o que deu certo nos outros passos é entregue (item b, aprovado pelo dono em 27/12/2026)
+        run: python3 scripts/passo_fonte.py --desfazer-interrompido && python3 scripts/mascarar_cpf.py --alterados && python3 tests/test_cpf.py --alterados  # LGPD: sem CPF, ou o pacote não é enviado
 
       - name: Cifrar o artefato dados-portal (ARTEFATO_CHAVE; nome de servidor e dado de pessoa física nunca em texto aberto — 16/12/2026)
+        if: always() && steps.lgpd.outcome == 'success'
         env:
           ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
         run: python3 scripts/artefato_dados.py empacotar dados-portal 'dados/**' '!dados/camara_municipal.json' '!dados/verba_cg_cache.json' '!dados/trt24_magistrados.json' '!dados/tre_ms_magistrados.json' '!dados/tjms_magistrados.json'
 
       - name: Upload artifact cifrado — dados (portal transparência)
+        if: always() && steps.lgpd.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:
           name: dados-portal
@@ -143,8 +147,31 @@ jobs:
           if-no-files-found: ignore
           retention-days: 1
 
+      - name: Situação dos passos deste job (fonte lenta/falhou/ok; sem dado pessoal) — data da coleta por base (item b)
+        if: always()
+        continue-on-error: true
+        env:
+          ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}   # todo artefato vai cifrado (decisão do dono de 16/12/2026)
+        run: |
+          mkdir -p "$RUNNER_TEMP/situacao_job"
+          f="$RUNNER_TEMP/situacao_job/${{ github.job }}.jsonl"
+          cp "$RUNNER_TEMP/situacao_passos.jsonl" "$f" 2>/dev/null || touch "$f"
+          echo '{"job": "${{ github.job }}", "passo": "__entrega__", "situacao": "${{ steps.lgpd.outcome }}"}' >> "$f"
+          bash scripts/cifrar_artefato.sh "$RUNNER_TEMP/situacao_job" "artefato_cifrado_situacao/situacao-${{ github.job }}.tar.gpg"
+
+      - name: Upload — situação dos passos
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: situacao-${{ github.job }}
+          path: artefato_cifrado_situacao/situacao-${{ github.job }}.tar.gpg
+          if-no-files-found: ignore
+          retention-days: 1
+
   # Câmaras municipais do interior no sistema Fiorilli SCPI: job próprio (02/12/2026), com tempo máximo por câmara,
   # para um portal lento ou fora do ar não atrasar o resto da coleta.
+
   coletar_camaras_ms:
     needs: [decidir]
     if: needs.decidir.outputs.coletar != 'false'
@@ -177,14 +204,18 @@ jobs:
         run: python3 scripts/passo_fonte.py "Conferência dos totais das câmaras com o Tesouro" 5 'python3 -u scripts/conferir_siconfi_municipios.py --camaras' || echo "⚠️ conferência SICONFI das câmaras não terminou — vale a anterior"
 
       - name: Mascarar CPF antes de entregar os dados deste robô (LGPD — o artefato é baixável)
-        run: python3 scripts/mascarar_cpf.py --alterados && python3 tests/test_cpf.py --alterados
+        id: lgpd
+        if: always()   # o que deu certo nos outros passos é entregue (item b, aprovado pelo dono em 27/12/2026)
+        run: python3 scripts/passo_fonte.py --desfazer-interrompido && python3 scripts/mascarar_cpf.py --alterados && python3 tests/test_cpf.py --alterados
 
       - name: Cifrar o artefato dados-camaras-ms (ARTEFATO_CHAVE; nome de servidor e dado de pessoa física nunca em texto aberto — 16/12/2026)
+        if: always() && steps.lgpd.outcome == 'success'
         env:
           ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
         run: python3 scripts/artefato_dados.py empacotar dados-camaras-ms 'dados/camaras/**' 'dados/camaras_status.json' 'dados/siconfi_conferencia.json'
 
       - name: Upload artifact cifrado — câmaras do interior
+        if: always() && steps.lgpd.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:
           name: dados-camaras-ms
@@ -192,8 +223,31 @@ jobs:
           if-no-files-found: ignore
           retention-days: 1
 
+      - name: Situação dos passos deste job (fonte lenta/falhou/ok; sem dado pessoal) — data da coleta por base (item b)
+        if: always()
+        continue-on-error: true
+        env:
+          ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}   # todo artefato vai cifrado (decisão do dono de 16/12/2026)
+        run: |
+          mkdir -p "$RUNNER_TEMP/situacao_job"
+          f="$RUNNER_TEMP/situacao_job/${{ github.job }}.jsonl"
+          cp "$RUNNER_TEMP/situacao_passos.jsonl" "$f" 2>/dev/null || touch "$f"
+          echo '{"job": "${{ github.job }}", "passo": "__entrega__", "situacao": "${{ steps.lgpd.outcome }}"}' >> "$f"
+          bash scripts/cifrar_artefato.sh "$RUNNER_TEMP/situacao_job" "artefato_cifrado_situacao/situacao-${{ github.job }}.tar.gpg"
+
+      - name: Upload — situação dos passos
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: situacao-${{ github.job }}
+          path: artefato_cifrado_situacao/situacao-${{ github.job }}.tar.gpg
+          if-no-files-found: ignore
+          retention-days: 1
+
   # Prefeituras do interior no sistema Fiorilli SCPI (base prefeituras-ms, aprovada pelo dono em 03/12/2026): job próprio,
   # até 6 prefeituras ao mesmo tempo e tempo máximo por prefeitura; quem não responde fica com o dado anterior ("sem resposta").
+
   coletar_prefeituras_ms:
     needs: [decidir]
     if: needs.decidir.outputs.coletar != 'false'
@@ -227,18 +281,44 @@ jobs:
         run: python3 scripts/passo_fonte.py "Emenda federal até a ponta" 32 'python3 -u scripts/coletar_emendas_ponta.py' || echo "⚠️ emendas_ponta não atualizada — arquivo anterior mantido"
 
       - name: Mascarar CPF antes de entregar os dados deste robô (LGPD — o artefato é baixável)
-        run: python3 scripts/mascarar_cpf.py --alterados && python3 tests/test_cpf.py --alterados
+        id: lgpd
+        if: always()   # o que deu certo nos outros passos é entregue (item b, aprovado pelo dono em 27/12/2026)
+        run: python3 scripts/passo_fonte.py --desfazer-interrompido && python3 scripts/mascarar_cpf.py --alterados && python3 tests/test_cpf.py --alterados
 
       - name: Cifrar o artefato dados-prefeituras-ms (ARTEFATO_CHAVE; nome de servidor e dado de pessoa física nunca em texto aberto — 16/12/2026)
+        if: always() && steps.lgpd.outcome == 'success'
         env:
           ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
         run: python3 scripts/artefato_dados.py empacotar dados-prefeituras-ms 'dados/prefeituras/**' 'dados/prefeituras_status.json' 'dados/siconfi_conferencia_prefeituras.json' 'dados/emendas_ponta.json'
 
       - name: Upload artifact cifrado — prefeituras do interior
+        if: always() && steps.lgpd.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:
           name: dados-prefeituras-ms
           path: artefato_cifrado_dados-prefeituras-ms/dados-prefeituras-ms.tar.gpg
+          if-no-files-found: ignore
+          retention-days: 1
+
+      - name: Situação dos passos deste job (fonte lenta/falhou/ok; sem dado pessoal) — data da coleta por base (item b)
+        if: always()
+        continue-on-error: true
+        env:
+          ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}   # todo artefato vai cifrado (decisão do dono de 16/12/2026)
+        run: |
+          mkdir -p "$RUNNER_TEMP/situacao_job"
+          f="$RUNNER_TEMP/situacao_job/${{ github.job }}.jsonl"
+          cp "$RUNNER_TEMP/situacao_passos.jsonl" "$f" 2>/dev/null || touch "$f"
+          echo '{"job": "${{ github.job }}", "passo": "__entrega__", "situacao": "${{ steps.lgpd.outcome }}"}' >> "$f"
+          bash scripts/cifrar_artefato.sh "$RUNNER_TEMP/situacao_job" "artefato_cifrado_situacao/situacao-${{ github.job }}.tar.gpg"
+
+      - name: Upload — situação dos passos
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: situacao-${{ github.job }}
+          path: artefato_cifrado_situacao/situacao-${{ github.job }}.tar.gpg
           if-no-files-found: ignore
           retention-days: 1
 
@@ -284,14 +364,18 @@ jobs:
         run: python3 scripts/passo_fonte.py "Imagens das páginas oficiais das notas" 10 'python3 scripts/gerar_imagens_notas_camara_cg.py' || echo "⚠️ imagens das notas falharam — páginas das notas mostram não verificado"
 
       - name: Mascarar CPF antes de entregar os dados deste robô (LGPD — o artefato é baixável)
-        run: python3 scripts/mascarar_cpf.py --alterados && python3 tests/test_cpf.py --alterados  # LGPD: sem CPF, ou o pacote não é enviado
+        id: lgpd
+        if: always()   # o que deu certo nos outros passos é entregue (item b, aprovado pelo dono em 27/12/2026)
+        run: python3 scripts/passo_fonte.py --desfazer-interrompido && python3 scripts/mascarar_cpf.py --alterados && python3 tests/test_cpf.py --alterados  # LGPD: sem CPF, ou o pacote não é enviado
 
       - name: Cifrar o artefato dados-verba-camara (ARTEFATO_CHAVE; nome de servidor e dado de pessoa física nunca em texto aberto — 16/12/2026)
+        if: always() && steps.lgpd.outcome == 'success'
         env:
           ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
         run: python3 scripts/artefato_dados.py empacotar dados-verba-camara 'dados/camara_municipal.json' 'dados/camara_cg_contratos.json' 'dados/camara_cg_portal.json' 'dados/verba_cg_cache.json' 'dados/camara_cg_pdfs.json' 'dados/camara_cg_correcoes.json' 'dados/historico_*_camara_cg.json'
 
       - name: Upload artifact cifrado — verba indenizatória (Câmara CG)
+        if: always() && steps.lgpd.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:
           name: dados-verba-camara
@@ -302,12 +386,14 @@ jobs:
       # 21/12/2026 (erro nosso): as imagens subiam em texto aberto; regra de 16/12/2026 — nenhum artefato sem cifragem.
       # Pacote próprio, separado da verba: se falhar, as páginas das notas mostram "não verificado" e a verba segue.
       - name: Cifrar as imagens das páginas das notas (ARTEFATO_CHAVE; nenhum artefato em texto aberto — 16/12/2026)
+        if: always() && steps.lgpd.outcome == 'success'
         continue-on-error: true
         env:
           ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
         run: python3 scripts/artefato_dados.py empacotar imagens-notas-camara-cg 'notas-camara-cg/**' 'dados/notas_camara_cg_imagens.json'
 
       - name: Upload artifact cifrado — imagens das páginas das notas (Câmara CG)
+        if: always() && steps.lgpd.outcome == 'success'
         continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
@@ -323,18 +409,41 @@ jobs:
         run: python3 scripts/pdfs_novos.py
 
       - name: Cifrar os PDFs NOVOS desta coleta (só o .gpg vira artefato)
+        if: always() && steps.lgpd.outcome == 'success'
         env:
           ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
         run: scripts/cifrar_artefato.sh pdfs_camara_cg artefato_cifrado/pdfs-camara-cg.tar.gpg
 
       - name: Guardar os PDFs NOVOS CIFRADOS (1 dia)
-        if: hashFiles('artefato_cifrado/pdfs-camara-cg.tar.gpg') != ''
+        if: always() && steps.lgpd.outcome == 'success' && hashFiles('artefato_cifrado/pdfs-camara-cg.tar.gpg') != ''
         uses: actions/upload-artifact@v4
         with:
           name: pdfs-camara-cg-${{ github.run_id }}
           path: artefato_cifrado/pdfs-camara-cg.tar.gpg
           retention-days: 1
           if-no-files-found: error
+
+      - name: Situação dos passos deste job (fonte lenta/falhou/ok; sem dado pessoal) — data da coleta por base (item b)
+        if: always()
+        continue-on-error: true
+        env:
+          ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}   # todo artefato vai cifrado (decisão do dono de 16/12/2026)
+        run: |
+          mkdir -p "$RUNNER_TEMP/situacao_job"
+          f="$RUNNER_TEMP/situacao_job/${{ github.job }}.jsonl"
+          cp "$RUNNER_TEMP/situacao_passos.jsonl" "$f" 2>/dev/null || touch "$f"
+          echo '{"job": "${{ github.job }}", "passo": "__entrega__", "situacao": "${{ steps.lgpd.outcome }}"}' >> "$f"
+          bash scripts/cifrar_artefato.sh "$RUNNER_TEMP/situacao_job" "artefato_cifrado_situacao/situacao-${{ github.job }}.tar.gpg"
+
+      - name: Upload — situação dos passos
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: situacao-${{ github.job }}
+          path: artefato_cifrado_situacao/situacao-${{ github.job }}.tar.gpg
+          if-no-files-found: ignore
+          retention-days: 1
 
   coletar_trt24:
     needs: [decidir]
@@ -359,18 +468,44 @@ jobs:
         run: python3 scripts/passo_fonte.py "Coletar remuneração de magistrados" 5 'python3 scripts/coletar_trt24.py'
 
       - name: Mascarar CPF antes de entregar os dados deste robô (LGPD — o artefato é baixável)
-        run: python3 scripts/mascarar_cpf.py --alterados && python3 tests/test_cpf.py --alterados  # LGPD: sem CPF, ou o pacote não é enviado
+        id: lgpd
+        if: always()   # o que deu certo nos outros passos é entregue (item b, aprovado pelo dono em 27/12/2026)
+        run: python3 scripts/passo_fonte.py --desfazer-interrompido && python3 scripts/mascarar_cpf.py --alterados && python3 tests/test_cpf.py --alterados  # LGPD: sem CPF, ou o pacote não é enviado
 
       - name: Cifrar o artefato dados-trt24 (ARTEFATO_CHAVE; nome de servidor e dado de pessoa física nunca em texto aberto — 16/12/2026)
+        if: always() && steps.lgpd.outcome == 'success'
         env:
           ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
         run: python3 scripts/artefato_dados.py empacotar dados-trt24 'dados/trt24_magistrados.json'
 
       - name: Upload artifact cifrado — TRT24
+        if: always() && steps.lgpd.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:
           name: dados-trt24
           path: artefato_cifrado_dados-trt24/dados-trt24.tar.gpg
+          if-no-files-found: ignore
+          retention-days: 1
+
+      - name: Situação dos passos deste job (fonte lenta/falhou/ok; sem dado pessoal) — data da coleta por base (item b)
+        if: always()
+        continue-on-error: true
+        env:
+          ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}   # todo artefato vai cifrado (decisão do dono de 16/12/2026)
+        run: |
+          mkdir -p "$RUNNER_TEMP/situacao_job"
+          f="$RUNNER_TEMP/situacao_job/${{ github.job }}.jsonl"
+          cp "$RUNNER_TEMP/situacao_passos.jsonl" "$f" 2>/dev/null || touch "$f"
+          echo '{"job": "${{ github.job }}", "passo": "__entrega__", "situacao": "${{ steps.lgpd.outcome }}"}' >> "$f"
+          bash scripts/cifrar_artefato.sh "$RUNNER_TEMP/situacao_job" "artefato_cifrado_situacao/situacao-${{ github.job }}.tar.gpg"
+
+      - name: Upload — situação dos passos
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: situacao-${{ github.job }}
+          path: artefato_cifrado_situacao/situacao-${{ github.job }}.tar.gpg
           if-no-files-found: ignore
           retention-days: 1
 
@@ -397,18 +532,44 @@ jobs:
         run: python3 scripts/passo_fonte.py "Coletar remuneração de magistrados" 5 'python3 scripts/coletar_tre_ms.py'
 
       - name: Mascarar CPF antes de entregar os dados deste robô (LGPD — o artefato é baixável)
-        run: python3 scripts/mascarar_cpf.py --alterados && python3 tests/test_cpf.py --alterados  # LGPD: sem CPF, ou o pacote não é enviado
+        id: lgpd
+        if: always()   # o que deu certo nos outros passos é entregue (item b, aprovado pelo dono em 27/12/2026)
+        run: python3 scripts/passo_fonte.py --desfazer-interrompido && python3 scripts/mascarar_cpf.py --alterados && python3 tests/test_cpf.py --alterados  # LGPD: sem CPF, ou o pacote não é enviado
 
       - name: Cifrar o artefato dados-tre-ms (ARTEFATO_CHAVE; nome de servidor e dado de pessoa física nunca em texto aberto — 16/12/2026)
+        if: always() && steps.lgpd.outcome == 'success'
         env:
           ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
         run: python3 scripts/artefato_dados.py empacotar dados-tre-ms 'dados/tre_ms_magistrados.json'
 
       - name: Upload artifact cifrado — TRE-MS
+        if: always() && steps.lgpd.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:
           name: dados-tre-ms
           path: artefato_cifrado_dados-tre-ms/dados-tre-ms.tar.gpg
+          if-no-files-found: ignore
+          retention-days: 1
+
+      - name: Situação dos passos deste job (fonte lenta/falhou/ok; sem dado pessoal) — data da coleta por base (item b)
+        if: always()
+        continue-on-error: true
+        env:
+          ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}   # todo artefato vai cifrado (decisão do dono de 16/12/2026)
+        run: |
+          mkdir -p "$RUNNER_TEMP/situacao_job"
+          f="$RUNNER_TEMP/situacao_job/${{ github.job }}.jsonl"
+          cp "$RUNNER_TEMP/situacao_passos.jsonl" "$f" 2>/dev/null || touch "$f"
+          echo '{"job": "${{ github.job }}", "passo": "__entrega__", "situacao": "${{ steps.lgpd.outcome }}"}' >> "$f"
+          bash scripts/cifrar_artefato.sh "$RUNNER_TEMP/situacao_job" "artefato_cifrado_situacao/situacao-${{ github.job }}.tar.gpg"
+
+      - name: Upload — situação dos passos
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: situacao-${{ github.job }}
+          path: artefato_cifrado_situacao/situacao-${{ github.job }}.tar.gpg
           if-no-files-found: ignore
           retention-days: 1
 
@@ -435,18 +596,44 @@ jobs:
         run: python3 scripts/passo_fonte.py "Coletar remuneração de magistrados" 10 'python3 scripts/coletar_tjms.py'
 
       - name: Mascarar CPF antes de entregar os dados deste robô (LGPD — o artefato é baixável)
-        run: python3 scripts/mascarar_cpf.py --alterados && python3 tests/test_cpf.py --alterados  # LGPD: sem CPF, ou o pacote não é enviado
+        id: lgpd
+        if: always()   # o que deu certo nos outros passos é entregue (item b, aprovado pelo dono em 27/12/2026)
+        run: python3 scripts/passo_fonte.py --desfazer-interrompido && python3 scripts/mascarar_cpf.py --alterados && python3 tests/test_cpf.py --alterados  # LGPD: sem CPF, ou o pacote não é enviado
 
       - name: Cifrar o artefato dados-tjms (ARTEFATO_CHAVE; nome de servidor e dado de pessoa física nunca em texto aberto — 16/12/2026)
+        if: always() && steps.lgpd.outcome == 'success'
         env:
           ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
         run: python3 scripts/artefato_dados.py empacotar dados-tjms 'dados/tjms_magistrados.json'
 
       - name: Upload artifact cifrado — TJMS
+        if: always() && steps.lgpd.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:
           name: dados-tjms
           path: artefato_cifrado_dados-tjms/dados-tjms.tar.gpg
+          if-no-files-found: ignore
+          retention-days: 1
+
+      - name: Situação dos passos deste job (fonte lenta/falhou/ok; sem dado pessoal) — data da coleta por base (item b)
+        if: always()
+        continue-on-error: true
+        env:
+          ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}   # todo artefato vai cifrado (decisão do dono de 16/12/2026)
+        run: |
+          mkdir -p "$RUNNER_TEMP/situacao_job"
+          f="$RUNNER_TEMP/situacao_job/${{ github.job }}.jsonl"
+          cp "$RUNNER_TEMP/situacao_passos.jsonl" "$f" 2>/dev/null || touch "$f"
+          echo '{"job": "${{ github.job }}", "passo": "__entrega__", "situacao": "${{ steps.lgpd.outcome }}"}' >> "$f"
+          bash scripts/cifrar_artefato.sh "$RUNNER_TEMP/situacao_job" "artefato_cifrado_situacao/situacao-${{ github.job }}.tar.gpg"
+
+      - name: Upload — situação dos passos
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: situacao-${{ github.job }}
+          path: artefato_cifrado_situacao/situacao-${{ github.job }}.tar.gpg
           if-no-files-found: ignore
           retention-days: 1
 
@@ -476,18 +663,44 @@ jobs:
         run: python3 scripts/passo_fonte.py "Agências, autarquias, fundações e estatais" 5 'python3 scripts/coletar_agencias_estatais.py' || echo "⚠️ coletar_agencias_estatais.py falhou — dados anteriores mantidos"
 
       - name: Mascarar CPF antes de entregar os dados deste robô (LGPD — o artefato é baixável)
-        run: python3 scripts/mascarar_cpf.py --alterados && python3 tests/test_cpf.py --alterados  # LGPD: sem CPF, ou o pacote não é enviado
+        id: lgpd
+        if: always()   # o que deu certo nos outros passos é entregue (item b, aprovado pelo dono em 27/12/2026)
+        run: python3 scripts/passo_fonte.py --desfazer-interrompido && python3 scripts/mascarar_cpf.py --alterados && python3 tests/test_cpf.py --alterados  # LGPD: sem CPF, ou o pacote não é enviado
 
       - name: Cifrar o artefato dados-governo-ms (ARTEFATO_CHAVE; nome de servidor e dado de pessoa física nunca em texto aberto — 16/12/2026)
+        if: always() && steps.lgpd.outcome == 'success'
         env:
           ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
         run: python3 scripts/artefato_dados.py empacotar dados-governo-ms 'dados/governo_ms.json' 'dados/governo_ms_credores.json' 'dados/agencias_estatais.json'
 
       - name: Upload artifact cifrado — Governo MS
+        if: always() && steps.lgpd.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:
           name: dados-governo-ms
           path: artefato_cifrado_dados-governo-ms/dados-governo-ms.tar.gpg
+          if-no-files-found: ignore
+          retention-days: 1
+
+      - name: Situação dos passos deste job (fonte lenta/falhou/ok; sem dado pessoal) — data da coleta por base (item b)
+        if: always()
+        continue-on-error: true
+        env:
+          ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}   # todo artefato vai cifrado (decisão do dono de 16/12/2026)
+        run: |
+          mkdir -p "$RUNNER_TEMP/situacao_job"
+          f="$RUNNER_TEMP/situacao_job/${{ github.job }}.jsonl"
+          cp "$RUNNER_TEMP/situacao_passos.jsonl" "$f" 2>/dev/null || touch "$f"
+          echo '{"job": "${{ github.job }}", "passo": "__entrega__", "situacao": "${{ steps.lgpd.outcome }}"}' >> "$f"
+          bash scripts/cifrar_artefato.sh "$RUNNER_TEMP/situacao_job" "artefato_cifrado_situacao/situacao-${{ github.job }}.tar.gpg"
+
+      - name: Upload — situação dos passos
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: situacao-${{ github.job }}
+          path: artefato_cifrado_situacao/situacao-${{ github.job }}.tar.gpg
           if-no-files-found: ignore
           retention-days: 1
 
@@ -555,18 +768,44 @@ jobs:
         run: python3 scripts/passo_fonte.py "Aluguel de imóveis" 41 'python3 -u scripts/coletar_alugueis.py' || echo "⚠️ coletar_alugueis.py falhou — dados anteriores mantidos"
 
       - name: Mascarar CPF antes de entregar os dados deste robô (LGPD — o artefato é baixável)
-        run: python3 scripts/mascarar_cpf.py --alterados && python3 tests/test_cpf.py --alterados  # LGPD: sem CPF, ou o pacote não é enviado
+        id: lgpd
+        if: always()   # o que deu certo nos outros passos é entregue (item b, aprovado pelo dono em 27/12/2026)
+        run: python3 scripts/passo_fonte.py --desfazer-interrompido && python3 scripts/mascarar_cpf.py --alterados && python3 tests/test_cpf.py --alterados  # LGPD: sem CPF, ou o pacote não é enviado
 
       - name: Cifrar o artefato dados-contratos-cg (ARTEFATO_CHAVE; nome de servidor e dado de pessoa física nunca em texto aberto — 16/12/2026)
+        if: always() && steps.lgpd.outcome == 'success'
         env:
           ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
         run: python3 scripts/artefato_dados.py empacotar dados-contratos-cg 'dados/prefeitura_contratos.json' 'dados/shows.json' 'dados/shows_cache.json' 'dados/pca_ms.json' 'dados/pca_ms_cache.json' 'dados/precos.json' 'dados/precos_cache.json' 'dados/alugueis.json' 'dados/alugueis_cache.json' 'dados/diogrande.json' 'dados/assomasul.json' 'dados/doems.json' 'dados/diario_alems.json'
 
       - name: Upload artifact cifrado — contratos CG
+        if: always() && steps.lgpd.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:
           name: dados-contratos-cg
           path: artefato_cifrado_dados-contratos-cg/dados-contratos-cg.tar.gpg
+          if-no-files-found: ignore
+          retention-days: 1
+
+      - name: Situação dos passos deste job (fonte lenta/falhou/ok; sem dado pessoal) — data da coleta por base (item b)
+        if: always()
+        continue-on-error: true
+        env:
+          ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}   # todo artefato vai cifrado (decisão do dono de 16/12/2026)
+        run: |
+          mkdir -p "$RUNNER_TEMP/situacao_job"
+          f="$RUNNER_TEMP/situacao_job/${{ github.job }}.jsonl"
+          cp "$RUNNER_TEMP/situacao_passos.jsonl" "$f" 2>/dev/null || touch "$f"
+          echo '{"job": "${{ github.job }}", "passo": "__entrega__", "situacao": "${{ steps.lgpd.outcome }}"}' >> "$f"
+          bash scripts/cifrar_artefato.sh "$RUNNER_TEMP/situacao_job" "artefato_cifrado_situacao/situacao-${{ github.job }}.tar.gpg"
+
+      - name: Upload — situação dos passos
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: situacao-${{ github.job }}
+          path: artefato_cifrado_situacao/situacao-${{ github.job }}.tar.gpg
           if-no-files-found: ignore
           retention-days: 1
 
@@ -609,14 +848,18 @@ jobs:
         run: python3 scripts/verificacao/checagem_automatica.py
 
       - name: Mascarar CPF antes de entregar os dados deste robô (LGPD — o artefato é baixável)
-        run: python3 scripts/mascarar_cpf.py --alterados && python3 tests/test_cpf.py --alterados  # LGPD: sem CPF, ou o pacote não é enviado
+        id: lgpd
+        if: always()   # o que deu certo nos outros passos é entregue (item b, aprovado pelo dono em 27/12/2026)
+        run: python3 scripts/passo_fonte.py --desfazer-interrompido && python3 scripts/mascarar_cpf.py --alterados && python3 tests/test_cpf.py --alterados  # LGPD: sem CPF, ou o pacote não é enviado
 
       - name: Cifrar o artefato dados-emendas-alems (ARTEFATO_CHAVE; nome de servidor e dado de pessoa física nunca em texto aberto — 16/12/2026)
+        if: always() && steps.lgpd.outcome == 'success'
         env:
           ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
         run: python3 scripts/artefato_dados.py empacotar dados-emendas-alems 'dados/emendas_municipios.json' 'dados/alems_servidores.json' 'dados/prefeitura_cg_funcionarios.json' 'dados/supersalarios.json' 'dados/verificacao/'
 
       - name: Upload artifact cifrado — emendas e ALEMS
+        if: always() && steps.lgpd.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:
           name: dados-emendas-alems
@@ -629,19 +872,41 @@ jobs:
       # usuário logado no GitHub. Se a cifragem ou a conferência dela falhar, o job falha e nada é enviado
       # (os dados acima já foram entregues). Ver SEGURANCA_ARTEFATOS.md.
       - name: Cifrar a folha completa de Supersalários (só o .gpg vira artefato)
-        if: steps.folha_lgpd.outcome == 'success'
+        if: always() && steps.lgpd.outcome == 'success' && steps.folha_lgpd.outcome == 'success'
         env:
           ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
         run: scripts/cifrar_artefato.sh folha_completa artefato_cifrado/folha-supersalarios.tar.gpg
 
       - name: Guardar a folha completa CIFRADA (1 dia)
-        if: steps.folha_lgpd.outcome == 'success' && hashFiles('artefato_cifrado/folha-supersalarios.tar.gpg') != ''
+        if: always() && steps.lgpd.outcome == 'success' && steps.folha_lgpd.outcome == 'success' && hashFiles('artefato_cifrado/folha-supersalarios.tar.gpg') != ''
         uses: actions/upload-artifact@v4
         with:
           name: folha-supersalarios-${{ github.run_id }}
           path: artefato_cifrado/folha-supersalarios.tar.gpg
           retention-days: 1
           if-no-files-found: error
+
+      - name: Situação dos passos deste job (fonte lenta/falhou/ok; sem dado pessoal) — data da coleta por base (item b)
+        if: always()
+        continue-on-error: true
+        env:
+          ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}   # todo artefato vai cifrado (decisão do dono de 16/12/2026)
+        run: |
+          mkdir -p "$RUNNER_TEMP/situacao_job"
+          f="$RUNNER_TEMP/situacao_job/${{ github.job }}.jsonl"
+          cp "$RUNNER_TEMP/situacao_passos.jsonl" "$f" 2>/dev/null || touch "$f"
+          echo '{"job": "${{ github.job }}", "passo": "__entrega__", "situacao": "${{ steps.lgpd.outcome }}"}' >> "$f"
+          bash scripts/cifrar_artefato.sh "$RUNNER_TEMP/situacao_job" "artefato_cifrado_situacao/situacao-${{ github.job }}.tar.gpg"
+
+      - name: Upload — situação dos passos
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: situacao-${{ github.job }}
+          path: artefato_cifrado_situacao/situacao-${{ github.job }}.tar.gpg
+          if-no-files-found: ignore
+          retention-days: 1
 
   coletar_fontes_federais:
     needs: [decidir]
@@ -732,18 +997,44 @@ jobs:
           PASSO
 
       - name: Mascarar CPF antes de entregar os dados deste robô (LGPD — o artefato é baixável)
-        run: python3 scripts/mascarar_cpf.py --alterados && python3 tests/test_cpf.py --alterados  # LGPD: sem CPF, ou o pacote não é enviado
+        id: lgpd
+        if: always()   # o que deu certo nos outros passos é entregue (item b, aprovado pelo dono em 27/12/2026)
+        run: python3 scripts/passo_fonte.py --desfazer-interrompido && python3 scripts/mascarar_cpf.py --alterados && python3 tests/test_cpf.py --alterados  # LGPD: sem CPF, ou o pacote não é enviado
 
       - name: Cifrar o artefato dados-federais (ARTEFATO_CHAVE; nome de servidor e dado de pessoa física nunca em texto aberto — 16/12/2026)
+        if: always() && steps.lgpd.outcome == 'success'
         env:
           ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
         run: python3 scripts/artefato_dados.py empacotar dados-federais 'dados/tse_campanhas.json' 'dados/camada_basica.json' 'dados/eleicoes.json' 'dados/sancoes.json' 'dados/transferencias_uniao_ms.json' 'dados/transferencias_uniao_ms_cache.json' 'dados/presidencia.json' 'dados/presidencia_cache.json' 'dados/stf.json' 'dados/stf_cache.json' 'dados/votacoes.json' 'dados/votacoes_cache.json' 'dados/producao_legislativa.json' 'dados/producao_cache.json' 'dados/receitas.json'
 
       - name: Upload artifact cifrado — fontes federais
+        if: always() && steps.lgpd.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:
           name: dados-federais
           path: artefato_cifrado_dados-federais/dados-federais.tar.gpg
+          if-no-files-found: ignore
+          retention-days: 1
+
+      - name: Situação dos passos deste job (fonte lenta/falhou/ok; sem dado pessoal) — data da coleta por base (item b)
+        if: always()
+        continue-on-error: true
+        env:
+          ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}   # todo artefato vai cifrado (decisão do dono de 16/12/2026)
+        run: |
+          mkdir -p "$RUNNER_TEMP/situacao_job"
+          f="$RUNNER_TEMP/situacao_job/${{ github.job }}.jsonl"
+          cp "$RUNNER_TEMP/situacao_passos.jsonl" "$f" 2>/dev/null || touch "$f"
+          echo '{"job": "${{ github.job }}", "passo": "__entrega__", "situacao": "${{ steps.lgpd.outcome }}"}' >> "$f"
+          bash scripts/cifrar_artefato.sh "$RUNNER_TEMP/situacao_job" "artefato_cifrado_situacao/situacao-${{ github.job }}.tar.gpg"
+
+      - name: Upload — situação dos passos
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: situacao-${{ github.job }}
+          path: artefato_cifrado_situacao/situacao-${{ github.job }}.tar.gpg
           if-no-files-found: ignore
           retention-days: 1
 
@@ -812,7 +1103,8 @@ jobs:
 
       - name: Mascarar CPF antes de entregar os dados deste robô (LGPD — o artefato é baixável)
         id: lgpd
-        run: python3 scripts/mascarar_cpf.py --alterados && python3 tests/test_cpf.py --alterados  # LGPD: sem CPF, ou o pacote não é enviado
+        if: always()   # o que deu certo nos outros passos é entregue (item b, aprovado pelo dono em 27/12/2026)
+        run: python3 scripts/passo_fonte.py --desfazer-interrompido && python3 scripts/mascarar_cpf.py --alterados && python3 tests/test_cpf.py --alterados  # LGPD: sem CPF, ou o pacote não é enviado
 
       - name: Cifrar o artefato dados-auditoria (ARTEFATO_CHAVE; nome de servidor e dado de pessoa física nunca em texto aberto — 16/12/2026)
         if: always() && steps.lgpd.outcome == 'success'  # nunca envia se a máscara ou o detector de CPF falharam
@@ -826,6 +1118,28 @@ jobs:
         with:
           name: dados-auditoria
           path: artefato_cifrado_dados-auditoria/dados-auditoria.tar.gpg
+          if-no-files-found: ignore
+          retention-days: 1
+
+      - name: Situação dos passos deste job (fonte lenta/falhou/ok; sem dado pessoal) — data da coleta por base (item b)
+        if: always()
+        continue-on-error: true
+        env:
+          ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}   # todo artefato vai cifrado (decisão do dono de 16/12/2026)
+        run: |
+          mkdir -p "$RUNNER_TEMP/situacao_job"
+          f="$RUNNER_TEMP/situacao_job/${{ github.job }}.jsonl"
+          cp "$RUNNER_TEMP/situacao_passos.jsonl" "$f" 2>/dev/null || touch "$f"
+          echo '{"job": "${{ github.job }}", "passo": "__entrega__", "situacao": "${{ steps.lgpd.outcome }}"}' >> "$f"
+          bash scripts/cifrar_artefato.sh "$RUNNER_TEMP/situacao_job" "artefato_cifrado_situacao/situacao-${{ github.job }}.tar.gpg"
+
+      - name: Upload — situação dos passos
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: situacao-${{ github.job }}
+          path: artefato_cifrado_situacao/situacao-${{ github.job }}.tar.gpg
           if-no-files-found: ignore
           retention-days: 1
 
@@ -848,40 +1162,43 @@ jobs:
         run: pip install -q Pillow requests || echo "⚠️ sem Pillow — páginas saem sem cartão"
 
       - name: Baixar artifact — dados (portal transparência)
-        if: needs.coletar_dados.result == 'success'
+        if: needs.coletar_dados.result != 'skipped'   # item b: o que o job entregou entra mesmo se um passo vizinho falhou
+        continue-on-error: true
         uses: actions/download-artifact@v4
         with:
           name: dados-portal
           path: artefato_baixado/dados-portal/
 
       - name: Decifrar o artefato dados-portal (baixado cifrado)
-        if: needs.coletar_dados.result == 'success'
+        if: needs.coletar_dados.result != 'skipped'   # item b: o que o job entregou entra mesmo se um passo vizinho falhou
         env:
           ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
         run: python3 scripts/artefato_dados.py abrir artefato_baixado/dados-portal
 
       - name: Baixar artifact — câmaras do interior (depois do portal, que traz a cópia antiga de dados/camaras)
-        if: needs.coletar_camaras_ms.result == 'success'
+        if: needs.coletar_camaras_ms.result != 'skipped'   # item b: o que o job entregou entra mesmo se um passo vizinho falhou
+        continue-on-error: true
         uses: actions/download-artifact@v4
         with:
           name: dados-camaras-ms
           path: artefato_baixado/dados-camaras-ms/
 
       - name: Decifrar o artefato dados-camaras-ms (baixado cifrado)
-        if: needs.coletar_camaras_ms.result == 'success'
+        if: needs.coletar_camaras_ms.result != 'skipped'   # item b: o que o job entregou entra mesmo se um passo vizinho falhou
         env:
           ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
         run: python3 scripts/artefato_dados.py abrir artefato_baixado/dados-camaras-ms
 
       - name: Baixar artifact — prefeituras do interior
-        if: needs.coletar_prefeituras_ms.result == 'success'
+        if: needs.coletar_prefeituras_ms.result != 'skipped'   # item b: o que o job entregou entra mesmo se um passo vizinho falhou
+        continue-on-error: true
         uses: actions/download-artifact@v4
         with:
           name: dados-prefeituras-ms
           path: artefato_baixado/dados-prefeituras-ms/
 
       - name: Decifrar o artefato dados-prefeituras-ms (baixado cifrado)
-        if: needs.coletar_prefeituras_ms.result == 'success'
+        if: needs.coletar_prefeituras_ms.result != 'skipped'   # item b: o que o job entregou entra mesmo se um passo vizinho falhou
         env:
           ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
         run: python3 scripts/artefato_dados.py abrir artefato_baixado/dados-prefeituras-ms
@@ -916,66 +1233,71 @@ jobs:
         run: python3 scripts/artefato_dados.py abrir artefato_baixado/imagens-notas-camara-cg
 
       - name: Baixar artifact — TRT24
-        if: needs.coletar_trt24.result == 'success'
+        if: needs.coletar_trt24.result != 'skipped'   # item b: o que o job entregou entra mesmo se um passo vizinho falhou
+        continue-on-error: true
         uses: actions/download-artifact@v4
         with:
           name: dados-trt24
           path: artefato_baixado/dados-trt24/
 
       - name: Decifrar o artefato dados-trt24 (baixado cifrado)
-        if: needs.coletar_trt24.result == 'success'
+        if: needs.coletar_trt24.result != 'skipped'   # item b: o que o job entregou entra mesmo se um passo vizinho falhou
         env:
           ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
         run: python3 scripts/artefato_dados.py abrir artefato_baixado/dados-trt24
 
       - name: Baixar artifact — TRE-MS
-        if: needs.coletar_tre_ms.result == 'success'
+        if: needs.coletar_tre_ms.result != 'skipped'   # item b: o que o job entregou entra mesmo se um passo vizinho falhou
+        continue-on-error: true
         uses: actions/download-artifact@v4
         with:
           name: dados-tre-ms
           path: artefato_baixado/dados-tre-ms/
 
       - name: Decifrar o artefato dados-tre-ms (baixado cifrado)
-        if: needs.coletar_tre_ms.result == 'success'
+        if: needs.coletar_tre_ms.result != 'skipped'   # item b: o que o job entregou entra mesmo se um passo vizinho falhou
         env:
           ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
         run: python3 scripts/artefato_dados.py abrir artefato_baixado/dados-tre-ms
 
       - name: Baixar artifact — TJMS
-        if: needs.coletar_tjms.result == 'success'
+        if: needs.coletar_tjms.result != 'skipped'   # item b: o que o job entregou entra mesmo se um passo vizinho falhou
+        continue-on-error: true
         uses: actions/download-artifact@v4
         with:
           name: dados-tjms
           path: artefato_baixado/dados-tjms/
 
       - name: Decifrar o artefato dados-tjms (baixado cifrado)
-        if: needs.coletar_tjms.result == 'success'
+        if: needs.coletar_tjms.result != 'skipped'   # item b: o que o job entregou entra mesmo se um passo vizinho falhou
         env:
           ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
         run: python3 scripts/artefato_dados.py abrir artefato_baixado/dados-tjms
 
       - name: Baixar artifact — Governo MS
-        if: needs.coletar_governo_ms.result == 'success'
+        if: needs.coletar_governo_ms.result != 'skipped'   # item b: o que o job entregou entra mesmo se um passo vizinho falhou
+        continue-on-error: true
         uses: actions/download-artifact@v4
         with:
           name: dados-governo-ms
           path: artefato_baixado/dados-governo-ms/
 
       - name: Decifrar o artefato dados-governo-ms (baixado cifrado)
-        if: needs.coletar_governo_ms.result == 'success'
+        if: needs.coletar_governo_ms.result != 'skipped'   # item b: o que o job entregou entra mesmo se um passo vizinho falhou
         env:
           ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
         run: python3 scripts/artefato_dados.py abrir artefato_baixado/dados-governo-ms
 
       - name: Baixar artifact — contratos CG
-        if: needs.coletar_contratos_cg.result == 'success'
+        if: needs.coletar_contratos_cg.result != 'skipped'   # item b: o que o job entregou entra mesmo se um passo vizinho falhou
+        continue-on-error: true
         uses: actions/download-artifact@v4
         with:
           name: dados-contratos-cg
           path: artefato_baixado/dados-contratos-cg/
 
       - name: Decifrar o artefato dados-contratos-cg (baixado cifrado)
-        if: needs.coletar_contratos_cg.result == 'success'
+        if: needs.coletar_contratos_cg.result != 'skipped'   # item b: o que o job entregou entra mesmo se um passo vizinho falhou
         env:
           ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
         run: python3 scripts/artefato_dados.py abrir artefato_baixado/dados-contratos-cg
@@ -995,14 +1317,15 @@ jobs:
         run: python3 scripts/artefato_dados.py abrir artefato_baixado/dados-emendas-alems
 
       - name: Baixar artifact — fontes federais (TSE, sanções, Presidência, STF)
-        if: needs.coletar_fontes_federais.result == 'success'
+        if: needs.coletar_fontes_federais.result != 'skipped'   # item b: o que o job entregou entra mesmo se um passo vizinho falhou
+        continue-on-error: true
         uses: actions/download-artifact@v4
         with:
           name: dados-federais
           path: artefato_baixado/dados-federais/
 
       - name: Decifrar o artefato dados-federais (baixado cifrado)
-        if: needs.coletar_fontes_federais.result == 'success'
+        if: needs.coletar_fontes_federais.result != 'skipped'   # item b: o que o job entregou entra mesmo se um passo vizinho falhou
         env:
           ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
         run: python3 scripts/artefato_dados.py abrir artefato_baixado/dados-federais
@@ -1020,6 +1343,28 @@ jobs:
         env:
           ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
         run: python3 scripts/artefato_dados.py abrir artefato_baixado/dados-auditoria
+
+      - name: Baixar a situação dos passos de cada job (fonte lenta/falhou/ok; sem dado pessoal — item b)
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          pattern: situacao-*
+          path: artefato_baixado/situacao/
+          merge-multiple: true
+
+      - name: Decifrar a situação dos passos (baixada cifrada)
+        continue-on-error: true
+        env:
+          ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
+        run: |
+          for g in artefato_baixado/situacao/*.gpg; do
+            [ -f "$g" ] && bash scripts/decifrar_artefato.sh "$g" "$RUNNER_TEMP/situacao" || true
+          done
+
+      - name: Data da coleta por base (o que não foi atualizado hoje fica com a data anterior e aviso na página — item b)
+        env:
+          NEEDS_JSON: ${{ toJSON(needs) }}
+        run: python3 scripts/coleta_por_base.py --situacao "$RUNNER_TEMP/situacao"
 
       - name: Baixar o cofre de CPF cifrado (partes que mudaram nesta coleta)
         continue-on-error: true

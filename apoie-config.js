@@ -18,3 +18,5 @@ window.APOIE = {
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", aplicar); else aplicar();
 })();
+/* Data da coleta por base (item b, 27/12/2026): este arquivo está em todas as páginas, então carrega o aviso daqui. */
+(function () { var s = document.createElement("script"); s.src = "/coleta-aviso.js?v=1"; s.defer = true; document.head.appendChild(s); })();
