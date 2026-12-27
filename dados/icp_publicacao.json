@@ -1,6 +1,6 @@
 {
- "em": "2026-12-27T08:59:06",
- "runId": "52105066925",
+ "em": "2026-12-27T13:05:20",
+ "runId": "52134522610",
  "testes": {
   "json": {
    "codigo": 0,
@@ -29,21 +29,10 @@
    "teste": "integridade",
    "base": "prefeituras-ms",
    "texto": "prefeituras-ms: nenhuma data de empenho no futuro: com data futura: ['anastacio']"
-  },
-  {
-   "teste": "variacoes",
-   "base": "supersalarios",
-   "texto": "supersalarios: registros caíram de 92919 para 1383 (-99%) entre 2026-12-27T02:40 e 2026-12-27T07:58"
-  },
-  {
-   "teste": "variacoes",
-   "base": "supersalarios",
-   "texto": "supersalarios: total acumulado caiu de 57,851,833.11 para 34,676,749.77 (-40.1%) — no mesmo ano o acumulado não deveria cair"
   }
  ],
  "basesAfetadas": [
-  "prefeituras-ms",
-  "supersalarios"
+  "prefeituras-ms"
  ],
  "basesMantidas": {
   "prefeituras-ms": {
@@ -135,27 +124,8 @@
     }
    ],
    "texto": "dados de 26/12: a coleta de hoje não passou no teste de integridade"
-  },
-  "supersalarios": {
-   "dadosDe": "25/12",
-   "arquivos": [
-    "dados/supersalarios.json"
-   ],
-   "motivos": [
-    {
-     "teste": "variacoes",
-     "base": "supersalarios",
-     "texto": "supersalarios: registros caíram de 92919 para 1383 (-99%) entre 2026-12-27T02:40 e 2026-12-27T07:58"
-    },
-    {
-     "teste": "variacoes",
-     "base": "supersalarios",
-     "texto": "supersalarios: total acumulado caiu de 57,851,833.11 para 34,676,749.77 (-40.1%) — no mesmo ano o acumulado não deveria cair"
-    }
-   ],
-   "texto": "dados de 25/12: a coleta de hoje não passou no teste de integridade"
   }
  },
- "versaoMantida": "d6262b29ea7f959521ea9b33bdf9676f4d0d340b",
- "evidencias": "artefato coleta-bloqueada-52105066925 (cifrado, 1 dia)"
+ "versaoMantida": "338bf054bfcc5583bbfb559061a15aeb8ad76f99",
+ "evidencias": "artefato coleta-bloqueada-52134522610 (cifrado, 1 dia)"
 }
