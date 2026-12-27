@@ -40,6 +40,17 @@ def do_vereador(nome):
     return [r for r in dados().get("itens") or [] if _norm(r.get("vereador")) == n]
 
 
+def _pago_celula(r):
+    """Pago da emenda: só com empenho que cita o número da emenda (LOA 2026); senão "ainda sem empenho localizado"."""
+    import emendas_pagas_cg as epg
+    return epg.celula(r, html.escape)
+
+
+def _pago_texto(nome):
+    import emendas_pagas_cg as epg
+    return epg.frase(nome)
+
+
 def bloco(nome):
     itens = do_vereador(nome)
     if not itens:
@@ -52,15 +63,12 @@ def bloco(nome):
         f"<br><small>{html.escape((r.get('texto') or '')[:220])}</small></td>"
         f"<td>{html.escape(r.get('area') or 'não verificado')}</td>"
         f"<td style='text-align:right'>{brl(r['valor'])}</td>"
-        f"<td>não verificado</td></tr>"
+        f"<td>{_pago_celula(r)}</td></tr>"
         for r in itens)
     return f"""<h2 id="emendas-impositivas">Emendas impositivas municipais de 2026</h2>
 <p>{html.escape(nome)} indicou <strong>{brl(total)}</strong> em {len(itens)} emendas impositivas
 na LOA 2026, sendo {brl(saude)} para a área da saúde (a regra é metade da cota para saúde).
-O valor <strong>pago</strong> de cada emenda está <strong>não verificado</strong>: o cruzamento
-com o Monitoramento de Emendas da Prefeitura (15/12/2026) não fechou nenhum dos 320 itens sem
-ambiguidade — a execução de 2026 é quase toda emenda de 2025 da legislatura anterior e o pago de
-quem bate com a cota de 2026 vem agregado por autor, sem rateio por item. Veja todas em <a href="/emendas-vereadores-campo-grande/">Emendas dos
+{_pago_texto(nome)} Veja todas em <a href="/emendas-vereadores-campo-grande/">Emendas dos
 vereadores de Campo Grande</a>.</p>
 <div style="overflow-x:auto"><table><thead><tr><th>Nº</th><th>Entidade / texto da emenda</th>
 <th>Área</th><th style="text-align:right">Indicado</th><th>Pago</th></tr></thead>

@@ -17,6 +17,7 @@ from gerar_paginas_temas import pagina, kpis, tabela, brl, e, milhar, compacto, 
 import gerar_atividade_vereadores_cg as ga  # noqa: E402
 import redirecionamentos  # noqa: E402
 import honrarias_cg  # noqa: E402
+import emendas_pagas_cg  # noqa: E402
 
 URL = "/camara-municipal/campo-grande/"
 J = lambda n: json.load(open(ROOT / "dados" / n, encoding="utf-8"))
@@ -187,7 +188,7 @@ def main():
                      f"<dt>Verba jan–set/2026</dt><dd>{curto(b['verba_jan_set_2026'])}</dd>"
                      f"<dt>Diárias 2025–2026</dt><dd>{curto(dia_tot(n)) if dia_tot(n) else 'nenhuma no portal'}</dd>"
                      f"<dt>Emendas 2026 indicadas</dt><dd>{curto(emv['valor'])} ({emv['itens']})</dd>"
-                     f"<dt>Emendas pagas</dt><dd>{NV}</dd>"
+                     f"<dt>Pago das emendas 2026</dt><dd>{emendas_pagas_cg.resumo_cartao(n)}</dd>"
                      f"<dt>Leis · projetos</dt><dd>{b['leis_particip']} · {b['projetos_particip']}</dd>"
                      f"<dt>R$ por ponto</dt><dd>{brl(r['rpp'])}</dd>"
                      f"<dt>Presença e votos</dt><dd>{NV}</dd>"
@@ -203,8 +204,7 @@ def main():
           "<th class='num'>Leis</th><th class='num'>Projetos</th><th class='num'>Pontos</th><th class='num'>R$ por ponto</th></tr></thead><tbody>"
           + "".join(lin29) + "</tbody></table></div></div>"
           f"<div id='v-cartoes'><div class='grade' id='g29'>{''.join(cards)}</div></div>"
-          "<p class='aviso'>Emendas pagas, presença e votos, condenações ligadas ao cargo (só improbidade no CNJ, contas irregulares no TCE-MS e "
-          "inelegibilidade no TSE) e honrarias ficam não verificados até a base existir. Honraria é só exibição: não conta ponto no ranking.</p></section>")
+          "<p class='aviso'>Pago das emendas: conta só o empenho cujo histórico cita o número da emenda (LOA 2026); as demais ainda sem empenho localizado — emendas costumam ser pagas no fim do ano ou no seguinte. Honrarias: projetos de lei de homenagem de 2025–2026 lidos nas atas — só exibição, não contam ponto no ranking. Presença e votos e condenações ligadas ao cargo (só improbidade no CNJ, contas irregulares no TCE-MS e inelegibilidade no TSE) ficam não verificados até a base existir.</p></section>")
 
     ling = []
     for v in sorted(cm["vereadores"], key=lambda v: -v["gabinete"]["gastoPessoalMensal"]):
@@ -236,9 +236,9 @@ def main():
           f"<tr><td><a href='{link_v(n)}'>{e(n)}</a></td><td class='num'>{brl(((dpv.get(n) or {}).get('2025') or {}).get('pago', 0))}</td>"
           f"<td class='num'>{brl(((dpv.get(n) or {}).get('2026') or {}).get('pago', 0))}</td></tr>" for n in sorted(rk, key=lambda n: -dia_tot(n))])
           + "<p class='aviso'>Portal novo da Câmara. Destino e motivo de cada viagem ainda não estão publicados aqui.</p></section>")
-    c += ("<section class='aba' id='emendas'><h2>Emendas</h2>" + kpis([(curto(emd), "indicadas pelos 29 em 2026"), ("não verificado", "pago a cada entidade")])
-          + f"<p>Valor indicado por vereador na <a href='/emendas-vereadores-campo-grande/'>página das emendas</a>. Pagamento e entidade que recebeu ficam "
-            f"{NV} até o inventário das fontes (LOA, extratos de dispensa de chamamento, MROSC).</p></section>")
+    c += ("<section class='aba' id='emendas'><h2>Emendas</h2>" + kpis([(curto(emd), "indicadas pelos 29 em 2026"), (curto(emendas_pagas_cg.totais_gerais()[2]), f"pagos até {emendas_pagas_cg.data_curta()} em {emendas_pagas_cg.totais_gerais()[1]} das {emendas_pagas_cg.totais_gerais()[0]} emendas com empenho localizado")])
+          + f"<p>Valor indicado e pago emenda por emenda na <a href='/emendas-vereadores-campo-grande/'>página das emendas</a> e na página de "
+            "cada vereador.</p>" + emendas_pagas_cg.metodo(e) + "</section>")
     c += ("<section class='aba' id='despesas'><h2>Despesas e contratos</h2>" + kpis([(curto(desp["empenhado"]), "empenhado em 2026"),
           (curto(desp["liquidado"]), "liquidado"), (curto(desp["pago"]), "pago")])
           + "<p>Empenhos do portal novo da Câmara, um a um, com credor e natureza de despesa, na <a href='/orgao/camara-campo-grande/'>página do órgão</a>.</p></section>")

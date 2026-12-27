@@ -2,7 +2,8 @@
 """Página /emendas-vereadores-campo-grande/ — emendas impositivas municipais.
 
 15/12/2026 (aprovado pelo dono): autor -> entidade -> valor indicado, busca por
-vereador/entidade, total indicado x pago (pago não verificado com motivo),
+vereador/entidade, total indicado x pago (26/12/2026: pago só com empenho que cita o número da emenda; as demais
+ainda sem empenho localizado — texto aprovado pelo dono),
 metade saúde declarada e 2027 não verificado até o anexo oficial sair.
 Texto e visual nossos; dado do Diogrande (LOA 2026 + leis de alteração).
 """
@@ -14,6 +15,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from gerar_paginas_parlamentares import ROOT, brl, e, escreve_se_mudou, milhar  # noqa: E402
 from gerar_paginas_temas import pagina  # noqa: E402
 import bloco_emendas_vereadores as bev  # noqa: E402
+import emendas_pagas_cg as epg  # noqa: E402
 
 
 def main():
@@ -36,33 +38,28 @@ def main():
         f"<br><small>{e((r.get('texto') or '')[:240])}</small>"
         + (f"<br><small>Alterada: {e(r['fonte'])}</small>" if r.get("historico") else "")
         + f"</td><td>{e(r.get('area') or 'não verificado')}</td>"
-        f"<td style='text-align:right'>{brl(r['valor'])}</td><td>não verificado</td></tr>"
+        f"<td style='text-align:right'>{brl(r['valor'])}</td><td>{epg.celula(r, e)}</td></tr>"
         for r in itens)
+    n_tot, n_loc, pago_loc, _ = epg.totais_gerais()
     corpo = f"""
 <p class="resposta">Os 29 vereadores de Campo Grande indicaram <strong>{brl(total)}</strong> em
 <strong>{milhar(len(itens))} emendas impositivas</strong> na LOA 2026 — cerca de R$ 830 mil por
 vereador, com <strong>{brl(saude)} ({saude / total * 100:.1f}%) para a saúde</strong>, a metade
-que a regra manda. Indicado não é pago: o pagamento de cada emenda está
-<strong>não verificado</strong> (motivo abaixo).</p>
+que a regra manda. Até {epg.data_curta()}, <strong>{n_loc} das {milhar(len(itens))}</strong> emendas de 2026 têm empenho que
+cita a emenda (<strong>{brl(pago_loc)} pagos</strong>); as demais ainda sem empenho localizado.</p>
 <div class="kpis">
 <div class="kpi"><b>{brl(total)}</b><span>indicado em 2026</span></div>
 <div class="kpi"><b>{milhar(len(itens))}</b><span>emendas (itens do anexo, com alterações)</span></div>
 <div class="kpi"><b>{brl(saude)}</b><span>para a saúde</span></div>
-<div class="kpi"><b>não verificado</b><span>pago por emenda</span></div>
+<div class="kpi"><b>{brl(pago_loc)}</b><span>pago em {n_loc} emendas com empenho localizado (até {epg.data_curta()})</span></div>
 </div>
-<h2>Por que o pago está não verificado</h2>
-<p>A exportação do <strong>Monitoramento de Emendas Parlamentares da Prefeitura</strong> (baixada em
-15/12/2026) foi cruzada item a item com os 320 itens: <strong>nenhum fechou sem ambiguidade</strong>.
-Na execução de 2026 são 198 linhas em 51 códigos; a emenda municipal impositiva soma 118 linhas em
-26 códigos, aprovado de R$ 15.620.267,86 sem repetir código e pago de R$ 1.710.000,00 somando as
-linhas. A maioria desses códigos é <strong>emenda de 2025</strong> de vereadores da legislatura
-anterior (R$ 130 mil a R$ 280 mil por autor); só Luiza Ribeiro (R$ 830 mil) e Jean Ferreira batem
-com a cota da LOA 2026, e o pago deles vem <strong>agregado por autor</strong> (R$ 120 mil e
-R$ 400 mil), sem rateio por item — ratear inventaria vínculo. Para Jean Ferreira a fonte lança
-aprovado de R$ 8.360.267,86, que diverge da cota de R$ 830.267,86 da LOA: divergência visível,
-sem corrigir a fonte. A exportação do MROSC também não traz modalidade nem número da emenda.
-Caminho restante: ler os detalhes dos termos do MROSC por ID (a modalidade traz o número da
-emenda); quando fechar por emenda, a coluna passa a mostrar o valor conferido.</p>
+<h2>Como contamos o pago</h2>
+{epg.metodo(e)}
+<p>Outra fonte da Prefeitura, o <strong>Monitoramento de Emendas Parlamentares</strong> (exportação de 15/12/2026), lança o pago
+<strong>agregado por autor</strong>, sem separar a emenda: R$ 120 mil para Luiza Ribeiro e R$ 400 mil para Jean Ferreira. Os empenhos
+que citam o número da emenda somam {brl(epg.contas('Luiza Ribeiro')[2]['pago'])} e {brl(epg.contas('Jean Ferreira')[2]['pago'])} — a
+diferença fica visível e pode ser empenho que não cita o número da emenda. Para Jean Ferreira o Monitoramento lança aprovado de
+R$ 8.360.267,86, que diverge da cota de R$ 830.267,86 da LOA: divergência visível, sem corrigir a fonte.</p>
 <h2>2027</h2>
 <p><strong>Não verificado:</strong> {e((d.get('ano2027') or {}).get('motivo') or '')}</p>
 <h2>Total indicado por vereador (2026)</h2>
@@ -86,7 +83,7 @@ document.getElementById('busca-emenda').addEventListener('input',function(){{
     html = pagina("/emendas-vereadores-campo-grande/",
                   "Emendas dos vereadores de Campo Grande em 2026: para onde vai o dinheiro",
                   f"{milhar(len(itens))} emendas impositivas dos vereadores de Campo Grande somam "
-                  f"{brl(total)} indicados na LOA 2026, entidade por entidade. Pago não verificado, com o motivo.",
+                  f"{brl(total)} indicados na LOA 2026, entidade por entidade, e o pago de cada emenda.",
                   "Emendas dos vereadores de Campo Grande", corpo)
     html = html.replace("{RELACIONADAS}", "")
     destino = ROOT / "emendas-vereadores-campo-grande" / "index.html"

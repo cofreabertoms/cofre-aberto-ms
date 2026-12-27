@@ -404,7 +404,8 @@ from mapa_site import MAPA_HTML  # noqa: E402
 import bloco_doacao  # noqa: E402  doação de campanha × pagamento (10/12/2026)
 import bloco_sinais  # noqa: E402  selo e cartões de sinais por parlamentar (15/12/2026)
 import bloco_diogrande  # noqa: E402  atos do DIOGRANDE que citam o vereador (17/12/2026)
-import honrarias_cg  # noqa: E402  honrarias dos vereadores de CG, só exibição (26/12/2026)
+import honrarias_cg  # noqa: E402
+import emendas_pagas_cg  # noqa: E402  pago das emendas da LOA 2026: empenho que cita o número da emenda (aprovado pelo dono em 26/12/2026)  honrarias dos vereadores de CG, só exibição (26/12/2026)
 import bloco_emendas_vereadores  # noqa: E402  emendas impositivas municipais na página do vereador de CG (15/12/2026)
 from cartoes import cartao  # noqa: E402
 from notas_camara_cg import anotar_paginas as _anotar_notas_cg  # noqa: E402
@@ -946,7 +947,7 @@ def corpo_vereador_cg(p, g, cargo, img_html, total, n, var_txt, resumo, painel, 
         (a, str(int((d.get(a) or {}).get("quantidade", 0))) if float((d.get(a) or {}).get("quantidade", 0)).is_integer() else dec((d.get(a) or {}).get("quantidade", 0)),
          brl((d.get(a) or {}).get("pago", 0))) for a in ("2025", "2026")]) + "<p class='aviso'>Portal novo da Câmara de Campo Grande. Destino e motivo de cada viagem ainda não estão publicados aqui.</p>")
     c += sec("emendas", "Emendas", bloco_emendas(p) + bloco_emendas_vereadores.bloco(p["nome"])
-             + f"<p class='aviso'>Pagamento de cada emenda e entidade que recebeu: {nv} (inventário das fontes em andamento).</p>")
+             + emendas_pagas_cg.metodo(e))
     if r:
         b = r["b"]
         atv = tabela_simples(["Item", "2025–2026"], [("Leis (participação)", b["leis_particip"]), ("Projetos de lei", b["projetos_particip"]),
