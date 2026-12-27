@@ -18,6 +18,7 @@ import gerar_atividade_vereadores_cg as ga  # noqa: E402
 import redirecionamentos  # noqa: E402
 import honrarias_cg  # noqa: E402
 import emendas_pagas_cg  # noqa: E402
+import bloco_emendas_vereadores as bev  # noqa: E402
 
 URL = "/camara-municipal/campo-grande/"
 J = lambda n: json.load(open(ROOT / "dados" / n, encoding="utf-8"))
@@ -238,7 +239,7 @@ def main():
           + "<p class='aviso'>Portal novo da Câmara. Destino e motivo de cada viagem ainda não estão publicados aqui.</p></section>")
     c += ("<section class='aba' id='emendas'><h2>Emendas</h2>" + kpis([(curto(emd), "indicadas pelos 29 em 2026"), (curto(emendas_pagas_cg.totais_gerais()[2]), f"pagos até {emendas_pagas_cg.data_curta()} em {emendas_pagas_cg.totais_gerais()[1]} das {emendas_pagas_cg.totais_gerais()[0]} emendas com empenho localizado")])
           + f"<p>Valor indicado e pago emenda por emenda na <a href='/emendas-vereadores-campo-grande/'>página das emendas</a> e na página de "
-            "cada vereador.</p>" + emendas_pagas_cg.metodo(e) + "</section>")
+            "cada vereador.</p>" + emendas_pagas_cg.metodo(e) + bev.tabela_entidades(20) + "</section>")
     c += ("<section class='aba' id='despesas'><h2>Despesas e contratos</h2>" + kpis([(curto(desp["empenhado"]), "empenhado em 2026"),
           (curto(desp["liquidado"]), "liquidado"), (curto(desp["pago"]), "pago")])
           + "<p>Empenhos do portal novo da Câmara, um a um, com credor e natureza de despesa, na <a href='/orgao/camara-campo-grande/'>página do órgão</a>.</p></section>")

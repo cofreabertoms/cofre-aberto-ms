@@ -3,14 +3,17 @@
 
 15/12/2026 (aprovado pelo dono): autor -> entidade -> valor indicado, do anexo
 da LOA 2026 no Diogrande com as leis de alteração (vale o ato mais recente).
-Pago por emenda fica "não verificado" com o motivo (exportação do MROSC sem
-modalidade/número da emenda; empenhos da Prefeitura não separam emenda). Sem nome de servidor comum; sem CPF.
+26/12/2026: pago só com empenho que cita o número da emenda (emendas_pagas_cg); entidade e texto relidos célula a célula
+(correção aprovada pelo dono em 26/12/2026, com a leitura anterior visível por 90 dias). Sem nome de servidor comum; sem CPF.
 """
 import html
 import json
 import re
 import unicodedata
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 ROOT = Path(__file__).resolve().parent.parent
 _CACHE = None
@@ -40,6 +43,80 @@ def do_vereador(nome):
     return [r for r in dados().get("itens") or [] if _norm(r.get("vereador")) == n]
 
 
+def _correcao_ativa(r):
+    """Correção da entidade (releitura de 26/12/2026) fica visível por 90 dias."""
+    from datas_cg import hoje
+    c = r.get("correcao") or {}
+    return bool(c) and hoje().isoformat() <= (c.get("ate") or "")
+
+
+def linha_correcao(r):
+    c = r.get("correcao") or {}
+    if not _correcao_ativa(r):
+        return ""
+    d = c["data"]
+    antes = c.get("entidadeAntes") or "não verificado"
+    como = "aparecia como não verificada" if antes == "não verificado" else f"estava lida como “{html.escape(antes)}”"
+    return (f"<br><small class='nota-correcao'>Corrigido em {d[8:10]}/{d[5:7]}/{d[:4]}: a entidade {como}; "
+            f"{html.escape(c.get('motivo') or '')}.</small>")
+
+
+def nota_correcao(itens=None):
+    """Nota datada da correção das entidades (90 dias), para a página geral e a do vereador."""
+    from datas_cg import hoje
+    d = dados(); c = d.get("correcaoEntidades") or {}
+    if not c or hoje().isoformat() > (c.get("ate") or ""):
+        return ""
+    its = itens if itens is not None else (d.get("itens") or [])
+    n = sum(1 for r in its if r.get("correcao"))
+    if not n:
+        return ""
+    dt = c["data"]
+    de = f" de {len(its)}" if itens is not None else f" das {len(its)}"
+    return (f"<p class='aviso'><strong>Correção em {dt[8:10]}/{dt[5:7]}/{dt[:4]}:</strong> a entidade de {n} "
+            f"{'emenda' if n == 1 else 'emendas'}{de} estava trocada ou cortada, porque a leitura anterior do anexo escaneado misturou colunas "
+            "vizinhas. O anexo da LOA 2026 e as Leis n. 7.596, 7.616 e 7.649/2026 foram relidos célula a célula; valores, vereadores e números "
+            "não mudaram. Cada linha corrigida mostra a leitura anterior.</p>")
+
+
+NOMES = {"Andre Salineiro": "André Salineiro", "Fabio Rocha": "Fábio Rocha", "Flavio Cabo Almi": "Flávio Cabo Almi", "Otavio Trad": "Otávio Trad",
+         "Ronilco Guerreiro": "Ronilço Guerreiro", "Veterinario Francisco": "Veterinário Francisco", "Dr. Livio": "Dr. Lívio"}
+
+
+def ranking_entidades(n=20):
+    """Entidades (OSC/associações) que mais receberam emendas: valor indicado, nº de emendas e vereadores. Neutro, sem sinal."""
+    g = {}
+    for r in dados().get("itens") or []:
+        if not str(r.get("destino") or "").startswith("entidade"):
+            continue
+        nome = r["entidade"]
+        if "Esquadrão da Juventude" in nome:
+            nome = "Esquadrão da Juventude (inclui “Clínica Esquadrão da Juventude”)"
+        g.setdefault(nome, []).append(r)
+    top = sorted(g.items(), key=lambda kv: -sum(x["valor"] for x in kv[1]))
+    return top[:n] if n else top
+
+
+def tabela_entidades(n=20):
+    """Tabela neutra "Entidades que mais receberam emendas (LOA 2026)" — decisão do dono de 26/12/2026: tabela, sem alerta."""
+    its = dados().get("itens") or []
+    if not its or not any(r.get("destino") for r in its):
+        return ""
+    orgao = [r for r in its if str(r.get("destino") or "").startswith("órgão")]
+    lin = "".join(
+        f"<tr><td>{k}</td><td>{html.escape(nome)}</td><td style='text-align:right'>{brl(sum(x['valor'] for x in rs))}</td>"
+        f"<td style='text-align:right'>{len(rs)}</td><td>{html.escape(', '.join(sorted(set(NOMES.get(x['vereador'], x['vereador']) for x in rs))))}</td></tr>"
+        for k, (nome, rs) in enumerate(ranking_entidades(n), 1))
+    return ("<h3 id='entidades-mais-emendas'>Entidades que mais receberam emendas (LOA 2026)</h3><p>Valor <strong>indicado</strong> na LOA 2026 "
+            "(Lei nº 7.565/2025), já com as alterações das Leis nº 7.596, 7.616 e 7.649/2026 (vale o ato mais recente). Indicado não é pago: o pago "
+            f"de cada emenda está na página de cada vereador. Outras {len(orgao)} emendas ({brl(sum(r['valor'] for r in orgao))}) vão para órgãos da "
+            "própria Prefeitura (escolas, secretarias, fundos e obras).</p><div class='tabela-wrap'><table><thead><tr><th>#</th><th>Entidade</th>"
+            "<th style='text-align:right'>Indicado</th><th style='text-align:right'>Emendas</th><th>Vereadores que indicaram</th></tr></thead>"
+            f"<tbody>{lin}</tbody></table></div><p style='font-size:.85rem'>Fonte: anexo das emendas impositivas no Diogrande n. 8.175 "
+            "(30/12/2025, pp. 249–271) e Leis nº 7.596, 7.616 e 7.649/2026 no Diogrande, lidos célula a célula em 26/12/2026. Nome da entidade como "
+            "está no anexo.</p>")
+
+
 def _pago_celula(r):
     """Pago da emenda: só com empenho que cita o número da emenda (LOA 2026); senão "ainda sem empenho localizado"."""
     import emendas_pagas_cg as epg
@@ -60,7 +137,7 @@ def bloco(nome):
     linhas = "".join(
         f"<tr><td>{html.escape(str(r['numero']))}</td>"
         f"<td>{html.escape(r.get('entidade') or 'não verificado — entidade não destacada no texto da emenda')}"
-        f"<br><small>{html.escape((r.get('texto') or '')[:220])}</small></td>"
+        f"<br><small>{html.escape((r.get('texto') or '')[:220])}</small>{linha_correcao(r)}</td>"
         f"<td>{html.escape(r.get('area') or 'não verificado')}</td>"
         f"<td style='text-align:right'>{brl(r['valor'])}</td>"
         f"<td>{_pago_celula(r)}</td></tr>"
@@ -70,6 +147,7 @@ def bloco(nome):
 na LOA 2026, sendo {brl(saude)} para a área da saúde (a regra é metade da cota para saúde).
 {_pago_texto(nome)} Veja todas em <a href="/emendas-vereadores-campo-grande/">Emendas dos
 vereadores de Campo Grande</a>.</p>
+{nota_correcao(itens)}
 <div style="overflow-x:auto"><table><thead><tr><th>Nº</th><th>Entidade / texto da emenda</th>
 <th>Área</th><th style="text-align:right">Indicado</th><th>Pago</th></tr></thead>
 <tbody>{linhas}</tbody></table></div>"""

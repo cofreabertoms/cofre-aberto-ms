@@ -34,4 +34,23 @@ texto = json.dumps(d, ensure_ascii=False)
 assert not re.search(r"\d{3}\.\d{3}\.\d{3}-\d{2}", texto), "CPF na base"
 assert "Emendas impositivas municipais de 2026" in bev.bloco("Ana Portela")
 assert bev.bloco("Nome Que Nao Existe") == ""
-print("test_emendas_vereadores_cg OK", len(itens), d["totalIndicado"])
+# 26/12/2026 (correção aprovada pelo dono em 26/12/2026): entidade relida célula a célula; tabela neutra das entidades
+assert all(r.get("destino") and r.get("entidade") for r in itens), "emenda sem destino ou entidade"
+e105 = next(r for r in itens if str(r["numero"]) == "105")
+assert e105["entidade"] == "Associação Beneficente Casa Rosa" and e105["vereador"] == "Fabio Rocha" and abs(e105["valor"] - 800046.10) < 0.01, e105
+cr = [r for r in itens if r["entidade"] == "Associação Beneficente Casa Rosa"]
+assert len(cr) == 13 and len({r["vereador"] for r in cr}) == 12 and abs(sum(r["valor"] for r in cr) - 3140046.10) < 0.01, (len(cr), sum(r["valor"] for r in cr))
+assert sum(1 for r in itens if "Esquadrão da Juventude" in r["entidade"]) == 9
+ce = d["correcaoEntidades"]
+assert ce["itensCorrigidos"] == sum(1 for r in itens if r.get("correcao")) and ce["ate"] == "2027-03-26"
+top = bev.ranking_entidades(1)[0]
+assert top[0] == "Associação Beneficente Casa Rosa", top[0]
+hub = (ROOT / "camara-municipal/campo-grande/index.html").read_text(encoding="utf-8")
+geral = (ROOT / "emendas-vereadores-campo-grande/index.html").read_text(encoding="utf-8")
+fr = (ROOT / "vereador/fabio-rocha/index.html").read_text(encoding="utf-8")
+for nome, t in (("hub", hub), ("página geral", geral)):
+    assert "Entidades que mais receberam emendas (LOA 2026)" in t and "Associação Beneficente Casa Rosa" in t, nome
+    assert "sinal de atenção" not in t.split("Entidades que mais receberam emendas")[1][:4000].lower(), nome + ": tabela neutra com sinal"
+assert "Correção em 26/12/2026:" in geral and "Correção em 26/12/2026:" in fr, "nota de correção ausente"
+assert "Corrigido em 26/12/2026: a entidade" in fr and "Associação Beneficente Casa Rosa" in fr
+print("test_emendas_vereadores_cg OK", len(itens), d["totalIndicado"], "| entidades corrigidas:", ce["itensCorrigidos"])

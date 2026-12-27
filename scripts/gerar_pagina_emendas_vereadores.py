@@ -35,7 +35,7 @@ def main():
         f"<tr data-busca=\"{e(bev._norm(r['vereador'] + ' ' + (r.get('entidade') or '') + ' ' + (r.get('texto') or '')))}\">"
         f"<td>{e(str(r['numero']))}</td><td>{e(r['vereador'])}</td>"
         f"<td>{e(r.get('entidade') or 'não verificado — entidade não destacada no texto')}"
-        f"<br><small>{e((r.get('texto') or '')[:240])}</small>"
+        f"<br><small>{e((r.get('texto') or '')[:240])}</small>{bev.linha_correcao(r)}"
         + (f"<br><small>Alterada: {e(r['fonte'])}</small>" if r.get("historico") else "")
         + f"</td><td>{e(r.get('area') or 'não verificado')}</td>"
         f"<td style='text-align:right'>{brl(r['valor'])}</td><td>{epg.celula(r, e)}</td></tr>"
@@ -53,6 +53,8 @@ cita a emenda (<strong>{brl(pago_loc)} pagos</strong>); as demais ainda sem empe
 <div class="kpi"><b>{brl(saude)}</b><span>para a saúde</span></div>
 <div class="kpi"><b>{brl(pago_loc)}</b><span>pago em {n_loc} emendas com empenho localizado (até {epg.data_curta()})</span></div>
 </div>
+{bev.nota_correcao()}
+{bev.tabela_entidades(20)}
 <h2>Como contamos o pago</h2>
 {epg.metodo(e)}
 <p>Outra fonte da Prefeitura, o <strong>Monitoramento de Emendas Parlamentares</strong> (exportação de 15/12/2026), lança o pago
@@ -72,8 +74,8 @@ style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px
 <th>Entidade / texto da emenda</th><th>Área</th><th style="text-align:right">Indicado</th>
 <th>Pago</th></tr></thead><tbody>{linhas}</tbody></table></div>
 <p><small>Fonte: {e(d.get('fonte') or '')}. {e(d.get('nota') or '')} Vale o ato mais recente
-por item; item alterado mostra a lei que alterou. Entidade é a destacada no texto da emenda;
-onde o texto não destaca, fica não verificado.</small></p>
+por item; item alterado mostra a lei que alterou. Entidade e texto lidos célula a célula em 26/12/2026
+(anexo e leis de alteração); as linhas corrigidas mostram a leitura anterior por 90 dias.</small></p>
 <script>
 document.getElementById('busca-emenda').addEventListener('input',function(){{
  var q=this.value.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toUpperCase();
