@@ -173,6 +173,8 @@ jobs:
         run: python3 tests/test_layout_padrao.py
       - name: CPF incremental nos jobs + varredura completa diária que trava a publicação (aprovado pelo dono em 27/12/2026)
         run: python3 tests/test_cpf_incremental.py
+      - name: Coleta resiliente — limite por passo de fonte, merge parcial, reserva só dos jobs que falharam (aprovado pelo dono em 27/12/2026)
+        run: python3 tests/test_coleta_resiliente.py
 
       - name: SEO entidades e cidades (breadcrumb, hub de cidade, empresa leve, descrição de nota)
         run: python3 tests/test_seo_entidades.py

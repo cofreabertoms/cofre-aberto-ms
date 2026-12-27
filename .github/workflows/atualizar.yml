@@ -94,7 +94,7 @@ jobs:
     needs: [decidir]
     if: needs.decidir.outputs.coletar != 'false'
     runs-on: ubuntu-latest
-    timeout-minutes: 60   # 17/12/2026: 45 não cabia coleta (~24 min) + mandatos; o job era cancelado antes de entregar os dados
+    timeout-minutes: 80   # rede de segurança: soma dos limites dos passos (64 min) + 15 (correção geral aprovada pelo dono em 27/12/2026; antes 60)
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -113,19 +113,19 @@ jobs:
         env:
           PORTAL_TRANSPARENCIA_API_KEY: ${{ secrets.PORTAL_TRANSPARENCIA_API_KEY }}
           COLETA_PULAR: deputados-federais   # coleta própria do meio do dia (deputados-federais.yml, 09/12/2026)
-        run: python3 scripts/coletar_dados.py
+        run: python3 scripts/passo_fonte.py "Coletar dados" 38 'python3 scripts/coletar_dados.py'
 
       - name: Mandatos por legislatura (Câmara, Senado e ALEMS) — transição de mandatos 2027
         timeout-minutes: 12   # 17/12/2026: sem limite próprio, estourava o job (45 min) e o pacote do portal não era entregue
         continue-on-error: true
-        run: python3 scripts/coletar_mandatos.py || echo "⚠️ coletar_mandatos.py falhou — mandatos anteriores mantidos"
+        run: python3 scripts/passo_fonte.py "Mandatos por legislatura" 16 'python3 scripts/coletar_mandatos.py' || echo "⚠️ coletar_mandatos.py falhou — mandatos anteriores mantidos"
 
       - name: Histórico do ano que fechou (só na primeira coleta após a virada)
         run: python3 scripts/gerar_historico.py --se-faltar || echo "⚠️ histórico do ano anterior não gerado — tenta de novo amanhã"
 
       - name: Primeiro escalão da Prefeitura de Campo Grande (folha oficial; sem CPF/matrícula)
         continue-on-error: true
-        run: python3 scripts/coletar_primeiro_escalao_cg.py || echo "⚠️ primeiro escalão CG não coletado — bloco não verificado mantido"
+        run: python3 scripts/passo_fonte.py "Primeiro escalão da Prefeitura de Campo Grande" 10 'python3 scripts/coletar_primeiro_escalao_cg.py' || echo "⚠️ primeiro escalão CG não coletado — bloco não verificado mantido"
 
       - name: Mascarar CPF antes de entregar os dados deste robô (LGPD — o artefato é baixável)
         run: python3 scripts/mascarar_cpf.py --alterados && python3 tests/test_cpf.py --alterados  # LGPD: sem CPF, ou o pacote não é enviado
@@ -152,7 +152,7 @@ jobs:
     # 25/12/2026 (erro nosso corrigido, aprovado pelo dono em 25/12/2026): 30 min cancelavam o job antes de cifrar e
     # enviar (78 câmaras em 28,7 min + SICONFI). Agora 55 min, com orçamento de 40 min para a coleta das câmaras
     # (CAMARAS_ORCAMENTO_SEG): a que não couber fica com o registro anterior e o resto é cifrado e enviado.
-    timeout-minutes: 55
+    timeout-minutes: 80   # rede de segurança: soma dos limites dos passos (61 min) + 15 (correção geral aprovada pelo dono em 27/12/2026; antes 55)
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -169,12 +169,12 @@ jobs:
         env:
           CAMARA_TEMPO_MAX: "240"
           CAMARAS_ORCAMENTO_SEG: "2400"
-        run: python3 -u scripts/coletar_camaras_ms.py
+        run: python3 scripts/passo_fonte.py "Câmaras Fiorilli" 56 'python3 -u scripts/coletar_camaras_ms.py'
 
       - name: Conferência dos totais das câmaras com o Tesouro (SICONFI) — indicador à parte, não entra na nota
         timeout-minutes: 8
         continue-on-error: true
-        run: python3 -u scripts/conferir_siconfi_municipios.py --camaras || echo "⚠️ conferência SICONFI das câmaras não terminou — vale a anterior"
+        run: python3 scripts/passo_fonte.py "Conferência dos totais das câmaras com o Tesouro" 5 'python3 -u scripts/conferir_siconfi_municipios.py --camaras' || echo "⚠️ conferência SICONFI das câmaras não terminou — vale a anterior"
 
       - name: Mascarar CPF antes de entregar os dados deste robô (LGPD — o artefato é baixável)
         run: python3 scripts/mascarar_cpf.py --alterados && python3 tests/test_cpf.py --alterados
@@ -198,7 +198,7 @@ jobs:
     needs: [decidir]
     if: needs.decidir.outputs.coletar != 'false'
     runs-on: ubuntu-latest
-    timeout-minutes: 60   # 17/12/2026: prefeituras (~23 min) + SICONFI + emenda até a ponta (até 25) passavam de 45 e o job era cancelado
+    timeout-minutes: 100   # rede de segurança: soma dos limites dos passos (83 min) + 15 (correção geral aprovada pelo dono em 27/12/2026; antes 60)
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -214,17 +214,17 @@ jobs:
       - name: Prefeituras Fiorilli (até 15 min cada, 6 em paralelo)
         env:
           PREFEITURA_TEMPO_MAX: "900"
-        run: python3 -u scripts/coletar_prefeituras_ms.py
+        run: python3 scripts/passo_fonte.py "Prefeituras Fiorilli" 45 'python3 -u scripts/coletar_prefeituras_ms.py'
 
       - name: Conferência dos totais das prefeituras com o Tesouro (SICONFI) — indicador à parte, não entra na nota
         timeout-minutes: 10
         continue-on-error: true
-        run: python3 -u scripts/conferir_siconfi_municipios.py --prefeituras || echo "⚠️ conferência SICONFI das prefeituras não terminou — vale a anterior"
+        run: python3 scripts/passo_fonte.py "Conferência dos totais das prefeituras com o Tesouro" 6 'python3 -u scripts/conferir_siconfi_municipios.py --prefeituras' || echo "⚠️ conferência SICONFI das prefeituras não terminou — vale a anterior"
 
       - name: Emenda federal até a ponta — fonte de recurso do empenho, fundos e planos Pix (decisão do dono de 16/12/2026, item 4)
         timeout-minutes: 25
         continue-on-error: true
-        run: python3 -u scripts/coletar_emendas_ponta.py || echo "⚠️ emendas_ponta não atualizada — arquivo anterior mantido"
+        run: python3 scripts/passo_fonte.py "Emenda federal até a ponta" 32 'python3 -u scripts/coletar_emendas_ponta.py' || echo "⚠️ emendas_ponta não atualizada — arquivo anterior mantido"
 
       - name: Mascarar CPF antes de entregar os dados deste robô (LGPD — o artefato é baixável)
         run: python3 scripts/mascarar_cpf.py --alterados && python3 tests/test_cpf.py --alterados
@@ -246,7 +246,7 @@ jobs:
     needs: [decidir]
     if: needs.decidir.outputs.coletar != 'false'
     runs-on: ubuntu-latest
-    timeout-minutes: 70   # só camada de texto; o OCR fica no workflow de releitura. 27/12/2026 (erro nosso): 45 min estourou com o portal lento (verba 30 min + contratos travados)
+    timeout-minutes: 95   # rede de segurança: soma dos limites dos passos (78 min) + 15 (correção geral aprovada pelo dono em 27/12/2026; antes 70)
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -267,19 +267,21 @@ jobs:
         # O OCR (segundo extrator) roda depois, fora do caminho da publicação: workflow "Câmara CG — releitura com OCR"
         env:
           CAMARA_OCR: "0"
-        run: python3 scripts/coletar_verba_camara_cg.py
+        run: python3 scripts/passo_fonte.py "Coletar Verba Indenizatória" 37 'python3 scripts/coletar_verba_camara_cg.py'
 
       - name: Coletar contratos da Câmara CG (Fiorilli JSON; falha mantém dado anterior)
-        run: timeout 8m python3 scripts/coletar_contratos_camara_cg.py || echo "⚠️ contratos Câmara CG falharam ou passaram de 8 min — dado anterior mantido"  # normal: 1 min; em 27/12/2026 travou 15 min e derrubou o job
+        run: python3 scripts/passo_fonte.py "Coletar contratos da Câmara CG" 5 'timeout 8m python3 scripts/coletar_contratos_camara_cg.py' || echo "⚠️ contratos Câmara CG falharam ou passaram de 8 min — dado anterior mantido"  # normal: 1 min; em 27/12/2026 travou 15 min e derrubou o job
 
       - name: Portal novo da Câmara CG — diárias, despesas e duodécimo (fonte aprovada pelo dono em 24/12/2026; falha mantém dado anterior)
         run: |
+          python3 scripts/passo_fonte.py "Portal novo da Câmara CG" 26 - <<'PASSO'
           Y=$(TZ=America/Campo_Grande date +%Y); P=$(TZ=America/Campo_Grande date -d '-1 month' +%Y)
           ANOS="$Y"; [ "$P" != "$Y" ] && ANOS="$Y $P"
           timeout 25m python3 scripts/coletar_portal_camara_cg.py $ANOS || echo "⚠️ portal novo da Câmara CG falhou — dado anterior mantido"
+          PASSO
 
       - name: Imagens das páginas oficiais das notas (página com CPF não vira imagem)
-        run: python3 scripts/gerar_imagens_notas_camara_cg.py || echo "⚠️ imagens das notas falharam — páginas das notas mostram não verificado"
+        run: python3 scripts/passo_fonte.py "Imagens das páginas oficiais das notas" 10 'python3 scripts/gerar_imagens_notas_camara_cg.py' || echo "⚠️ imagens das notas falharam — páginas das notas mostram não verificado"
 
       - name: Mascarar CPF antes de entregar os dados deste robô (LGPD — o artefato é baixável)
         run: python3 scripts/mascarar_cpf.py --alterados && python3 tests/test_cpf.py --alterados  # LGPD: sem CPF, ou o pacote não é enviado
@@ -338,7 +340,7 @@ jobs:
     needs: [decidir]
     if: needs.decidir.outputs.coletar != 'false'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 30   # rede de segurança: soma dos limites dos passos (5 min) + 15 (correção geral aprovada pelo dono em 27/12/2026; antes 30)
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -354,7 +356,7 @@ jobs:
         run: pip install requests Pillow pypdf
 
       - name: Coletar remuneração de magistrados (TRT24)
-        run: python3 scripts/coletar_trt24.py
+        run: python3 scripts/passo_fonte.py "Coletar remuneração de magistrados" 5 'python3 scripts/coletar_trt24.py'
 
       - name: Mascarar CPF antes de entregar os dados deste robô (LGPD — o artefato é baixável)
         run: python3 scripts/mascarar_cpf.py --alterados && python3 tests/test_cpf.py --alterados  # LGPD: sem CPF, ou o pacote não é enviado
@@ -376,7 +378,7 @@ jobs:
     needs: [decidir]
     if: needs.decidir.outputs.coletar != 'false'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 20   # rede de segurança: soma dos limites dos passos (5 min) + 15 (correção geral aprovada pelo dono em 27/12/2026; antes 20)
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -392,7 +394,7 @@ jobs:
         run: pip install requests Pillow pypdf
 
       - name: Coletar remuneração de magistrados (TRE-MS)
-        run: python3 scripts/coletar_tre_ms.py
+        run: python3 scripts/passo_fonte.py "Coletar remuneração de magistrados" 5 'python3 scripts/coletar_tre_ms.py'
 
       - name: Mascarar CPF antes de entregar os dados deste robô (LGPD — o artefato é baixável)
         run: python3 scripts/mascarar_cpf.py --alterados && python3 tests/test_cpf.py --alterados  # LGPD: sem CPF, ou o pacote não é enviado
@@ -414,7 +416,7 @@ jobs:
     needs: [decidir]
     if: needs.decidir.outputs.coletar != 'false'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 30   # rede de segurança: soma dos limites dos passos (10 min) + 15 (correção geral aprovada pelo dono em 27/12/2026; antes 30)
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -430,7 +432,7 @@ jobs:
         run: pip install requests Pillow pypdf
 
       - name: Coletar remuneração de magistrados (TJMS)
-        run: python3 scripts/coletar_tjms.py
+        run: python3 scripts/passo_fonte.py "Coletar remuneração de magistrados" 10 'python3 scripts/coletar_tjms.py'
 
       - name: Mascarar CPF antes de entregar os dados deste robô (LGPD — o artefato é baixável)
         run: python3 scripts/mascarar_cpf.py --alterados && python3 tests/test_cpf.py --alterados  # LGPD: sem CPF, ou o pacote não é enviado
@@ -452,7 +454,7 @@ jobs:
     needs: [decidir]
     if: needs.decidir.outputs.coletar != 'false'
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 50   # rede de segurança: soma dos limites dos passos (24 min) + 15 (correção geral aprovada pelo dono em 27/12/2026; antes 50)
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -468,10 +470,10 @@ jobs:
         run: pip install requests
 
       - name: Coletar despesas, diárias e primeiro escalão (Governo do Estado de MS)
-        run: python3 scripts/coletar_governo_ms.py
+        run: python3 scripts/passo_fonte.py "Coletar despesas, diárias e primeiro escalão" 19 'python3 scripts/coletar_governo_ms.py'
 
       - name: Agências, autarquias, fundações e estatais — gasto por grupo de despesa e por credor
-        run: python3 scripts/coletar_agencias_estatais.py || echo "⚠️ coletar_agencias_estatais.py falhou — dados anteriores mantidos"
+        run: python3 scripts/passo_fonte.py "Agências, autarquias, fundações e estatais" 5 'python3 scripts/coletar_agencias_estatais.py' || echo "⚠️ coletar_agencias_estatais.py falhou — dados anteriores mantidos"
 
       - name: Mascarar CPF antes de entregar os dados deste robô (LGPD — o artefato é baixável)
         run: python3 scripts/mascarar_cpf.py --alterados && python3 tests/test_cpf.py --alterados  # LGPD: sem CPF, ou o pacote não é enviado
@@ -493,7 +495,7 @@ jobs:
     needs: [decidir]
     if: needs.decidir.outputs.coletar != 'false'
     runs-on: ubuntu-latest
-    timeout-minutes: 60   # 16/12/2026: +15 para caber o passo de preços religado (10 min) sem estourar o job
+    timeout-minutes: 125   # rede de segurança: soma dos limites dos passos (110 min) + 15 (correção geral aprovada pelo dono em 27/12/2026; antes 60)
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -509,36 +511,38 @@ jobs:
         run: pip install requests pypdf
 
       - name: Coletar contratos e licitações (Prefeitura de CG)
-        run: python3 scripts/coletar_contratos_cg.py
+        run: python3 scripts/passo_fonte.py "Coletar contratos e licitações" 10 'python3 scripts/coletar_contratos_cg.py'
 
       # 17/12/2026 (dono): piloto DIOGRANDE — atos do Diário Oficial de CG, PDF não gravado (hash+link)
       - name: Diários oficiais (DIOGRANDE, ASSOMASUL, DOEMS e ALEMS — atos de fiscalização)
         timeout-minutes: 10
         continue-on-error: true
         run: |
+          python3 scripts/passo_fonte.py "Diários oficiais" 5 - <<'PASSO'
           python3 -u scripts/coletar_diogrande.py || echo "⚠️ coletar_diogrande.py falhou — dados anteriores mantidos"
           # 20/12/2026 (erro nosso): os 4 JSON não iam no artefato e a coleta era descartada desde 17-18/12;
           # janelas maiores (ASSOMASUL 5 dias, DOEMS 6 edições) para reler da fonte as edições perdidas — edição já gravada é pulada
           python3 -u scripts/coletar_assomasul.py 5 || echo "⚠️ coletar_assomasul.py falhou — dados anteriores mantidos"
           python3 -u scripts/coletar_doems.py 6 || echo "⚠️ coletar_doems.py falhou — dados anteriores mantidos"
           python3 -u scripts/coletar_diario_alems.py 2 || echo "⚠️ coletar_diario_alems.py falhou — dados anteriores mantidos"
+          PASSO
 
       - name: Shows pagos pelo Estado e pelas prefeituras de MS (PNCP)
         timeout-minutes: 15
         continue-on-error: true   # opcional: estourar o tempo não derruba o job (o erro fica no log e no ICP)
-        run: python3 -u scripts/coletar_shows.py || echo "⚠️ coletar_shows.py falhou — dados anteriores mantidos"
+        run: python3 scripts/passo_fonte.py "Shows pagos pelo Estado e pelas prefeituras de MS" 24 'python3 -u scripts/coletar_shows.py' || echo "⚠️ coletar_shows.py falhou — dados anteriores mantidos"
 
       - name: Planos de contratações anuais dos órgãos de MS (PCA no PNCP, rodízio)
         timeout-minutes: 15
         continue-on-error: true
-        run: python3 -u scripts/coletar_pca_ms.py --minutos 10 || echo "⚠️ coletar_pca_ms.py falhou — dados anteriores mantidos"
+        run: python3 scripts/passo_fonte.py "Planos de contratações anuais dos órgãos de MS" 18 'python3 -u scripts/coletar_pca_ms.py --minutos 10' || echo "⚠️ coletar_pca_ms.py falhou — dados anteriores mantidos"
 
       # 16/12/2026 (decisão do dono de 16/12/2026): preços religados, com limite adaptativo do PNCP e rodízio
       # de meses; orçamento de 10 min para caber na janela do job (timeout do job subiu de 45 para 60).
       - name: Preço unitário pago pelo mesmo item em órgãos de MS (PNCP, rodízio)
         timeout-minutes: 12
         continue-on-error: true
-        run: python3 -u scripts/coletar_precos.py --minutos 10 || echo "⚠️ coletar_precos.py falhou — dados anteriores mantidos"
+        run: python3 scripts/passo_fonte.py "Preço unitário pago pelo mesmo item em órgãos de MS" 12 'python3 -u scripts/coletar_precos.py --minutos 10' || echo "⚠️ coletar_precos.py falhou — dados anteriores mantidos"
 
       - name: Abrir o cofre dos dígitos de CPF (só em memória nos cruzamentos; nunca em arquivo público)
         env:
@@ -548,7 +552,7 @@ jobs:
       - name: Aluguel de imóveis (Prefeitura de CG e PNCP) e ligação política dos donos
         timeout-minutes: 25   # o coletor para sozinho aos 20 min (LIMITE) e grava o que obteve
         continue-on-error: true   # opcional: estourar o tempo não derruba o job (o erro fica no log e no ICP)
-        run: python3 -u scripts/coletar_alugueis.py || echo "⚠️ coletar_alugueis.py falhou — dados anteriores mantidos"
+        run: python3 scripts/passo_fonte.py "Aluguel de imóveis" 41 'python3 -u scripts/coletar_alugueis.py' || echo "⚠️ coletar_alugueis.py falhou — dados anteriores mantidos"
 
       - name: Mascarar CPF antes de entregar os dados deste robô (LGPD — o artefato é baixável)
         run: python3 scripts/mascarar_cpf.py --alterados && python3 tests/test_cpf.py --alterados  # LGPD: sem CPF, ou o pacote não é enviado
@@ -570,7 +574,7 @@ jobs:
     needs: [decidir]
     if: needs.decidir.outputs.coletar != 'false'
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 70   # rede de segurança: soma dos limites dos passos (52 min) + 15 (correção geral aprovada pelo dono em 27/12/2026; antes 35)
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -586,19 +590,19 @@ jobs:
         run: pip install requests pypdf
 
       - name: Coletar emendas por município (arquivo completo da CGU)
-        run: python3 scripts/coletar_emendas_municipios.py || echo "⚠️ emendas por município não atualizadas — arquivo anterior mantido"
+        run: python3 scripts/passo_fonte.py "Coletar emendas por município" 15 'python3 scripts/coletar_emendas_municipios.py' || echo "⚠️ emendas por município não atualizadas — arquivo anterior mantido"
 
       - name: Coletar supersalários (DadosJusBr + folha do Estado)
-        run: python3 scripts/coletar_supersalarios.py || echo "⚠️ supersalários não atualizados — arquivo anterior mantido"
+        run: python3 scripts/passo_fonte.py "Coletar supersalários" 7 'python3 scripts/coletar_supersalarios.py' || echo "⚠️ supersalários não atualizados — arquivo anterior mantido"
 
       - name: Coletar servidores da ALEMS
-        run: python3 scripts/coletar_servidores_alems.py || echo "⚠️ servidores da ALEMS não atualizados — arquivo anterior mantido"
+        run: python3 scripts/passo_fonte.py "Coletar servidores da ALEMS" 10 'python3 scripts/coletar_servidores_alems.py' || echo "⚠️ servidores da ALEMS não atualizados — arquivo anterior mantido"
 
       # Folha mensal da Prefeitura CG (SIG-Transparência, exceção aprovada em 19/12/2026): competência
       # mais recente com ativos, conferência um a um na mesma execução; divergência mantém o anterior.
       - name: Coletar folha dos funcionários da Prefeitura de Campo Grande (SIG, mensal)
         timeout-minutes: 10
-        run: python3 scripts/coletar_prefeitura_cg_funcionarios.py || echo "⚠️ folha da Prefeitura CG não atualizada — arquivo anterior mantido"
+        run: python3 scripts/passo_fonte.py "Coletar folha dos funcionários da Prefeitura de Campo Grande" 20 'python3 scripts/coletar_prefeitura_cg_funcionarios.py' || echo "⚠️ folha da Prefeitura CG não atualizada — arquivo anterior mantido"
 
       - name: Supersalários — checagem automática da folha completa (todos os contracheques; para se achar CPF)
         id: folha_lgpd
@@ -644,7 +648,7 @@ jobs:
     if: needs.decidir.outputs.coletar != 'false'
     # TSE, Presidência (CGU), STF (DadosJusBr + SICONFI), sanções (CEIS/CNEP) — em paralelo com os outros
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 155   # rede de segurança: soma dos limites dos passos (136 min) + 15 (correção geral aprovada pelo dono em 27/12/2026; antes 60)
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -667,17 +671,17 @@ jobs:
       - name: Campanhas dos parlamentares e do Executivo no TSE (1 vez por semana)
         timeout-minutes: 15
         continue-on-error: true   # opcional: estourar o tempo não derruba o job (o erro fica no log e no ICP)
-        run: python3 scripts/coletar_tse.py --se-velho || echo "⚠️ coletar_tse.py falhou — campanhas anteriores mantidas"
+        run: python3 scripts/passo_fonte.py "Campanhas dos parlamentares e do Executivo no TSE" 30 'python3 scripts/coletar_tse.py --se-velho' || echo "⚠️ coletar_tse.py falhou — campanhas anteriores mantidas"
 
       - name: Sanções da CGU (CEIS e CNEP) das empresas pagas em MS
         timeout-minutes: 10
         continue-on-error: true   # opcional: estourar o tempo não derruba o job (o erro fica no log e no ICP)
-        run: python3 scripts/coletar_sancoes.py || echo "⚠️ coletar_sancoes.py falhou — sanções anteriores mantidas"
+        run: python3 scripts/passo_fonte.py "Sanções da CGU" 10 'python3 scripts/coletar_sancoes.py' || echo "⚠️ coletar_sancoes.py falhou — sanções anteriores mantidas"
 
       - name: Camada básica de câmaras e prefeituras (TSE + SICONFI; cada município relido a cada 7 dias) — base camada-basica do ICP
         timeout-minutes: 20
         continue-on-error: true   # opcional: estourar o tempo não derruba o job (o erro fica no log e no ICP)
-        run: python3 scripts/camada_basica.py || echo "⚠️ camada_basica.py falhou — camada básica anterior mantida"
+        run: python3 scripts/passo_fonte.py "Camada básica de câmaras e prefeituras" 15 'python3 scripts/camada_basica.py' || echo "⚠️ camada_basica.py falhou — camada básica anterior mantida"
 
       - name: Fechar o cofre de CPF — parte TSE (cifra de novo só se mudou)
         env:
@@ -695,35 +699,37 @@ jobs:
       - name: Transferências da União para MS (CGU) — páginas de município
         timeout-minutes: 30
         continue-on-error: true   # opcional: estourar o tempo não derruba o job (o erro fica no log e no ICP)
-        run: python3 scripts/coletar_transferencias_uniao_ms.py || echo "⚠️ coletar_transferencias_uniao_ms.py falhou — dados anteriores mantidos"
+        run: python3 scripts/passo_fonte.py "Transferências da União para MS" 15 'python3 scripts/coletar_transferencias_uniao_ms.py' || echo "⚠️ coletar_transferencias_uniao_ms.py falhou — dados anteriores mantidos"
 
       - name: Presidência da República — cartão corporativo, viagens, orçamento e remuneração (CGU)
         timeout-minutes: 30
         continue-on-error: true   # opcional: estourar o tempo não derruba o job (o erro fica no log e no ICP)
-        run: python3 scripts/coletar_presidencia.py $( [ "$(date +%u)" = "1" ] || echo --rapido ) || echo "⚠️ coletar_presidencia.py falhou — dados anteriores mantidos"
+        run: python3 scripts/passo_fonte.py "Presidência da República" 15 'python3 scripts/coletar_presidencia.py $( [ "$(date +%u)" = "1" ]' || echo --rapido ) || echo "⚠️ coletar_presidencia.py falhou — dados anteriores mantidos"
 
       - name: STF — contracheques dos ministros (DadosJusBr) e despesa com pessoal (SICONFI)
         timeout-minutes: 10
         continue-on-error: true   # opcional: estourar o tempo não derruba o job (o erro fica no log e no ICP)
-        run: python3 scripts/coletar_stf.py || echo "⚠️ coletar_stf.py falhou — dados anteriores mantidos"
+        run: python3 scripts/passo_fonte.py "STF" 5 'python3 scripts/coletar_stf.py' || echo "⚠️ coletar_stf.py falhou — dados anteriores mantidos"
 
       - name: Votações nominais dos deputados federais e senadores de MS (Câmara e Senado)
         timeout-minutes: 15
         continue-on-error: true   # opcional: estourar o tempo não derruba o job (o erro fica no log e no ICP)
-        run: python3 -u scripts/coletar_votacoes.py || echo "⚠️ coletar_votacoes.py falhou — dados anteriores mantidos"
+        run: python3 scripts/passo_fonte.py "Votações nominais dos deputados federais e senadores de MS" 16 'python3 -u scripts/coletar_votacoes.py' || echo "⚠️ coletar_votacoes.py falhou — dados anteriores mantidos"
 
       - name: Produção legislativa dos deputados federais e senadores de MS (Câmara e Senado)
         timeout-minutes: 15
         continue-on-error: true   # opcional: estourar o tempo não derruba o job (o erro fica no log e no ICP)
-        run: python3 -u scripts/coletar_producao_legislativa.py || echo "⚠️ coletar_producao_legislativa.py falhou — dados anteriores mantidos"
+        run: python3 scripts/passo_fonte.py "Produção legislativa dos deputados federais e senadores de MS" 20 'python3 -u scripts/coletar_producao_legislativa.py' || echo "⚠️ coletar_producao_legislativa.py falhou — dados anteriores mantidos"
 
       - name: Arrecadação do Governo de MS e da Prefeitura de CG (Tesouro Nacional — Siconfi)
         timeout-minutes: 10
         continue-on-error: true   # opcional: estourar o tempo não derruba o job (o erro fica no log e no ICP)
         run: |
+          python3 scripts/passo_fonte.py "Arrecadação do Governo de MS e da Prefeitura de CG" 10 - <<'PASSO'
           python3 scripts/coletar_receitas.py || echo "⚠️ coletar_receitas.py falhou — dados anteriores mantidos"
           python3 scripts/coletar_receita_municipios.py || echo "⚠️ coletar_receita_municipios.py falhou — dados anteriores mantidos"
           python3 scripts/coletar_limites_prefeituras.py || echo "⚠️ coletar_limites_prefeituras.py falhou — dados anteriores mantidos"
+          PASSO
 
       - name: Mascarar CPF antes de entregar os dados deste robô (LGPD — o artefato é baixável)
         run: python3 scripts/mascarar_cpf.py --alterados && python3 tests/test_cpf.py --alterados  # LGPD: sem CPF, ou o pacote não é enviado
@@ -746,7 +752,7 @@ jobs:
     if: needs.decidir.outputs.coletar != 'false'
     # Receita (CNPJ), folha × sócios, contratos/obras/pagadores do Estado, aditivos da Prefeitura e licitações (PNCP)
     runs-on: ubuntu-latest
-    timeout-minutes: 110
+    timeout-minutes: 110   # rede de segurança: soma dos limites dos passos (60 min) + 15 (correção geral aprovada pelo dono em 27/12/2026; antes 110)
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -769,12 +775,12 @@ jobs:
       - name: Cadastro na Receita das empresas novas (CNPJ, incremental)
         timeout-minutes: 15
         continue-on-error: true   # opcional: estourar o tempo não derruba o job (o erro fica no log e no ICP)
-        run: python3 scripts/coletar_cnpj.py 400 || echo "⚠️ coletar_cnpj.py falhou — cadastro anterior mantido"
+        run: python3 scripts/passo_fonte.py "Cadastro na Receita das empresas novas" 7 'python3 scripts/coletar_cnpj.py 400' || echo "⚠️ coletar_cnpj.py falhou — cadastro anterior mantido"
 
       - name: Servidores do Estado que são sócios de empresas pagas (folha × Receita; resultado só no cofre cifrado)
         timeout-minutes: 15
         continue-on-error: true   # opcional: estourar o tempo não derruba o job (o erro fica no log e no ICP)
-        run: python3 scripts/coletar_servidores_socios.py || echo "⚠️ coletar_servidores_socios.py falhou — cruzamento anterior mantido"
+        run: python3 scripts/passo_fonte.py "Servidores do Estado que são sócios de empresas pagas" 6 'python3 scripts/coletar_servidores_socios.py' || echo "⚠️ coletar_servidores_socios.py falhou — cruzamento anterior mantido"
 
       - name: Fechar o cofre de CPF — parte sócios (cifra de novo só se mudou)
         env:
@@ -792,17 +798,17 @@ jobs:
       - name: Contratos e obras do Governo do Estado (+ órgão que paga as empresas acompanhadas)
         timeout-minutes: 30
         continue-on-error: true   # opcional: estourar o tempo não derruba o job (o erro fica no log e no ICP)
-        run: python3 -u scripts/coletar_contratos_governo.py || echo "⚠️ coletar_contratos_governo.py falhou — contratos anteriores mantidos"
+        run: python3 scripts/passo_fonte.py "Contratos e obras do Governo do Estado" 17 'python3 -u scripts/coletar_contratos_governo.py' || echo "⚠️ coletar_contratos_governo.py falhou — contratos anteriores mantidos"
 
       - name: Aditivos dos contratos da Prefeitura de CG (incremental, 7 dias)
         timeout-minutes: 25   # 23/12/2026: espera crescente no 429 do SIG (até ~12 min) + consultas
         continue-on-error: true   # opcional: estourar o tempo não derruba o job (o erro fica no log e no ICP)
-        run: python3 scripts/coletar_aditivos_cg.py || echo "⚠️ coletar_aditivos_cg.py falhou — aditivos anteriores mantidos"
+        run: python3 scripts/passo_fonte.py "Aditivos dos contratos da Prefeitura de CG" 19 'python3 scripts/coletar_aditivos_cg.py' || echo "⚠️ coletar_aditivos_cg.py falhou — aditivos anteriores mantidos"
 
       - name: Licitações dos órgãos estaduais no PNCP (vencedores e preços, incremental)
         timeout-minutes: 30
         continue-on-error: true   # opcional: estourar o tempo não derruba o job (o erro fica no log e no ICP)
-        run: python3 scripts/coletar_licitacoes_governo.py 800 || echo "⚠️ coletar_licitacoes_governo.py falhou — licitações anteriores mantidas"
+        run: python3 scripts/passo_fonte.py "Licitações dos órgãos estaduais no PNCP" 11 'python3 scripts/coletar_licitacoes_governo.py 800' || echo "⚠️ coletar_licitacoes_governo.py falhou — licitações anteriores mantidas"
 
       - name: Mascarar CPF antes de entregar os dados deste robô (LGPD — o artefato é baixável)
         id: lgpd

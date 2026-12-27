@@ -1,0 +1,109 @@
+{
+ "_sobre": "Limite de tempo (minutos) de cada passo que acessa fonte externa nos jobs de coleta — correção geral aprovada pelo dono em 27/12/2026, item (a). Regra: max(5, 2 × mediana, 1,25 × maior duração com sucesso) das coletas de 20 a 27/12/2026 (passos semanais pesados não podem ser cortados no dia em que trabalham). Recalibrar com scripts/orcamento_passos.py.",
+ "limites": {
+  "coletar_dados|Coletar dados": 38,
+  "coletar_dados|Mandatos por legislatura": 16,
+  "coletar_dados|Primeiro escalão da Prefeitura de Campo Grande": 10,
+  "coletar_camaras_ms|Câmaras Fiorilli": 56,
+  "coletar_camaras_ms|Conferência dos totais das câmaras com o Tesouro": 5,
+  "coletar_prefeituras_ms|Prefeituras Fiorilli": 45,
+  "coletar_prefeituras_ms|Conferência dos totais das prefeituras com o Tesouro": 6,
+  "coletar_prefeituras_ms|Emenda federal até a ponta": 32,
+  "coletar_verba_camara|Coletar Verba Indenizatória": 37,
+  "coletar_verba_camara|Coletar contratos da Câmara CG": 5,
+  "coletar_verba_camara|Portal novo da Câmara CG": 26,
+  "coletar_verba_camara|Imagens das páginas oficiais das notas": 10,
+  "coletar_trt24|Coletar remuneração de magistrados": 5,
+  "coletar_tre_ms|Coletar remuneração de magistrados": 5,
+  "coletar_tjms|Coletar remuneração de magistrados": 10,
+  "coletar_governo_ms|Coletar despesas, diárias e primeiro escalão": 19,
+  "coletar_governo_ms|Agências, autarquias, fundações e estatais": 5,
+  "coletar_contratos_cg|Coletar contratos e licitações": 10,
+  "coletar_contratos_cg|Diários oficiais": 5,
+  "coletar_contratos_cg|Shows pagos pelo Estado e pelas prefeituras de MS": 24,
+  "coletar_contratos_cg|Planos de contratações anuais dos órgãos de MS": 18,
+  "coletar_contratos_cg|Preço unitário pago pelo mesmo item em órgãos de MS": 12,
+  "coletar_contratos_cg|Aluguel de imóveis": 41,
+  "coletar_emendas_alems|Coletar emendas por município": 15,
+  "coletar_emendas_alems|Coletar supersalários": 7,
+  "coletar_emendas_alems|Coletar servidores da ALEMS": 10,
+  "coletar_emendas_alems|Coletar folha dos funcionários da Prefeitura de Campo Grande": 20,
+  "coletar_fontes_federais|Campanhas dos parlamentares e do Executivo no TSE": 30,
+  "coletar_fontes_federais|Sanções da CGU": 10,
+  "coletar_fontes_federais|Camada básica de câmaras e prefeituras": 15,
+  "coletar_fontes_federais|Transferências da União para MS": 15,
+  "coletar_fontes_federais|Presidência da República": 15,
+  "coletar_fontes_federais|STF": 5,
+  "coletar_fontes_federais|Votações nominais dos deputados federais e senadores de MS": 16,
+  "coletar_fontes_federais|Produção legislativa dos deputados federais e senadores de MS": 20,
+  "coletar_fontes_federais|Arrecadação do Governo de MS e da Prefeitura de CG": 10,
+  "coletar_fontes_auditoria|Cadastro na Receita das empresas novas": 7,
+  "coletar_fontes_auditoria|Servidores do Estado que são sócios de empresas pagas": 6,
+  "coletar_fontes_auditoria|Contratos e obras do Governo do Estado": 17,
+  "coletar_fontes_auditoria|Aditivos dos contratos da Prefeitura de CG": 19,
+  "coletar_fontes_auditoria|Licitações dos órgãos estaduais no PNCP": 11
+ },
+ "_periodicos": "Passos que só trabalham de vez em quando (semanal, mensal ou quando a fonte muda) têm piso maior, porque a mediana de 7 dias é de dias sem trabalho: Campanhas dos parlamentares e do Executivo no TSE 30 min, Camada básica de câmaras e prefeituras 15 min, Coletar emendas por município 15 min, Coletar folha dos funcionários da Prefeitura de Campo Grande 20 min, Transferências da União para MS 15 min, Presidência da República 15 min, Sanções da CGU 10 min, Arrecadação do Governo de MS e da Prefeitura de CG 10 min, Coletar servidores da ALEMS 10 min, Coletar contratos e licitações 10 min, Primeiro escalão da Prefeitura de Campo Grande 10 min, Imagens das páginas oficiais das notas 10 min, Portal novo da Câmara CG 26 min.",
+ "jobs": {
+  "coletar_dados": {
+   "somaPassos": 64,
+   "limiteJob": 80,
+   "antes": 60
+  },
+  "coletar_camaras_ms": {
+   "somaPassos": 61,
+   "limiteJob": 80,
+   "antes": 55
+  },
+  "coletar_prefeituras_ms": {
+   "somaPassos": 83,
+   "limiteJob": 100,
+   "antes": 60
+  },
+  "coletar_verba_camara": {
+   "somaPassos": 78,
+   "limiteJob": 95,
+   "antes": 70
+  },
+  "coletar_trt24": {
+   "somaPassos": 5,
+   "limiteJob": 30,
+   "antes": 30
+  },
+  "coletar_tre_ms": {
+   "somaPassos": 5,
+   "limiteJob": 20,
+   "antes": 20
+  },
+  "coletar_tjms": {
+   "somaPassos": 10,
+   "limiteJob": 30,
+   "antes": 30
+  },
+  "coletar_governo_ms": {
+   "somaPassos": 24,
+   "limiteJob": 50,
+   "antes": 50
+  },
+  "coletar_contratos_cg": {
+   "somaPassos": 110,
+   "limiteJob": 125,
+   "antes": 60
+  },
+  "coletar_emendas_alems": {
+   "somaPassos": 52,
+   "limiteJob": 70,
+   "antes": 35
+  },
+  "coletar_fontes_federais": {
+   "somaPassos": 136,
+   "limiteJob": 155,
+   "antes": 60
+  },
+  "coletar_fontes_auditoria": {
+   "somaPassos": 60,
+   "limiteJob": 110,
+   "antes": 110
+  }
+ }
+}
