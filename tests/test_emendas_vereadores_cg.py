@@ -64,6 +64,11 @@ assert ca["itensCorrigidos"] == sum(1 for r in itens if r.get("correcaoAto")) an
 import datetime as _dt
 assert _dt.date.fromisoformat(ca["ate"]) - _dt.date.fromisoformat(ca["data"]) == _dt.timedelta(days=90), ca
 assert ca["casaRosa"] == {"antes": 3140046.10, "depois": 2740023.05} and ca["emenda105"] == {"antes": 800046.10, "depois": 400023.05}
+# APM/ATP de escola conta como entidade (associação de pais e mestres com CNPJ próprio), com o nome da escola (decisão do dono de 26/12/2026)
+apm = [r for r in itens if re.search(r"\bA[PT][MP] DA\b", r["texto"].upper())]
+assert len(apm) == 7 and sorted(ca["itensApm"], key=int) == sorted((r["numero"] for r in apm), key=int), [r["numero"] for r in apm]
+assert all(r["destino"].startswith("entidade") and re.match(r"A(PM|TP) da ", r["entidade"]) for r in apm), "APM/ATP contada como Prefeitura"
+assert not any(r["entidade"] in ("APM de escola municipal (Prefeitura)", "Escola municipal (Prefeitura)") for r in itens)
 ce = d["correcaoEntidades"]
 assert ce["itensCorrigidos"] == sum(1 for r in itens if r.get("correcao")) and ce["ate"] == "2027-03-26"
 top = bev.ranking_entidades(1)[0]
@@ -80,4 +85,6 @@ dca = f"{ca['data'][8:10]}/{ca['data'][5:7]}/{ca['data'][:4]}"
 assert f"Correção em {dca}:</strong> a Lei n. 7.710/2026" in geral and "R$ 3.140.046,10 para R$ 2.740.023,05" in geral, "nota da Lei 7.710 ausente"
 assert f"Correção em {dca}:" in fr and f"Corrigido em {dca}: o valor era R$ 800.046,10" in fr and f"Incluída em {dca}:" in fr, "linhas da 105/105-A"
 assert "R$ 400.023,05" in fr and "Associação Campo-grandense da Pessoa com Deficiência (ACPD)" in fr
+assert "As 7 emendas a APMs/ATPs de escola municipal passam a contar como entidade" in geral, "nota das APMs ausente"
+assert "a APM/ATP da escola passou a contar como entidade" in (ROOT / "vereador/carlao/index.html").read_text(encoding="utf-8")
 print("test_emendas_vereadores_cg OK", len(itens), d["totalIndicado"], "| entidades corrigidas:", ce["itensCorrigidos"], "| Lei 7.710 e entidades:", ca["itensCorrigidos"])
