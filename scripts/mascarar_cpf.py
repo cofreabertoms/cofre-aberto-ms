@@ -283,10 +283,48 @@ def mascarar_json_com_original(original, novo):
     return troca_pares(novo, alvos) if alvos else novo
 
 
+def alterados(raiz=None):
+    """Arquivos alterados ou novos desde o checkout (git status), para a máscara incremental de cada job de coleta
+    (correção geral aprovada pelo dono em 27/12/2026). A varredura completa roda 1x por dia em varredura-cpf.yml."""
+    import subprocess
+    raiz = Path(raiz or DADOS.parent)
+    r = subprocess.run(["git", "-C", str(raiz), "status", "--porcelain", "-uall", "--no-renames"], capture_output=True, text=True)
+    if r.returncode != 0:
+        return None  # sem git: o chamador cai na varredura completa
+    out = []
+    for ln in r.stdout.splitlines():
+        if len(ln) > 3 and ln[:2].strip() != "D":
+            f = raiz / ln[3:].strip().strip('"')
+            if f.is_file():
+                out.append(f)
+    return out
+
+
 def main():
     """python3 scripts/mascarar_cpf.py [pasta ...]   (padrão: dados/)
-       python3 scripts/mascarar_cpf.py --paginas    também as páginas .html/.xml do site (CPF pontuado e CPF no nome)"""
+       python3 scripts/mascarar_cpf.py --paginas    também as páginas .html/.xml do site (CPF pontuado e CPF no nome)
+       python3 scripts/mascarar_cpf.py --alterados  só os arquivos alterados ou novos desde o checkout (jobs de coleta)"""
     total, arqs = 0, 0
+    if "--alterados" in sys.argv:
+        lista = alterados()
+        if lista is not None:
+            exts = ("json", "jsonl", "csv", "xml") + (("html",) if "--paginas" in sys.argv else ())
+            sel = [f for f in lista if f.suffix[1:] in exts and not any(s_ in f.parts for s_ in ("node_modules", ".git", "tests"))
+                   and (f.suffix == ".html" or DADOS in f.parents)]
+            print(f"ℹ️ máscara incremental: {len(sel)} arquivo(s) alterado(s) desde o checkout")
+            for f in sel:
+                try:
+                    t = f.read_text(encoding="utf-8")
+                except (UnicodeDecodeError, OSError):
+                    continue
+                novo = mascarar_texto(t, f.suffix[1:]) if f.suffix != ".html" else mascarar_nomes(CPF.sub("***.***.***-**", MASC_PORTAL.sub("***.***.***-**", MASC_3_2.sub("***.***.***-**", t))))
+                if novo != t:
+                    n = novo.count("***.***.***-**") - t.count("***.***.***-**")
+                    f.write_text(novo, encoding="utf-8")
+                    total += n
+                    arqs += 1
+            print(f"✅ CPF mascarado: {total} ocorrências em {arqs} arquivos" if total else "✅ nenhum CPF completo nos arquivos alterados")
+            return
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     alvos = [(Path(p), ("json", "jsonl", "csv", "xml")) for p in (args or [str(DADOS)])]
     if "--paginas" in sys.argv:

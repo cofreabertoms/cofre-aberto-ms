@@ -128,7 +128,7 @@ jobs:
         run: python3 scripts/coletar_primeiro_escalao_cg.py || echo "⚠️ primeiro escalão CG não coletado — bloco não verificado mantido"
 
       - name: Mascarar CPF antes de entregar os dados deste robô (LGPD — o artefato é baixável)
-        run: python3 scripts/mascarar_cpf.py && python3 tests/test_cpf.py  # LGPD: sem CPF, ou o pacote não é enviado
+        run: python3 scripts/mascarar_cpf.py --alterados && python3 tests/test_cpf.py --alterados  # LGPD: sem CPF, ou o pacote não é enviado
 
       - name: Cifrar o artefato dados-portal (ARTEFATO_CHAVE; nome de servidor e dado de pessoa física nunca em texto aberto — 16/12/2026)
         env:
@@ -177,7 +177,7 @@ jobs:
         run: python3 -u scripts/conferir_siconfi_municipios.py --camaras || echo "⚠️ conferência SICONFI das câmaras não terminou — vale a anterior"
 
       - name: Mascarar CPF antes de entregar os dados deste robô (LGPD — o artefato é baixável)
-        run: python3 scripts/mascarar_cpf.py && python3 tests/test_cpf.py
+        run: python3 scripts/mascarar_cpf.py --alterados && python3 tests/test_cpf.py --alterados
 
       - name: Cifrar o artefato dados-camaras-ms (ARTEFATO_CHAVE; nome de servidor e dado de pessoa física nunca em texto aberto — 16/12/2026)
         env:
@@ -227,7 +227,7 @@ jobs:
         run: python3 -u scripts/coletar_emendas_ponta.py || echo "⚠️ emendas_ponta não atualizada — arquivo anterior mantido"
 
       - name: Mascarar CPF antes de entregar os dados deste robô (LGPD — o artefato é baixável)
-        run: python3 scripts/mascarar_cpf.py && python3 tests/test_cpf.py
+        run: python3 scripts/mascarar_cpf.py --alterados && python3 tests/test_cpf.py --alterados
 
       - name: Cifrar o artefato dados-prefeituras-ms (ARTEFATO_CHAVE; nome de servidor e dado de pessoa física nunca em texto aberto — 16/12/2026)
         env:
@@ -282,7 +282,7 @@ jobs:
         run: python3 scripts/gerar_imagens_notas_camara_cg.py || echo "⚠️ imagens das notas falharam — páginas das notas mostram não verificado"
 
       - name: Mascarar CPF antes de entregar os dados deste robô (LGPD — o artefato é baixável)
-        run: python3 scripts/mascarar_cpf.py && python3 tests/test_cpf.py  # LGPD: sem CPF, ou o pacote não é enviado
+        run: python3 scripts/mascarar_cpf.py --alterados && python3 tests/test_cpf.py --alterados  # LGPD: sem CPF, ou o pacote não é enviado
 
       - name: Cifrar o artefato dados-verba-camara (ARTEFATO_CHAVE; nome de servidor e dado de pessoa física nunca em texto aberto — 16/12/2026)
         env:
@@ -357,7 +357,7 @@ jobs:
         run: python3 scripts/coletar_trt24.py
 
       - name: Mascarar CPF antes de entregar os dados deste robô (LGPD — o artefato é baixável)
-        run: python3 scripts/mascarar_cpf.py && python3 tests/test_cpf.py  # LGPD: sem CPF, ou o pacote não é enviado
+        run: python3 scripts/mascarar_cpf.py --alterados && python3 tests/test_cpf.py --alterados  # LGPD: sem CPF, ou o pacote não é enviado
 
       - name: Cifrar o artefato dados-trt24 (ARTEFATO_CHAVE; nome de servidor e dado de pessoa física nunca em texto aberto — 16/12/2026)
         env:
@@ -395,7 +395,7 @@ jobs:
         run: python3 scripts/coletar_tre_ms.py
 
       - name: Mascarar CPF antes de entregar os dados deste robô (LGPD — o artefato é baixável)
-        run: python3 scripts/mascarar_cpf.py && python3 tests/test_cpf.py  # LGPD: sem CPF, ou o pacote não é enviado
+        run: python3 scripts/mascarar_cpf.py --alterados && python3 tests/test_cpf.py --alterados  # LGPD: sem CPF, ou o pacote não é enviado
 
       - name: Cifrar o artefato dados-tre-ms (ARTEFATO_CHAVE; nome de servidor e dado de pessoa física nunca em texto aberto — 16/12/2026)
         env:
@@ -433,7 +433,7 @@ jobs:
         run: python3 scripts/coletar_tjms.py
 
       - name: Mascarar CPF antes de entregar os dados deste robô (LGPD — o artefato é baixável)
-        run: python3 scripts/mascarar_cpf.py && python3 tests/test_cpf.py  # LGPD: sem CPF, ou o pacote não é enviado
+        run: python3 scripts/mascarar_cpf.py --alterados && python3 tests/test_cpf.py --alterados  # LGPD: sem CPF, ou o pacote não é enviado
 
       - name: Cifrar o artefato dados-tjms (ARTEFATO_CHAVE; nome de servidor e dado de pessoa física nunca em texto aberto — 16/12/2026)
         env:
@@ -474,7 +474,7 @@ jobs:
         run: python3 scripts/coletar_agencias_estatais.py || echo "⚠️ coletar_agencias_estatais.py falhou — dados anteriores mantidos"
 
       - name: Mascarar CPF antes de entregar os dados deste robô (LGPD — o artefato é baixável)
-        run: python3 scripts/mascarar_cpf.py && python3 tests/test_cpf.py  # LGPD: sem CPF, ou o pacote não é enviado
+        run: python3 scripts/mascarar_cpf.py --alterados && python3 tests/test_cpf.py --alterados  # LGPD: sem CPF, ou o pacote não é enviado
 
       - name: Cifrar o artefato dados-governo-ms (ARTEFATO_CHAVE; nome de servidor e dado de pessoa física nunca em texto aberto — 16/12/2026)
         env:
@@ -551,7 +551,7 @@ jobs:
         run: python3 -u scripts/coletar_alugueis.py || echo "⚠️ coletar_alugueis.py falhou — dados anteriores mantidos"
 
       - name: Mascarar CPF antes de entregar os dados deste robô (LGPD — o artefato é baixável)
-        run: python3 scripts/mascarar_cpf.py && python3 tests/test_cpf.py  # LGPD: sem CPF, ou o pacote não é enviado
+        run: python3 scripts/mascarar_cpf.py --alterados && python3 tests/test_cpf.py --alterados  # LGPD: sem CPF, ou o pacote não é enviado
 
       - name: Cifrar o artefato dados-contratos-cg (ARTEFATO_CHAVE; nome de servidor e dado de pessoa física nunca em texto aberto — 16/12/2026)
         env:
@@ -605,7 +605,7 @@ jobs:
         run: python3 scripts/verificacao/checagem_automatica.py
 
       - name: Mascarar CPF antes de entregar os dados deste robô (LGPD — o artefato é baixável)
-        run: python3 scripts/mascarar_cpf.py && python3 tests/test_cpf.py  # LGPD: sem CPF, ou o pacote não é enviado
+        run: python3 scripts/mascarar_cpf.py --alterados && python3 tests/test_cpf.py --alterados  # LGPD: sem CPF, ou o pacote não é enviado
 
       - name: Cifrar o artefato dados-emendas-alems (ARTEFATO_CHAVE; nome de servidor e dado de pessoa física nunca em texto aberto — 16/12/2026)
         env:
@@ -726,7 +726,7 @@ jobs:
           python3 scripts/coletar_limites_prefeituras.py || echo "⚠️ coletar_limites_prefeituras.py falhou — dados anteriores mantidos"
 
       - name: Mascarar CPF antes de entregar os dados deste robô (LGPD — o artefato é baixável)
-        run: python3 scripts/mascarar_cpf.py && python3 tests/test_cpf.py  # LGPD: sem CPF, ou o pacote não é enviado
+        run: python3 scripts/mascarar_cpf.py --alterados && python3 tests/test_cpf.py --alterados  # LGPD: sem CPF, ou o pacote não é enviado
 
       - name: Cifrar o artefato dados-federais (ARTEFATO_CHAVE; nome de servidor e dado de pessoa física nunca em texto aberto — 16/12/2026)
         env:
@@ -806,7 +806,7 @@ jobs:
 
       - name: Mascarar CPF antes de entregar os dados deste robô (LGPD — o artefato é baixável)
         id: lgpd
-        run: python3 scripts/mascarar_cpf.py && python3 tests/test_cpf.py  # LGPD: sem CPF, ou o pacote não é enviado
+        run: python3 scripts/mascarar_cpf.py --alterados && python3 tests/test_cpf.py --alterados  # LGPD: sem CPF, ou o pacote não é enviado
 
       - name: Cifrar o artefato dados-auditoria (ARTEFATO_CHAVE; nome de servidor e dado de pessoa física nunca em texto aberto — 16/12/2026)
         if: always() && steps.lgpd.outcome == 'success'  # nunca envia se a máscara ou o detector de CPF falharam
@@ -1032,7 +1032,7 @@ jobs:
         run: pip install requests -q && python3 scripts/coletar_supersalarios.py --so-camara || echo "⚠️ Câmara CG fora dos supersalários hoje"
 
       - name: Mascarar CPF completo de pessoa física nos dados (LGPD)
-        run: python3 scripts/mascarar_cpf.py && python3 tests/test_cpf.py  # LGPD: sem CPF, ou o pacote não é enviado
+        run: python3 scripts/mascarar_cpf.py --alterados && python3 tests/test_cpf.py --alterados  # LGPD: sem CPF, ou o pacote não é enviado
 
       - name: Retirar o nome de servidor dos dados (nomes dos cruzamentos só no cofre cifrado; decisão do dono de 16/12/2026)
         run: python3 scripts/anonimizar_servidores.py
@@ -1591,7 +1591,7 @@ jobs:
           EOF
             cat /tmp/emendas/historico_novo.jsonl >> dados/icp_verificacoes.jsonl
             python3 scripts/gerar_icp.py || echo "⚠️ gerar_icp.py falhou — índice anterior mantido"
-            python3 scripts/mascarar_cpf.py --paginas && python3 tests/test_cpf.py || { echo "❌ CPF nas páginas — nada é gravado"; exit 1; }
+            python3 scripts/mascarar_cpf.py --alterados --paginas && python3 tests/test_cpf.py --alterados || { echo "❌ CPF nas páginas — nada é gravado"; exit 1; }  # incremental; a completa roda 1x/dia (varredura-cpf.yml)
             python3 scripts/gerar_sitemap.py
             git add dados/validacao_fontes.json dados/icp_verificacoes.jsonl dados/icp_anotacoes.json $(grep -v "^#" .github/publicar.txt)
             if git diff --staged --quiet; then echo "Sem mudanças"; exit 0; fi
@@ -1654,7 +1654,7 @@ jobs:
           EOF
             cat /tmp/alems/historico_novo.jsonl >> dados/icp_verificacoes.jsonl
             python3 scripts/gerar_icp.py || echo "⚠️ gerar_icp.py falhou — índice anterior mantido"
-            python3 scripts/mascarar_cpf.py --paginas && python3 tests/test_cpf.py || { echo "❌ CPF nas páginas — nada é gravado"; exit 1; }
+            python3 scripts/mascarar_cpf.py --alterados --paginas && python3 tests/test_cpf.py --alterados || { echo "❌ CPF nas páginas — nada é gravado"; exit 1; }  # incremental; a completa roda 1x/dia (varredura-cpf.yml)
             python3 scripts/gerar_sitemap.py
             git add dados/validacao_fontes.json dados/icp_verificacoes.jsonl $(grep -v "^#" .github/publicar.txt)
             if git diff --staged --quiet; then echo "Sem mudanças"; exit 0; fi
@@ -1717,7 +1717,7 @@ jobs:
           EOF
             cat /tmp/pncp/historico_novo.jsonl >> dados/icp_verificacoes.jsonl
             python3 scripts/gerar_icp.py || echo "⚠️ gerar_icp.py falhou — índice anterior mantido"
-            python3 scripts/mascarar_cpf.py --paginas && python3 tests/test_cpf.py || { echo "❌ CPF nas páginas — nada é gravado"; exit 1; }
+            python3 scripts/mascarar_cpf.py --alterados --paginas && python3 tests/test_cpf.py --alterados || { echo "❌ CPF nas páginas — nada é gravado"; exit 1; }  # incremental; a completa roda 1x/dia (varredura-cpf.yml)
             python3 scripts/gerar_sitemap.py
             git add dados/validacao_fontes.json dados/icp_verificacoes.jsonl $(grep -v "^#" .github/publicar.txt)
             if git diff --staged --quiet; then echo "Sem mudanças"; exit 0; fi
@@ -1768,7 +1768,7 @@ jobs:
             cp /tmp/conferencia/dados/verificacao/conferencia_supersalarios.json /tmp/conferencia/dados/verificacao/conferencia_supersalarios.csv dados/verificacao/
             python3 scripts/anonimizar_servidores.py --sem-cofre  # supersalários: nome só de magistrado e membro (16/12/2026)
             python3 scripts/gerar_icp.py || echo "⚠️ gerar_icp.py falhou — índice anterior mantido"
-            python3 scripts/mascarar_cpf.py --paginas && python3 tests/test_cpf.py || { echo "❌ CPF nas páginas — nada é gravado"; exit 1; }
+            python3 scripts/mascarar_cpf.py --alterados --paginas && python3 tests/test_cpf.py --alterados || { echo "❌ CPF nas páginas — nada é gravado"; exit 1; }  # incremental; a completa roda 1x/dia (varredura-cpf.yml)
             python3 scripts/gerar_sitemap.py
             git add $(grep -v "^#" .github/publicar.txt)
             if git diff --staged --quiet; then echo "Sem mudanças"; exit 0; fi

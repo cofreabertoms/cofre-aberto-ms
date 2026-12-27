@@ -38,6 +38,12 @@ jobs:
         with:
           ref: main
 
+      - name: Trava de CPF — a última varredura completa não pode ter achado CPF (correção aprovada pelo dono em 27/12/2026)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: python3 scripts/varredura_cpf_ok.py
+
       - name: Montar o site (lista explícita) e conferir o sitemap
         run: python3 scripts/montar_site.py _site
 

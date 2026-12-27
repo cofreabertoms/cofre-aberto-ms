@@ -1,0 +1,36 @@
+name: Varredura completa de CPF
+
+# Correção geral dos estouros de tempo (aprovada pelo dono em 27/12/2026), item (d): os jobs de coleta mascaram e testam só
+# os arquivos que alteraram (--alterados). Esta varredura confere TODO o repositório publicado (dados/ e páginas) 1x por dia
+# e sempre que a regra da máscara ou o detector mudarem. Se achar CPF, este workflow falha e o "Publicar o site" se recusa a
+# publicar até uma varredura completa passar de novo (scripts/varredura_cpf_ok.py). Não grava nada no repositório.
+on:
+  schedule:
+    - cron: '23 9 * * *'   # 05h23 de Campo Grande, depois da coleta das 00h37
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/mascarar_cpf.py'
+      - 'tests/test_cpf.py'
+      - 'scripts/cpf_privado.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: varredura-cpf
+  cancel-in-progress: false
+
+jobs:
+  varrer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout (main)
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Varredura completa — nenhum CPF em dados/ nem nas páginas (falha bloqueia a publicação)
+        run: python3 tests/test_cpf.py

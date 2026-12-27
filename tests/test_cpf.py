@@ -313,6 +313,15 @@ def main():
             print(f"⚠️ {len(vazios)} arquivo(s) não baixado(s) do site (ex.: {vazios[:3]})")
         itens = [(c, (c.rsplit(".", 1)[-1] if c.endswith((".json", ".jsonl", ".csv")) else "html"), (lambda c=c: conteudo[c])) for c in caminhos]
         origem = site
+    elif "--alterados" in sys.argv:  # jobs de coleta: só o que o job alterou (a varredura completa roda 1x por dia)
+        from mascarar_cpf import alterados
+        lista = alterados(ROOT)
+        todos = list(arquivos_locais())
+        if lista is None:
+            itens, origem = todos, "arquivos locais (sem git: varredura completa)"
+        else:
+            sel = {f.resolve().relative_to(ROOT).as_posix() for f in lista}
+            itens, origem = [x for x in todos if x[0] in sel], f"arquivos alterados desde o checkout ({len(sel)})"
     else:
         itens, origem = list(arquivos_locais()), "arquivos locais"
     n, achados = varrer(itens)
