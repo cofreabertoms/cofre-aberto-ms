@@ -4,7 +4,10 @@
     que gravou, marca "fonte lenta" e o job segue; o limite do job é só rede de segurança (≥ soma dos passos).
 (b) o que cada job coletou bem entra no main mesmo que um passo vizinho tenha estourado; passo interrompido pelo limite do
     job é desfeito; dados/coleta_por_base.json guarda a data da coleta por base e as páginas mostram o aviso
-    "os dados de <base> são de DD/MM/AAAA" (coleta-aviso.js, carregado pelo apoie-config.js em todas as páginas)."""
+    "os dados de <base> são de DD/MM/AAAA" (coleta-aviso.js, carregado pelo apoie-config.js em todas as páginas).
+(c) a reserva confere o que já gravou hoje e refaz só os jobs que falharam (scripts/reserva_so.py); numa reserva "só",
+    conferência e registro do ICP só das bases coletadas inteiras nesta execução; jobs próprios de conferência só na
+    coleta inteira."""
 import json, os, re, subprocess, sys, tempfile
 from pathlib import Path
 import yaml
@@ -13,6 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 import passo_fonte as pf  # noqa: E402
 import coleta_por_base as cpb  # noqa: E402
+import reserva_so as rs  # noqa: E402
 
 erros, oks = [], 0
 
@@ -170,6 +174,41 @@ ok("coleta-aviso.js" in (ROOT / ".github/site.txt").read_text(encoding="utf-8").
 ok("dados/" in (ROOT / ".github/publicar.txt").read_text(encoding="utf-8").split(), "dados/coleta_por_base.json não vai para o main")
 for chave, info in CFG.items():
     ok(info.get("base") and all(p.startswith("/") for p in info.get("paginas", [])), f"coleta_bases: {chave} sem base ou página inválida")
+# ---------------------------------------------------------------- (c) reserva refaz só o que falhou
+JOBS = rs.jobs_de_coleta()
+ok(len(JOBS) == 12 and set(JOBS) == {n for n in WF["jobs"] if n.startswith("coletar_")}, f"jobs de coleta da reserva: {JOBS}")
+H = "2026-12-28"
+todos_ok = {"dia_cg": H, "jobs": {j: {"dia": H, "refazer": False} for j in JOBS}}
+ok(rs.decidir(todos_ok, True, H)[0] == "cancelar", "reserva não encerrou com tudo gravado hoje")
+um = json.loads(json.dumps(todos_ok)); um["jobs"]["coletar_verba_camara"]["refazer"] = True
+ok(rs.decidir(um, True, H)[:2] == ("so", ["coletar_verba_camara"]), "reserva não refez só o job com pendência")
+falta = json.loads(json.dumps(todos_ok)); del falta["jobs"]["coletar_tjms"]; falta["jobs"]["coletar_trt24"]["dia"] = "2026-12-27"
+ok(rs.decidir(falta, True, H)[:2] == ("so", ["coletar_tjms", "coletar_trt24"]), "reserva não refez os jobs que não rodaram hoje")
+nenhum = {"dia_cg": H, "jobs": {j: {"dia": H, "refazer": True} for j in JOBS}}
+ok(rs.decidir(nenhum, False, H)[:2] == ("tudo", []), "com todos os jobs pendentes a reserva deveria coletar tudo")
+ok(rs.decidir({"dia_cg": "2026-12-27", "jobs": {}}, False, H)[0] == "tudo", "sem registro de hoje e sem sucesso: coleta inteira")
+ok(rs.decidir({}, True, H)[0] == "cancelar", "sem registro de hoje e com sucesso hoje: a reserva deveria encerrar como antes")
+ok(rs.bases_inteiras(["coletar_verba_camara"]) == ["camara"], "base da Câmara CG não entrou na reserva só")
+ok("judiciario" not in rs.bases_inteiras(["coletar_tjms"]) and "supersalarios" not in rs.bases_inteiras(["coletar_tjms"]),
+   "base alimentada por job que não rodou entrou na conferência da reserva só")
+ok("judiciario" in rs.bases_inteiras(["coletar_tjms", "coletar_trt24", "coletar_tre_ms"]), "judiciário inteiro não entrou")
+ok(rs.bases_inteiras([]) == [], "reserva só sem jobs conferiria tudo")
+dec = WF["jobs"]["decidir"]
+ok("so" in dec.get("outputs", {}) and "steps.reserva.outputs.so" in dec["outputs"]["so"], "decidir sem a saída so")
+rsv = [x for x in dec["steps"] if x.get("id") == "reserva"]
+ok(rsv and "reserva_so.py decidir" in rsv[0]["run"] and "gh run cancel" in rsv[0]["run"], "decidir não usa reserva_so.py")
+for nome in JOBS:
+    cond = WF["jobs"][nome].get("if", "")
+    ok(f"contains(needs.decidir.outputs.so, ',{nome},')" in cond and "needs.decidir.outputs.so == ''" in cond,
+       f"{nome}: não obedece à reserva só")
+for nome in ("conferir_emendas", "conferir_alems", "conferir_pncp", "conferir_supersalarios"):
+    j = WF["jobs"][nome]
+    ok("decidir" in j["needs"] and "needs.decidir.outputs.so == ''" in j.get("if", ""), f"{nome}: rodaria na reserva só")
+conf = next(x for x in cp["steps"] if x.get("name", "").startswith("Conferir os dados direto nas fontes oficiais"))
+ok("reserva_so.py conferir" in conf["run"] and "validar_fontes.py $BASES" in conf["run"] and 'exit 0' in conf["run"]
+   and "needs.decidir.outputs.so" in conf["env"].get("SO", ""), "conferência da reserva só sem o filtro de bases")
+reg_ = next(x for x in cp["steps"] if x.get("name", "").startswith("ICP — registro da execução"))
+ok("reserva_so.py registro" in reg_["run"] and "REGISTRO_SO" in reg_["run"], "registro do ICP da reserva só sem o filtro de bases")
 if erros:
     print("\n".join("❌ " + e for e in erros)); print(f"❌ coleta resiliente: {oks} OK · {len(erros)} erro(s)"); sys.exit(1)
 print(f"✅ coleta resiliente: {oks} checagens OK")

@@ -51,48 +51,44 @@ jobs:
     # GitHub), as coletas, a publicação e a verificação são puladas mesmo assim — nunca publica sem coleta.
     outputs:
       coletar: ${{ steps.reserva.outputs.coletar || 'true' }}
+      # so = ",coletar_x,coletar_y," quando a reserva refaz só os jobs que falharam hoje (item c); vazio = coleta inteira
+      so: ${{ steps.reserva.outputs.so || '' }}
     steps:
-      - name: Reserva do GitHub — coletar ou encerrar
+      - name: Checkout (só o script da reserva)
+        if: github.event_name == 'schedule'
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts
+            config
+
+      - name: Reserva do GitHub — refazer só o que falhou hoje, coletar tudo ou encerrar (item c, 27/12/2026)
         id: reserva
         if: github.event_name == 'schedule'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPO: ${{ github.repository }}
           RUN: ${{ github.run_id }}
+        # scripts/reserva_so.py: com dados/coleta_por_base.json de hoje (dia de Campo Grande), refaz só os jobs que falharam,
+        # ficaram com base não atualizada (fonte lenta) ou não rodaram; sem pendência, encerra. Sem registro de hoje, vale a
+        # regra anterior: coleta inteira, salvo se já houve coleta com sucesso hoje (contada pelo início — 09/12/2026).
         run: |
-          python3 - <<'EOF'
-          import json, os, subprocess, sys
-          from datetime import datetime, timedelta, timezone
-          runs = json.loads(subprocess.run(["gh", "api", f"repos/{os.environ['REPO']}/actions/workflows/atualizar.yml/runs?status=success&per_page=10"],
-                                           capture_output=True, text=True, check=True).stdout)["workflow_runs"]
-          # "hoje" é o dia de Campo Grande (UTC-4): a reserva atrasada à tarde não repete a coleta da madrugada
-          # (26/11/2026: a reserva rodou às 14h57, mais de 12 h depois da coleta das 00h37, e coletou de novo)
-          cg = timezone(timedelta(hours=-4))
-          inicio = datetime.now(cg).replace(hour=0, minute=0, second=0, microsecond=0)
-          # 09/12/2026: conta pelo início da coleta (run_started_at), não pelo fim: a coleta do vigia que começou às 23h e
-          # terminou depois da meia-noite contava como coleta do dia seguinte, e a reserva se encerrava mesmo com a
-          # coleta das 00h37 tendo falhado (06 e 07/12)
-          ok = [r for r in runs if str(r["id"]) != os.environ["RUN"]
-                and datetime.fromisoformat((r.get("run_started_at") or r["created_at"]).replace("Z", "+00:00")) >= inicio]
-          saida = open(os.environ["GITHUB_OUTPUT"], "a")
-          if not ok:
-              print("▶️ nenhuma coleta com sucesso hoje (dia de Campo Grande) — a reserva do GitHub coleta agora"); saida.write("coletar=true\n"); sys.exit(0)
-          print(f"⏭ já houve coleta com sucesso hoje (dia de Campo Grande) ({ok[0]['id']}, {ok[0]['display_title']}) — reserva encerrada sem coletar")
-          saida.write("coletar=false\n"); saida.close()
-          import time
-          for t in range(5):  # a API do GitHub às vezes devolve 500 no cancelamento
-              if subprocess.run(["gh", "run", "cancel", os.environ["RUN"], "-R", os.environ["REPO"]]).returncode == 0:
-                  break
-              print(f"  cancelamento recusado (tentativa {t + 1}/5) — nova tentativa em {10 * (t + 1)} s"); time.sleep(10 * (t + 1))
-          else:
-              # falha (e não sucesso vazio): nem o vigia nem a próxima reserva podem contar isto como coleta
-              print("⚠️ não consegui cancelar a execução: as coletas, a publicação e a verificação serão puladas (coletar=false)"); sys.exit(1)
-          EOF
-          sleep 60   # o cancelamento chega antes de os coletores começarem
+          set +e
+          python3 scripts/reserva_so.py decidir
+          rc=$?
+          set -e
+          [ "$rc" = 0 ] && exit 0
+          [ "$rc" = 10 ] || { echo "⚠️ reserva_so.py falhou ($rc): as coletas, a publicação e a verificação serão puladas"; echo "coletar=false" >> "$GITHUB_OUTPUT"; exit 1; }
+          for t in 1 2 3 4 5; do  # a API do GitHub às vezes devolve 500 no cancelamento
+            gh run cancel "$RUN" -R "$REPO" && { sleep 60; exit 0; }   # o cancelamento chega antes de os coletores começarem
+            echo "  cancelamento recusado (tentativa $t/5) — nova tentativa em $((10 * t)) s"; sleep $((10 * t))
+          done
+          # falha (e não sucesso vazio): nem o vigia nem a próxima reserva podem contar isto como coleta
+          echo "⚠️ não consegui cancelar a execução: as coletas, a publicação e a verificação serão puladas (coletar=false)"; exit 1
 
   coletar_dados:
     needs: [decidir]
-    if: needs.decidir.outputs.coletar != 'false'
+    if: needs.decidir.outputs.coletar != 'false' && (needs.decidir.outputs.so == '' || contains(needs.decidir.outputs.so, ',coletar_dados,'))
     runs-on: ubuntu-latest
     timeout-minutes: 80   # rede de segurança: soma dos limites dos passos (64 min) + 15 (correção geral aprovada pelo dono em 27/12/2026; antes 60)
     steps:
@@ -174,7 +170,7 @@ jobs:
 
   coletar_camaras_ms:
     needs: [decidir]
-    if: needs.decidir.outputs.coletar != 'false'
+    if: needs.decidir.outputs.coletar != 'false' && (needs.decidir.outputs.so == '' || contains(needs.decidir.outputs.so, ',coletar_camaras_ms,'))
     runs-on: ubuntu-latest
     # 25/12/2026 (erro nosso corrigido, aprovado pelo dono em 25/12/2026): 30 min cancelavam o job antes de cifrar e
     # enviar (78 câmaras em 28,7 min + SICONFI). Agora 55 min, com orçamento de 40 min para a coleta das câmaras
@@ -250,7 +246,7 @@ jobs:
 
   coletar_prefeituras_ms:
     needs: [decidir]
-    if: needs.decidir.outputs.coletar != 'false'
+    if: needs.decidir.outputs.coletar != 'false' && (needs.decidir.outputs.so == '' || contains(needs.decidir.outputs.so, ',coletar_prefeituras_ms,'))
     runs-on: ubuntu-latest
     timeout-minutes: 100   # rede de segurança: soma dos limites dos passos (83 min) + 15 (correção geral aprovada pelo dono em 27/12/2026; antes 60)
     steps:
@@ -324,7 +320,7 @@ jobs:
 
   coletar_verba_camara:
     needs: [decidir]
-    if: needs.decidir.outputs.coletar != 'false'
+    if: needs.decidir.outputs.coletar != 'false' && (needs.decidir.outputs.so == '' || contains(needs.decidir.outputs.so, ',coletar_verba_camara,'))
     runs-on: ubuntu-latest
     timeout-minutes: 95   # rede de segurança: soma dos limites dos passos (78 min) + 15 (correção geral aprovada pelo dono em 27/12/2026; antes 70)
     steps:
@@ -447,7 +443,7 @@ jobs:
 
   coletar_trt24:
     needs: [decidir]
-    if: needs.decidir.outputs.coletar != 'false'
+    if: needs.decidir.outputs.coletar != 'false' && (needs.decidir.outputs.so == '' || contains(needs.decidir.outputs.so, ',coletar_trt24,'))
     runs-on: ubuntu-latest
     timeout-minutes: 30   # rede de segurança: soma dos limites dos passos (5 min) + 15 (correção geral aprovada pelo dono em 27/12/2026; antes 30)
     steps:
@@ -511,7 +507,7 @@ jobs:
 
   coletar_tre_ms:
     needs: [decidir]
-    if: needs.decidir.outputs.coletar != 'false'
+    if: needs.decidir.outputs.coletar != 'false' && (needs.decidir.outputs.so == '' || contains(needs.decidir.outputs.so, ',coletar_tre_ms,'))
     runs-on: ubuntu-latest
     timeout-minutes: 20   # rede de segurança: soma dos limites dos passos (5 min) + 15 (correção geral aprovada pelo dono em 27/12/2026; antes 20)
     steps:
@@ -575,7 +571,7 @@ jobs:
 
   coletar_tjms:
     needs: [decidir]
-    if: needs.decidir.outputs.coletar != 'false'
+    if: needs.decidir.outputs.coletar != 'false' && (needs.decidir.outputs.so == '' || contains(needs.decidir.outputs.so, ',coletar_tjms,'))
     runs-on: ubuntu-latest
     timeout-minutes: 30   # rede de segurança: soma dos limites dos passos (10 min) + 15 (correção geral aprovada pelo dono em 27/12/2026; antes 30)
     steps:
@@ -639,7 +635,7 @@ jobs:
 
   coletar_governo_ms:
     needs: [decidir]
-    if: needs.decidir.outputs.coletar != 'false'
+    if: needs.decidir.outputs.coletar != 'false' && (needs.decidir.outputs.so == '' || contains(needs.decidir.outputs.so, ',coletar_governo_ms,'))
     runs-on: ubuntu-latest
     timeout-minutes: 50   # rede de segurança: soma dos limites dos passos (24 min) + 15 (correção geral aprovada pelo dono em 27/12/2026; antes 50)
     steps:
@@ -706,7 +702,7 @@ jobs:
 
   coletar_contratos_cg:
     needs: [decidir]
-    if: needs.decidir.outputs.coletar != 'false'
+    if: needs.decidir.outputs.coletar != 'false' && (needs.decidir.outputs.so == '' || contains(needs.decidir.outputs.so, ',coletar_contratos_cg,'))
     runs-on: ubuntu-latest
     timeout-minutes: 125   # rede de segurança: soma dos limites dos passos (110 min) + 15 (correção geral aprovada pelo dono em 27/12/2026; antes 60)
     steps:
@@ -811,7 +807,7 @@ jobs:
 
   coletar_emendas_alems:
     needs: [decidir]
-    if: needs.decidir.outputs.coletar != 'false'
+    if: needs.decidir.outputs.coletar != 'false' && (needs.decidir.outputs.so == '' || contains(needs.decidir.outputs.so, ',coletar_emendas_alems,'))
     runs-on: ubuntu-latest
     timeout-minutes: 70   # rede de segurança: soma dos limites dos passos (52 min) + 15 (correção geral aprovada pelo dono em 27/12/2026; antes 35)
     steps:
@@ -910,7 +906,7 @@ jobs:
 
   coletar_fontes_federais:
     needs: [decidir]
-    if: needs.decidir.outputs.coletar != 'false'
+    if: needs.decidir.outputs.coletar != 'false' && (needs.decidir.outputs.so == '' || contains(needs.decidir.outputs.so, ',coletar_fontes_federais,'))
     # TSE, Presidência (CGU), STF (DadosJusBr + SICONFI), sanções (CEIS/CNEP) — em paralelo com os outros
     runs-on: ubuntu-latest
     timeout-minutes: 155   # rede de segurança: soma dos limites dos passos (136 min) + 15 (correção geral aprovada pelo dono em 27/12/2026; antes 60)
@@ -1040,7 +1036,7 @@ jobs:
 
   coletar_fontes_auditoria:
     needs: [decidir]
-    if: needs.decidir.outputs.coletar != 'false'
+    if: needs.decidir.outputs.coletar != 'false' && (needs.decidir.outputs.so == '' || contains(needs.decidir.outputs.so, ',coletar_fontes_auditoria,'))
     # Receita (CNPJ), folha × sócios, contratos/obras/pagadores do Estado, aditivos da Prefeitura e licitações (PNCP)
     runs-on: ubuntu-latest
     timeout-minutes: 110   # rede de segurança: soma dos limites dos passos (60 min) + 15 (correção geral aprovada pelo dono em 27/12/2026; antes 110)
@@ -1551,17 +1547,33 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PORTAL_TRANSPARENCIA_API_KEY: ${{ secrets.PORTAL_TRANSPARENCIA_API_KEY }}
           CONFERENCIA_PULAR: emendas,shows,alugueis,deputados,deputados-estaduais   # jobs próprios: conferir_emendas e conferir_pncp (05/12/2026); deputados na coleta do meio do dia (09/12/2026)
+          SO: ${{ needs.decidir.outputs.so }}
         run: |
           export COLETA_INICIO=$(python3 scripts/inicio_coleta.py 2>/dev/null || true)  # início real (1º job a rodar), regra do ICP de 24/12/2026
-          python3 -u scripts/validar_fontes.py || echo "⚠️ validar_fontes.py falhou — conferência anterior mantida"
+          BASES=""
+          if [ -n "$SO" ]; then  # reserva que refaz só o que falhou (item c): confere só as bases coletadas inteiras nesta execução
+            BASES=$(python3 scripts/reserva_so.py conferir)
+            [ -n "$BASES" ] || { echo "ℹ️ reserva só ($SO): nenhuma base coletada inteira nesta execução — conferência anterior mantida"; exit 0; }
+            echo "ℹ️ reserva só ($SO): confere só $BASES"
+          fi
+          python3 -u scripts/validar_fontes.py $BASES || echo "⚠️ validar_fontes.py falhou — conferência anterior mantida"
 
       - name: ICP — registro da execução dos robôs (logs reais), notas e páginas /confiabilidade/
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REGISTRO_PULAR: deputados   # registrada pela coleta do meio do dia (deputados-federais.yml)
+          SO: ${{ needs.decidir.outputs.so }}
         run: |
           export COLETA_INICIO=$(python3 scripts/inicio_coleta.py 2>/dev/null || true)  # início real (1º job a rodar), regra do ICP de 24/12/2026
-          python3 scripts/registrar_execucao.py || echo "⚠️ registrar_execucao.py falhou — execução registrada como não verificada"
+          if [ -n "$SO" ]; then  # reserva só (item c): registra só as bases coletadas inteiras nesta execução; as outras ficam como estavam
+            export REGISTRO_SO=$(python3 scripts/reserva_so.py registro)
+            echo "ℹ️ reserva só ($SO): registro do ICP só de: ${REGISTRO_SO:-nenhuma base}"
+          fi
+          if [ -n "$SO" ] && [ -z "$REGISTRO_SO" ]; then
+            echo "ℹ️ nenhuma base coletada inteira nesta execução — registro anterior mantido"
+          else
+            python3 scripts/registrar_execucao.py || echo "⚠️ registrar_execucao.py falhou — execução registrada como não verificada"
+          fi
           python3 scripts/gerar_icp.py || echo "⚠️ gerar_icp.py falhou — índice anterior mantido"
           # sitemap: passo final único, depois de todos os geradores de página (scripts/gerar_sitemap.py)
           python3 scripts/gerar_sitemap.py || { echo "❌ gerar_sitemap.py falhou"; exit 1; }
@@ -1822,8 +1834,9 @@ jobs:
   # Se falhar ou estourar, fica a conferência anterior e o erro aparece no log e no ICP; nada mais é afetado.
   # ------------------------------------------------------------------
   conferir_supersalarios:
-    needs: [coletar_emendas_alems, coletar_tjms, coletar_trt24]
-    if: ${{ !cancelled() && needs.coletar_emendas_alems.result != 'skipped' }}
+    needs: [decidir, coletar_emendas_alems, coletar_tjms, coletar_trt24]
+    # só na coleta inteira: na reserva que refaz só o que falhou (item c), a conferência anterior de hoje fica
+    if: ${{ !cancelled() && needs.coletar_emendas_alems.result != 'skipped' && needs.decidir.outputs.so == '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -1885,8 +1898,9 @@ jobs:
   # da coleta (janela do validar_fontes.py). Grava só a entrada "emendas" e a linha nova do histórico, recalcula o ICP
   # (sem nova linha no histórico das notas) e faz o push; se o main mudar no meio, refaz sobre a versão nova.
   conferir_emendas:
-    needs: [commit_e_push]
-    if: ${{ !cancelled() && needs.commit_e_push.result == 'success' }}
+    needs: [decidir, commit_e_push]
+    # só na coleta inteira: na reserva que refaz só o que falhou (item c), a conferência anterior de hoje fica
+    if: ${{ !cancelled() && needs.commit_e_push.result == 'success' && needs.decidir.outputs.so == '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -1957,8 +1971,9 @@ jobs:
   # sem conferir). Aqui roda com teto próprio de 10 min, em paralelo aos outros jobs de conferência, e nada é conferido
   # depois da janela de 2 h da coleta (validar_fontes.py).
   conferir_alems:
-    needs: [commit_e_push]
-    if: ${{ !cancelled() && needs.commit_e_push.result == 'success' }}
+    needs: [decidir, commit_e_push]
+    # só na coleta inteira: na reserva que refaz só o que falhou (item c), a conferência anterior de hoje fica
+    if: ${{ !cancelled() && needs.commit_e_push.result == 'success' && needs.decidir.outputs.so == '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -2020,8 +2035,9 @@ jobs:
   # (25 e 10 min), a mesma amostra (primeiro o que ainda não vale na janela de 30 dias) e as mesmas regras; a base
   # conferida há mais tempo vai primeiro, e nada é conferido depois da janela de 2 h da coleta.
   conferir_pncp:
-    needs: [commit_e_push]
-    if: ${{ !cancelled() && needs.commit_e_push.result == 'success' }}
+    needs: [decidir, commit_e_push]
+    # só na coleta inteira: na reserva que refaz só o que falhou (item c), a conferência anterior de hoje fica
+    if: ${{ !cancelled() && needs.commit_e_push.result == 'success' && needs.decidir.outputs.so == '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:

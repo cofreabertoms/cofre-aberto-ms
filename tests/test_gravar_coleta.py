@@ -54,6 +54,7 @@ with tempfile.TemporaryDirectory() as tmp:
 check(re.search(r"for t in 1 2 3 4 5; do\s+if git push origin main", run) is not None and "sincronizar ||" in run.split("for t in 1 2 3 4 5")[-1],
       "envio final: tenta de novo (une e envia) até 5 vezes antes de falhar")
 reserva = next(s for s in w["jobs"]["decidir"]["steps"] if s.get("id") == "reserva")["run"]
+reserva += (ROOT / "scripts/reserva_so.py").read_text(encoding="utf-8")  # 27/12/2026: a decisão da reserva fica no script (item c)
 check('r.get("run_started_at")' in reserva and 'r["updated_at"]' not in reserva,
       "reserva: a coleta conta no dia em que começou (run_started_at), não no dia em que terminou")
 

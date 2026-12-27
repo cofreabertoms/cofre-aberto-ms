@@ -22,10 +22,13 @@ d = J["decidir"]
 check("coletar" in (d.get("outputs") or {}), "decidir publica a saída 'coletar'")
 passo = next(p for p in d["steps"] if p.get("id") == "reserva")
 run = passo["run"]
-cancel = [l for l in run.splitlines() if '"cancel"' in l]
-check("for t in range(5)" in run and len(cancel) == 1 and "check=True" not in cancel[0] and ".returncode == 0" in cancel[0],
+# 27/12/2026 (item c): a decisão está em scripts/reserva_so.py; o cancelamento continua no passo, em bash
+cancel = [l for l in run.splitlines() if "gh run cancel" in l]
+check("for t in 1 2 3 4 5" in run and len(cancel) == 1 and "&& {" in cancel[0] and "set -e" in run and "set +e" in run,
       "cancelamento com 5 tentativas, sem derrubar o job na 1ª falha")
-check("coletar=false" in run and "sys.exit(1)" in run, "sem cancelar: coletar=false e a execução termina em falha")
+check(run.count("coletar=false") >= 2 and run.rstrip().endswith("exit 1"), "sem cancelar: coletar=false e a execução termina em falha")
+check('saida.write(f"coletar={\'false\' if acao == \'cancelar\' else \'true\'}\\n")' in (ROOT / "scripts/reserva_so.py").read_text(encoding="utf-8"),
+      "reserva_so.py grava coletar=false quando encerra")
 coletores = [n for n, j in J.items() if n.startswith("coletar_")]
 check(len(coletores) == 12 and  # 03/12/2026: + coletar_prefeituras_ms
        all("needs.decidir.outputs.coletar != 'false'" in str(J[n].get("if")) for n in coletores),

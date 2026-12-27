@@ -71,7 +71,7 @@ check(chamadas == [], "sem tempo antes do fim da janela: não começa (fica a co
 
 w = yaml.safe_load(open(ROOT / ".github/workflows/atualizar.yml", encoding="utf-8"))
 j = w["jobs"].get("conferir_emendas") or {}
-check(j.get("needs") == ["commit_e_push"], "job conferir_emendas depois da publicação")
+check(j.get("needs") in (["commit_e_push"], ["decidir", "commit_e_push"]), "job conferir_emendas depois da publicação")
 passo = [s for s in j.get("steps", []) if "validar_fontes.py emendas" in str(s.get("run"))]
 check(passo and passo[0]["env"].get("CONFERENCIA_TETO_SEG") == "1080", "job roda só Emendas com teto de 1080 s")
 principal = [s for s in w["jobs"]["commit_e_push"]["steps"] if "validar_fontes.py" in str(s.get("run"))]
@@ -80,10 +80,10 @@ check(principal and set(principal[0]["env"].get("CONFERENCIA_PULAR", "").split("
 # 23/12/2026: deputados estaduais (ALEMS) em job próprio, com teto de 600 s e a mesma janela de 2 h da coleta
 ja = w["jobs"].get("conferir_alems") or {}
 pa = [s for s in ja.get("steps") or [] if "validar_fontes.py deputados-estaduais" in str(s.get("run"))]
-check(ja.get("needs") == ["commit_e_push"] and pa and pa[0]["env"].get("CONFERENCIA_TETOS") == "deputados-estaduais=600"
+check(ja.get("needs") in (["commit_e_push"], ["decidir", "commit_e_push"]) and pa and pa[0]["env"].get("CONFERENCIA_TETOS") == "deputados-estaduais=600"
       and "COLETA_INICIO" in str(pa[0].get("run")), "job conferir_alems roda só a ALEMS, teto 600 s, com o início da coleta")
 j = w["jobs"].get("conferir_pncp") or {}
-check(j.get("needs") == ["commit_e_push"], "job conferir_pncp depois da publicação")
+check(j.get("needs") in (["commit_e_push"], ["decidir", "commit_e_push"]), "job conferir_pncp depois da publicação")
 passo = [s for s in j.get("steps", []) if "validar_fontes.py shows alugueis" in str(s.get("run"))]
 check(passo and passo[0]["env"].get("CONFERENCIA_TETOS") ==
       ",".join(f"{b}={t}" for b, t in vf.TETO_JOB_PNCP_SEG.items()), "job PNCP usa os tetos de TETO_JOB_PNCP_SEG")
