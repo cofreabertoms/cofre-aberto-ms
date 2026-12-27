@@ -43,7 +43,7 @@ d = json.loads((ROOT / "dados/emendas_vereadores_cg_pagas.json").read_text(encod
 txt = json.dumps(d, ensure_ascii=False)
 ok(not re.search(r"\d{3}\.\d{3}\.\d{3}-\d{2}|\*\*\*\d", txt), "dados do pago com número em formato de CPF")
 st = [v["status"] for v in d["itens"].values()]
-ok(len(st) == 320 and set(st) <= {"confere", "sem_empenho", "nao_verificado"}, "situações inesperadas no pago")
+ok(len(st) == 322 and set(st) <= {"confere", "sem_empenho", "nao_verificado"}, "situações inesperadas no pago")
 for n, v in d["itens"].items():
     if v["status"] == "confere":
         ok(all(e["url"].startswith("https://sig-transparencia.campogrande.ms.gov.br/despesas/detalhe/") and len(e["cnpj"]) == 14
@@ -56,7 +56,7 @@ ok(epg.frase("Jean Ferreira") == "Até 26/12, 2 das 9 emendas de 2026 têm empen
 jf = pag("jean-ferreira")
 ok(epg.frase("Jean Ferreira") in jf and "fim do ano ou no ano seguinte" in jf and "legislatura anterior" in jf, "página do Jean sem a frase ou sem o método")
 geral = (ROOT / "emendas-vereadores-campo-grande/index.html").read_text(encoding="utf-8")
-ok("4 das 320" in geral and "ainda sem empenho localizado" in geral, "página geral das emendas sem o resumo do pago")
+ok("4 das 322" in geral and "ainda sem empenho localizado" in geral, "página geral das emendas sem o resumo do pago")
 for nome, t in (("hub", hub), ("página geral", geral), ("Jean", jf), ("Dr. Victor Rocha", pag("dr-victor-rocha"))):
     ok(not re.search(r"n[ãa]o pag[oa]s?\b|n[ãa]o foi pag|nunca pag", t, re.I), f"{nome}: texto sugere 'não pago'")
 

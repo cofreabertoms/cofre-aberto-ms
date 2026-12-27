@@ -29,7 +29,7 @@ SAIDA = ROOT / "dados" / "emendas_vereadores_cg_pagas.json"
 BASE = "https://sig-transparencia.campogrande.ms.gov.br/despesas"
 UA = {"User-Agent": "Mozilla/5.0 (CofreAbertoMS; transparencia publica)"}
 PAUSA = 6
-LEIS = {"7.565": "2026", "7.596": "2026", "7.616": "2026", "7.649": "2026",                                  # LOA 2026 e alterações
+LEIS = {"7.565": "2026", "7.596": "2026", "7.616": "2026", "7.649": "2026", "7.710": "2026",              # LOA 2026 e alterações
         "7.367": "2025", "7.395": "2025", "7.439": "2025", "7.518": "2025", "7.658": "2025", "7.722": "2025",  # LOA 2025 e alterações
         "7.288": "2024"}
 
@@ -71,7 +71,8 @@ def ler_detalhe(texto):
     loa = re.search(r"LOA (20\d\d)", hist)
     achadas = [LEIS[l] for l in re.findall(r"7\.\d{3}", hist) if l in LEIS]
     d["loa"] = loa.group(1) if loa else (max(achadas) if achadas else "")
-    d["emenda"] = (re.search(r"EMENDA (?:PARLAMENTAR )?(?:IMPOSITIVA )?N[º°O]?\.?\s*(\d{1,4})(?!\d)", hist) or [None, ""])[1]
+    m = re.search(r"EMENDA (?:PARLAMENTAR )?(?:IMPOSITIVA )?N[º°O]?\.?\s*(\d{1,4})(?:\s*-\s*([A-Z])(?![A-Z]))?(?!\d)", hist)
+    d["emenda"] = (m.group(1) + (f"-{m.group(2)}" if m.group(2) else "")) if m else ""  # 105-A, 173-A (Lei 7.710/2026) não viram 105/173
     if not d["cnpj"]:
         d["beneficiario"] = ""  # pessoa física: nunca gravar nome nem número
     return d

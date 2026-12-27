@@ -162,7 +162,7 @@ FONTES = {
     # monitoramento, então não entraram na nota (série dizia 27, cálculo 25). LOA é anual e a coleta é em
     # levas: intervalo 30 dias, atraso normal 400 — sem afrouxar peso (2), teto de teste interno nem fórmula.
     "emendas-vereadores-cg": ("Câmara de Campo Grande — emendas impositivas dos vereadores (LOA)", ["emendas_vereadores_cg.json"],
-               "Diogrande: anexo da LOA 2026 (Lei n. 7.565/2025) com alterações das Leis n. 7.596, 7.616 e 7.649/2026",
+               "Diogrande: anexo da LOA 2026 (Lei n. 7.565/2025) com alterações das Leis n. 7.596, 7.616 (republicada no n. 8.304), 7.649 e 7.710/2026",
                "anexo escaneado lido por OCR e conferido item a item; soma por vereador fecha a cota; pago não verificado com motivo",
                "ano corrente (LOA anual)", 30, 400, lambda: len(J("emendas_vereadores_cg.json").get("itens") or []),
                lambda: J("emendas_vereadores_cg.json").get("totalIndicado"), "nº da emenda + lei/anexo (campo fonte de cada item)"),

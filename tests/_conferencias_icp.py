@@ -339,7 +339,7 @@ def rodar(D: Path, checa, igual, soma):
               f"soma {soma(i.get('valor') for i in itens)} x total {ev.get('totalIndicado')}")
         neg = [i.get("numero") for i in itens if num(i.get("valor")) and i["valor"] < 0]
         checa("emendas-vereadores-cg: nenhum valor negativo", not neg, f"itens: {neg[:3]}")
-        checa("emendas-vereadores-cg: nº de itens = registros da lista", len(itens) == 320, f"{len(itens)} itens")
+        checa("emendas-vereadores-cg: nº de itens = registros da lista", len(itens) == 322, f"{len(itens)} itens")  # 320 + 105-A e 173-A (Lei 7.710/2026)
     evi = J("emendas_vereadores_interior.json")
     if evi:
         cidades = evi.get("cidades") or []

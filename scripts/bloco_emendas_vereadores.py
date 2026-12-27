@@ -43,26 +43,51 @@ def do_vereador(nome):
     return [r for r in dados().get("itens") or [] if _norm(r.get("vereador")) == n]
 
 
-def _correcao_ativa(r):
-    """Correção da entidade (releitura de 26/12/2026) fica visível por 90 dias."""
+def _correcao_ativa(r, chave="correcao"):
+    """Correção fica visível por 90 dias: "correcao" (releitura de 26/12/2026) e "correcaoAto" (Lei 7.710 e entidades, aprovada em 26/12/2026)."""
     from datas_cg import hoje
-    c = r.get("correcao") or {}
+    c = r.get(chave) or {}
     return bool(c) and hoje().isoformat() <= (c.get("ate") or "")
 
 
+def _br(iso):
+    return f"{iso[8:10]}/{iso[5:7]}/{iso[:4]}"
+
+
 def linha_correcao(r):
+    out = ""
     c = r.get("correcao") or {}
-    if not _correcao_ativa(r):
-        return ""
-    d = c["data"]
-    antes = c.get("entidadeAntes") or "não verificado"
-    como = "aparecia como não verificada" if antes == "não verificado" else f"estava lida como “{html.escape(antes)}”"
-    return (f"<br><small class='nota-correcao'>Corrigido em {d[8:10]}/{d[5:7]}/{d[:4]}: a entidade {como}; "
-            f"{html.escape(c.get('motivo') or '')}.</small>")
+    if _correcao_ativa(r):
+        antes = c.get("entidadeAntes") or "não verificado"
+        como = "aparecia como não verificada" if antes == "não verificado" else f"estava lida como “{html.escape(antes)}”"
+        out += (f"<br><small class='nota-correcao'>Corrigido em {_br(c['data'])}: a entidade {como}; "
+                f"{html.escape(c.get('motivo') or '')}.</small>")
+    a = r.get("correcaoAto") or {}
+    if _correcao_ativa(r, "correcaoAto"):
+        if a.get("incluida"):
+            out += f"<br><small class='nota-correcao'>Incluída em {_br(a['data'])}: {html.escape(a.get('motivo') or '')}.</small>"
+        else:
+            partes = []
+            if "valorAntes" in a:
+                partes.append(f"o valor era {brl(a['valorAntes'])}")
+            if a.get("entidadeAntes"):
+                partes.append(f"a entidade estava como “{html.escape(a['entidadeAntes'])}”")
+            if a.get("destinoAntes"):
+                partes.append("era contada como órgão da Prefeitura")
+            if a.get("textoMudou"):
+                partes.append("o texto da emenda mudou (entidade e valor iguais)")
+            out += (f"<br><small class='nota-correcao'>Corrigido em {_br(a['data'])}: {'; '.join(partes)}; "
+                    f"{html.escape(a.get('motivo') or '')}.</small>")
+    return out
 
 
 def nota_correcao(itens=None):
-    """Nota datada da correção das entidades (90 dias), para a página geral e a do vereador."""
+    """Notas datadas das correções (90 dias cada), para a página geral e a do vereador."""
+    return _nota_releitura(itens) + nota_correcao_ato(itens)
+
+
+def _nota_releitura(itens=None):
+    """Nota datada da correção das entidades de 26/12/2026 (releitura do anexo)."""
     from datas_cg import hoje
     d = dados(); c = d.get("correcaoEntidades") or {}
     if not c or hoje().isoformat() > (c.get("ate") or ""):
@@ -77,6 +102,45 @@ def nota_correcao(itens=None):
             f"{'emenda' if n == 1 else 'emendas'}{de} estava trocada ou cortada, porque a leitura anterior do anexo escaneado misturou colunas "
             "vizinhas. O anexo da LOA 2026 e as Leis n. 7.596, 7.616 e 7.649/2026 foram relidos célula a célula; valores, vereadores e números "
             "não mudaram. Cada linha corrigida mostra a leitura anterior.</p>")
+
+
+def nota_correcao_ato(itens=None):
+    """Nota datada da 2ª correção (Lei n. 7.710/2026 não aplicada e entidades mal identificadas; aprovada pelo dono em 26/12/2026), 90 dias."""
+    from datas_cg import hoje
+    d = dados(); c = d.get("correcaoAtos") or {}
+    if not c or hoje().isoformat() > (c.get("ate") or ""):
+        return ""
+    its = itens if itens is not None else (d.get("itens") or [])
+    cor = [r for r in its if r.get("correcaoAto")]
+    if not cor:
+        return ""
+    dt = _br(c["data"])
+    apm = set(c.get("itensApm") or [])
+    if itens is None:
+        e105, cr = c.get("emenda105") or {}, c.get("casaRosa") or {}
+        return (f"<p class='aviso'><strong>Correção em {dt}:</strong> a {html.escape(c.get('lei') or '')}, que alterou 11 emendas e criou a "
+                f"105-A e a 173-A, não estava aplicada, e {len(c.get('itensEntidade') or [])} emendas estavam com a entidade mal identificada ou "
+                f"com o nome cortado. Com a lei, a emenda 105 (Fábio Rocha) passou de {brl(e105.get('antes'))} para {brl(e105.get('depois'))} "
+                f"(a outra metade virou a 105-A), e a Associação Beneficente Casa Rosa passou de {brl(cr.get('antes'))} para "
+                f"{brl(cr.get('depois'))} na LOA 2026. O total indicado e a soma de cada vereador não mudaram. A Lei n. 7.616/2026 passa a "
+                "ser citada pela republicação do Diogrande n. 8.304 (29/04/2026). "
+                + (f"As {len(apm)} emendas a APMs/ATPs de escola municipal passam a contar como entidade (associação de pais e mestres "
+                   "com CNPJ próprio), com o nome da escola, e não como órgão da Prefeitura. " if apm else "")
+                + "Cada linha corrigida mostra o que estava antes.</p>")
+    n = len(cor)
+    motivos = []
+    if any(r["numero"] in (c.get("itensLei") or []) for r in cor):
+        motivos.append(f"a {html.escape(c.get('lei') or '')} não estava aplicada")
+    if any(r["numero"] in (c.get("itensEntidade") or []) for r in cor):
+        motivos.append("a entidade estava mal identificada ou com o nome cortado")
+    if any(r["numero"] in apm for r in cor):
+        motivos.append("a APM/ATP da escola passou a contar como entidade")
+    if not motivos:
+        return ""
+    return (f"<p class='aviso'><strong>Correção em {dt}:</strong> {n} {'emenda' if n == 1 else 'emendas'} de {len(its)} "
+            f"{'foi corrigida' if n == 1 else 'foram corrigidas'}: {', '.join(motivos[:-1]) + ' ou ' if len(motivos) > 1 else ''}{motivos[-1]}. "
+            "A soma das emendas não "
+            "mudou. Cada linha corrigida mostra o que estava antes.</p>")
 
 
 NOMES = {"Andre Salineiro": "André Salineiro", "Fabio Rocha": "Fábio Rocha", "Flavio Cabo Almi": "Flávio Cabo Almi", "Otavio Trad": "Otávio Trad",
@@ -108,13 +172,14 @@ def tabela_entidades(n=20):
         f"<td style='text-align:right'>{len(rs)}</td><td>{html.escape(', '.join(sorted(set(NOMES.get(x['vereador'], x['vereador']) for x in rs))))}</td></tr>"
         for k, (nome, rs) in enumerate(ranking_entidades(n), 1))
     return ("<h3 id='entidades-mais-emendas'>Entidades que mais receberam emendas (LOA 2026)</h3><p>Valor <strong>indicado</strong> na LOA 2026 "
-            "(Lei nº 7.565/2025), já com as alterações das Leis nº 7.596, 7.616 e 7.649/2026 (vale o ato mais recente). Indicado não é pago: o pago "
+            f"(Lei nº 7.565/2025), já com as alterações das {html.escape(dados().get('leisAlteracao') or 'leis de alteração')} (vale o ato mais "
+            "recente). Indicado não é pago: o pago "
             f"de cada emenda está na página de cada vereador. Outras {len(orgao)} emendas ({brl(sum(r['valor'] for r in orgao))}) vão para órgãos da "
             "própria Prefeitura (escolas, secretarias, fundos e obras).</p><div class='tabela-wrap'><table><thead><tr><th>#</th><th>Entidade</th>"
             "<th style='text-align:right'>Indicado</th><th style='text-align:right'>Emendas</th><th>Vereadores que indicaram</th></tr></thead>"
             f"<tbody>{lin}</tbody></table></div><p style='font-size:.85rem'>Fonte: anexo das emendas impositivas no Diogrande n. 8.175 "
-            "(30/12/2025, pp. 249–271) e Leis nº 7.596, 7.616 e 7.649/2026 no Diogrande, lidos célula a célula em 26/12/2026. Nome da entidade como "
-            "está no anexo.</p>")
+            "(30/12/2025, pp. 249–271), lido célula a célula em 26/12/2026, e "
+            f"{html.escape(dados().get('leisAlteracao') or 'leis de alteração')} no Diogrande. Nome da entidade como está no texto da emenda.</p>")
 
 
 def _pago_celula(r):
