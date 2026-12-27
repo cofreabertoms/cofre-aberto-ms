@@ -404,6 +404,7 @@ from mapa_site import MAPA_HTML  # noqa: E402
 import bloco_doacao  # noqa: E402  doação de campanha × pagamento (10/12/2026)
 import bloco_sinais  # noqa: E402  selo e cartões de sinais por parlamentar (15/12/2026)
 import bloco_diogrande  # noqa: E402  atos do DIOGRANDE que citam o vereador (17/12/2026)
+import honrarias_cg  # noqa: E402  honrarias dos vereadores de CG, só exibição (26/12/2026)
 import bloco_emendas_vereadores  # noqa: E402  emendas impositivas municipais na página do vereador de CG (15/12/2026)
 from cartoes import cartao  # noqa: E402
 from notas_camara_cg import anotar_paginas as _anotar_notas_cg  # noqa: E402
@@ -959,7 +960,7 @@ def corpo_vereador_cg(p, g, cargo, img_html, total, n, var_txt, resumo, painel, 
     c += sec("condenacoes", "Condenações ligadas ao cargo", f"<p>{nv}. Entram só condenações ligadas ao cargo, de fonte oficial: improbidade administrativa "
              "(cadastro oficial do CNJ), contas julgadas irregulares pelo TCE-MS e inelegibilidade registrada no TSE. Não entram contagem de processos, "
              "processo em andamento, processo pessoal nem operação policial.</p>")
-    c += sec("honrarias", "Honrarias", f"<p>{nv} (base ainda não coletada). Só exibição: honraria não conta ponto no ranking.</p>")
+    c += sec("honrarias", "Honrarias", honrarias_cg.bloco(p["nome"], e))
     c += sec("fontes", "Fontes", f"<h3>Como citar</h3><div class=\"citar\">COFRE ABERTO MS. <i>{e(p['nome'])} ({e(cargo)}): gastos de {e(g['cota'])} em {ANO}</i>. "
              f"Fonte dos dados: {e(FONTE_OFICIAL[p['grupo']])}. Coletados em {data_br(fonte_data)}. Disponível em: {SITE}{p['url']}</div>"
              "<p style=\"margin-top:14px;font-size:.78rem\">Folha e portal de transparência da Câmara Municipal de Campo Grande (verba, folha, despesas, diárias, "

@@ -16,6 +16,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from gerar_paginas_temas import pagina, kpis, tabela, brl, e, milhar, compacto, escreve_se_mudou  # noqa: E402
 import gerar_atividade_vereadores_cg as ga  # noqa: E402
 import redirecionamentos  # noqa: E402
+import honrarias_cg  # noqa: E402
 
 URL = "/camara-municipal/campo-grande/"
 J = lambda n: json.load(open(ROOT / "dados" / n, encoding="utf-8"))
@@ -191,7 +192,7 @@ def main():
                      f"<dt>R$ por ponto</dt><dd>{brl(r['rpp'])}</dd>"
                      f"<dt>Presença e votos</dt><dd>{NV}</dd>"
                      f"<dt>Condenações ligadas ao cargo</dt><dd>{NV}</dd>"
-                     f"<dt>Honrarias (só exibição)</dt><dd>{NV}</dd></dl>"
+                     f"<dt>Honrarias (só exibição)</dt><dd><a href='{link_v(n)}#honrarias'>{e(honrarias_cg.resumo(n))}</a></dd></dl>"
                      f"<div class='rod'><a href='{link_v(n)}'>Página completa →</a></div></div>")
     c += ("<section class='aba' id='vereadores'><h2>Os 29 vereadores</h2><p>Em cartões, do maior custo médio mensal para o menor; use A–Z para a ordem alfabética e Tabela para ver a "
           "lista completa (na tabela, clique no título da coluna para ordenar por outro critério). Custo médio mensal = subsídio + verba indenizatória média + folha do gabinete + diárias médias, como no ranking.</p>"
