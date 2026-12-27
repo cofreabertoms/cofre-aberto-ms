@@ -67,6 +67,16 @@ Decisões que mudam **metodologia, dados publicados, dados pessoais ou custo** (
 ## Correções de valor publicado
 Quando um valor já publicado muda por correção, a página mostra uma **nota de correção datada por 90 dias** (de quanto para quanto e por quê). Registre também no "Registro de correções" da Metodologia.
 
+## Layout padrão das páginas (aprovado pelo dono em 27/12/2026)
+- **Etapas, com prévia por print (computador e celular) antes de publicar cada uma:** piloto = 29 vereadores de CG + hub da Câmara de CG; depois deputados, senadores, prefeitos, órgãos e câmaras do interior. Código comum em `scripts/layout_padrao.py`; teste `tests/test_layout_padrao.py` no Testar site.
+- **Frase-resumo no topo**, gerada dos dados (nunca escrita à mão), neutra e sem adjetivo; logo abaixo, os números principais. Avisos longos, metodologia e fontes vão para o fim, recolhidos ("Ver detalhes"); no topo fica só 1 linha curta quando o aviso muda a leitura do número (correções datadas juntas numa linha; divergência em outra).
+- **Modelo único de seções**, mesma ordem e mesmos nomes; seção sem dado aparece com "não verificado" e o motivo (nunca some):
+  - Político: Resumo · Salário e custo · Equipe do gabinete · Gastos do mandato · Diárias · Emendas · Atividade · Presença e votos · Patrimônio declarado · Sinais de atenção · Condenações ligadas ao cargo · Honrarias · Fontes, avisos e metodologia.
+  - Órgão: Resumo · Membros · Equipe e folha · Gastos · Diárias · Emendas · Receitas e repasses · Atividade · Sinais de atenção · Fontes, avisos e metodologia.
+- **Cores fixas em todo o site:** vermelho = sinal de atenção; cinza com "?" = não verificado (motivo em 1 linha ao tocar/passar o mouse); verde = conferido na fonte. Nenhuma outra cor com esses significados; contraste AA no tema escuro conferido no teste.
+- **Comparação com a média** em todo número principal: "R$ Y, Z% acima/abaixo da média dos N" (média simples do mesmo grupo) e a posição "Nº de N" (1º = maior valor).
+- **Botão Compartilhar** em cada político e cada alerta: imagem 1080×1350 pré-gerada no build (`cartoes/v/`, `cartao_vertical` em `scripts/cartoes.py`) com nome, partido, 3–4 números, comparação com a média, data, fonte, logo e link; no celular usa o compartilhamento nativo. Sem CPF, sem nome de servidor, sem matrícula, sem nome de empresa no cartão do alerta; alerta sempre como "sinal de atenção".
+
 ## Coleta e disparos
 - Coleta principal disparada de fora do GitHub pelo **Cloudflare Worker `cofre-disparo-coleta`** (`infra/cloudflare-worker/disparo-coleta.js`): `37 4 * * *` → coleta (00h37 de Campo Grande); `47 15 * * *` → Instagram 11h47 (o post das 19h00 foi cancelado em 06/12/2026).
 - Os agendamentos do GitHub são **reserva**: encerram sozinhos se já houve coleta com sucesso no dia de Campo Grande (ou se o post do horário já saiu). No máximo 2 coletas manuais por dia.

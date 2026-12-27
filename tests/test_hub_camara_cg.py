@@ -49,7 +49,9 @@ ok(itens.get("Câmara CG") == "/camara-municipal/campo-grande/", f"menu: Câmara
 ok(itens.get("Atividade vereadores CG") == "/camara-municipal/campo-grande/atividade/", f"menu: Atividade aponta para {itens.get('Atividade vereadores CG')}")
 v = (ROOT / "vereador/professor-riverton/index.html").read_text(encoding="utf-8")
 secoes = re.findall(r"<section class='sec' id='([^']+)'", v)
-ok(secoes == ["resumo", "custo", "equipe", "verba", "diarias", "emendas", "atividade", "presenca", "condenacoes", "honrarias", "fontes"],
+sys.path.insert(0, str(ROOT / "scripts"))
+import layout_padrao as lp  # noqa: E402  modelo único (layout aprovado pelo dono em 27/12/2026)
+ok(secoes == [i for i, _ in lp.MODELO_POLITICO],
    f"página do vereador sem as seções fixas na ordem: {secoes}")
 src = (ROOT / "scripts/gerar_paginas_camaras.py").read_text(encoding="utf-8")
 ok('d.name != "campo-grande"' in src, "gerar_paginas_camaras.py pode apagar a pasta do hub (camara-municipal/campo-grande/)")

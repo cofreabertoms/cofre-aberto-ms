@@ -19,6 +19,8 @@ import redirecionamentos  # noqa: E402
 import honrarias_cg  # noqa: E402
 import emendas_pagas_cg  # noqa: E402
 import bloco_emendas_vereadores as bev  # noqa: E402
+import layout_padrao as lp  # noqa: E402  layout padrão (aprovado pelo dono em 27/12/2026)
+import bloco_sinais  # noqa: E402
 
 URL = "/camara-municipal/campo-grande/"
 J = lambda n: json.load(open(ROOT / "dados" / n, encoding="utf-8"))
@@ -143,28 +145,39 @@ def main():
     verba_js = sum(rk[n]["b"]["verba_jan_set_2026"] for n in rk)
     emd = sum(rk[n]["b"]["emendas_2026_indicadas"]["valor"] for n in rk)
     lac = cm.get("lotacaoAConfirmar") or {}
-    abas = [("visao-geral", "Visão geral"), ("vereadores", "Vereadores"), ("equipes", "Equipes dos gabinetes"), ("verba", "Verba indenizatória"),
-            ("diarias", "Diárias"), ("emendas", "Emendas"), ("despesas", "Despesas e contratos"), ("duodecimo", "Duodécimo"),
-            ("atividade", "Atividade e produtividade")]
-    c = CSS + "<nav class='abas'>" + "".join(f"<a href='#{i}'>{t}</a>" for i, t in abas) + "</nav>"
+    # modelo único de órgão (lp.MODELO_ORGAO; layout aprovado pelo dono em 27/12/2026): ids antigos (#verba, #despesas, #duodecimo,
+    # #equipes) continuam valendo como âncoras dentro das abas novas
+    ID_ABA = {"resumo": "visao-geral", "membros": "vereadores", "equipe": "equipes"}
+    abas = [(ID_ABA.get(i, i), t) for i, t in lp.MODELO_ORGAO]
+    G = {n: {"custo": rk[n]["custo"]} for n in rk}
+    col_custo = [x["custo"] for x in G.values()]
+    c = ""
 
+    sem_comp = lp.nv("Comparação com as outras câmaras de MS entra na etapa das câmaras do interior (mesmo cálculo para todas).",
+                     "comparação com outras câmaras não verificada")
+    gabs = [v["gabinete"]["gastoPessoalMensal"] for v in cm["vereadores"]]
+    frase = lp.frase(f"A Câmara Municipal de Campo Grande recebeu <strong>{brl(duo)}</strong> de duodécimo e pagou <strong>{brl(desp['pago'])}</strong> "
+                     f"em despesas em 2026; a folha dos 29 gabinetes somou <strong>{brl(folha_gab)}</strong> em {e(ref)}.")
     c += ("<section class='aba on' id='visao-geral'>"
           f"<div class='resposta'>{e(resposta)}</div>"
-          + kpis([(curto(duo), "duodécimo recebido em 2026 (repasses da Prefeitura)"), (curto(desp["pago"]), "despesas pagas em 2026 (portal da Câmara)"),
-                  (curto(folha_gab), f"folha bruta dos 29 gabinetes em {ref}"), ("29", f"vereadores; subsídio de {brl(sub)}")])
+          + lp.kpis([(brl(duo), "duodécimo recebido em 2026 (repasses da Prefeitura)", sem_comp),
+                     (brl(desp["pago"]), "despesas pagas em 2026 (portal da Câmara)", sem_comp),
+                     (brl(folha_gab), f"folha bruta dos 29 gabinetes em {ref}", f"média por gabinete: {brl(folha_gab / len(gabs))}; "
+                      f"do menor ({brl(min(gabs))}) ao maior ({brl(max(gabs))})"),
+                     ("29", f"vereadores; subsídio de {brl(sub)}", "subsídio igual para os 29 (lei municipal)")])
           + "<h2>Para onde vai o dinheiro da Câmara</h2>"
           + tabela(["Item", "#Valor", "Referência"], [
               f"<tr><td>Folha bruta de toda a Câmara</td><td class='num'>{brl(spc.get('totalBruto') or 0)}</td><td>folha de {e(spc.get('referencia') or '')}, "
               f"{milhar(spc.get('servidores') or 0)} servidores (a folha de 12/2026 não separa o gabinete; por isso os gabinetes abaixo são de 11/2026)</td></tr>",
               f"<tr><td>— dos 29 gabinetes</td><td class='num'>{brl(folha_gab)}</td><td>{tot_srv} pagos em {ref} ({ativos} ativos), mais "
               f"{lac.get('servidores', 0)} em “{e(lac.get('rotulo') or 'lotação a confirmar')}”</td></tr>",
-              f"<tr><td>— estrutura da Câmara (Mesa, diretorias, comissões)</td><td class='num'>{NV}</td><td>a folha não separa por setor (LAI de lotação, "
+              f"<tr><td>— estrutura da Câmara (Mesa, diretorias, comissões)</td><td class='num'>{lp.nv('A folha da Câmara não separa o custo por setor; LAI de lotação com prazo em 12/01/2027.')}</td><td>a folha não separa por setor (LAI de lotação, "
               f"prazo 12/01/2027); servidores por cargo na <a href='/orgao/camara-campo-grande/'>página do órgão</a></td></tr>",
               f"<tr><td>Subsídio dos 29 vereadores</td><td class='num'>{brl(sub * 29)}</td><td>por mês</td></tr>",
               f"<tr><td>Verba indenizatória</td><td class='num'>{brl(verba_js)}</td><td>jan–set/2026 (out–dez não verificado)</td></tr>",
               f"<tr><td>Diárias</td><td class='num'>{brl(dia['pago'])}</td><td>pagas em 2026 (portal da Câmara)</td></tr>"])
           + f"<p>Duodécimo × folha: o duodécimo de 2026 soma {brl(duo)}; as despesas pagas no ano, {brl(desp['pago'])}. A comparação mês a mês com a "
-            f"folha e a devolução de saldo ao fim do ano ficam {NV} até a conferência com o SICONFI.</p>"
+            f"folha e a devolução de saldo ao fim do ano ficam {lp.nv('Falta conferir os repasses e a devolução de saldo com o SICONFI.')} até a conferência com o SICONFI.</p>"
           + "<h2>Subsídio dos vereadores de Campo Grande</h2>"
           + f"<p>Todos os 29 vereadores de Campo Grande recebem o mesmo subsídio mensal de <strong>{brl(sub)}</strong>, fixado por lei desde janeiro de "
             "2025 em 75% da remuneração dos deputados estaduais de Mato Grosso do Sul — o teto constitucional permitido para o porte do município. "
@@ -184,7 +197,7 @@ def main():
                      + td(r['pontos'], dec1(r['pontos'])) + td(r['rpp'], brl(r['rpp'])) + "</tr>")
         cards.append(f"<div class='cv' data-nome='{e(alfa(n))}' data-custo='{round(r['custo'], 2)}'><div class='top'><img src='{foto(v)}' alt='' loading='lazy'>"
                      f"<h3><a href='{link_v(n)}'>{e(n)}</a><small>{e(v.get('partido') or '')} · {pos_pts[n]}º em pontos</small></h3></div><dl>"
-                     f"<dt>Custo médio mensal</dt><dd>{brl(r['custo'])}</dd>"
+                     f"<dt>Custo médio mensal</dt><dd>{brl(r['custo'])}<small style='display:block'>{lp.comparacao(r['custo'], col_custo, 'vereadores')}</small></dd>"
                      f"<dt>Equipe ({mes_ref})</dt><dd>{pagos} pagos · {atv} ativos</dd>"
                      f"<dt>Verba jan–set/2026</dt><dd>{curto(b['verba_jan_set_2026'])}</dd>"
                      f"<dt>Diárias 2025–2026</dt><dd>{curto(dia_tot(n)) if dia_tot(n) else 'nenhuma no portal'}</dd>"
@@ -192,10 +205,13 @@ def main():
                      f"<dt>Pago das emendas 2026</dt><dd>{emendas_pagas_cg.resumo_cartao(n)}</dd>"
                      f"<dt>Leis · projetos</dt><dd>{b['leis_particip']} · {b['projetos_particip']}</dd>"
                      f"<dt>R$ por ponto</dt><dd>{brl(r['rpp'])}</dd>"
-                     f"<dt>Presença e votos</dt><dd>{NV}</dd>"
-                     f"<dt>Condenações ligadas ao cargo</dt><dd>{NV}</dd>"
+                     f"<dt>Presença e votos</dt><dd>{lp.nv('A Câmara não publica presença nem voto nominal por sessão; pedido de acesso à informação pronto.')}</dd>"
+                     f"<dt>Condenações ligadas ao cargo</dt><dd>{lp.nv('A base de condenações ligadas ao cargo (CNJ, TCE-MS e TSE) ainda não foi coletada.')}</dd>"
                      f"<dt>Honrarias (só exibição)</dt><dd><a href='{link_v(n)}#honrarias'>{e(honrarias_cg.resumo(n))}</a></dd></dl>"
-                     f"<div class='rod'><a href='{link_v(n)}'>Página completa →</a></div></div>")
+                     f"<div class='rod'><a href='{link_v(n)}'>Página completa →</a> "
+                     + (lp.botao_compartilhar(f"/cartoes/v/vereador-{slug(n)}.jpg", f"https://cofreabertoms.com.br{link_v(n)}",
+                                              f"{n} (vereador de Campo Grande): custo e gastos, com a média dos 29.", chave=f"h-{slug(n)}")
+                        if (ROOT / "cartoes" / "v" / f"vereador-{slug(n)}.jpg").exists() else "") + "</div></div>")
     c += ("<section class='aba' id='vereadores'><h2>Os 29 vereadores</h2><p>Em cartões, do maior custo médio mensal para o menor; use A–Z para a ordem alfabética e Tabela para ver a "
           "lista completa (na tabela, clique no título da coluna para ordenar por outro critério). Custo médio mensal = subsídio + verba indenizatória média + folha do gabinete + diárias médias, como no ranking.</p>"
           "<div class='alterna'><button data-o='custo' class='on'>Maior custo primeiro</button><button data-o='nome'>A–Z</button><span class='sep'></span>"
@@ -215,7 +231,7 @@ def main():
         ling.append(f"<tr><td data-v='{e(alfa(v['nome']))}'><a href='/vereador/{slug(v['nome'])}/gabinete/'>{e(v['nome'])}</a></td>"
                     + td(pagos) + td(atv) + td(nd, nd or "—") + td(v['gabinete']['gastoPessoalMensal'], brl(v['gabinete']['gastoPessoalMensal']))
                     + td(round(md, 2), brl(md)) + td(mx, brl(mx)) + "</tr>")
-    c += ("<section class='aba' id='equipes'><h2>Equipes dos gabinetes</h2><div class='tabela-wrap'><table class='ord'><thead><tr><th>Gabinete</th>"
+    c += ("<section class='aba' id='equipes'><h2>Equipe e folha</h2><h3>Equipes dos gabinetes</h3><div class='tabela-wrap'><table class='ord'><thead><tr><th>Gabinete</th>"
           f"<th class='num'>Pagos em {mes_ref}</th><th class='num'>Ativos</th><th class='num'>Desligados</th><th class='num'>Folha bruta do mês</th>"
           "<th class='num'>Média por servidor</th><th class='num'>Maior salário</th></tr></thead><tbody>" + "".join(ling) + "</tbody></table></div>"
           f"<p class='aviso'>{tot_srv} servidores nos 29 gabinetes, mais {lac.get('servidores', 0)} em “{e(lac.get('rotulo') or '')}” ({brl(lac.get('bruto') or 0)}). "
@@ -228,11 +244,11 @@ def main():
         pago, ct = vi.get("gastoPago2026") or 0, vi.get("cotaAnual2026") or cota
         linv.append(f"<tr><td><a href='{link_v(v['nome'])}'>{e(v['nome'])}</a></td><td>{e(v.get('partido') or '—')}</td><td class='num'>{brl(pago)}</td>"
                     f"<td class='num'>{str(round(pago / ct * 100, 1)).replace('.', ',')}%</td><td class='num'>{v.get('totalNotasFiscais') or 0}</td></tr>")
-    c += ("<section class='aba' id='verba'><h2>O que é a verba indenizatória dos vereadores de Campo Grande?</h2>" + VERBA_TXT.format(cota=brl(cota))
-          + "<h2>Ranking de gastos com verba indenizatória (2026)</h2>"
+    c += ("<section class='aba' id='gastos'><h2>Gastos</h2><div id='verba'><h3>O que é a verba indenizatória dos vereadores de Campo Grande?</h3>" + VERBA_TXT.format(cota=brl(cota))
+          + "<h3>Ranking de gastos com verba indenizatória (2026)</h3>"
           + tabela(["Vereador(a)", "Partido", "#Verba paga (2026)", "#% da cota", "#Notas fiscais"], linv)
           + f"<p class='aviso'>Valores pagos em 2026 até a última coleta. Percentual em relação à cota anual de {brl(cota)}. Cada nota fiscal, com "
-            "fornecedor, CNPJ, valor e número, está na página de cada vereador e no <a href='/cofre-aberto-ms.html#aba=camara'>painel</a>.</p></section>")
+            "fornecedor, CNPJ, valor e número, está na página de cada vereador e no <a href='/cofre-aberto-ms.html#aba=camara'>painel</a>.</p></div><!--despesas--></section>")
     c += ("<section class='aba' id='diarias'><h2>Diárias</h2>" + tabela(["Vereador", "#2025", "#2026"], [
           f"<tr><td><a href='{link_v(n)}'>{e(n)}</a></td><td class='num'>{brl(((dpv.get(n) or {}).get('2025') or {}).get('pago', 0))}</td>"
           f"<td class='num'>{brl(((dpv.get(n) or {}).get('2026') or {}).get('pago', 0))}</td></tr>" for n in sorted(rk, key=lambda n: -dia_tot(n))])
@@ -240,20 +256,42 @@ def main():
     c += ("<section class='aba' id='emendas'><h2>Emendas</h2>" + kpis([(curto(emd), "indicadas pelos 29 em 2026"), (curto(emendas_pagas_cg.totais_gerais()[2]), f"pagos até {emendas_pagas_cg.data_curta()} em {emendas_pagas_cg.totais_gerais()[1]} das {emendas_pagas_cg.totais_gerais()[0]} emendas com empenho localizado")])
           + f"<p>Valor indicado e pago emenda por emenda na <a href='/emendas-vereadores-campo-grande/'>página das emendas</a> e na página de "
             "cada vereador.</p>" + emendas_pagas_cg.metodo(e) + bev.tabela_entidades(20) + "</section>")
-    c += ("<section class='aba' id='despesas'><h2>Despesas e contratos</h2>" + kpis([(curto(desp["empenhado"]), "empenhado em 2026"),
+    c = c.replace("<!--despesas-->", "<div id='despesas'><h3>Despesas e contratos</h3>" + kpis([(curto(desp["empenhado"]), "empenhado em 2026"),
           (curto(desp["liquidado"]), "liquidado"), (curto(desp["pago"]), "pago")])
-          + "<p>Empenhos do portal novo da Câmara, um a um, com credor e natureza de despesa, na <a href='/orgao/camara-campo-grande/'>página do órgão</a>.</p></section>")
-    c += ("<section class='aba' id='duodecimo'><h2>Duodécimo</h2>" + tabela(["Mês", "#Valor"], [
+          + "<p>Empenhos do portal novo da Câmara, um a um, com credor e natureza de despesa, na <a href='/orgao/camara-campo-grande/'>página do órgão</a>.</p></div>", 1)
+    c += ("<section class='aba' id='receitas'><h2>Receitas e repasses</h2><div id='duodecimo'><h3>Duodécimo</h3>" + tabela(["Mês", "#Valor"], [
           f"<tr><td>{e(x.get('mes_extenso') or '')}</td><td class='num'>{brl(float(x.get('valor') or 0))}</td></tr>" for x in p26["transferencias"]["itens"]])
-          + "<p class='aviso'>Repasses da Prefeitura à Câmara, portal novo da Câmara.</p></section>")
+          + "<p class='aviso'>Repasses da Prefeitura à Câmara, portal novo da Câmara.</p></div></section>")
     ordem = sorted(rk, key=lambda n: -rk[n]["pontos"])
-    c += ("<section class='aba' id='atividade'><h2>Atividade e produtividade</h2><p>Ranking com pesos públicos: lei 10 (coautoria divide), projeto 2, "
+    c += ("<section class='aba' id='atividade'><h2>Atividade</h2><p>Ranking com pesos públicos: lei 10 (coautoria divide), projeto 2, "
           "veto derrubado 2, indicação 0,01 (teto 30). Honrarias não contam ponto.</p>"
           "<p><a class='btn-painel' href='/camara-municipal/campo-grande/atividade/'>Método, leis item a item e tabelas completas →</a></p>"
           + tabela(["#", "Vereador", "#Pontos", "#R$ por ponto"], [
               f"<tr><td>{pos_pts[n]}º</td><td><a href='{link_v(n)}'>{e(n)}</a></td><td class='num'>{dec1(rk[n]['pontos'])}</td><td class='num'>{brl(rk[n]['rpp'])}</td></tr>"
               for n in ordem]) + "</section>")
-    c += JS
+    sin = sorted(((n, len(bloco_sinais.do_parlamentar(n))) for n in rk), key=lambda x: -x[1])
+    sin = [(n, k) for n, k in sin if k]
+    c += ("<section class='aba' id='sinais'><h2>Sinais de atenção</h2><p class='st-sinal' style='font-weight:600'>Sinal de atenção não é acusação: "
+          "são cruzamentos automáticos da auditoria do Cofre sobre dados públicos; pode haver explicação legítima.</p>"
+          + (tabela(["Vereador", "#Sinais de atenção"], [f"<tr><td><a href='{link_v(n)}#sinais'>{e(n)}</a></td><td class='num'>"
+                     f"<span class='st-sinal'>{k}</span></td></tr>" for n, k in sin]) if sin else "<p>Nenhum sinal de atenção nas regras automáticas.</p>")
+          + f"<p>Sinais sobre a Câmara como órgão (contratos e fornecedores): {lp.nv('As regras automáticas da auditoria ainda rodam só por parlamentar; a Câmara como órgão entra na etapa dos órgãos.')}.</p></section>")
+    # avisos longos vão para o fim, recolhidos; no topo só 1 linha quando o aviso muda a leitura do número
+    partes = re.split(r"(?=<section class='aba)", c)
+    secs = []
+    for pt_ in partes:
+        m = re.match(r"<section class='aba[^']*' id='([^']+)'>", pt_)
+        if m:
+            secs.append((m.group(1), dict(abas).get(m.group(1), m.group(1)), pt_))
+    secs, avisos, curtas = lp.recolher(secs)
+    fontes = ("<section class='aba' id='fontes'><h2>Fontes, avisos e metodologia</h2>" + lp.bloco_detalhes(avisos)
+              + "<p>Folha e portal de transparência da Câmara Municipal de Campo Grande (verba, folha, despesas, diárias, duodécimo), atas e DIOGRANDE "
+              "(atividade), Diogrande (emendas, LOA 2026 e leis de alteração), SIG-Transparência da Prefeitura (pago das emendas). Média = média "
+              "simples dos 29 vereadores; posição de cima para baixo (1º = maior valor). Sem CPF nem matrícula — <a href='/metodologia.html'>veja a "
+              "metodologia</a>.</p></section>")
+    c = (CSS + lp.CSS + frase + "".join(curtas) + lp.legenda() + "<nav class='abas'>" + "".join(f"<a href='#{i}'>{t}</a>" for i, t in abas) + "</nav>"
+         + "".join(h for _, _, h in secs) + fontes)
+    c += JS + lp.JS_COMPARTILHAR
 
     titulo = f"Vereadores de Campo Grande: salário de {brl(sub)} e gastos"
     desc = (f"Câmara de Campo Grande: os 29 vereadores, subsídio de {brl(sub)}, custo, equipe do gabinete, verba, diárias, emendas e "

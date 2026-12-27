@@ -126,5 +126,74 @@ def cartao(nome, titulo, sub, numero=None, rotulo=None, foto=None):
     return f"/cartoes/{nome}.jpg"
 
 
+VW, VH = 1080, 1350
+VERMELHO = (255, 122, 122)
+
+
+def cartao_vertical(nome, titulo, sub, numeros, data_fonte, link, foto=None, selo=None):
+    """Cartão para compartilhar no WhatsApp/Instagram, 1080×1350 (melhorias de layout aprovadas pelo dono em 27/12/2026).
+    numeros: até 4 (valor, rótulo, comparação com a média). selo: texto em vermelho (só "sinal de atenção").
+    Sem CPF, sem nome de servidor, sem matrícula: recebe só o que o gerador já publica na página. Grava em cartoes/v/<nome>.jpg."""
+    if Image is None:
+        return None
+    img = Image.new("RGB", (VW, VH), FUNDO)
+    d = ImageDraw.Draw(img)
+    for i in range(VH):
+        c = int(8 * i / VH)
+        d.line([(0, i), (VW, i)], fill=(FUNDO[0] + c, FUNDO[1] + c, FUNDO[2] + c + 5))
+    d.rectangle([0, 0, VW, 12], fill=OURO)
+    cadeado(d, 64, 70, 34)
+    d.text((130, 60), "COFRE", font=fonte("x", 34), fill=OURO)
+    d.text((130 + d.textlength("COFRE ", font=fonte("x", 34)), 60), "ABERTO MS", font=fonte("x", 34), fill=TINTA)
+    y, larg = 150, VW - 128
+    if foto:
+        p = ROOT / foto.lstrip("/")
+        if p.exists():
+            try:
+                f = ImageOps.fit(Image.open(p).convert("RGB"), (190, 190), centering=(0.5, 0.3))
+                m = Image.new("L", (190, 190), 0)
+                ImageDraw.Draw(m).ellipse([0, 0, 189, 189], fill=255)
+                d.ellipse([VW - 64 - 200, y - 5, VW - 64 + 5 - 10, y + 195], fill=OURO)
+                img.paste(f, (VW - 64 - 195, y), m)
+                larg = VW - 128 - 230
+            except Exception:
+                pass
+    if selo:
+        d.text((64, y), selo.upper(), font=fonte("x", 30), fill=VERMELHO)
+        y += 48
+    for ln in quebra(d, titulo, fonte("x", 66), larg, 2):
+        d.text((64, y), ln, font=fonte("x", 66), fill=TINTA)
+        y += 78
+    for ln in quebra(d, sub or "", fonte("r", 32), larg, 3):
+        d.text((64, y + 4), ln, font=fonte("r", 32), fill=CINZA)
+        y += 42
+    y = max(y + 36, 400)
+    for val, rot, comp in (numeros or [])[:4]:
+        d.rounded_rectangle([64, y, VW - 64, y + 196], radius=22, fill=(20, 24, 34), outline=(44, 50, 68), width=2)
+        tam = 70
+        while d.textlength(val, font=fonte("x", tam)) > VW - 200 and tam > 40:
+            tam -= 4
+        d.text((96, y + 22), val, font=fonte("x", tam), fill=OURO)
+        yy = y + 22 + tam + 8
+        for ln in quebra(d, rot, fonte("s", 30), VW - 200, 1):
+            d.text((96, yy), ln, font=fonte("s", 30), fill=TINTA)
+            yy += 38
+        for ln in quebra(d, comp or "", fonte("r", 26), VW - 200, 1):
+            d.text((96, yy), ln, font=fonte("r", 26), fill=CINZA)
+        y += 216
+    d.line([(64, VH - 150), (VW - 64, VH - 150)], fill=(40, 45, 60), width=2)
+    for k, ln in enumerate(quebra(d, data_fonte, fonte("r", 26), VW - 128, 2)):
+        d.text((64, VH - 130 + k * 34), ln, font=fonte("r", 26), fill=CINZA)
+    d.text((64, VH - 58), link, font=fonte("s", 30), fill=OURO)
+    buf = io.BytesIO()
+    img.save(buf, "JPEG", quality=80, optimize=True, progressive=True, subsampling=2)
+    nome = re.sub(r"[^a-z0-9-]+", "-", nome.lower()).strip("-")
+    (PASTA / "v").mkdir(parents=True, exist_ok=True)
+    arq = PASTA / "v" / f"{nome}.jpg"
+    if not arq.exists() or arq.read_bytes() != buf.getvalue():
+        arq.write_bytes(buf.getvalue())
+    return f"/cartoes/v/{nome}.jpg"
+
+
 if __name__ == "__main__":
     print(cartao("teste", "Papy", "Vereador(a) de Campo Grande · PSDB", "R$ 123.456", "em verba indenizatória em 2026", "/fotos/p/vereador-papy.jpg"))

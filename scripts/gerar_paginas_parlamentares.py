@@ -407,7 +407,8 @@ import bloco_diogrande  # noqa: E402  atos do DIOGRANDE que citam o vereador (17
 import honrarias_cg  # noqa: E402
 import emendas_pagas_cg  # noqa: E402  pago das emendas da LOA 2026: empenho que cita o número da emenda (aprovado pelo dono em 26/12/2026)  honrarias dos vereadores de CG, só exibição (26/12/2026)
 import bloco_emendas_vereadores  # noqa: E402  emendas impositivas municipais na página do vereador de CG (15/12/2026)
-from cartoes import cartao  # noqa: E402
+from cartoes import cartao, cartao_vertical  # noqa: E402
+import layout_padrao as lp  # noqa: E402  layout padrão (aprovado pelo dono em 27/12/2026)
 from notas_camara_cg import anotar_paginas as _anotar_notas_cg  # noqa: E402
 
 RODAPE = MAPA_HTML + f"""<footer><span>© {ANO} Cofre Aberto MS — dados públicos de fontes oficiais, coletados automaticamente.</span>
@@ -877,9 +878,7 @@ def pagina(p, irmaos):
 
 
 _RANKING_CG = None
-SECOES_VEREADOR = [("resumo", "Resumo"), ("custo", "Salário e custo"), ("equipe", "Equipe do gabinete"), ("verba", "Verba indenizatória"),
-                   ("diarias", "Diárias"), ("emendas", "Emendas"), ("atividade", "Atividade"), ("presenca", "Presença e votos"),
-                   ("condenacoes", "Condenações ligadas ao cargo"), ("honrarias", "Honrarias"), ("fontes", "Fontes")]
+SECOES_VEREADOR = list(lp.MODELO_POLITICO)  # modelo único de seções (layout aprovado pelo dono em 27/12/2026)
 CSS_SECOES = ("<style>.secnav{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 18px}.secnav a{font-size:.8rem;padding:5px 10px;border:1px solid var(--border);"
               "border-radius:999px;color:var(--ink)!important;text-decoration:none!important}.sec{border-top:1px solid var(--border);padding-top:6px;margin-top:22px}"
               ".nv{color:#9aa0a6;font-style:italic}</style>")
@@ -901,73 +900,168 @@ def ranking_cg():
     return _RANKING_CG
 
 
+_GRUPO_CG = None
+
+
+def grupo_cg():
+    """Números principais dos 29 vereadores de CG, para a comparação com a média do grupo (layout aprovado pelo dono em 27/12/2026)."""
+    global _GRUPO_CG
+    if _GRUPO_CG is None:
+        rk, _, _, dpv = ranking_cg()
+        cm = carregar("camara_municipal.json")
+        g = {}
+        for v in cm.get("vereadores") or []:
+            n = v["nome"]
+            r = rk.get(n)
+            if not r:
+                continue
+            d = dpv.get(n) or {}
+            g[n] = {"gab": float((v.get("gabinete") or {}).get("gastoPessoalMensal") or 0), "custo": r["custo"],
+                    "verba": r["b"]["verba_jan_set_2026"], "servidores": len((v.get("gabinete") or {}).get("equipe") or []),
+                    "diarias": sum(float((d.get(a) or {}).get("pago", 0)) for a in ("2025", "2026")), "partido": v.get("partido")}
+        _GRUPO_CG = g
+    return _GRUPO_CG
+
+
+def _h2_para_h3(h):
+    h = re.sub(r"<h2(\b[^>]*)>", lambda m: "<h3" + re.sub(r"\s+id=['\"][^'\"]*['\"]", "", m.group(1)) + ">", h)  # id fica na seção
+    return h.replace("</h2>", "</h3>")
+
+
+def cartoes_compartilhar_cg(p, cargo, numeros, ref_txt, fonte_data):
+    """Cartão 1080×1350 do vereador e um por sinal de atenção (sem CPF, sem nome de servidor, sem matrícula, sem nome de empresa)."""
+    foto = foto_publica(p["grupo"], p["slug"], p.get("foto"))
+    foto = foto if foto and foto.startswith("/fotos/") else None
+    rod = f"Dados de {data_br(fonte_data)} · Fonte: Câmara Municipal de Campo Grande (folha de {ref_txt}, verba, portal) e atas"
+    link = f"cofreabertoms.com.br{p['url'].rstrip('/')}"
+    img = cartao_vertical(f"vereador-{p['slug']}", p["nome"], f"{cargo} · {p['partido'] or 'sem partido'}", numeros, rod, link, foto)
+    sin = []
+    for k, s_ in enumerate(sorted(bloco_sinais.do_parlamentar(p["nome"]), key=lambda s_: (s_.get("nivel") != "forte", -(s_.get("valor") or 0))), 1):
+        nums = [(brl(s_["valor"]) if s_.get("valor") else "—", s_.get("rotulo") or "sinal de atenção",
+                 "Regra automática da auditoria do Cofre sobre dados públicos")] + list(numeros[:2])
+        sin.append(cartao_vertical(f"sinal-vereador-{p['slug']}-{k}", p["nome"], f"{cargo} · {p['partido'] or 'sem partido'}", nums,
+                                   f"Sinal de atenção não é acusação: pode haver explicação legítima. Dados de {data_br(fonte_data)}.",
+                                   link + "#sinais", foto,
+                                   selo="Sinal de atenção · nível " + ("alto" if s_.get("nivel") == "forte" else "médio")))
+    return img, sin
+
+
 def corpo_vereador_cg(p, g, cargo, img_html, total, n, var_txt, resumo, painel, zap, feed, ev, bloco_conf, bloco_cat, bloco_conc,
                       bloco_notas, bloco_cx, bloco_irmaos, fonte_data):
-    """Vereador de CG em seções fixas, sempre na mesma ordem (hub da Câmara de CG, aprovado pelo dono em 26/12/2026). Campo que a base
-    ainda não tem fica "não verificado"; honraria é só exibição e não conta ponto (decisão do dono de 25/12/2026)."""
+    """Vereador de CG no modelo único de seções (lp.MODELO_POLITICO; layout aprovado pelo dono em 27/12/2026): frase-resumo gerada dos dados,
+    números principais com comparação com a média dos 29, cores fixas, avisos recolhidos no fim e botão Compartilhar. Campo sem dado fica
+    "não verificado" com motivo; honraria é só exibição e não conta ponto (decisão do dono de 25/12/2026)."""
     rk, pos, pos_rpp, dpv = ranking_cg()
-    nv = "<span class='nv'>não verificado</span>"
+    G = grupo_cg()
+    me = G.get(p["nome"]) or {}
     r = rk.get(p["nome"])
     eq = (p.get("gabinete") or {}).get("equipe") or []
     nd = sum(1 for x in eq if x.get("desligadoEm"))
     ref = carregar("camara_municipal.json").get("referenciaPessoal") or "novembro/2026"
+    ref_c = f"{ref[:3]}/{ref[-4:]}"
     dec = lambda x: str(round(x, 1)).replace(".", ",")
-    sec = lambda i, h, c: f"<section class='sec' id='{i}'>{('<h2>' + e(h) + '</h2>') if h else ''}{c}</section>"
+    VER = "vereadores"
+    col = lambda k: [x[k] for x in G.values()]
     nome_completo = (" · " + e(p["nomeCompleto"])) if p.get("nomeCompleto") else ""
     perfil = (f"<div class=\"perfil\">{img_html}<div><h1>{e(p['nome'])}</h1><div class=\"cargo\">{e(cargo)} · {e(p['partido'] or 'sem partido')}"
               f"{nome_completo}</div></div></div>")
-    kp = ""
-    if r:
-        b = r["b"]
-        kp = ("<div class='resumo-grid'>" + "".join(f'<div class="resumo-item"><div class="resumo-val">{e(v)}</div><div class="resumo-label">{e(l)}</div></div>' for v, l in [
-            (brl(r["custo"]), "custo médio mensal para a cidade"), (f"{len(eq)} ({len(eq) - nd} ativos)", f"servidores pagos no gabinete em {ref}"),
-            (compacto(b["verba_jan_set_2026"]), "verba indenizatória jan–set/2026"), (compacto(b["emendas_2026_indicadas"]["valor"]), "emendas 2026 indicadas")]) + "</div>"
-              f"<p>{pos[p['nome']]}º de 29 em pontos no ranking de atividade · {pos_rpp[p['nome']]}º de 29 em R$ por ponto (menor custo por ponto primeiro).</p>")
-    acoes = (f"<div class=\"acoes\"><a class=\"btn prim\" href=\"{painel}\">Ver detalhes no painel</a>"
-             f"<a class=\"btn zap\" href=\"{zap}\" target=\"_blank\" rel=\"noopener\">💬 Compartilhar no WhatsApp</a>"
+    # ---- frase-resumo e números principais (sempre gerados dos dados)
+    if me:
+        pg = lp.posicao(me["gab"], col("gab"))
+        fr = lp.frase(f"O gabinete de <strong>{e(p['nome'])}</strong> custou <strong>{brl(me['gab'])}</strong> em {e(ref)}, "
+                      f"{lp.ordinal_maior(pg, len(G))} entre os {len(G)} vereadores de Campo Grande.")
+        nums = [(brl(me["gab"]), f"folha do gabinete em {ref_c}", lp.comparacao(me["gab"], col("gab"), VER)),
+                (brl(me["custo"]), "custo médio mensal para a cidade", lp.comparacao(me["custo"], col("custo"), VER)),
+                (brl(me["verba"]), "verba indenizatória jan–set/2026", lp.comparacao(me["verba"], col("verba"), VER)),
+                (str(me["servidores"]), f"servidores pagos no gabinete em {ref_c}", lp.comparacao(me["servidores"], col("servidores"), VER))]
+        kp = lp.kpis(nums)
+    else:
+        fr = lp.frase(f"{e(p['nome'])}: números do gabinete {lp.nv('Vereador fora da folha e do ranking da Câmara de 11/2026.')}.")
+        nums, kp = [], ""
+    img_comp, img_sinais = cartoes_compartilhar_cg(p, cargo, [(v, rr, re.sub('<[^>]+>', '', c_)) for v, rr, c_ in nums], ref_c, fonte_data)
+    url_abs = SITE + p["url"]
+    comp = lp.botao_compartilhar(img_comp, url_abs, f"{p['nome']} ({cargo}): custo do gabinete e gastos, com a média dos 29 vereadores.",
+                                 chave=p["slug"]) if img_comp else ""
+    acoes = (f"<div class=\"acoes\">{comp}<a class=\"btn prim\" href=\"{painel}\">Ver detalhes no painel</a>"
              + (f'<a class="btn" href="{feed}">🔔 Seguir notas novas (RSS)</a>' if feed else '')
              + (f'<a class="btn" href="{e(p["urlOficial"])}" target="_blank" rel="noopener">Fonte oficial ↗</a>' if p.get('urlOficial') else '') + "</div>")
-    resumo_txt = (f"<p><strong>{e(p['nome'])}</strong> gastou <strong>{brl(total)}</strong> de {e(g['cota'])} em {ANO}"
-                  f"{f', registrados em <strong>{milhar(n)}</strong> notas fiscais' if n else ''}.{var_txt}</p>")
-    c = CSS_SECOES + "<p class=\"breadcrumb\"><a href=\"/\">Início</a> / <a href=\"/camara-municipal/campo-grande/\">Câmara de Campo Grande</a> / " + e(p["nome"]) + "</p><article>"
-    c += perfil + "<nav class='secnav'>" + "".join(f"<a href='#{i}'>{t}</a>" for i, t in SECOES_VEREADOR) + "</nav>"
-    c += sec("resumo", "", resumo_txt + nota_correcao(p) + kp + f"<div class=\"resumo-grid\">{resumo}</div>" + acoes + bloco_patrimonio(p))
+    S = {}
+    S["resumo"] = (f"<p>{pos[p['nome']]}º de 29 em pontos no ranking de atividade · {pos_rpp[p['nome']]}º de 29 em R$ por ponto "
+                        "(menor custo por ponto primeiro).</p>" if r else "<p></p>")
     if r:
-        cus = tabela_simples(["Parte do custo médio mensal", "Valor"], [
+        S["custo"] = tabela_simples(["Parte do custo médio mensal", "Valor"], [
             ("Subsídio", brl(r["sub"])), ("Verba indenizatória (média jan–set/2026)", brl(r["ver"])), (f"Folha do gabinete ({ref})", brl(r["gab"])),
-            ("Diárias (média jan/2025–nov/2026)", brl(r["dia"])), ("<b>Total</b>", f"<b>{brl(r['custo'])}</b>")])
+            ("Diárias (média jan/2025–nov/2026)", brl(r["dia"])), ("<b>Total</b>", f"<b>{brl(r['custo'])}</b>")]) + quanto_ganha(p["grupo"])
     else:
-        cus = f"<p>Custo médio mensal: {nv}.</p>"
-    c += sec("custo", "Salário e custo", cus + quanto_ganha(p["grupo"]))
-    c += sec("equipe", "", bloco_equipe(p))
-    c += sec("verba", "Verba indenizatória", grafico(ev, ANO) + bloco_verba_faltante_cg(p, ev) + bloco_conf + bloco_cat + bloco_conc + bloco_camara_cg(p)
-             + bloco_notas + (bloco_sinais.bloco(p["nome"]) if p.get("ms") else "") + bloco_cx)
+        S["custo"] = f"<p>Custo médio mensal: {lp.nv('Sem folha do gabinete nem verba na base da Câmara para este nome.')}.</p>" + quanto_ganha(p["grupo"])
+    S["equipe"] = bloco_equipe(p) or f"<p>{lp.nv('A folha da Câmara não traz servidores neste gabinete.')}</p>"
+    gasto_txt = (f"<p><strong>{e(p['nome'])}</strong> gastou <strong>{brl(total)}</strong> de {e(g['cota'])} em {ANO}"
+                 f"{f', registrados em <strong>{milhar(n)}</strong> notas fiscais' if n else ''}.{var_txt}</p>")
+    S["gastos"] = (gasto_txt + nota_correcao(p) + f"<div class=\"resumo-grid\">{resumo}</div>" + grafico(ev, ANO) + bloco_verba_faltante_cg(p, ev)
+                   + bloco_conf + bloco_cat + bloco_conc + bloco_notas + bloco_cx)
     d = dpv.get(p["nome"]) or {}
-    c += sec("diarias", "Diárias", tabela_simples(["Ano", "Diárias", "Pago"], [
+    S["diarias"] = (tabela_simples(["Ano", "Diárias", "Pago"], [
         (a, str(int((d.get(a) or {}).get("quantidade", 0))) if float((d.get(a) or {}).get("quantidade", 0)).is_integer() else dec((d.get(a) or {}).get("quantidade", 0)),
-         brl((d.get(a) or {}).get("pago", 0))) for a in ("2025", "2026")]) + "<p class='aviso'>Portal novo da Câmara de Campo Grande. Destino e motivo de cada viagem ainda não estão publicados aqui.</p>")
-    c += sec("emendas", "Emendas", bloco_emendas(p) + bloco_emendas_vereadores.bloco(p["nome"])
-             + emendas_pagas_cg.metodo(e))
+         brl((d.get(a) or {}).get("pago", 0))) for a in ("2025", "2026")])
+        + (f"<p>Diárias 2025–2026: {lp.comparacao(me['diarias'], col('diarias'), VER)}.</p>" if me else "")
+        + f"<p>Destino e motivo de cada viagem: {lp.nv('O portal novo da Câmara ainda não publica destino e motivo por diária.')}.</p>"
+        "<p class='aviso'>Portal novo da Câmara de Campo Grande. Destino e motivo de cada viagem ainda não estão publicados aqui.</p>")
+    S["emendas"] = bloco_emendas(p) + bloco_emendas_vereadores.bloco(p["nome"]) + emendas_pagas_cg.metodo(e)
     if r:
         b = r["b"]
         atv = tabela_simples(["Item", "2025–2026"], [("Leis (participação)", b["leis_particip"]), ("Projetos de lei", b["projetos_particip"]),
                              ("Indicações", milhar(b["indicacoes_2025"] + b["indicacoes_2026"])), ("Moções (congratulação, pesar, demais)", sum(b["mocoes"].values())),
                              ("Pontos no ranking", f"{dec(r['pontos'])} ({pos[p['nome']]}º)"), ("R$ por ponto", f"{brl(r['rpp'])} ({pos_rpp[p['nome']]}º)")])
     else:
-        atv = f"<p>{nv}</p>"
-    c += sec("atividade", "Atividade", atv + "<p><a href='/camara-municipal/campo-grande/atividade/'>Método, leis item a item e ranking completo →</a></p>"
-             + bloco_producao(p) + bloco_votacoes(p) + bloco_diogrande.do_vereador(p["nome"]))
-    c += sec("presenca", "Presença e votos", f"<p>{nv}: a Câmara não publica presença nem voto nominal por sessão; pedido de acesso à informação pronto.</p>")
-    c += sec("condenacoes", "Condenações ligadas ao cargo", f"<p>{nv}. Entram só condenações ligadas ao cargo, de fonte oficial: improbidade administrativa "
-             "(cadastro oficial do CNJ), contas julgadas irregulares pelo TCE-MS e inelegibilidade registrada no TSE. Não entram contagem de processos, "
-             "processo em andamento, processo pessoal nem operação policial.</p>")
-    c += sec("honrarias", "Honrarias", honrarias_cg.bloco(p["nome"], e))
-    c += sec("fontes", "Fontes", f"<h3>Como citar</h3><div class=\"citar\">COFRE ABERTO MS. <i>{e(p['nome'])} ({e(cargo)}): gastos de {e(g['cota'])} em {ANO}</i>. "
-             f"Fonte dos dados: {e(FONTE_OFICIAL[p['grupo']])}. Coletados em {data_br(fonte_data)}. Disponível em: {SITE}{p['url']}</div>"
-             "<p style=\"margin-top:14px;font-size:.78rem\">Folha e portal de transparência da Câmara Municipal de Campo Grande (verba, folha, despesas, diárias, "
-             "duodécimo), atas e DIOGRANDE (atividade), TSE (eleição de 2024). Sem CPF nem matrícula — <a href=\"/metodologia.html\">veja a metodologia</a>.</p>"
-             + bloco_irmaos)
-    return c + "</article>"
+        atv = f"<p>{lp.nv('Nome fora do ranking de atividade (atas 2025–2026).')}</p>"
+    S["atividade"] = (atv + "<p><a href='/camara-municipal/campo-grande/atividade/'>Método, leis item a item e ranking completo →</a></p>"
+                      + bloco_producao(p) + bloco_votacoes(p) + bloco_diogrande.do_vereador(p["nome"])
+                      + f"<p>Mesa Diretora, comissões e licenças: {lp.nv('Dependem dos atos da Parte II do DIOGRANDE, ainda sem classificação completa.')}.</p>")
+    S["presenca"] = (f"<p>Presença e voto nominal por sessão: {lp.nv('A Câmara não publica presença nem voto nominal por sessão; pedido de acesso à informação pronto.')}.</p>")
+    S["patrimonio"] = bloco_patrimonio(p) or f"<p>{lp.nv('Sem declaração de bens deste nome na base do TSE.')}</p>"
+    sin = bloco_sinais.bloco(p["nome"]) if p.get("ms") else ""
+    if sin:
+        partes = sin.split("<div class='cartao-sinal'")  # botão Compartilhar em cada alerta, sempre como "sinal de atenção"
+        for k, im in enumerate(img_sinais, 1):
+            if k >= len(partes) or not im:
+                continue
+            q = partes[k]
+            a_ = q.find("Explicação inocente possível")
+            f_ = q.find("</p>", a_) + 4 if a_ >= 0 else -1
+            if f_ > 3:
+                bt = lp.botao_compartilhar(im, url_abs + "#sinais", f"Sinal de atenção (não é acusação) na página de {p['nome']}:",
+                                           rotulo="Compartilhar este sinal", chave=f"{p['slug']}-s{k}")
+                partes[k] = q[:f_] + f"<p style='margin:8px 0 0'>{bt}</p>" + q[f_:]
+        sin = "<div class='cartao-sinal'".join(partes)
+        sin = sin.replace("#f5c842", lp.COR_SINAL)
+        sin = sin.replace(">Sinal forte · ", ">Sinal de atenção · nível alto · ").replace(">Sinal médio · ", ">Sinal de atenção · nível médio · ")  # vermelho = sinal de atenção (forte e médio), nenhuma outra cor
+        S["sinais"] = "<p class='st-sinal' style='font-weight:600'>Sinal de atenção não é acusação: são cruzamentos automáticos; pode haver explicação legítima.</p>" + sin
+    else:
+        S["sinais"] = "<p>Nenhum sinal de atenção nas regras automáticas da auditoria do Cofre para este nome.</p>"
+    S["condenacoes"] = (f"<p>{lp.nv('A base de condenações ligadas ao cargo (CNJ, TCE-MS e TSE) ainda não foi coletada.')} Entram só condenações ligadas ao "
+                        "cargo, de fonte oficial: improbidade administrativa (cadastro oficial do CNJ), contas julgadas irregulares pelo TCE-MS e "
+                        "inelegibilidade registrada no TSE. Não entram contagem de processos, processo em andamento, processo pessoal nem operação policial.</p>")
+    S["honrarias"] = honrarias_cg.bloco(p["nome"], e)
+    secoes = [(i, t, _h2_para_h3(S.get(i, f"<p>{lp.nv('Seção ainda sem base coletada.')}</p>"))) for i, t in lp.MODELO_POLITICO if i != "fontes"]
+    secoes, avisos, curtas = lp.recolher(secoes)
+    lai = ("<details><summary><b>LAI pronta</b> — presença, votos, diárias e pago das emendas</summary><p>Com fundamento no art. 5º, XXXIII, "
+           "da Constituição e nos arts. 7º, 8º, 10 e 11 da Lei nº 12.527/2011, solicito: 1) atas e listas de presença das sessões de 2025 e 2026; "
+           "2) registros do painel de votação nominal por matéria; 3) diárias pagas por vereador em 2025 e 2026, com destino, motivo e valor; "
+           "4) composição vigente da Mesa Diretora e das comissões; 5) licenças e afastamentos de vereadores em 2025 e 2026; 6) o valor pago de "
+           "cada emenda de vereador de 2026, item a item. Formato aberto ou link direto. Prazo legal: 20 dias, prorrogável por 10.</p></details>")
+    fontes = (lp.bloco_detalhes(avisos, lai)
+              + f"<h3>Como citar</h3><div class=\"citar\">COFRE ABERTO MS. <i>{e(p['nome'])} ({e(cargo)}): gastos de {e(g['cota'])} em {ANO}</i>. "
+              f"Fonte dos dados: {e(FONTE_OFICIAL[p['grupo']])}. Coletados em {data_br(fonte_data)}. Disponível em: {url_abs}</div>"
+              "<p style=\"margin-top:14px;font-size:.78rem\">Folha e portal de transparência da Câmara Municipal de Campo Grande (verba, folha, despesas, diárias, "
+              "duodécimo), atas e DIOGRANDE (atividade), TSE (eleição de 2024 e bens). Média = média simples dos 29 vereadores; posição de cima para baixo "
+              "(1º = maior valor). Sem CPF nem matrícula — <a href=\"/metodologia.html\">veja a metodologia</a>.</p>" + bloco_irmaos)
+    secoes.append(("fontes", "Fontes, avisos e metodologia", fontes))
+    c = CSS_SECOES + lp.CSS + ("<p class=\"breadcrumb\"><a href=\"/\">Início</a> / <a href=\"/camara-municipal/campo-grande/\">Câmara de Campo Grande</a> / "
+                               + e(p["nome"]) + "</p><article class='modelo-politico'>")
+    c += perfil + fr + kp + "".join(curtas) + lp.legenda() + "<nav class='secnav'>" + "".join(f"<a href='#{i}'>{t}</a>" for i, t, _ in secoes) + "</nav>"
+    for i, t, h in secoes:
+        c += f"<section class='sec' id='{i}' data-secao='{i}'>" + ("" if i == "resumo" else f"<h2>{e(t)}</h2>") + h + (acoes if i == "resumo" else "") + "</section>"
+    return c + "</article>" + lp.JS_COMPARTILHAR
 
 
 def tabela_simples(cab, linhas):
