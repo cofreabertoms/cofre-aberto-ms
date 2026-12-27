@@ -396,6 +396,17 @@ def main():
                 x = forn26.setdefault(c, {"cnpj": c, "nome": v[0], "valor": 0.0, "candidatos": []})
                 x["valor"] += v[1]
                 x["candidatos"].append(d["urna"].title())
+    # 27/12/2026 (erro nosso): os bens item a item dos vereadores de CG vêm de coletar_bens_vereadores_cg.py; a coleta do TSE regravava o
+    # arquivo sem eles. Mantém a lista "bens" da gravação anterior quando a candidatura (chave, ano) e o patrimônio total são os mesmos.
+    try:
+        _ant = {x["chave"]: x for x in json.loads((DADOS / "eleicoes.json").read_text(encoding="utf-8")).get("atuais") or []}
+    except (OSError, ValueError):
+        _ant = {}
+    for x in atuais:
+        velhos = {(s_.get("ano"), s_.get("patrimonio")): s_.get("bens") for s_ in (_ant.get(x.get("chave")) or {}).get("patrimonio") or [] if s_.get("bens")}
+        for s_ in x.get("patrimonio") or []:
+            if not s_.get("bens") and velhos.get((s_.get("ano"), s_.get("patrimonio"))):
+                s_["bens"] = velhos[(s_.get("ano"), s_.get("patrimonio"))]
     (DADOS / "eleicoes.json").write_text(json.dumps({
         "ultimaAtualizacao": _agora_local_cg().strftime("%Y-%m-%dT%H:%M:%S"),
         "fonte": "TSE — Portal de Dados Abertos (candidaturas, bens declarados e prestação de contas)",
