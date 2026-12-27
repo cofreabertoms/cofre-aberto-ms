@@ -246,7 +246,7 @@ jobs:
     needs: [decidir]
     if: needs.decidir.outputs.coletar != 'false'
     runs-on: ubuntu-latest
-    timeout-minutes: 45   # só camada de texto; o OCR fica no workflow de releitura
+    timeout-minutes: 70   # só camada de texto; o OCR fica no workflow de releitura. 27/12/2026 (erro nosso): 45 min estourou com o portal lento (verba 30 min + contratos travados)
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -270,7 +270,7 @@ jobs:
         run: python3 scripts/coletar_verba_camara_cg.py
 
       - name: Coletar contratos da Câmara CG (Fiorilli JSON; falha mantém dado anterior)
-        run: python3 scripts/coletar_contratos_camara_cg.py || echo "⚠️ contratos Câmara CG falharam — dado anterior mantido"
+        run: timeout 8m python3 scripts/coletar_contratos_camara_cg.py || echo "⚠️ contratos Câmara CG falharam ou passaram de 8 min — dado anterior mantido"  # normal: 1 min; em 27/12/2026 travou 15 min e derrubou o job
 
       - name: Portal novo da Câmara CG — diárias, despesas e duodécimo (fonte aprovada pelo dono em 24/12/2026; falha mantém dado anterior)
         run: |
