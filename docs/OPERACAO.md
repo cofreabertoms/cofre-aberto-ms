@@ -15,12 +15,13 @@ relatados para "Já relatado".
 
 | Desde | Item | Decisão pedida |
 |---|---|---|
-| 25/12/2026 | Reescrita do histórico do Git (máscaras de 5 e 6 dígitos) | **feita em 26/12/2026** (push 13:14–13:18 UTC); falta só a resposta do suporte do GitHub à limpeza do cache |
 
 ### Já relatado
 
 | Relatado em | Item |
 |---|---|
+| 27/12/2026 | Reescrita do histórico do Git (máscaras de 5 e 6 dígitos): feita em 26/12/2026; aguardando só a resposta do suporte do GitHub à limpeza do cache (relatório semanal de 27/12/2026) |
+| 27/12/2026 | Proposta da busca automática de leis novas que mudam as emendas dos vereadores de CG (aprovada em princípio pelo dono em 26/12/2026): levada ao relatório semanal de 27/12/2026 para o "pode implementar" |
 | 27/12/2026 | Jobs que estouraram o tempo (análise de 7 dias + correção geral (a)–(d)): **aprovado pelo dono em 27/12/2026** e implementado no mesmo dia (ver "Correções operacionais"); comparação de duração e status antes × depois no relatório depois da coleta de 28/12/2026 às 00h37 |
 
 ## Correções operacionais
