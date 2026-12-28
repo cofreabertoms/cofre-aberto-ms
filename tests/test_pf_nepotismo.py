@@ -71,6 +71,22 @@ ok("não verificado" in cob2.get("tce_ms", ""), "TCE-MS sem folha fica não veri
 src_t = (ROOT / "scripts/pf_nepotismo.py").read_text(encoding="utf-8")
 ok('"pageNumber": pag' in src_t and "pag, = " not in src_t and "itens, pag = [], 0" in src_t, "paginação do TCE começa em 0")
 
+# regra de vínculo (aprovada pelo dono em 28/12/2026): só livre nomeação/indicação
+ok(N.tce_funcao_comissionada({"cargo": "Técnico de Gestão - TCGI-6", "funcaoCargoComissao": "Assessor Técnico I - TCFC - 301"}), "efetivo com função TCFC entra")
+ok(not N.tce_funcao_comissionada({"cargo": "Técnico de Gestão - TCGI-6", "funcaoCargoComissao": "Técnico de Gestão - TCGI-6"}), "função igual ao cargo de carreira não entra")
+ok(not N.tce_funcao_comissionada({"cargo": "Auditor", "funcaoCargoComissao": ""}), "efetivo sem função não entra")
+tce2 = ({"membros": [], "comissionados": [], "efetivos": [{"nome": "Efe Teste Kvarlo", "cargo": "Auditor - TCCE 400", "funcaoCargoComissao": "Chefe II - TCDS-102",
+                                                              "dataNomeacao": "2010-01-01"},
+                                                             {"nome": "Sem Funcao Teste", "cargo": "Auditor - TCCE 400", "funcaoCargoComissao": "Auditor - TCCE 400"}]}, "11/2026")
+c3, _a3, cob3 = N.bases(None, tce2)
+ok(len(c3.get("tce_ms") or []) == 1 and c3["tce_ms"][0]["desde"] is None and cob3["foraPorVinculo"].get("TCE-MS") == 1,
+   "efetivo com função entra sem data (designação não publicada); sem função fica fora")
+ok(bool(N.FORA_VINCULO.search("APOSENTADO")) and bool(N.FORA_VINCULO.search("PENSIONISTA")) and bool(N.FORA_VINCULO.search("ESTAGIARIO"))
+   and not N.FORA_VINCULO.search("COMISSIONADO"), "aposentado, pensionista e estagiário ficam fora")
+sem_data = N.par("camara_cg", "alems", [{"regra": "raro", "sobrenome": "X", "dataNomeacao": None}],
+                 [{"regra": "raro", "sobrenome": "Y", "dataNomeacao": None}], 365)
+ok(sem_data["nivel"] == "médio", "sem data o sinal não passa de nível médio")
+
 wf = yaml.safe_load(open(ROOT / ".github/workflows/pente-fino-nepotismo.yml", encoding="utf-8"))
 txt = (ROOT / ".github/workflows/pente-fino-nepotismo.yml").read_text(encoding="utf-8")
 ok("upload-artifact" not in txt and "nepotismo/$MES" in txt and "varreduras/" not in txt.split("run:")[-1], "entrega fora da pasta própria ou com artefato")

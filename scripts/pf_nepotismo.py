@@ -79,7 +79,22 @@ def nomeacoes_diarios():
 
 
 TCE_API = "https://sip-barramento.tce.ms.gov.br/barramento/api/Transparencia/GestaoPessoas/RelacaoServidor/"
-TCE_VINCULO = {"membros": 2, "comissionados": 5}  # tabela /Vinculo do portal de transparência do TCE-MS
+TCE_VINCULO = {"membros": 2, "comissionados": 5, "efetivos": 3, "cedidos": 6, "cedidosMilitares": 9}  # /Vinculo do portal do TCE-MS
+# função comissionada de verdade no TCE-MS (o campo repete o cargo de carreira quando não há função): símbolos de função
+# comissionada (TCFC), direção superior (TCDS), assessoramento (TCAS-2xx / MCAS-2xx do MP de Contas) e assistência (TCAD-3xx)
+TCE_FUNCAO = re.compile(r"TC\s*-?\s*FC|TC\s*-?\s*DS|[TM]C\s*-?\s*AS\s*-?\s*2\d\d|TC\s*-?\s*AD\s*-?\s*3\d\d", re.I)
+
+# REGRA DE VÍNCULO (aprovada pelo dono em 28/12/2026): só livre nomeação/indicação — comissionados sem vínculo efetivo e
+# efetivos/cedidos ocupando cargo em comissão ou função de confiança/gratificada (conta só a função, com a data da
+# designação quando houver). FORA: efetivos sem função, estagiários, terceirizados, cedidos sem função, aposentados e
+# pensionistas.
+FORA_VINCULO = re.compile(r"APOSENT|PENSION|ESTAGI|TERCEIRIZ|INATIV", re.I)
+CEDIDO = re.compile(r"\bCEDID", re.I)
+
+
+def tce_funcao_comissionada(x):
+    fn = (x.get("funcaoCargoComissao") or "").strip()
+    return bool(fn) and fn.upper() != (x.get("cargo") or "").strip().upper() and bool(TCE_FUNCAO.search(fn))
 
 
 def folha_tce(pausa=7, meses_atras=4):
@@ -116,10 +131,14 @@ def folha_tce(pausa=7, meses_atras=4):
 def bases(folha_estado=None, tce=None):
     """(comissionados, agentes, cobertura): {orgao: [{'nome','cargo','desde','fonte'}]}."""
     com, ag, cob = defaultdict(list), defaultdict(list), {}
+    fora = Counter()
     cm = _j(DADOS / "camara_municipal.json", {}) or {}
     for v in cm.get("vereadores") or []:
         ag["camara_cg"].append({"nome": v.get("nomeCompleto") or v.get("nome"), "cargo": "Vereador(a)"})
         for p in (v.get("gabinete") or {}).get("equipe") or []:
+            if p.get("nome") and CEDIDO.search(p.get("cargo") or ""):
+                fora["camara_cg"] += 1   # cedido (com ou sem ônus) sem função comissionada: fora da regra de vínculo
+                continue
             if p.get("nome"):
                 com["camara_cg"].append({"nome": p["nome"], "cargo": f"{p.get('cargo') or 'gabinete'} — gabinete de {v.get('nome')}",
                                          "fonte": "folha oficial da Câmara de CG, 11/2026"})
@@ -149,12 +168,16 @@ def bases(folha_estado=None, tce=None):
             ag["governo_ms"].append({"nome": p.get("nome"), "cargo": p.get("cargo"), "desde": _data(p.get("admissao"))})
     if folha_estado is not None:
         for x in folha_estado:
+            texto_v = " ".join(str(x.get(k) or "") for k in ("vinculo", "tipoVinculo", "regime", "situacao", "cargo"))
+            if FORA_VINCULO.search(texto_v):
+                fora["governo_ms"] += 1
+                continue
             if comissionado_estado(x):
                 com["governo_ms"].append({"nome": x.get("nome"), "cargo": f"{x.get('cargo') or ''} — {x.get('orgao') or ''}".strip(" —"),
                                           "desde": _data(x.get("admissao") or x.get("dataAdmissao")), "fonte": "folha do Governo de MS"})
     else:
         cob["governo_ms_comissionados"] = "não verificado: a folha do Estado só é lida no Actions (rodada sem ela)"
-    if tce and (tce[0].get("membros") or tce[0].get("comissionados")):
+    if tce and any(tce[0].values()):
         dados_tce, mes_tce = tce
         for x in dados_tce.get("membros") or []:
             if x.get("nome") and not x.get("dataExoneracao"):
@@ -164,10 +187,23 @@ def bases(folha_estado=None, tce=None):
                 fn = (x.get("funcaoCargoComissao") or "").strip()
                 com["tce_ms"].append({"nome": x["nome"], "cargo": f"{x.get('cargo') or ''}{' / ' + fn if fn else ''} — {x.get('lotacao') or ''}".strip(" —"),
                                       "desde": _data(x.get("dataNomeacao")), "fonte": f"folha do TCE-MS, {mes_tce} (portal de transparência)"})
+        for tipo in ("efetivos", "cedidos", "cedidosMilitares"):
+            for x in dados_tce.get(tipo) or []:
+                if not x.get("nome") or x.get("dataExoneracao"):
+                    continue
+                if not tce_funcao_comissionada(x):
+                    fora["tce_ms"] += 1   # efetivo/cedido sem função comissionada: fora
+                    continue
+                # conta só a função; a data de nomeação da folha é a do cargo efetivo, não a da designação → sem data
+                com["tce_ms"].append({"nome": x["nome"], "cargo": f"função {x['funcaoCargoComissao'].strip()} ({tipo[:-1]}) — {x.get('lotacao') or ''}".strip(" —"),
+                                      "desde": None, "fonte": f"folha do TCE-MS, {mes_tce} (função comissionada; data da designação não publicada)"})
         cob["tce_ms"] = (f"folha {mes_tce} do portal de transparência do TCE-MS: agentes = vínculo MEMBROS (conselheiros, "
                          "substitutos e procuradores de contas); comissionados = vínculo COMISSIONADO, sem exonerados")
     else:
         cob["tce_ms"] = "não verificado: a folha do TCE-MS não foi lida nesta execução (fonte indisponível)"
+    cob["regraVinculo"] = ("só livre nomeação/indicação (aprovada pelo dono em 28/12/2026): comissionados e efetivos/cedidos com "
+                           "função comissionada; fora efetivos sem função, estagiários, terceirizados, cedidos sem função, aposentados e pensionistas")
+    cob["foraPorVinculo"] = {ROTULO[k]: v for k, v in fora.items()}
     return com, ag, cob
 
 
@@ -248,6 +284,8 @@ def par(a, b, ab, ba, janela_dias):
     db = [_data(x["dataNomeacao"]) for x in ba if x["dataNomeacao"]]
     perto = bool(da and db and min(abs((x - y).days) for x in da for y in db) <= janela_dias)
     forca += 1 if perto else 0
+    if not perto:
+        forca = min(forca, 2)  # 28/12/2026 (dono): sem nomeações datadas e próximas, o sinal não passa de nível médio
     nivel = "alto" if forca >= 3 else "médio" if forca == 2 else "baixo"
     sob = sorted({x.get("sobrenome") or "" for x in ab + ba})  # 28/12/2026 (dono): sinal conta por sobrenome distinto, não por ligação
     return {"orgaoA": ROTULO[a], "orgaoB": ROTULO[b], "nivel": nivel, "forca": forca, "datasProximas": perto,
@@ -284,7 +322,7 @@ def main(argv):
     if "--sem-tce" not in argv:
         try:
             tce = folha_tce()
-            print(f"folha do TCE-MS {tce[1]}: {len(tce[0].get('membros') or [])} membros, {len(tce[0].get('comissionados') or [])} comissionados")
+            print(f"folha do TCE-MS {tce[1]}: " + ", ".join(f"{len(v)} {k}" for k, v in tce[0].items()))
         except Exception as e:  # noqa: BLE001
             print(f"⚠️ folha do TCE-MS indisponível ({type(e).__name__}) — TCE-MS fica não verificado")
     com, ag, cob = bases(folha, tce)
