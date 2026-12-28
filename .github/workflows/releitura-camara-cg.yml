@@ -61,6 +61,8 @@ jobs:
           python3 scripts/gerar_paginas_parlamentares.py || echo "⚠️ gerar_paginas_parlamentares.py falhou — páginas anteriores mantidas"
           python3 scripts/gerar_paginas_notas_camara_cg.py || echo "⚠️ páginas das notas falharam — anteriores mantidas"
           python3 scripts/mapa_site.py
+          # 28/12/2026 (erro nosso): as páginas refeitas aqui perdiam o link do gabinete e o schema — mesmo passo da coleta diária
+          python3 scripts/gerar_seo_gabinete_servidor_cg.py && python3 scripts/aplicar_seo_schema.py
           python3 scripts/mascarar_cpf.py --paginas && python3 tests/test_cpf.py   # LGPD: sem CPF, ou nada é gravado
           python3 scripts/gerar_sitemap.py   # sitemap: passo final único (antes, só as páginas de parlamentares ficavam nele)
 

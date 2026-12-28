@@ -299,7 +299,7 @@ def main():
     ld = {"@context": "https://schema.org", "@type": "FAQPage", "url": "https://cofreabertoms.com.br" + URL, "dateModified": status[:10],
           "mainEntity": [{"@type": "Question", "name": "Quanto ganha um vereador de Campo Grande?", "acceptedAnswer": {"@type": "Answer", "text": resposta}}]}
     html = pagina(URL, titulo, desc, "Câmara Municipal de Campo Grande", c, ld, migalha="<a href='/camara-municipal/'>Câmaras municipais</a>",
-                  com_cartao=False).replace("{RELACIONADAS}", "")
+                  com_cartao=False, voltar_para="/camara-municipal/").replace("{RELACIONADAS}", "")  # ← Voltar (pedido do dono, 28/12/2026)
     mudou = escreve_se_mudou(ROOT / URL.strip("/") / "index.html", html)
     redirecionamentos.main()
     print(f"✅ hub da Câmara de CG: {URL} ({'alterado' if mudou else 'sem mudança'}) · 29 vereadores · {tot_srv} servidores nos gabinetes")

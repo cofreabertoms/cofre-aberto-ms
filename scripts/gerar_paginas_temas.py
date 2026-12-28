@@ -96,7 +96,7 @@ def links_relacionados(atual):
     return "<h2>Veja também</h2><div class='relacionadas'>" + "".join(f"<div><a href='{u}'>{e(t)}</a></div>" for u, t in itens) + "</div>"
 
 
-def pagina(url, titulo, descricao, h1, corpo, jsonld=None, migalha=None, com_cartao=True):
+def pagina(url, titulo, descricao, h1, corpo, jsonld=None, migalha=None, com_cartao=True, voltar_para=None):
     ld = jsonld or {"@context": "https://schema.org", "@type": "WebPage", "name": h1, "url": SITE + url,
                     "dateModified": HOJE.isoformat(), "inLanguage": "pt-BR"}
     trilha = f"<a href='/'>Início</a> / {migalha + ' / ' if migalha else ''}{e(h1)}"
@@ -116,7 +116,7 @@ def pagina(url, titulo, descricao, h1, corpo, jsonld=None, migalha=None, com_car
     img = None if not com_cartao else cartao("tema-" + (url.strip("/").replace("/", "-") or "inicio"), h1,
                  "Pergunta respondida com dados oficiais" if url.startswith("/perguntas/") and url != "/perguntas/" else "Mato Grosso do Sul",
                  num, rot)
-    html = cabecalho(titulo, descricao, url, img, ld, tipo="article").replace("</style>", CSS_TEMA + "</style>", 1)
+    html = cabecalho(titulo, descricao, url, img, ld, tipo="article", voltar_para=voltar_para).replace("</style>", CSS_TEMA + "</style>", 1)
     html += f"""<p class="breadcrumb">{trilha}</p>
 <article><h1>{e(h1)}</h1>
 <p class="cargo" style="margin-bottom:6px">Atualizado em {data_br(HOJE.isoformat())} com dados de fontes oficiais.</p>
