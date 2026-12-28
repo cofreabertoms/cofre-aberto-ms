@@ -1,5 +1,5 @@
 {
- "geradoEm": "2026-12-27T14:10:34",
+ "geradoEm": "2026-12-27T19:45:04",
  "fontes": {
   "camara": {
    "fonte": "Portal da Transparência da Câmara Municipal de Campo Grande (SCPI Fiorilli)",
@@ -12,7 +12,7 @@
   "deputados-estaduais": {
    "fonte": "Portal da Transparência da ALEMS — CEAP",
    "url": "https://transparencia2.al.ms.gov.br/ceap",
-   "coleta": "2026-12-27T12:04:35",
+   "coleta": "2026-12-27T18:47:05",
    "dadoMaisRecente": "nota fiscal de 17/12/2026",
    "nivel": "ok",
    "mensagem": null
@@ -28,7 +28,7 @@
   "senadores": {
    "fonte": "Senado Federal — dados abertos da CEAPS",
    "url": "https://adm.senado.gov.br/adm-dadosabertos/swagger-ui/index.html",
-   "coleta": "2026-12-27T12:04:35",
+   "coleta": "2026-12-27T18:47:05",
    "dadoMaisRecente": "nota fiscal de 14/12/2026",
    "nivel": "ok",
    "mensagem": null
@@ -36,7 +36,7 @@
   "prefeitura": {
    "fonte": "SIG-Transparência da Prefeitura de Campo Grande",
    "url": "https://sig-transparencia.campogrande.ms.gov.br/despesas/consulta",
-   "coleta": "2026-12-27T12:04:35",
+   "coleta": "2026-12-27T18:47:05",
    "dadoMaisRecente": "empenho de 23/12/2026",
    "nivel": "ok",
    "mensagem": null
@@ -44,7 +44,7 @@
   "contratos-cg": {
    "fonte": "SIG-Transparência da Prefeitura de Campo Grande — Contratos e Licitações",
    "url": "https://sig-transparencia.campogrande.ms.gov.br/contratos/consulta",
-   "coleta": "2026-12-27T12:04:41",
+   "coleta": "2026-12-27T18:47:09",
    "dadoMaisRecente": "contrato de 16/12/2026, licitação de 28/12/2026",
    "nivel": "ok",
    "mensagem": null
@@ -52,7 +52,7 @@
   "governo-ms": {
    "fonte": "Portal da Transparência do Estado de Mato Grosso do Sul",
    "url": "https://www.transparencia.ms.gov.br/",
-   "coleta": "2026-12-27T12:04:45",
+   "coleta": "2026-12-27T18:47:00",
    "dadoMaisRecente": "despesas até 27/12/2026, folha de 11/2026, 69.712 trechos de diárias",
    "nivel": "ok",
    "mensagem": null
@@ -60,7 +60,7 @@
   "emendas": {
    "fonte": "Portal da Transparência do Governo Federal (CGU) — emendas por favorecido",
    "url": "https://portaldatransparencia.gov.br/download-de-dados/emendas-parlamentares",
-   "coleta": "2026-12-27T12:04:39",
+   "coleta": "2026-12-27T18:47:03",
    "dadoMaisRecente": "pagamentos até 12/2026",
    "nivel": "ok",
    "mensagem": null
@@ -68,15 +68,15 @@
   "supersalarios": {
    "fonte": "DadosJusBr / Transparência Brasil (Judiciário) e Portal da Transparência de MS (folha do Estado)",
    "url": "https://dadosjusbr.org/",
-   "coleta": "2026-12-27T12:07:08",
+   "coleta": "2026-12-27T18:51:34",
    "dadoMaisRecente": "contracheques de 09/2026, 11/2026, 12/2026",
-   "nivel": "ok",
-   "mensagem": null
+   "nivel": "atencao",
+   "mensagem": "TCE-MS: HTTPSConnectionPool(host='sip-barramento.tce.ms.gov.br', port=443): Max retries exceeded with url: /barramento/api/Transparencia/GestaoPessoas/Remuneracao?ano=2026&mes=12&pageNumber=0&pageSize=200 (Caused by ConnectTimeoutError(<HTTPSConnection(host='sip-barramento.tce.ms.gov.br', port=443) at 0x7fa64ddc8310>, 'Connection to sip-barramento.tce.ms.gov.br timed out. (connect timeout=120)'))"
   },
   "auditoria": {
    "fonte": "Cruzamento das bases do site com a Receita Federal (BrasilAPI / Minha Receita), o TSE e a folha do Estado",
    "url": "https://brasilapi.com.br/docs#tag/CNPJ",
-   "coleta": "2026-12-27T14:10:30",
+   "coleta": "2026-12-27T19:37:51",
    "dadoMaisRecente": "8468 empresas checadas na Receita",
    "nivel": "ok",
    "mensagem": null
@@ -92,7 +92,7 @@
   "stf": {
    "fonte": "DadosJusBr (contracheques publicados pelo STF) e Tesouro Nacional — SICONFI (Relatório de Gestão Fiscal)",
    "url": "https://dadosjusbr.org/",
-   "coleta": "2026-12-27T12:05:12",
+   "coleta": "2026-12-27T18:47:22",
    "dadoMaisRecente": "contracheques até 08/2026",
    "nivel": "ok",
    "mensagem": null
@@ -108,7 +108,7 @@
   "arrecadacao": {
    "fonte": "Tesouro Nacional — Siconfi, RREO Anexo 3 (arrecadação do Governo de MS e da Prefeitura de CG)",
    "url": "https://siconfi.tesouro.gov.br/",
-   "coleta": "2026-12-27T12:10:52",
+   "coleta": "2026-12-27T18:53:38",
    "dadoMaisRecente": "mês 10/2026",
    "nivel": "ok",
    "mensagem": "O Estado e a Prefeitura publicam esse relatório a cada dois meses, até 30 dias após o fim do bimestre."
@@ -116,7 +116,7 @@
   "obras": {
    "fonte": "Portal da Transparência do Estado de MS — contratos de obras",
    "url": "https://www.transparencia.ms.gov.br/",
-   "coleta": "2026-12-27T08:08:44",
+   "coleta": "2026-12-27T18:54:01",
    "dadoMaisRecente": "242 obras em andamento",
    "nivel": "ok",
    "mensagem": null
@@ -124,7 +124,7 @@
   "publicidade": {
    "fonte": "Portal da Transparência do Estado de MS e SIG-Transparência da Prefeitura de CG",
    "url": "https://www.transparencia.ms.gov.br/",
-   "coleta": "2026-12-27T12:58:10",
+   "coleta": "2026-12-27T19:37:46",
    "dadoMaisRecente": "pagamento da Prefeitura de 23/12/2026",
    "nivel": "ok",
    "mensagem": null
@@ -132,7 +132,7 @@
   "entidades": {
    "fonte": "Portal da Transparência do Estado de MS, SIG-Transparência da Prefeitura de CG, emendas (CGU) e cadastro de CNPJ da Receita",
    "url": "https://www.transparencia.ms.gov.br/",
-   "coleta": "2026-12-27T12:58:10",
+   "coleta": "2026-12-27T19:37:46",
    "dadoMaisRecente": "989 entidades",
    "nivel": "ok",
    "mensagem": null
@@ -140,7 +140,7 @@
   "shows": {
    "fonte": "Portal Nacional de Contratações Públicas (PNCP) — contratações de artistas em MS",
    "url": "https://pncp.gov.br/",
-   "coleta": "2026-12-27T12:16:13",
+   "coleta": "2026-12-27T18:58:56",
    "dadoMaisRecente": "publicação de 23/12/2026",
    "nivel": "ok",
    "mensagem": null
@@ -148,7 +148,7 @@
   "precos": {
    "fonte": "Portal Nacional de Contratações Públicas (PNCP) — itens e preços homologados das compras de órgãos de MS",
    "url": "https://pncp.gov.br/",
-   "coleta": "2026-12-27T12:29:00",
+   "coleta": "2026-12-27T19:14:14",
    "dadoMaisRecente": "3229 preços comparados",
    "nivel": "ok",
    "mensagem": null
@@ -156,7 +156,7 @@
   "alugueis": {
    "fonte": "PNCP (aluguel de imóvel sem licitação em MS) e SIG-Transparência da Prefeitura de CG (locação de imóveis)",
    "url": "https://pncp.gov.br/",
-   "coleta": "2026-12-27T12:49:30",
+   "coleta": "2026-12-27T19:34:11",
    "dadoMaisRecente": "225 contratos e 84 locadores da Prefeitura",
    "nivel": "ok",
    "mensagem": null
@@ -164,7 +164,7 @@
   "producao": {
    "fonte": "Câmara dos Deputados e Senado Federal — dados abertos das proposições (autoria e situação)",
    "url": "https://dadosabertos.camara.leg.br/",
-   "coleta": "2026-12-27T12:10:45",
+   "coleta": "2026-12-27T18:53:37",
    "dadoMaisRecente": "574 projetos de 11 parlamentares",
    "nivel": "ok",
    "mensagem": null
@@ -188,7 +188,7 @@
   "diogrande": {
    "fonte": "Diário Oficial de Campo Grande — DIOGRANDE (atos de fiscalização)",
    "url": "https://cofreabertoms.com.br/diario-oficial-campo-grande/",
-   "coleta": "2026-12-27T12:04:54",
+   "coleta": "2026-12-27T18:47:25",
    "dadoMaisRecente": "236 atos de 16 edições coletadas",
    "nivel": "ok",
    "mensagem": null
@@ -196,7 +196,7 @@
   "assomasul": {
    "fonte": "Diário Oficial da ASSOMASUL — municípios de MS (atos de fiscalização)",
    "url": "https://cofreabertoms.com.br/diario-oficial-assomasul/",
-   "coleta": "2026-12-27T12:04:55",
+   "coleta": "2026-12-27T18:47:27",
    "dadoMaisRecente": "1528 atos de 16 edições coletadas",
    "nivel": "ok",
    "mensagem": null
@@ -204,7 +204,7 @@
   "doems": {
    "fonte": "Diário Oficial do Estado de MS — DOEMS (atos de fiscalização)",
    "url": "https://cofreabertoms.com.br/diario-oficial-estado-ms/",
-   "coleta": "2026-12-27T12:05:01",
+   "coleta": "2026-12-27T18:47:34",
    "dadoMaisRecente": "554 atos de 15 edições coletadas",
    "nivel": "ok",
    "mensagem": null
@@ -212,7 +212,7 @@
   "votacoes": {
    "fonte": "Câmara dos Deputados e Senado Federal — dados abertos das votações nominais do plenário",
    "url": "https://dadosabertos.camara.leg.br/",
-   "coleta": "2026-12-27T12:07:57",
+   "coleta": "2026-12-27T18:50:01",
    "dadoMaisRecente": "votação de 21/12/2026",
    "nivel": "ok",
    "mensagem": null
@@ -220,7 +220,7 @@
   "camaras-ms": {
    "fonte": "Portais de transparência das câmaras (Fiorilli SCPI / SAPL)",
    "url": null,
-   "coleta": "2026-12-27T12:04:35",
+   "coleta": "2026-12-27T18:47:05",
    "dadoMaisRecente": "77 de 78 câmaras atualizadas",
    "nivel": "atencao",
    "mensagem": "sem resposta do portal: Bela Vista (14/12/2026)"
@@ -228,7 +228,7 @@
   "prefeituras-ms": {
    "fonte": "Portais de transparência das prefeituras (Fiorilli SCPI)",
    "url": null,
-   "coleta": "2026-12-27T12:04:35",
+   "coleta": "2026-12-27T18:47:05",
    "dadoMaisRecente": "77 de 77 prefeituras atualizadas",
    "nivel": "ok",
    "mensagem": null
@@ -236,7 +236,7 @@
   "camada-basica": {
    "fonte": "TSE, Tesouro Nacional (SICONFI) e PNCP",
    "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt",
-   "coleta": "2026-12-27T12:04:49",
+   "coleta": "2026-12-27T18:47:16",
    "dadoMaisRecente": "SICONFI até 11/2026",
    "nivel": "ok",
    "mensagem": null
@@ -244,7 +244,7 @@
   "judiciario": {
    "fonte": "Anexo VIII (Res. CNJ 102/2009) — portais do TRT24 e TRE-MS; TJMS via DadosJusBr",
    "url": "https://dadosjusbr.org/",
-   "coleta": "2026-12-27T12:04:34",
+   "coleta": "2026-12-27T18:47:03",
    "dadoMaisRecente": "folha de TRT24 10/2026, TRE-MS 11/2026, TJMS 09/2026",
    "nivel": "ok",
    "mensagem": null
@@ -252,7 +252,7 @@
   "senado-brasil": {
    "fonte": "Senado Federal — dados abertos",
    "url": "https://adm.senado.gov.br/adm-dadosabertos/swagger-ui/index.html",
-   "coleta": "2026-12-27T12:04:35",
+   "coleta": "2026-12-27T18:47:05",
    "dadoMaisRecente": "81 senadores",
    "nivel": "ok",
    "mensagem": null
@@ -260,7 +260,7 @@
   "conexoes": {
    "fonte": "Cruzamento das notas fiscais de todas as fontes acima",
    "url": null,
-   "coleta": "2026-12-27T14:10:23",
+   "coleta": "2026-12-27T19:45:00",
    "dadoMaisRecente": "gerado a cada coleta",
    "nivel": "ok",
    "mensagem": null
@@ -268,7 +268,7 @@
   "evolucao": {
    "fonte": "Notas fiscais das fontes acima + histórico do ano anterior",
    "url": null,
-   "coleta": "2026-12-27T14:10:23",
+   "coleta": "2026-12-27T19:45:00",
    "dadoMaisRecente": "gerado a cada coleta",
    "nivel": "ok",
    "mensagem": null
