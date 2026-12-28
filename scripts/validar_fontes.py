@@ -322,8 +322,7 @@ def v_publicidade():
         v = None
         if x is not None:
             try:
-                v = round(float(str(x.get("total_empenhado") or 0).replace("R$", "").replace(".", "").replace(",", ".").strip()
-                                if not isinstance(x.get("total_empenhado"), (int, float)) else x["total_empenhado"]), 2)
+                v = round(_valor_sig(x.get("total_empenhado")), 2)
             except ValueError:
                 v = None
         itens.append((f"Prefeitura {k} · empenhado", p_.get("empenhado") or 0, v))
@@ -1978,6 +1977,17 @@ def v_stf():
 
 
 SIG_CATEGORIA_PUBLICIDADE = "33903988"  # valor do campo "categoria" no formulário do SIG (conferido em 28/12/2026)
+
+
+def _valor_sig(v):
+    """Valor do SIG-Transparência: número, "3799664.31" (ponto decimal, como vem no download=json) ou "3.799.664,31".
+    28/12/2026 (erro nosso): o ponto decimal era apagado como se fosse milhar e o valor da fonte saía 100 vezes maior."""
+    if isinstance(v, (int, float)):
+        return float(v)
+    s = str(v or 0).replace("R$", "").replace(" ", "").strip()
+    if "," in s:
+        s = s.replace(".", "").replace(",", ".")
+    return float(s or 0)
 
 
 def _sig_exportacao_despesas(ano, categoria=""):
