@@ -40,6 +40,8 @@ ok(len(pares) == 1 and {pares[0]["orgaoA"], pares[0]["orgaoB"]} == {N.ROTULO["ca
    f"par recíproco não achado: {pares}")
 ok(pares and pares[0]["nivel"] == "médio" and "sinal de atenção · nível médio" in pares[0]["textoPublicoProposto"]
    and "parente" not in pares[0]["textoPublicoProposto"].lower(), "nível ou texto público errado")
+ok(pares and pares[0]["sinais"] == 2 and pares[0]["sobrenomesPorSentido"] == {"AparaB": 1, "BparaA": 1},
+   f"sinais por sobrenome distinto: {pares and pares[0].get('sinais')}")
 ok(homon.get(("camara_cg", "alems")) == 1, "homônimo (2 agentes com o sobrenome) não ficou como não verificado")
 ok(not any("Silva" in x["comissionado"] for v in lig.values() for x in v), "sobrenome comum gerou ligação")
 pares2, simples2, _, _ = N.cruzar({"camara_cg": com["camara_cg"][:1]}, {"prefeitura_cg": ag["prefeitura_cg"]})

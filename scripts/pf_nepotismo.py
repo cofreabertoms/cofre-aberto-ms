@@ -189,7 +189,10 @@ def par(a, b, ab, ba, janela_dias):
     perto = bool(da and db and min(abs((x - y).days) for x in da for y in db) <= janela_dias)
     forca += 1 if perto else 0
     nivel = "alto" if forca >= 3 else "médio" if forca == 2 else "baixo"
+    sob = sorted({x.get("sobrenome") or "" for x in ab + ba})  # 28/12/2026 (dono): sinal conta por sobrenome distinto, não por ligação
     return {"orgaoA": ROTULO[a], "orgaoB": ROTULO[b], "nivel": nivel, "forca": forca, "datasProximas": perto,
+            "sinais": len(sob), "sobrenomesDistintos": sob,
+            "sobrenomesPorSentido": {"AparaB": len({x.get("sobrenome") for x in ab}), "BparaA": len({x.get("sobrenome") for x in ba})},
             "periodo": "ativos nas folhas de out–nov/2026" + ("; nomeações com menos de 12 meses entre si" if perto else ""),
             "textoPublicoProposto": f"sinal de atenção · nível {nivel}: nomeações recíprocas entre {ROTULO[a]} e {ROTULO[b]} com sobrenome raro em comum",
             "ligacoesAparaB": ab, "ligacoesBparaA": ba}
@@ -200,7 +203,9 @@ def resumo(com, ag, pares, simples, homonimos, cob):
             "sinal só com reciprocidade entre dois órgãos", "comissionados": {ROTULO[k]: len(v) for k, v in com.items()},
             "agentes": {ROTULO[k]: len(v) for k, v in ag.items()}, "paresReciprocos": len(pares),
             "porNivel": dict(Counter(p["nivel"] for p in pares)),
-            "porPar": {f"{p['orgaoA']} × {p['orgaoB']}": {"nivel": p["nivel"], "ligacoes": len(p["ligacoesAparaB"]) + len(p["ligacoesBparaA"])} for p in pares},
+            "porPar": {f"{p['orgaoA']} × {p['orgaoB']}": {"nivel": p["nivel"], "sinaisPorSobrenomeDistinto": p["sinais"],
+                                                          "sobrenomesPorSentido": p["sobrenomesPorSentido"],
+                                                          "ligacoes": len(p["ligacoesAparaB"]) + len(p["ligacoesBparaA"])} for p in pares},
             "casosSimples": {f"{s['sentido']}": s["ligacoes"] for s in simples},
             "naoVerificadoHomonimo": {f"{ROTULO[a]} ← {ROTULO[b]}": n for (a, b), n in homonimos.items()},
             "cobertura": cob, "publicacao": "nada publicado; só fila privada; nenhum texto afirma parentesco"}

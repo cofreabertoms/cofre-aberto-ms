@@ -10,6 +10,7 @@ on:
     paths:
       - .github/workflows/diagnostico-condenacoes.yml
       - scripts/diagnostico_condenacoes.py
+      - scripts/diagnostico_tce.py
   workflow_dispatch:
 
 permissions:
@@ -27,3 +28,5 @@ jobs:
       - run: pip install -q requests
       - name: Diagnóstico (só leitura)
         run: python3 -u scripts/diagnostico_condenacoes.py
+      - name: Diagnóstico do TCE-MS para o nepotismo cruzado (só leitura; captcha = para)
+        run: python3 -u scripts/diagnostico_tce.py
