@@ -429,6 +429,76 @@ def _ultima_tentativa_emendas(dias=30):
     return ult
 
 
+AGUARDA_DIAS, AGUARDA_TETO_DIAS = 30, 60
+
+
+def _primeira_vista_emendas(item, historico=None):
+    """Data (AAAA-MM-DD) do 1º registro do pagamento nas conferências de Emendas (dados/icp_verificacoes.jsonl), ou None."""
+    if historico is None:
+        historico = []
+        try:
+            for ln in open(DADOS / "icp_verificacoes.jsonl", encoding="utf-8"):
+                if '"emendas"' in ln and item in ln:
+                    historico.append(json.loads(ln))
+        except OSError:
+            pass
+    datas = [str(h.get("em"))[:10] for h in historico if h.get("base") == "emendas" and item in json.dumps(
+        [h.get("comparados"), h.get("divergentes"), h.get("aguardandoFonte")], ensure_ascii=False)]
+    return min(datas) if datas else None
+
+
+def aguardando_fonte_emendas(divergentes, hoje=None, historico=None):
+    """Regra aprovada pelo dono em 28/12/2026 (seção 3.0): pagamento que está no site (arquivo de download da CGU) e ainda
+    AUSENTE na fonte de conferência (API da CGU sem documento: valor 0) fica "não verificado — aguardando a fonte" por 30 dias
+    contados do 1º dia em que apareceu na nossa coleta (1º registro nas conferências), com teto de 60 dias após o fim do mês
+    do pagamento; depois disso volta a ser divergência. Não conta como conferido nem como divergência e fica visível no ICP.
+    Valor diferente (não ausente) continua divergência. Devolve (divergentes que continuam, aguardando a fonte)."""
+    from datetime import date as _d, timedelta as _td
+    hoje = hoje or _hoje_cg()
+    restam, aguardando = [], []
+    for d in divergentes or []:
+        item = str(d.get("item") or "")
+        m = re.search(r"\|(\d{2})/(\d{4})$", item)
+        if not m or float(d.get("fonte") or 0) != 0 or float(d.get("site") or 0) <= 0:
+            restam.append(d)
+            continue
+        mes, ano = int(m.group(1)), int(m.group(2))
+        fim_mes = (_d(ano + (mes == 12), mes % 12 + 1, 1) - _td(days=1))
+        vista = _primeira_vista_emendas(item, historico) or hoje.isoformat()
+        prazo = min(_d.fromisoformat(vista) + _td(days=AGUARDA_DIAS), fim_mes + _td(days=AGUARDA_TETO_DIAS))
+        if hoje <= prazo:
+            br = lambda x: x.strftime("%d/%m/%Y")
+            aguardando.append({**d, "vistoEm": vista, "prazo": prazo.isoformat(),
+                               "texto": f"pagamento de {m.group(1)}/{ano} no arquivo de download da CGU ainda ausente na API; "
+                                        f"visto pela 1ª vez em {br(_d.fromisoformat(vista))}; não verificado até {br(prazo)} "
+                                        "(depois vira divergência)"})
+        else:
+            restam.append(d)
+    return restam, aguardando
+
+
+def aplicar_aguardando_emendas(res, hoje=None, historico=None):
+    """Aplica a regra de 28/12/2026 num resultado de conferência de Emendas (cópia; não altera o histórico gravado)."""
+    if not res or not res.get("divergentes"):
+        return res
+    restam, ag = aguardando_fonte_emendas(res.get("divergentes"), hoje, historico)
+    if not ag:
+        return res
+    res = dict(res)
+    ids = {a["item"] for a in ag}
+    res["aguardandoFonte"] = list(res.get("aguardandoFonte") or []) + ag
+    res["divergentes"] = restam
+    res["comparados"] = [c for c in res.get("comparados") or [] if c.get("item") not in ids]
+    if res.get("idsConferidos"):
+        res["idsConferidos"] = [i for i in res["idsConferidos"] if i not in ids]
+    if isinstance(res.get("hashes"), dict):
+        res["hashes"] = {k: v for k, v in res["hashes"].items() if k not in ids}
+    res["conferidos"] = max(0, int(res.get("conferidos") or 0) - len(ids))
+    if res.get("resultado") == "diverge" and not restam:
+        res["resultado"] = "confere"
+    return res
+
+
 def problemas_na_fonte_emendas(divergentes, notas=None):
     """Regra aprovada pelo dono em 27/12/2026 (extensão da regra de 13/12/2026, seção 3.0): divergência entre duas
     publicações da própria CGU (arquivo de download × API de documentos de pagamento) é PROBLEMA NA FONTE quando o caso
@@ -573,6 +643,12 @@ def v_emendas(n_emendas=30):
         res["resultado"] = "diverge" if restam else "confere"
         res["nota"] = (res.get("nota") or "") + (f" {len(problemas)} pagamento(s) com problema na fonte (download × API da CGU, com nota e "
                                                   "pedido à CGU protocolado): visíveis, não contam como conferidos.")
+    # 28/12/2026 (aprovado pelo dono em 28/12/2026): pagamento ausente na API = aguardando a fonte (30 dias, teto 60 após o mês)
+    res.update(aplicar_aguardando_emendas(res))
+    if res.get("aguardandoFonte"):
+        res["registrosConferidosUmAUm"] = len(res.get("hashes") or {})
+        res["nota"] = (res.get("nota") or "") + (f" {len(res['aguardandoFonte'])} pagamento(s) ainda ausente(s) na API da CGU: "
+                                                  "não verificado, aguardando a fonte (vira divergência depois do prazo).")
     for d in dobro:
         if d["item"] not in conhecidas:
             print(f"  ⚠️ emendas: {d['item']}: download R$ {d['download']:.2f} = 2× o documento na API (R$ {d['api']:.2f}) — avisar o dono (pedido à CGU)")

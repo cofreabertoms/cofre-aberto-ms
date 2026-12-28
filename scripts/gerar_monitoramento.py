@@ -280,6 +280,9 @@ def conferencias_validas(val, invalidas):
 def main():
     st = (J("status_fontes.json").get("fontes") or {})
     val = conferencias_validas(J("validacao_fontes.json").get("fontes") or {}, execucoes_invalidas())
+    if val.get("emendas"):  # 28/12/2026 (aprovado pelo dono): pagamento ausente na API = aguardando a fonte, não divergência
+        import validar_fontes as _vf
+        val["emendas"] = _vf.aplicar_aguardando_emendas(val["emendas"])
     rev = J("camara_cg_revisao.json")
     tentativa = datetime.fromisoformat(TENTATIVA[:19])
     out = {}

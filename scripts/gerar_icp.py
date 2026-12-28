@@ -403,6 +403,12 @@ def main():
     ver_auto = (gm.J("validacao_fontes.json").get("fontes") or {})
     invalidas = execucoes_invalidas()
     hist_ver = [h for h in jsonl("icp_verificacoes.jsonl") if str(h.get("coletaRunId")) not in invalidas]
+    # 28/12/2026 (aprovado pelo dono em 28/12/2026): Emendas — pagamento ausente na API = "aguardando a fonte" por 30 dias
+    # (teto 60 após o mês), aplicado na leitura; o histórico gravado não muda (.jsonl só recebe acréscimo)
+    _hist_em = [h for h in hist_ver if h.get("base") == "emendas"]
+    hist_ver = [vf.aplicar_aguardando_emendas(h, historico=_hist_em) if h.get("base") == "emendas" else h for h in hist_ver]
+    if ver_auto.get("emendas"):
+        ver_auto["emendas"] = vf.aplicar_aguardando_emendas(ver_auto["emendas"], historico=_hist_em)
     hist_ver_global[:] = hist_ver
     ver = {}
     for h in hist_ver:  # a conferência mais recente de cada base (automática ou manual)

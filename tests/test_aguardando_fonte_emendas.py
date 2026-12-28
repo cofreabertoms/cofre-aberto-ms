@@ -1,0 +1,45 @@
+#!/usr/bin/env python3
+"""Emendas — pagamento ausente na fonte de conferência = "não verificado — aguardando a fonte" (aprovado pelo dono em 28/12/2026).
+
+30 dias contados do 1º registro do pagamento nas conferências, com teto de 60 dias após o fim do mês do pagamento; depois,
+divergência. Não conta como conferido nem como divergência e fica visível no ICP. Valor diferente (não ausente) é divergência."""
+import json
+import sys
+from datetime import date
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(RAIZ / "scripts"))
+import validar_fontes as vf  # noqa: E402
+
+erros = []
+ok = lambda c, m: c or erros.append(m)
+hist = [{"base": "emendas", "em": "2026-12-17T09:44:29", "divergentes": [{"item": "E1|123|12/2026"}]}]
+aus = {"item": "E1|123|12/2026", "site": 100.0, "fonte": 0.0, "diferenca": 100.0}
+dif = {"item": "E2|456|12/2026", "site": 100.0, "fonte": 90.0, "diferenca": 10.0}
+r, a = vf.aguardando_fonte_emendas([aus, dif], date(2026, 12, 28), hist)
+ok(len(a) == 1 and a[0]["item"] == "E1|123|12/2026" and a[0]["prazo"] == "2027-01-16", "ausente na API dentro de 30 dias = aguardando")
+ok(r == [dif], "valor diferente continua divergência")
+r, a = vf.aguardando_fonte_emendas([aus], date(2027, 1, 17), hist)
+ok(not a and r == [aus], "depois de 30 dias da 1ª vista vira divergência")
+# teto: 60 dias após o fim do mês do pagamento, mesmo que a 1ª vista seja tardia
+hist2 = [{"base": "emendas", "em": "2027-02-20T08:00:00", "divergentes": [{"item": "E3|9|12/2026"}]}]
+a3 = {"item": "E3|9|12/2026", "site": 5.0, "fonte": 0.0}
+r, a = vf.aguardando_fonte_emendas([a3], date(2027, 3, 1), hist2)
+ok(a and a[0]["prazo"] == "2027-03-01", "teto de 60 dias após o fim do mês")
+r, a = vf.aguardando_fonte_emendas([a3], date(2027, 3, 2), hist2)
+ok(not a, "passou o teto: divergência")
+res = vf.aplicar_aguardando_emendas({"resultado": "diverge", "divergentes": [aus], "comparados": [aus, {"item": "ok", "diferenca": 0}],
+                                     "conferidos": 2, "idsConferidos": ["E1|123|12/2026", "ok"]}, date(2026, 12, 28), hist)
+ok(res["resultado"] == "confere" and res["conferidos"] == 1 and "E1|123|12/2026" not in res["idsConferidos"]
+   and len(res["aguardandoFonte"]) == 1, "não conta como conferido nem como divergência")
+# no ICP publicado: Iguatemi visível como aguardando a fonte enquanto valer o prazo
+icp = json.loads((RAIZ / "dados" / "icp.json").read_text(encoding="utf-8"))["bases"]["emendas"]
+if vf._hoje_cg() <= date(2027, 1, 16):
+    ok(any("aguardando a fonte" in p and "202650410003" in p for p in icp.get("pendencias") or []), "Iguatemi visível como aguardando a fonte no ICP")
+doc = (RAIZ / "ICP_DOCUMENTACAO.md").read_text(encoding="utf-8")
+ok("aguardando a fonte" in doc and "28/12/2026" in doc, "regra registrada na seção 3.0")
+if erros:
+    print("❌ aguardando a fonte (Emendas):", *erros, sep="\n  - ")
+    sys.exit(1)
+print("✅ aguardando a fonte (Emendas): 8 checagens OK")
