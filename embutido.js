@@ -160,6 +160,22 @@ function menuSite() {
       topoHtml + grupos + "</div></details>";
     document.body.insertBefore(m, document.body.firstChild);
     window.matchMedia("(min-width:1180px)").addEventListener("change", function (e) { m.querySelector("details").open = e.matches; });
+    // 28/12/2026 (pedido do dono): item que aponta para esta página COM âncora (ex.: "Atividade vereadores CG" →
+    // /camara-municipal/campo-grande/#vereadores) fica ativo quando o endereço tem essa âncora — inclusive ao clicar
+    // no menu, que só troca o "#" sem recarregar. Sem âncora correspondente, volta ao item escolhido pelo caminho.
+    var linksMenu = [].slice.call(m.querySelectorAll("a[href]"));
+    var padrao = m.querySelector("a.atual");
+    var marcar = function (el) {
+      linksMenu.forEach(function (a) { a.classList.remove("atual"); a.removeAttribute("aria-current"); });
+      if (el) { el.classList.add("atual"); el.setAttribute("aria-current", "page"); }
+    };
+    var porHash = function () {
+      var h = location.hash, alvo = null;
+      if (h) linksMenu.forEach(function (a) { var x = a.getAttribute("href"); if (x === pNorm + h || x === pNorm + "/" + h) alvo = a; });
+      marcar(alvo || padrao);
+    };
+    porHash();
+    window.addEventListener("hashchange", porHash);
   };
   var reserva = function () { montar(dadosDoMapa()); };
   if (!window.fetch) { reserva(); return; }
