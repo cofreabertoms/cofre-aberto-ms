@@ -228,10 +228,10 @@ def bases(folha_estado=None, tce=None, mpms=None, tjms=None):
             if x.get("nome"):
                 com["tjms"].append({"nome": x["nome"], "cargo": f"{x.get('cargo') or ''} — {x.get('lotacao') or ''}".strip(" —"),
                                     "desde": None, "fonte": f"TJMS, Anexo I da Res. CNJ 215, {tjms.get('competencia')}"})
-        nv = (tjms.get("naoVerificado") or {}).get("assessorComColunaZerada", 0)
+        pc = sum(1 for x in tjms.get("servidores") or [] if x.get("porCargo"))
         cob["tjms"] = (f"folha {tjms.get('competencia')} do TJMS (Anexo I da Res. CNJ 215, baixada pelo dono): comissionados = coluna de "
-                       f"função/cargo em comissão > 0; agentes = desembargadores e juízes de direito; sem data de nomeação; "
-                       f"{nv} assessores com a coluna zerada ficam não verificados")
+                       f"função/cargo em comissão > 0 ou cargo de assessor ({pc} pelo cargo, coluna zerada; decisão do dono de 28/12/2026); "
+                       f"agentes = desembargadores e juízes de direito; sem data de nomeação")
     else:
         cob["tjms"] = "não verificado: folha do TJMS não disponível nesta execução"
     cob["regraVinculo"] = ("só livre nomeação/indicação (aprovada pelo dono em 28/12/2026): comissionados e efetivos/cedidos com "

@@ -99,11 +99,10 @@ ok("não verificado" in N.bases(None, None)[2]["mpms"], "sem a lista, o MPMS nã
 ok("MPMS_JSON" in (ROOT / ".github/workflows/pente-fino-nepotismo.yml").read_text(encoding="utf-8"), "workflow não lê a lista do MPMS da fila")
 
 tj = {"competencia": "2026-11", "membros": [{"nome": "FULANO DESEMBARGADOR", "cargo": "Desembargador"}],
-      "servidores": [{"nome": "BELTRANO ASSESSOR", "cargo": "Assessor de Desembargador", "lotacao": "Gabinete dos Desembargadores"}],
-      "naoVerificado": {"assessorComColunaZerada": 3}}
+      "servidores": [{"nome": "BELTRANO ASSESSOR", "cargo": "Assessor de Desembargador", "lotacao": "Gabinete dos Desembargadores", "porCargo": True}]}
 c5, a5, cob5 = N.bases(None, None, None, tj)
 ok(len(c5["tjms"]) == 1 and c5["tjms"][0]["desde"] is None and len(a5["tjms"]) == 1, "TJMS não entrou (comissionado sem data, magistrado agente)")
-ok("3 assessores" in cob5["tjms"] and "TJMS_JSON" in (ROOT / ".github/workflows/pente-fino-nepotismo.yml").read_text(encoding="utf-8"), "cobertura/workflow do TJMS")
+ok("1 pelo cargo" in cob5["tjms"] and "TJMS_JSON" in (ROOT / ".github/workflows/pente-fino-nepotismo.yml").read_text(encoding="utf-8"), "cobertura/workflow do TJMS")
 
 wf = yaml.safe_load(open(ROOT / ".github/workflows/pente-fino-nepotismo.yml", encoding="utf-8"))
 txt = (ROOT / ".github/workflows/pente-fino-nepotismo.yml").read_text(encoding="utf-8")
