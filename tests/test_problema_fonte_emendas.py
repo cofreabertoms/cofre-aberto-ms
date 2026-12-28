@@ -38,6 +38,8 @@ src = (ROOT / "scripts/gerar_icp.py").read_text(encoding="utf-8")
 ok('pr.get("texto")' in src and "problema na fonte: \" + pr[\"texto\"]" in src, "ICP não mostra o problema na fonte de Emendas")
 doc = (ROOT / "ICP_DOCUMENTACAO.md").read_text(encoding="utf-8")
 ok("aprovado pelo dono em 27/12/2026; extensão da regra de 13/12/2026" in doc, "regra fora da seção 3.0")
+ok(v.SIG_CATEGORIA_PUBLICIDADE == "33903988" and 'categoria="88"' not in (ROOT / "scripts/validar_fontes.py").read_text(encoding="utf-8"),
+   "conferência da Publicidade com o filtro errado do SIG (deve ser o código da natureza 33903988)")
 if erros:
     print("\n".join("❌ " + e for e in erros)); print(f"❌ problema na fonte (Emendas): {oks} OK · {len(erros)} erro(s)"); sys.exit(1)
 print(f"✅ problema na fonte (Emendas): {oks} checagens OK")

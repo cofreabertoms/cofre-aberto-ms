@@ -306,7 +306,9 @@ def v_publicidade():
     sig, sig_erro = None, None
     for tentativa in range(2):  # 15/12/2026 (plano ICP, bloco 5): uma falha transitória do SIG não derruba a parte da Prefeitura
         try:
-            linhas = _sig_exportacao_despesas(ini.year, categoria="88")
+            # 28/12/2026 (erro nosso): o filtro do SIG é o código da natureza (33903988 = Serviços de Publicidade e
+            # Propaganda), não "88"; com "88" a exportação vinha vazia e a parte da Prefeitura ficava "fonte inacessível"
+            linhas = _sig_exportacao_despesas(ini.year, categoria=SIG_CATEGORIA_PUBLICIDADE)
             sig = {f"{str(x.get('ano') or '').strip()}/{str(x.get('uge') or '').strip()}/{str(x.get('num') or '').strip()}": x for x in linhas}
             sig_erro = None
             break
@@ -1973,6 +1975,9 @@ def v_stf():
                     selecao="último mês de contracheque publicado e último quadrimestre do RGF")
     res["independencia"] = "reconsulta nas mesmas fontes da coleta (DadosJusBr e SICONFI) — confirma a leitura, não é fonte independente"
     return res
+
+
+SIG_CATEGORIA_PUBLICIDADE = "33903988"  # valor do campo "categoria" no formulário do SIG (conferido em 28/12/2026)
 
 
 def _sig_exportacao_despesas(ano, categoria=""):
