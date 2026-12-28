@@ -46,6 +46,7 @@ relatados para "Já relatado".
 
 | Desde | Fonte | Situação | Última tentativa |
 |---|---|---|---|
+| 28/12/2026 | Lista de contas irregulares do TCE-MS (contasirregulares.tce.ms.gov.br) | sem resposta (erro de conexão) desta sessão e do Actions; a consulta de processos do TCE-MS responde | 28/12/2026 (diagnóstico só leitura) |
 | 25/12/2026 | Folha de Bonito e de Miranda (Fiorilli) | HTTP 500 do servidor da Fiorilli em todos os meses; despesas funcionam | 25/12/2026 |
 | 14/12/2026 | Câmara de Bela Vista (Quality) | portal instável (503); última coleta 14/12/2026 | 26/12/2026 (coleta diária, sem resposta) |
 | 25/12/2026 | TJMS (www e www5) | bloqueado fora do Brasil (também a partir do Actions) | 25/12/2026 |

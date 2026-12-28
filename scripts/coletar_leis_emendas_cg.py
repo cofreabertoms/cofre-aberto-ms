@@ -13,12 +13,12 @@
   edição, página, link oficial, trecho da ementa e o motivo.
 """
 import io, json, re, sys, time
-from datetime import date, datetime, timedelta
+from datetime import date, timedelta
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 import diarios_comum as dc  # noqa: E402
-from datas_cg import hoje  # noqa: E402  dia de Campo Grande
+from datas_cg import agora_local, hoje  # noqa: E402  dia e hora de Campo Grande
 
 ROOT = Path(__file__).resolve().parent.parent
 DIOGRANDE = ROOT / "dados" / "diogrande.json"
@@ -125,7 +125,7 @@ def main(argv):
     novo.update({"_sobre": "AVISO INTERNO (não vai para o site): leis novas no DIOGRANDE que citam a LOA ou as emendas dos vereadores de "
                            "Campo Grande e ainda não foram aplicadas. Busca semanal aprovada pelo dono em 27/12/2026; a lei só entra no site "
                            "depois de conferida célula a célula e aprovada, com nota de correção. Gerado por scripts/coletar_leis_emendas_cg.py.",
-                 "ultimaBusca": hoje().isoformat(), "geradoEm": datetime.now().strftime("%Y-%m-%dT%H:%M:%S")})
+                 "ultimaBusca": hoje().isoformat(), "geradoEm": agora_local().strftime("%Y-%m-%dT%H:%M:%S")})
     SAIDA.write_text(json.dumps(novo, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     pend = [a for a in novo["avisos"] if a["situacao"].startswith("nova")]
     print(f"✅ busca de leis novas das emendas de CG: {len(novo['edicoesLidas'])} edições lidas no total; {len(pend)} lei(s) pendente(s) de conferência")
