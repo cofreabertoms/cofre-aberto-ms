@@ -180,6 +180,17 @@ def comissionado_estado(x):
 
 
 # ------------------------------------------------------------------ cruzamento
+def data_nomeacao(nomeacoes, nc):
+    """Nomeação pelo nome exato ou, se não houver, pelo nome aproximado (erro de grafia no diário; 28/12/2026)."""
+    if nc in nomeacoes:
+        return nomeacoes[nc]
+    import busca_nomeacao as bn
+    for k, v in nomeacoes.items():
+        if bn.casa_nome(nc, k):
+            return (v[0], f"{v[1]} (grafia aproximada no diário)")
+    return None
+
+
 def cruzar(com, ag, nomeacoes=None, janela_dias=365):
     nomeacoes = nomeacoes or {}
     idx = defaultdict(lambda: defaultdict(list))          # orgao do agente → chave → [agentes]
@@ -205,12 +216,13 @@ def cruzar(com, ag, nomeacoes=None, janela_dias=365):
                     if len({regra._nome_completo(p["nome"]) for p in alvos}) > 1:
                         homonimos[(a, b)] += 1            # o sobrenome bate com 2+ agentes de B: não dá para atribuir
                         continue
-                    d = c.get("desde") or (nomeacoes.get(nc) or (None, None))[0]
+                    nm = data_nomeacao(nomeacoes, nc) if not c.get("desde") else None
+                    d = c.get("desde") or (nm or (None, None))[0]
                     ligacoes[(a, b)].append({"comissionado": c["nome"], "cargo": c.get("cargo"), "orgaoComissionado": ROTULO[a],
                                              "agente": alvos[0]["nome"], "cargoAgente": alvos[0].get("cargo"), "orgaoAgente": ROTULO[b],
                                              "regra": k[0], "sobrenome": " ".join(k[1:]),
                                              "dataNomeacao": d.isoformat() if d else None,
-                                             "fonteData": (nomeacoes.get(nc) or (None, None))[1] or c.get("fonte")})
+                                             "fonteData": (nm or (None, None))[1] or c.get("fonte")})
     pares, simples = [], []
     orgs = sorted(set(com) | set(ag))
     for i, a in enumerate(orgs):
