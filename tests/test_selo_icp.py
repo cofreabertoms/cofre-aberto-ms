@@ -69,6 +69,15 @@ ok(not any(f"/confiabilidade/" in u and 'data-selo-base' in f.read_text(encoding
            for f, u in [(p, "/" + p.relative_to(RAIZ).as_posix()) for p in (RAIZ / "confiabilidade").rglob("*.html")]),
    "Confiabilidade não leva selo (lá fica a nota)")
 
+# cartões de compartilhar, posts e stories: selo da base, nunca a nota (aprovado pelo dono em 28/12/2026)
+src_c = (RAIZ / "scripts" / "cartoes.py").read_text(encoding="utf-8")
+src_p = (RAIZ / "scripts" / "gerar_paginas_parlamentares.py").read_text(encoding="utf-8")
+src_i = (RAIZ / "scripts" / "gerar_posts_instagram.py").read_text(encoding="utf-8")
+ok("def desenhar_selo" in src_c and "selo_icp=sl" in src_p, "cartão de compartilhar sem o selo da base")
+ok(src_i.count("desenhar_selo(") >= 2 and "_selo_icp.selo_base" in src_i, "post/story sem o selo da base")
+ok(not re.search(r"\[.nota.\]|get\(.nota.\)", src_c) and "selo_base(" in (RAIZ / "scripts" / "selo_icp.py").read_text(encoding="utf-8")
+   and '"nota"' not in json.dumps(s.selo_base("camara") or {}), "cartão ou post usa a nota do ICP")
+
 if erros:
     print(f"❌ selo do ICP: {len(erros)} problema(s)")
     for e in [x for x in erros if "sem o selo da base" not in x][:40] + [x for x in erros if "sem o selo da base" in x][:3]:

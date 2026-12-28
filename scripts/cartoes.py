@@ -127,10 +127,37 @@ def cartao(nome, titulo, sub, numero=None, rotulo=None, foto=None):
 
 
 VW, VH = 1080, 1350
+# Selo do ICP da base (exibição aprovada pelo dono em 27/12/2026; nunca a nota) — mesmas cores do site
+COR_SELO = {"conferido": (76, 214, 143), "parcial": (163, 169, 179), "divergencia": (255, 122, 122)}
+
+
+def largura_selo(d, selo, tam=26):
+    return d.textlength(_texto_selo(selo), font=fonte("s", tam)) + tam + 44 if selo else 0
+
+
+def _texto_selo(selo):
+    dt = selo.get("data") or ""
+    return selo["rotulo"] + (f" · {dt[8:10]}/{dt[5:7]}/{dt[:4]}" if len(dt) >= 10 else "")
+
+
+def desenhar_selo(d, x, y, selo, tam=26):
+    """Pílula com a cor do selo (verde/cinza/vermelho), o rótulo e a data da última conferência. Devolve a largura."""
+    if not selo or selo.get("tipo") not in COR_SELO:
+        return 0
+    cor, txt = COR_SELO[selo["tipo"]], _texto_selo(selo)
+    w = largura_selo(d, selo, tam)
+    h = tam + 22
+    d.rounded_rectangle([x, y, x + w, y + h], radius=h // 2, outline=cor, width=3, fill=(18, 22, 32))
+    r = tam // 3
+    cx, cy = x + 18 + r, y + h // 2
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=cor)
+    d.text((x + 26 + 2 * r, y + 9), txt, font=fonte("s", tam), fill=cor)
+    return w
+
 VERMELHO = (255, 122, 122)
 
 
-def cartao_vertical(nome, titulo, sub, numeros, data_fonte, link, foto=None, selo=None):
+def cartao_vertical(nome, titulo, sub, numeros, data_fonte, link, foto=None, selo=None, selo_icp=None):
     """Cartão para compartilhar no WhatsApp/Instagram, 1080×1350 (melhorias de layout aprovadas pelo dono em 27/12/2026).
     numeros: até 4 (valor, rótulo, comparação com a média). selo: texto em vermelho (só "sinal de atenção").
     Sem CPF, sem nome de servidor, sem matrícula: recebe só o que o gerador já publica na página. Grava em cartoes/v/<nome>.jpg."""
@@ -145,6 +172,8 @@ def cartao_vertical(nome, titulo, sub, numeros, data_fonte, link, foto=None, sel
     cadeado(d, 64, 70, 34)
     d.text((130, 60), "COFRE", font=fonte("x", 34), fill=OURO)
     d.text((130 + d.textlength("COFRE ", font=fonte("x", 34)), 60), "ABERTO MS", font=fonte("x", 34), fill=TINTA)
+    if selo_icp:  # selo do ICP da base no canto de cima (sem a nota)
+        desenhar_selo(d, VW - 64 - largura_selo(d, selo_icp, 24), 58, selo_icp, 24)
     y, larg = 150, VW - 128
     if foto:
         p = ROOT / foto.lstrip("/")
@@ -168,19 +197,23 @@ def cartao_vertical(nome, titulo, sub, numeros, data_fonte, link, foto=None, sel
         d.text((64, y + 4), ln, font=fonte("r", 32), fill=CINZA)
         y += 42
     y = max(y + 36, 400)
-    for val, rot, comp in (numeros or [])[:4]:
-        d.rounded_rectangle([64, y, VW - 64, y + 196], radius=22, fill=(20, 24, 34), outline=(44, 50, 68), width=2)
-        tam = 70
+    nums = (numeros or [])[:4]
+    # 28/12/2026 (erro nosso): com 4 números o último quadro invadia o rodapé; a altura se ajusta ao espaço até a linha do rodapé
+    h_q = min(196, int((VH - 166 - y - 18 * (len(nums) - 1)) / max(1, len(nums))))
+    for val, rot, comp in nums:
+        d.rounded_rectangle([64, y, VW - 64, y + h_q], radius=22, fill=(20, 24, 34), outline=(44, 50, 68), width=2)
+        tam = 70 if h_q >= 190 else 60
         while d.textlength(val, font=fonte("x", tam)) > VW - 200 and tam > 40:
             tam -= 4
-        d.text((96, y + 22), val, font=fonte("x", tam), fill=OURO)
-        yy = y + 22 + tam + 8
+        topo = 22 if h_q >= 190 else 16
+        d.text((96, y + topo), val, font=fonte("x", tam), fill=OURO)
+        yy = y + topo + tam + 8
         for ln in quebra(d, rot, fonte("s", 30), VW - 200, 1):
             d.text((96, yy), ln, font=fonte("s", 30), fill=TINTA)
             yy += 38
         for ln in quebra(d, comp or "", fonte("r", 26), VW - 200, 1):
             d.text((96, yy), ln, font=fonte("r", 26), fill=CINZA)
-        y += 216
+        y += h_q + (20 if h_q >= 190 else 18)
     d.line([(64, VH - 150), (VW - 64, VH - 150)], fill=(40, 45, 60), width=2)
     for k, ln in enumerate(quebra(d, data_fonte, fonte("r", 26), VW - 128, 2)):
         d.text((64, VH - 130 + k * 34), ln, font=fonte("r", 26), fill=CINZA)

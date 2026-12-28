@@ -45,6 +45,17 @@ def estado(b):
     return CINZA, motivo, data
 
 
+def selo_base(base_id, bases=None):
+    """{tipo, rotulo, motivo, data} do selo da base, sem a nota (cartões de compartilhar e posts do Instagram)."""
+    if bases is None:
+        bases = (json.loads(ICP.read_text(encoding="utf-8")) if ICP.exists() else {}).get("bases") or {}
+    b = bases.get(base_id)
+    if not b:
+        return None
+    s, motivo, data = estado(b)
+    return {"tipo": s, "rotulo": ROTULO[s], "motivo": motivo, "data": data}
+
+
 def _br(d):
     return f"{d[8:10]}/{d[5:7]}/{d[:4]}" if d and len(d) >= 10 else "sem conferência registrada"
 

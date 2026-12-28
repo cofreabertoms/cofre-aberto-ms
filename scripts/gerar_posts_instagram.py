@@ -30,7 +30,8 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 sys.path.insert(0, str(Path(__file__).parent))
-from cartoes import FUNDO, OURO, TINTA, CINZA, cadeado, fonte, quebra  # noqa: E402
+from cartoes import FUNDO, OURO, TINTA, CINZA, cadeado, fonte, quebra, desenhar_selo  # noqa: E402
+import selo_icp as _selo_icp  # noqa: E402  selo da base no post e no story, nunca a nota (dono, 27/12/2026)
 
 ROOT = Path(__file__).parent.parent
 DADOS, PASTA = ROOT / "dados", ROOT / "instagram"
@@ -316,6 +317,12 @@ def base(pagina, total):
     return img, d
 
 
+def _selo_post(p):
+    """Selo do ICP da base do tema (verde/cinza/vermelho + data), sem a nota."""
+    b = BASE_ICP.get(p.get("tema"))
+    return _selo_icp.selo_base(b) if b else None
+
+
 def texto(d, xy, txt, f, cor, larg, max_l, entre):
     x, y = xy
     for ln in quebra(d, txt, f, larg, max_l):
@@ -366,6 +373,9 @@ def final(p):
     y += 170
     y = texto(d, (72, y), p["nota"], fonte("s", 34), TINTA, W - 144, 5, 48) + 40
     y = texto(d, (72, y), "Fonte: " + p["fonte"] + ".", fonte("r", 30), CINZA, W - 144, 4, 42) + 20
+    if _selo_post(p):
+        desenhar_selo(d, 72, y, _selo_post(p), 28)
+        y += 72
     texto(d, (72, y), f"Dados coletados em {HOJE.strftime('%d/%m/%Y')}. Site independente e sem fins lucrativos.", fonte("r", 30), CINZA, W - 144, 2, 42)
     return img
 
@@ -396,6 +406,8 @@ def story(p):
     cadeado(d, 80, 300, 44)
     d.text((158, 286), "COFRE", font=fonte("x", 46), fill=OURO)
     d.text((158 + d.textlength("COFRE ", font=fonte("x", 46)), 286), "ABERTO MS", font=fonte("x", 46), fill=TINTA)
+    if _selo_post(p):
+        desenhar_selo(d, 80, 372, _selo_post(p), 30)
     y = 470
     d.rounded_rectangle([80, y, 80 + d.textlength(p["kicker"], font=fonte("x", 34)) + 44, y + 62], radius=14, fill=OURO)
     d.text((102, y + 11), p["kicker"], font=fonte("x", 34), fill=FUNDO)

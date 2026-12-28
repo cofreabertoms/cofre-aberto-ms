@@ -408,6 +408,7 @@ import honrarias_cg  # noqa: E402
 import emendas_pagas_cg  # noqa: E402  pago das emendas da LOA 2026: empenho que cita o número da emenda (aprovado pelo dono em 26/12/2026)  honrarias dos vereadores de CG, só exibição (26/12/2026)
 import bloco_emendas_vereadores  # noqa: E402  emendas impositivas municipais na página do vereador de CG (15/12/2026)
 from cartoes import cartao, cartao_vertical  # noqa: E402
+import selo_icp as _selo_icp  # noqa: E402  selo da base nos cartões (sem a nota; dono, 27/12/2026)
 import layout_padrao as lp  # noqa: E402  layout padrão (aprovado pelo dono em 27/12/2026)
 from notas_camara_cg import anotar_paginas as _anotar_notas_cg  # noqa: E402
 
@@ -934,7 +935,8 @@ def cartoes_compartilhar_cg(p, cargo, numeros, ref_txt, fonte_data):
     foto = foto if foto and foto.startswith("/fotos/") else None
     rod = f"Dados de {data_br(fonte_data)} · Fonte: Câmara Municipal de Campo Grande (folha de {ref_txt}, verba, portal) e atas"
     link = f"cofreabertoms.com.br{p['url'].rstrip('/')}"
-    img = cartao_vertical(f"vereador-{p['slug']}", p["nome"], f"{cargo} · {p['partido'] or 'sem partido'}", numeros, rod, link, foto)
+    sl = _selo_icp.selo_base("camara")
+    img = cartao_vertical(f"vereador-{p['slug']}", p["nome"], f"{cargo} · {p['partido'] or 'sem partido'}", numeros, rod, link, foto, selo_icp=sl)
     sin = []
     for k, s_ in enumerate(sorted(bloco_sinais.do_parlamentar(p["nome"]), key=lambda s_: (s_.get("nivel") != "forte", -(s_.get("valor") or 0))), 1):
         nums = [(brl(s_["valor"]) if s_.get("valor") else "—", s_.get("rotulo") or "sinal de atenção",
@@ -942,7 +944,7 @@ def cartoes_compartilhar_cg(p, cargo, numeros, ref_txt, fonte_data):
         sin.append(cartao_vertical(f"sinal-vereador-{p['slug']}-{k}", p["nome"], f"{cargo} · {p['partido'] or 'sem partido'}", nums,
                                    f"Sinal de atenção não é acusação: pode haver explicação legítima. Dados de {data_br(fonte_data)}.",
                                    link + "#sinais", foto,
-                                   selo="Sinal de atenção · nível " + ("alto" if s_.get("nivel") == "forte" else "médio")))
+                                   selo="Sinal de atenção · nível " + ("alto" if s_.get("nivel") == "forte" else "médio"), selo_icp=sl))
     return img, sin
 
 
