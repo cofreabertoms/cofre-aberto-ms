@@ -16,7 +16,7 @@ CAPTCHA = re.compile(r"recaptcha|hcaptcha|g-recaptcha|turnstile|bot verification
 INTERESSE = re.compile(r"conselh|procurador|minist[eé]rio p[uú]blico de contas|substitut|auditor|servidor|folha|remunera|"
                        r"transpar|di[aá]rio|doe|nomea|pessoal|quadro|lota", re.I)
 URLS = [
-    "https://www.tce.ms.gov.br/",
+    "https://www.tce.ms.gov.br/composicao",
     "https://www.tce.ms.gov.br/composicao",
     "https://www.tce.ms.gov.br/conselheiros",
     "https://www.tce.ms.gov.br/institucional/composicao",
@@ -72,7 +72,9 @@ def main():
                 continue
             apis = sorted({a for a in re.findall(r"[\"'`](https?://[^\"'`\s]+|/?(?:api|portal-services)/[^\"'`\s]+|/[a-z\-]+/(?:listar|lista|buscar|pesquisa|consulta)[^\"'`\s]*)[\"'`]", rj.text)
                            if INTERESSE.search(a) or "api" in a or "portal-services" in a})
-            print(f"   js {u.split('/')[-1][:50]}: {len(rj.text)} caracteres; endpoints ({len(apis)}): {apis[:40]}")
+            rotas = sorted({a for a in re.findall(r"[\"'`](/[A-Za-z0-9_\-/{}$.]{3,80})[\"'`]", rj.text)
+                            if re.search(r"servid|remunera|folha|pessoal|conselh|composi|membro|autoridad|gabinet|cargo|nomea|lota|diario", a, re.I)})
+            print(f"   js {u.split('/')[-1][:50]}: {len(rj.text)} caracteres; endpoints ({len(apis)}): {apis[:40]}; rotas ({len(rotas)}): {rotas[:60]}")
     return 0
 
 
