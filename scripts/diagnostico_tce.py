@@ -57,7 +57,9 @@ def main():
         bons = [l for l in links if INTERESSE.search(l)]
         print(f"== {url}: HTTP {r.status_code} → {r.url} | {len(t)} caracteres | título: {(titulo.group(1).strip() if titulo else '')[:80]!r}")
         print(f"   links de interesse ({len(bons)}): {bons[:40]}")
-        for js in re.findall(r"<script[^>]+src=[\"']([^\"']+\.js[^\"']*)", t, re.I)[:6]:
+        jss = re.findall(r"<script[^>]+src=[\"']([^\"']+\.js[^\"']*)", t, re.I) + re.findall(r"href=[\"']([^\"']+\.js)[\"']", t, re.I)
+        jss = [j for j in jss if not re.search(r"vlibras|flowbite|bootstrap|widget|polyfill|gtag|googletag", j)]
+        for js in jss[:12]:
             u = urljoin(r.url, js)
             if u in vistos_js or "googletag" in u or "gtag" in u:
                 continue
@@ -65,7 +67,8 @@ def main():
             rj = get(s, u)
             if rj is None:
                 continue
-            apis = sorted({a for a in re.findall(r"[\"'](https?://[^\"'\s]+|/api/[^\"'\s]+)[\"']", rj.text) if INTERESSE.search(a) or "/api" in a})
+            apis = sorted({a for a in re.findall(r"[\"'`](https?://[^\"'`\s]+|/?(?:api|portal-services)/[^\"'`\s]+|/[a-z\-]+/(?:listar|lista|buscar|pesquisa|consulta)[^\"'`\s]*)[\"'`]", rj.text)
+                           if INTERESSE.search(a) or "api" in a or "portal-services" in a})
             print(f"   js {u.split('/')[-1][:50]}: {len(rj.text)} caracteres; endpoints ({len(apis)}): {apis[:40]}")
     return 0
 
