@@ -1,0 +1,245 @@
+#!/usr/bin/env python3
+"""Pente-fino — piloto de NEPOTISMO CRUZADO (Súmula Vinculante 13), pedido do dono em 28/12/2026.
+
+SÓ FILA PRIVADA: nada daqui vai ao site. O log público mostra só contagens; nomes ficam só na saída
+(pente_fino_tmp/nepotismo/), que o workflow entrega no repositório privado pente-fino-fila. Nada afirma parentesco;
+homônimo = "não verificado".
+
+Regra de sobrenome: a mesma da regra mais rígida de 26/12/2026 (scripts/gerar_paginas_notas_camara_cg.py):
+  * sobrenome RARO = até 0,1% dos servidores da Prefeitura de CG (amostra de Campo Grande), ou
+  * sobrenome COMPOSTO igual (os dois últimos) com pelo menos um que não seja muito comum;
+  * muito comum (50 mais frequentes do Brasil ou 0,5%+ da amostra) e partículas (de, da, do, dos, das, e) não valem;
+  * Júnior/Filho/Neto/Sobrinho não são sobrenome: o sobrenome comparado é o anterior a eles (Fulano Pereira Neto →
+    Pereira); o nome completo com o agnome é usado para reconhecer a MESMA pessoa (ela não é parente de si mesma).
+Sinal só com RECIPROCIDADE: comissionado no órgão A com sobrenome de agente político do órgão B E comissionado no
+órgão B com sobrenome de agente político do órgão A, ativos no mesmo período (folhas de out–nov/2026; datas de
+nomeação dos diários quando houver). O caso simples (só um sentido) é só contado, sem alerta.
+
+Uso: python3 scripts/pf_nepotismo.py [--sem-estado]   (sem a folha do Estado, que só é lida no Actions)
+"""
+import json, re, sys
+from collections import Counter, defaultdict
+from datetime import date
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import gerar_paginas_notas_camara_cg as regra  # noqa: E402  mesma regra de sobrenome de 26/12/2026
+from datas_cg import hoje  # noqa: E402  dia de Campo Grande
+
+ROOT = Path(__file__).resolve().parent.parent
+DADOS = ROOT / "dados"
+SAIDA = ROOT / "pente_fino_tmp" / "nepotismo"
+ROTULO = {"camara_cg": "Câmara Municipal de Campo Grande", "prefeitura_cg": "Prefeitura de Campo Grande",
+          "alems": "Assembleia Legislativa (ALEMS)", "governo_ms": "Governo de MS", "tce_ms": "TCE-MS"}
+CPF = re.compile(r"\d{3}\.?\d{3}\.?\d{3}-?\d{2}")
+
+
+def _j(p, padrao=None):
+    try:
+        return json.loads(Path(p).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return padrao
+
+
+def _data(s):
+    s = str(s or "")
+    m = re.match(r"(\d{4})-(\d{2})-(\d{2})", s) or None
+    if m:
+        return date(int(m[1]), int(m[2]), int(m[3]))
+    m = re.match(r"(\d{2})/(\d{2})/(\d{4})", s)
+    return date(int(m[3]), int(m[2]), int(m[1])) if m else None
+
+
+# ------------------------------------------------------------------ chaves de sobrenome
+def chaves(nome):
+    """{('raro', S) | ('composto', S1, S2)} pela regra de 26/12/2026."""
+    sob = regra._sobrenomes(nome)
+    out = set()
+    if sob and regra._classe(sob[-1]) == "raro":
+        out.add(("raro", sob[-1]))
+    if len(sob) >= 2 and any(regra._classe(s) != "comum" for s in sob[-2:]):
+        out.add(("composto",) + tuple(sob[-2:]))
+    return out
+
+
+# ------------------------------------------------------------------ bases
+def nomeacoes_diarios():
+    """{nome completo normalizado: data da nomeação mais recente} de DIOGRANDE, DOEMS e Diário da ALEMS."""
+    datas = {}
+    g = (_j(DADOS / "diogrande.json", {}) or {}).get("atos") or []
+    for a in g:
+        if a.get("tipo") == "nomeacao":
+            for p in a.get("pessoas") or []:
+                datas.setdefault(regra._nome_completo(p.get("nome")), []).append((_data(p.get("data") or a.get("data")), "DIOGRANDE"))
+    for f, rot in (("doems.json", "DOEMS"), ("diario_alems.json", "Diário da ALEMS")):
+        for a in (_j(DADOS / f, {}) or {}).get("atos") or []:
+            if a.get("tipo") == "nomeacao" and a.get("nome"):
+                datas.setdefault(regra._nome_completo(a["nome"]), []).append((_data(a.get("data")), rot))
+    return {k: max(v, key=lambda x: x[0] or date.min) for k, v in datas.items()}
+
+
+def bases(folha_estado=None):
+    """(comissionados, agentes, cobertura): {orgao: [{'nome','cargo','desde','fonte'}]}."""
+    com, ag, cob = defaultdict(list), defaultdict(list), {}
+    cm = _j(DADOS / "camara_municipal.json", {}) or {}
+    for v in cm.get("vereadores") or []:
+        ag["camara_cg"].append({"nome": v.get("nomeCompleto") or v.get("nome"), "cargo": "Vereador(a)"})
+        for p in (v.get("gabinete") or {}).get("equipe") or []:
+            if p.get("nome"):
+                com["camara_cg"].append({"nome": p["nome"], "cargo": f"{p.get('cargo') or 'gabinete'} — gabinete de {v.get('nome')}",
+                                         "fonte": "folha oficial da Câmara de CG, 11/2026"})
+    pf = _j(DADOS / "prefeitura_cg_funcionarios.json", {}) or {}
+    for nome, cargo, funcao, lot, _b in pf.get("itens") or []:
+        if "DCA" in (cargo or "") or (funcao or "").strip():
+            com["prefeitura_cg"].append({"nome": nome, "cargo": f"{cargo}{' / ' + funcao if funcao else ''} — {lot}",
+                                         "fonte": f"folha da Prefeitura de CG, {pf.get('competencia')}"})
+    for p in (_j(DADOS / "prefeitura_primeiro_escalao.json", {}) or {}).get("itens") or []:
+        if p.get("nome"):
+            ag["prefeitura_cg"].append({"nome": p["nome"], "cargo": p.get("cargo")})
+    al = _j(DADOS / "alems_servidores.json", {}) or {}
+    comiss = {g["grupo"] for g in al.get("grupos") or [] if g.get("comissionado")}
+    for s in al.get("servidores") or []:
+        if s.get("nome") and (s.get("simbolo") or "").split(".")[0] in comiss:
+            com["alems"].append({"nome": s["nome"], "cargo": f"{s.get('cargo')} ({s.get('simbolo')})", "fonte": "servidores da ALEMS"})
+    for e in (_j(DADOS / "eleicoes.json", {}) or {}).get("atuais") or []:
+        if (e.get("cargo") or "").lower().startswith("deputado estadual") or "|deputado-estadual" in (e.get("chave") or "") \
+                or (e.get("chave") or "").startswith("deputado_estadual|"):
+            ag["alems"].append({"nome": e.get("nomeCompleto") or e.get("nome"), "cargo": "Deputado(a) estadual"})
+    if not ag["alems"]:
+        for d in (_j(DADOS / "deputados_estaduais_ms.json", {}) or {}).get("vereadores") or []:
+            ag["alems"].append({"nome": d.get("nome"), "cargo": "Deputado(a) estadual"})
+        cob["alems_agentes"] = "nome parlamentar (sem nome completo do TSE): casamento mais fraco"
+    for p in ((_j(DADOS / "governo_ms.json", {}) or {}).get("primeiroEscalao") or {}).get("pessoas") or []:
+        if p.get("ativo") is not False and "EX-" not in (p.get("cargo") or "").upper():
+            ag["governo_ms"].append({"nome": p.get("nome"), "cargo": p.get("cargo"), "desde": _data(p.get("admissao"))})
+    if folha_estado is not None:
+        for x in folha_estado:
+            if comissionado_estado(x):
+                com["governo_ms"].append({"nome": x.get("nome"), "cargo": f"{x.get('cargo') or ''} — {x.get('orgao') or ''}".strip(" —"),
+                                          "desde": _data(x.get("admissao") or x.get("dataAdmissao")), "fonte": "folha do Governo de MS"})
+    else:
+        cob["governo_ms_comissionados"] = "não verificado: a folha do Estado só é lida no Actions (rodada sem ela)"
+    cob["tce_ms"] = "não verificado: lista oficial dos conselheiros e folha do TCE-MS ainda não coletadas"
+    return com, ag, cob
+
+
+COMISS_ESTADO = re.compile(r"COMISS|\bDCA\b|\bDAS\b|\bDGA\b|CARGO EM COMISS|FUNCAO GRATIF|FUNÇÃO GRATIF|CONFIAN", re.I)
+
+
+def comissionado_estado(x):
+    texto = " ".join(str(x.get(k) or "") for k in ("vinculo", "tipoVinculo", "regime", "situacao", "cargo", "funcao", "simbolo"))
+    return bool(COMISS_ESTADO.search(texto))
+
+
+# ------------------------------------------------------------------ cruzamento
+def cruzar(com, ag, nomeacoes=None, janela_dias=365):
+    nomeacoes = nomeacoes or {}
+    idx = defaultdict(lambda: defaultdict(list))          # orgao do agente → chave → [agentes]
+    nomes_agentes = defaultdict(set)
+    for org, lst in ag.items():
+        for p in lst:
+            for k in chaves(p["nome"]):
+                idx[org][k].append(p)
+            nomes_agentes[org].add(regra._nome_completo(p["nome"]))
+    ligacoes = defaultdict(list)                          # (orgao do comissionado A, orgao do agente B) → [ligação]
+    homonimos = Counter()
+    for a, lst in com.items():
+        for c in lst:
+            nc = regra._nome_completo(c["nome"])
+            kc = chaves(c["nome"])
+            for b in idx:
+                if b == a or nc in nomes_agentes[b]:      # mesmo órgão (não é cruzado) ou a mesma pessoa
+                    continue
+                for k in kc:
+                    alvos = idx[b].get(k) or []
+                    if not alvos:
+                        continue
+                    if len({regra._nome_completo(p["nome"]) for p in alvos}) > 1:
+                        homonimos[(a, b)] += 1            # o sobrenome bate com 2+ agentes de B: não dá para atribuir
+                        continue
+                    d = c.get("desde") or (nomeacoes.get(nc) or (None, None))[0]
+                    ligacoes[(a, b)].append({"comissionado": c["nome"], "cargo": c.get("cargo"), "orgaoComissionado": ROTULO[a],
+                                             "agente": alvos[0]["nome"], "cargoAgente": alvos[0].get("cargo"), "orgaoAgente": ROTULO[b],
+                                             "regra": k[0], "sobrenome": " ".join(k[1:]),
+                                             "dataNomeacao": d.isoformat() if d else None,
+                                             "fonteData": (nomeacoes.get(nc) or (None, None))[1] or c.get("fonte")})
+    pares, simples = [], []
+    orgs = sorted(set(com) | set(ag))
+    for i, a in enumerate(orgs):
+        for b in orgs[i + 1:]:
+            ab, ba = ligacoes.get((a, b), []), ligacoes.get((b, a), [])
+            if ab and ba:
+                pares.append(par(a, b, ab, ba, janela_dias))
+            elif ab or ba:
+                simples.append({"orgaoA": ROTULO[a], "orgaoB": ROTULO[b], "sentido": f"{ROTULO[a if ab else b]} ← {ROTULO[b if ab else a]}",
+                                "ligacoes": len(ab or ba)})
+    return pares, simples, homonimos, ligacoes
+
+
+def _peso(lig):
+    return 2 if lig["regra"] == "raro" else 1
+
+
+def par(a, b, ab, ba, janela_dias):
+    """Força do indício: menor peso entre os dois sentidos (raro 2, composto 1) + 1 se houver nomeação datada dos dois
+    lados com menos de `janela_dias` entre elas. 3+ alto, 2 médio, 1 baixo."""
+    forca = min(max(map(_peso, ab)), max(map(_peso, ba)))
+    da = [_data(x["dataNomeacao"]) for x in ab if x["dataNomeacao"]]
+    db = [_data(x["dataNomeacao"]) for x in ba if x["dataNomeacao"]]
+    perto = bool(da and db and min(abs((x - y).days) for x in da for y in db) <= janela_dias)
+    forca += 1 if perto else 0
+    nivel = "alto" if forca >= 3 else "médio" if forca == 2 else "baixo"
+    return {"orgaoA": ROTULO[a], "orgaoB": ROTULO[b], "nivel": nivel, "forca": forca, "datasProximas": perto,
+            "periodo": "ativos nas folhas de out–nov/2026" + ("; nomeações com menos de 12 meses entre si" if perto else ""),
+            "textoPublicoProposto": f"sinal de atenção · nível {nivel}: nomeações recíprocas entre {ROTULO[a]} e {ROTULO[b]} com sobrenome raro em comum",
+            "ligacoesAparaB": ab, "ligacoesBparaA": ba}
+
+
+def resumo(com, ag, pares, simples, homonimos, cob):
+    return {"geradoEm": hoje().isoformat(), "regra": "sobrenome raro (≤0,1%) ou composto com um não comum (regra de 26/12/2026); "
+            "sinal só com reciprocidade entre dois órgãos", "comissionados": {ROTULO[k]: len(v) for k, v in com.items()},
+            "agentes": {ROTULO[k]: len(v) for k, v in ag.items()}, "paresReciprocos": len(pares),
+            "porNivel": dict(Counter(p["nivel"] for p in pares)),
+            "porPar": {f"{p['orgaoA']} × {p['orgaoB']}": {"nivel": p["nivel"], "ligacoes": len(p["ligacoesAparaB"]) + len(p["ligacoesBparaA"])} for p in pares},
+            "casosSimples": {f"{s['sentido']}": s["ligacoes"] for s in simples},
+            "naoVerificadoHomonimo": {f"{ROTULO[a]} ← {ROTULO[b]}": n for (a, b), n in homonimos.items()},
+            "cobertura": cob, "publicacao": "nada publicado; só fila privada; nenhum texto afirma parentesco"}
+
+
+def main(argv):
+    folha = None
+    if "--sem-estado" not in argv:
+        try:
+            import coletar_servidores_socios as css
+            folha, mes = css.folha_estado()
+            print(f"folha do Estado {mes}: {len(folha)} linhas; campos: {sorted(folha[0].keys()) if folha else []}")
+        except Exception as e:  # noqa: BLE001
+            print(f"⚠️ folha do Estado indisponível ({type(e).__name__}) — Governo de MS só com os agentes")
+    com, ag, cob = bases(folha)
+    pares, simples, homonimos, _ = cruzar(com, ag, nomeacoes_diarios())
+    r = resumo(com, ag, pares, simples, homonimos, cob)
+    SAIDA.mkdir(parents=True, exist_ok=True)
+    casos = {"resumo": r, "pares": pares, "simples": simples}
+    texto = json.dumps(casos, ensure_ascii=False, indent=1)
+    if CPF.search(texto):
+        raise SystemExit("❌ número com formato de CPF na saída — nada é gravado")
+    (SAIDA / "nepotismo_cruzado.json").write_text(texto, encoding="utf-8")
+    md = ["# Nepotismo cruzado (SV 13) — piloto, só fila privada", "",
+          "Nada afirma parentesco. Sobrenome igual é coincidência até prova em contrário; homônimo = não verificado.", ""]
+    for p in sorted(pares, key=lambda x: -x["forca"]):
+        md += [f"## {p['orgaoA']} × {p['orgaoB']} — nível {p['nivel']}", "", f"Texto público proposto: {p['textoPublicoProposto']}", ""]
+        for lado, lst in (("A ← B", p["ligacoesAparaB"]), ("B ← A", p["ligacoesBparaA"])):
+            for x in lst:
+                md.append(f"- {lado}: {x['comissionado']} ({x['cargo']}) · agente {x['agente']} ({x['cargoAgente']}) · "
+                          f"{x['regra']} \"{x['sobrenome']}\" · nomeação {x['dataNomeacao'] or 'sem data'} ({x['fonteData']})")
+        md.append("")
+    (SAIDA / "nepotismo_cruzado.md").write_text("\n".join(md), encoding="utf-8")
+    (SAIDA / "resumo.json").write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding="utf-8")
+    print("resumo (só contagens):", json.dumps({k: r[k] for k in ("comissionados", "agentes", "paresReciprocos", "porNivel",
+                                                                  "porPar", "casosSimples", "naoVerificadoHomonimo", "cobertura")},
+                                               ensure_ascii=False))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

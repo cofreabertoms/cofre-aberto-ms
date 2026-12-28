@@ -1,0 +1,54 @@
+name: Pente-fino — nepotismo cruzado (piloto, só fila privada)
+
+# Piloto pedido pelo dono em 28/12/2026 (Súmula Vinculante 13). Nada vai ao site: o log mostra só contagens; os casos
+# (com nomes) vão só para o repositório privado pente-fino-fila, em nepotismo/AAAA-MM/ (fora de varreduras/, que a
+# varredura mensal substitui). Nada afirma parentesco; homônimo = não verificado. Roda no push do script ou deste
+# arquivo, e à mão.
+on:
+  push:
+    branches: [main]
+    paths:
+      - scripts/pf_nepotismo.py
+      - .github/workflows/pente-fino-nepotismo.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pente-fino-nepotismo
+  cancel-in-progress: false
+
+jobs:
+  nepotismo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -q requests
+      - name: Cruzamento (folha do Estado lida aqui; log só com contagens)
+        run: timeout 20m python3 -u scripts/pf_nepotismo.py
+      - name: Entregar à fila privada (trava de CPF)
+        env:
+          FILA_TOKEN: ${{ secrets.FILA_TOKEN }}
+        run: |
+          if [ -z "$FILA_TOKEN" ]; then echo "❌ secret FILA_TOKEN ausente"; exit 1; fi
+          [ -s pente_fino_tmp/nepotismo/nepotismo_cruzado.json ] || { echo "❌ sem saída do cruzamento"; exit 1; }
+          AUTH=$(printf 'x-access-token:%s' "$FILA_TOKEN" | base64 -w0); echo "::add-mask::$AUTH"
+          g() { git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $AUTH" "$@"; }
+          g clone -q --depth 1 https://github.com/cofreabertoms/pente-fino-fila.git fila_repo
+          MES=$(TZ=America/Campo_Grande date +%Y-%m)
+          DEST="fila_repo/nepotismo/$MES"
+          rm -rf "$DEST" && mkdir -p "$DEST"
+          cp pente_fino_tmp/nepotismo/* "$DEST/"
+          if grep -rlE '(^|[^0-9./-])[0-9]{3}\.?[0-9]{3}\.?[0-9]{3}-?[0-9]{2}([^0-9./-]|$)' "$DEST" >/dev/null; then
+            echo "❌ número com formato de CPF na fila — nada é entregue"; exit 1
+          fi
+          cd fila_repo
+          git add -A
+          git -c user.name="Cofre Aberto (Claude)" -c user.email="noreply@anthropic.com" commit -q -m "Pente-fino: nepotismo cruzado $MES (execução ${{ github.run_id }})" || echo "sem mudança"
+          cd .. && g -C fila_repo push -q origin HEAD:main
+          echo "✅ fila entregue: nepotismo/$MES"

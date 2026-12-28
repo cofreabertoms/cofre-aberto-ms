@@ -177,6 +177,8 @@ jobs:
         run: python3 tests/test_coleta_resiliente.py
       - name: Busca semanal de leis novas das emendas de CG no DIOGRANDE (aviso interno; aprovado pelo dono em 27/12/2026)
         run: python3 tests/test_leis_emendas_cg.py
+      - name: Pente-fino — nepotismo cruzado (piloto, só fila privada; pedido do dono de 28/12/2026)
+        run: python3 tests/test_pf_nepotismo.py
 
       - name: SEO entidades e cidades (breadcrumb, hub de cidade, empresa leve, descrição de nota)
         run: python3 tests/test_seo_entidades.py

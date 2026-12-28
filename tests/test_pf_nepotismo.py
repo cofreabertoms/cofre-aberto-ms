@@ -1,0 +1,71 @@
+#!/usr/bin/env python3
+"""Piloto de nepotismo cruzado (SV 13) do Pente-fino — pedido do dono em 28/12/2026. Sem rede, nomes fictícios."""
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+import pf_nepotismo as N  # noqa: E402
+import gerar_paginas_notas_camara_cg as regra  # noqa: E402
+import yaml  # noqa: E402
+
+erros, oks = [], 0
+
+
+def ok(c, m):
+    global oks
+    oks += 1 if c else 0
+    if not c:
+        erros.append(m)
+
+
+# amostra de frequências controlada: "ZORZETTO" e "QUIRINO" raros; "SILVA" comum; "BRAGA" médio
+regra._FREQ = ({"ZORZETTO": 1, "QUIRINO": 1, "BRAGA": 5, "SILVA": 400, "XAVIER": 1, "MARIA": 300}, 2000)
+ok(("raro", "ZORZETTO") in N.chaves("Ana Zorzetto"), "sobrenome raro não virou chave")
+ok(not N.chaves("Ana Maria Silva") and not N.chaves("João da Silva"), "sobrenome comum ou partícula virou chave")
+ok(("raro", "ZORZETTO") in N.chaves("Carlos Zorzetto Neto"), "agnome (Neto) escondeu o sobrenome")
+ok(("composto", "BRAGA", "SILVA") in N.chaves("Rita Braga Silva"), "composto com um não comum não virou chave")
+
+com = {"camara_cg": [{"nome": "Bruno Quirino", "cargo": "assessor", "desde": None},
+                     {"nome": "Paulo Xavier", "cargo": "assessor", "desde": None}],
+       "prefeitura_cg": [{"nome": "Lia Zorzetto", "cargo": "DCA", "desde": None},
+                         {"nome": "Rui Silva", "cargo": "DCA", "desde": None}],
+       "alems": [{"nome": "Ana Xavier", "cargo": "PLAP", "desde": None}]}
+ag = {"camara_cg": [{"nome": "Vereador Zorzetto"}],
+      "prefeitura_cg": [{"nome": "Secretario Quirino"}, {"nome": "Secretaria Silva"}],
+      "alems": [{"nome": "Deputado Xavier"}, {"nome": "Deputada Xavier"}],
+      "governo_ms": [{"nome": "Secretario Braga Silva"}]}
+pares, simples, homon, lig = N.cruzar(com, ag)
+ok(len(pares) == 1 and {pares[0]["orgaoA"], pares[0]["orgaoB"]} == {N.ROTULO["camara_cg"], N.ROTULO["prefeitura_cg"]},
+   f"par recíproco não achado: {pares}")
+ok(pares and pares[0]["nivel"] == "médio" and "sinal de atenção · nível médio" in pares[0]["textoPublicoProposto"]
+   and "parente" not in pares[0]["textoPublicoProposto"].lower(), "nível ou texto público errado")
+ok(homon.get(("camara_cg", "alems")) == 1, "homônimo (2 agentes com o sobrenome) não ficou como não verificado")
+ok(not any("Silva" in x["comissionado"] for v in lig.values() for x in v), "sobrenome comum gerou ligação")
+pares2, simples2, _, _ = N.cruzar({"camara_cg": com["camara_cg"][:1]}, {"prefeitura_cg": ag["prefeitura_cg"]})
+ok(not pares2 and len(simples2) == 1, "caso simples (um sentido) deveria ser só contado, sem par")
+# a mesma pessoa (agente que também aparece como comissionado em outro órgão) não é ligação
+p3, s3, _, l3 = N.cruzar({"prefeitura_cg": [{"nome": "Vereador Zorzetto", "cargo": "DCA"}]}, {"camara_cg": ag["camara_cg"]})
+ok(not l3, "a própria pessoa virou ligação de parentesco")
+# datas de nomeação próximas sobem a força
+a = [{"regra": "raro", "dataNomeacao": "2026-03-01"}]
+b = [{"regra": "raro", "dataNomeacao": "2026-09-01"}]
+ok(N.par("camara_cg", "prefeitura_cg", a, b, 365)["nivel"] == "alto", "nomeações próximas não subiram a força")
+ok(N.par("camara_cg", "prefeitura_cg", [{"regra": "composto", "dataNomeacao": None}], b, 365)["nivel"] == "baixo", "composto deveria ser baixo")
+r = N.resumo(com, ag, pares, simples, homon, {})
+ok("Quirino" not in str(r) and "Zorzetto" not in str(r), "resumo (log público) com nome")
+ok(N.comissionado_estado({"cargo": "ASSESSOR - DCA 3"}) and not N.comissionado_estado({"cargo": "PROFESSOR"}), "comissionado do Estado")
+
+wf = yaml.safe_load(open(ROOT / ".github/workflows/pente-fino-nepotismo.yml", encoding="utf-8"))
+txt = (ROOT / ".github/workflows/pente-fino-nepotismo.yml").read_text(encoding="utf-8")
+ok("upload-artifact" not in txt and "nepotismo/$MES" in txt and "varreduras/" not in txt.split("run:")[-1], "entrega fora da pasta própria ou com artefato")
+ok("formato de CPF" in txt and "FILA_TOKEN" in txt, "entrega sem trava de CPF")
+site = (ROOT / ".github/site.txt").read_text(encoding="utf-8").split()
+ok("pente_fino_tmp" not in site, "saída do piloto iria para o site")
+src = (ROOT / "scripts/pf_nepotismo.py").read_text(encoding="utf-8")
+ok("print(" in src and all("nome" not in ln or "campos" in ln or "resumo" in ln for ln in src.splitlines() if "print(" in ln),
+   "o script imprime nome no log público")
+
+if erros:
+    print("\n".join("❌ " + e for e in erros)); print(f"❌ nepotismo cruzado: {oks} OK · {len(erros)} erro(s)"); sys.exit(1)
+print(f"✅ nepotismo cruzado (piloto, só fila privada): {oks} checagens OK")
