@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Piloto de nepotismo cruzado (SV 13) do Pente-fino — pedido do dono em 28/12/2026. Sem rede, nomes fictícios."""
-import sys
+import json, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -57,6 +57,19 @@ ok(N.par("camara_cg", "prefeitura_cg", [{"regra": "composto", "dataNomeacao": No
 r = N.resumo(com, ag, pares, simples, homon, {})
 ok("Quirino" not in str(r) and "Zorzetto" not in str(r), "resumo (log público) com nome")
 ok(N.comissionado_estado({"cargo": "ASSESSOR - DCA 3"}) and not N.comissionado_estado({"cargo": "PROFESSOR"}), "comissionado do Estado")
+
+# TCE-MS (28/12/2026): membros = agentes, comissionados sem exonerados; matrícula/CPF não entram
+tce = ({"membros": [{"nome": "Fulano Teste Xyzbrandt", "cargo": "CONSELHEIRO", "dataNomeacao": "2015-01-02T00:00:00"},
+                    {"nome": "Ex Membro Qwertz", "cargo": "CONSELHEIRO", "dataExoneracao": "2020-01-01"}],
+        "comissionados": [{"nome": "Beltrano Teste Zuvenko", "cargo": "ASSESSOR", "funcaoCargoComissao": "DAS", "lotacao": "GABINETE"}]}, "11/2026")
+c_, a_, cob_ = N.bases(None, tce)
+ok([x["nome"] for x in a_.get("tce_ms") or []] == ["Fulano Teste Xyzbrandt"] and len(c_.get("tce_ms") or []) == 1
+   and "folha 11/2026" in cob_.get("tce_ms", ""), "TCE-MS: membros como agentes e comissionados sem exonerados")
+ok("matricula" not in json.dumps(c_.get("tce_ms")) and "cpf" not in json.dumps(c_.get("tce_ms")).lower(), "TCE-MS sem matrícula nem CPF")
+c2, a2, cob2 = N.bases(None, None)
+ok("não verificado" in cob2.get("tce_ms", ""), "TCE-MS sem folha fica não verificado")
+src_t = (ROOT / "scripts/pf_nepotismo.py").read_text(encoding="utf-8")
+ok('"pageNumber": pag' in src_t and "pag, = " not in src_t and "itens, pag = [], 0" in src_t, "paginação do TCE começa em 0")
 
 wf = yaml.safe_load(open(ROOT / ".github/workflows/pente-fino-nepotismo.yml", encoding="utf-8"))
 txt = (ROOT / ".github/workflows/pente-fino-nepotismo.yml").read_text(encoding="utf-8")

@@ -78,7 +78,42 @@ def nomeacoes_diarios():
     return {k: max(v, key=lambda x: x[0] or date.min) for k, v in datas.items()}
 
 
-def bases(folha_estado=None):
+TCE_API = "https://sip-barramento.tce.ms.gov.br/barramento/api/Transparencia/GestaoPessoas/RelacaoServidor/"
+TCE_VINCULO = {"membros": 2, "comissionados": 5}  # tabela /Vinculo do portal de transparência do TCE-MS
+
+
+def folha_tce(pausa=7, meses_atras=4):
+    """Folha do TCE-MS pela API pública do portal de transparência (diagnóstico de 28/12/2026; sem captcha), mês mais
+    recente publicado: membros (conselheiros, substitutos e procuradores de contas) e comissionados. Só nome, cargo,
+    função, lotação e datas — matrícula e CPF são descartados na leitura. 1 acesso a cada 7 s, sem paralelo."""
+    import time
+    import requests
+    s = requests.Session()
+    s.headers["User-Agent"] = "CofreAbertoMS/1.0 (transparencia publica)"
+    h = hoje()
+    for k in range(meses_atras):
+        ano, mes = divmod(h.year * 12 + h.month - 1 - k, 12)
+        mes += 1
+        out = {}
+        for tipo, vin in TCE_VINCULO.items():
+            itens, pag = [], 0  # a API do TCE-MS numera as páginas a partir de 0
+            while True:
+                time.sleep(pausa)
+                r = s.get(TCE_API, params={"vinculo": vin, "ano": ano, "mes": mes, "pageNumber": pag, "pageSize": 100}, timeout=60)
+                r.raise_for_status()
+                d = r.json()
+                for x in d.get("items") or []:
+                    itens.append({c: x.get(c) for c in ("nome", "cargo", "funcaoCargoComissao", "lotacao", "dataNomeacao", "dataExoneracao")})
+                if pag + 1 >= (d.get("totalPages") or 1) or not d.get("items"):
+                    break
+                pag += 1
+            out[tipo] = itens
+        if out.get("comissionados") or out.get("membros"):
+            return out, f"{mes:02d}/{ano}"
+    return {}, None
+
+
+def bases(folha_estado=None, tce=None):
     """(comissionados, agentes, cobertura): {orgao: [{'nome','cargo','desde','fonte'}]}."""
     com, ag, cob = defaultdict(list), defaultdict(list), {}
     cm = _j(DADOS / "camara_municipal.json", {}) or {}
@@ -119,7 +154,20 @@ def bases(folha_estado=None):
                                           "desde": _data(x.get("admissao") or x.get("dataAdmissao")), "fonte": "folha do Governo de MS"})
     else:
         cob["governo_ms_comissionados"] = "não verificado: a folha do Estado só é lida no Actions (rodada sem ela)"
-    cob["tce_ms"] = "não verificado: lista oficial dos conselheiros e folha do TCE-MS ainda não coletadas"
+    if tce and (tce[0].get("membros") or tce[0].get("comissionados")):
+        dados_tce, mes_tce = tce
+        for x in dados_tce.get("membros") or []:
+            if x.get("nome") and not x.get("dataExoneracao"):
+                ag["tce_ms"].append({"nome": x["nome"], "cargo": x.get("cargo") or "Membro do TCE-MS", "desde": _data(x.get("dataNomeacao"))})
+        for x in dados_tce.get("comissionados") or []:
+            if x.get("nome") and not x.get("dataExoneracao"):
+                fn = (x.get("funcaoCargoComissao") or "").strip()
+                com["tce_ms"].append({"nome": x["nome"], "cargo": f"{x.get('cargo') or ''}{' / ' + fn if fn else ''} — {x.get('lotacao') or ''}".strip(" —"),
+                                      "desde": _data(x.get("dataNomeacao")), "fonte": f"folha do TCE-MS, {mes_tce} (portal de transparência)"})
+        cob["tce_ms"] = (f"folha {mes_tce} do portal de transparência do TCE-MS: agentes = vínculo MEMBROS (conselheiros, "
+                         "substitutos e procuradores de contas); comissionados = vínculo COMISSIONADO, sem exonerados")
+    else:
+        cob["tce_ms"] = "não verificado: a folha do TCE-MS não foi lida nesta execução (fonte indisponível)"
     return com, ag, cob
 
 
@@ -220,7 +268,14 @@ def main(argv):
             print(f"folha do Estado {mes}: {len(folha)} linhas; campos: {sorted(folha[0].keys()) if folha else []}")
         except Exception as e:  # noqa: BLE001
             print(f"⚠️ folha do Estado indisponível ({type(e).__name__}) — Governo de MS só com os agentes")
-    com, ag, cob = bases(folha)
+    tce = None
+    if "--sem-tce" not in argv:
+        try:
+            tce = folha_tce()
+            print(f"folha do TCE-MS {tce[1]}: {len(tce[0].get('membros') or [])} membros, {len(tce[0].get('comissionados') or [])} comissionados")
+        except Exception as e:  # noqa: BLE001
+            print(f"⚠️ folha do TCE-MS indisponível ({type(e).__name__}) — TCE-MS fica não verificado")
+    com, ag, cob = bases(folha, tce)
     pares, simples, homonimos, _ = cruzar(com, ag, nomeacoes_diarios())
     r = resumo(com, ag, pares, simples, homonimos, cob)
     SAIDA.mkdir(parents=True, exist_ok=True)
