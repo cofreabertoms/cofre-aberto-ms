@@ -17,7 +17,7 @@ nomeação dos diários quando houver). O caso simples (só um sentido) é só c
 
 Uso: python3 scripts/pf_nepotismo.py [--sem-estado]   (sem a folha do Estado, que só é lida no Actions)
 """
-import json, re, sys
+import json, os, re, sys
 from collections import Counter, defaultdict
 from datetime import date
 from pathlib import Path
@@ -30,7 +30,8 @@ ROOT = Path(__file__).resolve().parent.parent
 DADOS = ROOT / "dados"
 SAIDA = ROOT / "pente_fino_tmp" / "nepotismo"
 ROTULO = {"camara_cg": "Câmara Municipal de Campo Grande", "prefeitura_cg": "Prefeitura de Campo Grande",
-          "alems": "Assembleia Legislativa (ALEMS)", "governo_ms": "Governo de MS", "tce_ms": "TCE-MS"}
+          "alems": "Assembleia Legislativa (ALEMS)", "governo_ms": "Governo de MS", "tce_ms": "TCE-MS",
+          "mpms": "Ministério Público de MS (MPMS)"}
 CPF = re.compile(r"\d{3}\.?\d{3}\.?\d{3}-?\d{2}")
 
 
@@ -128,7 +129,7 @@ def folha_tce(pausa=7, meses_atras=4):
     return {}, None
 
 
-def bases(folha_estado=None, tce=None):
+def bases(folha_estado=None, tce=None, mpms=None):
     """(comissionados, agentes, cobertura): {orgao: [{'nome','cargo','desde','fonte'}]}."""
     com, ag, cob = defaultdict(list), defaultdict(list), {}
     fora = Counter()
@@ -201,6 +202,21 @@ def bases(folha_estado=None, tce=None):
                          "substitutos e procuradores de contas); comissionados = vínculo COMISSIONADO, sem exonerados")
     else:
         cob["tce_ms"] = "não verificado: a folha do TCE-MS não foi lida nesta execução (fonte indisponível)"
+    if mpms:
+        # MPMS: a lista oficial já é só de quem tem função gratificada ou cargo em comissão (pedido do dono, 28/12/2026);
+        # membros (procuradores e promotores) = agentes, sem data publicada → nível no máximo médio; matrícula já descartada
+        for x in mpms.get("membros") or []:
+            if x.get("nome"):
+                ag["mpms"].append({"nome": x["nome"], "cargo": x.get("cargo") or "Membro do MPMS", "desde": _data(x.get("desde"))})
+        for x in mpms.get("servidores") or []:
+            if x.get("nome"):
+                com["mpms"].append({"nome": x["nome"], "cargo": f"{x.get('cargo') or ''} — {x.get('lotacao') or ''}".strip(" —"),
+                                    "desde": _data(x.get("desde")), "fonte": f"MPMS, funções gratificadas/cargos em comissão {mpms.get('competencia')}"})
+        cob["mpms"] = (f"lista oficial do MPMS {mpms.get('competencia')} (portal de transparência, baixada pelo dono): "
+                       f"servidores com função/cargo em comissão = comissionados; membros = agentes (sem data de nomeação publicada); "
+                       f"{len(mpms.get('naoVerificado') or [])} não verificados (só posto militar)")
+    else:
+        cob["mpms"] = "não verificado: lista do MPMS não disponível nesta execução"
     cob["regraVinculo"] = ("só livre nomeação/indicação (aprovada pelo dono em 28/12/2026): comissionados e efetivos/cedidos com "
                            "função comissionada; fora efetivos sem função, estagiários, terceirizados, cedidos sem função, aposentados e pensionistas")
     cob["foraPorVinculo"] = {ROTULO[k]: v for k, v in fora.items()}
@@ -325,7 +341,12 @@ def main(argv):
             print(f"folha do TCE-MS {tce[1]}: " + ", ".join(f"{len(v)} {k}" for k, v in tce[0].items()))
         except Exception as e:  # noqa: BLE001
             print(f"⚠️ folha do TCE-MS indisponível ({type(e).__name__}) — TCE-MS fica não verificado")
-    com, ag, cob = bases(folha, tce)
+    mpms = None
+    arq = os.environ.get("MPMS_JSON")
+    if arq and Path(arq).is_file():
+        mpms = _j(Path(arq), None)
+        print(f"lista do MPMS {mpms.get('competencia')}: {len(mpms.get('membros') or [])} membros, {len(mpms.get('servidores') or [])} servidores")
+    com, ag, cob = bases(folha, tce, mpms)
     pares, simples, homonimos, _ = cruzar(com, ag, nomeacoes_diarios())
     r = resumo(com, ag, pares, simples, homonimos, cob)
     SAIDA.mkdir(parents=True, exist_ok=True)

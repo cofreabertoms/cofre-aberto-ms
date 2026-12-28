@@ -87,6 +87,17 @@ sem_data = N.par("camara_cg", "alems", [{"regra": "raro", "sobrenome": "X", "dat
                  [{"regra": "raro", "sobrenome": "Y", "dataNomeacao": None}], 365)
 ok(sem_data["nivel"] == "médio", "sem data o sinal não passa de nível médio")
 
+# MPMS (pedido do dono, 28/12/2026): servidores da lista oficial = comissionados; membros = agentes sem data
+mp = {"competencia": "2026-11", "membros": [{"nome": "FULANO DE TAL SOUZA", "cargo": "PROMOTOR DE JUSTIÇA", "desde": None}],
+      "servidores": [{"nome": "CICLANO BELTRANO", "cargo": "ASSESSOR JURÍDICO", "lotacao": "ASSESSORIA", "desde": "2025-01-07"}],
+      "naoVerificado": [{"motivo": "só o posto militar"}]}
+c4, a4, cob4 = N.bases(None, None, mp)
+ok(len(c4["mpms"]) == 1 and str(c4["mpms"][0]["desde"]) == "2025-01-07", "servidor do MPMS não entrou como comissionado com data")
+ok(len(a4["mpms"]) == 1 and a4["mpms"][0]["desde"] is None, "membro do MPMS não entrou como agente sem data")
+ok("1 não verificados" in cob4["mpms"] and "matr" not in json.dumps(mp), "cobertura do MPMS sem os não verificados")
+ok("não verificado" in N.bases(None, None)[2]["mpms"], "sem a lista, o MPMS não fica não verificado")
+ok("MPMS_JSON" in (ROOT / ".github/workflows/pente-fino-nepotismo.yml").read_text(encoding="utf-8"), "workflow não lê a lista do MPMS da fila")
+
 wf = yaml.safe_load(open(ROOT / ".github/workflows/pente-fino-nepotismo.yml", encoding="utf-8"))
 txt = (ROOT / ".github/workflows/pente-fino-nepotismo.yml").read_text(encoding="utf-8")
 ok("upload-artifact" not in txt and "nepotismo/$MES" in txt and "varreduras/" not in txt.split("run:")[-1], "entrega fora da pasta própria ou com artefato")
