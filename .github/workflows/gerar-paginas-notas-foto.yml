@@ -34,6 +34,7 @@ jobs:
         run: |
           test -n "$GOOGLE_MAPS_EMBED_API_KEY"
           python3 scripts/gerar_paginas_notas_camara_cg.py
+          python3 scripts/aplicar_selo_icp.py   # selo do ICP (exibição aprovada pelo dono em 27/12/2026)
           python3 tests/test_fornecedor_na_nota.py
           n=$(grep -rl "maps/embed/v1/streetview" vereador --include=index.html | wc -l)
           echo "páginas com foto incorporada: $n"

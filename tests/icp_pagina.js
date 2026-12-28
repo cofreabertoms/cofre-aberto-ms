@@ -72,7 +72,10 @@ const norm = t => (t || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase
   const selo = await p.$("#tab-governo-ms .selo-icp");
   ok("aba Governo MS mostra o selo do ICP", !!selo);
   if (selo) {
-    ok("selo = status do ICP", (await selo.textContent()).includes(icp.bases["governo-ms"].statusRotulo));
+    // 27/12/2026 (exibição aprovada pelo dono): o selo mostra o rótulo verde/cinza/vermelho, nunca a nota
+    const resumo = JSON.parse(fs.readFileSync(__dirname + "/../dados/icp_resumo.json", "utf8"));
+    const txt = await selo.textContent();
+    ok("selo = selo do ICP (sem a nota)", txt.includes(resumo.bases["governo-ms"].selo.rotulo) && !/ICP\s*\d/.test(txt));
     await selo.click(); await p.waitForTimeout(2500);
     ok("clique no selo abre o detalhe da base na aba do ICP", (await p.textContent("#icp-detalhe h2")) === icp.bases["governo-ms"].nome);
   }

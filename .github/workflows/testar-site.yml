@@ -181,6 +181,8 @@ jobs:
         run: python3 tests/test_pf_nepotismo.py
       - name: Emendas — problema na fonte (CGU download × API com protocolo; aprovado pelo dono em 27/12/2026)
         run: python3 tests/test_problema_fonte_emendas.py
+      - name: Selo do ICP no lugar da nota (só exibição; aprovado pelo dono em 27/12/2026)
+        run: python3 tests/test_selo_icp.py
 
       - name: SEO entidades e cidades (breadcrumb, hub de cidade, empresa leve, descrição de nota)
         run: python3 tests/test_seo_entidades.py

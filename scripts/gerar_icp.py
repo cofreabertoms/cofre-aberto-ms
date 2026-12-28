@@ -44,6 +44,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 import gerar_monitoramento as gm  # noqa: E402
+import selo_icp as _selo  # noqa: E402  selo por base (exibição aprovada pelo dono em 27/12/2026)
 import validar_fontes as vf  # noqa: E402  (hash dos registros para a janela de 30 dias)
 import icp_metodologia as met  # noqa: E402  (registro das fontes, datas, classificação base)
 from registrar_execucao import JOB_BASES, BOM, RUIM, DESCONHECIDO, bases_da_linha  # noqa: E402
@@ -633,7 +634,9 @@ def main():
     resumo = {"geradoEm": icp.get("geradoEm"), "nota": icp.get("nota"), "bases": {
         k: {"statusCor": b.get("statusCor"), "statusRotulo": b.get("statusRotulo"), "nota": b.get("nota"), "nivel": b.get("nivel"),
             "motivo": b.get("motivo"), "avisosMetodologicos": (b.get("avisosMetodologicos") or [])[:1],
-            "cobertura": {kk: (b.get("cobertura") or {}).get(kk) for kk in ("calculavel", "percentual")}}
+            "cobertura": {kk: (b.get("cobertura") or {}).get(kk) for kk in ("calculavel", "percentual")},
+            # 27/12/2026 (exibição aprovada pelo dono): o painel mostra o selo, não a nota (nota só em Sobre → Confiabilidade)
+            "selo": dict(zip(("tipo", "motivo", "data"), _selo.estado(b))) | {"rotulo": _selo.ROTULO[_selo.estado(b)[0]]}}
         for k, b in (icp.get("bases") or {}).items()}}
     (DADOS / "icp_resumo.json").write_text(json.dumps(resumo, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     if (os.environ.get("GITHUB_RUN_ID") or "--registrar-historico" in sys.argv) and not os.environ.get("ICP_SEM_HISTORICO"):

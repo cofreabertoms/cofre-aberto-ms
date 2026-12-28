@@ -27,6 +27,7 @@ jobs:
           pip install requests -q
           python3 scripts/restaurar_gabinete_cg.py
           python3 scripts/gerar_paginas_parlamentares.py
+          python3 scripts/aplicar_selo_icp.py   # selo do ICP (27/12/2026)
       - name: Testes de nomes e CPF
         run: |
           python3 tests/test_camara_cg_blocos.py
