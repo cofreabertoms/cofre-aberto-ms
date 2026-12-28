@@ -36,9 +36,11 @@ eq_html = g.bloco_equipe({"grupo": "vereador", "nome": "Maicon Nogueira", "gabin
 # 26/12/2026 (aprovado pelo dono em 26/12/2026): os 688 com nome (folha 11/2026 com local de trabalho); a composição atual segue
 # "não verificada" (a folha republicada não informa o gabinete) e o aviso continua visível
 ok("<th>Nome</th>" in eq_html and "composição atual fica não verificada" in eq_html, "equipe da página sem nome ou sem o aviso de composição não verificada")
-# Decisão do dono em 23/12/2026: 2 servidores saem do gabinete do Maicon e ficam "Câmara — lotação a confirmar".
+# Decisão do dono em 23/12/2026: 2 servidores saem do gabinete do Maicon e ficam "Câmara — lotação a confirmar";
+# texto da nota pública trocado por decisão do dono de 27/12/2026 (aguarda a LAI, prazo 12/01/2027).
 lac = cam.get("lotacaoAConfirmar") or {}
-ok("2 servidores foram retirados por decisão do Cofre Aberto MS" in eq_html and maicon["gabinete"]["numFuncionarios"] == 15
+ok("A folha oficial de 11/2026 registrava 2 servidores neste gabinete (R$ 14.191,66). A lotação foi questionada e aguarda confirmação oficial" in eq_html
+   and "decisão do Cofre Aberto MS" not in eq_html and maicon["gabinete"]["numFuncionarios"] == 15
    and len(maicon["gabinete"]["equipe"]) == 15
    and abs(maicon["gabinete"]["gastoPessoalMensal"] - 109241.51) < 0.005
    and abs(sum(x["bruto"] for x in maicon["gabinete"]["equipe"]) - 109241.51) < 0.005, "gabinete Maicon: 15 / R$ 109.241,51 com nota")
