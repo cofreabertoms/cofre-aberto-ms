@@ -1,0 +1,29 @@
+name: Diagnóstico das fontes de condenações (só leitura)
+
+# Inventário pedido pelo dono em 27/12/2026 (item 2b): CNJ (improbidade), TCE-MS (contas irregulares) e TSE (dados
+# abertos de candidaturas e cassações). Só leitura, nada é gravado; o log traz só estrutura (campos, captcha, links de
+# download, cabeçalho de CSV e contagens agregadas) — nunca nome, CPF ou linha de registro. Roda no push deste arquivo
+# ou do script, e à mão.
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/diagnostico-condenacoes.yml
+      - scripts/diagnostico_condenacoes.py
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  diagnostico:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -q requests
+      - name: Diagnóstico (só leitura)
+        run: python3 -u scripts/diagnostico_condenacoes.py
