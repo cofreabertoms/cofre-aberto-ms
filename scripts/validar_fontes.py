@@ -1485,6 +1485,13 @@ def v_tjms():
         o = next((x for x in ss.get("orgaos") or [] if x.get("orgao", "").startswith(pref)), None)
         if not o:
             continue
+        if "Anexo I" in (o.get("fonte") or ""):
+            # folha do próprio TJMS (pedido do dono, 28/12/2026): o portal não abre fora do Brasil e o arquivo foi baixado à mão,
+            # então não há releitura automática → não verificado (fonte None), nunca conferido com o próprio arquivo
+            itens += [(f"{pref}: magistrados (folha do próprio TJMS, não relida fora do Brasil)", o["pessoas"], None),
+                      (f"{pref}: salário-base total (folha do próprio TJMS, não relida fora do Brasil)", o["totalBase"], None)]
+            por[o["orgao"]] = (o.get("pessoas") or 0, False)
+            continue
         m, a = o["mes"].split("/")
         d = get(f"https://api.dadosjusbr.org/v2/dados/{oid}/{int(a)}/{int(m)}")
         s = ((d or {}).get("sumarios") or {}).get("membros_ativos") or {}

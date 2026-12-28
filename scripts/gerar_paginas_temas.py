@@ -596,7 +596,7 @@ def tema_supersalarios():
         return None
     rk = sorted(ss.get("ranking") or [], key=lambda p: -(p.get("liquido") or 0))[:25]
     r0 = (f"Em MS, {milhar(ss.get('liquidoAcimaTeto') or 0)} pessoas receberam salário líquido acima do teto de {brl(ss['teto'])} no último mês "
-          f"publicado por cada órgão (fonte: contracheques dos órgãos e DadosJusBr; dados de {quando()}).")
+          f"publicado por cada órgão (fonte: contracheques dos órgãos, folha do próprio TJMS e DadosJusBr; dados de {quando()}).")
     corpo = f"<div class='resposta'>{e(r0)}</div>" + nota_ss_393()
     if _hoje_cg().isoformat() <= "2027-03-23":  # nota de correção datada, 90 dias (decisão do dono em 23/12/2026)
         corpo += f"<p class='aviso'><strong>{e(NOTA_MATRICULA_SS)}</strong></p>"
@@ -616,6 +616,28 @@ def tema_supersalarios():
     corpo += "<h2>Por órgão</h2>" + tabela(["Órgão", "#Pessoas", "#Líquido acima do teto", "#Maior líquido"], [
         f"<tr><td>{e(o['orgao'])}<br><small>{e(o.get('mes') or '')}</small></td><td class='num'>{milhar(o.get('pessoas') or 0)}</td>"
         f"<td class='num'>{milhar(o.get('liquidoAcimaTeto') or 0)}</td><td class='num'>{brl(o.get('maiorLiquido'))}</td></tr>" for o in ss.get("orgaos", [])])
+    tj = next((o for o in ss.get("orgaos", []) if "Anexo I" in (o.get("fonte") or "")), None)
+    if tj:  # fonte primária do TJMS (pedido do dono em 28/12/2026)
+        cm, cp = tj.get("composicaoMedia") or {}, tj.get("comparacao") or {}
+        corpo += f"<h2>TJMS: magistrados em {e(tj.get('mes') or '')}</h2>"
+        if cm:
+            corpo += tabela(["Parte do contracheque (média por magistrado)", "#Valor"], [
+                f"<tr><td>Fixo (subsídio + vantagens pessoais e gratificações)</td><td class='num'>{brl(cm.get('fixo'))}</td></tr>",
+                f"<tr><td>Indenizações</td><td class='num'>{brl(cm.get('indenizacoes'))}</td></tr>",
+                f"<tr><td>Eventuais do mês (vantagens eventuais)</td><td class='num'>{brl(cm.get('eventuais'))}</td></tr>"])
+            corpo += ("<p><small>Vantagens eventuais são pagamentos pontuais (por exemplo, atrasados ou passivos) e podem não se repetir "
+                      "nos próximos meses; a natureza de cada pagamento não é informada pela fonte (o Anexo I traz só o total da coluna).</small></p>")
+        if cp:
+            corpo += tabela(["Comparação", f"#{e(cp.get('mes') or '')}", f"#{e(tj.get('mes') or '')}"], [
+                f"<tr><td>Magistrados</td><td class='num'>{milhar(cp.get('pessoas') or 0)}</td><td class='num'>{milhar(tj.get('pessoas') or 0)}</td></tr>",
+                f"<tr><td>Média bruta</td><td class='num'>{brl(cp.get('mediaBruta'))}</td><td class='num'>{brl(tj.get('mediaBruta'))}</td></tr>",
+                f"<tr><td>Média líquida</td><td class='num'>{brl(cp.get('mediaLiquida'))}</td><td class='num'>{brl(tj.get('mediaLiquida'))}</td></tr>",
+                f"<tr><td>Líquido acima do teto</td><td class='num'>{milhar(cp.get('liquidoAcimaTeto') or 0)}</td><td class='num'>{milhar(tj.get('liquidoAcimaTeto') or 0)}</td></tr>"])
+            corpo += f"<p><small>{e(cp.get('mes') or '')}: DadosJusBr (contracheques enviados ao CNJ); {e(tj.get('mes') or '')}: folha do próprio TJMS.</small></p>"
+        corpo += (f"<p class='aviso'><small>TJMS: folha de {e(tj.get('mes') or '')} publicada pelo próprio tribunal (Anexo I da Resolução CNJ 215), "
+                  "no lugar do DadosJusBr, que parou em 09/2026 (fica de reserva). A fonte separa os valores por coluna (subsídio, vantagens pessoais, "
+                  "indenizações, vantagens eventuais e gratificações), não rubrica por rubrica; diárias ficam fora do bruto. "
+                  "Conferência automática na fonte: não verificado (o portal do TJMS não abre fora do Brasil; o arquivo foi baixado à mão).</small></p>")
     corpo += "<p>" + painel("supersalarios", "Ranking completo e cada penduricalho no painel") + "</p>"
     corpo += "<p class='aviso'>Valores do próprio contracheque publicado pelos órgãos. Receber acima do teto pode ter base legal (verbas indenizatórias, atrasados) — o site mostra os números, não acusa ninguém.</p>"
     return ("/supersalarios-ms/", f"Supersalários em MS {ANO}: quem recebe acima do teto | Cofre Aberto MS",

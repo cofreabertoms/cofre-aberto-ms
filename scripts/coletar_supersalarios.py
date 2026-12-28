@@ -148,6 +148,44 @@ def tribunal(orgao, rotulo):
     return list(pessoas.values()), sorted(tipos.values(), key=lambda t: -t["valor"]), serie, f"{m:02d}/{a}"
 
 
+# ── TJMS pela fonte primária (Anexo I da Res. CNJ 215, pedido do dono em 28/12/2026) ──
+PRIMARIA_TJMS = ROOT / "dados" / "tjms_folha_primaria.json"
+COLUNAS_TJMS = [("vantagensPessoais", "Vantagens pessoais", "direitos-pessoais"), ("indenizacoes", "Indenizações", "indenizações"),
+                ("vantagensEventuais", "Vantagens eventuais", "direitos-eventuais"), ("gratificacoes", "Gratificações", "direitos-eventuais")]
+
+
+def _mes_ord(mes):
+    m, a = mes.split("/")
+    return int(a) * 12 + int(m)
+
+
+def tjms_primaria():
+    """Folha do próprio TJMS (Anexo I da Res. CNJ 215), magistrados ativos. Mesma regra do DadosJusBr: base = subsídio
+    (remuneração paradigma + subsídio/função); outras = vantagens pessoais, indenizações, vantagens eventuais e
+    gratificações; bruto = total de créditos; diárias fora do bruto (a fonte já as traz em coluna própria)."""
+    d = json.load(open(PRIMARIA_TJMS, encoding="utf-8"))
+    rot, mes, pessoas = TRIBUNAIS["tjms"], d["mes"], []
+    tipos = {}
+    for x in d["magistrados"]:
+        base = round(x["remuneracaoParadigma"] + x["subsidioFuncao"], 2)
+        itens = [{"item": nome, "valor": round(x[k], 2), "categoria": cat} for k, nome, cat in COLUNAS_TJMS if x[k]]
+        p = {"nome": x["nome"].strip().title(), "matricula": None, "cargo": x["cargo"].strip().capitalize(),
+             "lotacao": x["lotacao"].strip().title(), "orgao": rot, "orgaoId": "tjms", "poder": "Judiciário", "situacao": "Ativo",
+             "mes": mes, "base": base, "outras": round(x["totalCreditos"] - base, 2), "bruto": round(x["totalCreditos"], 2),
+             "descontos": round(x["totalDebitos"], 2), "liquido": round(x["rendimentoLiquido"], 2),
+             "itens": sorted(itens, key=lambda i: -i["valor"])}
+        if x.get("diarias"):
+            p["diarias"] = round(x["diarias"], 2)
+        if x.get("retencaoTeto"):
+            p["retencaoTeto"] = round(x["retencaoTeto"], 2)
+        pessoas.append(p)
+        for i in itens:
+            t = tipos.setdefault(i["item"], {"item": i["item"], "categoria": i["categoria"], "valor": 0.0, "pessoas": 0})
+            t["valor"] += i["valor"]
+            t["pessoas"] += 1
+    return pessoas, sorted(tipos.values(), key=lambda t: -t["valor"]), mes, d
+
+
 # ── Governo do Estado (folha do Portal da Transparência) ─────────────
 def governo():
     folha = "https://gw.sgi.ms.gov.br/d0125/transpfolhadepagamento/v1"
@@ -395,7 +433,43 @@ def main():
     todos, orgaos, penduricalhos, evolucao, falhas, avisos = [], [], {}, {}, [], []
     for oid, rot in TRIBUNAIS.items():
         try:
-            pessoas, tipos, serie, mes = tribunal(oid, rot)
+            if oid == "tjms" and PRIMARIA_TJMS.exists():
+                try:
+                    pessoas, tipos, serie, mes = tribunal(oid, rot)
+                except Exception as e:  # noqa: BLE001  DadosJusBr parado/fora: a primária basta
+                    print(f"  ⚠️ {rot} no DadosJusBr: {e}")
+                    pessoas, tipos, mes = [], [], "01/2000"
+                    serie = (anterior.get("evolucao") or {}).get("tjms", {}).get("meses") or []
+                pp, tp, mp, dp = tjms_primaria()
+                if _mes_ord(mp) >= _mes_ord(mes):
+                    pessoas, tipos, mes = pp, tp, mp
+                    serie = [x for x in serie if x["mes"] != mp] + [{"mes": mp, "pessoas": len(pp), "base": round(sum(p["base"] for p in pp), 2),
+                                                                     "outras": round(sum(p["outras"] for p in pp), 2)}]
+                    serie.sort(key=lambda x: _mes_ord(x["mes"]))
+                    todos += pessoas
+                    o = resumo_orgao(rot, pessoas, mes, "TJMS — Anexo I da Resolução CNJ 215 (folha publicada pelo próprio tribunal)")
+                    o["fonteUrl"], o["fonteObtida"] = dp["url"], dp["obtidoPor"]
+                    # fixo × eventuais (pedido do dono, 28/12/2026): médias por magistrado, pelas colunas do Anexo I
+                    mg, n = dp["magistrados"], len(dp["magistrados"]) or 1
+                    med = lambda *ks: round(sum(sum(x[k] for k in ks) for x in mg) / n, 2)
+                    o["composicaoMedia"] = {"fixo": med("remuneracaoParadigma", "subsidioFuncao", "vantagensPessoais", "gratificacoes"),
+                                            "indenizacoes": med("indenizacoes"), "eventuais": med("vantagensEventuais")}
+                    # comparação com o último mês do DadosJusBr (guardada para os meses seguintes)
+                    prev = next((x for x in anterior.get("orgaos") or [] if x.get("orgao") == rot), None) or {}
+                    if prev.get("mes") and prev.get("mes") != mes and "DadosJusBr" in (prev.get("fonte") or ""):
+                        o["comparacao"] = {k: prev.get(k) for k in ("mes", "fonte", "pessoas", "mediaBruta", "mediaLiquida", "acimaTeto", "liquidoAcimaTeto", "maiorBruto")}
+                    elif prev.get("comparacao"):
+                        o["comparacao"] = prev["comparacao"]
+                    orgaos.append(o)
+                    penduricalhos[oid] = {"orgao": rot, "mes": mes, "nivel": "colunas do Anexo I (a fonte não detalha rubrica por rubrica)",
+                                          "itens": [{**t, "valor": round(t["valor"], 2)} for t in tipos]}
+                    evolucao[oid] = {"orgao": rot, "meses": serie}
+                    print(f"  {rot}: {len(pessoas)} magistrados de {mes} pela fonte primária (Anexo I)")
+                    continue
+                if not pessoas:
+                    raise RuntimeError("sem DadosJusBr e a primária é mais antiga")
+            else:
+                pessoas, tipos, serie, mes = tribunal(oid, rot)
             if not any(p["bruto"] > 0 for p in pessoas):
                 # ex.: TRE-MS — juízes eleitorais só recebem uma gratificação e o pacote do mês veio zerado
                 avisos.append(f"{rot}: o DadosJusBr publicou {mes} com valores zerados; o órgão fica fora do ranking")
@@ -484,7 +558,7 @@ def main():
     acima = [p for p in todos if p["bruto"] > TETO]
     out = {"ano": ANO, "ultimaAtualizacao": _agora_local_cg().isoformat(timespec="seconds"),
            "teto": TETO, "tetoFonte": TETO_FONTE,
-           "fontes": {"judiciario": "https://dadosjusbr.org/", "governo": "https://www.transparencia.ms.gov.br/",
+           "fontes": {"judiciario": "https://dadosjusbr.org/", "tjms": "https://adjus.tjms.jus.br/transparencia/", "governo": "https://www.transparencia.ms.gov.br/",
                       "tce": "https://transparencia.tce.ms.gov.br/"},
            "totalPessoas": len(todos), "acimaTeto": len(acima), "valorAcimaTeto": round(sum(p["bruto"] - TETO for p in acima), 2),
            "liquidoAcimaTeto": sum(1 for p in todos if p["liquido"] > TETO), "avisos": avisos,
