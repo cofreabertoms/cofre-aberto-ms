@@ -53,5 +53,6 @@ relatados para "Já relatado".
 | 28/12/2026 | Lista de contas irregulares do TCE-MS (contasirregulares.tce.ms.gov.br) | sem resposta (erro de conexão) desta sessão e do Actions; a consulta de processos do TCE-MS responde | 28/12/2026 (diagnóstico só leitura) |
 | 25/12/2026 | Folha de Bonito e de Miranda (Fiorilli) | HTTP 500 do servidor da Fiorilli em todos os meses; despesas funcionam | 25/12/2026 |
 | 14/12/2026 | Câmara de Bela Vista (Quality) | portal instável (503); última coleta 14/12/2026 | 26/12/2026 (coleta diária, sem resposta) |
-| 25/12/2026 | TJMS (www e www5) | bloqueado fora do Brasil (também a partir do Actions) | 25/12/2026 |
+| 25/12/2026 | TJMS (www e www5) | bloqueado fora do Brasil (também a partir do Actions); Anexo V/VII da Res. CNJ 102 fica para download pelo Chrome do dono | 28/12/2026 (diagnóstico do nepotismo cruzado) |
+| 28/12/2026 | MPMS (www.mpms.mp.br, transparencia, transparenciaweb, feadmptransparencia) | sem conexão desta sessão e do Actions (provável bloqueio fora do Brasil); relação de comissionados fica para download pelo Chrome do dono | 28/12/2026 |
 | 23/12/2026 | Site da Câmara de CG | "Bot Verification" (não contornar); em 28/12/2026 a lista do Diário do Legislativo abriu, mas as páginas das edições voltaram com captcha: acesso parado | 28/12/2026 |
