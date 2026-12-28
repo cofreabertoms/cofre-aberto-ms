@@ -1,8 +1,8 @@
 {
  "_sobre": "Data da coleta por base (item b da correção de 27/12/2026). Gerado por scripts/coleta_por_base.py; aviso=true: a página mostra que os dados dessa base são da data em ultima_ok.",
- "gerado": "2026-12-28T11:22:01-04:00",
+ "gerado": "2026-12-28T16:06:42-04:00",
  "dia_cg": "2026-12-28",
- "execucao": "52318130707",
+ "execucao": "52373856133",
  "jobs": {
   "coletar_camaras_ms": {
    "resultado": "success",
@@ -73,10 +73,8 @@
   "coletar_verba_camara": {
    "resultado": "success",
    "dia": "2026-12-28",
-   "refazer": true,
-   "pendentes": [
-    "Coletar contratos da Câmara CG"
-   ]
+   "refazer": false,
+   "pendentes": []
   }
  },
  "bases": {
@@ -209,7 +207,7 @@
    "situacao": "ok",
    "coleta": "2026-12-28",
    "aviso": false,
-   "minutos": 29.4,
+   "minutos": 3.7,
    "limite": 37.0
   },
   "coletar_verba_camara|Coletar contratos da Câmara CG": {
@@ -220,13 +218,12 @@
     "/orgao/camara-campo-grande/",
     "/camara-municipal/campo-grande/"
    ],
-   "ultima_ok": "2026-12-27",
-   "situacao": "fonte lenta",
+   "ultima_ok": "2026-12-28",
+   "situacao": "ok",
    "coleta": "2026-12-28",
-   "aviso": true,
-   "minutos": 5.0,
-   "limite": 5.0,
-   "motivo": "a fonte não respondeu a tempo"
+   "aviso": false,
+   "minutos": 1.3,
+   "limite": 5.0
   },
   "coletar_verba_camara|Portal novo da Câmara CG": {
    "job": "coletar_verba_camara",
