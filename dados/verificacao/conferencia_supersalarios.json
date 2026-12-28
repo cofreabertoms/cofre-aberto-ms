@@ -1,22 +1,21 @@
 {
-  "geradoEm": "2026-12-27T12:12:42",
+  "geradoEm": "2026-12-27T18:53:12",
   "metodo": "Roda no robô diário, depois da coleta (precisa da folha completa, sem CPF: artefato folha-supersalarios-* CIFRADO — artefato de repositório público\né baixável por qualquer usuário logado no GitHub; ver SEGURANCA_ARTEFATOS.md).\nGrupos (os mesmos da antiga lista manual):\n  supersalario   todos os contracheques com líquido acima do teto do mês\n  intermediario  100 sorteados (semente 42, estratificado por órgão) entre bruto acima e líquido abaixo do teto\n  amostra        100 sorteados abaixo do teto (semente = data, estratificado por órgão), com janela de 30 dias + hash\nCada contracheque é reconsultado e recebe status \"confere\", \"diverge\" ou \"não verificado (motivo)\":\n  Governo MS     nova consulta à folha do Estado pelo nome dentro do órgão (mesma matrícula): bruto, eventuais e\n                 líquido. Rótulo: \"mesma fonte — confirma a leitura\". A fonte publica só remuneração fixa, eventuais e\n                 valor após deduções: não é possível separar verbas indenizatórias.\n  TRT24          comparado com a folha lida no portal do próprio TRT24 (Anexo VIII) na mesma coleta\n                 (dados/trt24_magistrados.json): bruto e líquido. Rótulo: \"conferido no arquivo original do órgão\".\n  TJMS           o portal do TJMS bloqueia acessos de fora do Brasil: sem o arquivo original → não verificado.\n  TCE-MS         servidores: nova consulta ao portal do TCE por matrícula (salário-base, outras verbas, líquido).\n                 Membros (contracheque em PDF): não verificado até a dupla extração do PDF do TCE entrar.\nCampo que a fonte não informa (regra de 21/11/2026): o campo fica \"não verificado — <fonte> não informa <campo>\",\nnunca é completado com o nosso próprio número. Ex.: o Anexo VIII do TRT24 não informa os \"descontos diversos\"\n(consignados, pensão): quando o painel do CNJ tem descontos que o Anexo VIII não lista, o líquido não é comparado.\nO contracheque só fica \"confere\" se todos os campos comparados batem; com algum campo não verificado e nenhum\ndivergente, fica \"não verificado\" (o motivo diz o que conferiu). Coluna \"campos\": o status de cada campo.\nDivergência com o Anexo VIII (Judiciário): vai para \"divergenciasFonte\" no JSON, com os dois valores lado a lado e\numa frase neutra sobre a fonte — o site mostra um selo na linha da pessoa (o número publicado continua o do CNJ).\nTeto: config/teto.json (valor, data de início e lei), aplicado pelo mês de cada contracheque.\nRubricas (Judiciário e membros do TCE): config/rubricas.json (remuneratório, indenizatório ou excluído do teto, com a\nbase legal). Rubrica fora da tabela → \"não verificado — rubrica não classificada\" (aviso no log). Não adivinha.",
   "grupos": {
     "supersalario": {
-      "confere": 357,
+      "confere": 358,
       "diverge": 22,
-      "nao_verificado": 49,
-      "total": 428
+      "nao_verificado": 20,
+      "total": 400
     },
     "intermediario": {
-      "confere": 95,
-      "nao_verificado": 3,
+      "confere": 94,
+      "nao_verificado": 4,
       "diverge": 2,
       "total": 100
     },
     "amostra": {
-      "confere": 99,
-      "nao_verificado": 1,
+      "confere": 100,
       "total": 100
     }
   },
@@ -25,7 +24,8 @@
       "confere": 3
     },
     "Governo MS — AGEPREV": {
-      "confere": 99
+      "confere": 97,
+      "nao_verificado": 3
     },
     "Governo MS — AGESUL": {
       "confere": 1
@@ -40,8 +40,7 @@
       "confere": 1
     },
     "Governo MS — DGPC": {
-      "confere": 18,
-      "nao_verificado": 2
+      "confere": 20
     },
     "Governo MS — FUNDECT": {
       "confere": 3
@@ -65,12 +64,11 @@
       "confere": 1
     },
     "Governo MS — SED": {
-      "confere": 37,
-      "nao_verificado": 1
+      "confere": 38
     },
     "Governo MS — SEFAZ": {
       "confere": 125,
-      "nao_verificado": 3
+      "nao_verificado": 4
     },
     "Governo MS — SEGOV": {
       "confere": 1
@@ -85,10 +83,10 @@
       "confere": 2
     },
     "TCE-MS — Tribunal de Contas (membros)": {
-      "nao_verificado": 14
+      "nao_verificado": 10
     },
     "TCE-MS — Tribunal de Contas (servidores)": {
-      "nao_verificado": 28
+      "nao_verificado": 2
     },
     "TJMS — Tribunal de Justiça": {
       "confere": 216
@@ -101,42 +99,42 @@
   },
   "naoVerificadoPorMotivo": [
     [
-      "fonte inacessível (portal do TCE)",
-      28
-    ],
-    [
       "rubrica não classificada",
-      14
+      10
     ],
     [
       "matrícula não encontrada na nova consulta (nome/órgão)",
-      6
+      7
     ],
     [
       "bruto confere; líquido não verificado — o Anexo VIII não informa os descontos diversos",
       5
+    ],
+    [
+      "matrícula não encontrada na nova consulta",
+      2
     ]
   ],
   "rubricasNaoClassificadas": [
     [
-      "Parcela de Valorização por Tempo de Antiguidade na Carreira (PVTAC)",
-      14
+      "Gratificação por Exercício Cumulativo de Jurisdição, Atribuição ou Ofício (GECJAO)",
+      10
     ],
     [
-      "Gratificação por Exercício Cumulativo de Jurisdição, Atribuição ou Ofício (GECJAO)",
-      13
+      "Parcela de Valorização por Tempo de Antiguidade na Carreira (PVTAC)",
+      10
     ],
     [
       "Gratificação por Exercício Cumulativo de Jurisdição (GAJU)",
-      13
+      10
     ],
     [
       "Auxílio- Saúde",
-      12
+      8
     ],
     [
       "Abono de Permanência",
-      6
+      5
     ],
     [
       "Gratificação por Atuação em Concurso Público (em extinção)",
@@ -620,14 +618,14 @@
   ],
   "clopperPearson": {
     "amostra": {
-      "conferidos": 99,
+      "conferidos": 100,
       "comErro": 0,
-      "limiteSuperior95": 0.0298
+      "limiteSuperior95": 0.0295
     },
     "intermediario": {
-      "conferidos": 97,
+      "conferidos": 96,
       "comErro": 2,
-      "limiteSuperior95": 0.0635
+      "limiteSuperior95": 0.0641
     }
   },
   "teto": [
@@ -4919,7 +4917,107 @@
     "f2115943a962": "2026-12-27",
     "b72305213901": "2026-12-27",
     "3c3461f08e7f": "2026-12-27",
-    "43bbfc32a3cd": "2026-12-27"
+    "43bbfc32a3cd": "2026-12-27",
+    "2ce0c59a6f53": "2026-12-27",
+    "7ba5e47e39f2": "2026-12-27",
+    "13e7639121f9": "2026-12-27",
+    "4c9d9c7f3db8": "2026-12-27",
+    "fdbef98a4753": "2026-12-27",
+    "60e015ede0fd": "2026-12-27",
+    "fdc8c9fdd031": "2026-12-27",
+    "e7e593b8486e": "2026-12-27",
+    "e24bcf8d5bd1": "2026-12-27",
+    "21572cf068ef": "2026-12-27",
+    "6ce9dcda09fa": "2026-12-27",
+    "bf2223e96675": "2026-12-27",
+    "9c1ce8efef1e": "2026-12-27",
+    "8f50bf5774eb": "2026-12-27",
+    "0881a8d2b1f1": "2026-12-27",
+    "dd5733a96d74": "2026-12-27",
+    "34e22aec1574": "2026-12-27",
+    "2da6acfec12d": "2026-12-27",
+    "1a2bb387556f": "2026-12-27",
+    "041bf7578e97": "2026-12-27",
+    "18a5f2bad83e": "2026-12-27",
+    "0e3f57af52cd": "2026-12-27",
+    "1f22222c51a6": "2026-12-27",
+    "2ff5bc9e4e97": "2026-12-27",
+    "e25dc6c6006f": "2026-12-27",
+    "9392fac1189b": "2026-12-27",
+    "e8dc7f79dae5": "2026-12-27",
+    "b0c32d7bcfbe": "2026-12-27",
+    "6945e2d9c7b7": "2026-12-27",
+    "9abd048b0d4b": "2026-12-27",
+    "f98bfb514826": "2026-12-27",
+    "52fa935d7431": "2026-12-27",
+    "4cac88c444f3": "2026-12-27",
+    "c23d6e780ab3": "2026-12-27",
+    "b9640a305954": "2026-12-27",
+    "01b0aa607b2f": "2026-12-27",
+    "015659a6315f": "2026-12-27",
+    "0bf23ea1e54c": "2026-12-27",
+    "bb22c6de404b": "2026-12-27",
+    "caa6d1f631d4": "2026-12-27",
+    "2599f1621275": "2026-12-27",
+    "14c65e931186": "2026-12-27",
+    "511fb66909b2": "2026-12-27",
+    "cc2ba0170261": "2026-12-27",
+    "8f79496b992e": "2026-12-27",
+    "c54d047927b6": "2026-12-27",
+    "f926cf98f884": "2026-12-27",
+    "5f4fff6daefa": "2026-12-27",
+    "50d6e962ab8c": "2026-12-27",
+    "c611ed8f3968": "2026-12-27",
+    "e5c3c37f5bf8": "2026-12-27",
+    "b31e4637857b": "2026-12-27",
+    "56a87082f594": "2026-12-27",
+    "2ede44d44cf3": "2026-12-27",
+    "f9603f49753d": "2026-12-27",
+    "42d5d3c62472": "2026-12-27",
+    "e67e05dbc4d4": "2026-12-27",
+    "aeca4b88a417": "2026-12-27",
+    "d43c0a44d363": "2026-12-27",
+    "aadf336a32c1": "2026-12-27",
+    "5b803f32b5a6": "2026-12-27",
+    "3442efa663aa": "2026-12-27",
+    "6abee22f0ed7": "2026-12-27",
+    "d1e582965c93": "2026-12-27",
+    "f9d4eef81e6b": "2026-12-27",
+    "967f1662d74c": "2026-12-27",
+    "28fdf77d76c4": "2026-12-27",
+    "a7dcdff8fb24": "2026-12-27",
+    "d201b820f99e": "2026-12-27",
+    "3a058b9e910c": "2026-12-27",
+    "269b571f04ec": "2026-12-27",
+    "76b39c8da30e": "2026-12-27",
+    "55c8e73638d1": "2026-12-27",
+    "80e96701b6db": "2026-12-27",
+    "7acfa4dc075c": "2026-12-27",
+    "0fa7a1918675": "2026-12-27",
+    "dd2e421723e2": "2026-12-27",
+    "85fa035f72af": "2026-12-27",
+    "04e22c21af07": "2026-12-27",
+    "ea8b86a7c5fa": "2026-12-27",
+    "409aee6f756d": "2026-12-27",
+    "a230018452d7": "2026-12-27",
+    "5867581e3e94": "2026-12-27",
+    "722c590641fc": "2026-12-27",
+    "a8b31897118f": "2026-12-27",
+    "f901d5660130": "2026-12-27",
+    "d5c6e5257534": "2026-12-27",
+    "397abf693081": "2026-12-27",
+    "57d3f6219a06": "2026-12-27",
+    "627b66898fb8": "2026-12-27",
+    "5d7d38da8568": "2026-12-27",
+    "ff64c3f59214": "2026-12-27",
+    "bd97ddaed024": "2026-12-27",
+    "56e5656ea9fb": "2026-12-27",
+    "ae6a37750697": "2026-12-27",
+    "5237fd542251": "2026-12-27",
+    "bde1f22633c8": "2026-12-27",
+    "7cd2798008d3": "2026-12-27",
+    "927530468bdd": "2026-12-27",
+    "17ba2bc27875": "2026-12-27"
   },
   "rotulos": {
     "governo": "mesma fonte — confirma a leitura",
