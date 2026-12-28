@@ -704,7 +704,7 @@ jobs:
     needs: [decidir]
     if: needs.decidir.outputs.coletar != 'false' && (needs.decidir.outputs.so == '' || contains(needs.decidir.outputs.so, ',coletar_contratos_cg,'))
     runs-on: ubuntu-latest
-    timeout-minutes: 125   # rede de segurança: soma dos limites dos passos (110 min) + 15 (correção geral aprovada pelo dono em 27/12/2026; antes 60)
+    timeout-minutes: 135   # rede de segurança: soma dos limites dos passos (118 min) + 15 (correção geral aprovada pelo dono em 27/12/2026; antes 60)
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -735,6 +735,9 @@ jobs:
           python3 -u scripts/coletar_doems.py 6 || echo "⚠️ coletar_doems.py falhou — dados anteriores mantidos"
           python3 -u scripts/coletar_diario_alems.py 2 || echo "⚠️ coletar_diario_alems.py falhou — dados anteriores mantidos"
           PASSO
+
+      - name: Leis novas que alteram a LOA/emendas dos vereadores de CG no DIOGRANDE (semanal; aviso interno — aprovado pelo dono em 27/12/2026)
+        run: python3 scripts/passo_fonte.py "Leis novas das emendas de CG" 8 'python3 -u scripts/coletar_leis_emendas_cg.py' || echo "⚠️ busca de leis novas falhou — aviso anterior mantido"
 
       - name: Shows pagos pelo Estado e pelas prefeituras de MS (PNCP)
         timeout-minutes: 15
@@ -772,7 +775,7 @@ jobs:
         if: always() && steps.lgpd.outcome == 'success'
         env:
           ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
-        run: python3 scripts/artefato_dados.py empacotar dados-contratos-cg 'dados/prefeitura_contratos.json' 'dados/shows.json' 'dados/shows_cache.json' 'dados/pca_ms.json' 'dados/pca_ms_cache.json' 'dados/precos.json' 'dados/precos_cache.json' 'dados/alugueis.json' 'dados/alugueis_cache.json' 'dados/diogrande.json' 'dados/assomasul.json' 'dados/doems.json' 'dados/diario_alems.json'
+        run: python3 scripts/artefato_dados.py empacotar dados-contratos-cg 'dados/prefeitura_contratos.json' 'dados/shows.json' 'dados/shows_cache.json' 'dados/pca_ms.json' 'dados/pca_ms_cache.json' 'dados/precos.json' 'dados/precos_cache.json' 'dados/alugueis.json' 'dados/alugueis_cache.json' 'dados/diogrande.json' 'dados/assomasul.json' 'dados/doems.json' 'dados/diario_alems.json' 'config/leis_emendas_cg.json'
 
       - name: Upload artifact cifrado — contratos CG
         if: always() && steps.lgpd.outcome == 'success'
