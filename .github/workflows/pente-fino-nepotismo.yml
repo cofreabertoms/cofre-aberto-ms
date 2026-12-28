@@ -22,7 +22,7 @@ concurrency:
 jobs:
   nepotismo:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -42,7 +42,7 @@ jobs:
           ARQ=$(ls fila_mpms/fontes/tjms/*.json 2>/dev/null | sort | tail -1)
           [ -n "$ARQ" ] && echo "TJMS_JSON=$PWD/$ARQ" >> "$GITHUB_ENV" || echo "⚠️ sem folha do TJMS na fila"
       - name: Cruzamento (folha do Estado lida aqui; log só com contagens)
-        run: timeout 20m python3 -u scripts/pf_nepotismo.py
+        run: timeout 50m python3 -u scripts/pf_nepotismo.py
       - name: Entregar à fila privada (trava de CPF)
         env:
           FILA_TOKEN: ${{ secrets.FILA_TOKEN }}

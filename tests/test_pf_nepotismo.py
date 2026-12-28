@@ -104,6 +104,17 @@ c5, a5, cob5 = N.bases(None, None, None, tj)
 ok(len(c5["tjms"]) == 1 and c5["tjms"][0]["desde"] is None and len(a5["tjms"]) == 1, "TJMS não entrou (comissionado sem data, magistrado agente)")
 ok("1 pelo cargo" in cob5["tjms"] and "TJMS_JSON" in (ROOT / ".github/workflows/pente-fino-nepotismo.yml").read_text(encoding="utf-8"), "cobertura/workflow do TJMS")
 
+# linha de base do acaso (dono, 28/12/2026): alto só com observado ≥ 3× o esperado e p < 0,01
+pp = [{"orgaoA": "A", "orgaoB": "B", "nivel": "alto", "forca": 3, "textoPublicoProposto": "sinal de atenção · nível alto: x"},
+      {"orgaoA": "C", "orgaoB": "D", "nivel": "alto", "forca": 3, "textoPublicoProposto": "sinal de atenção · nível alto: y"}]
+bb = {("a", "b"): {"observado": 9, "esperado": 2.0, "p": 0.001}, ("c", "d"): {"observado": 9, "esperado": 5.0, "p": 0.001}}
+N.aplicar_acaso(pp, bb, {("A", "B"): ("a", "b"), ("C", "D"): ("c", "d")})
+ok(pp[0]["nivel"] == "alto" and pp[1]["nivel"] == "médio" and "nível médio" in pp[1]["textoPublicoProposto"], "par perto do acaso continuou alto")
+lb = N.linha_de_base({"camara_cg": [{"nome": "JOSE ZYXQUARTO"}]}, {"alems": [{"nome": "MARIA ZYXQUARTO"}]}, [("camara_cg", "alems")], rodadas=20)
+ok(set(lb[("camara_cg", "alems")]) >= {"observado", "esperado", "p", "razao"} and 0 < lb[("camara_cg", "alems")]["p"] <= 1, "linha de base sem observado/esperado/p")
+src2 = (ROOT / "scripts/pf_nepotismo.py").read_text(encoding="utf-8")
+ok("linha_de_base(" in src2.split("def main")[1] and "aplicar_acaso(" in src2.split("def main")[1], "main não aplica a linha de base")
+
 wf = yaml.safe_load(open(ROOT / ".github/workflows/pente-fino-nepotismo.yml", encoding="utf-8"))
 txt = (ROOT / ".github/workflows/pente-fino-nepotismo.yml").read_text(encoding="utf-8")
 ok("upload-artifact" not in txt and "nepotismo/$MES" in txt and "varreduras/" not in txt.split("run:")[-1], "entrega fora da pasta própria ou com artefato")

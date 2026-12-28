@@ -305,6 +305,84 @@ def cruzar(com, ag, nomeacoes=None, janela_dias=365):
     return pares, simples, homonimos, ligacoes
 
 
+# ------------------------------------------------------------------ linha de base do acaso (pedido do dono, 28/12/2026)
+def _estat_par(a, b, kc, ka, nc_ag):
+    """Nº de sobrenomes distintos que ligam A e B nos dois sentidos (comissionado de um × agente único do outro), a mesma
+    conta de `sinais` em par(): kc[org] = [(nome_completo, chaves)] dos comissionados; ka[org] = {chave: {agentes}}."""
+    sob = set()
+    for x, y in ((a, b), (b, a)):
+        idx = ka.get(y) or {}
+        for nc, ks in kc.get(x) or []:
+            if nc in nc_ag.get(y, ()):
+                continue
+            for k in ks:
+                al = idx.get(k)
+                if al and len(al) == 1:
+                    sob.add(k[1:])
+    return len(sob)
+
+
+def linha_de_base(com, ag, pares_ab, rodadas=1000, semente=13):
+    """Permutação aleatória dos sobrenomes: as chaves de sobrenome de todas as pessoas (comissionados e agentes de todos
+    os órgãos) são embaralhadas entre elas, o que mantém a frequência de cada sobrenome e o tamanho de cada órgão.
+    Para cada par: observado, esperado (média das rodadas), razão e p-valor unilateral (1 + nº de rodadas ≥ observado)/(1 + rodadas)."""
+    import random
+    pessoas = []                                              # (papel, órgão, nome completo)
+    chaves_p = []
+    for papel, base in (("c", com), ("a", ag)):
+        for org, lst in base.items():
+            for x in lst:
+                pessoas.append((papel, org, regra._nome_completo(x["nome"])))
+                chaves_p.append(chaves(x["nome"]))
+    nc_ag = defaultdict(set)
+    for papel, org, nc in pessoas:
+        if papel == "a":
+            nc_ag[org].add(nc)
+
+    def montar(ch):
+        kc, ka = defaultdict(list), defaultdict(lambda: defaultdict(set))
+        for (papel, org, nc), ks in zip(pessoas, ch):
+            if not ks:
+                continue
+            if papel == "c":
+                kc[org].append((nc, ks))
+            else:
+                for k in ks:
+                    ka[org][k].add(nc)
+        return kc, ka
+
+    kc, ka = montar(chaves_p)
+    obs = {ab: _estat_par(ab[0], ab[1], kc, ka, nc_ag) for ab in pares_ab}
+    rnd, ch = random.Random(semente), list(chaves_p)
+    soma, acima = Counter(), Counter()
+    for _ in range(rodadas):
+        rnd.shuffle(ch)
+        kc, ka = montar(ch)
+        for ab in pares_ab:
+            v = _estat_par(ab[0], ab[1], kc, ka, nc_ag)
+            soma[ab] += v
+            acima[ab] += v >= obs[ab]
+    out = {}
+    for ab in pares_ab:
+        esp = soma[ab] / rodadas
+        out[ab] = {"observado": obs[ab], "esperado": round(esp, 2), "razao": round(obs[ab] / esp, 2) if esp else None,
+                   "p": round((1 + acima[ab]) / (1 + rodadas), 4), "rodadas": rodadas}
+    return out
+
+
+def aplicar_acaso(pares, base, chave_org):
+    """Só fica "alto" o par muito acima do acaso: observado ≥ 3× o esperado e p < 0,01 (dono, 28/12/2026); senão, no máximo médio."""
+    for p in pares:
+        b = base.get(chave_org[(p["orgaoA"], p["orgaoB"])])
+        p["acaso"] = b
+        acima = bool(b and b["p"] < 0.01 and (b["esperado"] == 0 or b["observado"] >= 3 * b["esperado"]))
+        p["acimaDoAcaso"] = acima
+        if p["nivel"] == "alto" and not acima:
+            p["nivel"], p["forca"] = "médio", 2
+            p["textoPublicoProposto"] = p["textoPublicoProposto"].replace("nível alto", "nível médio")
+    return pares
+
+
 def _peso(lig):
     return 2 if lig["regra"] == "raro" else 1
 
@@ -336,7 +414,8 @@ def resumo(com, ag, pares, simples, homonimos, cob):
             "porNivel": dict(Counter(p["nivel"] for p in pares)),
             "porPar": {f"{p['orgaoA']} × {p['orgaoB']}": {"nivel": p["nivel"], "sinaisPorSobrenomeDistinto": p["sinais"],
                                                           "sobrenomesPorSentido": p["sobrenomesPorSentido"],
-                                                          "ligacoes": len(p["ligacoesAparaB"]) + len(p["ligacoesBparaA"])} for p in pares},
+                                                          "ligacoes": len(p["ligacoesAparaB"]) + len(p["ligacoesBparaA"]),
+                                                          "acaso": p.get("acaso"), "acimaDoAcaso": p.get("acimaDoAcaso")} for p in pares},
             "casosSimples": {f"{s['sentido']}": s["ligacoes"] for s in simples},
             "naoVerificadoHomonimo": {f"{ROTULO[a]} ← {ROTULO[b]}": n for (a, b), n in homonimos.items()},
             "cobertura": cob, "publicacao": "nada publicado; só fila privada; nenhum texto afirma parentesco"}
@@ -370,6 +449,10 @@ def main(argv):
         print(f"folha do TJMS {tjms.get('competencia')}: {len(tjms.get('membros') or [])} magistrados, {len(tjms.get('servidores') or [])} comissionados")
     com, ag, cob = bases(folha, tce, mpms, tjms)
     pares, simples, homonimos, _ = cruzar(com, ag, nomeacoes_diarios())
+    inv = {v: k for k, v in ROTULO.items()}
+    chave_org = {(p["orgaoA"], p["orgaoB"]): (inv[p["orgaoA"]], inv[p["orgaoB"]]) for p in pares}
+    rod = int(os.environ.get("ACASO_RODADAS", "1000"))
+    aplicar_acaso(pares, linha_de_base(com, ag, list(chave_org.values()), rodadas=rod), chave_org)
     r = resumo(com, ag, pares, simples, homonimos, cob)
     SAIDA.mkdir(parents=True, exist_ok=True)
     casos = {"resumo": r, "pares": pares, "simples": simples}
