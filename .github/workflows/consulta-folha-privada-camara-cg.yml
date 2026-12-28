@@ -1,0 +1,64 @@
+name: Câmara CG — consulta privada na folha (cifrada, só na fila privada)
+
+# Pedido do dono em 28/12/2026: lê na folha oficial da Câmara de Campo Grande (10/2026 até hoje) os registros dos
+# servidores de config/lotacao_a_confirmar_cg.json (pelo SHA-256 do nome; nenhum nome no código) e entrega o
+# resultado só na fila privada (cofreabertoms/pente-fino-fila), cifrado com a senha ARTEFATO_CHAVE e, se a
+# entrada "chave" vier preenchida, também com a chave pública informada (base64 do .asc). Só leitura da fonte:
+# nada vai para o repositório público nem para artefato; o log mostra só contagens e nomes de colunas.
+on:
+  workflow_dispatch:
+    inputs:
+      chave:
+        description: "Chave pública OpenPGP extra (base64 do .asc), opcional"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  consultar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -q requests
+      - name: Consulta na folha (10/2026 até hoje)
+        env:
+          SAIDA: ${{ runner.temp }}/consulta.json
+        run: python3 -u scripts/consultar_folha_privada_cg.py
+      - name: Cifrar e entregar só na fila privada
+        env:
+          FILA_TOKEN: ${{ secrets.FILA_TOKEN }}
+          ARTEFATO_CHAVE: ${{ secrets.ARTEFATO_CHAVE }}
+          CHAVE_EXTRA: ${{ inputs.chave }}
+          PLANO: ${{ runner.temp }}/consulta.json
+        run: |
+          set -euo pipefail
+          [ -n "$FILA_TOKEN" ] || { echo "❌ secret FILA_TOKEN ausente"; rm -f "$PLANO"; exit 1; }
+          [ -n "$ARTEFATO_CHAVE" ] || { echo "❌ secret ARTEFATO_CHAVE ausente"; rm -f "$PLANO"; exit 1; }
+          if grep -qE '[0-9]{3}\.?[0-9]{3}\.?[0-9]{3}-?[0-9]{2}' "$PLANO"; then
+            echo "❌ número com formato de CPF no resultado: nada é entregue"; rm -f "$PLANO"; exit 1
+          fi
+          DEST="consultas/$(date -u +%Y-%m-%d)-camara-cg-folha-${{ github.run_id }}.json.gpg"
+          RCPT=()
+          if [ -n "$CHAVE_EXTRA" ]; then
+            printf '%s' "$CHAVE_EXTRA" | base64 -d > "$RUNNER_TEMP/extra.asc"
+            RCPT=(--encrypt --trust-model always --recipient-file "$RUNNER_TEMP/extra.asc")
+          fi
+          AUTH=$(printf 'x-access-token:%s' "$FILA_TOKEN" | base64 -w0); echo "::add-mask::$AUTH"
+          g() { git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $AUTH" "$@"; }
+          g clone -q --depth 1 https://github.com/cofreabertoms/pente-fino-fila.git "$RUNNER_TEMP/fila"
+          mkdir -p "$RUNNER_TEMP/fila/consultas"
+          gpg --batch --no-tty --quiet --pinentry-mode loopback --passphrase-fd 3 --symmetric "${RCPT[@]}" \
+              --output "$RUNNER_TEMP/fila/$DEST" "$PLANO" 3< <(printf '%s' "$ARTEFATO_CHAVE")
+          rm -f "$PLANO" "$RUNNER_TEMP/extra.asc"
+          ! grep -qa '"NOME"' "$RUNNER_TEMP/fila/$DEST" || { echo "❌ saída legível: nada é entregue"; exit 1; }
+          cd "$RUNNER_TEMP/fila"
+          git add "$DEST"
+          git -c user.name="Cofre Aberto (Claude)" -c user.email="noreply@anthropic.com" commit -q -m "Consulta privada: folha da Câmara CG (execução ${{ github.run_id }})"
+          g push -q origin HEAD:main
+          echo "🔒 entregue na fila privada (cifrado)"
