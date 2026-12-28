@@ -11,6 +11,7 @@ on:
       - .github/workflows/diagnostico-condenacoes.yml
       - scripts/diagnostico_condenacoes.py
       - scripts/diagnostico_tce.py
+      - scripts/diagnostico_orgaos_nepotismo.py
   workflow_dispatch:
 
 permissions:
@@ -30,3 +31,5 @@ jobs:
         run: python3 -u scripts/diagnostico_condenacoes.py
       - name: Diagnóstico do TCE-MS para o nepotismo cruzado (só leitura; captcha = para)
         run: python3 -u scripts/diagnostico_tce.py
+      - name: Diagnóstico TJMS, MPMS e Defensoria para o nepotismo cruzado (só leitura; captcha = para)
+        run: python3 -u scripts/diagnostico_orgaos_nepotismo.py
