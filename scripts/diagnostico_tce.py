@@ -37,7 +37,10 @@ def get(s, url):
     except requests.RequestException as e:
         print(f"  {url}: falhou ({type(e).__name__})")
         return None
-    if CAPTCHA.search(r.text or ""):
+    # captcha só conta em página (HTML/JSON devolvido ao robô); o pacote JavaScript do site cita "captcha" no código de
+    # formulários e não é um bloqueio ao acesso
+    js = url.split("?")[0].endswith(".js") or "javascript" in (r.headers.get("content-type") or "")
+    if not js and CAPTCHA.search(r.text or ""):
         print(f"  {url}: HTTP {r.status_code} — CAPTCHA/anti-robô encontrado: diagnóstico PARADO aqui")
         _parou = True
         return None
