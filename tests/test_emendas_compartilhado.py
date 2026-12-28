@@ -80,11 +80,14 @@ mot = r["motivosRegistros"]
 check("202528620007|03624856000126|05/2026" not in div and "202528620007|03624856000126|05/2026" not in mot, "Bohn Gass: compara com a parte do texto (5.000) e confere")
 check(mot.get("202614450007|15513690000150|11/2026") == vf.COMPARTILHADO and "202614450007|15513690000150|11/2026" not in div,
       "FAPEC: não verificado — documento compartilhado sem a parte")
-check("202544830021|11319557000378|04/2026" in div, "Denteck continua divergência (é da fonte; aparece no site e no ICP)")
+# 27/12/2026 (aprovado pelo dono): com nota e protocolo, a Denteck passa a problema na fonte — visível, não conta como conferida
+pnf = {x["item"] for x in r.get("problemasNaFonte") or []}
+check("202544830021|11319557000378|04/2026" not in div and "202544830021|11319557000378|04/2026" in pnf,
+      "Denteck vira problema na fonte (download × API da CGU, com nota e protocolo; continua visível no ICP)")
 dob = {d["item"]: d for d in r["dobroDownload"]}
 check(dob.get("202544830021|11319557000378|04/2026", {}).get("jaAnotada") is True, "Denteck: dobro já anotado (sem novo aviso)")
 check(dob.get("202599990001|11111111000191|06/2026", {}).get("jaAnotada") is False, "novo caso de download = 2× API sinalizado para o dono decidir")
-check(r["conferidos"] == 3, f"conferidos = 3 (o compartilhado sem parte não conta): {r['conferidos']}")
+check(r["conferidos"] == 2, f"conferidos = 2 (o compartilhado sem parte e o problema na fonte não contam): {r['conferidos']}")
 
 for e in erros:
     print("❌", e)

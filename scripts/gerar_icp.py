@@ -474,6 +474,9 @@ def main():
         vencida = bool(uv_.get("em")) and (AGORA - datetime.fromisoformat(uv_["em"][:19])).days > 30
         indep = (ver_auto.get(fid) or {}).get("independencia")
         for pr in (ver_auto.get(fid) or {}).get("problemasNaFonte") or []:
+            if pr.get("texto"):  # 27/12/2026: Emendas (CGU download × API com protocolo) e outras com texto pronto
+                pend.append("problema na fonte: " + pr["texto"])
+                continue
             vb = f"{pr.get('valor') or 0:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
             pend.append(f"problema na fonte: {pr.get('deputado')}, nota {pr.get('doc')} (R$ {vb}) repetida pela própria fonte com os códigos "
                         f"{', '.join(pr.get('codigos') or [])} — somada uma vez no site, não conta como conferida")

@@ -428,6 +428,34 @@ def _ultima_tentativa_emendas(dias=30):
     return ult
 
 
+def problemas_na_fonte_emendas(divergentes, notas=None):
+    """Regra aprovada pelo dono em 27/12/2026 (extensão da regra de 13/12/2026, seção 3.0): divergência entre duas
+    publicações da própria CGU (arquivo de download × API de documentos de pagamento) é PROBLEMA NA FONTE quando o caso
+    está em config/notas_fonte_emendas.json COM protocolo de pedido à CGU e continua igual ao registrado (o site traz o
+    valor do download anotado e a API o valor anotado: dobro exato ou documento ausente/zero). Fica visível, não conta
+    como conferido e não dispara o teto de divergência. Sem protocolo, ou valor diferente do anotado, continua divergência.
+    Devolve (divergentes que continuam, problemas na fonte)."""
+    if notas is None:
+        try:
+            notas = json.load(open(DADOS.parent / "config" / "notas_fonte_emendas.json", encoding="utf-8"))["notas"]
+        except Exception:
+            notas = []
+    reg = {f"{n['emenda']}|{n['doc']}|{n['mes']}": n for n in notas if str(n.get("protocolo") or "").strip()}
+    restam, problemas = [], []
+    for d in divergentes or []:
+        n = reg.get(d.get("item"))
+        api = float(n.get("valorApi") or 0) if n else None
+        ok = (n is not None and abs(float(d.get("site") or 0) - float(n.get("valorDownload") or 0)) <= 1
+              and abs(float(d.get("fonte") or 0) - api) <= 1
+              and (api == 0 or abs(float(n.get("valorDownload") or 0) - 2 * api) <= 1))
+        if ok:
+            problemas.append({**d, "protocolo": n["protocolo"], "texto": f"emenda {n['emenda']}, {n['mes']}: {n.get('nota')} — "
+                              "duas publicações da CGU não batem (problema na fonte); não conta como conferido"})
+        else:
+            restam.append(d)
+    return restam, problemas
+
+
 def v_emendas(n_emendas=30):
     """Emendas pagas a favorecidos de MS no ano (recorte do site): amostra diária de emendas (semente = data; primeiro
     as que não valem na janela de 30 dias), e, de cada uma, todos os documentos de PAGAMENTO na API da CGU com o detalhe
@@ -533,6 +561,17 @@ def v_emendas(n_emendas=30):
     except Exception:
         conhecidas = set()
     res["dobroDownload"] = [{**d, "jaAnotada": d["item"] in conhecidas} for d in dobro]
+    restam, problemas = problemas_na_fonte_emendas(res.get("divergentes"))
+    if problemas:  # 27/12/2026: CGU download × API com nota e protocolo = problema na fonte (visível, não conta)
+        ids = {p_["item"] for p_ in problemas}
+        res["problemasNaFonte"] = problemas
+        res["divergentes"] = restam
+        res["comparados"] = [c for c in res.get("comparados") or [] if c.get("item") not in ids]
+        res["conferidos"] = max(0, int(res.get("conferidos") or 0) - len(ids))
+        res["registrosConferidosUmAUm"] = len(res.get("hashes") or {})
+        res["resultado"] = "diverge" if restam else "confere"
+        res["nota"] = (res.get("nota") or "") + (f" {len(problemas)} pagamento(s) com problema na fonte (download × API da CGU, com nota e "
+                                                  "pedido à CGU protocolado): visíveis, não contam como conferidos.")
     for d in dobro:
         if d["item"] not in conhecidas:
             print(f"  ⚠️ emendas: {d['item']}: download R$ {d['download']:.2f} = 2× o documento na API (R$ {d['api']:.2f}) — avisar o dono (pedido à CGU)")
