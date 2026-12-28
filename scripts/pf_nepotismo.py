@@ -31,7 +31,7 @@ DADOS = ROOT / "dados"
 SAIDA = ROOT / "pente_fino_tmp" / "nepotismo"
 ROTULO = {"camara_cg": "Câmara Municipal de Campo Grande", "prefeitura_cg": "Prefeitura de Campo Grande",
           "alems": "Assembleia Legislativa (ALEMS)", "governo_ms": "Governo de MS", "tce_ms": "TCE-MS",
-          "mpms": "Ministério Público de MS (MPMS)"}
+          "mpms": "Ministério Público de MS (MPMS)", "tjms": "Tribunal de Justiça de MS (TJMS)"}
 CPF = re.compile(r"\d{3}\.?\d{3}\.?\d{3}-?\d{2}")
 
 
@@ -129,7 +129,7 @@ def folha_tce(pausa=7, meses_atras=4):
     return {}, None
 
 
-def bases(folha_estado=None, tce=None, mpms=None):
+def bases(folha_estado=None, tce=None, mpms=None, tjms=None):
     """(comissionados, agentes, cobertura): {orgao: [{'nome','cargo','desde','fonte'}]}."""
     com, ag, cob = defaultdict(list), defaultdict(list), {}
     fora = Counter()
@@ -217,6 +217,23 @@ def bases(folha_estado=None, tce=None, mpms=None):
                        f"{len(mpms.get('naoVerificado') or [])} não verificados (só posto militar)")
     else:
         cob["mpms"] = "não verificado: lista do MPMS não disponível nesta execução"
+    if tjms:
+        # TJMS (pedido do dono, 28/12/2026): Anexo I da Res. CNJ 215; comissionados = coluna "função de confiança ou cargo
+        # em comissão" > 0 (fora magistrados, aposentados, pensionistas, juízes de paz e leigos); agentes = desembargadores e
+        # juízes de direito; lotação genérica e sem data de nomeação → nível no máximo médio
+        for x in tjms.get("membros") or []:
+            if x.get("nome"):
+                ag["tjms"].append({"nome": x["nome"], "cargo": x.get("cargo") or "Magistrado(a)", "desde": None})
+        for x in tjms.get("servidores") or []:
+            if x.get("nome"):
+                com["tjms"].append({"nome": x["nome"], "cargo": f"{x.get('cargo') or ''} — {x.get('lotacao') or ''}".strip(" —"),
+                                    "desde": None, "fonte": f"TJMS, Anexo I da Res. CNJ 215, {tjms.get('competencia')}"})
+        nv = (tjms.get("naoVerificado") or {}).get("assessorComColunaZerada", 0)
+        cob["tjms"] = (f"folha {tjms.get('competencia')} do TJMS (Anexo I da Res. CNJ 215, baixada pelo dono): comissionados = coluna de "
+                       f"função/cargo em comissão > 0; agentes = desembargadores e juízes de direito; sem data de nomeação; "
+                       f"{nv} assessores com a coluna zerada ficam não verificados")
+    else:
+        cob["tjms"] = "não verificado: folha do TJMS não disponível nesta execução"
     cob["regraVinculo"] = ("só livre nomeação/indicação (aprovada pelo dono em 28/12/2026): comissionados e efetivos/cedidos com "
                            "função comissionada; fora efetivos sem função, estagiários, terceirizados, cedidos sem função, aposentados e pensionistas")
     cob["foraPorVinculo"] = {ROTULO[k]: v for k, v in fora.items()}
@@ -346,7 +363,12 @@ def main(argv):
     if arq and Path(arq).is_file():
         mpms = _j(Path(arq), None)
         print(f"lista do MPMS {mpms.get('competencia')}: {len(mpms.get('membros') or [])} membros, {len(mpms.get('servidores') or [])} servidores")
-    com, ag, cob = bases(folha, tce, mpms)
+    tjms = None
+    arq = os.environ.get("TJMS_JSON")
+    if arq and Path(arq).is_file():
+        tjms = _j(Path(arq), None)
+        print(f"folha do TJMS {tjms.get('competencia')}: {len(tjms.get('membros') or [])} magistrados, {len(tjms.get('servidores') or [])} comissionados")
+    com, ag, cob = bases(folha, tce, mpms, tjms)
     pares, simples, homonimos, _ = cruzar(com, ag, nomeacoes_diarios())
     r = resumo(com, ag, pares, simples, homonimos, cob)
     SAIDA.mkdir(parents=True, exist_ok=True)
