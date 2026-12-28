@@ -46,7 +46,8 @@ for antigo, destino in (("vereadores-campo-grande.html", "/camara-municipal/camp
 mapa = json.loads((ROOT / "mapa-site.json").read_text(encoding="utf-8"))
 itens = {i[0]: i[1] for g in mapa.get("grupos") or [] for i in g.get("itens") or []}
 ok(itens.get("Câmara CG") == "/camara-municipal/campo-grande/", f"menu: Câmara CG aponta para {itens.get('Câmara CG')}")
-ok(itens.get("Atividade vereadores CG") == "/camara-municipal/campo-grande/atividade/", f"menu: Atividade aponta para {itens.get('Atividade vereadores CG')}")
+# 27/12/2026 (pedido do dono): o item "Atividade vereadores CG" do menu abre o hub na aba Membros (#vereadores)
+ok(itens.get("Atividade vereadores CG") == "/camara-municipal/campo-grande/#vereadores", f"menu: Atividade aponta para {itens.get('Atividade vereadores CG')}")
 v = (ROOT / "vereador/professor-riverton/index.html").read_text(encoding="utf-8")
 secoes = re.findall(r"<section class='sec' id='([^']+)'", v)
 sys.path.insert(0, str(ROOT / "scripts"))
