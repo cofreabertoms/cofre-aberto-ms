@@ -63,6 +63,7 @@ for b in set(prefixos.values()) | {"camara", "camaras-ms"}:
     ok(sl.get("tipo") in (s.VERDE, s.CINZA, s.VERMELHO) and sl.get("rotulo") == s.ROTULO.get(sl.get("tipo")) and sl.get("motivo"),
        f"dados/icp_resumo.json: base {b} sem selo completo")
 js = (RAIZ / "selo-icp.js").read_text(encoding="utf-8")
+ok("selo-icp.js" in (RAIZ / ".github" / "site.txt").read_text(encoding="utf-8").split(), "selo-icp.js fora da lista do site publicado (.github/site.txt)")
 ok("icp_resumo.json" in js and ".nota" not in js, "selo-icp.js lê o resumo e não mostra a nota")
 ok(not any(f"/confiabilidade/" in u and 'data-selo-base' in f.read_text(encoding="utf-8")
            for f, u in [(p, "/" + p.relative_to(RAIZ).as_posix()) for p in (RAIZ / "confiabilidade").rglob("*.html")]),
