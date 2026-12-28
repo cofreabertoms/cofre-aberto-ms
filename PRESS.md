@@ -1,6 +1,6 @@
 # Kit de Imprensa — Cofre Aberto MS
 
-*Última atualização: 27 de dezembro de 2026 — gerado automaticamente a partir de press.html*
+*Última atualização: 28 de dezembro de 2026 — gerado automaticamente a partir de press.html*
 
 Este documento reúne informações para jornalistas que queiram cobrir o **Cofre Aberto MS**, uma plataforma independente de transparência pública sobre gastos de parlamentares e da Prefeitura de Campo Grande.
 
@@ -39,7 +39,7 @@ O projeto nasceu da constatação de que, embora esses dados sejam legalmente p�
 | **R$ 5,1 mi/mês** | Folha de pessoal dos 29 gabinetes da Câmara de Campo Grande (688 funcionários, novembro/2026) |
 | **R$ 24,0 mi/mês** | Folha bruta dos 286 magistrados ativos de MS (TJMS e TRT24, com a gratificação eleitoral do TRE-MS) |
 | **572** | Empresas pagas por mais de um político de MS ou também pela Prefeitura (aba Conexões) |
-| **400** | Pessoas com líquido acima do teto constitucional no último mês publicado (aba Supersalários) |
+| **428** | Pessoas com líquido acima do teto constitucional no último mês publicado (aba Supersalários) |
 | **385** | Sinais de atenção da Auditoria automática (31 de nível forte) |
 | **100%** | Dos dados vêm de fontes oficiais — estimativas são sempre marcadas (ver Metodologia) |
 
