@@ -901,13 +901,12 @@ table.notes-table tr:hover td{background:var(--surface-2);}
           <div class="mini-stat-label">subsídio/mês por vereador</div>
         </div>
       </div>
-      <a href="/orgao/camara-campo-grande/#funcionarios-estrutura" style="display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:20px;padding:16px 18px;border:1px solid var(--accent);border-radius:12px;background:rgba(245,200,66,.08);color:var(--ink);text-decoration:none">
-        <span>
-          <strong style="display:block;font-size:1rem">Funcionários da estrutura da Câmara: <span style="color:#F4C841">ver</span></strong>
-          <span style="display:block;margin-top:4px;color:var(--ink-soft);font-size:.86rem">191 funcionários fora dos gabinetes · folha de novembro/2026</span>
-        </span>
-        <strong aria-hidden="true" style="color:var(--accent);font-size:1.35rem">→</strong>
-      </a>
+      <div id="cam-estrutura" style="margin-top:20px">
+        <a href="/orgao/camara-campo-grande/#funcionarios-estrutura" style="display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 18px;border:1px solid var(--accent);border-radius:12px;background:rgba(245,200,66,.08);color:var(--ink);text-decoration:none">
+          <strong style="font-size:1rem">Funcionários da estrutura da Câmara: <span style="color:#F4C841">ver</span></strong>
+          <strong aria-hidden="true" style="color:var(--accent);font-size:1.35rem">→</strong>
+        </a>
+      </div>
     </div>
 
     <div class="section">
@@ -3653,6 +3652,43 @@ function renderSenadores(data) {
 
 // ===================== RENDER CÂMARA MUNICIPAL =====================
 let DADOS_REF_PESSOAL_CG = "outubro/2026", GABINETES_FONTE_CG = null;
+// Funcionários da estrutura da Câmara CG em balões, direto no painel (pedido do dono, 28/12/2026). Só contagens e valores:
+// nome a nome continua só na página do órgão (aprovado pelo dono em 19/12/2026). Cinza "?" = não verificado.
+function renderEstruturaCamara(est) {
+  const box = document.getElementById("cam-estrutura");
+  if (!box || !est || !est.folha) return;
+  const ident = est.identificaveis || [];
+  const mistos = (est.cargosMistos || []).reduce((s, x) => s + (x.foraGabinetes || 0), 0);
+  const soma = ident.reduce((s, x) => s + (x.bruto || 0), 0);
+  const maior = ident.reduce((m, x) => (x.bruto || 0) > ((m && m.bruto) || 0) ? x : m, null);
+  const cargos = new Set(ident.map(x => x.cargo)).size;
+  const url = "/orgao/camara-campo-grande/#funcionarios-estrutura";
+  const pag = "/orgao/camara-campo-grande/#";  // cada balão leva ao seu trecho da página do órgão (pedido do dono, 28/12/2026)
+  const esc = t => String(t ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const balao = (valor, rotulo, detalhe, nv, ancora) => `<a class="balao-est${nv ? " nv" : ""}" href="${ancora ? pag + ancora : url}"${nv ? ` title="${esc(nv)}"` : ""}>
+      <b>${valor}${nv ? ' <span class="nv-q" aria-label="não verificado">?</span>' : ""}</b><span>${rotulo}</span>${detalhe ? `<small>${detalhe}</small>` : ""}</a>`;
+  box.innerHTML = `<style>
+    #cam-estrutura .grade-est{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-top:10px}
+    #cam-estrutura .balao-est{display:flex;flex-direction:column;gap:3px;padding:12px 14px;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--ink);text-decoration:none}
+    #cam-estrutura .balao-est:hover{border-color:var(--accent)}
+    #cam-estrutura .balao-est b{font-size:1.15rem}#cam-estrutura .balao-est span{font-size:.82rem;color:var(--ink-soft)}
+    #cam-estrutura .balao-est small{font-size:.74rem;color:var(--ink-caption,#9aa0a6)}
+    #cam-estrutura .balao-est.nv b{color:#9aa0a6}#cam-estrutura .nv-q{display:inline-flex;width:18px;height:18px;border-radius:50%;border:1px solid #9aa0a6;font-size:.7rem;align-items:center;justify-content:center;vertical-align:middle}
+  </style>
+  <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap">
+    <strong style="font-size:1rem">Funcionários da estrutura da Câmara <span style="color:var(--ink-soft);font-weight:500;font-size:.86rem">· folha de ${esc(est.referencia)}</span></strong>
+    <a href="${pag}estrutura-nome-a-nome" style="color:#F4C841;font-weight:600;text-decoration:none">ver nome a nome →</a>
+  </div>
+  <div class="grade-est">
+    ${balao(est.foraGabinetes?.toLocaleString("pt-BR") ?? "—", "fora dos gabinetes", `de ${est.folha.toLocaleString("pt-BR")} registros na folha`, null, "funcionarios-estrutura")}
+    ${balao(ident.length.toLocaleString("pt-BR"), "nome a nome, pelo cargo", `${cargos} cargos só da estrutura`, null, "estrutura-nome-a-nome")}
+    ${balao(formatCompact(soma), "salário bruto somado", `dos ${ident.length} nome a nome`, null, "estrutura-nome-a-nome")}
+    ${maior ? balao(formatBRL(maior.bruto), "maior salário bruto", esc(maior.cargo), null, "estrutura-nome-a-nome") : ""}
+    ${balao(mistos.toLocaleString("pt-BR"), "em cargos mistos", "pessoa não verificada", "Cargos que também existem nos gabinetes: o total por cargo é conhecido, mas quem é da estrutura fica não verificado até a Câmara publicar a lotação.", "estrutura-mistos")}
+    ${balao("Lotação", "setor de cada um", "não verificado", "A folha traz a mesma lotação genérica para todos; não separa Presidência, diretorias, secretarias ou comissões.", "estrutura-lotacao")}
+  </div>`;
+}
+
 function renderCamaraMunicipal(data) {
   const vereadores = data.vereadores || [];
   GABINETES_FONTE_CG = data.gabinetesFonte || null;
@@ -3687,6 +3723,7 @@ function renderCamaraMunicipal(data) {
   const somaVerbaPaga = vereadores.reduce((s, v) => s + (v.verbaIndenizatoria?.[kAno("gastoPago")] || 0), 0);
   document.getElementById("cam-verba-paga").textContent = formatCompact(somaVerbaPaga || resumo[kAno("totalVerbaIndenizatoriaPaga")]);
   document.getElementById("cam-subsidio").textContent = formatBRL(SUBSIDIO_VEREADOR);
+  renderEstruturaCamara(data.estruturaCamara);  // balões da estrutura (pedido do dono, 28/12/2026): só contagens, sem nome
 
   if (data.fonte) {
     document.getElementById("notice-camara").innerHTML = `<b>Fonte dos dados.</b> ${data.fonte}`;

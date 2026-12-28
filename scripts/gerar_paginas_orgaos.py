@@ -119,6 +119,7 @@ def bloco_estrutura_cg():
                 f"{milhar(len(ident))} pessoas estão em cargos que não aparecem em nenhum gabinete e entram nome a nome "
                 "abaixo, sem CPF nem matrícula; quantas pessoas dos cargos que também existem nos gabinetes são da "
                 "estrutura fica <strong>não verificado</strong>.</p>"
+                + "<div id='estrutura-nome-a-nome' style='scroll-margin-top:80px'></div>"
                 + tabela(["Nome", "Cargo", "#Salário bruto"], lin)
                 + "<p class='aviso' style='margin-top:12px'>Fonte: Portal da Transparência da Câmara Municipal de "
                   "Campo Grande (Fiorilli SCPI, folha de servidores).</p>")
@@ -129,13 +130,14 @@ def bloco_estrutura_cg():
     return (f"<h2 id='funcionarios-estrutura'>Funcionários da estrutura da Câmara</h2><p>Folha de <strong>{e(d.get('referencia') or '')}</strong>: "
             f"{milhar(d.get('folha') or 0)} registros = {milhar(d.get('vereadores') or 0)} vereadores + "
             f"{milhar(d.get('gabinetes') or 0)} nos gabinetes + <strong>{milhar(d.get('foraGabinetes') or 0)} fora "
-            f"dos gabinetes</strong>. <strong>Lotação não verificada:</strong> {e(d.get('lotacaoNaoVerificada') or '')}. "
+            f"dos gabinetes</strong>. <strong id='estrutura-lotacao' style='scroll-margin-top:80px'>Lotação não verificada:</strong> {e(d.get('lotacaoNaoVerificada') or '')}. "
             f"{milhar(len(ident))} pessoas estão em cargos que não aparecem em nenhum gabinete e entram nome a nome "
             f"abaixo, sem CPF nem matrícula. Outras {milhar(n_misto)} estão em cargos mistos, que também existem "
             "nos gabinetes: o total por cargo é conhecido, mas quem é da estrutura fica <strong>não verificado</strong> "
             "até a Câmara publicar a lotação.</p>"
+            + "<div id='estrutura-nome-a-nome' style='scroll-margin-top:80px'></div>"
             + tabela(["Nome", "Cargo", "#Salário bruto"], lin)
-            + "<h3 style='font-size:1rem'>Cargos mistos fora dos gabinetes (pessoa não verificada)</h3>"
+            + "<h3 id='estrutura-mistos' style='font-size:1rem;scroll-margin-top:80px'>Cargos mistos fora dos gabinetes (pessoa não verificada)</h3>"
             + tabela(["Cargo", "#Fora dos gabinetes", "Situação"], lin_m)
             + "<p class='aviso' style='margin-top:12px'>Fonte: Portal da Transparência da Câmara Municipal de "
               "Campo Grande (Fiorilli SCPI, folha de servidores).</p>")
