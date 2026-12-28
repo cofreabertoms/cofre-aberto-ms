@@ -420,7 +420,8 @@ def pagina(sl, nome, sigla, blocos, resumo_txt, fonte):
 <div class="citar">COFRE ABERTO MS. <i>{e(nome)} — remunerações e gastos em {ANO}</i>. Fonte dos dados: {e(fonte)}. Compilados em {data_br(HOJE.isoformat())}. Disponível em: {SITE}{url}.</div>
 </article>"""
     img = cartao("orgao-" + sl, nome, f"Salários, penduricalhos e gastos em {ANO}")
-    return cabecalho(titulo, resumo_txt[:300], url, img, jsonld, tipo="website").replace("</style>", CSS_EXTRA + "</style>", 1) + corpo + RODAPE
+    return (cabecalho(titulo, resumo_txt[:300], url, img, jsonld, tipo="website", voltar_para="/orgao/")  # ← Voltar (pedido do dono, 28/12/2026)
+            .replace("</style>", CSS_EXTRA + "</style>", 1) + corpo + RODAPE)
 
 
 def main():
