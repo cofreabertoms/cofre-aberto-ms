@@ -1,12 +1,12 @@
 {
  "ano": 2026,
- "ultimaAtualizacao": "2026-12-28T00:37:59",
+ "ultimaAtualizacao": "2026-12-29T02:11:20",
  "fonte": "https://sig-transparencia.campogrande.ms.gov.br/contratos/consulta",
  "fonteLicitacoes": "https://sig-transparencia.campogrande.ms.gov.br/licitacoes/consulta",
  "resumo": {
-  "contratos": 409,
-  "contratosCompras": 349,
-  "valorCompras": 653655529.8,
+  "contratos": 411,
+  "contratosCompras": 351,
+  "valorCompras": 654279310.58,
   "valorNaoCompras": 2624842276.21,
   "porTipo": {
    "DIVIDA": {
@@ -15,8 +15,8 @@
     "compra": false
    },
    "SERVIÇO": {
-    "quantidade": 132,
-    "valor": 230685184.82,
+    "quantidade": 134,
+    "valor": 231308965.6,
     "compra": true
    },
    "OBRAS": {
@@ -70,8 +70,8 @@
    "Chamada Pública": 1
   },
   "porStatus": {
-   "FINALIZADO": 404,
-   "ABERTO": 139,
+   "FINALIZADO": 405,
+   "ABERTO": 138,
    "DESERTO": 51,
    "EM ANDAMENTO": 20,
    "SUSPENSO": 11,
@@ -80,7 +80,7 @@
   },
   "valorEstimadoLicitacoes": 1122457605.62,
   "comVencedor": 230,
-  "contratosComCnpj": 383
+  "contratosComCnpj": 385
  },
  "fornecedores": [
   {
@@ -387,8 +387,8 @@
   {
    "nome": "R2 SERVIÇOS, COBRANÇAS & NEGOCIAÇÕES LTDA",
    "cnpj": "01794845000169",
-   "contratos": 9,
-   "valorContratos": 2912572.11,
+   "contratos": 10,
+   "valorContratos": 3192871.18,
    "licitacoesVencidas": 0
   },
   {
@@ -453,6 +453,13 @@
    "contratos": 2,
    "valorContratos": 1637938.4,
    "licitacoesVencidas": 8
+  },
+  {
+   "nome": "JACKSON ODILON DE OLIVEIRA REZENDE - ME",
+   "cnpj": "18562804000140",
+   "contratos": 5,
+   "valorContratos": 1595956.45,
+   "licitacoesVencidas": 0
   },
   {
    "nome": "CAMPOS COMÉRCIO E SERVIÇOS LTDA",
@@ -551,13 +558,6 @@
    "contratos": 1,
    "valorContratos": 1269969.66,
    "licitacoesVencidas": 1
-  },
-  {
-   "nome": "JACKSON ODILON DE OLIVEIRA REZENDE - ME",
-   "cnpj": "18562804000140",
-   "contratos": 4,
-   "valorContratos": 1252474.74,
-   "licitacoesVencidas": 0
   },
   {
    "nome": "CR ARQUITETURA E CONSTRUÇÃO LTDA",
@@ -4060,6 +4060,18 @@
   {
    "tipo": "SERVIÇO",
    "compra": true,
+   "objeto": "LINHA 51 - SERVIÇO DE TRANSPORTE ESCOLAR RURAL.",
+   "fornecedor": "JACKSON ODILON DE OLIVEIRA REZENDE - ME",
+   "cnpj": "18562804000140",
+   "inicio": "2026-12-17",
+   "fim": "2027-12-16",
+   "valor": 343481.71,
+   "situacao": "ATIVO",
+   "registro": 215422
+  },
+  {
+   "tipo": "SERVIÇO",
+   "compra": true,
    "objeto": "LINHA 52 - SERVIÇO DE TRANSPORTE ESCOLAR RURAL.",
    "fornecedor": "JACKSON ODILON DE OLIVEIRA REZENDE - ME",
    "cnpj": "18562804000140",
@@ -4488,6 +4500,18 @@
    "valor": 285908.48,
    "situacao": "ATIVO",
    "registro": 213861
+  },
+  {
+   "tipo": "SERVIÇO",
+   "compra": true,
+   "objeto": "LINHA 65 -SERVIÇO DE TRANSPORTE ESCOLAR RURAL EM VEÍCULO COMPATIVE LCOM Nº DE ALUNOS,COM MOTORISTA E GPS VEICULAR,",
+   "fornecedor": "R2 SERVIÇOS, COBRANÇAS & NEGOCIAÇÕES LTDA",
+   "cnpj": "01794845000169",
+   "inicio": "2026-12-16",
+   "fim": "2027-12-15",
+   "valor": 280299.07,
+   "situacao": "ATIVO",
+   "registro": 214981
   },
   {
    "tipo": "SERVIÇO",
@@ -7671,7 +7695,7 @@
    "modalidade": "Pregão Eletrônico",
    "numero": "201/2026",
    "edital": 201,
-   "status": "ABERTO",
+   "status": "FINALIZADO",
    "objeto": "CONTRATAÇÃO DE EMPRESA PRESTADORA DE SERVIÇOS HOME CARE EM ATENDIMENTO À DETERMINAÇÃO JUDICIAL",
    "gestor": "PMCG - GRUPO DE LICITACOES",
    "valorEstimado": 284764.3,

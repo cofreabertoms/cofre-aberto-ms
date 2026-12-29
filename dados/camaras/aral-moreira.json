@@ -1,7 +1,7 @@
 {
   "cidade": "Aral Moreira",
-  "ultimaAtualizacao": "2026-12-28T00:37:52",
-  "fonte": "Portal Transparência Fiorilli (177.73.104.13:8079) — Dados Abertos — 2026-12-28T00:37:52",
+  "ultimaAtualizacao": "2026-12-29T02:11:33",
+  "fonte": "Portal Transparência Fiorilli (177.73.104.13:8079) — Dados Abertos — 2026-12-29T02:11:33",
   "sistema": "Fiorilli SCPI 9.0",
   "portalOficial": "http://cmaralmoreira.ms.gov.br/",
   "temDadosFinanceiros": true,
@@ -1130,8 +1130,8 @@
     }
   ],
   "despesasInstitucionais": {
-    "totalGeral": 4926138.36,
-    "totalNotas": 421,
+    "totalGeral": 4926370.63,
+    "totalNotas": 422,
     "entidadeNosRegistros": [
       "CAMARA MUNICIPAL DE ARAL MOREIRA"
     ],
@@ -1139,7 +1139,7 @@
       "Vencimentos e Vantagens Fixas — Pessoal Civil": 2415165.86,
       "Diárias — Civil": 827196.3,
       "Obrigações Patronais": 563093.57,
-      "Outros Serviços de Terceiros — Pessoa Jurídica": 542960.22,
+      "Outros Serviços de Terceiros — Pessoa Jurídica": 543192.49,
       "Serviços de Consultoria": 141524.94,
       "Serviços de Tecnologia da Informação": 125341.47,
       "Elemento 03": 102034.78,
@@ -5232,6 +5232,19 @@
       },
       {
         "data": "2026-01-22",
+        "fornecedor": "BANCO DO BRASIL S/A",
+        "cnpj": "00.000.000/2266-70",
+        "categoria": "Outros Serviços de Terceiros — Pessoa Jurídica",
+        "valor": 2481.12,
+        "descricao": "DESPESA QUE SE EMPENHA REFERENTE A TARIFA BANCÁRIA PREVISTA PARA O EXERCÍCIO DE 2026.",
+        "empenho": "5",
+        "elemento": "39",
+        "natureza": "339039",
+        "pago": 2481.12,
+        "empenhado": 3500.0
+      },
+      {
+        "data": "2026-01-22",
         "fornecedor": "FOLHA DE PAGAMENTO DOS FUNCIONÁRIOS CONTRATADOS",
         "cnpj": "03.973.104/0001-70",
         "categoria": "Vencimentos e Vantagens Fixas — Pessoal Civil",
@@ -5268,19 +5281,6 @@
         "natureza": "319011",
         "pago": 2294.92,
         "empenhado": 2294.92
-      },
-      {
-        "data": "2026-01-22",
-        "fornecedor": "BANCO DO BRASIL S/A",
-        "cnpj": "00.000.000/2266-70",
-        "categoria": "Outros Serviços de Terceiros — Pessoa Jurídica",
-        "valor": 2248.85,
-        "descricao": "DESPESA QUE SE EMPENHA REFERENTE A TARIFA BANCÁRIA PREVISTA PARA O EXERCÍCIO DE 2026.",
-        "empenho": "5",
-        "elemento": "39",
-        "natureza": "339039",
-        "pago": 2248.85,
-        "empenhado": 3500.0
       },
       {
         "data": "2026-08-05",
@@ -6557,6 +6557,19 @@
         "empenhado": -1126.66
       },
       {
+        "data": "2026-12-28",
+        "fornecedor": "BANCO DO BRASIL S/A",
+        "cnpj": "00.000.000/2266-70",
+        "categoria": "Outros Serviços de Terceiros — Pessoa Jurídica",
+        "valor": 0.0,
+        "descricao": "ANULAÇÃO DO SALDO A LIQUIDAR DO EMPENHO POR ESTIMATIVA Nº 5, REFERENTE A TARIFA BANCÁRIA PARA O EXERCÍCIO DE 2026.",
+        "empenho": "5",
+        "elemento": "39",
+        "natureza": "339039",
+        "pago": 0.0,
+        "empenhado": -1018.88
+      },
+      {
         "data": "2026-12-16",
         "fornecedor": "SANESUL EMPRESA SANEAMENTO",
         "cnpj": "03.982.931/0001-20",
@@ -6627,7 +6640,7 @@
   "naoVerificado": {
     "verbaIndenizatoria": "não verificado: no portal desta câmara não há empenho de indenização (elemento 3.3.90.93) pago a vereador; se a câmara paga verba indenizatória, ela não aparece separada por vereador",
     "notasFiscais": "não verificado: o portal da câmara não publica verba indenizatória nem notas fiscais separadas por vereador, e não há prestação de contas de cada vereador no portal; quem quiser as notas pode pedir à câmara pela Lei de Acesso à Informação (e-SIC)",
-    "subsidio": "não verificado: a folha de pagamento da câmara não responde no portal de transparência (erro do sistema da câmara) (tentativa em 2026-12-28)"
+    "subsidio": "não verificado: a folha de pagamento da câmara não responde no portal de transparência (erro do sistema da câmara) (tentativa em 2026-12-29)"
   },
   "entidadeConfirmada": "Câmara Municipal de Aral Moreira (nome da entidade nos registros); 9 vereadores nas diárias de 2026"
 }

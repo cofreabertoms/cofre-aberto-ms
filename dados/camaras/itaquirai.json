@@ -1,9 +1,9 @@
 {
   "cidade": "Itaquiraí",
   "ibge": "5004601",
-  "ultimaAtualizacao": "2026-12-28T00:58:41",
+  "ultimaAtualizacao": "2026-12-29T02:25:14",
   "sistema": "Betha Cloud",
-  "fonte": "Portal de transparência da câmara (Betha Cloud) — 2026-12-28",
+  "fonte": "Portal de transparência da câmara (Betha Cloud) — 2026-12-29",
   "portalOficial": "https://transparencia.betha.cloud/#/xqfz4MZCWhCazT-W3xM_xg==",
   "portalTransparencia": "https://transparencia.betha.cloud/#/xqfz4MZCWhCazT-W3xM_xg==",
   "temDadosFinanceiros": true,
@@ -1033,16 +1033,16 @@
     }
   ],
   "despesasInstitucionais": {
-    "totalGeral": 7866664.33,
-    "totalNotas": 613,
+    "totalGeral": 7882531.54,
+    "totalNotas": 615,
     "entidadeNosRegistros": [
       "CAMARA MUNICIPAL DE ITAQUIRAI"
     ],
     "porCategoria": {
       "Vencimentos e vantagens fixas": 3951200.23,
-      "Serviços de terceiros — pessoa jurídica": 1347019.13,
+      "Serviços de terceiros — pessoa jurídica": 1347269.13,
       "Diárias": 941922.0,
-      "Obrigações patronais": 692825.8,
+      "Obrigações patronais": 708443.01,
       "Serviços de consultoria": 494974.78,
       "Serviços de tecnologia da informação": 286467.02,
       "Material de consumo": 113835.84,
@@ -1343,10 +1343,10 @@
         "categoria": "Vencimentos e vantagens fixas",
         "valor": 95971.57,
         "descricao": null,
-        "empenho": "460",
+        "empenho": "473",
         "elemento": "11",
         "natureza": "319011",
-        "pago": 0.0,
+        "pago": 95971.57,
         "empenhado": 95971.57
       },
       {
@@ -1356,10 +1356,10 @@
         "categoria": "Vencimentos e vantagens fixas",
         "valor": 95971.57,
         "descricao": null,
-        "empenho": "473",
+        "empenho": "460",
         "elemento": "11",
         "natureza": "319011",
-        "pago": 95971.57,
+        "pago": 0.0,
         "empenhado": 95971.57
       },
       {
@@ -2414,6 +2414,19 @@
         "natureza": "339030",
         "pago": 0.0,
         "empenhado": 15663.52
+      },
+      {
+        "data": "2026-12-28",
+        "fornecedor": "INSTITUTO NACIONAL SEGURO SOCIAL - INSS",
+        "cnpj": null,
+        "categoria": "Obrigações patronais",
+        "valor": 15617.21,
+        "descricao": null,
+        "empenho": "614",
+        "elemento": "13",
+        "natureza": "319013",
+        "pago": 0.0,
+        "empenhado": 15617.21
       },
       {
         "data": "2026-08-28",
@@ -3964,19 +3977,6 @@
       },
       {
         "data": "2026-08-19",
-        "fornecedor": "MARCIA ANDREA FILIPUS PUPO",
-        "cnpj": null,
-        "categoria": "Diárias",
-        "valor": 3561.0,
-        "descricao": null,
-        "empenho": "448",
-        "elemento": "14",
-        "natureza": "339014",
-        "pago": 0.0,
-        "empenhado": 3561.0
-      },
-      {
-        "data": "2026-08-19",
         "fornecedor": "MARIA APARECIDA BUENO",
         "cnpj": null,
         "categoria": "Diárias",
@@ -4012,6 +4012,19 @@
         "elemento": "14",
         "natureza": "339014",
         "pago": 3561.0,
+        "empenhado": 3561.0
+      },
+      {
+        "data": "2026-08-19",
+        "fornecedor": "MARCIA ANDREA FILIPUS PUPO",
+        "cnpj": null,
+        "categoria": "Diárias",
+        "valor": 3561.0,
+        "descricao": null,
+        "empenho": "448",
+        "elemento": "14",
+        "natureza": "339014",
+        "pago": 0.0,
         "empenhado": 3561.0
       },
       {
@@ -6062,32 +6075,6 @@
         "categoria": "Diárias",
         "valor": 2979.0,
         "descricao": null,
-        "empenho": "57",
-        "elemento": "14",
-        "natureza": "339014",
-        "pago": 2979.0,
-        "empenhado": 2979.0
-      },
-      {
-        "data": "2026-02-05",
-        "fornecedor": "[servidor]",
-        "cnpj": null,
-        "categoria": "Diárias",
-        "valor": 2979.0,
-        "descricao": null,
-        "empenho": "56",
-        "elemento": "14",
-        "natureza": "339014",
-        "pago": 2979.0,
-        "empenhado": 2979.0
-      },
-      {
-        "data": "2026-02-05",
-        "fornecedor": "[servidor]",
-        "cnpj": null,
-        "categoria": "Diárias",
-        "valor": 2979.0,
-        "descricao": null,
         "empenho": "60",
         "elemento": "14",
         "natureza": "339014",
@@ -6121,6 +6108,32 @@
         "empenhado": 2979.0
       },
       {
+        "data": "2026-02-05",
+        "fornecedor": "[servidor]",
+        "cnpj": null,
+        "categoria": "Diárias",
+        "valor": 2979.0,
+        "descricao": null,
+        "empenho": "57",
+        "elemento": "14",
+        "natureza": "339014",
+        "pago": 2979.0,
+        "empenhado": 2979.0
+      },
+      {
+        "data": "2026-02-05",
+        "fornecedor": "[servidor]",
+        "cnpj": null,
+        "categoria": "Diárias",
+        "valor": 2979.0,
+        "descricao": null,
+        "empenho": "56",
+        "elemento": "14",
+        "natureza": "339014",
+        "pago": 2979.0,
+        "empenhado": 2979.0
+      },
+      {
         "data": "2026-02-03",
         "fornecedor": "[servidor]",
         "cnpj": null,
@@ -6128,32 +6141,6 @@
         "valor": 2979.0,
         "descricao": null,
         "empenho": "51",
-        "elemento": "14",
-        "natureza": "339014",
-        "pago": 2979.0,
-        "empenhado": 2979.0
-      },
-      {
-        "data": "2026-01-30",
-        "fornecedor": "[servidor]",
-        "cnpj": null,
-        "categoria": "Diárias",
-        "valor": 2979.0,
-        "descricao": null,
-        "empenho": "39",
-        "elemento": "14",
-        "natureza": "339014",
-        "pago": 2979.0,
-        "empenhado": 2979.0
-      },
-      {
-        "data": "2026-01-30",
-        "fornecedor": "[servidor]",
-        "cnpj": null,
-        "categoria": "Diárias",
-        "valor": 2979.0,
-        "descricao": null,
-        "empenho": "38",
         "elemento": "14",
         "natureza": "339014",
         "pago": 2979.0,
@@ -6180,6 +6167,32 @@
         "valor": 2979.0,
         "descricao": null,
         "empenho": "36",
+        "elemento": "14",
+        "natureza": "339014",
+        "pago": 2979.0,
+        "empenhado": 2979.0
+      },
+      {
+        "data": "2026-01-30",
+        "fornecedor": "[servidor]",
+        "cnpj": null,
+        "categoria": "Diárias",
+        "valor": 2979.0,
+        "descricao": null,
+        "empenho": "38",
+        "elemento": "14",
+        "natureza": "339014",
+        "pago": 2979.0,
+        "empenhado": 2979.0
+      },
+      {
+        "data": "2026-01-30",
+        "fornecedor": "[servidor]",
+        "cnpj": null,
+        "categoria": "Diárias",
+        "valor": 2979.0,
+        "descricao": null,
+        "empenho": "39",
         "elemento": "14",
         "natureza": "339014",
         "pago": 2979.0,
@@ -8410,12 +8423,12 @@
       },
       {
         "data": "2026-01-28",
-        "fornecedor": "ANTONIO FRANCISCO DA SILVA",
+        "fornecedor": "MARCIA ANDREA FILIPUS PUPO",
         "cnpj": null,
         "categoria": "Diárias",
         "valor": 954.0,
         "descricao": null,
-        "empenho": "34",
+        "empenho": "35",
         "elemento": "14",
         "natureza": "339014",
         "pago": 954.0,
@@ -8423,12 +8436,12 @@
       },
       {
         "data": "2026-01-28",
-        "fornecedor": "MARCIA ANDREA FILIPUS PUPO",
+        "fornecedor": "ANTONIO FRANCISCO DA SILVA",
         "cnpj": null,
         "categoria": "Diárias",
         "valor": 954.0,
         "descricao": null,
-        "empenho": "35",
+        "empenho": "34",
         "elemento": "14",
         "natureza": "339014",
         "pago": 954.0,
@@ -8769,7 +8782,7 @@
         "empenho": "612",
         "elemento": "30",
         "natureza": "339030",
-        "pago": 0.0,
+        "pago": 527.5,
         "empenhado": 527.5
       },
       {
@@ -8875,6 +8888,19 @@
         "natureza": "339030",
         "pago": 296.9,
         "empenhado": 296.9
+      },
+      {
+        "data": "2026-12-28",
+        "fornecedor": "INSTITUTO NACIONAL SEGURO SOCIAL - INSS",
+        "cnpj": null,
+        "categoria": "Serviços de terceiros — pessoa jurídica",
+        "valor": 250.0,
+        "descricao": "PELA DESPESA EMPENHADA MULTA REFERENTE DCTFWEB DÉCIMO TERCEIRO 2026.",
+        "empenho": "615",
+        "elemento": "39",
+        "natureza": "339039",
+        "pago": 0.0,
+        "empenhado": 250.0
       },
       {
         "data": "2026-10-09",
@@ -9144,7 +9170,7 @@
       },
       {
         "numero": "4",
-        "contratado": "FABRICIA OLIVEIRA DE QUEVEDO LTDA - ME",
+        "contratado": "FABRICIA OLIVEIRA DE QUEVEDO LTDA",
         "documento": "***.***.***-**",
         "objeto": "Aquisição de 5 (cinco) recargas de gás de cozinha (GLP) – botijão de 13 kg, destinadas a atender às necessidades da Câmara Municipal de Itaquiraí, garantindo o funcionamento das atividades administrativas e de apoio deste Poder Legislativo.",
         "valorFinal": 579.0,
@@ -9156,7 +9182,7 @@
       },
       {
         "numero": "3",
-        "contratado": "FABRICIA OLIVEIRA DE QUEVEDO LTDA - ME",
+        "contratado": "FABRICIA OLIVEIRA DE QUEVEDO LTDA",
         "documento": "***.***.***-**",
         "objeto": "Aquisição de 100 fardos de Água mineral sem gás, contendo cada 12 unidades de garrafas pet de 500 ml, com altura 28,64 cm, largura 6,72 cm e peso total 517.30 gramas e 8 galões de água mineral sem gás unidades de 20 litros.",
         "valorFinal": 2334.92,

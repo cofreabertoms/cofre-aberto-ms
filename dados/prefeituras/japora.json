@@ -1,19 +1,19 @@
 {
   "cidade": "Japorã",
   "ibge": "5004809",
-  "ultimaAtualizacao": "2026-12-28T00:43:03",
+  "ultimaAtualizacao": "2026-12-29T02:18:17",
   "sistema": "Fiorilli SCPI",
-  "fonte": "Portal de transparência da prefeitura (Fiorilli, 181.191.195.74:5656) — Dados Abertos (VersaoJson) — 2026-12-28",
+  "fonte": "Portal de transparência da prefeitura (Fiorilli, 181.191.195.74:5656) — Dados Abertos (VersaoJson) — 2026-12-29",
   "portalOficial": "https://www.japora.ms.gov.br/",
   "codigoEntidade": "2",
   "entidadeNosRegistros": [
     "PREFEITURA MUNICIPAL JAPORÃ"
   ],
   "despesas": {
-    "totalEmpenhado": 35384989.89,
-    "totalLiquidado": 30317434.13,
-    "totalPago": 29309792.38,
-    "empenhos": 3209,
+    "totalEmpenhado": 35378549.26,
+    "totalLiquidado": 30825553.95,
+    "totalPago": 29917298.57,
+    "empenhos": 3214,
     "empenhadoPorNaturezaMes": {
       "319011": {
         "01": 2124679.1,
@@ -26,7 +26,7 @@
         "09": 1197000.0,
         "10": 21990.22,
         "11": 514000.0,
-        "12": 1118985.15
+        "12": 1102362.15
       },
       "319013": {
         "01": 580000.0,
@@ -106,7 +106,7 @@
         "09": 259261.99,
         "10": 238538.86,
         "11": 67802.65,
-        "12": 373406.02
+        "12": 383588.39
       },
       "339047": {
         "01": 580000.0,
@@ -163,13 +163,46 @@
     "lista": [
       {
         "data": "2026-12-18",
+        "empenho": "76",
+        "natureza": "319011",
+        "fornecedor": "FOLHA DE PAGAMENTO DOS PENSIONISTAS",
+        "documento": "15.905.342/0001-28",
+        "empenhado": -1556.0,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "CANCELAMENTO DO SALDO REMANESCENTE DO EMPENHO, TENDO EM VISTA QUE O VALOR NÃO SERÁ UTILIZADO ATÉ O ENCERRAMENTO DO EXERCÍCIO FINANCEIRO."
+      },
+      {
+        "data": "2026-12-18",
+        "empenho": "3125",
+        "natureza": "339039",
+        "fornecedor": "ASSOMASUL",
+        "documento": "15.497.217/0001-26",
+        "empenhado": 1862.36,
+        "liquidado": 1862.36,
+        "pago": 1862.36,
+        "descricao": "DESPESA EMPENHADA PARA PAGAMENTO REFERENTE CONTRIBUIÇÃO PELO MUNICÍPIO COMO ASSOCIADO A ESTA UNIDADE."
+      },
+      {
+        "data": "2026-12-18",
+        "empenho": "3124",
+        "natureza": "339039",
+        "fornecedor": "EMPRESA DE SANEAMENTO DE MATO GROSSO DO SUL S.A.SA",
+        "documento": "03.982.931/0001-20",
+        "empenhado": 8320.01,
+        "liquidado": 8320.01,
+        "pago": 8320.01,
+        "descricao": "DESPESA EMPENHADA PARA PAGAMENTO REFERENTE A SERVIÇOS DE FORNECIMENTO DE ÁGUA E ESGOTO."
+      },
+      {
+        "data": "2026-12-18",
         "empenho": "3123",
         "natureza": "339039",
         "fornecedor": "CORREIO DO ESTADO SA",
         "documento": "03.119.724/0001-47",
         "empenhado": 900.0,
         "liquidado": 900.0,
-        "pago": 0.0,
+        "pago": 900.0,
         "descricao": "DESPESA EMPENHADA PARA PAGAMENTO REFERENTE À PUBLICAÇÃO DO AVISO DE CHAMADA PÚBLICA PARA CREDENCIAMENTO Nº 002/2026, VINCULADA AO PROCESSO LICITATÓRIO Nº 076/2026, CONFORME DOCUMENTAÇÃO  ANEXO."
       },
       {
@@ -193,6 +226,28 @@
         "liquidado": 43312.46,
         "pago": 2165.62,
         "descricao": "DESPESA EMPENHADA PARA PAGAMENTO REFERENTE A   PRESTAÇÃO DE SERVIÇOS DE LOCAÇÃO E MONTAGEM DE TENDAS, BANHEIROS QUÍMICOS, PALCOS E DEMAIS ESTRUTURAS UTILIZADAS PARA A REALIZAÇÃO DE EVENTOS, EM ATENDIM"
+      },
+      {
+        "data": "2026-12-18",
+        "empenho": "2716",
+        "natureza": "319011",
+        "fornecedor": "FOLHA DE PAGAMENTO PESSOAL SEDAMA",
+        "documento": "15.905.342/0001-28",
+        "empenhado": -2297.86,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO DESPESA EMPENHADA PARA PAGAMENTO REFERENTE A FOLHA DA SECRETARIA DE DESENVOLVIMENTO AGROPECUARIO E MEIO AMBIENTE."
+      },
+      {
+        "data": "2026-12-18",
+        "empenho": "2713",
+        "natureza": "319011",
+        "fornecedor": "FOLHA DE PAGAMENTO PESSOAL CONTROLE INTERNO",
+        "documento": "15.905.342/0001-28",
+        "empenhado": -12769.14,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "ANULAÇÃO DESPESA EMPENHADA PARA PAGAMENTO REFERENTE FOLHA CONTROLADORIA GERAL."
       },
       {
         "data": "2026-12-16",
@@ -257,7 +312,7 @@
         "documento": "***.***.***-**",
         "empenhado": 1960.0,
         "liquidado": 1960.0,
-        "pago": 0.0,
+        "pago": 1960.0,
         "descricao": "DESPESA EMPENHADA PARA PAGAMENTO REFERENTE À EXECUÇÃO DO PROJETO CULTURAL “BANDA AJL DO FORRÓ”, CONTEMPLADO NA CATEGORIA FESTIVAL DE MÚSICA, CONFORME O EDITAL DE CHAMAMENTO PÚBLICO Nº 06/2026, VINCULA"
       },
       {
@@ -268,7 +323,7 @@
         "documento": "***.***.***-**",
         "empenhado": 1960.0,
         "liquidado": 1960.0,
-        "pago": 0.0,
+        "pago": 1960.0,
         "descricao": "DESPESA EMPENHADA PARA PAGAMENTO REFERENTE À EXECUÇÃO DO PROJETO CULTURAL “BANDA AJL DO FORRÓ”, CONTEMPLADO NA CATEGORIA FESTIVAL DE MÚSICA, CONFORME O EDITAL DE CHAMAMENTO PÚBLICO Nº 06/2026, VINCULA"
       },
       {
@@ -279,7 +334,7 @@
         "documento": "***.***.***-**",
         "empenhado": 1960.0,
         "liquidado": 1960.0,
-        "pago": 0.0,
+        "pago": 1960.0,
         "descricao": "DESPESA EMPENHADA PARA PAGAMENTO REFERENTE À EXECUÇÃO DO PROJETO CULTURAL “JULIANO LOPES”, CONTEMPLADO NA CATEGORIA FESTIVAL DE MÚSICA, CONFORME O EDITAL DE CHAMAMENTO PÚBLICO Nº 06/2026, VINCULADO À"
       },
       {
@@ -290,7 +345,7 @@
         "documento": "***.***.***-**",
         "empenhado": 1960.0,
         "liquidado": 1960.0,
-        "pago": 0.0,
+        "pago": 1960.0,
         "descricao": "DESPESA EMPENHADA PARA PAGAMENTO REFERENTE À EXECUÇÃO DO PROJETO CULTURAL “WARLEY DOIDÃO”, CONTEMPLADO NA CATEGORIA FESTIVAL DE MÚSICA, CONFORME O EDITAL DE CHAMAMENTO PÚBLICO Nº 06/2026, VINCULADO À"
       },
       {
@@ -301,7 +356,7 @@
         "documento": "***.***.***-**",
         "empenhado": 1960.0,
         "liquidado": 1960.0,
-        "pago": 0.0,
+        "pago": 1960.0,
         "descricao": "DESPESA EMPENHADA PARA PAGAMENTO REFERENTE À EXECUÇÃO DO PROJETO CULTURAL “GAROTOS DA FRONTEIRA”, CONTEMPLADO NA CATEGORIA FESTIVAL DE MÚSICA, CONFORME O EDITAL DE CHAMAMENTO PÚBLICO Nº 06/2026, VINCU"
       },
       {
@@ -312,7 +367,7 @@
         "documento": "***.***.***-**",
         "empenhado": 1960.0,
         "liquidado": 1960.0,
-        "pago": 0.0,
+        "pago": 1960.0,
         "descricao": "DESPESA EMPENHADA PARA PAGAMENTO REFERENTE À EXECUÇÃO DO PROJETO CULTURAL “ WL DO PISEIRO”, CONTEMPLADO NA CATEGORIA FESTIVAL DE MÚSICA, CONFORME O EDITAL DE CHAMAMENTO PÚBLICO Nº 06/2026, VINCULADO À"
       },
       {
@@ -323,7 +378,7 @@
         "documento": "***.***.***-**",
         "empenhado": 1010.65,
         "liquidado": 1010.65,
-        "pago": 0.0,
+        "pago": 1010.65,
         "descricao": "DESPESA EMPENHADA PARA PAGAMENTO REFERENTE À EXECUÇÃO DO PROJETO CULTURAL “BANDA RITMUS DOS MULEKES”, CONTEMPLADO NA CATEGORIA FESTIVAL DE MÚSICA, CONFORME O EDITAL DE CHAMAMENTO PÚBLICO Nº 06/2026, V"
       },
       {
@@ -334,7 +389,7 @@
         "documento": "***.***.***-**",
         "empenhado": 949.35,
         "liquidado": 949.35,
-        "pago": 0.0,
+        "pago": 949.35,
         "descricao": "DESPESA EMPENHADA PARA PAGAMENTO REFERENTE À EXECUÇÃO DO PROJETO CULTURAL “BANDA RITMUS DOS MULEKES”, CONTEMPLADO NA CATEGORIA FESTIVAL DE MÚSICA, CONFORME O EDITAL DE CHAMAMENTO PÚBLICO Nº 06/2026, V"
       },
       {
@@ -345,7 +400,7 @@
         "documento": "***.***.***-**",
         "empenhado": 1725.53,
         "liquidado": 1725.53,
-        "pago": 0.0,
+        "pago": 1725.53,
         "descricao": "DESPESA EMPENHADA PARA PAGAMENTO REFERENTE À EXECUÇÃO DO PROJETO CULTURAL “JUNY MORAES”, CONTEMPLADO NA CATEGORIA FESTIVAL DE MÚSICA, CONFORME O EDITAL DE CHAMAMENTO PÚBLICO Nº 06/2026, VINCULADO À PO"
       },
       {
@@ -356,7 +411,7 @@
         "documento": "***.***.***-**",
         "empenhado": 234.47,
         "liquidado": 234.47,
-        "pago": 0.0,
+        "pago": 234.47,
         "descricao": "DESPESA EMPENHADA PARA PAGAMENTO REFERENTE À EXECUÇÃO DO PROJETO CULTURAL “JUNY MORAES”, CONTEMPLADO NA CATEGORIA FESTIVAL DE MÚSICA, CONFORME O EDITAL DE CHAMAMENTO PÚBLICO Nº 06/2026, VINCULADO À PO"
       },
       {
@@ -367,7 +422,7 @@
         "documento": "***.***.***-**",
         "empenhado": 457.51,
         "liquidado": 457.51,
-        "pago": 0.0,
+        "pago": 457.51,
         "descricao": "DESPESA EMPENHADA PARA PAGAMENTO REFERENTE À EXECUÇÃO DO PROJETO CULTURAL “GUARANIZINHOS DO FORRÓ”, CONTEMPLADO NA CATEGORIA FESTIVAL DE MÚSICA, CONFORME O EDITAL DE CHAMAMENTO PÚBLICO Nº 06/2026, VIN"
       },
       {
@@ -378,7 +433,7 @@
         "documento": "***.***.***-**",
         "empenhado": 1502.49,
         "liquidado": 1502.49,
-        "pago": 0.0,
+        "pago": 1502.49,
         "descricao": "DESPESA EMPENHADA PARA PAGAMENTO REFERENTE À EXECUÇÃO DO PROJETO CULTURAL “GUARANIZINHOS DO FORRÓ”, CONTEMPLADO NA CATEGORIA FESTIVAL DE MÚSICA, CONFORME O EDITAL DE CHAMAMENTO PÚBLICO Nº 06/2026, VIN"
       },
       {
@@ -389,7 +444,7 @@
         "documento": "***.***.***-**",
         "empenhado": 1960.0,
         "liquidado": 1960.0,
-        "pago": 0.0,
+        "pago": 1960.0,
         "descricao": "DESPESA EMPENHADA PARA PAGAMENTO REFERENTE À EXECUÇÃO DO PROJETO CULTURAL “[pessoa]”, CONTEMPLADO NA CATEGORIA FESTIVAL DE MÚSICA, CONFORME O EDITAL DE CHAMAMENTO PÚBLICO Nº 06/2026, VINCULADO À P"
       },
       {
@@ -576,7 +631,7 @@
         "documento": "15.905.342/0001-28",
         "empenhado": 152333.87,
         "liquidado": 152333.87,
-        "pago": 46060.41,
+        "pago": 152333.87,
         "descricao": "DESPESA EMPENHADA PARA PAGAMENTO REFERENTE A FOLHA UNIDADE 050306- 70% ADMINISTRATIVO  - FEP"
       },
       {
@@ -587,7 +642,7 @@
         "documento": "15.905.342/0001-28",
         "empenhado": 86646.84,
         "liquidado": 86646.84,
-        "pago": 14622.53,
+        "pago": 86646.84,
         "descricao": "DESPESA EMPENHADA PARA PAGAMENTO REFERENTE A FOLHA DA SECRETARIA DE INFRAESTRUTURA.."
       },
       {
@@ -598,7 +653,7 @@
         "documento": "15.905.342/0001-28",
         "empenhado": 36205.49,
         "liquidado": 36205.49,
-        "pago": 5262.83,
+        "pago": 36205.49,
         "descricao": "DESPESA EMPENHADA PARA PAGAMENTO REFERENTE A FOLHA SECRETARIA DE GOVERNO,DESENVOLVIMENTO ECONOMICO E TURISMO."
       },
       {
@@ -609,7 +664,7 @@
         "documento": "15.905.342/0001-28",
         "empenhado": 133519.48,
         "liquidado": 133519.48,
-        "pago": 30434.24,
+        "pago": 133519.48,
         "descricao": "DESPESA EMPENHADA PARA PAGAMENTO REFERENTE A FOLHA SECRETARIA MUNICIPAL DE ADMINISTRAÇÃO,PLANEJAMENTO E FINANÇAS."
       },
       {
@@ -620,7 +675,7 @@
         "documento": "15.905.342/0001-28",
         "empenhado": 8656.02,
         "liquidado": 8656.02,
-        "pago": 2258.76,
+        "pago": 8656.02,
         "descricao": "DESPESA EMPENHADA PARA PAGAMENTO REFERENTE A FOLHA CONSELHEIROS MUNICIPAIS.."
       },
       {
@@ -631,7 +686,7 @@
         "documento": "15.905.342/0001-28",
         "empenhado": 97677.88,
         "liquidado": 97677.88,
-        "pago": 26784.09,
+        "pago": 97677.88,
         "descricao": "DESPESA EMPENHADA PARA PAGAMENTO REFERENTE FOLHA GABINETE DO PREFEITO.."
       },
       {
@@ -642,7 +697,7 @@
         "documento": "15.905.342/0001-28",
         "empenhado": 6478.7,
         "liquidado": 6478.7,
-        "pago": 858.42,
+        "pago": 6478.7,
         "descricao": "DESPESA EMPENHADA PARA PAGAMENTO REFERENTE FOLHA CONTROLADORIA GERAL."
       },
       {
@@ -653,7 +708,7 @@
         "documento": "15.905.342/0001-28",
         "empenhado": 4129.91,
         "liquidado": 4129.91,
-        "pago": 83.1,
+        "pago": 4129.91,
         "descricao": "DESPESA EMPENHADA PARA PAGAMENTO REFERENTE A FOLHA RESCISÃO SECRETARIA MUNICIPAL DE EDUCAÇÃO 25%."
       },
       {
@@ -664,7 +719,7 @@
         "documento": "15.905.342/0001-28",
         "empenhado": 7272.21,
         "liquidado": 7272.21,
-        "pago": 246.14,
+        "pago": 7272.21,
         "descricao": "DESPESA EMPENHADA PARA PAGAMENTO REFERENTE A FOLHA RESCISÃO SECRETARIA MUNICIPAL DE ADM.PLANEJAMENTO E FINANÇA."
       },
       {
@@ -686,7 +741,7 @@
         "documento": "15.905.342/0001-28",
         "empenhado": 124039.2,
         "liquidado": 124039.2,
-        "pago": 40747.94,
+        "pago": 124039.2,
         "descricao": "DESPESA EMPENHADA PARA PAGAMENTO REFERENTE A FOLHA 25% DA EDUCAÇÃO.."
       },
       {
@@ -851,7 +906,7 @@
         "documento": "48.543.568/0001-85",
         "empenhado": 6750.0,
         "liquidado": 6750.0,
-        "pago": 0.0,
+        "pago": 6750.0,
         "descricao": "DESPESA EMPENHADA PARA PAGAMENTO REFERENTE PRESTAÇÃO DE SERVIÇOS REFERENTE A LOCAÇÃO DE MESAS E CADEIRAS - CONFRATERNIZAÇÃO DOS SERVIDORES MUNICIPAIS, CONFORME SOLICITADO PELA C.I   Nº 025/26, PEDIDO"
       },
       {
@@ -5075,7 +5130,7 @@
         "documento": "15.905.342/0001-28",
         "empenhado": 50000.0,
         "liquidado": 47702.14,
-        "pago": 10281.16,
+        "pago": 47702.14,
         "descricao": "DESPESA EMPENHADA PARA PAGAMENTO REFERENTE A FOLHA DA SECRETARIA DE DESENVOLVIMENTO AGROPECUARIO E MEIO AMBIENTE."
       },
       {
@@ -5086,7 +5141,7 @@
         "documento": "15.905.342/0001-28",
         "empenhado": 100000.0,
         "liquidado": 100000.0,
-        "pago": 92500.82,
+        "pago": 100000.0,
         "descricao": "DESPESA EMPENHADA PARA PAGAMENTO REFERENTE A FOLHA 25% DA EDUCAÇÃO.."
       },
       {
@@ -8199,7 +8254,7 @@
         "documento": "15.905.342/0001-28",
         "empenhado": 20000.0,
         "liquidado": 20000.0,
-        "pago": 16114.16,
+        "pago": 20000.0,
         "descricao": "DESPESA EMPENHADA PARA PAGAMENTO REFERENTE A FOLHA CONSELHEIROS MUNICIPAIS.."
       },
       {
@@ -10784,7 +10839,7 @@
         "documento": "15.905.342/0001-28",
         "empenhado": 180000.0,
         "liquidado": 180000.0,
-        "pago": 151655.28,
+        "pago": 180000.0,
         "descricao": "DESPESA EMPENHADA PARA PAGAMENTO REFERENTE A FOLHA DA SECRETARIA DE DESENVOLVIMENTO AGROPECUARIO E MEIO AMBIENTE."
       },
       {
@@ -12521,7 +12576,7 @@
         "fornecedor": "IVG BRASIL LTDA",
         "documento": "36.519.422/0001-15",
         "empenhado": 421549.68,
-        "liquidado": 0.0,
+        "liquidado": 421549.68,
         "pago": 0.0,
         "descricao": "DESPESA EMPENHADA PARA PAGAMENTO REFERENTE À AQUISIÇÃO DE ÔNIBUS RURAL ESCOLAR, TIPO ORE 3, DESTINADO AO TRANSPORTE ESCOLAR DIÁRIO DE ESTUDANTES DAS REDES PÚBLICAS DE ENSINO, NO ÂMBITO DO PROGRAMA CAM"
       },
@@ -12532,7 +12587,7 @@
         "fornecedor": "IVG BRASIL LTDA",
         "documento": "36.519.422/0001-15",
         "empenhado": 75602.81,
-        "liquidado": 0.0,
+        "liquidado": 75602.81,
         "pago": 0.0,
         "descricao": "DESPESA EMPENHADA PARA PAGAMENTO REFERENTE À AQUISIÇÃO DE ÔNIBUS RURAL ESCOLAR, TIPO ORE 3, DESTINADO AO TRANSPORTE ESCOLAR DIÁRIO DE ESTUDANTES DAS REDES PÚBLICAS DE ENSINO, NO ÂMBITO DO PROGRAMA CAM"
       },
@@ -34214,7 +34269,7 @@
         "documento": "15.905.342/0001-28",
         "empenhado": 32000.0,
         "liquidado": 30444.0,
-        "pago": 27907.0,
+        "pago": 30444.0,
         "descricao": "DESPESA EMPENHADA PARA PAGAMENTO REFERENTE FOLHA  GABINETE DO PREFEITO PENSÃO.."
       },
       {
@@ -35049,8 +35104,8 @@
         "fornecedor": "ASSOMASUL",
         "documento": "15.497.217/0001-26",
         "empenhado": 61000.0,
-        "liquidado": 60215.04,
-        "pago": 60215.04,
+        "liquidado": 61000.0,
+        "pago": 61000.0,
         "descricao": "DESPESA EMPENHADA PARA PAGAMENTO REFERENTE CONTRIBUIÇÃO PELO MUNICÍPIO COMO ASSOCIADO A ESTA UNIDADE."
       },
       {
@@ -37460,7 +37515,7 @@
   "outrasEntidadesExecutivo": {
     "3": {
       "nome": "FUNDO MUNICIPAL DE ASSISTENCIA SOCIAL",
-      "empenhos": 637,
+      "empenhos": 643,
       "empenhadoPorNaturezaMes": {
         "319011": {
           "01": 490000.0,
@@ -37469,14 +37524,14 @@
           "06": 350000.0,
           "09": 11583.0,
           "11": 168000.0,
-          "12": 99242.45
+          "12": 81779.22
         },
         "319013": {
           "01": 160000.0,
           "02": 10263.74,
           "05": 5000.0,
           "11": 316.0,
-          "12": 25765.5
+          "12": 20266.49
         },
         "339014": {
           "02": 7963.0,
@@ -37600,7 +37655,7 @@
     },
     "7": {
       "nome": "SEC. MUN.DE EDUCAÇÃO DE JAPORÃ/SEMEJ",
-      "empenhos": 302,
+      "empenhos": 312,
       "empenhadoPorNaturezaMes": {
         "319011": {
           "01": 7321888.53,
@@ -37614,7 +37669,7 @@
           "09": 174637.87,
           "10": 300000.0,
           "11": 1385698.72,
-          "12": 1455653.87
+          "12": 1173861.91
         },
         "319013": {
           "01": 1632123.67,
@@ -37628,7 +37683,7 @@
           "09": 114.15,
           "10": 30000.0,
           "11": 31777.47,
-          "12": 230847.42
+          "12": 92254.23
         },
         "339014": {
           "01": 9988.5,
@@ -37677,7 +37732,7 @@
     },
     "8": {
       "nome": "FUNDO MUNICIPAL DE SAUDE",
-      "empenhos": 2732,
+      "empenhos": 2747,
       "empenhadoPorNaturezaMes": {
         "319011": {
           "01": 1677885.67,
@@ -37691,7 +37746,7 @@
           "09": 50769.77,
           "10": 278263.1,
           "11": 215000.0,
-          "12": 489025.09
+          "12": 490278.29
         },
         "319013": {
           "01": 310740.33,
@@ -37718,7 +37773,7 @@
           "09": 23248.0,
           "10": 19634.0,
           "11": 23724.5,
-          "12": 8941.0
+          "12": 10837.0
         },
         "339030": {
           "01": 145739.83,
@@ -37763,7 +37818,7 @@
           "09": 290808.66,
           "10": 235358.0,
           "11": 250400.37,
-          "12": 299639.21
+          "12": 302512.07
         },
         "339046": {
           "01": 28490.0

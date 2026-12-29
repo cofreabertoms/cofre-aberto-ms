@@ -1,80 +1,87 @@
 {
  "_sobre": "Data da coleta por base (item b da correção de 27/12/2026). Gerado por scripts/coleta_por_base.py; aviso=true: a página mostra que os dados dessa base são da data em ultima_ok.",
- "gerado": "2026-12-28T16:06:42-04:00",
- "dia_cg": "2026-12-28",
- "execucao": "52373856133",
+ "gerado": "2026-12-29T03:00:13-04:00",
+ "dia_cg": "2026-12-29",
+ "execucao": "52450060225",
  "jobs": {
   "coletar_camaras_ms": {
    "resultado": "success",
-   "dia": "2026-12-28",
+   "dia": "2026-12-29",
    "refazer": false,
    "pendentes": []
   },
   "coletar_contratos_cg": {
    "resultado": "success",
-   "dia": "2026-12-28",
+   "dia": "2026-12-29",
    "refazer": false,
    "pendentes": []
   },
   "coletar_dados": {
    "resultado": "success",
-   "dia": "2026-12-28",
+   "dia": "2026-12-29",
    "refazer": false,
    "pendentes": []
   },
   "coletar_emendas_alems": {
    "resultado": "success",
-   "dia": "2026-12-28",
-   "refazer": false,
-   "pendentes": []
+   "dia": "2026-12-29",
+   "refazer": true,
+   "pendentes": [
+    "Coletar folha dos funcionários da Prefeitura de Campo Grande"
+   ]
   },
   "coletar_fontes_auditoria": {
    "resultado": "success",
-   "dia": "2026-12-28",
+   "dia": "2026-12-29",
    "refazer": false,
    "pendentes": []
   },
   "coletar_fontes_federais": {
    "resultado": "success",
-   "dia": "2026-12-28",
+   "dia": "2026-12-29",
    "refazer": false,
    "pendentes": []
   },
   "coletar_governo_ms": {
    "resultado": "success",
-   "dia": "2026-12-28",
-   "refazer": false,
-   "pendentes": []
+   "dia": "2026-12-29",
+   "refazer": true,
+   "pendentes": [
+    "Coletar despesas, diárias e primeiro escalão",
+    "Agências, autarquias, fundações e estatais"
+   ]
   },
   "coletar_prefeituras_ms": {
    "resultado": "success",
-   "dia": "2026-12-28",
+   "dia": "2026-12-29",
    "refazer": false,
    "pendentes": []
   },
   "coletar_tjms": {
    "resultado": "success",
-   "dia": "2026-12-28",
+   "dia": "2026-12-29",
    "refazer": false,
    "pendentes": []
   },
   "coletar_tre_ms": {
    "resultado": "success",
-   "dia": "2026-12-28",
+   "dia": "2026-12-29",
    "refazer": false,
    "pendentes": []
   },
   "coletar_trt24": {
    "resultado": "success",
-   "dia": "2026-12-28",
+   "dia": "2026-12-29",
    "refazer": false,
    "pendentes": []
   },
   "coletar_verba_camara": {
    "resultado": "success",
-   "dia": "2026-12-28",
-   "refazer": false,
-   "pendentes": []
+   "dia": "2026-12-29",
+   "refazer": true,
+   "pendentes": [
+    "Coletar contratos da Câmara CG"
+   ]
   }
  },
  "bases": {
@@ -90,11 +97,11 @@
     "/deputados-estaduais-ms.html",
     "/todas-as-notas-da-cota-ms/"
    ],
-   "ultima_ok": "2026-12-28",
+   "ultima_ok": "2026-12-29",
    "situacao": "ok",
-   "coleta": "2026-12-28",
+   "coleta": "2026-12-29",
    "aviso": false,
-   "minutos": 16.1,
+   "minutos": 19.7,
    "limite": 38.0
   },
   "coletar_dados|Mandatos por legislatura": {
@@ -102,9 +109,9 @@
    "passo": "Mandatos por legislatura",
    "base": "mandatos por legislatura",
    "paginas": [],
-   "ultima_ok": "2026-12-28",
+   "ultima_ok": "2026-12-29",
    "situacao": "ok",
-   "coleta": "2026-12-28",
+   "coleta": "2026-12-29",
    "aviso": false,
    "minutos": 0.1,
    "limite": 16.0
@@ -116,11 +123,11 @@
    "paginas": [
     "/primeiro-escalao-prefeituras/"
    ],
-   "ultima_ok": "2026-12-28",
+   "ultima_ok": "2026-12-29",
    "situacao": "ok",
-   "coleta": "2026-12-28",
+   "coleta": "2026-12-29",
    "aviso": false,
-   "minutos": 0.6,
+   "minutos": 0.1,
    "limite": 10.0
   },
   "coletar_camaras_ms|Câmaras Fiorilli": {
@@ -132,11 +139,11 @@
     "/vereadores/",
     "/emendas-vereadores-interior/"
    ],
-   "ultima_ok": "2026-12-28",
+   "ultima_ok": "2026-12-29",
    "situacao": "ok",
-   "coleta": "2026-12-28",
+   "coleta": "2026-12-29",
    "aviso": false,
-   "minutos": 27.6,
+   "minutos": 19.3,
    "limite": 56.0
   },
   "coletar_camaras_ms|Conferência dos totais das câmaras com o Tesouro": {
@@ -144,11 +151,11 @@
    "passo": "Conferência dos totais das câmaras com o Tesouro",
    "base": "conferência dos totais das câmaras com o Tesouro",
    "paginas": [],
-   "ultima_ok": "2026-12-28",
+   "ultima_ok": "2026-12-29",
    "situacao": "ok",
-   "coleta": "2026-12-28",
+   "coleta": "2026-12-29",
    "aviso": false,
-   "minutos": 1.2,
+   "minutos": 2.5,
    "limite": 5.0
   },
   "coletar_prefeituras_ms|Prefeituras Fiorilli": {
@@ -160,11 +167,11 @@
     "/municipio/",
     "/fiscalizacao-do-interior-ms/"
    ],
-   "ultima_ok": "2026-12-28",
+   "ultima_ok": "2026-12-29",
    "situacao": "ok",
-   "coleta": "2026-12-28",
+   "coleta": "2026-12-29",
    "aviso": false,
-   "minutos": 18.4,
+   "minutos": 24.4,
    "limite": 45.0
   },
   "coletar_prefeituras_ms|Conferência dos totais das prefeituras com o Tesouro": {
@@ -172,11 +179,11 @@
    "passo": "Conferência dos totais das prefeituras com o Tesouro",
    "base": "conferência dos totais das prefeituras com o Tesouro",
    "paginas": [],
-   "ultima_ok": "2026-12-28",
+   "ultima_ok": "2026-12-29",
    "situacao": "ok",
-   "coleta": "2026-12-28",
+   "coleta": "2026-12-29",
    "aviso": false,
-   "minutos": 2.3,
+   "minutos": 2.6,
    "limite": 6.0
   },
   "coletar_prefeituras_ms|Emenda federal até a ponta": {
@@ -186,11 +193,11 @@
    "paginas": [
     "/emendas-parlamentares-ms/"
    ],
-   "ultima_ok": "2026-12-28",
+   "ultima_ok": "2026-12-29",
    "situacao": "ok",
-   "coleta": "2026-12-28",
+   "coleta": "2026-12-29",
    "aviso": false,
-   "minutos": 4.6,
+   "minutos": 9.8,
    "limite": 32.0
   },
   "coletar_verba_camara|Coletar Verba Indenizatória": {
@@ -203,11 +210,11 @@
     "/notas-camara-cg/",
     "/camara-municipal/campo-grande/"
    ],
-   "ultima_ok": "2026-12-28",
+   "ultima_ok": "2026-12-29",
    "situacao": "ok",
-   "coleta": "2026-12-28",
+   "coleta": "2026-12-29",
    "aviso": false,
-   "minutos": 3.7,
+   "minutos": 29.4,
    "limite": 37.0
   },
   "coletar_verba_camara|Coletar contratos da Câmara CG": {
@@ -219,11 +226,12 @@
     "/camara-municipal/campo-grande/"
    ],
    "ultima_ok": "2026-12-28",
-   "situacao": "ok",
-   "coleta": "2026-12-28",
-   "aviso": false,
-   "minutos": 1.3,
-   "limite": 5.0
+   "situacao": "fonte lenta",
+   "coleta": "2026-12-29",
+   "aviso": true,
+   "minutos": 5.0,
+   "limite": 5.0,
+   "motivo": "a fonte não respondeu a tempo"
   },
   "coletar_verba_camara|Portal novo da Câmara CG": {
    "job": "coletar_verba_camara",
@@ -235,9 +243,9 @@
     "/orgao/camara-campo-grande/",
     "/camara-municipal/campo-grande/"
    ],
-   "ultima_ok": "2026-12-28",
+   "ultima_ok": "2026-12-29",
    "situacao": "ok",
-   "coleta": "2026-12-28",
+   "coleta": "2026-12-29",
    "aviso": false,
    "minutos": 1.6,
    "limite": 26.0
@@ -249,9 +257,9 @@
    "paginas": [
     "/notas-camara-cg/"
    ],
-   "ultima_ok": "2026-12-28",
+   "ultima_ok": "2026-12-29",
    "situacao": "ok",
-   "coleta": "2026-12-28",
+   "coleta": "2026-12-29",
    "aviso": false,
    "minutos": 0.0,
    "limite": 10.0
@@ -263,9 +271,9 @@
    "paginas": [
     "/supersalarios-ms/"
    ],
-   "ultima_ok": "2026-12-28",
+   "ultima_ok": "2026-12-29",
    "situacao": "ok",
-   "coleta": "2026-12-28",
+   "coleta": "2026-12-29",
    "aviso": false,
    "minutos": 0.1,
    "limite": 5.0
@@ -277,9 +285,9 @@
    "paginas": [
     "/supersalarios-ms/"
    ],
-   "ultima_ok": "2026-12-28",
+   "ultima_ok": "2026-12-29",
    "situacao": "ok",
-   "coleta": "2026-12-28",
+   "coleta": "2026-12-29",
    "aviso": false,
    "minutos": 0.1,
    "limite": 5.0
@@ -291,9 +299,9 @@
    "paginas": [
     "/supersalarios-ms/"
    ],
-   "ultima_ok": "2026-12-28",
+   "ultima_ok": "2026-12-29",
    "situacao": "ok",
-   "coleta": "2026-12-28",
+   "coleta": "2026-12-29",
    "aviso": false,
    "minutos": 4.7,
    "limite": 10.0
@@ -306,11 +314,12 @@
     "/governo-ms/"
    ],
    "ultima_ok": "2026-12-28",
-   "situacao": "ok",
-   "coleta": "2026-12-28",
-   "aviso": false,
-   "minutos": 11.1,
-   "limite": 19.0
+   "situacao": "fonte lenta",
+   "coleta": "2026-12-29",
+   "aviso": true,
+   "minutos": 19.0,
+   "limite": 19.0,
+   "motivo": "a fonte não respondeu a tempo"
   },
   "coletar_governo_ms|Agências, autarquias, fundações e estatais": {
    "job": "coletar_governo_ms",
@@ -320,11 +329,12 @@
     "/agencias-e-estatais/"
    ],
    "ultima_ok": "2026-12-28",
-   "situacao": "ok",
-   "coleta": "2026-12-28",
-   "aviso": false,
-   "minutos": 2.4,
-   "limite": 5.0
+   "situacao": "fonte lenta",
+   "coleta": "2026-12-29",
+   "aviso": true,
+   "minutos": 5.0,
+   "limite": 5.0,
+   "motivo": "a fonte não respondeu a tempo"
   },
   "coletar_contratos_cg|Coletar contratos e licitações": {
    "job": "coletar_contratos_cg",
@@ -333,9 +343,9 @@
    "paginas": [
     "/prefeitura-campo-grande/"
    ],
-   "ultima_ok": "2026-12-28",
+   "ultima_ok": "2026-12-29",
    "situacao": "ok",
-   "coleta": "2026-12-28",
+   "coleta": "2026-12-29",
    "aviso": false,
    "minutos": 0.1,
    "limite": 10.0
@@ -350,11 +360,11 @@
     "/diario-oficial-estado-ms/",
     "/diario-oficial-alems/"
    ],
-   "ultima_ok": "2026-12-28",
+   "ultima_ok": "2026-12-29",
    "situacao": "ok",
-   "coleta": "2026-12-28",
+   "coleta": "2026-12-29",
    "aviso": false,
-   "minutos": 0.5,
+   "minutos": 1.0,
    "limite": 5.0
   },
   "coletar_contratos_cg|Leis novas das emendas de CG": {
@@ -362,9 +372,9 @@
    "passo": "Leis novas das emendas de CG",
    "base": "busca de leis novas das emendas de Campo Grande (aviso interno)",
    "paginas": [],
-   "ultima_ok": "2026-12-28",
+   "ultima_ok": "2026-12-29",
    "situacao": "ok",
-   "coleta": "2026-12-28",
+   "coleta": "2026-12-29",
    "aviso": false,
    "minutos": 0.0,
    "limite": 8.0
@@ -377,11 +387,11 @@
     "/shows-pagos-com-dinheiro-publico-ms/",
     "/cache/"
    ],
-   "ultima_ok": "2026-12-28",
+   "ultima_ok": "2026-12-29",
    "situacao": "ok",
-   "coleta": "2026-12-28",
+   "coleta": "2026-12-29",
    "aviso": false,
-   "minutos": 12.0,
+   "minutos": 11.7,
    "limite": 24.0
   },
   "coletar_contratos_cg|Planos de contratações anuais dos órgãos de MS": {
@@ -391,11 +401,11 @@
    "paginas": [
     "/planos-de-compras-ms/"
    ],
-   "ultima_ok": "2026-12-28",
+   "ultima_ok": "2026-12-29",
    "situacao": "ok",
-   "coleta": "2026-12-28",
+   "coleta": "2026-12-29",
    "aviso": false,
-   "minutos": 7.1,
+   "minutos": 9.0,
    "limite": 18.0
   },
   "coletar_contratos_cg|Preço unitário pago pelo mesmo item em órgãos de MS": {
@@ -403,11 +413,11 @@
    "passo": "Preço unitário pago pelo mesmo item em órgãos de MS",
    "base": "preço unitário pago pelo mesmo item (PNCP)",
    "paginas": [],
-   "ultima_ok": "2026-12-28",
+   "ultima_ok": "2026-12-29",
    "situacao": "ok",
-   "coleta": "2026-12-28",
+   "coleta": "2026-12-29",
    "aviso": false,
-   "minutos": 6.1,
+   "minutos": 5.6,
    "limite": 12.0
   },
   "coletar_contratos_cg|Aluguel de imóveis": {
@@ -415,11 +425,11 @@
    "passo": "Aluguel de imóveis",
    "base": "aluguel de imóveis (Prefeitura de Campo Grande e PNCP)",
    "paginas": [],
-   "ultima_ok": "2026-12-28",
+   "ultima_ok": "2026-12-29",
    "situacao": "ok",
-   "coleta": "2026-12-28",
+   "coleta": "2026-12-29",
    "aviso": false,
-   "minutos": 20.1,
+   "minutos": 20.5,
    "limite": 41.0
   },
   "coletar_emendas_alems|Coletar emendas por município": {
@@ -429,9 +439,9 @@
    "paginas": [
     "/emendas-parlamentares-ms/"
    ],
-   "ultima_ok": "2026-12-28",
+   "ultima_ok": "2026-12-29",
    "situacao": "ok",
-   "coleta": "2026-12-28",
+   "coleta": "2026-12-29",
    "aviso": false,
    "minutos": 0.1,
    "limite": 15.0
@@ -443,11 +453,11 @@
    "paginas": [
     "/supersalarios-ms/"
    ],
-   "ultima_ok": "2026-12-28",
+   "ultima_ok": "2026-12-29",
    "situacao": "ok",
-   "coleta": "2026-12-28",
+   "coleta": "2026-12-29",
    "aviso": false,
-   "minutos": 2.8,
+   "minutos": 5.2,
    "limite": 7.0
   },
   "coletar_emendas_alems|Coletar servidores da ALEMS": {
@@ -455,9 +465,9 @@
    "passo": "Coletar servidores da ALEMS",
    "base": "servidores da ALEMS",
    "paginas": [],
-   "ultima_ok": "2026-12-28",
+   "ultima_ok": "2026-12-29",
    "situacao": "ok",
-   "coleta": "2026-12-28",
+   "coleta": "2026-12-29",
    "aviso": false,
    "minutos": 0.3,
    "limite": 10.0
@@ -470,20 +480,21 @@
     "/prefeitura-campo-grande/funcionarios/"
    ],
    "ultima_ok": "2026-12-28",
-   "situacao": "ok",
-   "coleta": "2026-12-28",
-   "aviso": false,
-   "minutos": 0.7,
-   "limite": 20.0
+   "situacao": "falhou",
+   "coleta": "2026-12-29",
+   "aviso": true,
+   "minutos": 0.0,
+   "limite": 20.0,
+   "motivo": "a fonte respondeu com erro"
   },
   "coletar_fontes_federais|Campanhas dos parlamentares e do Executivo no TSE": {
    "job": "coletar_fontes_federais",
    "passo": "Campanhas dos parlamentares e do Executivo no TSE",
    "base": "campanhas e bens declarados (TSE)",
    "paginas": [],
-   "ultima_ok": "2026-12-28",
+   "ultima_ok": "2026-12-29",
    "situacao": "ok",
-   "coleta": "2026-12-28",
+   "coleta": "2026-12-29",
    "aviso": false,
    "minutos": 0.0,
    "limite": 30.0
@@ -495,9 +506,9 @@
    "paginas": [
     "/empresa/"
    ],
-   "ultima_ok": "2026-12-28",
+   "ultima_ok": "2026-12-29",
    "situacao": "ok",
-   "coleta": "2026-12-28",
+   "coleta": "2026-12-29",
    "aviso": false,
    "minutos": 0.1,
    "limite": 10.0
@@ -507,11 +518,11 @@
    "passo": "Camada básica de câmaras e prefeituras",
    "base": "camada básica de câmaras e prefeituras (TSE e SICONFI)",
    "paginas": [],
-   "ultima_ok": "2026-12-28",
+   "ultima_ok": "2026-12-29",
    "situacao": "ok",
-   "coleta": "2026-12-28",
+   "coleta": "2026-12-29",
    "aviso": false,
-   "minutos": 7.1,
+   "minutos": 0.0,
    "limite": 15.0
   },
   "coletar_fontes_federais|Transferências da União para MS": {
@@ -521,11 +532,11 @@
    "paginas": [
     "/municipio/"
    ],
-   "ultima_ok": "2026-12-28",
+   "ultima_ok": "2026-12-29",
    "situacao": "ok",
-   "coleta": "2026-12-28",
+   "coleta": "2026-12-29",
    "aviso": false,
-   "minutos": 0.2,
+   "minutos": 0.1,
    "limite": 15.0
   },
   "coletar_fontes_federais|Presidência da República": {
@@ -537,7 +548,7 @@
    ],
    "ultima_ok": null,
    "situacao": "não programado",
-   "coleta": "2026-12-28",
+   "coleta": "2026-12-29",
    "aviso": false
   },
   "coletar_fontes_federais|STF": {
@@ -547,9 +558,9 @@
    "paginas": [
     "/salario-ministros-stf/"
    ],
-   "ultima_ok": "2026-12-28",
+   "ultima_ok": "2026-12-29",
    "situacao": "ok",
-   "coleta": "2026-12-28",
+   "coleta": "2026-12-29",
    "aviso": false,
    "minutos": 2.1,
    "limite": 5.0
@@ -561,11 +572,11 @@
    "paginas": [
     "/presenca-votacoes-parlamentares-ms/"
    ],
-   "ultima_ok": "2026-12-28",
+   "ultima_ok": "2026-12-29",
    "situacao": "ok",
-   "coleta": "2026-12-28",
+   "coleta": "2026-12-29",
    "aviso": false,
-   "minutos": 0.7,
+   "minutos": 0.8,
    "limite": 16.0
   },
   "coletar_fontes_federais|Produção legislativa dos deputados federais e senadores de MS": {
@@ -573,11 +584,11 @@
    "passo": "Produção legislativa dos deputados federais e senadores de MS",
    "base": "produção legislativa (Câmara e Senado)",
    "paginas": [],
-   "ultima_ok": "2026-12-28",
+   "ultima_ok": "2026-12-29",
    "situacao": "ok",
-   "coleta": "2026-12-28",
+   "coleta": "2026-12-29",
    "aviso": false,
-   "minutos": 3.1,
+   "minutos": 6.8,
    "limite": 20.0
   },
   "coletar_fontes_federais|Arrecadação do Governo de MS e da Prefeitura de CG": {
@@ -589,11 +600,11 @@
     "/contador-da-arrecadacao-ms/",
     "/receita-dos-municipios-ms/"
    ],
-   "ultima_ok": "2026-12-28",
+   "ultima_ok": "2026-12-29",
    "situacao": "ok",
-   "coleta": "2026-12-28",
+   "coleta": "2026-12-29",
    "aviso": false,
-   "minutos": 1.3,
+   "minutos": 2.0,
    "limite": 10.0
   },
   "coletar_fontes_auditoria|Cadastro na Receita das empresas novas": {
@@ -601,11 +612,11 @@
    "passo": "Cadastro na Receita das empresas novas",
    "base": "cadastro das empresas na Receita",
    "paginas": [],
-   "ultima_ok": "2026-12-28",
+   "ultima_ok": "2026-12-29",
    "situacao": "ok",
-   "coleta": "2026-12-28",
+   "coleta": "2026-12-29",
    "aviso": false,
-   "minutos": 0.1,
+   "minutos": 0.0,
    "limite": 7.0
   },
   "coletar_fontes_auditoria|Servidores do Estado que são sócios de empresas pagas": {
@@ -613,11 +624,11 @@
    "passo": "Servidores do Estado que são sócios de empresas pagas",
    "base": "cruzamento folha do Estado × Receita",
    "paginas": [],
-   "ultima_ok": "2026-12-28",
+   "ultima_ok": "2026-12-29",
    "situacao": "ok",
-   "coleta": "2026-12-28",
+   "coleta": "2026-12-29",
    "aviso": false,
-   "minutos": 1.8,
+   "minutos": 1.7,
    "limite": 6.0
   },
   "coletar_fontes_auditoria|Contratos e obras do Governo do Estado": {
@@ -627,11 +638,11 @@
    "paginas": [
     "/obras-atrasadas-ms/"
    ],
-   "ultima_ok": "2026-12-28",
+   "ultima_ok": "2026-12-29",
    "situacao": "ok",
-   "coleta": "2026-12-28",
+   "coleta": "2026-12-29",
    "aviso": false,
-   "minutos": 6.2,
+   "minutos": 6.9,
    "limite": 17.0
   },
   "coletar_fontes_auditoria|Aditivos dos contratos da Prefeitura de CG": {
@@ -639,11 +650,11 @@
    "passo": "Aditivos dos contratos da Prefeitura de CG",
    "base": "aditivos dos contratos da Prefeitura de Campo Grande",
    "paginas": [],
-   "ultima_ok": "2026-12-28",
+   "ultima_ok": "2026-12-29",
    "situacao": "ok",
-   "coleta": "2026-12-28",
+   "coleta": "2026-12-29",
    "aviso": false,
-   "minutos": 14.3,
+   "minutos": 12.6,
    "limite": 19.0
   },
   "coletar_fontes_auditoria|Licitações dos órgãos estaduais no PNCP": {
@@ -651,11 +662,11 @@
    "passo": "Licitações dos órgãos estaduais no PNCP",
    "base": "licitações dos órgãos estaduais (PNCP)",
    "paginas": [],
-   "ultima_ok": "2026-12-28",
+   "ultima_ok": "2026-12-29",
    "situacao": "ok",
-   "coleta": "2026-12-28",
+   "coleta": "2026-12-29",
    "aviso": false,
-   "minutos": 0.5,
+   "minutos": 1.3,
    "limite": 11.0
   }
  }

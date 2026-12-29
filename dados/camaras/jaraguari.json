@@ -1,7 +1,7 @@
 {
   "cidade": "Jaraguari",
-  "ultimaAtualizacao": "2026-12-28T00:37:52",
-  "fonte": "Portal Transparência Fiorilli (pmjaraguari.rcmsuporte.com.br:8079) — Dados Abertos — 2026-12-28T00:37:52",
+  "ultimaAtualizacao": "2026-12-29T02:11:33",
+  "fonte": "Portal Transparência Fiorilli (pmjaraguari.rcmsuporte.com.br:8079) — Dados Abertos — 2026-12-29T02:11:33",
   "sistema": "Fiorilli SCPI 9.0",
   "portalOficial": "https://camarajaraguari.ms.gov.br/",
   "temDadosFinanceiros": true,
@@ -741,24 +741,24 @@
     }
   ],
   "despesasInstitucionais": {
-    "totalGeral": 4062046.64,
+    "totalGeral": 4161578.89,
     "totalNotas": 390,
     "entidadeNosRegistros": [
       "Câmara Municipal de Jaraguari - MS"
     ],
     "porCategoria": {
       "Vencimentos e Vantagens Fixas — Pessoal Civil": 1521043.91,
-      "Serviços de Consultoria": 692133.92,
-      "Outros Serviços de Terceiros — Pessoa Jurídica": 551098.95,
+      "Serviços de Consultoria": 712133.92,
+      "Outros Serviços de Terceiros — Pessoa Jurídica": 551197.95,
       "Indenizações e Restituições": 343134.78,
       "Diárias — Civil": 278963.0,
       "Obrigações Patronais": 258768.11,
-      "Serviços de Tecnologia da Informação": 205791.34,
+      "Serviços de Tecnologia da Informação": 206324.59,
       "Material de Consumo": 106389.47,
+      "Obras e Instalações": 78900.0,
       "Contribuições": 65741.16,
       "Equipamentos e Material Permanente": 28462.0,
-      "Outros Serviços de Terceiros — Pessoa Física": 10520.0,
-      "Obras e Instalações": 0.0
+      "Outros Serviços de Terceiros — Pessoa Física": 10520.0
     },
     "despesas": [
       {
@@ -866,6 +866,19 @@
         "empenhado": 125830.2
       },
       {
+        "data": "2026-12-22",
+        "fornecedor": "STATUS CONSTRUTORA LTDA",
+        "cnpj": "35.217.923/0001-84",
+        "categoria": "Obras e Instalações",
+        "valor": 78900.0,
+        "descricao": "Pedido gerado a partir do resultado da Licitação: 000026/26 - Ano Mod.: 2026 - Modalidade: DISPENSA - Nº Mod.: 7 - Mod. Formatada: 7 - Contratação emergencial de empresa especializada em engenharia pa",
+        "empenho": "355",
+        "elemento": "51",
+        "natureza": "449051",
+        "pago": 78900.0,
+        "empenhado": 78900.0
+      },
+      {
         "data": "2026-01-29",
         "fornecedor": "CELSO REIC SOCIEDADE INDIV DE ADIVOCACIA",
         "cnpj": "35.000.521/0001-23",
@@ -896,12 +909,12 @@
         "fornecedor": "INTECO TECNOLOGIA INFORMÁTICA COXIM LTDA",
         "cnpj": "07.266.202/0001-29",
         "categoria": "Serviços de Tecnologia da Informação",
-        "valor": 52791.34,
+        "valor": 53324.59,
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000022/25 - Ano Mod.: 2025 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 1 - Mod. Formatada: 1 - CONTRATAÇÃO DE EMPRESA DE TECNOLOGIA DA INFORMAÇÃO PARA",
         "empenho": "249",
         "elemento": "40",
         "natureza": "339040",
-        "pago": 52791.34,
+        "pago": 53324.59,
         "empenhado": 53324.6
       },
       {
@@ -916,6 +929,19 @@
         "natureza": "339030",
         "pago": 50761.51,
         "empenhado": 50824.58
+      },
+      {
+        "data": "2026-12-07",
+        "fornecedor": "LOLLI GHETTI ADVOCACIA",
+        "cnpj": "30.615.309/0001-57",
+        "categoria": "Serviços de Consultoria",
+        "valor": 50000.0,
+        "descricao": "Pedido gerado a partir do resultado da Licitação: 000024/26 - Ano Mod.: 2026 - Modalidade: INEXIGIBILIDADE - Nº Mod.: 17 - Mod. Formatada: 17 - Contratação de pessoa jurídica de direito privado para p",
+        "empenho": "314",
+        "elemento": "35",
+        "natureza": "339035",
+        "pago": 50000.0,
+        "empenhado": 50000.0
       },
       {
         "data": "2026-04-28",
@@ -1098,19 +1124,6 @@
         "natureza": "339039",
         "pago": 30750.0,
         "empenhado": 30750.0
-      },
-      {
-        "data": "2026-12-07",
-        "fornecedor": "LOLLI GHETTI ADVOCACIA",
-        "cnpj": "30.615.309/0001-57",
-        "categoria": "Serviços de Consultoria",
-        "valor": 30000.0,
-        "descricao": "Pedido gerado a partir do resultado da Licitação: 000024/26 - Ano Mod.: 2026 - Modalidade: INEXIGIBILIDADE - Nº Mod.: 17 - Mod. Formatada: 17 - Contratação de pessoa jurídica de direito privado para p",
-        "empenho": "314",
-        "elemento": "35",
-        "natureza": "339035",
-        "pago": 30000.0,
-        "empenhado": 50000.0
       },
       {
         "data": "2026-08-07",
@@ -1533,12 +1546,12 @@
         "fornecedor": "CAIXA ECONOMICA FEDERAL",
         "cnpj": "00.360.305/0001-04",
         "categoria": "Outros Serviços de Terceiros — Pessoa Jurídica",
-        "valor": 10123.52,
+        "valor": 10222.52,
         "descricao": "EMOENHO PROVENIENTE AS DESPESAS  COM TARIFAS BANCARIAS ( TAXAS ) DESTA CASA DE LEIS REFERENTE AO EXERCICIO DO ANO DE 2026 CONFORME ESTA DISPOSTO  EM DOCUMENTOS ANEXO A ESTE QUE DEFINE A COMPETENCIA ME",
         "empenho": "6",
         "elemento": "39",
         "natureza": "339039",
-        "pago": 10123.52,
+        "pago": 10222.52,
         "empenhado": 11000.0
       },
       {
@@ -5817,19 +5830,6 @@
         "natureza": "339030",
         "pago": 0.0,
         "empenhado": -2364.32
-      },
-      {
-        "data": "2026-12-22",
-        "fornecedor": "STATUS CONSTRUTORA LTDA",
-        "cnpj": "35.217.923/0001-84",
-        "categoria": "Obras e Instalações",
-        "valor": 0.0,
-        "descricao": "Pedido gerado a partir do resultado da Licitação: 000026/26 - Ano Mod.: 2026 - Modalidade: DISPENSA - Nº Mod.: 7 - Mod. Formatada: 7 - Contratação emergencial de empresa especializada em engenharia pa",
-        "empenho": "355",
-        "elemento": "51",
-        "natureza": "449051",
-        "pago": 0.0,
-        "empenhado": 78900.0
       }
     ]
   },

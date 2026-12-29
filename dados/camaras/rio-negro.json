@@ -1,9 +1,9 @@
 {
  "cidade": "Rio Negro",
  "ibge": "5007307",
- "ultimaAtualizacao": "2026-12-28T01:01:25",
+ "ultimaAtualizacao": "2026-12-29T02:27:29",
  "sistema": "Quality Sistemas",
- "fonte": "Portal de transparência da câmara (Quality Sistemas) — 2026-12-28",
+ "fonte": "Portal de transparência da câmara (Quality Sistemas) — 2026-12-29",
  "portalOficial": "https://web.qualitysistemas.com.br/portal/transparencia_publica/camara_municipal_de_rio_negro",
  "portalTransparencia": "https://web.qualitysistemas.com.br/portal/transparencia_publica/camara_municipal_de_rio_negro",
  "temDadosFinanceiros": true,
@@ -788,22 +788,35 @@
   }
  ],
  "despesasInstitucionais": {
-  "totalGeral": 2945245.2,
-  "totalNotas": 305,
+  "totalGeral": 2986236.52,
+  "totalNotas": 306,
   "entidadeNosRegistros": [
    "CAMARA MUNICIPAL DE RIO NEGRO"
   ],
   "porCategoria": {
    "Vencimentos e vantagens fixas": 1283706.11,
-   "Serviços de consultoria": 624382.05,
+   "Serviços de consultoria": 653629.35,
    "Diárias": 286575.0,
-   "Serviços de terceiros — pessoa jurídica": 265371.75,
+   "Serviços de terceiros — pessoa jurídica": 265381.51,
    "Obrigações patronais": 198144.73,
-   "Serviços de tecnologia da informação": 145950.94,
-   "Material de consumo": 87689.75,
+   "Serviços de tecnologia da informação": 157613.2,
+   "Material de consumo": 87761.75,
    "Equipamentos e material permanente": 53424.87
   },
   "despesas": [
+   {
+    "data": "2026-03-16",
+    "fornecedor": "PLENUS CONSULTORIA E PLANEJAMENTO EIRELI",
+    "cnpj": "08.680.859/0001-09",
+    "categoria": "Serviços de consultoria",
+    "valor": 98525.7,
+    "descricao": null,
+    "empenho": "75",
+    "elemento": "35",
+    "natureza": "339035",
+    "pago": 98525.7,
+    "empenhado": 98525.7
+   },
    {
     "data": "2026-01-02",
     "fornecedor": "KOHL SOCIEDADE INDIVIDUAL DE ADVOCACIA",
@@ -832,16 +845,29 @@
    },
    {
     "data": "2026-03-16",
-    "fornecedor": "PLENUS CONSULTORIA E PLANEJAMENTO EIRELI",
-    "cnpj": "08.680.859/0001-09",
+    "fornecedor": "BRUNO MOREIRA MOTA SOCIEDADE INDIVIDUAL DE ADVOCACIA",
+    "cnpj": "52.063.370/0001-71",
     "categoria": "Serviços de consultoria",
-    "valor": 87578.4,
+    "valor": 88200.0,
     "descricao": null,
-    "empenho": "75",
+    "empenho": "74",
     "elemento": "35",
     "natureza": "339035",
-    "pago": 87578.4,
-    "empenhado": 98525.7
+    "pago": 88200.0,
+    "empenhado": 88200.0
+   },
+   {
+    "data": "2026-02-27",
+    "fornecedor": "IEGP - INSTITUTO EXCELÊNCIA EM GESTÃO PÚBLICA LTDA",
+    "cnpj": "60.860.479/0001-68",
+    "categoria": "Serviços de consultoria",
+    "valor": 85000.0,
+    "descricao": null,
+    "empenho": "55",
+    "elemento": "35",
+    "natureza": "339035",
+    "pago": 85000.0,
+    "empenhado": 85000.0
    },
    {
     "data": "2026-01-02",
@@ -857,32 +883,6 @@
     "empenhado": 84111.58
    },
    {
-    "data": "2026-03-16",
-    "fornecedor": "BRUNO MOREIRA MOTA SOCIEDADE INDIVIDUAL DE ADVOCACIA",
-    "cnpj": "52.063.370/0001-71",
-    "categoria": "Serviços de consultoria",
-    "valor": 78400.0,
-    "descricao": null,
-    "empenho": "74",
-    "elemento": "35",
-    "natureza": "339035",
-    "pago": 78400.0,
-    "empenhado": 88200.0
-   },
-   {
-    "data": "2026-02-27",
-    "fornecedor": "IEGP - INSTITUTO EXCELÊNCIA EM GESTÃO PÚBLICA LTDA",
-    "cnpj": "60.860.479/0001-68",
-    "categoria": "Serviços de consultoria",
-    "valor": 76500.0,
-    "descricao": null,
-    "empenho": "55",
-    "elemento": "35",
-    "natureza": "339035",
-    "pago": 76500.0,
-    "empenhado": 85000.0
-   },
-   {
     "data": "2026-01-02",
     "fornecedor": "MARCIO AVILA SOCIEDADE INDIVIDUAL DE ADVOCACIA",
     "cnpj": "31.721.225/0001-60",
@@ -896,6 +896,19 @@
     "empenhado": 75000.0
    },
    {
+    "data": "2026-06-10",
+    "fornecedor": "QUALITY SISTEMAS LTDA - EPP",
+    "cnpj": "05.373.364/0001-30",
+    "categoria": "Serviços de tecnologia da informação",
+    "valor": 73501.62,
+    "descricao": null,
+    "empenho": "165",
+    "elemento": "40",
+    "natureza": "339040",
+    "pago": 73501.62,
+    "empenhado": 73501.62
+   },
+   {
     "data": "2026-03-30",
     "fornecedor": "ASSOCIAÇÃO COMUNIT. DE RIO NEGRO- RÁDIA FM",
     "cnpj": "01.793.784/0001-15",
@@ -907,19 +920,6 @@
     "natureza": "339039",
     "pago": 64000.0,
     "empenhado": 64000.0
-   },
-   {
-    "data": "2026-06-10",
-    "fornecedor": "QUALITY SISTEMAS LTDA - EPP",
-    "cnpj": "05.373.364/0001-30",
-    "categoria": "Serviços de tecnologia da informação",
-    "valor": 61839.36,
-    "descricao": null,
-    "empenho": "165",
-    "elemento": "40",
-    "natureza": "339040",
-    "pago": 61839.36,
-    "empenhado": 73501.62
    },
    {
     "data": "2026-10-27",
@@ -1940,13 +1940,13 @@
     "fornecedor": "BANCO DO BRASIL S/A",
     "cnpj": "***.***.***-**",
     "categoria": "Serviços de terceiros — pessoa jurídica",
-    "valor": 3171.87,
+    "valor": 3181.63,
     "descricao": "Valor que se empenha referente a despesa com taxas, TED/PIX, tarifas e por emissão de extratos bancários por instituição bancária oficial.",
     "empenho": "2",
     "elemento": "39",
     "natureza": "339039",
-    "pago": 3171.87,
-    "empenhado": 4000.0
+    "pago": 3181.63,
+    "empenhado": 3400.0
    },
    {
     "data": "2026-01-02",
@@ -4768,6 +4768,19 @@
     "natureza": "339039",
     "pago": 130.0,
     "empenhado": 130.0
+   },
+   {
+    "data": "2026-12-18",
+    "fornecedor": "MILTON HERMÍNIO FERNANDES",
+    "cnpj": "37.180.155/0001-67",
+    "categoria": "Material de consumo",
+    "valor": 72.0,
+    "descricao": null,
+    "empenho": "310",
+    "elemento": "30",
+    "natureza": "339030",
+    "pago": 0.0,
+    "empenhado": 72.0
    }
   ]
  },

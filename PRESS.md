@@ -1,6 +1,6 @@
 # Kit de Imprensa — Cofre Aberto MS
 
-*Última atualização: 28 de dezembro de 2026 — gerado automaticamente a partir de press.html*
+*Última atualização: 29 de dezembro de 2026 — gerado automaticamente a partir de press.html*
 
 Este documento reúne informações para jornalistas que queiram cobrir o **Cofre Aberto MS**, uma plataforma independente de transparência pública sobre gastos de parlamentares e da Prefeitura de Campo Grande.
 
@@ -27,10 +27,10 @@ O projeto nasceu da constatação de que, embora esses dados sejam legalmente p�
 
 | Número | O que é |
 |---|---|
-| **29.815** | Notas fiscais e empenhos individuais catalogados (fornecedor, CNPJ e valor) |
+| **29.858** | Notas fiscais e empenhos individuais catalogados (fornecedor, CNPJ e valor) |
 | **R$ 31,7 bi+** | Total de gastos públicos catalogados em 2026 (Governo do Estado, Prefeitura de CG, verba indenizatória, CEAP estadual e federal, CEAPS, emendas parlamentares pagas em MS) |
 | **R$ 25,2 bi** | Pagos pelo Governo do Estado de MS em 2026 |
-| **R$ 5,8 bi** | Pagos pela Prefeitura de Campo Grande em 2026, em 17.325 empenhos |
+| **R$ 5,8 bi** | Pagos pela Prefeitura de Campo Grande em 2026, em 17.368 empenhos |
 | **R$ 5,8 mi** | Verba indenizatória paga aos 29 vereadores de Campo Grande em 2026 |
 | **R$ 16,0 mi** | CEAP paga aos 25 deputados estaduais de MS em 2026 |
 | **R$ 4,2 mi** | CEAP dos 8 deputados federais de MS em 2026 |
@@ -39,8 +39,8 @@ O projeto nasceu da constatação de que, embora esses dados sejam legalmente p�
 | **R$ 5,1 mi/mês** | Folha de pessoal dos 29 gabinetes da Câmara de Campo Grande (688 funcionários, novembro/2026) |
 | **R$ 24,0 mi/mês** | Folha bruta dos 286 magistrados ativos de MS (TJMS e TRT24, com a gratificação eleitoral do TRE-MS) |
 | **572** | Empresas pagas por mais de um político de MS ou também pela Prefeitura (aba Conexões) |
-| **428** | Pessoas com líquido acima do teto constitucional no último mês publicado (aba Supersalários) |
-| **385** | Sinais de atenção da Auditoria automática (31 de nível forte) |
+| **438** | Pessoas com líquido acima do teto constitucional no último mês publicado (aba Supersalários) |
+| **384** | Sinais de atenção da Auditoria automática (31 de nível forte) |
 | **100%** | Dos dados vêm de fontes oficiais — estimativas são sempre marcadas (ver Metodologia) |
 
 Todos os números são recalculados automaticamente pela coleta diária e podem variar ligeiramente a cada consulta — os valores acima refletem o estado do painel na data desta atualização.
