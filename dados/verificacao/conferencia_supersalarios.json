@@ -1,114 +1,86 @@
 {
-  "geradoEm": "2026-12-28T00:43:35",
+  "geradoEm": "2026-12-29T02:17:46",
   "metodo": "Roda no robô diário, depois da coleta (precisa da folha completa, sem CPF: artefato folha-supersalarios-* CIFRADO — artefato de repositório público\né baixável por qualquer usuário logado no GitHub; ver SEGURANCA_ARTEFATOS.md).\nGrupos (os mesmos da antiga lista manual):\n  supersalario   todos os contracheques com líquido acima do teto do mês\n  intermediario  100 sorteados (semente 42, estratificado por órgão) entre bruto acima e líquido abaixo do teto\n  amostra        100 sorteados abaixo do teto (semente = data, estratificado por órgão), com janela de 30 dias + hash\nCada contracheque é reconsultado e recebe status \"confere\", \"diverge\" ou \"não verificado (motivo)\":\n  Governo MS     nova consulta à folha do Estado pelo nome dentro do órgão (mesma matrícula): bruto, eventuais e\n                 líquido. Rótulo: \"mesma fonte — confirma a leitura\". A fonte publica só remuneração fixa, eventuais e\n                 valor após deduções: não é possível separar verbas indenizatórias.\n  TRT24          comparado com a folha lida no portal do próprio TRT24 (Anexo VIII) na mesma coleta\n                 (dados/trt24_magistrados.json): bruto e líquido. Rótulo: \"conferido no arquivo original do órgão\".\n  TJMS           o portal do TJMS bloqueia acessos de fora do Brasil: sem o arquivo original → não verificado.\n  TCE-MS         servidores: nova consulta ao portal do TCE por matrícula (salário-base, outras verbas, líquido).\n                 Membros (contracheque em PDF): não verificado até a dupla extração do PDF do TCE entrar.\nCampo que a fonte não informa (regra de 21/11/2026): o campo fica \"não verificado — <fonte> não informa <campo>\",\nnunca é completado com o nosso próprio número. Ex.: o Anexo VIII do TRT24 não informa os \"descontos diversos\"\n(consignados, pensão): quando o painel do CNJ tem descontos que o Anexo VIII não lista, o líquido não é comparado.\nO contracheque só fica \"confere\" se todos os campos comparados batem; com algum campo não verificado e nenhum\ndivergente, fica \"não verificado\" (o motivo diz o que conferiu). Coluna \"campos\": o status de cada campo.\nDivergência com o Anexo VIII (Judiciário): vai para \"divergenciasFonte\" no JSON, com os dois valores lado a lado e\numa frase neutra sobre a fonte — o site mostra um selo na linha da pessoa (o número publicado continua o do CNJ).\nTeto: config/teto.json (valor, data de início e lei), aplicado pelo mês de cada contracheque.\nRubricas (Judiciário e membros do TCE): config/rubricas.json (remuneratório, indenizatório ou excluído do teto, com a\nbase legal). Rubrica fora da tabela → \"não verificado — rubrica não classificada\" (aviso no log). Não adivinha.",
   "grupos": {
     "supersalario": {
-      "confere": 386,
-      "nao_verificado": 20,
+      "nao_verificado": 344,
       "diverge": 22,
-      "total": 428
+      "confere": 28,
+      "total": 394
     },
     "intermediario": {
-      "confere": 97,
-      "nao_verificado": 1,
-      "diverge": 2,
+      "nao_verificado": 79,
+      "diverge": 9,
+      "confere": 12,
       "total": 100
     },
     "amostra": {
-      "confere": 100,
+      "confere": 89,
+      "nao_verificado": 11,
       "total": 100
     }
   },
   "porOrgao": {
-    "Governo MS — AGEPEN": {
-      "confere": 3
+    "Câmara Municipal de Campo Grande": {
+      "nao_verificado": 11
     },
     "Governo MS — AGEPREV": {
-      "confere": 99
-    },
-    "Governo MS — AGESUL": {
-      "confere": 1
-    },
-    "Governo MS — AGRAER": {
-      "confere": 1
+      "nao_verificado": 43
     },
     "Governo MS — CBMMS": {
-      "confere": 9
-    },
-    "Governo MS — DETRAN": {
-      "confere": 1
+      "nao_verificado": 3
     },
     "Governo MS — DGPC": {
-      "nao_verificado": 1,
-      "confere": 19
-    },
-    "Governo MS — FUNDECT": {
-      "confere": 3
-    },
-    "Governo MS — FUNDESPORTE": {
-      "confere": 1
-    },
-    "Governo MS — FUNSAU": {
-      "confere": 5
-    },
-    "Governo MS — IAGRO": {
-      "confere": 1
+      "nao_verificado": 2
     },
     "Governo MS — PMMS": {
-      "confere": 16
+      "nao_verificado": 5
     },
     "Governo MS — SAD": {
-      "confere": 2
-    },
-    "Governo MS — SEAD": {
-      "confere": 1
-    },
-    "Governo MS — SED": {
-      "confere": 38
-    },
-    "Governo MS — SEFAZ": {
-      "confere": 127,
       "nao_verificado": 1
     },
-    "Governo MS — SEGOV": {
-      "confere": 1
-    },
-    "Governo MS — SEJUSP": {
-      "confere": 1
-    },
-    "Governo MS — SES": {
-      "confere": 6
-    },
-    "Governo MS — UEMS": {
-      "confere": 2
+    "Governo MS — SEFAZ": {
+      "nao_verificado": 120
     },
     "TCE-MS — Tribunal de Contas (membros)": {
       "nao_verificado": 14
     },
     "TCE-MS — Tribunal de Contas (servidores)": {
-      "confere": 28
+      "confere": 127
     },
     "TJMS — Tribunal de Justiça": {
-      "confere": 216
+      "nao_verificado": 225
     },
     "TRT24 — Justiça do Trabalho": {
-      "diverge": 24,
+      "diverge": 31,
       "confere": 2,
-      "nao_verificado": 5
+      "nao_verificado": 10
     }
   },
   "naoVerificadoPorMotivo": [
+    [
+      "o Anexo VIII do TJMS lido é de 09/2026; o contracheque é de 11/2026",
+      225
+    ],
+    [
+      "matrícula não encontrada na nova consulta (nome/órgão)",
+      174
+    ],
     [
       "rubrica não classificada",
       14
     ],
     [
-      "bruto confere; líquido não verificado — o Anexo VIII não informa os descontos diversos",
-      5
+      "sem reconsulta automática para este órgão",
+      11
     ],
     [
-      "matrícula não encontrada na nova consulta (nome/órgão)",
-      2
+      "bruto confere; líquido não verificado — o Anexo VIII não informa os descontos diversos",
+      9
+    ],
+    [
+      "nome não encontrado no Anexo VIII",
+      1
     ]
   ],
   "rubricasNaoClassificadas": [
@@ -153,20 +125,6 @@
       "detalhe": "retenção de R$ 7.769,62 menor que o excedente de R$ 15.322,29 do subsídio + vantagens pessoais"
     },
     {
-      "nome": "Vladimir Abreu Da Silva",
-      "orgao": "TJMS — Tribunal de Justiça",
-      "mes": "09/2026",
-      "texto": "abate-teto aplicado abaixo do excedente",
-      "detalhe": "retenção de R$ 3.848,40 menor que o excedente de R$ 10.339,67 do subsídio + vantagens pessoais"
-    },
-    {
-      "nome": "Marcos Jose De Brito Rodrigues",
-      "orgao": "TJMS — Tribunal de Justiça",
-      "mes": "09/2026",
-      "texto": "abate-teto aplicado abaixo do excedente",
-      "detalhe": "retenção de R$ 5.940,67 menor que o excedente de R$ 12.431,94 do subsídio + vantagens pessoais"
-    },
-    {
       "nome": "Nicanor De Araújo Lima",
       "orgao": "TRT24 — Justiça do Trabalho",
       "mes": "09/2026",
@@ -200,20 +158,27 @@
       "mes": "09/2026",
       "texto": "abate-teto aplicado abaixo do excedente",
       "detalhe": "retenção de R$ 1.337,66 menor que o excedente de R$ 2.325,73 do subsídio + vantagens pessoais"
+    },
+    {
+      "nome": "Carlos Roberto Cunha",
+      "orgao": "TRT24 — Justiça do Trabalho",
+      "mes": "09/2026",
+      "texto": "abate-teto aplicado abaixo do excedente",
+      "detalhe": "retenção de R$ 0,00 menor que o excedente de R$ 338,07 do subsídio + vantagens pessoais"
     }
   ],
   "abateTeto": [
     [
       "não se aplica",
-      182
+      23
     ],
     [
       "aplicado",
-      56
+      11
     ],
     [
       "retenção",
-      9
+      8
     ]
   ],
   "divergenciasFonte": [
@@ -580,7 +545,7 @@
       ]
     },
     {
-      "nome": "Marcio Kurihara Inada",
+      "nome": "Carlos Roberto Cunha",
       "orgaoId": "trt24",
       "orgao": "TRT24 — Justiça do Trabalho",
       "mes": "09/2026",
@@ -590,13 +555,13 @@
       "valores": [
         {
           "campo": "bruto",
-          "cnj": 55724.52,
-          "anexo": 69638.14
+          "cnj": 63467.95,
+          "anexo": 77381.57
         }
       ]
     },
     {
-      "nome": "Bóris Luiz Cardozo De Souza",
+      "nome": "Erika Silva Boquimpani",
       "orgaoId": "trt24",
       "orgao": "TRT24 — Justiça do Trabalho",
       "mes": "09/2026",
@@ -606,22 +571,134 @@
       "valores": [
         {
           "campo": "bruto",
-          "cnj": 54476.83,
-          "anexo": 68390.45
+          "cnj": 59795.46,
+          "anexo": 73013.4
+        }
+      ]
+    },
+    {
+      "nome": "Ana Paola Emanuelli Balsanelli",
+      "orgaoId": "trt24",
+      "orgao": "TRT24 — Justiça do Trabalho",
+      "mes": "09/2026",
+      "grupo": "intermediario",
+      "causa": "verba_a_mais",
+      "frase": "o TRT24 publica, no próprio Anexo VIII, uma verba a mais que não consta no painel do CNJ",
+      "valores": [
+        {
+          "campo": "bruto",
+          "cnj": 55519.74,
+          "anexo": 69410.92
+        }
+      ]
+    },
+    {
+      "nome": "Neiva Márcia Chagas",
+      "orgaoId": "trt24",
+      "orgao": "TRT24 — Justiça do Trabalho",
+      "mes": "09/2026",
+      "grupo": "intermediario",
+      "causa": "verba_a_mais",
+      "frase": "o TRT24 publica, no próprio Anexo VIII, uma verba a mais que não consta no painel do CNJ",
+      "valores": [
+        {
+          "campo": "bruto",
+          "cnj": 51679.17,
+          "anexo": 65592.79
+        }
+      ]
+    },
+    {
+      "nome": "Renato De Moraes Anderson",
+      "orgaoId": "trt24",
+      "orgao": "TRT24 — Justiça do Trabalho",
+      "mes": "09/2026",
+      "grupo": "intermediario",
+      "causa": "verba_a_mais",
+      "frase": "o TRT24 publica, no próprio Anexo VIII, uma verba a mais que não consta no painel do CNJ",
+      "valores": [
+        {
+          "campo": "bruto",
+          "cnj": 51679.17,
+          "anexo": 65570.35
+        }
+      ]
+    },
+    {
+      "nome": "Alexandre Marques Borba",
+      "orgaoId": "trt24",
+      "orgao": "TRT24 — Justiça do Trabalho",
+      "mes": "09/2026",
+      "grupo": "intermediario",
+      "causa": "verba_a_mais",
+      "frase": "o TRT24 publica, no próprio Anexo VIII, uma verba a mais que não consta no painel do CNJ",
+      "valores": [
+        {
+          "campo": "bruto",
+          "cnj": 50657.48,
+          "anexo": 64548.66
+        }
+      ]
+    },
+    {
+      "nome": "Daniela Rocha Rodrigues Peruca",
+      "orgaoId": "trt24",
+      "orgao": "TRT24 — Justiça do Trabalho",
+      "mes": "09/2026",
+      "grupo": "intermediario",
+      "causa": "verba_a_mais",
+      "frase": "o TRT24 publica, no próprio Anexo VIII, uma verba a mais que não consta no painel do CNJ",
+      "valores": [
+        {
+          "campo": "bruto",
+          "cnj": 49691.51,
+          "anexo": 63582.69
+        }
+      ]
+    },
+    {
+      "nome": "Paulo Aparecido Ribeiro Gusmao",
+      "orgaoId": "trt24",
+      "orgao": "TRT24 — Justiça do Trabalho",
+      "mes": "09/2026",
+      "grupo": "intermediario",
+      "causa": "composicao",
+      "frase": "o TRT24 publica, no próprio Anexo VIII, uma composição deste contracheque diferente da que consta no painel do CNJ",
+      "valores": [
+        {
+          "campo": "bruto",
+          "cnj": 48223.84,
+          "anexo": 62115.02
+        }
+      ]
+    },
+    {
+      "nome": "Priscila Rocha Margarido Mirault",
+      "orgaoId": "trt24",
+      "orgao": "TRT24 — Justiça do Trabalho",
+      "mes": "09/2026",
+      "grupo": "intermediario",
+      "causa": "verba_a_mais",
+      "frase": "o TRT24 publica, no próprio Anexo VIII, uma verba a mais que não consta no painel do CNJ",
+      "valores": [
+        {
+          "campo": "bruto",
+          "cnj": 47703.85,
+          "anexo": 61595.03
         }
       ]
     }
   ],
   "clopperPearson": {
     "amostra": {
-      "conferidos": 100,
+      "conferidos": 89,
       "comErro": 0,
-      "limiteSuperior95": 0.0295
+      "limiteSuperior95": 0.0331
     },
     "intermediario": {
-      "conferidos": 99,
-      "comErro": 2,
-      "limiteSuperior95": 0.0622
+      "conferidos": 21,
+      "comErro": 9,
+      "limiteSuperior95": 0.6281
     }
   },
   "teto": [
@@ -647,106 +724,6 @@
     }
   ],
   "amostraJanela": {
-    "3f61055951de": "2026-11-28",
-    "df274947b2c1": "2026-11-28",
-    "8b6e8d374ace": "2026-11-28",
-    "b09ecd5a1d2d": "2026-11-28",
-    "47384e6936a9": "2026-11-28",
-    "8629ac43e924": "2026-11-28",
-    "9f9034bc814a": "2026-11-28",
-    "85a69289453f": "2026-11-28",
-    "6bb5bae274f8": "2026-11-28",
-    "d91e8c7b6d27": "2026-11-28",
-    "f1890494484f": "2026-11-28",
-    "7d35555702e3": "2026-11-28",
-    "ab438f73e33f": "2026-11-28",
-    "86f4cacd69c3": "2026-11-28",
-    "be4d6c714689": "2026-11-28",
-    "864a6bf40eaa": "2026-11-28",
-    "326d66a984b8": "2026-11-28",
-    "7df4a1337d9b": "2026-11-28",
-    "2616b3ae87eb": "2026-11-28",
-    "a5ac4643e46a": "2026-11-28",
-    "01075c870799": "2026-11-28",
-    "9a26b7897d48": "2026-11-28",
-    "21059e04c76f": "2026-11-28",
-    "a35fe9dc1eb0": "2026-11-28",
-    "473bb0d92e4f": "2026-11-28",
-    "3c8112ce0c38": "2026-11-28",
-    "025fc673ada7": "2026-11-28",
-    "f09973a34711": "2026-11-28",
-    "7c9ca5eb16f7": "2026-11-28",
-    "35fcac6d2266": "2026-11-28",
-    "04c62685d8fd": "2026-11-28",
-    "336cb5960f02": "2026-11-28",
-    "9f6d30dbae18": "2026-11-28",
-    "eb69cf1221d5": "2026-11-28",
-    "99cb5df56a75": "2026-11-28",
-    "3e4334eed08e": "2026-11-28",
-    "6d2ac5cd9a19": "2026-11-28",
-    "76277efa4f10": "2026-11-28",
-    "839c7bc5c22f": "2026-11-28",
-    "746ceea5dadd": "2026-11-28",
-    "3b422e624f4c": "2026-11-28",
-    "8ac993f070ac": "2026-11-28",
-    "048ccbe98ae9": "2026-11-28",
-    "3511185ad2bf": "2026-11-28",
-    "8588459479c1": "2026-11-28",
-    "57b1b18b0f51": "2026-11-28",
-    "47b70ac9bd92": "2026-11-28",
-    "41e854b315ef": "2026-11-28",
-    "3df4450ab0b3": "2026-11-28",
-    "a1df33f71d06": "2026-11-28",
-    "5a5157f2f904": "2026-11-28",
-    "38db5054c110": "2026-11-28",
-    "9c9a217486dc": "2026-11-28",
-    "c4a99be6db38": "2026-11-28",
-    "ed54ce4c3099": "2026-11-28",
-    "483a3afa423d": "2026-11-28",
-    "f363733d2d8f": "2026-11-28",
-    "a99a2188fd57": "2026-11-28",
-    "2bbb085d33c2": "2026-11-28",
-    "598a841d9deb": "2026-11-28",
-    "51b0ca4c35f9": "2026-11-28",
-    "30b5379bc5f3": "2026-11-28",
-    "d8544fe8940b": "2026-11-28",
-    "d149465e79b6": "2026-11-28",
-    "d16badd4bf3a": "2026-11-28",
-    "207727db0764": "2026-11-28",
-    "eeeb3eb5a398": "2026-11-28",
-    "215b86caf9a0": "2026-11-28",
-    "92dfbddc542a": "2026-11-28",
-    "278ed0aca97b": "2026-11-28",
-    "50b8aeb301e2": "2026-11-28",
-    "665e8e56018c": "2026-11-28",
-    "d47d8e59f608": "2026-11-28",
-    "6312701e5048": "2026-11-28",
-    "bb3ceb3c09f2": "2026-11-28",
-    "dbf4b4255834": "2026-11-28",
-    "75eea11affd7": "2026-11-28",
-    "3c4f82af4eda": "2026-11-28",
-    "3cdadf3ee6c0": "2026-11-28",
-    "1c46e81138cf": "2026-11-28",
-    "0c8b60e2e952": "2026-11-28",
-    "1a8771295799": "2026-11-28",
-    "73bc50579426": "2026-11-28",
-    "ce3c4c86232e": "2026-11-28",
-    "56264543a397": "2026-11-28",
-    "f1a32f21dca1": "2026-11-28",
-    "ef0992f40668": "2026-11-28",
-    "54ee099c3e7c": "2026-11-28",
-    "20ef56da64f0": "2026-11-28",
-    "ca137d61db8b": "2026-11-28",
-    "a1926b0126ff": "2026-11-28",
-    "847cfed72a79": "2026-11-28",
-    "4c3c9db4fcd7": "2026-11-28",
-    "a282ccfeb328": "2026-11-28",
-    "67c51db9dc27": "2026-11-28",
-    "d84ab0967a42": "2026-11-28",
-    "48c89b1f202f": "2026-11-28",
-    "5e1cbb0eea89": "2026-11-28",
-    "9b1e9ba7d6ec": "2026-11-28",
-    "23ebc44b10d9": "2026-11-28",
     "e6eb63fd0162": "2026-11-29",
     "fa87ee1f880b": "2026-11-29",
     "e963111ad53c": "2026-11-29",
@@ -2845,7 +2822,7 @@
     "641536644d68": "2026-12-15",
     "2aae2cbe913e": "2026-12-15",
     "7155ef13de38": "2026-12-16",
-    "938022b13271": "2026-12-16",
+    "938022b13271": "2026-12-29",
     "d0ce3fddbd23": "2026-12-16",
     "d66f930f4226": "2026-12-16",
     "d66f98168402": "2026-12-16",
@@ -2854,9 +2831,9 @@
     "62b9b970b863": "2026-12-16",
     "4fe65621d623": "2026-12-16",
     "32f76db94522": "2026-12-16",
-    "ff35d8cf23a7": "2026-12-16",
+    "ff35d8cf23a7": "2026-12-29",
     "71a79390c919": "2026-12-16",
-    "9ab3d9d9aa6b": "2026-12-16",
+    "9ab3d9d9aa6b": "2026-12-29",
     "0787ee5e4f92": "2026-12-16",
     "770939e21261": "2026-12-16",
     "dd8cf1aa06a7": "2026-12-16",
@@ -2866,21 +2843,21 @@
     "955982f44bf9": "2026-12-16",
     "d7c4be55138a": "2026-12-16",
     "46883a09ef3c": "2026-12-16",
-    "a081d1c9c55e": "2026-12-16",
+    "a081d1c9c55e": "2026-12-29",
     "fa72adeab616": "2026-12-16",
     "dc7f80ff3962": "2026-12-16",
-    "49609e0d6e7d": "2026-12-16",
+    "49609e0d6e7d": "2026-12-29",
     "61e51bbdca0e": "2026-12-16",
     "10bd40df46d7": "2026-12-16",
     "18a97ad1158f": "2026-12-16",
     "a560103ba504": "2026-12-16",
     "2333210505b6": "2026-12-16",
-    "398d59a14a8a": "2026-12-16",
+    "398d59a14a8a": "2026-12-29",
     "777d3d01a6e3": "2026-12-16",
     "5161b1729dc4": "2026-12-16",
-    "3a7fc530bee5": "2026-12-16",
+    "3a7fc530bee5": "2026-12-29",
     "6b85a44e8a38": "2026-12-16",
-    "e1aab399dbe4": "2026-12-16",
+    "e1aab399dbe4": "2026-12-29",
     "ed2e6973958c": "2026-12-16",
     "5407fb902f43": "2026-12-16",
     "700514cfe9c4": "2026-12-16",
@@ -2889,7 +2866,7 @@
     "19e3e5509535": "2026-12-16",
     "674d682639ea": "2026-12-16",
     "e829de3889ca": "2026-12-16",
-    "6515ec4cb983": "2026-12-16",
+    "6515ec4cb983": "2026-12-29",
     "1991648b2160": "2026-12-16",
     "5417e8d69abd": "2026-12-16",
     "28a3b323d75b": "2026-12-16",
@@ -2900,7 +2877,7 @@
     "8ce27be8100e": "2026-12-16",
     "eb1fa3cd9a62": "2026-12-16",
     "57d57fd4c94b": "2026-12-16",
-    "ab6bfa82ec95": "2026-12-16",
+    "ab6bfa82ec95": "2026-12-29",
     "54b8a13ca72c": "2026-12-16",
     "e9ea782ca8e0": "2026-12-16",
     "1991e7fef73c": "2026-12-16",
@@ -2910,9 +2887,9 @@
     "e20bea450f4e": "2026-12-16",
     "8d43ed1ebf3f": "2026-12-16",
     "aae41e3f0346": "2026-12-16",
-    "fe1d89c0d2ef": "2026-12-16",
+    "fe1d89c0d2ef": "2026-12-29",
     "08bc5e07084b": "2026-12-16",
-    "819d1eba7a4e": "2026-12-16",
+    "819d1eba7a4e": "2026-12-29",
     "87c6dd67c4a6": "2026-12-16",
     "58183a49886c": "2026-12-16",
     "ae9f9d149647": "2026-12-16",
@@ -2920,7 +2897,7 @@
     "b80e4df9b715": "2026-12-16",
     "252137e79a0d": "2026-12-16",
     "6657c0e55dc5": "2026-12-16",
-    "00d50641e818": "2026-12-16",
+    "00d50641e818": "2026-12-29",
     "a30b3d07d6ad": "2026-12-16",
     "7211933f6dc3": "2026-12-16",
     "015e99a4f0b0": "2026-12-16",
@@ -2932,7 +2909,7 @@
     "f7708a02cde6": "2026-12-16",
     "4d2844653ed9": "2026-12-16",
     "bdeb6633dee5": "2026-12-16",
-    "241f281330e3": "2026-12-16",
+    "241f281330e3": "2026-12-29",
     "546c354760a4": "2026-12-16",
     "7a1bf2e8e752": "2026-12-16",
     "6bf85d178639": "2026-12-16",
@@ -3235,23 +3212,23 @@
     "44f165963c61": "2026-12-17",
     "8816c52a90e4": "2026-12-17",
     "72f639da18e8": "2026-12-17",
-    "62c4253eb7e4": "2026-12-17",
-    "fd4027749e91": "2026-12-17",
+    "62c4253eb7e4": "2026-12-29",
+    "fd4027749e91": "2026-12-29",
     "a28b4e647c6e": "2026-12-17",
     "a9ee2a33315e": "2026-12-17",
     "22ccce440ed2": "2026-12-17",
     "122b6ac039b8": "2026-12-17",
-    "3d0f51aec5da": "2026-12-17",
-    "00c0cc6335d1": "2026-12-17",
+    "3d0f51aec5da": "2026-12-29",
+    "00c0cc6335d1": "2026-12-29",
     "f22e495f74b1": "2026-12-17",
-    "2507f0429998": "2026-12-17",
+    "2507f0429998": "2026-12-29",
     "cd1f51a9c967": "2026-12-17",
     "d4f9306cf22f": "2026-12-17",
     "450e6212b6a0": "2026-12-17",
     "329396f53ed3": "2026-12-17",
     "bdd646bba4f4": "2026-12-17",
     "0126b921d499": "2026-12-17",
-    "626df3cf73c8": "2026-12-17",
+    "626df3cf73c8": "2026-12-29",
     "c5835de2d137": "2026-12-17",
     "cedceab22dc7": "2026-12-17",
     "7e1050867cf9": "2026-12-17",
@@ -3260,10 +3237,10 @@
     "8defe7c2e8a8": "2026-12-17",
     "0720059de068": "2026-12-17",
     "94e23e4f952a": "2026-12-17",
-    "8e5471541472": "2026-12-17",
+    "8e5471541472": "2026-12-29",
     "7d62bc15a937": "2026-12-17",
     "1e02812c7dfa": "2026-12-17",
-    "56110e29bead": "2026-12-17",
+    "56110e29bead": "2026-12-29",
     "5921fe6e721e": "2026-12-17",
     "cef357d14aa1": "2026-12-17",
     "b9daf3b36b31": "2026-12-17",
@@ -3271,30 +3248,30 @@
     "db7f0ede4799": "2026-12-17",
     "9519cd449b9f": "2026-12-17",
     "ffc6e55f90e4": "2026-12-17",
-    "5fd4a6ba5a48": "2026-12-17",
+    "5fd4a6ba5a48": "2026-12-29",
     "ec007a2e8678": "2026-12-17",
     "adaa48b2699a": "2026-12-17",
     "56ad0d00ac26": "2026-12-17",
-    "0412f2a22d9b": "2026-12-17",
+    "0412f2a22d9b": "2026-12-29",
     "1e5025bb60bd": "2026-12-17",
     "6fe0cb830caa": "2026-12-17",
     "7360fcd76dd5": "2026-12-17",
     "1a80b38e765e": "2026-12-17",
     "041fe9c292e6": "2026-12-17",
-    "a6e4a12e3032": "2026-12-17",
-    "cbf981349c4f": "2026-12-17",
+    "a6e4a12e3032": "2026-12-29",
+    "cbf981349c4f": "2026-12-29",
     "d0c009694a52": "2026-12-17",
     "75d34f00afa8": "2026-12-17",
     "e269c1986a01": "2026-12-17",
     "894ae038532a": "2026-12-17",
     "7a1860a2f2e4": "2026-12-17",
     "5a260c521382": "2026-12-17",
-    "116c0a5bd614": "2026-12-17",
+    "116c0a5bd614": "2026-12-29",
     "3ea059e02227": "2026-12-17",
     "e867cd74279d": "2026-12-17",
     "2318a185ec3c": "2026-12-17",
     "28784af16e65": "2026-12-17",
-    "e6a50a714b26": "2026-12-17",
+    "e6a50a714b26": "2026-12-29",
     "ebe8cd8543ba": "2026-12-17",
     "370d9ca221bd": "2026-12-17",
     "06289d05eb71": "2026-12-17",
@@ -3307,17 +3284,17 @@
     "144194e94855": "2026-12-17",
     "59b3a729bca0": "2026-12-17",
     "2074d43f4a6c": "2026-12-17",
-    "d6488b7882a4": "2026-12-17",
+    "d6488b7882a4": "2026-12-29",
     "31f40b1c3143": "2026-12-17",
     "3663837e2d25": "2026-12-17",
     "cee642149766": "2026-12-17",
     "caf7c85fba96": "2026-12-17",
-    "1e3fcdecdb2a": "2026-12-17",
+    "1e3fcdecdb2a": "2026-12-29",
     "c797eec3a84f": "2026-12-17",
     "5e3a4c5fca93": "2026-12-17",
     "bbc4c2ed39fd": "2026-12-17",
     "fa50eb80bfb0": "2026-12-17",
-    "93b119137277": "2026-12-17",
+    "93b119137277": "2026-12-29",
     "197ab8187037": "2026-12-17",
     "95fb4651ecd8": "2026-12-17",
     "9d95495336fd": "2026-12-18",
@@ -4024,36 +4001,36 @@
     "8f00b6e275e9": "2026-12-23",
     "685f29d96578": "2026-12-23",
     "14ab79b213d1": "2026-12-23",
-    "4134d797a93b": "2026-12-23",
+    "4134d797a93b": "2026-12-29",
     "d208a3d0f1b1": "2026-12-23",
-    "d1a9d963c879": "2026-12-23",
+    "d1a9d963c879": "2026-12-29",
     "024b70164e71": "2026-12-23",
     "15a5efa2e532": "2026-12-23",
     "a2a03b918f2c": "2026-12-23",
     "1951ff74050b": "2026-12-23",
-    "22ed5924e5c1": "2026-12-23",
-    "6d6c225f42c2": "2026-12-23",
+    "22ed5924e5c1": "2026-12-29",
+    "6d6c225f42c2": "2026-12-29",
     "a1e2739bd9a3": "2026-12-23",
     "ac6f198308ac": "2026-12-23",
     "f0ae2f01d0e1": "2026-12-23",
     "8227b77fb82e": "2026-12-23",
     "cd7a5f1f4a78": "2026-12-23",
-    "a03fba22f58e": "2026-12-23",
+    "a03fba22f58e": "2026-12-29",
     "7d50a5234fce": "2026-12-23",
     "d6a931402985": "2026-12-23",
     "1641ebb65aab": "2026-12-23",
     "45bf5ce19296": "2026-12-23",
     "9ec115efda4e": "2026-12-23",
     "7046aae99acc": "2026-12-23",
-    "73ef03379eff": "2026-12-23",
-    "d186f20b5369": "2026-12-23",
+    "73ef03379eff": "2026-12-29",
+    "d186f20b5369": "2026-12-29",
     "1cfd32e054fe": "2026-12-23",
-    "f33fc81efb84": "2026-12-23",
+    "f33fc81efb84": "2026-12-29",
     "a9d329cd9d83": "2026-12-23",
     "7f07b0a3f816": "2026-12-23",
     "014f7015e94e": "2026-12-23",
     "08d505677a09": "2026-12-23",
-    "366b755cbc67": "2026-12-23",
+    "366b755cbc67": "2026-12-29",
     "5157e2fc993f": "2026-12-23",
     "632bc20909a7": "2026-12-23",
     "da605e7b4968": "2026-12-23",
@@ -4066,7 +4043,7 @@
     "22a2f2590b10": "2026-12-23",
     "700b9ef646f1": "2026-12-23",
     "23ca9e492d24": "2026-12-23",
-    "6ae60d4a635f": "2026-12-23",
+    "6ae60d4a635f": "2026-12-29",
     "2d77746ae4dc": "2026-12-23",
     "312fe6acafaf": "2026-12-23",
     "7f7ca35261c9": "2026-12-23",
@@ -4079,7 +4056,7 @@
     "c8509c5c7772": "2026-12-23",
     "58454bca5a7b": "2026-12-23",
     "b846812abdbb": "2026-12-23",
-    "7232082db175": "2026-12-23",
+    "7232082db175": "2026-12-29",
     "aedd3c34a7d4": "2026-12-23",
     "451d57e06dcb": "2026-12-23",
     "b3ff4a406cee": "2026-12-23",
@@ -4100,9 +4077,9 @@
     "1036c87f22bb": "2026-12-23",
     "82cadf0bc115": "2026-12-23",
     "b4b6bc57996c": "2026-12-23",
-    "d1a5a7980b7b": "2026-12-23",
+    "d1a5a7980b7b": "2026-12-29",
     "910c845cccd4": "2026-12-23",
-    "19174cb20bbd": "2026-12-23",
+    "19174cb20bbd": "2026-12-29",
     "cac969342cba": "2026-12-23",
     "afe869649b99": "2026-12-23",
     "acddcfeb96cb": "2026-12-23",
@@ -4120,22 +4097,22 @@
     "55540423a5b1": "2026-12-23",
     "a1a08b1f73b9": "2026-12-23",
     "1ce9fe4ffb6b": "2026-12-23",
-    "b0276a432c4b": "2026-12-23",
+    "b0276a432c4b": "2026-12-29",
     "848221c5ff02": "2026-12-23",
     "27184e076966": "2026-12-23",
     "803f517a817f": "2026-12-23",
-    "509eff7d7b8b": "2026-12-23",
+    "509eff7d7b8b": "2026-12-29",
     "1441f8fe0127": "2026-12-23",
     "5d8d749882b0": "2026-12-23",
     "971e42dc5938": "2026-12-23",
     "642115d033d8": "2026-12-23",
-    "41a501f7dcbe": "2026-12-23",
+    "41a501f7dcbe": "2026-12-29",
     "d2e393e91f88": "2026-12-23",
     "93bb0d97a09f": "2026-12-23",
     "a3dd45eaf740": "2026-12-23",
     "3a3be3b854ab": "2026-12-23",
     "e2a918502db7": "2026-12-23",
-    "d1f326ec181b": "2026-12-23",
+    "d1f326ec181b": "2026-12-29",
     "e07be0ca0e1d": "2026-12-23",
     "9f7f0d103ae4": "2026-12-23",
     "3bdbed87bdd6": "2026-12-23",
@@ -4145,11 +4122,11 @@
     "d36def60cf11": "2026-12-23",
     "da79d60e9518": "2026-12-23",
     "2c74cbaa874e": "2026-12-23",
-    "7580fc861f51": "2026-12-23",
+    "7580fc861f51": "2026-12-29",
     "4b43441f18fe": "2026-12-23",
     "a0408629bc6d": "2026-12-23",
     "c46105d15de0": "2026-12-23",
-    "2a4ab2fcc6c4": "2026-12-23",
+    "2a4ab2fcc6c4": "2026-12-29",
     "7283fbd6c441": "2026-12-23",
     "f360be6d067e": "2026-12-23",
     "3aa01e3f44c2": "2026-12-23",
@@ -4157,7 +4134,7 @@
     "623f4c2e08c6": "2026-12-23",
     "5ede6f280e93": "2026-12-23",
     "dca4476af922": "2026-12-23",
-    "6e2fd2e58068": "2026-12-23",
+    "6e2fd2e58068": "2026-12-29",
     "98b2be59c89c": "2026-12-23",
     "bb9b17d1aa95": "2026-12-23",
     "fef80ef6081f": "2026-12-23",
@@ -4171,18 +4148,18 @@
     "3fbf87d3e548": "2026-12-23",
     "77e564cda232": "2026-12-23",
     "a8848a389b57": "2026-12-23",
-    "341ddbc51307": "2026-12-23",
+    "341ddbc51307": "2026-12-29",
     "dfce13d008ee": "2026-12-23",
     "af4f2101f6f2": "2026-12-23",
     "a8d3f510293f": "2026-12-23",
     "57e71c99f0e5": "2026-12-23",
-    "cbfaf91feba0": "2026-12-23",
-    "ebc089053b56": "2026-12-23",
-    "913f3098ecdc": "2026-12-23",
+    "cbfaf91feba0": "2026-12-29",
+    "ebc089053b56": "2026-12-29",
+    "913f3098ecdc": "2026-12-29",
     "cf890eab3b9f": "2026-12-23",
     "b1f6a0f28c2b": "2026-12-23",
     "715dcead1a1c": "2026-12-23",
-    "6aa4b69b206a": "2026-12-23",
+    "6aa4b69b206a": "2026-12-29",
     "5481f78bc172": "2026-12-24",
     "a7329c19ed7f": "2026-12-24",
     "51b86b034443": "2026-12-24",
@@ -4583,9 +4560,9 @@
     "132a9687cb98": "2026-12-25",
     "63d0755214fb": "2026-12-25",
     "3099052ab644": "2026-12-25",
-    "202ba238e417": "2026-12-26",
+    "202ba238e417": "2026-12-29",
     "8263829406fc": "2026-12-26",
-    "eb13dc73b95b": "2026-12-26",
+    "eb13dc73b95b": "2026-12-29",
     "af0e6421bad3": "2026-12-26",
     "83ca2af2ed4f": "2026-12-26",
     "05271a01d6e9": "2026-12-26",
@@ -4595,7 +4572,7 @@
     "7cb13a30d304": "2026-12-26",
     "5308c0098b85": "2026-12-26",
     "87f69184b77b": "2026-12-26",
-    "dab6a962b02b": "2026-12-26",
+    "dab6a962b02b": "2026-12-29",
     "b2e75d27e6a0": "2026-12-26",
     "b26ed9432237": "2026-12-26",
     "949b3f7ab1ad": "2026-12-26",
@@ -4607,102 +4584,102 @@
     "730ac065742b": "2026-12-26",
     "3a37fe11147b": "2026-12-26",
     "b0ebfd5cfe33": "2026-12-26",
-    "a3e1234cda81": "2026-12-26",
+    "a3e1234cda81": "2026-12-29",
     "aa472a0cead7": "2026-12-26",
     "75fd29fa6a40": "2026-12-26",
     "480954b60dea": "2026-12-26",
     "4345d9bd5f63": "2026-12-26",
-    "dbd6321e3a02": "2026-12-26",
+    "dbd6321e3a02": "2026-12-29",
     "bc0ee063acf0": "2026-12-26",
     "2a68c4c691c4": "2026-12-26",
     "ee8cf79a2016": "2026-12-26",
     "bd03e077957a": "2026-12-26",
     "06cc44e0def6": "2026-12-26",
-    "5b6b109ba0d6": "2026-12-26",
+    "5b6b109ba0d6": "2026-12-29",
     "e5ac114f7311": "2026-12-26",
     "d54e302c2b6a": "2026-12-26",
     "aaecd8c19537": "2026-12-26",
     "7fd6f45d8418": "2026-12-26",
     "9d7f5cb96a2f": "2026-12-26",
-    "9b8074dd6cbf": "2026-12-26",
+    "9b8074dd6cbf": "2026-12-29",
     "39e9113a8b4d": "2026-12-26",
     "aca3b8e7b229": "2026-12-26",
     "f2de5a3c9f1e": "2026-12-26",
     "2ecbdd9e1ba1": "2026-12-26",
-    "0a14518cc79f": "2026-12-26",
+    "0a14518cc79f": "2026-12-29",
     "78872b5b8fe1": "2026-12-26",
     "beba8f6421fe": "2026-12-26",
     "fd49b513d0dd": "2026-12-26",
     "61fd8b0d87ba": "2026-12-26",
     "5489d1a1b6fd": "2026-12-26",
     "ab2eb9a0ba2d": "2026-12-26",
-    "6c9ed5149b5b": "2026-12-26",
+    "6c9ed5149b5b": "2026-12-29",
     "66e5945bc533": "2026-12-26",
     "190bbe76757c": "2026-12-26",
-    "53dfddbdaba6": "2026-12-26",
+    "53dfddbdaba6": "2026-12-29",
     "5fb2b30ee2a3": "2026-12-26",
     "4533a3fa2006": "2026-12-26",
     "94996ea7eeff": "2026-12-26",
     "3608b0b5abc0": "2026-12-26",
-    "586a716a1a0b": "2026-12-26",
+    "586a716a1a0b": "2026-12-29",
     "e9cb6306c684": "2026-12-26",
-    "0238d1cda1b0": "2026-12-26",
+    "0238d1cda1b0": "2026-12-29",
     "6632a15c295c": "2026-12-26",
     "867f2e247bfd": "2026-12-26",
     "958657db2bb7": "2026-12-26",
     "5315396473cc": "2026-12-26",
-    "66df7d04d231": "2026-12-26",
+    "66df7d04d231": "2026-12-29",
     "5732c2c95f24": "2026-12-26",
-    "a4d2ca3881e9": "2026-12-26",
+    "a4d2ca3881e9": "2026-12-29",
     "a31e89a4a1c8": "2026-12-26",
     "fa12e130b2ee": "2026-12-26",
     "2cc3ddf289e5": "2026-12-27",
     "aebcb090040e": "2026-12-27",
-    "0eb29837a04d": "2026-12-27",
+    "0eb29837a04d": "2026-12-29",
     "25caa72a0141": "2026-12-27",
     "90119eab5381": "2026-12-27",
     "d684d100eba9": "2026-12-27",
-    "8e2fc6169308": "2026-12-27",
-    "bc90557daa98": "2026-12-27",
+    "8e2fc6169308": "2026-12-29",
+    "bc90557daa98": "2026-12-29",
     "28eb70f980f5": "2026-12-27",
     "4c10b67a22b9": "2026-12-27",
     "fc664d8290c0": "2026-12-27",
     "0913742579b3": "2026-12-27",
     "88403fa89b0a": "2026-12-27",
-    "f0645ce69476": "2026-12-27",
+    "f0645ce69476": "2026-12-29",
     "8220860466f2": "2026-12-27",
     "856b09bf9937": "2026-12-27",
     "8f2f71b2d706": "2026-12-27",
-    "b0c9e915dc5d": "2026-12-27",
-    "5c25424569dd": "2026-12-27",
+    "b0c9e915dc5d": "2026-12-29",
+    "5c25424569dd": "2026-12-29",
     "d6f1845056af": "2026-12-27",
     "3f5a0c264391": "2026-12-27",
     "408f31a85607": "2026-12-27",
     "c18d94feee51": "2026-12-27",
     "bc83dc825b2b": "2026-12-27",
-    "788080e0ceed": "2026-12-27",
+    "788080e0ceed": "2026-12-29",
     "23386f959bbc": "2026-12-27",
     "24580a5d34cd": "2026-12-27",
     "af91bcff3aa9": "2026-12-27",
-    "29e47d2e79a2": "2026-12-27",
-    "0dd7dec69a0d": "2026-12-27",
+    "29e47d2e79a2": "2026-12-29",
+    "0dd7dec69a0d": "2026-12-29",
     "f35e202c322e": "2026-12-27",
     "47914a4cc34d": "2026-12-27",
     "ce04c5d72c7b": "2026-12-27",
     "86ae776bb8e8": "2026-12-27",
-    "4b86e9f33451": "2026-12-27",
+    "4b86e9f33451": "2026-12-29",
     "fb6553a01c47": "2026-12-27",
     "ee2987f9bd19": "2026-12-27",
-    "cfa8172d3a30": "2026-12-27",
+    "cfa8172d3a30": "2026-12-29",
     "acdd67161e9a": "2026-12-27",
-    "d56b4767ead6": "2026-12-27",
+    "d56b4767ead6": "2026-12-29",
     "249e1ad5633a": "2026-12-27",
-    "3d12482b54ed": "2026-12-27",
-    "75d8b42db448": "2026-12-27",
+    "3d12482b54ed": "2026-12-29",
+    "75d8b42db448": "2026-12-29",
     "04e86670f230": "2026-12-27",
     "395add83bfcf": "2026-12-27",
     "4d165ff126bf": "2026-12-27",
-    "2a8ef4edc76d": "2026-12-27",
+    "2a8ef4edc76d": "2026-12-29",
     "144183438e03": "2026-12-27",
     "5b2ad0b7dfc9": "2026-12-27",
     "f0299c6295ed": "2026-12-27",
@@ -4710,7 +4687,7 @@
     "b6ad7931ce8d": "2026-12-27",
     "93c4d4225525": "2026-12-27",
     "7b1e5daf7bf9": "2026-12-27",
-    "7759dd347697": "2026-12-27",
+    "7759dd347697": "2026-12-29",
     "c8e6831e72e7": "2026-12-27",
     "c4816b8c983e": "2026-12-27",
     "e243e265533e": "2026-12-27",
@@ -5013,7 +4990,10 @@
     "13b61cded996": "2026-12-28",
     "b1b9cead5c2a": "2026-12-28",
     "6b24a98babda": "2026-12-28",
-    "37b6d31f814a": "2026-12-28"
+    "37b6d31f814a": "2026-12-28",
+    "85739a516e1a": "2026-12-29",
+    "cde230886b74": "2026-12-29",
+    "0ea670468c9a": "2026-12-29"
   },
   "rotulos": {
     "governo": "mesma fonte — confirma a leitura",
