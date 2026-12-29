@@ -1,8 +1,8 @@
 {
  "_sobre": "Data da coleta por base (item b da correção de 27/12/2026). Gerado por scripts/coleta_por_base.py; aviso=true: a página mostra que os dados dessa base são da data em ultima_ok.",
- "gerado": "2026-12-29T03:00:13-04:00",
+ "gerado": "2026-12-29T10:29:39-04:00",
  "dia_cg": "2026-12-29",
- "execucao": "52450060225",
+ "execucao": "52534809243",
  "jobs": {
   "coletar_camaras_ms": {
    "resultado": "success",
@@ -25,10 +25,8 @@
   "coletar_emendas_alems": {
    "resultado": "success",
    "dia": "2026-12-29",
-   "refazer": true,
-   "pendentes": [
-    "Coletar folha dos funcionários da Prefeitura de Campo Grande"
-   ]
+   "refazer": false,
+   "pendentes": []
   },
   "coletar_fontes_auditoria": {
    "resultado": "success",
@@ -45,11 +43,8 @@
   "coletar_governo_ms": {
    "resultado": "success",
    "dia": "2026-12-29",
-   "refazer": true,
-   "pendentes": [
-    "Coletar despesas, diárias e primeiro escalão",
-    "Agências, autarquias, fundações e estatais"
-   ]
+   "refazer": false,
+   "pendentes": []
   },
   "coletar_prefeituras_ms": {
    "resultado": "success",
@@ -313,13 +308,12 @@
    "paginas": [
     "/governo-ms/"
    ],
-   "ultima_ok": "2026-12-28",
-   "situacao": "fonte lenta",
+   "ultima_ok": "2026-12-29",
+   "situacao": "ok",
    "coleta": "2026-12-29",
-   "aviso": true,
-   "minutos": 19.0,
-   "limite": 19.0,
-   "motivo": "a fonte não respondeu a tempo"
+   "aviso": false,
+   "minutos": 8.8,
+   "limite": 19.0
   },
   "coletar_governo_ms|Agências, autarquias, fundações e estatais": {
    "job": "coletar_governo_ms",
@@ -328,13 +322,12 @@
    "paginas": [
     "/agencias-e-estatais/"
    ],
-   "ultima_ok": "2026-12-28",
-   "situacao": "fonte lenta",
+   "ultima_ok": "2026-12-29",
+   "situacao": "ok",
    "coleta": "2026-12-29",
-   "aviso": true,
-   "minutos": 5.0,
-   "limite": 5.0,
-   "motivo": "a fonte não respondeu a tempo"
+   "aviso": false,
+   "minutos": 1.3,
+   "limite": 5.0
   },
   "coletar_contratos_cg|Coletar contratos e licitações": {
    "job": "coletar_contratos_cg",
@@ -457,7 +450,7 @@
    "situacao": "ok",
    "coleta": "2026-12-29",
    "aviso": false,
-   "minutos": 5.2,
+   "minutos": 2.6,
    "limite": 7.0
   },
   "coletar_emendas_alems|Coletar servidores da ALEMS": {
@@ -469,7 +462,7 @@
    "situacao": "ok",
    "coleta": "2026-12-29",
    "aviso": false,
-   "minutos": 0.3,
+   "minutos": 0.4,
    "limite": 10.0
   },
   "coletar_emendas_alems|Coletar folha dos funcionários da Prefeitura de Campo Grande": {
@@ -479,13 +472,12 @@
    "paginas": [
     "/prefeitura-campo-grande/funcionarios/"
    ],
-   "ultima_ok": "2026-12-28",
-   "situacao": "falhou",
+   "ultima_ok": "2026-12-29",
+   "situacao": "ok",
    "coleta": "2026-12-29",
-   "aviso": true,
-   "minutos": 0.0,
-   "limite": 20.0,
-   "motivo": "a fonte respondeu com erro"
+   "aviso": false,
+   "minutos": 0.7,
+   "limite": 20.0
   },
   "coletar_fontes_federais|Campanhas dos parlamentares e do Executivo no TSE": {
    "job": "coletar_fontes_federais",
