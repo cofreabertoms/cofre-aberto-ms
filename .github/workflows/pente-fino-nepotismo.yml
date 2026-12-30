@@ -2,15 +2,18 @@ name: Pente-fino — nepotismo cruzado (piloto, só fila privada)
 
 # Piloto pedido pelo dono em 28/12/2026 (Súmula Vinculante 13). Nada vai ao site: o log mostra só contagens; os casos
 # (com nomes) vão só para o repositório privado pente-fino-fila, em nepotismo/AAAA-MM/ (fora de varreduras/, que a
-# varredura mensal substitui). Nada afirma parentesco; homônimo = não verificado. Roda no push do script ou deste
-# arquivo, e à mão.
+# varredura mensal substitui). Nada afirma parentesco; homônimo = não verificado.
+# 30/12/2026 (dono): sem disparo no push (gerava runs duplicados); só o agendamento trimestral (dia 5 de março,
+# junho, setembro e dezembro, 03h41 de Campo Grande) ou à mão. À mão, "so_orgao" refaz só os pares de um órgão.
 on:
-  push:
-    branches: [main]
-    paths:
-      - scripts/pf_nepotismo.py
-      - .github/workflows/pente-fino-nepotismo.yml
+  schedule:
+    - cron: '41 7 5 3,6,9,12 *'
   workflow_dispatch:
+    inputs:
+      so_orgao:
+        description: 'Refazer só os pares deste órgão (chave interna, ex.: cam_dourados); vazio = rodada completa'
+        required: false
+        default: ''
 
 permissions:
   contents: read
@@ -36,7 +39,9 @@ jobs:
           if [ -z "$FILA_TOKEN" ]; then echo "⚠️ sem FILA_TOKEN: MPMS fica não verificado"; exit 0; fi
           AUTH=$(printf 'x-access-token:%s' "$FILA_TOKEN" | base64 -w0); echo "::add-mask::$AUTH"
           git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $AUTH" clone -q --depth 1 --sparse https://github.com/cofreabertoms/pente-fino-fila.git fila_mpms
-          git -C fila_mpms sparse-checkout set fontes/mpms fontes/tjms fontes/defensoria fontes/sanesul
+          git -C fila_mpms sparse-checkout set fontes/mpms fontes/tjms fontes/defensoria fontes/sanesul nepotismo
+          ANT=$(ls fila_mpms/nepotismo/*/nepotismo_cruzado.json 2>/dev/null | sort | tail -1)
+          [ -n "$ANT" ] && echo "ANTERIOR_JSON=$PWD/$ANT" >> "$GITHUB_ENV"
           ARQ=$(ls fila_mpms/fontes/mpms/*.json 2>/dev/null | sort | tail -1)
           [ -n "$ARQ" ] && echo "MPMS_JSON=$PWD/$ARQ" >> "$GITHUB_ENV" || echo "⚠️ sem lista do MPMS na fila"
           ARQ=$(ls fila_mpms/fontes/tjms/*.json 2>/dev/null | sort | tail -1)
@@ -46,6 +51,8 @@ jobs:
           ARQ=$(ls fila_mpms/fontes/sanesul/*.json 2>/dev/null | sort | tail -1)
           [ -n "$ARQ" ] && echo "SANESUL_JSON=$PWD/$ARQ" >> "$GITHUB_ENV" || echo "⚠️ sem lista da Sanesul na fila"
       - name: Cruzamento (folha do Estado lida aqui; log só com contagens)
+        env:
+          SO_ORGAO: ${{ github.event.inputs.so_orgao }}
         run: timeout 50m python3 -u scripts/pf_nepotismo.py
       - name: Relatório privado em HTML (só vai à fila; log só com contagens)
         run: python3 scripts/pf_relatorio_nepotismo.py pente_fino_tmp/nepotismo/nepotismo_cruzado.json "pente_fino_tmp/relatorio/$(TZ=America/Campo_Grande date +%Y-%m-%d).html"
