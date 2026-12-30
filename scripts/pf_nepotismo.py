@@ -405,8 +405,12 @@ def data_nomeacao(nomeacoes, nc):
     return None
 
 
+HOMONIMOS_CASOS = []
+
+
 def cruzar(com, ag, nomeacoes=None, janela_dias=365):
     nomeacoes = nomeacoes or {}
+    HOMONIMOS_CASOS.clear()
     idx = defaultdict(lambda: defaultdict(list))          # orgao do agente → chave → [agentes]
     nomes_agentes = defaultdict(set)
     for org, lst in ag.items():
@@ -429,6 +433,9 @@ def cruzar(com, ag, nomeacoes=None, janela_dias=365):
                         continue
                     if len({regra._nome_completo(p["nome"]) for p in alvos}) > 1:
                         homonimos[(a, b)] += 1            # o sobrenome bate com 2+ agentes de B: não dá para atribuir
+                        HOMONIMOS_CASOS.append({"comissionado": c["nome"], "cargo": c.get("cargo"), "orgaoComissionado": ROTULO[a],
+                                                "orgaoAgente": ROTULO[b], "regra": k[0], "sobrenome": " ".join(k[1:]),
+                                                "agentes": sorted({p["nome"] for p in alvos})[:6], "dataNomeacao": None})
                         continue
                     nm = data_nomeacao(nomeacoes, nc) if not c.get("desde") else None
                     d = c.get("desde") or (nm or (None, None))[0]
@@ -607,14 +614,17 @@ def main(argv):
         sanesul = _j(Path(arq), None)
         print(f"lista da Sanesul {sanesul.get('competencia')}: {len(sanesul.get('membros') or [])} agentes, {len(sanesul.get('servidores') or [])} comissionados")
     com, ag, cob = bases(folha, tce, mpms, tjms, municipais, defensoria, sanesul)
-    pares, simples, homonimos, _ = cruzar(com, ag, nomeacoes_diarios())
+    pares, simples, homonimos, ligacoes = cruzar(com, ag, nomeacoes_diarios())
     inv = {v: k for k, v in ROTULO.items()}
     chave_org = {(p["orgaoA"], p["orgaoB"]): (inv[p["orgaoA"]], inv[p["orgaoB"]]) for p in pares}
     rod = int(os.environ.get("ACASO_RODADAS", "1000"))
     aplicar_acaso(pares, linha_de_base(com, ag, list(chave_org.values()), rodadas=rod), chave_org)
     r = resumo(com, ag, pares, simples, homonimos, cob)
     SAIDA.mkdir(parents=True, exist_ok=True)
-    casos = {"resumo": r, "pares": pares, "simples": simples}
+    recip = {(inv[p["orgaoA"]], inv[p["orgaoB"]]) for p in pares} | {(inv[p["orgaoB"]], inv[p["orgaoA"]]) for p in pares}
+    casos = {"resumo": r, "pares": pares, "simples": simples,
+             "simplesCasos": [x for (a_, b_), lst in ligacoes.items() if (a_, b_) not in recip for x in lst],
+             "homonimosCasos": list(HOMONIMOS_CASOS)}
     texto = json.dumps(casos, ensure_ascii=False, indent=1)
     if CPF.search(texto):
         raise SystemExit("❌ número com formato de CPF na saída — nada é gravado")
