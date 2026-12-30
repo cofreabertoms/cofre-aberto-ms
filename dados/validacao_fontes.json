@@ -1,5 +1,5 @@
 {
- "geradoEm": "2026-12-30T01:45:42",
+ "geradoEm": "2026-12-30T09:26:40",
  "fontes": {
   "governo-ms": {
    "resultado": "confere",
@@ -37376,27 +37376,30 @@
    "duracaoSeg": 9
   },
   "camara": {
-   "resultado": "indisponivel",
-   "em": "2026-12-29T10:36:23",
-   "metodo": "Fiorilli da Câmara CG (folha)",
+   "resultado": "nao_verificado",
+   "em": "2026-12-30T09:26:40",
+   "metodo": "Fiorilli da Câmara CG (folha 12/2026 reconsultada): só totais por gabinete — indicador à parte, não conta como conferido. Notas da verba (PDF/OCR) não conferidas: a fonte não publica dado estruturado",
    "fonteUrl": "http://45.225.6.93:8079/transparencia",
    "conferidos": 0,
-   "nota": "fonte inacessível a partir do robô",
-   "granularidade": "registro",
-   "unidade": "registro",
-   "unidadesBase": null,
-   "registrosBase": null,
-   "selecao": "todas as unidades publicadas",
+   "nota": "comparação só por totais de gabinete (indicador à parte); folha pessoa a pessoa não comparada",
+   "granularidade": "unidade",
+   "unidade": "gabinete",
+   "unidadesBase": 29,
+   "registrosBase": 29,
+   "selecao": "todos os gabinetes (folha do mês de referência)",
    "responsavel": "validar_fontes.py — conferência automática do robô diário (consulta própria à fonte, independente da coleta)",
    "metodologia": "ICP 2.0",
-   "fonteInacessivel": [
-    "portal Fiorilli da Câmara de Campo Grande"
-   ],
-   "coletaRunId": "52534809243",
-   "duracaoSeg": 961,
-   "ultimaTentativa": "2026-12-30T01:45:42",
-   "ultimaTentativaResultado": "não conferida nesta coleta (tempo esgotado)",
-   "coletasSemConferencia": 1
+   "indicadorTotais": {
+    "unidade": "gabinete",
+    "mes": "12/2026",
+    "comparados": 0,
+    "iguais": 0,
+    "diferentes": 0,
+    "exemplos": []
+   },
+   "independencia": "reconsulta na mesma fonte (Fiorilli da Câmara CG) — confirma a leitura, não é fonte independente",
+   "coletaRunId": "52755839832",
+   "duracaoSeg": 7
   }
  }
 }
