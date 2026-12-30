@@ -17,7 +17,8 @@ nomeação dos diários quando houver). O caso simples (só um sentido) é só c
 
 Uso: python3 scripts/pf_nepotismo.py [--sem-estado]   (sem a folha do Estado, que só é lida no Actions)
 """
-import json, os, re, sys
+import json
+import math, os, re, sys
 from collections import Counter, defaultdict
 from datetime import date
 from pathlib import Path
@@ -131,6 +132,33 @@ BETHA_DOURADOS = {"pref_dourados": ("yJ9y3J_D09niojsx99D7Dw==", 104332, {"compet
 ATIVO_BETHA = re.compile(r"ATIV|TRABALH|NORMAL|LICEN", re.I)   # dono, 30/12/2026: em licença também entra
 
 
+BASE_INSTAVEL = set()   # 30/12/2026 (dono): órgão cuja lista muda entre leituras → pares "base instável — não verificado"
+BETHA_LEITURAS = {}
+
+
+def _chave_betha(r):
+    return (str(r.get("nomeServidor") or "").strip().upper(), str(r.get("matricula") or ""), str(r.get("cargoAtual") or "").strip().upper(),
+            str(r.get("dataAdmissao") or "")[:10])
+
+
+def leitura_estavel(b, consulta, filtro, vezes=3, pausa=None):
+    """Lê a consulta `vezes` vezes com paginação completa; só é estável se as leituras trazem o mesmo conjunto de
+    registros e cada uma lê tudo o que a API diz ter (totalHits). Devolve (registros da 1ª leitura, resumo só com contagens)."""
+    import time
+    pausa = float(os.environ.get("BETHA_PAUSA", "10")) if pausa is None else pausa
+    conjuntos, primeira, leituras = [], None, []
+    for i in range(vezes):
+        if i:
+            time.sleep(pausa)
+        regs, total = b.registros_filtro(consulta, filtro, lote=500)
+        ch = {_chave_betha(r) for r in regs}
+        leituras.append({"totalHits": total, "lidos": len(regs), "distintos": len(ch)})
+        conjuntos.append(ch)
+        primeira = primeira if primeira is not None else regs
+    estavel = all(c == conjuntos[0] for c in conjuntos) and all(x["lidos"] == x["totalHits"] == x["distintos"] for x in leituras)
+    return primeira, {"leituras": leituras, "estavel": estavel}
+
+
 def folhas_betha_dourados(fim=date(2026, 11, 30)):
     """{org: (lista no formato Fiorilli, mês) | None}: só ativos em 11/2026 (admitidos até o fim do mês, sem rescisão até
     essa data, situação trabalhando ou em licença). Só leitura, pela API pública do Betha."""
@@ -141,10 +169,13 @@ def folhas_betha_dourados(fim=date(2026, 11, 30)):
         return {k: None for k in BETHA_DOURADOS}
     for org, (h, consulta, filtro) in BETHA_DOURADOS.items():
         try:
-            regs, _t = B.Betha(h).registros_filtro(consulta, filtro, lote=500)
+            regs, info = leitura_estavel(B.Betha(h), consulta, filtro)
         except Exception:  # noqa: BLE001
             out[org] = None
             continue
+        BETHA_LEITURAS[org] = info
+        if not info["estavel"]:
+            BASE_INSTAVEL.add(org)
         lst = []
         for r in regs:
             adm, resc = _data(r.get("dataAdmissao")), _data(r.get("dataRescisao"))
@@ -438,6 +469,7 @@ def data_nomeacao(nomeacoes, nc):
 
 
 HOMONIMOS_CASOS = []
+LIGADO = re.compile(r"GABINETE|ASSESSOR|CHEFE DE GAB|PRESID[ÊE]NCIA|DIRETORIA[- ]PRESID", re.I)
 
 
 def cruzar(com, ag, nomeacoes=None, janela_dias=365):
@@ -452,6 +484,7 @@ def cruzar(com, ag, nomeacoes=None, janela_dias=365):
             nomes_agentes[org].add(regra._nome_completo(p["nome"]))
     ligacoes = defaultdict(list)                          # (orgao do comissionado A, orgao do agente B) → [ligação]
     homonimos = Counter()
+    freq_org = {a: Counter(k for c in lst for k in set(chaves(c["nome"]))) for a, lst in com.items()}
     for a, lst in com.items():
         for c in lst:
             nc = regra._nome_completo(c["nome"])
@@ -471,8 +504,13 @@ def cruzar(com, ag, nomeacoes=None, janela_dias=365):
                         continue
                     nm = data_nomeacao(nomeacoes, nc) if not c.get("desde") else None
                     d = c.get("desde") or (nm or (None, None))[0]
+                    da = alvos[0].get("desde")
                     ligacoes[(a, b)].append({"comissionado": c["nome"], "cargo": c.get("cargo"), "orgaoComissionado": ROTULO[a],
                                              "agente": alvos[0]["nome"], "cargoAgente": alvos[0].get("cargo"), "orgaoAgente": ROTULO[b],
+                                             "dataAgente": da.isoformat() if hasattr(da, "isoformat") else da,
+                                             "freqNoOrgao": f"{freq_org[a][k]} de {len(lst)} comissionados de {ROTULO[a]}",
+                                             "cargoLigado": ("sim: gabinete/assessoria" if LIGADO.search(c.get("cargo") or "")
+                                                             else "não pelo cargo/lotação informados"),
                                              "regra": k[0], "sobrenome": " ".join(k[1:]),
                                              "dataNomeacao": d.isoformat() if d else None,
                                              "fonteData": (nm or (None, None))[1] or c.get("fonte")})
@@ -554,12 +592,30 @@ def linha_de_base(com, ag, pares_ab, rodadas=1000, semente=13):
     return out
 
 
+def limiar_bonferroni(n_testes):
+    """30/12/2026 (dono): correção para múltiplos testes — p < 0,05 ÷ nº de pares testados, e nunca acima de 0,01."""
+    return min(0.01, 0.05 / max(1, n_testes))
+
+
+def marcar_instaveis(pares, inv):
+    """Par com órgão de base instável (lista que muda entre leituras) fica "não verificado"."""
+    for p in pares:
+        if {inv[p["orgaoA"]], inv[p["orgaoB"]]} & BASE_INSTAVEL:
+            p["nivel"], p["baseInstavel"] = "não verificado", True
+            p["textoPublicoProposto"] = f"base instável — não verificado: {p['orgaoA']} × {p['orgaoB']}"
+    return pares
+
+
 def aplicar_acaso(pares, base, chave_org):
     """Só fica "alto" o par muito acima do acaso: observado ≥ 3× o esperado e p < 0,01 (dono, 28/12/2026); senão, no máximo médio."""
     for p in pares:
         b = base.get(chave_org[(p["orgaoA"], p["orgaoB"])])
         p["acaso"] = b
-        acima = bool(b and b["p"] < 0.01 and (b["esperado"] == 0 or b["observado"] >= 3 * b["esperado"]))
+        limiar = limiar_bonferroni(len(pares))
+        if b:
+            b["limiarBonferroni"] = round(limiar, 5)
+            b["passaBonferroni"] = b["p"] < limiar
+        acima = bool(b and b["p"] < limiar and (b["esperado"] == 0 or b["observado"] >= 3 * b["esperado"]))
         p["acimaDoAcaso"] = acima
         if p["nivel"] == "alto" and not acima:
             p["nivel"], p["forca"] = "médio", 2
@@ -649,8 +705,12 @@ def main(argv):
     pares, simples, homonimos, ligacoes = cruzar(com, ag, nomeacoes_diarios())
     inv = {v: k for k, v in ROTULO.items()}
     chave_org = {(p["orgaoA"], p["orgaoB"]): (inv[p["orgaoA"]], inv[p["orgaoB"]]) for p in pares}
-    rod = int(os.environ.get("ACASO_RODADAS", "1000"))
+    rod = max(int(os.environ.get("ACASO_RODADAS", "1000")), math.ceil(2 / limiar_bonferroni(len(pares))))
     aplicar_acaso(pares, linha_de_base(com, ag, list(chave_org.values()), rodadas=rod), chave_org)
+    marcar_instaveis(pares, inv)
+    for org, info in BETHA_LEITURAS.items():
+        cob[f"{org}_leituras"] = ("estável nas 3 leituras" if info["estavel"] else "base instável — não verificado") + \
+            ": " + "; ".join(f"{x['lidos']} lidos de {x['totalHits']}" for x in info["leituras"])
     r = resumo(com, ag, pares, simples, homonimos, cob)
     SAIDA.mkdir(parents=True, exist_ok=True)
     recip = {(inv[p["orgaoA"]], inv[p["orgaoB"]]) for p in pares} | {(inv[p["orgaoB"]], inv[p["orgaoA"]]) for p in pares}

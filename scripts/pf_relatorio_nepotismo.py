@@ -65,11 +65,13 @@ def _ligacao(x, lado=None):
     return (f"<tr><td>{_e(sentido)}</td><td><b>{_e(x.get('sobrenome'))}</b><br><span class=peq>{_e(x.get('regra'))}</span></td>"
             f"<td class=peq>{_e(x.get('freq'))}</td><td>{_e(x.get('comissionado'))}<br><span class=peq>{_e(x.get('orgaoComissionado'))}</span></td>"
             f"<td>{_e(x.get('cargo'))}</td><td>{data}</td><td>{_e(x.get('agente'))}<br><span class=peq>{_e(x.get('orgaoAgente'))}</span></td>"
-            f"<td>{_e(x.get('cargoAgente'))}</td></tr>")
+            f"<td>{_e(x.get('cargoAgente'))}</td><td>{_e(x.get('dataAgente')) if x.get('dataAgente') else NV + ' sem data'}</td>"
+            f"<td class=peq>{_e(x.get('freqNoOrgao') or '—')}</td><td>{_e(x.get('cargoLigado') or '—')}</td></tr>")
 
 
 CAB_LIG = ("<tr><th>Sentido</th><th>Sobrenome</th><th>Frequência na amostra</th><th>Comissionado</th><th>Cargo / lotação</th>"
-           "<th>Data da nomeação</th><th>Agente</th><th>Cargo do agente</th></tr>")
+           "<th>Data da nomeação</th><th>Agente</th><th>Cargo do agente</th><th>Nomeação/admissão do agente</th>"
+           "<th>Mesmo sobrenome no órgão do comissionado</th><th>Cargo de gabinete/assessoria?</th></tr>")
 
 
 def _tab(cab, linhas, attr=""):
@@ -105,7 +107,9 @@ def montar(dados, freq=None, total=0):
                       f'<td data-v="{_e(nome)}"><a href="#c{i}">{_e(nome)}</a></td><td data-v="{b.get("observado") or 0}">{_n(b.get("observado"))}</td>'
                       f'<td data-v="{b.get("esperado") or 0}">{_n(b.get("esperado"))}</td><td data-v="{b.get("razao") or 0}">{_n(b.get("razao"))}</td>'
                       f'<td data-v="{b.get("p") if b.get("p") is not None else 9}">{_n(b.get("p"))}</td>'
-                      f'<td data-v="{ {"alto": 3, "médio": 2, "baixo": 1}.get(nv, 0)}" class="n-{_e(nv)}">{_e(nv)}{" ↑" if p.get("acimaDoAcaso") else ""}</td>'
+                      f'<td data-v="{1 if b.get("passaBonferroni") else 0}">{"sim" if b.get("passaBonferroni") else "não"}'
+                      f'<br><span class=peq>p &lt; {_n(b.get("limiarBonferroni"))}</span></td>'
+                      f'<td data-v="{ {"alto": 3, "médio": 2, "baixo": 1}.get(nv, 0)}" class="n-{_e(nv)}">{_e(nv)}{" ↑" if p.get("acimaDoAcaso") else ""}{" (base instável)" if p.get("baseInstavel") else ""}</td>'
                       f'<td data-v="{p.get("sinais") or 0}">{_n(p.get("sinais"))}</td><td data-v="{len(casos)}">{len(casos)}</td></tr>')
         for _, x in casos:
             x["freq"] = freq_texto(x.get("sobrenome"), freq, total)
@@ -113,7 +117,7 @@ def montar(dados, freq=None, total=0):
                       f'observado {_n(b.get("observado"))} / esperado {_n(b.get("esperado"))} · p {_n(b.get("p"))}</summary>'
                       + _tab(CAB_LIG, [_ligacao(x, lado) for lado, x in casos]) + "</details>")
     tpares = _tab('<tr><th data-s=0>Par</th><th data-s=1>Observado</th><th data-s=2>Esperado ao acaso</th><th data-s=3>Razão</th>'
-                  '<th data-s=4>p-valor</th><th data-s=5>Nível</th><th data-s=6>Sobrenomes distintos</th><th data-s=7>Ligações</th></tr>',
+                  '<th data-s=4>p-valor</th><th data-s=5>Passa Bonferroni?</th><th data-s=6>Nível</th><th data-s=7>Sobrenomes distintos</th><th data-s=8>Ligações</th></tr>',
                   linhas, ' id=tpares')
     simples = dados.get("simplesCasos") or []
     for x in simples:
@@ -181,7 +185,7 @@ Homônimo (sobrenome que bate com mais de um agente) fica <span class="nv">não 
 <h2>Resumo</h2>__RESUMO__
 <h2>Pares de órgãos</h2>
 <p class="filtros"><input id="fpar" placeholder="filtrar órgão ou sobrenome"> <select id="fniv"><option value="">todos os níveis</option>
-<option>alto</option><option>médio</option><option>baixo</option></select> <label><input type="checkbox" id="facima"> só acima do acaso</label></p>
+<option>alto</option><option>médio</option><option>baixo</option><option>não verificado</option></select> <label><input type="checkbox" id="facima"> só acima do acaso</label></p>
 __TPARES__
 <p class="peq">Ordenado pela razão observado ÷ esperado (maior primeiro). Toque no nome do par para ir aos casos.</p>
 <h2>Casos por par</h2>__CASOS__
@@ -194,7 +198,9 @@ __TPARES__
 <li><b>Quem entra:</b> comissionados (cargo em comissão/função de confiança) e agentes (eleitos, membros, dirigentes) de cada órgão, pelas folhas e listas oficiais da competência indicada no resumo.</li>
 <li><b>Regra de sobrenome:</b> __REGRA__. A frequência de cada sobrenome vem da folha da Prefeitura de Campo Grande (__AMOSTRA__ servidores), usada como amostra da população.</li>
 <li><b>Sinal:</b> só existe com reciprocidade: comissionado de A com sobrenome de agente de B <i>e</i> comissionado de B com sobrenome de agente de A.</li>
-<li><b>Linha de base do acaso:</b> os sobrenomes são embaralhados entre as pessoas (permutação) muitas vezes; "esperado" é a média dessas rodadas e o p-valor é a fração de rodadas com resultado igual ou maior que o observado. Só fica "alto" o par com observado ≥ 3× o esperado e p &lt; 0,01; sem isso, no máximo médio.</li>
+<li><b>Linha de base do acaso:</b> os sobrenomes são embaralhados entre as pessoas (permutação) muitas vezes; "esperado" é a média dessas rodadas e o p-valor é a fração de rodadas com resultado igual ou maior que o observado. Só fica "alto" o par com observado ≥ 3× o esperado e p abaixo do limite corrigido para múltiplos testes (Bonferroni: 0,05 ÷ número de pares testados, nunca acima de 0,01); sem isso, no máximo médio.</li>
+<li><b>Base instável:</b> a folha lida pelo Betha (Dourados) é lida 3 vezes; se as leituras não trazem a mesma lista, os pares com aquele órgão ficam "base instável — não verificado".</li>
+<li><b>Frequência local:</b> "mesmo sobrenome no órgão" conta quantos comissionados do próprio órgão têm o sobrenome; em cidade de fronteira, sobrenome raro em Campo Grande pode ser comum ali.</li>
 <li><b>Datas:</b> quando há data de nomeação dos dois lados com menos de 12 meses entre si, a força sobe; sem data, no máximo médio.</li>
 <li><b>Limites:</b> sobrenome não prova parentesco (há parentes com sobrenomes diferentes e estranhos com o mesmo); folhas de órgãos diferentes têm competências diferentes; órgão sem resposta fica fora (ver cobertura); nomes podem ter grafia divergente entre fontes; nenhum caso foi verificado em cartório ou documento pessoal.</li>
 </ul>

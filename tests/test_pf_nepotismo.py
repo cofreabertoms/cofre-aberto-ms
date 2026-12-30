@@ -153,6 +153,7 @@ class _FakeBetha:
                  {"nomeServidor": "C ZYXQ", "situacao": "Demitido", "vinculoEmpregaticio": "COMISSIONADO ASSESSORIA PARLAM", "dataRescisao": "2025-06-01"},
                  {"nomeServidor": "D ZYXQ", "situacao": "Trabalhando", "vinculoEmpregaticio": "COMISSIONADO ASSESSORIA PARLAM", "dataAdmissao": "2026-12-10"},
                  {"nomeServidor": "E ZYXQ", "situacao": "Trabalhando", "vinculoEmpregaticio": "VEREADOR", "dataAdmissao": "2025-01-01"}], 5)
+import os as _os; _os.environ["BETHA_PAUSA"] = "0"
 _orig = _B.Betha; _B.Betha = _FakeBetha
 fb = N.folhas_betha_dourados()
 _B.Betha = _orig
@@ -179,6 +180,33 @@ c9, a9, cob9 = N.bases(fe)
 ok(len(c9["est_DETRAN"]) == 5 and len(c9["governo_ms"]) == 11, "Detran separado (pedido); Imasul com menos de 50 fica no Governo de MS")
 ok(len(a9["est_DETRAN"]) == 2 and "est_IMASUL" not in a9, "agentes do Detran = diretor-presidente e diretor (CCA-DP, CCA-06)")
 ok(cob9["estado_orgaos_separados"].get("Detran-MS") == 5, "cobertura registra os órgãos separados")
+
+# 30/12/2026 (dono): 3 leituras do Betha; se não batem, base instável e pares "não verificado"
+ok(not N.BASE_INSTAVEL and N.BETHA_LEITURAS["cam_dourados"]["estavel"], "3 leituras iguais = base estável")
+class _Oscila:
+    n = 0
+    def registros_filtro(self, c, f, lote=500):
+        _Oscila.n += 1
+        regs = [{"nomeServidor": f"P{i} ZYXQ"} for i in range(10 - _Oscila.n)]
+        return regs, 10
+_r, info = N.leitura_estavel(_Oscila(), 1, {}, pausa=0)
+ok(not info["estavel"] and [x["lidos"] for x in info["leituras"]] == [9, 8, 7], "leituras diferentes = base instável")
+N.BASE_INSTAVEL.add("pref_dourados")
+pp = N.marcar_instaveis([{"orgaoA": "Prefeitura de Dourados", "orgaoB": "TCE-MS", "nivel": "médio", "textoPublicoProposto": ""}],
+                        {v: k for k, v in N.ROTULO.items()})
+ok(pp[0]["nivel"] == "não verificado" and pp[0]["baseInstavel"], "par com Dourados instável fica não verificado")
+N.BASE_INSTAVEL.clear()
+ok(abs(N.limiar_bonferroni(23) - 0.05 / 23) < 1e-9 and N.limiar_bonferroni(2) == 0.01, "Bonferroni: 0,05 ÷ pares, teto 0,01")
+pa = [{"orgaoA": "X", "orgaoB": "Y", "nivel": "alto", "forca": 3, "textoPublicoProposto": "nível alto"}] + \
+     [{"orgaoA": f"X{i}", "orgaoB": "Y", "nivel": "médio", "forca": 2, "textoPublicoProposto": ""} for i in range(22)]
+base = {("x", "y"): {"observado": 3, "esperado": 0.16, "p": 0.003}}
+N.aplicar_acaso(pa, base, {("X", "Y"): ("x", "y"), **{(f"X{i}", "Y"): ("z", "z") for i in range(22)}})
+ok(pa[0]["nivel"] == "médio" and not pa[0]["acaso"]["passaBonferroni"], "p 0,003 com 23 pares não passa Bonferroni")
+c10, a10, _ = N.bases(fe)
+lig = N.cruzar({"est_DETRAN": [{"nome": "FULANO PALERMQZ", "cargo": "ASSESSOR ESPECIAL DE GABINETE"}]},
+               {"governo_ms": [{"nome": "BELTRANO PALERMQZ", "cargo": "Secretário", "desde": None}]})[3]
+x = next(iter(lig.values()))[0]
+ok("freqNoOrgao" in x and x["cargoLigado"].startswith("sim") and "dataAgente" in x, "ligação traz frequência no órgão, cargo ligado e data do agente")
 
 if erros:
     print("\n".join("❌ " + e for e in erros)); print(f"❌ nepotismo cruzado: {oks} OK · {len(erros)} erro(s)"); sys.exit(1)
