@@ -50,6 +50,21 @@ def main():
                 yaml.load(f, Loader=LeitorEstrito)
         except Exception as e:
             erros.append(f"{nome}: {e}")
+    # 30/12/2026: cada "run:" tem de ser bash válido (aspas trocadas na Presidência derrubaram o passo de 27 a 30/12)
+    import subprocess
+    for caminho in arquivos:
+        try:
+            wf = yaml.safe_load(open(caminho, encoding="utf-8")) or {}
+        except Exception:
+            continue
+        for jn, job in (wf.get("jobs") or {}).items():
+            for st in (job or {}).get("steps") or []:
+                cmd = (st or {}).get("run")
+                if not cmd or (st.get("shell") or "bash").split()[0] not in ("bash", "sh"):
+                    continue
+                r = subprocess.run(["bash", "-n"], input=cmd, text=True, capture_output=True)
+                if r.returncode:
+                    erros.append(f"{os.path.basename(caminho)} → {jn} → {st.get('name') or cmd[:60]}: bash inválido ({r.stderr.strip()[:120]})")
     if erros:
         print("❌ workflow inválido (o GitHub rejeita na largada, 0 jobs):")
         for e in erros:

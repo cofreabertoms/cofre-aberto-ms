@@ -968,7 +968,7 @@ jobs:
       - name: Presidência da República — cartão corporativo, viagens, orçamento e remuneração (CGU)
         timeout-minutes: 30
         continue-on-error: true   # opcional: estourar o tempo não derruba o job (o erro fica no log e no ICP)
-        run: python3 scripts/passo_fonte.py "Presidência da República" 15 'python3 scripts/coletar_presidencia.py $( [ "$(date +%u)" = "1" ]' || echo --rapido ) || echo "⚠️ coletar_presidencia.py falhou — dados anteriores mantidos"
+        run: python3 scripts/passo_fonte.py "Presidência da República" 15 'python3 scripts/coletar_presidencia.py $( [ "$(date +%u)" = "1" ] || echo --rapido )' || echo "⚠️ coletar_presidencia.py falhou — dados anteriores mantidos"
 
       - name: STF — contracheques dos ministros (DadosJusBr) e despesa com pessoal (SICONFI)
         timeout-minutes: 10

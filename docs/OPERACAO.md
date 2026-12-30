@@ -28,6 +28,7 @@ relatados para "Já relatado".
 
 | Data | O quê | Causa | Feito |
 |---|---|---|---|
+| 30/12/2026 | Coleta da Presidência da República (CGU) parada desde 27/12/2026: aspas trocadas na linha do passo em `atualizar.yml` (erro de sintaxe do bash, dados anteriores mantidos). Corrigida a linha e o teste de workflows passou a conferir a sintaxe bash de cada passo. | (este commit) |
 | 28/12/2026 | Conferência de Publicidade com 20 divergências falsas | valor do SIG lido 100× maior: o ponto decimal era apagado como milhar (erro nosso na correção de 27/12) | `_valor_sig` em scripts/validar_fontes.py; teste local: 129 conferidos, 0 divergência; vale na próxima conferência da coleta |
 | 28/12/2026 | Conferência da Publicidade sem a parte da Prefeitura ("fonte inacessível", nota 76 por cobertura de 18%) | a conferência filtrava o SIG pela categoria "88", mas o formulário espera o código da natureza 33903988; a exportação vinha vazia | filtro corrigido; teste local: 89 de 89 empenhos achados; a próxima conferência confere a parte da Prefeitura um a um |
 | 28/12/2026 | Testar site reprovou: aba Supersalários do painel com 26 px de rolagem lateral no celular | mensagem técnica longa da fonte (endereço do TCE-MS sem espaço) na linha "Fonte" não quebrava | `.fonte-txt`/`.fonte-msg` com quebra de palavra longa no `cofre-aberto-ms.html`; smoke local sem rolagem |
