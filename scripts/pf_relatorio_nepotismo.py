@@ -112,7 +112,7 @@ def montar(dados, freq=None, total=0):
                       f'<td data-v="{ {"alto": 3, "médio": 2, "baixo": 1}.get(nv, 0)}" class="n-{_e(nv)}">{_e(nv)}{" ↑" if p.get("acimaDoAcaso") else ""}{" (base instável)" if p.get("baseInstavel") else ""}</td>'
                       f'<td data-v="{p.get("sinais") or 0}">{_n(p.get("sinais"))}</td><td data-v="{len(casos)}">{len(casos)}</td></tr>')
         for _, x in casos:
-            x["freq"] = freq_texto(x.get("sobrenome"), freq, total)
+            x["freq"] = x.get("freqAmostras") or freq_texto(x.get("sobrenome"), freq, total)
         blocos.append(f'<details open id="c{i}"><summary>{_e(nome)} — nível <span class="n-{_e(nv)}">{_e(nv)}</span> · {len(casos)} ligações · '
                       f'observado {_n(b.get("observado"))} / esperado {_n(b.get("esperado"))} · p {_n(b.get("p"))}</summary>'
                       + _tab(CAB_LIG, [_ligacao(x, lado) for lado, x in casos]) + "</details>")
@@ -121,7 +121,7 @@ def montar(dados, freq=None, total=0):
                   linhas, ' id=tpares')
     simples = dados.get("simplesCasos") or []
     for x in simples:
-        x["freq"] = freq_texto(x.get("sobrenome"), freq, total)
+        x["freq"] = x.get("freqAmostras") or freq_texto(x.get("sobrenome"), freq, total)
     homon = dados.get("homonimosCasos") or []
     lh = []
     for x in homon:
@@ -196,7 +196,7 @@ __TPARES__
 <h2>Método e limites</h2>
 <ul>
 <li><b>Quem entra:</b> comissionados (cargo em comissão/função de confiança) e agentes (eleitos, membros, dirigentes) de cada órgão, pelas folhas e listas oficiais da competência indicada no resumo.</li>
-<li><b>Regra de sobrenome:</b> __REGRA__. A frequência de cada sobrenome vem da folha da Prefeitura de Campo Grande (__AMOSTRA__ servidores), usada como amostra da população.</li>
+<li><b>Regra de sobrenome:</b> __REGRA__. A frequência do sobrenome é local ao órgão (correção de 30/12/2026): órgão municipal usa a folha completa da própria prefeitura; órgão estadual usa a folha completa do Governo de MS (ativos). No par, o sobrenome só é raro se for raro nas duas amostras. Sem amostra local, vale a folha da Prefeitura de Campo Grande (__AMOSTRA__ servidores).</li>
 <li><b>Sinal:</b> só existe com reciprocidade: comissionado de A com sobrenome de agente de B <i>e</i> comissionado de B com sobrenome de agente de A.</li>
 <li><b>Linha de base do acaso:</b> os sobrenomes são embaralhados entre as pessoas (permutação) muitas vezes; "esperado" é a média dessas rodadas e o p-valor é a fração de rodadas com resultado igual ou maior que o observado. Só fica "alto" o par com observado ≥ 3× o esperado e p abaixo do limite corrigido para múltiplos testes (Bonferroni: 0,05 ÷ número de pares testados, nunca acima de 0,01); sem isso, no máximo médio.</li>
 <li><b>Base instável:</b> a folha lida pelo Betha (Dourados) é lida 3 vezes; se as leituras não trazem a mesma lista, os pares com aquele órgão ficam "base instável — não verificado".</li>

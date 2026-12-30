@@ -72,14 +72,96 @@ def _data(s):
 
 # ------------------------------------------------------------------ chaves de sobrenome
 def chaves(nome):
-    """{('raro', S) | ('composto', S1, S2)} pela regra de 26/12/2026."""
+    """{('raro', S) | ('composto', S1, S2)} pela regra de 26/12/2026 (amostra de Campo Grande)."""
+    return {k for k in chaves_brutas(nome) if valida(k, None, None)}
+
+
+# 30/12/2026 (dono): a frequência do sobrenome é LOCAL ao órgão — municipal = folha completa da própria prefeitura;
+# estadual = folha completa do Governo de MS (ativos: efetivos + comissionados). No par, o sobrenome só é raro se for
+# raro nas DUAS amostras (e o composto precisa de um mesmo sobrenome não comum nas duas).
+AMOSTRAS = {}           # nome da amostra → ({sobrenome: nº de pessoas}, total)
+AMOSTRA_ROTULO = {"estado": "folha do Governo de MS", "cg": "folha da Prefeitura de Campo Grande"}
+_VALIDA = {}
+
+
+def chaves_brutas(nome):
     sob = regra._sobrenomes(nome)
     out = set()
-    if sob and regra._classe(sob[-1]) == "raro":
+    if sob:
         out.add(("raro", sob[-1]))
-    if len(sob) >= 2 and any(regra._classe(s) != "comum" for s in sob[-2:]):
+    if len(sob) >= 2:
         out.add(("composto",) + tuple(sob[-2:]))
     return out
+
+
+def amostra_de(org):
+    """Amostra de frequência do órgão: municipal = a da prefeitura da cidade; o resto = estadual."""
+    if org in ("camara_cg", "prefeitura_cg"):
+        return "cg" if "cg" in AMOSTRAS else None
+    if org.startswith(("pref_", "cam_")):
+        c = org.split("_", 1)[1]
+        return c if c in AMOSTRAS else None
+    return "estado" if "estado" in AMOSTRAS else None
+
+
+def classe_em(amostra, sobrenome):
+    if amostra is None:
+        return regra._classe(sobrenome)       # sem amostra local: a de Campo Grande (regra de 26/12/2026)
+    if sobrenome in regra.SOBRENOMES_COMUNS:
+        return "comum"
+    freq, total = AMOSTRAS[amostra]
+    if not total:
+        return "medio"
+    f = freq.get(sobrenome, 0) / total
+    return "comum" if f >= regra.LIMITE_COMUM else ("raro" if f <= regra.LIMITE_RARO else "medio")
+
+
+def valida(k, sa, sb):
+    """A chave vale no par só se a regra passa nas duas amostras."""
+    ch = (k, sa, sb)
+    if ch not in _VALIDA:
+        if k[0] == "raro":
+            r = classe_em(sa, k[1]) == "raro" and classe_em(sb, k[1]) == "raro"
+        else:
+            r = any(classe_em(sa, x) != "comum" and classe_em(sb, x) != "comum" for x in k[1:])
+        _VALIDA[ch] = r
+    return _VALIDA[ch]
+
+
+def freq_amostras(k, sa, sb):
+    partes = []
+    for am in dict.fromkeys((sa, sb)):
+        freq, total = AMOSTRAS.get(am) or regra._frequencias()
+        rot = AMOSTRA_ROTULO.get(am, f"folha da prefeitura ({am})" if am else "folha da Prefeitura de Campo Grande")
+        partes.append(rot + ": " + ", ".join(f"{x} {freq.get(x, 0)} de {total}" for x in k[1:]))
+    return "; ".join(partes)
+
+
+def montar_amostras(folha_estado=None, municipais=None):
+    """Monta AMOSTRAS a partir das folhas completas (só contagem de sobrenomes; nenhum nome é guardado)."""
+    AMOSTRAS.clear()
+    _VALIDA.clear()
+
+    def conta(nomes):
+        freq, total = Counter(), 0
+        for n in nomes:
+            if not n:
+                continue
+            total += 1
+            freq.update(set(regra._sobrenomes(n)))
+        return dict(freq), total
+    f, t = regra._frequencias()
+    if t:
+        AMOSTRAS["cg"] = (f, t)
+    if folha_estado:
+        AMOSTRAS["estado"] = conta(x.get("nome") for x in folha_estado
+                                   if not str(x.get("situacao") or "").upper().startswith(("INATIV", "PENSION")))
+    for org, dado in (municipais or {}).items():
+        if org.startswith("pref_") and dado:
+            c = org.split("_", 1)[1]
+            AMOSTRAS[c] = conta(x.get("NOME") for x in dado[0] if not str(x.get("DATADESLIGAMENTO") or "").strip())
+            AMOSTRA_ROTULO[c] = f"folha da {ROTULO.get(org, org)}"
+    return {AMOSTRA_ROTULO.get(k, k): v[1] for k, v in AMOSTRAS.items()}
 
 
 # ------------------------------------------------------------------ bases
@@ -479,22 +561,24 @@ def cruzar(com, ag, nomeacoes=None, janela_dias=365):
     nomes_agentes = defaultdict(set)
     for org, lst in ag.items():
         for p in lst:
-            for k in chaves(p["nome"]):
+            for k in chaves_brutas(p["nome"]):
                 idx[org][k].append(p)
             nomes_agentes[org].add(regra._nome_completo(p["nome"]))
     ligacoes = defaultdict(list)                          # (orgao do comissionado A, orgao do agente B) → [ligação]
     homonimos = Counter()
-    freq_org = {a: Counter(k for c in lst for k in set(chaves(c["nome"]))) for a, lst in com.items()}
+    freq_org = {a: Counter(k for c in lst for k in chaves_brutas(c["nome"])) for a, lst in com.items()}
     for a, lst in com.items():
         for c in lst:
             nc = regra._nome_completo(c["nome"])
-            kc = chaves(c["nome"])
+            kc = chaves_brutas(c["nome"])
+            sa = amostra_de(a)
             for b in idx:
                 if b == a or nc in nomes_agentes[b]:      # mesmo órgão (não é cruzado) ou a mesma pessoa
                     continue
+                sb = amostra_de(b)
                 for k in kc:
                     alvos = idx[b].get(k) or []
-                    if not alvos:
+                    if not alvos or not valida(k, sa, sb):
                         continue
                     if len({regra._nome_completo(p["nome"]) for p in alvos}) > 1:
                         homonimos[(a, b)] += 1            # o sobrenome bate com 2+ agentes de B: não dá para atribuir
@@ -509,6 +593,7 @@ def cruzar(com, ag, nomeacoes=None, janela_dias=365):
                                              "agente": alvos[0]["nome"], "cargoAgente": alvos[0].get("cargo"), "orgaoAgente": ROTULO[b],
                                              "dataAgente": da.isoformat() if hasattr(da, "isoformat") else da,
                                              "freqNoOrgao": f"{freq_org[a][k]} de {len(lst)} comissionados de {ROTULO[a]}",
+                                             "freqAmostras": freq_amostras(k, sa, sb),
                                              "cargoLigado": ("sim: gabinete/assessoria" if LIGADO.search(c.get("cargo") or "")
                                                              else "não pelo cargo/lotação informados"),
                                              "regra": k[0], "sobrenome": " ".join(k[1:]),
@@ -530,47 +615,46 @@ def cruzar(com, ag, nomeacoes=None, janela_dias=365):
 # ------------------------------------------------------------------ linha de base do acaso (pedido do dono, 28/12/2026)
 def _estat_par(a, b, kc, ka, nc_ag):
     """Nº de sobrenomes distintos que ligam A e B nos dois sentidos (comissionado de um × agente único do outro), a mesma
-    conta de `sinais` em par(): kc[org] = [(nome_completo, chaves)] dos comissionados; ka[org] = {chave: {agentes}}."""
+    conta de `sinais` em par(): kc[org] = {chave: {comissionados}}; ka[org] = {chave: {agentes}}; a chave só conta se
+    vale nas amostras dos dois órgãos (frequência local, 30/12/2026)."""
     sob = set()
     for x, y in ((a, b), (b, a)):
-        idx = ka.get(y) or {}
-        for nc, ks in kc.get(x) or []:
-            if nc in nc_ag.get(y, ()):
+        sx, sy = amostra_de(x), amostra_de(y)
+        cx, nag = kc.get(x) or {}, nc_ag.get(y, set())
+        for k, al in (ka.get(y) or {}).items():
+            if len(al) != 1 or k[1:] in sob:
                 continue
-            for k in ks:
-                al = idx.get(k)
-                if al and len(al) == 1:
-                    sob.add(k[1:])
+            cs = cx.get(k)
+            if cs and (cs - nag) and valida(k, sx, sy):
+                sob.add(k[1:])
     return len(sob)
 
 
 def linha_de_base(com, ag, pares_ab, rodadas=1000, semente=13):
     """Permutação aleatória dos sobrenomes: as chaves de sobrenome de todas as pessoas (comissionados e agentes de todos
-    os órgãos) são embaralhadas entre elas, o que mantém a frequência de cada sobrenome e o tamanho de cada órgão.
+    os órgãos) são embaralhadas entre elas, o que mantém a frequência de cada sobrenome e o tamanho de cada órgão; a
+    regra de raridade de cada par é aplicada depois, com as amostras locais dos dois órgãos.
     Para cada par: observado, esperado (média das rodadas), razão e p-valor unilateral (1 + nº de rodadas ≥ observado)/(1 + rodadas)."""
     import random
-    pessoas = []                                              # (papel, órgão, nome completo)
-    chaves_p = []
+    orgs = {o for ab in pares_ab for o in ab}
+    pessoas, chaves_p = [], []                                # (papel, órgão, nome completo)
     for papel, base in (("c", com), ("a", ag)):
         for org, lst in base.items():
             for x in lst:
                 pessoas.append((papel, org, regra._nome_completo(x["nome"])))
-                chaves_p.append(chaves(x["nome"]))
+                chaves_p.append(chaves_brutas(x["nome"]))
     nc_ag = defaultdict(set)
     for papel, org, nc in pessoas:
         if papel == "a":
             nc_ag[org].add(nc)
+    alvo = [i for i, (_p, org, _n) in enumerate(pessoas) if org in orgs]
 
     def montar(ch):
-        kc, ka = defaultdict(list), defaultdict(lambda: defaultdict(set))
-        for (papel, org, nc), ks in zip(pessoas, ch):
-            if not ks:
-                continue
-            if papel == "c":
-                kc[org].append((nc, ks))
-            else:
-                for k in ks:
-                    ka[org][k].add(nc)
+        kc, ka = defaultdict(lambda: defaultdict(set)), defaultdict(lambda: defaultdict(set))
+        for i in alvo:
+            papel, org, nc = pessoas[i]
+            for k in ch[i]:
+                (kc if papel == "c" else ka)[org][k].add(nc)
         return kc, ka
 
     kc, ka = montar(chaves_p)
@@ -702,6 +786,7 @@ def main(argv):
         sanesul = _j(Path(arq), None)
         print(f"lista da Sanesul {sanesul.get('competencia')}: {len(sanesul.get('membros') or [])} agentes, {len(sanesul.get('servidores') or [])} comissionados")
     com, ag, cob = bases(folha, tce, mpms, tjms, municipais, defensoria, sanesul)
+    cob["amostrasDeFrequencia"] = montar_amostras(folha, municipais)
     pares, simples, homonimos, ligacoes = cruzar(com, ag, nomeacoes_diarios())
     inv = {v: k for k, v in ROTULO.items()}
     chave_org = {(p["orgaoA"], p["orgaoB"]): (inv[p["orgaoA"]], inv[p["orgaoB"]]) for p in pares}

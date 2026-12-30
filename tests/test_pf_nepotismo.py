@@ -208,6 +208,21 @@ lig = N.cruzar({"est_DETRAN": [{"nome": "FULANO PALERMQZ", "cargo": "ASSESSOR ES
 x = next(iter(lig.values()))[0]
 ok("freqNoOrgao" in x and x["cargoLigado"].startswith("sim") and "dataAgente" in x, "ligação traz frequência no órgão, cargo ligado e data do agente")
 
+# 30/12/2026 (dono): frequência local — raro só se for raro nas duas amostras
+N.montar_amostras([{"nome": f"P{i} ESTADUALZ"} for i in range(5000)] + [{"nome": "Q LOPEZQ"}],
+                  {"pref_ponta_pora": ([{"NOME": f"P{i} LOPEZQ"} for i in range(50)] + [{"NOME": f"R{i} OUTROZ"} for i in range(950)], "11/2026")})
+ok(N.classe_em("estado", "LOPEZQ") == "raro" and N.classe_em("ponta_pora", "LOPEZQ") == "comum", "classe pela amostra local")
+r = N.cruzar({"est_AGEHAB": [{"nome": "Q LOPEZQ", "cargo": "x"}], "pref_ponta_pora": [{"nome": "W ESTRANHQ", "cargo": "y"}]},
+             {"pref_ponta_pora": [{"nome": "Z LOPEZQ", "cargo": "Prefeito"}], "est_AGEHAB": [{"nome": "K ESTRANHQ", "cargo": "Diretor"}]})
+ok(("est_AGEHAB", "pref_ponta_pora") not in r[3], "sobrenome comum na cidade não liga, mesmo raro no Estado")
+ok(("pref_ponta_pora", "est_AGEHAB") in r[3] and "folha do Governo de MS" in r[3][("pref_ponta_pora", "est_AGEHAB")][0]["freqAmostras"],
+   "sobrenome raro nas duas amostras liga e mostra as duas frequências")
+lb = N.linha_de_base({"est_AGEHAB": [{"nome": "Q LOPEZQ"}], "pref_ponta_pora": [{"nome": "W ESTRANHQ"}]},
+                     {"pref_ponta_pora": [{"nome": "Z LOPEZQ"}], "est_AGEHAB": [{"nome": "K ESTRANHQ"}]},
+                     [("est_AGEHAB", "pref_ponta_pora")], rodadas=20)
+ok(lb[("est_AGEHAB", "pref_ponta_pora")]["observado"] == 1, "linha de base usa a mesma regra local (1 sobrenome, não 2)")
+N.AMOSTRAS.clear(); N._VALIDA.clear()
+
 if erros:
     print("\n".join("❌ " + e for e in erros)); print(f"❌ nepotismo cruzado: {oks} OK · {len(erros)} erro(s)"); sys.exit(1)
 print(f"✅ nepotismo cruzado (piloto, só fila privada): {oks} checagens OK")
