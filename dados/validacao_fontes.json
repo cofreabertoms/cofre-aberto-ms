@@ -1,5 +1,5 @@
 {
- "geradoEm": "2026-12-30T16:15:13",
+ "geradoEm": "2026-12-30T19:54:41",
  "fontes": {
   "governo-ms": {
    "resultado": "confere",
@@ -986,7 +986,7 @@
   },
   "arrecadacao": {
    "resultado": "confere",
-   "em": "2026-12-30T01:45:42",
+   "em": "2026-12-30T19:54:41",
    "metodo": "Siconfi RREO Anexo 3 (2026/5º bim, 2025/6º bim): ICMS mês a mês",
    "fonteUrl": "https://siconfi.tesouro.gov.br/",
    "conferidos": 22,
@@ -1162,8 +1162,8 @@
    "registrosAbrangidos": 22,
    "registrosConferidosUmAUm": 22,
    "registrosPorTotais": 0,
-   "coletaRunId": "52680303765",
-   "duracaoSeg": 1
+   "coletaRunId": "52863724936",
+   "duracaoSeg": 2
   },
   "supersalarios": {
    "resultado": "confere",
@@ -3723,7 +3723,7 @@
   },
   "votacoes": {
    "resultado": "confere",
-   "em": "2026-12-30T01:45:42",
+   "em": "2026-12-30T19:54:41",
    "metodo": "API da Câmara (/votacoes/{id}/votos): todas as votações nominais do ano; item = voto de um deputado de MS (100 = igual ao site, 0 = diferente)",
    "fonteUrl": "https://dadosabertos.camara.leg.br/",
    "conferidos": 1392,
@@ -4639,12 +4639,12 @@
    "registrosAbrangidos": 174,
    "registrosConferidosUmAUm": 174,
    "registrosPorTotais": 0,
-   "coletaRunId": "52680303765",
-   "duracaoSeg": 38
+   "coletaRunId": "52863724936",
+   "duracaoSeg": 46
   },
   "producao": {
    "resultado": "confere",
-   "em": "2026-12-30T01:45:42",
+   "em": "2026-12-30T19:54:41",
    "metodo": "Câmara (/proposicoes, filtro de tipo na API) e Senado (/processo do autor): nº de projetos de cada parlamentar de MS desde 01/02/2023",
    "fonteUrl": "https://dadosabertos.camara.leg.br/",
    "conferidos": 11,
@@ -4791,8 +4791,8 @@
    },
    "naoAchadosNaFonte": 0,
    "casadosHoje": 1183,
-   "coletaRunId": "52680303765",
-   "duracaoSeg": 15
+   "coletaRunId": "52863724936",
+   "duracaoSeg": 13
   },
   "judiciario": {
    "resultado": "confere",
@@ -9492,7 +9492,7 @@
   },
   "eleicoes": {
    "resultado": "confere",
-   "em": "2026-12-30T01:45:42",
+   "em": "2026-12-30T19:54:41",
    "metodo": "DivulgaCand do TSE: cada eleito de MS em 2026 — nome completo, partido, cargo, situação e total de bens (100 = igual, 0 = diferente)",
    "fonteUrl": "https://divulgacandcontas.tse.jus.br/",
    "conferidos": 175,
@@ -10314,8 +10314,8 @@
     }
    },
    "independencia": "DivulgaCand do TSE: outro serviço do mesmo órgão (a coleta usa os arquivos de dados abertos do TSE) — confirma os dados da candidatura, não é fonte independente do TSE",
-   "coletaRunId": "52680303765",
-   "duracaoSeg": 11
+   "coletaRunId": "52863724936",
+   "duracaoSeg": 12
   },
   "emendas": {
    "resultado": "confere",
@@ -12520,7 +12520,7 @@
   },
   "camada-basica": {
    "resultado": "confere",
-   "em": "2026-12-30T01:45:42",
+   "em": "2026-12-30T19:54:41",
    "metodo": "SICONFI MSC orçamentária dez/2025 relida: total liquidado da prefeitura e da câmara de cada município",
    "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria",
    "conferidos": 157,
@@ -13417,8 +13417,8 @@
     "Água Clara · prefeitura 2025"
    ],
    "registrosAbrangidos": 157,
-   "coletaRunId": "52680303765",
-   "duracaoSeg": 13
+   "coletaRunId": "52863724936",
+   "duracaoSeg": 16
   },
   "prefeituras-ms": {
    "resultado": "confere",
@@ -14024,7 +14024,7 @@
   },
   "stf": {
    "resultado": "confere",
-   "em": "2026-12-30T01:45:42",
+   "em": "2026-12-30T19:54:41",
    "metodo": "DadosJusBr (contracheques do STF, 2026-08, ministro a ministro: base, outras verbas, descontos e líquido) e SICONFI RGF-Anexo 01 (despesa com pessoal do último quadrimestre)",
    "fonteUrl": "https://dadosjusbr.org/",
    "conferidos": 42,
@@ -14339,8 +14339,8 @@
    ],
    "registrosAbrangidos": 42,
    "independencia": "reconsulta nas mesmas fontes da coleta (DadosJusBr e SICONFI) — confirma a leitura, não é fonte independente",
-   "coletaRunId": "52680303765",
-   "duracaoSeg": 3
+   "coletaRunId": "52863724936",
+   "duracaoSeg": 4
   },
   "prefeitura": {
    "resultado": "confere",

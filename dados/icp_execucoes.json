@@ -488,13 +488,13 @@
   "camara": "sem_publicacao_nova",
   "auditoria": "sem_avisos",
   "supersalarios": "com_erros",
-  "eleicoes": "com_erros",
-  "presidencia": "com_erros",
-  "stf": "com_erros",
-  "votacoes": "com_erros",
-  "producao": "com_erros",
-  "arrecadacao": "com_erros",
-  "camada-basica": "com_erros",
+  "eleicoes": "sem_avisos",
+  "presidencia": "sem_avisos",
+  "stf": "sem_publicacao_nova",
+  "votacoes": "sem_avisos",
+  "producao": "sem_avisos",
+  "arrecadacao": "sem_avisos",
+  "camada-basica": "sem_avisos",
   "deputados-estaduais": "sem_avisos",
   "senadores": "sem_avisos",
   "prefeitura": "sem_avisos",
@@ -979,6 +979,13 @@
  },
  "basesDeOutraExecucao": {
   "deputados": "52798934458",
-  "camara": "52755839832"
+  "camara": "52755839832",
+  "eleicoes": "52863724936",
+  "presidencia": "52863724936",
+  "stf": "52863724936",
+  "votacoes": "52863724936",
+  "producao": "52863724936",
+  "arrecadacao": "52863724936",
+  "camada-basica": "52863724936"
  }
 }

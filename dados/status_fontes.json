@@ -1,5 +1,5 @@
 {
- "geradoEm": "2026-12-30T16:06:37",
+ "geradoEm": "2026-12-30T19:49:34",
  "fontes": {
   "camara": {
    "fonte": "Portal da Transparência da Câmara Municipal de Campo Grande (SCPI Fiorilli)",
@@ -76,7 +76,7 @@
   "auditoria": {
    "fonte": "Cruzamento das bases do site com a Receita Federal (BrasilAPI / Minha Receita), o TSE e a folha do Estado",
    "url": "https://brasilapi.com.br/docs#tag/CNPJ",
-   "coleta": "2026-12-30T16:06:32",
+   "coleta": "2026-12-30T19:49:31",
    "dadoMaisRecente": "8497 empresas checadas na Receita",
    "nivel": "ok",
    "mensagem": null
@@ -84,7 +84,7 @@
   "presidencia": {
    "fonte": "Portal da Transparência do Governo Federal (CGU) — cartão de pagamento, viagens, orçamento e servidores",
    "url": "https://portaldatransparencia.gov.br/download-de-dados",
-   "coleta": "2026-12-27T12:04:57",
+   "coleta": "2026-12-30T19:40:16",
    "dadoMaisRecente": "cartão até 12/2026",
    "nivel": "ok",
    "mensagem": null
@@ -92,7 +92,7 @@
   "stf": {
    "fonte": "DadosJusBr (contracheques publicados pelo STF) e Tesouro Nacional — SICONFI (Relatório de Gestão Fiscal)",
    "url": "https://dadosjusbr.org/",
-   "coleta": "2026-12-30T00:43:35",
+   "coleta": "2026-12-30T19:40:27",
    "dadoMaisRecente": "contracheques até 08/2026",
    "nivel": "ok",
    "mensagem": null
@@ -108,7 +108,7 @@
   "arrecadacao": {
    "fonte": "Tesouro Nacional — Siconfi, RREO Anexo 3 (arrecadação do Governo de MS e da Prefeitura de CG)",
    "url": "https://siconfi.tesouro.gov.br/",
-   "coleta": "2026-12-30T00:49:38",
+   "coleta": "2026-12-30T19:46:45",
    "dadoMaisRecente": "mês 10/2026",
    "nivel": "ok",
    "mensagem": "O Estado e a Prefeitura publicam esse relatório a cada dois meses, até 30 dias após o fim do bimestre."
@@ -124,7 +124,7 @@
   "publicidade": {
    "fonte": "Portal da Transparência do Estado de MS e SIG-Transparência da Prefeitura de CG",
    "url": "https://www.transparencia.ms.gov.br/",
-   "coleta": "2026-12-30T09:20:46",
+   "coleta": "2026-12-30T19:49:27",
    "dadoMaisRecente": "pagamento da Prefeitura de 29/12/2026",
    "nivel": "ok",
    "mensagem": null
@@ -132,7 +132,7 @@
   "entidades": {
    "fonte": "Portal da Transparência do Estado de MS, SIG-Transparência da Prefeitura de CG, emendas (CGU) e cadastro de CNPJ da Receita",
    "url": "https://www.transparencia.ms.gov.br/",
-   "coleta": "2026-12-30T09:20:46",
+   "coleta": "2026-12-30T19:49:28",
    "dadoMaisRecente": "989 entidades",
    "nivel": "ok",
    "mensagem": null
@@ -164,7 +164,7 @@
   "producao": {
    "fonte": "Câmara dos Deputados e Senado Federal — dados abertos das proposições (autoria e situação)",
    "url": "https://dadosabertos.camara.leg.br/",
-   "coleta": "2026-12-30T00:49:34",
+   "coleta": "2026-12-30T19:46:40",
    "dadoMaisRecente": "574 projetos de 11 parlamentares",
    "nivel": "ok",
    "mensagem": null
@@ -212,7 +212,7 @@
   "votacoes": {
    "fonte": "Câmara dos Deputados e Senado Federal — dados abertos das votações nominais do plenário",
    "url": "https://dadosabertos.camara.leg.br/",
-   "coleta": "2026-12-30T00:46:05",
+   "coleta": "2026-12-30T19:43:07",
    "dadoMaisRecente": "votação de 21/12/2026",
    "nivel": "ok",
    "mensagem": null
@@ -236,7 +236,7 @@
   "camada-basica": {
    "fonte": "TSE, Tesouro Nacional (SICONFI) e PNCP",
    "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt",
-   "coleta": "2026-12-30T00:43:29",
+   "coleta": "2026-12-30T19:40:10",
    "dadoMaisRecente": "SICONFI até 11/2026",
    "nivel": "ok",
    "mensagem": null
@@ -260,7 +260,7 @@
   "conexoes": {
    "fonte": "Cruzamento das notas fiscais de todas as fontes acima",
    "url": null,
-   "coleta": "2026-12-30T16:06:26",
+   "coleta": "2026-12-30T19:48:58",
    "dadoMaisRecente": "gerado a cada coleta",
    "nivel": "ok",
    "mensagem": null
@@ -268,7 +268,7 @@
   "evolucao": {
    "fonte": "Notas fiscais das fontes acima + histórico do ano anterior",
    "url": null,
-   "coleta": "2026-12-30T16:06:26",
+   "coleta": "2026-12-30T19:48:58",
    "dadoMaisRecente": "gerado a cada coleta",
    "nivel": "ok",
    "mensagem": null
