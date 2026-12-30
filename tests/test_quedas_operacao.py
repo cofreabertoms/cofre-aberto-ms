@@ -41,6 +41,8 @@ real = Q.passos_em_queda()
 ok(isinstance(real, set), "leitura do docs/OPERACAO.md real")
 src = (ROOT / "scripts/coleta_por_base.py").read_text(encoding="utf-8")
 ok("pendentesComQuedaRegistrada" in src and "QUEDAS = quedas_operacao.passos_em_queda()" in src, "coleta_por_base não usa as quedas")
+tv = (ROOT / "tests/test_variacoes.py").read_text(encoding="utf-8")
+ok("monitor_em_aviso(" in tv and 'c == "falha_coleta" and fid in EM_QUEDA' in tv, "Testar site não trata a queda registrada")
 # reserva: passo em queda sai dos pendentes
 C.QUEDAS = {"Coletar X"}
 cfg = {"job1|Coletar X": {"job": "job1", "passo": "Coletar X", "base": "b"}, "job1|Coletar W": {"job": "job1", "passo": "Coletar W", "base": "w"}}

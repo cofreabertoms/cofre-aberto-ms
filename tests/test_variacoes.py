@@ -50,12 +50,22 @@ except Exception:
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _bases import divergencia_registrada  # noqa: E402
+sys.path.insert(0, str(ROOT / "scripts"))
+import quedas_operacao  # noqa: E402
+from datas_cg import hoje as _hoje_cg  # noqa: E402
+
+EM_QUEDA = quedas_operacao.monitor_em_aviso(_hoje_cg())
 
 
 for fid, f in (mon.get("fontes") or {}).items():
     c = f.get("classe")
     if c == "divergencia" and divergencia_registrada(fid, f, hist_icp):
         avisos.append(f"{f['nome']}: {f['classeRotulo']} registrada — {f['motivo']} (no site e no ICP; não é erro de código)")
+    elif c == "falha_coleta" and fid in EM_QUEDA:
+        # 28/12/2026 (dono): queda registrada em docs/OPERACAO.md vira aviso por até 7 dias do registro; depois, falha
+        de_, ate_ = EM_QUEDA[fid]
+        avisos.append(f"{f['nome']}: {f['classeRotulo']} — {f['motivo']} (queda da fonte registrada em docs/OPERACAO.md em "
+                      f"{de_:%d/%m/%Y}; aviso até {ate_:%d/%m/%Y}, depois volta a ser falha)")
     elif c in ("falha_coleta", "divergencia"):
         erros.append(f"{f['nome']}: {f['classeRotulo']} — {f['motivo']}" + (" — SEM REGISTRO no histórico do ICP" if c == "divergencia" else ""))
     elif c in ("aguardando_fonte", "revisao_manual"):
