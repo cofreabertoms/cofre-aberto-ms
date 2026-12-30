@@ -412,9 +412,11 @@ def cpf6_eleitos(ag):
     except Exception:  # noqa: BLE001
         return 0
     por_nome = defaultdict(set)
-    for k, d in ((_j(DADOS / "tse_campanhas.json", {}) or {}).get("candidatosMS") or {}).items():
-        if cand.get(k) and d.get("nomeCompleto"):
-            por_nome[regra._nome_completo(d["nomeCompleto"])].add(psc.cpf6(cand[k]))
+    parl = (_j(DADOS / "tse_campanhas.json", {}) or {}).get("parlamentares")
+    for k, d in (parl.items() if isinstance(parl, dict) else []):
+        if isinstance(d, dict) and cand.get(k) and d.get("nomeCompleto"):
+            c6 = cand[k] if isinstance(cand[k], str) else (cand[k] or {}).get("cpf6")
+            por_nome[regra._nome_completo(d["nomeCompleto"])].add(psc.cpf6(c6))
     n = 0
     for lst in ag.values():
         for p in lst:
@@ -917,7 +919,11 @@ def main(argv):
     if anterior:
         casos = juntar_rodada(anterior, casos, ROTULO[so])
         r = casos["resumo"]
-    cpf6_eleitos.ultimo = cpf6_eleitos(ag)
+    try:
+        cpf6_eleitos.ultimo = cpf6_eleitos(ag)
+    except Exception as e:  # noqa: BLE001
+        print(f"⚠️ dígitos dos eleitos indisponíveis ({type(e).__name__}): casamento dos eleitos sem CPF parcial")
+        cpf6_eleitos.ultimo = 0
     m2, n2 = metodo2(com, ag, casos["pares"])
     print("método 2 (só contagens):", json.dumps({k: v for k, v in n2.items() if k != "coberturaPagamentos"}, ensure_ascii=False))
     if m2 is not None:
