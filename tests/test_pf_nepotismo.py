@@ -147,7 +147,7 @@ ok("SANESUL_JSON" in (ROOT / ".github/workflows/pente-fino-nepotismo.yml").read_
 import betha_transparencia as _B  # noqa: E402
 class _FakeBetha:
     def __init__(self, h): pass
-    def registros_filtro(self, c, f, lote=500):
+    def registros_filtro(self, c, f, lote=500, **kw):
         return ([{"nomeServidor": "A ZYXQ", "situacao": "Trabalhando", "vinculoEmpregaticio": "COMISSIONADO ASSESSORIA PARLAM", "dataAdmissao": "2025-02-01"},
                  {"nomeServidor": "B ZYXQ", "situacao": "Licença", "vinculoEmpregaticio": "SERVIDOR COMISSIONADO - ADMINISTRATIVO", "dataAdmissao": "2024-01-01"},
                  {"nomeServidor": "C ZYXQ", "situacao": "Demitido", "vinculoEmpregaticio": "COMISSIONADO ASSESSORIA PARLAM", "dataRescisao": "2025-06-01"},
@@ -185,7 +185,7 @@ ok(cob9["estado_orgaos_separados"].get("Detran-MS") == 5, "cobertura registra os
 ok(not N.BASE_INSTAVEL and N.BETHA_LEITURAS["cam_dourados"]["estavel"], "3 leituras iguais = base estável")
 class _Oscila:
     n = 0
-    def registros_filtro(self, c, f, lote=500):
+    def registros_filtro(self, c, f, lote=500, **kw):
         _Oscila.n += 1
         regs = [{"nomeServidor": f"P{i} ZYXQ"} for i in range(10 - _Oscila.n)]
         return regs, 10

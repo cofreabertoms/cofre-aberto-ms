@@ -229,16 +229,30 @@ def leitura_estavel(b, consulta, filtro, vezes=3, pausa=None):
     import time
     pausa = float(os.environ.get("BETHA_PAUSA", "10")) if pausa is None else pausa
     conjuntos, primeira, leituras = [], None, []
+    ordem = None
     for i in range(vezes):
         if i:
             time.sleep(pausa)
-        regs, total = b.registros_filtro(consulta, filtro, lote=500)
+        regs = None
+        # 30/12/2026: sem ordem fixa, a paginação da API repete e pula registros (total certo, lista diferente);
+        # tenta ordem fixa por nome com páginas grandes e só cai para a leitura antiga se a API recusar
+        for o in ([ordem] if ordem else [("nomeServidor", "ASC", 2000), ("nomeServidor.keyword", "ASC", 2000), ("null", "null", 2000), ("null", "null", 500)]):
+            try:
+                regs, total = b.registros_filtro(consulta, filtro, lote=o[2], sort_by=o[0], sort_dir=o[1])
+                ordem = o
+                break
+            except Exception:  # noqa: BLE001
+                continue
+        if regs is None:
+            raise RuntimeError("consulta Betha recusada em todas as ordens")
         ch = {_chave_betha(r) for r in regs}
-        leituras.append({"totalHits": total, "lidos": len(regs), "distintos": len(ch)})
+        leituras.append({"totalHits": total, "lidos": len(regs), "distintos": len(ch),
+                         "diferentesDa1a": len(ch ^ conjuntos[0]) if conjuntos else 0})
         conjuntos.append(ch)
         primeira = primeira if primeira is not None else regs
-    estavel = all(c == conjuntos[0] for c in conjuntos) and all(x["lidos"] == x["totalHits"] == x["distintos"] for x in leituras)
-    return primeira, {"leituras": leituras, "estavel": estavel}
+    # registros repetidos (mesma pessoa em mais de uma folha do mês) não invalidam: vale o conjunto de pessoas
+    estavel = all(c == conjuntos[0] for c in conjuntos) and all(x["lidos"] == x["totalHits"] for x in leituras)
+    return primeira, {"leituras": leituras, "estavel": estavel, "ordem": f"{ordem[0]} {ordem[1]}, páginas de {ordem[2]}"}
 
 
 def folhas_betha_dourados(fim=date(2026, 11, 30)):
@@ -795,7 +809,8 @@ def main(argv):
     marcar_instaveis(pares, inv)
     for org, info in BETHA_LEITURAS.items():
         cob[f"{org}_leituras"] = ("estável nas 3 leituras" if info["estavel"] else "base instável — não verificado") + \
-            ": " + "; ".join(f"{x['lidos']} lidos de {x['totalHits']}" for x in info["leituras"])
+            f" ({info.get('ordem')}): " + "; ".join(f"{x['lidos']} lidos de {x['totalHits']}, {x['distintos']} pessoas distintas, "
+                                                 f"{x['diferentesDa1a']} diferentes da 1ª leitura" for x in info["leituras"])
     r = resumo(com, ag, pares, simples, homonimos, cob)
     SAIDA.mkdir(parents=True, exist_ok=True)
     recip = {(inv[p["orgaoA"]], inv[p["orgaoB"]]) for p in pares} | {(inv[p["orgaoB"]], inv[p["orgaoA"]]) for p in pares}
