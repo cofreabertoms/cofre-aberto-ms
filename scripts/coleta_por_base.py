@@ -27,13 +27,14 @@ CONFIG = RAIZ / "config" / "coleta_bases.json"
 SAIDA = RAIZ / "dados" / "coleta_por_base.json"
 CG = dt.timezone(dt.timedelta(hours=-4))  # Campo Grande, sem horário de verão
 
-COM_AVISO = {"fonte lenta", "falhou", "interrompido", "não concluído", "não entregue"}
+COM_AVISO = {"fonte lenta", "falhou", "interrompido", "não concluído", "não entregue", "sem registro"}
 MOTIVO = {
     "fonte lenta": "a fonte não respondeu a tempo",
     "falhou": "a fonte respondeu com erro",
     "interrompido": "a coleta não terminou",
     "não concluído": "a coleta não terminou",
     "não entregue": "a conferência de segurança da coleta não passou",
+    "sem registro": "o passo da coleta não chegou a rodar",
 }
 
 
@@ -80,8 +81,12 @@ def montar(config, needs, passos, entrega, anterior, agora, execucao=""):
             sit = "não entregue"
         elif linha:
             sit = linha.get("situacao") or "falhou"
+        elif res == "success" and info.get("agenda"):
+            sit = "não programado"  # passo com agenda própria (config "agenda": semanal/mensal) que não rodou hoje
         elif res == "success":
-            sit = "não programado"  # passo com agenda própria (semanal/mensal) que não rodou hoje
+            # 30/12/2026: passo diário sem linha com o job verde = o passo nem rodou (ex.: erro de sintaxe no bash da
+            # Presidência, 27–30/12/2026). Antes contava como "não programado" e a reserva não o refazia.
+            sit = "sem registro"
         else:
             sit = "não concluído"
         reg["coleta"] = hoje

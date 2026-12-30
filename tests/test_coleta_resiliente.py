@@ -130,7 +130,7 @@ if i_cpb >= 0:
 # lógica de coleta_por_base
 import datetime as _dt
 cfg = {"jx|A": {"base": "base A", "paginas": ["/a/"]}, "jx|B": {"base": "base B", "paginas": ["/b/"]},
-       "jx|S": {"base": "semanal", "paginas": []}, "jy|C": {"base": "base C", "paginas": ["/c/"]},
+       "jx|S": {"base": "semanal", "paginas": [], "agenda": "semanal"}, "jx|P": {"base": "diária sem linha", "paginas": []}, "jy|C": {"base": "base C", "paginas": ["/c/"]},
        "jz|D": {"base": "base D", "paginas": ["/d/"]}}
 ant = {"bases": {"jx|B": {"ultima_ok": "2026-12-26", "situacao": "ok", "coleta": "2026-12-26", "aviso": False},
                  "jy|C": {"ultima_ok": "2026-12-26", "situacao": "ok", "coleta": "2026-12-26", "aviso": False},
@@ -146,8 +146,11 @@ ok(b["jx|B"]["ultima_ok"] == "2026-12-26" and b["jx|B"]["aviso"] and b["jx|B"]["
    "base com fonte lenta não manteve a data anterior com aviso")
 ok(b["jx|S"]["situacao"] == "não programado" and not b["jx|S"]["aviso"] and b["jx|S"]["ultima_ok"] == "2026-12-21", "passo semanal virou aviso")
 ok(b["jy|C"]["situacao"] == "não concluído" and b["jy|C"]["aviso"], "job que falhou antes do passo não marcou aviso")
+# 30/12/2026: passo diário que não deixou linha com o job verde (Presidência, 27–30/12) não é "não programado"
+ok(b["jx|P"]["situacao"] == "sem registro" and b["jx|P"]["aviso"] and b["jx|P"]["motivo"] == "o passo da coleta não chegou a rodar",
+   "passo diário sem registro ficou escondido como não programado")
 ok(b["jz|D"]["situacao"] is None and not b["jz|D"]["aviso"], "job que não rodou mudou a base")
-ok(r["jobs"]["jx"]["refazer"] and r["jobs"]["jx"]["pendentes"] == ["B"] and r["jobs"]["jy"]["refazer"] and "jz" not in r["jobs"],
+ok(r["jobs"]["jx"]["refazer"] and r["jobs"]["jx"]["pendentes"] == ["B", "P"] and r["jobs"]["jy"]["refazer"] and "jz" not in r["jobs"],
    f"jobs a refazer errados: {r['jobs']}")
 r2 = cpb.montar(cfg, {"jx": {"result": "success"}}, {"jx": {"A": {"situacao": "ok"}}}, {"jx": "failure"}, ant, agora)
 ok(r2["bases"]["jx|A"]["situacao"] == "não entregue" and r2["bases"]["jx|A"]["ultima_ok"] is None and r2["bases"]["jx|A"]["aviso"] is True,
@@ -165,6 +168,19 @@ with tempfile.TemporaryDirectory() as tmp:
     pas, ent = cpb.ler_situacao(d)
     ok(pas["jx"]["A"]["situacao"] == "ok" and ent == {"jx": "success"}, "leitura da situação dos passos errada")
     ok(cpb.ler_situacao(Path(tmp) / "nada") == ({}, {}), "situação ausente quebrou")
+# toda fonte do registro tem a sua chamada ao passo_fonte.py (sem ela, a fonte não deixa linha e a reserva não a vê)
+import re as _re
+_chamadas = set()
+for _wf in ("atualizar.yml", "deputados-federais.yml"):
+    _t = (ROOT / ".github" / "workflows" / _wf).read_text(encoding="utf-8")
+    _chamadas |= {a or b_ for a, b_ in _re.findall(r'passo_fonte\.py\s+"([^"]+)"|passo_fonte\.py\s+\'([^\']+)\'', _t)}
+_reg = json.loads((ROOT / "config" / "coleta_bases.json").read_text(encoding="utf-8"))["bases"]
+_sem = [k for k in _reg if k.split("|", 1)[1] not in _chamadas]
+ok(not _sem, f"fonte do registro sem chamada ao passo_fonte.py: {_sem}")
+# disparo manual de só alguns jobs (30/12/2026): entrada "so" validada contra os jobs do registro
+_at = (ROOT / ".github" / "workflows" / "atualizar.yml").read_text(encoding="utf-8")
+ok("so:" in _at.split("jobs:")[0] and "steps.manual.outputs.so" in _at and "job desconhecido em so" in _at, "disparo manual sem a entrada so")
+ok('inputs[so]=$SO' in (ROOT / "scripts" / "push_seguro.sh").read_text(encoding="utf-8"), "push_seguro sem --so")
 # aviso no site
 js = (ROOT / "coleta-aviso.js").read_text(encoding="utf-8")
 ok("/dados/coleta_por_base.json" in js and "ultima_ok" in js and "textContent" in js, "coleta-aviso.js não lê a data por base")
