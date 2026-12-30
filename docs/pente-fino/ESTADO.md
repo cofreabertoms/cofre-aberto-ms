@@ -123,3 +123,4 @@ As regras 4 e 5 já estão no método (`regrasPublicacao`, `fraseObrigatoria`, `
 - Pedido do dono (30/12/2026): HTML único e autossuficiente, **só na fila privada**, em `relatorios/nomeacoes-cruzadas/AAAA-MM-DD.html`, refeito a cada cruzamento (`pente-fino-nepotismo.yml`).
 - Gerador público só com código: `scripts/pf_relatorio_nepotismo.py` (lê `pente_fino_tmp/nepotismo/nepotismo_cruzado.json`; recusa gravar com CPF ou matrícula). Teste com dados fictícios: `tests/test_pf_relatorio_nepotismo.py` (Testar site).
 - Área restrita com login (Cloudflare Access): só proposta separada, se o dono pedir; não mexer em Cloudflare/DNS sem ordem dele.
+- 30/12/2026 (pedido do dono): autarquias/fundações do Estado separadas do "Governo de MS" no cruzamento (Detran, Agesul, PGE, Agraer, UEMS + as com 50+ comissionados); agentes = topo pelo símbolo (CCA-DP, CCA-SEC, CCA-00 a 07). Registro na seção 3.0.

@@ -37,6 +37,20 @@ ROTULO = {"camara_cg": "Câmara Municipal de Campo Grande", "prefeitura_cg": "Pr
           "pref_ponta_pora": "Prefeitura de Ponta Porã", "cam_ponta_pora": "Câmara de Ponta Porã",
           "pref_dourados": "Prefeitura de Dourados", "cam_dourados": "Câmara de Dourados"}
 CPF = re.compile(r"\d{3}\.?\d{3}\.?\d{3}-?\d{2}")
+# 30/12/2026 (dono): autarquias/fundações da folha do Governo de MS viram órgãos próprios no cruzamento — os pedidos
+# (Detran, Agesul, PGE, Agraer, UEMS) sempre; as demais desta lista só com 50+ comissionados. Sigla = campo "orgao" da folha.
+ESTADO_PEDIDOS = {"DETRAN", "AGESUL", "PGE", "AGRAER", "UEMS"}
+ESTADO_INDIRETA = {"DETRAN": "Detran-MS", "AGESUL": "Agesul", "PGE": "Procuradoria-Geral do Estado (PGE)", "AGRAER": "Agraer",
+                   "UEMS": "UEMS", "IMASUL": "Imasul", "AGEMS": "Agems", "AGEPREV": "Ageprev", "FCMS": "Fundação de Cultura (FCMS)",
+                   "AGEHAB": "Agehab", "FUNTRAB": "Funtrab", "FUNDESPORTE": "Fundesporte", "IAGRO": "Iagro", "FERTEL": "Fertel",
+                   "FUNDTUR": "Fundtur", "AEM-MS": "AEM-MS", "FUNDECT": "Fundect", "FUNSAU": "Funsau", "ESCOLAGOV": "Escola de Governo",
+                   "JUCEMS": "Jucems", "AGEPEN": "Agepen", "AGIOSUL": "Agiosul", "FADEB/MS": "Fadeb-MS"}
+ESTADO_MIN_COMISS = 50
+ROTULO.update({"est_" + k: v for k, v in ESTADO_INDIRETA.items()})
+# presidente/diretor-presidente e diretores: a folha só traz o símbolo do cargo, não o nome da função; o topo é
+# CCA-DP (diretor-presidente), CCA-SEC (titular, ex.: reitor) e os níveis de administração superior e direção geral
+# superior (CCA-00 a CCA-07)
+TOPO_ESTADO = re.compile(r"CCA\s*-\s*(DP|SEC|0[0-7])\b")
 
 
 def _j(p, padrao=None):
@@ -276,18 +290,36 @@ def bases(folha_estado=None, tce=None, mpms=None, tjms=None, municipais=None, de
         for d in (_j(DADOS / "deputados_estaduais_ms.json", {}) or {}).get("vereadores") or []:
             ag["alems"].append({"nome": d.get("nome"), "cargo": "Deputado(a) estadual"})
         cob["alems_agentes"] = "nome parlamentar (sem nome completo do TSE): casamento mais fraco"
+    separados = set()
+    if folha_estado is not None:
+        n_org = Counter()
+        for x in folha_estado:
+            texto_v = " ".join(str(x.get(k) or "") for k in ("vinculo", "tipoVinculo", "regime", "situacao", "cargo"))
+            if not FORA_VINCULO.search(texto_v) and comissionado_estado(x):
+                n_org[(x.get("orgao") or "").strip()] += 1
+        separados = {o for o in ESTADO_INDIRETA if o in ESTADO_PEDIDOS or n_org[o] >= ESTADO_MIN_COMISS}
+        cob["estado_orgaos_separados"] = {ESTADO_INDIRETA[o]: n_org[o] for o in sorted(separados)}
     for p in ((_j(DADOS / "governo_ms.json", {}) or {}).get("primeiroEscalao") or {}).get("pessoas") or []:
         if p.get("ativo") is not False and "EX-" not in (p.get("cargo") or "").upper():
-            ag["governo_ms"].append({"nome": p.get("nome"), "cargo": p.get("cargo"), "desde": _data(p.get("admissao"))})
+            o = (p.get("orgao") or "").strip()
+            ag["est_" + o if o in separados else "governo_ms"].append({"nome": p.get("nome"), "cargo": p.get("cargo"),
+                                                                     "desde": _data(p.get("admissao"))})
     if folha_estado is not None:
         for x in folha_estado:
             texto_v = " ".join(str(x.get(k) or "") for k in ("vinculo", "tipoVinculo", "regime", "situacao", "cargo"))
+            o = (x.get("orgao") or "").strip()
+            chave = "est_" + o if o in separados else "governo_ms"
             if FORA_VINCULO.search(texto_v):
-                fora["governo_ms"] += 1
+                fora[chave] += 1
                 continue
+            if chave != "governo_ms" and TOPO_ESTADO.search(x.get("cargo") or "") \
+                    and not (x.get("situacao") or "").upper().startswith(("INATIV", "PENSION")):
+                if not any(regra._nome_completo(a["nome"]) == regra._nome_completo(x.get("nome")) for a in ag[chave]):
+                    ag[chave].append({"nome": x.get("nome"), "cargo": f"{x.get('cargo') or ''} — {o}".strip(" —"),
+                                      "desde": _data(x.get("admissao") or x.get("dataAdmissao"))})
             if comissionado_estado(x):
-                com["governo_ms"].append({"nome": x.get("nome"), "cargo": f"{x.get('cargo') or ''} — {x.get('orgao') or ''}".strip(" —"),
-                                          "desde": _data(x.get("admissao") or x.get("dataAdmissao")), "fonte": "folha do Governo de MS"})
+                com[chave].append({"nome": x.get("nome"), "cargo": f"{x.get('cargo') or ''} — {o}".strip(" —"),
+                                   "desde": _data(x.get("admissao") or x.get("dataAdmissao")), "fonte": "folha do Governo de MS"})
     else:
         cob["governo_ms_comissionados"] = "não verificado: a folha do Estado só é lida no Actions (rodada sem ela)"
     if tce and any(tce[0].values()):

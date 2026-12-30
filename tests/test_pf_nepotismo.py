@@ -169,6 +169,17 @@ src = (ROOT / "scripts/pf_nepotismo.py").read_text(encoding="utf-8")
 ok("print(" in src and all("nome" not in ln or "campos" in ln or "resumo" in ln for ln in src.splitlines() if "print(" in ln),
    "o script imprime nome no log público")
 
+# 30/12/2026 (dono): autarquias/fundações viram órgãos próprios; agentes = topo pelo símbolo (CCA-DP, CCA-SEC, CCA-00 a 07)
+fe = ([{"nome": "PRESIDENTE TESTE ZQXW", "orgao": "DETRAN", "cargo": "ADMINISTRAÇÃO SUPERIOR INDIRETA - CCA-DP", "vinculo": "COMISSIONADO REGIME GERAL", "situacao": "ATIVO"},
+       {"nome": "DIRETOR TESTE ZQXY", "orgao": "DETRAN", "cargo": "DIR.GER.SUP. E ASSESSORAMENTO - CCA - 06", "vinculo": "COMISSIONADO REGIME GERAL", "situacao": "ATIVO"}]
+      + [{"nome": f"SERV {i} TESTE", "orgao": "DETRAN", "cargo": "DIR.INTERMED. E ASSESSORAMENTO - CCA -13", "vinculo": "COMISSIONADO REGIME GERAL", "situacao": "ATIVO"} for i in range(3)]
+      + [{"nome": f"SERV {i} IMA", "orgao": "IMASUL", "cargo": "GESTÃO E ASSISTÊNCIA - CCA-15", "vinculo": "COMISSIONADO REGIME GERAL", "situacao": "ATIVO"} for i in range(10)]
+      + [{"nome": "SERV SEAD", "orgao": "SEAD", "cargo": "GESTÃO E ASSISTÊNCIA - CCA-15", "vinculo": "COMISSIONADO REGIME GERAL", "situacao": "ATIVO"}])
+c9, a9, cob9 = N.bases(fe)
+ok(len(c9["est_DETRAN"]) == 5 and len(c9["governo_ms"]) == 11, "Detran separado (pedido); Imasul com menos de 50 fica no Governo de MS")
+ok(len(a9["est_DETRAN"]) == 2 and "est_IMASUL" not in a9, "agentes do Detran = diretor-presidente e diretor (CCA-DP, CCA-06)")
+ok(cob9["estado_orgaos_separados"].get("Detran-MS") == 5, "cobertura registra os órgãos separados")
+
 if erros:
     print("\n".join("❌ " + e for e in erros)); print(f"❌ nepotismo cruzado: {oks} OK · {len(erros)} erro(s)"); sys.exit(1)
 print(f"✅ nepotismo cruzado (piloto, só fila privada): {oks} checagens OK")
