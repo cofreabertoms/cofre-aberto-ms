@@ -1,5 +1,5 @@
 {
- "geradoEm": "2026-12-30T09:26:40",
+ "geradoEm": "2026-12-30T16:15:13",
  "fontes": {
   "governo-ms": {
    "resultado": "confere",
@@ -791,7 +791,7 @@
   },
   "deputados": {
    "resultado": "confere",
-   "em": "2026-12-29T13:21:07",
+   "em": "2026-12-30T16:15:13",
    "metodo": "API da Câmara: soma do valor líquido do ano de cada deputado federal de MS e cada nota",
    "fonteUrl": "https://dadosabertos.camara.leg.br/",
    "conferidos": 8,
@@ -805,44 +805,44 @@
     },
     {
      "item": "Camila Jara",
-     "site": 615434.23,
-     "fonte": 615434.23,
+     "site": 617534.32,
+     "fonte": 617534.32,
      "diferenca": 0.0
     },
     {
      "item": "Dagoberto Nogueira",
-     "site": 601809.27,
-     "fonte": 601809.27,
+     "site": 603520.51,
+     "fonte": 603520.51,
      "diferenca": 0.0
     },
     {
      "item": "Dr. Luiz Ovando",
-     "site": 327429.88,
-     "fonte": 327429.88,
+     "site": 328162.68,
+     "fonte": 328162.68,
      "diferenca": 0.0
     },
     {
      "item": "Geraldo Resende",
-     "site": 631226.17,
-     "fonte": 631226.17,
+     "site": 638026.17,
+     "fonte": 638026.17,
      "diferenca": 0.0
     },
     {
      "item": "Marcos Pollon",
-     "site": 348218.39,
-     "fonte": 348218.39,
+     "site": 348568.07,
+     "fonte": 348568.07,
      "diferenca": 0.0
     },
     {
      "item": "Rodolfo Nogueira",
-     "site": 602380.9,
-     "fonte": 602380.9,
+     "site": 612808.37,
+     "fonte": 612808.37,
      "diferenca": 0.0
     },
     {
      "item": "Vander Loubet",
-     "site": 552907.12,
-     "fonte": 552907.12,
+     "site": 558800.03,
+     "fonte": 558800.03,
      "diferenca": 0.0
     }
    ],
@@ -851,7 +851,7 @@
    "granularidade": "unidade",
    "unidade": "deputado federal (total da CEAP no ano)",
    "unidadesBase": 8,
-   "registrosBase": 2926,
+   "registrosBase": 2952,
    "selecao": "todas as unidades publicadas",
    "responsavel": "validar_fontes.py — conferência automática do robô diário (consulta própria à fonte, independente da coleta)",
    "metodologia": "ICP 2.0",
@@ -866,22 +866,22 @@
     "Rodolfo Nogueira",
     "Vander Loubet"
    ],
-   "registrosAbrangidos": 2926,
-   "registrosPorTotais": 2926,
-   "registrosConferidosUmAUm": 2814,
+   "registrosAbrangidos": 2952,
+   "registrosPorTotais": 2952,
+   "registrosConferidosUmAUm": 2834,
    "digestsUmAUm": {
     "Beto Pereira": {
      "n": 237,
      "hash": "70620200aa643de7"
     },
     "Rodolfo Nogueira": {
-     "n": 507,
-     "hash": "07c4ece57dccc3d2"
+     "n": 512,
+     "hash": "216c8cd0f92a527e"
     }
    },
-   "naoAchadosNaFonte": 62,
+   "naoAchadosNaFonte": 68,
    "ambiguasNaFonte": 34,
-   "casadosHoje": 2814,
+   "casadosHoje": 2834,
    "leiturasIncompletas": [],
    "problemasNaFonte": [
     {
@@ -981,8 +981,8 @@
      "deputado": "Dr. Luiz Ovando"
     }
    ],
-   "coletaRunId": "52571216477",
-   "duracaoSeg": 81
+   "coletaRunId": "52798934458",
+   "duracaoSeg": 62
   },
   "arrecadacao": {
    "resultado": "confere",
