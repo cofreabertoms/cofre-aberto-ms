@@ -31,7 +31,7 @@ DADOS = ROOT / "dados"
 SAIDA = ROOT / "pente_fino_tmp" / "nepotismo"
 ROTULO = {"camara_cg": "Câmara Municipal de Campo Grande", "prefeitura_cg": "Prefeitura de Campo Grande",
           "alems": "Assembleia Legislativa (ALEMS)", "governo_ms": "Governo de MS", "tce_ms": "TCE-MS",
-          "mpms": "Ministério Público de MS (MPMS)", "tjms": "Tribunal de Justiça de MS (TJMS)", "defensoria": "Defensoria Pública de MS",
+          "mpms": "Ministério Público de MS (MPMS)", "tjms": "Tribunal de Justiça de MS (TJMS)", "defensoria": "Defensoria Pública de MS", "sanesul": "Sanesul",
           "pref_tres_lagoas": "Prefeitura de Três Lagoas", "cam_tres_lagoas": "Câmara de Três Lagoas",
           "pref_corumba": "Prefeitura de Corumbá", "cam_corumba": "Câmara de Corumbá",
           "pref_ponta_pora": "Prefeitura de Ponta Porã", "cam_ponta_pora": "Câmara de Ponta Porã"}
@@ -204,7 +204,7 @@ def folha_tce(pausa=7, meses_atras=4):
     return {}, None
 
 
-def bases(folha_estado=None, tce=None, mpms=None, tjms=None, municipais=None, defensoria=None):
+def bases(folha_estado=None, tce=None, mpms=None, tjms=None, municipais=None, defensoria=None, sanesul=None):
     """(comissionados, agentes, cobertura): {orgao: [{'nome','cargo','desde','fonte'}]}."""
     com, ag, cob = defaultdict(list), defaultdict(list), {}
     fora = Counter()
@@ -324,6 +324,22 @@ def bases(folha_estado=None, tce=None, mpms=None, tjms=None, municipais=None, de
                              "comissionados = SERVIDOR_COMISSIONADO (data = admissão); efetivos e cedidos fora")
     else:
         cob["defensoria"] = "não verificado: lista da Defensoria não disponível nesta execução"
+    if sanesul:
+        # Sanesul (aprovado pelo dono em 30/12/2026): comissionados = cargos de gestão (diretores executivos, chefe de gabinete,
+        # assessor, assistente de diretoria I/II, gerente, coordenador/II); supervisores fora por ora; agentes = diretores
+        # executivos e conselheiros; a fonte não traz data → nível no máximo médio
+        for x in sanesul.get("membros") or []:
+            if x.get("nome"):
+                ag["sanesul"].append({"nome": x["nome"], "cargo": x.get("cargo"), "desde": None})
+        for x in sanesul.get("servidores") or []:
+            if x.get("nome"):
+                com["sanesul"].append({"nome": x["nome"], "cargo": f"{x.get('cargo') or ''} — {x.get('lotacao') or ''}".strip(" —"),
+                                       "desde": None, "fonte": f"Sanesul, funcionários {sanesul.get('competencia')}"})
+        fora["sanesul"] += int(sanesul.get("fora") or 0)
+        cob["sanesul"] = (f"funcionários da Sanesul {sanesul.get('competencia')} (API do portal, baixada pelo dono): comissionados = cargos "
+                          "de gestão; supervisores fora; agentes = diretores executivos e conselheiros; sem data")
+    else:
+        cob["sanesul"] = "não verificado: lista da Sanesul não disponível nesta execução"
     if municipais is not None:
         bases_municipais(com, ag, cob, fora, municipais)
     cob["regraVinculo"] = ("só livre nomeação/indicação (aprovada pelo dono em 28/12/2026): comissionados e efetivos/cedidos com "
@@ -548,7 +564,12 @@ def main(argv):
     if arq and Path(arq).is_file():
         defensoria = _j(Path(arq), None)
         print(f"lista da Defensoria {defensoria.get('competencia')}: {len(defensoria.get('membros') or [])} defensores, {len(defensoria.get('servidores') or [])} comissionados")
-    com, ag, cob = bases(folha, tce, mpms, tjms, municipais, defensoria)
+    sanesul = None
+    arq = os.environ.get("SANESUL_JSON")
+    if arq and Path(arq).is_file():
+        sanesul = _j(Path(arq), None)
+        print(f"lista da Sanesul {sanesul.get('competencia')}: {len(sanesul.get('membros') or [])} agentes, {len(sanesul.get('servidores') or [])} comissionados")
+    com, ag, cob = bases(folha, tce, mpms, tjms, municipais, defensoria, sanesul)
     pares, simples, homonimos, _ = cruzar(com, ag, nomeacoes_diarios())
     inv = {v: k for k, v in ROTULO.items()}
     chave_org = {(p["orgaoA"], p["orgaoB"]): (inv[p["orgaoA"]], inv[p["orgaoB"]]) for p in pares}

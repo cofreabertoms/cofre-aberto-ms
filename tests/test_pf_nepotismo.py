@@ -136,6 +136,13 @@ ok(len(a7["defensoria"]) == 1 and str(c7["defensoria"][0]["desde"]) == "2024-09-
    "Defensoria: defensor agente, comissionado com data, efetivos/cedidos fora")
 ok("DEFENSORIA_JSON" in (ROOT / ".github/workflows/pente-fino-nepotismo.yml").read_text(encoding="utf-8"), "workflow não lê a lista da Defensoria")
 
+sn = {"competencia": "2026-11", "membros": [{"nome": "FULANO DIRETOR ZYXQ", "cargo": "DIRETOR EXECUTIVO - PRESIDENTE"}],
+      "servidores": [{"nome": "BELTRANO GERENTE", "cargo": "GERENTE", "lotacao": "GERENCIA X"}], "fora": 5}
+c8, a8, cob8 = N.bases(None, None, None, None, None, None, sn)
+ok(len(a8["sanesul"]) == 1 and len(c8["sanesul"]) == 1 and c8["sanesul"][0]["desde"] is None and cob8["foraPorVinculo"].get("Sanesul") == 5,
+   "Sanesul: gestão como comissionado sem data, diretoria como agente, resto fora")
+ok("SANESUL_JSON" in (ROOT / ".github/workflows/pente-fino-nepotismo.yml").read_text(encoding="utf-8"), "workflow não lê a lista da Sanesul")
+
 wf = yaml.safe_load(open(ROOT / ".github/workflows/pente-fino-nepotismo.yml", encoding="utf-8"))
 txt = (ROOT / ".github/workflows/pente-fino-nepotismo.yml").read_text(encoding="utf-8")
 ok("upload-artifact" not in txt and "nepotismo/$MES" in txt and "varreduras/" not in txt.split("run:")[-1], "entrega fora da pasta própria ou com artefato")
