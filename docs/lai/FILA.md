@@ -4,6 +4,8 @@ Pedidos de acesso à informação prontos ou já enviados. **Nunca** registrar a
 
 | Pedido | Órgão | Texto | Situação | Prazo |
 |---|---|---|---|---|
+| Leiaute oficial do e-Sfinge (dicionário de dados dos módulos de despesa, pessoal e contratos) | TCE-MS (e-SIC) | pedido feito pelo dono no e-SIC do TCE-MS | protocolada em 30/12/2026 | 20 dias úteis: até 28/01/2027 |
+| Relação de responsáveis com contas julgadas irregulares nos últimos 8 anos (art. 11, §5º, Lei 9.504/1997), em planilha — base de condenações ligadas ao cargo | TCE-MS (e-SIC) | pedido feito pelo dono no e-SIC do TCE-MS | protocolada em 30/12/2026 | 20 dias úteis: até 28/01/2027 |
 | Membros e ocupantes de cargo em comissão/função de confiança, com lotação e ato de nomeação (11/2026) | Defensoria Pública de MS | [defensoria-ms-comissionados-nov-2026.md](defensoria-ms-comissionados-nov-2026.md) | pronta em 30/12/2026; o dono protocola pelo Chrome | 20 dias após o protocolo (até 19/01/2027 se protocolada em 30/12/2026), +10 com prorrogação |
 | Lotação dos servidores de gabinete (nov/2026), em especial os 2 retirados do gabinete de Maicon Nogueira | Câmara Municipal de Campo Grande | [camara-cg-lotacao-gabinetes-nov-2026.md](camara-cg-lotacao-gabinetes-nov-2026.md) | pronta em 23/12/2026, **não protocolada** (protocolo no login do dono) | 20 dias após o protocolo, prorrogável por 10 |
 | Requerimentos escritos 2025–2026 e presença/voto nominal por vereador | Câmara Municipal de Campo Grande | [camara-cg-requerimentos-presenca-2025-2026.md](camara-cg-requerimentos-presenca-2025-2026.md) | pronta em 23/12/2026, **não protocolada** (protocolo no login do dono) | 20 dias após o protocolo, prorrogável por 10 |
