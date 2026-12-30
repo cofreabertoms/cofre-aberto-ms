@@ -65,7 +65,7 @@ c1, p1, n1 = P.metodo1(com1, ag1, {"est_DETRAN": "Detran", "alems": "ALEMS", "ca
                        arquivos=[0], leitor=lambda k: linhas, rodadas=20)
 ok(n1["casos"] == 1 and c1[0]["pares"] == ["Detran × ALEMS"] and c1[0]["socios"][0]["casamento"].startswith("forte"),
    "método 1: comissionado e agente de outro órgão na mesma empresa (casamento por CPF parcial)")
-ok(n1["naoVerificadoHomonimo"] == 2, "método 1: nome sem CPF com 2 CPFs na Receita fica não verificado")
+ok(n1["naoVerificadoHomonimo"] == 1, "método 1: pessoa sem CPF cujo nome tem 2 CPFs na Receita fica não verificada (conta pessoas)")
 txt1 = json.dumps({"casos": c1, "pares": p1}, ensure_ascii=False)
 ok(P.sem_digitos(txt1) and "111222" not in txt1 and "333444" not in txt1, "método 1: saída sem dígitos")
 print(f"✅ métodos 1 e 2 (sócios em comum e empresa paga por órgão): {ok_n} checagens OK")

@@ -248,12 +248,13 @@ def metodo1(com, ag, rotulo, arquivos=range(10), leitor=None, rodadas=1000, seme
             if nn in idx_nome:
                 cpfs_nome[nn].add(c6)
                 pend.append((r[0], idx_nome[nn], r[4], r[5], nn))
-    nv = 0
+    nv = set()
     for basico, i, q, e, nn in pend:
         if len(cpfs_nome[nn]) == 1:
             por_empresa[basico].append((i, q, e, False))
         else:
-            nv += 1
+            nv.add(i)   # pessoa (não linha) cujo nome aparece com mais de um CPF parcial na Receita
+    nv = len(nv)
     # empresas com comissionado de A e agente de B ≠ A
     casos, obs = [], Counter()
     for basico, lst in por_empresa.items():
