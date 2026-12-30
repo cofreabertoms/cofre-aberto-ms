@@ -170,6 +170,10 @@ js = (ROOT / "coleta-aviso.js").read_text(encoding="utf-8")
 ok("/dados/coleta_por_base.json" in js and "ultima_ok" in js and "textContent" in js, "coleta-aviso.js não lê a data por base")
 ok(not re.search(r"#(b91c1c|dc2626|ef4444|16a34a|22c55e|15803d)", js, re.I), "aviso de coleta usa cor reservada (vermelho/verde)")
 ok("/coleta-aviso.js" in (ROOT / "apoie-config.js").read_text(encoding="utf-8"), "apoie-config.js não carrega o aviso de coleta")
+# 30/12/2026 (dono): capa sem aviso; painel só com ícone na aba afetada; página da base com 1 linha neutra no topo
+ok('if (cam === "/") return;' in js, "a capa voltou a mostrar o aviso de data da coleta")
+ok("coleta-icone" in js and "data-tab" in js and ".title = t" in js.replace("ic.title", ".title"), "painel sem o ícone discreto na aba da base")
+ok("Data da coleta:</strong>" not in js and "geral ?" not in js, "aviso grande (lista de todas as bases) ainda existe")
 ok("coleta-aviso.js" in (ROOT / ".github/site.txt").read_text(encoding="utf-8").split(), "coleta-aviso.js fora da lista do site")
 ok("dados/" in (ROOT / ".github/publicar.txt").read_text(encoding="utf-8").split(), "dados/coleta_por_base.json não vai para o main")
 for chave, info in CFG.items():
