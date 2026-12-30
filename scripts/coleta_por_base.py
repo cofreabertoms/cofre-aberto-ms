@@ -17,6 +17,11 @@ nunca misturam base nova e base antiga sem aviso. Sem dado pessoal: só nomes de
 import argparse, datetime as dt, json, os, sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import quedas_operacao  # noqa: E402
+
+QUEDAS = quedas_operacao.passos_em_queda()
+
 RAIZ = Path(__file__).resolve().parent.parent
 CONFIG = RAIZ / "config" / "coleta_bases.json"
 SAIDA = RAIZ / "dados" / "coleta_por_base.json"
@@ -102,7 +107,13 @@ def montar(config, needs, passos, entrega, anterior, agora, execucao=""):
                 jobs[job] = ant_jobs[job]
             continue
         pend = [b["passo"] for b in bases.values() if b["job"] == job and b["coleta"] == hoje and b["aviso"]]
-        jobs[job] = {"resultado": res, "dia": hoje, "refazer": res != "success" or bool(pend), "pendentes": pend}
+        # 28/12/2026 (dono): passo com queda de fonte registrada em docs/OPERACAO.md não faz a reserva refazer o job;
+        # fica só a tentativa diária (a página continua mostrando a data do dado)
+        em_queda = [p_ for p_ in pend if p_ in QUEDAS]
+        resto = [p_ for p_ in pend if p_ not in QUEDAS]
+        jobs[job] = {"resultado": res, "dia": hoje, "refazer": res != "success" or bool(resto), "pendentes": resto}
+        if em_queda:
+            jobs[job]["pendentesComQuedaRegistrada"] = em_queda
     return {"_sobre": "Data da coleta por base (item b da correção de 27/12/2026). Gerado por scripts/coleta_por_base.py; "
                       "aviso=true: a página mostra que os dados dessa base são da data em ultima_ok.",
             "gerado": agora.astimezone(CG).isoformat(timespec="seconds"), "dia_cg": hoje, "execucao": execucao,
