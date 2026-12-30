@@ -143,6 +143,22 @@ ok(len(a8["sanesul"]) == 1 and len(c8["sanesul"]) == 1 and c8["sanesul"][0]["des
    "Sanesul: gestão como comissionado sem data, diretoria como agente, resto fora")
 ok("SANESUL_JSON" in (ROOT / ".github/workflows/pente-fino-nepotismo.yml").read_text(encoding="utf-8"), "workflow não lê a lista da Sanesul")
 
+# Dourados no Betha (dono, 30/12/2026): só ativos em 11/2026, inclusive em licença; vereador vira agente
+import betha_transparencia as _B  # noqa: E402
+class _FakeBetha:
+    def __init__(self, h): pass
+    def registros_filtro(self, c, f, lote=500):
+        return ([{"nomeServidor": "A ZYXQ", "situacao": "Trabalhando", "vinculoEmpregaticio": "COMISSIONADO ASSESSORIA PARLAM", "dataAdmissao": "2025-02-01"},
+                 {"nomeServidor": "B ZYXQ", "situacao": "Licença", "vinculoEmpregaticio": "SERVIDOR COMISSIONADO - ADMINISTRATIVO", "dataAdmissao": "2024-01-01"},
+                 {"nomeServidor": "C ZYXQ", "situacao": "Demitido", "vinculoEmpregaticio": "COMISSIONADO ASSESSORIA PARLAM", "dataRescisao": "2025-06-01"},
+                 {"nomeServidor": "D ZYXQ", "situacao": "Trabalhando", "vinculoEmpregaticio": "COMISSIONADO ASSESSORIA PARLAM", "dataAdmissao": "2026-12-10"},
+                 {"nomeServidor": "E ZYXQ", "situacao": "Trabalhando", "vinculoEmpregaticio": "VEREADOR", "dataAdmissao": "2025-01-01"}], 5)
+_orig = _B.Betha; _B.Betha = _FakeBetha
+fb = N.folhas_betha_dourados()
+_B.Betha = _orig
+lst = fb["cam_dourados"][0]
+ok(len(lst) == 3 and sum(1 for x in lst if x["VINCULO"] == "AGENTE POLITICO") == 1, "Dourados: filtro de ativos (licença entra; demitido e admitido depois saem) ou vereador como agente")
+
 wf = yaml.safe_load(open(ROOT / ".github/workflows/pente-fino-nepotismo.yml", encoding="utf-8"))
 txt = (ROOT / ".github/workflows/pente-fino-nepotismo.yml").read_text(encoding="utf-8")
 ok("upload-artifact" not in txt and "nepotismo/$MES" in txt and "varreduras/" not in txt.split("run:")[-1], "entrega fora da pasta própria ou com artefato")

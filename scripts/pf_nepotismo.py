@@ -34,7 +34,8 @@ ROTULO = {"camara_cg": "Câmara Municipal de Campo Grande", "prefeitura_cg": "Pr
           "mpms": "Ministério Público de MS (MPMS)", "tjms": "Tribunal de Justiça de MS (TJMS)", "defensoria": "Defensoria Pública de MS", "sanesul": "Sanesul",
           "pref_tres_lagoas": "Prefeitura de Três Lagoas", "cam_tres_lagoas": "Câmara de Três Lagoas",
           "pref_corumba": "Prefeitura de Corumbá", "cam_corumba": "Câmara de Corumbá",
-          "pref_ponta_pora": "Prefeitura de Ponta Porã", "cam_ponta_pora": "Câmara de Ponta Porã"}
+          "pref_ponta_pora": "Prefeitura de Ponta Porã", "cam_ponta_pora": "Câmara de Ponta Porã",
+          "pref_dourados": "Prefeitura de Dourados", "cam_dourados": "Câmara de Dourados"}
 CPF = re.compile(r"\d{3}\.?\d{3}\.?\d{3}-?\d{2}")
 
 
@@ -107,7 +108,40 @@ MUNICIPAIS = [
     ("cam_corumba", "Corumbá", "vereador", "http://swb.corumba.ms.gov.br:8079/transparenciacm", "46"),
     ("pref_ponta_pora", "Ponta Porã", "prefeito", "https://contabilidade.pontapora.ms.gov.br/transparencia", "1"),
     ("cam_ponta_pora", "Ponta Porã", "vereador", "https://contabilidade.pontapora.ms.gov.br/transparenciacm", "15"),
+    # Dourados (Betha, endereços achados pelo dono em 30/12/2026): lidos em folhas_betha_dourados()
+    ("pref_dourados", "Dourados", "prefeito", None, None),
+    ("cam_dourados", "Dourados", "vereador", None, None),
 ]
+BETHA_DOURADOS = {"pref_dourados": ("yJ9y3J_D09niojsx99D7Dw==", 104332, {"competencia": ["2026-11"]}),
+                  "cam_dourados": ("a5NyG03gA5IdLN7_UB9meA==", 86838, {})}
+ATIVO_BETHA = re.compile(r"ATIV|TRABALH|NORMAL|LICEN", re.I)   # dono, 30/12/2026: em licença também entra
+
+
+def folhas_betha_dourados(fim=date(2026, 11, 30)):
+    """{org: (lista no formato Fiorilli, mês) | None}: só ativos em 11/2026 (admitidos até o fim do mês, sem rescisão até
+    essa data, situação trabalhando ou em licença). Só leitura, pela API pública do Betha."""
+    out = {}
+    try:
+        import betha_transparencia as B
+    except Exception:  # noqa: BLE001
+        return {k: None for k in BETHA_DOURADOS}
+    for org, (h, consulta, filtro) in BETHA_DOURADOS.items():
+        try:
+            regs, _t = B.Betha(h).registros_filtro(consulta, filtro, lote=500)
+        except Exception:  # noqa: BLE001
+            out[org] = None
+            continue
+        lst = []
+        for r in regs:
+            adm, resc = _data(r.get("dataAdmissao")), _data(r.get("dataRescisao"))
+            if (adm and adm > fim) or (resc and resc <= fim) or not ATIVO_BETHA.search(str(r.get("situacao") or "Trabalhando")):
+                continue
+            vinc = str(r.get("vinculoEmpregaticio") or "")
+            lst.append({"NOME": r.get("nomeServidor"), "CARGO": r.get("cargoAtual"), "DIVISAO": r.get("lotacao") or r.get("organograma") or r.get("orgao"),
+                        "VINCULO": "AGENTE POLITICO" if vinc.upper().startswith("VEREADOR") else vinc,
+                        "DATAADMISSAO": str(r.get("dataAdmissao") or "")[:10]})
+        out[org] = (lst, "11/2026") if lst else None
+    return out
 COMISS_MUN = re.compile(r"COMISS", re.I)
 EFET_COMISS = re.compile(r"EFETIV|ESTATUT|ESTAVEL", re.I)
 
@@ -118,6 +152,8 @@ def folhas_municipais(ano=2026, mes=11, pausa=7):
     import requests
     out = {}
     for i, (org, _cid, _t, base, emp) in enumerate(MUNICIPAIS):
+        if not base:
+            continue
         if i:
             time.sleep(pausa)
         url = (f"{base}/VersaoJson/Pessoal/?Listagem=Servidores&Empresa={emp}&Ano={ano}&ConectarExercicio={ano}"
@@ -129,6 +165,7 @@ def folhas_municipais(ano=2026, mes=11, pausa=7):
             d = None
         lst = d if isinstance(d, list) else next((v for v in (d or {}).values() if isinstance(v, list)), None) if isinstance(d, dict) else None
         out[org] = (lst, f"{mes:02d}/{ano}") if lst else None
+    out.update(folhas_betha_dourados())
     return out
 
 
@@ -164,7 +201,7 @@ def bases_municipais(com, ag, cob, fora, municipais):
             com[org].append({"nome": x["NOME"], "cargo": f"{x.get('CARGO') or ''} — {x.get('DIVISAO') or ''}".strip(" —"),
                              "desde": None if efetivo else _data(str(x.get("DATAADMISSAO") or "")[:10]),
                              "fonte": f"folha Fiorilli de {ROTULO[org]}, {mes}"})
-        cob[org] = (f"folha {mes} (Fiorilli): comissionados = vínculo com \"COMISS\" (efetivo em comissão sem data); agentes = "
+        cob[org] = (f"folha {mes} ({'Betha' if org in BETHA_DOURADOS else 'Fiorilli'}): comissionados = vínculo com \"COMISS\" (efetivo em comissão sem data); agentes = "
                     f"eleitos do TSE 2024 + vínculo \"AGENTE POLITICO\"; data = admissão")
 
 
