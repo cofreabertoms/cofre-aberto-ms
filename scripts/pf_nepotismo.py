@@ -31,7 +31,10 @@ DADOS = ROOT / "dados"
 SAIDA = ROOT / "pente_fino_tmp" / "nepotismo"
 ROTULO = {"camara_cg": "Câmara Municipal de Campo Grande", "prefeitura_cg": "Prefeitura de Campo Grande",
           "alems": "Assembleia Legislativa (ALEMS)", "governo_ms": "Governo de MS", "tce_ms": "TCE-MS",
-          "mpms": "Ministério Público de MS (MPMS)", "tjms": "Tribunal de Justiça de MS (TJMS)"}
+          "mpms": "Ministério Público de MS (MPMS)", "tjms": "Tribunal de Justiça de MS (TJMS)",
+          "pref_tres_lagoas": "Prefeitura de Três Lagoas", "cam_tres_lagoas": "Câmara de Três Lagoas",
+          "pref_corumba": "Prefeitura de Corumbá", "cam_corumba": "Câmara de Corumbá",
+          "pref_ponta_pora": "Prefeitura de Ponta Porã", "cam_ponta_pora": "Câmara de Ponta Porã"}
 CPF = re.compile(r"\d{3}\.?\d{3}\.?\d{3}-?\d{2}")
 
 
@@ -93,6 +96,78 @@ FORA_VINCULO = re.compile(r"APOSENT|PENSION|ESTAGI|TERCEIRIZ|INATIV", re.I)
 CEDIDO = re.compile(r"\bCEDID", re.I)
 
 
+# ------------------------------------------------------------------ etapa 2: prefeituras e câmaras do interior (dono, 30/12/2026)
+# Folha Fiorilli (/VersaoJson/Pessoal, Listagem=Servidores), o mesmo formato da Câmara de CG; códigos de entidade das
+# câmaras como em scripts/coletar_dados.py (FIORILLI_CAMARAS). Agentes = prefeito e vice (prefeituras) e vereadores
+# (câmaras) eleitos em 2024 (TSE) + vínculo "AGENTE POLITICO" da própria folha.
+MUNICIPAIS = [
+    ("pref_tres_lagoas", "Três Lagoas", "prefeito", "http://pmtreslagoas.rcmsuporte.com.br:8079/transparencia", "1"),
+    ("cam_tres_lagoas", "Três Lagoas", "vereador", "http://pmtreslagoas.rcmsuporte.com.br:8079/transparenciacm", "18"),
+    ("pref_corumba", "Corumbá", "prefeito", "http://swb.corumba.ms.gov.br:8079/transparencia", "1"),
+    ("cam_corumba", "Corumbá", "vereador", "http://swb.corumba.ms.gov.br:8079/transparenciacm", "46"),
+    ("pref_ponta_pora", "Ponta Porã", "prefeito", "https://contabilidade.pontapora.ms.gov.br/transparencia", "1"),
+    ("cam_ponta_pora", "Ponta Porã", "vereador", "https://contabilidade.pontapora.ms.gov.br/transparenciacm", "15"),
+]
+COMISS_MUN = re.compile(r"COMISS", re.I)
+EFET_COMISS = re.compile(r"EFETIV|ESTATUT|ESTAVEL", re.I)
+
+
+def folhas_municipais(ano=2026, mes=11, pausa=7):
+    """{org: (lista Fiorilli, rótulo do mês) | None}; só leitura, 1 acesso a cada `pausa` s; falha = não verificado."""
+    import time
+    import requests
+    out = {}
+    for i, (org, _cid, _t, base, emp) in enumerate(MUNICIPAIS):
+        if i:
+            time.sleep(pausa)
+        url = (f"{base}/VersaoJson/Pessoal/?Listagem=Servidores&Empresa={emp}&Ano={ano}&ConectarExercicio={ano}"
+               f"&MesFinalPeriodo={mes:02d}")
+        try:
+            r = requests.get(url, timeout=150, headers={"User-Agent": "Mozilla/5.0 (CofreAbertoMS; transparencia publica)"})
+            d = r.json() if r.status_code == 200 else None
+        except Exception:  # noqa: BLE001
+            d = None
+        lst = d if isinstance(d, list) else next((v for v in (d or {}).values() if isinstance(v, list)), None) if isinstance(d, dict) else None
+        out[org] = (lst, f"{mes:02d}/{ano}") if lst else None
+    return out
+
+
+def bases_municipais(com, ag, cob, fora, municipais):
+    tse_p = (_j(ROOT / "config" / "prefeitos_tse_2024_ms.json", {}) or {}).get("municipios") or {}
+    tse_v = (_j(ROOT / "config" / "vereadores_tse_2024_ms.json", {}) or {}).get("municipios") or {}
+    for org, cid, tipo, _b, _e in MUNICIPAIS:
+        if tipo == "prefeito":
+            m = tse_p.get(cid) or {}
+            for papel in ("prefeito", "vice"):
+                if (m.get(papel) or {}).get("nome"):
+                    ag[org].append({"nome": m[papel]["nome"], "cargo": f"{papel.capitalize()} de {cid} (eleito em 2024)"})
+        else:
+            for v in (tse_v.get(cid) or {}).get("eleitos") or []:
+                if v.get("nome"):
+                    ag[org].append({"nome": v["nome"], "cargo": f"Vereador(a) de {cid} (eleito em 2024)"})
+        dado = (municipais or {}).get(org)
+        if not dado:
+            cob[org] = "não verificado: a folha não respondeu nesta execução (agentes do TSE mantidos)"
+            continue
+        lst, mes = dado
+        for x in lst:
+            vinc = str(x.get("VINCULO") or "")
+            if not x.get("NOME") or str(x.get("DATADESLIGAMENTO") or "").strip():
+                continue
+            if "AGENTE POLITICO" in vinc.upper():
+                ag[org].append({"nome": x["NOME"], "cargo": f"{x.get('CARGO') or 'agente político'} (folha)"})
+                continue
+            if not COMISS_MUN.search(vinc):
+                fora[org] += 1
+                continue
+            efetivo = bool(EFET_COMISS.search(vinc))        # efetivo em comissão: a admissão é a do cargo efetivo → sem data
+            com[org].append({"nome": x["NOME"], "cargo": f"{x.get('CARGO') or ''} — {x.get('DIVISAO') or ''}".strip(" —"),
+                             "desde": None if efetivo else _data(str(x.get("DATAADMISSAO") or "")[:10]),
+                             "fonte": f"folha Fiorilli de {ROTULO[org]}, {mes}"})
+        cob[org] = (f"folha {mes} (Fiorilli): comissionados = vínculo com \"COMISS\" (efetivo em comissão sem data); agentes = "
+                    f"eleitos do TSE 2024 + vínculo \"AGENTE POLITICO\"; data = admissão")
+
+
 def tce_funcao_comissionada(x):
     fn = (x.get("funcaoCargoComissao") or "").strip()
     return bool(fn) and fn.upper() != (x.get("cargo") or "").strip().upper() and bool(TCE_FUNCAO.search(fn))
@@ -129,7 +204,7 @@ def folha_tce(pausa=7, meses_atras=4):
     return {}, None
 
 
-def bases(folha_estado=None, tce=None, mpms=None, tjms=None):
+def bases(folha_estado=None, tce=None, mpms=None, tjms=None, municipais=None):
     """(comissionados, agentes, cobertura): {orgao: [{'nome','cargo','desde','fonte'}]}."""
     com, ag, cob = defaultdict(list), defaultdict(list), {}
     fora = Counter()
@@ -234,6 +309,8 @@ def bases(folha_estado=None, tce=None, mpms=None, tjms=None):
                        f"agentes = desembargadores e juízes de direito; sem data de nomeação")
     else:
         cob["tjms"] = "não verificado: folha do TJMS não disponível nesta execução"
+    if municipais is not None:
+        bases_municipais(com, ag, cob, fora, municipais)
     cob["regraVinculo"] = ("só livre nomeação/indicação (aprovada pelo dono em 28/12/2026): comissionados e efetivos/cedidos com "
                            "função comissionada; fora efetivos sem função, estagiários, terceirizados, cedidos sem função, aposentados e pensionistas")
     cob["foraPorVinculo"] = {ROTULO[k]: v for k, v in fora.items()}
@@ -447,7 +524,11 @@ def main(argv):
     if arq and Path(arq).is_file():
         tjms = _j(Path(arq), None)
         print(f"folha do TJMS {tjms.get('competencia')}: {len(tjms.get('membros') or [])} magistrados, {len(tjms.get('servidores') or [])} comissionados")
-    com, ag, cob = bases(folha, tce, mpms, tjms)
+    municipais = None
+    if "--sem-municipais" not in argv:
+        municipais = folhas_municipais()
+        print("folhas municipais: " + ", ".join(f"{ROTULO[k]} {len(v[0]) if v else 'sem resposta'}" for k, v in municipais.items()))
+    com, ag, cob = bases(folha, tce, mpms, tjms, municipais)
     pares, simples, homonimos, _ = cruzar(com, ag, nomeacoes_diarios())
     inv = {v: k for k, v in ROTULO.items()}
     chave_org = {(p["orgaoA"], p["orgaoB"]): (inv[p["orgaoA"]], inv[p["orgaoB"]]) for p in pares}

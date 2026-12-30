@@ -115,6 +115,19 @@ ok(set(lb[("camara_cg", "alems")]) >= {"observado", "esperado", "p", "razao"} an
 src2 = (ROOT / "scripts/pf_nepotismo.py").read_text(encoding="utf-8")
 ok("linha_de_base(" in src2.split("def main")[1] and "aplicar_acaso(" in src2.split("def main")[1], "main não aplica a linha de base")
 
+# etapa 2 (dono, 30/12/2026): prefeituras e câmaras Fiorilli do interior
+mun = {"pref_tres_lagoas": ([{"NOME": "FULANO TESTE ZYXQ", "VINCULO": "COMISSIONADO (INSS)", "CARGO": "ASSESSOR", "DIVISAO": "SEC X",
+                              "DATAADMISSAO": "01/03/2025 00:00:00"},
+                             {"NOME": "CICLANO TESTE", "VINCULO": "ESTATUTARIO EFETIVO (RPPS)", "CARGO": "PROFESSOR"},
+                             {"NOME": "BELTRANO TESTE", "VINCULO": "COMISSIONADO-EFETIVO", "CARGO": "DIRETOR", "DATAADMISSAO": "01/01/2010"},
+                             {"NOME": "SAIU TESTE", "VINCULO": "COMISSIONADO (INSS)", "DATADESLIGAMENTO": "10/11/2026"}], "11/2026"),
+       "cam_corumba": None}
+c6, a6, cob6 = N.bases(None, None, None, None, mun)
+ok(len(c6["pref_tres_lagoas"]) == 2 and str(c6["pref_tres_lagoas"][0]["desde"]) == "2025-03-01" and c6["pref_tres_lagoas"][1]["desde"] is None,
+   "folha municipal: comissionado com data, efetivo em comissão sem data, desligado e efetivo fora")
+ok(cob6["foraPorVinculo"].get("Prefeitura de Três Lagoas") == 1 and "não verificado" in cob6["cam_corumba"], "fora por vínculo / câmara sem resposta")
+ok(any("Prefeito" in x["cargo"] for x in a6["pref_tres_lagoas"]) and len(a6["cam_tres_lagoas"]) >= 5, "agentes do TSE 2024 não entraram")
+
 wf = yaml.safe_load(open(ROOT / ".github/workflows/pente-fino-nepotismo.yml", encoding="utf-8"))
 txt = (ROOT / ".github/workflows/pente-fino-nepotismo.yml").read_text(encoding="utf-8")
 ok("upload-artifact" not in txt and "nepotismo/$MES" in txt and "varreduras/" not in txt.split("run:")[-1], "entrega fora da pasta própria ou com artefato")
