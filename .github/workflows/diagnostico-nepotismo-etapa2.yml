@@ -10,6 +10,7 @@ on:
     branches: [main]
     paths:
       - .github/workflows/diagnostico-nepotismo-etapa2.yml
+      - scripts/betha_transparencia.py
       - scripts/diagnostico_nepotismo_etapa2.py
   workflow_dispatch:
 
@@ -41,3 +42,5 @@ jobs:
       - run: pip install -q requests
       - name: Órgãos da etapa 2 do nepotismo (só estrutura; captcha = para)
         run: python3 -u scripts/diagnostico_nepotismo_etapa2.py
+      - name: Dourados no Betha — prefeitura e câmara (endereços achados pelo dono em 30/12/2026; só contagens)
+        run: python3 -u scripts/betha_transparencia.py --resumo "yJ9y3J_D09niojsx99D7Dw==:5003702" "a5NyG03gA5IdLN7_UB9meA==:5003702"
