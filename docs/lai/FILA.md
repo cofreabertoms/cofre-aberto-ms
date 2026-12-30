@@ -4,6 +4,7 @@ Pedidos de acesso à informação prontos ou já enviados. **Nunca** registrar a
 
 | Pedido | Órgão | Texto | Situação | Prazo |
 |---|---|---|---|---|
+| Membros e ocupantes de cargo em comissão/função de confiança, com lotação e ato de nomeação (11/2026) | Defensoria Pública de MS | [defensoria-ms-comissionados-nov-2026.md](defensoria-ms-comissionados-nov-2026.md) | pronta em 30/12/2026; o dono protocola pelo Chrome | 20 dias após o protocolo (até 19/01/2027 se protocolada em 30/12/2026), +10 com prorrogação |
 | Lotação dos servidores de gabinete (nov/2026), em especial os 2 retirados do gabinete de Maicon Nogueira | Câmara Municipal de Campo Grande | [camara-cg-lotacao-gabinetes-nov-2026.md](camara-cg-lotacao-gabinetes-nov-2026.md) | pronta em 23/12/2026, **não protocolada** (protocolo no login do dono) | 20 dias após o protocolo, prorrogável por 10 |
 | Requerimentos escritos 2025–2026 e presença/voto nominal por vereador | Câmara Municipal de Campo Grande | [camara-cg-requerimentos-presenca-2025-2026.md](camara-cg-requerimentos-presenca-2025-2026.md) | pronta em 23/12/2026, **não protocolada** (protocolo no login do dono) | 20 dias após o protocolo, prorrogável por 10 |
 | Emenda parlamentar federal até a ponta (por prefeitura) | Prefeituras sem coleta detalhada | [../lai-emenda-ponta.md](../lai-emenda-ponta.md) | pronta em 16/12/2026 | 20 dias após o protocolo |
