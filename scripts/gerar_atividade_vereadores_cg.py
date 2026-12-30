@@ -331,9 +331,11 @@ def montar(d, cfg):
     pit = d["projeto_itens"]
     p.append("<h2>Projetos de lei 2025–2026 — item a item</h2>")
     p.append(f"<p>{inteiro(pu['unicos'])} projetos de lei e de lei complementar com número de 2025 ou 2026 encontrados nas atas, "
-             f"conferidos item a item em 23/12/2026: {inteiro(pu['relidos_pdf'])} com o trecho relido no PDF da ata e "
-             f"{inteiro(pu['so_csv'])} pelo trecho da ata HTML (texto limpo, sem OCR), com releitura no site pendente por causa da verificação anti-robô da Câmara. "
-             "Quando os trechos divergem, o projeto fica não verificado e não é creditado. Executivo e Mesa Diretora não contam "
+             f"conferidos item a item: {inteiro(pu['relidos_pdf'])} com o trecho relido no PDF da ata em 23/12/2026; "
+             + (f"{inteiro(pu['relidos_site_3012'])} relidos na ata do site em 30/12/2026 (texto HTML das atas de 2026 e PDF anexo das de 2025). "
+                if pu.get('relidos_site_3012') else "")
+             + (f"{inteiro(pu['so_csv'])} pelo trecho da ata HTML (texto limpo, sem OCR), com releitura no site pendente. " if pu.get('so_csv') else "")
+             + "Quando os trechos divergem, o projeto fica não verificado e não é creditado. Executivo e Mesa Diretora não contam "
              "para nenhum vereador.</p>")
     def chave_proj(i):
         tp, na = i["projeto"].split(" ")
