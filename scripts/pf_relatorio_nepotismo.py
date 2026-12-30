@@ -43,29 +43,97 @@ def freq_texto(sobrenome, freq, total):
     return "; ".join(partes) or "—"
 
 
+def _e(v):
+    return html.escape("" if v is None else str(v))
+
+
+def _n(v):
+    return "—" if v is None else str(v).replace(".", ",")
+
+
+def _mil(v):
+    return f"{v:,}".replace(",", ".") if isinstance(v, int) else _n(v)
+
+
+NV = '<span class="nv">não verificado</span>'
+
+
+def _ligacao(x, lado=None):
+    data = (f"{_e(x.get('dataNomeacao'))}<br><span class=peq>{_e(x.get('fonteData'))}</span>" if x.get("dataNomeacao")
+            else f"{NV} sem data")
+    sentido = lado or f"{x.get('orgaoComissionado')} ← {x.get('orgaoAgente')}"
+    return (f"<tr><td>{_e(sentido)}</td><td><b>{_e(x.get('sobrenome'))}</b><br><span class=peq>{_e(x.get('regra'))}</span></td>"
+            f"<td class=peq>{_e(x.get('freq'))}</td><td>{_e(x.get('comissionado'))}<br><span class=peq>{_e(x.get('orgaoComissionado'))}</span></td>"
+            f"<td>{_e(x.get('cargo'))}</td><td>{data}</td><td>{_e(x.get('agente'))}<br><span class=peq>{_e(x.get('orgaoAgente'))}</span></td>"
+            f"<td>{_e(x.get('cargoAgente'))}</td></tr>")
+
+
+CAB_LIG = ("<tr><th>Sentido</th><th>Sobrenome</th><th>Frequência na amostra</th><th>Comissionado</th><th>Cargo / lotação</th>"
+           "<th>Data da nomeação</th><th>Agente</th><th>Cargo do agente</th></tr>")
+
+
+def _tab(cab, linhas, attr=""):
+    return f'<div class=rola><table{attr}><thead>{cab}</thead><tbody>{"".join(linhas)}</tbody></table></div>'
+
+
 def montar(dados, freq=None, total=0):
+    """Tudo já escrito no HTML (o visualizador do celular não roda JavaScript); o script só acrescenta filtro e ordenação."""
+    freq = freq or {}
     r = dados.get("resumo") or {}
     pares = dados.get("pares") or []
-    linhas = []
-    for i, p in enumerate(pares):
+    com, ag = r.get("comissionados") or {}, r.get("agentes") or {}
+    orgs = sorted(set(com) | set(ag))
+    niv = " · ".join(f"{k} {v}" for k, v in (r.get("porNivel") or {}).items()) or "—"
+    caixas = [("Data", r.get("geradoEm")), ("Órgãos", len(orgs)), ("Comissionados", _mil(sum(com.values()))),
+              ("Agentes", _mil(sum(ag.values()))), ("Pares recíprocos", len(pares)), ("Por nível", niv)]
+    resumo = ('<div class=grade>' + "".join(f"<div class=cx>{_e(k)}<b>{_e(v)}</b></div>" for k, v in caixas) + "</div>"
+              + _tab("<tr><th>Órgão</th><th>Comissionados</th><th>Agentes</th></tr>",
+                     [f"<tr><td>{_e(o)}</td><td>{_mil(com.get(o))}</td><td>{_mil(ag.get(o))}</td></tr>" for o in orgs]))
+    if r.get("cobertura"):
+        cob = r["cobertura"] if isinstance(r["cobertura"], str) else json.dumps(r["cobertura"], ensure_ascii=False)
+        resumo += f"<p class=peq>Cobertura: {_e(cob)}</p>"
+    ordem = sorted(range(len(pares)), key=lambda i: -(((pares[i].get("acaso") or {}).get("razao")) or 0))
+    linhas, blocos = [], []
+    for i in ordem:
+        p = pares[i]
         b = p.get("acaso") or {}
-        casos = []
-        for lado, chave in (("A ← B", "ligacoesAparaB"), ("B ← A", "ligacoesBparaA")):
-            for x in p.get(chave) or []:
-                casos.append({"lado": lado, **x, "freq": freq_texto(x.get("sobrenome"), freq or {}, total)})
-        linhas.append({"id": i, "par": f"{p['orgaoA']} × {p['orgaoB']}", "nivel": p.get("nivel"), "obs": b.get("observado"),
-                       "esp": b.get("esperado"), "razao": b.get("razao"), "p": b.get("p"), "rodadas": b.get("rodadas"),
-                       "acima": p.get("acimaDoAcaso"), "sobrenomes": p.get("sinais"), "datas": p.get("datasProximas"),
-                       "casos": casos})
-    simples = [{**x, "freq": freq_texto(x.get("sobrenome"), freq or {}, total)} for x in dados.get("simplesCasos") or []]
-    homon = [{**x, "freq": freq_texto(x.get("sobrenome"), freq or {}, total)} for x in dados.get("homonimosCasos") or []]
-    carga = {"resumo": {"geradoEm": r.get("geradoEm"), "regra": r.get("regra"), "comissionados": r.get("comissionados") or {},
-                        "agentes": r.get("agentes") or {}, "porNivel": r.get("porNivel") or {}, "cobertura": r.get("cobertura"),
-                        "amostra": total},
-             "pares": linhas, "simples": simples, "homonimos": homon}
-    js = json.dumps(carga, ensure_ascii=False).replace("</", "<\\/")
-    data = html.escape(str(r.get("geradoEm") or ""))
-    return PAGINA.replace("__DATA__", data).replace("__CARGA__", js)
+        casos = [(lado, x) for lado, ch in (("A ← B", "ligacoesAparaB"), ("B ← A", "ligacoesBparaA")) for x in p.get(ch) or []]
+        nome = f"{p['orgaoA']} × {p['orgaoB']}"
+        busca = (nome + " " + " ".join(x.get("sobrenome") or "" for _, x in casos)).lower()
+        nv = p.get("nivel") or ""
+        linhas.append(f'<tr data-busca="{_e(busca)}" data-nivel="{_e(nv)}" data-acima="{1 if p.get("acimaDoAcaso") else 0}">'
+                      f'<td data-v="{_e(nome)}"><a href="#c{i}">{_e(nome)}</a></td><td data-v="{b.get("observado") or 0}">{_n(b.get("observado"))}</td>'
+                      f'<td data-v="{b.get("esperado") or 0}">{_n(b.get("esperado"))}</td><td data-v="{b.get("razao") or 0}">{_n(b.get("razao"))}</td>'
+                      f'<td data-v="{b.get("p") if b.get("p") is not None else 9}">{_n(b.get("p"))}</td>'
+                      f'<td data-v="{ {"alto": 3, "médio": 2, "baixo": 1}.get(nv, 0)}" class="n-{_e(nv)}">{_e(nv)}{" ↑" if p.get("acimaDoAcaso") else ""}</td>'
+                      f'<td data-v="{p.get("sinais") or 0}">{_n(p.get("sinais"))}</td><td data-v="{len(casos)}">{len(casos)}</td></tr>')
+        for _, x in casos:
+            x["freq"] = freq_texto(x.get("sobrenome"), freq, total)
+        blocos.append(f'<details open id="c{i}"><summary>{_e(nome)} — nível <span class="n-{_e(nv)}">{_e(nv)}</span> · {len(casos)} ligações · '
+                      f'observado {_n(b.get("observado"))} / esperado {_n(b.get("esperado"))} · p {_n(b.get("p"))}</summary>'
+                      + _tab(CAB_LIG, [_ligacao(x, lado) for lado, x in casos]) + "</details>")
+    tpares = _tab('<tr><th data-s=0>Par</th><th data-s=1>Observado</th><th data-s=2>Esperado ao acaso</th><th data-s=3>Razão</th>'
+                  '<th data-s=4>p-valor</th><th data-s=5>Nível</th><th data-s=6>Sobrenomes distintos</th><th data-s=7>Ligações</th></tr>',
+                  linhas, ' id=tpares')
+    simples = dados.get("simplesCasos") or []
+    for x in simples:
+        x["freq"] = freq_texto(x.get("sobrenome"), freq, total)
+    homon = dados.get("homonimosCasos") or []
+    lh = []
+    for x in homon:
+        lh.append(f"<tr><td>{_e(x.get('orgaoComissionado'))} ← {_e(x.get('orgaoAgente'))}</td><td><b>{_e(x.get('sobrenome'))}</b> {NV}</td>"
+                  f"<td class=peq>{_e(freq_texto(x.get('sobrenome'), freq, total))}</td><td>{_e(x.get('comissionado'))}</td><td>{_e(x.get('cargo'))}</td>"
+                  f"<td>{_e('; '.join(x.get('agentes') or []))}</td></tr>")
+    cab_h = ("<tr><th>Sentido</th><th>Sobrenome</th><th>Frequência na amostra</th><th>Comissionado</th><th>Cargo / lotação</th>"
+             "<th>Agentes com o sobrenome</th></tr>")
+    rep = {"__DATA__": _e(r.get("geradoEm")), "__RESUMO__": resumo, "__TPARES__": tpares, "__CASOS__": "".join(blocos),
+           "__NSIMPLES__": str(len(simples)), "__SIMPLES__": _tab(CAB_LIG, [_ligacao(x) for x in simples], " class=filtravel"),
+           "__NHOMON__": str(len(homon)), "__HOMON__": _tab(cab_h, lh, " class=filtravel"),
+           "__REGRA__": _e(r.get("regra") or "—"), "__AMOSTRA__": _mil(total)}
+    out = PAGINA
+    for k, v in rep.items():
+        out = out.replace(k, v)
+    return out
 
 
 def gravar(texto, saida):
@@ -91,83 +159,59 @@ PAGINA = r"""<!DOCTYPE html>
 <style>
 :root{color-scheme:light dark;--f:#fff;--t:#1b1f24;--l:#d0d7de;--s:#f6f8fa;--a:#b42318;--m:#9a6700;--b:#57606a}
 @media(prefers-color-scheme:dark){:root{--f:#0d1117;--t:#e6edf3;--l:#30363d;--s:#161b22;--a:#ff7b72;--m:#d29922;--b:#8b949e}}
-body{font:15px/1.45 system-ui,sans-serif;background:var(--f);color:var(--t);margin:0 auto;max-width:1200px;padding:16px}
+body{font:15px/1.45 system-ui,sans-serif;background:var(--f);color:var(--t);margin:0 auto;max-width:1200px;padding:12px}
 h1{font-size:1.4em;margin:.2em 0}h2{font-size:1.15em;margin-top:1.6em;border-bottom:1px solid var(--l)}
 .aviso{background:var(--s);border-left:4px solid var(--m);padding:8px 12px;margin:10px 0}
-table{border-collapse:collapse;width:100%;font-size:.92em}th,td{border:1px solid var(--l);padding:4px 6px;text-align:left;vertical-align:top}
-th{background:var(--s);cursor:pointer;user-select:none;position:sticky;top:0}th[data-s]:after{content:" ⇅";color:var(--b)}
-tr.sel{outline:2px solid var(--m)}.n-alto{color:var(--a);font-weight:700}.n-médio{color:var(--m);font-weight:700}.n-baixo{color:var(--b)}
-.nv{display:inline-block;border:1px solid var(--b);border-radius:9px;padding:0 6px;font-size:.85em;color:var(--b)}
+.rola{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:4px 0}
+table{border-collapse:collapse;min-width:100%;font-size:.9em}th,td{border:1px solid var(--l);padding:4px 6px;text-align:left;vertical-align:top}
+th{background:var(--s)}.js th[data-s]{cursor:pointer}.js th[data-s]:after{content:" ⇅";color:var(--b)}
+.n-alto{color:var(--a);font-weight:700}.n-médio{color:var(--m);font-weight:700}.n-baixo{color:var(--b)}
+.nv{display:inline-block;border:1px solid var(--b);border-radius:9px;padding:0 6px;font-size:.85em;color:var(--b);white-space:nowrap}
+.filtros{display:none}.js .filtros{display:block}
 input,select{font:inherit;padding:4px 6px;margin:2px 6px 2px 0;background:var(--f);color:var(--t);border:1px solid var(--l)}
-.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}.cx{background:var(--s);padding:8px;border-radius:6px}
-.cx b{font-size:1.3em;display:block}details{margin:6px 0}summary{cursor:pointer;font-weight:600}.peq{font-size:.85em;color:var(--b)}
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-bottom:8px}.cx{background:var(--s);padding:8px;border-radius:6px}
+.cx b{font-size:1.25em;display:block}details{margin:8px 0}summary{cursor:pointer;font-weight:600}.peq{font-size:.85em;color:var(--b)}
+@media(max-width:600px){table{font-size:.82em}td,th{padding:3px 4px}}
 </style></head><body>
 <h1>Nomeações cruzadas — relatório privado</h1>
-<p class="peq">Gerado em __DATA__ pelo cruzamento do pente-fino. Só para o dono: não publicar, não encaminhar. Sem CPF e sem matrícula.</p>
+<p class="peq">Gerado em __DATA__ pelo cruzamento do pente-fino. Só para o dono: não publicar, não encaminhar. Sem CPF e sem matrícula.
+No celular, arraste as tabelas para o lado para ver todas as colunas.</p>
 <div class="aviso">Sobrenome igual <b>não prova parentesco</b>. Cada linha é um <b>sinal de atenção</b> a verificar, nunca uma acusação.
 Homônimo (sobrenome que bate com mais de um agente) fica <span class="nv">não verificado</span>.</div>
-<h2>Resumo</h2><div id="resumo"></div>
+<h2>Resumo</h2>__RESUMO__
 <h2>Pares de órgãos</h2>
-<p><input id="fpar" placeholder="filtrar órgão ou sobrenome"> <select id="fniv"><option value="">todos os níveis</option>
+<p class="filtros"><input id="fpar" placeholder="filtrar órgão ou sobrenome"> <select id="fniv"><option value="">todos os níveis</option>
 <option>alto</option><option>médio</option><option>baixo</option></select> <label><input type="checkbox" id="facima"> só acima do acaso</label></p>
-<table id="tpares"><thead><tr><th data-s="par">Par</th><th data-s="obs">Observado</th><th data-s="esp">Esperado ao acaso</th>
-<th data-s="razao">Razão</th><th data-s="p">p-valor</th><th data-s="nivel">Nível</th><th data-s="sobrenomes">Sobrenomes distintos</th>
-<th data-s="n">Ligações</th></tr></thead><tbody></tbody></table>
-<p class="peq">Clique num par para ver os casos abaixo; clique no título da coluna para ordenar.</p>
-<div id="casos"></div>
-<h2>Casos simples (sem reciprocidade)</h2><p class="peq">Ligação num só sentido entre dois órgãos: não vira sinal; listada só para conferência.</p>
-<p><input id="fsim" placeholder="filtrar"></p><div id="simples"></div>
-<h2>Homônimos — não verificado</h2><p class="peq">O sobrenome bate com dois ou mais agentes do outro órgão: não dá para atribuir a ligação.</p>
-<p><input id="fhom" placeholder="filtrar"></p><div id="homon"></div>
+__TPARES__
+<p class="peq">Ordenado pela razão observado ÷ esperado (maior primeiro). Toque no nome do par para ir aos casos.</p>
+<h2>Casos por par</h2>__CASOS__
+<h2>Casos simples (sem reciprocidade) — __NSIMPLES__</h2><p class="peq">Ligação num só sentido entre dois órgãos: não vira sinal; listada só para conferência.</p>
+<p class="filtros"><input class="fl" placeholder="filtrar"></p>__SIMPLES__
+<h2>Homônimos — não verificado — __NHOMON__</h2><p class="peq">O sobrenome bate com dois ou mais agentes do outro órgão: não dá para atribuir a ligação.</p>
+<p class="filtros"><input class="fl" placeholder="filtrar"></p>__HOMON__
 <h2>Método e limites</h2>
 <ul>
 <li><b>Quem entra:</b> comissionados (cargo em comissão/função de confiança) e agentes (eleitos, membros, dirigentes) de cada órgão, pelas folhas e listas oficiais da competência indicada no resumo.</li>
-<li><b>Regra de sobrenome:</b> <span id="regra"></span>. A frequência de cada sobrenome vem da folha da Prefeitura de Campo Grande (<span id="amostra"></span> servidores), usada como amostra da população.</li>
+<li><b>Regra de sobrenome:</b> __REGRA__. A frequência de cada sobrenome vem da folha da Prefeitura de Campo Grande (__AMOSTRA__ servidores), usada como amostra da população.</li>
 <li><b>Sinal:</b> só existe com reciprocidade: comissionado de A com sobrenome de agente de B <i>e</i> comissionado de B com sobrenome de agente de A.</li>
 <li><b>Linha de base do acaso:</b> os sobrenomes são embaralhados entre as pessoas (permutação) muitas vezes; "esperado" é a média dessas rodadas e o p-valor é a fração de rodadas com resultado igual ou maior que o observado. Só fica "alto" o par com observado ≥ 3× o esperado e p &lt; 0,01; sem isso, no máximo médio.</li>
 <li><b>Datas:</b> quando há data de nomeação dos dois lados com menos de 12 meses entre si, a força sobe; sem data, no máximo médio.</li>
 <li><b>Limites:</b> sobrenome não prova parentesco (há parentes com sobrenomes diferentes e estranhos com o mesmo); folhas de órgãos diferentes têm competências diferentes; órgão sem resposta fica fora (ver cobertura); nomes podem ter grafia divergente entre fontes; nenhum caso foi verificado em cartório ou documento pessoal.</li>
 </ul>
-<script id="carga" type="application/json">__CARGA__</script>
 <script>
 (function(){
-const D=JSON.parse(document.getElementById('carga').textContent);
-const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const num=v=>v==null?'—':String(v).replace('.',',');
-const R=D.resumo, soma=o=>Object.values(o||{}).reduce((a,b)=>a+b,0);
-const orgs=[...new Set([...Object.keys(R.comissionados),...Object.keys(R.agentes)])].sort();
-$('#resumo').innerHTML='<div class="grade">'+[['Data',R.geradoEm],['Órgãos',orgs.length],['Comissionados',soma(R.comissionados).toLocaleString('pt-BR')],
- ['Agentes',soma(R.agentes).toLocaleString('pt-BR')],['Pares recíprocos',D.pares.length],
- ['Por nível',Object.entries(R.porNivel).map(([k,v])=>k+' '+v).join(' · ')||'—']].map(([k,v])=>'<div class="cx">'+esc(k)+'<b>'+esc(v)+'</b></div>').join('')+'</div>'
- +'<details><summary>Por órgão</summary><table><tr><th>Órgão</th><th>Comissionados</th><th>Agentes</th></tr>'
- +orgs.map(o=>'<tr><td>'+esc(o)+'</td><td>'+num(R.comissionados[o])+'</td><td>'+num(R.agentes[o])+'</td></tr>').join('')+'</table>'
- +(R.cobertura?'<p class="peq">Cobertura: '+esc(typeof R.cobertura==='string'?R.cobertura:JSON.stringify(R.cobertura))+'</p>':'')+'</details>';
-$('#regra').textContent=R.regra||'—'; $('#amostra').textContent=(R.amostra||0).toLocaleString('pt-BR');
-D.pares.forEach(p=>{p.n=p.casos.length});
-let ord={k:'razao',d:-1}, sel=null;
-function desenhar(){
- const f=$('#fpar').value.toLowerCase(), n=$('#fniv').value, ac=$('#facima').checked;
- const L=D.pares.filter(p=>(!n||p.nivel===n)&&(!ac||p.acima)&&(!f||(p.par+' '+p.casos.map(c=>c.sobrenome).join(' ')).toLowerCase().includes(f)));
- L.sort((a,b)=>{const x=a[ord.k],y=b[ord.k];return (x==null)-(y==null)||(x>y?1:x<y?-1:0)*ord.d});
- $('#tpares tbody').innerHTML=L.map(p=>'<tr data-id="'+p.id+'"'+(p.id===sel?' class="sel"':'')+'><td><a href="#c'+p.id+'">'+esc(p.par)+'</a></td><td>'+num(p.obs)+'</td><td>'+num(p.esp)+'</td><td>'+num(p.razao)+'</td><td>'+num(p.p)+'</td><td class="n-'+esc(p.nivel)+'">'+esc(p.nivel)+(p.acima?' ↑':'')+'</td><td>'+num(p.sobrenomes)+'</td><td>'+p.n+'</td></tr>').join('');
-}
-document.querySelectorAll('#tpares th[data-s]').forEach(th=>th.onclick=()=>{const k=th.dataset.s;ord={k,d:ord.k===k?-ord.d:-1};desenhar()});
-['#fpar','#fniv','#facima'].forEach(s=>$(s).oninput=desenhar);
-$('#tpares tbody').onclick=e=>{const tr=e.target.closest('tr');if(tr){sel=+tr.dataset.id;desenhar()}};
-function tabela(lst,cols){return '<table><tr>'+cols.map(c=>'<th>'+c[0]+'</th>').join('')+'</tr>'+lst.map(x=>'<tr>'+cols.map(c=>'<td>'+c[1](x)+'</td>').join('')+'</tr>').join('')+'</table>'}
-const lig=[['Sentido',x=>esc(x.lado||(x.orgaoComissionado+' ← '+x.orgaoAgente))],['Sobrenome',x=>'<b>'+esc(x.sobrenome)+'</b><br><span class="peq">'+esc(x.regra)+'</span>'],
- ['Frequência na amostra',x=>'<span class="peq">'+esc(x.freq)+'</span>'],['Comissionado',x=>esc(x.comissionado)+'<br><span class="peq">'+esc(x.orgaoComissionado)+'</span>'],
- ['Cargo / lotação',x=>esc(x.cargo)],['Data da nomeação',x=>x.dataNomeacao?esc(x.dataNomeacao)+'<br><span class="peq">'+esc(x.fonteData)+'</span>':'<span class="nv">não verificado</span> sem data'],
- ['Agente',x=>esc(x.agente)+'<br><span class="peq">'+esc(x.orgaoAgente)+'</span>'],['Cargo do agente',x=>esc(x.cargoAgente)]];
-$('#casos').innerHTML=D.pares.map(p=>'<details id="c'+p.id+'"><summary>'+esc(p.par)+' — nível <span class="n-'+esc(p.nivel)+'">'+esc(p.nivel)+'</span> · '+p.n+' ligações · observado '+num(p.obs)+' / esperado '+num(p.esp)+' · p '+num(p.p)+'</summary>'+tabela(p.casos,lig)+'</details>').join('');
-window.addEventListener('hashchange',()=>{const d=document.querySelector(location.hash);if(d&&d.tagName==='DETAILS')d.open=true});
-function lista(id,inp,lst,cols){const f=$(inp).value.toLowerCase();const L=lst.filter(x=>!f||JSON.stringify(x).toLowerCase().includes(f));
- $(id).innerHTML='<p class="peq">'+L.length+' de '+lst.length+'</p>'+tabela(L.slice(0,500),cols)+(L.length>500?'<p class="peq">mostrando 500; filtre para ver o resto</p>':'')}
-const hom=[['Sentido',x=>esc(x.orgaoComissionado+' ← '+x.orgaoAgente)],['Sobrenome',x=>'<b>'+esc(x.sobrenome)+'</b> <span class="nv">não verificado</span>'],
- ['Frequência na amostra',x=>'<span class="peq">'+esc(x.freq)+'</span>'],['Comissionado',x=>esc(x.comissionado)],['Cargo / lotação',x=>esc(x.cargo)],
- ['Agentes com o sobrenome',x=>esc((x.agentes||[]).join('; '))]];
-const ds=()=>lista('#simples','#fsim',D.simples,lig), dh=()=>lista('#homon','#fhom',D.homonimos,hom);
-$('#fsim').oninput=ds;$('#fhom').oninput=dh;desenhar();ds();dh();
+document.documentElement.className='js';
+var tb=document.querySelector('#tpares tbody'),q=function(s){return document.querySelector(s)};
+function filtra(){var f=q('#fpar').value.toLowerCase(),n=q('#fniv').value,a=q('#facima').checked;
+ [].forEach.call(tb.rows,function(r){r.style.display=((!f||r.dataset.busca.indexOf(f)>=0)&&(!n||r.dataset.nivel===n)&&(!a||r.dataset.acima==='1'))?'':'none'})}
+['#fpar','#fniv','#facima'].forEach(function(s){q(s).addEventListener('input',filtra);q(s).addEventListener('change',filtra)});
+var ord={};
+[].forEach.call(document.querySelectorAll('#tpares th[data-s]'),function(th){th.addEventListener('click',function(){
+ var c=+th.dataset.s,d=ord[c]=-(ord[c]||1),rs=[].slice.call(tb.rows);
+ rs.sort(function(x,y){var a=x.cells[c].dataset.v,b=y.cells[c].dataset.v,na=parseFloat(a),nb=parseFloat(b);
+  return (isNaN(na)||isNaN(nb)?a.localeCompare(b):na-nb)*d});rs.forEach(function(r){tb.appendChild(r)})})});
+[].forEach.call(document.querySelectorAll('input.fl'),function(inp){var t=inp.parentNode.nextElementSibling.querySelector('tbody');
+ inp.addEventListener('input',function(){var f=inp.value.toLowerCase();[].forEach.call(t.rows,function(r){r.style.display=!f||r.textContent.toLowerCase().indexOf(f)>=0?'':'none'})})});
 })();
 </script></body></html>
 """

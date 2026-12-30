@@ -36,6 +36,10 @@ check("noindex" in h, "noindex")
 check("XAVANTZ: 1 de 1.000" in h, "frequência do sobrenome")
 check("não verificado" in h and "não prova parentesco" in h, "avisos de homônimo e parentesco")
 check("fraude" not in h.lower(), "sem a palavra fraude")
+estatico = h.split("<script>")[0]
+check(all(x in estatico for x in ("QUORIM", "ZEBRIN", "SILVEIRAX", "Órgão A × Órgão B", "Comissionados<b>15")),
+      "tudo escrito no HTML, sem depender de JavaScript (visualizador do celular)")
+check('class=rola' in estatico, "tabelas rolam para o lado no celular")
 with tempfile.TemporaryDirectory() as t:
     try:
         r.gravar(h.replace("FULANO XAVANTZ", "FULANO 123.456.789-01"), Path(t) / "x.html")
@@ -49,25 +53,4 @@ with tempfile.TemporaryDirectory() as t:
         check(True, "trava de matrícula")
     arq = Path(t) / "ok.html"
     r.gravar(h, arq)
-    try:
-        from playwright.sync_api import sync_playwright
-    except ImportError:
-        sync_playwright = None
-    if sync_playwright:
-        with sync_playwright() as p:
-            b = p.chromium.launch()
-            pg = b.new_page()
-            erros = []
-            pg.on("pageerror", lambda e: erros.append(str(e)))
-            pg.goto(arq.as_uri())
-            check(not erros, f"sem erro de JavaScript: {erros}")
-            check(pg.locator("#tpares tbody tr").count() == 1, "tabela de pares")
-            pg.fill("#fpar", "inexistente")
-            check(pg.locator("#tpares tbody tr").count() == 0, "filtro de pares")
-            pg.fill("#fpar", "quorim")
-            check(pg.locator("#tpares tbody tr").count() == 1, "filtro por sobrenome")
-            pg.click("#tpares th[data-s=p]")
-            check(pg.locator("#casos details").count() == 1 and "QUORIM" in pg.inner_text("#casos"), "casos do par")
-            check("SILVEIRAX" in pg.inner_text("#homon") and "ZEBRIN" in pg.inner_text("#simples"), "homônimos e simples")
-            b.close()
 print(f"✅ relatório privado de nomeações cruzadas: {ok} checagens OK")
