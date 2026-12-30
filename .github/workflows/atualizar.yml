@@ -22,6 +22,11 @@ on:
         type: choice
         options: [manual, externo, vigia]
         default: manual
+      so:
+        description: "Só estes jobs de coleta, separados por vírgula (ex.: coletar_fontes_federais); vazio = coleta inteira"
+        type: string
+        required: false
+        default: ""
 
 # Fila única: nunca rodam duas coletas ao mesmo tempo; a que chega espera a que roda (não cancela).
 concurrency:
@@ -52,15 +57,32 @@ jobs:
     outputs:
       coletar: ${{ steps.reserva.outputs.coletar || 'true' }}
       # so = ",coletar_x,coletar_y," quando a reserva refaz só os jobs que falharam hoje (item c); vazio = coleta inteira
-      so: ${{ steps.reserva.outputs.so || '' }}
+      so: ${{ steps.reserva.outputs.so || steps.manual.outputs.so || '' }}
     steps:
       - name: Checkout (só o script da reserva)
-        if: github.event_name == 'schedule'
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && github.event.inputs.so != '')
         uses: actions/checkout@v4
         with:
           sparse-checkout: |
             scripts
             config
+
+      - name: Disparo manual de só alguns jobs (30/12/2026)
+        id: manual
+        if: github.event_name == 'workflow_dispatch' && github.event.inputs.so != ''
+        env:
+          SO_PEDIDO: ${{ github.event.inputs.so }}
+        run: |
+          ok=$(python3 - <<'PY'
+          import json, os
+          jobs = {k.split("|", 1)[0] for k in json.load(open("config/coleta_bases.json", encoding="utf-8"))["bases"]}
+          pedido = [j.strip() for j in os.environ["SO_PEDIDO"].split(",") if j.strip()]
+          ruins = [j for j in pedido if j not in jobs]
+          print("ERRO " + ",".join(ruins) if ruins or not pedido else "," + ",".join(pedido) + ",")
+          PY
+          )
+          case "$ok" in ERRO*) echo "❌ job desconhecido em so: ${ok#ERRO }"; exit 1 ;; esac
+          echo "▶️ disparo manual só de: $ok"; echo "so=$ok" >> "$GITHUB_OUTPUT"
 
       - name: Reserva do GitHub — refazer só o que falhou hoje, coletar tudo ou encerrar (item c, 27/12/2026)
         id: reserva

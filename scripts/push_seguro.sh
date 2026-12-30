@@ -3,13 +3,16 @@
 # Uso (na raiz do repositório):
 #   bash scripts/push_seguro.sh                     push (código 2 = coleta rodando, push NÃO feito; 1 = push falhou)
 #   bash scripts/push_seguro.sh --disparar-coleta   push e, SÓ se o push foi confirmado no GitHub, dispara uma coleta manual
+#   bash scripts/push_seguro.sh --disparar-coleta --so coletar_x[,coletar_y]   idem, só esses jobs de coleta (30/12/2026)
 # 17/12/2026 (regra do dono de 17/12/2026): o disparo de coleta nunca roda se o push falhar. Não encadeie o disparo com
 # "| tail" ou ";" depois deste script: use a opção --disparar-coleta (ou "&&" sem pipe).
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 
 DISPARAR=0
+SO=""
 [ "${1:-}" = "--disparar-coleta" ] && DISPARAR=1
+[ "${2:-}" = "--so" ] && SO="${3:-}"
 
 if [ -d .git/rebase-merge ] || [ -d .git/rebase-apply ]; then
   echo "❌ há um rebase em andamento — resolva antes; push NÃO feito, coleta NÃO disparada"; exit 1
@@ -34,6 +37,6 @@ fi
 echo "✅ push feito: $(git log --oneline -1)"
 
 if [ "$DISPARAR" = "1" ]; then
-  gh api -X POST repos/cofreabertoms/cofre-aberto-ms/actions/workflows/atualizar.yml/dispatches -f ref=main -f 'inputs[origem]=manual'
-  echo "🔁 coleta manual disparada sobre $(git rev-parse --short HEAD)"
+  gh api -X POST repos/cofreabertoms/cofre-aberto-ms/actions/workflows/atualizar.yml/dispatches -f ref=main -f 'inputs[origem]=manual' -f "inputs[so]=$SO"
+  echo "🔁 coleta manual disparada sobre $(git rev-parse --short HEAD)${SO:+ (só: $SO)}"
 fi
