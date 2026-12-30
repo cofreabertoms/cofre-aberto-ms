@@ -223,6 +223,25 @@ lb = N.linha_de_base({"est_AGEHAB": [{"nome": "Q LOPEZQ"}], "pref_ponta_pora": [
 ok(lb[("est_AGEHAB", "pref_ponta_pora")]["observado"] == 1, "linha de base usa a mesma regra local (1 sobrenome, não 2)")
 N.AMOSTRAS.clear(); N._VALIDA.clear()
 
+# 30/12/2026 (dono): eleito do TSE e a mesma pessoa na folha contam 1 vez; refazer só um órgão; sem disparo no push
+cm, am, cobm = N.bases(None, None, None, None, {"cam_dourados": ([{"NOME": "JOSE CARLOS ZORQUE", "VINCULO": "AGENTE POLITICO"}], "11/2026")})
+ok(len(am["cam_dourados"]) == len({N.regra._nome_completo(x["nome"]) for x in am["cam_dourados"]}) and
+   not any(N.mesma_pessoa(a["nome"], b["nome"]) for i, a in enumerate(am["cam_dourados"]) for b in am["cam_dourados"][i + 1:]),
+   "agente da Câmara de Dourados contado 2 vezes (TSE × folha)")
+ok(N.mesma_pessoa("JOSÉ DA SILVA SOUZA", "Jose Silva Souza") and not N.mesma_pessoa("ANA LIMA", "ANA SOUZA"), "casamento TSE × folha")
+ant = {"resumo": {"geradoEm": "2026-12-29", "comissionados": {"Câmara de Dourados": 9, "TCE-MS": 5}, "agentes": {"Câmara de Dourados": 42}},
+       "pares": [{"orgaoA": "Câmara de Dourados", "orgaoB": "TCE-MS", "nivel": "médio"},
+                 {"orgaoA": "ALEMS", "orgaoB": "TCE-MS", "nivel": "médio", "acaso": {"p": 0.003}}],
+       "simplesCasos": [{"orgaoComissionado": "Câmara de Dourados", "orgaoAgente": "X"}, {"orgaoComissionado": "Y", "orgaoAgente": "X"}],
+       "homonimosCasos": []}
+nov = {"resumo": {"geradoEm": "2026-12-30", "comissionados": {"Câmara de Dourados": 9}, "agentes": {"Câmara de Dourados": 21}},
+       "pares": [], "simplesCasos": [], "homonimosCasos": []}
+j = N.juntar_rodada(ant, nov, "Câmara de Dourados")
+ok(len(j["pares"]) == 1 and j["resumo"]["agentes"]["Câmara de Dourados"] == 21 and len(j["simplesCasos"]) == 1
+   and j["pares"][0]["acaso"]["passaBonferroni"] is True and "refeitos só" in j["resumo"]["rodadaParcial"],
+   "refazer só um órgão troca só o que é dele e recalcula o Bonferroni")
+ok("push" not in wf.get(True, wf.get("on", {})) and "schedule" in wf.get(True, wf.get("on", {})), "cruzamento ainda dispara no push")
+
 if erros:
     print("\n".join("❌ " + e for e in erros)); print(f"❌ nepotismo cruzado: {oks} OK · {len(erros)} erro(s)"); sys.exit(1)
 print(f"✅ nepotismo cruzado (piloto, só fila privada): {oks} checagens OK")

@@ -310,6 +310,21 @@ def folhas_municipais(ano=2026, mes=11, pausa=7):
     return out
 
 
+def mesma_pessoa(a, b):
+    """Mesmo agente em duas fontes (TSE × folha): nome igual, grafia aproximada, mesmo primeiro e último nome, ou um nome
+    contido no outro (nome abreviado na folha ou no registro de candidatura)."""
+    na, nb = regra._nome_completo(a).split(), regra._nome_completo(b).split()
+    if not na or not nb:
+        return False
+    if na == nb or (na[0] == nb[0] and na[-1] == nb[-1]):
+        return True
+    curto, longo = sorted((na, nb), key=len)
+    if len(curto) >= 2 and curto[0] == longo[0] and set(curto) <= set(longo):
+        return True
+    import busca_nomeacao as bn
+    return bn.casa_nome(" ".join(na), " ".join(nb))
+
+
 def bases_municipais(com, ag, cob, fora, municipais):
     tse_p = (_j(ROOT / "config" / "prefeitos_tse_2024_ms.json", {}) or {}).get("municipios") or {}
     tse_v = (_j(ROOT / "config" / "vereadores_tse_2024_ms.json", {}) or {}).get("municipios") or {}
@@ -333,7 +348,9 @@ def bases_municipais(com, ag, cob, fora, municipais):
             if not x.get("NOME") or str(x.get("DATADESLIGAMENTO") or "").strip():
                 continue
             if "AGENTE POLITICO" in vinc.upper():
-                ag[org].append({"nome": x["NOME"], "cargo": f"{x.get('CARGO') or 'agente político'} (folha)"})
+                # 30/12/2026 (dono): o eleito do TSE e a mesma pessoa na folha contavam 2 vezes (Câmara de Dourados 42 para 21)
+                if not any(mesma_pessoa(x["NOME"], p["nome"]) for p in ag[org]):
+                    ag[org].append({"nome": x["NOME"], "cargo": f"{x.get('CARGO') or 'agente político'} (folha)"})
                 continue
             if not COMISS_MUN.search(vinc):
                 fora[org] += 1
@@ -704,12 +721,12 @@ def marcar_instaveis(pares, inv):
     return pares
 
 
-def aplicar_acaso(pares, base, chave_org):
+def aplicar_acaso(pares, base, chave_org, n_testes=None):
     """Só fica "alto" o par muito acima do acaso: observado ≥ 3× o esperado e p < 0,01 (dono, 28/12/2026); senão, no máximo médio."""
     for p in pares:
         b = base.get(chave_org[(p["orgaoA"], p["orgaoB"])])
         p["acaso"] = b
-        limiar = limiar_bonferroni(len(pares))
+        limiar = limiar_bonferroni(n_testes or len(pares))
         if b:
             b["limiarBonferroni"] = round(limiar, 5)
             b["passaBonferroni"] = b["p"] < limiar
@@ -759,6 +776,33 @@ def resumo(com, ag, pares, simples, homonimos, cob):
             "cobertura": cob, "publicacao": "nada publicado; só fila privada; nenhum texto afirma parentesco"}
 
 
+def juntar_rodada(anterior, novo, rotulo):
+    """Troca na rodada anterior só o que envolve `rotulo` (pares, simples, homônimos e contagens do órgão)."""
+    tem = lambda *o: rotulo in o
+    out = dict(anterior)
+    n_testes = len(novo["pares"]) + sum(1 for p in anterior["pares"] if not tem(p["orgaoA"], p["orgaoB"]))
+    lim = limiar_bonferroni(n_testes)
+    velhos = [p for p in anterior["pares"] if not tem(p["orgaoA"], p["orgaoB"])]
+    for p in velhos:   # o limite de Bonferroni depende do total de pares
+        b = p.get("acaso")
+        if b:
+            b["limiarBonferroni"], b["passaBonferroni"] = round(lim, 5), b["p"] < lim
+    out["pares"] = velhos + novo["pares"]
+    out["simplesCasos"] = [x for x in anterior.get("simplesCasos") or [] if not tem(x["orgaoComissionado"], x["orgaoAgente"])] + \
+        [x for x in novo.get("simplesCasos") or [] if tem(x["orgaoComissionado"], x["orgaoAgente"])]
+    out["homonimosCasos"] = [x for x in anterior.get("homonimosCasos") or [] if not tem(x["orgaoComissionado"], x["orgaoAgente"])] + \
+        [x for x in novo.get("homonimosCasos") or [] if tem(x["orgaoComissionado"], x["orgaoAgente"])]
+    r = dict(anterior["resumo"])
+    for campo in ("comissionados", "agentes"):
+        r[campo] = {**r.get(campo, {}), rotulo: novo["resumo"][campo].get(rotulo, 0)}
+    r["paresReciprocos"] = len(out["pares"])
+    r["porNivel"] = dict(Counter(p["nivel"] for p in out["pares"]))
+    r["geradoEm"] = novo["resumo"]["geradoEm"]
+    r["rodadaParcial"] = f"refeitos só os pares de {rotulo} em {novo['resumo']['geradoEm']}; o resto é da rodada de {anterior['resumo'].get('geradoEm')}"
+    out["resumo"] = r
+    return out
+
+
 def main(argv):
     folha = None
     if "--sem-estado" not in argv:
@@ -803,9 +847,17 @@ def main(argv):
     cob["amostrasDeFrequencia"] = montar_amostras(folha, municipais)
     pares, simples, homonimos, ligacoes = cruzar(com, ag, nomeacoes_diarios())
     inv = {v: k for k, v in ROTULO.items()}
+    so, anterior = os.environ.get("SO_ORGAO") or None, None
+    if so:   # 30/12/2026 (dono): refazer só os pares de um órgão, mantendo o resto da rodada anterior
+        anterior = _j(Path(os.environ.get("ANTERIOR_JSON") or "-"), None)
+        if not anterior:
+            raise SystemExit("❌ SO_ORGAO sem ANTERIOR_JSON (saída da rodada anterior)")
+        pares = [p for p in pares if so in (inv[p["orgaoA"]], inv[p["orgaoB"]])]
+        print(f"refazendo só {ROTULO[so]}: {len(pares)} par(es) recíproco(s)")
+    n_testes = len(pares) + (sum(1 for p in anterior["pares"] if ROTULO[so] not in (p["orgaoA"], p["orgaoB"])) if anterior else 0)
     chave_org = {(p["orgaoA"], p["orgaoB"]): (inv[p["orgaoA"]], inv[p["orgaoB"]]) for p in pares}
-    rod = max(int(os.environ.get("ACASO_RODADAS", "1000")), math.ceil(2 / limiar_bonferroni(len(pares))))
-    aplicar_acaso(pares, linha_de_base(com, ag, list(chave_org.values()), rodadas=rod), chave_org)
+    rod = max(int(os.environ.get("ACASO_RODADAS", "1000")), math.ceil(2 / limiar_bonferroni(n_testes)))
+    aplicar_acaso(pares, linha_de_base(com, ag, list(chave_org.values()), rodadas=rod), chave_org, n_testes)
     marcar_instaveis(pares, inv)
     for org, info in BETHA_LEITURAS.items():
         cob[f"{org}_leituras"] = ("estável nas 3 leituras" if info["estavel"] else "base instável — não verificado") + \
@@ -817,13 +869,16 @@ def main(argv):
     casos = {"resumo": r, "pares": pares, "simples": simples,
              "simplesCasos": [x for (a_, b_), lst in ligacoes.items() if (a_, b_) not in recip for x in lst],
              "homonimosCasos": list(HOMONIMOS_CASOS)}
+    if anterior:
+        casos = juntar_rodada(anterior, casos, ROTULO[so])
+        r = casos["resumo"]
     texto = json.dumps(casos, ensure_ascii=False, indent=1)
     if CPF.search(texto):
         raise SystemExit("❌ número com formato de CPF na saída — nada é gravado")
     (SAIDA / "nepotismo_cruzado.json").write_text(texto, encoding="utf-8")
     md = ["# Nepotismo cruzado (SV 13) — piloto, só fila privada", "",
           "Nada afirma parentesco. Sobrenome igual é coincidência até prova em contrário; homônimo = não verificado.", ""]
-    for p in sorted(pares, key=lambda x: -x["forca"]):
+    for p in sorted(casos["pares"], key=lambda x: -x.get("forca", 0)):
         md += [f"## {p['orgaoA']} × {p['orgaoB']} — nível {p['nivel']}", "", f"Texto público proposto: {p['textoPublicoProposto']}", ""]
         for lado, lst in (("A ← B", p["ligacoesAparaB"]), ("B ← A", p["ligacoesBparaA"])):
             for x in lst:
