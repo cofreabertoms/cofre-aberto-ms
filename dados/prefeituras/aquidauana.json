@@ -1,19 +1,19 @@
 {
   "cidade": "Aquidauana",
   "ibge": "5001102",
-  "ultimaAtualizacao": "2026-12-29T02:11:10",
+  "ultimaAtualizacao": "2026-12-30T00:43:20",
   "sistema": "Fiorilli SCPI",
-  "fonte": "Portal de transparência da prefeitura (Fiorilli, pmaquidauana.rcmsuporte.com.br:8079) — Dados Abertos (VersaoJson) — 2026-12-29",
+  "fonte": "Portal de transparência da prefeitura (Fiorilli, pmaquidauana.rcmsuporte.com.br:8079) — Dados Abertos (VersaoJson) — 2026-12-30",
   "portalOficial": "https://aquidauana.ms.gov.br/",
   "codigoEntidade": "1",
   "entidadeNosRegistros": [
     "MUNICIPIO DE AQUIDAUANA"
   ],
   "despesas": {
-    "totalEmpenhado": 150908997.5,
-    "totalLiquidado": 140149600.0,
-    "totalPago": 132356777.42,
-    "empenhos": 3057,
+    "totalEmpenhado": 150958997.5,
+    "totalLiquidado": 140557471.14,
+    "totalPago": 132943961.84,
+    "empenhos": 3060,
     "empenhadoPorNaturezaMes": {
       "319011": {
         "01": 25042125.17,
@@ -83,7 +83,8 @@
         "11": 626465.36
       },
       "335085": {
-        "10": 101575.23
+        "10": 101575.23,
+        "12": 50000.0
       },
       "337170": {
         "03": 100000.0
@@ -289,14 +290,36 @@
     },
     "lista": [
       {
+        "data": "2026-12-22",
+        "empenho": "2265",
+        "natureza": "449051",
+        "fornecedor": "JB ENGENHARIA E COMERCIO LTDA",
+        "documento": "43.361.887/0001-56",
+        "empenhado": 114161.45,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000080/26 - Ano Mod.: 2026 - Modalidade: CONCORRÊNCIA ELETRÔNICA (PORTAL DE COMPRAS) - Nº Mod.: 10 - Mod. Formatada: 10 - Regist"
+      },
+      {
+        "data": "2026-12-22",
+        "empenho": "2264",
+        "natureza": "335085",
+        "fornecedor": "CLUBE DE REGATAS AQUIDAUANA",
+        "documento": "03.158.919/0001-04",
+        "empenhado": 50000.0,
+        "liquidado": 50000.0,
+        "pago": 0.0,
+        "descricao": "A fim de prestar auxílio financeiro ao CLUBE DE REGATAS AQUIDAUANA, para apoio na participação no evento esportivo Campeonato Sul - Mato -Grossense\r\nde Futebol Profissional Série A, edição de 2027, co"
+      },
+      {
         "data": "2026-12-18",
         "empenho": "2263",
         "natureza": "339039",
         "fornecedor": "IRIS A F TRANSPORTES LTDA",
         "documento": "51.115.880/0001-82",
         "empenhado": 113009.0,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 112347.0,
+        "pago": 5617.35,
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000063/26 - Ano Mod.: 2026 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 15 - Mod. Formatada: 15 - Contratação de empresa(s) para a realização de transpo"
       },
       {
@@ -306,7 +329,7 @@
         "fornecedor": "TUCA TRANSPORTES LTDA",
         "documento": "08.814.897/0001-07",
         "empenhado": 16146.0,
-        "liquidado": 0.0,
+        "liquidado": 16146.0,
         "pago": 0.0,
         "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000332/22 - Ano Mod.: 2022 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 43 - Mod. Formatada: 43 - Registro de Preços, para a prest"
       },
@@ -317,8 +340,8 @@
         "fornecedor": "NAF TRANSPORTES EIRELI",
         "documento": "16.622.965/0001-56",
         "empenhado": 55140.0,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 54845.93,
+        "pago": 2742.3,
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000230/22 - Ano Mod.: 2022 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 23 - Mod. Formatada: 23 - CONTRATAÇÃO FUTURA DE EMPRESA DE TRANSPORTE ESCOLARES"
       },
       {
@@ -351,7 +374,7 @@
         "documento": "37.115.409/0001-63",
         "empenhado": 231.21,
         "liquidado": 231.21,
-        "pago": 0.0,
+        "pago": 231.21,
         "descricao": "REFERENTE AO PAGAMENTO DE PRECATÓRIOS JUDICIAIS PARCELADOS."
       },
       {
@@ -967,7 +990,7 @@
         "documento": null,
         "empenhado": 13190.0,
         "liquidado": 13190.0,
-        "pago": 0.0,
+        "pago": 13190.0,
         "descricao": "Pagamento de Licença Prêmio não usufruída de servidor público."
       },
       {
@@ -1079,6 +1102,17 @@
         "liquidado": 780.0,
         "pago": 780.0,
         "descricao": "Realizará o transporte dos atletas que irão participar do Festival da Melhor Idade do MS em Dourados."
+      },
+      {
+        "data": "2026-12-09",
+        "empenho": "2169",
+        "natureza": "449051",
+        "fornecedor": "JB ENGENHARIA E COMERCIO LTDA",
+        "documento": "43.361.887/0001-56",
+        "empenhado": -114161.45,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000080/26 - Ano Mod.: 2026 - Modalidade: CONCORRÊNCIA ELETRÔNICA (PORTAL DE COMPRAS) - Nº Mod.: 10 - Mod. Formatada: 10 - Regist"
       },
       {
         "data": "2026-12-09",
@@ -7435,7 +7469,7 @@
         "documento": "15.465.305/0001-46",
         "empenhado": 267375.36,
         "liquidado": 261641.89,
-        "pago": 63900.0,
+        "pago": 261641.89,
         "descricao": "REFERENTE AO REPASSE DE RECURSOS FINANCEIROS, PARA PAGAMENTOS DE RECURSOS HUMANOS COMO: PROFESSORES, ASSISTENTES PEDAGÓGICOS E OUTROS PROFISSIONAIS DA EDUCAÇÃO NECESSÁRIOS PARA O DESENVOLVIMENTO DE AÇ"
       },
       {
@@ -8447,7 +8481,7 @@
         "documento": "28.934.771/0001-75",
         "empenhado": 360000.0,
         "liquidado": 360000.0,
-        "pago": 189000.0,
+        "pago": 360000.0,
         "descricao": "Pedido gerado a partir do resultado da Licitação de Registro de Preços: 000156/26 - Ano Mod.: 2026 - Modalidade: DISPENSA Carona - Nº Mod.: 62 - Mod. Formatada: 62 - Adesão parcial à Ata de Registro d"
       },
       {
@@ -10273,7 +10307,7 @@
         "documento": null,
         "empenhado": 7917.39,
         "liquidado": 5278.26,
-        "pago": 2639.13,
+        "pago": 5278.26,
         "descricao": "PAGAMENTO DE LICENÇA-PRÊMIO NÃO GOZADA DO SERVIDOR PÚBLICO."
       },
       {
@@ -10317,7 +10351,7 @@
         "documento": "15.465.305/0001-46",
         "empenhado": 51575.23,
         "liquidado": 51575.23,
-        "pago": 25787.36,
+        "pago": 51575.23,
         "descricao": "Referente a repasse de recursos financeiros para aquisição de materiais de consumo e permanentes para atender as demandas da instituição de ensino na Modalidade Educação Especial."
       },
       {
@@ -13650,7 +13684,7 @@
         "documento": "***.***.***-**",
         "empenhado": 61781.15,
         "liquidado": 49424.92,
-        "pago": 37068.69,
+        "pago": 49424.92,
         "descricao": "Requer o Pagamento de Licença-Prêmio não usufruída de servidor público."
       },
       {
@@ -14079,7 +14113,7 @@
         "documento": null,
         "empenhado": 111206.07,
         "liquidado": 49424.92,
-        "pago": 37068.69,
+        "pago": 49424.92,
         "descricao": "REFERENTE AO PAGAMENTO DE LICENÇA-PRÊMIO NÃO GOZADA DE SERVIDORA PÚBLICA."
       },
       {
@@ -14353,8 +14387,8 @@
         "fornecedor": "IRIS A F TRANSPORTES LTDA",
         "documento": "51.115.880/0001-82",
         "empenhado": 448600.0,
-        "liquidado": 36647.1,
-        "pago": 36647.1,
+        "liquidado": 54602.1,
+        "pago": 37544.85,
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000063/26 - Ano Mod.: 2026 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 15 - Mod. Formatada: 15 - Contratação de empresa(s) para a realização de transpo"
       },
       {
@@ -15222,8 +15256,8 @@
         "fornecedor": "DELKAR TRANSPORTES E TURISMO - EIRELI",
         "documento": "35.110.061/0001-96",
         "empenhado": 238594.82,
-        "liquidado": 166628.46,
-        "pago": 166628.46,
+        "liquidado": 219023.49,
+        "pago": 169248.21,
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000063/26 - Ano Mod.: 2026 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 15 - Mod. Formatada: 15 - Contratação de empresa(s) para a realização de transpo"
       },
       {
@@ -16048,7 +16082,7 @@
         "documento": "***.***.***-**",
         "empenhado": 76996.44,
         "liquidado": 51330.96,
-        "pago": 38498.22,
+        "pago": 51330.96,
         "descricao": "REFERENTE AO PAGAMENTO DE LICENÇA PRÊMIO NÃO GOZADA PROCESSO ADMINISTRATIVO Nº 2501/2026."
       },
       {
@@ -16488,7 +16522,7 @@
         "documento": "01.962.760/0001-42",
         "empenhado": 240500.0,
         "liquidado": 236816.65,
-        "pago": 125193.4,
+        "pago": 125525.0,
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000049/22 - Ano Mod.: 2022 - Modalidade: CONCORRÊNCIA - Nº Mod.: 1 - Mod. Formatada: 1 - Contratação de Agência de Publicidade para prestação de servi"
       },
       {
@@ -19018,7 +19052,7 @@
         "documento": null,
         "empenhado": 222412.14,
         "liquidado": 74137.38,
-        "pago": 61781.15,
+        "pago": 74137.38,
         "descricao": "PAGAMENTO DE LICENÇA-PRÊMIO NÃO GOZADA DE SERVIDORA PÚBLICA."
       },
       {
@@ -21295,7 +21329,7 @@
         "documento": "21.268.622/0001-75",
         "empenhado": 1047600.0,
         "liquidado": 692400.0,
-        "pago": 521800.0,
+        "pago": 607100.0,
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000118/25 - Ano Mod.: 2025 - Modalidade: PREGÃO ELETRÔNICO - Nº Mod.: 31 - Mod. Formatada: 31 - Contratação de empresa de tecnologia da informação, pa"
       },
       {
@@ -26079,8 +26113,8 @@
         "fornecedor": "TUCA TRANSPORTES LTDA",
         "documento": "08.814.897/0001-07",
         "empenhado": 656918.37,
-        "liquidado": 49767.78,
-        "pago": 49767.78,
+        "liquidado": 108823.96,
+        "pago": 52720.58,
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000350/21 - Ano Mod.: 2021 - Modalidade: PREGÃO PRESENCIAL - Nº Mod.: 57 - Mod. Formatada: 57 - Contratação futura de empresa de transporte de escolar"
       },
       {
@@ -30623,7 +30657,7 @@
         "documento": "***.***.***-**",
         "empenhado": 65696.76,
         "liquidado": 60220.83,
-        "pago": 54746.4,
+        "pago": 60220.83,
         "descricao": "REFERENTE AO PAGAMENTO DE LICENÇA PRÊMIO NÃO GOZADA MATRÍCULA: 27."
       },
       {
@@ -30755,7 +30789,7 @@
         "documento": "***.***.***-**",
         "empenhado": 212319.8,
         "liquidado": 194626.41,
-        "pago": 176933.1,
+        "pago": 194626.41,
         "descricao": "REFERENTE AO PAGAMENTO DE LICENÇA PRÊMIO NÃO GOZADA MATRÍCULA: 0009."
       },
       {
@@ -30963,8 +30997,8 @@
         "fornecedor": "TUCA TRANSPORTES LTDA",
         "documento": "08.814.897/0001-07",
         "empenhado": 150000.0,
-        "liquidado": 102895.56,
-        "pago": 102895.56,
+        "liquidado": 148021.56,
+        "pago": 105959.16,
         "descricao": "Registro de Preços, para a prestação futura de empresas especializadas em transporte de escolares para situações esporádicas e de emergência para atender a Rede Municipal de Ensino - Aquidauana/MS pel"
       },
       {
@@ -37658,7 +37692,7 @@
   "outrasEntidadesExecutivo": {
     "4": {
       "nome": "FUNDO MUNICIPAL DE SAUDE DE AQUIDAUANA",
-      "empenhos": 3095,
+      "empenhos": 3096,
       "empenhadoPorNaturezaMes": {
         "319011": {
           "01": 29429742.85,
@@ -37684,7 +37718,7 @@
           "01": 2050000.0,
           "10": -818389.15,
           "11": -270488.77,
-          "12": 233755.95
+          "12": 236441.14
         },
         "335043": {
           "01": 329519.18,
@@ -37761,7 +37795,7 @@
         "339040": {
           "04": 2850.13,
           "11": 15850.36,
-          "12": 684.47
+          "12": 3454.29
         },
         "339043": {
           "09": 28081.8

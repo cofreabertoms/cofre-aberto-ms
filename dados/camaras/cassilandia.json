@@ -1,7 +1,7 @@
 {
   "cidade": "Cassilândia",
-  "ultimaAtualizacao": "2026-12-29T02:11:33",
-  "fonte": "Portal Transparência Fiorilli (45.189.53.3:8076) — Dados Abertos — 2026-12-29T02:11:33",
+  "ultimaAtualizacao": "2026-12-30T00:43:22",
+  "fonte": "Portal Transparência Fiorilli (45.189.53.3:8076) — Dados Abertos — 2026-12-30T00:43:22",
   "sistema": "Fiorilli SCPI 9.0",
   "portalOficial": "https://www.cassilandia.ms.leg.br/",
   "temDadosFinanceiros": true,
@@ -1216,16 +1216,16 @@
     }
   ],
   "despesasInstitucionais": {
-    "totalGeral": 7598668.78,
-    "totalNotas": 609,
+    "totalGeral": 7614842.17,
+    "totalNotas": 621,
     "entidadeNosRegistros": [
       "Câmara Municipal de Cassilândia"
     ],
     "porCategoria": {
       "Vencimentos e Vantagens Fixas — Pessoal Civil": 4723294.86,
       "Diárias — Civil": 672655.92,
+      "Obrigações Patronais": 652421.7,
       "Outros Serviços de Terceiros — Pessoa Jurídica": 646712.73,
-      "Obrigações Patronais": 636248.31,
       "Serviços de Consultoria": 283688.07,
       "Aporte para Cobertura de Déficit Atuarial do RPPS": 247273.74,
       "Material de Consumo": 195793.66,
@@ -1526,6 +1526,19 @@
         "empenhado": 36307.0
       },
       {
+        "data": "2026-10-21",
+        "fornecedor": "INSS-INSTITUTO DE PREVIDENCIA SOCIAL",
+        "cnpj": "29.979.036/0001-40",
+        "categoria": "Obrigações Patronais",
+        "valor": 32350.0,
+        "descricao": "CONTRIBUIÇÃO PREVIDENCIÁRIA PARTE PATRONAL, EXERCÍCIO 2026.",
+        "empenho": "458",
+        "elemento": "13",
+        "natureza": "319013",
+        "pago": 32350.0,
+        "empenhado": 32350.0
+      },
+      {
         "data": "2026-01-05",
         "fornecedor": "ENERGISA - MS - DISTRIB. DE ENERGIA S.A.",
         "cnpj": "15.413.826/0001-50",
@@ -1576,19 +1589,6 @@
         "natureza": "339030",
         "pago": 17415.19,
         "empenhado": 18357.45
-      },
-      {
-        "data": "2026-10-21",
-        "fornecedor": "INSS-INSTITUTO DE PREVIDENCIA SOCIAL",
-        "cnpj": "29.979.036/0001-40",
-        "categoria": "Obrigações Patronais",
-        "valor": 16435.41,
-        "descricao": "CONTRIBUIÇÃO PREVIDENCIÁRIA PARTE PATRONAL, EXERCÍCIO 2026.",
-        "empenho": "458",
-        "elemento": "13",
-        "natureza": "319013",
-        "pago": 16435.41,
-        "empenhado": 32350.0
       },
       {
         "data": "2026-01-19",
@@ -7779,6 +7779,19 @@
         "empenhado": 270.0
       },
       {
+        "data": "2026-12-11",
+        "fornecedor": "INSS-INSTITUTO DE PREVIDENCIA SOCIAL",
+        "cnpj": "29.979.036/0001-40",
+        "categoria": "Obrigações Patronais",
+        "valor": 258.8,
+        "descricao": "VALOR QUE SE EMPENHA REF. A COMPLEMENTAÇÃO DO EMP. 458 PARA CONTRIBUIÇÃO PREVIDENCIÁRIA PARTE PATRONAL MÊS 12/2026.",
+        "empenho": "560",
+        "elemento": "13",
+        "natureza": "319013",
+        "pago": 258.8,
+        "empenhado": 520.82
+      },
+      {
         "data": "2026-05-07",
         "fornecedor": "COMERCIO DE GAS MARTINS LTDA",
         "cnpj": "29.866.496/0001-62",
@@ -8676,6 +8689,19 @@
         "empenhado": -112.76
       },
       {
+        "data": "2026-12-29",
+        "fornecedor": "CAIXA ECONOMICA FEDERAL - CASSILÂNDIA",
+        "cnpj": "00.360.305/4442-58",
+        "categoria": "Outros Serviços de Terceiros — Pessoa Jurídica",
+        "valor": 0.0,
+        "descricao": "anulação em virtude do valor não utilizado em empenho estimado.",
+        "empenho": "15",
+        "elemento": "39",
+        "natureza": "339039",
+        "pago": 0.0,
+        "empenhado": -101.0
+      },
+      {
         "data": "2026-12-22",
         "fornecedor": "FIXA COMUNICACAO E EVENTOS LTDA.",
         "cnpj": "09.498.724/0001-81",
@@ -8702,6 +8728,19 @@
         "empenhado": -8264.03
       },
       {
+        "data": "2026-12-29",
+        "fornecedor": "S.H INFORMÁTICA LTDA",
+        "cnpj": "06.048.539/0001-05",
+        "categoria": "Outros Serviços de Terceiros — Pessoa Jurídica",
+        "valor": 0.0,
+        "descricao": "VALOR QUE SE EMPENHA REF. A PRESTAÇÃO DE SERVIÇOS DE GERENCIAMENTO DE FROTA PARA SERVIÇOS DE MUQUE, SOCORRO MECÃNICO, GUINCHO E MANUTENÇÃO PREVENTIVA E CORRETIVA DOS VEÍCULOS PERTENCENTES A ESTA CASA",
+        "empenho": "31",
+        "elemento": "39",
+        "natureza": "339039",
+        "pago": 0.0,
+        "empenhado": -8.3
+      },
+      {
         "data": "2026-09-11",
         "fornecedor": "S.H INFORMÁTICA LTDA",
         "cnpj": "06.048.539/0001-05",
@@ -8713,6 +8752,71 @@
         "natureza": "339039",
         "pago": 0.0,
         "empenhado": -3340.01
+      },
+      {
+        "data": "2026-12-29",
+        "fornecedor": "S.H INFORMÁTICA LTDA",
+        "cnpj": "06.048.539/0001-05",
+        "categoria": "Material de Consumo",
+        "valor": 0.0,
+        "descricao": "anulado em virtude denão utilização em empenho estimado",
+        "empenho": "34",
+        "elemento": "30",
+        "natureza": "339030",
+        "pago": 0.0,
+        "empenhado": -852.55
+      },
+      {
+        "data": "2026-12-29",
+        "fornecedor": "S.H INFORMÁTICA LTDA",
+        "cnpj": "06.048.539/0001-05",
+        "categoria": "Material de Consumo",
+        "valor": 0.0,
+        "descricao": "anulação em virtude de valor não utilizado em empenha estimado.",
+        "empenho": "35",
+        "elemento": "30",
+        "natureza": "339030",
+        "pago": 0.0,
+        "empenhado": -3780.04
+      },
+      {
+        "data": "2026-12-29",
+        "fornecedor": "S.H INFORMÁTICA LTDA",
+        "cnpj": "06.048.539/0001-05",
+        "categoria": "Material de Consumo",
+        "valor": 0.0,
+        "descricao": "Valor que se empenha ref. ao Pedido gerado a partir do resultado da Licitação: 000375/22 - Ano Mod.: 2022 - Modalidade: CM - PREGÃO ELETRÔNICO - Nº Mod.: 42 - Mod. Formatada: 42 - PRESTAÇÃO DE SERVIÇO",
+        "empenho": "35",
+        "elemento": "30",
+        "natureza": "339030",
+        "pago": 0.0,
+        "empenhado": -70.97
+      },
+      {
+        "data": "2026-12-29",
+        "fornecedor": "S.H INFORMÁTICA LTDA",
+        "cnpj": "06.048.539/0001-05",
+        "categoria": "Material de Consumo",
+        "valor": 0.0,
+        "descricao": "anulação em virtude do valor não utilizado em empenho estimado.",
+        "empenho": "36",
+        "elemento": "30",
+        "natureza": "339030",
+        "pago": 0.0,
+        "empenhado": -1138.73
+      },
+      {
+        "data": "2026-12-29",
+        "fornecedor": "COMERCIAL K & D LTDA",
+        "cnpj": "17.182.696/0001-17",
+        "categoria": "Material de Consumo",
+        "valor": 0.0,
+        "descricao": "anulação em virtude do valor não utilizado em empenho estimado.",
+        "empenho": "47",
+        "elemento": "30",
+        "natureza": "339030",
+        "pago": 0.0,
+        "empenhado": -342.0
       },
       {
         "data": "2026-03-30",
@@ -8739,6 +8843,19 @@
         "natureza": "339014",
         "pago": 0.0,
         "empenhado": 1824.21
+      },
+      {
+        "data": "2026-12-29",
+        "fornecedor": "S.H INFORMÁTICA LTDA",
+        "cnpj": "06.048.539/0001-05",
+        "categoria": "Material de Consumo",
+        "valor": 0.0,
+        "descricao": "anulação em virtude do valor não utilizado em empenho estimado.",
+        "empenho": "180",
+        "elemento": "30",
+        "natureza": "339030",
+        "pago": 0.0,
+        "empenhado": -103.2
       },
       {
         "data": "2026-12-22",
@@ -8778,6 +8895,32 @@
         "natureza": "339014",
         "pago": 0.0,
         "empenhado": 670.03
+      },
+      {
+        "data": "2026-12-29",
+        "fornecedor": "S.H INFORMÁTICA LTDA",
+        "cnpj": "06.048.539/0001-05",
+        "categoria": "Material de Consumo",
+        "valor": 0.0,
+        "descricao": "anulação em virtude do valor não utilizado em empenho estimado.",
+        "empenho": "334",
+        "elemento": "30",
+        "natureza": "339030",
+        "pago": 0.0,
+        "empenhado": -942.26
+      },
+      {
+        "data": "2026-12-29",
+        "fornecedor": "S.H INFORMÁTICA LTDA",
+        "cnpj": "06.048.539/0001-05",
+        "categoria": "Material de Consumo",
+        "valor": 0.0,
+        "descricao": "anulação em virtude do valor não utilizado em empenho estimado.",
+        "empenho": "339",
+        "elemento": "30",
+        "natureza": "339030",
+        "pago": 0.0,
+        "empenhado": -5868.01
       },
       {
         "data": "2026-08-31",
@@ -9105,17 +9248,17 @@
         "empenhado": 180532.14
       },
       {
-        "data": "2026-12-11",
+        "data": "2026-12-29",
         "fornecedor": "INSS-INSTITUTO DE PREVIDENCIA SOCIAL",
         "cnpj": "29.979.036/0001-40",
         "categoria": "Obrigações Patronais",
         "valor": 0.0,
-        "descricao": "VALOR QUE SE EMPENHA REF. A COMPLEMENTAÇÃO DO EMP. 458 PARA CONTRIBUIÇÃO PREVIDENCIÁRIA PARTE PATRONAL MÊS 12/2026.",
+        "descricao": "anulação em virtude do valor não utilizado em empenho estimado.",
         "empenho": "560",
         "elemento": "13",
         "natureza": "319013",
         "pago": 0.0,
-        "empenhado": 520.82
+        "empenhado": -262.02
       },
       {
         "data": "2026-12-18",
@@ -9155,6 +9298,19 @@
         "natureza": "339030",
         "pago": 0.0,
         "empenhado": 14700.0
+      },
+      {
+        "data": "2026-12-29",
+        "fornecedor": "LAERTE DOS SANTOS GONCALVES",
+        "cnpj": "26.929.637/0001-50",
+        "categoria": "Outros Serviços de Terceiros — Pessoa Jurídica",
+        "valor": 0.0,
+        "descricao": "VALOR QUE SE EMPENHA REF. AO SERVIÇOS DE MÃO DE OBRA DOS CARREGADORES DA MUDANÇA DOS MÓVEIS DESTA CASA DE LEIS PARA O NOVO PRÉDIO LOCADO.",
+        "empenho": "578",
+        "elemento": "39",
+        "natureza": "339039",
+        "pago": 0.0,
+        "empenhado": 2650.0
       }
     ]
   },

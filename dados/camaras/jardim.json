@@ -1,7 +1,7 @@
 {
   "cidade": "Jardim",
-  "ultimaAtualizacao": "2026-12-29T02:11:33",
-  "fonte": "Portal Transparência Fiorilli (200.209.160.171:8079) — Dados Abertos — 2026-12-29T02:11:33",
+  "ultimaAtualizacao": "2026-12-30T00:43:22",
+  "fonte": "Portal Transparência Fiorilli (200.209.160.171:8079) — Dados Abertos — 2026-12-30T00:43:22",
   "sistema": "Fiorilli SCPI 9.0",
   "portalOficial": "https://camaramunicipaldejardim.ms.gov.br/",
   "temDadosFinanceiros": true,
@@ -1913,18 +1913,18 @@
     }
   ],
   "despesasInstitucionais": {
-    "totalGeral": 7117659.95,
-    "totalNotas": 572,
+    "totalGeral": 7425898.7,
+    "totalNotas": 579,
     "entidadeNosRegistros": [
       "CÂMARA MUNICIPAL DE JARDIM"
     ],
     "porCategoria": {
-      "Vencimentos e Vantagens Fixas — Pessoal Civil": 3663662.34,
+      "Vencimentos e Vantagens Fixas — Pessoal Civil": 3881542.05,
       "Diárias — Civil": 1143800.0,
+      "Obrigações Patronais": 724354.68,
       "Serviços de Consultoria": 706431.43,
-      "Obrigações Patronais": 665368.64,
-      "Outros Serviços de Terceiros — Pessoa Jurídica": 540716.12,
-      "Serviços de Tecnologia da Informação": 253639.74,
+      "Outros Serviços de Terceiros — Pessoa Jurídica": 560589.12,
+      "Serviços de Tecnologia da Informação": 265139.74,
       "Material de Consumo": 97832.08,
       "Contribuições": 36119.6,
       "Equipamentos e Material Permanente": 10090.0
@@ -1974,13 +1974,26 @@
         "fornecedor": "I N S S - INST.NACIONAL DE SEG.SOCIAL",
         "cnpj": "29.979.036/0458-37",
         "categoria": "Obrigações Patronais",
-        "valor": 664644.53,
+        "valor": 720000.0,
         "descricao": "VALOR QUE SE EMPENHA INSS PATRONAL NO ANO 2026.",
         "empenho": "19",
         "elemento": "13",
         "natureza": "319013",
-        "pago": 664644.53,
+        "pago": 720000.0,
         "empenhado": 720000.0
+      },
+      {
+        "data": "2026-12-28",
+        "fornecedor": "CAMARA MUNICIPAL DE JARDIM",
+        "cnpj": "01.952.654/0001-88",
+        "categoria": "Vencimentos e Vantagens Fixas — Pessoal Civil",
+        "valor": 261302.82,
+        "descricao": "VALOR QUE SE EMPENHA REFERENTE A FOLHA DE PAGAMENTO - COMISSIONADOS E EFETIVOS DEZEMBRO /2026.",
+        "empenho": "552",
+        "elemento": "11",
+        "natureza": "319011",
+        "pago": 261302.82,
+        "empenhado": 261302.82
       },
       {
         "data": "2026-05-07",
@@ -2178,19 +2191,6 @@
         "empenhado": 44511.6
       },
       {
-        "data": "2026-12-28",
-        "fornecedor": "CAMARA MUNICIPAL DE JARDIM",
-        "cnpj": "01.952.654/0001-88",
-        "categoria": "Vencimentos e Vantagens Fixas — Pessoal Civil",
-        "valor": 43423.11,
-        "descricao": "VALOR QUE SE EMPENHA REFERENTE A FOLHA DE PAGAMENTO - COMISSIONADOS E EFETIVOS DEZEMBRO /2026.",
-        "empenho": "552",
-        "elemento": "11",
-        "natureza": "319011",
-        "pago": 43423.11,
-        "empenhado": 261302.82
-      },
-      {
         "data": "2026-01-05",
         "fornecedor": "JAISON COUTINHO ME",
         "cnpj": "11.103.343/0001-06",
@@ -2241,6 +2241,19 @@
         "natureza": "339039",
         "pago": 20024.79,
         "empenhado": 25000.0
+      },
+      {
+        "data": "2026-12-28",
+        "fornecedor": "RODRIGO TAKESHI SEIKE - ME",
+        "cnpj": "09.283.317/0001-57",
+        "categoria": "Outros Serviços de Terceiros — Pessoa Jurídica",
+        "valor": 18500.0,
+        "descricao": "SERVIÇO DE BUFFET COMPLETO PARA 250 PESSOAS ENTREGA DE MEDALHA DE CIDADÃO JARDINENSE E TITULO DE [pessoa]",
+        "empenho": "555",
+        "elemento": "39",
+        "natureza": "339039",
+        "pago": 18500.0,
+        "empenhado": 18500.0
       },
       {
         "data": "2026-12-22",
@@ -2332,6 +2345,19 @@
         "natureza": "339030",
         "pago": 12149.97,
         "empenhado": 23065.0
+      },
+      {
+        "data": "2026-12-28",
+        "fornecedor": "JARDIM INFORMATICA LTDA - ME",
+        "cnpj": "02.448.860/0001-18",
+        "categoria": "Serviços de Tecnologia da Informação",
+        "valor": 11500.0,
+        "descricao": "VALOR QUE SE EMPENHA REFERENTE A AQUISIÇÃO DO CONJUNTO DE LICENÇAS DE SOFWARE DE SEGURANÇA DE TI, PARA A PRESERVAÇÃO DOS SERVIÇOS DA CÂMARA MUNICIPAL DE JARDIM - MS.",
+        "empenho": "553",
+        "elemento": "40",
+        "natureza": "339040",
+        "pago": 11500.0,
+        "empenhado": 11500.0
       },
       {
         "data": "2026-06-24",
@@ -3229,6 +3255,19 @@
         "natureza": "339030",
         "pago": 3800.0,
         "empenhado": 3800.0
+      },
+      {
+        "data": "2026-12-28",
+        "fornecedor": "I N S S - INST.NACIONAL DE SEG.SOCIAL",
+        "cnpj": "29.979.036/0458-37",
+        "categoria": "Obrigações Patronais",
+        "valor": 3630.57,
+        "descricao": "VALOR QUE SE EMPENHA REFERENTE A CONTRIBUIÇÃO PATRONAL PARA O RPPS-IPJ ( INSTITUTO DE PREVIDÊNCIA) - DEZEMBRO DE 2026.",
+        "empenho": "554",
+        "elemento": "13",
+        "natureza": "319013",
+        "pago": 3630.57,
+        "empenhado": 3630.57
       },
       {
         "data": "2026-05-25",
@@ -8188,12 +8227,12 @@
         "fornecedor": "CAIXA ECONOMICA FEDERAL-AGENCIA JARDIM",
         "cnpj": "00.360.305/1144-60",
         "categoria": "Outros Serviços de Terceiros — Pessoa Jurídica",
-        "valor": 1311.56,
+        "valor": 1384.56,
         "descricao": "VALOR QUE SE EMPENHA REFERENTE A DESPESA COM SERVIÇOS DE TARIFAS BANCÁRIAS - CAIXA ECONOMICA FEDERAL, BANCO : 104, AGÊNCIA 1144, C/C: 133-9, NO ANO DE 2026.",
         "empenho": "18",
         "elemento": "39",
         "natureza": "339039",
-        "pago": 1311.56,
+        "pago": 1384.56,
         "empenhado": 10000.0
       },
       {
@@ -8533,6 +8572,19 @@
         "natureza": "339014",
         "pago": 1200.0,
         "empenhado": 1200.0
+      },
+      {
+        "data": "2026-12-07",
+        "fornecedor": "11.274.591 DANIELLI FLORES ARRUDA",
+        "cnpj": "11.274.591/0001-01",
+        "categoria": "Outros Serviços de Terceiros — Pessoa Jurídica",
+        "valor": 1000.0,
+        "descricao": "VALOR QUE SE EMPENHA REFERENTE A COBERTURA DE ATE 04 HORAS DA CDERIMÔNIA DE ENTREGA DOS TÍTULOS DE CIDADÃO JARDINENSE DE 2026, EM 17 DE DEZEMBRO DE 2026, COM TRATAMENTO DE IMAGEM EM ALTA RESOLUÇÃO E D",
+        "empenho": "505",
+        "elemento": "39",
+        "natureza": "339039",
+        "pago": 1000.0,
+        "empenhado": 1000.0
       },
       {
         "data": "2026-01-05",
@@ -8964,6 +9016,19 @@
         "empenhado": 300.0
       },
       {
+        "data": "2026-12-23",
+        "fornecedor": "CRISTINA FLORES BAPTISTA - ME",
+        "cnpj": "20.029.945/0001-43",
+        "categoria": "Outros Serviços de Terceiros — Pessoa Jurídica",
+        "valor": 300.0,
+        "descricao": "VALOR QUE SE EMPENHA REFERENTE A CARIMBO 302 MEDINDO 0,04 X 0, 02M, VISA ASSEGURAR O REGISTRO E PRESERVAÇÃO DOCUMENTAL DAS ATIVIDADES INSTITUCIONAIS DO PODER LEGISLATIVO MUNICIPAL.",
+        "empenho": "550",
+        "elemento": "39",
+        "natureza": "339039",
+        "pago": 300.0,
+        "empenhado": 300.0
+      },
+      {
         "data": "2026-01-05",
         "fornecedor": "OI S.A.",
         "cnpj": "76.535.764/0001-43",
@@ -9055,6 +9120,32 @@
         "empenhado": -137128.1
       },
       {
+        "data": "2026-12-29",
+        "fornecedor": "ENERGISA MS - DIST. DE ENERGIA S.A.",
+        "cnpj": "15.413.826/0001-50",
+        "categoria": "Outros Serviços de Terceiros — Pessoa Jurídica",
+        "valor": 0.0,
+        "descricao": "ANULAÇÃO DE SALDO DE EMPENHO POR ESTIMATIVA POR NÃO UTILIZAÇAO",
+        "empenho": "16",
+        "elemento": "39",
+        "natureza": "339039",
+        "pago": 0.0,
+        "empenhado": -4975.21
+      },
+      {
+        "data": "2026-12-29",
+        "fornecedor": "CORREIOS",
+        "cnpj": "34.028.316/0001-03",
+        "categoria": "Outros Serviços de Terceiros — Pessoa Jurídica",
+        "valor": 0.0,
+        "descricao": "ANULAÇÃO DE SALDO DE EMPENHO POR ESTIMATIVA POR NÃO UTILIZAÇAO",
+        "empenho": "17",
+        "elemento": "39",
+        "natureza": "339039",
+        "pago": 0.0,
+        "empenhado": -2076.68
+      },
+      {
         "data": "2026-08-11",
         "fornecedor": "CAIXA ECONOMICA FEDERAL-AGENCIA JARDIM",
         "cnpj": "00.360.305/1144-60",
@@ -9068,6 +9159,19 @@
         "empenhado": -8166.44
       },
       {
+        "data": "2026-12-29",
+        "fornecedor": "CAIXA ECONOMICA FEDERAL-AGENCIA JARDIM",
+        "cnpj": "00.360.305/1144-60",
+        "categoria": "Outros Serviços de Terceiros — Pessoa Jurídica",
+        "valor": 0.0,
+        "descricao": "ANULAÇÃO DE SALDO DE EMPENHO POR ESTIMATIVA POR NÃO UTILIZAÇAO",
+        "empenho": "18",
+        "elemento": "39",
+        "natureza": "339039",
+        "pago": 0.0,
+        "empenhado": -449.0
+      },
+      {
         "data": "2026-06-24",
         "fornecedor": "I.P.J. - INST.SERV.MUN.DE JARDIM",
         "cnpj": "02.246.328/0001-18",
@@ -9079,6 +9183,32 @@
         "natureza": "319113",
         "pago": 0.0,
         "empenhado": -14275.89
+      },
+      {
+        "data": "2026-12-29",
+        "fornecedor": "CAMARA MUNICIPAL DE JARDIM",
+        "cnpj": "01.952.654/0001-88",
+        "categoria": "Vencimentos e Vantagens Fixas — Pessoal Civil",
+        "valor": 0.0,
+        "descricao": "ANULAÇAO DE ESTIMATIVA DE FOLHA DE PAGAMENTO DOS VEREADORES PARA O EXERCÍCIO DE 2026",
+        "empenho": "21",
+        "elemento": "11",
+        "natureza": "319011",
+        "pago": 0.0,
+        "empenhado": -12800.0
+      },
+      {
+        "data": "2026-12-29",
+        "fornecedor": "OI S.A.",
+        "cnpj": "76.535.764/0001-43",
+        "categoria": "Outros Serviços de Terceiros — Pessoa Jurídica",
+        "valor": 0.0,
+        "descricao": "ANULAÇÃO DE SALDO DE EMPENHO POR ESTIMATIVA POR NÃO UTILIZAÇAO",
+        "empenho": "23",
+        "elemento": "39",
+        "natureza": "339039",
+        "pago": 0.0,
+        "empenhado": -756.85
       },
       {
         "data": "2026-08-11",
@@ -9326,45 +9456,6 @@
         "natureza": "339014",
         "pago": 0.0,
         "empenhado": -2400.0
-      },
-      {
-        "data": "2026-12-07",
-        "fornecedor": "11.274.591 DANIELLI FLORES ARRUDA",
-        "cnpj": "11.274.591/0001-01",
-        "categoria": "Outros Serviços de Terceiros — Pessoa Jurídica",
-        "valor": 0.0,
-        "descricao": "VALOR QUE SE EMPENHA REFERENTE A COBERTURA DE ATE 04 HORAS DA CDERIMÔNIA DE ENTREGA DOS TÍTULOS DE CIDADÃO JARDINENSE DE 2026, EM 17 DE DEZEMBRO DE 2026, COM TRATAMENTO DE IMAGEM EM ALTA RESOLUÇÃO E D",
-        "empenho": "505",
-        "elemento": "39",
-        "natureza": "339039",
-        "pago": 0.0,
-        "empenhado": 1000.0
-      },
-      {
-        "data": "2026-12-23",
-        "fornecedor": "CRISTINA FLORES BAPTISTA - ME",
-        "cnpj": "20.029.945/0001-43",
-        "categoria": "Outros Serviços de Terceiros — Pessoa Jurídica",
-        "valor": 0.0,
-        "descricao": "VALOR QUE SE EMPENHA REFERENTE A CARIMBO 302 MEDINDO 0,04 X 0, 02M, VISA ASSEGURAR O REGISTRO E PRESERVAÇÃO DOCUMENTAL DAS ATIVIDADES INSTITUCIONAIS DO PODER LEGISLATIVO MUNICIPAL.",
-        "empenho": "550",
-        "elemento": "39",
-        "natureza": "339039",
-        "pago": 0.0,
-        "empenhado": 300.0
-      },
-      {
-        "data": "2026-12-28",
-        "fornecedor": "JARDIM INFORMATICA LTDA - ME",
-        "cnpj": "02.448.860/0001-18",
-        "categoria": "Serviços de Tecnologia da Informação",
-        "valor": 0.0,
-        "descricao": "VALOR QUE SE EMPENHA REFERENTE A AQUISIÇÃO DO CONJUNTO DE LICENÇAS DE SOFWARE DE SEGURANÇA DE TI, PARA A PRESERVAÇÃO DOS SERVIÇOS DA CÂMARA MUNICIPAL DE JARDIM - MS.",
-        "empenho": "553",
-        "elemento": "40",
-        "natureza": "339040",
-        "pago": 0.0,
-        "empenhado": 11500.0
       }
     ]
   },
@@ -9377,6 +9468,6 @@
   "naoVerificado": {
     "verbaIndenizatoria": "não verificado: no portal desta câmara não há empenho de indenização (elemento 3.3.90.93) pago a vereador; se a câmara paga verba indenizatória, ela não aparece separada por vereador",
     "notasFiscais": "não verificado: o portal da câmara não publica verba indenizatória nem notas fiscais separadas por vereador, e não há prestação de contas de cada vereador no portal; quem quiser as notas pode pedir à câmara pela Lei de Acesso à Informação (e-SIC)",
-    "subsidio": "não verificado: a folha de pagamento (subsídio) não respondeu no portal de transparência da câmara (tentativa em 2026-12-29)"
+    "subsidio": "não verificado: a folha de pagamento (subsídio) não respondeu no portal de transparência da câmara (tentativa em 2026-12-30)"
   }
 }

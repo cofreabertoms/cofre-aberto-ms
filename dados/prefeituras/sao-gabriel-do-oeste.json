@@ -1,9 +1,9 @@
 {
   "cidade": "São Gabriel do Oeste",
   "ibge": "5007695",
-  "ultimaAtualizacao": "2026-12-29T02:24:30",
+  "ultimaAtualizacao": "2026-12-30T00:54:07",
   "sistema": "Fiorilli SCPI",
-  "fonte": "Portal de transparência da prefeitura (Fiorilli, appsaogabriel.rcmsuporte.com.br:8086) — Dados Abertos (VersaoJson) — 2026-12-29",
+  "fonte": "Portal de transparência da prefeitura (Fiorilli, appsaogabriel.rcmsuporte.com.br:8086) — Dados Abertos (VersaoJson) — 2026-12-30",
   "portalOficial": null,
   "codigoEntidade": "14",
   "entidadeNosRegistros": [
@@ -13,7 +13,7 @@
     "totalEmpenhado": 78876528.35,
     "totalLiquidado": 75374052.96,
     "totalPago": 73497264.77,
-    "empenhos": 4435,
+    "empenhos": 4437,
     "empenhadoPorNaturezaMes": {
       "319004": {
         "01": 11935.92,
@@ -315,7 +315,8 @@
         "03": 187192.1,
         "08": 1585336.06,
         "10": -689941.12,
-        "11": -124502.33
+        "11": -124502.33,
+        "12": 0.0
       },
       "449052": {
         "01": 86458.0,
@@ -348,6 +349,28 @@
       }
     },
     "lista": [
+      {
+        "data": "2026-12-29",
+        "empenho": "4154",
+        "natureza": "449051",
+        "fornecedor": "DIAS CONSTRUTORA E EMPREENDIMENTOS LTDA",
+        "documento": "39.480.758/0001-00",
+        "empenhado": 1585336.06,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "Referente obra de construção do Abrigo Municipal para Animais, em atendimento à Secretaria Municipal de Infraestrutura e Trânsito, com recursos financeiros provenientes do Plano de Ação nº 09032025-07"
+      },
+      {
+        "data": "2026-12-29",
+        "empenho": "2837",
+        "natureza": "449051",
+        "fornecedor": "DIAS CONSTRUTORA E EMPREENDIMENTOS LTDA",
+        "documento": "39.480.758/0001-00",
+        "empenhado": -1585336.06,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "Referente obra de construção do Abrigo Municipal para Animais, em atendimento à Secretaria Municipal de Infraestrutura e Trânsito, com recursos  financeiros provenientes do Plano de Ação nº 09032025-0"
+      },
       {
         "data": "2026-12-28",
         "empenho": "4153",
@@ -52112,7 +52135,7 @@
   "outrasEntidadesExecutivo": {
     "3": {
       "nome": "FUNDO MUNICIPAL DE SAUDE",
-      "empenhos": 2228,
+      "empenhos": 2280,
       "empenhadoPorNaturezaMes": {
         "319001": {
           "01": 3945.25,
@@ -52194,7 +52217,7 @@
           "04": 180000.0,
           "05": 1247400.0,
           "11": 264600.0,
-          "12": -241456.17
+          "12": -260356.17
         },
         "339008": {
           "01": 6890.0,
@@ -52222,7 +52245,7 @@
           "09": 450.0,
           "10": 750.0,
           "11": 1700.0,
-          "12": -150.0
+          "12": -600.0
         },
         "339030": {
           "01": 1092334.8,
@@ -52236,7 +52259,7 @@
           "09": 195611.57,
           "10": 462694.22,
           "11": 425499.06,
-          "12": 225202.93
+          "12": 133936.63
         },
         "339032": {
           "01": 313228.6,
@@ -52249,7 +52272,7 @@
           "09": 62575.6,
           "10": 179296.01,
           "11": 149162.82,
-          "12": -5495.12
+          "12": -51125.65
         },
         "339036": {
           "01": 208013.33,
@@ -52260,7 +52283,7 @@
           "08": 55326.5,
           "09": 58669.38,
           "10": -11880.46,
-          "12": 19222.93
+          "12": 3391.51
         },
         "339037": {
           "01": 377564.01,
@@ -52279,7 +52302,7 @@
           "09": 977991.91,
           "10": 203025.7,
           "11": 782000.47,
-          "12": 166757.38
+          "12": 97091.39
         },
         "339040": {
           "01": 133614.0,
@@ -52288,7 +52311,7 @@
           "04": 26690.0,
           "05": 2400.0,
           "08": 82516.0,
-          "12": -9228.06
+          "12": -14228.06
         },
         "339046": {
           "01": 86400.0,
@@ -52611,7 +52634,7 @@
     },
     "7": {
       "nome": "FUNDEB",
-      "empenhos": 1365,
+      "empenhos": 1419,
       "empenhadoPorNaturezaMes": {
         "319011": {
           "01": 2887308.78,
@@ -52625,7 +52648,7 @@
           "09": 2757835.07,
           "10": 2745629.65,
           "11": 2749525.84,
-          "12": 3142415.88
+          "12": 4091641.2
         },
         "319013": {
           "01": 5470.76,
@@ -52638,7 +52661,8 @@
           "08": 46010.13,
           "09": 45430.0,
           "10": 46031.74,
-          "11": 46998.93
+          "11": 46998.93,
+          "12": 3579.49
         },
         "319113": {
           "01": 457923.39,
@@ -52675,7 +52699,8 @@
           "08": 62499.69,
           "09": 62776.96,
           "10": 62799.67,
-          "11": 61250.62
+          "11": 61250.62,
+          "12": 58937.82
         },
         "449052": {
           "12": 114146.2
@@ -52684,7 +52709,7 @@
     },
     "9": {
       "nome": "FUNDO DE EDUCACAO MUNICIPAL DE SAO GABRIEL DO OEST",
-      "empenhos": 3774,
+      "empenhos": 3875,
       "empenhadoPorNaturezaMes": {
         "319001": {
           "01": 289912.87,
@@ -52740,7 +52765,7 @@
           "09": 26926.62,
           "10": 21732.29,
           "11": 32099.55,
-          "12": 70298.55
+          "12": 111501.01
         },
         "319094": {
           "01": 10543.9,
@@ -52766,7 +52791,7 @@
           "09": 537240.87,
           "10": 56208.89,
           "11": 56308.52,
-          "12": 584159.69
+          "12": 1060475.73
         },
         "335043": {
           "01": 4625637.14,
@@ -52805,7 +52830,7 @@
           "09": 70145.65,
           "10": 35012.83,
           "11": 176062.69,
-          "12": -42460.42
+          "12": -130016.96
         },
         "339032": {
           "02": 355761.0,
@@ -52851,7 +52876,7 @@
           "09": 142023.4,
           "10": 83962.26,
           "11": 263656.98,
-          "12": -438298.05
+          "12": -440365.33
         },
         "339040": {
           "01": 520150.0,

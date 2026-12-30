@@ -1,26 +1,27 @@
 {
   "cidade": "Ivinhema",
   "ibge": "5004700",
-  "ultimaAtualizacao": "2026-12-29T02:17:30",
+  "ultimaAtualizacao": "2026-12-30T00:48:01",
   "sistema": "Fiorilli SCPI",
-  "fonte": "Portal de transparência da prefeitura (Fiorilli, transparencia.ivinhema.ms.gov.br:8079) — Dados Abertos (VersaoJson) — 2026-12-29",
+  "fonte": "Portal de transparência da prefeitura (Fiorilli, transparencia.ivinhema.ms.gov.br:8079) — Dados Abertos (VersaoJson) — 2026-12-30",
   "portalOficial": "https://www.ivinhema.ms.gov.br/",
   "codigoEntidade": "1",
   "entidadeNosRegistros": [
     "MUNICIPIO DE IVINHEMA"
   ],
   "despesas": {
-    "totalEmpenhado": 114242967.07,
-    "totalLiquidado": 105972052.84,
-    "totalPago": 105478326.4,
-    "empenhos": 5207,
+    "totalEmpenhado": 114240252.41,
+    "totalLiquidado": 105972198.84,
+    "totalPago": 105478472.4,
+    "empenhos": 5210,
     "empenhadoPorNaturezaMes": {
       "317170": {
         "04": 96544.3
       },
       "319003": {
         "02": 3242.0,
-        "03": 16210.0
+        "03": 16210.0,
+        "12": -1621.0
       },
       "319011": {
         "01": 1632883.17,
@@ -116,7 +117,7 @@
         "09": 14926.75,
         "10": 3767.5,
         "11": 5082.75,
-        "12": 2700.0
+        "12": 2268.75
       },
       "339030": {
         "01": 2639779.56,
@@ -201,7 +202,7 @@
         "07": -606045.0,
         "10": 132122.34,
         "11": 131794.96,
-        "12": 141536.99
+        "12": 140874.58
       },
       "339048": {
         "01": 38630.0,
@@ -307,6 +308,39 @@
       }
     },
     "lista": [
+      {
+        "data": "2026-12-29",
+        "empenho": "3676",
+        "natureza": "339014",
+        "fornecedor": "ADRIANO TIBURCIO DE SOUSA",
+        "documento": "***.***.***-**",
+        "empenhado": -431.25,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "VALOR QUE SE EMPENHA PARA PAGAMENTO DE DIARIA PARA IR A CAMPPO GRANDE/MS PARA REUNIAO DA DIRETORIA DA UNDIME - BIENIO 2025/2027."
+      },
+      {
+        "data": "2026-12-29",
+        "empenho": "202",
+        "natureza": "339047",
+        "fornecedor": "PASEP-PROGRAMA P/ FORMAÇÃO PAT.SERV.",
+        "documento": "07.526.983/0001-43",
+        "empenhado": -662.41,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "VALOR QUE SE EMPENHA PARA PAGAMENTO DE RETENCAO DE PASEP,DESTE MUNICIPIO."
+      },
+      {
+        "data": "2026-12-29",
+        "empenho": "1534",
+        "natureza": "319003",
+        "fornecedor": "JOSE ANTONIO CAMPOS",
+        "documento": "***.***.***-**",
+        "empenhado": -1621.0,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "VALOR QUE SE EMPENHA PARA PAGAMENTO DE PENSAO."
+      },
       {
         "data": "2026-12-22",
         "empenho": "468",
@@ -3383,8 +3417,8 @@
         "fornecedor": "CAIXA ECONOMICA FEDERAL",
         "documento": "00.360.305/1311-28",
         "empenhado": 10000.0,
-        "liquidado": 579.92,
-        "pago": 579.92,
+        "liquidado": 725.92,
+        "pago": 725.92,
         "descricao": "VALOR QUE SE EMPENHA PARA PAGAMENTO DE TARIFA BANCARIA."
       },
       {
@@ -13799,7 +13833,7 @@
         "natureza": "339039",
         "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
         "documento": "09.179.444/0001-00",
-        "empenhado": -53600.0,
+        "empenhado": -300000.0,
         "liquidado": 0.0,
         "pago": 0.0,
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000022/25 - Ano Mod.: 2025 - Modalidade: CARONA ELETRONICA Carona - Nº Mod.: 2 - Mod. Formatada: 2 - ADESÃO Á ATA DE REGISTRO DE PREÇOS -PREGÃO ELETRO"
@@ -13810,7 +13844,7 @@
         "natureza": "339039",
         "fornecedor": "CENTRO AMERICA COMERCIO, SERVICO, GESTAO TECNOLOGI",
         "documento": "09.179.444/0001-00",
-        "empenhado": -300000.0,
+        "empenhado": -53600.0,
         "liquidado": 0.0,
         "pago": 0.0,
         "descricao": "Pedido gerado a partir do resultado da Licitação: 000022/25 - Ano Mod.: 2025 - Modalidade: CARONA ELETRONICA Carona - Nº Mod.: 2 - Mod. Formatada: 2 - ADESÃO Á ATA DE REGISTRO DE PREÇOS -PREGÃO ELETRO"
@@ -61978,7 +62012,7 @@
   "outrasEntidadesExecutivo": {
     "2": {
       "nome": "FUNDO MUNICIPAL DE SAUDE DE IVINHEMA",
-      "empenhos": 2544,
+      "empenhos": 2546,
       "empenhadoPorNaturezaMes": {
         "319004": {
           "01": 567755.91,
@@ -62119,7 +62153,7 @@
           "09": 600299.44,
           "10": 188998.31,
           "11": -241521.74,
-          "12": 140962.22
+          "12": 143388.76
         },
         "339040": {
           "01": 167000.0,

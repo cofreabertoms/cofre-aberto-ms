@@ -1,9 +1,9 @@
 {
  "cidade": "Douradina",
  "ibge": "5003504",
- "ultimaAtualizacao": "2026-12-29T02:30:40",
+ "ultimaAtualizacao": "2026-12-30T01:03:09",
  "sistema": "Ágili",
- "fonte": "Portal de transparência da câmara (Ágili) — 2026-12-29",
+ "fonte": "Portal de transparência da câmara (Ágili) — 2026-12-30",
  "portalOficial": "https://transparencia-ocmblue.com.br/cam_douradina",
  "portalTransparencia": "https://transparencia-ocmblue.com.br/cam_douradina",
  "temDadosFinanceiros": true,
@@ -448,16 +448,16 @@
   }
  ],
  "despesasInstitucionais": {
-  "totalGeral": 1748136.88,
-  "totalNotas": 223,
+  "totalGeral": 1774543.34,
+  "totalNotas": 225,
   "entidadeNosRegistros": [
    "CAMARA MUNICIPAL DE DOURADINA"
   ],
   "porCategoria": {
    "Vencimentos e vantagens fixas": 642973.43,
    "Serviços de terceiros — pessoa jurídica": 559433.99,
+   "Obrigações patronais": 170161.99,
    "Equipamentos e material permanente": 156500.0,
-   "Obrigações patronais": 143755.53,
    "Diárias": 128767.05,
    "Serviços de terceiros — pessoa física": 59974.21,
    "Material de consumo": 56732.67
@@ -696,6 +696,32 @@
     "natureza": "319011",
     "pago": 13999.17,
     "empenhado": 15473.52
+   },
+   {
+    "data": "2026-12-29",
+    "fornecedor": "MINISTERIO DA FAZENDA",
+    "cnpj": "00.394.460/0058-87",
+    "categoria": "Obrigações patronais",
+    "valor": 13203.23,
+    "descricao": null,
+    "empenho": "225",
+    "elemento": "13",
+    "natureza": "319013",
+    "pago": 0.0,
+    "empenhado": 13203.23
+   },
+   {
+    "data": "2026-12-21",
+    "fornecedor": "MINISTERIO DA FAZENDA",
+    "cnpj": "00.394.460/0058-87",
+    "categoria": "Obrigações patronais",
+    "valor": 13203.23,
+    "descricao": null,
+    "empenho": "224",
+    "elemento": "13",
+    "natureza": "319013",
+    "pago": 0.0,
+    "empenhado": 13203.23
    },
    {
     "data": "2026-11-26",
@@ -3365,7 +3391,7 @@
   ]
  },
  "naoVerificado": {
-  "subsidio": "não verificado: em 29/12/2026 a consulta de servidores do portal devolveu vazio nas competências recentes; o subsídio dos vereadores não é publicado nesta consulta",
+  "subsidio": "não verificado: em 30/12/2026 a consulta de servidores do portal devolveu vazio nas competências recentes; o subsídio dos vereadores não é publicado nesta consulta",
   "verbaIndenizatoria": "não verificado: no portal desta câmara não há empenho de indenização (elemento 3.3.90.93) pago a vereador; se a câmara paga verba indenizatória, ela não aparece separada por vereador",
   "notasFiscais": "não verificado: o portal da câmara não publica verba indenizatória nem notas fiscais separadas por vereador, e não há prestação de contas de cada vereador no portal; quem quiser as notas pode pedir à câmara pela Lei de Acesso à Informação (e-SIC)",
   "contratos": "não verificado: a consulta de contratos do portal devolve erro do servidor com os filtros da própria página"
