@@ -31,7 +31,7 @@ DADOS = ROOT / "dados"
 SAIDA = ROOT / "pente_fino_tmp" / "nepotismo"
 ROTULO = {"camara_cg": "Câmara Municipal de Campo Grande", "prefeitura_cg": "Prefeitura de Campo Grande",
           "alems": "Assembleia Legislativa (ALEMS)", "governo_ms": "Governo de MS", "tce_ms": "TCE-MS",
-          "mpms": "Ministério Público de MS (MPMS)", "tjms": "Tribunal de Justiça de MS (TJMS)",
+          "mpms": "Ministério Público de MS (MPMS)", "tjms": "Tribunal de Justiça de MS (TJMS)", "defensoria": "Defensoria Pública de MS",
           "pref_tres_lagoas": "Prefeitura de Três Lagoas", "cam_tres_lagoas": "Câmara de Três Lagoas",
           "pref_corumba": "Prefeitura de Corumbá", "cam_corumba": "Câmara de Corumbá",
           "pref_ponta_pora": "Prefeitura de Ponta Porã", "cam_ponta_pora": "Câmara de Ponta Porã"}
@@ -204,7 +204,7 @@ def folha_tce(pausa=7, meses_atras=4):
     return {}, None
 
 
-def bases(folha_estado=None, tce=None, mpms=None, tjms=None, municipais=None):
+def bases(folha_estado=None, tce=None, mpms=None, tjms=None, municipais=None, defensoria=None):
     """(comissionados, agentes, cobertura): {orgao: [{'nome','cargo','desde','fonte'}]}."""
     com, ag, cob = defaultdict(list), defaultdict(list), {}
     fora = Counter()
@@ -309,6 +309,21 @@ def bases(folha_estado=None, tce=None, mpms=None, tjms=None, municipais=None):
                        f"agentes = desembargadores e juízes de direito; sem data de nomeação")
     else:
         cob["tjms"] = "não verificado: folha do TJMS não disponível nesta execução"
+    if defensoria:
+        # Defensoria (dono, 30/12/2026): API pública de lotação; agentes = defensores; comissionados = SERVIDOR_COMISSIONADO,
+        # com a data de admissão; efetivos e cedidos sem função informada ficam fora da regra de vínculo
+        for x in defensoria.get("membros") or []:
+            if x.get("nome"):
+                ag["defensoria"].append({"nome": x["nome"], "cargo": x.get("cargo") or "Defensor(a) público(a)", "desde": None})
+        for x in defensoria.get("servidores") or []:
+            if x.get("nome"):
+                com["defensoria"].append({"nome": x["nome"], "cargo": f"{x.get('cargo') or ''} — {x.get('lotacao') or ''}".strip(" —"),
+                                          "desde": _data(x.get("desde")), "fonte": f"Defensoria Pública de MS, lotação {defensoria.get('competencia')}"})
+        fora["defensoria"] += sum((defensoria.get("fora") or {}).values())
+        cob["defensoria"] = (f"API pública de lotação da Defensoria {defensoria.get('competencia')} (baixada pelo dono): agentes = defensores; "
+                             "comissionados = SERVIDOR_COMISSIONADO (data = admissão); efetivos e cedidos fora")
+    else:
+        cob["defensoria"] = "não verificado: lista da Defensoria não disponível nesta execução"
     if municipais is not None:
         bases_municipais(com, ag, cob, fora, municipais)
     cob["regraVinculo"] = ("só livre nomeação/indicação (aprovada pelo dono em 28/12/2026): comissionados e efetivos/cedidos com "
@@ -528,7 +543,12 @@ def main(argv):
     if "--sem-municipais" not in argv:
         municipais = folhas_municipais()
         print("folhas municipais: " + ", ".join(f"{ROTULO[k]} {len(v[0]) if v else 'sem resposta'}" for k, v in municipais.items()))
-    com, ag, cob = bases(folha, tce, mpms, tjms, municipais)
+    defensoria = None
+    arq = os.environ.get("DEFENSORIA_JSON")
+    if arq and Path(arq).is_file():
+        defensoria = _j(Path(arq), None)
+        print(f"lista da Defensoria {defensoria.get('competencia')}: {len(defensoria.get('membros') or [])} defensores, {len(defensoria.get('servidores') or [])} comissionados")
+    com, ag, cob = bases(folha, tce, mpms, tjms, municipais, defensoria)
     pares, simples, homonimos, _ = cruzar(com, ag, nomeacoes_diarios())
     inv = {v: k for k, v in ROTULO.items()}
     chave_org = {(p["orgaoA"], p["orgaoB"]): (inv[p["orgaoA"]], inv[p["orgaoB"]]) for p in pares}

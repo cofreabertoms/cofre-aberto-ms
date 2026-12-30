@@ -36,11 +36,13 @@ jobs:
           if [ -z "$FILA_TOKEN" ]; then echo "⚠️ sem FILA_TOKEN: MPMS fica não verificado"; exit 0; fi
           AUTH=$(printf 'x-access-token:%s' "$FILA_TOKEN" | base64 -w0); echo "::add-mask::$AUTH"
           git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $AUTH" clone -q --depth 1 --sparse https://github.com/cofreabertoms/pente-fino-fila.git fila_mpms
-          git -C fila_mpms sparse-checkout set fontes/mpms fontes/tjms
+          git -C fila_mpms sparse-checkout set fontes/mpms fontes/tjms fontes/defensoria
           ARQ=$(ls fila_mpms/fontes/mpms/*.json 2>/dev/null | sort | tail -1)
           [ -n "$ARQ" ] && echo "MPMS_JSON=$PWD/$ARQ" >> "$GITHUB_ENV" || echo "⚠️ sem lista do MPMS na fila"
           ARQ=$(ls fila_mpms/fontes/tjms/*.json 2>/dev/null | sort | tail -1)
           [ -n "$ARQ" ] && echo "TJMS_JSON=$PWD/$ARQ" >> "$GITHUB_ENV" || echo "⚠️ sem folha do TJMS na fila"
+          ARQ=$(ls fila_mpms/fontes/defensoria/*.json 2>/dev/null | sort | tail -1)
+          [ -n "$ARQ" ] && echo "DEFENSORIA_JSON=$PWD/$ARQ" >> "$GITHUB_ENV" || echo "⚠️ sem lista da Defensoria na fila"
       - name: Cruzamento (folha do Estado lida aqui; log só com contagens)
         run: timeout 50m python3 -u scripts/pf_nepotismo.py
       - name: Entregar à fila privada (trava de CPF)

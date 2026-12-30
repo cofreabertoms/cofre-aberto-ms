@@ -128,6 +128,14 @@ ok(len(c6["pref_tres_lagoas"]) == 2 and str(c6["pref_tres_lagoas"][0]["desde"]) 
 ok(cob6["foraPorVinculo"].get("Prefeitura de Três Lagoas") == 1 and "não verificado" in cob6["cam_corumba"], "fora por vínculo / câmara sem resposta")
 ok(any("Prefeito" in x["cargo"] for x in a6["pref_tres_lagoas"]) and len(a6["cam_tres_lagoas"]) >= 5, "agentes do TSE 2024 não entraram")
 
+df = {"competencia": "2026-12", "membros": [{"nome": "FULANO DEFENSOR ZYXQ", "cargo": "DEFENSOR PÚBLICO"}],
+      "servidores": [{"nome": "CICLANO ASSESSOR", "cargo": "ASSESSOR DE DP", "lotacao": "X (Campo Grande)", "desde": "2024-09-23"}],
+      "fora": {"SERVIDOR_EFETIVO": 2, "CEDIDO_TERCEIRO": 1}}
+c7, a7, cob7 = N.bases(None, None, None, None, None, df)
+ok(len(a7["defensoria"]) == 1 and str(c7["defensoria"][0]["desde"]) == "2024-09-23" and cob7["foraPorVinculo"].get("Defensoria Pública de MS") == 3,
+   "Defensoria: defensor agente, comissionado com data, efetivos/cedidos fora")
+ok("DEFENSORIA_JSON" in (ROOT / ".github/workflows/pente-fino-nepotismo.yml").read_text(encoding="utf-8"), "workflow não lê a lista da Defensoria")
+
 wf = yaml.safe_load(open(ROOT / ".github/workflows/pente-fino-nepotismo.yml", encoding="utf-8"))
 txt = (ROOT / ".github/workflows/pente-fino-nepotismo.yml").read_text(encoding="utf-8")
 ok("upload-artifact" not in txt and "nepotismo/$MES" in txt and "varreduras/" not in txt.split("run:")[-1], "entrega fora da pasta própria ou com artefato")
