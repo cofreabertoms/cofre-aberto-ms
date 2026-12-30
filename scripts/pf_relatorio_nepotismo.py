@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
 ENTRADA = ROOT / "pente_fino_tmp" / "nepotismo" / "nepotismo_cruzado.json"
-CPF = re.compile(r"\d{3}\.?\d{3}\.?\d{3}-?\d{2}(?!\d)")
+CPF = re.compile(r"(?<![\d./-])\d{3}\.?\d{3}\.?\d{3}-?\d{2}(?![\d./-])")
 MATRICULA = re.compile(r"matr[ií]cula\W{0,3}\d", re.I)
 
 
@@ -78,7 +78,7 @@ def _tab(cab, linhas, attr=""):
     return f'<div class=rola><table{attr}><thead>{cab}</thead><tbody>{"".join(linhas)}</tbody></table></div>'
 
 
-def montar(dados, freq=None, total=0):
+def montar(dados, freq=None, total=0, m2=False, m1=None):
     """Tudo já escrito no HTML (o visualizador do celular não roda JavaScript); o script só acrescenta filtro e ordenação."""
     freq = freq or {}
     r = dados.get("resumo") or {}
@@ -133,11 +133,68 @@ def montar(dados, freq=None, total=0):
     rep = {"__DATA__": _e(r.get("geradoEm")), "__RESUMO__": resumo, "__TPARES__": tpares, "__CASOS__": "".join(blocos),
            "__NSIMPLES__": str(len(simples)), "__SIMPLES__": _tab(CAB_LIG, [_ligacao(x) for x in simples], " class=filtravel"),
            "__NHOMON__": str(len(homon)), "__HOMON__": _tab(cab_h, lh, " class=filtravel"),
-           "__REGRA__": _e(r.get("regra") or "—"), "__AMOSTRA__": _mil(total)}
+           "__REGRA__": _e(r.get("regra") or "—"), "__AMOSTRA__": _mil(total),
+           "__METODO2__": (secao_metodo2(m2) if m2 is not False else "") + secao_metodo1(m1)}
     out = PAGINA
     for k, v in rep.items():
         out = out.replace(k, v)
     return out
+
+
+def secao_metodo2(m2):
+    """Método 2 (30/12/2026): empresa de comissionado/agente paga por órgão — tudo já escrito no HTML."""
+    if not m2:
+        return "<h2>Método 2 — empresa de comissionado paga por órgão</h2><p class=peq>" + NV + " o cofre dos sócios não foi aberto nesta rodada.</p>"
+    n = m2.get("contagens") or {}
+    caixas = [("Casos", n.get("casos", 0)), ("Pago pelo próprio órgão (a)", n.get("destaqueProprioOrgao", 0)),
+              ("Pago pelo outro lado de um par (b)", n.get("destaqueOutroLado", 0)), ("Casamento forte (CPF parcial)", n.get("casamentoForte", 0)),
+              ("Só nome único", n.get("casamentoSoNome", 0)), ("Homônimo — não verificado", n.get("naoVerificadoHomonimo", 0))]
+    out = ("<h2>Método 2 — empresa de comissionado ou agente paga por órgão</h2>"
+           "<p class=peq>Sócio de fornecedor (quadro da Receita) casado com comissionado ou agente do cruzamento. Casamento forte = "
+           "nome completo + 6 dígitos do CPF (só em memória); sem CPF na fonte, só nome único (resto = não verificado). "
+           "Sinal de atenção, não acusação: ser sócio de empresa que vende ao poder público pode ser legal.</p>"
+           '<div class=grade>' + "".join(f"<div class=cx>{_e(k)}<b>{_e(v)}</b></div>" for k, v in caixas) + "</div>"
+           f"<p class=peq>Cobertura dos pagamentos: {_e(n.get('coberturaPagamentos'))} Pessoas no cruzamento: {_mil(n.get('pessoas'))}, "
+           f"com CPF parcial: {_mil(n.get('pessoasComCpfParcial'))}; sócios no cache: {_mil(n.get('sociosNoCache'))}.</p>")
+    linhas = []
+    for c in m2.get("casos") or []:
+        emp, so = c["empresa"], c["socio"]
+        pg = "<br>".join(f"<b>{_e(x['orgaoPagador'])}</b>: R$ {_n(x['valor'])} em {x['pagamentos']} ({_e(', '.join(x['tipos']))}), "
+                         f"{_e(x.get('primeiraData') or 's/d')} a {_e(x.get('ultimaData') or 's/d')}"
+                         + (f" — {_e('; '.join(x['gabinetes']))}" if x.get("gabinetes") else "")
+                         + (" <b>[próprio órgão]</b>" if x["proprioOrgao"] else "") + (" <b>[outro lado do par]</b>" if x["outroLadoDePar"] else "")
+                         for x in c["pagamentos"])
+        dest = " ".join(t for t, f in (("(a) próprio órgão", c["destaqueProprioOrgao"]), ("(b) outro lado", c["destaqueOutroLado"])) if f) or "—"
+        linhas.append(f"<tr><td>{_e(dest)}</td><td>{_e(emp.get('razao'))}<br><span class=peq>{_e(emp.get('cnpj'))} · {_e(emp.get('situacao'))}</span></td>"
+                      f"<td>{_e(so.get('nome'))}<br><span class=peq>{_e(so.get('papel'))} · {_e(so.get('orgao'))}</span></td>"
+                      f"<td>{_e(so.get('cargo'))}<br><span class=peq>desde {_e(so.get('desde') or 's/d')}</span></td>"
+                      f"<td>{_e(so.get('qualificacaoNaEmpresa'))}<br><span class=peq>entrada {_e(so.get('entradaNaEmpresa') or 's/d')}</span></td>"
+                      f"<td class=peq>{_e(c.get('casamento'))}</td><td>{pg}</td></tr>")
+    cab = ("<tr><th>Destaque</th><th>Empresa</th><th>Sócio</th><th>Cargo / data</th><th>Na empresa</th><th>Casamento</th>"
+           "<th>Pagamentos por órgão</th></tr>")
+    return out + '<p class="filtros"><input class="fl" placeholder="filtrar"></p>' + _tab(cab, linhas, " class=filtravel")
+
+
+def secao_metodo1(m1):
+    """Método 1 (30/12/2026): comissionado de A e agente de B sócios da mesma empresa."""
+    if not m1:
+        return ""
+    n = m1.get("contagens") or {}
+    out = ("<h2>Método 1 — sócios em comum (comissionado × agente de outro órgão)</h2>"
+           "<p class=peq>Receita completa lida em fluxo; 6 dígitos do CPF comparados só em memória. Sinal de atenção: ser sócio da "
+           "mesma empresa não prova favorecimento.</p>"
+           f"<p class=peq>Sócios pessoa física lidos: {_mil(n.get('sociosPessoaFisicaLidos'))} · empresas com pessoa do cruzamento: "
+           f"{_mil(n.get('empresasComPessoaDoCruzamento'))} · casos: {_mil(n.get('casos'))} · homônimo não verificado: {_mil(n.get('naoVerificadoHomonimo'))}</p>")
+    cab = "<tr><th>Comissionado de</th><th>Agente de</th><th>Observado</th><th>Esperado</th><th>Razão</th><th>p</th><th>Acima do acaso?</th></tr>"
+    out += _tab(cab, [f"<tr><td>{_e(x['comissionadoDe'])}</td><td>{_e(x['agenteDe'])}</td><td>{x['observado']}</td><td>{_n(x['esperado'])}</td>"
+                      f"<td>{_n(x['razao'])}</td><td>{_n(x['p'])}</td><td>{'sim' if x['acimaDoAcaso'] else 'não'} <span class=peq>(p &lt; {_n(x['limiarBonferroni'])})</span></td></tr>"
+                      for x in m1.get("pares") or []])
+    linhas = [f"<tr><td>{_e(c['empresaRaizCnpj'])}</td><td>{_e('; '.join(c['pares']))}</td><td>"
+              + "<br>".join(f"{_e(s_['nome'])} <span class=peq>({_e(s_['papel'])} · {_e(s_['orgao'])} · {_e(s_.get('cargo'))}; "
+                            f"{_e(s_.get('qualificacaoNaEmpresa'))}, entrada {_e(s_.get('entradaNaEmpresa') or 's/d')}; {_e(s_['casamento'])})</span>"
+                            for s_ in c["socios"]) + "</td></tr>" for c in m1.get("casos") or []]
+    return out + '<p class="filtros"><input class="fl" placeholder="filtrar"></p>' + _tab(
+        "<tr><th>Empresa (raiz do CNPJ)</th><th>Pares</th><th>Sócios</th></tr>", linhas, " class=filtravel")
 
 
 def gravar(texto, saida):
@@ -147,13 +204,22 @@ def gravar(texto, saida):
     saida.write_text(texto, encoding="utf-8")
 
 
+def _j_m2(p):
+    try:
+        return json.loads(Path(p).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+
+
 def main(argv):
     ent = Path(argv[1]) if len(argv) > 1 else ENTRADA
     dados = json.loads(ent.read_text(encoding="utf-8"))
     dia = (dados.get("resumo") or {}).get("geradoEm") or "sem-data"
     saida = Path(argv[2]) if len(argv) > 2 else ROOT / "pente_fino_tmp" / "relatorio" / f"{dia}.html"
     freq, total = frequencias()
-    gravar(montar(dados, freq, total), saida)
+    m2 = _j_m2(ent.parent / "metodo2_empresas.json")
+    m1 = _j_m2(ent.parent / "metodo1_socios_comuns.json")
+    gravar(montar(dados, freq, total, m2, m1), saida)
     print(f"relatório privado gravado: {saida.name} ({len(dados.get('pares') or [])} pares; só contagens no log)")
 
 
@@ -193,6 +259,7 @@ __TPARES__
 <p class="filtros"><input class="fl" placeholder="filtrar"></p>__SIMPLES__
 <h2>Homônimos — não verificado — __NHOMON__</h2><p class="peq">O sobrenome bate com dois ou mais agentes do outro órgão: não dá para atribuir a ligação.</p>
 <p class="filtros"><input class="fl" placeholder="filtrar"></p>__HOMON__
+__METODO2__
 <h2>Método e limites</h2>
 <ul>
 <li><b>Quem entra:</b> comissionados (cargo em comissão/função de confiança) e agentes (eleitos, membros, dirigentes) de cada órgão, pelas folhas e listas oficiais da competência indicada no resumo.</li>

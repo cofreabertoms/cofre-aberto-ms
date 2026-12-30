@@ -25,6 +25,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gerar_paginas_notas_camara_cg as regra  # noqa: E402  mesma regra de sobrenome de 26/12/2026
+import pf_socios_cruzados as psc  # noqa: E402  método 2 (30/12/2026)
 from datas_cg import hoje  # noqa: E402  dia de Campo Grande
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -278,7 +279,7 @@ def folhas_betha_dourados(fim=date(2026, 11, 30)):
             if (adm and adm > fim) or (resc and resc <= fim) or not ATIVO_BETHA.search(str(r.get("situacao") or "Trabalhando")):
                 continue
             vinc = str(r.get("vinculoEmpregaticio") or "")
-            lst.append({"NOME": r.get("nomeServidor"), "CARGO": r.get("cargoAtual"), "DIVISAO": r.get("lotacao") or r.get("organograma") or r.get("orgao"),
+            lst.append({"NOME": r.get("nomeServidor"), "CARGO": r.get("cargoAtual"), "CPF": r.get("cpf") or r.get("cpfServidor"), "DIVISAO": r.get("lotacao") or r.get("organograma") or r.get("orgao"),
                         "VINCULO": "AGENTE POLITICO" if vinc.upper().startswith("VEREADOR") else vinc,
                         "DATAADMISSAO": str(r.get("dataAdmissao") or "")[:10]})
         out[org] = (lst, "11/2026") if lst else None
@@ -350,13 +351,15 @@ def bases_municipais(com, ag, cob, fora, municipais):
             if "AGENTE POLITICO" in vinc.upper():
                 # 30/12/2026 (dono): o eleito do TSE e a mesma pessoa na folha contavam 2 vezes (Câmara de Dourados 42 para 21)
                 if not any(mesma_pessoa(x["NOME"], p["nome"]) for p in ag[org]):
-                    ag[org].append({"nome": x["NOME"], "cargo": f"{x.get('CARGO') or 'agente político'} (folha)"})
+                    ag[org].append({"nome": x["NOME"], "cargo": f"{x.get('CARGO') or 'agente político'} (folha)",
+                                    "_cpf6": psc.cpf6(x.get("CPF") or x.get("cpf"))})
                 continue
             if not COMISS_MUN.search(vinc):
                 fora[org] += 1
                 continue
             efetivo = bool(EFET_COMISS.search(vinc))        # efetivo em comissão: a admissão é a do cargo efetivo → sem data
             com[org].append({"nome": x["NOME"], "cargo": f"{x.get('CARGO') or ''} — {x.get('DIVISAO') or ''}".strip(" —"),
+                             "_cpf6": psc.cpf6(x.get("CPF") or x.get("cpf")),
                              "desde": None if efetivo else _data(str(x.get("DATAADMISSAO") or "")[:10]),
                              "fonte": f"folha Fiorilli de {ROTULO[org]}, {mes}"})
         cob[org] = (f"folha {mes} ({'Betha' if org in BETHA_DOURADOS else 'Fiorilli'}): comissionados = vínculo com \"COMISS\" (efetivo em comissão sem data); agentes = "
@@ -397,6 +400,47 @@ def folha_tce(pausa=7, meses_atras=4):
         if out.get("comissionados") or out.get("membros"):
             return out, f"{mes:02d}/{ano}"
     return {}, None
+
+
+def cpf6_eleitos(ag):
+    """Põe em memória os 6 dígitos dos agentes eleitos (cofre do TSE), casando pelo nome completo; só se o nome for único."""
+    try:
+        import cpf_privado
+        if not cpf_privado.disponivel("tse"):
+            return 0
+        cand = cpf_privado.cofre()["candidatos"]
+    except Exception:  # noqa: BLE001
+        return 0
+    por_nome = defaultdict(set)
+    for k, d in ((_j(DADOS / "tse_campanhas.json", {}) or {}).get("candidatosMS") or {}).items():
+        if cand.get(k) and d.get("nomeCompleto"):
+            por_nome[regra._nome_completo(d["nomeCompleto"])].add(psc.cpf6(cand[k]))
+    n = 0
+    for lst in ag.values():
+        for p in lst:
+            v = por_nome.get(regra._nome_completo(p.get("nome")))
+            if not p.get("_cpf6") and v and len(v) == 1:
+                p["_cpf6"] = next(iter(v))
+                n += 1
+    return n
+
+
+def metodo2(com, ag, pares):
+    """Método 2 (30/12/2026): empresa de comissionado/agente paga por órgão; só com o cofre aberto."""
+    try:
+        import cpf_privado
+        if not cpf_privado.disponivel("socios"):
+            return None, {"situacao": "não verificado: cofre dos sócios fechado nesta execução"}
+        cofre_s = cpf_privado.cofre()["socios"]
+    except Exception as e:  # noqa: BLE001
+        return None, {"situacao": f"não verificado: cofre indisponível ({type(e).__name__})"}
+    inv = {v: k for k, v in ROTULO.items()}
+    rec = [(inv[p["orgaoA"]], inv[p["orgaoB"]]) for p in pares if p["orgaoA"] in inv and p["orgaoB"] in inv]
+    orgao_estado = lambda sig: ("est_" + str(sig).strip()) if ("est_" + str(sig or "").strip()) in com else "governo_ms"
+    casos, n = psc.casar(com, ag, cofre_s, ROTULO, orgao_estado, rec)
+    n["eleitosComCpfParcial"] = cpf6_eleitos.ultimo
+    n["coberturaPagamentos"] = psc.COBERTURA_PAGAMENTOS
+    return casos, n
 
 
 def bases(folha_estado=None, tce=None, mpms=None, tjms=None, municipais=None, defensoria=None, sanesul=None):
@@ -460,10 +504,11 @@ def bases(folha_estado=None, tce=None, mpms=None, tjms=None, municipais=None, de
                     and not (x.get("situacao") or "").upper().startswith(("INATIV", "PENSION")):
                 if not any(regra._nome_completo(a["nome"]) == regra._nome_completo(x.get("nome")) for a in ag[chave]):
                     ag[chave].append({"nome": x.get("nome"), "cargo": f"{x.get('cargo') or ''} — {o}".strip(" —"),
-                                      "desde": _data(x.get("admissao") or x.get("dataAdmissao"))})
+                                      "desde": _data(x.get("admissao") or x.get("dataAdmissao")), "_cpf6": psc.cpf6(x.get("cpf"))})
             if comissionado_estado(x):
                 com[chave].append({"nome": x.get("nome"), "cargo": f"{x.get('cargo') or ''} — {o}".strip(" —"),
-                                   "desde": _data(x.get("admissao") or x.get("dataAdmissao")), "fonte": "folha do Governo de MS"})
+                                   "desde": _data(x.get("admissao") or x.get("dataAdmissao")), "fonte": "folha do Governo de MS",
+                                   "_cpf6": psc.cpf6(x.get("cpf"))})   # 6 dígitos só em memória (método 2, 30/12/2026)
     else:
         cob["governo_ms_comissionados"] = "não verificado: a folha do Estado só é lida no Actions (rodada sem ela)"
     if tce and any(tce[0].values()):
@@ -872,6 +917,22 @@ def main(argv):
     if anterior:
         casos = juntar_rodada(anterior, casos, ROTULO[so])
         r = casos["resumo"]
+    cpf6_eleitos.ultimo = cpf6_eleitos(ag)
+    m2, n2 = metodo2(com, ag, casos["pares"])
+    print("método 2 (só contagens):", json.dumps({k: v for k, v in n2.items() if k != "coberturaPagamentos"}, ensure_ascii=False))
+    if m2 is not None:
+        SAIDA.mkdir(parents=True, exist_ok=True)
+        (SAIDA / "metodo2_empresas.json").write_text(psc.sem_digitos(json.dumps(
+            {"geradoEm": hoje().isoformat(), "contagens": n2, "casos": m2}, ensure_ascii=False, indent=1)), encoding="utf-8")
+    if os.environ.get("METODO1") == "1":   # 30/12/2026 (dono): sócios em comum, lendo a Receita completa em fluxo
+        try:
+            c1, p1, n1 = psc.metodo1(com, ag, ROTULO)
+            print("método 1 (só contagens):", json.dumps(n1, ensure_ascii=False))
+            SAIDA.mkdir(parents=True, exist_ok=True)
+            (SAIDA / "metodo1_socios_comuns.json").write_text(psc.sem_digitos(json.dumps(
+                {"geradoEm": hoje().isoformat(), "contagens": n1, "pares": p1, "casos": c1}, ensure_ascii=False, indent=1)), encoding="utf-8")
+        except Exception as e:  # noqa: BLE001
+            print(f"⚠️ método 1 não concluído ({type(e).__name__}): fica não verificado nesta rodada")
     texto = json.dumps(casos, ensure_ascii=False, indent=1)
     if CPF.search(texto):
         raise SystemExit("❌ número com formato de CPF na saída — nada é gravado")
