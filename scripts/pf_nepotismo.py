@@ -930,6 +930,20 @@ def main(argv):
         SAIDA.mkdir(parents=True, exist_ok=True)
         (SAIDA / "metodo2_empresas.json").write_text(psc.sem_digitos(json.dumps(
             {"geradoEm": hoje().isoformat(), "contagens": n2, "casos": m2}, ensure_ascii=False, indent=1)), encoding="utf-8")
+    try:   # 30/12/2026 (dono): método 3 — comissionado doador de campanha (dígitos do cofre só em memória)
+        import pf_doacoes_cruzadas as pdc
+        import cpf_privado
+        cof = cpf_privado.cofre()["doadores"] if cpf_privado.disponivel("tse") else {}
+        inv3 = {v: k for k, v in ROTULO.items()}
+        rec3 = [(inv3[p["orgaoA"]], inv3[p["orgaoB"]]) for p in casos["pares"] if p["orgaoA"] in inv3 and p["orgaoB"] in inv3]
+        c3, a3, n3 = pdc.casar(com, ag, ROTULO, rec3, cof)
+        n3["cofreDoadores"] = "aberto" if cof else "fechado: casamento só por nome"
+        print("método 3 (só contagens):", json.dumps(n3, ensure_ascii=False))
+        SAIDA.mkdir(parents=True, exist_ok=True)
+        (SAIDA / "metodo3_doacoes.json").write_text(psc.sem_digitos(json.dumps(
+            {"geradoEm": hoje().isoformat(), "contagens": n3, "agregado": a3, "casos": c3}, ensure_ascii=False, indent=1)), encoding="utf-8")
+    except Exception as e:  # noqa: BLE001
+        print(f"⚠️ método 3 não concluído ({type(e).__name__}): fica não verificado nesta rodada")
     if os.environ.get("METODO1") == "1":   # 30/12/2026 (dono): sócios em comum, lendo a Receita completa em fluxo
         try:
             c1, p1, n1 = psc.metodo1(com, ag, ROTULO)

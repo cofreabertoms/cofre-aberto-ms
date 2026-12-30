@@ -65,7 +65,9 @@ jobs:
           METODO1: ${{ (github.event_name == 'schedule' || github.event.inputs.metodo1 == 'true') && '1' || '0' }}
         run: timeout 140m python3 -u scripts/pf_nepotismo.py
       - name: Relatório privado em HTML (só vai à fila; log só com contagens)
-        run: python3 scripts/pf_relatorio_nepotismo.py pente_fino_tmp/nepotismo/nepotismo_cruzado.json "pente_fino_tmp/relatorio/$(TZ=America/Campo_Grande date +%Y-%m-%d).html"
+        run: |
+          for f in fila_mpms/nepotismo/*/metodo*.json; do [ -e "$f" ] && [ ! -e "pente_fino_tmp/nepotismo/$(basename "$f")" ] && cp "$f" pente_fino_tmp/nepotismo/ ; done
+          python3 scripts/pf_relatorio_nepotismo.py pente_fino_tmp/nepotismo/nepotismo_cruzado.json "pente_fino_tmp/relatorio/$(TZ=America/Campo_Grande date +%Y-%m-%d).html"
       - name: Entregar à fila privada (trava de CPF)
         env:
           FILA_TOKEN: ${{ secrets.FILA_TOKEN }}
@@ -77,7 +79,10 @@ jobs:
           g clone -q --depth 1 https://github.com/cofreabertoms/pente-fino-fila.git fila_repo
           MES=$(TZ=America/Campo_Grande date +%Y-%m)
           DEST="fila_repo/nepotismo/$MES"
-          rm -rf "$DEST" && mkdir -p "$DEST"
+          mkdir -p "$DEST"
+          for f in "$DEST"/*; do  # o que esta rodada não refez (ex.: método 1 sem a Receita) fica como estava
+            [ -e "$f" ] && [ ! -e "pente_fino_tmp/nepotismo/$(basename "$f")" ] && case "$(basename "$f")" in metodo*) ;; *) rm -f "$f" ;; esac
+          done
           cp pente_fino_tmp/nepotismo/* "$DEST/"
           rm -rf privado/cpf6   # cofre aberto só durante o cruzamento
           REL=fila_repo/relatorios/nomeacoes-cruzadas

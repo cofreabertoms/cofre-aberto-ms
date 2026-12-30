@@ -78,7 +78,7 @@ def _tab(cab, linhas, attr=""):
     return f'<div class=rola><table{attr}><thead>{cab}</thead><tbody>{"".join(linhas)}</tbody></table></div>'
 
 
-def montar(dados, freq=None, total=0, m2=False, m1=None):
+def montar(dados, freq=None, total=0, m2=False, m1=None, m3=None):
     """Tudo já escrito no HTML (o visualizador do celular não roda JavaScript); o script só acrescenta filtro e ordenação."""
     freq = freq or {}
     r = dados.get("resumo") or {}
@@ -134,7 +134,7 @@ def montar(dados, freq=None, total=0, m2=False, m1=None):
            "__NSIMPLES__": str(len(simples)), "__SIMPLES__": _tab(CAB_LIG, [_ligacao(x) for x in simples], " class=filtravel"),
            "__NHOMON__": str(len(homon)), "__HOMON__": _tab(cab_h, lh, " class=filtravel"),
            "__REGRA__": _e(r.get("regra") or "—"), "__AMOSTRA__": _mil(total),
-           "__METODO2__": (secao_metodo2(m2) if m2 is not False else "") + secao_metodo1(m1)}
+           "__METODO2__": (secao_metodo2(m2) if m2 is not False else "") + secao_metodo1(m1) + secao_metodo3(m3)}
     out = PAGINA
     for k, v in rep.items():
         out = out.replace(k, v)
@@ -197,6 +197,38 @@ def secao_metodo1(m1):
         "<tr><th>Empresa (raiz do CNPJ)</th><th>Pares</th><th>Sócios</th></tr>", linhas, " class=filtravel")
 
 
+def secao_metodo3(m3):
+    """Método 3 (30/12/2026): comissionado doador de campanha — só fila privada; nome de doador nunca vai a público."""
+    if not m3:
+        return ""
+    n = m3.get("contagens") or {}
+    caixas = [("Comissionados doadores", n.get("comissionadosDoadores", 0)), ("(a) doou ao próprio chefe", n.get("a_doouAoChefe", 0)),
+              ("(b) a agente do mesmo órgão", n.get("b_doouAAgenteDoMesmoOrgao", 0)), ("(c) a agente do outro lado de um par", n.get("c_doouAAgenteDoOutroLado", 0)),
+              ("Casamento forte", n.get("forte", 0)), ("Fraco (só nome)", n.get("fraco", 0)), ("Homônimo — não verificado", n.get("naoVerificadoHomonimo", 0))]
+    out = ("<h2>Método 3 — comissionado doador de campanha (TSE 2022 e 2024)</h2>"
+           "<p class=peq>Doação de pessoa física é legal; o sinal é a coincidência entre doar e ocupar cargo de confiança, que merece "
+           "verificação. Uso interno: nome de doador pessoa física nunca é publicado.</p>"
+           '<div class=grade>' + "".join(f"<div class=cx>{_e(k)}<b>{_e(v)}</b></div>" for k, v in caixas) + "</div>"
+           f"<p class=peq>{_mil(n.get('doacoesPessoaFisica'))} doações de pessoa física a {_mil(n.get('candidatos'))} eleitos acompanhados; "
+           f"{_mil(n.get('comissionadosComChefeEleito'))} comissionados em {_mil(n.get('unidadesComChefeEleito'))} gabinetes/órgãos com chefe eleito.</p>")
+    cab = ("<tr><th>Gabinete / órgão</th><th>Comissionados</th><th>Doaram ao chefe</th><th>%</th><th>Esperado ao acaso</th><th>p</th>"
+           "<th>Acima do acaso?</th></tr>")
+    out += "<h3>Agregado: doação ao próprio chefe</h3>" + _tab(cab, [
+        f"<tr><td>{_e(x['unidade'])}</td><td>{x['comissionados']}</td><td>{x['doadoresAoChefe']}</td><td>{_n(x['percentual'])}</td>"
+        f"<td>{_n(x['esperado'])}</td><td>{_n(x['p'])}</td><td>{'sim' if x['acimaDoAcaso'] else 'não'} <span class=peq>(p &lt; {_n(x['limiarBonferroni'])})</span></td></tr>"
+        for x in m3.get("agregado") or [] if x["doadoresAoChefe"]])
+    linhas = []
+    for c in m3.get("casos") or []:
+        marca = " ".join(t for t, f in (("(a)", c["a"]), ("(b)", c["b"]), ("(c)", c["c"])) if f) or "—"
+        doa = "<br>".join(f"{_e(x['candidato'])} <span class=peq>({_e(x.get('urna'))}, {_e(x.get('cargo'))}, {_e(x.get('eleicao'))})</span>: R$ {_n(x['valor'])}"
+                          + (" <b>[chefe]</b>" if x["a_chefe"] else "") + (" <b>[mesmo órgão]</b>" if x["b_mesmoOrgao"] else "")
+                          + (f" <b>[outro lado: {_e(', '.join(x['c_outroLadoDePar']))}]</b>" if x["c_outroLadoDePar"] else "") for x in c["doacoes"])
+        linhas.append(f"<tr><td>{_e(marca)}</td><td>{_e(c['comissionado'])}<br><span class=peq>{_e(c['orgao'])}</span></td>"
+                      f"<td>{_e(c.get('cargo'))}</td><td class=peq>{_e(c['casamento'])}</td><td>{doa}</td></tr>")
+    return out + "<h3>Casos</h3>" + '<p class="filtros"><input class="fl" placeholder="filtrar"></p>' + _tab(
+        "<tr><th>Marca</th><th>Comissionado</th><th>Cargo</th><th>Casamento</th><th>Doações</th></tr>", linhas, " class=filtravel")
+
+
 def gravar(texto, saida):
     if CPF.search(texto) or MATRICULA.search(texto):
         raise SystemExit("❌ número com formato de CPF ou matrícula no relatório — nada é gravado")
@@ -219,7 +251,8 @@ def main(argv):
     freq, total = frequencias()
     m2 = _j_m2(ent.parent / "metodo2_empresas.json")
     m1 = _j_m2(ent.parent / "metodo1_socios_comuns.json")
-    gravar(montar(dados, freq, total, m2, m1), saida)
+    m3 = _j_m2(ent.parent / "metodo3_doacoes.json")
+    gravar(montar(dados, freq, total, m2, m1, m3), saida)
     print(f"relatório privado gravado: {saida.name} ({len(dados.get('pares') or [])} pares; só contagens no log)")
 
 
