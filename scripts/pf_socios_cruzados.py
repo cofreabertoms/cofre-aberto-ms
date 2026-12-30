@@ -76,7 +76,7 @@ def pagamentos(orgao_estado):
         for x in lst or []:
             nm = x[0] if isinstance(x, list) else None
             sig = sigla_por_nome.get(regra._nome_completo(nm)) or next((s for s in (re.findall(r"\(([A-Z/-]+)\)", nm or "")) ), None)
-            _p(pg, cnpj, orgao_estado(sig), "pagamento do ano (Governo de MS)", x[2] if len(x) > 2 else x[1], None, nm)
+            _p(pg, cnpj, orgao_estado(sig), "pagamento do ano (Governo de MS)", x[1], None, nm)   # [órgão, pago, empenhado, elemento, modalidade]
     for d in (_j(DADOS / "prefeitura.json", {}) or {}).get("despesas") or []:
         _p(pg, d.get("cnpj"), "prefeitura_cg", "empenho (Prefeitura de CG)", d.get("valor"), d.get("data"), d.get("orgao"))
     for c in (_j(DADOS / "prefeitura_contratos.json", {}) or {}).get("contratos") or []:
