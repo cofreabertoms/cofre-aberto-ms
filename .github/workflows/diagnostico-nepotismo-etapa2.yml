@@ -1,0 +1,43 @@
+name: Diagnóstico — rede da folha da Câmara CG e órgãos da etapa 2 do nepotismo (só leitura)
+
+# Pedido do dono em 30/12/2026 (itens 3 e 4): (a) a folha Fiorilli da Câmara de CG (45.225.6.93:8079) não responde
+# desde 27/12/2026, enquanto o portal novo (45.225.6.90) responde: comparar porta, DNS reverso, conexão TCP, resposta HTTP
+# e rota (traceroute TCP) dos dois a partir do Actions; (b) inventário só de estrutura da Defensoria, Sanesul, MSGás e
+# das prefeituras e câmaras de Dourados, Três Lagoas, Corumbá e Ponta Porã. Nada é gravado; o log traz só estrutura e
+# contagens — nunca nome, CPF ou linha de registro.
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/diagnostico-nepotismo-etapa2.yml
+      - scripts/diagnostico_nepotismo_etapa2.py
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  diagnostico:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rede da folha da Câmara CG (Fiorilli × portal novo)
+        run: |
+          sudo apt-get install -y -qq traceroute dnsutils netcat-openbsd >/dev/null 2>&1 || true
+          echo "IP público do runner: $(curl -s -m 15 https://api.ipify.org || echo '?')"
+          for ip in 45.225.6.93 45.225.6.90; do echo "== $ip"; echo "DNS reverso: $(dig +short -x $ip | head -1)"; done
+          for alvo in "45.225.6.93 8079" "45.225.6.93 80" "45.225.6.93 443" "45.225.6.90 80" "45.225.6.90 443"; do
+            set -- $alvo; if nc -z -w 10 "$1" "$2" 2>/dev/null; then echo "TCP $1:$2 abre"; else echo "TCP $1:$2 não abre"; fi
+          done
+          for u in http://45.225.6.93:8079/transparencia/default.aspx http://45.225.6.93/ http://45.225.6.90/; do
+            curl -s -o /dev/null -m 60 -w "HTTP %{http_code} em %{time_total}s (conexão %{time_connect}s, 1º byte %{time_starttransfer}s) $u\n" "$u" || echo "HTTP sem resposta $u"
+          done
+          echo "== rota TCP até 45.225.6.93:8079"; sudo traceroute -T -p 8079 -w 2 -q 1 -m 25 45.225.6.93 || true
+          echo "== rota TCP até 45.225.6.90:80"; sudo traceroute -T -p 80 -w 2 -q 1 -m 25 45.225.6.90 || true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -q requests
+      - name: Órgãos da etapa 2 do nepotismo (só estrutura; captcha = para)
+        run: python3 -u scripts/diagnostico_nepotismo_etapa2.py
