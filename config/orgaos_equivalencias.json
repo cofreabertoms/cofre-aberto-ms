@@ -1,0 +1,14 @@
+{
+ "versao": 1,
+ "criadoEm": "2026-12-31",
+ "regra": "Transição de mandatos 2027, item 4 (aprovado pelo dono em 31/12/2026): equivalência entre o código/sigla antigo e o novo de um órgão do Governo do Estado (fusão, troca de nome, desmembramento), para casar a série histórica, os rankings e a conferência do ICP. Começa vazia: só entra equivalência com ato oficial publicado (decreto da nova estrutura no Diário Oficial), registrada à mão. Órgão novo sem equivalência = aviso ('órgão novo — série começa em DD/MM/AAAA'), nunca erro. Órgãos fora da tabela nunca são somados.",
+ "esquema": {
+  "de": "lista de {codigo, sigla, nome} do órgão antigo (2 ou mais = fusão)",
+  "para": "lista de {codigo, sigla, nome} do órgão novo (2 ou mais = desmembramento: a série não é somada nem dividida, só ligada para consulta)",
+  "desde": "AAAA-MM-DD: primeiro dia em que vale o órgão novo",
+  "motivo": "um de: troca de nome | fusão | desmembramento | troca de código",
+  "fonte": "ato oficial (ex.: Decreto n. ..., DOE/MS n. ..., data) com link",
+  "registradoEm": "AAAA-MM-DD"
+ },
+ "equivalencias": []
+}

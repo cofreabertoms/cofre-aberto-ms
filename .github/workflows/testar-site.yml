@@ -290,6 +290,9 @@ jobs:
       - name: Transição de mandatos — federais, ALEMS, Senado (fim de mandato) e histórico com todos que exerceram no ano (casos simulados)
         run: pip install -q requests && python3 tests/test_transicao_mandatos.py
 
+      - name: Transição de mandatos — item 4, equivalência de órgãos do Governo (tabela vazia; casos fictícios só no teste; aprovado pelo dono em 31/12/2026)
+        run: python3 tests/test_orgaos_equivalencias.py
+
       - name: Senado de MS — titular e suplente que trocam no ano continuam no site (caso simulado)
         run: pip install -q requests && python3 tests/test_senado_suplente.py
 
