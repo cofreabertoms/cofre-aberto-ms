@@ -54,7 +54,7 @@ check("table class='ord' id='t-ranking'" in sec and sec.count("data-v=") > 29 * 
 check(sec.count("<tr>") >= 29, "uma linha por vereador")
 prim = re.search(r"<tbody><tr><td class='num' data-v='(\d+)'>", sec)
 check(bool(prim) and prim.group(1) == "1", "tabela abre no 1º em custo-benefício")
-check("com assunto repetido" in sec and "repetidos: não verificado" in sec, "requerimentos com a nota de assunto repetido")
+check("com assunto repetido" in sec and "repetidos: não verificado" in sec and "repet." in sec, "requerimentos com a nota de assunto repetido (curta na célula, completa no título)")
 check("Requerimento mede volume, não qualidade" in sec and "O que o ranking não mede" in sec, "metodologia curta: o que mede e o que não mede")
 check("DIOGRANDE" in sec and "Fontes oficiais" in sec, "fontes e data na página")
 try:

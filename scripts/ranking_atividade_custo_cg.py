@@ -80,7 +80,19 @@ def nota_req(nome):
     q = _req(nome)
     if not q["total"]:
         return "os da Mesa não entram no total individual" if nome.startswith("Papy") else ""
-    return "repetidos: não verificado" if q["repetidos"] is None else f"{q['repetidos']} com assunto repetido"
+    if q["repetidos"] is None:
+        return "repetidos: não verificado"
+    return f"{q['repetidos']} com assunto repetido" if q["repetidos"] else ""
+
+
+def nota_req_curta(nome):
+    """Versão curta para a célula da tabela (o texto completo fica no title)."""
+    q = _req(nome)
+    if not q["total"]:
+        return "Mesa fora" if nome.startswith("Papy") else ""
+    if q["repetidos"] is None:
+        return "repet.: ?"
+    return f"{q['repetidos']} repet." if q["repetidos"] else ""
 
 
 def posicoes(rk):
@@ -138,7 +150,9 @@ def secao(rk, partidos, link_v, foto_de, data_coleta, url_base="https://cofreabe
     pos, n_por = posicoes(rk)
     crit = criterios()
     nv_em = lp.nv(motivo_emendas())
-    cab = "".join(f"<th>{e(c)}</th>" for c in ["#", "Vereador"] + [x[1] for x in crit] + ([] if emendas_ok() else ["Emendas pagas"]))
+    curto = {"Custo-benefício (R$ por ponto)": "Custo-benefício<br>(R$ por ponto)", "Leis sancionadas": "Leis<br>sancionadas",
+             "Projetos de lei": "Projetos<br>de lei", "Custo médio mensal": "Custo médio<br>mensal", "Requerimentos 2025–2026": "Requeri-<br>mentos", "Emendas pagas": "Emendas<br>pagas"}
+    cab = "".join(f"<th>{curto.get(c, e(c))}</th>" for c in ["#", "Vereador"] + [x[1] for x in crit] + ([] if emendas_ok() else ["Emendas pagas"]))
     corpo = []
     def foto_html(n):   # foto pequena ao lado do nome (pedido do dono de 31/12/2026)
         f = foto_de(n)
@@ -154,14 +168,19 @@ def secao(rk, partidos, link_v, foto_de, data_coleta, url_base="https://cofreabe
             if v[k] is None:
                 tds.append("<td class='num' data-v='-1'><small>sem pontos</small></td>")
             else:
-                extra = f"<br><small class='rep'>{e(nota_req(n))}</small>" if k == "req" and nota_req(n) else ""
-                tds.append(f"<td class='num' data-v='{v[k]}'>{e(fmt(v[k]))}<br><small>{pos[n][k]}º de {n_por[k]}</small>{extra}</td>")
+                extra = f"<small class='rep' title='{e(nota_req(n))}'>{e(nota_req_curta(n))}</small>" if k == "req" and nota_req_curta(n) else ""
+                tds.append(f"<td class='num' data-v='{v[k]}'>{e(fmt(v[k]))}<br><small title='{pos[n][k]}º de {n_por[k]}'>{pos[n][k]}º</small>{extra}</td>")
         tds.append("" if emendas_ok() else f"<td class='nvc' data-v=''>{nv_em}</td>")
         imagem(n, partidos.get(n), rk, pos, n_por, foto_de(n), data_coleta)   # imagem 1080×1350 continua gerada (coluna retirada a pedido do dono, 31/12/2026)
         corpo.append("<tr>" + "".join(tds) + "</tr>")
     met = "".join(f"<li><b>{e(c[1])}:</b> {e(c[4])}.</li>" for c in crit)
-    css = ("<style>#t-ranking td small{white-space:nowrap}@media(min-width:700px){#t-ranking td.nvc{font-size:.78rem;max-width:7.5em;white-space:normal}}"
-           "#t-ranking th{min-width:5.5em}#t-ranking .compartilhar{font-size:.78rem;padding:5px 8px}"
+    css = ("<style>#t-ranking td.num small{white-space:nowrap}#t-ranking .vr small{white-space:normal}@media(min-width:700px){#t-ranking td.nvc{font-size:.78rem;max-width:7.5em;white-space:normal}}"
+           "#t-ranking th{min-width:0}"
+           # cabe na largura da página sem barra de rolagem (pedido do dono de 31/12/2026)
+           "@media(min-width:700px){#t-ranking{width:100%;font-size:.8rem;table-layout:auto}#t-ranking th,#t-ranking td{padding:6px 4px!important}"
+           "#t-ranking th{font-size:.68rem;white-space:normal!important;line-height:1.2}#t-ranking td.num{white-space:nowrap}"
+           "#t-ranking .vr{gap:7px}#t-ranking .vr img,#t-ranking .vr-sem{width:30px;height:30px;flex-basis:30px}#t-ranking td small.rep{white-space:normal;display:block;max-width:7em;margin-left:auto}"
+           "#t-ranking td.nvc{max-width:5.5em;font-size:.7rem}#t-ranking .st-nv{white-space:normal!important}#t-ranking td.num{font-size:.78rem}}"
            "#t-ranking .vr{display:flex;align-items:center;gap:10px}#t-ranking .vr img,#t-ranking .vr-sem{width:36px;height:36px;border-radius:50%;object-fit:cover;flex:0 0 36px;background:#1a2030}"
            ".rolagem-topo{overflow-x:auto;overflow-y:hidden;height:16px;margin:0 0 4px}.rolagem-topo>div{height:1px}</style>")
     # barra de rolagem também em cima da tabela larga (pedido do dono de 31/12/2026); some quando a tabela cabe na tela
@@ -171,7 +190,7 @@ def secao(rk, partidos, link_v, foto_de, data_coleta, url_base="https://cofreabe
           "t.addEventListener('scroll',function(){if(a)return;a=1;r.scrollLeft=t.scrollLeft;a=0;});"
           "window.addEventListener('resize',aj);document.addEventListener('click',function(){setTimeout(aj,50)});aj();})();</script>")
     return (css + f"<div id='ranking'><h2>{e(TITULO)}</h2>"
-            "<p>Do 1º ao último em <b>custo-benefício</b>: R$ por ponto, do menor para o maior (quanto o mandato custou para "
+            "<p>Do 1º ao último (de 29) em <b>custo-benefício</b>: R$ por ponto, do menor para o maior (quanto o mandato custou para "
             "cada ponto do método público). Toque no título de uma coluna para ordenar por outro critério. Nos demais critérios, "
             "<b>1º = maior valor</b> (maior custo também é 1º). A posição mede só o que está nas fontes oficiais; não é "
             "julgamento do mandato.</p>"
