@@ -33,6 +33,12 @@ res = vf.aplicar_aguardando_emendas({"resultado": "diverge", "divergentes": [aus
                                      "conferidos": 2, "idsConferidos": ["E1|123|12/2026", "ok"]}, date(2026, 12, 28), hist)
 ok(res["resultado"] == "confere" and res["conferidos"] == 1 and "E1|123|12/2026" not in res["idsConferidos"]
    and len(res["aguardandoFonte"]) == 1, "não conta como conferido nem como divergência")
+# 30/12/2026: pagamento em aberto volta à conferência todo dia até bater (o rodízio o mandava ao fim da fila)
+_hj = vf._hoje_cg().isoformat()
+_lin = [{"base": "emendas", "em": _hj + "T01:00:00", "aguardandoFonte": [{"item": "E9|1|12/2026"}], "divergentes": [{"item": "E8|2|11/2026"}], "comparados": []},
+        {"base": "emendas", "em": _hj + "T02:00:00", "comparados": [{"item": "E8|2|11/2026", "diferenca": 0}], "divergentes": []}]
+ok(vf._emendas_em_aberto(linhas=_lin) == {"E9"}, "pendência em aberto não volta à conferência ou resolvida continua")
+ok("_emendas_em_aberto()" in (RAIZ / "scripts" / "validar_fontes.py").read_text(encoding="utf-8"), "seleção das emendas sem as pendências em aberto")
 # no ICP publicado: Iguatemi visível como aguardando a fonte enquanto valer o prazo
 icp = json.loads((RAIZ / "dados" / "icp.json").read_text(encoding="utf-8"))["bases"]["emendas"]
 if vf._hoje_cg() <= date(2027, 1, 16):
@@ -42,4 +48,4 @@ ok("aguardando a fonte" in doc and "28/12/2026" in doc, "regra registrada na se�
 if erros:
     print("❌ aguardando a fonte (Emendas):", *erros, sep="\n  - ")
     sys.exit(1)
-print("✅ aguardando a fonte (Emendas): 8 checagens OK")
+print("✅ aguardando a fonte (Emendas): 10 checagens OK")

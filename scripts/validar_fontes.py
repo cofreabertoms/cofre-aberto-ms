@@ -432,6 +432,36 @@ def _ultima_tentativa_emendas(dias=30):
 AGUARDA_DIAS, AGUARDA_TETO_DIAS = 30, 60
 
 
+def _emendas_em_aberto(dias=60, linhas=None):
+    """Emendas com pagamento ainda em aberto nas conferências de Emendas dos últimos `dias` dias
+    (dados/icp_verificacoes.jsonl): entrou como "aguardando a fonte" ou divergência e não foi comparado de novo com
+    diferença zero. 30/12/2026: o rodízio mandava a emenda conferida para o fim da fila (~12 dias) e a pendência sumia
+    do ICP sem ter sido resolvida (Iguatemi, 29/12/2026); estas voltam todo dia até baterem."""
+    limite = (_hoje_cg() - timedelta(days=dias)).isoformat()
+    if linhas is None:
+        linhas = []
+        try:
+            with open(DADOS / "icp_verificacoes.jsonl", encoding="utf-8") as fh:
+                for ln in fh:
+                    if '"emendas"' not in ln[:300]:
+                        continue
+                    try:
+                        linhas.append(json.loads(ln))
+                    except ValueError:
+                        continue
+        except OSError:
+            return set()
+    aberto = set()
+    for d in sorted((x for x in linhas if x.get("base") == "emendas" and str(x.get("em") or "") >= limite), key=lambda x: str(x.get("em"))):
+        for x in (d.get("aguardandoFonte") or []) + (d.get("divergentes") or []):
+            if isinstance(x, dict) and x.get("item"):
+                aberto.add(x["item"])
+        for x in d.get("comparados") or []:
+            if isinstance(x, dict) and x.get("item") in aberto and abs(float(x.get("diferenca") or 0)) < 0.01:
+                aberto.discard(x["item"])
+    return {i.split("|", 1)[0] for i in aberto}
+
+
 def _primeira_vista_emendas(item, historico=None):
     """Data (AAAA-MM-DD) do 1º registro do pagamento nas conferências de Emendas (dados/icp_verificacoes.jsonl), ou None."""
     if historico is None:
@@ -553,6 +583,8 @@ def v_emendas(n_emendas=30):
     random.seed(_hoje_cg().toordinal())
     pendentes.sort(key=lambda e: (ult.get(e, ""), random.random()))
     escolhidas = pendentes[:min(n_emendas, len(pendentes))]
+    # 30/12/2026: emendas com pagamento aguardando a fonte ou em divergência voltam todo dia, além das 30 do rodízio
+    escolhidas = [e for e in sorted(_emendas_em_aberto()) if e in emendas and e not in escolhidas] + escolhidas
     escolhidas += [e for e in sorted(set(emendas) - set(pendentes), key=lambda e: min(valem.get(idp(x), "") for x in pags if x["emenda"] == e))][:max(0, n_emendas - len(escolhidas))]
     ano = str(em.get("ano") or _hoje_cg().year)
     itens, chamadas, motivos, dobro = [], 0, {}, []
