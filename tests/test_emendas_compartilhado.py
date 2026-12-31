@@ -8,13 +8,24 @@ de cada uma". Valor do download = 2× o da API: aviso ao dono. Nota neutra sobre
 ainda trouxer o valor anotado. Textos dos documentos reais de 2026 (API da CGU).
 Uso: python3 tests/test_emendas_compartilhado.py   (código 1 se algum teste falhar)
 """
-import copy, json, sys
+import copy, json, sys, tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 import validar_fontes as vf  # noqa: E402
 import coletar_emendas_municipios as ce  # noqa: E402
+# 31/12/2026: a nota real da Denteck foi retirada (a CGU corrigiu o arquivo); o teste usa uma cópia fixa dela
+_cfg_real = json.load(open(ROOT / "config" / "notas_fonte_emendas.json", encoding="utf-8"))
+_dent = next(n for n in _cfg_real["notas"] + _cfg_real["retiradas"] if n["emenda"] == "202544830021")
+_dent = {k: v for k, v in _dent.items() if k not in ("retiradaEm", "motivoRetirada")}
+_tmp = Path(tempfile.mkdtemp())
+(_tmp / "config").mkdir()
+(_tmp / "dados").mkdir()
+(_tmp / "config" / "notas_fonte_emendas.json").write_text(json.dumps({"notas": [_dent], "retiradas": []}, ensure_ascii=False), encoding="utf-8")
+_orig_anexar = ce.anexar_notas_fonte
+ce.anexar_notas_fonte = lambda d, arq=None: _orig_anexar(d, arq or (_tmp / "config" / "notas_fonte_emendas.json"))
+vf.DADOS = _tmp / "dados"
 
 oks, erros = [], []
 check = lambda c, m: (oks if c else erros).append(m)

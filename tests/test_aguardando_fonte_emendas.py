@@ -41,8 +41,8 @@ ok(vf._emendas_em_aberto(linhas=_lin) == {"E9"}, "pendência em aberto não volt
 ok("_emendas_em_aberto()" in (RAIZ / "scripts" / "validar_fontes.py").read_text(encoding="utf-8"), "seleção das emendas sem as pendências em aberto")
 # no ICP publicado: Iguatemi visível como aguardando a fonte enquanto valer o prazo
 icp = json.loads((RAIZ / "dados" / "icp.json").read_text(encoding="utf-8"))["bases"]["emendas"]
-if vf._hoje_cg() <= date(2027, 1, 16):
-    ok(any("aguardando a fonte" in p and "202650410003" in p for p in icp.get("pendencias") or []), "Iguatemi visível como aguardando a fonte no ICP")
+# 31/12/2026: Iguatemi era erro nosso de paginação (conferida com a lista lida até o fim) — não pode mais aparecer como aguardando
+ok(not any("202650410003" in p for p in icp.get("pendencias") or []), "Iguatemi (erro nosso de paginação, resolvido em 31/12/2026) fora das pendências do ICP")
 doc = (RAIZ / "ICP_DOCUMENTACAO.md").read_text(encoding="utf-8")
 ok("aguardando a fonte" in doc and "28/12/2026" in doc, "regra registrada na seção 3.0")
 if erros:
