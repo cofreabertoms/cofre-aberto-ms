@@ -1,8 +1,8 @@
 {
  "_sobre": "Data da coleta por base (item b da correção de 27/12/2026). Gerado por scripts/coleta_por_base.py; aviso=true: a página mostra que os dados dessa base são da data em ultima_ok.",
- "gerado": "2026-12-31T09:45:01-04:00",
+ "gerado": "2026-12-31T12:35:13-04:00",
  "dia_cg": "2026-12-31",
- "execucao": "52972615040",
+ "execucao": "52993374551",
  "jobs": {
   "coletar_camaras_ms": {
    "resultado": "success",
@@ -94,7 +94,7 @@
    "situacao": "ok",
    "coleta": "2026-12-31",
    "aviso": false,
-   "minutos": 18.0,
+   "minutos": 13.3,
    "limite": 38.0
   },
   "coletar_dados|Mandatos por legislatura": {
@@ -120,7 +120,7 @@
    "situacao": "ok",
    "coleta": "2026-12-31",
    "aviso": false,
-   "minutos": 0.5,
+   "minutos": 0.6,
    "limite": 10.0
   },
   "coletar_camaras_ms|Câmaras Fiorilli": {
@@ -136,7 +136,7 @@
    "situacao": "ok",
    "coleta": "2026-12-31",
    "aviso": false,
-   "minutos": 25.1,
+   "minutos": 29.8,
    "limite": 56.0
   },
   "coletar_camaras_ms|Conferência dos totais das câmaras com o Tesouro": {
@@ -148,7 +148,7 @@
    "situacao": "ok",
    "coleta": "2026-12-31",
    "aviso": false,
-   "minutos": 2.7,
+   "minutos": 3.0,
    "limite": 5.0
   },
   "coletar_prefeituras_ms|Prefeituras Fiorilli": {
@@ -164,7 +164,7 @@
    "situacao": "ok",
    "coleta": "2026-12-31",
    "aviso": false,
-   "minutos": 23.4,
+   "minutos": 18.6,
    "limite": 45.0
   },
   "coletar_prefeituras_ms|Conferência dos totais das prefeituras com o Tesouro": {
@@ -176,7 +176,7 @@
    "situacao": "ok",
    "coleta": "2026-12-31",
    "aviso": false,
-   "minutos": 2.5,
+   "minutos": 0.6,
    "limite": 6.0
   },
   "coletar_prefeituras_ms|Emenda federal até a ponta": {
@@ -190,7 +190,7 @@
    "situacao": "ok",
    "coleta": "2026-12-31",
    "aviso": false,
-   "minutos": 20.0,
+   "minutos": 11.9,
    "limite": 32.0
   },
   "coletar_verba_camara|Coletar Verba Indenizatória": {
@@ -207,7 +207,7 @@
    "situacao": "ok",
    "coleta": "2026-12-31",
    "aviso": false,
-   "minutos": 10.8,
+   "minutos": 6.9,
    "limite": 37.0
   },
   "coletar_verba_camara|Coletar contratos da Câmara CG": {
@@ -281,7 +281,7 @@
    "situacao": "ok",
    "coleta": "2026-12-31",
    "aviso": false,
-   "minutos": 0.3,
+   "minutos": 0.1,
    "limite": 5.0
   },
   "coletar_tjms|Coletar remuneração de magistrados": {
@@ -309,7 +309,7 @@
    "situacao": "ok",
    "coleta": "2026-12-31",
    "aviso": false,
-   "minutos": 9.3,
+   "minutos": 8.6,
    "limite": 19.0
   },
   "coletar_governo_ms|Agências, autarquias, fundações e estatais": {
@@ -320,10 +320,10 @@
     "/agencias-e-estatais/"
    ],
    "ultima_ok": "2026-12-31",
-   "situacao": "ok",
+   "situacao": "fonte lenta",
    "coleta": "2026-12-31",
    "aviso": false,
-   "minutos": 1.0,
+   "minutos": 5.0,
    "limite": 5.0
   },
   "coletar_contratos_cg|Coletar contratos e licitações": {
@@ -354,7 +354,7 @@
    "situacao": "ok",
    "coleta": "2026-12-31",
    "aviso": false,
-   "minutos": 1.4,
+   "minutos": 0.6,
    "limite": 5.0
   },
   "coletar_contratos_cg|Leis novas das emendas de CG": {
@@ -381,7 +381,7 @@
    "situacao": "ok",
    "coleta": "2026-12-31",
    "aviso": false,
-   "minutos": 11.5,
+   "minutos": 11.2,
    "limite": 24.0
   },
   "coletar_contratos_cg|Planos de contratações anuais dos órgãos de MS": {
@@ -395,7 +395,7 @@
    "situacao": "ok",
    "coleta": "2026-12-31",
    "aviso": false,
-   "minutos": 7.5,
+   "minutos": 8.8,
    "limite": 18.0
   },
   "coletar_contratos_cg|Preço unitário pago pelo mesmo item em órgãos de MS": {
@@ -407,7 +407,7 @@
    "situacao": "ok",
    "coleta": "2026-12-31",
    "aviso": false,
-   "minutos": 5.7,
+   "minutos": 5.9,
    "limite": 12.0
   },
   "coletar_contratos_cg|Aluguel de imóveis": {
@@ -419,7 +419,7 @@
    "situacao": "ok",
    "coleta": "2026-12-31",
    "aviso": false,
-   "minutos": 20.4,
+   "minutos": 20.1,
    "limite": 41.0
   },
   "coletar_emendas_alems|Coletar emendas por município": {
@@ -473,7 +473,7 @@
    "situacao": "ok",
    "coleta": "2026-12-31",
    "aviso": false,
-   "minutos": 0.5,
+   "minutos": 0.6,
    "limite": 20.0
   },
   "coletar_fontes_federais|Campanhas dos parlamentares e do Executivo no TSE": {
@@ -525,7 +525,7 @@
    "situacao": "ok",
    "coleta": "2026-12-31",
    "aviso": false,
-   "minutos": 0.2,
+   "minutos": 0.1,
    "limite": 15.0
   },
   "coletar_fontes_federais|Presidência da República": {
@@ -567,7 +567,7 @@
    "situacao": "ok",
    "coleta": "2026-12-31",
    "aviso": false,
-   "minutos": 0.7,
+   "minutos": 0.5,
    "limite": 16.0
   },
   "coletar_fontes_federais|Produção legislativa dos deputados federais e senadores de MS": {
@@ -579,7 +579,7 @@
    "situacao": "ok",
    "coleta": "2026-12-31",
    "aviso": false,
-   "minutos": 3.6,
+   "minutos": 3.4,
    "limite": 20.0
   },
   "coletar_fontes_federais|Arrecadação do Governo de MS e da Prefeitura de CG": {
@@ -595,7 +595,7 @@
    "situacao": "ok",
    "coleta": "2026-12-31",
    "aviso": false,
-   "minutos": 1.0,
+   "minutos": 0.4,
    "limite": 10.0
   },
   "coletar_fontes_auditoria|Cadastro na Receita das empresas novas": {
@@ -607,7 +607,7 @@
    "situacao": "ok",
    "coleta": "2026-12-31",
    "aviso": false,
-   "minutos": 0.2,
+   "minutos": 0.4,
    "limite": 7.0
   },
   "coletar_fontes_auditoria|Servidores do Estado que são sócios de empresas pagas": {
@@ -619,7 +619,7 @@
    "situacao": "ok",
    "coleta": "2026-12-31",
    "aviso": false,
-   "minutos": 1.7,
+   "minutos": 2.1,
    "limite": 6.0
   },
   "coletar_fontes_auditoria|Contratos e obras do Governo do Estado": {
@@ -633,7 +633,7 @@
    "situacao": "ok",
    "coleta": "2026-12-31",
    "aviso": false,
-   "minutos": 5.9,
+   "minutos": 15.6,
    "limite": 17.0
   },
   "coletar_fontes_auditoria|Aditivos dos contratos da Prefeitura de CG": {
@@ -657,7 +657,7 @@
    "situacao": "ok",
    "coleta": "2026-12-31",
    "aviso": false,
-   "minutos": 0.9,
+   "minutos": 0.8,
    "limite": 11.0
   }
  }
