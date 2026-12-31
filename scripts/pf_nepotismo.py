@@ -371,6 +371,27 @@ def tce_funcao_comissionada(x):
     return bool(fn) and fn.upper() != (x.get("cargo") or "").strip().upper() and bool(TCE_FUNCAO.search(fn))
 
 
+TCE_TENTATIVAS, TCE_TIMEOUT, TCE_ESPERAS = 3, 180, (30, 90)   # 31/12/2026 (dono): só para a folha do TCE-MS
+
+
+def _tce_get(s, params, dormir=None):
+    """GET na API do TCE-MS com até 3 tentativas e espera crescente (30 s, 90 s) e timeout de 180 s — a fonte cai
+    de forma intermitente (timeouts em 30/12 e 31/12/2026, registrados em docs/OPERACAO.md). Esgotadas as
+    tentativas, o erro sobe e o TCE-MS fica "não verificado" na rodada."""
+    import time
+    dormir = dormir or time.sleep
+    for i in range(TCE_TENTATIVAS):
+        try:
+            r = s.get(TCE_API, params=params, timeout=TCE_TIMEOUT)
+            r.raise_for_status()
+            return r.json()
+        except Exception:  # noqa: BLE001
+            if i + 1 >= TCE_TENTATIVAS:
+                raise
+            print(f"⚠️ TCE-MS: tentativa {i + 1} de {TCE_TENTATIVAS} falhou — nova tentativa em {TCE_ESPERAS[i]} s")
+            dormir(TCE_ESPERAS[i])
+
+
 def folha_tce(pausa=7, meses_atras=4):
     """Folha do TCE-MS pela API pública do portal de transparência (diagnóstico de 28/12/2026; sem captcha), mês mais
     recente publicado: membros (conselheiros, substitutos e procuradores de contas) e comissionados. Só nome, cargo,
@@ -388,9 +409,7 @@ def folha_tce(pausa=7, meses_atras=4):
             itens, pag = [], 0  # a API do TCE-MS numera as páginas a partir de 0
             while True:
                 time.sleep(pausa)
-                r = s.get(TCE_API, params={"vinculo": vin, "ano": ano, "mes": mes, "pageNumber": pag, "pageSize": 100}, timeout=60)
-                r.raise_for_status()
-                d = r.json()
+                d = _tce_get(s, {"vinculo": vin, "ano": ano, "mes": mes, "pageNumber": pag, "pageSize": 100})
                 for x in d.get("items") or []:
                     itens.append({c: x.get(c) for c in ("nome", "cargo", "funcaoCargoComissao", "lotacao", "dataNomeacao", "dataExoneracao")})
                 if pag + 1 >= (d.get("totalPages") or 1) or not d.get("items"):

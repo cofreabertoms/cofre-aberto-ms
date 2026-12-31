@@ -242,6 +242,26 @@ ok(len(j["pares"]) == 1 and j["resumo"]["agentes"]["Câmara de Dourados"] == 21 
    "refazer só um órgão troca só o que é dele e recalcula o Bonferroni")
 ok("push" not in wf.get(True, wf.get("on", {})) and "schedule" in wf.get(True, wf.get("on", {})), "cruzamento ainda dispara no push")
 
+# 31/12/2026 (dono): folha do TCE-MS com até 3 tentativas, espera crescente e timeout maior
+class _R:
+    def __init__(self, ok): self.ok = ok
+    def raise_for_status(self):
+        if not self.ok: raise OSError("timeout")
+    def json(self): return {"items": []}
+class _S:
+    def __init__(self, falhas): self.falhas, self.n, self.timeouts = falhas, 0, []
+    def get(self, url, params=None, timeout=None):
+        self.n += 1; self.timeouts.append(timeout)
+        return _R(self.n > self.falhas)
+esperas = []
+s_ = _S(2)
+ok(N._tce_get(s_, {}, esperas.append) == {"items": []} and s_.n == 3 and esperas == [30, 90] and set(s_.timeouts) == {180},
+   f"TCE-MS: 3 tentativas com espera 30/90 s e timeout 180 s ({s_.n}, {esperas}, {s_.timeouts})")
+try:
+    N._tce_get(_S(3), {}, lambda x: None); ok(False, "TCE-MS: 3 falhas deveriam subir o erro")
+except OSError:
+    ok(True, "")
+
 if erros:
     print("\n".join("❌ " + e for e in erros)); print(f"❌ nepotismo cruzado: {oks} OK · {len(erros)} erro(s)"); sys.exit(1)
 print(f"✅ nepotismo cruzado (piloto, só fila privada): {oks} checagens OK")
