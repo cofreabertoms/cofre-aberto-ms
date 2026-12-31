@@ -54,10 +54,17 @@ def eh_pf(doc, nome):
     return True
 
 
+# MEI (CNPJ) = empresa: fica o nome, mas a razão social da Receita traz o CPF do dono (mascarado ou não) — sai
+_CPF_NOME = re.compile(r"[\s-]*(\*{3}\.\*{3}\.\*{3}-\*{2}|[\d*]{3}\.[\d*]{3}\.[\d*]{3}-[\d*]{2}|\b\d{11}\b)")
+
+
 def sem_pf(v, campo_nome="nome", campo_doc="cnpj"):
-    """Troca nome e documento de vencedor pessoa física pelo rótulo (no lugar, devolve o próprio dicionário)."""
+    """Troca nome e documento de vencedor pessoa física pelo rótulo; em empresa, tira CPF do nome (no lugar, devolve
+    o próprio dicionário)."""
     if eh_pf(v.get(campo_doc), v.get(campo_nome)):
         v[campo_nome], v[campo_doc] = PF_ROTULO, ""
+    elif v.get(campo_nome):
+        v[campo_nome] = _CPF_NOME.sub("", v[campo_nome]).strip()
     return v
 
 
@@ -194,6 +201,7 @@ def main():
     forn = {}
     for c in lst:
         for v in (c.get("res") or {}).get("vencedores", []):
+            sem_pf(v)
             f = forn.setdefault(v["cnpj"] or PF_ROTULO, {"cnpj": v["cnpj"], "nome": v["nome"], "valor": 0.0, "compras": 0, "orgaos": set()})
             f["valor"] += v["valor"]
             f["compras"] += 1

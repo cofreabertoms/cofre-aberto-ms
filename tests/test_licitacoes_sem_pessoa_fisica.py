@@ -18,10 +18,12 @@ res = clg.limpar_res({"vencedores": [
     {"cnpj": "***.***.***-**", "nome": "FULANO DE TAL", "valor": 5.0, "itens": 1},
     {"cnpj": "***.***.***-**", "nome": "BELTRANO DE TAL", "valor": 7.5, "itens": 2},
     {"cnpj": "PAH123456", "nome": "JOHN DOE", "valor": 1.0, "itens": 1},
-    {"cnpj": "EX1234567", "nome": "ACME INC", "valor": 2.0, "itens": 1}],
+    {"cnpj": "EX1234567", "nome": "ACME INC", "valor": 2.0, "itens": 1},
+    {"cnpj": "11222333000144", "nome": "CICRANO DA SILVA ***.***.***-**", "valor": 3.0, "itens": 1},
+    {"cnpj": "11222333000155", "nome": "FULANA 12345678901", "valor": 3.0, "itens": 1}],
     "acimaEstimado": [{"cnpj": "***.***.***-**", "fornecedor": "FULANO DE TAL", "estimado": 1, "homologado": 2}]})
 v = {x["nome"]: x for x in res["vencedores"]}
-check(set(v) == {"EMPRESA X LTDA", R, "ACME INC"}, "empresa (CNPJ) e estrangeira com nome de empresa ficam; pessoa física e passaporte viram o rótulo")
+check(set(v) == {"EMPRESA X LTDA", R, "ACME INC", "CICRANO DA SILVA", "FULANA"}, "empresa (CNPJ) e estrangeira com nome de empresa ficam; pessoa física e passaporte viram o rótulo; MEI sem o CPF no nome")
 check(v[R]["valor"] == 13.5 and v[R]["itens"] == 4 and v[R]["cnpj"] == "", "pessoas físicas da compra somadas numa linha, sem documento, valor mantido")
 check(res["acimaEstimado"][0]["fornecedor"] == R and res["acimaEstimado"][0]["cnpj"] == "", "item acima do estimado com o rótulo, sem documento")
 check(clg.limpar_res(clg.limpar_res({"vencedores": [{"cnpj": "", "nome": R, "valor": 1.0, "itens": 1}]}))["vencedores"][0]["valor"] == 1.0,
