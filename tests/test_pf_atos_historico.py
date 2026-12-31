@@ -1,0 +1,80 @@
+#!/usr/bin/env python3
+"""Coleta retroativa dos atos de pessoal (DIOGRANDE e DOE/MS desde 01/01/2023; aprovada pelo dono em 30/12/2026).
+Sem rede: fonte simulada. Confere retomada por mês, pausa mínima, só atos de pessoal, trava de CPF e leitura no pf_atos."""
+import json, sys, tempfile
+from datetime import date
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+import pf_atos_historico as H  # noqa: E402
+import pf_atos  # noqa: E402
+
+erros, oks = [], 0
+
+
+def ok(c, m):
+    global oks
+    oks += 1 if c else 0
+    if not c:
+        erros.append(m)
+
+
+class Resp:
+    def __init__(self, conteudo, status=200):
+        self.content, self.status_code = conteudo, status
+
+
+class Falsa(H.Fonte):
+    nome, rotulo = "diogrande", "DIOGRANDE"
+    baixados = []
+
+    def __init__(self):
+        super().__init__(None, 0)
+
+    def get(self, url, **kw):
+        Falsa.baixados.append(url)
+        return Resp(b"" if "ruim" in url else b"%PDF-falso")
+
+    def edicoes(self, a, m, de, ate):
+        return [{"chave": f"{a}{m:02d}{i}", "numero": i, "data": f"{a}-{m:02d}-0{i + 1}", "url": f"http://x/{a}-{m}-{i}" + ("ruim" if (a, m, i) == (2023, 1, 1) else "")}
+                for i in range(2)]
+
+    def atos(self, ed, pdf):
+        return [{"id": ed["chave"], "tipo": "nomeacao", "nome": "Fulana Ficticia Zuvenko", "data": ed["data"], "titulo": "DECRETO PE",
+                 "link": ed["url"] + "#page=2", "orgao": "SESAU"}], 3
+
+
+ok(H.meses(date(2023, 1, 1), date(2023, 3, 5)) == [(2023, 3), (2023, 2), (2023, 1)], "meses do mais recente ao mais antigo")
+with tempfile.TemporaryDirectory() as t:
+    t = Path(t)
+    rest, lidas = H.coletar(Falsa(), date(2023, 1, 1), date(2023, 2, 28), t, 60)
+    jan = json.loads((t / "diogrande/2023-01.json").read_text())
+    fev = json.loads((t / "diogrande/2023-02.json").read_text())
+    ok(lidas == 3 and rest == 1 and fev["completo"] and not jan["completo"] and len(jan["pendentes"]) == 1,
+       f"download que falha fica pendente para a próxima rodada ({lidas}, {rest})")
+    Falsa.baixados.clear()
+    H.coletar(Falsa(), date(2023, 1, 1), date(2023, 2, 28), t, 60)
+    ok(len(Falsa.baixados) == 1 and "ruim" in Falsa.baixados[0], f"retomada: só a edição pendente é baixada de novo ({Falsa.baixados})")
+    H.coletar(Falsa(), date(2023, 1, 1), date(2023, 2, 28), t, 60)
+    jan = json.loads((t / "diogrande/2023-01.json").read_text())
+    ok(jan["completo"] and "não verificado" in jan["edicoes"]["2023011"]["situacao"], "3ª falha: edição não verificada e mês fecha")
+    atos = pf_atos.carregar_atos(dados=t / "vazio", hist_dir=t)
+    ok(len(atos) == 3 and all(a["fonte"] == "DIOGRANDE" for a in atos), f"pf_atos lê a coleta retroativa sem repetir ({len(atos)})")
+    # tempo esgotado: para sem baixar e conta o que falta
+    Falsa.baixados.clear()
+    r2, l2 = H.coletar(Falsa(), date(2023, 3, 1), date(2023, 4, 30), t, 0)
+    ok(l2 == 0 and r2 > 0 and not Falsa.baixados, "tempo esgotado: nada baixado e restante > 0")
+ok(not H.sem_dado_pessoal("CPF 123.456.789-01") and H.sem_dado_pessoal("Fulana, assessora"), "trava de CPF")
+f = H.Fonte(None, 7)
+ok(f.pausa == 7, "pausa por acesso")
+src = (ROOT / "scripts/pf_atos_historico.py").read_text(encoding="utf-8")
+ok("max(5.0, a.pausa)" in src and "PESSOAL = (\"nomeacao\", \"exoneracao\")" in src, "pausa mínima de 5 s e só atos de pessoal")
+wf = (ROOT / ".github/workflows/pente-fino-atos-historico.yml").read_text(encoding="utf-8")
+ok("--pausa 7" in wf and "fontes/atos" in wf and "tce" not in wf.lower().replace("tce-ms fora", ""), "workflow: 7 s, só fila, sem Diário do TCE")
+ok("ATOS_HIST_DIR" in (ROOT / ".github/workflows/pente-fino-nepotismo.yml").read_text(encoding="utf-8"), "cruzamento lê os atos retroativos")
+
+if erros:
+    print("❌ atos retroativos:\n- " + "\n- ".join(erros))
+    sys.exit(1)
+print(f"✅ atos de pessoal retroativos (DIOGRANDE e DOE/MS desde 2023, fonte simulada): {oks} checagens OK")

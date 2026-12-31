@@ -44,7 +44,7 @@ jobs:
           if [ -z "$FILA_TOKEN" ]; then echo "⚠️ sem FILA_TOKEN: MPMS fica não verificado"; exit 0; fi
           AUTH=$(printf 'x-access-token:%s' "$FILA_TOKEN" | base64 -w0); echo "::add-mask::$AUTH"
           git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $AUTH" clone -q --depth 1 --sparse https://github.com/cofreabertoms/pente-fino-fila.git fila_mpms
-          git -C fila_mpms sparse-checkout set fontes/mpms fontes/tjms fontes/defensoria fontes/sanesul nepotismo
+          git -C fila_mpms sparse-checkout set fontes/mpms fontes/tjms fontes/defensoria fontes/sanesul nepotismo fontes/atos
           ANT=$(ls fila_mpms/nepotismo/*/nepotismo_cruzado.json 2>/dev/null | sort | tail -1)
           [ -n "$ANT" ] && echo "ANTERIOR_JSON=$PWD/$ANT" >> "$GITHUB_ENV"
           ARQ=$(ls fila_mpms/fontes/mpms/*.json 2>/dev/null | sort | tail -1)
@@ -59,6 +59,8 @@ jobs:
           # (if, não "&&": arquivo ausente no fim do passo faria o passo falhar com código 1 — erro nosso de 31/12/2026)
           if [ -f fila_mpms/nepotismo/confirmados.json ]; then echo "CONFIRMADOS_JSON=$PWD/fila_mpms/nepotismo/confirmados.json" >> "$GITHUB_ENV"; fi
           if [ -d fila_mpms/nepotismo/historico ]; then echo "HISTORICO_DIR=$PWD/fila_mpms/nepotismo/historico" >> "$GITHUB_ENV"; fi
+          # atos de pessoal retroativos do DIOGRANDE e do DOE/MS desde 2023 (aprovado pelo dono em 30/12/2026)
+          if [ -d fila_mpms/fontes/atos ]; then echo "ATOS_HIST_DIR=$PWD/fila_mpms/fontes/atos" >> "$GITHUB_ENV"; fi
       - name: Abrir o cofre de dígitos de CPF (só em memória; métodos 1 e 2)
         run: bash scripts/cofre_cpf.sh abrir
         env:

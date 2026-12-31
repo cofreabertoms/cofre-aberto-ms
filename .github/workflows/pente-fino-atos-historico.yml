@@ -1,0 +1,117 @@
+name: Pente-fino — atos de pessoal retroativos (DIOGRANDE e DOE/MS desde 2023, só fila privada)
+
+# Aprovado pelo dono em 30/12/2026: coleta retroativa das nomeações/exonerações do DIOGRANDE e do DOE/MS até
+# 01/01/2023, fontes públicas sem captcha, 1 acesso a cada 7 s por fonte (as duas fontes em jobs separados, hosts
+# diferentes). Diário do TCE-MS fora por decisão do dono. Nada vai ao site nem ao repositório público: os atos vão
+# só para a fila privada (fontes/atos/<fonte>/AAAA-MM.json); o log mostra só contagens.
+# Retomável: cada execução lê até o limite de tempo e se redispara enquanto houver edição pendente e tiver havido
+# progresso. Quando as duas fontes terminam, dispara o cruzamento de nomeações (pente-fino-nepotismo.yml).
+on:
+  workflow_dispatch:
+    inputs:
+      fonte:
+        description: 'diogrande, doems ou ambas'
+        required: false
+        default: 'ambas'
+      minutos:
+        description: 'Tempo de leitura por execução (minutos)'
+        required: false
+        default: '300'
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  atos:
+    strategy:
+      fail-fast: false
+      matrix:
+        fonte: [diogrande, doems]
+    concurrency:
+      group: pente-fino-atos-${{ matrix.fonte }}
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - name: Pular a fonte não pedida
+        id: pula
+        run: |
+          F="${{ github.event.inputs.fonte }}"; F="${F:-ambas}"
+          if [ "$F" = "ambas" ] || [ "$F" = "${{ matrix.fonte }}" ]; then echo "roda=1" >> "$GITHUB_OUTPUT"; else echo "roda=0" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/checkout@v4
+        if: steps.pula.outputs.roda == '1'
+      - uses: actions/setup-python@v5
+        if: steps.pula.outputs.roda == '1'
+        with:
+          python-version: '3.11'
+      - run: pip install -q requests pypdf
+        if: steps.pula.outputs.roda == '1'
+      - name: Fila privada (só fontes/atos)
+        if: steps.pula.outputs.roda == '1'
+        env:
+          FILA_TOKEN: ${{ secrets.FILA_TOKEN }}
+        run: |
+          if [ -z "$FILA_TOKEN" ]; then echo "❌ secret FILA_TOKEN ausente"; exit 1; fi
+          AUTH=$(printf 'x-access-token:%s' "$FILA_TOKEN" | base64 -w0); echo "::add-mask::$AUTH"
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $AUTH" clone -q --depth 1 --sparse https://github.com/cofreabertoms/pente-fino-fila.git fila_repo
+          git -C fila_repo sparse-checkout set fontes/atos
+          mkdir -p fila_repo/fontes/atos
+      - name: Ler as edições (log só com contagens)
+        if: steps.pula.outputs.roda == '1'
+        run: |
+          M="${{ github.event.inputs.minutos }}"; M="${M:-300}"
+          python3 -u scripts/pf_atos_historico.py --fonte ${{ matrix.fonte }} --de 2023-01-01 --ate "$(TZ=America/Campo_Grande date +%Y-%m-%d)" \
+            --saida fila_repo/fontes/atos --minutos "$M" --pausa 7 | tee saida.log
+          grep '^RESTANTE' saida.log | tail -1 | awk '{print "RESTANTE="$3}' >> "$GITHUB_ENV"
+          grep '^✅' saida.log | tail -1 | sed -E 's/.*: ([0-9]+) edições lidas.*/LIDAS=\1/' >> "$GITHUB_ENV"
+      - name: Entregar à fila privada (trava de CPF)
+        if: steps.pula.outputs.roda == '1'
+        env:
+          FILA_TOKEN: ${{ secrets.FILA_TOKEN }}
+        run: |
+          AUTH=$(printf 'x-access-token:%s' "$FILA_TOKEN" | base64 -w0); echo "::add-mask::$AUTH"
+          g() { git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $AUTH" "$@"; }
+          if grep -rlE '(^|[^0-9./-])[0-9]{3}\.[0-9]{3}\.[0-9]{3}-[0-9]{2}([^0-9./-]|$)' fila_repo/fontes/atos >/dev/null; then
+            echo "❌ número com formato de CPF — nada é entregue"; exit 1
+          fi
+          cd fila_repo
+          git add -A fontes/atos
+          git -c user.name="Cofre Aberto (Claude)" -c user.email="noreply@anthropic.com" commit -q -m "Pente-fino: atos retroativos ${{ matrix.fonte }} (execução ${{ github.run_id }})" || { echo "sem mudança"; exit 0; }
+          for i in 1 2 3 4; do
+            g pull -q --rebase origin main && g push -q origin HEAD:main && { echo "✅ fila entregue: fontes/atos/${{ matrix.fonte }}"; exit 0; }
+            sleep $((i * 15))
+          done
+          echo "❌ push à fila falhou"; exit 1
+      - name: Redisparar se faltar edição (e houve progresso) ou disparar o cruzamento quando tudo acabou
+        if: steps.pula.outputs.roda == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo "restante=${RESTANTE:-?} lidas=${LIDAS:-0}"
+          if [ "${RESTANTE:-1}" != "0" ]; then
+            if [ "${LIDAS:-0}" -gt 0 ]; then
+              gh api -X POST "repos/${{ github.repository }}/actions/workflows/pente-fino-atos-historico.yml/dispatches" \
+                -f ref=main -f "inputs[fonte]=${{ matrix.fonte }}" -f "inputs[minutos]=${{ github.event.inputs.minutos || '300' }}"
+              echo "🔁 redisparado para ${{ matrix.fonte }}"
+            else
+              echo "⚠️ nenhuma edição lida nesta execução — sem redisparo (ver docs/OPERACAO.md)"
+            fi
+            exit 0
+          fi
+          echo "✅ ${{ matrix.fonte }} completo desde 01/01/2023"
+      - name: Cruzamento de nomeações quando as duas fontes estão completas
+        if: steps.pula.outputs.roda == '1' && env.RESTANTE == '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FILA_TOKEN: ${{ secrets.FILA_TOKEN }}
+        run: |
+          cd fila_repo && AUTH=$(printf 'x-access-token:%s' "$FILA_TOKEN" | base64 -w0); echo "::add-mask::$AUTH"
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $AUTH" pull -q origin main
+          completo() { python3 -c "import json,glob,sys; fs=glob.glob('fontes/atos/$1/*.json'); sys.exit(0 if fs and all(json.load(open(f)).get('completo') for f in fs) and any(f.endswith('2023-01.json') for f in fs) else 1)"; }
+          if completo diogrande && completo doems; then
+            gh api -X POST "repos/${{ github.repository }}/actions/workflows/pente-fino-nepotismo.yml/dispatches" -f ref=main -f 'inputs[so_orgao]=' -F 'inputs[metodo1]=false'
+            echo "✅ as duas fontes completas — cruzamento de nomeações disparado"
+          else
+            echo "a outra fonte ainda não terminou — o cruzamento sai quando ela acabar"
+          fi

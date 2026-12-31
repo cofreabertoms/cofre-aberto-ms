@@ -132,3 +132,10 @@ As regras 4 e 5 já estão no método (`regrasPublicacao`, `fraseObrigatoria`, `
   - Parentesco confirmado: só pelo arquivo privado `nepotismo/confirmados.json` da fila (`{"confirmados": [{"comissionado", "agente", "fonteOficial"}]}`), preenchido à mão a partir de documento oficial; nunca rede social nem árvore genealógica.
   - Retrato mensal sem CPF em `nepotismo/historico/AAAA-MM.json` da fila, com entradas, saídas e mudanças de órgão.
   - Caso 2 continua parado (só rascunhos).
+- Decisões do dono de 30/12/2026:
+  - **Parentesco confirmado:** `nepotismo/confirmados.json` criado vazio na fila. Entrada só por revisão manual do dono, com documento oficial (ato, certidão juntada em processo público, decisão de órgão); nada automático.
+  - **Atos retroativos:** coleta do DIOGRANDE e do DOE/MS desde 01/01/2023 só na fila (`fontes/atos/`, `pente-fino-atos-historico.yml`). O Diário do TCE-MS não é coletado.
+  - **Sem data de nomeação:** Câmara CG, TJMS, Sanesul e Dourados continuam "não verificado", sem LAI.
+  - **TCE-MS:** 3 tentativas com espera crescente e timeout de 180 s.
+  - **Método 2:** duplicados juntados e "vínculo por cargo" separado.
+  - **Prioridade da revisão:** os 6 casos de prioridade 1 do método 2 (identidade) e depois Beto Avelar.

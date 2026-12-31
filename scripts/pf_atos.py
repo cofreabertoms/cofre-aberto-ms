@@ -63,11 +63,23 @@ def autoria_inferida(fonte, titulo, orgao, municipio=None):
     return None
 
 
-def carregar_atos(dados=DADOS):
-    """[{fonte, tipo, nome, cargo, orgao, data, titulo, link, autoria, autoriaSituacao}] dos diários coletados."""
-    out = []
+def _arquivos(dados, hist_dir):
     for arq, fonte in FONTES:
-        d = _j(dados / arq, {}) or {}
+        yield fonte, _j(dados / arq, {}) or {}
+    if hist_dir and Path(hist_dir).is_dir():   # coleta retroativa desde 01/01/2023 (aprovada pelo dono em 30/12/2026; só fila)
+        rot = {"diogrande": "DIOGRANDE", "doems": "DOEMS"}
+        for p in sorted(Path(hist_dir).glob("*/*.json")):
+            if p.parent.name in rot:
+                yield rot[p.parent.name], _j(p, {}) or {}
+
+
+def carregar_atos(dados=DADOS, hist_dir=None):
+    """[{fonte, tipo, nome, cargo, orgao, data, titulo, link, autoria, autoriaSituacao}] dos diários coletados
+    (e da coleta retroativa em `hist_dir` ou na variável ATOS_HIST_DIR), sem repetir o mesmo ato."""
+    import os
+    hist_dir = hist_dir or os.environ.get("ATOS_HIST_DIR")
+    out, vistos = [], set()
+    for fonte, d in _arquivos(dados, hist_dir):
         for a in d.get("atos") or []:
             if a.get("tipo") not in TIPOS:
                 continue
@@ -77,6 +89,10 @@ def carregar_atos(dados=DADOS):
                 if not nome or len(nome.split()) < 2 or re.search(r"GABINETE|SECRETARIA|PREFEITURA|SERVIDORES", _norm(nome)):
                     continue  # coletor não separou o nome (lista coletiva, órgão no lugar do nome): fica fora
                 orgao = a.get("orgaoNome") or a.get("orgao") or p.get("orgao")
+                chave = (fonte, _norm(nome), a.get("data") or p.get("data"), a["tipo"])
+                if chave in vistos:
+                    continue
+                vistos.add(chave)
                 out.append({"fonte": fonte, "tipo": TIPOS[a["tipo"]], "nome": nome,
                             "cargo": p.get("cargo") or _cargo_do_resumo(a.get("resumo")),
                             "orgao": None if str(orgao) == "None" else orgao, "municipio": a.get("municipio"),

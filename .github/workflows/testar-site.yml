@@ -187,6 +187,8 @@ jobs:
         run: python3 tests/test_pf_doacoes_cruzadas.py
       - name: Nomeações cruzadas, pontuação v2, triângulos e retrato mensal (dados fictícios; pedido do dono de 30/12/2026)
         run: python3 tests/test_pf_pontuacao.py
+      - name: Nomeações cruzadas, atos de pessoal retroativos do DIOGRANDE e do DOE/MS (fonte simulada; aprovado pelo dono em 30/12/2026)
+        run: python3 tests/test_pf_atos_historico.py
       - name: Busca de nomeação nos diários com tolerância a erro de grafia (pedido do dono de 28/12/2026)
         run: python3 tests/test_busca_nomeacao.py
       - name: Supersalários do TJMS pela folha do próprio tribunal (aprovado pelo dono em 28/12/2026)
