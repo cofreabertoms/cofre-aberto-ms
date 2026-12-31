@@ -16,6 +16,10 @@ on:
         description: "Códigos de documento: mostra o item inteiro da lista emendas/documentos (todos os campos)"
         required: false
         default: ""
+      documentos:
+        description: "Códigos de documento (OB) para consultar direto em despesas/documentos e despesas/empenhos-impactados (31/12/2026)"
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -31,6 +35,7 @@ jobs:
           EMENDA: ${{ inputs.emenda }}
           CNPJS: ${{ inputs.cnpjs }}
           ITENS: ${{ inputs.itens }}
+          DOCUMENTOS: ${{ inputs.documentos }}
         run: |
           python3 - <<'EOF'
           import json, os, re, sys, time, urllib.parse, urllib.request
@@ -73,4 +78,26 @@ jobs:
               obs = re.sub(r"\s+", " ", str(det.get("observacao") or ""))[:400]
               print(f"- doc {d.get('codigoDocumento')} · data {det.get('data') or d.get('data')} · fav {fav} · UF {det.get('ufFavorecido')} · "
                     f"valor {det.get('valor')} · fase {d.get('fase')}\n    obs: {obs}")
+          # 31/12/2026: resposta da CGU (pedido 00106.029854/2026-37) — documentos achados fora de emendas/documentos
+          def sem_cpf(v):
+              t = json.dumps(v, ensure_ascii=False)
+              return re.sub(r"(?<!\d)\d{3}\.?\d{3}\.?\d{3}-?\d{2}(?!\d)", "[CPF omitido]", t)
+          for cod in [x.strip() for x in os.environ.get("DOCUMENTOS", "").split(",") if x.strip()]:
+              det = get(f"despesas/documentos/{cod}")
+              time.sleep(0.3)
+              print(f"DOCUMENTO {cod} em despesas/documentos: " + ("não encontrado" if not det else
+                    "campos " + ", ".join(sorted(det.keys()))))
+              if det:
+                  chaves = [k for k in det if re.search(r"data|valor|favorecido|uf|local|munic|orgao|unidade|fase|especie|empenho", k, re.I)]
+                  print("  " + sem_cpf({k: det[k] for k in chaves})[:1500])
+                  print("  obs: " + re.sub(r"\s+", " ", str(det.get("observacao") or ""))[:400])
+                  print("  na lista emendas/documentos desta emenda: " + ("sim" if any(d.get("codigoDocumento") == cod for d in docs) else "NÃO"))
+              for params in ({"codigoDocumento": cod, "fase": 3, "pagina": 1}, {"codigoDocumento": cod, "pagina": 1}):
+                  ei = get("despesas/empenhos-impactados", params)
+                  time.sleep(0.3)
+                  print(f"  empenhos-impactados {params}: " + ("vazio" if not ei else f"{len(ei)} item(ns)"))
+                  for x in (ei or [])[:5]:
+                      print("    " + sem_cpf(x)[:800])
+                  if ei:
+                      break
           EOF
