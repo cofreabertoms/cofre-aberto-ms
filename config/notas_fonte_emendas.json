@@ -22,16 +22,6 @@
    "protocolo": "00106.029228/2026-41"
   },
   {
-   "emenda": "202571060001",
-   "doc": "09137236000149",
-   "mes": "11/2026",
-   "valorDownload": 508560.0,
-   "valorApi": 0.0,
-   "documentoApi": null,
-   "nota": "o arquivo de download da CGU traz R$ 508.560,00 em 11/2026, e a API da CGU não traz documento de pagamento para esse favorecido e mês; pedido de esclarecimento enviado em 17/12/2026 (protocolo 00106.029854/2026-37, prazo 06/01/2027)",
-   "protocolo": "00106.029854/2026-37"
-  },
-  {
    "emenda": "202671230007",
    "doc": "65149197000251",
    "mes": "11/2026",
@@ -50,6 +40,20 @@
    "documentoApi": null,
    "nota": "o arquivo de download da CGU traz R$ 642.238,00 em 12/2026, e a API da CGU não trouxe documento de pagamento para esse favorecido e mês na conferência de 23/12/2026; não verificado — aguardando a fonte até 16/01/2027 (regra de 28/12/2026; depois vira divergência), ainda sem pedido de esclarecimento à CGU",
    "protocolo": null
+  }
+ ],
+ "retiradas": [
+  {
+   "emenda": "202571060001",
+   "doc": "09137236000149",
+   "mes": "11/2026",
+   "valorDownload": 508560.0,
+   "valorApi": 0.0,
+   "documentoApi": null,
+   "nota": "o arquivo de download da CGU traz R$ 508.560,00 em 11/2026, e a API da CGU não traz documento de pagamento para esse favorecido e mês; pedido de esclarecimento enviado em 17/12/2026 (protocolo 00106.029854/2026-37, prazo 06/01/2027)",
+   "protocolo": "00106.029854/2026-37",
+   "retiradaEm": "2026-12-31",
+   "motivo": "erro nosso, não problema na fonte: a conferência lia só as 39 primeiras páginas de emendas/documentos e a emenda tem 735 documentos; o pagamento de R$ 508.560,00 (OB 195011112012026OB001685, 18/11/2026) está na API (resposta da CGU de 30/12/2026 ao pedido 00106.029854/2026-37)"
   }
  ]
 }

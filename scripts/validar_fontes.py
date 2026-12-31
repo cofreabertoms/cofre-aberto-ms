@@ -557,6 +557,9 @@ def problemas_na_fonte_emendas(divergentes, notas=None):
     return restam, problemas
 
 
+MAX_PAGINAS_EMENDA = 200   # teto de páginas de emendas/documentos por emenda (31/12/2026)
+
+
 def v_emendas(n_emendas=30):
     """Emendas pagas a favorecidos de MS no ano (recorte do site): amostra diária de emendas (semente = data; primeiro
     as que não valem na janela de 30 dias), e, de cada uma, todos os documentos de PAGAMENTO na API da CGU com o detalhe
@@ -591,7 +594,10 @@ def v_emendas(n_emendas=30):
     com_parte_total = set()
     for e in escolhidas:
         docs, falhou, motivo_falha = [], False, None
-        for pag in range(1, 40):
+        # 31/12/2026 (erro nosso, achado com a resposta da CGU ao pedido 00106.029854/2026-37): a leitura parava na página 39
+        # e a emenda 202571060001 tem 735 documentos — o pagamento existia na API e não era lido. Agora lê até a última
+        # página; se passar do teto, o pagamento fica "não verificado" com o motivo (nunca vira R$ 0).
+        for pag in range(1, MAX_PAGINAS_EMENDA + 1):
             j = _cgu(f"emendas/documentos/{e}", {"pagina": pag})
             chamadas += 1
             if j is None:
@@ -601,6 +607,9 @@ def v_emendas(n_emendas=30):
             if not j:
                 break
             docs += j
+        else:
+            falhou, motivo_falha = True, (f"a lista de documentos da emenda na API passa de {MAX_PAGINAS_EMENDA} páginas — "
+                                          "não lida até o fim nesta conferência")
         fonte, sem_parte, com_parte = {}, set(), set()
         if not falhou:
             for d in docs:
