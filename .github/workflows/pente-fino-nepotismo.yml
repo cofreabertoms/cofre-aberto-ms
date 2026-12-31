@@ -30,13 +30,13 @@ concurrency:
 jobs:
   nepotismo:
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 170
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: pip install -q requests
+      - run: pip install -q requests pypdf
       - name: Listas do MPMS e do TJMS da fila privada (só nomes/cargos, sem matrícula nem CPF)
         env:
           FILA_TOKEN: ${{ secrets.FILA_TOKEN }}
@@ -55,6 +55,9 @@ jobs:
           [ -n "$ARQ" ] && echo "DEFENSORIA_JSON=$PWD/$ARQ" >> "$GITHUB_ENV" || echo "⚠️ sem lista da Defensoria na fila"
           ARQ=$(ls fila_mpms/fontes/sanesul/*.json 2>/dev/null | sort | tail -1)
           [ -n "$ARQ" ] && echo "SANESUL_JSON=$PWD/$ARQ" >> "$GITHUB_ENV" || echo "⚠️ sem lista da Sanesul na fila"
+          # 30/12/2026 (dono): parentesco confirmado em fonte oficial (preenchido à mão) e retratos mensais anteriores
+          [ -f fila_mpms/nepotismo/confirmados.json ] && echo "CONFIRMADOS_JSON=$PWD/fila_mpms/nepotismo/confirmados.json" >> "$GITHUB_ENV"
+          [ -d fila_mpms/nepotismo/historico ] && echo "HISTORICO_DIR=$PWD/fila_mpms/nepotismo/historico" >> "$GITHUB_ENV"
       - name: Abrir o cofre de dígitos de CPF (só em memória; métodos 1 e 2)
         run: bash scripts/cofre_cpf.sh abrir
         env:
@@ -63,7 +66,8 @@ jobs:
         env:
           SO_ORGAO: ${{ github.event.inputs.so_orgao }}
           METODO1: ${{ (github.event_name == 'schedule' || github.event.inputs.metodo1 == 'true') && '1' || '0' }}
-        run: timeout 140m python3 -u scripts/pf_nepotismo.py
+          VERIFICAR_AUTORIA: '1'   # lê no PDF do Diário só os atos ligados aos pares (até 200 páginas, 1 a cada 5 s)
+        run: timeout 160m python3 -u scripts/pf_nepotismo.py
       - name: Relatório privado em HTML (só vai à fila; log só com contagens)
         run: |
           for f in fila_mpms/nepotismo/*/metodo*.json; do [ -e "$f" ] && [ ! -e "pente_fino_tmp/nepotismo/$(basename "$f")" ] && cp "$f" pente_fino_tmp/nepotismo/ ; done
@@ -83,11 +87,15 @@ jobs:
           for f in "$DEST"/*; do  # o que esta rodada não refez (ex.: método 1 sem a Receita) fica como estava
             [ -e "$f" ] && [ ! -e "pente_fino_tmp/nepotismo/$(basename "$f")" ] && case "$(basename "$f")" in metodo*) ;; *) rm -f "$f" ;; esac
           done
-          cp pente_fino_tmp/nepotismo/* "$DEST/"
+          cp pente_fino_tmp/nepotismo/*.* "$DEST/"
+          if [ -d pente_fino_tmp/nepotismo/historico ]; then   # retrato mensal sem CPF (30/12/2026, dono)
+            mkdir -p fila_repo/nepotismo/historico && cp pente_fino_tmp/nepotismo/historico/*.json fila_repo/nepotismo/historico/
+          fi
           rm -rf privado/cpf6   # cofre aberto só durante o cruzamento
+          mkdir -p fila_repo/nepotismo/historico   # o grep abaixo precisa da pasta (erro de pasta faria o grep "passar")
           REL=fila_repo/relatorios/nomeacoes-cruzadas
           mkdir -p "$REL" && cp pente_fino_tmp/relatorio/*.html "$REL/"
-          if grep -rlE '(^|[^0-9./-])[0-9]{3}\.?[0-9]{3}\.?[0-9]{3}-?[0-9]{2}([^0-9./-]|$)' "$DEST" "$REL" >/dev/null; then
+          if grep -rlE '(^|[^0-9./-])[0-9]{3}\.?[0-9]{3}\.?[0-9]{3}-?[0-9]{2}([^0-9./-]|$)' "$DEST" "$REL" fila_repo/nepotismo/historico >/dev/null; then
             echo "❌ número com formato de CPF na fila — nada é entregue"; exit 1
           fi
           cd fila_repo

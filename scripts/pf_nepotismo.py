@@ -629,6 +629,33 @@ def data_nomeacao(nomeacoes, nc):
 
 
 HOMONIMOS_CASOS = []
+ATOS_IDX = {}   # nome completo → atos de pessoal dos Diários (pf_atos.carregar_atos), mais recente primeiro
+
+
+def ato_de(nc, tipo="nomeação/designação"):
+    for a in ATOS_IDX.get(nc) or []:
+        if a.get("tipo") == tipo:
+            return a
+    return None
+
+
+def _ato_resumo(a):
+    if not a:
+        return None
+    return {k: a.get(k) for k in ("fonte", "tipo", "data", "titulo", "link", "autoria", "autoriaSituacao", "orgao", "cargo")}
+
+
+def raridade(k, sa, sb):
+    """-log10 da maior frequência do sobrenome nas duas amostras (raro = número alto); composto: a do mais raro dos dois."""
+    import math as _m
+    vals = []
+    for x in k[1:]:
+        piores = []
+        for am in (sa, sb):
+            freq, total = AMOSTRAS.get(am) or regra._frequencias()
+            piores.append((freq.get(x, 0) + 0.5) / max(1, total))
+        vals.append(-_m.log10(max(piores)))
+    return round(max(vals) if k[0] == "composto" else vals[0], 2)
 LIGADO = re.compile(r"GABINETE|ASSESSOR|CHEFE DE GAB|PRESID[ÊE]NCIA|DIRETORIA[- ]PRESID", re.I)
 
 
@@ -667,6 +694,10 @@ def cruzar(com, ag, nomeacoes=None, janela_dias=365):
                     nm = data_nomeacao(nomeacoes, nc) if not c.get("desde") else None
                     d = c.get("desde") or (nm or (None, None))[0]
                     da = alvos[0].get("desde")
+                    ato_c = ato_de(nc)
+                    ato_a = ato_de(regra._nome_completo(alvos[0]["nome"]))
+                    if not d and ato_c and ato_c.get("data"):
+                        d = _data(ato_c["data"])
                     ligacoes[(a, b)].append({"comissionado": c["nome"], "cargo": c.get("cargo"), "orgaoComissionado": ROTULO[a],
                                              "agente": alvos[0]["nome"], "cargoAgente": alvos[0].get("cargo"), "orgaoAgente": ROTULO[b],
                                              "dataAgente": da.isoformat() if hasattr(da, "isoformat") else da,
@@ -676,7 +707,10 @@ def cruzar(com, ag, nomeacoes=None, janela_dias=365):
                                                              else "não pelo cargo/lotação informados"),
                                              "regra": k[0], "sobrenome": " ".join(k[1:]),
                                              "dataNomeacao": d.isoformat() if d else None,
-                                             "fonteData": (nm or (None, None))[1] or c.get("fonte")})
+                                             "fonteData": (nm or (None, None))[1] or c.get("fonte"),
+                                             # 30/12/2026 (dono): ato do Diário (autoria) e raridade numérica do sobrenome
+                                             "ato": _ato_resumo(ato_c), "atoAgente": _ato_resumo(ato_a),
+                                             "raridade": raridade(k, sa, sb)})
     pares, simples = [], []
     orgs = sorted(set(com) | set(ag))
     for i, a in enumerate(orgs):
@@ -850,6 +884,57 @@ def juntar_rodada(anterior, novo, rotulo):
     return out
 
 
+def pontuar_v2(casos, com, ag, ligacoes, nomeacoes, r):
+    """30/12/2026 (dono): pontuação v2 (parentesco × troca), cargos políticos, triângulos e cobertura de data/autoria.
+    Devolve só contagens (para o log público)."""
+    import pf_pontuacao as pp
+    conf = pp.carregar_confirmados(_j(Path(os.environ.get("CONFIRMADOS_JSON") or "-"), None))
+    verificados, paginas = set(), 0
+    if os.environ.get("VERIFICAR_AUTORIA") == "1":
+        import pf_atos
+        verificados, paginas = pp.verificar_autorias(casos["pares"], pf_atos.verificar_autoria)
+    antes = pp.contagem(casos["pares"])
+    pares, politicos = pp.classificar_v2(casos["pares"], conf)
+    recip = {frozenset((p["orgaoA"], p["orgaoB"])) for p in pares}
+    planas = [x for lst in ligacoes.values() for x in lst]
+    tri = pp.triangulos(planas, conf, recip)
+    cobert = pp.cobertura(com, ROTULO, nomeacoes, ATOS_IDX, verificados, regra._nome_completo)
+    casos["v2"] = {"regra": (pp.__doc__ or "").strip(), "porNivelAntes": antes, "porNivelDepois": pp.contagem(pares),
+                   "cargosPoliticos": politicos, "triangulos": tri, "coberturaDataAutoria": cobert,
+                   "confirmadosFonteOficial": len(conf), "paginasPdfLidasParaAutoria": paginas}
+    r["porNivelAnterior"], r["porNivel"] = antes, pp.contagem(pares)
+    r["porPar"] = {k: {**v, "nivel": next((p["nivel"] for p in pares if f"{p['orgaoA']} × {p['orgaoB']}" == k), v.get("nivel"))}
+                   for k, v in (r.get("porPar") or {}).items()}
+    r["triangulos"] = {"total": len(tri), "porNivel": pp.contagem(tri)}
+    r["cargosPoliticos"] = len({id(x) for g in politicos for x in g["ligacoes"]})
+    return {"porNivelAntes": antes, "porNivelDepois": r["porNivel"], "triangulos": r["triangulos"],
+            "ligacoesCargoPolitico": r["cargosPoliticos"], "confirmadosFonteOficial": len(conf),
+            "paginasPdfLidasParaAutoria": paginas, "autoriasVerificadas": len(verificados)}
+
+
+def gravar_historico(com, ag):
+    """Retrato mensal (sem CPF) + diferença para o retrato anterior, em SAIDA/historico/ (vai só para a fila privada)."""
+    import pf_pontuacao as pp
+    agora = pp.retrato(com, ag, ROTULO)
+    pasta = SAIDA / "historico"
+    pasta.mkdir(parents=True, exist_ok=True)
+    mes = hoje().strftime("%Y-%m")
+    ant_dir = Path(os.environ.get("HISTORICO_DIR") or pasta)
+    anteriores = sorted(p for p in ant_dir.glob("????-??.json") if p.stem < mes) if ant_dir.is_dir() else []
+    antes = _j(anteriores[-1], None) if anteriores else None
+    dif = pp.diferenca((antes or {}).get("orgaos"), agora) if antes else None
+    doc = {"mes": mes, "geradoEm": hoje().isoformat(), "semCpf": True, "orgaos": agora,
+           "comparadoCom": anteriores[-1].stem if anteriores else None, "diferenca": dif}
+    texto = json.dumps(doc, ensure_ascii=False, indent=1)
+    if CPF.search(texto):
+        raise SystemExit("❌ número com formato de CPF no retrato — nada é gravado")
+    (pasta / f"{mes}.json").write_text(texto, encoding="utf-8")
+    print("histórico (só contagens):", json.dumps({"mes": mes, "orgaos": len(agora), "pessoas": sum(len(v) for v in agora.values()),
+                                                   "comparadoCom": doc["comparadoCom"],
+                                                   "diferenca": (dif or {}).get("contagens", {k: None for k in ("entradas", "saidas")})},
+                                                  ensure_ascii=False)[:2000])
+
+
 def main(argv):
     folha = None
     if "--sem-estado" not in argv:
@@ -892,7 +977,15 @@ def main(argv):
         print(f"lista da Sanesul {sanesul.get('competencia')}: {len(sanesul.get('membros') or [])} agentes, {len(sanesul.get('servidores') or [])} comissionados")
     com, ag, cob = bases(folha, tce, mpms, tjms, municipais, defensoria, sanesul)
     cob["amostrasDeFrequencia"] = montar_amostras(folha, municipais)
-    pares, simples, homonimos, ligacoes = cruzar(com, ag, nomeacoes_diarios())
+    try:   # 30/12/2026 (dono): atos de pessoal dos Diários (autoria, data, link)
+        import pf_atos
+        ATOS_IDX.clear()
+        ATOS_IDX.update(pf_atos.indice(pf_atos.carregar_atos()))
+        print(f"atos dos Diários: {sum(len(v) for v in ATOS_IDX.values())} atos de {len(ATOS_IDX)} pessoas")
+    except Exception as e:  # noqa: BLE001
+        print(f"⚠️ atos dos Diários indisponíveis ({type(e).__name__}): autoria fica não verificada")
+    nomeacoes = nomeacoes_diarios()
+    pares, simples, homonimos, ligacoes = cruzar(com, ag, nomeacoes)
     inv = {v: k for k, v in ROTULO.items()}
     so, anterior = os.environ.get("SO_ORGAO") or None, None
     if so:   # 30/12/2026 (dono): refazer só os pares de um órgão, mantendo o resto da rodada anterior
@@ -919,6 +1012,7 @@ def main(argv):
     if anterior:
         casos = juntar_rodada(anterior, casos, ROTULO[so])
         r = casos["resumo"]
+    v2 = pontuar_v2(casos, com, ag, ligacoes, nomeacoes, r)
     try:
         cpf6_eleitos.ultimo = cpf6_eleitos(ag)
     except Exception as e:  # noqa: BLE001
@@ -957,6 +1051,8 @@ def main(argv):
     if CPF.search(texto):
         raise SystemExit("❌ número com formato de CPF na saída — nada é gravado")
     (SAIDA / "nepotismo_cruzado.json").write_text(texto, encoding="utf-8")
+    gravar_historico(com, ag)
+    print("v2 (só contagens):", json.dumps(v2, ensure_ascii=False))
     md = ["# Nepotismo cruzado (SV 13) — piloto, só fila privada", "",
           "Nada afirma parentesco. Sobrenome igual é coincidência até prova em contrário; homônimo = não verificado.", ""]
     for p in sorted(casos["pares"], key=lambda x: -x.get("forca", 0)):
