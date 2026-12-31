@@ -138,7 +138,7 @@ def secao(rk, partidos, link_v, foto_de, data_coleta, url_base="https://cofreabe
     pos, n_por = posicoes(rk)
     crit = criterios()
     nv_em = lp.nv(motivo_emendas())
-    cab = "".join(f"<th>{e(c)}</th>" for c in ["#", "Vereador"] + [x[1] for x in crit] + ([] if emendas_ok() else ["Emendas pagas"]) + ["Imagem"])
+    cab = "".join(f"<th>{e(c)}</th>" for c in ["#", "Vereador"] + [x[1] for x in crit] + ([] if emendas_ok() else ["Emendas pagas"]))
     corpo = []
     ordem = sorted(rk, key=lambda x: (pos[x]["rpp"] if pos[x]["rpp"] is not None else 10 ** 6,
                                       unicodedata.normalize("NFKD", x).encode("ascii", "ignore").decode().lower()))
@@ -153,20 +153,25 @@ def secao(rk, partidos, link_v, foto_de, data_coleta, url_base="https://cofreabe
                 extra = f"<br><small class='rep'>{e(nota_req(n))}</small>" if k == "req" and nota_req(n) else ""
                 tds.append(f"<td class='num' data-v='{v[k]}'>{e(fmt(v[k]))}<br><small>{pos[n][k]}º de {n_por[k]}</small>{extra}</td>")
         tds.append("" if emendas_ok() else f"<td class='nvc' data-v=''>{nv_em}</td>")
-        img = imagem(n, partidos.get(n), rk, pos, n_por, foto_de(n), data_coleta)
-        texto = f"{n} no ranking de atividade e custo {PERIODO} — Cofre Aberto MS"
-        tds.append(f"<td data-v=''>{lp.botao_compartilhar(img, url_base + link_v(n), texto, 'Imagem', 'rk-' + slug(n))}</td>" if img
-                   else "<td data-v=''></td>")
+        imagem(n, partidos.get(n), rk, pos, n_por, foto_de(n), data_coleta)   # imagem 1080×1350 continua gerada (coluna retirada a pedido do dono, 31/12/2026)
         corpo.append("<tr>" + "".join(tds) + "</tr>")
     met = "".join(f"<li><b>{e(c[1])}:</b> {e(c[4])}.</li>" for c in crit)
     css = ("<style>#t-ranking td small{white-space:nowrap}@media(min-width:700px){#t-ranking td.nvc{font-size:.78rem;max-width:7.5em;white-space:normal}}"
-           "#t-ranking th{min-width:5.5em}#t-ranking .compartilhar{font-size:.78rem;padding:5px 8px}</style>")
+           "#t-ranking th{min-width:5.5em}#t-ranking .compartilhar{font-size:.78rem;padding:5px 8px}"
+           ".rolagem-topo{overflow-x:auto;overflow-y:hidden;height:16px;margin:0 0 4px}.rolagem-topo>div{height:1px}</style>")
+    # barra de rolagem também em cima da tabela larga (pedido do dono de 31/12/2026); some quando a tabela cabe na tela
+    js = ("<script>(function(){var t=document.getElementById('tw-ranking'),r=document.getElementById('rt-ranking');if(!t||!r)return;"
+          "var i=r.firstChild;function aj(){i.style.width=t.scrollWidth+'px';r.style.display=t.scrollWidth>t.clientWidth+2?'':'none';}"
+          "var a=0;r.addEventListener('scroll',function(){if(a)return;a=1;t.scrollLeft=r.scrollLeft;a=0;});"
+          "t.addEventListener('scroll',function(){if(a)return;a=1;r.scrollLeft=t.scrollLeft;a=0;});"
+          "window.addEventListener('resize',aj);document.addEventListener('click',function(){setTimeout(aj,50)});aj();})();</script>")
     return (css + f"<div id='ranking'><h2>{e(TITULO)}</h2>"
             "<p>Do 1º ao último em <b>custo-benefício</b>: R$ por ponto, do menor para o maior (quanto o mandato custou para "
             "cada ponto do método público). Toque no título de uma coluna para ordenar por outro critério. Nos demais critérios, "
             "<b>1º = maior valor</b> (maior custo também é 1º). A posição mede só o que está nas fontes oficiais; não é "
             "julgamento do mandato.</p>"
-            f"<div class='tabela-wrap'><table class='ord' id='t-ranking'><thead><tr>{cab}</tr></thead><tbody>{''.join(corpo)}</tbody></table></div>"
+            "<div class='rolagem-topo' id='rt-ranking' aria-hidden='true'><div></div></div>"
+            f"<div class='tabela-wrap' id='tw-ranking'><table class='ord' id='t-ranking'><thead><tr>{cab}</tr></thead><tbody>{''.join(corpo)}</tbody></table></div>"
             "<h3>Como ler</h3><ul>" + met +
             "<li><b>Requerimentos — como ler:</b> fonte: Legis da Câmara (202 requerimentos escritos de 2025–2026). Os nº 35/2025 e "
             "41/2025 não contam para ninguém (autoria trocada entre o Legis e as atas); os 11 da Mesa Diretora não têm crédito "
@@ -178,4 +183,4 @@ def secao(rk, partidos, link_v, foto_de, data_coleta, url_base="https://cofreabe
             f"<p class='fonte-rk'>Período {PERIODO}. Fontes oficiais: Câmara Municipal de Campo Grande (atas, Diário do Legislativo, "
             "Legis, verba indenizatória, folha e portal de diárias) e DIOGRANDE. Dados da atividade de "
             f"{e(data_coleta)}. Método completo, leis item a item e as contas do custo em "
-            "<a href='/camara-municipal/campo-grande/atividade/'>Atividade dos vereadores</a>.</p></div>")
+            "<a href='/camara-municipal/campo-grande/atividade/'>Atividade dos vereadores</a>.</p></div>" + js)
