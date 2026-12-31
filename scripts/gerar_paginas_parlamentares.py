@@ -402,6 +402,7 @@ def _cabecalho(titulo, descricao, url, imagem, jsonld, tipo="profile"):
 
 from mapa_site import MAPA_HTML  # noqa: E402
 import bloco_doacao  # noqa: E402  doação de campanha × pagamento (10/12/2026)
+import requerimentos_cg  # noqa: E402
 import bloco_sinais  # noqa: E402  selo e cartões de sinais por parlamentar (15/12/2026)
 import bloco_diogrande  # noqa: E402  atos do DIOGRANDE que citam o vereador (17/12/2026)
 import honrarias_cg  # noqa: E402
@@ -1016,7 +1017,8 @@ def corpo_vereador_cg(p, g, cargo, img_html, total, n, var_txt, resumo, painel, 
                              ("Pontos no ranking", f"{dec(r['pontos'])} ({pos[p['nome']]}º)"), ("R$ por ponto", f"{brl(r['rpp'])} ({pos_rpp[p['nome']]}º)")])
     else:
         atv = f"<p>{lp.nv('Nome fora do ranking de atividade (atas 2025–2026).')}</p>"
-    S["atividade"] = (atv + "<p><a href='/camara-municipal/campo-grande/atividade/'>Método, leis item a item e ranking completo →</a></p>"
+    S["atividade"] = (atv + requerimentos_cg.nota_pagina(p["nome"], e)  # notas dos requerimentos (dono, 31/12/2026)
+                      + "<p><a href='/camara-municipal/campo-grande/atividade/'>Método, leis item a item e ranking completo →</a></p>"
                       + bloco_producao(p) + bloco_votacoes(p) + bloco_diogrande.do_vereador(p["nome"])
                       + f"<p>Mesa Diretora, comissões e licenças: {lp.nv('Dependem dos atos da Parte II do DIOGRANDE, ainda sem classificação completa.')}.</p>")
     S["presenca"] = (f"<p>Presença e voto nominal por sessão: {lp.nv('A Câmara não publica presença nem voto nominal por sessão; pedido de acesso à informação pronto.')}.</p>")
