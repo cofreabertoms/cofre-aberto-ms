@@ -262,6 +262,13 @@ try:
 except OSError:
     ok(True, "")
 
+# 31/12/2026 (dono): 6 dígitos da Prefeitura de CG só em memória (método 2)
+com_t = {"prefeitura_cg": [{"nome": "Ana Teste Zuvenko"}, {"nome": "Rui Teste Duplo"}, {"nome": "Sem Cpf Teste"}]}
+fol = [{"nomefun": "ANA TESTE ZUVENKO", "cpf": "***.123.456-**"}, {"nomefun": "RUI TESTE DUPLO", "cpf": "***.111.111-**"},
+       {"nomefun": "RUI TESTE DUPLO", "cpf": "***.222.222-**"}]
+ok(N.cpf6_prefeitura_cg(com_t, lambda: fol) == 1 and com_t["prefeitura_cg"][0]["_cpf6"] == "123456"
+   and "_cpf6" not in com_t["prefeitura_cg"][1], "Prefeitura CG: dígitos só para nome com um único CPF")
+
 if erros:
     print("\n".join("❌ " + e for e in erros)); print(f"❌ nepotismo cruzado: {oks} OK · {len(erros)} erro(s)"); sys.exit(1)
 print(f"✅ nepotismo cruzado (piloto, só fila privada): {oks} checagens OK")

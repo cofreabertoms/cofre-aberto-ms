@@ -194,8 +194,68 @@ def casar(com, ag, cofre_socios, rotulo, orgao_estado, pares_rec=()):
     n["empresasComPagamento"] = len(pg)
     n["pessoasComCpfParcial"] = sum(1 for _pa, _o, p in pessoas if p.get("_cpf6"))
     n["pessoas"] = len(pessoas)
+    casos, cargo, dup = limpar_casos(casos, cache)
+    n["duplicadosJuntados"], n["vinculoPorCargo"], n["casos"] = dup, len(cargo), len(casos)
+    n["casamentoForte"] = sum("forte" in c["casamento"] for c in casos)
+    n["casamentoSoNome"] = len(casos) - n["casamentoForte"]
+    n["destaqueProprioOrgao"] = sum(c["destaqueProprioOrgao"] for c in casos)
+    n["destaqueOutroLado"] = sum(c["destaqueOutroLado"] for c in casos)
     casos.sort(key=lambda c: (not c["destaqueOutroLado"], not c["destaqueProprioOrgao"], -sum(x["valor"] for x in c["pagamentos"])))
+    casar.vinculo_por_cargo = cargo
     return casos, dict(n)
+
+
+NATUREZA_PUBLICA = re.compile(r"ECONOMIA MISTA|EMPRESA P[UÚ]BLICA|AUTARQUIA|FUNDA[CÇ][AÃ]O P[UÚ]BLICA|CONS[OÓ]RCIO P[UÚ]BLICO|"
+                              r"[OÓ]RG[AÃ]O P[UÚ]BLICO|SERVI[CÇ]O SOCIAL AUT[OÔ]NOMO", re.I)
+ENTIDADE_DE_ORGAOS = re.compile(r"COHABS?\b|AGENTES P[UÚ]BLICOS|CONS[OÓ]RCIO|ASSOCIA[CÇ][AÃ]O (DOS|DAS) (MUNIC[IÍ]PIOS|C[AÂ]MARAS)|"
+                                r"F[OÓ]RUM (NACIONAL|ESTADUAL)|COL[EÉ]GIO (NACIONAL|DE PRESIDENTES|DE PROCURADORES)|"
+                                r"CONSELHO (NACIONAL|ESTADUAL) DE (SECRET|PRESID|DIRIG)", re.I)
+CARGO_DE_REPRESENTACAO = re.compile(r"CONSELHEIR|DIRETOR|PRESIDENTE|ADMINISTRADOR|REPRESENTANTE", re.I)
+
+
+def vinculo_por_cargo(info, qualificacao):
+    """31/12/2026 (dono): sócio/dirigente que só está no cadastro por causa do cargo público — estatal ou empresa
+    pública (conselho de administração, diretoria) ou associação/consórcio de órgãos públicos (ex.: associação de
+    Cohabs). Não é sinal de empresa de comissionado: sai da lista de casos para a lista "vínculo por cargo"."""
+    if not CARGO_DE_REPRESENTACAO.search(str(qualificacao or "")):
+        return None
+    if NATUREZA_PUBLICA.search(str(info.get("natureza") or "")):
+        return f"{info.get('natureza')}: {qualificacao} pelo cargo"
+    if ENTIDADE_DE_ORGAOS.search(str(info.get("razao") or "")):
+        return f"entidade de órgãos públicos: {qualificacao} pelo cargo"
+    return None
+
+
+def limpar_casos(casos, cache):
+    """31/12/2026 (dono): (1) junta duplicados — a mesma pessoa e o mesmo CNPJ (ex.: dirigente de autarquia contado
+    como agente e como comissionado) viram uma linha, com os papéis somados; (2) tira o "vínculo por cargo".
+    Devolve (casos, vinculoPorCargo, duplicadosJuntados)."""
+    por_chave, ordem, dup = {}, [], 0
+    for c in casos:
+        k = (nome(c["socio"]["nome"]), c["empresa"]["cnpj"])
+        if k in por_chave:
+            dup += 1
+            s0, s1 = por_chave[k]["socio"], c["socio"]
+            papeis = sorted(set(str(s0["papel"]).split(" e ")) | {s1["papel"]})
+            s0["papel"] = " e ".join(papeis)
+            orgs = [o for o in dict.fromkeys(str(s0["orgao"]).split(" / ") + [s1["orgao"]])]
+            s0["orgao"] = " / ".join(orgs)
+            cargos = [x for x in dict.fromkeys(str(s0.get("cargo") or "").split(" / ") + [s1.get("cargo") or ""]) if x]
+            s0["cargo"] = " / ".join(cargos) or None
+            if "forte" in c["casamento"]:
+                por_chave[k]["casamento"] = c["casamento"]
+            continue
+        por_chave[k] = c
+        ordem.append(k)
+    out, cargo = [], []
+    for k in ordem:
+        c = por_chave[k]
+        motivo = vinculo_por_cargo(cache.get(c["empresa"]["cnpj"]) or {}, c["socio"].get("qualificacaoNaEmpresa"))
+        if motivo:
+            cargo.append({**c, "vinculoPorCargo": motivo})
+        else:
+            out.append(c)
+    return out, cargo, dup
 
 
 def regra_sem_cpf(t):

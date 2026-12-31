@@ -421,6 +421,35 @@ def folha_tce(pausa=7, meses_atras=4):
     return {}, None
 
 
+def cpf6_prefeitura_cg(com, baixar=None):
+    """31/12/2026 (dono, confirmar identidade nos casos do método 2): os 6 dígitos do meio do CPF dos comissionados da
+    Prefeitura de CG, lidos da mesma consulta oficial da folha (SIG), SÓ EM MEMÓRIA — nada é gravado nem impresso.
+    Casa pelo nome completo e só quando o nome tem um único CPF na folha. Devolve quantos receberam os dígitos."""
+    if baixar is None:
+        import requests
+        import coletar_prefeitura_cg_funcionarios as cpf
+        comp = str((_j(DADOS / "prefeitura_cg_funcionarios.json", {}) or {}).get("competencia") or "")
+        if not re.match(r"\d{4}-\d{2}$", comp):
+            return 0
+        s = requests.Session()
+        s.headers.update(cpf.UA)
+        linhas = cpf._baixar(s, cpf._token(s), int(comp[:4]), int(comp[5:]))
+    else:
+        linhas = baixar()
+    por_nome = defaultdict(set)
+    for x in linhas or []:
+        c6 = next((psc.cpf6(v) for k, v in x.items() if "cpf" in str(k).lower() and psc.cpf6(v)), None)
+        if c6:
+            por_nome[psc.nome(x.get("nomefun") or x.get("nome"))].add(c6)
+    n = 0
+    for c in com.get("prefeitura_cg") or []:
+        ds = por_nome.get(psc.nome(c["nome"]))
+        if ds and len(ds) == 1 and not c.get("_cpf6"):
+            c["_cpf6"] = next(iter(ds))
+            n += 1
+    return n
+
+
 def cpf6_eleitos(ag):
     """Põe em memória os 6 dígitos dos agentes eleitos (cofre do TSE), casando pelo nome completo; só se o nome for único."""
     try:
@@ -1032,6 +1061,10 @@ def main(argv):
         casos = juntar_rodada(anterior, casos, ROTULO[so])
         r = casos["resumo"]
     v2 = pontuar_v2(casos, com, ag, ligacoes, nomeacoes, r)
+    try:   # 31/12/2026 (dono): dígitos da Prefeitura de CG só em memória, para o casamento forte do método 2
+        print(f"Prefeitura de CG: {cpf6_prefeitura_cg(com)} comissionados com 6 dígitos em memória")
+    except Exception as e:  # noqa: BLE001
+        print(f"⚠️ dígitos da Prefeitura de CG indisponíveis ({type(e).__name__}): casamento sem dígitos")
     try:
         cpf6_eleitos.ultimo = cpf6_eleitos(ag)
     except Exception as e:  # noqa: BLE001
@@ -1042,7 +1075,8 @@ def main(argv):
     if m2 is not None:
         SAIDA.mkdir(parents=True, exist_ok=True)
         (SAIDA / "metodo2_empresas.json").write_text(psc.sem_digitos(json.dumps(
-            {"geradoEm": hoje().isoformat(), "contagens": n2, "casos": m2}, ensure_ascii=False, indent=1)), encoding="utf-8")
+            {"geradoEm": hoje().isoformat(), "contagens": n2, "casos": m2,
+             "vinculoPorCargo": getattr(psc.casar, "vinculo_por_cargo", [])}, ensure_ascii=False, indent=1)), encoding="utf-8")
     try:   # 30/12/2026 (dono): método 3 — comissionado doador de campanha (dígitos do cofre só em memória)
         import pf_doacoes_cruzadas as pdc
         import cpf_privado

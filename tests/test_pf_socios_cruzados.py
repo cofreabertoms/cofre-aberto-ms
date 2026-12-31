@@ -68,4 +68,24 @@ ok(n1["casos"] == 1 and c1[0]["pares"] == ["Detran × ALEMS"] and c1[0]["socios"
 ok(n1["naoVerificadoHomonimo"] == 1, "método 1: pessoa sem CPF cujo nome tem 2 CPFs na Receita fica não verificada (conta pessoas)")
 txt1 = json.dumps({"casos": c1, "pares": p1}, ensure_ascii=False)
 ok(P.sem_digitos(txt1) and "111222" not in txt1 and "333444" not in txt1, "método 1: saída sem dígitos")
+# 31/12/2026 (dono): limpar duplicados e "vínculo por cargo" do método 2
+def _caso(nome, cnpj, papel, qual, forte=False):
+    return {"empresa": {"cnpj": cnpj}, "socio": {"nome": nome, "papel": papel, "orgao": "Imasul", "cargo": "DIR", "qualificacaoNaEmpresa": qual},
+            "casamento": "forte: nome completo + 6 dígitos do CPF" if forte else "só nome completo", "pagamentos": [],
+            "destaqueProprioOrgao": False, "destaqueOutroLado": False}
+cache_t = {"1": {"natureza": "Sociedade de Economia Mista", "razao": "COMPANHIA FICTICIA S/A"},
+           "2": {"natureza": "Associação Privada", "razao": "ASSOCIACAO BRASILEIRA DE COHABS FICTICIA"},
+           "3": {"natureza": "Sociedade Empresária Limitada", "razao": "LOJA FICTICIA LTDA"},
+           "4": {"natureza": "Cooperativa", "razao": "COOPERATIVA FICTICIA"}}
+lc, cargo_t, dup_t = P.limpar_casos([_caso("Ana Zuvenko", "1", "comissionado", "Conselheiro de Administração"),
+                                     _caso("Ana Zuvenko", "1", "agente", "Conselheiro de Administração", True),
+                                     _caso("Rui Kvaltrin", "2", "agente", "Presidente"),
+                                     _caso("Eva Mirtelli", "3", "comissionado", "Sócio-Administrador"),
+                                     _caso("Eva Mirtelli", "3", "agente", "Sócio-Administrador"),
+                                     _caso("Ivo Draskovan", "4", "comissionado", "Diretor")], cache_t)
+ok(dup_t == 2 and len(cargo_t) == 2 and {c["empresa"]["cnpj"] for c in lc} == {"3", "4"},
+   f"método 2: duplicados juntados e vínculo por cargo separado ({dup_t}, {len(cargo_t)}, {[c['empresa']['cnpj'] for c in lc]})")
+ok(next(c for c in lc if c["empresa"]["cnpj"] == "3")["socio"]["papel"] == "agente e comissionado", "método 2: papéis somados no duplicado")
+ok(cargo_t[0]["casamento"].startswith("forte"), "método 2: o duplicado guarda o casamento mais forte")
+ok(P.vinculo_por_cargo(cache_t["1"], "Sócio") is None, "método 2: sócio de estatal sem cargo de representação não é vínculo por cargo")
 print(f"✅ métodos 1 e 2 (sócios em comum e empresa paga por órgão): {ok_n} checagens OK")
