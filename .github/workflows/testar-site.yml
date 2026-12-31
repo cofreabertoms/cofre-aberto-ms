@@ -189,6 +189,8 @@ jobs:
         run: python3 tests/test_pf_pontuacao.py
       - name: Emendas — conferência lê todas as páginas de documentos da emenda na API da CGU (erro nosso corrigido em 31/12/2026; simulado)
         run: python3 tests/test_emendas_paginas.py
+      - name: Paginação lida até o fim nas outras rotinas (Obras do Estado, primeiro escalão CG; erro nosso das Emendas, 31/12/2026; simulado)
+        run: pip install -q requests && python3 tests/test_paginacao_completa.py
       - name: Nomeações cruzadas, atos de pessoal retroativos do DIOGRANDE e do DOE/MS (fonte simulada; aprovado pelo dono em 30/12/2026)
         run: python3 tests/test_pf_atos_historico.py
       - name: Busca de nomeação nos diários com tolerância a erro de grafia (pedido do dono de 28/12/2026)

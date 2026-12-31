@@ -495,7 +495,7 @@ def sexta_passada():
     import limite_cgu
     print(f"EMD chave da API da CGU: {'presente' if limite_cgu.chave() else 'AUSENTE'}", flush=True)
     for e in emendas:
-        for pag in range(1, 20):
+        for pag in range(1, vf.MAX_PAGINAS_EMENDA + 1):   # 31/12/2026: mesma leitura completa da conferência
             j = vf._cgu(f"emendas/documentos/{e}", {"pagina": pag})
             if j is None:
                 print(f"EMD {e}: API não respondeu (página {pag}) — chave ausente ou fonte inacessível", flush=True)

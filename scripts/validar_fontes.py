@@ -206,6 +206,9 @@ def v_governo():
     return res
 
 
+MAX_PAGINAS_OBRAS = 50   # 31/12/2026: teto de páginas (2.000 por página); passou disso = não verificado, nunca "não achada"
+
+
 def v_obras():
     """Obras do Estado: reconsulta total do endpoint de contratos de obras (ContratosEkronos) e comparação obra a obra,
     campo a campo (valor, situação, empresa, datas, % executado, dias aditados e paralisados). Mesma fonte da coleta."""
@@ -215,7 +218,7 @@ def v_obras():
     ano = int((ob.get("coleta") or ob.get("geradoEm") or str(_hoje_cg().year))[:4])
     fonte, falhou = {}, False
     try:
-        for pag in range(1, 51):
+        for pag in range(1, MAX_PAGINAS_OBRAS + 1):
             j = g.api("/d0371/transpcontrato/v1/ContratosEkronos", {"ano": ano, "pageno": pag, "pagesize": 2000, "exportarcsv": "false"})
             novos = 0
             for x in j.get("data") or []:
@@ -232,6 +235,8 @@ def v_obras():
                     fonte[k].append(y)
             if not novos or not (j.get("pagination") or {}).get("has_next"):
                 break
+        else:   # 31/12/2026: lista maior que o teto — não lida até o fim; nada vira "obra não achada" (não verificado)
+            falhou = True
     except Exception:
         falhou = True
     def igual(c, a, b):

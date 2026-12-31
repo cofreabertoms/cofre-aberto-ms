@@ -35,6 +35,7 @@ LAI_TEXTO = (
     "descontos, valor líquido e outros pagamentos, um registro por pessoa. "
     "Não solicito CPF nem matrícula."
 )
+MAX_PAGINAS = 20   # 31/12/2026: teto de páginas por cargo (15 por página); passou disso = competência não verificada
 CARGOS = ("PREFEITO", "AGP-1")
 CAMPOS_VALOR = {
     "Remuneração Básica Bruto": "basica",
@@ -128,14 +129,21 @@ def coletar(sessao=None):
     for ano, mes in meses:
         try:
             achados = {}
+            truncado = False
             for cargo in CARGOS:
-                for pagina in range(1, 6):
+                for pagina in range(1, MAX_PAGINAS + 1):
                     linhas = _linhas_lista(_consulta(sessao, cargo, ano, mes, pagina))
                     novos = [x for x in linhas if _eh_agente(x["cargo"])]
                     for x in novos:
                         achados[(x["nome"], x["cargo"])] = x
                     if len(linhas) < 15:
                         break
+                else:   # 31/12/2026: lista do cargo maior que o teto — não lida até o fim
+                    truncado = True
+            if truncado:
+                tentativas.append({"competencia": f"{ano}-{mes:02d}", "registros": len(achados),
+                                   "motivo": f"lista de algum cargo passa de {MAX_PAGINAS} páginas — não verificado"})
+                continue
             tentativas.append({"competencia": f"{ano}-{mes:02d}", "registros": len(achados)})
             if len(achados) < 3:
                 continue
