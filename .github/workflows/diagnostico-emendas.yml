@@ -16,6 +16,10 @@ on:
         description: "Códigos de documento: mostra o item inteiro da lista emendas/documentos (todos os campos)"
         required: false
         default: ""
+      pular_detalhe:
+        description: "1 = não abre o detalhe de cada documento de pagamento da lista (lista muito grande)"
+        required: false
+        default: "0"
       documentos:
         description: "Códigos de documento (OB) para consultar direto em despesas/documentos e despesas/empenhos-impactados (31/12/2026)"
         required: false
@@ -36,6 +40,7 @@ jobs:
           CNPJS: ${{ inputs.cnpjs }}
           ITENS: ${{ inputs.itens }}
           DOCUMENTOS: ${{ inputs.documentos }}
+          PULAR_DETALHE: ${{ inputs.pular_detalhe }}
         run: |
           python3 - <<'EOF'
           import json, os, re, sys, time, urllib.parse, urllib.request
@@ -53,14 +58,46 @@ jobs:
                   except Exception as e:
                       print(f"  tentativa {t + 1}: {type(e).__name__}"); time.sleep(5 * (t + 1))
               return None
-          docs, pag = [], 1
-          while True:
+          def sem_cpf(v):
+              t = json.dumps(v, ensure_ascii=False)
+              return re.sub(r"(?<!\d)\d{3}\.?\d{3}\.?\d{3}-?\d{2}(?!\d)", "[CPF omitido]", t)
+          # 31/12/2026: os documentos pedidos são consultados ANTES da lista (a lista da emenda pode ser enorme)
+          for cod in [x.strip() for x in os.environ.get("DOCUMENTOS", "").split(",") if x.strip()]:
+              det = get(f"despesas/documentos/{cod}")
+              time.sleep(0.3)
+              print(f"DOCUMENTO {cod} em despesas/documentos: " + ("não encontrado" if not det else "encontrado"), flush=True)
+              if det:
+                  chaves = [k for k in det if re.search(r"data|valor|favorecido|uf|local|munic|orgao|fase|especie", k, re.I)]
+                  print("  " + sem_cpf({k: det[k] for k in chaves})[:1500], flush=True)
+                  print("  obs: " + re.sub(r"\s+", " ", str(det.get("observacao") or ""))[:400], flush=True)
+              for params in ({"codigoDocumento": cod, "fase": 3, "pagina": 1}, {"codigoDocumento": cod, "pagina": 1}):
+                  ei = get("despesas/empenhos-impactados", params)
+                  time.sleep(0.3)
+                  print(f"  empenhos-impactados {params}: " + ("vazio" if not ei else f"{len(ei)} item(ns)"), flush=True)
+                  for x in (ei or [])[:5]:
+                      print("    " + sem_cpf(x)[:800], flush=True)
+                  if ei:
+                      break
+          docs, pag, vistos, repetidas = [], 1, set(), 0
+          while pag <= 300:
               j = get(f"emendas/documentos/{emenda}", {"pagina": pag})
               if not j:
                   break
-              docs += j; pag += 1
+              novos = [d for d in j if d.get("codigoDocumento") not in vistos]
+              if not novos:
+                  repetidas += 1
+                  print(f"  página {pag}: nenhum documento novo (a API repete a página) — fim da lista", flush=True)
+                  break
+              vistos.update(d.get("codigoDocumento") for d in novos)
+              docs += novos; pag += 1
+              if pag % 25 == 0:
+                  print(f"  ... {pag} páginas, {len(docs)} documentos", flush=True)
               time.sleep(0.3)
-          print(f"emenda {emenda}: {len(docs)} documentos na API")
+          print(f"emenda {emenda}: {len(docs)} documentos na API em {pag - 1} página(s)" + (" (teto de 300 páginas)" if pag > 300 else ""), flush=True)
+          for cod in [x.strip() for x in os.environ.get("DOCUMENTOS", "").split(",") if x.strip()]:
+              print(f"  {cod} na lista emendas/documentos desta emenda: " + ("sim" if cod in vistos else "NÃO"), flush=True)
+          if os.environ.get("PULAR_DETALHE") == "1":
+              sys.exit(0)
           if docs:
               print("campos de um item de emendas/documentos: " + ", ".join(sorted(docs[0].keys())))
           itens = {x.strip() for x in os.environ.get("ITENS", "").split(",") if x.strip()}
@@ -78,26 +115,4 @@ jobs:
               obs = re.sub(r"\s+", " ", str(det.get("observacao") or ""))[:400]
               print(f"- doc {d.get('codigoDocumento')} · data {det.get('data') or d.get('data')} · fav {fav} · UF {det.get('ufFavorecido')} · "
                     f"valor {det.get('valor')} · fase {d.get('fase')}\n    obs: {obs}")
-          # 31/12/2026: resposta da CGU (pedido 00106.029854/2026-37) — documentos achados fora de emendas/documentos
-          def sem_cpf(v):
-              t = json.dumps(v, ensure_ascii=False)
-              return re.sub(r"(?<!\d)\d{3}\.?\d{3}\.?\d{3}-?\d{2}(?!\d)", "[CPF omitido]", t)
-          for cod in [x.strip() for x in os.environ.get("DOCUMENTOS", "").split(",") if x.strip()]:
-              det = get(f"despesas/documentos/{cod}")
-              time.sleep(0.3)
-              print(f"DOCUMENTO {cod} em despesas/documentos: " + ("não encontrado" if not det else
-                    "campos " + ", ".join(sorted(det.keys()))))
-              if det:
-                  chaves = [k for k in det if re.search(r"data|valor|favorecido|uf|local|munic|orgao|unidade|fase|especie|empenho", k, re.I)]
-                  print("  " + sem_cpf({k: det[k] for k in chaves})[:1500])
-                  print("  obs: " + re.sub(r"\s+", " ", str(det.get("observacao") or ""))[:400])
-                  print("  na lista emendas/documentos desta emenda: " + ("sim" if any(d.get("codigoDocumento") == cod for d in docs) else "NÃO"))
-              for params in ({"codigoDocumento": cod, "fase": 3, "pagina": 1}, {"codigoDocumento": cod, "pagina": 1}):
-                  ei = get("despesas/empenhos-impactados", params)
-                  time.sleep(0.3)
-                  print(f"  empenhos-impactados {params}: " + ("vazio" if not ei else f"{len(ei)} item(ns)"))
-                  for x in (ei or [])[:5]:
-                      print("    " + sem_cpf(x)[:800])
-                  if ei:
-                      break
           EOF

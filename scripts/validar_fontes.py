@@ -620,7 +620,10 @@ def v_emendas(n_emendas=30):
                 break
             if not j:
                 break
-            docs += j
+            novos = [d for d in j if d.get("codigoDocumento") not in {x.get("codigoDocumento") for x in docs}]
+            if not novos:   # 31/12/2026: a API repetiu a página (nenhum documento novo) — fim da lista
+                break
+            docs += novos
         else:
             falhou, motivo_falha = True, (f"a lista de documentos da emenda na API passa de {MAX_PAGINAS_EMENDA} páginas — "
                                           "não lida até o fim nesta conferência")

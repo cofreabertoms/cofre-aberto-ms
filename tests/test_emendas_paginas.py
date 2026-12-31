@@ -50,6 +50,16 @@ r = vf.v_emendas(n_emendas=5)
 mot = (r.get("motivosRegistros") or {}).get(item, "")
 check(item not in {d["item"] for d in r.get("divergentes") or []} and "passa de" in mot,
       f"lista maior que o teto: não verificado com o motivo, não divergência ({mot})")
+def cgu_repete(caminho, params=None):   # API que devolve sempre a mesma página (não termina sozinha)
+    if caminho.startswith("emendas/documentos/"):
+        return [{"codigoDocumento": "195011112012026OB001685", "fase": "Pagamento", "data": "18/11/2026"}]
+    return cgu_com(1, 1)(caminho, params)
+
+
+vf._cgu = cgu_repete
+r = vf.v_emendas(n_emendas=5)
+check(r.get("chamadasApi", 99) <= 3 and item not in {d["item"] for d in r.get("divergentes") or []},
+      f"API que repete a página: para na 2ª página repetida, sem laço sem fim ({r.get('chamadasApi')} chamadas)")
 check("range(1, 40)" not in (ROOT / "scripts/validar_fontes.py").read_text(encoding="utf-8"), "o teto antigo de 39 páginas não volta")
 
 for x in oks:
