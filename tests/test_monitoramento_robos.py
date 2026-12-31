@@ -161,6 +161,8 @@ check(gi.dimensao_F(H("com_erros", "com_erros"), "x") == 0, "F = 0 com erros em 
 # ── 3. proteção da publicação: falha intencional num clone temporário ──
 def clone():
     tmp = Path(tempfile.mkdtemp(prefix="cofre-protecao-"))
+    import atexit  # 31/12/2026: a cópia temporária (com o histórico do clone local) é apagada no fim do teste
+    atexit.register(shutil.rmtree, tmp, True)
     subprocess.run(["git", "clone", "-q", "--local", "--no-hardlinks", str(ROOT), str(tmp / "r")], check=True)
     r = tmp / "r"
     for rel in ("scripts", "tests", ".github", "dados"):  # o código e os dados de trabalho atuais (inclusive o que ainda não tem commit)
