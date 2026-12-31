@@ -56,8 +56,9 @@ jobs:
           ARQ=$(ls fila_mpms/fontes/sanesul/*.json 2>/dev/null | sort | tail -1)
           [ -n "$ARQ" ] && echo "SANESUL_JSON=$PWD/$ARQ" >> "$GITHUB_ENV" || echo "⚠️ sem lista da Sanesul na fila"
           # 30/12/2026 (dono): parentesco confirmado em fonte oficial (preenchido à mão) e retratos mensais anteriores
-          [ -f fila_mpms/nepotismo/confirmados.json ] && echo "CONFIRMADOS_JSON=$PWD/fila_mpms/nepotismo/confirmados.json" >> "$GITHUB_ENV"
-          [ -d fila_mpms/nepotismo/historico ] && echo "HISTORICO_DIR=$PWD/fila_mpms/nepotismo/historico" >> "$GITHUB_ENV"
+          # (if, não "&&": arquivo ausente no fim do passo faria o passo falhar com código 1 — erro nosso de 31/12/2026)
+          if [ -f fila_mpms/nepotismo/confirmados.json ]; then echo "CONFIRMADOS_JSON=$PWD/fila_mpms/nepotismo/confirmados.json" >> "$GITHUB_ENV"; fi
+          if [ -d fila_mpms/nepotismo/historico ]; then echo "HISTORICO_DIR=$PWD/fila_mpms/nepotismo/historico" >> "$GITHUB_ENV"; fi
       - name: Abrir o cofre de dígitos de CPF (só em memória; métodos 1 e 2)
         run: bash scripts/cofre_cpf.sh abrir
         env:
