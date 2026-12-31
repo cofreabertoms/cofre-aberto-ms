@@ -140,12 +140,16 @@ def secao(rk, partidos, link_v, foto_de, data_coleta, url_base="https://cofreabe
     nv_em = lp.nv(motivo_emendas())
     cab = "".join(f"<th>{e(c)}</th>" for c in ["#", "Vereador"] + [x[1] for x in crit] + ([] if emendas_ok() else ["Emendas pagas"]))
     corpo = []
+    def foto_html(n):   # foto pequena ao lado do nome (pedido do dono de 31/12/2026)
+        f = foto_de(n)
+        return f"<img src='{e(f)}' alt='' width='36' height='36' loading='lazy'>" if f else "<span class='vr-sem'></span>"
+
     ordem = sorted(rk, key=lambda x: (pos[x]["rpp"] if pos[x]["rpp"] is not None else 10 ** 6,
                                       unicodedata.normalize("NFKD", x).encode("ascii", "ignore").decode().lower()))
     for n in ordem:
         v = valores(rk[n])
         pcb = pos[n]["rpp"]
-        tds = [f"<td class='num' data-v='{pcb if pcb is not None else 999}'>{f'{pcb}º' if pcb is not None else '—'}</td>",f"<td data-v='{e(slug(n))}'><a href='{link_v(n)}'>{e(n)}</a><br><small>{e(partidos.get(n) or '')}{e(NOTA_PAPY) if n.startswith('Papy') else ''}</small></td>"]
+        tds = [f"<td class='num' data-v='{pcb if pcb is not None else 999}'>{f'{pcb}º' if pcb is not None else '—'}</td>",f"<td data-v='{e(slug(n))}'><div class='vr'>{foto_html(n)}<div><a href='{link_v(n)}'>{e(n)}</a><br><small>{e(partidos.get(n) or '')}{e(NOTA_PAPY) if n.startswith('Papy') else ''}</small></div></div></td>"]
         for k, _col, _rot, fmt, _m in crit:
             if v[k] is None:
                 tds.append("<td class='num' data-v='-1'><small>sem pontos</small></td>")
@@ -158,6 +162,7 @@ def secao(rk, partidos, link_v, foto_de, data_coleta, url_base="https://cofreabe
     met = "".join(f"<li><b>{e(c[1])}:</b> {e(c[4])}.</li>" for c in crit)
     css = ("<style>#t-ranking td small{white-space:nowrap}@media(min-width:700px){#t-ranking td.nvc{font-size:.78rem;max-width:7.5em;white-space:normal}}"
            "#t-ranking th{min-width:5.5em}#t-ranking .compartilhar{font-size:.78rem;padding:5px 8px}"
+           "#t-ranking .vr{display:flex;align-items:center;gap:10px}#t-ranking .vr img,#t-ranking .vr-sem{width:36px;height:36px;border-radius:50%;object-fit:cover;flex:0 0 36px;background:#1a2030}"
            ".rolagem-topo{overflow-x:auto;overflow-y:hidden;height:16px;margin:0 0 4px}.rolagem-topo>div{height:1px}</style>")
     # barra de rolagem também em cima da tabela larga (pedido do dono de 31/12/2026); some quando a tabela cabe na tela
     js = ("<script>(function(){var t=document.getElementById('tw-ranking'),r=document.getElementById('rt-ranking');if(!t||!r)return;"
