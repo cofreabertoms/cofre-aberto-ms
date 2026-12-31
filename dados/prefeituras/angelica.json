@@ -1,19 +1,19 @@
 {
   "cidade": "Angélica",
   "ibge": "5000856",
-  "ultimaAtualizacao": "2026-12-30T00:56:34",
+  "ultimaAtualizacao": "2026-12-31T00:52:30",
   "sistema": "Betha Cloud",
-  "fonte": "Portal de transparência da prefeitura (Betha Cloud) — 2026-12-30",
+  "fonte": "Portal de transparência da prefeitura (Betha Cloud) — 2026-12-31",
   "portalOficial": "https://transparencia.betha.cloud/#/3CsimkdlAFWc2SxNasIRBA==",
   "codigoEntidade": "PREFEITURA MUNICIPAL DE ANGÉLICA",
   "entidadeNosRegistros": [
     "PREFEITURA MUNICIPAL DE ANGÉLICA"
   ],
   "despesas": {
-    "totalEmpenhado": 51753866.38,
-    "totalLiquidado": 42237324.11,
-    "totalPago": 42233309.5,
-    "empenhos": 1636,
+    "totalEmpenhado": 52501073.38,
+    "totalLiquidado": 42250506.11,
+    "totalPago": 42247191.5,
+    "empenhos": 1638,
     "empenhadoPorNaturezaMes": {
       "319004": {
         "01": 118213.79,
@@ -60,7 +60,7 @@
         "09": 3492.78,
         "10": 123627.6,
         "11": 25047.34,
-        "12": 188095.25
+        "12": 306802.25
       },
       "319016": {
         "02": 2959.07,
@@ -230,7 +230,8 @@
         "01": 8649.0,
         "05": 51128.09,
         "06": 294881.05,
-        "11": 4471.0
+        "11": 4471.0,
+        "12": 628500.0
       },
       "449061": {
         "10": 262347.23
@@ -250,6 +251,28 @@
       }
     },
     "lista": [
+      {
+        "data": "2026-12-29",
+        "empenho": "1640",
+        "natureza": "319013",
+        "fornecedor": "INSTITUTO NACIONAL DO SEGURO SOCIAL",
+        "documento": null,
+        "empenhado": 118707.0,
+        "liquidado": 118707.0,
+        "pago": 118707.0,
+        "descricao": null
+      },
+      {
+        "data": "2026-12-29",
+        "empenho": "1639",
+        "natureza": "449052",
+        "fornecedor": "KCINCO CAMINHOES E ONIBUS LTDA",
+        "documento": null,
+        "empenhado": 628500.0,
+        "liquidado": 0.0,
+        "pago": 0.0,
+        "descricao": "AQUISIÇÃO DE MICRO ÔNIBUS ESCOLAR, EM ATENDIMENTO A SECRETARIA MUNICIPAL DE EDUCAÇÃO, CULTURA E ESPORTE."
+      },
       {
         "data": "2026-12-21",
         "empenho": "1638",
@@ -686,8 +709,8 @@
         "fornecedor": "RENATO TAVEIRA LEITE",
         "documento": null,
         "empenhado": 525.0,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": 525.0,
+        "pago": 525.0,
         "descricao": null
       },
       {
@@ -3326,8 +3349,8 @@
         "fornecedor": "MATHEUS DA COSTA PAULA",
         "documento": null,
         "empenhado": 156449.54,
-        "liquidado": 0.0,
-        "pago": 0.0,
+        "liquidado": null,
+        "pago": null,
         "descricao": "Contratação de empresa de engenharia para execução de obra para Reforma e Ampliação do antigo Seareiro para nova instalação do Serviço de Convivência e Fortalecimento de Vínculos, de acordo com o Convênio n. 2025TR001937 entre o município de Angélica e a Secretaria de Estado de Assistência Social e "
       },
       {
@@ -9211,7 +9234,7 @@
         "fornecedor": "CARINA MARTINEZ MOLINA",
         "documento": null,
         "empenhado": 4900.0,
-        "liquidado": 2800.0,
+        "liquidado": 2100.0,
         "pago": 2100.0,
         "descricao": "DESPESA EMPENHADA REFERENTE PREMIAÇÕES AOS AGENTES CULTURAIS SELECIONADOS NO EDITAL DE CHAMAMENTO PÚBLICO N 02/2026 - PREMIAÇÃO CULTURAL COM RECURSOS DA PNAB, LEI N 14.399/2022, CONFORME C.I. N376/2026 E DEMAIS DOCUMENTOS ANEXOS."
       },
@@ -12753,8 +12776,8 @@
         "fornecedor": "MENDES, VASCONCELOS & NASCIMENTO LTDA",
         "documento": null,
         "empenhado": 180600.0,
-        "liquidado": 105350.0,
-        "pago": 105350.0,
+        "liquidado": null,
+        "pago": null,
         "descricao": "CONTRATAÇÃO DE EMPRESA ESPECIALIZADA EM SERVIÇOS DE CONSULTORIA EM SEGURANÇA E MEDICINA DO TRABALHO VISANDO A ELABORAÇÃO DE EXAMES MÉDICOS OCUPACIONAIS ADMISSIONAIS E DEMISSIONAIS DO PCMSO (ASO) E EXAMES COMPLEMENTARES, EM ATENDIMENTO A SECRETARIA MUNICIPAL DE ADMINISTRAÇÃO."
       },
       {
@@ -18249,14 +18272,20 @@
     ]
   },
   "diarias": {
-    "total": 101775.0,
-    "quantidade": 202,
+    "total": 102300.0,
+    "quantidade": 203,
     "lista": [
       {
         "data": "2026-12-11",
         "favorecido": null,
         "cargo": "ASSISTENTE DE ADMINISTRAÇÃO",
         "valor": 175.0
+      },
+      {
+        "data": "2026-12-11",
+        "favorecido": null,
+        "cargo": "SECRETÁRIO MUNICIPAL",
+        "valor": 525.0
       },
       {
         "data": "2026-12-08",
@@ -19571,32 +19600,32 @@
         "liquido": 4004924.45,
         "porOrgao": {
           "FUNDEB - FUND. MUN. ENS. FUND. VAL MAGISTERIO": {
-            "servidores": 200,
-            "liquido": 1410195.6
+            "servidores": 236,
+            "liquido": 1581872.43
           },
           "PREFEITURA MUNICIPAL DE ANGELICA": {
-            "servidores": 221,
-            "liquido": 1031107.13
+            "servidores": 232,
+            "liquido": 1029012.57
           },
           "FUNDO MUNICIPAL DE SAUDE - FMS": {
-            "servidores": 180,
-            "liquido": 1028419.6
+            "servidores": 167,
+            "liquido": 948081.13
           },
           "SECRETARIA MUNICIPAL DE ASSISTÊNCIA SOCIAL": {
-            "servidores": 85,
-            "liquido": 353846.57
+            "servidores": 63,
+            "liquido": 270294.93
           },
           "SECRETARIA MUNICIPAL DE ADMINISTRAÇÃO": {
-            "servidores": 34,
-            "liquido": 124791.06
+            "servidores": 26,
+            "liquido": 108068.48
           },
           "SECRETARIA DE HABITAÇÃO E REGULARIZAÇÃO FUNDIARIA": {
             "servidores": 9,
-            "liquido": 36725.4
+            "liquido": 34361.38
           },
           "FUNDO MUN. DIR. CRIANÇA ADOLS. FMDC": {
-            "servidores": 7,
-            "liquido": 36350.73
+            "servidores": 3,
+            "liquido": 15203.95
           }
         }
       }
@@ -19713,11 +19742,11 @@
     "quadroAtivo": {
       "servidores": 577,
       "totalFonte": 577,
-      "remuneracaoContratual": 1719641.92,
+      "remuneracaoContratual": 1736285.7,
       "porVinculo": {
         "Servidor Público Efetivo": {
           "servidores": 384,
-          "remuneracaoContratual": 1137143.87
+          "remuneracaoContratual": 1153787.65
         },
         "Contrato Temporário": {
           "servidores": 146,
@@ -19747,15 +19776,15 @@
       "porSituacao": {
         "Trabalhando": {
           "servidores": 522,
-          "remuneracaoContratual": 1561847.39
-        },
-        "Acidente/Doença": {
-          "servidores": 30,
-          "remuneracaoContratual": 80711.62
+          "remuneracaoContratual": 1584967.36
         },
         "Licença": {
           "servidores": 25,
           "remuneracaoContratual": 77082.91
+        },
+        "Acidente/Doença": {
+          "servidores": 30,
+          "remuneracaoContratual": 74235.43
         }
       }
     }
@@ -19774,7 +19803,7 @@
         "FUNDO MUNICIPAL SADE ANGLICA",
         "FUNDO MUNICIPAL SAÚDE ANGÉLICA"
       ],
-      "empenhos": 4137,
+      "empenhos": 4140,
       "empenhadoPorNaturezaMes": {
         "319004": {
           "01": 405796.9,
@@ -19802,13 +19831,14 @@
           "09": 1411021.25,
           "10": 1517679.7,
           "11": 1161058.39,
-          "12": 1705671.51
+          "12": 1796732.2
         },
         "319013": {
           "08": 4743.96,
           "09": 202538.82,
           "10": 100000.0,
-          "11": 209942.14
+          "11": 209942.14,
+          "12": 46445.06
         },
         "319016": {
           "01": 175314.9,
@@ -19870,7 +19900,7 @@
           "07": 56530.0,
           "08": 40335.0,
           "09": 36045.0,
-          "10": 38035.0,
+          "10": 37960.0,
           "11": 36475.0,
           "12": 7970.0
         },
@@ -20207,7 +20237,7 @@
         "assinatura": "2026-09-14",
         "vigenciaInicial": "2026-09-14",
         "vigenciaFinal": "2026-12-29",
-        "situacao": "EXECUCAO",
+        "situacao": "ENCERRADO",
         "tipo": "Compras e Serviços"
       },
       {

@@ -1,12 +1,12 @@
 {
- "geradoEm": "2026-12-30T01:03:17",
+ "geradoEm": "2026-12-31T01:02:40",
  "metodo": "MSC orçamentária (SICONFI): empenhado acumulado por natureza de despesa (6 dígitos) até o último mês entregue, contra a soma dos empenhos do portal emitidos até o mesmo mês",
  "entidades": {
   "camara:agua-clara": {
    "cidade": "Água Clara",
    "tipo": "camara",
    "ibge": "5000203",
-   "coletaDoSite": "2026-12-30T00:43:22",
+   "coletaDoSite": "2026-12-31T00:37:38",
    "resultado": "confere",
    "mesReferencia": "11/2026",
    "totalSite": 10510565.99,
@@ -106,7 +106,7 @@
    "cidade": "Alcinópolis",
    "tipo": "camara",
    "ibge": "5000252",
-   "coletaDoSite": "2026-12-30T00:43:22",
+   "coletaDoSite": "2026-12-31T00:37:38",
    "resultado": "confere",
    "mesReferencia": "10/2026",
    "totalSite": 4588787.09,
@@ -194,7 +194,7 @@
    "cidade": "Amambai",
    "tipo": "camara",
    "ibge": "5000609",
-   "coletaDoSite": "2026-12-30T00:43:22",
+   "coletaDoSite": "2026-12-31T00:37:38",
    "resultado": "diverge",
    "mesReferencia": "10/2026",
    "totalSite": 8163112.8,
@@ -288,7 +288,7 @@
    "cidade": "Anastácio",
    "tipo": "camara",
    "ibge": "5000708",
-   "coletaDoSite": "2026-12-30T01:00:33",
+   "coletaDoSite": "2026-12-31T01:00:06",
    "resultado": "diverge",
    "mesReferencia": "11/2026",
    "totalSite": 5846709.54,
@@ -352,7 +352,7 @@
    "cidade": "Anaurilândia",
    "tipo": "camara",
    "ibge": "5000807",
-   "coletaDoSite": "2026-12-30T01:03:05",
+   "coletaDoSite": "2026-12-31T01:02:28",
    "resultado": "diverge",
    "mesReferencia": "10/2026",
    "totalSite": 5162619.28,
@@ -428,7 +428,7 @@
    "cidade": "Angélica",
    "tipo": "camara",
    "ibge": "5000856",
-   "coletaDoSite": "2026-12-30T01:00:19",
+   "coletaDoSite": "2026-12-31T00:59:58",
    "resultado": "nao_verificado",
    "motivo": "a coleta desta câmara ainda não tem a natureza de despesa de cada empenho"
   },
@@ -436,35 +436,35 @@
    "cidade": "Antônio João",
    "tipo": "camara",
    "ibge": "5000906",
-   "coletaDoSite": "2026-12-30T00:57:18",
+   "coletaDoSite": "2026-12-31T00:57:50",
    "resultado": "diverge",
-   "mesReferencia": "10/2026",
-   "totalSite": 3682963.79,
-   "totalSiconfi": 3686853.79,
+   "mesReferencia": "11/2026",
+   "totalSite": 3941880.0,
+   "totalSiconfi": 3945770.0,
    "diferencaTotal": -3890.0,
    "naturezas": [
     {
      "natureza": "319011",
-     "site": 1891061.1,
-     "siconfi": 1891061.1,
+     "site": 2077045.9,
+     "siconfi": 2077045.9,
      "diferenca": 0.0
     },
     {
      "natureza": "319013",
-     "site": 240764.12,
-     "siconfi": 244654.12,
+     "site": 267147.73,
+     "siconfi": 271037.73,
      "diferenca": -3890.0
     },
     {
      "natureza": "319113",
-     "site": 84187.84,
-     "siconfi": 84187.84,
+     "site": 92879.81,
+     "siconfi": 92879.81,
      "diferenca": 0.0
     },
     {
      "natureza": "339014",
-     "site": 88632.16,
-     "siconfi": 88632.16,
+     "site": 94142.88,
+     "siconfi": 94142.88,
      "diferenca": 0.0
     },
     {
@@ -481,8 +481,8 @@
     },
     {
      "natureza": "339039",
-     "site": 101074.88,
-     "siconfi": 101074.88,
+     "site": 102242.62,
+     "siconfi": 102242.62,
      "diferenca": 0.0
     },
     {
@@ -499,26 +499,26 @@
     },
     {
      "natureza": "469171",
-     "site": 296516.96,
+     "site": 327694.33,
      "siconfi": 0,
-     "diferenca": 296516.96
+     "diferenca": 327694.33
     },
     {
      "natureza": "469571",
      "site": 0,
-     "siconfi": 296516.96,
-     "diferenca": -296516.96
+     "siconfi": 327694.33,
+     "diferenca": -327694.33
     }
    ],
    "naturezasConferidas": 8,
    "naturezasDivergentes": 3,
-   "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5000906&an_referencia=2026&me_referencia=10&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
+   "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5000906&an_referencia=2026&me_referencia=11&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
   },
   "camara:aparecida-do-taboado": {
    "cidade": "Aparecida do Taboado",
    "tipo": "camara",
    "ibge": "5001003",
-   "coletaDoSite": "2026-12-30T00:43:22",
+   "coletaDoSite": "2026-12-31T00:37:38",
    "resultado": "confere",
    "mesReferencia": "11/2026",
    "totalSite": 10000939.06,
@@ -636,7 +636,7 @@
    "cidade": "Aquidauana",
    "tipo": "camara",
    "ibge": "5001102",
-   "coletaDoSite": "2026-12-30T00:43:22",
+   "coletaDoSite": "2026-12-31T00:37:38",
    "resultado": "diverge",
    "mesReferencia": "10/2026",
    "totalSite": 9669067.89,
@@ -794,7 +794,7 @@
    "cidade": "Bandeirantes",
    "tipo": "camara",
    "ibge": "5001508",
-   "coletaDoSite": "2026-12-30T00:57:32",
+   "coletaDoSite": "2026-12-31T00:58:05",
    "resultado": "diverge",
    "mesReferencia": "10/2026",
    "totalSite": 4280242.42,
@@ -864,7 +864,7 @@
    "cidade": "Bataguassu",
    "tipo": "camara",
    "ibge": "5001904",
-   "coletaDoSite": "2026-12-30T00:43:22",
+   "coletaDoSite": "2026-12-31T00:37:38",
    "resultado": "confere",
    "mesReferencia": "11/2026",
    "totalSite": 7639142.17,
@@ -928,7 +928,7 @@
    "cidade": "Batayporã",
    "tipo": "camara",
    "ibge": "5002001",
-   "coletaDoSite": "2026-12-30T00:56:10",
+   "coletaDoSite": "2026-12-31T00:56:44",
    "resultado": "diverge",
    "mesReferencia": "11/2026",
    "totalSite": 3844397.44,
@@ -1086,7 +1086,7 @@
    "cidade": "Bodoquena",
    "tipo": "camara",
    "ibge": "5002159",
-   "coletaDoSite": "2026-12-30T00:55:19",
+   "coletaDoSite": "2026-12-31T00:55:53",
    "resultado": "diverge",
    "mesReferencia": "10/2026",
    "totalSite": 4730580.46,
@@ -1174,7 +1174,7 @@
    "cidade": "Bonito",
    "tipo": "camara",
    "ibge": "5002209",
-   "coletaDoSite": "2026-12-30T00:43:22",
+   "coletaDoSite": "2026-12-31T00:37:38",
    "resultado": "confere",
    "mesReferencia": "10/2026",
    "totalSite": 9805506.97,
@@ -1268,12 +1268,12 @@
    "cidade": "Brasilândia",
    "tipo": "camara",
    "ibge": "5002308",
-   "coletaDoSite": "2026-12-30T00:43:22",
+   "coletaDoSite": "2026-12-31T00:37:38",
    "resultado": "diverge",
-   "mesReferencia": "10/2026",
-   "totalSite": 7386828.94,
-   "totalSiconfi": 7386828.98,
-   "diferencaTotal": -0.04,
+   "mesReferencia": "11/2026",
+   "totalSite": 7715208.77,
+   "totalSiconfi": 7715074.77,
+   "diferencaTotal": 134.0,
    "naturezas": [
     {
      "natureza": "319011",
@@ -1284,19 +1284,19 @@
     {
      "natureza": "319013",
      "site": 731600.0,
-     "siconfi": 731600.04,
-     "diferenca": -0.04
+     "siconfi": 731600.0,
+     "diferenca": 0.0
     },
     {
      "natureza": "339014",
-     "site": 348149.85,
-     "siconfi": 348149.85,
+     "site": 403579.85,
+     "siconfi": 403579.85,
      "diferenca": 0.0
     },
     {
      "natureza": "339030",
-     "site": 141583.64,
-     "siconfi": 141583.64,
+     "site": 124237.96,
+     "siconfi": 124237.96,
      "diferenca": 0.0
     },
     {
@@ -1319,8 +1319,8 @@
     },
     {
      "natureza": "339039",
-     "site": 656784.55,
-     "siconfi": 656784.55,
+     "site": 724795.73,
+     "siconfi": 724795.73,
      "diferenca": 0.0
     },
     {
@@ -1337,9 +1337,9 @@
     },
     {
      "natureza": "339047",
-     "site": 887.78,
+     "site": 1021.78,
      "siconfi": 887.78,
-     "diferenca": 0.0
+     "diferenca": 134.0
     },
     {
      "natureza": "339048",
@@ -1349,8 +1349,8 @@
     },
     {
      "natureza": "449051",
-     "site": 1335276.62,
-     "siconfi": 1335276.62,
+     "site": 1557426.95,
+     "siconfi": 1557426.95,
      "diferenca": 0.0
     },
     {
@@ -1362,13 +1362,13 @@
    ],
    "naturezasConferidas": 13,
    "naturezasDivergentes": 1,
-   "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5002308&an_referencia=2026&me_referencia=10&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
+   "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5002308&an_referencia=2026&me_referencia=11&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
   },
   "camara:caarapo": {
    "cidade": "Caarapó",
    "tipo": "camara",
    "ibge": "5002407",
-   "coletaDoSite": "2026-12-30T00:55:54",
+   "coletaDoSite": "2026-12-31T00:56:28",
    "resultado": "nao_verificado",
    "mesReferencia": "11/2026",
    "motivo": "a MSC entregue ao Tesouro não traz empenho deste poder (a entidade não declarou separadamente)"
@@ -1377,7 +1377,7 @@
    "cidade": "Camapuã",
    "tipo": "camara",
    "ibge": "5002605",
-   "coletaDoSite": "2026-12-30T00:57:57",
+   "coletaDoSite": "2026-12-31T00:58:30",
    "resultado": "diverge",
    "mesReferencia": "11/2026",
    "totalSite": 6618031.82,
@@ -1535,7 +1535,7 @@
    "cidade": "Cassilândia",
    "tipo": "camara",
    "ibge": "5002902",
-   "coletaDoSite": "2026-12-30T00:43:22",
+   "coletaDoSite": "2026-12-31T00:37:38",
    "resultado": "confere",
    "mesReferencia": "11/2026",
    "totalSite": 7620037.44,
@@ -1637,27 +1637,27 @@
    "ibge": "5002951",
    "coletaDoSite": "2026-12-30T00:43:22",
    "resultado": "confere",
-   "mesReferencia": "10/2026",
-   "totalSite": 14208385.55,
-   "totalSiconfi": 14208385.55,
+   "mesReferencia": "11/2026",
+   "totalSite": 15040057.54,
+   "totalSiconfi": 15040057.54,
    "diferencaTotal": 0.0,
    "naturezas": [
     {
      "natureza": "319011",
-     "site": 5456527.61,
-     "siconfi": 5456527.61,
+     "site": 5565448.62,
+     "siconfi": 5565448.62,
      "diferenca": 0.0
     },
     {
      "natureza": "319013",
-     "site": 519448.51,
-     "siconfi": 519448.51,
+     "site": 574885.96,
+     "siconfi": 574885.96,
      "diferenca": 0.0
     },
     {
      "natureza": "319113",
-     "site": 148326.63,
-     "siconfi": 148326.63,
+     "site": 163141.98,
+     "siconfi": 163141.98,
      "diferenca": 0.0
     },
     {
@@ -1668,14 +1668,14 @@
     },
     {
      "natureza": "339014",
-     "site": 2329699.91,
-     "siconfi": 2329699.91,
+     "site": 2517829.85,
+     "siconfi": 2517829.85,
      "diferenca": 0.0
     },
     {
      "natureza": "339030",
-     "site": 322522.7,
-     "siconfi": 322522.7,
+     "site": 361025.25,
+     "siconfi": 361025.25,
      "diferenca": 0.0
     },
     {
@@ -1692,8 +1692,8 @@
     },
     {
      "natureza": "339039",
-     "site": 3109663.81,
-     "siconfi": 3109663.81,
+     "site": 3255544.7,
+     "siconfi": 3255544.7,
      "diferenca": 0.0
     },
     {
@@ -1704,31 +1704,31 @@
     },
     {
      "natureza": "339197",
-     "site": 80353.6,
-     "siconfi": 80353.6,
+     "site": 91295.4,
+     "siconfi": 91295.4,
      "diferenca": 0.0
     },
     {
      "natureza": "449052",
-     "site": 709635.16,
-     "siconfi": 709635.16,
+     "site": 978678.16,
+     "siconfi": 978678.16,
      "diferenca": 0.0
     }
    ],
    "naturezasConferidas": 12,
    "naturezasDivergentes": 0,
-   "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5002951&an_referencia=2026&me_referencia=10&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
+   "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5002951&an_referencia=2026&me_referencia=11&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
   },
   "camara:corguinho": {
    "cidade": "Corguinho",
    "tipo": "camara",
    "ibge": "5003108",
-   "coletaDoSite": "2026-12-30T01:00:16",
-   "resultado": "confere",
+   "coletaDoSite": "2026-12-31T00:59:54",
+   "resultado": "diverge",
    "mesReferencia": "10/2026",
-   "totalSite": 2727954.31,
+   "totalSite": 2697431.64,
    "totalSiconfi": 2727954.31,
-   "diferencaTotal": 0.0,
+   "diferencaTotal": -30522.67,
    "naturezas": [
     {
      "natureza": "319011",
@@ -1756,9 +1756,9 @@
     },
     {
      "natureza": "339030",
-     "site": 90401.7,
+     "site": 71586.21,
      "siconfi": 90401.7,
-     "diferenca": 0.0
+     "diferenca": -18815.49
     },
     {
      "natureza": "339035",
@@ -1768,9 +1768,9 @@
     },
     {
      "natureza": "339039",
-     "site": 234663.38,
+     "site": 222956.2,
      "siconfi": 234663.38,
-     "diferenca": 0.0
+     "diferenca": -11707.18
     },
     {
      "natureza": "339040",
@@ -1791,15 +1791,15 @@
      "diferenca": 0.0
     }
    ],
-   "naturezasConferidas": 10,
-   "naturezasDivergentes": 0,
+   "naturezasConferidas": 8,
+   "naturezasDivergentes": 2,
    "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5003108&an_referencia=2026&me_referencia=10&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
   },
   "camara:coronel-sapucaia": {
    "cidade": "Coronel Sapucaia",
    "tipo": "camara",
    "ibge": "5003157",
-   "coletaDoSite": "2026-12-30T00:43:22",
+   "coletaDoSite": "2026-12-31T00:37:38",
    "resultado": "diverge",
    "mesReferencia": "11/2026",
    "totalSite": 4005322.46,
@@ -1875,7 +1875,7 @@
    "cidade": "Corumbá",
    "tipo": "camara",
    "ibge": "5003207",
-   "coletaDoSite": "2026-12-30T00:43:22",
+   "coletaDoSite": "2026-12-31T00:37:38",
    "resultado": "confere",
    "mesReferencia": "10/2026",
    "totalSite": 35547794.2,
@@ -1969,7 +1969,7 @@
    "cidade": "Costa Rica",
    "tipo": "camara",
    "ibge": "5003256",
-   "coletaDoSite": "2026-12-30T00:43:22",
+   "coletaDoSite": "2026-12-31T00:37:38",
    "resultado": "confere",
    "mesReferencia": "11/2026",
    "totalSite": 10814161.4,
@@ -2069,7 +2069,7 @@
    "cidade": "Coxim",
    "tipo": "camara",
    "ibge": "5003306",
-   "coletaDoSite": "2026-12-30T00:43:22",
+   "coletaDoSite": "2026-12-31T00:37:38",
    "resultado": "confere",
    "mesReferencia": "11/2026",
    "totalSite": 8910324.07,
@@ -2151,7 +2151,7 @@
    "cidade": "Deodápolis",
    "tipo": "camara",
    "ibge": "5003454",
-   "coletaDoSite": "2026-12-30T00:55:11",
+   "coletaDoSite": "2026-12-31T00:55:45",
    "resultado": "diverge",
    "mesReferencia": "10/2026",
    "totalSite": 4117306.45,
@@ -2233,7 +2233,7 @@
    "cidade": "Dois Irmãos do Buriti",
    "tipo": "camara",
    "ibge": "5003488",
-   "coletaDoSite": "2026-12-30T00:43:22",
+   "coletaDoSite": "2026-12-31T00:37:38",
    "resultado": "confere",
    "mesReferencia": "10/2026",
    "totalSite": 4016312.06,
@@ -2303,7 +2303,7 @@
    "cidade": "Douradina",
    "tipo": "camara",
    "ibge": "5003504",
-   "coletaDoSite": "2026-12-30T01:03:09",
+   "coletaDoSite": "2026-12-31T01:02:33",
    "resultado": "diverge",
    "mesReferencia": "10/2026",
    "totalSite": 1584311.75,
@@ -2361,30 +2361,30 @@
    "cidade": "Dourados",
    "tipo": "camara",
    "ibge": "5003702",
-   "coletaDoSite": "2026-12-30T00:54:47",
+   "coletaDoSite": "2026-12-31T00:55:24",
    "resultado": "diverge",
-   "mesReferencia": "10/2026",
-   "totalSite": 39275299.41,
-   "totalSiconfi": 38822354.37,
-   "diferencaTotal": 452945.04,
+   "mesReferencia": "11/2026",
+   "totalSite": 42180741.63,
+   "totalSiconfi": 41712708.32,
+   "diferencaTotal": 468033.31,
    "naturezas": [
     {
      "natureza": "319004",
-     "site": 224496.29,
-     "siconfi": 224496.29,
+     "site": 248250.86,
+     "siconfi": 248250.86,
      "diferenca": 0.0
     },
     {
      "natureza": "319011",
-     "site": 18885823.83,
-     "siconfi": 18885073.43,
-     "diferenca": 750.4
+     "site": 20687745.63,
+     "siconfi": 20682743.56,
+     "diferenca": 5002.07
     },
     {
      "natureza": "319013",
      "site": 3622500.0,
-     "siconfi": 3622500.0,
-     "diferenca": 0.0
+     "siconfi": 3617728.9,
+     "diferenca": 4771.1
     },
     {
      "natureza": "319091",
@@ -2394,8 +2394,8 @@
     },
     {
      "natureza": "319094",
-     "site": 305752.87,
-     "siconfi": 305752.87,
+     "site": 410406.0,
+     "siconfi": 410406.0,
      "diferenca": 0.0
     },
     {
@@ -2418,15 +2418,15 @@
     },
     {
      "natureza": "339014",
-     "site": 954150.0,
-     "siconfi": 911200.0,
+     "site": 1051000.0,
+     "siconfi": 1008050.0,
      "diferenca": 42950.0
     },
     {
      "natureza": "339030",
-     "site": 374475.02,
-     "siconfi": 359163.38,
-     "diferenca": 15311.64
+     "site": 384035.74,
+     "siconfi": 362859.1,
+     "diferenca": 21176.64
     },
     {
      "natureza": "339031",
@@ -2454,32 +2454,32 @@
     },
     {
      "natureza": "339039",
-     "site": 4946821.0,
-     "siconfi": 4909485.6,
-     "diferenca": 37335.4
+     "site": 5199925.49,
+     "siconfi": 5162389.59,
+     "diferenca": 37535.9
     },
     {
      "natureza": "339040",
-     "site": 937600.6,
-     "siconfi": 837261.52,
+     "site": 950400.6,
+     "siconfi": 850061.52,
      "diferenca": 100339.08
     },
     {
      "natureza": "339046",
-     "site": 3358016.87,
-     "siconfi": 3358016.87,
+     "site": 3734932.57,
+     "siconfi": 3734932.57,
      "diferenca": 0.0
     },
     {
      "natureza": "339093",
-     "site": 1698721.95,
-     "siconfi": 1697671.95,
+     "site": 1901089.25,
+     "siconfi": 1900039.25,
      "diferenca": 1050.0
     },
     {
      "natureza": "339197",
-     "site": 450000.0,
-     "siconfi": 450000.0,
+     "site": 473514.51,
+     "siconfi": 473514.51,
      "diferenca": 0.0
     },
     {
@@ -2495,15 +2495,15 @@
      "diferenca": 2400.0
     }
    ],
-   "naturezasConferidas": 10,
-   "naturezasDivergentes": 11,
-   "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5003702&an_referencia=2026&me_referencia=10&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
+   "naturezasConferidas": 9,
+   "naturezasDivergentes": 12,
+   "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5003702&an_referencia=2026&me_referencia=11&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
   },
   "camara:eldorado": {
    "cidade": "Eldorado",
    "tipo": "camara",
    "ibge": "5003751",
-   "coletaDoSite": "2026-12-30T00:43:22",
+   "coletaDoSite": "2026-12-31T00:37:38",
    "resultado": "confere",
    "mesReferencia": "10/2026",
    "totalSite": 3225343.23,
@@ -2573,7 +2573,7 @@
    "cidade": "Fátima do Sul",
    "tipo": "camara",
    "ibge": "5003801",
-   "coletaDoSite": "2026-12-30T00:55:25",
+   "coletaDoSite": "2026-12-31T00:56:00",
    "resultado": "diverge",
    "mesReferencia": "10/2026",
    "totalSite": 5147247.53,
@@ -2731,7 +2731,7 @@
    "cidade": "Glória de Dourados",
    "tipo": "camara",
    "ibge": "5004007",
-   "coletaDoSite": "2026-12-30T00:43:22",
+   "coletaDoSite": "2026-12-31T00:37:38",
    "resultado": "confere",
    "mesReferencia": "11/2026",
    "totalSite": 3546822.66,
@@ -2901,7 +2901,7 @@
    "cidade": "Iguatemi",
    "tipo": "camara",
    "ibge": "5004304",
-   "coletaDoSite": "2026-12-30T00:43:22",
+   "coletaDoSite": "2026-12-31T00:37:38",
    "resultado": "confere",
    "mesReferencia": "10/2026",
    "totalSite": 5240065.49,
@@ -2989,7 +2989,7 @@
    "cidade": "Inocência",
    "tipo": "camara",
    "ibge": "5004403",
-   "coletaDoSite": "2026-12-30T01:00:27",
+   "coletaDoSite": "2026-12-31T01:00:02",
    "resultado": "nao_verificado",
    "motivo": "a coleta desta câmara ainda não tem a natureza de despesa de cada empenho"
   },
@@ -2997,7 +2997,7 @@
    "cidade": "Itaporã",
    "tipo": "camara",
    "ibge": "5004502",
-   "coletaDoSite": "2026-12-30T00:43:22",
+   "coletaDoSite": "2026-12-31T00:37:38",
    "resultado": "confere",
    "mesReferencia": "11/2026",
    "totalSite": 7722679.2,
@@ -3085,7 +3085,7 @@
    "cidade": "Itaquiraí",
    "tipo": "camara",
    "ibge": "5004601",
-   "coletaDoSite": "2026-12-30T00:56:30",
+   "coletaDoSite": "2026-12-31T00:57:03",
    "resultado": "diverge",
    "mesReferencia": "10/2026",
    "totalSite": 6776775.88,
@@ -3161,7 +3161,7 @@
    "cidade": "Ivinhema",
    "tipo": "camara",
    "ibge": "5004700",
-   "coletaDoSite": "2026-12-30T00:43:22",
+   "coletaDoSite": "2026-12-31T00:37:38",
    "resultado": "confere",
    "mesReferencia": "11/2026",
    "totalSite": 9099336.89,
@@ -3243,7 +3243,7 @@
    "cidade": "Japorã",
    "tipo": "camara",
    "ibge": "5004809",
-   "coletaDoSite": "2026-12-30T00:43:22",
+   "coletaDoSite": "2026-12-31T00:37:38",
    "resultado": "confere",
    "mesReferencia": "11/2026",
    "totalSite": 2457007.17,
@@ -3301,7 +3301,7 @@
    "cidade": "Jaraguari",
    "tipo": "camara",
    "ibge": "5004908",
-   "coletaDoSite": "2026-12-30T00:43:22",
+   "coletaDoSite": "2026-12-31T00:37:38",
    "resultado": "confere",
    "mesReferencia": "10/2026",
    "totalSite": 4064150.38,
@@ -3383,7 +3383,7 @@
    "cidade": "Jardim",
    "tipo": "camara",
    "ibge": "5005004",
-   "coletaDoSite": "2026-12-30T00:43:22",
+   "coletaDoSite": "2026-12-31T00:37:38",
    "resultado": "confere",
    "mesReferencia": "11/2026",
    "totalSite": 7137949.92,
@@ -3459,7 +3459,7 @@
    "cidade": "Jateí",
    "tipo": "camara",
    "ibge": "5005103",
-   "coletaDoSite": "2026-12-30T01:03:13",
+   "coletaDoSite": "2026-12-31T01:02:36",
    "resultado": "diverge",
    "mesReferencia": "10/2026",
    "totalSite": 4537527.82,
@@ -3541,7 +3541,7 @@
    "cidade": "Juti",
    "tipo": "camara",
    "ibge": "5005152",
-   "coletaDoSite": "2026-12-30T00:43:22",
+   "coletaDoSite": "2026-12-31T00:37:38",
    "resultado": "confere",
    "mesReferencia": "10/2026",
    "totalSite": 3054413.77,
@@ -3611,7 +3611,7 @@
    "cidade": "Ladário",
    "tipo": "camara",
    "ibge": "5005202",
-   "coletaDoSite": "2026-12-30T00:59:21",
+   "coletaDoSite": "2026-12-31T00:59:02",
    "resultado": "diverge",
    "mesReferencia": "10/2026",
    "totalSite": 4583256.09,
@@ -3699,23 +3699,23 @@
    "cidade": "Laguna Carapã",
    "tipo": "camara",
    "ibge": "5005251",
-   "coletaDoSite": "2026-12-30T00:55:32",
+   "coletaDoSite": "2026-12-31T00:56:07",
    "resultado": "diverge",
-   "mesReferencia": "10/2026",
-   "totalSite": 4454367.48,
-   "totalSiconfi": 4233501.72,
-   "diferencaTotal": 220865.76,
+   "mesReferencia": "11/2026",
+   "totalSite": 4703515.67,
+   "totalSiconfi": 4436879.91,
+   "diferencaTotal": 266635.76,
    "naturezas": [
     {
      "natureza": "319004",
-     "site": 31500.0,
-     "siconfi": 31500.0,
+     "site": 34500.0,
+     "siconfi": 34500.0,
      "diferenca": 0.0
     },
     {
      "natureza": "319011",
-     "site": 1519047.85,
-     "siconfi": 1519047.85,
+     "site": 1668006.02,
+     "siconfi": 1668006.02,
      "diferenca": 0.0
     },
     {
@@ -3738,21 +3738,21 @@
     },
     {
      "natureza": "339014",
-     "site": 273060.0,
-     "siconfi": 270702.5,
-     "diferenca": 2357.5
+     "site": 312932.5,
+     "siconfi": 309345.0,
+     "diferenca": 3587.5
     },
     {
      "natureza": "339030",
-     "site": 64090.11,
-     "siconfi": 64090.11,
+     "site": 73312.63,
+     "siconfi": 73312.63,
      "diferenca": 0.0
     },
     {
      "natureza": "339035",
      "site": 897843.14,
-     "siconfi": 745779.68,
-     "diferenca": 152063.46
+     "siconfi": 711779.68,
+     "diferenca": 186063.46
     },
     {
      "natureza": "339036",
@@ -3762,9 +3762,9 @@
     },
     {
      "natureza": "339039",
-     "site": 682246.23,
-     "siconfi": 661875.23,
-     "diferenca": 20371.0
+     "site": 722841.23,
+     "siconfi": 691930.23,
+     "diferenca": 30911.0
     },
     {
      "natureza": "339040",
@@ -3774,8 +3774,8 @@
     },
     {
      "natureza": "339046",
-     "site": 63300.0,
-     "siconfi": 54000.0,
+     "site": 70800.0,
+     "siconfi": 61500.0,
      "diferenca": 9300.0
     },
     {
@@ -3787,13 +3787,13 @@
    ],
    "naturezasConferidas": 5,
    "naturezasDivergentes": 8,
-   "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5005251&an_referencia=2026&me_referencia=10&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
+   "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5005251&an_referencia=2026&me_referencia=11&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
   },
   "camara:maracaju": {
    "cidade": "Maracaju",
    "tipo": "camara",
    "ibge": "5005400",
-   "coletaDoSite": "2026-12-30T00:56:03",
+   "coletaDoSite": "2026-12-31T00:56:36",
    "resultado": "diverge",
    "mesReferencia": "10/2026",
    "totalSite": 21807864.53,
@@ -3893,7 +3893,7 @@
    "cidade": "Miranda",
    "tipo": "camara",
    "ibge": "5005608",
-   "coletaDoSite": "2026-12-30T00:57:21",
+   "coletaDoSite": "2026-12-31T00:57:53",
    "resultado": "nao_verificado",
    "motivo": "a coleta desta câmara ainda não tem a natureza de despesa de cada empenho"
   },
@@ -3901,7 +3901,7 @@
    "cidade": "Mundo Novo",
    "tipo": "camara",
    "ibge": "5005681",
-   "coletaDoSite": "2026-12-30T00:55:39",
+   "coletaDoSite": "2026-12-31T00:56:13",
    "resultado": "nao_verificado",
    "mesReferencia": "10/2026",
    "motivo": "a MSC entregue ao Tesouro não traz empenho deste poder (a entidade não declarou separadamente)"
@@ -3910,7 +3910,7 @@
    "cidade": "Naviraí",
    "tipo": "camara",
    "ibge": "5005707",
-   "coletaDoSite": "2026-12-30T01:02:59",
+   "coletaDoSite": "2026-12-31T01:02:24",
    "resultado": "diverge",
    "mesReferencia": "10/2026",
    "totalSite": 15313856.18,
@@ -4080,36 +4080,36 @@
    "cidade": "Nova Alvorada do Sul",
    "tipo": "camara",
    "ibge": "5006002",
-   "coletaDoSite": "2026-12-30T00:43:22",
+   "coletaDoSite": "2026-12-31T00:37:38",
    "resultado": "diverge",
-   "mesReferencia": "10/2026",
-   "totalSite": 7572283.49,
-   "totalSiconfi": 36399476.73,
-   "diferencaTotal": -28827193.24,
+   "mesReferencia": "11/2026",
+   "totalSite": 8123063.54,
+   "totalSiconfi": 38153735.49,
+   "diferencaTotal": -30030671.95,
    "naturezas": [
     {
      "natureza": "319011",
-     "site": 3469575.41,
-     "siconfi": 31733769.81,
-     "diferenca": -28264194.4
+     "site": 3915269.84,
+     "siconfi": 33069769.81,
+     "diferenca": -29154499.97
     },
     {
      "natureza": "319013",
-     "site": 333577.51,
-     "siconfi": 1391861.78,
-     "diferenca": -1058284.27
+     "site": 370008.09,
+     "siconfi": 1504007.53,
+     "diferenca": -1133999.44
     },
     {
      "natureza": "319094",
      "site": 0,
-     "siconfi": 518732.36,
-     "diferenca": -518732.36
+     "siconfi": 547772.87,
+     "diferenca": -547772.87
     },
     {
      "natureza": "319113",
-     "site": 157031.23,
-     "siconfi": 2755112.78,
-     "diferenca": -2598081.55
+     "site": 175256.81,
+     "siconfi": 3032185.28,
+     "diferenca": -2856928.47
     },
     {
      "natureza": "335041",
@@ -4119,9 +4119,9 @@
     },
     {
      "natureza": "339014",
-     "site": 425925.0,
+     "site": 458925.0,
      "siconfi": 0,
-     "diferenca": 425925.0
+     "diferenca": 458925.0
     },
     {
      "natureza": "339030",
@@ -4131,15 +4131,15 @@
     },
     {
      "natureza": "339035",
-     "site": 1043343.98,
+     "site": 1022343.98,
      "siconfi": 0,
-     "diferenca": 1043343.98
+     "diferenca": 1022343.98
     },
     {
      "natureza": "339039",
-     "site": 1506027.13,
+     "site": 1513291.02,
      "siconfi": 0,
-     "diferenca": 1506027.13
+     "diferenca": 1513291.02
     },
     {
      "natureza": "339040",
@@ -4149,9 +4149,9 @@
     },
     {
      "natureza": "339046",
-     "site": 153468.4,
+     "site": 169278.4,
      "siconfi": 0,
-     "diferenca": 153468.4
+     "diferenca": 169278.4
     },
     {
      "natureza": "339092",
@@ -4161,9 +4161,9 @@
     },
     {
      "natureza": "339093",
-     "site": 143540.12,
+     "site": 158895.69,
      "siconfi": 0,
-     "diferenca": 143540.12
+     "diferenca": 158895.69
     },
     {
      "natureza": "449052",
@@ -4174,13 +4174,13 @@
    ],
    "naturezasConferidas": 0,
    "naturezasDivergentes": 14,
-   "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5006002&an_referencia=2026&me_referencia=10&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
+   "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5006002&an_referencia=2026&me_referencia=11&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
   },
   "camara:nova-andradina": {
    "cidade": "Nova Andradina",
    "tipo": "camara",
    "ibge": "5006200",
-   "coletaDoSite": "2026-12-30T00:55:05",
+   "coletaDoSite": "2026-12-31T00:55:40",
    "resultado": "diverge",
    "mesReferencia": "11/2026",
    "totalSite": 9767442.37,
@@ -4250,7 +4250,7 @@
    "cidade": "Novo Horizonte do Sul",
    "tipo": "camara",
    "ibge": "5006259",
-   "coletaDoSite": "2026-12-30T00:56:17",
+   "coletaDoSite": "2026-12-31T00:56:50",
    "resultado": "diverge",
    "mesReferencia": "11/2026",
    "totalSite": 2820792.26,
@@ -4314,7 +4314,7 @@
    "cidade": "Paraíso das Águas",
    "tipo": "camara",
    "ibge": "5006275",
-   "coletaDoSite": "2026-12-30T00:43:22",
+   "coletaDoSite": "2026-12-31T00:37:38",
    "resultado": "confere",
    "mesReferencia": "11/2026",
    "totalSite": 4193069.73,
@@ -4390,7 +4390,7 @@
    "cidade": "Paranaíba",
    "tipo": "camara",
    "ibge": "5006309",
-   "coletaDoSite": "2026-12-30T00:43:22",
+   "coletaDoSite": "2026-12-31T00:37:38",
    "resultado": "confere",
    "mesReferencia": "10/2026",
    "totalSite": 11842585.15,
@@ -4490,17 +4490,17 @@
    "cidade": "Paranhos",
    "tipo": "camara",
    "ibge": "5006358",
-   "coletaDoSite": "2026-12-30T00:43:22",
+   "coletaDoSite": "2026-12-31T00:37:38",
    "resultado": "confere",
-   "mesReferencia": "10/2026",
-   "totalSite": 3312880.86,
-   "totalSiconfi": 3312880.86,
+   "mesReferencia": "11/2026",
+   "totalSite": 3441293.07,
+   "totalSiconfi": 3441293.07,
    "diferencaTotal": 0.0,
    "naturezas": [
     {
      "natureza": "319011",
-     "site": 1780000.0,
-     "siconfi": 1780000.0,
+     "site": 1779748.34,
+     "siconfi": 1779748.34,
      "diferenca": 0.0
     },
     {
@@ -4523,14 +4523,14 @@
     },
     {
      "natureza": "339014",
-     "site": 235538.5,
-     "siconfi": 235538.5,
+     "site": 269810.67,
+     "siconfi": 269810.67,
      "diferenca": 0.0
     },
     {
      "natureza": "339030",
-     "site": 75677.47,
-     "siconfi": 75677.47,
+     "site": 76499.17,
+     "siconfi": 76499.17,
      "diferenca": 0.0
     },
     {
@@ -4540,9 +4540,15 @@
      "diferenca": 0.0
     },
     {
+     "natureza": "339036",
+     "site": 4250.0,
+     "siconfi": 4250.0,
+     "diferenca": 0.0
+    },
+    {
      "natureza": "339039",
-     "site": 263633.47,
-     "siconfi": 263633.47,
+     "site": 273953.47,
+     "siconfi": 273953.47,
      "diferenca": 0.0
     },
     {
@@ -4552,21 +4558,27 @@
      "diferenca": 0.0
     },
     {
+     "natureza": "449051",
+     "site": 79000.0,
+     "siconfi": 79000.0,
+     "diferenca": 0.0
+    },
+    {
      "natureza": "449052",
      "site": 226470.0,
      "siconfi": 226470.0,
      "diferenca": 0.0
     }
    ],
-   "naturezasConferidas": 10,
+   "naturezasConferidas": 12,
    "naturezasDivergentes": 0,
-   "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5006358&an_referencia=2026&me_referencia=10&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
+   "fonteUrl": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=5006358&an_referencia=2026&me_referencia=11&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
   },
   "camara:pedro-gomes": {
    "cidade": "Pedro Gomes",
    "tipo": "camara",
    "ibge": "5006408",
-   "coletaDoSite": "2026-12-30T00:43:22",
+   "coletaDoSite": "2026-12-31T00:37:38",
    "resultado": "confere",
    "mesReferencia": "10/2026",
    "totalSite": 3351610.44,
@@ -4636,7 +4648,7 @@
    "cidade": "Ponta Porã",
    "tipo": "camara",
    "ibge": "5006606",
-   "coletaDoSite": "2026-12-30T00:43:22",
+   "coletaDoSite": "2026-12-31T00:37:38",
    "resultado": "confere",
    "mesReferencia": "11/2026",
    "totalSite": 20764546.96,
@@ -4742,7 +4754,7 @@
    "cidade": "Porto Murtinho",
    "tipo": "camara",
    "ibge": "5006903",
-   "coletaDoSite": "2026-12-30T00:56:23",
+   "coletaDoSite": "2026-12-31T00:56:56",
    "resultado": "diverge",
    "mesReferencia": "10/2026",
    "totalSite": 9190970.52,
@@ -4818,7 +4830,7 @@
    "cidade": "Ribas do Rio Pardo",
    "tipo": "camara",
    "ibge": "5007109",
-   "coletaDoSite": "2026-12-30T00:43:22",
+   "coletaDoSite": "2026-12-31T00:37:38",
    "resultado": "confere",
    "mesReferencia": "11/2026",
    "totalSite": 12067697.11,
@@ -4924,7 +4936,7 @@
    "cidade": "Rio Brilhante",
    "tipo": "camara",
    "ibge": "5007208",
-   "coletaDoSite": "2026-12-30T00:54:56",
+   "coletaDoSite": "2026-12-31T00:55:32",
    "resultado": "diverge",
    "mesReferencia": "10/2026",
    "totalSite": 11019024.74,
@@ -5000,7 +5012,7 @@
    "cidade": "Rio Negro",
    "tipo": "camara",
    "ibge": "5007307",
-   "coletaDoSite": "2026-12-30T00:59:39",
+   "coletaDoSite": "2026-12-31T00:59:20",
    "resultado": "diverge",
    "mesReferencia": "11/2026",
    "totalSite": 2869663.78,
@@ -5072,7 +5084,7 @@
    "cidade": "Rochedo",
    "tipo": "camara",
    "ibge": "5007505",
-   "coletaDoSite": "2026-12-30T00:59:51",
+   "coletaDoSite": "2026-12-31T00:59:31",
    "resultado": "diverge",
    "mesReferencia": "11/2026",
    "totalSite": 3042180.71,
@@ -5148,7 +5160,7 @@
    "cidade": "Santa Rita do Pardo",
    "tipo": "camara",
    "ibge": "5007554",
-   "coletaDoSite": "2026-12-30T00:43:22",
+   "coletaDoSite": "2026-12-31T00:37:38",
    "resultado": "confere",
    "mesReferencia": "11/2026",
    "totalSite": 4884316.9,
@@ -5206,7 +5218,7 @@
    "cidade": "São Gabriel do Oeste",
    "tipo": "camara",
    "ibge": "5007695",
-   "coletaDoSite": "2026-12-30T00:43:22",
+   "coletaDoSite": "2026-12-31T00:37:38",
    "resultado": "confere",
    "mesReferencia": "11/2026",
    "totalSite": 9879742.13,
@@ -5324,7 +5336,7 @@
    "cidade": "Selvíria",
    "tipo": "camara",
    "ibge": "5007802",
-   "coletaDoSite": "2026-12-30T00:43:22",
+   "coletaDoSite": "2026-12-31T00:37:38",
    "resultado": "confere",
    "mesReferencia": "11/2026",
    "totalSite": 6804319.35,
@@ -5400,7 +5412,7 @@
    "cidade": "Sete Quedas",
    "tipo": "camara",
    "ibge": "5007703",
-   "coletaDoSite": "2026-12-30T00:43:22",
+   "coletaDoSite": "2026-12-31T00:37:38",
    "resultado": "confere",
    "mesReferencia": "11/2026",
    "totalSite": 2779347.22,
@@ -5488,7 +5500,7 @@
    "cidade": "Sidrolândia",
    "tipo": "camara",
    "ibge": "5007901",
-   "coletaDoSite": "2026-12-30T00:43:22",
+   "coletaDoSite": "2026-12-31T00:37:38",
    "resultado": "confere",
    "mesReferencia": "10/2026",
    "totalSite": 16182134.4,
@@ -5582,7 +5594,7 @@
    "cidade": "Sonora",
    "tipo": "camara",
    "ibge": "5007935",
-   "coletaDoSite": "2026-12-30T00:43:22",
+   "coletaDoSite": "2026-12-31T00:37:38",
    "resultado": "diverge",
    "mesReferencia": "08/2026",
    "totalSite": 7465416.41,
@@ -5688,12 +5700,12 @@
    "cidade": "Tacuru",
    "tipo": "camara",
    "ibge": "5007950",
-   "coletaDoSite": "2026-12-30T01:00:36",
+   "coletaDoSite": "2026-12-31T01:00:09",
    "resultado": "diverge",
    "mesReferencia": "10/2026",
-   "totalSite": 2879251.25,
+   "totalSite": 2876346.87,
    "totalSiconfi": 2933703.89,
-   "diferencaTotal": -54452.64,
+   "diferencaTotal": -57357.02,
    "naturezas": [
     {
      "natureza": "319011",
@@ -5727,9 +5739,9 @@
     },
     {
      "natureza": "339039",
-     "site": 131843.09,
+     "site": 128938.71,
      "siconfi": 142519.77,
-     "diferenca": -10676.68
+     "diferenca": -13581.06
     },
     {
      "natureza": "339040",
@@ -5758,7 +5770,7 @@
    "cidade": "Taquarussu",
    "tipo": "camara",
    "ibge": "5007976",
-   "coletaDoSite": "2026-12-30T00:55:46",
+   "coletaDoSite": "2026-12-31T00:56:20",
    "resultado": "confere",
    "mesReferencia": "08/2026",
    "totalSite": 1929099.84,
@@ -5834,7 +5846,7 @@
    "cidade": "Terenos",
    "tipo": "camara",
    "ibge": "5008008",
-   "coletaDoSite": "2026-12-30T00:56:37",
+   "coletaDoSite": "2026-12-31T00:57:11",
    "resultado": "diverge",
    "mesReferencia": "11/2026",
    "totalSite": 6754339.8,
@@ -5916,7 +5928,7 @@
    "cidade": "Três Lagoas",
    "tipo": "camara",
    "ibge": "5008305",
-   "coletaDoSite": "2026-12-30T00:43:22",
+   "coletaDoSite": "2026-12-31T00:37:38",
    "resultado": "confere",
    "mesReferencia": "11/2026",
    "totalSite": 37561505.62,
@@ -6058,7 +6070,7 @@
    "cidade": "Vicentina",
    "tipo": "camara",
    "ibge": "5008404",
-   "coletaDoSite": "2026-12-30T01:03:16",
+   "coletaDoSite": "2026-12-31T01:02:40",
    "resultado": "confere",
    "mesReferencia": "10/2026",
    "totalSite": 2594542.35,

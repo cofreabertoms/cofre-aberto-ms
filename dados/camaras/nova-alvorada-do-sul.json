@@ -1,7 +1,7 @@
 {
   "cidade": "Nova Alvorada do Sul",
-  "ultimaAtualizacao": "2026-12-30T00:43:22",
-  "fonte": "Portal Transparência Fiorilli (138.255.112.243:8079) — Dados Abertos — 2026-12-30T00:43:22",
+  "ultimaAtualizacao": "2026-12-31T00:37:38",
+  "fonte": "Portal Transparência Fiorilli (138.255.112.243:8079) — Dados Abertos — 2026-12-31T00:37:38",
   "sistema": "Fiorilli SCPI 9.0",
   "portalOficial": "https://www.camaranovaalvoradadosul.ms.gov.br/",
   "temDadosFinanceiros": true,
@@ -1148,15 +1148,15 @@
     }
   ],
   "despesasInstitucionais": {
-    "totalGeral": 8957289.24,
-    "totalNotas": 1364,
+    "totalGeral": 8967802.24,
+    "totalNotas": 1366,
     "entidadeNosRegistros": [
       "CAMARA MUNICIPAL DE NOVA ALVORADA DO SUL"
     ],
     "porCategoria": {
       "Vencimentos e Vantagens Fixas — Pessoal Civil": 4471712.75,
-      "Outros Serviços de Terceiros — Pessoa Jurídica": 1533844.37,
-      "Serviços de Consultoria": 1083218.98,
+      "Outros Serviços de Terceiros — Pessoa Jurídica": 1533857.37,
+      "Serviços de Consultoria": 1093718.98,
       "Obrigações Patronais": 705002.97,
       "Diárias — Civil": 473925.0,
       "Serviços de Tecnologia da Informação": 237936.74,
@@ -2855,6 +2855,19 @@
         "empenho": "5",
         "elemento": "39",
         "natureza": "339039",
+        "pago": 10500.0,
+        "empenhado": 10500.0
+      },
+      {
+        "data": "2026-12-29",
+        "fornecedor": "LABOR SOLUÇÕES LTDA",
+        "cnpj": "48.908.980/0001-51",
+        "categoria": "Serviços de Consultoria",
+        "valor": 10500.0,
+        "descricao": "PEDIDO GERADO A PARTIR DO RESULTADO DA LICITAçãO: 000087/25 - ANO MOD.: 2025 - MODALIDADE: INEXIGIBILIDADE - Nº MOD.: 450 - MOD. FORMATADA: 000450 - CONTRATAçãO DE PESSOA JURíDICA DE DIREITO PRIVADO,",
+        "empenho": "1324",
+        "elemento": "35",
+        "natureza": "339035",
         "pago": 10500.0,
         "empenhado": 10500.0
       },
@@ -18212,6 +18225,19 @@
         "empenhado": 13.0
       },
       {
+        "data": "2026-12-29",
+        "fornecedor": "CAIXA ECONOMICA FEDERAL -FILIAL",
+        "cnpj": "00.360.305/4637-16",
+        "categoria": "Outros Serviços de Terceiros — Pessoa Jurídica",
+        "valor": 13.0,
+        "descricao": "DESPESA QUE SE EMPENHA REFERENTE AS TARIFAS BANCARIAS (29/12).",
+        "empenho": "1325",
+        "elemento": "39",
+        "natureza": "339039",
+        "pago": 13.0,
+        "empenhado": 13.0
+      },
+      {
         "data": "2026-01-22",
         "fornecedor": "CAIXA ECONOMICA FEDERAL -FILIAL",
         "cnpj": "00.360.305/4637-16",
@@ -18910,7 +18936,7 @@
   "notaFinanceiro": "O endpoint de folha de pagamento (subsídio) está indisponível nesta câmara no momento (erro do lado deles). Os valores mostrados são apenas diárias pagas.",
   "naoVerificado": {
     "notasFiscais": "não verificado: o portal mostra o valor pago a cada vereador, mas não publica as notas fiscais nem a prestação de contas de cada um; quem quiser as notas pode pedir à câmara pela Lei de Acesso à Informação (e-SIC)",
-    "subsidio": "não verificado: a folha de pagamento (subsídio) não respondeu no portal de transparência da câmara (tentativa em 2026-12-30)"
+    "subsidio": "não verificado: a folha de pagamento (subsídio) não respondeu no portal de transparência da câmara (tentativa em 2026-12-31)"
   },
   "entidadeConfirmada": "CAMARA MUNICIPAL DE NOVA ALVORADA DO SUL (nome da entidade nos registros, Empresa=9)"
 }
