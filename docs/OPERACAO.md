@@ -78,3 +78,8 @@ relatados para "Já relatado".
 - 31/12/2026 — Atos retroativos, 1ª execução (`pente-fino-atos-historico.yml`). Erro nosso: a entrega à fila usava "pull --rebase" num checkout esparso e o Git recusou; a leitura das duas fontes se perdeu (DOE/MS tinha lido 1.165 edições, com 32.654 atos de pessoal).
   - Correção: entrega depois de cada bloco de ~55 min, sem rebase (fetch + reset do índice + commit + push), testada num clone esparso.
   - DIOGRANDE: 0 de 480 edições antigas baixadas no Actions (a listagem responde, o download não). A execução seguinte grava um diagnóstico só com código HTTP e tipo da resposta. Captcha ou bloqueio = parar, sem contornar.
+- 31/12/2026 — Atos retroativos, 2ª execução:
+  - **DIOGRANDE:** o diagnóstico mostra HTTP 200 com uma página HTML "não encontrada" (1.087 bytes, sem captcha) em todas as variantes do endereço, até para a edição de 30/12/2026. O coletor diário público também não pega edição nova desde a de 29/12/2026. É a fonte fora do ar (download quebrado), não bloqueio nosso. Tentar de novo 1 vez por dia.
+  - **DOE/MS:** 0 de 449 downloads no Actions, embora a mesma fonte responda fora dele. Provável limitação aos runners depois das 1.165 leituras da 1ª execução. Pausa subiu para 10 s e a nova tentativa é 1 vez por dia (agendamento diário de `pente-fino-atos-historico.yml`). O log passa a contar os motivos das falhas.
+  - **Erro nosso:** com os dois jobs entregando ao mesmo tempo, a entrega do DIOGRANDE apagou os 11 meses do DOE/MS na fila. Os meses foram devolvidos, e agora cada job grava só a pasta da própria fonte.
+  - Rodada sem nenhum download não conta tentativa, para a edição não virar "não verificado" por falha da fonte.

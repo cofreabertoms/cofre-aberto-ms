@@ -11,6 +11,7 @@
 * Log só com contagens. Saída final: linha "RESTANTE <fonte> <n edições>" para o workflow decidir se redispara.
 """
 import argparse
+from collections import Counter
 import base64
 import hashlib
 import json
@@ -126,6 +127,7 @@ def coletar(fonte, de, ate, saida, minutos):
     pasta = saida / fonte.nome
     pasta.mkdir(parents=True, exist_ok=True)
     lidas = falhas = atos_n = 0
+    motivos = Counter()   # 31/12/2026: por que o download falhou (código HTTP / tipo de erro) — só contagens
     restante = 0
     acabou_tempo = False
     for a, m in meses(de, ate):
@@ -150,8 +152,11 @@ def coletar(fonte, de, ate, saida, minutos):
             try:
                 r = fonte.get(ed["url"], timeout=300)
                 ok = r.status_code == 200 and r.content.startswith(b"%PDF")
-            except Exception:  # noqa: BLE001
+                if not ok:
+                    motivos[f"HTTP {r.status_code} {'HTML' if b'<html' in r.content[:500].lower() else 'sem PDF'}"] += 1
+            except Exception as e:  # noqa: BLE001
                 ok = False
+                motivos[type(e).__name__] += 1
             if not ok:
                 falhas += 1
                 doc["edicoes"][ed["chave"]] = {**ed, "situacao": "download falhou"}
@@ -174,7 +179,9 @@ def coletar(fonte, de, ate, saida, minutos):
         tent = doc.setdefault("tentativas", {})
         for c in list(falta):
             if c in doc["edicoes"] and str(doc["edicoes"][c].get("situacao", "")).endswith("falhou"):
-                tent[c] = tent.get(c, 0) + 1
+                # 31/12/2026: só conta tentativa se a fonte entregou alguma edição nesta rodada — com a fonte fora do ar
+                # (nenhum download), a edição não pode virar "não verificado" por falha da fonte
+                tent[c] = tent.get(c, 0) + (1 if lidas else 0)
                 if tent[c] >= 3:
                     doc["edicoes"][c]["situacao"] += " 3 vezes — não verificado"
                     falta.remove(c)
@@ -192,6 +199,8 @@ def coletar(fonte, de, ate, saida, minutos):
         restante += len(falta)
         print(f"{fonte.rotulo} {a}-{m:02d}: {len(lista)} edições, {len(lista) - len(falta)} lidas, {len(falta)} pendentes")
     print(f"✅ {fonte.rotulo}: {lidas} edições lidas nesta rodada, {atos_n} atos de pessoal, {falhas} falhas (tentadas de novo depois)")
+    if motivos:
+        print(f"motivos das falhas de download ({fonte.rotulo}): " + ", ".join(f"{k}: {v}" for k, v in motivos.most_common(6)))
     print(f"RESTANTE {fonte.nome} {restante}")
     return restante, lidas
 

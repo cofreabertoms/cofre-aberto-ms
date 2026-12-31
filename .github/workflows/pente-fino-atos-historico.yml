@@ -7,6 +7,10 @@ name: Pente-fino — atos de pessoal retroativos (DIOGRANDE e DOE/MS desde 2023,
 # Retomável: cada execução lê até o limite de tempo e se redispara enquanto houver edição pendente e tiver havido
 # progresso. Quando as duas fontes terminam, dispara o cruzamento de nomeações (pente-fino-nepotismo.yml).
 on:
+  # 31/12/2026: fonte fora do ar ou bloqueada = tentar de novo 1 vez por dia (regra operacional do dono); com tudo
+  # completo, a execução termina sem baixar nada e sem disparar o cruzamento de novo (só dispara se leu edição)
+  schedule:
+    - cron: '23 10 * * *'
   workflow_dispatch:
     inputs:
       fonte:
@@ -72,7 +76,7 @@ jobs:
             fi
             for i in 1 2 3 4 5; do
               g -C fila_repo fetch -q origin main && git -C fila_repo reset -q --mixed origin/main \
-                && git -C fila_repo add -A fontes/atos \
+                && git -C fila_repo add -A "fontes/atos/${{ matrix.fonte }}" \
                 && { git -C fila_repo -c user.name="Cofre Aberto (Claude)" -c user.email="noreply@anthropic.com" commit -q \
                        -m "Pente-fino: atos retroativos ${{ matrix.fonte }} (execução ${{ github.run_id }}, bloco $1)" || true; } \
                 && g -C fila_repo push -q origin HEAD:main && { echo "✅ fila entregue (bloco $1)"; return 0; }
@@ -82,13 +86,13 @@ jobs:
           }
           D="$(TZ=America/Campo_Grande date +%Y-%m-%d)"
           if [ "${{ matrix.fonte }}" = "diogrande" ]; then
-            python3 -u scripts/pf_atos_historico.py --fonte diogrande --de 2023-01-01 --ate "$D" --saida fila_repo/fontes/atos --diagnostico --pausa 7 || true
+            python3 -u scripts/pf_atos_historico.py --fonte diogrande --de 2023-01-01 --ate "$D" --saida fila_repo/fontes/atos --diagnostico --pausa 10 || true
           fi
           M="${{ github.event.inputs.minutos }}"; M="${M:-300}"; TOTAL=0; RESTANTE=1
           for B in 1 2 3 4 5 6; do
             [ "$(( (M - B * 55 + 55) ))" -gt 0 ] || break
             python3 -u scripts/pf_atos_historico.py --fonte ${{ matrix.fonte }} --de 2023-01-01 --ate "$D" \
-              --saida fila_repo/fontes/atos --minutos 55 --pausa 7 | tee saida.log
+              --saida fila_repo/fontes/atos --minutos 55 --pausa 10 | tee saida.log
             RESTANTE=$(grep '^RESTANTE' saida.log | tail -1 | awk '{print $3}')
             L=$(grep '^✅' saida.log | tail -1 | sed -E 's/.*: ([0-9]+) edições lidas.*/\1/'); L=${L:-0}
             TOTAL=$((TOTAL + L))
@@ -116,7 +120,7 @@ jobs:
           fi
           echo "✅ ${{ matrix.fonte }} completo desde 01/01/2023"
       - name: Cruzamento de nomeações quando as duas fontes estão completas
-        if: steps.pula.outputs.roda == '1' && env.RESTANTE == '0'
+        if: steps.pula.outputs.roda == '1' && env.RESTANTE == '0' && env.LIDAS != '0'
         env:
           GH_TOKEN: ${{ github.token }}
           FILA_TOKEN: ${{ secrets.FILA_TOKEN }}
