@@ -65,7 +65,18 @@ def main():
         f"<td><small>{e(x['sha256'][:16])}…</small></td>"
         f"<td><a href='{e(x['url'])}' target='_blank' rel='noopener'>PDF oficial</a></td></tr>"
         for x in edicoes)
-    corpo = f"""
+    aviso_fonte = ""
+    try:   # 31/12/2026 (dono): fonte fora do ar registrada em docs/OPERACAO.md (regra dos 7 dias) → 1 linha neutra no topo
+        import quedas_operacao as qo
+        from datas_cg import hoje
+        q = qo.monitor_em_aviso(hoje()).get("diogrande")
+        if q:
+            aviso_fonte = (f"<p class='aviso'>Fonte fora do ar desde {q[0].strftime('%d/%m/%Y')}: o site do DIOGRANDE não está "
+                           f"entregando o PDF das edições. Os dados abaixo vão até a edição de {bd.data_br(ultima.get('data'))}; "
+                           "a coleta tenta de novo todo dia.</p>")
+    except Exception:  # noqa: BLE001
+        aviso_fonte = ""
+    corpo = f"""{aviso_fonte}
 <p class="resposta">Atos de fiscalização do <strong>Diário Oficial de Campo Grande
 (DIOGRANDE)</strong> — contrato, aditivo, dispensa/inexigibilidade, convênio, decreto de
 crédito e nomeação/exoneração com nome e cargo. Edição mais recente coletada:
