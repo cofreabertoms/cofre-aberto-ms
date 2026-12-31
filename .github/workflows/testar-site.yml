@@ -191,6 +191,8 @@ jobs:
         run: python3 tests/test_emendas_paginas.py
       - name: Emendas — favorecido pessoa física sem nome e sem dígito do CPF (erro nosso corrigido em 31/12/2026)
         run: python3 tests/test_emendas_sem_pessoa_fisica.py
+      - name: Licitações do Governo — vencedor pessoa física sem nome e sem documento (decisão do dono de 31/12/2026)
+        run: pip install -q requests && python3 tests/test_licitacoes_sem_pessoa_fisica.py
       - name: Paginação lida até o fim nas outras rotinas (Obras do Estado, primeiro escalão CG; erro nosso das Emendas, 31/12/2026; simulado)
         run: pip install -q requests && python3 tests/test_paginacao_completa.py
       - name: Nomeações cruzadas, atos de pessoal retroativos do DIOGRANDE e do DOE/MS (fonte simulada; aprovado pelo dono em 30/12/2026)

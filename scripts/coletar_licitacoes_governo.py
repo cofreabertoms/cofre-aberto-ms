@@ -20,7 +20,7 @@ Uso: python3 scripts/coletar_licitacoes_governo.py [limite_de_compras_novas]
 import sys as _sys_cg, pathlib as _pl_cg  # noqa: E401
 _sys_cg.path.insert(0, str(_pl_cg.Path(__file__).resolve().parent))
 from datas_cg import hoje as _hoje_cg, agora as _agora_cg, agora_local as _agora_local_cg  # noqa: E402,F401 — datas em Campo Grande
-import json, sys, time
+import json, re, sys, time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta
 from pathlib import Path
@@ -36,6 +36,49 @@ HOJE = _hoje_cg()
 ANO = HOJE.year
 MODALIDADES = {4: "Concorrência eletrônica", 5: "Concorrência presencial", 6: "Pregão eletrônico", 7: "Pregão presencial",
                8: "Dispensa", 9: "Inexigibilidade", 12: "Credenciamento"}
+
+
+# 31/12/2026 (dono): vencedor pessoa física sai como "Pessoa física (nome não publicado)", sem documento (o PNCP manda o
+# CPF todo mascarado e o nome); valor, objeto e data ficam. Empresa (CNPJ de 14 dígitos) continua com nome. Fornecedor
+# estrangeiro (código EX do PNCP) só fica com nome quando o nome é de empresa; passaporte ou outro documento = pessoa.
+PF_ROTULO = "Pessoa física (nome não publicado)"
+_EMPRESA = re.compile(r"\b(LTDA|S\.?A|INC|LLC|CORP|GMBH|LIMITED|CO)\b", re.I)
+
+
+def eh_pf(doc, nome):
+    doc = (doc or "").strip()
+    if re.fullmatch(r"\d{14}", doc):
+        return False
+    if doc.upper().startswith("EX") and _EMPRESA.search(nome or ""):
+        return False
+    return True
+
+
+def sem_pf(v, campo_nome="nome", campo_doc="cnpj"):
+    """Troca nome e documento de vencedor pessoa física pelo rótulo (no lugar, devolve o próprio dicionário)."""
+    if eh_pf(v.get(campo_doc), v.get(campo_nome)):
+        v[campo_nome], v[campo_doc] = PF_ROTULO, ""
+    return v
+
+
+def limpar_res(res):
+    """Resultado de uma compra sem pessoa física: vencedores PF somados numa linha só (por compra), itens acima do
+    estimado com o rótulo."""
+    if not res:
+        return res
+    junt = {}
+    for v in res.get("vencedores") or []:
+        sem_pf(v)
+        k = v["cnpj"] or PF_ROTULO
+        if k in junt:
+            junt[k]["valor"] = round(junt[k]["valor"] + (v.get("valor") or 0), 2)
+            junt[k]["itens"] = junt[k].get("itens", 0) + v.get("itens", 0)
+        else:
+            junt[k] = v
+    res["vencedores"] = sorted(junt.values(), key=lambda v: -(v.get("valor") or 0))
+    for a in res.get("acimaEstimado") or []:
+        sem_pf(a, "fornecedor", "cnpj")
+    return res
 
 
 def get(url, params=None, tent=4):
@@ -100,9 +143,9 @@ def resultados(c):
             if est and hom > est * 1.001 and (hom - est) * (r.get("quantidadeHomologada") or it.get("quantidade") or 0) >= 1000:
                 acima.append({"item": it["numeroItem"], "descricao": (it.get("descricao") or "")[:160], "fornecedor": v["nome"], "cnpj": doc,
                               "estimado": est, "homologado": hom, "quantidade": r.get("quantidadeHomologada") or it.get("quantidade")})
-    return {"itens": len(itens), "resultados": n_res,
+    return limpar_res({"itens": len(itens), "resultados": n_res,
             "vencedores": sorted(({**v, "valor": round(v["valor"], 2)} for v in venc.values()), key=lambda v: -v["valor"]),
-            "acimaEstimado": acima[:20], "lidoEm": HOJE.isoformat()}
+            "acimaEstimado": acima[:20], "lidoEm": HOJE.isoformat()})
 
 
 def main():
@@ -143,13 +186,15 @@ def main():
             if feitos % 100 == 0:
                 print(f"  {feitos}/{len(pend)}")
                 CACHE.write_text(json.dumps(cache, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    for c in compras.values():   # cache antigo (antes de 31/12/2026) também sai sem pessoa física
+        limpar_res(c.get("res"))
     CACHE.write_text(json.dumps(cache, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
     lst = [c for c in compras.values() if str(c.get("ano")) == str(ANO) or (c.get("data") or "").startswith(str(ANO))]
     forn = {}
     for c in lst:
         for v in (c.get("res") or {}).get("vencedores", []):
-            f = forn.setdefault(v["cnpj"], {"cnpj": v["cnpj"], "nome": v["nome"], "valor": 0.0, "compras": 0, "orgaos": set()})
+            f = forn.setdefault(v["cnpj"] or PF_ROTULO, {"cnpj": v["cnpj"], "nome": v["nome"], "valor": 0.0, "compras": 0, "orgaos": set()})
             f["valor"] += v["valor"]
             f["compras"] += 1
             f["orgaos"].add(c.get("orgao") or "")
