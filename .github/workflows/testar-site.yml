@@ -293,6 +293,9 @@ jobs:
       - name: Transição de mandatos — item 4, equivalência de órgãos do Governo (tabela vazia; casos fictícios só no teste; aprovado pelo dono em 31/12/2026)
         run: python3 tests/test_orgaos_equivalencias.py
 
+      - name: Transição de mandatos — item 5, virada simulada em 31/01 e 01/02/2027 (dados inventados só no teste; aprovado pelo dono em 31/12/2026)
+        run: pip install -q requests && python3 tests/test_virada_2027.py
+
       - name: Senado de MS — titular e suplente que trocam no ano continuam no site (caso simulado)
         run: pip install -q requests && python3 tests/test_senado_suplente.py
 
