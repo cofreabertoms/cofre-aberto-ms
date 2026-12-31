@@ -122,11 +122,11 @@ def sem_dado_pessoal(texto):
     return not (dc.CPF_FORMATADO.search(texto) or dc.CPF_MASCARADO.search(texto) or dc.MATRICULA.search(texto))
 
 
-def coletar(fonte, de, ate, saida, minutos):
+def coletar(fonte, de, ate, saida, minutos, max_edicoes=None):
     t0 = time.monotonic()
     pasta = saida / fonte.nome
     pasta.mkdir(parents=True, exist_ok=True)
-    lidas = falhas = atos_n = 0
+    lidas = falhas = atos_n = tentadas = 0
     motivos = Counter()   # 31/12/2026: por que o download falhou (código HTTP / tipo de erro) — só contagens
     restante = 0
     acabou_tempo = False
@@ -146,9 +146,13 @@ def coletar(fonte, de, ate, saida, minutos):
             continue
         pend = [ed for ed in lista if ed["chave"] not in doc["edicoes"]]
         for ed in pend:
-            if (time.monotonic() - t0) / 60 > minutos:
+            # 31/12/2026 (dono): no máximo `max_edicoes` downloads por dia por fonte; e, se as 10 primeiras tentativas do dia
+            # falharem todas, a fonte está fora do ar hoje — para sem insistir
+            if (time.monotonic() - t0) / 60 > minutos or (max_edicoes is not None and tentadas >= max_edicoes) \
+                    or (tentadas >= 10 and lidas == 0):
                 acabou_tempo = True
                 break
+            tentadas += 1
             try:
                 r = fonte.get(ed["url"], timeout=300)
                 ok = r.status_code == 200 and r.content.startswith(b"%PDF")
@@ -201,6 +205,11 @@ def coletar(fonte, de, ate, saida, minutos):
     print(f"✅ {fonte.rotulo}: {lidas} edições lidas nesta rodada, {atos_n} atos de pessoal, {falhas} falhas (tentadas de novo depois)")
     if motivos:
         print(f"motivos das falhas de download ({fonte.rotulo}): " + ", ".join(f"{k}: {v}" for k, v in motivos.most_common(6)))
+    bloqueio = sum(v for k, v in motivos.items() if k.startswith(("HTTP 403", "HTTP 429")))
+    if lidas == 0 and falhas >= 5 and bloqueio * 2 >= falhas:
+        print(f"BLOQUEIO {fonte.nome}: {bloqueio} de {falhas} downloads recusados com 403/429 — retroativa parada (não contornar)")
+    elif lidas == 0 and tentadas >= 10:
+        print(f"⚠️ {fonte.rotulo}: as 10 primeiras tentativas do dia falharam — fonte fora do ar hoje; nova tentativa amanhã")
     print(f"RESTANTE {fonte.nome} {restante}")
     return restante, lidas
 
@@ -246,13 +255,14 @@ def main(argv=None):
     ap.add_argument("--minutos", type=float, default=300)
     ap.add_argument("--pausa", type=float, default=7)
     ap.add_argument("--diagnostico", action="store_true")
+    ap.add_argument("--max-edicoes", type=int, default=None)
     a = ap.parse_args(argv)
     cls = Diogrande if a.fonte == "diogrande" else Doems
     if a.diagnostico:
         diagnostico(cls(requests.Session(), max(5.0, a.pausa)), date.fromisoformat(a.de), date.fromisoformat(a.ate))
         return 0
     restante, _ = coletar(cls(requests.Session(), max(5.0, a.pausa)), date.fromisoformat(a.de), date.fromisoformat(a.ate),
-                          Path(a.saida), a.minutos)
+                          Path(a.saida), a.minutos, a.max_edicoes)
     return 0
 
 

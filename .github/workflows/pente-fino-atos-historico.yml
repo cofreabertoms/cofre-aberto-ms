@@ -24,7 +24,7 @@ on:
 
 permissions:
   contents: read
-  actions: write
+  actions: write   # só para disparar o cruzamento quando as duas fontes terminarem
 
 jobs:
   atos:
@@ -61,7 +61,7 @@ jobs:
           git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $AUTH" clone -q --depth 1 --sparse https://github.com/cofreabertoms/pente-fino-fila.git fila_repo
           git -C fila_repo sparse-checkout set fontes/atos
           mkdir -p fila_repo/fontes/atos
-      - name: Ler as edições em blocos de ~55 min, entregando à fila depois de cada bloco (log só com contagens)
+      - name: Ler até 100 edições por dia e entregar à fila (log só com contagens)
         if: steps.pula.outputs.roda == '1'
         env:
           FILA_TOKEN: ${{ secrets.FILA_TOKEN }}
@@ -88,37 +88,25 @@ jobs:
           if [ "${{ matrix.fonte }}" = "diogrande" ]; then
             python3 -u scripts/pf_atos_historico.py --fonte diogrande --de 2023-01-01 --ate "$D" --saida fila_repo/fontes/atos --diagnostico --pausa 10 || true
           fi
-          M="${{ github.event.inputs.minutos }}"; M="${M:-300}"; TOTAL=0; RESTANTE=1
-          for B in 1 2 3 4 5 6; do
-            [ "$(( (M - B * 55 + 55) ))" -gt 0 ] || break
-            python3 -u scripts/pf_atos_historico.py --fonte ${{ matrix.fonte }} --de 2023-01-01 --ate "$D" \
-              --saida fila_repo/fontes/atos --minutos 55 --pausa 10 | tee saida.log
-            RESTANTE=$(grep '^RESTANTE' saida.log | tail -1 | awk '{print $3}')
-            L=$(grep '^✅' saida.log | tail -1 | sed -E 's/.*: ([0-9]+) edições lidas.*/\1/'); L=${L:-0}
-            TOTAL=$((TOTAL + L))
-            entregar "$B"
-            [ "$RESTANTE" = "0" ] && break
-            [ "$L" -gt 0 ] || break   # nenhuma edição lida neste bloco: para (ver diagnóstico)
-          done
+          # 31/12/2026 (dono): no máximo 100 edições por dia por fonte, 1 acesso a cada 10 s; sem redisparo no mesmo dia.
+          # Se a fonte recusar com 403/429, a retroativa daquela fonte PARA (marca PARADO.json na fila) e o dono é avisado.
+          PARADO="fila_repo/fontes/atos/${{ matrix.fonte }}/PARADO.json"
+          if [ -f "$PARADO" ]; then echo "⛔ retroativa de ${{ matrix.fonte }} parada (403/429) — aguarda o dono"; echo "RESTANTE=1" >> "$GITHUB_ENV"; echo "LIDAS=0" >> "$GITHUB_ENV"; exit 0; fi
+          M="${{ github.event.inputs.minutos }}"; M="${M:-300}"
+          python3 -u scripts/pf_atos_historico.py --fonte ${{ matrix.fonte }} --de 2023-01-01 --ate "$D" \
+            --saida fila_repo/fontes/atos --minutos "$M" --pausa 10 --max-edicoes 100 | tee saida.log
+          RESTANTE=$(grep '^RESTANTE' saida.log | tail -1 | awk '{print $3}')
+          TOTAL=$(grep '^✅' saida.log | tail -1 | sed -E 's/.*: ([0-9]+) edições lidas.*/\1/'); TOTAL=${TOTAL:-0}
+          if grep -q '^BLOQUEIO' saida.log; then
+            printf '{"parado": "%s", "motivo": "%s"}\n' "$D" "$(grep '^BLOQUEIO' saida.log | tail -1 | sed 's/"//g')" > "$PARADO"
+            echo "⛔ ${{ matrix.fonte }}: fonte recusou com 403/429 — retroativa parada, avisar o dono"
+          fi
+          entregar 1
           echo "RESTANTE=${RESTANTE:-1}" >> "$GITHUB_ENV"
           echo "LIDAS=$TOTAL" >> "$GITHUB_ENV"
-      - name: Redisparar se faltar edição (e houve progresso) ou disparar o cruzamento quando tudo acabou
+      - name: Resumo do dia (sem redisparo; a próxima tentativa é o agendamento de amanhã)
         if: steps.pula.outputs.roda == '1'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          echo "restante=${RESTANTE:-?} lidas=${LIDAS:-0}"
-          if [ "${RESTANTE:-1}" != "0" ]; then
-            if [ "${LIDAS:-0}" -gt 0 ]; then
-              gh api -X POST "repos/${{ github.repository }}/actions/workflows/pente-fino-atos-historico.yml/dispatches" \
-                -f ref=main -f "inputs[fonte]=${{ matrix.fonte }}" -f "inputs[minutos]=${{ github.event.inputs.minutos || '300' }}"
-              echo "🔁 redisparado para ${{ matrix.fonte }}"
-            else
-              echo "⚠️ nenhuma edição lida nesta execução — sem redisparo (ver docs/OPERACAO.md)"
-            fi
-            exit 0
-          fi
-          echo "✅ ${{ matrix.fonte }} completo desde 01/01/2023"
+        run: echo "restante=${RESTANTE:-?} lidas hoje=${LIDAS:-0} (limite 100 edições/dia; 1 acesso a cada 10 s)"
       - name: Cruzamento de nomeações quando as duas fontes estão completas
         if: steps.pula.outputs.roda == '1' && env.RESTANTE == '0' && env.LIDAS != '0'
         env:
