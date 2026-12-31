@@ -139,6 +139,11 @@ _inv = {str(x.get("runId")) for x in (json.load(open(ROOT / "dados/icp_anotacoes
 hist = [h for h in (json.loads(l) for l in open(ROOT / "dados/icp_verificacoes.jsonl", encoding="utf-8") if l.strip())
         if str(h.get("coletaRunId")) not in _inv]  # mesma regra do ICP: execuções inválidas ficam fora (25/11/2026)
 agora = datetime.fromisoformat(icp["geradoEm"])
+# 31/12/2026 (erro nosso no teste): o gerador do ICP (gerar_icp.py) reaplica às conferências de Emendas a regra de
+# "aguardando a fonte" de 28/12/2026 (cópia; o histórico gravado não muda). A reconstrução faz o mesmo, senão a
+# cobertura reconstruída fica menor que a publicada sem que haja erro na publicação.
+_hist_em = [h for h in hist if h.get("base") == "emendas"]
+hist = [vf.aplicar_aguardando_emendas(h, historico=_hist_em) if h.get("base") == "emendas" else h for h in hist]
 # 03/12/2026: prefeituras-ms entra no ICP a partir da 1ª coleta (antes disso, 23 bases)
 _fontes_mon = json.load(open(ROOT / "dados" / "monitoramento.json", encoding="utf-8")).get("fontes") or {}
 _n_bases = 23 + (1 if any((ROOT / "dados" / "prefeituras").glob("*.json")) else 0) \
