@@ -28,8 +28,8 @@ O projeto nasceu da constatação de que, embora esses dados sejam legalmente p�
 | Número | O que é |
 |---|---|
 | **29.987** | Notas fiscais e empenhos individuais catalogados (fornecedor, CNPJ e valor) |
-| **R$ 32,0 bi+** | Total de gastos públicos catalogados em 2026 (Governo do Estado, Prefeitura de CG, verba indenizatória, CEAP estadual e federal, CEAPS, emendas parlamentares pagas em MS) |
-| **R$ 25,2 bi** | Pagos pelo Governo do Estado de MS em 2026 |
+| **R$ 32,1 bi+** | Total de gastos públicos catalogados em 2026 (Governo do Estado, Prefeitura de CG, verba indenizatória, CEAP estadual e federal, CEAPS, emendas parlamentares pagas em MS) |
+| **R$ 25,3 bi** | Pagos pelo Governo do Estado de MS em 2026 |
 | **R$ 6,0 bi** | Pagos pela Prefeitura de Campo Grande em 2026, em 17.450 empenhos |
 | **R$ 5,8 mi** | Verba indenizatória paga aos 29 vereadores de Campo Grande em 2026 |
 | **R$ 16,0 mi** | CEAP paga aos 25 deputados estaduais de MS em 2026 |

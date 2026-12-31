@@ -1,10 +1,10 @@
 {
- "geradoEm": "2026-12-31T01:27:16",
+ "geradoEm": "2026-12-31T09:47:28",
  "fontes": {
   "camara": {
    "fonte": "Portal da Transparência da Câmara Municipal de Campo Grande (SCPI Fiorilli)",
    "url": "http://45.225.6.93:8079/transparencia/",
-   "coleta": "2026-12-31T00:48:25",
+   "coleta": "2026-12-31T02:15:12",
    "dadoMaisRecente": "verba indenizatória até set/2026",
    "nivel": "ok",
    "mensagem": null
@@ -12,7 +12,7 @@
   "deputados-estaduais": {
    "fonte": "Portal da Transparência da ALEMS — CEAP",
    "url": "https://transparencia2.al.ms.gov.br/ceap",
-   "coleta": "2026-12-31T00:37:43",
+   "coleta": "2026-12-31T09:25:27",
    "dadoMaisRecente": "nota fiscal de 17/12/2026",
    "nivel": "ok",
    "mensagem": null
@@ -28,7 +28,7 @@
   "senadores": {
    "fonte": "Senado Federal — dados abertos da CEAPS",
    "url": "https://adm.senado.gov.br/adm-dadosabertos/swagger-ui/index.html",
-   "coleta": "2026-12-30T00:43:21",
+   "coleta": "2026-12-31T09:25:27",
    "dadoMaisRecente": "nota fiscal de 14/12/2026",
    "nivel": "ok",
    "mensagem": null
@@ -36,7 +36,7 @@
   "prefeitura": {
    "fonte": "SIG-Transparência da Prefeitura de Campo Grande",
    "url": "https://sig-transparencia.campogrande.ms.gov.br/despesas/consulta",
-   "coleta": "2026-12-31T00:37:43",
+   "coleta": "2026-12-31T09:25:27",
    "dadoMaisRecente": "empenho de 30/12/2026",
    "nivel": "ok",
    "mensagem": null
@@ -52,8 +52,8 @@
   "governo-ms": {
    "fonte": "Portal da Transparência do Estado de Mato Grosso do Sul",
    "url": "https://www.transparencia.ms.gov.br/",
-   "coleta": "2026-12-30T00:43:18",
-   "dadoMaisRecente": "despesas até 30/12/2026, folha de 11/2026, 69.712 trechos de diárias",
+   "coleta": "2026-12-31T09:25:25",
+   "dadoMaisRecente": "despesas até 31/12/2026, folha de 11/2026, 69.719 trechos de diárias",
    "nivel": "ok",
    "mensagem": null
   },
@@ -76,7 +76,7 @@
   "auditoria": {
    "fonte": "Cruzamento das bases do site com a Receita Federal (BrasilAPI / Minha Receita), o TSE e a folha do Estado",
    "url": "https://brasilapi.com.br/docs#tag/CNPJ",
-   "coleta": "2026-12-31T01:27:13",
+   "coleta": "2026-12-31T09:47:23",
    "dadoMaisRecente": "8508 empresas checadas na Receita",
    "nivel": "ok",
    "mensagem": null
@@ -124,7 +124,7 @@
   "publicidade": {
    "fonte": "Portal da Transparência do Estado de MS e SIG-Transparência da Prefeitura de CG",
    "url": "https://www.transparencia.ms.gov.br/",
-   "coleta": "2026-12-31T01:27:09",
+   "coleta": "2026-12-31T09:47:17",
    "dadoMaisRecente": "pagamento da Prefeitura de 30/12/2026",
    "nivel": "ok",
    "mensagem": null
@@ -132,7 +132,7 @@
   "entidades": {
    "fonte": "Portal da Transparência do Estado de MS, SIG-Transparência da Prefeitura de CG, emendas (CGU) e cadastro de CNPJ da Receita",
    "url": "https://www.transparencia.ms.gov.br/",
-   "coleta": "2026-12-31T01:27:09",
+   "coleta": "2026-12-31T09:47:17",
    "dadoMaisRecente": "989 entidades",
    "nivel": "ok",
    "mensagem": null
@@ -220,7 +220,7 @@
   "camaras-ms": {
    "fonte": "Portais de transparência das câmaras (Fiorilli SCPI / SAPL)",
    "url": null,
-   "coleta": "2026-12-31T00:37:43",
+   "coleta": "2026-12-31T09:25:27",
    "dadoMaisRecente": "76 de 78 câmaras atualizadas",
    "nivel": "atencao",
    "mensagem": "sem resposta do portal: Bela Vista (14/12/2026), Figueirão (23/12/2026)"
@@ -228,7 +228,7 @@
   "prefeituras-ms": {
    "fonte": "Portais de transparência das prefeituras (Fiorilli SCPI)",
    "url": null,
-   "coleta": "2026-12-31T00:37:43",
+   "coleta": "2026-12-31T09:25:27",
    "dadoMaisRecente": "76 de 77 prefeituras atualizadas",
    "nivel": "atencao",
    "mensagem": "sem resposta do portal: Bandeirantes (22/12/2026)"
@@ -252,7 +252,7 @@
   "senado-brasil": {
    "fonte": "Senado Federal — dados abertos",
    "url": "https://adm.senado.gov.br/adm-dadosabertos/swagger-ui/index.html",
-   "coleta": "2026-12-30T00:43:21",
+   "coleta": "2026-12-31T09:25:27",
    "dadoMaisRecente": "81 senadores",
    "nivel": "ok",
    "mensagem": null
@@ -260,7 +260,7 @@
   "conexoes": {
    "fonte": "Cruzamento das notas fiscais de todas as fontes acima",
    "url": null,
-   "coleta": "2026-12-31T01:26:43",
+   "coleta": "2026-12-31T09:46:35",
    "dadoMaisRecente": "gerado a cada coleta",
    "nivel": "ok",
    "mensagem": null
@@ -268,7 +268,7 @@
   "evolucao": {
    "fonte": "Notas fiscais das fontes acima + histórico do ano anterior",
    "url": null,
-   "coleta": "2026-12-31T01:26:43",
+   "coleta": "2026-12-31T09:46:35",
    "dadoMaisRecente": "gerado a cada coleta",
    "nivel": "ok",
    "mensagem": null

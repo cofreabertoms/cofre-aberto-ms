@@ -486,8 +486,8 @@
   }
  },
  "bases": {
-  "deputados-estaduais": "fonte_indisponivel",
-  "senadores": "fonte_indisponivel",
+  "deputados-estaduais": "sem_avisos",
+  "senadores": "sem_avisos",
   "prefeitura": "sem_avisos",
   "camaras-ms": "com_avisos",
   "senado-brasil": "sem_avisos",
@@ -506,8 +506,8 @@
   "auditoria": "sem_avisos",
   "supersalarios": "sem_avisos",
   "judiciario": "com_avisos",
-  "governo-ms": "com_avisos",
-  "obras": "com_avisos",
+  "governo-ms": "sem_avisos",
+  "obras": "sem_avisos",
   "emendas": "com_avisos",
   "deputados": "com_avisos"
  },
@@ -915,6 +915,12 @@
   "motivos": []
  },
  "basesDeOutraExecucao": {
-  "deputados": "52798934458"
+  "deputados": "52798934458",
+  "deputados-estaduais": "52972615040",
+  "senadores": "52972615040",
+  "prefeitura": "52972615040",
+  "senado-brasil": "52972615040",
+  "governo-ms": "52972615040",
+  "obras": "52972615040"
  }
 }

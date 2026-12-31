@@ -1,8 +1,8 @@
 {
  "_sobre": "Data da coleta por base (item b da correção de 27/12/2026). Gerado por scripts/coleta_por_base.py; aviso=true: a página mostra que os dados dessa base são da data em ultima_ok.",
- "gerado": "2026-12-31T01:25:08-04:00",
+ "gerado": "2026-12-31T09:45:01-04:00",
  "dia_cg": "2026-12-31",
- "execucao": "52902568998",
+ "execucao": "52972615040",
  "jobs": {
   "coletar_camaras_ms": {
    "resultado": "success",
@@ -19,10 +19,8 @@
   "coletar_dados": {
    "resultado": "success",
    "dia": "2026-12-31",
-   "refazer": true,
-   "pendentes": [
-    "Mandatos por legislatura"
-   ]
+   "refazer": false,
+   "pendentes": []
   },
   "coletar_emendas_alems": {
    "resultado": "success",
@@ -45,11 +43,8 @@
   "coletar_governo_ms": {
    "resultado": "success",
    "dia": "2026-12-31",
-   "refazer": true,
-   "pendentes": [
-    "Coletar despesas, diárias e primeiro escalão",
-    "Agências, autarquias, fundações e estatais"
-   ]
+   "refazer": false,
+   "pendentes": []
   },
   "coletar_prefeituras_ms": {
    "resultado": "success",
@@ -99,7 +94,7 @@
    "situacao": "ok",
    "coleta": "2026-12-31",
    "aviso": false,
-   "minutos": 23.0,
+   "minutos": 18.0,
    "limite": 38.0
   },
   "coletar_dados|Mandatos por legislatura": {
@@ -107,13 +102,12 @@
    "passo": "Mandatos por legislatura",
    "base": "mandatos por legislatura",
    "paginas": [],
-   "ultima_ok": "2026-12-30",
-   "situacao": "sem registro",
+   "ultima_ok": "2026-12-31",
+   "situacao": "ok",
    "coleta": "2026-12-31",
-   "aviso": true,
+   "aviso": false,
    "minutos": 0.1,
-   "limite": 16.0,
-   "motivo": "o passo da coleta não chegou a rodar"
+   "limite": 16.0
   },
   "coletar_dados|Primeiro escalão da Prefeitura de Campo Grande": {
    "job": "coletar_dados",
@@ -126,7 +120,7 @@
    "situacao": "ok",
    "coleta": "2026-12-31",
    "aviso": false,
-   "minutos": 0.6,
+   "minutos": 0.5,
    "limite": 10.0
   },
   "coletar_camaras_ms|Câmaras Fiorilli": {
@@ -311,13 +305,12 @@
    "paginas": [
     "/governo-ms/"
    ],
-   "ultima_ok": "2026-12-30",
-   "situacao": "fonte lenta",
+   "ultima_ok": "2026-12-31",
+   "situacao": "ok",
    "coleta": "2026-12-31",
-   "aviso": true,
-   "minutos": 19.0,
-   "limite": 19.0,
-   "motivo": "a fonte não respondeu a tempo"
+   "aviso": false,
+   "minutos": 9.3,
+   "limite": 19.0
   },
   "coletar_governo_ms|Agências, autarquias, fundações e estatais": {
    "job": "coletar_governo_ms",
@@ -326,13 +319,12 @@
    "paginas": [
     "/agencias-e-estatais/"
    ],
-   "ultima_ok": "2026-12-30",
-   "situacao": "fonte lenta",
+   "ultima_ok": "2026-12-31",
+   "situacao": "ok",
    "coleta": "2026-12-31",
-   "aviso": true,
-   "minutos": 5.0,
-   "limite": 5.0,
-   "motivo": "a fonte não respondeu a tempo"
+   "aviso": false,
+   "minutos": 1.0,
+   "limite": 5.0
   },
   "coletar_contratos_cg|Coletar contratos e licitações": {
    "job": "coletar_contratos_cg",
