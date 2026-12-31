@@ -54,12 +54,12 @@ table.ord td small{color:#9aa0a6}
 </style>"""
 JS = """<script>
 (function(){
- function abre(id){document.querySelectorAll('.aba').forEach(function(s){s.classList.toggle('on',s.id===id)});
-  document.querySelectorAll('.abas a').forEach(function(a){var h=a.getAttribute('href');a.classList.toggle('on',h==='#'+id||(id==='atividade'&&h==='#ranking'))});}
+ function abre(id,h){h=h||(id==='atividade'?'#ranking':'#'+id);document.querySelectorAll('.aba').forEach(function(s){s.classList.toggle('on',s.id===id)});
+  document.querySelectorAll('.abas a').forEach(function(a){a.classList.toggle('on',a.getAttribute('href')===h)});}
  function alvo(h){if(!h)return'atividade';var el=document.getElementById(h);if(!el)return'atividade';var s=el.closest('.aba');return s?s.id:'atividade';}
- abre(alvo(location.hash.slice(1)));
- window.addEventListener('hashchange',function(){abre(alvo(location.hash.slice(1)));});
- document.querySelectorAll('.abas a[href^="#"]').forEach(function(a){a.addEventListener('click',function(ev){ev.preventDefault();var id=a.getAttribute('href').slice(1);history.replaceState(null,'','#'+id);abre(alvo(id));var el=document.getElementById(id);if(el&&!el.classList.contains('aba'))el.scrollIntoView({block:'start'});});});
+ var hh=location.hash.slice(1);abre(alvo(hh),hh&&document.querySelector(".abas a[href='#"+hh+"']")?'#'+hh:null);
+ window.addEventListener('hashchange',function(){var x=location.hash.slice(1);abre(alvo(x),x&&document.querySelector(".abas a[href='#"+x+"']")?'#'+x:null);});
+ document.querySelectorAll('.abas a[href^="#"]').forEach(function(a){a.addEventListener('click',function(ev){ev.preventDefault();var id=a.getAttribute('href').slice(1);history.replaceState(null,'','#'+id);abre(alvo(id),'#'+id);var el=document.getElementById(id);if(el&&!el.classList.contains('aba'))el.scrollIntoView({block:'start'});});});
  function ordena(t,i,asc){var tb=t.tBodies[0],rs=[].slice.call(tb.rows);
   rs.sort(function(a,b){var x=a.cells[i].dataset.v,y=b.cells[i].dataset.v;var nx=parseFloat(x),ny=parseFloat(y);
    if(!isNaN(nx)&&!isNaN(ny))return asc?nx-ny:ny-nx;return asc?(x||'').localeCompare(y||''):(y||'').localeCompare(x||'');});
