@@ -87,3 +87,10 @@ relatados para "Já relatado".
 - 31/12/2026 — Decisões do dono:
   - **Atos retroativos:** no máximo 100 edições por dia por fonte, 1 acesso a cada 10 s, sem redisparo no mesmo dia. A execução para cedo se as 10 primeiras tentativas falharem. Se o DOE/MS recusar com 403/429, a retroativa daquela fonte para (marca `PARADO.json` na fila) e o dono é avisado; não contornar.
   - **DIOGRANDE:** a página pública fica com o dado até a edição de 29/12/2026 e mostra 1 linha de "fonte fora do ar" enquanto valer a regra dos 7 dias. A linha aparece na próxima geração da página pela coleta.
+- 31/12/2026 — **Emergência (dado pessoal), corrigida no mesmo dia:** nome e 6 dígitos do CPF de favorecidos pessoa física de emendas estavam publicados desde novembro (42 pagamentos):
+  - em `dados/emendas_municipios.json` e na cópia do painel;
+  - em 5 páginas de município (Corumbá, Coxim, Dourados, Fátima do Sul e Três Lagoas);
+  - nas chaves das conferências do ICP.
+
+  Correção: rótulo "Pessoa física (nome não publicado)", sem dígito, somado por emenda e mês. O histórico do Git e o `dados/icp_verificacoes.jsonl` (só acréscimo) ainda têm os dados antigos; limpar exige reescrita do histórico, que só o dono decide.
+- 31/12/2026 — **A decidir pelo dono:** as licitações do Governo (`dados/governo_ms_licitacoes.json`) têm vencedores pessoa física com nome e CPF todo mascarado (`***.***.***-**`, sem dígitos). Não mexido.

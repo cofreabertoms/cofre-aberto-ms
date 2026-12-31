@@ -40,6 +40,12 @@ URL = "https://portaldatransparencia.gov.br/download-de-dados/emendas-parlamenta
 ANO = ano_referencia()
 
 
+# Favorecido pessoa física (CPF mascarado pela CGU, 6 dígitos): nunca publicar nome nem dígito; os pagamentos a pessoas
+# físicas de uma emenda no mês ficam somados numa linha só (o total não muda). Regra do dono de 25/12/2026, aplicada às
+# emendas em 31/12/2026 (erro nosso: nome e 6 dígitos estavam em dados/emendas_municipios.json e na página do município).
+PF_ROTULO = "Pessoa física (nome não publicado)"
+
+
 def norm(t):
     t = unicodedata.normalize("NFD", str(t or "")).encode("ascii", "ignore").decode().upper()
     return re.sub(r"\s+", " ", t).strip()
@@ -153,6 +159,8 @@ def main():
             mun = titulo(row[ix["Município Favorecido"]]) or "—"
             doc = re.sub(r"\D", "", row[ix["Código do Favorecido"]])
             fav = re.sub(r"\s+", " ", row[ix["Favorecido"]]).strip()
+            if len(doc) != 14:   # 31/12/2026 (regra do dono: pessoa física sem nome e sem nenhum dígito do CPF)
+                doc, fav = "", PF_ROTULO
             natureza = row[ix["Natureza Jurídica"]].strip()
             tipo_emenda = row[ix["Tipo de Emenda"]].strip()
             tipo_emenda = ("Emenda Pix (transferência especial)" if "Especiais" in tipo_emenda

@@ -571,6 +571,19 @@ def problemas_na_fonte_emendas(divergentes, notas=None):
     return restam, problemas
 
 
+PF_ROTULO_EMENDAS = "Pessoa física (nome não publicado)"   # igual a coletar_emendas_municipios.PF_ROTULO (31/12/2026)
+_CHAVE_PF = re.compile(r"(\d{12})\|(\d{6})\|(\d{2}/20\d{2})")
+
+
+def sem_cpf_emendas(obj):
+    """31/12/2026: chave de pagamento de emenda a pessoa física com os 6 dígitos do CPF (conferências antigas do
+    histórico) → chave com o rótulo de pessoa física, só para mostrar (o histórico gravado não muda)."""
+    t = json.dumps(obj, ensure_ascii=False)
+    if not _CHAVE_PF.search(t):
+        return obj
+    return json.loads(_CHAVE_PF.sub(lambda m: f"{m[1]}|{norm(PF_ROTULO_EMENDAS)}|{m[3]}", t))
+
+
 MAX_PAGINAS_EMENDA = 200   # teto de páginas de emendas/documentos por emenda (31/12/2026)
 
 
@@ -644,7 +657,10 @@ def v_emendas(n_emendas=30):
                     continue
                 v = det.get("valor")
                 v = valor_brl(v)
-                k = f"{e}|{_dig(det.get('codigoFavorecido')) or norm(det.get('nomeFavorecido'))}|{mes}"
+                cod_fav = _dig(det.get('codigoFavorecido'))
+                # 31/12/2026: pessoa física (CPF mascarado) casa com a linha somada "Pessoa física (nome não publicado)" do site
+                k = (f"{e}|{norm(PF_ROTULO_EMENDAS)}|{mes}" if cod_fav and len(cod_fav) != 14
+                     else f"{e}|{cod_fav or norm(det.get('nomeFavorecido'))}|{mes}")
                 tipo, parte = parte_da_emenda(det.get("observacao"), e)
                 if tipo == "parte":
                     v = parte  # o texto do próprio documento informa a parte desta emenda
