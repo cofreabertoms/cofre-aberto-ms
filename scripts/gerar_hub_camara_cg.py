@@ -21,6 +21,7 @@ import emendas_pagas_cg  # noqa: E402
 import bloco_emendas_vereadores as bev  # noqa: E402
 import layout_padrao as lp  # noqa: E402  layout padrão (aprovado pelo dono em 27/12/2026)
 import bloco_sinais  # noqa: E402
+import ranking_atividade_custo_cg as rkc  # noqa: E402
 
 URL = "/camara-municipal/campo-grande/"
 J = lambda n: json.load(open(ROOT / "dados" / n, encoding="utf-8"))
@@ -54,11 +55,11 @@ table.ord td small{color:#9aa0a6}
 JS = """<script>
 (function(){
  function abre(id){document.querySelectorAll('.aba').forEach(function(s){s.classList.toggle('on',s.id===id)});
-  document.querySelectorAll('.abas a').forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+id)});}
- function alvo(h){if(!h)return'visao-geral';var el=document.getElementById(h);if(!el)return'visao-geral';var s=el.closest('.aba');return s?s.id:'visao-geral';}
+  document.querySelectorAll('.abas a').forEach(function(a){var h=a.getAttribute('href');a.classList.toggle('on',h==='#'+id||(id==='atividade'&&h==='#ranking'))});}
+ function alvo(h){if(!h)return'atividade';var el=document.getElementById(h);if(!el)return'atividade';var s=el.closest('.aba');return s?s.id:'atividade';}
  abre(alvo(location.hash.slice(1)));
  window.addEventListener('hashchange',function(){abre(alvo(location.hash.slice(1)));});
- document.querySelectorAll('.abas a[href^="#"]').forEach(function(a){a.addEventListener('click',function(ev){ev.preventDefault();var id=a.getAttribute('href').slice(1);history.replaceState(null,'','#'+id);abre(id);});});
+ document.querySelectorAll('.abas a[href^="#"]').forEach(function(a){a.addEventListener('click',function(ev){ev.preventDefault();var id=a.getAttribute('href').slice(1);history.replaceState(null,'','#'+id);abre(alvo(id));var el=document.getElementById(id);if(el&&!el.classList.contains('aba'))el.scrollIntoView({block:'start'});});});
  function ordena(t,i,asc){var tb=t.tBodies[0],rs=[].slice.call(tb.rows);
   rs.sort(function(a,b){var x=a.cells[i].dataset.v,y=b.cells[i].dataset.v;var nx=parseFloat(x),ny=parseFloat(y);
    if(!isNaN(nx)&&!isNaN(ny))return asc?nx-ny:ny-nx;return asc?(x||'').localeCompare(y||''):(y||'').localeCompare(x||'');});
@@ -158,7 +159,7 @@ def main():
     gabs = [v["gabinete"]["gastoPessoalMensal"] for v in cm["vereadores"]]
     frase = lp.frase(f"A Câmara Municipal de Campo Grande recebeu <strong>{brl(duo)}</strong> de duodécimo e pagou <strong>{brl(desp['pago'])}</strong> "
                      f"em despesas em 2026; a folha dos 29 gabinetes somou <strong>{brl(folha_gab)}</strong> em {e(ref)}.")
-    c += ("<section class='aba on' id='visao-geral'>"
+    c += ("<section class='aba' id='visao-geral'>"
           f"<div class='resposta'>{e(resposta)}</div>"
           + lp.kpis([(brl(duo), "duodécimo recebido em 2026 (repasses da Prefeitura)", sem_comp),
                      (brl(desp["pago"]), "despesas pagas em 2026 (portal da Câmara)", sem_comp),
@@ -262,13 +263,13 @@ def main():
     c += ("<section class='aba' id='receitas'><h2>Receitas e repasses</h2><div id='duodecimo'><h3>Duodécimo</h3>" + tabela(["Mês", "#Valor"], [
           f"<tr><td>{e(x.get('mes_extenso') or '')}</td><td class='num'>{brl(float(x.get('valor') or 0))}</td></tr>" for x in p26["transferencias"]["itens"]])
           + "<p class='aviso'>Repasses da Prefeitura à Câmara, portal novo da Câmara.</p></div></section>")
-    ordem = sorted(rk, key=lambda n: -rk[n]["pontos"])
-    c += ("<section class='aba' id='atividade'><h2>Atividade</h2><p>Ranking com pesos públicos: lei 10 (coautoria divide), projeto 2, "
-          "veto derrubado 2, indicação 0,01 (teto 30). Honrarias não contam ponto.</p>"
-          "<p><a class='btn-painel' href='/camara-municipal/campo-grande/atividade/'>Método, leis item a item e tabelas completas →</a></p>"
-          + tabela(["#", "Vereador", "#Pontos", "#R$ por ponto"], [
-              f"<tr><td>{pos_pts[n]}º</td><td><a href='{link_v(n)}'>{e(n)}</a></td><td class='num'>{dec1(rk[n]['pontos'])}</td><td class='num'>{brl(rk[n]['rpp'])}</td></tr>"
-              for n in ordem]) + "</section>")
+    # 31/12/2026 (pedido do dono): ranking de atividade e custo em formato neutro, posição em cada critério, imagem por vereador
+    partidos = {v["nome"]: v.get("partido") for v in cm["vereadores"]}
+    fotos = {v["nome"]: foto(v) for v in cm["vereadores"]}
+    c += ("<section class='aba on' id='atividade'><h2>Atividade</h2>"
+          + rkc.secao(rk, partidos, link_v, lambda n: fotos.get(n) if not str(fotos.get(n, "")).startswith("/logo") else None,
+                      "/".join(reversed(at["gerado_em"].split("-"))))
+          + "</section>")
     sin = sorted(((n, len(bloco_sinais.do_parlamentar(n))) for n in rk), key=lambda x: -x[1])
     sin = [(n, k) for n, k in sin if k]
     c += ("<section class='aba' id='sinais'><h2>Sinais de atenção</h2><p class='st-sinal' style='font-weight:600'>Sinal de atenção não é acusação: "
@@ -289,7 +290,7 @@ def main():
               "(atividade), Diogrande (emendas, LOA 2026 e leis de alteração), SIG-Transparência da Prefeitura (pago das emendas). Média = média "
               "simples dos 29 vereadores; posição de cima para baixo (1º = maior valor). Sem CPF nem matrícula — <a href='/metodologia.html'>veja a "
               "metodologia</a>.</p></section>")
-    c = (CSS + lp.CSS + frase + "".join(curtas) + lp.legenda() + "<nav class='abas'>" + "".join(f"<a href='#{i}'>{t}</a>" for i, t in abas) + "</nav>"
+    c = (CSS + lp.CSS + frase + "".join(curtas) + lp.legenda() + "<nav class='abas'><a href='#ranking' class='atalho on'>Ranking</a>" + "".join(f"<a href='#{i}'>{t}</a>" for i, t in abas) + "</nav>"
          + "".join(h for _, _, h in secs) + fontes)
     c += JS + lp.JS_COMPARTILHAR
 

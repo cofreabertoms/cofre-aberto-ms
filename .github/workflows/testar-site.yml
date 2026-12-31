@@ -195,6 +195,8 @@ jobs:
         run: pip install -q requests && python3 tests/test_licitacoes_sem_pessoa_fisica.py
       - name: Requerimentos dos vereadores de CG — regras do dono de 31/12/2026 (divergentes 35 e 41/2025 fora, Mesa sem crédito, notas nas páginas)
         run: python3 tests/test_requerimentos_cg.py
+      - name: Ranking de atividade e custo dos vereadores de CG — formato neutro, posições, não verificado e imagens (pedido do dono de 31/12/2026)
+        run: pip install -q requests pillow && python3 tests/test_ranking_atividade_custo_cg.py
       - name: Paginação lida até o fim nas outras rotinas (Obras do Estado, primeiro escalão CG; erro nosso das Emendas, 31/12/2026; simulado)
         run: pip install -q requests && python3 tests/test_paginacao_completa.py
       - name: Nomeações cruzadas, atos de pessoal retroativos do DIOGRANDE e do DOE/MS (fonte simulada; aprovado pelo dono em 30/12/2026)

@@ -86,7 +86,11 @@ hub = (ROOT / "camara-municipal/campo-grande/index.html").read_text(encoding="ut
 ok("class='frase-resumo' data-gerada='dados'" in hub and "class='legenda-cores'" in hub, "hub sem frase-resumo ou legenda")
 abas = re.findall(r"<section class='aba[^']*' id='([^']+)'", hub)
 ok(abas == ["visao-geral", "vereadores", "equipes", "gastos", "diarias", "emendas", "receitas", "atividade", "sinais", "fontes"], f"hub fora do modelo de órgão: {abas}")
-nav = re.sub(r"<[^>]+>", "|", re.search(r"<nav class='abas'>(.*?)</nav>", hub).group(1)).strip("|").split("||")
+_nav = re.search(r"<nav class='abas'>(.*?)</nav>", hub).group(1)
+# 31/12/2026 (pedido do dono): atalho "Ranking" (class='atalho') leva à aba Atividade; não é seção nova do modelo
+# (primeiro balão e aba inicial da página, pedido do dono de 31/12/2026)
+ok(len(re.findall(r"class='atalho(?: on)?'", _nav)) <= 1 and (re.search(r"href='#ranking' class='atalho(?: on)?'", _nav) is not None) == ("atalho" in _nav), "hub: atalho fora do padrão")
+nav = re.sub(r"<[^>]+>", "|", re.sub(r"<a [^>]*class='atalho(?: on)?'[^>]*>.*?</a>", "", _nav)).strip("|").split("||")
 ok(nav == [t for _, t in lp.MODELO_ORGAO], f"hub: nomes das abas fora do modelo: {nav}")
 for ancora in ("verba", "despesas", "duodecimo", "equipes"):
     ok(f"id='{ancora}'" in hub, f"hub: âncora antiga #{ancora} sumiu")
