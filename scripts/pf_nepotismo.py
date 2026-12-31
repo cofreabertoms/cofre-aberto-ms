@@ -893,7 +893,7 @@ def pontuar_v2(casos, com, ag, ligacoes, nomeacoes, r):
     if os.environ.get("VERIFICAR_AUTORIA") == "1":
         import pf_atos
         verificados, paginas = pp.verificar_autorias(casos["pares"], pf_atos.verificar_autoria)
-    antes = pp.contagem(casos["pares"])
+    antes = dict(Counter(p.get("nivelAnterior", p.get("nivel")) for p in casos["pares"]))   # rodada parcial: pares antigos já têm v2
     pares, politicos = pp.classificar_v2(casos["pares"], conf)
     recip = {frozenset((p["orgaoA"], p["orgaoB"])) for p in pares}
     planas = [x for lst in ligacoes.values() for x in lst]

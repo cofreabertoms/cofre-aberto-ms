@@ -160,6 +160,7 @@ ok(feitos == 1 and len(chamadas) == 1, "limite de páginas lidas para autoria")
 src = (ROOT / "scripts/pf_nepotismo.py").read_text(encoding="utf-8")
 ok("def pontuar_v2" in src and "def gravar_historico" in src and "VERIFICAR_AUTORIA" in src and "CONFIRMADOS_JSON" in src,
    "motor sem a pontuação v2 ligada")
+ok('p.get("nivelAnterior", p.get("nivel"))' in src, "contagem 'antes' deve usar o nível anterior guardado (rodada parcial)")
 wf = (ROOT / ".github/workflows/pente-fino-nepotismo.yml").read_text(encoding="utf-8")
 ok("] && echo \"CONFIRMADOS_JSON" not in wf and "] && echo \"HISTORICO_DIR" not in wf, "linha final com && derruba o passo quando o arquivo falta")
 ok("pypdf" in wf and "VERIFICAR_AUTORIA" in wf and "HISTORICO_DIR" in wf and "historico" in wf, "workflow sem autoria/histórico")
