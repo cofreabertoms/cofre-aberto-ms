@@ -438,6 +438,7 @@ def _emendas_em_aberto(dias=60, linhas=None):
     diferença zero. 30/12/2026: o rodízio mandava a emenda conferida para o fim da fila (~12 dias) e a pendência sumia
     do ICP sem ter sido resolvida (Iguatemi, 29/12/2026); estas voltam todo dia até baterem."""
     limite = (_hoje_cg() - timedelta(days=dias)).isoformat()
+    linhas_dadas = linhas is not None
     if linhas is None:
         linhas = []
         try:
@@ -453,12 +454,20 @@ def _emendas_em_aberto(dias=60, linhas=None):
             return set()
     aberto = set()
     for d in sorted((x for x in linhas if x.get("base") == "emendas" and str(x.get("em") or "") >= limite), key=lambda x: str(x.get("em"))):
-        for x in (d.get("aguardandoFonte") or []) + (d.get("divergentes") or []):
+        # 31/12/2026 (dono): "problema na fonte" também volta todo dia — a paginação curta (erro nosso) fazia parecer
+        # problema da CGU o que era pagamento não lido
+        for x in (d.get("aguardandoFonte") or []) + (d.get("divergentes") or []) + (d.get("problemasNaFonte") or []):
             if isinstance(x, dict) and x.get("item"):
                 aberto.add(x["item"])
         for x in d.get("comparados") or []:
             if isinstance(x, dict) and x.get("item") in aberto and abs(float(x.get("diferenca") or 0)) < 0.01:
                 aberto.discard(x["item"])
+    try:   # e toda emenda com nota de "problema na fonte" ainda ativa (config/notas_fonte_emendas.json; só na leitura real)
+        for n in [] if linhas_dadas else json.load(open(DADOS.parent / "config" / "notas_fonte_emendas.json", encoding="utf-8")).get("notas") or []:
+            if n.get("emenda"):
+                aberto.add(f"{n['emenda']}|nota")
+    except (OSError, ValueError):
+        pass
     return {i.split("|", 1)[0] for i in aberto}
 
 
