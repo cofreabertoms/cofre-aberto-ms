@@ -77,22 +77,13 @@ def _req(nome):
 
 
 def nota_req(nome):
+    """Nota dos requerimentos (só a do Papy; a de assunto repetido saiu a pedido do dono em 31/12/2026)."""
     q = _req(nome)
-    if not q["total"]:
-        return "os da Mesa não entram no total individual" if nome.startswith("Papy") else ""
-    if q["repetidos"] is None:
-        return "repetidos: não verificado"
-    return f"{q['repetidos']} com assunto repetido" if q["repetidos"] else ""
+    return "os da Mesa não entram no total individual" if (not q["total"] and nome.startswith("Papy")) else ""
 
 
 def nota_req_curta(nome):
-    """Versão curta para a célula da tabela (o texto completo fica no title)."""
-    q = _req(nome)
-    if not q["total"]:
-        return "Mesa fora" if nome.startswith("Papy") else ""
-    if q["repetidos"] is None:
-        return "repet.: ?"
-    return f"{q['repetidos']} repet." if q["repetidos"] else ""
+    return "Mesa fora" if nota_req(nome) else ""
 
 
 def posicoes(rk):

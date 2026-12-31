@@ -29,7 +29,7 @@ rq = requerimentos_cg.contagem()
 mxr = max((n for n in rk if not n.startswith("Papy")), key=lambda n: (rq.get(n) or {"total": 0})["total"])
 check(pos[mxr]["req"] == 1, "requerimentos: 1º = mais requerimentos")
 check(rkc.valores(rk["Papy"])["req"] == 0 and "Mesa" in rkc.nota_req(rk["Papy"]["nome"]), "Papy: requerimentos da Mesa fora do total individual")
-check(rkc.nota_req("Carlão") == "repetidos: não verificado", "Carlão: repetidos não verificado")
+check(rkc.nota_req("Carlão") == "" and rkc.nota_req("Luiza Ribeiro") == "", "sem nota de assunto repetido (pedido do dono de 31/12/2026)")
 mn = min((n for n in rk if rk[n].get("rpp")), key=lambda n: rk[n]["rpp"])
 check(pos[mn]["rpp"] == 1, "custo-benefício: 1º = menor R$ por ponto (ordem pedida pelo dono em 31/12/2026)")
 for n in list(rk)[:3]:
@@ -54,7 +54,7 @@ check("table class='ord' id='t-ranking'" in sec and sec.count("data-v=") > 29 * 
 check(sec.count("<tr>") >= 29, "uma linha por vereador")
 prim = re.search(r"<tbody><tr><td class='num' data-v='(\d+)'>", sec)
 check(bool(prim) and prim.group(1) == "1", "tabela abre no 1º em custo-benefício")
-check("com assunto repetido" in sec and "repetidos: não verificado" in sec and "repet." in sec, "requerimentos com a nota de assunto repetido (curta na célula, completa no título)")
+check("repet" not in sec and "Mesa fora" in sec, "tabela sem nota de assunto repetido; Papy com a nota da Mesa")
 check("Requerimento mede volume, não qualidade" in sec and "O que o ranking não mede" in sec, "metodologia curta: o que mede e o que não mede")
 check("DIOGRANDE" in sec and "Fontes oficiais" in sec, "fontes e data na página")
 try:
