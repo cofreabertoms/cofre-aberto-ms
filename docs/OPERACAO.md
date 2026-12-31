@@ -75,3 +75,6 @@ relatados para "Já relatado".
 - 31/12/2026 — Testar site: dois erros nossos nos testes, corrigidos sem mudar dado publicado.
   - O teste do menu (`tests/menu_destino.js`) exigia o texto exato do botão e quebrava sempre que o painel mostrava o 🕓 numa aba.
   - O teste do ICP (`tests/test_icp_metodologia.py`) reconstruía a cobertura de Emendas sem a regra de "aguardando a fonte" que o gerador aplica.
+- 31/12/2026 — Atos retroativos, 1ª execução (`pente-fino-atos-historico.yml`). Erro nosso: a entrega à fila usava "pull --rebase" num checkout esparso e o Git recusou; a leitura das duas fontes se perdeu (DOE/MS tinha lido 1.165 edições, com 32.654 atos de pessoal).
+  - Correção: entrega depois de cada bloco de ~55 min, sem rebase (fetch + reset do índice + commit + push), testada num clone esparso.
+  - DIOGRANDE: 0 de 480 edições antigas baixadas no Actions (a listagem responde, o download não). A execução seguinte grava um diagnóstico só com código HTTP e tipo da resposta. Captcha ou bloqueio = parar, sem contornar.

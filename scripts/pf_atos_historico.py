@@ -14,6 +14,7 @@ import argparse
 import base64
 import hashlib
 import json
+import re
 import sys
 import time
 import urllib.parse
@@ -195,6 +196,37 @@ def coletar(fonte, de, ate, saida, minutos):
     return restante, lidas
 
 
+def diagnostico(fonte, de, ate):
+    """31/12/2026: o DIOGRANDE recusou os downloads das edições antigas no Actions. Testa 1 edição antiga e 1 recente
+    em variantes do mesmo endereço público (JSON com e sem espaço, com e sem codificação de URL) e imprime só o
+    código HTTP, o tipo e o tamanho da resposta — nada é contornado (captcha ou bloqueio = parar)."""
+    import json as _json
+    eds = []
+    for a, m in (meses(de, ate)[-1], meses(de, ate)[0]):
+        try:
+            lst = fonte.edicoes(a, m, de, ate)
+        except Exception as e:  # noqa: BLE001
+            print(f"diagnóstico {a}-{m:02d}: listagem falhou ({type(e).__name__})")
+            continue
+        if lst:
+            eds.append(lst[0])
+    for ed in eds:
+        cod = ed["chave"]
+        variantes = {"padrão": ed["url"]}
+        if isinstance(fonte, Diogrande):
+            comp = base64.b64encode(_json.dumps({"codigodia": str(cod)}, separators=(",", ":")).encode()).decode()
+            variantes["json compacto"] = f"https://diogrande.campogrande.ms.gov.br/download_edicao/{comp}.pdf"
+            variantes["json compacto + url"] = f"https://diogrande.campogrande.ms.gov.br/download_edicao/{urllib.parse.quote(comp, safe='')}.pdf"
+        for nome, url in variantes.items():
+            try:
+                r = fonte.get(url, timeout=120)
+                tipo = "PDF" if r.content.startswith(b"%PDF") else ("HTML" if b"<html" in r.content[:500].lower() else "outro")
+                cap = " (captcha/verificação)" if re.search(rb"captcha|verifica", r.content[:5000], re.I) else ""
+                print(f"diagnóstico {fonte.rotulo} edição de {ed['data']} [{nome}]: HTTP {r.status_code}, {tipo}{cap}, {len(r.content)} bytes")
+            except Exception as e:  # noqa: BLE001
+                print(f"diagnóstico {fonte.rotulo} edição de {ed['data']} [{nome}]: erro {type(e).__name__}")
+
+
 def main(argv=None):
     import requests
     ap = argparse.ArgumentParser()
@@ -204,8 +236,12 @@ def main(argv=None):
     ap.add_argument("--saida", required=True)
     ap.add_argument("--minutos", type=float, default=300)
     ap.add_argument("--pausa", type=float, default=7)
+    ap.add_argument("--diagnostico", action="store_true")
     a = ap.parse_args(argv)
     cls = Diogrande if a.fonte == "diogrande" else Doems
+    if a.diagnostico:
+        diagnostico(cls(requests.Session(), max(5.0, a.pausa)), date.fromisoformat(a.de), date.fromisoformat(a.ate))
+        return 0
     restante, _ = coletar(cls(requests.Session(), max(5.0, a.pausa)), date.fromisoformat(a.de), date.fromisoformat(a.ate),
                           Path(a.saida), a.minutos)
     return 0
