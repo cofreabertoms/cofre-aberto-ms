@@ -71,3 +71,7 @@ relatados para "Já relatado".
   - Valores corrigidos pela CGU: a emenda 202544830021 (04/2026), que vinha em dobro, passou de R$ 10.827,18 para R$ 5.413,59. A emenda 202514050013, que tinha o mesmo problema do dobro, saiu inteira do arquivo; a nota de "problema na fonte" deixa de valer sozinha (`anexar_notas_fonte`).
   - É mudança da fonte, não erro nosso: o site segue o arquivo da CGU e nada é escondido.
   - Limite: a conferência compara site → API, então um pagamento que sai do download e continua na API não é detectado. Fica registrado aqui e é visto de novo na próxima coleta.
+- 31/12/2026 — Governo de MS (despesas, diárias, primeiro escalão e agências/estatais): a fonte não respondeu a tempo na coleta das 00h37. O dado de 30/12/2026 foi mantido, com o 🕓 no painel e a linha na página. A reserva refaz o job hoje (1 vez por dia).
+- 31/12/2026 — Testar site: dois erros nossos nos testes, corrigidos sem mudar dado publicado.
+  - O teste do menu (`tests/menu_destino.js`) exigia o texto exato do botão e quebrava sempre que o painel mostrava o 🕓 numa aba.
+  - O teste do ICP (`tests/test_icp_metodologia.py`) reconstruía a cobertura de Emendas sem a regra de "aguardando a fonte" que o gerador aplica.

@@ -64,7 +64,9 @@ async function noPainel(b, opt, rotulo, lista) {
     await page.goto(BASE + "/cofre-aberto-ms.html", { waitUntil: "load" });
     await page.waitForTimeout(800);
     if (rotulo === "celular") await abrirMenuCelular(page, true);
-    const alvo = page.locator(".sidebar nav button, .sidebar nav a.nav-link, .sidebar > a[href], .sidebar a[href='index.html']").filter({ hasText: new RegExp("^\\s*" + it.nome.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\s*$") }).first();
+    const alvo = page.locator(".sidebar nav button, .sidebar nav a.nav-link, .sidebar > a[href], .sidebar a[href='index.html']").filter({ hasText: new RegExp("^\\s*" + it.nome.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(\\s*🕓)?\\s*$") }).first();
+    // 31/12/2026: o ícone 🕓 (data da coleta, coleta-aviso.js, pedido do dono de 30/12/2026) entra no botão da aba quando a
+    // base ficou com o dado anterior — o item continua sendo o mesmo (erro nosso: o teste exigia o texto exato)
     if (!(await alvo.count())) { ok(`painel/${rotulo}: '${it.nome}' no menu`, false, "item não encontrado"); await page.close(); continue; }
     if (!(await alvo.isVisible())) { ocultos.push(`painel/${rotulo}: ${it.nome}`); await page.close(); continue; }  // oculto por desenho (ex.: Apoie)
     // 26/12/2026: no painel, "Câmara CG" continua sendo a aba interativa (#aba=camara, usada pela busca e pelos posts);
@@ -88,7 +90,7 @@ async function noPainel(b, opt, rotulo, lista) {
     const d = await destino(page, it);
     let ativo = true;
     if (page.url().includes("cofre-aberto-ms.html") && !it.href.startsWith("/cofre-aberto-ms.html#aba=") && !d.det.startsWith("/")) {
-      ativo = await page.evaluate(n => [...document.querySelectorAll(".sidebar nav .active")].some(x => x.textContent.trim() === n), it.nome);
+      ativo = await page.evaluate(n => [...document.querySelectorAll(".sidebar nav .active")].some(x => x.textContent.replace("🕓", "").trim() === n), it.nome);
     }
     ok(`painel/${rotulo}: '${it.nome}' → ${it.href}`, d.ok && ativo, d.det + (ativo ? "" : " · item destacado errado"));
     await page.close();
