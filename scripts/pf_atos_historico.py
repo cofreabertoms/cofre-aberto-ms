@@ -22,6 +22,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import diarios_comum as dc  # noqa: E402
+from datas_cg import hoje  # noqa: E402
 
 UA = {"User-Agent": "CofreAbertoMS/1.0 (transparencia publica)"}
 PESSOAL = ("nomeacao", "exoneracao")
@@ -199,7 +200,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--fonte", choices=["diogrande", "doems"], required=True)
     ap.add_argument("--de", default="2023-01-01")
-    ap.add_argument("--ate", default=date.today().isoformat())
+    ap.add_argument("--ate", default=hoje().isoformat())   # data de Campo Grande (datas_cg)
     ap.add_argument("--saida", required=True)
     ap.add_argument("--minutos", type=float, default=300)
     ap.add_argument("--pausa", type=float, default=7)
