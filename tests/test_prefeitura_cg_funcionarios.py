@@ -56,7 +56,9 @@ ok(conf.get("registros") == 32522 and conf.get("divergencias") == 0
    and "um a um" in (conf.get("metodo") or ""), "conferência um a um gravada: 32.522, 0 divergências")
 ok(div.get("secretariasSemTitularAGP1") == ["Secretaria Municipal De Saude",
    "Secretaria Munic De Assistencia Social E Cidadania"], "Saúde e Assistência sem titular AGP-1")
-ok(div.get("competenciasSemRegistros") == ["2026-12", "2026-11"],
+# 01/01/2027: a lista cresce com os meses novos sem folha (2027-01...); o teste não depende do mês de hoje
+_sr = div.get("competenciasSemRegistros") or []
+ok({"2026-12", "2026-11"} <= set(_sr) and all(m > (d.get("competencia") or "") for m in _sr),
    "novembro e dezembro de 2026 sem registros, visível nos dados")
 
 pag = ROOT / "prefeitura-campo-grande" / "funcionarios" / "index.html"
