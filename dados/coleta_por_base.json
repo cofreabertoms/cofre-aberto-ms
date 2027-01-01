@@ -1,8 +1,8 @@
 {
  "_sobre": "Data da coleta por base (item b da correção de 27/12/2026). Gerado por scripts/coleta_por_base.py; aviso=true: a página mostra que os dados dessa base são da data em ultima_ok.",
- "gerado": "2027-01-01T10:02:53-04:00",
+ "gerado": "2027-01-01T13:35:36-04:00",
  "dia_cg": "2027-01-01",
- "execucao": "53148174624",
+ "execucao": "53172129604",
  "jobs": {
   "coletar_camaras_ms": {
    "resultado": "success",
@@ -359,7 +359,7 @@
    "situacao": "ok",
    "coleta": "2027-01-01",
    "aviso": false,
-   "minutos": 0.4,
+   "minutos": 0.5,
    "limite": 5.0
   },
   "coletar_contratos_cg|Leis novas das emendas de CG": {
@@ -401,7 +401,7 @@
    "situacao": "ok",
    "coleta": "2027-01-01",
    "aviso": false,
-   "minutos": 5.0,
+   "minutos": 4.9,
    "limite": 18.0
   },
   "coletar_contratos_cg|Preço unitário pago pelo mesmo item em órgãos de MS": {
@@ -425,7 +425,7 @@
    "situacao": "ok",
    "coleta": "2027-01-01",
    "aviso": false,
-   "minutos": 0.1,
+   "minutos": 0.0,
    "limite": 41.0
   },
   "coletar_emendas_alems|Coletar emendas por município": {
@@ -613,7 +613,7 @@
    "situacao": "ok",
    "coleta": "2027-01-01",
    "aviso": false,
-   "minutos": 0.1,
+   "minutos": 0.0,
    "limite": 7.0
   },
   "coletar_fontes_auditoria|Servidores do Estado que são sócios de empresas pagas": {
@@ -640,7 +640,7 @@
    "situacao": "falhou",
    "coleta": "2027-01-01",
    "aviso": true,
-   "minutos": 2.3,
+   "minutos": 2.0,
    "limite": 17.0,
    "motivo": "a fonte respondeu com erro"
   },

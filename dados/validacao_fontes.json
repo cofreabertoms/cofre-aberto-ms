@@ -1,5 +1,5 @@
 {
- "geradoEm": "2027-01-01T13:23:11",
+ "geradoEm": "2027-01-01T13:41:36",
  "fontes": {
   "governo-ms": {
    "resultado": "confere",
@@ -786,12 +786,27 @@
    "duracaoSeg": 10
   },
   "deputados": {
-   "resultado": "confere",
-   "em": "2027-01-01T13:23:11",
+   "resultado": "diverge",
+   "em": "2026-12-31T18:40:35",
    "metodo": "API da Câmara: soma do valor líquido do ano de cada deputado federal de MS e cada nota",
    "fonteUrl": "https://dadosabertos.camara.leg.br/",
    "conferidos": 8,
-   "divergentes": [],
+   "divergentes": [
+    {
+     "item": "Camila Jara · ('39763306000135', '00000112', '2026-10-28')",
+     "site": 2607.0,
+     "fonte": 2607.0,
+     "diferenca": 0.0,
+     "registro": true
+    },
+    {
+     "item": "Marcos Pollon · ('13347016000117', '134034556', '2026-04-03')",
+     "site": 9177.23,
+     "fonte": 9177.23,
+     "diferenca": 0.0,
+     "registro": true
+    }
+   ],
    "comparados": [
     {
      "item": "Beto Pereira",
@@ -847,7 +862,7 @@
    "granularidade": "unidade",
    "unidade": "deputado federal (total da CEAP no ano)",
    "unidadesBase": 8,
-   "registrosBase": 2968,
+   "registrosBase": 2959,
    "selecao": "todas as unidades publicadas",
    "responsavel": "validar_fontes.py — conferência automática do robô diário (consulta própria à fonte, independente da coleta)",
    "metodologia": "ICP 2.0",
@@ -862,9 +877,9 @@
     "Rodolfo Nogueira",
     "Vander Loubet"
    ],
-   "registrosAbrangidos": 2968,
-   "registrosPorTotais": 2968,
-   "registrosConferidosUmAUm": 2850,
+   "registrosAbrangidos": 2959,
+   "registrosPorTotais": 2959,
+   "registrosConferidosUmAUm": 2839,
    "digestsUmAUm": {
     "Beto Pereira": {
      "n": 242,
@@ -877,7 +892,23 @@
    },
    "naoAchadosNaFonte": 68,
    "ambiguasNaFonte": 34,
-   "casadosHoje": 2850,
+   "casadosHoje": 2839,
+   "divergentesRegistros": [
+    {
+     "item": "Camila Jara · ('39763306000135', '00000112', '2026-10-28')",
+     "site": 2607.0,
+     "fonte": 2607.0,
+     "diferenca": 0.0,
+     "registro": true
+    },
+    {
+     "item": "Marcos Pollon · ('13347016000117', '134034556', '2026-04-03')",
+     "site": 9177.23,
+     "fonte": 9177.23,
+     "diferenca": 0.0,
+     "registro": true
+    }
+   ],
    "leiturasIncompletas": [],
    "problemasNaFonte": [
     {
@@ -977,8 +1008,8 @@
      "deputado": "Dr. Luiz Ovando"
     }
    ],
-   "coletaRunId": "53170788134",
-   "duracaoSeg": 62
+   "coletaRunId": "53048382080",
+   "duracaoSeg": 63
   },
   "arrecadacao": {
    "resultado": "confere",
@@ -11718,7 +11749,7 @@
   },
   "contratos-cg": {
    "resultado": "confere",
-   "em": "2027-01-01T10:11:50",
+   "em": "2027-01-01T13:41:36",
    "metodo": "SIG-Transparência da Prefeitura (consulta de contratos do ano): contrato a contrato — valor, situação, fornecedor e objeto (100 = igual, 0 = diferente)",
    "fonteUrl": "https://sig-transparencia.campogrande.ms.gov.br/contratos/consulta",
    "conferidos": 1648,
@@ -13349,7 +13380,7 @@
      }
     ]
    },
-   "coletaRunId": "53148174624",
+   "coletaRunId": "53172129604",
    "duracaoSeg": 2
   },
   "camada-basica": {
