@@ -98,6 +98,10 @@ ok("--max-edicoes 100" in wf2 and "PARADO.json" in wf2 and "redisparado" not in 
 ok(not H.sem_dado_pessoal("CPF 123.456.789-01") and H.sem_dado_pessoal("Fulana, assessora"), "trava de CPF")
 f = H.Fonte(None, 7)
 ok(f.pausa == 7, "pausa por acesso")
+# 01/01/2027 (erro nosso): o caminho do PDF do DOE/MS já vem codificado; não pode virar %2520
+_u = "https://assets.imprensaoficial.ms.gov.br/public/prd/Diario%20Oficial/2026/12/30/DO12375_30_12_2026.pdf"
+ok(H.url_pdf_doems(_u) == _u, "DOE/MS: link já codificado fica igual (sem %2520)")
+ok(H.url_pdf_doems(_u.replace("%20", " ")) == _u, "DOE/MS: link com espaço literal é codificado uma vez")
 src = (ROOT / "scripts/pf_atos_historico.py").read_text(encoding="utf-8")
 ok("max(5.0, a.pausa)" in src and "PESSOAL = (\"nomeacao\", \"exoneracao\")" in src, "pausa mínima de 5 s e só atos de pessoal")
 wf = (ROOT / ".github/workflows/pente-fino-atos-historico.yml").read_text(encoding="utf-8")

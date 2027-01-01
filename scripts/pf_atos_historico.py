@@ -84,6 +84,12 @@ class Diogrande(Fonte):
         return [a for a in g.extrair_atos(pag, ed["numero"], ed["data"], ed["url"]) if a.get("tipo") in PESSOAL], len(pag)
 
 
+def url_pdf_doems(caminho):
+    """Link do PDF do DOE/MS como a API entrega, com espaço codificado uma vez só (01/01/2027, erro nosso: o caminho já
+    vinha com "%20" e era codificado de novo para "%2520", e o servidor respondia 404 em todas as edições)."""
+    return urllib.parse.quote(urllib.parse.unquote(caminho), safe=":/")
+
+
 class Doems(Fonte):
     nome = "doems"
     rotulo = "DOEMS"
@@ -101,7 +107,7 @@ class Doems(Fonte):
                     continue
                 dd, mm, aa = x["dataPublicacao"][:10].split("-")
                 out.append({"chave": x["nomeArquivo"], "numero": x["numero"], "data": f"{aa}-{mm}-{dd}",
-                            "tipo": x.get("descricao"), "url": urllib.parse.quote(x["caminhoArquivo"], safe=":/")})
+                            "tipo": x.get("descricao"), "url": url_pdf_doems(x["caminhoArquivo"])})
             if pag >= (d.get("totalDePaginas") or 1):
                 return out
             pag += 1
