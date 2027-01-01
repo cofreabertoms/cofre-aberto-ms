@@ -38,7 +38,7 @@ hoje = date(2026, 12, 4)
 import coletar_shows as cs  # noqa: E402
 
 tmp = Path(tempfile.mkdtemp())
-cs.HOJE, cs.SAIDA, cs.CACHE = hoje, tmp / "shows.json", tmp / "shows_cache.json"
+cs.HOJE, cs.ANO, cs.SAIDA, cs.CACHE = hoje, hoje.year, tmp / "shows.json", tmp / "shows_cache.json"  # ANO junto (virada 2027)
 cs.populacoes = lambda: {}
 cs.contratos_orgao = lambda cnpj, desde: {}
 show = lambda k, d: {"numeroControlePNCP": k, "objetoCompra": "show da banda Teste", "amparoLegal": {"codigo": 7},

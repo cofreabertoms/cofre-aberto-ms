@@ -227,6 +227,8 @@ if "--rapido" not in sys.argv:
         al = r / "dados/alugueis.json"
         valido2 = al.read_bytes()
         a = json.loads(valido2)
+        if not a["pncp"].get("lista"):  # virada do ano: o ano novo começa sem contratação; o teste não depende do dado do dia
+            a["pncp"]["lista"] = [{"orgao": "Órgão de teste", "valor": 1000}]
         a["pncp"]["lista"][0]["locador"] = {"nome": "FULANO DE TAL", "doc": f"{cpf[:3]}.{cpf[3:6]}.{cpf[6:9]}-{cpf[9:]}", "tipo": "PF"}
         al.write_text(json.dumps(a, ensure_ascii=False), encoding="utf-8")
         shutil.rmtree(r / "bloqueio", ignore_errors=True)
