@@ -91,6 +91,7 @@ relatados para "Já relatado".
   - Rodada sem nenhum download não conta tentativa, para a edição não virar "não verificado" por falha da fonte.
 - 31/12/2026 — Decisões do dono:
   - **Atos retroativos:** no máximo 100 edições por dia por fonte, 1 acesso a cada 10 s, sem redisparo no mesmo dia. A execução para cedo se as 10 primeiras tentativas falharem. Se o DOE/MS recusar com 403/429, a retroativa daquela fonte para (marca `PARADO.json` na fila) e o dono é avisado; não contornar.
+  - 01/01/2027 — a execução agendada das 10h23 UTC não rodou (o GitHub pulou vários agendamentos no dia); disparo manual às 11h50 UTC: DIOGRANDE 0 de 10 (HTTP 200 com página de "não encontrada", igual desde 30/12) e DOE/MS 0 de 10 (HTTP 404 no PDF, motivo novo; não é 403/429, então não houve BLOQUEIO nem `PARADO.json`). Faltam 417 edições do DIOGRANDE e 489 do DOE/MS. Tentar de novo 1 vez por dia; se o DOE/MS passar a 403/429, avisar o dono.
   - **DIOGRANDE:** a página pública fica com o dado até a edição de 29/12/2026 e mostra 1 linha de "fonte fora do ar" enquanto valer a regra dos 7 dias. A linha aparece na próxima geração da página pela coleta.
 - 31/12/2026 — **Emergência (dado pessoal), corrigida no mesmo dia:** nome e 6 dígitos do CPF de favorecidos pessoa física de emendas estavam publicados desde novembro (42 pagamentos):
   - em `dados/emendas_municipios.json` e na cópia do painel;
