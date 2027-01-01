@@ -1,5 +1,5 @@
 {
- "geradoEm": "2027-01-01T10:11:50",
+ "geradoEm": "2027-01-01T13:23:11",
  "fontes": {
   "governo-ms": {
    "resultado": "confere",
@@ -786,27 +786,12 @@
    "duracaoSeg": 10
   },
   "deputados": {
-   "resultado": "diverge",
-   "em": "2026-12-31T18:40:35",
+   "resultado": "confere",
+   "em": "2027-01-01T13:23:11",
    "metodo": "API da Câmara: soma do valor líquido do ano de cada deputado federal de MS e cada nota",
    "fonteUrl": "https://dadosabertos.camara.leg.br/",
    "conferidos": 8,
-   "divergentes": [
-    {
-     "item": "Camila Jara · ('39763306000135', '00000112', '2026-10-28')",
-     "site": 2607.0,
-     "fonte": 2607.0,
-     "diferenca": 0.0,
-     "registro": true
-    },
-    {
-     "item": "Marcos Pollon · ('13347016000117', '134034556', '2026-04-03')",
-     "site": 9177.23,
-     "fonte": 9177.23,
-     "diferenca": 0.0,
-     "registro": true
-    }
-   ],
+   "divergentes": [],
    "comparados": [
     {
      "item": "Beto Pereira",
@@ -862,7 +847,7 @@
    "granularidade": "unidade",
    "unidade": "deputado federal (total da CEAP no ano)",
    "unidadesBase": 8,
-   "registrosBase": 2959,
+   "registrosBase": 2968,
    "selecao": "todas as unidades publicadas",
    "responsavel": "validar_fontes.py — conferência automática do robô diário (consulta própria à fonte, independente da coleta)",
    "metodologia": "ICP 2.0",
@@ -877,9 +862,9 @@
     "Rodolfo Nogueira",
     "Vander Loubet"
    ],
-   "registrosAbrangidos": 2959,
-   "registrosPorTotais": 2959,
-   "registrosConferidosUmAUm": 2839,
+   "registrosAbrangidos": 2968,
+   "registrosPorTotais": 2968,
+   "registrosConferidosUmAUm": 2850,
    "digestsUmAUm": {
     "Beto Pereira": {
      "n": 242,
@@ -892,23 +877,7 @@
    },
    "naoAchadosNaFonte": 68,
    "ambiguasNaFonte": 34,
-   "casadosHoje": 2839,
-   "divergentesRegistros": [
-    {
-     "item": "Camila Jara · ('39763306000135', '00000112', '2026-10-28')",
-     "site": 2607.0,
-     "fonte": 2607.0,
-     "diferenca": 0.0,
-     "registro": true
-    },
-    {
-     "item": "Marcos Pollon · ('13347016000117', '134034556', '2026-04-03')",
-     "site": 9177.23,
-     "fonte": 9177.23,
-     "diferenca": 0.0,
-     "registro": true
-    }
-   ],
+   "casadosHoje": 2850,
    "leiturasIncompletas": [],
    "problemasNaFonte": [
     {
@@ -1008,8 +977,8 @@
      "deputado": "Dr. Luiz Ovando"
     }
    ],
-   "coletaRunId": "53048382080",
-   "duracaoSeg": 63
+   "coletaRunId": "53170788134",
+   "duracaoSeg": 62
   },
   "arrecadacao": {
    "resultado": "confere",
