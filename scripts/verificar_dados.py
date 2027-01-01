@@ -90,6 +90,18 @@ def recente(nome_fonte, data_txt, max_dias, nivel="erro", o_que="dado mais recen
           nivel)
 
 
+def atraso_da_fonte(base, mes_ano):
+    """01/01/2027 (dono): atraso da FONTE registrado em docs/OPERACAO.md (marca `verificar: <base> até MM/AAAA` na tabela
+    de fontes fora do ar) vira aviso, só enquanto o dado mais recente for exatamente o mês registrado. Devolve a data
+    do registro (DD/MM/AAAA) ou None (atraso não registrado ou dado diferente do registrado = continua erro)."""
+    try:
+        import quedas_operacao
+        d = quedas_operacao.atraso_registrado(base, mes_ano)
+    except Exception:
+        return None
+    return d.strftime("%d/%m/%Y") if d else None
+
+
 def queda(nome_fonte, atual, anterior, tolerancia=0.10, nivel="erro"):
     if anterior and atual < anterior * (1 - tolerancia):
         (erros if nivel == "erro" else avisos).append(
@@ -124,9 +136,11 @@ def main():
             ano = ano_de(cg)
             atraso = (HOJE.year * 12 + HOJE.month) - (ano * 12 + ult + 1)
             # a Câmara publica a verba com ~1–2 meses de atraso
+            reg = atraso_da_fonte("camara_cg_verba", f"{ult + 1:02d}/{ano}")
             checa(atraso <= 3, f"Câmara CG: verba até {MESES[ult]}/{ano}",
                   f"**Câmara CG**: verba indenizatória só até {MESES[ult]}/{ano} ({atraso} meses) — "
-                  "veja o log do job coletar_verba_camara (timeouts nos PDFs?)")
+                  + (f"atraso da fonte registrado em docs/OPERACAO.md em {reg}" if reg else
+                     "veja o log do job coletar_verba_camara (timeouts nos PDFs?)"), "aviso" if reg else "erro")
         notas = sum(x.get("totalNotasFiscais") or 0 for x in v)
         ant = versao_anterior("camara_municipal.json")
         queda("Câmara CG — notas fiscais", notas,
@@ -286,8 +300,10 @@ def main():
         ref = mes_ref_ord(j.get("mesReferencia"))
         atraso = (HOJE.year * 12 + HOJE.month) - ref if ref else None
         # tribunais publicam a folha com ~1–2 meses de atraso
+        reg = atraso_da_fonte(f"folha_{nome.lower().replace('-', '_')}", str(j.get("mesReferencia") or ""))
         checa(atraso is not None and atraso <= 3, f"{nome}: folha de {j.get('mesReferencia')}",
-              f"**{nome}**: folha mais recente é de {j.get('mesReferencia')} ({atraso} meses)")
+              f"**{nome}**: folha mais recente é de {j.get('mesReferencia')} ({atraso} meses)"
+              + (f" — atraso da fonte registrado em docs/OPERACAO.md em {reg}" if reg else ""), "aviso" if reg else "erro")
     checa(ativos >= 260, f"Judiciário: {ativos} magistrados ativos", f"**Judiciário**: só {ativos} magistrados ativos (esperado ~286)")
 
     # ---------- Câmaras do interior (aviso) ----------

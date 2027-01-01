@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Queda de fonte registrada em docs/OPERACAO.md (pedido do dono, 28/12/2026): a reserva não refaz o job só por ela e o
-Testar site trata a falha de coleta como aviso por até 7 dias do registro; depois, volta a ser falha."""
+Testar site trata a falha de coleta como aviso por até 7 dias do registro; depois, volta a ser falha.
+Atraso da fonte registrado (`verificar:`) vira aviso no job verificar da coleta (pedido do dono, 01/01/2027)."""
 import sys
 from datetime import date
 from pathlib import Path
@@ -57,6 +58,36 @@ try:
     ok(r2["jobs"]["job1"]["refazer"] is True, "sem queda registrada, o passo que falhou deveria fazer a reserva refazer")
 except Exception as e:  # noqa: BLE001
     erros.append(f"montar() com passo em queda: {type(e).__name__}: {e}")
+
+# 01/01/2027 (dono): atraso da FONTE registrado (`verificar: <base> até MM/AAAA`) vira aviso no job verificar;
+# dado mais velho que o registrado (problema nosso) ou atraso não registrado continua falha.
+TV = T.replace("| 25/12/2026 | Folha Y | HTTP 500 | 25/12/2026 |",
+               "| 01/01/2027 | Folha do TJMS | só até 09/2026 na fonte · `verificar: folha_tjms até 09/2026` | 01/01/2027 |")
+ok(Q.atraso_registrado("folha_tjms", "09/2026", TV) == date(2027, 1, 1), "atraso registrado não foi lido")
+ok(Q.atraso_registrado("folha_tjms", "08/2026", TV) is None, "dado mais velho que o registrado deveria continuar falha")
+ok(Q.atraso_registrado("folha_trt24", "09/2026", TV) is None, "base sem registro deveria continuar falha")
+ok(Q.atraso_registrado("folha_tjms", "09/2026", T) is None, "sem marca, sem aviso")
+import tempfile, importlib  # noqa: E401,E402
+with tempfile.TemporaryDirectory() as td:
+    arq = Path(td) / "OPERACAO.md"
+    arq.write_text(TV, encoding="utf-8")
+    orig = Q.OPERACAO
+    Q.OPERACAO = arq
+    try:
+        V = importlib.import_module("verificar_dados")
+        V.erros.clear(); V.avisos.clear(); V.ok.clear()
+        for mes in ("09/2026", "08/2026"):
+            reg = V.atraso_da_fonte("folha_tjms", mes)
+            V.checa(False, "ok", f"TJMS {mes}", "aviso" if reg else "erro")
+        ok(V.avisos == ["TJMS 09/2026"] and V.erros == ["TJMS 08/2026"], f"verificar_dados: avisos={V.avisos} erros={V.erros}")
+        V.erros.clear(); V.avisos.clear(); V.ok.clear()
+    finally:
+        Q.OPERACAO = orig
+vsrc = (ROOT / "scripts/verificar_dados.py").read_text(encoding="utf-8")
+ok(vsrc.count("atraso_da_fonte(") >= 3, "verificar_dados não consulta o atraso registrado na verba da Câmara CG e nas folhas")
+real_ops = (ROOT / "docs/OPERACAO.md").read_text(encoding="utf-8")
+for base in ("camara_cg_verba", "folha_tjms"):
+    ok(any(b == base for q in Q.quedas(real_ops) for b, _ in q["verificar"]), f"docs/OPERACAO.md sem a marca de {base}")
 if erros:
     print("\n".join("❌ " + e for e in erros)); print(f"❌ quedas registradas: {oks} OK · {len(erros)} erro(s)"); sys.exit(1)
 print(f"✅ quedas registradas em docs/OPERACAO.md: {oks} checagens OK")

@@ -5,6 +5,9 @@ Na tabela "Fontes fora do ar, velhas ou bloqueadas", a linha da queda pode traze
   `passo: <nome do passo da coleta>`  → a reserva do GitHub não refaz o job só por esse passo (fica a tentativa diária)
   `monitor: <id da fonte no monitoramento>` → no Testar site, a "falha de coleta" dessa fonte vira aviso por até
                                              7 dias contados da data de registro (1ª coluna); depois volta a ser falha.
+  `verificar: <id> até MM/AAAA` → no job "verificar" da coleta, o atraso dessa base vira aviso enquanto o dado mais
+                                  recente for exatamente o mês registrado (pedido do dono, 01/01/2027). Dado mais velho
+                                  que o registrado (problema nosso) ou atraso não registrado continua falha.
 A página continua mostrando a data do dado (nada muda no site nem no ICP).
 """
 import re
@@ -32,7 +35,8 @@ def quedas(texto=None):
         if not m:
             continue
         out.append({"desde": date(int(m[3]), int(m[2]), int(m[1])), "fonte": m[4].strip(),
-                    "passos": re.findall(r"`passo:\s*([^`]+?)\s*`", ln), "monitor": re.findall(r"`monitor:\s*([^`]+?)\s*`", ln)})
+                    "passos": re.findall(r"`passo:\s*([^`]+?)\s*`", ln), "monitor": re.findall(r"`monitor:\s*([^`]+?)\s*`", ln),
+                    "verificar": re.findall(r"`verificar:\s*(\S+)\s+até\s+(\d{2}/\d{4})\s*`", ln)})
     return out
 
 
@@ -49,3 +53,12 @@ def monitor_em_aviso(hoje, texto=None):
             for fid in q["monitor"]:
                 out[fid] = (q["desde"], ate)
     return out
+
+
+def atraso_registrado(base, mes_ano, texto=None):
+    """Data de registro (date) se o atraso da base até mes_ano ("MM/AAAA") está registrado como atraso da fonte; senão None."""
+    for q in quedas(texto):
+        for b, m in q.get("verificar", []):
+            if b == base and m == mes_ano:
+                return q["desde"]
+    return None
