@@ -180,7 +180,7 @@ def atualizar_kit_imprensa(cg, est, fed, sen, pref, emendas, mags, status, cx, c
             f'{media:.1f}'.replace(".", ",") + ' funcionários por vereador. Bom gancho para comparar com outras capitais de porte semelhante.</li>')
     if emendas_tot:
         html = troca_auto(html, "pauta-emendas",
-            f'<li><strong>"Emendas parlamentares somam {valor_curto(emendas_tot)} em MS neste ano"</strong> — matéria sobre para onde vai '
+            f'<li><strong>"Emendas parlamentares somam {valor_curto(emendas_tot)} em MS no ano"</strong> — matéria sobre para onde vai '
             f'o dinheiro das emendas de deputados e senadores sul-mato-grossenses, com o ranking por parlamentar disponível no painel.</li>')
     p.write_text(html, encoding="utf-8")
     md = press_md(html)

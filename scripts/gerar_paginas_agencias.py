@@ -193,7 +193,7 @@ def pagina(p, ag, periodo, total):
         blocos.append(f"<h2>Diárias</h2><p><strong>{brl(d['valor'])}</strong> em {milhar(d['trechos'])} trechos de viagem pagos em {ag['ano']}, "
                       "segundo a consulta de diárias do Portal da Transparência de MS (só o total do órgão; quem viajou fica no Portal).</p>")
     else:
-        blocos.append("<h2>Diárias</h2><p>Nenhuma diária deste órgão aparece na consulta de diárias do Portal da Transparência de MS neste ano.</p>")
+        blocos.append("<h2>Diárias</h2><p>Nenhuma diária deste órgão aparece na consulta de diárias do Portal da Transparência de MS no ano.</p>")
     # fornecedores
     if p["forn"]:
         blocos.append(f"<h2>Maiores fornecedores</h2><p>Empresas que mais receberam do órgão em {ag['ano']} (valor pago). Ficam fora entes públicos, "

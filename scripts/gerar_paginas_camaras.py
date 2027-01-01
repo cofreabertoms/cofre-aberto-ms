@@ -407,7 +407,7 @@ def bloco_despesas_vereador(nome, sl, c, d, ver, nv, vb, ano):
                  "<b>pago</b> informado pelo portal: empenho ainda não pago entra com pago zero, e o empenhado aparece no detalhe de "
                  "cada linha. <b>Não entra aqui</b> o que o portal não "
                  "separa por vereador: a folha agregada, os servidores e os gastos da câmara como instituição. Vereador com "
-                 "\"—\" não teve empenho em seu nome no portal neste ano.")
+                 "\"—\" não teve empenho em seu nome no portal, no ano.")
         if vb:
             intro += (" <b>Notas fiscais de cada vereador: não verificado</b> — o portal mostra o valor da verba pago a cada "
                       "vereador, mas não publica as notas fiscais nem a prestação de contas de cada um. Quem quiser as notas "
