@@ -1,6 +1,6 @@
 # Kit de Imprensa — Cofre Aberto MS
 
-*Última atualização: 31 de dezembro de 2026 — gerado automaticamente a partir de press.html*
+*Última atualização: 1 de janeiro de 2027 — gerado automaticamente a partir de press.html*
 
 Este documento reúne informações para jornalistas que queiram cobrir o **Cofre Aberto MS**, uma plataforma independente de transparência pública sobre gastos de parlamentares e da Prefeitura de Campo Grande.
 
@@ -35,12 +35,12 @@ O projeto nasceu da constatação de que, embora esses dados sejam legalmente p�
 | **R$ 16,0 mi** | CEAP paga aos 25 deputados estaduais de MS em 2026 |
 | **R$ 4,3 mi** | CEAP dos 8 deputados federais de MS em 2026 |
 | **R$ 1,4 mi** | CEAPS dos 3 senadores de MS em 2026 |
-| **R$ 427,4 mi** | Emendas parlamentares pagas em Mato Grosso do Sul em 2026 |
+| **R$ 430,4 mi** | Emendas parlamentares pagas em Mato Grosso do Sul em 2026 |
 | **R$ 5,1 mi/mês** | Folha de pessoal dos 29 gabinetes da Câmara de Campo Grande (688 funcionários, novembro/2026) |
 | **R$ 24,0 mi/mês** | Folha bruta dos 286 magistrados ativos de MS (TJMS e TRT24, com a gratificação eleitoral do TRE-MS) |
 | **572** | Empresas pagas por mais de um político de MS ou também pela Prefeitura (aba Conexões) |
 | **438** | Pessoas com líquido acima do teto constitucional no último mês publicado (aba Supersalários) |
-| **385** | Sinais de atenção da Auditoria automática (31 de nível forte) |
+| **368** | Sinais de atenção da Auditoria automática (30 de nível forte) |
 | **100%** | Dos dados vêm de fontes oficiais — estimativas são sempre marcadas (ver Metodologia) |
 
 Todos os números são recalculados automaticamente pela coleta diária e podem variar ligeiramente a cada consulta — os valores acima refletem o estado do painel na data desta atualização.
@@ -60,7 +60,7 @@ Ideias de matéria pensadas para veículos de Mato Grosso do Sul, com dados já 
 1. **"Quem mais e quem menos gastou a verba indenizatória em 2026"** — entre os 29 vereadores de Campo Grande, o uso da cota anual de R$ 300 mil por gabinete vai de 52% (Jean Ferreira) a 75% (Dr. Jamal). Bom gancho para pedir explicação aos gabinetes nos dois extremos — o painel mostra mês a mês e nota a nota.
 2. **"A Câmara de Campo Grande é a única do estado que não publica a verba indenizatória em formato de dados abertos"** — enquanto a maioria das câmaras municipais de MS usa sistemas com API pública (Fiorilli, SAPL), a Câmara de Campo Grande só divulga a verba indenizatória em PDFs individuais por vereador, dificultando a fiscalização por qualquer sistema automatizado, inclusive por este projeto.
 3. **"R$ 5,1 mi por mês: o custo da folha de pessoal dos gabinetes da Câmara de Campo Grande"** — com 688 funcionários distribuídos entre 29 gabinetes (novembro/2026), uma média de 23,7 funcionários por vereador. Bom gancho para comparar com outras capitais de porte semelhante.
-4. **"Emendas parlamentares somam R$ 427,4 mi em MS neste ano"** — matéria sobre para onde vai o dinheiro das emendas de deputados e senadores sul-mato-grossenses, com o ranking por parlamentar disponível no painel.
+4. **"Emendas parlamentares somam R$ 430,4 mi em MS neste ano"** — matéria sobre para onde vai o dinheiro das emendas de deputados e senadores sul-mato-grossenses, com o ranking por parlamentar disponível no painel.
 5. **"Site mostra nota fiscal por nota fiscal de vereadores, deputados e senadores de MS"** — pauta de perfil sobre o próprio projeto: como foi feito, quem mantém, que dificuldades a coleta automática enfrenta (PDFs, sistemas fora do ar, formatos inconsistentes entre câmaras).
 6. **"CEAP dos deputados estaduais de MS: veja onde cada um gastou"** — releitura local do tipo de matéria que já é comum sobre a Câmara dos Deputados em Brasília, mas aplicada à ALEMS, com dados que raramente chegam à imprensa local em formato consolidado.
 
