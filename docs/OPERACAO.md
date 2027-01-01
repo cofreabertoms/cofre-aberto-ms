@@ -5,6 +5,12 @@ de fonte, teste lento, falha intermitente, log) são corrigidos e publicados sem
 do ar, dado velho ou fonte bloqueada: anotar aqui e tentar de novo 1 vez por dia, sem avisar o dono. O que muda dado
 publicado, ICP, dado pessoal, base nova, custo, DNS/Cloudflare ou histórico do Git continua indo para o dono.
 
+Regra do dono (01/01/2027): **antes de marcar qualquer coisa como "fonte fora do ar", "problema na fonte" ou "aguardando a
+fonte", reproduzir a falha com o link exato que a própria fonte publica** (o link da página ou da API da fonte, não o que o
+coletor monta). Se o link da fonte funciona e o nosso não, é erro nosso: corrigir o coletor, e não registrar como queda.
+Na linha da queda, dizer qual link da fonte foi testado. (Origem: o 404 do DOE/MS de 01/01/2027 era o coletor
+codificando de novo o link que a API já entregava codificado.)
+
 Formato: uma linha por evento, mais recente no topo — data (Campo Grande) · o quê · causa · o que foi feito (commit).
 
 ## Para o relatório de domingo
