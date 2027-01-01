@@ -11,6 +11,7 @@ gera dados/transferencias_uniao_ms.json.
 Uso: python3 scripts/coletar_transferencias_uniao_ms.py
 """
 
+import virada_ano  # noqa: E402  ano novo sem registro → ano anterior com aviso (01/01/2027)
 import sys as _sys_cg, pathlib as _pl_cg  # noqa: E401
 _sys_cg.path.insert(0, str(_pl_cg.Path(__file__).resolve().parent))
 from datas_cg import hoje as _hoje_cg, agora as _agora_cg, agora_local as _agora_local_cg  # noqa: E402,F401 — datas em Campo Grande
@@ -124,7 +125,7 @@ def main():
         CACHE.write_text(json.dumps(cache, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     saida = {"ultimaAtualizacao": _agora_local_cg().strftime("%Y-%m-%dT%H:%M:%S"),
              "fonte": "Portal da Transparência do Governo Federal (CGU) — transferências (dados abertos)", **ms}
-    SAIDA.write_text(json.dumps(saida, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    saida = virada_ano.gravar(SAIDA, saida, tem_dados=bool(saida.get("total")), ano=ANO)
     print(f"✅ transferencias_uniao_ms.json — R$ {saida['total']:,.0f} para MS em {ANO} (até {saida['ate']})")
     return 0
 

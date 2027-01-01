@@ -28,6 +28,7 @@ Uso: python3 scripts/coletar_precos.py [--minutos N] [--so-saida]
 import sys as _sys_cg, pathlib as _pl_cg  # noqa: E401
 _sys_cg.path.insert(0, str(_pl_cg.Path(__file__).resolve().parent))
 from datas_cg import hoje as _hoje_cg, agora as _agora_cg, agora_local as _agora_local_cg  # noqa: E402,F401 — datas em Campo Grande
+import virada_ano  # noqa: E402  ano novo sem registro → ano anterior com aviso (01/01/2027)
 import json, re, statistics, sys, time, unicodedata
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta
@@ -369,13 +370,13 @@ def montar(cache, meses=None):
                       "maior": round(vals[-1], 2), "orgaos": len({x["orgao"] for x in lst}),
                       "itens": sorted(lst, key=lambda x: -x["precoUnidade"])})
     saida.sort(key=lambda p: -p["compras"])
-    SAIDA.write_text(json.dumps({"ano": ANO, "ultimaAtualizacao": _agora_local_cg().strftime("%Y-%m-%dT%H:%M:%S"),
+    virada_ano.gravar(SAIDA, {"ano": ANO, "ultimaAtualizacao": _agora_local_cg().strftime("%Y-%m-%dT%H:%M:%S"),
                                  "fonte": "Portal Nacional de Contratações Públicas (PNCP) — itens e resultados homologados de compras de órgãos de MS",
                                  "fonteUrl": "https://pncp.gov.br/",
                                  "totalPrecos": sum(p["compras"] for p in saida),
                                  "comprasPendentes": cache.get("_pendentes"),
                                  "meses": meses,  # rodízio: data da leitura completa de cada mês e situação (16/12/2026)
-                                 "produtos": saida}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+                                 "produtos": saida}, tem_dados=bool(saida), ano=ANO)
     print(f"✅ precos.json — " + ", ".join(f"{p['nome']}: {p['compras']} preços, mediana R$ {p['mediana']}" for p in saida))
 
 

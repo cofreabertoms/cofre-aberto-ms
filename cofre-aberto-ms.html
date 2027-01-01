@@ -3099,6 +3099,25 @@ function neutralizarTexto(o) {
   return o;
 }
 
+// Virada do ano (pedido do dono, 01/01/2027): enquanto o ano novo não tem registro na fonte, a base traz o ano anterior com
+// "avisoAno"; quando entra o 1º registro, traz o ano novo e "anoAnterior" (o ano que fechou continua acessível).
+function comAno(tab, d, render, atual) {
+  render(d);
+  const sec = document.getElementById("tab-" + tab);
+  if (!sec) return;
+  let el = sec.querySelector(":scope > .faixa-ano");
+  if (!el) { el = document.createElement("p"); el.className = "aviso faixa-ano"; el.style.cssText = "margin:0 0 14px;font-size:.86rem"; sec.prepend(el); }
+  const maiusc = t => t.charAt(0).toUpperCase() + t.slice(1);
+  if (atual) {
+    el.innerHTML = `Mostrando ${d.ano} (ano anterior). <a href="#" class="faixa-ano-volta">Voltar para ${atual.ano}</a>`;
+    el.querySelector("a").onclick = e => { e.preventDefault(); comAno(tab, atual, render); };
+  } else if (d.avisoAno) {
+    el.innerHTML = `ℹ️ <b>${escHTML(maiusc(d.avisoAno))}.</b>`;
+  } else if (d.anoAnterior && d.anoAnterior.arquivo) {
+    el.innerHTML = `Mostrando ${d.ano}. <a href="#" class="faixa-ano-ver">Ver ${d.anoAnterior.ano}</a>`;
+    el.querySelector("a").onclick = e => { e.preventDefault(); carregarJSON(d.anoAnterior.arquivo).then(a => { if (a) comAno(tab, a, render, d); }); };
+  } else { el.remove(); }
+}
 async function carregarJSON(url) {
   try {
     const r = await fetch(url, { cache: 'no-store', signal: AbortSignal.timeout(8000) });
@@ -8063,7 +8082,7 @@ async function init() {
       }
       if (btn.dataset.tab === "precos" && !window._prLoaded) {
         window._prLoaded = true;
-        carregarJSON("dados/precos.json").then(d => { if (d) renderPrecos(d); });
+        carregarJSON("dados/precos.json").then(d => { if (d) comAno("precos", d, renderPrecos); });
       }
       if (btn.dataset.tab === "confiabilidade" && !window._icpLoaded) {
         window._icpLoaded = true;
@@ -8071,15 +8090,15 @@ async function init() {
       }
       if (btn.dataset.tab === "alugueis" && !window._alLoaded) {
         window._alLoaded = true;
-        carregarJSON("dados/alugueis.json").then(d => { if (d) renderAlugueis(d); });
+        carregarJSON("dados/alugueis.json").then(d => { if (d) comAno("alugueis", d, renderAlugueis); });
       }
       if (btn.dataset.tab === "shows" && !window._shLoaded) {
         window._shLoaded = true;
-        carregarJSON("dados/shows.json").then(d => { if (d) renderShows(d); });
+        carregarJSON("dados/shows.json").then(d => { if (d) comAno("shows", d, renderShows); });
       }
       if (btn.dataset.tab === "votacoes" && !window._vtLoaded) {
         window._vtLoaded = true;
-        carregarVotacoes().then(d => { if (d) renderVotacoes(d); });
+        carregarVotacoes().then(d => { if (d) comAno("votacoes", d, renderVotacoes); });
         carregarProducao().then(renderProducaoRanking);
       }
       if (btn.dataset.tab === "eleicoes" && !window._elLoaded) {

@@ -207,6 +207,8 @@ jobs:
         run: python3 tests/test_tjms_primaria.py
       - name: Queda de fonte registrada em docs/OPERACAO.md (reserva não refaz; aviso por 7 dias; pedido do dono de 28/12/2026)
         run: python3 tests/test_quedas_operacao.py
+      - name: Virada do ano — ano novo sem registro mostra o ano anterior com aviso (pedido do dono, 01/01/2027)
+        run: python3 tests/test_virada_ano.py
       - name: Emendas — problema na fonte (CGU download × API com protocolo; aprovado pelo dono em 27/12/2026)
         run: python3 tests/test_problema_fonte_emendas.py
       - name: Selo do ICP no lugar da nota (só exibição; aprovado pelo dono em 27/12/2026)

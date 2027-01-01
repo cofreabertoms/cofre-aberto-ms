@@ -21,6 +21,7 @@ são relidas para pegar o valor homologado e a empresa).
 import sys as _sys_cg, pathlib as _pl_cg  # noqa: E401
 _sys_cg.path.insert(0, str(_pl_cg.Path(__file__).resolve().parent))
 from datas_cg import hoje as _hoje_cg, agora as _agora_cg, agora_local as _agora_local_cg  # noqa: E402,F401 — datas em Campo Grande
+import virada_ano  # noqa: E402  ano novo sem registro → ano anterior com aviso (01/01/2027)
 import json, re, sys, time, unicodedata
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta
@@ -260,7 +261,9 @@ def main():
     if atrasados:
         print(f"⚠️ shows: leitura incompleta das inexigibilidades de {', '.join(atrasados)} "
               f"({'; '.join(sorted({motivos.get(m) or 'sem motivo' for m in atrasados}))}) — esses meses ficam com os dados da coleta anterior")
-    if not lidos and cache:
+    # 01/01/2027: no começo do ano novo a fonte ainda não tem inexigibilidade; "nada lido" só é falha se o cache já
+    # tinha registro deste ano (senão o ano novo fica vazio de verdade e virada_ano publica o ano anterior com aviso)
+    if not lidos and (incompletos or any(not k.startswith("_") and (c or {}).get("ano") == ANO for k, c in cache.items())):
         print("  ⚠️ shows: nenhuma inexigibilidade lida nesta coleta — mantido o anterior")
         falhou = True
 
@@ -367,7 +370,7 @@ def main():
     if falhou and anterior:
         print("❌ sem dados novos — arquivo mantido")
         sys.exit(1)
-    SAIDA.write_text(json.dumps({
+    virada_ano.gravar(SAIDA, {
         "ano": ANO, "ultimaAtualizacao": _agora_local_cg().strftime("%Y-%m-%dT%H:%M:%S"),
         "fonte": "Portal Nacional de Contratações Públicas (PNCP) — inexigibilidades do art. 74, II da Lei 14.133/2021 (profissional do setor artístico) em MS",
         "fonteUrl": "https://pncp.gov.br/",
@@ -375,7 +378,7 @@ def main():
         "outras": {"quantidade": len(itens) - len(shows), "valor": round(sum(x["valor"] for x in itens if x["tipo"] != "show"), 2)},
         "ranking": ranking, "artistasEmVariosOrgaos": repetidos, "shows": shows, "meses": pm.resumo_publico(estado, sit),
         "outrasContratacoes": [x for x in itens if x["tipo"] != "show"][:300],
-        "_populacoes": pops}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        "_populacoes": pops}, tem_dados=bool(itens), ano=ANO)
     print("  " + pl.resumo())
     print(f"✅ shows.json — {len(shows)} shows (R$ {sum(x['valor'] for x in shows):,.0f}), {len(ranking)} órgãos/cidades, "
           f"{sum(1 for x in shows if x['artista'])} com artista identificado, {len(repetidos)} artistas em mais de um órgão")

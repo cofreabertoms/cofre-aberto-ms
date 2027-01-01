@@ -23,6 +23,7 @@ sys_path_cpf = __import__('sys').path.insert(0, str(__import__('pathlib').Path(_
 import cpf_privado  # noqa: E402  dígitos de CPF só em memória (privado/cpf6, cifrado no repositório)
 _sys_cg.path.insert(0, str(_pl_cg.Path(__file__).resolve().parent))
 from datas_cg import hoje as _hoje_cg, agora as _agora_cg, agora_local as _agora_local_cg  # noqa: E402,F401 — datas em Campo Grande
+import virada_ano  # noqa: E402  ano novo sem registro → ano anterior com aviso (01/01/2027)
 import json, re, time, unicodedata
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta
@@ -325,7 +326,7 @@ def main():
         a["valor"] += c["valor"] or 0
     com_vinc = [a for a in lista_pref if a["vinculos"]] + [c for c in contr if c["locador"] and c["locador"]["vinculos"]]
 
-    SAIDA.write_text(json.dumps({
+    virada_ano.gravar(SAIDA, {
         "ano": ANO, "ultimaAtualizacao": _agora_local_cg().strftime("%Y-%m-%dT%H:%M:%S"),
         "prefeitura": {"total": round(sum(a["valor"] for a in lista_pref), 2), "pagamentos": len(pag), "locadores": len(lista_pref),
                        "ate": datas[-1] if datas else None, "coleta": pref.get("ultimaAtualizacao"),
@@ -338,7 +339,7 @@ def main():
                  "porCidade": sorted(({**a, "valor": round(a["valor"], 2)} for a in por_cidade.values()), key=lambda a: -a["valor"]),
                  "mesesIncompletos": falhos, "motivosMesesIncompletos": {m: MOTIVOS.get(m) for m in falhos},
                  "meses": meses_lidos, "lista": contr},
-        "comVinculo": len(com_vinc)}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        "comVinculo": len(com_vinc)}, tem_dados=bool(contr) or str(datas[-1] if datas else "")[:4] == str(ANO), ano=ANO)
     print("  " + pl.resumo())
     print(f"✅ alugueis.json — Prefeitura de CG {brl(sum(a['valor'] for a in lista_pref))} a {len(lista_pref)} locadores; "
           f"PNCP {len(contr)} contratações ({brl(sum(c['valor'] or 0 for c in contr))}); {len(com_vinc)} com ligação política ou sinal")

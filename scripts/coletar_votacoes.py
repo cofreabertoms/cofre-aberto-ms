@@ -17,6 +17,7 @@ Gera dados/votacoes.json; cache em dados/votacoes_cache.json.
 import sys as _sys_cg, pathlib as _pl_cg  # noqa: E401
 _sys_cg.path.insert(0, str(_pl_cg.Path(__file__).resolve().parent))
 from datas_cg import hoje as _hoje_cg, agora as _agora_cg, agora_local as _agora_local_cg  # noqa: E402,F401 — datas em Campo Grande
+import virada_ano  # noqa: E402  ano novo sem registro → ano anterior com aviso (01/01/2027)
 import json, re, sys, time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta
@@ -186,10 +187,10 @@ def main():
     if not cam and not sen:
         print("❌ sem votações — arquivo mantido")
         sys.exit(1)
-    SAIDA.write_text(json.dumps({"ano": ANO, "ultimaAtualizacao": _agora_local_cg().strftime("%Y-%m-%dT%H:%M:%S"),
+    virada_ano.gravar(SAIDA, {"ano": ANO, "ultimaAtualizacao": _agora_local_cg().strftime("%Y-%m-%dT%H:%M:%S"),
                                  "fonte": "Câmara dos Deputados (dadosabertos.camara.leg.br) e Senado Federal (legis.senado.leg.br) — votações nominais do plenário",
                                  "parlamentares": cam + sen, "quadroCamara": quadro, "quadroSenado": quadro_sen},
-                                ensure_ascii=False, indent=1), encoding="utf-8")
+                      tem_dados=any(p.get("nominais") for p in cam + sen), ano=ANO, indent=1)
     print(f"✅ votacoes.json — {len(cam)} deputados federais, {len(sen)} senadores de MS")
     for p in cam + sen:
         print(f"   {p['nome']}: votou em {p['votou']} de {p['nominais']} ({p['participacao']}%)")
