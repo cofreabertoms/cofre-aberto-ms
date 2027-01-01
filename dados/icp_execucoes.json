@@ -494,13 +494,13 @@
   "producao": "sem_avisos",
   "arrecadacao": "sem_avisos",
   "camada-basica": "sem_avisos",
-  "contratos-cg": "fonte_indisponivel",
-  "shows": "fonte_indisponivel",
-  "alugueis": "fonte_indisponivel",
+  "contratos-cg": "sem_avisos",
+  "shows": "parcial",
+  "alugueis": "com_erros",
   "governo-ms": "sem_avisos",
   "obras": "sem_avisos",
-  "auditoria": "fonte_indisponivel",
-  "emendas": "com_erros",
+  "auditoria": "parcial",
+  "emendas": "com_avisos",
   "deputados": "com_avisos"
  },
  "inicio": "2027-01-01T04:37:29Z",
@@ -828,6 +828,11 @@
   "motivos": []
  },
  "basesDeOutraExecucao": {
-  "deputados": "53048382080"
+  "deputados": "53048382080",
+  "emendas": "53148174624",
+  "contratos-cg": "53148174624",
+  "shows": "53148174624",
+  "alugueis": "53148174624",
+  "auditoria": "53148174624"
  }
 }

@@ -1,8 +1,8 @@
 {
  "_sobre": "Data da coleta por base (item b da correção de 27/12/2026). Gerado por scripts/coleta_por_base.py; aviso=true: a página mostra que os dados dessa base são da data em ultima_ok.",
- "gerado": "2027-01-01T01:07:00-04:00",
+ "gerado": "2027-01-01T10:02:53-04:00",
  "dia_cg": "2027-01-01",
- "execucao": "53089396953",
+ "execucao": "53148174624",
  "jobs": {
   "coletar_camaras_ms": {
    "resultado": "success",
@@ -27,10 +27,8 @@
   "coletar_emendas_alems": {
    "resultado": "success",
    "dia": "2027-01-01",
-   "refazer": true,
-   "pendentes": [
-    "Coletar folha dos funcionários da Prefeitura de Campo Grande"
-   ]
+   "refazer": false,
+   "pendentes": []
   },
   "coletar_fontes_auditoria": {
    "resultado": "success",
@@ -361,7 +359,7 @@
    "situacao": "ok",
    "coleta": "2027-01-01",
    "aviso": false,
-   "minutos": 1.5,
+   "minutos": 0.4,
    "limite": 5.0
   },
   "coletar_contratos_cg|Leis novas das emendas de CG": {
@@ -403,7 +401,7 @@
    "situacao": "ok",
    "coleta": "2027-01-01",
    "aviso": false,
-   "minutos": 10.0,
+   "minutos": 5.0,
    "limite": 18.0
   },
   "coletar_contratos_cg|Preço unitário pago pelo mesmo item em órgãos de MS": {
@@ -427,7 +425,7 @@
    "situacao": "ok",
    "coleta": "2027-01-01",
    "aviso": false,
-   "minutos": 0.0,
+   "minutos": 0.1,
    "limite": 41.0
   },
   "coletar_emendas_alems|Coletar emendas por município": {
@@ -455,7 +453,7 @@
    "situacao": "ok",
    "coleta": "2027-01-01",
    "aviso": false,
-   "minutos": 2.7,
+   "minutos": 2.8,
    "limite": 7.0
   },
   "coletar_emendas_alems|Coletar servidores da ALEMS": {
@@ -467,7 +465,7 @@
    "situacao": "ok",
    "coleta": "2027-01-01",
    "aviso": false,
-   "minutos": 0.3,
+   "minutos": 0.4,
    "limite": 10.0
   },
   "coletar_emendas_alems|Coletar folha dos funcionários da Prefeitura de Campo Grande": {
@@ -477,13 +475,12 @@
    "paginas": [
     "/prefeitura-campo-grande/funcionarios/"
    ],
-   "ultima_ok": "2026-12-31",
-   "situacao": "falhou",
+   "ultima_ok": "2027-01-01",
+   "situacao": "ok",
    "coleta": "2027-01-01",
-   "aviso": true,
-   "minutos": 0.5,
-   "limite": 20.0,
-   "motivo": "a fonte respondeu com erro"
+   "aviso": false,
+   "minutos": 0.6,
+   "limite": 20.0
   },
   "coletar_fontes_federais|Campanhas dos parlamentares e do Executivo no TSE": {
    "job": "coletar_fontes_federais",
@@ -628,7 +625,7 @@
    "situacao": "falhou",
    "coleta": "2027-01-01",
    "aviso": true,
-   "minutos": 4.4,
+   "minutos": 0.1,
    "limite": 6.0,
    "motivo": "a fonte respondeu com erro"
   },
@@ -643,7 +640,7 @@
    "situacao": "falhou",
    "coleta": "2027-01-01",
    "aviso": true,
-   "minutos": 13.6,
+   "minutos": 2.3,
    "limite": 17.0,
    "motivo": "a fonte respondeu com erro"
   },
@@ -656,7 +653,7 @@
    "situacao": "ok",
    "coleta": "2027-01-01",
    "aviso": false,
-   "minutos": 9.1,
+   "minutos": 0.1,
    "limite": 19.0
   },
   "coletar_fontes_auditoria|Licitações dos órgãos estaduais no PNCP": {
@@ -668,7 +665,7 @@
    "situacao": "ok",
    "coleta": "2027-01-01",
    "aviso": false,
-   "minutos": 0.1,
+   "minutos": 0.0,
    "limite": 11.0
   }
  }
