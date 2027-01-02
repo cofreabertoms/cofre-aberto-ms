@@ -18,6 +18,7 @@ como arquivo em fotos/p/ — a prévia do WhatsApp/Facebook precisa de uma URL
 de imagem. Os arquivos só são reescritos quando o conteúdo muda.
 """
 
+import suplencia  # noqa: E402  troca de titular por suplente (01/01/2027)
 import base64, hashlib, html, json, re, unicodedata
 from datetime import date, datetime
 from pathlib import Path
@@ -170,13 +171,16 @@ def coleta():
         return out[:8]
 
     lista = []
-    for v in _anotar_notas_cg(carregar("camara_municipal.json").get("vereadores", [])):
+    # suplência (pedido do dono de 01/01/2027): quem saiu continua com página e histórico depois da posse do suplente
+    _ver_cg = suplencia.com_quem_saiu(carregar("camara_municipal.json").get("vereadores", []), _hoje_cg(), "vereador-cg")
+    for v in _anotar_notas_cg(_ver_cg):
         vi = v.get("verbaIndenizatoria") or {}
         cats = {}
         for n in v.get("despesas") or []:
             k = (n.get("descricao") or n.get("ato") or "Outros").strip()[:60] or "Outros"
             cats[k] = cats.get(k, 0) + (n.get("valor") or 0)
         lista.append(dict(grupo="vereador", nome=v["nome"], partido=v.get("partido"), uf="MS", foto=v.get("foto"), gabinete=v.get("gabinete"),
+                          exerceuAte=v.get("exerceuAte"),
                           nomeCompleto=v.get("nomeCompleto"), total=vi.get(f"gastoPago{ANO}") or 0,
                           cota=vi.get(f"cotaAnual{ANO}"), notas=v.get("despesas") or [],
                           totalNotas=v.get("totalNotasFiscais") or len(v.get("despesas") or []),
@@ -966,8 +970,10 @@ def corpo_vereador_cg(p, g, cargo, img_html, total, n, var_txt, resumo, painel, 
     VER = "vereadores"
     col = lambda k: [x[k] for x in G.values()]
     nome_completo = (" · " + e(p["nomeCompleto"])) if p.get("nomeCompleto") else ""
+    _t, _papel = suplencia.troca_de(p["nome"], "vereador-cg")
+    _sup = suplencia.linha_topo(p["nome"], _hoje_cg(), "vereador-cg", link_nova=((_t or {}).get("sai") or {}).get("linkNova"))
     perfil = (f"<div class=\"perfil\">{img_html}<div><h1>{e(p['nome'])}</h1><div class=\"cargo\">{e(cargo)} · {e(p['partido'] or 'sem partido')}"
-              f"{nome_completo}</div></div></div>")
+              f"{nome_completo}</div>" + (f"<div class=\"cargo\"><b>{_sup}</b></div>" if _sup else "") + "</div></div>")
     # ---- frase-resumo e números principais (sempre gerados dos dados)
     if me:
         pg = lp.posicao(me["gab"], col("gab"))
@@ -1009,7 +1015,9 @@ def corpo_vereador_cg(p, g, cargo, img_html, total, n, var_txt, resumo, painel, 
         + (f"<p>Diárias 2025–2026: {lp.comparacao(me['diarias'], col('diarias'), VER)}.</p>" if me else "")
         + f"<p>Destino e motivo de cada viagem: {lp.nv('O portal novo da Câmara ainda não publica destino e motivo por diária.')}.</p>"
         "<p class='aviso'>Portal novo da Câmara de Campo Grande. Destino e motivo de cada viagem ainda não estão publicados aqui.</p>")
-    S["emendas"] = bloco_emendas(p) + bloco_emendas_vereadores.bloco(p["nome"]) + emendas_pagas_cg.metodo(e)
+    _nota_ant = suplencia.nota_emendas_antecessor(p["nome"], _hoje_cg().year, "vereador-cg")  # suplente: emendas do antecessor
+    S["emendas"] = ((f"<p class=\"nota\">{e(_nota_ant)}</p>" if _nota_ant else "")
+                    + bloco_emendas(p) + bloco_emendas_vereadores.bloco(p["nome"]) + emendas_pagas_cg.metodo(e))
     if r:
         b = r["b"]
         atv = tabela_simples(["Item", "2025–2026"], [("Leis (participação)", b["leis_particip"]), ("Projetos de lei", b["projetos_particip"]),
@@ -1271,7 +1279,7 @@ def indice(grupo, lst):
         titulo = f"{g['plural']} de MS: {compacto(sum(float(p.get('total') or 0) for p in ms))} em gastos em {ANO} | Cofre Aberto MS"
     else:
         titulo = f"{g['plural']}: {compacto(sum(float(p.get('total') or 0) for p in lst))} em gastos em {ANO} | Cofre Aberto MS"
-    desc = f"Gastos de {g['cota']} em {ANO} de {len(lst)} {minusc(g['plural'])}, com notas fiscais e fornecedores. Dados públicos."
+    desc = f"Gastos de {g['cota']} em {ANO} de {len([p for p in lst if not p.get('exerceuAte')])} {minusc(g['plural'])}, com notas fiscais e fornecedores. Dados públicos."
     if grupo in ("federal", "senador"):
         por_uf = {}
         for p in sorted(lst, key=lambda p: p["nome"]):
@@ -1282,7 +1290,8 @@ def indice(grupo, lst):
             for u in ordem if u in por_uf) + "</div>"
     else:
         corpo_lista = "<div class='lista'>" + "".join(
-            f"<div><a href='{p['url']}'>{e(p['nome'])}</a>{bloco_sinais.selo(p['nome'])} <span>{e(p['partido'] or '')} · {compacto(p['total'])}</span></div>"
+            f"<div><a href='{p['url']}'>{e(p['nome'])}</a>{bloco_sinais.selo(p['nome'])} <span>{e(p['partido'] or '')} · {compacto(p['total'])}"
+            + (f" · exerceu até {suplencia.br(p['exerceuAte'])}" if p.get('exerceuAte') else "") + "</span></div>"
             for p in sorted(lst, key=lambda p: -p["total"])) + "</div>"
     jsonld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": titulo, "url": SITE + url}
     corpo = f"""<p class="breadcrumb"><a href="/">Início</a> / {e(g['plural'])}</p>

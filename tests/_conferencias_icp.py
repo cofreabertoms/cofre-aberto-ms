@@ -9,9 +9,18 @@ import collections, glob, json
 from datetime import date
 from pathlib import Path
 
+# relógio de verdade em Campo Grande (varredura da virada, 01/01/2027): frescor do dado mede o tempo real, e a data
+# simulada (COFRE_HOJE) não pode envelhecer os dados de mentira; sem fuso UTC (das 20h à meia-noite já é outro dia)
+def _agora_real():
+    from datetime import datetime as _d, timezone as _t
+    from zoneinfo import ZoneInfo as _Z
+    return _d.now(_t.utc).astimezone(_Z("America/Campo_Grande")).replace(tzinfo=None)
+
+
+
 
 def rodar(D: Path, checa, igual, soma):
-    H = date.today().isoformat()
+    H = _agora_real().date().isoformat()
 
     def J(n):
         try:
@@ -242,7 +251,7 @@ def rodar(D: Path, checa, igual, soma):
                if (((m.get("siconfi") or {}).get(a_) or {}).get(k_) or {}).get("total", 0) < 0]
         checa("camada-basica: nenhum total negativo no SICONFI", not neg, f"negativos: {neg[:3]}")
         fut = [m.get("cidade") for m in ms if (m.get("siconfi") or {}).get("mesReferencia")
-               and (int(m["siconfi"]["mesReferencia"][3:]), int(m["siconfi"]["mesReferencia"][:2])) > (date.today().year, date.today().month)]
+               and (int(m["siconfi"]["mesReferencia"][3:]), int(m["siconfi"]["mesReferencia"][:2])) > (_agora_real().date().year, _agora_real().date().month)]
         checa("camada-basica: nenhum mês de referência no futuro", not fut, f"no futuro: {fut[:3]}")
         sf = [m.get("cidade") for m in ms if not (m.get("siconfi") or {}).get("mesReferencia")]
         checa("camada-basica: SICONFI lido em todo município", not sf, f"sem SICONFI: {sf[:5]}", "aviso")

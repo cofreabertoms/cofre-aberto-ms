@@ -143,7 +143,9 @@ agora = datetime.fromisoformat(icp["geradoEm"])
 # "aguardando a fonte" de 28/12/2026 (cópia; o histórico gravado não muda). A reconstrução faz o mesmo, senão a
 # cobertura reconstruída fica menor que a publicada sem que haja erro na publicação.
 _hist_em = [h for h in hist if h.get("base") == "emendas"]
-hist = [vf.aplicar_aguardando_emendas(h, historico=_hist_em) if h.get("base") == "emendas" else h for h in hist]
+# 01/01/2027 (varredura da virada): a regra de "aguardando a fonte" usa a data do ICP publicado, não o relógio de quem
+# roda o teste (com COFRE_HOJE=2027-02-01 a reconstrução divergia da publicação só pela data)
+hist = [vf.aplicar_aguardando_emendas(h, hoje=agora.date(), historico=_hist_em) if h.get("base") == "emendas" else h for h in hist]
 # 03/12/2026: prefeituras-ms entra no ICP a partir da 1ª coleta (antes disso, 23 bases)
 _fontes_mon = json.load(open(ROOT / "dados" / "monitoramento.json", encoding="utf-8")).get("fontes") or {}
 _n_bases = 23 + (1 if any((ROOT / "dados" / "prefeituras").glob("*.json")) else 0) \

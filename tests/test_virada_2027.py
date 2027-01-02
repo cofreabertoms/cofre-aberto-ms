@@ -4,7 +4,7 @@ jan/fev de 2027 INVENTADOS SÓ AQUI (pasta temporária; nada vai ao site). Datas
 
 Cenário: 1 deputado federal, 1 senador e 1 deputado estadual que saem em 31/01/2027 (notas de dez/2026 e jan/2027);
 1 de cada que entra em 01/02/2027 (notas de fev); 1 suplente que exerceu no meio do ano; 1 secretaria do Governo que
-muda de sigla/código em 01/01/2027. Confere: histórico de 2026 com todos, aviso na página de quem sai (antes e depois
+muda de sigla/código na posse do governador, 06/01/2027 (EC 111/2021). Confere: histórico de 2026 com todos, aviso na página de quem sai (antes e depois
 da posse), notas por legislatura, ranking de 2027 separado por legislatura, série do Governo pela equivalência e
 órgão novo como aviso. Nenhuma regra muda na virada: os mesmos códigos rodam nas duas datas.
 """
@@ -133,15 +133,15 @@ for dia in (date(2027, 1, 31), date(2027, 2, 1)):
 check("mandato encerrado" not in sit[date(2027, 1, 31)] and "mandato encerrado em 31/01/2027" in sit[date(2027, 2, 1)],
       f"Senado: 'mandato encerrado' só a partir de 01/02/2027 ({sit})")
 
-# ---------- Governo: secretaria que muda de sigla/código em 01/01/2027 ----------
+# ---------- Governo: secretaria que muda de sigla/código na posse do governador, 06/01/2027 (EC 111/2021) ----------
 t = oe.Tabela({"equivalencias": [{"de": [{"codigo": 290101, "sigla": "SED"}], "para": [{"codigo": 290901, "sigla": "SEDUC"}],
-                                  "desde": "2027-01-01", "motivo": "troca de código", "fonte": "decreto fictício só do teste"}]})
+                                  "desde": "2027-01-06", "motivo": "troca de código", "fonte": "decreto fictício só do teste"}]})
 s = t.serie({2026: [{"codigo": 290101, "pago": 100.0}], 2027: [{"codigo": 290901, "pago": 30.0}, {"codigo": 999999, "pago": 5.0}]})
 check(s.get("290901") == {2026: 100.0, 2027: 30.0}, "Governo: a série da secretaria atravessa a troca de código pela equivalência")
-check(t.casa(290101, 290901, date(2027, 1, 1)) and not t.casa(290101, 290901, date(2026, 12, 31)),
-      "conferência do ICP casa o código antigo com o novo só a partir de 01/01/2027")
-av = t.avisos([{"codigo": 290101}], [{"codigo": 290901}, {"codigo": 999999, "orgao": "SECRETARIA FICTICIA NOVA"}], date(2027, 1, 1))
-check(av == ["órgão novo — série começa em 01/01/2027: SECRETARIA FICTICIA NOVA"], f"órgão novo sem equivalência vira aviso ({av})")
+check(t.casa(290101, 290901, date(2027, 1, 6)) and not t.casa(290101, 290901, date(2027, 1, 5)),
+      "conferência do ICP casa o código antigo com o novo só a partir da posse, 06/01/2027")
+av = t.avisos([{"codigo": 290101}], [{"codigo": 290901}, {"codigo": 999999, "orgao": "SECRETARIA FICTICIA NOVA"}], date(2027, 1, 6))
+check(av == ["órgão novo — série começa em 06/01/2027: SECRETARIA FICTICIA NOVA"], f"órgão novo sem equivalência vira aviso ({av})")
 check(oe.Tabela(oe.carregar()).serie({2026: [{"codigo": 290101, "pago": 100.0}], 2027: [{"codigo": 290901, "pago": 30.0}]})
       == {"290101": {2026: 100.0}, "290901": {2027: 30.0}}, "com a tabela publicada (vazia), nada é somado: séries separadas")
 

@@ -16,6 +16,15 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 import coletar_dados as cd  # noqa: E402
 
+# relógio de verdade em Campo Grande (varredura da virada, 01/01/2027): frescor do dado mede o tempo real, e a data
+# simulada (COFRE_HOJE) não pode envelhecer os dados de mentira; sem fuso UTC (das 20h à meia-noite já é outro dia)
+def _agora_real():
+    from datetime import datetime as _d, timezone as _t
+    from zoneinfo import ZoneInfo as _Z
+    return _d.now(_t.utc).astimezone(_Z("America/Campo_Grande")).replace(tzinfo=None)
+
+
+
 oks, erros = [], []
 check = lambda c, m: (oks if c else erros).append(m)
 cd.log = lambda *_: None
@@ -66,7 +75,7 @@ check(r["nota"] == ("a exportação do SIG classifica como Secretaria Municipal 
 lidos.clear()
 cd._pref_orgao_central(L, cache, max_paginas=10, hilos=1, ler=ler)
 check(lidos == ["2026/0505F/4"], f"2ª coleta lê só o que faltava (o erro de hoje não é repetido): {lidos}")
-cache["2026/0505F/2"]["oTent"] = (date.today() - timedelta(days=8)).isoformat()
+cache["2026/0505F/2"]["oTent"] = (_agora_real().date() - timedelta(days=8)).isoformat()
 lidos.clear()
 cd._pref_orgao_central(L, cache, max_paginas=10, hilos=1, ler=ler)
 check("2026/0505F/2" in lidos and cache["2026/0505F/2"]["oTentativas"] == 2, "erro de 8 dias atrás: nova tentativa")

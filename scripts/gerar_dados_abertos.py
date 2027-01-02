@@ -492,20 +492,22 @@ def status_fontes():
     add("entidades", "Portal da Transparência do Estado de MS, SIG-Transparência da Prefeitura de CG, emendas (CGU) e cadastro de CNPJ da Receita",
         "https://www.transparencia.ms.gov.br/", ent.get("geradoEm"), f"{ent.get('quantidade')} entidades" if ent else None,
         bool(ent) and em_dia(ent.get("geradoEm"), 3))
+    def _ano_aviso(d):  # virada do ano (01/01/2027): base mostrando o ano anterior diz isso no card de fonte
+        return f" ({d['avisoAno']})" if d.get("avisoAno") else ""
     sh = carregar("shows.json")
     add("shows", "Portal Nacional de Contratações Públicas (PNCP) — contratações de artistas em MS",
         "https://pncp.gov.br/", sh.get("ultimaAtualizacao"),
-        f"publicação de {data_br(max([x.get('publicado') or '' for x in sh.get('shows') or []] or ['']))}" if sh else None,
+        (f"publicação de {data_br(max([x.get('publicado') or '' for x in sh.get('shows') or []] or ['']))}" + _ano_aviso(sh)) if sh else None,
         bool(sh) and em_dia(sh.get("ultimaAtualizacao"), 3))
     pr = carregar("precos.json")  # 16/12/2026: coleta de preços religada (decisão do dono de 16/12/2026)
     if pr: add("precos", "Portal Nacional de Contratações Públicas (PNCP) — itens e preços homologados das compras de órgãos de MS",
         "https://pncp.gov.br/", pr.get("ultimaAtualizacao"),
-        f"{sum(p.get('compras') or 0 for p in pr.get('produtos') or [])} preços comparados" if pr else None,
+        (f"{sum(p.get('compras') or 0 for p in pr.get('produtos') or [])} preços comparados" + _ano_aviso(pr)) if pr else None,
         bool(pr) and em_dia(pr.get("ultimaAtualizacao"), 3))
     alg = carregar("alugueis.json")
     add("alugueis", "PNCP (aluguel de imóvel sem licitação em MS) e SIG-Transparência da Prefeitura de CG (locação de imóveis)",
         "https://pncp.gov.br/", alg.get("ultimaAtualizacao"),
-        f"{(alg.get('pncp') or {}).get('contratacoes')} contratos e {(alg.get('prefeitura') or {}).get('locadores')} locadores da Prefeitura" if alg else None,
+        (f"{(alg.get('pncp') or {}).get('contratacoes')} contratos e {(alg.get('prefeitura') or {}).get('locadores')} locadores da Prefeitura" + _ano_aviso(alg)) if alg else None,
         bool(alg) and em_dia(alg.get("ultimaAtualizacao"), 3))
     pl = carregar("producao_legislativa.json")
     add("producao", "Câmara dos Deputados e Senado Federal — dados abertos das proposições (autoria e situação)",
@@ -541,7 +543,7 @@ def status_fontes():
     qc, qs = (vt.get("quadroCamara") or {}).get("votacoes") or [], (vt.get("quadroSenado") or {}).get("votacoes") or []
     add("votacoes", "Câmara dos Deputados e Senado Federal — dados abertos das votações nominais do plenário",
         "https://dadosabertos.camara.leg.br/", vt.get("ultimaAtualizacao"),
-        f"votação de {data_br(max([v['data'] for v in qc + qs if v.get('data')] or [''])) }" if vt else None,
+        (f"votação de {data_br(max([v['data'] for v in qc + qs if v.get('data')] or [''])) }" + _ano_aviso(vt)) if vt else None,
         bool(vt) and em_dia(vt.get("ultimaAtualizacao"), 3))
 
     cidades, paradas = 0, []

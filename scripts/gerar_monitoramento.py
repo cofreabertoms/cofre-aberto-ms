@@ -312,7 +312,9 @@ def main():
         elif fid == "camara" and (rev.get("resumo") or {}).get("aRevisar") and not (rev.get("resumo") or {}).get("statusNotas"):
             r = rev["resumo"]
             classe, motivo = "revisao_manual", f"{r['itensRevisar']} itens da leitura dos PDFs para conferência manual ({r['aRevisar']} de {r['vereadores']} vereadores)"
-        elif dias_dado is not None and dias_dado > atraso:
+        # virada do ano (pedido do dono, 01/01/2027): base que mostra o ano anterior porque o ano novo ainda não tem registro
+        # na fonte é avaliada pelo dado exibido — não vira "aguardando a fonte" só porque o dado mais recente é de dezembro
+        elif dias_dado is not None and dias_dado > atraso and not d0.get("anoSemRegistros"):
             classe, motivo = "aguardando_fonte", f"a coleta funciona (última em {coleta[:10]}), mas o dado mais recente publicado pela fonte é de {dado.strftime('%d/%m/%Y')} ({dias_dado} dias; o normal é até {atraso})"
         elif v.get("resultado") in ("confere", "mudou_na_fonte") and (tentativa - datetime.fromisoformat(v["em"][:19])).days <= 8:
             classe, motivo = "verificado", f"conferido direto na fonte em {v['em'][:10]}: {v.get('metodo', '')}" + (f" — {v['nota']}" if v.get("nota") else "")

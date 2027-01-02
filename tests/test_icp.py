@@ -32,6 +32,15 @@ def check(cond, msg):
 icp = json.load(open(ROOT / "dados/icp.json", encoding="utf-8"))
 import gerar_icp as g  # noqa: E402
 from html import escape as _esc  # noqa: E402
+
+# relógio de verdade em Campo Grande (varredura da virada, 01/01/2027): frescor do dado mede o tempo real, e a data
+# simulada (COFRE_HOJE) não pode envelhecer os dados de mentira; sem fuso UTC (das 20h à meia-noite já é outro dia)
+def _agora_real():
+    from datetime import datetime as _d, timezone as _t
+    from zoneinfo import ZoneInfo as _Z
+    return _d.now(_t.utc).astimezone(_Z("America/Campo_Grande")).replace(tzinfo=None)
+
+
 html_esc = lambda s: _esc(s, quote=True)
 
 bases = icp["bases"]
@@ -43,7 +52,7 @@ for fid, b in bases.items():
     check(b["statusCor"] == g.STATUS[b["status"]][1], f"{fid}: cor do status coerente")
     if b["statusCor"] == "verde":
         uv = b.get("ultimaVerificacao") or {}
-        idade = (datetime.now() - datetime.fromisoformat(uv["em"][:19])).days if uv.get("em") else 999
+        idade = (_agora_real() - datetime.fromisoformat(uv["em"][:19])).days if uv.get("em") else 999
         check(uv.get("resultado") in ("confere", "mudou_na_fonte") and idade <= 30,
               f"{fid}: verde só com conferência na fonte recente (resultado {uv.get('resultado')}, {idade} dias)")
         c = b.get("cobertura") or {}

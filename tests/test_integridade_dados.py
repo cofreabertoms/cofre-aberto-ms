@@ -14,8 +14,17 @@ from collections import Counter
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
+# relógio de verdade em Campo Grande (varredura da virada, 01/01/2027): frescor do dado mede o tempo real, e a data
+# simulada (COFRE_HOJE) não pode envelhecer os dados de mentira; sem fuso UTC (das 20h à meia-noite já é outro dia)
+def _agora_real():
+    from datetime import datetime as _d, timezone as _t
+    from zoneinfo import ZoneInfo as _Z
+    return _d.now(_t.utc).astimezone(_Z("America/Campo_Grande")).replace(tzinfo=None)
+
+
+
 D = Path(__file__).resolve().parent.parent / "dados"
-HOJE = date.today()
+HOJE = _agora_real().date()
 erros, avisos, oks = [], [], []
 TOL = 0.011  # meio centavo para cima/baixo por arredondamento, em reais
 
@@ -312,7 +321,7 @@ for f in cam:
         # valor negativo é estorno (empenho anulado), publicado assim pela câmara e já descontado do total
         checa(f"Câmaras do interior {cid} — {v.get('nome')}: toda diária tem valor numérico", all(isinstance(x, (int, float)) for x in vs),
               "diária sem valor numérico")
-    dias = (datetime.now() - datetime.fromisoformat(c["ultimaAtualizacao"][:19])).days if c.get("ultimaAtualizacao") else 999
+    dias = (_agora_real() - datetime.fromisoformat(c["ultimaAtualizacao"][:19])).days if c.get("ultimaAtualizacao") else 999
     checa(f"Câmaras do interior {cid}: coletado nos últimos 7 dias", dias <= 7, f"última coleta há {dias} dias (o portal pode estar fora do ar; dado anterior mantido)", nivel="aviso")
 
 # ───────────────────────── 11. painel leve = dados completos ─────────────────────────

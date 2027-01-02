@@ -17,6 +17,15 @@ import instagram_aprovacao as ap  # noqa: E402
 import gerar_posts_instagram as gp  # noqa: E402
 import publicar_instagram as pi  # noqa: E402
 
+# relógio de verdade em Campo Grande (varredura da virada, 01/01/2027): frescor do dado mede o tempo real, e a data
+# simulada (COFRE_HOJE) não pode envelhecer os dados de mentira; sem fuso UTC (das 20h à meia-noite já é outro dia)
+def _agora_real():
+    from datetime import datetime as _d, timezone as _t
+    from zoneinfo import ZoneInfo as _Z
+    return _d.now(_t.utc).astimezone(_Z("America/Campo_Grande")).replace(tzinfo=None)
+
+
+
 oks, erros = [], []
 check = lambda c, m: (oks if c else erros).append(m)
 rot = lambda *n: [{"name": x} for x in n]
@@ -63,7 +72,7 @@ tmp = Path(tempfile.mkdtemp())
 pi.PASTA = tmp
 (tmp / "proximo.json").write_text(json.dumps({"tema": "shows", "imagens": ["b.jpg"], "urls": [], "legenda": "x"}))
 os.environ["IG_TOKEN"] = "x"
-(tmp / "historico.json").write_text(json.dumps({"publicados": [{"imagens": ["a.jpg"], "data": datetime.now().strftime("%Y-%m-%dT%H:%M:%S")}]}))
+(tmp / "historico.json").write_text(json.dumps({"publicados": [{"imagens": ["a.jpg"], "data": _agora_real().strftime("%Y-%m-%dT%H:%M:%S")}]}))
 buf = io.StringIO()
 with redirect_stdout(buf):
     pi.main()

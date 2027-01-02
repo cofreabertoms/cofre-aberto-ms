@@ -54,6 +54,15 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import quedas_operacao  # noqa: E402
 from datas_cg import hoje as _hoje_cg  # noqa: E402
 
+# relógio de verdade em Campo Grande (varredura da virada, 01/01/2027): frescor do dado mede o tempo real, e a data
+# simulada (COFRE_HOJE) não pode envelhecer os dados de mentira; sem fuso UTC (das 20h à meia-noite já é outro dia)
+def _agora_real():
+    from datetime import datetime as _d, timezone as _t
+    from zoneinfo import ZoneInfo as _Z
+    return _d.now(_t.utc).astimezone(_Z("America/Campo_Grande")).replace(tzinfo=None)
+
+
+
 EM_QUEDA = quedas_operacao.monitor_em_aviso(_hoje_cg())
 
 
@@ -184,7 +193,7 @@ if g0 and g.get("ano") == g0.get("ano"):
         ok("versões governo")
 rc, rc0 = J("receitas.json") or {}, versao_anterior("receitas.json")
 if rc0:
-    lim = date.today().replace(day=1)
+    lim = _agora_real().date().replace(day=1)
     lim = f"{lim.year - (lim.month <= 4)}-{(lim.month - 5) % 12 + 1:02d}"
     for ente in ("estado", "cg"):
         m1 = ((rc.get("entes") or {}).get(ente) or {}).get("meses") or {}

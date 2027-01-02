@@ -44,6 +44,13 @@ window.addEventListener('resize',tudo);document.addEventListener('toggle',functi
 SLUG_EXTRA = {"Papy (Epaminondas Neto)": "papy"}
 
 
+
+def _meses_cg(nome):
+    """Meses exercidos em 2025–2026 (24 para quem não trocou; suplência pela regra única de config/suplencias.json)."""
+    import suplencia
+    from datetime import date as _dt
+    return suplencia.meses_exercidos(nome, _dt(2025, 1, 1), _dt(2026, 12, 31), "vereador-cg")
+
 def e(s):
     return html.escape(str(s), quote=True)
 
@@ -484,7 +491,7 @@ def montar(d, cfg):
         c, sub, ver, gab, dia = custo(base[n], sub_m, dpv[n]["total_media"], dp["media"]["meses"])
         rk.append({"nome": n, "pontos": pt, "comp": comp, "custo": c, "sub": sub, "ver": ver, "gab": gab, "dia": dia,
                    "dia_total": dpv[n]["total_media"],
-                   "rpp": round(c * 24 / pt, 2) if pt else None, "b": base[n], "derr": vetos.get(n, {}).get("derrubado", 0)})
+                   "rpp": round(c * _meses_cg(n) / pt, 2) if pt else None, "meses": _meses_cg(n), "b": base[n], "derr": vetos.get(n, {}).get("derrubado", 0)})
     p.append("<section id=\"ranking\">")
     p.append("<h2>Ranking de produtividade e custo-benefício</h2>")
     p.append(f"<p class=\"warn\">{e(AVISO_FIXO)}</p>")
@@ -530,7 +537,7 @@ def montar(d, cfg):
     cb = sorted(rk, key=lambda r: (r["rpp"] if r["rpp"] is not None else 1e18, r["nome"]))
     p.append("<h3>3. Custo-benefício, R$ por ponto (menor primeiro)</h3>")
     p.append(tabela(["#", "Vereador", "Custo médio mensal", "× 24 meses", "Pontos 2025–2026", "R$ por ponto"],
-                    [[str(pos), nome_rk(r), brl(r["custo"]), brl(round(r["custo"] * 24, 2)), dec(r["pontos"], 1),
+                    [[str(pos), nome_rk(r), brl(r["custo"]), brl(round(r["custo"] * r.get("meses", 24), 2)), dec(r["pontos"], 1),
                       brl(r["rpp"]) if r["rpp"] else "sem pontos"]
                      for pos, r in posicoes(cb, lambda r: r["rpp"] or 1e18)], esquerda=2))
     p.append("</section>")
