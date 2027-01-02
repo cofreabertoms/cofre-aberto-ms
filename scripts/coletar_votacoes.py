@@ -190,7 +190,8 @@ def main():
     virada_ano.gravar(SAIDA, {"ano": ANO, "ultimaAtualizacao": _agora_local_cg().strftime("%Y-%m-%dT%H:%M:%S"),
                                  "fonte": "Câmara dos Deputados (dadosabertos.camara.leg.br) e Senado Federal (legis.senado.leg.br) — votações nominais do plenário",
                                  "parlamentares": cam + sen, "quadroCamara": quadro, "quadroSenado": quadro_sen},
-                      tem_dados=any(p.get("nominais") for p in cam + sen), ano=ANO, indent=1)
+                      tem_dados=any(str(q.get("data") or "")[:4] == str(ANO) for q in quadro.get("votacoes", []) + quadro_sen.get("votacoes", [])),
+                      ano=ANO, indent=1)  # 02/01/2027 (erro nosso): só vale votação com data do ano novo; a lista do Senado traz o ano anterior
     print(f"✅ votacoes.json — {len(cam)} deputados federais, {len(sen)} senadores de MS")
     for p in cam + sen:
         print(f"   {p['nome']}: votou em {p['votou']} de {p['nominais']} ({p['participacao']}%)")

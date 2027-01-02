@@ -119,6 +119,8 @@ mon = (ROOT / "scripts/gerar_monitoramento.py").read_text(encoding="utf-8")
 ok('and not d0.get("anoSemRegistros")' in mon, "monitoramento não marca 'aguardando a fonte' a base em virada do ano")
 gda = (ROOT / "scripts/gerar_dados_abertos.py").read_text(encoding="utf-8")
 ok(gda.count("_ano_aviso(") >= 5, "cards de fonte de Shows, Preços, Aluguéis e Votações dizem 'dados de 2026; 2027 ainda sem registros na fonte'")
+vsrc = (ROOT / "scripts/coletar_votacoes.py").read_text(encoding="utf-8")
+ok('str(q.get("data") or "")[:4] == str(ANO)' in vsrc, "Votações: só votação com data do ano novo conta como registro do ano (02/01/2027)")
 if erros:
     print("\n".join("❌ " + e for e in erros)); print(f"❌ virada do ano: {oks} OK · {len(erros)} erro(s)"); sys.exit(1)
 print(f"✅ virada do ano (1º de janeiro simulado): {oks} checagens OK")
