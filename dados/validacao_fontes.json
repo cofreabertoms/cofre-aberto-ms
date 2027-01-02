@@ -1,9 +1,9 @@
 {
- "geradoEm": "2027-01-01T13:41:36",
+ "geradoEm": "2027-01-02T01:25:05",
  "fontes": {
   "governo-ms": {
    "resultado": "confere",
-   "em": "2027-01-01T01:14:44",
+   "em": "2027-01-02T01:25:05",
    "metodo": "consulta nova ao portal do Estado (mesmo período da coleta): valor pago de cada órgão e totais do ano",
    "fonteUrl": "https://www.transparencia.ms.gov.br/",
    "conferidos": 68,
@@ -500,8 +500,8 @@
    ],
    "registrosAbrangidos": 25168,
    "independencia": "reconsulta na mesma fonte (portal da Transparência do Estado) — confirma a leitura, não é fonte independente",
-   "coletaRunId": "53089396953",
-   "duracaoSeg": 3
+   "coletaRunId": "53249122049",
+   "duracaoSeg": 6
   },
   "deputados-estaduais": {
    "resultado": "confere",
@@ -731,7 +731,7 @@
   },
   "senadores": {
    "resultado": "confere",
-   "em": "2027-01-01T01:14:44",
+   "em": "2027-01-02T01:25:05",
    "metodo": "dados abertos do Senado (despesas_ceaps): soma do ano de cada senador de MS e cada reembolso",
    "fonteUrl": "https://adm.senado.gov.br/adm-dadosabertos/",
    "conferidos": 3,
@@ -782,8 +782,8 @@
    },
    "naoAchadosNaFonte": 26,
    "casadosHoje": 524,
-   "coletaRunId": "53089396953",
-   "duracaoSeg": 10
+   "coletaRunId": "53249122049",
+   "duracaoSeg": 5
   },
   "deputados": {
    "resultado": "diverge",
@@ -1013,7 +1013,7 @@
   },
   "arrecadacao": {
    "resultado": "confere",
-   "em": "2027-01-01T01:14:44",
+   "em": "2027-01-02T01:25:05",
    "metodo": "Siconfi RREO Anexo 3 (2026/5º bim, 2025/6º bim): ICMS mês a mês",
    "fonteUrl": "https://siconfi.tesouro.gov.br/",
    "conferidos": 12,
@@ -1119,12 +1119,12 @@
    "registrosAbrangidos": 12,
    "registrosConferidosUmAUm": 12,
    "registrosPorTotais": 0,
-   "coletaRunId": "53089396953",
+   "coletaRunId": "53249122049",
    "duracaoSeg": 2
   },
   "supersalarios": {
    "resultado": "confere",
-   "em": "2027-01-01T01:14:44",
+   "em": "2027-01-02T01:25:05",
    "metodo": "órgão por órgão no mês publicado: TJMS e TRT24 no DadosJusBr; os 39 órgãos do Governo numa consulta nova à folha do Estado filtrada por órgão (pessoas e total bruto); TCE-MS (servidores) numa consulta nova ao portal do TCE; mais 100 contracheques do Governo sorteados por dia (semente = data), um a um",
    "fonteUrl": "https://www.transparencia.ms.gov.br/",
    "conferidos": 283,
@@ -1629,225 +1629,225 @@
      "diferenca": 0.0
     },
     {
-     "item": "contracheque AGEPEN:477600022: bruto",
-     "site": 7930.64,
-     "fonte": 7930.64,
+     "item": "contracheque AGEPEN:477718022: bruto",
+     "site": 9273.89,
+     "fonte": 9273.89,
      "diferenca": 0.0
     },
     {
-     "item": "contracheque AGEPEN:477600022: líquido",
-     "site": 6140.26,
-     "fonte": 6140.26,
+     "item": "contracheque AGEPEN:477718022: líquido",
+     "site": 7000.17,
+     "fonte": 7000.17,
      "diferenca": 0.0
     },
     {
-     "item": "contracheque AGEPEN:70469023: bruto",
-     "site": 14860.02,
-     "fonte": 14860.02,
+     "item": "contracheque AGEPEN:133498021: bruto",
+     "site": 11725.02,
+     "fonte": 11725.02,
      "diferenca": 0.0
     },
     {
-     "item": "contracheque AGEPEN:70469023: líquido",
-     "site": 10818.17,
-     "fonte": 10818.17,
+     "item": "contracheque AGEPEN:133498021: líquido",
+     "site": 8219.28,
+     "fonte": 8219.28,
      "diferenca": 0.0
     },
     {
-     "item": "contracheque AGEPREV:51464022: bruto",
-     "site": 5442.67,
-     "fonte": 5442.67,
-     "diferenca": 0.0
-    },
-    {
-     "item": "contracheque AGEPREV:51464022: líquido",
-     "site": 4898.55,
-     "fonte": 4898.55,
-     "diferenca": 0.0
-    },
-    {
-     "item": "contracheque AGEPREV:437663022: bruto",
-     "site": 5237.47,
-     "fonte": 5237.47,
-     "diferenca": 0.0
-    },
-    {
-     "item": "contracheque AGEPREV:437663022: líquido",
-     "site": 4773.16,
-     "fonte": 4773.16,
-     "diferenca": 0.0
-    },
-    {
-     "item": "contracheque AGEPREV:1727024: bruto",
-     "site": 12930.52,
-     "fonte": 12930.52,
-     "diferenca": 0.0
-    },
-    {
-     "item": "contracheque AGEPREV:1727024: líquido",
-     "site": 8226.71,
-     "fonte": 8226.71,
-     "diferenca": 0.0
-    },
-    {
-     "item": "contracheque AGEPREV:3919021: bruto",
-     "site": 10248.51,
-     "fonte": 10248.51,
-     "diferenca": 0.0
-    },
-    {
-     "item": "contracheque AGEPREV:3919021: líquido",
-     "site": 7986.8,
-     "fonte": 7986.8,
-     "diferenca": 0.0
-    },
-    {
-     "item": "contracheque AGEPREV:87950022: bruto",
-     "site": 8525.56,
-     "fonte": 8525.56,
-     "diferenca": 0.0
-    },
-    {
-     "item": "contracheque AGEPREV:87950022: líquido",
-     "site": 6597.17,
-     "fonte": 6597.17,
-     "diferenca": 0.0
-    },
-    {
-     "item": "contracheque AGEPREV:44038022: bruto",
-     "site": 12081.83,
-     "fonte": 12081.83,
-     "diferenca": 0.0
-    },
-    {
-     "item": "contracheque AGEPREV:44038022: líquido",
-     "site": 11071.19,
-     "fonte": 11071.19,
-     "diferenca": 0.0
-    },
-    {
-     "item": "contracheque AGEPREV:58370022: bruto",
-     "site": 4446.44,
-     "fonte": 4446.44,
-     "diferenca": 0.0
-    },
-    {
-     "item": "contracheque AGEPREV:58370022: líquido",
-     "site": 4129.46,
-     "fonte": 4129.46,
-     "diferenca": 0.0
-    },
-    {
-     "item": "contracheque AGEPREV:458578028: bruto",
-     "site": 5413.67,
-     "fonte": 5413.67,
-     "diferenca": 0.0
-    },
-    {
-     "item": "contracheque AGEPREV:458578028: líquido",
-     "site": 3335.31,
-     "fonte": 3335.31,
-     "diferenca": 0.0
-    },
-    {
-     "item": "contracheque AGEPREV:44847022: bruto",
-     "site": 10301.66,
-     "fonte": 10301.66,
-     "diferenca": 0.0
-    },
-    {
-     "item": "contracheque AGEPREV:44847022: líquido",
-     "site": 7645.36,
-     "fonte": 7645.36,
-     "diferenca": 0.0
-    },
-    {
-     "item": "contracheque AGEPREV:74893021: bruto",
-     "site": 11224.07,
-     "fonte": 11224.07,
-     "diferenca": 0.0
-    },
-    {
-     "item": "contracheque AGEPREV:74893021: líquido",
-     "site": 8595.06,
-     "fonte": 8595.06,
-     "diferenca": 0.0
-    },
-    {
-     "item": "contracheque AGEPREV:116021022: bruto",
+     "item": "contracheque AGEPREV:5116021: bruto",
      "site": 11972.71,
      "fonte": 11972.71,
      "diferenca": 0.0
     },
     {
-     "item": "contracheque AGEPREV:116021022: líquido",
-     "site": 9061.84,
-     "fonte": 9061.84,
+     "item": "contracheque AGEPREV:5116021: líquido",
+     "site": 10977.35,
+     "fonte": 10977.35,
      "diferenca": 0.0
     },
     {
-     "item": "contracheque AGEPREV:27281022: bruto",
-     "site": 11035.31,
-     "fonte": 11035.31,
+     "item": "contracheque AGEPREV:21929024: bruto",
+     "site": 12194.02,
+     "fonte": 12194.02,
      "diferenca": 0.0
     },
     {
-     "item": "contracheque AGEPREV:27281022: líquido",
-     "site": 10171.19,
-     "fonte": 10171.19,
+     "item": "contracheque AGEPREV:21929024: líquido",
+     "site": 9199.83,
+     "fonte": 9199.83,
      "diferenca": 0.0
     },
     {
-     "item": "contracheque AGEPREV:96307021: bruto",
-     "site": 10629.61,
-     "fonte": 10629.61,
+     "item": "contracheque AGEPREV:17035022: bruto",
+     "site": 11522.62,
+     "fonte": 11522.62,
      "diferenca": 0.0
     },
     {
-     "item": "contracheque AGEPREV:96307021: líquido",
-     "site": 8224.41,
-     "fonte": 8224.41,
+     "item": "contracheque AGEPREV:17035022: líquido",
+     "site": 8781.21,
+     "fonte": 8781.21,
      "diferenca": 0.0
     },
     {
-     "item": "contracheque AGEPREV:118131022: bruto",
-     "site": 11983.53,
-     "fonte": 11983.53,
+     "item": "contracheque AGEPREV:36258022: bruto",
+     "site": 11522.62,
+     "fonte": 11522.62,
      "diferenca": 0.0
     },
     {
-     "item": "contracheque AGEPREV:118131022: líquido",
-     "site": 9068.59,
-     "fonte": 9068.59,
+     "item": "contracheque AGEPREV:36258022: líquido",
+     "site": 8781.21,
+     "fonte": 8781.21,
      "diferenca": 0.0
     },
     {
-     "item": "contracheque AGEPREV:110515022: bruto",
-     "site": 55921.6,
-     "fonte": 55921.6,
+     "item": "contracheque AGEPREV:52526022: bruto",
+     "site": 11765.26,
+     "fonte": 11765.26,
      "diferenca": 0.0
     },
     {
-     "item": "contracheque AGEPREV:110515022: líquido",
-     "site": 38404.64,
-     "fonte": 38404.64,
+     "item": "contracheque AGEPREV:52526022: líquido",
+     "site": 10529.91,
+     "fonte": 10529.91,
      "diferenca": 0.0
     },
     {
-     "item": "contracheque AGEPREV:45958024: bruto",
-     "site": 18220.14,
-     "fonte": 18220.14,
+     "item": "contracheque AGEPREV:417022: bruto",
+     "site": 2744.67,
+     "fonte": 2744.67,
      "diferenca": 0.0
     },
     {
-     "item": "contracheque AGEPREV:45958024: líquido",
-     "site": 13009.25,
-     "fonte": 13009.25,
+     "item": "contracheque AGEPREV:417022: líquido",
+     "site": 2629.36,
+     "fonte": 2629.36,
      "diferenca": 0.0
     },
     {
-     "item": "contracheque AGEPREV:57465021: bruto",
-     "site": 3901.93,
-     "fonte": 3901.93,
+     "item": "contracheque AGEPREV:10113022: bruto",
+     "site": 4601.3,
+     "fonte": 4601.3,
+     "diferenca": 0.0
+    },
+    {
+     "item": "contracheque AGEPREV:10113022: líquido",
+     "site": 4226.06,
+     "fonte": 4226.06,
+     "diferenca": 0.0
+    },
+    {
+     "item": "contracheque AGEPREV:127343022: bruto",
+     "site": 3342.83,
+     "fonte": 3342.83,
+     "diferenca": 0.0
+    },
+    {
+     "item": "contracheque AGEPREV:127343022: líquido",
+     "site": 3143.77,
+     "fonte": 3143.77,
+     "diferenca": 0.0
+    },
+    {
+     "item": "contracheque AGEPREV:446820021: bruto",
+     "site": 8205.72,
+     "fonte": 8205.72,
+     "diferenca": 0.0
+    },
+    {
+     "item": "contracheque AGEPREV:446820021: líquido",
+     "site": 6302.48,
+     "fonte": 6302.48,
+     "diferenca": 0.0
+    },
+    {
+     "item": "contracheque AGEPREV:313225021: bruto",
+     "site": 3195.45,
+     "fonte": 3195.45,
+     "diferenca": 0.0
+    },
+    {
+     "item": "contracheque AGEPREV:313225021: líquido",
+     "site": 3017.03,
+     "fonte": 3017.03,
+     "diferenca": 0.0
+    },
+    {
+     "item": "contracheque AGEPREV:110865022: bruto",
+     "site": 16270.79,
+     "fonte": 16270.79,
+     "diferenca": 0.0
+    },
+    {
+     "item": "contracheque AGEPREV:110865022: líquido",
+     "site": 15707.19,
+     "fonte": 15707.19,
+     "diferenca": 0.0
+    },
+    {
+     "item": "contracheque AGEPREV:100390022: bruto",
+     "site": 8540.42,
+     "fonte": 8540.42,
+     "diferenca": 0.0
+    },
+    {
+     "item": "contracheque AGEPREV:100390022: líquido",
+     "site": 6921.81,
+     "fonte": 6921.81,
+     "diferenca": 0.0
+    },
+    {
+     "item": "contracheque AGEPREV:483634021: bruto",
+     "site": 17487.38,
+     "fonte": 17487.38,
+     "diferenca": 0.0
+    },
+    {
+     "item": "contracheque AGEPREV:483634021: líquido",
+     "site": 12255.86,
+     "fonte": 12255.86,
+     "diferenca": 0.0
+    },
+    {
+     "item": "contracheque AGEPREV:95739021: bruto",
+     "site": 2170.12,
+     "fonte": 2170.12,
+     "diferenca": 0.0
+    },
+    {
+     "item": "contracheque AGEPREV:95739021: líquido",
+     "site": 2135.24,
+     "fonte": 2135.24,
+     "diferenca": 0.0
+    },
+    {
+     "item": "contracheque AGEPREV:12914023: bruto",
+     "site": 43437.58,
+     "fonte": 43437.58,
+     "diferenca": 0.0
+    },
+    {
+     "item": "contracheque AGEPREV:12914023: líquido",
+     "site": 28636.95,
+     "fonte": 28636.95,
+     "diferenca": 0.0
+    },
+    {
+     "item": "contracheque AGEPREV:59553022: bruto",
+     "site": 18272.21,
+     "fonte": 18272.21,
+     "diferenca": 0.0
+    },
+    {
+     "item": "contracheque AGEPREV:59553022: líquido",
+     "site": 13708.8,
+     "fonte": 13708.8,
+     "diferenca": 0.0
+    },
+    {
+     "item": "contracheque AGEPREV:43840022: bruto",
+     "site": 6587.34,
+     "fonte": 6587.34,
      "diferenca": 0.0
     }
    ],
@@ -2074,112 +2074,112 @@
     "sorteados": 100,
     "conferidos": 100,
     "hashes": {
-     "AGEPEN:477600022": "afd5663d04b8",
-     "AGEPEN:70469023": "c0acfe2db439",
-     "AGEPREV:51464022": "2bd6de6ed11f",
-     "AGEPREV:437663022": "4324c10ea240",
-     "AGEPREV:1727024": "113ac0f8dc8e",
-     "AGEPREV:3919021": "15de2b7604ba",
-     "AGEPREV:87950022": "4cab44920935",
-     "AGEPREV:44038022": "08e652e50c65",
-     "AGEPREV:58370022": "0f36a622ad8e",
-     "AGEPREV:458578028": "c7c7798b557e",
-     "AGEPREV:44847022": "b0101341a846",
-     "AGEPREV:74893021": "7ee07eb298bf",
-     "AGEPREV:116021022": "a5ee2d6f6ce3",
-     "AGEPREV:27281022": "3bc3c22bcb18",
-     "AGEPREV:96307021": "7578f1d50fe9",
-     "AGEPREV:118131022": "ff1a2dc6b204",
-     "AGEPREV:110515022": "0e2b8a6a1638",
-     "AGEPREV:45958024": "55e168612494",
-     "AGEPREV:57465021": "6cbff3165af2",
-     "AGEPREV:42836021": "7f42b60422e3",
-     "AGEPREV:52806025": "ecae68441ba1",
-     "AGEPREV:38976023": "00dfea15fef5",
-     "AGEPREV:10173022": "7d3c1b9e339e",
-     "AGEPREV:50338022": "c5a7eaa580b8",
-     "AGEPREV:12077022": "00c87f01b6a5",
-     "AGEPREV:5709025": "98491ea3e654",
-     "AGEPREV:51399022": "813018bac3f5",
-     "AGEPREV:47926022": "acb02c81a1a7",
-     "AGEPREV:47798022": "c4d59059ba8d",
-     "AGEPREV:35003022": "163873d20660",
-     "AGEPREV:99643021": "80d7e819e1dc",
-     "AGEPREV:53649023": "5725444f49e8",
-     "AGEPREV:92331024": "493ab43838bf",
-     "AGEPREV:91827022": "28317bb929f2",
-     "AGEPREV:34706024": "24badc781d4d",
-     "AGEPREV:115023022": "f004931685cb",
-     "AGEPREV:2596022": "f37428a48520",
-     "AGEPREV:8109022": "563f241ae55d",
-     "AGEPREV:76168023": "f331f75367b1",
-     "AGESUL:480299025": "5f708116cbbc",
-     "AGRAER:43643021": "0be1df8c9d06",
-     "CBMMS:317203021": "3792afc17b96",
-     "CBMMS:82654021": "908bce43482d",
-     "DETRAN:120231021": "6090422d14d2",
-     "DGPC:500383023": "fdb1df8bdf75",
-     "DGPC:133848023": "61a39460769b",
-     "FUNDECT:829064021": "f26604888a52",
-     "FUNDECT:828341021": "3ead44891861",
-     "FUNDECT:829121021": "26f9900cc52f",
-     "FUNDESPORTE:819210022": "b0116278d9f4",
-     "FUNSAU:73400021": "5e6fe85d85ee",
-     "FUNSAU:129881022": "3624bb438bfd",
-     "IAGRO:78232021": "9fd30df5be25",
-     "PMMS:127351024": "b3eb214d284f",
-     "PMMS:118678021": "25367cf91c87",
-     "PMMS:127560021": "fe70e14cdc41",
-     "PMMS:485532021": "71a97d51dcf9",
-     "PMMS:483740021": "70b457f9e6a2",
-     "PMMS:409844021": "1c8d2315c575",
-     "SAD:67294023": "84c9ce3f5c48",
-     "SEAD:7723021": "a2e7602d30cd",
-     "SED:459986021": "d5fa588db7d0",
-     "SED:90048021": "3adb76d62117",
-     "SED:68433021": "077a3ce1c40f",
-     "SED:14769029": "3fbd26187a88",
-     "SED:126739047": "7f3116611513",
-     "SED:827291021": "3071c10478ea",
-     "SED:131394025": "7c9d7cdd3c9f",
-     "SED:509722022": "52e8c0d5f61f",
-     "SED:105795022": "f970fccb0dd8",
-     "SED:92283027": "86f39f654acd",
-     "SED:117732027": "3c1844c4773b",
-     "SED:85183034": "c6fa90ec9ee2",
-     "SED:823466021": "e8c0d93c3d7b",
-     "SED:488797021": "6abddddc918f",
-     "SED:823884021": "b7c816f4fb7a",
-     "SED:827589021": "637ee34709c1",
-     "SED:825542021": "110a58507011",
-     "SED:499144024": "e083119d19f2",
-     "SED:130151021": "c7d9c2132cc0",
-     "SED:484196030": "6beb6c4cf016",
-     "SED:428905023": "68f36de499d4",
-     "SED:498463023": "e7736c5fcf86",
-     "SED:110272021": "1784ddff6a90",
-     "SED:4071022": "54ef9f480f99",
-     "SED:11365032": "f72d0b920f1a",
-     "SED:79562022": "d6c57360f1ca",
-     "SED:90126022": "07ffefbd7146",
-     "SED:820010021": "d3eb1627608f",
-     "SED:49017022": "b7479e84d3a2",
-     "SED:83797034": "540d282d9f60",
-     "SED:826952021": "91679184eb2f",
-     "SED:510801023": "3b56b4b41e66",
-     "SED:510153024": "28e946881b89",
-     "SED:813671027": "0f4b63288995",
-     "SEFAZ:432893021": "55dadc511134",
-     "SEJUSP:313792022": "4342b2ca8542",
-     "SES:423054024": "042483d82d3a",
-     "UEMS:84651022": "ad22b1a2661a",
-     "UEMS:131599021": "6652ee34b16e"
+     "AGEPEN:477718022": "9cd8a272b61f",
+     "AGEPEN:133498021": "e472a5f34447",
+     "AGEPREV:5116021": "8ff5702f7a95",
+     "AGEPREV:21929024": "806e7b85e846",
+     "AGEPREV:17035022": "4097083334cd",
+     "AGEPREV:36258022": "cea33701ff5e",
+     "AGEPREV:52526022": "49d72ee07dca",
+     "AGEPREV:417022": "cbdbd0c35ff6",
+     "AGEPREV:10113022": "c477b36727be",
+     "AGEPREV:127343022": "4cae68136d4f",
+     "AGEPREV:446820021": "3d01a12a97b6",
+     "AGEPREV:313225021": "ffec1e99a21e",
+     "AGEPREV:110865022": "156e01515fac",
+     "AGEPREV:100390022": "dfade463edb0",
+     "AGEPREV:483634021": "51d40ea7fae6",
+     "AGEPREV:95739021": "ae3b1df57f4b",
+     "AGEPREV:12914023": "80155d771407",
+     "AGEPREV:59553022": "b7a1c6ae35f7",
+     "AGEPREV:43840022": "2a7d0e84699f",
+     "AGEPREV:37370022": "4f08e521b926",
+     "AGEPREV:21656022": "3222612f73b3",
+     "AGEPREV:72470022": "ab1d133defdc",
+     "AGEPREV:66377021": "0ca27dc21a58",
+     "AGEPREV:56367023": "fb55b87a53ce",
+     "AGEPREV:60519022": "88cb9f5b458e",
+     "AGEPREV:18613023": "c08961f4cacb",
+     "AGEPREV:32591022": "35469dadf202",
+     "AGEPREV:58737022": "bfb5d21f7607",
+     "AGEPREV:449764021": "50eba00d850d",
+     "AGEPREV:76491022": "8b76a424ff6d",
+     "AGEPREV:54558022": "d1e85064d12c",
+     "AGEPREV:449594021": "69c42edcb936",
+     "AGEPREV:41353021": "6f241f7b6a55",
+     "AGEPREV:99934021": "cf63d34436d1",
+     "AGEPREV:110948024": "aae4f29bd2b3",
+     "AGEPREV:32818024": "22b988cae3b5",
+     "AGEPREV:482146021": "292846a249b4",
+     "AGEPREV:120862021": "4156a32ed71f",
+     "AGEPREV:15170022": "a716abb07a40",
+     "AGESUL:65228026": "7814b7a81548",
+     "AGRAER:85117021": "5db8776be369",
+     "CBMMS:107079021": "12402faaf6ba",
+     "CBMMS:84582021": "ddc74970f56e",
+     "DETRAN:503337021": "5252979a7365",
+     "DGPC:484929022": "010805b4d674",
+     "DGPC:67505025": "cd0dd4924436",
+     "FUNDECT:123506029": "a2b99e7917fc",
+     "FUNDECT:828675021": "704eb460cc3b",
+     "FUNDECT:829125021": "bfb25995090e",
+     "FUNDESPORTE:819171022": "c32a182afa32",
+     "FUNSAU:133034021": "a0a0da109deb",
+     "FUNSAU:90123022": "690189e319f9",
+     "IAGRO:131455022": "877e468b654f",
+     "PMMS:122645021": "17cbdbe1b4a5",
+     "PMMS:509113021": "701294967f1e",
+     "PMMS:85504021": "a8577297efd2",
+     "PMMS:26278021": "b555f011d178",
+     "PMMS:114063021": "ccdece28c4d6",
+     "PMMS:98074021": "3977b5cdd545",
+     "SAD:815437021": "ae8b569af27e",
+     "SEAD:492175022": "b5e0b4867c6f",
+     "SED:79911021": "a4a2004872aa",
+     "SED:29152034": "e876054f16d2",
+     "SED:56776021": "70136b6a7542",
+     "SED:820520021": "ab7efde8b63d",
+     "SED:510898024": "0cf67bfe8ae5",
+     "SED:477543033": "8da01d38151c",
+     "SED:496302028": "fb1e63e4cc47",
+     "SED:500738026": "05e08eb108cb",
+     "SED:74950021": "a25b27965890",
+     "SED:501226021": "87b9501fae48",
+     "SED:824815021": "c4bfb69d3611",
+     "SED:829486021": "ca023c42b854",
+     "SED:60170021": "9f5600efd1b5",
+     "SED:103455026": "d33f54e272d0",
+     "SED:38017021": "fd7881856271",
+     "SED:829701022": "ebc3fa8c21fd",
+     "SED:828160021": "29808fbfde11",
+     "SED:496903031": "95327eb670d8",
+     "SED:433223025": "aa0ddb275572",
+     "SED:36053033": "63306a1f61f2",
+     "SED:476649023": "8ae1412509c8",
+     "SED:48152038": "71b800542918",
+     "SED:67599033": "5f9b8aacc23f",
+     "SED:69724021": "55ddb39194e7",
+     "SED:88204021": "e4e867c6725b",
+     "SED:814607023": "a17b1a5553a1",
+     "SED:827579021": "778b2aa1e4f9",
+     "SED:128991021": "cb2bfd6d6ddd",
+     "SED:66136021": "afea88f485d1",
+     "SED:120734024": "739e261c7bc9",
+     "SED:72465021": "4a7687a4498c",
+     "SED:816202021": "6ef84c1c3f58",
+     "SED:42115034": "5cdd3817340c",
+     "SED:95476021": "c4284795a440",
+     "SEFAZ:13161021": "ad18cf12f2ab",
+     "SEJUSP:114282022": "62c35d20096e",
+     "SES:119316021": "d8646674a407",
+     "UEMS:813032021": "59001f161332",
+     "UEMS:503743029": "9aafc8b6b445"
     }
    },
    "independencia": "mesma fonte da coleta (folha do Estado, portal do TCE-MS e DadosJusBr), por outra consulta: confirma a leitura, não é fonte independente",
    "fonteIndependente": {
     "resultado": "confere",
-    "em": "2027-01-01T01:14:44",
+    "em": "2027-01-02T01:25:05",
     "periodo": "2º quadrimestre de 2026",
     "mesFolha": "11/2026",
     "tolerancia": 10,
@@ -2204,8 +2204,8 @@
     "fonteUrl": "https://siconfi.tesouro.gov.br/",
     "nota": "fonte independente, só no agregado do Poder Executivo; não conta contracheque conferido"
    },
-   "coletaRunId": "53089396953",
-   "duracaoSeg": 137
+   "coletaRunId": "53249122049",
+   "duracaoSeg": 117
   },
   "shows": {
    "resultado": "confere",
@@ -4596,24 +4596,31 @@
    "registrosPorTotais": 0,
    "coletaRunId": "52902568998",
    "duracaoSeg": 40,
-   "ultimaTentativa": "2027-01-01T01:14:44",
+   "ultimaTentativa": "2027-01-02T01:25:05",
    "ultimaTentativaResultado": "indisponivel",
    "ultimaTentativaMotivo": "a fonte não respondeu",
-   "coletasSemConferencia": 1
+   "coletasSemConferencia": 2
   },
   "producao": {
-   "resultado": "confere",
-   "em": "2027-01-01T01:14:44",
+   "resultado": "diverge",
+   "em": "2027-01-02T01:25:05",
    "metodo": "Câmara (/proposicoes, filtro de tipo na API) e Senado (/processo do autor): nº de projetos de cada parlamentar de MS desde 01/02/2023",
    "fonteUrl": "https://dadosabertos.camara.leg.br/",
    "conferidos": 11,
-   "divergentes": [],
+   "divergentes": [
+    {
+     "item": "Beto Pereira",
+     "site": 0,
+     "fonte": 42.0,
+     "diferenca": -42.0
+    }
+   ],
    "comparados": [
     {
      "item": "Beto Pereira",
-     "site": 42,
+     "site": 0,
      "fonte": 42.0,
-     "diferenca": 0.0
+     "diferenca": -42.0
     },
     {
      "item": "Camila Jara",
@@ -4681,7 +4688,7 @@
    "granularidade": "unidade",
    "unidade": "parlamentar (nº de projetos na legislatura)",
    "unidadesBase": 11,
-   "registrosBase": 1183,
+   "registrosBase": 1141,
    "selecao": "todos os deputados federais e senadores de MS",
    "responsavel": "validar_fontes.py — conferência automática do robô diário (consulta própria à fonte, independente da coleta)",
    "metodologia": "ICP 2.0",
@@ -4699,14 +4706,10 @@
     "Tereza Cristina",
     "Vander Loubet"
    ],
-   "registrosAbrangidos": 1183,
-   "registrosPorTotais": 1183,
-   "registrosConferidosUmAUm": 1183,
+   "registrosAbrangidos": 1141,
+   "registrosPorTotais": 1141,
+   "registrosConferidosUmAUm": 1141,
    "digestsUmAUm": {
-    "Beto Pereira": {
-     "n": 42,
-     "hash": "56ecf3cea6df033c"
-    },
     "Camila Jara": {
      "n": 149,
      "hash": "02129e974e80823d"
@@ -4749,13 +4752,13 @@
     }
    },
    "naoAchadosNaFonte": 0,
-   "casadosHoje": 1183,
-   "coletaRunId": "53089396953",
-   "duracaoSeg": 18
+   "casadosHoje": 1141,
+   "coletaRunId": "53249122049",
+   "duracaoSeg": 25
   },
   "judiciario": {
    "resultado": "confere",
-   "em": "2027-01-01T01:14:44",
+   "em": "2027-01-02T01:25:05",
    "metodo": "DadosJusBr (contracheques do TJMS enviados ao CNJ, 09/2026): nº de magistrados ativos, soma do subsídio, dos descontos, do líquido+diárias e das diárias. TRT24 e TRE-MS não conferidos: o DadosJusBr não publica o mês/órgão do site (não verificado)",
    "fonteUrl": "https://dadosjusbr.org/",
    "conferidos": 5,
@@ -4810,12 +4813,12 @@
     "soma dos descontos"
    ],
    "registrosAbrangidos": 227,
-   "coletaRunId": "53089396953",
+   "coletaRunId": "53249122049",
    "duracaoSeg": 0
   },
   "entidades": {
    "resultado": "confere",
-   "em": "2027-01-01T01:14:44",
+   "em": "2027-01-02T01:25:05",
    "metodo": "cadastro CNPJ (minhareceita.org): todas as entidades; item = abertura, município ou situação cadastral (100 = igual ao site, 0 = diferente)",
    "fonteUrl": "https://minhareceita.org/",
    "conferidos": 2949,
@@ -7531,12 +7534,12 @@
     "44056192000123",
     "70366828000143"
    ],
-   "coletaRunId": "53089396953",
-   "duracaoSeg": 78
+   "coletaRunId": "53249122049",
+   "duracaoSeg": 77
   },
   "obras": {
    "resultado": "diverge",
-   "em": "2027-01-01T01:14:44",
+   "em": "2027-01-02T01:25:05",
    "metodo": "portal do Estado (contratos de obras, ContratosEkronos): reconsulta de todas as obras do site; item = valor, situação, empresa, datas, % executado e dias aditados/paralisados (100 = igual, 0 = diferente)",
    "fonteUrl": "https://www.transparencia.ms.gov.br/",
    "conferidos": 2124,
@@ -8760,12 +8763,12 @@
    "registrosPorTotais": 0,
    "naoAchadosNaFonte": 5,
    "independencia": "reconsulta na mesma fonte (portal do Estado) — confirma a leitura, não é fonte independente",
-   "coletaRunId": "53089396953",
-   "duracaoSeg": 75
+   "coletaRunId": "53249122049",
+   "duracaoSeg": 81
   },
   "publicidade": {
    "resultado": "confere",
-   "em": "2027-01-01T01:14:44",
+   "em": "2027-01-02T01:25:05",
    "metodo": "portal do Estado (pagamentos do ano por credor) e SIG-Transparência da Prefeitura (empenhos de publicidade): pago e empenhado de cada agência no Estado; empenhado de cada empenho na Prefeitura",
    "fonteUrl": "https://www.transparencia.ms.gov.br/",
    "conferidos": 129,
@@ -9617,12 +9620,12 @@
    "registrosConferidosUmAUm": 109,
    "registrosPorTotais": 0,
    "independencia": "reconsulta na mesma fonte (portal do Estado e SIG da Prefeitura) — confirma a leitura, não é fonte independente",
-   "coletaRunId": "53089396953",
+   "coletaRunId": "53249122049",
    "duracaoSeg": 11
   },
   "eleicoes": {
    "resultado": "confere",
-   "em": "2027-01-01T01:14:44",
+   "em": "2027-01-02T01:25:05",
    "metodo": "DivulgaCand do TSE: cada eleito de MS em 2026 — nome completo, partido, cargo, situação e total de bens (100 = igual, 0 = diferente)",
    "fonteUrl": "https://divulgacandcontas.tse.jus.br/",
    "conferidos": 175,
@@ -10444,8 +10447,8 @@
     }
    },
    "independencia": "DivulgaCand do TSE: outro serviço do mesmo órgão (a coleta usa os arquivos de dados abertos do TSE) — confirma os dados da candidatura, não é fonte independente do TSE",
-   "coletaRunId": "53089396953",
-   "duracaoSeg": 18
+   "coletaRunId": "53249122049",
+   "duracaoSeg": 12
   },
   "emendas": {
    "resultado": "confere",
@@ -11749,7 +11752,7 @@
   },
   "contratos-cg": {
    "resultado": "confere",
-   "em": "2027-01-01T13:41:36",
+   "em": "2027-01-02T01:25:05",
    "metodo": "SIG-Transparência da Prefeitura (consulta de contratos do ano): contrato a contrato — valor, situação, fornecedor e objeto (100 = igual, 0 = diferente)",
    "fonteUrl": "https://sig-transparencia.campogrande.ms.gov.br/contratos/consulta",
    "conferidos": 1648,
@@ -13319,15 +13322,15 @@
    "registrosPorTotais": 0,
    "independencia": "reconsulta na mesma fonte (SIG-Transparência da Prefeitura) — confirma a leitura, não é fonte independente",
    "indicadorPncp": {
-    "texto": "8 de 15 contratos de 2026 publicados no PNCP iguais ao portal da Prefeitura (CNPJ, valor e data); 4 sem CNPJ no portal; 2 com valor diferente; 1 não encontrado(s) no portal (PNCP lido em 30/12/2026)",
-    "comparados": 15,
+    "texto": "8 de 22 contratos de 2026 publicados no PNCP iguais ao portal da Prefeitura (CNPJ, valor e data); 4 sem CNPJ no portal; 2 com valor diferente; 8 não encontrado(s) no portal (PNCP lido em 01/01/2027)",
+    "comparados": 22,
     "contagem": {
      "confere": 8,
      "site_sem_cnpj": 4,
      "valor_diferente": 2,
-     "ausente_no_site": 1
+     "ausente_no_site": 8
     },
-    "consultadoEm": "2026-12-30",
+    "consultadoEm": "2027-01-01",
     "sinaisAtencao": [
      {
       "assinatura": "2026-12-10",
@@ -13337,9 +13340,58 @@
       "rotulo": "o site não traz o CNPJ do fornecedor (não dá para conferir o CNPJ)"
      },
      {
+      "assinatura": "2026-09-15",
+      "fornecedor": "LUX COMERCIO E SERVIÇOS LTDA",
+      "valorPncp": 419.4,
+      "valorSite": null,
+      "rotulo": "contrato do PNCP não encontrado no portal da Prefeitura"
+     },
+     {
+      "assinatura": "2026-09-15",
+      "fornecedor": "POLARIS COMERCIO DE ALIMENTOS LTDA",
+      "valorPncp": 432.6,
+      "valorSite": null,
+      "rotulo": "contrato do PNCP não encontrado no portal da Prefeitura"
+     },
+     {
+      "assinatura": "2026-08-11",
+      "fornecedor": "ALLERETOUR VIAGENS E TURISMO LTDA",
+      "valorPncp": 65000.0,
+      "valorSite": null,
+      "rotulo": "contrato do PNCP não encontrado no portal da Prefeitura"
+     },
+     {
       "assinatura": "2026-07-20",
       "fornecedor": "TREVIA SOLUCOES TECNOLOGICAS LTDA",
       "valorPncp": 1070400.0,
+      "valorSite": null,
+      "rotulo": "contrato do PNCP não encontrado no portal da Prefeitura"
+     },
+     {
+      "assinatura": "2026-06-18",
+      "fornecedor": "RR NOGUEIRA SOLUÇÕES EM NEGÓCIOS LTDA",
+      "valorPncp": 301.73,
+      "valorSite": null,
+      "rotulo": "contrato do PNCP não encontrado no portal da Prefeitura"
+     },
+     {
+      "assinatura": "2026-06-18",
+      "fornecedor": "SAO JOSE ENGENHARIA E COMERCIO LTDA",
+      "valorPncp": 83.75,
+      "valorSite": null,
+      "rotulo": "contrato do PNCP não encontrado no portal da Prefeitura"
+     },
+     {
+      "assinatura": "2026-06-18",
+      "fornecedor": "N & N COMÉRCIO DE PRODUTOS LTDA",
+      "valorPncp": 410.45,
+      "valorSite": null,
+      "rotulo": "contrato do PNCP não encontrado no portal da Prefeitura"
+     },
+     {
+      "assinatura": "2026-06-16",
+      "fornecedor": "RCA SAÚDE COMÉRCIO E REPRESENTAÇÕES LTDA",
+      "valorPncp": 570.0,
       "valorSite": null,
       "rotulo": "contrato do PNCP não encontrado no portal da Prefeitura"
      },
@@ -13380,8 +13432,8 @@
      }
     ]
    },
-   "coletaRunId": "53172129604",
-   "duracaoSeg": 2
+   "coletaRunId": "53249122049",
+   "duracaoSeg": 3
   },
   "camada-basica": {
    "resultado": "confere",
@@ -14284,17 +14336,17 @@
    "registrosAbrangidos": 157,
    "coletaRunId": "52902568998",
    "duracaoSeg": 14,
-   "ultimaTentativa": "2027-01-01T01:14:44",
+   "ultimaTentativa": "2027-01-02T01:25:05",
    "ultimaTentativaResultado": "indisponivel",
    "ultimaTentativaMotivo": "a fonte não respondeu",
-   "coletasSemConferencia": 1
+   "coletasSemConferencia": 2
   },
   "prefeituras-ms": {
    "resultado": "confere",
-   "em": "2027-01-01T01:14:44",
-   "metodo": "PNCP × portal, registro por registro (critérios da seção 3.0, sem tolerância): 997 de 2851 contratos conferíveis conferem; 801 empenhado parcial, 641 acima, 387 sem empenho, 22 ambíguos",
+   "em": "2027-01-02T01:25:05",
+   "metodo": "PNCP × portal, registro por registro (critérios da seção 3.0, sem tolerância): 997 de 2854 contratos conferíveis conferem; 801 empenhado parcial, 642 acima, 389 sem empenho, 22 ambíguos",
    "fonteUrl": "https://pncp.gov.br/",
-   "conferidos": 46,
+   "conferidos": 47,
    "divergentes": [],
    "comparados": [
     {
@@ -14421,6 +14473,12 @@
      "item": "Glória de Dourados",
      "site": 6,
      "fonte": 6,
+     "diferenca": 0
+    },
+    {
+     "item": "Guia Lopes da Laguna",
+     "site": 0,
+     "fonte": 0,
      "diferenca": 0
     },
     {
@@ -14578,12 +14636,12 @@
    "nota": "3 divergência(s) provada(s) entre PNCP e portal do próprio município (problema na fonte, sinal de atenção): não contam como conferidas.",
    "granularidade": "unidade",
    "unidade": "contrato do PNCP conferível",
-   "unidadesBase": 2851,
+   "unidadesBase": 2854,
    "registrosBase": 281921,
    "selecao": "todos os contratos conferíveis (assinados no ano dos empenhos, fornecedor com CNPJ, valor > 0, portal atual)",
    "responsavel": "validar_fontes.py — conferência automática do robô diário (consulta própria à fonte, independente da coleta)",
    "metodologia": "ICP 2.0",
-   "unidadesConferidas": 2851,
+   "unidadesConferidas": 2854,
    "idsConferidos": [
     "Alcinópolis",
     "Amambai",
@@ -14605,6 +14663,7 @@
     "Douradina",
     "Eldorado",
     "Glória de Dourados",
+    "Guia Lopes da Laguna",
     "Iguatemi",
     "Inocência",
     "Itaporã",
@@ -14679,13 +14738,13 @@
      "classificacao": "problema na fonte"
     }
    ],
-   "coletaRunId": "53089396953",
-   "duracaoSeg": 2
+   "coletaRunId": "53249122049",
+   "duracaoSeg": 4
   },
   "camaras-ms": {
    "resultado": "confere",
-   "em": "2027-01-01T01:14:44",
-   "metodo": "PNCP × portal, registro por registro (critérios da seção 3.0, sem tolerância): 192 de 418 contratos conferíveis conferem; 166 empenhado parcial, 56 acima, 4 sem empenho, 0 ambíguos",
+   "em": "2027-01-02T01:25:05",
+   "metodo": "PNCP × portal, registro por registro (critérios da seção 3.0, sem tolerância): 193 de 419 contratos conferíveis conferem; 166 empenhado parcial, 56 acima, 4 sem empenho, 0 ambíguos",
    "fonteUrl": "https://pncp.gov.br/",
    "conferidos": 27,
    "divergentes": [],
@@ -14734,8 +14793,8 @@
     },
     {
      "item": "Brasilândia",
-     "site": 14,
-     "fonte": 14,
+     "site": 15,
+     "fonte": 15,
      "diferenca": 0
     },
     {
@@ -14857,12 +14916,12 @@
    "nota": "",
    "granularidade": "unidade",
    "unidade": "contrato do PNCP conferível",
-   "unidadesBase": 418,
+   "unidadesBase": 419,
    "registrosBase": 38816,
    "selecao": "todos os contratos conferíveis (assinados no ano dos empenhos, fornecedor com CNPJ, valor > 0, portal atual)",
    "responsavel": "validar_fontes.py — conferência automática do robô diário (consulta própria à fonte, independente da coleta)",
    "metodologia": "ICP 2.0",
-   "unidadesConferidas": 418,
+   "unidadesConferidas": 419,
    "idsConferidos": [
     "Alcinópolis",
     "Amambai",
@@ -14892,15 +14951,15 @@
     "São Gabriel do Oeste",
     "Três Lagoas"
    ],
-   "registrosAbrangidos": 192,
-   "registrosConferidosUmAUm": 192,
+   "registrosAbrangidos": 193,
+   "registrosConferidosUmAUm": 193,
    "registrosPorTotais": 0,
-   "coletaRunId": "53089396953",
-   "duracaoSeg": 1
+   "coletaRunId": "53249122049",
+   "duracaoSeg": 2
   },
   "stf": {
    "resultado": "confere",
-   "em": "2027-01-01T01:14:44",
+   "em": "2027-01-02T01:25:05",
    "metodo": "DadosJusBr (contracheques do STF, 2026-08, ministro a ministro: base, outras verbas, descontos e líquido) e SICONFI RGF-Anexo 01 (despesa com pessoal do último quadrimestre)",
    "fonteUrl": "https://dadosjusbr.org/",
    "conferidos": 42,
@@ -15215,12 +15274,12 @@
    ],
    "registrosAbrangidos": 42,
    "independencia": "reconsulta nas mesmas fontes da coleta (DadosJusBr e SICONFI) — confirma a leitura, não é fonte independente",
-   "coletaRunId": "53089396953",
-   "duracaoSeg": 4
+   "coletaRunId": "53249122049",
+   "duracaoSeg": 5
   },
   "prefeitura": {
    "resultado": "confere",
-   "em": "2027-01-01T01:14:44",
+   "em": "2027-01-02T01:25:05",
    "metodo": "SIG-Transparência da Prefeitura (reexportação das despesas do ano): empenho a empenho — valor empenhado, CNPJ do fornecedor e data (100 = igual, 0 = diferente). Valor pago não conferido: a exportação congelou os pagos em 02/10/2026 (não verificado)",
    "fonteUrl": "https://sig-transparencia.campogrande.ms.gov.br/despesas/consulta",
    "conferidos": 46051,
@@ -15245,55 +15304,19 @@
      "diferenca": 0.0
     },
     {
-     "item": "2026/1035S/3774 · empenhado",
+     "item": "2026/1035S/3790 · empenhado",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/1035S/3774 · cnpj",
+     "item": "2026/1035S/3790 · cnpj",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/1035S/3774 · data",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/1035S/3776 · empenhado",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/1035S/3776 · cnpj",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/1035S/3776 · data",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/1035S/3796 · empenhado",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/1035S/3796 · cnpj",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/1035S/3796 · data",
+     "item": "2026/1035S/3790 · data",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
@@ -15317,37 +15340,19 @@
      "diferenca": 0.0
     },
     {
-     "item": "2026/1035S/3790 · empenhado",
+     "item": "2026/1035S/3792 · empenhado",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/1035S/3790 · cnpj",
+     "item": "2026/1035S/3792 · cnpj",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/1035S/3790 · data",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/1035S/3783 · empenhado",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/1035S/3783 · cnpj",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/1035S/3783 · data",
+     "item": "2026/1035S/3792 · data",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
@@ -15389,6 +15394,60 @@
      "diferenca": 0.0
     },
     {
+     "item": "2026/1035S/3796 · empenhado",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/1035S/3796 · cnpj",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/1035S/3796 · data",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/1035S/3774 · empenhado",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/1035S/3774 · cnpj",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/1035S/3774 · data",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/1035S/3776 · empenhado",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/1035S/3776 · cnpj",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/1035S/3776 · data",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
      "item": "2026/1035S/3781 · empenhado",
      "site": 100.0,
      "fonte": 100.0,
@@ -15407,19 +15466,19 @@
      "diferenca": 0.0
     },
     {
-     "item": "2026/1035S/3792 · empenhado",
+     "item": "2026/1035S/3783 · empenhado",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/1035S/3792 · cnpj",
+     "item": "2026/1035S/3783 · cnpj",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/1035S/3792 · data",
+     "item": "2026/1035S/3783 · data",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
@@ -15438,114 +15497,6 @@
     },
     {
      "item": "2026/2600F/476 · data",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5847 · empenhado",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5847 · cnpj",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5847 · data",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5845 · empenhado",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5845 · cnpj",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5845 · data",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5841 · empenhado",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5841 · cnpj",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5841 · data",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5834 · empenhado",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5834 · cnpj",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5834 · data",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/2600F/473 · empenhado",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/2600F/473 · cnpj",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/2600F/473 · data",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0909F/1285 · empenhado",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0909F/1285 · cnpj",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0909F/1285 · data",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
@@ -15623,6 +15574,42 @@
      "diferenca": 0.0
     },
     {
+     "item": "2026/0909F/1285 · empenhado",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0909F/1285 · cnpj",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0909F/1285 · data",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/2600F/473 · empenhado",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/2600F/473 · cnpj",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/2600F/473 · data",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
      "item": "2026/0524S/445 · empenhado",
      "site": 100.0,
      "fonte": 100.0,
@@ -15641,55 +15628,91 @@
      "diferenca": 0.0
     },
     {
-     "item": "2026/1035S/3771 · empenhado",
+     "item": "2026/0245S/5841 · empenhado",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/1035S/3771 · cnpj",
+     "item": "2026/0245S/5841 · cnpj",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/1035S/3771 · data",
+     "item": "2026/0245S/5841 · data",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0524S/412 · empenhado",
+     "item": "2026/0245S/5845 · empenhado",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0524S/412 · cnpj",
+     "item": "2026/0245S/5845 · cnpj",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0524S/412 · data",
+     "item": "2026/0245S/5845 · data",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0524S/413 · empenhado",
+     "item": "2026/0245S/5847 · empenhado",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0524S/413 · cnpj",
+     "item": "2026/0245S/5847 · cnpj",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0524S/413 · data",
+     "item": "2026/0245S/5847 · data",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5834 · empenhado",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5834 · cnpj",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5834 · data",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5808 · empenhado",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5808 · cnpj",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5808 · data",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
@@ -15731,109 +15754,55 @@
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5808 · empenhado",
+     "item": "2026/0524S/412 · empenhado",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5808 · cnpj",
+     "item": "2026/0524S/412 · cnpj",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5808 · data",
+     "item": "2026/0524S/412 · data",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5745 · empenhado",
+     "item": "2026/0524S/413 · empenhado",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5745 · cnpj",
+     "item": "2026/0524S/413 · cnpj",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5745 · data",
+     "item": "2026/0524S/413 · data",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5744 · empenhado",
+     "item": "2026/1035S/3771 · empenhado",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5744 · cnpj",
+     "item": "2026/1035S/3771 · cnpj",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5744 · data",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5743 · empenhado",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5743 · cnpj",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5743 · data",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5755 · empenhado",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5755 · cnpj",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5755 · data",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5753 · empenhado",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5753 · cnpj",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5753 · data",
+     "item": "2026/1035S/3771 · data",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
@@ -15857,42 +15826,6 @@
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5751 · empenhado",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5751 · cnpj",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5751 · data",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5742 · empenhado",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5742 · cnpj",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
-     "item": "2026/0245S/5742 · data",
-     "site": 100.0,
-     "fonte": 100.0,
-     "diferenca": 0.0
-    },
-    {
      "item": "2026/0245S/5750 · empenhado",
      "site": 100.0,
      "fonte": 100.0,
@@ -15906,6 +15839,60 @@
     },
     {
      "item": "2026/0245S/5750 · data",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5743 · empenhado",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5743 · cnpj",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5743 · data",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5747 · empenhado",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5747 · cnpj",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5747 · data",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5748 · empenhado",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5748 · cnpj",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5748 · data",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
@@ -15929,19 +15916,91 @@
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5748 · empenhado",
+     "item": "2026/0245S/5751 · empenhado",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5748 · cnpj",
+     "item": "2026/0245S/5751 · cnpj",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
     },
     {
-     "item": "2026/0245S/5748 · data",
+     "item": "2026/0245S/5751 · data",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5744 · empenhado",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5744 · cnpj",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5744 · data",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5745 · empenhado",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5745 · cnpj",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5745 · data",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5746 · empenhado",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5746 · cnpj",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5746 · data",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5742 · empenhado",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5742 · cnpj",
+     "site": 100.0,
+     "fonte": 100.0,
+     "diferenca": 0.0
+    },
+    {
+     "item": "2026/0245S/5742 · data",
      "site": 100.0,
      "fonte": 100.0,
      "diferenca": 0.0
@@ -38320,12 +38379,12 @@
     "2026/0245S/1204": "CNPJ não publicado no site (a fonte traz número que começa com 000: pode ser CPF completado com zeros, que o site nunca publica) ou vazio na fonte — não verificado"
    },
    "independencia": "reconsulta na mesma fonte (SIG-Transparência da Prefeitura) — confirma a leitura, não é fonte independente",
-   "coletaRunId": "53089396953",
-   "duracaoSeg": 12
+   "coletaRunId": "53249122049",
+   "duracaoSeg": 9
   },
   "camara": {
    "resultado": "nao_verificado",
-   "em": "2027-01-01T01:14:44",
+   "em": "2027-01-02T01:25:05",
    "metodo": "Fiorilli da Câmara CG (folha 12/2026 reconsultada): só totais por gabinete — indicador à parte, não conta como conferido. Notas da verba (PDF/OCR) não conferidas: a fonte não publica dado estruturado",
    "fonteUrl": "http://45.225.6.93:8079/transparencia",
    "conferidos": 0,
@@ -38346,8 +38405,8 @@
     "exemplos": []
    },
    "independencia": "reconsulta na mesma fonte (Fiorilli da Câmara CG) — confirma a leitura, não é fonte independente",
-   "coletaRunId": "53089396953",
-   "duracaoSeg": 21
+   "coletaRunId": "53249122049",
+   "duracaoSeg": 22
   }
  }
 }
