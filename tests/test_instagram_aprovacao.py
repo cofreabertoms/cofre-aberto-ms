@@ -72,7 +72,7 @@ tmp = Path(tempfile.mkdtemp())
 pi.PASTA = tmp
 (tmp / "proximo.json").write_text(json.dumps({"tema": "shows", "imagens": ["b.jpg"], "urls": [], "legenda": "x"}))
 os.environ["IG_TOKEN"] = "x"
-(tmp / "historico.json").write_text(json.dumps({"publicados": [{"imagens": ["a.jpg"], "data": _agora_real().strftime("%Y-%m-%dT%H:%M:%S")}]}))
+(tmp / "historico.json").write_text(json.dumps({"publicados": [{"imagens": ["a.jpg"], "data": __import__("datetime").datetime.now(__import__("datetime").timezone.utc).strftime("%Y-%m-%dT%H:%M:%S")}]}))  # o histórico grava em UTC
 buf = io.StringIO()
 with redirect_stdout(buf):
     pi.main()
